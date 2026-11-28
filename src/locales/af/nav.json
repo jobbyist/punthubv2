@@ -139,7 +139,8 @@
         "puntpoints": "PuntPoints en belonings",
         "credits": "Betaal-soos-jy-gaan-krediete",
         "roadmap": "Produkpadkaart",
-        "feedback": "Deel terugvoer"
+        "feedback": "Deel terugvoer",
+        "tipsterSupport": "Tipster-ondersteuning"
       }
     },
     "responsiblePlay": "Verantwoordelike spel"
@@ -171,7 +172,8 @@
     "liveNow": "Nou lewendig",
     "duels": "Duelle",
     "standings": "Tabelle",
-    "slips": "Strokies"
+    "slips": "Strokies",
+    "tipsterSupport": "Tipster-ondersteuning"
   },
   "footer": {
     "platform": "Platform",
@@ -223,7 +225,8 @@
     },
     "copyright": "© 2026 Gravitas Industries (Edms.) Bpk. Alle regte voorbehou. Slegs 18+.",
     "partnersLabel": "Reguleerders, betalings- en tegnologievennote",
-    "partnersPending": "Logo's wat wag om opgelaai of geaktiveer te word (slegs vir admins sigbaar)"
+    "partnersPending": "Logo's wat wag om opgelaai of geaktiveer te word (slegs vir admins sigbaar)",
+    "trademark": "Liga-, kompetisie- en spannaam en -logo's is handelsmerke van hul onderskeie eienaars en word op Puntr slegs gebruik om kompetisies en spanne te identifiseer. Puntr is nie verbonde aan, geborg of onderskryf deur enige daarvan nie."
   },
   "notifications": {
     "label": "Kennisgewings",

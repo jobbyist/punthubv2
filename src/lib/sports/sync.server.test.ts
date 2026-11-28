@@ -129,8 +129,8 @@ describe("syncResults lookback", () => {
 
     expect(report.upserted).toBe(2);
     expect(saved.map((row) => row["providerRef"]).sort()).toEqual([
-      "old-brann-agf",
       "old-brann-aarhus",
+      "old-brann-agf",
     ]);
     expect(
       saved.every((row) => row["home"] === "Brann" && row["kickoffAt"] === open[0]?.kickoffAt),
@@ -276,7 +276,7 @@ describe("syncResults lookback", () => {
   it("uses the dedicated pending-settlement candidate set and forces a priority verification", async () => {
     const now = new Date("2026-11-28T18:00:00.000Z");
     let priorityRequested = false;
-    let received: { only?: string[]; force?: boolean } | null = null;
+    let received = null as { only?: string[]; force?: boolean } | null;
     const store = {
       async openSince(_since: Date, _now: Date, priority = false) {
         priorityRequested = priority;

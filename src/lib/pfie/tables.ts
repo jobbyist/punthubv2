@@ -388,7 +388,8 @@ export function seasonArchiveUrls(name: string, start: string): string[] {
   const archiveSource = competition && isPfieLaunchCompetition(competition.key)
     ? ARCHIVE_SOURCES[competition.key]
     : undefined;
-  if (archiveSource) {
+  if (archiveSource && competition) {
+    const archiveKey = competition.key;
     const month = Number(start.slice(5, 7));
     const seasonStart = Number(start.slice(0, 4)) - (month < 7 ? 1 : 0);
     const urls = archiveUrls(archiveSource, seasonStart);
@@ -410,8 +411,8 @@ export function seasonArchiveUrls(name: string, start: string): string[] {
       ligue1: "https://www.flashscore.com/football/france/ligue-1/results/",
     };
     return [
-      ...(flashscoreResults[competition.key] ? [flashscoreResults[competition.key]!] : []),
-      ...(skyResults[competition.key] ? [skyResults[competition.key]!] : []),
+      ...(flashscoreResults[archiveKey] ? [flashscoreResults[archiveKey]!] : []),
+      ...(skyResults[archiveKey] ? [skyResults[archiveKey]!] : []),
       urls.fbref,
       urls.wikipedia,
     ];
@@ -900,7 +901,7 @@ async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => D
       const pageDate = extractStandingsTableDate(source.text, now());
       return rows.map((row) => ({
         ...row,
-        group: normaliseStandingsGroup(row.group, c.name, Boolean(c.groupNames?.length)),
+        group: normaliseStandingsGroup(row.group ?? undefined, c.name, Boolean(cfg.groups?.length)),
         ...(pageDate ? { tableDate: pageDate.date, tableDateQuote: pageDate.quote } : {}),
       }));
     };

@@ -155,6 +155,7 @@ export function SiteFooter() {
         </div>
 
         <p className="border-t border-border py-5 text-center text-xs text-muted-foreground">
+          <span className="mx-auto mb-2 block max-w-3xl px-4 sm:px-6">{t("footer.trademark")}</span>
           <span className="block">{t("footer.copyright")}</span>
           {currentDateTime && <span className="mt-2 block">{currentDateTime}</span>}
         </p>

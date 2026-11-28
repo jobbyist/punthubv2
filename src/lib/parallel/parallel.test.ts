@@ -125,7 +125,13 @@ describe("cachedCall", () => {
       "tables",
       (event) => events.push(event),
     );
-    const request = { prompt: "PSL standings source" };
+    const request = {
+      system: "Copy tables from the supplied pages.",
+      prompt: "PSL standings source",
+      schema: {},
+      temperature: 0,
+      maxOutputTokens: 1000,
+    };
     await cached.generate("parallel-low", request);
     await cached.generate("parallel-low", request);
     expect(generate).toHaveBeenCalledTimes(1);
@@ -136,7 +142,13 @@ describe("cachedCall", () => {
     const store = memoryStore();
     const generate = vi.fn(async (model: string, _request: unknown) => ({ model, text: "not-json" }));
     const cached = withLlmCache({ name: "parallel-responses", generate }, store, "tables");
-    const request = { prompt: "PSL standings source" };
+    const request = {
+      system: "Copy tables from the supplied pages.",
+      prompt: "PSL standings source",
+      schema: {},
+      temperature: 0,
+      maxOutputTokens: 1000,
+    };
     await cached.generate("parallel-low", request);
     await cached.generate("parallel-low", request);
     expect(generate).toHaveBeenCalledTimes(2);
@@ -166,9 +178,17 @@ describe("cachedCall", () => {
     const input = { endpoint: "search:parallel", body: { q: "same" }, purpose: "fixtures" as const };
     const first = cachedCall(store, input, fetcher);
     await vi.waitFor(() => expect(fetcher).toHaveBeenCalledTimes(1));
-    const second = cachedCall(store, input, fetcher);
-    await Promise.resolve();
-    resolveFetch({ ok: 1 });
+    // Release the provider only once the second caller has joined the in-flight request.
+    const second = cachedCall(
+      store,
+      {
+        ...input,
+        onEvent: (event) => {
+          if (event.outcome === "deduplicated") queueMicrotask(() => resolveFetch({ ok: 1 }));
+        },
+      },
+      fetcher,
+    );
     const [a, b] = await Promise.all([first, second]);
     expect(a).toEqual({ value: { ok: 1 }, cached: false });
     expect(b).toEqual({ value: { ok: 1 }, cached: true, deduplicated: true });

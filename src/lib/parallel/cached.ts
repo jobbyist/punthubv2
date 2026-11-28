@@ -128,7 +128,7 @@ export function withSearchCache(
     async search(input) {
       const { value } = await cachedCall(
         store,
-        { endpoint: `search:${inner.name}`, body: input, purpose, onEvent },
+        { endpoint: `search:${inner.name}`, body: input, purpose, ...(onEvent ? { onEvent } : {}) },
         () => inner.search(input),
         (hits) => hits.length > 0,
       );
@@ -150,7 +150,7 @@ export function withExtractCache(
     async extract(url) {
       const { value } = await cachedCall(
         store,
-        { endpoint: `extract:${inner.name}`, body: { url }, purpose, onEvent },
+        { endpoint: `extract:${inner.name}`, body: { url }, purpose, ...(onEvent ? { onEvent } : {}) },
         () => inner.extract(url),
         (page) => Boolean(page?.markdown),
       );
@@ -172,7 +172,7 @@ export function withLlmCache(
     async generate(model, request) {
       const { value } = await cachedCall(
         store,
-        { endpoint: `responses:${model}`, body: { model, request }, purpose, onEvent },
+        { endpoint: `responses:${model}`, body: { model, request }, purpose, ...(onEvent ? { onEvent } : {}) },
         () => inner.generate(model, request),
         (result) => {
           if (!result.text.trim()) return false;

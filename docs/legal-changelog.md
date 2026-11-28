@@ -1,8 +1,9 @@
 ## 2026-11-28, league logos on match cards and first-sign-up product tour (no notice version change)
 
 - **What changed:** match cards, tables and the latest-results tile now show each competition's official logo instead of an abbreviation (18 league logos served from `public/leagues`, no third-party requests at runtime). A skippable product tour opens for new members on their first visit; whether it was finished or skipped is remembered on the device in the existing on-device tips list (`puntr:context:v1`, already listed on `/cookies`). A betting slip converter prompt was added to the match room.
-- **Pages:** none changed in this PR. The owner will add trademark disclaimers and provisions to the UI and legal pages.
-- **Review `[attorney review]`:** (1) league and competition names and logos are third-party trademarks used to identify competitions, not to imply endorsement: confirm the wording of the disclaimer and whether any league requires a licence for logo use; (2) confirm the tour flag sits under Essential in `/cookies`; (3) confirm the slip converter prompt carries no gambling promotion (it links to an in-product tool and has no partner link).
+- **Pages:** site footer now carries a short trademark notice above the copyright line (English and Afrikaans, `nav` footer.trademark). The owner will add fuller provisions to the legal pages.
+- **Also:** the Afrikaans slip-converter description on `/tools` previously promised instant AI analysis; it now matches the English wording ("Planned", shown only when integrations are available and verified). The new Afrikaans files for bookmakers, teams and Tipster Support mirror the English copy line for line.
+- **Review `[attorney review]`:** (1) confirm the footer wording is sufficient; league and competition names and logos are third-party trademarks used to identify competitions, not to imply endorsement: confirm the wording of the disclaimer and whether any league requires a licence for logo use; (2) confirm the tour flag sits under Essential in `/cookies`; (3) confirm the slip converter prompt carries no gambling promotion (it links to an in-product tool and has no partner link).
 
 ## 2026-11-28, Tipster Support (Terms r26, Privacy 2026-11-28-tipster-support)
 

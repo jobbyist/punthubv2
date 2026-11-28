@@ -19,7 +19,7 @@ export const Route = createFileRoute("/api/cron/settle")({
         try {
           const { runSettlement } = await import("@/lib/settle.server");
           const { createSettlementStore } = await import("@/lib/settlement-store.server");
-          picks = await runSettlement(createSettlementStore());
+          picks = { ...(await runSettlement(createSettlementStore())) };
         } catch (error) {
           errors.push("picks");
           console.error("pick settlement failed", error);

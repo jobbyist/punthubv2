@@ -10,7 +10,7 @@ const TONES = {
 } as const;
 
 /**
- * League logo + competition name. The logo sits on a white tile so every league mark reads in light and dark
+ * League logo + competition name. The logo is cropped to fill a white circle so every league mark reads in light and dark
  * mode; a competition without a bundled logo (or one that fails to load) falls back to its monogram tile.
  * Logos are the organisers' trademarks, used only to identify the competition (see the legal pages).
  */
@@ -30,7 +30,7 @@ export function CompetitionBadge({
     <span className={cn("flex min-w-0 items-center gap-2", className)}>
       {logo ? (
         <span
-          className="grid size-7 shrink-0 place-items-center rounded-md bg-white p-1 ring-1 ring-border"
+          className="grid size-7 shrink-0 place-items-center overflow-hidden rounded-full bg-white ring-1 ring-border"
           title={showName ? undefined : name}
         >
           <img
@@ -41,13 +41,13 @@ export function CompetitionBadge({
             loading="lazy"
             decoding="async"
             onError={() => setBroken(true)}
-            className="size-full object-contain"
+            className="size-full rounded-full object-cover"
           />
         </span>
       ) : (
         <span
           className={cn(
-            "grid h-7 min-w-7 shrink-0 place-items-center rounded-md px-1 font-display text-[9px] font-extrabold leading-none tracking-wide",
+            "grid size-7 shrink-0 place-items-center rounded-full px-0.5 font-display text-[9px] font-extrabold leading-none tracking-wide",
             TONES[meta.tone],
           )}
           aria-hidden={showName ? "true" : undefined}

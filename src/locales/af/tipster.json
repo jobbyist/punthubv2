@@ -1,0 +1,213 @@
+{
+  "meta": {
+    "title": "Tipster-ondersteuning | Puntr",
+    "description": "Volg bewese tipgewers op Puntr en kry hul keuses op jou lys gekopieer sodra hulle dit plaas. Ontsluit dit self met 'n wenreeks van 10 keuses."
+  },
+  "title": "Tipster-ondersteuning",
+  "subtitle": "Ondersteun bewese tipgewers met PuntPoints en kry hul keuses sodra hulle dit plaas. Bewys jouself, dan kan ander jou ondersteun.",
+  "notLive": "Tipster-ondersteuning word binnekort aangeskakel. Bly voorspel: reekse wat jy nou bou, tel.",
+  "signIn": "Meld aan om Tipster-ondersteuning te gebruik.",
+  "tabs": {
+    "label": "Afdelings van Tipster-ondersteuning",
+    "supporting": "Ondersteun",
+    "tipster": "My tipgewer-sentrum",
+    "discover": "Vind tipgewers",
+    "how": "Hoe dit werk"
+  },
+  "nudge": {
+    "eyebrow": "Tipster-ondersteuning",
+    "building": "Wen {{target}} op 'n ry om Tipster-ondersteuning te ontsluit",
+    "close": "Nog {{count}} oorwinnings om Tipster-ondersteuning te ontsluit",
+    "close_one": "Nog 1 oorwinning om Tipster-ondersteuning te ontsluit",
+    "verify": "Reeks voltooi. Verifieer jou ID om te ontsluit",
+    "pending": "Reeks voltooi: Tipster-ondersteuning word binnekort ontsluit",
+    "pendingBody": "Ons bevestig dat jou rekening in goeie aansien is en ontsluit dit met jou volgende afgehandelde keuse. Vrae? Kontak ondersteuning.",
+    "unlocked": "Tipster-ondersteuning is ontsluit",
+    "paused": "Tipster-ondersteuning is op jou rekening gepouseer",
+    "body": "Haal {{target}} wenkeuses op 'n ry op wedstryde wat in die afgelope {{days}} dae gespeel is, dan kan geverifieerde lede jou met PuntPoints vir jou keuses ondersteun.",
+    "unlockedBody": "Stel jou pryse en lede kan jou ondersteun. Jou keuses bly openbaar op jou rekord.",
+    "streak": "Huidige reeks",
+    "of": "{{streak}} van {{target}}",
+    "rules": "Een keuse per wedstryd tel. Oorwinnings onder {{odds}} tel nie, maar enige verlies stel die reeks terug. Nietige keuses word oorgeslaan.",
+    "cta": "Maak 'n voorspelling",
+    "verifyCta": "Verifieer my ID",
+    "setupCta": "Stel Tipster-ondersteuning op",
+    "learn": "Hoe dit werk",
+    "markW": "Getelde oorwinning",
+    "markL": "Verlies",
+    "markS": "Oorwinning onder die minimum kanse"
+  },
+  "card": {
+    "title": "Ondersteun @{{username}}",
+    "pitchFallback": "Kopieer elke nuwe keuse van @{{username}} reguit na jou lys, met waarskuwings en hul nota's net vir ondersteuners.",
+    "supporters": "{{count}} ondersteuners",
+    "supporters_one": "1 ondersteuner",
+    "notAccepting": "@{{username}} neem nou nie nuwe ondersteuners aan nie.",
+    "button": "Ondersteun hierdie tipgewer",
+    "supporting": "Jy ondersteun @{{username}}",
+    "manage": "Bestuur",
+    "plans": "Kies hoe om te ondersteun",
+    "plan": {
+      "pick": "Per keuse",
+      "week": "Weekliks",
+      "month": "Maandeliks"
+    },
+    "price": {
+      "pick": "{{points}} PuntPoints per gekopieerde keuse",
+      "week": "{{points}} PuntPoints per week",
+      "month": "{{points}} PuntPoints per maand"
+    },
+    "planHelp": {
+      "pick": "Teruggehou wanneer elke keuse gekopieer word. Terugbetaal as die wedstryd nietig is of die keuse verwyder word. Stop vanself as jou saldo laag raak.",
+      "week": "7 dae vooruit teruggehou. Ten volle terugbetaal as geen van daardie week se gekopieerde keuses afgehandel word nie.",
+      "month": "30 dae vooruit teruggehou. Ten volle terugbetaal as geen van daardie maand se gekopieerde keuses afgehandel word nie."
+    },
+    "autoRenew": "Hernu outomaties",
+    "available": "Beskikbaar om te bestee: {{points}} PuntPoints",
+    "confirm": "Ondersteun vir {{points}} PuntPoints",
+    "confirmPick": "Begin keuses kopieer",
+    "busy": "Besig…",
+    "done": "Jy ondersteun nou @{{username}}. Hul volgende keuse beland op jou lys.",
+    "noAdvice": "Gekopieerde keuses is 'n ander lid se mening, nie advies nie. Puntr plaas nooit weddenskappe vir jou nie. Wed net wat jy kan bekostig om te verloor.",
+    "selfNote": "Dit is jou Tipster-ondersteuningskaart. Lede sien jou pryse hier."
+  },
+  "supporting": {
+    "title": "Tipgewers wat jy ondersteun",
+    "empty": "Jy ondersteun nog niemand nie.",
+    "findCta": "Vind tipgewers",
+    "limit": "{{used}} van {{limit}} ondersteuningsplekke gebruik",
+    "limitPro": "Met Puntr Pro kan jy tot {{limit}} tipgewers gelyktydig ondersteun.",
+    "status": {
+      "active": "Aktief",
+      "paused": "Gepouseer",
+      "cancelled": "Gestop",
+      "expired": "Beëindig",
+      "ended": "Deur Puntr beëindig"
+    },
+    "renews": "Hernu {{date}}",
+    "ends": "Eindig {{date}}",
+    "copies": "{{count}} keuses gekopieer",
+    "copies_one": "1 keuse gekopieer",
+    "stop": "Stop",
+    "stopRenewal": "Hou op hernu",
+    "resume": "Hervat",
+    "renewOn": "Hernu weer",
+    "pausedReason": "Gepouseer omdat ons nie die volgende betaling kon terughou nie. Laai jou saldo op en hervat dan.",
+    "spent": "Vir Tipster-ondersteuning teruggehou in die afgelope 30 dae: {{spent}} van {{cap}} PuntPoints"
+  },
+  "copies": {
+    "title": "Gekopieerde keuses",
+    "empty": "Keuses van tipgewers wat jy ondersteun, verskyn hier sodra hulle dit plaas.",
+    "from": "van @{{username}}",
+    "note": "Nota net vir ondersteuners",
+    "result": {
+      "won": "Gewen",
+      "lost": "Verloor",
+      "void": "Nietig · terugbetaal",
+      "push": "Gelykop · terugbetaal",
+      "pending": "Hangende"
+    },
+    "odds": "teen {{odds}}",
+    "notCounted": "Gekopieerde keuses word nie by jou eie rekord, reeks of ranglysposisie gevoeg nie."
+  },
+  "hub": {
+    "progressTitle": "Jou pad na Tipster-ondersteuning",
+    "stats": {
+      "supporters": "Aktiewe ondersteuners",
+      "held": "Teruggehou tot keuses afgehandel word",
+      "week": "Ontvang, 7 dae",
+      "month": "Ontvang, 30 dae",
+      "all": "Ontvang, alle tyd",
+      "refunded": "Terugbetaal, 30 dae"
+    },
+    "points": "{{points}} PP",
+    "settings": {
+      "title": "Jou aanbod",
+      "accepting": "Aanvaar nuwe ondersteuners",
+      "pricePick": "Prys per gekopieerde keuse",
+      "priceWeek": "Weeklikse prys",
+      "priceMonth": "Maandelikse prys",
+      "range": "{{min}} tot {{max}} PuntPoints. Los leeg om nie hierdie plan aan te bied nie.",
+      "pitch": "Jou aanbieding (opsioneel)",
+      "pitchPlaceholder": "Waarop jy fokus, bv. PSL-tuisspanne en Albei spanne score.",
+      "save": "Stoor",
+      "saved": "Gestoor.",
+      "invalid": "Kontroleer die pryse: heelgetalle binne die reeks.",
+      "fee": "Puntr hou {{pct}}% van elke betaling as 'n platformfooi, wat uit omloop verwyder word.",
+      "feePro": "Puntr Pro-tipgewers betaal {{pct}}% platformfooi.",
+      "existing": "Prysveranderinge geld vir nuwe ondersteuners. Bestaande ondersteuners hou hul prys, of kry joune as dit daal."
+    },
+    "notes": {
+      "title": "Nota's net vir ondersteuners",
+      "body": "Voeg een kort nota by 'n komende keuse. Net jou ondersteuners sien dit. Nota's kan nie gewysig word nie.",
+      "empty": "Plaas 'n keuse op 'n komende wedstryd om 'n nota by te voeg.",
+      "placeholder": "Hoekom jy van hierdie keuse hou…",
+      "add": "Voeg nota by",
+      "added": "Nota bygevoeg",
+      "hasNote": "Nota bygevoeg"
+    },
+    "recent": {
+      "title": "Onlangse betalings",
+      "empty": "Nog geen betalings nie.",
+      "kind": {
+        "pick": "Gekopieerde keuse",
+        "period": "Tydperk"
+      },
+      "status": {
+        "held": "Teruggehou",
+        "paid": "Ontvang",
+        "refunded": "Terugbetaal"
+      },
+      "fee": "fooi {{fee}}"
+    },
+    "publicLink": "Sien jou openbare kaart"
+  },
+  "discover": {
+    "title": "Tipgewers wat oop is vir ondersteuners",
+    "empty": "Niemand het nog Tipster-ondersteuning ontsluit nie. Wees die eerste: wen 10 op 'n ry.",
+    "winRate": "{{rate}} wenkoers",
+    "settled": "{{count}} afgehandel",
+    "from": "vanaf {{points}} PP",
+    "view": "Sien rekord"
+  },
+  "how": {
+    "title": "Hoe Tipster-ondersteuning werk",
+    "s1": "Ontsluit dit: verifieer jou ID en wen 10 keuses op 'n ry op wedstryde wat in die afgelope 30 dae gespeel is. Een keuse per wedstryd tel, en oorwinnings onder die minimum kanse nie.",
+    "s2": "Stel jou aanbod: 'n prys per gekopieerde keuse, 'n weeklikse prys, 'n maandelikse prys, of enige mengsel.",
+    "s3": "Lede ondersteun jou met PuntPoints. Elke nuwe keuse wat jy plaas, word met 'n waarskuwing na hul lys gekopieer, plus enige nota net vir ondersteuners.",
+    "s4": "Betalings word teruggehou, nooit blindelings vertrou nie. Per-keuse-betalings word vrygestel wanneer die keuse afgehandel word en word terugbetaal as dit nietig is. Weeklikse en maandelikse betalings gaan na die tipgewer sodra 'n keuse uit daardie tydperk afgehandel word, en word ten volle terugbetaal as geeneen nie.",
+    "proTitle": "Gratis vir almal, beter met Pro",
+    "pro": "Enige geverifieerde lid kan Tipster-ondersteuning ontsluit en tipgewers ondersteun. Puntr Pro-lede kan tot {{limitPro}} tipgewers gelyktydig ondersteun (gratis lede {{limitFree}}) en hou 100% van ondersteuning as tipgewers ({{feeFree}}% platformfooi op die gratis plan).",
+    "safeTitle": "Gebou om regverdig te bly",
+    "safe": "Keuses bly openbaar en permanent. Gekopieerde keuses tel nooit op die ondersteuner se eie rekord nie. Rekeninge moet 14 dae oud wees, PuntPoints is nooit kontant nie, en daar is 'n maandelikse perk op wat jy vir Tipster-ondersteuning kan aanwend."
+  },
+  "errors": {
+    "generic": "Dit het nie gewerk nie. Probeer weer.",
+    "not_authenticated": "Meld eers aan.",
+    "not_launched": "Tipster-ondersteuning gaan op 1 Desember 2026 oop.",
+    "support_paused": "Tipster-ondersteuning is vir eers gepouseer.",
+    "invalid_plan": "Daardie plan is nie beskikbaar nie.",
+    "tipster_not_found": "Geen lid met daardie gebruikersnaam nie.",
+    "self_support": "Jy kan jouself nie ondersteun nie.",
+    "tipster_unavailable": "Hierdie tipgewer neem nou nie ondersteuners aan nie.",
+    "already_supporting": "Jy ondersteun reeds hierdie tipgewer.",
+    "support_limit": "Jy het jou ondersteuningsperk bereik. Stop eers een, of kry Pro vir meer.",
+    "account_too_new": "Jou rekening moet minstens 14 dae oud wees om PuntPoints vir Tipster-ondersteuning te gebruik.",
+    "spend_cap": "Dit sou oor jou 30-dae-perk vir Tipster-ondersteuning gaan.",
+    "insufficient_transferable": "Nie genoeg PuntPoints beskikbaar nie (onlangse en uitnodigingspunte kan nog nie gebruik word nie).",
+    "support_unavailable": "Daardie ondersteuning is nie meer aktief nie.",
+    "not_unlocked": "Ontsluit eers Tipster-ondersteuning.",
+    "pitch_too_long": "Hou jou aanbieding onder 280 karakters.",
+    "invalid_price": "'n Prys is buite die toegelate reeks.",
+    "no_price": "Stel ten minste een prys om ondersteuners te aanvaar.",
+    "invalid_note": "Skryf 'n nota van hoogstens 1 000 karakters.",
+    "not_your_pick": "Jy kan net nota's by jou eie keuses voeg.",
+    "kickoff_passed": "Hierdie wedstryd het afgeskop.",
+    "note_exists": "Hierdie keuse het reeds 'n nota.",
+    "banned": "Jou rekening kan dit nie doen nie.",
+    "suspended": "Jou rekening is opgeskort.",
+    "limited": "Jou rekening is tans beperk.",
+    "age_not_attested": "Bevestig eers in jou rekening dat jy 18+ is.",
+    "ai_participant_restricted": "Hierdie rekening kan dit nie doen nie."
+  }
+}

@@ -38,9 +38,9 @@ describe("marquee matchups", () => {
 
   it("tags non-football sports with their roadmap week and football with none", () => {
     expect(roadmapWeek("soccer")).toBeNull();
-    expect(roadmapWeek("rugby")).toBe(2);
-    expect(roadmapWeek("basketball")).toBe(2);
-    expect(roadmapWeek("cricket")).toBe(10);
+    expect(roadmapWeek("rugby")).toBe(6);
+    expect(roadmapWeek("basketball")).toBe(6);
+    expect(roadmapWeek("cricket")).toBe(41);
   });
 
   it("wraps around when cycling", () => {

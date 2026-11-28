@@ -68,12 +68,12 @@ describe("sources", () => {
   it("prioritises approved affiliate partners, led by Hollywoodbets", () => {
     expect(ODDS_AFFILIATE_PRIORITY_DOMAINS.slice(0, 4)).toEqual([
       "hollywoodbets.net",
-      "supabets.co.za",
-      "yesplay.bet",
+      "betway.co.za",
+      "easybet.co.za",
       "1xbet.com",
     ]);
     expect(oddsQueries("Premier League", fixtures)[0]).toContain("site:hollywoodbets.net");
-    expect(oddsQueries("Premier League", fixtures)[1]).toContain("site:supabets.co.za");
+    expect(oddsQueries("Premier League", fixtures)[1]).toContain("site:betway.co.za");
   });
 
   it("accepts listed bookmakers and their subdomains only", () => {
