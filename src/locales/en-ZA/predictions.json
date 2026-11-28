@@ -78,7 +78,8 @@
     "results": {
       "title": "Latest results",
       "cta": "All results",
-      "empty": "No verified results yet. They appear here as soon as two sources confirm a score."
+      "empty": "No verified results yet. They appear here as soon as two sources confirm a score.",
+      "fullTime": "FT"
     },
     "tables": {
       "title": "League tables",
@@ -127,13 +128,15 @@
         "guest-first": "Make your sports calls count.",
         "guest-returning": "Welcome back. Ready to put your calls on record?",
         "member-onboarding": "Let's lock in your first prediction.",
-        "member-active": "Here's what's on today."
+        "member-active": "Here's what's on today.",
+        "guest-app": "Your calls. Your record."
       },
       "body": {
         "guest-first": "Puntr is a free South African community for sports predictions. Pick a match, make your call before kick-off and build a public track record that can't be edited.",
         "guest-returning": "Join free to save your picks, follow your teams and see how you stack up on the leaderboard. No card, no betting.",
         "member-onboarding": "Choose any upcoming match, make your call and it's locked at kick-off. Graded automatically, on your record for good.",
-        "member-active": "Fixtures, live scores and duels in one place. Your next call is a tap away."
+        "member-active": "Fixtures, live scores and duels in one place. Your next call is a tap away.",
+        "guest-app": "Pick any match, make your call before kick-off and it's locked, graded automatically and kept on a public record that can't be edited. Free to join. No card, no betting."
       },
       "cta": {
         "learn": "See how it works",
@@ -208,6 +211,30 @@
       "title": "Browse by league",
       "count_one": "{{count}} match",
       "count_other": "{{count}} matches"
+    },
+    "guestStart": {
+      "label": "How Puntr works",
+      "chips": {
+        "free": "Free to join",
+        "noCard": "No card needed",
+        "age": "18+"
+      },
+      "steps": {
+        "pick": {
+          "title": "Pick a match",
+          "body": "Choose any upcoming game and make your call."
+        },
+        "lock": {
+          "title": "Locked at kick-off",
+          "body": "Your call is time-stamped and can't be changed."
+        },
+        "prove": {
+          "title": "Graded, on record",
+          "body": "Results are verified and added to your track record."
+        }
+      },
+      "signInHint": "Already a member?",
+      "signIn": "Sign in"
     }
   }
 }

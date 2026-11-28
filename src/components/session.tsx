@@ -10,6 +10,7 @@ import {
 } from "react";
 
 import { supabase } from "@/integrations/supabase/client";
+import { SESSION_BOOT_TIMEOUT_MS, settleWithin } from "@/lib/boot";
 import { removeCurrentPushDevice } from "@/lib/push-notifications";
 import { claimFoundingSpot } from "@/lib/accounts.functions";
 import { notifyPointsChanged } from "@/lib/rewards-data";
@@ -85,12 +86,19 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let active = true;
 
-    supabase.auth.getSession().then(async ({ data }) => {
+    // A signed-out visitor must always reach the signed-out UI. getSession can hang (installed PWAs) or reject, so it
+    // gets a deadline and a signed-out fallback; a late answer still arrives through onAuthStateChange below.
+    void (async () => {
+      const { value } = await settleWithin(
+        supabase.auth.getSession().then(({ data }) => data.session),
+        SESSION_BOOT_TIMEOUT_MS,
+        null as Session | null,
+      );
       if (!active) return;
-      setSession(data.session);
-      await loadProfile(data.session?.user.id ?? null);
+      setSession(value);
+      await settleWithin(loadProfile(value?.user.id ?? null), SESSION_BOOT_TIMEOUT_MS, undefined);
       if (active) setLoading(false);
-    });
+    })();
 
     const { data: sub } = supabase.auth.onAuthStateChange((_event, next) => {
       setSession(next);

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Coins, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -6,6 +7,7 @@ import { toast } from "sonner";
 import { RequireMember } from "@/components/account-gate";
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
 import { LaunchGate } from "@/components/launch-gate";
+import { ProgressRing, Spotlight, TickNumber } from "@/components/motion/kit";
 import { RgNotice } from "@/components/rg-notice";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -71,31 +73,37 @@ function WalletBody() {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2">
-        <section className="card-surface p-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <Spotlight className="card-surface p-5">
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <span className="grid size-6 place-items-center rounded-md bg-primary-soft text-primary">
+              <Sparkles className="size-3.5" aria-hidden />
+            </span>
             {t("points.label")}
           </p>
-          <p className="mt-1 font-display text-4xl font-bold tnum">
-            {w.points.toLocaleString("en-ZA")}
+          <p className="mt-2 font-display text-4xl font-bold">
+            <TickNumber value={w.points} />
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
             {t("points.transferable", { count: w.pointsTransferable })}
           </p>
           <p className="mt-3 text-xs text-muted-foreground">{t("points.note")}</p>
-        </section>
-        <section className="card-surface p-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        </Spotlight>
+        <Spotlight className="card-surface p-5">
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <span className="grid size-6 place-items-center rounded-md bg-primary-soft text-primary">
+              <Coins className="size-3.5" aria-hidden />
+            </span>
             {t("credits.label")}
           </p>
-          <p className="mt-1 font-display text-4xl font-bold tnum">
-            {w.credits.toLocaleString("en-ZA")}
+          <p className="mt-2 font-display text-4xl font-bold">
+            <TickNumber value={w.credits} />
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
             {t(`credits.plan.${w.accountType}`, { defaultValue: w.accountType })}
           </p>
           <p className="mt-3 text-xs text-muted-foreground">{t("credits.note")}</p>
           <BuyCredits />
-        </section>
+        </Spotlight>
       </div>
 
       <ProPanel />
@@ -323,9 +331,17 @@ function ProPanel() {
         )}
       </div>
       {p.hasPro && (
-        <p className="mt-3 text-xs text-muted-foreground tnum">
-          {t("pro.usage", { used: p.usage.month, cap: p.usage.cap })}
-        </p>
+        <div className="mt-4 flex items-center gap-3">
+          <ProgressRing
+            value={p.usage.cap > 0 ? p.usage.month / p.usage.cap : 0}
+            size={48}
+            stroke={5}
+            label={t("pro.usage", { used: p.usage.month, cap: p.usage.cap })}
+          />
+          <p className="text-xs text-muted-foreground tnum">
+            {t("pro.usage", { used: p.usage.month, cap: p.usage.cap })}
+          </p>
+        </div>
       )}
       {p.hasPro && <p className="mt-2 text-xs font-semibold text-primary">{t("pro.adFree")}</p>}
       <p className="mt-3 text-xs text-muted-foreground">{t("pro.terms")}</p>

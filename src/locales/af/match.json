@@ -153,5 +153,11 @@
       "outcome": "Kies die uitslag wat jy steun.",
       "post": "Plaas dit voor die afskop. Dit word gesluit, outomaties gegradeer en op jou rekord gesit."
     }
+  },
+  "slipNudge": {
+    "eyebrow": "Wedslip-omskakelaar",
+    "title": "Het jy 'n slip vir hierdie wedstryd?",
+    "body": "Neem 'n foto, plak dit of tik dit in. Puntr skakel elke been om in 'n opgespoorde keuse, sodat jou keuses op jou rekord beland.",
+    "cta": "Skakel my slip om"
   }
 }

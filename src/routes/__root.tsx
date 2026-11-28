@@ -29,6 +29,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { Preloader } from "@/components/motion/preloader";
 import { PwaExperience } from "@/components/pwa-experience";
 import { PushNotificationPrompt } from "@/components/push-notification-prompt";
+import { ProductTour } from "@/components/onboarding/product-tour";
 import { RouteProgress } from "@/components/motion/route-progress";
 import { RoutePrefetcher } from "@/components/motion/route-prefetcher";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
@@ -289,6 +290,7 @@ function RootComponent() {
             <Preloader />
             <PwaExperience />
             <PushNotificationPrompt />
+            <ProductTour />
             <RouteProgress />
             <RoutePrefetcher />
             <MfaGate />

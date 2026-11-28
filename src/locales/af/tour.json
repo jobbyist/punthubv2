@@ -1,0 +1,42 @@
+{
+  "label": "Vinnige toer van Puntr",
+  "step": "Stap {{current}} van {{total}}",
+  "next": "Volgende",
+  "back": "Terug",
+  "skip": "Slaan toer oor",
+  "close": "Maak toer toe",
+  "done": "Begin verken",
+  "tryIt": "Probeer dit nou",
+  "retake": "Neem 'n 30-sekonde-toer",
+  "steps": {
+    "welcome": {
+      "title": "Welkom by Puntr",
+      "body": "Maak jou keuse oor 'n wedstryd voor afskop en bou 'n openbare rekord wat nie gewysig kan word nie. Dit neem ongeveer 30 sekondes om te sien hoe dit werk."
+    },
+    "pick": {
+      "title": "Maak 'n keuse",
+      "body": "Maak enige komende wedstryd oop, kies jou uitslag en plaas dit. Jou keuse word by afskop gesluit en outomaties gegradeer.",
+      "cta": "Blaai deur wedstryde"
+    },
+    "duels": {
+      "title": "Neem 'n vriend aan",
+      "body": "Tweegevegte is kop-aan-kop-keuses oor dieselfde wedstryd. Daag iemand uit en kyk wie dit beter lees.",
+      "cta": "Sien tweegevegte"
+    },
+    "slips": {
+      "title": "Skakel 'n slip om in keuses",
+      "body": "Het jy 'n wedslip? Neem 'n foto, plak dit of tik dit in en die omskakelaar maak van elke been 'n opgespoorde keuse.",
+      "cta": "Maak die omskakelaar oop"
+    },
+    "rank": {
+      "title": "Klim teen die ranglys op",
+      "body": "Geverifieerde uitslae bou jou rekord en verdien PuntPoints, wat jy aan koepons en voordele kan bestee.",
+      "cta": "Sien ranglyste"
+    },
+    "teams": {
+      "title": "Maak Ontdek joune",
+      "body": "Kies jou spanne en ligas en hul wedstryde verskyn eerste op Ontdek.",
+      "cta": "Kies my spanne"
+    }
+  }
+}

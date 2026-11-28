@@ -1,0 +1,42 @@
+{
+  "label": "Quick tour of Puntr",
+  "step": "Step {{current}} of {{total}}",
+  "next": "Next",
+  "back": "Back",
+  "skip": "Skip tour",
+  "close": "Close tour",
+  "done": "Start exploring",
+  "tryIt": "Try it now",
+  "retake": "Take a 30-second tour",
+  "steps": {
+    "welcome": {
+      "title": "Welcome to Puntr",
+      "body": "Make your call on a match before kick-off, and build a public record that can't be edited. It takes about 30 seconds to see how it works."
+    },
+    "pick": {
+      "title": "Make a call",
+      "body": "Open any upcoming match, pick your result and post it. Your call is locked at kick-off and graded automatically.",
+      "cta": "Browse fixtures"
+    },
+    "duels": {
+      "title": "Take on a friend",
+      "body": "Duels are head-to-head calls on the same match. Challenge someone and see who reads it better.",
+      "cta": "See duels"
+    },
+    "slips": {
+      "title": "Turn a slip into picks",
+      "body": "Got a betting slip? Snap a photo, paste it or type it in and the converter turns each leg into a tracked pick.",
+      "cta": "Open the converter"
+    },
+    "rank": {
+      "title": "Climb the leaderboard",
+      "body": "Verified results build your track record and earn PuntPoints, which you can spend on vouchers and perks.",
+      "cta": "See leaderboards"
+    },
+    "teams": {
+      "title": "Make Discover yours",
+      "body": "Pick your teams and leagues and their matches show up first on Discover.",
+      "cta": "Pick my teams"
+    }
+  }
+}

@@ -4,6 +4,7 @@ const BUILD_VERSION = "__PUNTR_BUILD_VERSION__";
 const CACHE_VERSION = BUILD_VERSION;
 const STATIC_CACHE = CACHE_PREFIX + "-static-" + CACHE_VERSION;
 const OFFLINE_URL = "/offline.html";
+const NAVIGATION_TIMEOUT_MS = 15000;
 const PRECACHE = [
   OFFLINE_URL,
   "/manifest.webmanifest",
@@ -49,8 +50,13 @@ self.addEventListener("fetch", (event) => {
   )
     return;
   if (request.mode === "navigate") {
+    // Network first, but a stalled connection must not leave an installed app on a blank screen: after
+    // NAVIGATION_TIMEOUT_MS the branded offline page (with a retry link) is shown instead.
+    const timeout = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error("navigation timeout")), NAVIGATION_TIMEOUT_MS),
+    );
     event.respondWith(
-      fetch(request).catch(
+      Promise.race([fetch(request), timeout]).catch(
         async () =>
           (await caches.match(OFFLINE_URL)) ||
           new Response(

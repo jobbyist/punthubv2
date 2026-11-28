@@ -50,7 +50,15 @@ export function PwaExperience() {
 
     // A newly activated worker means the deployed application has changed.
     // Reload once when it takes control so installed PWAs cannot remain on an old JS bundle.
-    const onControllerChange = () => window.location.reload();
+    // Only when a previous worker was already in control: the very first install also fires controllerchange, and a
+    // reload then would interrupt a signed-out visitor's first paint for nothing. Guarded so it can only run once.
+    let reloaded = false;
+    const hadController = !!navigator.serviceWorker.controller;
+    const onControllerChange = () => {
+      if (!hadController || reloaded) return;
+      reloaded = true;
+      window.location.reload();
+    };
     navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
 
     let registration: ServiceWorkerRegistration | undefined;
