@@ -50,7 +50,11 @@
   "desktop": {
     "groups": {
       "platform": "Platform",
-      "more": "More"
+      "more": "More",
+      "community": "Community",
+      "sports": "Sports",
+      "tools": "Tools",
+      "rewards": "Rewards"
     },
     "items": {
       "gradedResults": "Graded Results",
@@ -61,14 +65,23 @@
       "competitions": "Competitions & Leagues",
       "fantasyLeague": "Fantasy League",
       "roadmap": "Upcoming Roadmap",
-      "bookmakers": "Bookmaker Directory",
+      "bookmakers": "Bookmakers",
       "puntPoints": "PuntPoints & Rewards",
       "about": "About Puntr",
       "support": "Contact Support",
       "fantasyArena": "Fantasy Arena",
       "referrals": "Refer & earn",
       "brandAmbassadors": "Brand ambassadors",
-      "responsiblePlay": "Responsible Play"
+      "responsiblePlay": "Responsible Play",
+      "fixtures": "Fixtures",
+      "results": "Results",
+      "tables": "Tables",
+      "discussions": "Sports Discussions",
+      "duels": "Head-to-Head Duels",
+      "tipsterSupport": "Tipster Support",
+      "newsroom": "Newsroom",
+      "pricing": "Pricing & Credits",
+      "feedback": "Feedback"
     },
     "direct": {
       "home": "Home",
@@ -76,7 +89,8 @@
       "community": "Community"
     },
     "comingSoon": "Coming Soon",
-    "liveMatches": "Live matches available"
+    "liveMatches": "Live matches available",
+    "inDevelopment": "In development"
   },
   "mobile": {
     "primary": "Primary",
@@ -175,25 +189,25 @@
       "howItWorks": "How it works",
       "puntPoints": "PuntPoints",
       "support": "Support",
-      "about": "About",
-      "terms": "Terms",
-      "privacy": "Privacy",
-      "refunds": "Refunds",
+      "about": "About Puntr",
+      "terms": "Terms of Service",
+      "privacy": "Privacy Statement",
+      "refunds": "Refund Policy",
       "grading": "How we grade picks",
       "verify": "Verify the record",
       "roadmap": "Roadmap",
-      "cookies": "Cookies",
+      "cookies": "Cookie Preferences",
       "disclosures": "Affiliate Disclosure",
       "fixtures": "Fixtures",
       "tables": "Tables",
       "discussions": "Sports Discussions",
       "duels": "Head-to-Head Duels",
       "fantasyArena": "Fantasy Arena",
-      "bookmakers": "Bookmaker directory",
+      "bookmakers": "Bookmakers",
       "referrals": "Referrals",
       "brandAmbassadors": "Brand ambassadors",
       "responsiblePlay": "Responsible Play",
-      "teams": "Team directory"
+      "teams": "Teams"
     },
     "social": {
       "x": "Puntr on X",

@@ -59,6 +59,7 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - **League logos:** `CompetitionBadge` shows the logo (monogram fallback) everywhere. Trademark disclaimers to be added by the owner; see `docs/legal-changelog.md`.
 - **Slip converter:** nudge card in the match room.
 - **Product tour:** skippable, mobile-first, first sign-up, retake from Discover. Afrikaans included.
+- **Navigation:** desktop header now mirrors the mobile menu (Community, Sports, Tools, Rewards and More groups; Tipster Support, Newsroom, Feedback, Pricing added). Footer labels: Teams, Cookie Preferences, Terms of Service, Privacy Statement, Refund Policy, About Puntr; Bookmakers moved under Community; Brand ambassadors moved under Company.
 - **Known pre-existing failures on `main` (not from this work):** 6 Afrikaans parity tests (bookmakers, nav, pages, sports, teams, tipster) and typecheck/lint backlog.
 
 ### 28 November 2026

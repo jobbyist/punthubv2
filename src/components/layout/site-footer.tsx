@@ -21,7 +21,6 @@ const columns = [
       ["roadmap", "/roadmap"],
       ["pricing", "/pricing"],
       ["fantasyArena", "/fantasy-arena"],
-      ["bookmakers", "/bookmakers"],
     ],
   },
   {
@@ -34,13 +33,14 @@ const columns = [
       ["puntPoints", "/puntpoints"],
       ["support", "/support"],
       ["referrals", "/referrals"],
-      ["brandAmbassadors", "/brand-ambassadors"],
+      ["bookmakers", "/bookmakers"],
     ],
   },
   {
     key: "company",
     links: [
       ["about", "/about"],
+      ["brandAmbassadors", "/brand-ambassadors"],
       ["terms", "/terms"],
       ["privacy", "/privacy"],
       ["cookies", "/cookies"],

@@ -50,7 +50,11 @@
   "desktop": {
     "groups": {
       "platform": "Platform",
-      "more": "Meer"
+      "more": "Meer",
+      "community": "Gemeenskap",
+      "sports": "Sport",
+      "tools": "Gereedskap",
+      "rewards": "Belonings"
     },
     "items": {
       "gradedResults": "Gegradeerde uitslae",
@@ -61,14 +65,23 @@
       "competitions": "Kompetisies en ligas",
       "fantasyLeague": "Fantasieliga",
       "roadmap": "Komende padkaart",
-      "bookmakers": "Boekmakergids",
+      "bookmakers": "Weddenskapmakers",
       "puntPoints": "PuntPoints en belonings",
       "about": "Oor Puntr",
       "support": "Kontak ons hulpspan",
       "fantasyArena": "Fantasie-arena",
       "referrals": "Verwys en verdien",
       "brandAmbassadors": "Handelsmerkambassadeurs",
-      "responsiblePlay": "Verantwoordelike spel"
+      "responsiblePlay": "Verantwoordelike spel",
+      "fixtures": "Wedstryde",
+      "results": "Uitslae",
+      "tables": "Tabelle",
+      "discussions": "Sportbesprekings",
+      "duels": "Tweegevegte",
+      "tipsterSupport": "Tipster-ondersteuning",
+      "newsroom": "Nuuskamer",
+      "pricing": "Pryse en krediete",
+      "feedback": "Terugvoer"
     },
     "direct": {
       "home": "Tuis",
@@ -76,7 +89,8 @@
       "community": "Gemeenskap"
     },
     "comingSoon": "Kom binnekort",
-    "liveMatches": "Regstreekse wedstryde beskikbaar"
+    "liveMatches": "Regstreekse wedstryde beskikbaar",
+    "inDevelopment": "In ontwikkeling"
   },
   "mobile": {
     "primary": "Hoof",
@@ -173,25 +187,25 @@
       "howItWorks": "Hoe dit werk",
       "puntPoints": "PuntPoints",
       "support": "Hulp",
-      "about": "Oor ons",
-      "terms": "Bepalings",
-      "privacy": "Privaatheid",
-      "refunds": "Terugbetalings",
+      "about": "Oor Puntr",
+      "terms": "Diensbepalings",
+      "privacy": "Privaatheidsverklaring",
+      "refunds": "Terugbetalingsbeleid",
       "grading": "Hoe ons keuses gradeer",
       "verify": "Verifieer die rekord",
       "roadmap": "Padkaart",
-      "cookies": "Koekies",
+      "cookies": "Koekie-voorkeure",
       "disclosures": "Geaffilieerde bekendmaking",
       "fixtures": "Wedstryde",
       "tables": "Puntelyste",
       "discussions": "Sportbesprekings",
       "duels": "Kop-aan-kop-tweestryde",
       "fantasyArena": "Fantasie-arena",
-      "bookmakers": "Boekmakergids",
+      "bookmakers": "Weddenskapmakers",
       "referrals": "Verwysings",
       "brandAmbassadors": "Handelsmerkambassadeurs",
       "responsiblePlay": "Verantwoordelike spel",
-      "teams": "Spangids"
+      "teams": "Spanne"
     },
     "social": {
       "x": "Puntr op X",
