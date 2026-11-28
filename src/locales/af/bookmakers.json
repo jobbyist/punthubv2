@@ -1,0 +1,143 @@
+{
+  "meta": {
+    "profileTitle": "{{name}}: lisensie, betalings en resensies | Puntr",
+    "profileDescription": "{{name}} in Suid-Afrika: lisensiebesonderhede, inbetaling- en onttrekkingsmetodes, gewildheid en Puntr-lede se graderings, met bronne. 18+."
+  },
+  "breadcrumb": {
+    "directory": "Boekmakergids"
+  },
+  "card": {
+    "viewProfile": "Sien profiel",
+    "affiliate": "Vennoot"
+  },
+  "detail": {
+    "website": "Webwerf",
+    "websiteUnknown": "Amptelike webwerf nog nie geverifieer nie",
+    "openPage": "Maak volle bladsy oop",
+    "back": "Terug na die gids",
+    "notFound": "Ons kon nie daardie boekmaker vind nie.",
+    "sections": {
+      "licence": "Lisensie",
+      "popularity": "Gewildheid in Suid-Afrika",
+      "payments": "Inbetalings en onttrekkings",
+      "ratings": "Gebruikersvriendelikheidsgraderings",
+      "reviews": "Lede-resensies",
+      "sources": "Bronne"
+    },
+    "licence": {
+      "holder": "Lisensiehouer",
+      "regulator": "Reguleerder",
+      "province": "Provinsie",
+      "reference": "Lisensieverwysing",
+      "verifyNgb": "Verifieer in die NGB-register",
+      "verifyOffshore": "Verifieer die Curaçao-sertifikaat",
+      "offshoreBadge": "Buitelandse lisensie",
+      "saBadge": "SA-provinsiale lisensie",
+      "otherLicences": "Ander lisensies wat die operateur publiseer",
+      "flagsTitle": "Kontroleer voordat jy hierop staatmaak"
+    },
+    "popularity": {
+      "rank": "#{{rank}} mees besoekte dobbelwerf in Suid-Afrika",
+      "visits": "Ongeveer {{visits}} besoeke in Oktober 2026 ({{domain}})",
+      "outside": "Buite die 20 mees besoekte dobbelwerwe in Suid-Afrika (Oktober 2026).",
+      "noDomain": "Verkeersdata nie beskikbaar nie: die amptelike webwerf is nog nie geverifieer nie.",
+      "source": "Bron: Semrush, Oktober 2026"
+    },
+    "payments": {
+      "deposits": "Inbetalingsmetodes",
+      "withdrawals": "Onttrekkingsmetodes",
+      "none": "Nog nie geverifieer nie",
+      "partial": "Gedeeltelike lys: die bron wys net sommige metodes.",
+      "unverified": "Ongeverifieer: geen operateurbron het hierdie metodes bevestig nie.",
+      "noData": "Ons het nog nie hierdie boekmaker se betaalmetodes geverifieer nie. Kyk na sy kassier voordat jy geld inbetaal."
+    },
+    "ratings": {
+      "overall": "Algeheel",
+      "easeOfUse": "Gebruiksgemak",
+      "payouts": "Uitbetalings",
+      "support": "Ondersteuning",
+      "based": "Gebaseer op {{count}} Puntr-lede-resensie",
+      "based_other": "Gebaseer op {{count}} Puntr-lede-resensies",
+      "none": "Nog geen lede-graderings nie.",
+      "external": "{{label}}: {{score}} uit {{outOf}} ({{count}})",
+      "unavailable": "Lede-graderings kom binnekort."
+    },
+    "reviews": {
+      "empty": "Nog geen resensies nie. Wees die eerste lid wat hierdie boekmaker gradeer.",
+      "signIn": "Meld aan om hierdie boekmaker te gradeer",
+      "yours": "Jou resensie",
+      "write": "Gradeer hierdie boekmaker",
+      "comment": "Opmerking (opsioneel)",
+      "commentHint": "Tot {{max}} karakters. Moenie persoonlike besonderhede insluit nie. Jou openbare gebruikersnaam word saam met jou resensie gewys.",
+      "save": "Stoor resensie",
+      "update": "Werk resensie op",
+      "delete": "Vee my resensie uit",
+      "saved": "Resensie gestoor",
+      "deleted": "Resensie uitgevee",
+      "failed": "Ons kon nie jou resensie stoor nie. Probeer asseblief weer.",
+      "rateAll": "Gradeer al vier areas om te stoor.",
+      "member": "Puntr-lid",
+      "star": "{{n}} ster",
+      "star_other": "{{n}} sterre"
+    },
+    "affiliate": {
+      "ad": "Advertensie",
+      "title": "Teken by {{name}} aan",
+      "body": "Puntr kan kommissie verdien as jy via hierdie skakel aanteken. Dit kos jou niks ekstra nie en raak nie die inligting op hierdie bladsy nie.",
+      "agePrompt": "Bevestig dat jy 18 of ouer is om die aanmeldskakel te sien.",
+      "confirm": "Ek is 18+",
+      "cta": "Besoek {{name}}",
+      "terms": "18+ · T&Cs geld · 0800 006 008",
+      "offshoreWarning": "{{name}} het 'n Curaçao-lisensie en verskyn nie in die Nasionale Dobbelraad se register van Suid-Afrika nie. Aanlyn wedkunde by 'n operateur sonder 'n Suid-Afrikaanse provinsiale lisensie is dalk nie wettig waar jy woon nie. Raadpleeg eers jou provinsiale dobbelraad."
+    },
+    "disclaimer": "Inligting op hierdie bladsy kom uit die bronne wat gelys word en is op die datums wat gewys word nagegaan. Operateurs verander hul lisensies en betaalmetodes sonder kennisgewing, dus bevestig alles op die operateur se werf en by die reguleerder. Puntr is nie 'n boekmaker nie en onderskryf geen operateur nie."
+  },
+  "listCopy": "Puntr is 'n onafhanklike sportvoorspellings- en gemeenskapsplatform, nie 'n boekmaker nie. Dit is 'n inligtingsverwysing vir lisensies, nie 'n onderskrywing nie. Maak 'n boekmaker oop vir sy lisensie, betaalmetodes en lede-resensies. Aanmeldskakels verskyn slegs vir Puntr se vennootboekmakers, word as \"Advertensie\" gemerk en word eers gewys nadat jy bevestig dat jy 18+ is. 'n Registerinskrywing bewys nie dat 'n bepaalde webwerf in elke provinsie vir aanlyn wedkunde gemagtig is nie. Bevestig die huidige lisensie en aanlyn wedkundemagtiging by die betrokke reguleerder.",
+  "list": {
+    "eyebrow": "Boekmakergids",
+    "title": "Suid-Afrikaanse boekmakers, nagegaan.",
+    "lead": "Lisensierekords van die Nasionale Dobbelraad, met betaalmetodes, gewildheid in Suid-Afrika en lede-graderings waar ons dit kon verifieer. Soek, filtreer volgens provinsie of lisensie, en maak enige boekmaker oop vir sy volle profiel.",
+    "stats": {
+      "listed": "Boekmakers gelys",
+      "sa": "SA-provinsiale lisensies",
+      "provinces": "Provinsies",
+      "profiles": "Gedetailleerde profiele"
+    },
+    "search": {
+      "label": "Soek volgens boekmaker, lisensiehouer of lisensienommer",
+      "placeholder": "Soek boekmaker, lisensiehouer of nommer…",
+      "clear": "Maak soektog skoon"
+    },
+    "sort": {
+      "label": "Sorteer boekmakers",
+      "popular": "Mees besoek in SA",
+      "az": "A tot Z"
+    },
+    "licence": {
+      "label": "Filtreer volgens lisensie",
+      "all": "Alle lisensies",
+      "sa": "SA-provinsiaal",
+      "offshore": "Buitelands"
+    },
+    "filters": {
+      "label": "Filtreer volgens provinsie",
+      "all": "Alle provinsies"
+    },
+    "showing": "Wys {{first}}–{{last}} van {{total}} boekmakers",
+    "none": "Geen boekmakers pas by hierdie filters nie",
+    "aria": "Boekmakergids",
+    "empty": {
+      "title": "Geen passende boekmakerrekords nie",
+      "body": "Probeer 'n ander naam, lisensiehouer, provinsie of lisensietipe."
+    },
+    "popularBadge": "#{{rank}} mees besoek in SA",
+    "pagination": {
+      "label": "Boekmakerbladsye",
+      "prev": "Vorige bladsy",
+      "next": "Volgende bladsy"
+    },
+    "checkTitle": "Kontroleer die lisensie. Neem jou eie besluit.",
+    "openRegister": "Maak die Nasionale Dobbelraad se register oop",
+    "source": "Bron: Nasionale Dobbelraad se register van Geverifieerde Operateurs, geraadpleeg op 22 November 2026; gewildheid van Semrush (Oktober 2026). Registerinskrywings en lisensievoorwaardes kan verander. Hierdie saamgestelde gids is nie 'n regstreekse lisensievalideringsdiens nie en bewys nie dat 'n spesifieke operateur se webwerf of produk aanlyn wedkundegoedkeuring het nie. Vennootskakels en plasings word as \"Vennoot\", \"Geborg\" of \"Advertensie\" gemerk. Slegs 18+. Dobbel verantwoordelik."
+  }
+}

@@ -248,8 +248,9 @@ describe("sync", () => {
     });
     expect(report.upserted).toBe(1);
     expect(store.openSince).toHaveBeenCalledWith(
-      new Date("2026-10-31T19:00:00.000Z"),
+      new Date("2026-10-08T19:00:00.000Z"), // 30-day results lookback
       new Date("2026-11-07T19:00:00.000Z"),
+      false,
     );
     expect(store.upsert.mock.calls[0]![0][0].providerRef).toBe("football:1");
   });

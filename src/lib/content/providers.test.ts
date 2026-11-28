@@ -21,7 +21,8 @@ describe("parallelJsonSchema", () => {
         time: { type: ["string", "null"] },
         score: { type: ["integer", "null"] },
       },
-      required: ["source"],
+      // Strict structured output needs every property listed as required; nullable ones accept null.
+      required: ["source", "time", "score"],
       additionalProperties: false,
     });
   });

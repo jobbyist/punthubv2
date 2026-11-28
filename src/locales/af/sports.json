@@ -32,10 +32,14 @@
       "competitions": [
         "Betway Premiership (PSL)",
         "English Premier League",
+        "EFL Championship",
         "UEFA Champions League",
-        "Nedbank Cup en MTN8",
-        "CAF Champions League",
-        "Bafana Bafana se wedstryde"
+        "UEFA Conference League",
+        "La Liga",
+        "Bundesliga",
+        "Serie A",
+        "Ligue 1",
+        "CAF Confederation Cup"
       ],
       "markets": [
         "Wedstrydsuitslag (tuis, gelykop, weg)",
@@ -181,5 +185,135 @@
     "week": "Bekendstellingsweek"
   },
   "marquee": "Klubs op Puntr",
-  "breadcrumbLabel": "Broodkrummelroete"
+  "breadcrumbLabel": "Broodkrummelroete",
+  "soccer": {
+    "eyebrow": "Sokkerdekking",
+    "updated": "Regstreeks vanaf PFIE · nagegaan {{time}}",
+    "stats": {
+      "launch": "Bekendstellingsligas",
+      "upcoming": "Wedstryde in die volgende 14 dae",
+      "results": "Geverifieerde uitslae",
+      "teams": "Spanne gedek"
+    },
+    "coverage": {
+      "title": "Ligas en bekers wat ons dek",
+      "lead": "Dekking is 'n register, nie 'n belofte nie. 'n Kompetisie skuif eers op nadat sy bronne PFIE se kontroles slaag.",
+      "phase": {
+        "launch": "By die bekendstelling",
+        "post-launch": "Kom ná die bekendstelling",
+        "planned": "Op die radar"
+      },
+      "phaseLead": {
+        "launch": "Die tien bekendstellingskompetisies: wedstryde, geverifieerde uitslae en, vir ligaformate, 'n geverifieerde tabel.",
+        "post-launch": "PFIE lees hierdie reeds. Hulle sluit by die bekendstellingstel aan sodra hul data week ná week standhou.",
+        "planned": "Op ons lys, maar nog sonder enige dataprobronne aangeskakel."
+      },
+      "fixtures_other": "{{count}} wedstryde in 14 dae",
+      "noFixtures": "Geen wedstryde in die volgende 14 dae nie",
+      "table": "Tabel: {{count}} spanne",
+      "tablePending": "Tabel word geverifieer",
+      "cupFormat": "Uitklop- of groepformaat",
+      "notYet": "Nog nie gehaal nie",
+      "viewFixtures": "Wedstryde",
+      "viewTable": "Tabel",
+      "region": {
+        "sa": "Suid-Afrika",
+        "england": "Engeland",
+        "europe": "Europa",
+        "africa": "Afrika",
+        "world": "Internasionaal"
+      },
+      "fixtures_one": "{{count}} wedstryd in 14 dae"
+    },
+    "features": {
+      "title": "Wat jy met sokker op Puntr kan doen",
+      "predict": {
+        "title": "Voorspel",
+        "body": "Sluit 'n keuse op enige gedekte wedstryd voor die afskop. Puntr gradeer dit volgens die geverifieerde eindtelling en voeg dit by jou openbare rekord.",
+        "cta": "Sien wedstryde"
+      },
+      "duels": {
+        "title": "Kop-aan-kop-duelle",
+        "body": "Daag nog 'n lid uit oor 'n wedstryd met 2 of 3 voorspellings. Voorspellings bly verborge tot die afskop, die gemeenskap stem, en Puntr besleg dit met die eindfluitjie.",
+        "cta": "Maak Duelle oop"
+      },
+      "practice": {
+        "title": "Oefenmodus",
+        "body": "'n Fiktiewe liga wat binne minute afspeel. Probeer keuses, uitslae en punte sonder regte spanne of pryse.",
+        "cta": "Probeer Oefenmodus"
+      },
+      "tables": {
+        "title": "Tabelle en uitslae",
+        "body": "Geverifieerde ligatabelle en 'n uitslaeargief met vorm en kop-aan-kop-geskiedenis vir elke gedekte span.",
+        "cta": "Sien tabelle"
+      },
+      "teams": {
+        "title": "Spangids",
+        "body": "Elke klub en nasionale span wat ons dek, met kentekens, huidige tabelposisie en volgende wedstryd. Volg die spanne waaroor jy omgee.",
+        "cta": "Blaai deur spanne"
+      }
+    },
+    "markets": {
+      "title": "Wat jy kan voorspel",
+      "lead": "Vier sokkermarkte by die bekendstelling. Die databasis aanvaar niks anders nie, dus word elke keuse op dieselfde manier gegradeer."
+    },
+    "odds": {
+      "title": "Hoe kanse werk",
+      "items": [
+        "Slegs voor die wedstryd. Keuses sluit met die afskop, dus is daar geen pryse tydens die wedstryd nie.",
+        "Jy voer die prys in wat jy geneem het. Puntr verkoop of plaas nooit weddenskappe nie.",
+        "Waar Puntr 'n verwysingsprys voor die wedstryd vir Wedstryduitslag, Meer as 2.5 doele of Albei spanne score, word 'n keuse wat meer as 25% bo dit geprys is as \"kanse ongeverifieer\" gemerk en tel dit teen die verwysingsprys.",
+        "Verwysingspryse kom slegs van gelisensieerde Suid-Afrikaanse boekmakers wat outomatiese toegang goedgekeur het."
+      ]
+    },
+    "engine": {
+      "title": "Hoe PFIE elke wedstryd nagaan",
+      "steps": [
+        {
+          "title": "Vind",
+          "body": "PFIE lees eers amptelike kompetisiewerwe, dan betroubare sokkeruitgewers."
+        },
+        {
+          "title": "Haal uit",
+          "body": "Elke bladsy se wedstryde en tellings word met 'n aanhaling gekopieer, sodat elke waarde na sy bron teruggevoer kan word."
+        },
+        {
+          "title": "Valideer",
+          "body": "Gewone kode kontroleer spanne, datums, afskoptye en tellings. 'n Feit word slegs gepubliseer wanneer 'n amptelike bron of twee onafhanklike bronne saamstem."
+        },
+        {
+          "title": "Gradeer",
+          "body": "Keuses word slegs op geverifieerde uitslae gegradeer. Tabelle word uit geverifieerde uitslae herbou en teenoor mekaar gekontroleer."
+        }
+      ],
+      "cadence": "Wedstryde word daagliks herlaai. 'n Uitslag verskyn gewoonlik binne 'n uur of twee ná die eindfluitjie. Puntr is nie 'n regstreekse tellingsvoer nie."
+    },
+    "faq": {
+      "title": "Sokker op Puntr: vrae",
+      "items": [
+        {
+          "q": "Watter sokkerligas dek Puntr?",
+          "a": "By die bekendstelling: {{launch}}. PFIE lees meer kompetisies en hulle sluit aan sodra hul data standhou."
+        },
+        {
+          "q": "Waar kom Puntr se wedstryde en uitslae vandaan?",
+          "a": "Van PFIE, Puntr se eie enjin. Dit lees amptelike kompetisiewerwe en betroubare uitgewers en publiseer 'n feit slegs wanneer 'n amptelike bron of twee onafhanklike bronne saamstem."
+        },
+        {
+          "q": "Wys Puntr regstreekse tellings of kansvergelyking?",
+          "a": "Nee. Keuses sluit met die afskop en word gegradeer sodra die eindtelling geverifieer is. Puntr vergelyk nie boekmakerkanse nie."
+        },
+        {
+          "q": "Kan ek Puntr probeer sonder om iets te waag?",
+          "a": "Ja. Puntr neem nooit weddenskappe nie, en Oefenmodus gebruik 'n fiktiewe liga, sodat jy eers kan leer hoe keuses, gradering en punte werk."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Sit jou sokkerkennis op rekord",
+      "body": "Sluit gratis aan, sluit keuses voor die afskop en bou 'n geverifieerde rekord.",
+      "join": "Sluit gratis aan",
+      "predictions": "Maak 'n voorspelling"
+    }
+  }
 }

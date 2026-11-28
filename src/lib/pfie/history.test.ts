@@ -29,7 +29,7 @@ describe("canonical completed match reconciliation", () => {
       { matchDate: "2026-11-22", home: "Werder Bremen", away: "HSV", homeScore: 4, awayScore: 0 },
       { matchDate: "2026-11-22", home: "SV Werder Bremen", away: "Hamburger SV", homeScore: 4, awayScore: 0 },
     ], roster);
-    expect(result.get("sv werder bremen")).toBe(1);
+    expect(result.get("werder bremen")).toBe(1);
     expect(result.get("hamburger sv")).toBe(1);
   });
 

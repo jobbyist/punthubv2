@@ -38,6 +38,7 @@ describe("calculateSpendRunRate", () => {
     expect(result.last7DayAverageUsd).toBeCloseTo(2 / 7, 5);
     expect(result.projectedTotalUsd).toBe(10);
     expect(result.projectedOverageUsd).toBe(0);
-    expect(result.provisional).toBe(true);
+    // A full seven observed days is no longer provisional.
+    expect(result.provisional).toBe(false);
   });
 });

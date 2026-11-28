@@ -48,6 +48,8 @@ const ALIASES: Record<string, string> = {
   linz: "lask",
   "lask linz": "lask",
   psv: "psv eindhoven",
+  // "PSV Eindhoven" loses its uppercase "PSV" prefix to the table-code stripping above, leaving "eindhoven".
+  eindhoven: "psv eindhoven",
   "slavia praha": "slavia prague",
   "slovan bratisl": "slovan bratislava",
   inter: "inter milan",
@@ -64,12 +66,16 @@ const ALIASES: Record<string, string> = {
   "zska sofia": "cska sofia",
   paphos: "pafos",
   "st truiden": "sint truidense",
+  // "ST St.Truiden": the dot is removed without a space once the "ST" table code is stripped.
+  sttruiden: "sint truidense",
   "sint truiden": "sint truidense",
   "sint truidense vv": "sint truidense",
   "l red imps": "lincoln red imps",
   "univ craiova": "universitatea craiova",
   "cs universitatea craiova": "universitatea craiova",
   "inter club d escaldes": "inter escaldes",
+  // "club" is dropped before this lookup, so the same label arrives as "inter d escaldes".
+  "inter d escaldes": "inter escaldes",
   "roter stern belgrad": "crvena zvezda",
   "fc iberia 1999 tiflis": "iberia tbilisi",
   "iberia 1999 tiflis": "iberia tbilisi",

@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "title": "Sokkerspangids: PSL-, EPL-, UCL-klubs en meer | Puntr",
+    "description": "Elke sokkerspan wat Puntr dek, met kentekens, ligaposisie, vorm en volgende wedstryd. Betway Premiership, Premier League, Champions League, La Liga en meer. Volg jou spanne.",
+    "teamTitle": "{{team}}: vorm, tabelposisie en volgende wedstryd | Puntr",
+    "teamDescription": "{{team}} op Puntr: geverifieerde uitslae, huidige tabelposisie, onlangse vorm en die volgende wedstryd in {{competition}}. Volg {{team}} en voorspel hul wedstryde."
+  },
+  "breadcrumb": "Spanne",
+  "eyebrow": "Spangids",
+  "title": "Elke span wat ons dek",
+  "lead": "Kentekens, tabelposisies, vorm en die volgende wedstryd vir elke klub en nasionale span op Puntr. Volg jou spanne om hul wedstryde eerste te sit.",
+  "stats": {
+    "teams": "Spanne",
+    "competitions": "Kompetisies",
+    "following": "Jy volg"
+  },
+  "search": {
+    "label": "Soek spanne",
+    "placeholder": "Soek 'n span, bv. Sundowns",
+    "clear": "Maak soektog skoon"
+  },
+  "filters": {
+    "label": "Filtreer volgens kompetisie",
+    "all": "Almal",
+    "following": "Gevolg"
+  },
+  "count_one": "{{count}} span",
+  "count_other": "{{count}} spanne",
+  "empty": {
+    "title": "Geen spanne pas nie",
+    "body": "Probeer 'n ander naam of kompetisie.",
+    "following": "Jy volg nog geen spanne nie. Tik op Volg by 'n span om dit by te voeg."
+  },
+  "card": {
+    "position": "{{pos}} in {{competition}}",
+    "next": "Volgende: {{venue}} {{opponent}}",
+    "vs": "teen",
+    "at": "by",
+    "noFixture": "Geen wedstryd in die volgende 45 dae nie"
+  },
+  "follow": {
+    "follow": "Volg",
+    "following": "Gevolg",
+    "unfollow": "Hou op om {{team}} te volg",
+    "followTeam": "Volg {{team}}",
+    "signIn": "Sluit gratis aan of meld aan om spanne te volg",
+    "followed": "Jy volg {{team}}",
+    "unfollowed": "Jy volg nie meer {{team}} nie",
+    "error": "Kon nie daardie volg opdateer nie. Probeer asseblief weer.",
+    "limit": "Jy kan tot 50 spanne volg."
+  },
+  "followers_one": "{{count}} volger",
+  "followers_other": "{{count}} volgers",
+  "detail": {
+    "competitions": "Kompetisies",
+    "table": "Ligatabel",
+    "pos": "Plek",
+    "p": "G",
+    "w": "W",
+    "d": "GL",
+    "l": "V",
+    "gd": "DS",
+    "pts": "Pt",
+    "ofTeams": "van {{count}}",
+    "noTable": "Nog geen geverifieerde tabel vir hierdie span nie.",
+    "next": "Volgende wedstryd",
+    "noNext": "Geen wedstryd in die volgende 45 dae nie.",
+    "predict": "Voorspel hierdie wedstryd",
+    "form": "Onlangse vorm",
+    "formLoading": "Laai geverifieerde uitslae…",
+    "noForm": "Nog geen geverifieerde uitslae vir hierdie span gestoor nie.",
+    "upcoming_one": "{{count}} wedstryd in die volgende 45 dae",
+    "upcoming_other": "{{count}} wedstryde in die volgende 45 dae",
+    "fixtures": "Alle wedstryde",
+    "fullTable": "Volledige tabel",
+    "open": "Maak spanbladsy oop",
+    "close": "Sluit",
+    "back": "Alle spanne",
+    "source": "Tabel en uitslae word deur PFIE geverifieer voordat hulle verskyn."
+  },
+  "profile": {
+    "title": "Spanne wat jy volg",
+    "body": "Hul wedstryde kom eerste op jou Wedstrydagkaart. Net jy kan hierdie lys sien.",
+    "empty": "Jy volg nog geen spanne nie.",
+    "browse": "Blaai deur spanne",
+    "since": "Sedert {{date}}"
+  },
+  "admin": {
+    "title": "Span-volgers",
+    "members": "Lede wat volg",
+    "total": "Totale volgers",
+    "follows7": "Nuwe volgers (7 dae)",
+    "unfollows7": "Opgehou volg (7 dae)",
+    "follows30": "Nuwe volgers (30 dae)",
+    "top": "Mees gevolgde spanne",
+    "team": "Span",
+    "followers": "Volgers",
+    "new7": "Nuut (7 dae)",
+    "empty": "Nog geen volgers nie.",
+    "unavailable": "Span-volgers sal verskyn sodra die databasismigrasie toegepas is."
+  }
+}

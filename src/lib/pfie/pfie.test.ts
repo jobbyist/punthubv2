@@ -6,10 +6,10 @@ import { withExtractFallback } from "@/lib/content/providers.server";
 import type { ExtractProvider, LlmProvider, SearchProvider } from "@/lib/content/types";
 
 import { corroborate } from "./corroborate";
+import { isPfieLaunchCompetition } from "./launch-scope";
 import { chunkSourcesForExtraction, parseObservations, validateObservations } from "./extract";
 import {
   createPfieProvider,
-  isPfiePrelaunchDeferredCompetition,
   PFIE_SOURCES,
   pfieRetryPreference,
   resultsGapMs,
@@ -333,13 +333,14 @@ describe("inferred zones (national outlets, official site in the home zone)", ()
   });
 
   it("an inferred instant confirms a printed one from another site", () => {
-    const printed = obs("soccernews.com", "other", { kickoffUtc: madrid20 });
+    // Only trusted (or official) sites can verify; "other" sites never count as verification.
+    const printed = obs("soccernews.com", "trusted", { kickoffUtc: madrid20 });
     expect(decideOne([printed, inferred("as.com")]).kickoffVerdict).toBe("verified");
   });
 
   it("an inferred page still confirms a printed time in one of its other plausible zones", () => {
     // laliga.com rendered in UTC: inferred Madrid instant is wrong, but its UTC candidate matches the SAST time.
-    const sast = obs("ebnewsdaily.co.za", "other", { kickoffUtc: "2026-11-22T20:00:00.000Z" });
+    const sast = obs("ebnewsdaily.co.za", "trusted", { kickoffUtc: "2026-11-22T20:00:00.000Z" });
     const official = obs("laliga.com", "official", {
       kickoffUtc: madrid20,
       kickoffInferred: true,
@@ -583,10 +584,12 @@ describe("corroboration", () => {
     };
 
     const result = by(decide([base, second]).decisions, "Lille OSC");
+    // "Other" sites are ignored for verification, so neither the score nor the kick-off is verified.
     expect(result).toMatchObject({
       status: "scheduled",
-      statusVerdict: "single_source",
       publish: false,
+      homeScore: null,
+      awayScore: null,
     });
   });
 
@@ -680,9 +683,11 @@ describe("corroboration", () => {
         status: "scheduled",
       },
     ];
-    const two = accepted.filter((o) => o.tier !== "official" && o.status === "finished");
-    const extra: Observation = { ...two[0]!, domain: "supersport.com", tier: "trusted" };
-    expect(by(decide([...two, extra], known).decisions, "Mamelodi Sundowns")).toMatchObject({
+    // Two different trusted domains that state the same score verify it ("other" sites never count).
+    const finished = accepted.find((o) => o.tier !== "official" && o.status === "finished")!;
+    const one: Observation = { ...finished, domain: "supersport.com", tier: "trusted" };
+    const extra: Observation = { ...finished, domain: "bbc.com", tier: "trusted" };
+    expect(by(decide([one, extra], known).decisions, "Mamelodi Sundowns")).toMatchObject({
       publish: true,
       status: "finished",
     });
@@ -697,8 +702,9 @@ describe("corroboration", () => {
         status: "scheduled",
       },
     ];
-    const a = accepted.find((o) => o.status === "finished" && o.tier === "other")!;
-    const b: Observation = { ...a, domain: "supersport.com", tier: "trusted", homeScore: 3 };
+    const a0 = accepted.find((o) => o.status === "finished" && o.tier === "other")!;
+    const a: Observation = { ...a0, domain: "bbc.com", tier: "trusted" };
+    const b: Observation = { ...a0, domain: "supersport.com", tier: "trusted", homeScore: 3 };
     const d = by(decide([a, b], known).decisions, "Mamelodi Sundowns");
     expect(d).toMatchObject({
       publish: false,
@@ -747,9 +753,12 @@ describe("corroboration", () => {
 
 function memory(
   known: KnownFixture[] = [],
-): PfieStore & { runs: { ok: boolean; kind: string; error?: string }[]; last: Date | null } {
+): PfieStore & {
+  runs: { ok: boolean; kind: string; error?: string; model?: string }[];
+  last: Date | null;
+} {
   const store = {
-    runs: [] as { ok: boolean; kind: string; error?: string }[],
+    runs: [] as { ok: boolean; kind: string; error?: string; model?: string }[],
     last: null as Date | null,
     async knownFixtures() {
       return known;
@@ -757,8 +766,13 @@ function memory(
     async lastRunAt() {
       return store.last;
     },
-    async recordRun(run: { ok: boolean; kind: string; error?: string }) {
-      store.runs.push({ ok: run.ok, kind: run.kind, ...(run.error ? { error: run.error } : {}) });
+    async recordRun(run: { ok: boolean; kind: string; error?: string; model?: string }) {
+      store.runs.push({
+        ok: run.ok,
+        kind: run.kind,
+        ...(run.error ? { error: run.error } : {}),
+        ...(run.model ? { model: run.model } : {}),
+      });
     },
     async countUsage() {},
     async usageToday() {
@@ -832,11 +846,11 @@ describe("provider", () => {
     expect(pfieRetryPreference("uecl", "fixtures")).toBeUndefined();
   });
 
-  it("defers Saudi Pro League and Liga Portugal PFIE fixture/result refreshes before launch", async () => {
-    expect(isPfiePrelaunchDeferredCompetition("saudi-pro")).toBe(true);
-    expect(isPfiePrelaunchDeferredCompetition("primeira")).toBe(true);
-    expect(isPfiePrelaunchDeferredCompetition("epl")).toBe(false);
-    expect(isPfiePrelaunchDeferredCompetition("bundesliga")).toBe(false);
+  it("keeps Saudi Pro League and Liga Portugal PFIE fixture/result refreshes outside the launch scope", async () => {
+    expect(isPfieLaunchCompetition("saudi-pro")).toBe(false);
+    expect(isPfieLaunchCompetition("primeira")).toBe(false);
+    expect(isPfieLaunchCompetition("epl")).toBe(true);
+    expect(isPfieLaunchCompetition("bundesliga")).toBe(true);
 
     const store = memory();
     const provider = createPfieProvider({ ...base, llm: llm(ANSWER), store });
@@ -898,7 +912,7 @@ describe("provider", () => {
       awayScore: 1,
     });
   });
-  it("does not look for a result before the match can be over, or twice within 50 minutes", async () => {
+  it("does not look for a result before the match can be over, or twice within the back-off window", async () => {
     const model = llm(ANSWER);
     const store = memory();
     const provider = createPfieProvider({ ...base, llm: model, store });
@@ -910,16 +924,17 @@ describe("provider", () => {
     const soon = await provider.listResults(new Date("2026-11-12T17:30:00Z"), NOW, {
       only: ["psl"],
     });
-    // Kick-off ~18.5 h before NOW: the back-off is a third of that.
-    expect(soon.skipped[0]?.reason).toContain("360 minutes");
+    // Kick-off ~18.5 h before NOW: settlement polling has backed off to hourly.
+    expect(soon.skipped[0]?.reason).toContain("60 minutes");
     expect(model.models).toHaveLength(0);
   });
   it("backs off results checks as a match gets older", () => {
     const h = 3600_000;
-    expect(resultsGapMs(2 * h)).toBe(50 * 60_000);
-    expect(resultsGapMs(6 * h)).toBe(2 * h);
-    expect(resultsGapMs(24 * h)).toBe(6 * h);
-    expect(resultsGapMs(7 * 24 * h)).toBe(6 * h);
+    // Five-minute checks for the first four hours, 15 minutes up to twelve hours, then hourly.
+    expect(resultsGapMs(2 * h)).toBe(5 * 60_000);
+    expect(resultsGapMs(6 * h)).toBe(15 * 60_000);
+    expect(resultsGapMs(24 * h)).toBe(60 * 60_000);
+    expect(resultsGapMs(7 * 24 * h)).toBe(60 * 60_000);
   });
   it("records a failed run and returns nothing when the model output is unusable or every model fails", async () => {
     for (const bad of ["not json", new ProviderError("parallel-chat", "quota", 429, "limit")]) {
@@ -975,10 +990,10 @@ describe("provider", () => {
       fixtures: targets,
     });
     expect(captured.value?.queries.join(" ")).toContain(
-      "Home Club 1 vs Away Club 1 result score 2026-11-12",
+      "Home Club 1 vs Away Club 1 full-time result final score FT 2026-11-12",
     );
     expect(captured.value?.queries.join(" ")).toContain(
-      "Home Club 12 vs Away Club 12 result score 2026-11-12",
+      "Home Club 12 vs Away Club 12 full-time result final score FT 2026-11-12",
     );
     expect(captured.value?.queries).toHaveLength(5);
     for (const target of targets) {
@@ -1038,6 +1053,7 @@ describe("page reader fallback", () => {
     expect(withExtractFallback([])).toBeNull();
   });
   it("uses the dedicated settlement-priority quota feature for priority result runs", async () => {
+    const base = { search, extract: null, now: () => NOW, sleep: async () => undefined };
     const contexts: { competition: string; jobRunId: string; feature?: string }[] = [];
     const provider = createPfieProvider({
       ...base,
@@ -1059,7 +1075,7 @@ describe("page reader fallback", () => {
       competition: "psl",
       feature: "pfie:settlement-priority",
     });
-    expect(contexts[0].jobRunId).toBeTruthy();
+    expect(contexts[0]?.jobRunId).toBeTruthy();
   });
 
 });

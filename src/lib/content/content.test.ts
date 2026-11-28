@@ -395,7 +395,7 @@ describe("pipeline", () => {
     expect(out.status).toBe("published");
     expect(llm.calls).toEqual([
       { model: "parallel-medium", review: false },
-      { model: "gemini-3.5-flash", review: true },
+      { model: "parallel-medium", review: true },
     ]);
     expect(store.articles).toHaveLength(1);
     expect(store.articles[0]).toMatchObject({ status: "PUBLISHED", citedSources: 2 });
@@ -403,8 +403,7 @@ describe("pipeline", () => {
     expect(store.usage).toMatchObject({
       parallel: 1,
       firecrawl: 2,
-      "parallel-chat:medium": 1,
-      "gemini:gemini-3.8-flash": 1,
+      "parallel-chat:medium": 2,
     });
   });
   it("is idempotent: a second call for the same day does nothing", async () => {
@@ -432,7 +431,7 @@ describe("pipeline", () => {
   it("publishes Parallel articles below the score threshold when warnings are non-critical", async () => {
     const draft = sampleDraft();
     draft.body +=
-      "\n\nPirates will win the derby. Chiefs will dominate the league. Sundowns will finish first.";
+      "\n\nPirates will win the derby. Chiefs will dominate the league. Sundowns will finish first. In conclusion, it is worth noting the table.";
     const notices: unknown[] = [];
     const d = {
       ...deps({
@@ -500,7 +499,7 @@ describe("pipeline", () => {
   it("falls back to the second model when the primary is out of quota", async () => {
     const d = deps({
       llm: fakeLlm((model, r) =>
-        model === "gemini-3.8-flash"
+        model === "parallel-medium"
           ? quota()
           : r.system.startsWith("You are an independent fact checker")
             ? '{"unsupported":[]}'
@@ -508,7 +507,7 @@ describe("pipeline", () => {
       ),
     });
     const out = await runContentJob(d, { trigger: "cron" });
-    expect(out.ok && "model" in out && out.model).toBe("gemini-3.6-flash");
+    expect(out.ok && "model" in out && out.model).toBe("gemini-3.8-flash");
   });
   it("records a failure and saves nothing when every model fails", async () => {
     const d = deps({ llm: fakeLlm(() => quota()) });
@@ -568,7 +567,7 @@ describe("pipeline", () => {
     const d = deps({ env: readContentEnv({}), search: null, extract: null, llm: null });
     const out = await runContentJob(d, { trigger: "cron" });
     expect(out.ok === false && out.error).toContain(
-      "pending_credentials: missing: GEMINI_API_KEY, PARALLEL_API_KEY",
+      "pending_credentials: missing: PARALLEL_API_KEY",
     );
   });
   it("writes development news only from approved updates and never searches the web for it", async () => {

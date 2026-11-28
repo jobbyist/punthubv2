@@ -896,17 +896,13 @@ export function validateTables(
         fold(value.replace(/\bTeam Badge\b/gi, " ").replace(/~~/g, " ").replace(/\\/g, " ").replace(/\s+/g, " "));
       const quotedRow = cleanEvidence(r.quote ?? "");
       const cleanedPage = cleanEvidence(source.text);
-      if (quotedRow && cleanedPage.includes(quotedRow)) return true;
       const expectedOrders = [
         [r.played, r.won, r.drawn, r.lost, r.goalsFor, r.goalsAgainst, r.points],
         [r.points, r.played, r.won, r.drawn, r.lost, r.goalsFor, r.goalsAgainst],
       ];
-      for (let i = 0; i < sourceLines.length; i++) {
-        const line = fold(sourceLines[i] ?? "");
-        if (!variants.some((team) => line.includes(team))) continue;
-        const context = fold(sourceLines.slice(i, i + 10).join(" "));
-        const numbers = context.match(/[0-9]+/g)?.map(Number) ?? [];
-        const ordered = expectedOrders.some((expected) => {
+      const hasOrderedStats = (text: string) => {
+        const numbers = text.match(/[0-9]+/g)?.map(Number) ?? [];
+        return expectedOrders.some((expected) => {
           let cursor = 0;
           return expected.every((value) => {
             const found = numbers.indexOf(value, cursor);
@@ -915,7 +911,14 @@ export function validateTables(
             return true;
           });
         });
-        if (ordered) return true;
+      };
+      // A copied quote only counts when it really is on the page AND its printed numbers match the row's
+      // statistics: a genuine quote must not be able to vouch for wrong figures.
+      if (quotedRow && cleanedPage.includes(quotedRow) && hasOrderedStats(quotedRow)) return true;
+      for (let i = 0; i < sourceLines.length; i++) {
+        const line = fold(sourceLines[i] ?? "");
+        if (!variants.some((team) => line.includes(team))) continue;
+        if (hasOrderedStats(fold(sourceLines.slice(i, i + 10).join(" ")))) return true;
       }
       return false;
     };

@@ -90,7 +90,7 @@
     "items": {
       "converter": {
         "name": "Omskakelaar vir wedstrokies",
-        "description": "Voer jou boekmaker-strokie in of laai dit op om jou weddenskappe onmiddellik in naspeurbare Puntr-keuses om te skakel. Kry dadelik KI-wedstrydontleding, ontsluit gemeenskapsmening en sluit jou bevestigde keuses vir komende wedstryde binne minute vas."
+        "description": "Beplan: voer 'n boekmakerstrokie in of laai dit op om keuses na naspeurbare Puntr-keuses om te skakel. KI-ontleding, gemeenskapskonteks en wedstrydkontroles sal slegs vertoon word wanneer die toepaslike integrasies beskikbaar en geverifieer is."
       },
       "edge": {
         "name": "KI-\"Edge Finder\"-opsommingskaarte",
@@ -106,8 +106,7 @@
       "body": "Hierdie opsionele gereedskap word vir Puntr Pro teen R99 per maand beplan. Die kern-gemeenskapsfunksies bly gratis.",
       "cta": "Verken Pro"
     },
-    "fine": "Gereedskap verskaf inligting en konteks vir algemene gebruik. KI-gegenereerde inhoud kan onvolledig of onakkuraat wees; kontroleer belangrike besonderhede self. Niks op Puntr waarborg 'n uitkoms of is finansiële advies nie. Slegs 18+. Dobbel verantwoordelik.",
-    "description": "Beplan: voer 'n boekmakerstrokie in of laai dit op om keuses na naspeurbare Puntr-keuses om te skakel. KI-ontleding, gemeenskapskonteks en wedstrydkontroles sal slegs vertoon word wanneer die toepaslike integrasies beskikbaar en geverifieer is."
+    "fine": "Gereedskap verskaf inligting en konteks vir algemene gebruik. KI-gegenereerde inhoud kan onvolledig of onakkuraat wees; kontroleer belangrike besonderhede self. Niks op Puntr waarborg 'n uitkoms of is finansiële advies nie. Slegs 18+. Dobbel verantwoordelik."
   },
   "bookmakers": {
     "meta": {

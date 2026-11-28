@@ -34,13 +34,13 @@ describe("roadmap", () => {
   });
 
   it("only shows a sport as live when it is switched on", () => {
-    const items = buildRoadmap({ today: "2026-12-10", launch, enabled: ["soccer"] });
+    const items = buildRoadmap({ today: "2027-01-12", launch, enabled: ["soccer"] });
     expect(stage(items, "soccer")).toBe("live");
-    // Week 2 has started, but rugby is not switched on: not live.
+    // Week 6 has started, but rugby is not switched on: not live.
     expect(stage(items, "rugby")).toBe("inProgress");
     expect(stage(items, "racing")).toBe("next");
 
-    const on = buildRoadmap({ today: "2026-12-10", launch, enabled: ["soccer", "rugby"] });
+    const on = buildRoadmap({ today: "2027-01-12", launch, enabled: ["soccer", "rugby"] });
     expect(stage(on, "rugby")).toBe("live");
   });
 

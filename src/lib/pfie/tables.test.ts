@@ -26,12 +26,15 @@ describe("PFIE deterministic standings extraction", () => {
       "| # | Club | MP | W | D | L | GF | GA | GD | Pts |",
       "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
       "| 1 | [Orlando Pirates](https://example.com/pirates) | 10 | 9 | 1 | 0 | 23 | 2 | +21 | 28 |",
+      "| 2 | Mamelodi Sundowns | 10 | 8 | 1 | 1 | 20 | 5 | +15 | 25 |",
+      "| 3 | Stellenbosch | 10 | 7 | 2 | 1 | 15 | 6 | +9 | 23 |",
+      "| 4 | Kaizer Chiefs | 10 | 6 | 2 | 2 | 14 | 8 | +6 | 20 |",
     ].join("\n");
     const cleaned = cleanStandingsMarkdown(markdown);
     expect(cleaned).toContain("| # | Club | MP | W | D | L | GF | GA | GD | Pts |");
     expect(cleaned).toContain("Orlando Pirates");
     expect(cleaned).not.toContain("https://");
-    expect(parseStandingsMarkdown(cleaned, 1)).toHaveLength(1);
+    expect(parseStandingsMarkdown(cleaned, 1)).toHaveLength(4);
   });
 
   it("parses plain-text full tables and preserves a verified points deduction", () => {
@@ -40,8 +43,8 @@ describe("PFIE deterministic standings extraction", () => {
       "Pos Team P W D L GF GA GD Pts",
       "1 Middlesbrough 18 10 5 3 34 22 12 35",
       "2 Stoke City 17 11 2 4 27 19 8 35",
-      "3 Southampton 18 10 5 3 34 16 18 31",
-      "4 Wolverhampton Wanderers 17 10 4 3 31 19 12 34",
+      "3 Wolverhampton Wanderers 17 10 4 3 31 19 12 34",
+      "4 Southampton 18 10 5 3 34 16 18 31",
     ].join("\n");
     const source: PfieSource = {
       index: 1,
@@ -66,9 +69,9 @@ describe("PFIE deterministic standings extraction", () => {
     expect(validation.rejected).toHaveLength(0);
   });
 
-  it("pins Sports Mole as a configured Championship source", () => {
+  it("pins Stat-Football as a configured Championship source", () => {
     expect(STANDINGS_COMPETITIONS.championship?.pages).toContain(
-      "https://www.sportsmole.co.uk/football/championship/table.html",
+      "https://www.stat-football.com/en/t/eng20.php",
     );
   });
 });
@@ -168,8 +171,6 @@ describe("PFIE historical season windows", () => {
     expect(uecl).toContain("https://www.flashscore.com/football/europe/conference-league/results/");
     expect(caf).toContain("https://www.vavel.com/en-us/data/caf-confederation-cup/results");
     expect(caf).toContain("https://foot-africa.com/en/leagues/international/caf-confederations-cup/");
-  });
-
     expect(ucl).toContain("https://www.flashscore.com/football/europe/champions-league/results/");
     expect(caf).toContain("https://www.flashscore.com/football/africa/caf-confederation-cup/results/");
     expect(psl).toContain("https://www.flashscore.com/football/south-africa/betway-premiership/results/");
@@ -179,6 +180,8 @@ describe("PFIE historical season windows", () => {
     expect(seriea).toContain("https://www.flashscore.com/football/italy/serie-a/results/");
     expect(bundesliga).toContain("https://www.flashscore.com/football/germany/bundesliga/results/");
     expect(ligue1).toContain("https://www.flashscore.com/football/france/ligue-1/results/");
+  });
+
   it("discovers trusted secondary sources for UEFA and CAF historical backfills", () => {
     const ucl = seasonQueries("UEFA Champions League", "2026-10-01", "2026-10-07");
     const uecl = seasonQueries("UEFA Conference League", "2026-10-01", "2026-10-07");
@@ -337,11 +340,11 @@ describe("history result evidence precision", () => {
 
 describe("history page truncation", () => {
   it("preserves both the start and latest end of long result pages", () => {
-    const page = "EARLY_MATCH ".repeat(900) + "LATEST_MATCH 2-1 FINAL";
+    const page = "EARLYMATCH ".repeat(900) + "LATESTMATCH 2-1 FINAL";
     const excerpt = cleanHistoryText(page, 1_000);
     expect(excerpt.length).toBeLessThanOrEqual(1_000);
-    expect(excerpt).toContain("EARLY_MATCH");
-    expect(excerpt).toContain("LATEST_MATCH 2-1 FINAL");
+    expect(excerpt).toContain("EARLYMATCH");
+    expect(excerpt).toContain("LATESTMATCH 2-1 FINAL");
   });
   it("leaves short source pages unchanged apart from normal cleaning", () => {
     expect(cleanHistoryText("Recent result: Home 2-1 Away", 1_000)).toContain("Home 2-1 Away");

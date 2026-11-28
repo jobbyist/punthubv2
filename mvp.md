@@ -56,11 +56,11 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 - **PWA signed-out start:** session bootstrap can no longer hang (4 s timeout, never rejects), the service worker falls back to the offline page after 15 s on a stalled navigation, and the controllerchange reload is guarded. `/discover` now has a guest start (how it works in three steps, Join/Sign-in primary) for signed-out PWA visitors only; the website is unchanged.
 - **Motion kit (`src/components/motion`):** reusable `Press`, `Stagger`, `Spotlight`, `ProgressRing`, `TickNumber`, `Equalizer`, `PingRing`, `SparkBurst`, all reduced-motion safe. Applied to the latest-results tile, `/rewards`, `/wallet`, `/pricing`, the Tipster Support hero (new art), and the Good Sport player and page.
-- **League logos:** `CompetitionBadge` shows the logo (monogram fallback) everywhere. Trademark disclaimers to be added by the owner; see `docs/legal-changelog.md`.
+- **League logos:** `CompetitionBadge` shows the logo (monogram fallback) everywhere, cropped to fill a circle. The site footer carries a short trademark notice above the copyright line (English and Afrikaans); counsel to confirm the wording, see `docs/legal-changelog.md`.
 - **Slip converter:** nudge card in the match room.
 - **Product tour:** skippable, mobile-first, first sign-up, retake from Discover. Afrikaans included.
 - **Navigation:** desktop header now mirrors the mobile menu (Community, Sports, Tools, Rewards and More groups; Tipster Support, Newsroom, Feedback, Pricing added). Footer labels: Teams, Cookie Preferences, Terms of Service, Privacy Statement, Refund Policy, About Puntr; Bookmakers moved under Community; Brand ambassadors moved under Company.
-- **Known pre-existing failures on `main` (not from this work):** 6 Afrikaans parity tests (bookmakers, nav, pages, sports, teams, tipster) and typecheck/lint backlog.
+- **Test suite green (89 files, 812 tests) and typecheck clean:** stale tests were updated to the current deliberate behaviour (300-character page minimum, 42-day history window, launch-scope allowlist, "other"-tier sites never verify, 5/15/60-minute result back-off, Parallel-only model router). Two small code fixes: standings quote evidence now requires the row stats in order, and a few club aliases (Eindhoven, St Truiden, Inter d'Escaldes) were added. Afrikaans parity restored (`bookmakers`, `teams`, `tipster` files plus nav, pages, sports keys); the stale Afrikaans slip-converter wording now matches the English "Planned" copy. The Playwright harness in `experiments/` is excluded from vitest. Lint still reports about 419 Prettier-only formatting errors in files outside this work.
 
 ### 28 November 2026
 
