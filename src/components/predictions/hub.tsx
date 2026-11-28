@@ -17,6 +17,8 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { CompetitionBadge } from "@/components/match/competition-badge";
+import { SPRING, Stagger, StaggerItem } from "@/components/motion/kit";
+import { TeamLogo } from "@/components/team-logo";
 import { useAsync } from "@/hooks/use-async";
 import { fetchDuels } from "@/lib/duels-data";
 import { formatDate, formatShortDay, formatUnits } from "@/lib/format";
@@ -127,36 +129,49 @@ export function LatestResults() {
       ) : failed || !data?.length ? (
         <p className="text-sm text-muted-foreground">{t("hub.results.empty")}</p>
       ) : (
-        <ul className="divide-y divide-border">
+        <Stagger as="ul" gap={0.05} className="-mx-1 space-y-1.5">
           {data.map((r) => {
             const homeWin = r.home_score > r.away_score;
             const awayWin = r.away_score > r.home_score;
             return (
-              <li
+              <StaggerItem
+                as="li"
                 key={r.id}
-                className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-2 py-2.5 text-xs sm:flex sm:gap-3 sm:text-sm"
+                className="rounded-xl border border-transparent px-1 py-2 transition-colors hover:border-border hover:bg-muted/40"
               >
-                <span className="hidden shrink-0 sm:inline-flex">
-                  <CompetitionBadge name={r.competition} showName={false} />
-                </span>
-                <span
-                  className={`min-w-0 flex-1 truncate text-right ${homeWin ? "font-bold" : ""}`}
-                >
-                  {r.home}
-                </span>
-                <span className="rounded-md bg-foreground px-2 py-0.5 font-display text-xs font-bold tabular-nums text-background">
-                  {r.home_score}–{r.away_score}
-                </span>
-                <span className={`min-w-0 flex-1 truncate ${awayWin ? "font-bold" : ""}`}>
-                  {r.away}
-                </span>
-                <span className="hidden w-16 shrink-0 text-right text-xs text-muted-foreground sm:block">
-                  {formatShortDay(r.kickoff_at)}
-                </span>
-              </li>
+                <div className="mb-1.5 flex items-center justify-between gap-2 px-1">
+                  <CompetitionBadge name={r.competition} className="min-w-0" />
+                  <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    {t("hub.results.fullTime")} · {formatShortDay(r.kickoff_at)}
+                  </span>
+                </div>
+                <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-1 text-sm">
+                  <span
+                    className={`flex min-w-0 items-center justify-end gap-2 text-right ${homeWin ? "font-bold" : awayWin ? "text-muted-foreground" : ""}`}
+                  >
+                    <span className="truncate">{r.home}</span>
+                    <TeamLogo team={r.home} size="sm" className="size-6" />
+                  </span>
+                  <motion.span
+                    initial={{ scale: 0.8, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={SPRING}
+                    className="rounded-md bg-foreground px-2.5 py-1 font-display text-sm font-extrabold tabular-nums text-background"
+                  >
+                    {r.home_score}–{r.away_score}
+                  </motion.span>
+                  <span
+                    className={`flex min-w-0 items-center gap-2 ${awayWin ? "font-bold" : homeWin ? "text-muted-foreground" : ""}`}
+                  >
+                    <TeamLogo team={r.away} size="sm" className="size-6" />
+                    <span className="truncate">{r.away}</span>
+                  </span>
+                </div>
+              </StaggerItem>
             );
           })}
-        </ul>
+        </Stagger>
       )}
     </section>
   );

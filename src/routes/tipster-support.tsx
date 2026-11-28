@@ -55,7 +55,7 @@ function TipsterSupportPage() {
 
   return (
     <AppShell>
-      <PageHeading art="podium" title={t("title")} subtitle={t("subtitle")} />
+      <PageHeading art="support" title={t("title")} subtitle={t("subtitle")} />
 
       <FilterChips
         id="tipster-tabs"

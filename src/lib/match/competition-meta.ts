@@ -1,8 +1,10 @@
 import { competitions } from "@/lib/sports/competitions";
 
 /**
- * A short, original monogram for each competition (no league logos: those are the organisers' trademarks and
- * Puntr has no licence to show them). Tones use existing brand tokens only.
+ * Each competition has a short monogram (the fallback) and, where we hold one, its league logo in
+ * public/leagues/<key>.webp (28 Nov 2026). League logos are the organisers' trademarks, shown only to identify the
+ * competition; the trademark notice is carried by the legal pages (see docs/legal-changelog.md). Tones use existing
+ * brand tokens only.
  */
 export type CompetitionTone = "ink" | "primary" | "soft";
 
@@ -49,6 +51,28 @@ const TONE: Record<string, CompetitionTone> = {
   "caf-cc": "ink",
 };
 
+/** Competitions with a bundled logo file at /leagues/<key>.webp. Anything else keeps the monogram. */
+const LOGO_KEYS = new Set([
+  "psl",
+  "epl",
+  "championship",
+  "facup",
+  "eflcup",
+  "ucl",
+  "uel",
+  "uecl",
+  "laliga",
+  "seriea",
+  "bundesliga",
+  "ligue1",
+  "eredivisie",
+  "primeira",
+  "saudi-pro",
+  "caf-cl",
+  "caf-cc",
+  "afcon",
+]);
+
 export type CompetitionRegion = "sa" | "england" | "europe" | "africa" | "world";
 
 const REGION: Record<string, CompetitionRegion> = {
@@ -83,6 +107,8 @@ export interface CompetitionMeta {
   short: string;
   tone: CompetitionTone;
   region: CompetitionRegion;
+  /** Path of the bundled league logo, or null when there is none (the monogram is shown). */
+  logo: string | null;
 }
 
 export function competitionMeta(name: string): CompetitionMeta {
@@ -93,8 +119,9 @@ export function competitionMeta(name: string): CompetitionMeta {
       short: SHORT[c.key] ?? initials(name),
       tone: TONE[c.key] ?? "soft",
       region: REGION[c.key] ?? "world",
+      logo: LOGO_KEYS.has(c.key) ? `/leagues/${c.key}.webp` : null,
     };
-  return { key: null, short: initials(name), tone: "soft", region: "world" };
+  return { key: null, short: initials(name), tone: "soft", region: "world", logo: null };
 }
 
 function initials(name: string): string {

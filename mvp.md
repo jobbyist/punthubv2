@@ -52,6 +52,16 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 28 November 2026 (motion, PWA and onboarding pass)
+
+- **PWA signed-out start:** session bootstrap can no longer hang (4 s timeout, never rejects), the service worker falls back to the offline page after 15 s on a stalled navigation, and the controllerchange reload is guarded. `/discover` now has a guest start (how it works in three steps, Join/Sign-in primary) for signed-out PWA visitors only; the website is unchanged.
+- **Motion kit (`src/components/motion`):** reusable `Press`, `Stagger`, `Spotlight`, `ProgressRing`, `TickNumber`, `Equalizer`, `PingRing`, `SparkBurst`, all reduced-motion safe. Applied to the latest-results tile, `/rewards`, `/wallet`, `/pricing`, the Tipster Support hero (new art), and the Good Sport player and page.
+- **League logos:** `CompetitionBadge` shows the logo (monogram fallback) everywhere. Trademark disclaimers to be added by the owner; see `docs/legal-changelog.md`.
+- **Slip converter:** nudge card in the match room.
+- **Product tour:** skippable, mobile-first, first sign-up, retake from Discover. Afrikaans included.
+- **Navigation:** desktop header now mirrors the mobile menu (Community, Sports, Tools, Rewards and More groups; Tipster Support, Newsroom, Feedback, Pricing added). Footer labels: Teams, Cookie Preferences, Terms of Service, Privacy Statement, Refund Policy, About Puntr; Bookmakers moved under Community; Brand ambassadors moved under Company.
+- **Known pre-existing failures on `main` (not from this work):** 6 Afrikaans parity tests (bookmakers, nav, pages, sports, teams, tipster) and typecheck/lint backlog.
+
 ### 28 November 2026
 
 - **PR #383 — PFIE quota-aware model routing:** merged. The router now respects provider quota headroom and skips capped providers instead of repeatedly attempting unavailable models. Vercel preview was READY before merge.

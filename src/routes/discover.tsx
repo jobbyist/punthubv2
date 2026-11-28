@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { AppShell } from "@/components/layout/app-shell";
 import { DiscoverHero } from "@/components/discover/discover-hero";
 import { ForYou } from "@/components/discover/for-you";
+import { GuestStart } from "@/components/discover/guest-start";
 import { LeagueRail } from "@/components/discover/league-rail";
 import { QuickActions } from "@/components/discover/quick-actions";
 import { Blurred, FoundingGateCard, FREE_ITEMS, useGated } from "@/components/intel/guest-gate";
@@ -135,6 +136,7 @@ function Predictions() {
     <AppShell>
       {/* PWA start page: greeting, one clear next step and a live snapshot, then every destination one tap away. */}
       <DiscoverHero fixtures={fixtures} now={now} />
+      <GuestStart />
       <QuickActions liveCount={fixtures.filter((f) => f.status === "live").length} />
       <ForYou fixtures={fixtures} />
       <TipsterUnlockProgress compact className="mb-8" />

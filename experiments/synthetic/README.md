@@ -1,39 +1,104 @@
 # Puntr synthetic QA experiment
 
-This is a labelled, read-only QA system, not a fake-customer acquisition system. It contains 50 synthetic data personas and stores all activity in isolated experiment tables.
+This harness is deliberately **not** a fake-customer acquisition system. It provides 50 labelled synthetic test personas for controlled production smoke testing and isolated research evaluation.
 
-## Production scheduler
+## Production safety boundary
 
-Vercel Cron runs `/api/cron/synthetic-run` at 06:00, 09:00, 13:00, 17:00 and 20:00 SAST. It performs server-side GET/HTML checks on one least-recently-tested persona per run, then invokes the daily fixture-research allocator after successful route checks. The route requires the production `CRON_SECRET` Bearer header.
+- Personas are data profiles only. They do not have email addresses or real identities.
+- The browser runner is guest/read-only. It does not create Supabase Auth users, submit founding registrations, post public picks, earn PuntPoints, use referrals, redeem rewards, or generate campaign conversion events.
+- Every browser request carries `x-puntr-synthetic-test: true` and the experiment slug.
+- Browser paths are allowlisted. Do not add write endpoints to this test runner.
+- Parallel forecasts are stored only in `synthetic_research`, never in public predictions or member pick tables.
+- The experiment starts paused. An administrator must apply the migration, review the data/legal implications, and explicitly activate the experiment before research calls can reserve budget.
+- Do not use stealth plugins, CAPTCHA bypass, proxy rotation, fingerprint spoofing, or techniques intended to evade bot detection. This is transparent QA traffic.
 
-The scheduled runner is deliberately an HTTP/HTML smoke test, not a full browser. It does not execute page JavaScript or interact with controls. The Playwright suite below remains available for manual/local browser-level regression tests; GitHub Actions is not used for scheduling.
+## Dates and budget
 
-## Isolation and safety
+Experiment window: 23 November 2026 through 22 December 2026 (SAST). The migration creates a paused experiment with a hard ceiling of US$50.
 
-- Every route check sends `x-puntr-synthetic-test: true`, `x-puntr-experiment` and the `puntr_synthetic_qa=1` cookie.
-- The analytics helper rejects the synthetic cookie before GA4/GTM, first-party `campaign_events`, or session analytics writes, even if analytics consent exists.
-- The Playwright suite sets the same cookie before navigation.
-- Synthetic sessions, research and budget entries live only in the service-role-only synthetic tables.
-- No Auth users, fake registrations, founding memberships, public picks, PuntPoints, referrals, rewards, payments or wagers are created.
-- No stealth, CAPTCHA bypass, proxy rotation or bot-detection evasion is used.
+**Important existing-budget constraint:** Puntr's Parallel architecture documentation says the current approximately US$50 prepaid balance expires on 7 December 2026 and is shared with production fixtures, results, standings, newsroom and other existing workloads. The 30-day experiment extends beyond that expiry. Do not assume the same prepaid balance funds the entire window; verify the live Parallel balance and reserve, and pause the experiment on 7 December unless a new budget is confirmed.
 
-## Schedule and budget
+The Responses API price varies by processor/effort and the current published range is materially higher than the former Chat API estimate. This harness reserves US$0.25 per Responses request, the configured upper bound for this experiment, and counts the reservation against the cap even when the provider does not return an exact charge. It therefore stops conservatively. Do not increase this reserve without checking the live pricing page.
 
-Experiment window: 27 November–26 December 2026 (SAST). The production experiment row remains paused until deployment and analytics checks pass. The separate provider budget ceiling is US$50, with every request also subject to Puntr's existing Parallel quota/budget guard and shared cache. The owner has confirmed sufficient funding beyond 7 December 2026.
+## Install
 
-## Manual Playwright checks
-
-From `experiments/synthetic`:
+From this directory:
 
 ```bash
 npm install
 npx playwright install chromium
+```
+
+Set environment variables in your shell or CI secret store. Never commit them:
+
+```bash
+PUNTR_BASE_URL=https://your-confirmed-production-host
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=...
+SYNTHETIC_EXPERIMENT_ID=...
+PARALLEL_API_KEY=...
+```
+
+The production hostname is intentionally not hard-coded. Use the exact canonical Puntr production URL.
+
+## Browser QA
+
+Run one to three concurrent browser contexts; the config clamps concurrency to 3:
+
+```bash
 SYNTHETIC_WORKERS=1 npm test
+SYNTHETIC_WORKERS=3 npm test
+PW_HEADLESS=false SYNTHETIC_WORKERS=1 npm test
 SYNTHETIC_PERSONA_IDS=puntr-synth-01,puntr-synth-02 npm test
 ```
 
-Set `PUNTR_BASE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `SYNTHETIC_EXPERIMENT_ID` only in a secure local environment if session persistence is required. Never commit secrets.
+The browser suite only visits the public allowlisted pages in each persona's journey. It does not submit forms. It records session metadata in the isolated experiment table when the service-role variables and experiment ID are provided.
 
-## Admin monitoring
+## Parallel structured research
 
-Open `/admin` → Overview → Synthetic QA. It shows experiment status, persona coverage, route-check sessions, forecast research and the isolated US$50 budget ledger.
+The current Parallel documentation redirects the legacy Chat API quickstart to the Responses API. Responses API supports JSON Schema structured outputs, so Task API is **not required merely to obtain schema-valid JSON**. Use Task API only when you need asynchronous, deeper, multi-step research or batch task groups.
+
+Provide a fixture context JSON file (no personal data):
+
+```json
+{
+  "fixture_id": "provider-fixture-id",
+  "home_team": "Home FC",
+  "away_team": "Away FC",
+  "competition": "Premier League",
+  "kickoff_utc": "2026-12-01T19:00:00Z"
+}
+```
+
+Then:
+
+```bash
+node research.mjs ./fixture.json
+```
+
+Research is cached by experiment + fixture ID, shared across personas, and never written to public picks. The output includes a forecast status, uncertainty, and source records. An actionable forecast must cite at least two distinct source domains. No odds, bookmaker or stake recommendations are generated.
+
+## 30-day orchestration
+
+Use an external scheduler or manually dispatched CI workflow to select 1–3 persona IDs per batch. Keep the scheduler disabled until:
+1. the migration is reviewed and applied;
+2. the experiment row is explicitly changed from `paused` to `active`;
+3. the production hostname is confirmed;
+4. the live Parallel balance and existing production reserve are checked;
+5. the browser marker and analytics exclusion approach are verified.
+
+The current app analytics helper only emits events after analytics consent. Keep the synthetic browser suite in guest mode and do not grant analytics consent. Do not add synthetic sessions to public acquisition metrics.
+
+## Suggested phases
+
+- 23–30 Nov: public routes, founding page rendering, fixture/results navigation and smoke QA.
+- 1 Dec: launch-day regression smoke tests, one to three personas per batch.
+- 2–22 Dec: repeat public-route checks and forecast evaluation; no public engagement writes.
+
+## Operational controls
+
+- Stop on any 5xx response, unexpected redirect, missing page, budget reservation failure or database error.
+- Keep Playwright workers at 1 by default; maximum 3.
+- One Parallel research request per unique fixture, not per persona. Cache and reuse it.
+- Keep the experiment paused if the remaining provider budget is uncertain.
+- No automatic wagering or real-money transactions.

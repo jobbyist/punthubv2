@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Coins, Crown, Lock, Shirt, Ticket, Trophy, type LucideIcon } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
+import { Spotlight, SparkBurst, Stagger, StaggerItem, TickNumber } from "@/components/motion/kit";
 import { RgNotice } from "@/components/rg-notice";
 import { ReferralCard } from "@/components/referral-card";
 import { useSession } from "@/components/session";
@@ -210,11 +211,12 @@ function Catalogue({
               </span>
               {t(`category.${g.category}`)}
             </h3>
-            <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <Stagger as="ul" className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {g.items.map((r) => (
-                <li
+                <StaggerItem
+                  as="li"
                   key={r.id}
-                  className={`card-surface flex flex-col gap-2 p-4 ${r.available ? "" : "opacity-90"}`}
+                  className={`card-surface card-interactive flex flex-col gap-2 p-4 ${r.available ? "" : "opacity-90"}`}
                 >
                   {rewardImage(r.code) && (
                     <img
@@ -270,9 +272,9 @@ function Catalogue({
                   </p>
                   {r.terms && <p className="text-[11px] text-muted-foreground">{r.terms}</p>}
                   {action(r)}
-                </li>
+                </StaggerItem>
               ))}
-            </ul>
+            </Stagger>
           </div>
         );
       })}
@@ -383,6 +385,34 @@ function History({ tick }: { tick: number }) {
   );
 }
 
+/** The member's PuntPoints: the number glides to its new value and a small burst marks a gain. */
+function BalanceCard({ value }: { value: number }) {
+  const { t } = useTranslation("rewards");
+  const [burst, setBurst] = useState(0);
+  const last = useRef(value);
+  useEffect(() => {
+    if (value > last.current && last.current > 0) setBurst((n) => n + 1);
+    last.current = value;
+  }, [value]);
+  return (
+    <Spotlight className="card-surface mt-6 p-5">
+      <div aria-live="polite" className="relative">
+        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+          <span className="grid size-6 place-items-center rounded-md bg-primary-soft text-primary">
+            <Coins className="size-3.5" aria-hidden="true" />
+          </span>
+          {t("balance")}
+        </p>
+        <p className="relative mt-2 inline-block text-4xl font-extrabold">
+          <TickNumber value={value} format={(n) => points(Math.round(n))} />{" "}
+          <span className="text-base font-semibold text-muted-foreground">{t("unit")}</span>
+          <SparkBurst fire={burst} />
+        </p>
+      </div>
+    </Spotlight>
+  );
+}
+
 function Rewards() {
   const { t } = useTranslation("rewards");
   const { loading, user, profile, emailConfirmed } = useSession();
@@ -429,17 +459,7 @@ function Rewards() {
         </section>
       )}
 
-      {on && profile && (
-        <section className="card-surface mt-6 p-5" aria-live="polite">
-          <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
-            {t("balance")}
-          </p>
-          <p className="mt-1 text-4xl font-extrabold tnum">
-            {points(bal.data ?? 0)}{" "}
-            <span className="text-base font-semibold text-muted-foreground">{t("unit")}</span>
-          </p>
-        </section>
-      )}
+      {on && profile && <BalanceCard value={bal.data ?? 0} />}
 
       {on && <Earn />}
       {on && (

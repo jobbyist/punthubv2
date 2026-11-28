@@ -30,6 +30,10 @@ import {
   Ticket,
   UserCog,
   Wallet,
+  Bug,
+  HeartHandshake,
+  MessageSquare,
+  Star,
   type LucideIcon,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -101,6 +105,153 @@ function isActive(path: string, to: string) {
   return path === to || (to !== "/" && path.startsWith(to + "/"));
 }
 
+type NavItem = { key: string; to: string; icon: LucideIcon; badge?: boolean };
+type NavGroup = { key: string; icon: LucideIcon; items: readonly NavItem[]; sports?: boolean };
+
+/** Desktop groups mirror the mobile menu: same destinations, grouped so nothing needs a long "More" list. */
+const NAV_GROUPS: readonly NavGroup[] = [
+  {
+    key: "community",
+    icon: Users,
+    items: [
+      { key: "discussions", to: "/forum", icon: MessageSquare },
+      { key: "duels", to: "/duels", icon: Swords },
+      { key: "leaderboards", to: "/leaderboards", icon: Trophy },
+      { key: "tipsterSupport", to: "/tipster-support", icon: HeartHandshake },
+      { key: "newsroom", to: "/newsroom", icon: Radio },
+    ],
+  },
+  {
+    key: "sports",
+    icon: Goal,
+    sports: true,
+    items: [
+      { key: "fixtures", to: "/fixtures", icon: CalendarDays },
+      { key: "results", to: "/results", icon: ClipboardCheck },
+      { key: "tables", to: "/tables", icon: BarChart3 },
+      { key: "liveScores", to: "/live-scores", icon: Radio },
+    ],
+  },
+  {
+    key: "tools",
+    icon: Wrench,
+    items: [
+      { key: "bettingTools", to: "/tools", icon: Wrench },
+      { key: "bookmakers", to: "/bookmakers", icon: Building2 },
+      { key: "fantasyArena", to: "/fantasy-arena", icon: Target, badge: true },
+    ],
+  },
+  {
+    key: "rewards",
+    icon: Gift,
+    items: [
+      { key: "puntPoints", to: "/puntpoints", icon: Star },
+      { key: "pricing", to: "/pricing", icon: Coins },
+      { key: "referrals", to: "/referrals", icon: Gift },
+    ],
+  },
+  {
+    key: "more",
+    icon: Info,
+    items: [
+      { key: "about", to: "/about", icon: Info },
+      { key: "roadmap", to: "/roadmap", icon: Map },
+      { key: "support", to: "/support", icon: LifeBuoy },
+      { key: "feedback", to: "/feedback", icon: Bug },
+      { key: "brandAmbassadors", to: "/brand-ambassadors", icon: Users },
+      { key: "responsiblePlay", to: "/responsible-play", icon: ShieldCheck },
+    ],
+  },
+];
+
+function GroupMenu({
+  group,
+  path,
+  t,
+}: {
+  group: NavGroup;
+  path: string;
+  t: (key: string) => string;
+}) {
+  const open = group.items.some((i) => isActive(path, i.to));
+  const itemClass = "cursor-pointer rounded-lg px-3 py-2.5";
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          className={`inline-flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 data-[state=open]:bg-muted ${open ? "text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}
+        >
+          <group.icon className="size-4" />
+          {t(`desktop.groups.${group.key}`)}
+          <ChevronDown className="size-3.5 opacity-60" />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" sideOffset={10} className="w-72 rounded-xl p-2 shadow-xl">
+        <DropdownMenuLabel>{t(`desktop.groups.${group.key}`)}</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        {group.items.map(({ key, to, icon: Icon, badge }) => (
+          <DropdownMenuItem key={key} asChild className={itemClass}>
+            <Link to={to} className={isActive(path, to) ? "text-primary" : ""}>
+              <Icon className="size-4 text-muted-foreground" />
+              <span className="flex-1">{t(`desktop.items.${key}`)}</span>
+              {badge && (
+                <span className="text-[10px] font-bold uppercase tracking-wide text-primary">
+                  {t("desktop.inDevelopment")}
+                </span>
+              )}
+              {isActive(path, to) && <span className="size-1.5 rounded-full bg-primary" />}
+            </Link>
+          </DropdownMenuItem>
+        ))}
+        {group.sports && (
+          <>
+            <DropdownMenuSub>
+              <DropdownMenuSubTrigger className={itemClass}>
+                <Trophy className="size-4 text-muted-foreground" />
+                {t("desktop.items.featuredSports")}
+              </DropdownMenuSubTrigger>
+              <DropdownMenuSubContent className="w-56 rounded-xl p-2">
+                {featuredSports.map(({ key, labelKey, icon: Icon }) => (
+                  <DropdownMenuItem
+                    key={key}
+                    asChild
+                    className="cursor-pointer rounded-lg px-3 py-2"
+                  >
+                    <Link to="/sports/$sport" params={{ sport: key }}>
+                      <Icon className="size-4 text-muted-foreground" />
+                      {t(`sport.${labelKey}`)}
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuSubContent>
+            </DropdownMenuSub>
+            <DropdownMenuSub>
+              <DropdownMenuSubTrigger className={itemClass}>
+                <CalendarDays className="size-4 text-muted-foreground" />
+                {t("desktop.items.competitions")}
+              </DropdownMenuSubTrigger>
+              <DropdownMenuSubContent className="max-h-[70vh] w-64 overflow-y-auto rounded-xl p-2">
+                {competitions.map((competition) => (
+                  <DropdownMenuItem
+                    key={competition.key}
+                    asChild
+                    className="cursor-pointer rounded-lg px-3 py-2"
+                  >
+                    <Link to="/discover" search={{ competition: competition.name }}>
+                      <span className="flex-1">{competition.name}</span>
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuSubContent>
+            </DropdownMenuSub>
+          </>
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 export function SiteHeader() {
   const { t } = useTranslation("nav");
   const { isSignedIn, profile, signOut, isAdmin } = useSession();
@@ -113,7 +264,6 @@ export function SiteHeader() {
   const directLinks = [
     { key: "home", to: "/", icon: House },
     { key: "fixtures", to: "/discover", icon: CalendarDays },
-    { key: "community", to: "/forum", icon: Users },
   ] as const;
 
   return (
@@ -161,141 +311,9 @@ export function SiteHeader() {
             );
           })}
 
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                className={`inline-flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 data-[state=open]:bg-muted ${["/results", "/leaderboards", "/tools", "/live-scores", "/sports", "/roadmap"].some((to) => isActive(path, to)) ? "text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}
-              >
-                <Wrench className="size-4" />
-                {t("desktop.groups.platform")}
-                <ChevronDown className="size-3.5 opacity-60" />
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="start"
-              sideOffset={10}
-              className="w-72 rounded-xl p-2 shadow-xl"
-            >
-              <DropdownMenuLabel>{t("desktop.groups.platform")}</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              {(
-                [
-                  { key: "gradedResults", to: "/results", icon: ClipboardCheck },
-                  { key: "leaderboards", to: "/leaderboards", icon: Trophy },
-                  { key: "bettingTools", to: "/tools", icon: Wrench },
-                  { key: "liveScores", to: "/live-scores", icon: Radio },
-                  { key: "roadmap", to: "/roadmap", icon: Map },
-                ] as const
-              ).map(({ key, to, icon: Icon }) => (
-                <DropdownMenuItem
-                  key={key}
-                  asChild
-                  className="cursor-pointer rounded-lg px-3 py-2.5"
-                >
-                  <Link to={to} className={isActive(path, to) ? "text-primary" : ""}>
-                    <Icon className="size-4 text-muted-foreground" />
-                    <span className="flex-1">{t(`desktop.items.${key}`)}</span>
-                    {isActive(path, to) && <span className="size-1.5 rounded-full bg-primary" />}
-                  </Link>
-                </DropdownMenuItem>
-              ))}
-              <DropdownMenuSub>
-                <DropdownMenuSubTrigger className="rounded-lg px-3 py-2.5">
-                  <Trophy className="size-4 text-muted-foreground" />
-                  {t("desktop.items.featuredSports")}
-                </DropdownMenuSubTrigger>
-                <DropdownMenuSubContent className="w-56 rounded-xl p-2">
-                  {featuredSports.map(({ key, labelKey, icon: Icon }) => (
-                    <DropdownMenuItem
-                      key={key}
-                      asChild
-                      className="cursor-pointer rounded-lg px-3 py-2"
-                    >
-                      <Link to="/sports/$sport" params={{ sport: key }}>
-                        <Icon className="size-4 text-muted-foreground" />
-                        {t(`sport.${labelKey}`)}
-                      </Link>
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuSubContent>
-              </DropdownMenuSub>
-              <DropdownMenuSub>
-                <DropdownMenuSubTrigger className="rounded-lg px-3 py-2.5">
-                  <CalendarDays className="size-4 text-muted-foreground" />
-                  {t("desktop.items.competitions")}
-                </DropdownMenuSubTrigger>
-                <DropdownMenuSubContent className="max-h-[70vh] w-64 overflow-y-auto rounded-xl p-2">
-                  {competitions.map((competition) => (
-                    <DropdownMenuItem
-                      key={competition.key}
-                      asChild
-                      className="cursor-pointer rounded-lg px-3 py-2"
-                    >
-                      <Link to="/discover" search={{ competition: competition.name }}>
-                        <span className="flex-1">{competition.name}</span>
-                      </Link>
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuSubContent>
-              </DropdownMenuSub>
-              <DropdownMenuItem asChild className="cursor-pointer rounded-lg px-3 py-2.5">
-                <Link
-                  to="/fantasy-arena"
-                  className={isActive(path, "/fantasy-arena") ? "text-primary" : ""}
-                >
-                  <Target className="size-4 text-muted-foreground" />
-                  <span className="flex-1">{t("desktop.items.fantasyArena")}</span>
-                  <span className="text-[10px] font-bold uppercase tracking-wide text-primary">
-                    In development
-                  </span>
-                </Link>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                className={`inline-flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 data-[state=open]:bg-muted ${["/bookmakers", "/puntpoints", "/about", "/support", "/referrals", "/brand-ambassadors", "/responsible-play"].some((to) => isActive(path, to)) ? "text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}
-              >
-                {t("desktop.groups.more")}
-                <ChevronDown className="size-3.5 opacity-60" />
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="start"
-              sideOffset={10}
-              className="w-64 rounded-xl p-2 shadow-xl"
-            >
-              <DropdownMenuLabel>{t("desktop.groups.more")}</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              {(
-                [
-                  { key: "bookmakers", to: "/bookmakers", icon: Building2 },
-                  { key: "puntPoints", to: "/puntpoints", icon: Coins },
-                  { key: "about", to: "/about", icon: Info },
-                  { key: "support", to: "/support", icon: LifeBuoy },
-                  { key: "referrals", to: "/referrals", icon: Gift },
-                  { key: "brandAmbassadors", to: "/brand-ambassadors", icon: Users },
-                  { key: "responsiblePlay", to: "/responsible-play", icon: ShieldCheck },
-                ] as const
-              ).map(({ key, to, icon: Icon }) => (
-                <DropdownMenuItem
-                  key={key}
-                  asChild
-                  className="cursor-pointer rounded-lg px-3 py-2.5"
-                >
-                  <Link to={to} className={isActive(path, to) ? "text-primary" : ""}>
-                    <Icon className="size-4 text-muted-foreground" />
-                    <span className="flex-1">{t(`desktop.items.${key}`)}</span>
-                    {isActive(path, to) && <span className="size-1.5 rounded-full bg-primary" />}
-                  </Link>
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
+          {NAV_GROUPS.map((group) => (
+            <GroupMenu key={group.key} group={group} path={path} t={t} />
+          ))}
         </nav>
 
         <div className="flex min-w-0 items-center justify-end gap-2">

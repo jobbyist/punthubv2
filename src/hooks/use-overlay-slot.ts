@@ -57,6 +57,7 @@ function readDock(): HTMLElement | null {
 /** Something modal is open (a Radix dialog or sheet locks scrolling) or the mobile dock flyout is up. */
 function somethingModalOpen(): boolean {
   return (
+    document.documentElement.hasAttribute("data-tour-open") ||
     document.body.hasAttribute("data-scroll-locked") ||
     document.querySelector('[data-dock-flyout="open"]') !== null
   );

@@ -78,7 +78,8 @@
     "results": {
       "title": "Jongste uitslae",
       "cta": "Alle uitslae",
-      "empty": "Nog geen geverifieerde uitslae nie. Hulle verskyn hier sodra twee bronne 'n telling bevestig."
+      "empty": "Nog geen geverifieerde uitslae nie. Hulle verskyn hier sodra twee bronne 'n telling bevestig.",
+      "fullTime": "VT"
     },
     "tables": {
       "title": "Puntelyste",
@@ -127,13 +128,15 @@
         "guest-first": "Laat jou sportvoorspellings tel.",
         "guest-returning": "Welkom terug. Gereed om jou voorspellings op rekord te sit?",
         "member-onboarding": "Kom ons sluit jou eerste voorspelling in.",
-        "member-active": "Hier is wat vandag aan die gang is."
+        "member-active": "Hier is wat vandag aan die gang is.",
+        "guest-app": "Jou keuses. Jou rekord."
       },
       "body": {
         "guest-first": "Puntr is 'n gratis Suid-Afrikaanse gemeenskap vir sportvoorspellings. Kies 'n wedstryd, maak jou voorspelling voor afskop en bou 'n openbare rekord wat nie verander kan word nie.",
         "guest-returning": "Sluit gratis aan om jou keuses te stoor, jou spanne te volg en te sien hoe jy op die ranglys vaar. Geen kaart, geen weddery nie.",
         "member-onboarding": "Kies enige komende wedstryd en maak jou voorspelling; dit word by afskop gesluit. Outomaties gegradeer, vir altyd op jou rekord.",
-        "member-active": "Wedstryde, regstreekse tellings en tweestryde op een plek. Jou volgende voorspelling is een tik weg."
+        "member-active": "Wedstryde, regstreekse tellings en tweestryde op een plek. Jou volgende voorspelling is een tik weg.",
+        "guest-app": "Kies enige wedstryd, maak jou keuse voor afskop en dit word gesluit, outomaties gegradeer en gehou op 'n openbare rekord wat nie gewysig kan word nie. Gratis om aan te sluit. Geen kaart, geen weddenskappe nie."
       },
       "cta": {
         "learn": "Sien hoe dit werk",
@@ -208,6 +211,30 @@
       "title": "Blaai per liga",
       "count_one": "{{count}} wedstryd",
       "count_other": "{{count}} wedstryde"
+    },
+    "guestStart": {
+      "label": "Hoe Puntr werk",
+      "chips": {
+        "free": "Gratis om aan te sluit",
+        "noCard": "Geen kaart nodig nie",
+        "age": "18+"
+      },
+      "steps": {
+        "pick": {
+          "title": "Kies 'n wedstryd",
+          "body": "Kies enige komende wedstryd en maak jou keuse."
+        },
+        "lock": {
+          "title": "Gesluit by afskop",
+          "body": "Jou keuse kry 'n tydstempel en kan nie verander word nie."
+        },
+        "prove": {
+          "title": "Gegradeer, op rekord",
+          "body": "Uitslae word geverifieer en by jou rekord gevoeg."
+        }
+      },
+      "signInHint": "Reeds 'n lid?",
+      "signIn": "Meld aan"
     }
   }
 }

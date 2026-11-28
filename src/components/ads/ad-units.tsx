@@ -314,7 +314,7 @@ export function AdOverlay() {
     let timer = 0;
     const attempt = () => {
       const { ads: a, consentPending: pending } = live.current;
-      if (!a.ready || pending) {
+      if (!a.ready || pending || document.documentElement.hasAttribute("data-tour-open")) {
         if (++tries < 8) timer = window.setTimeout(attempt, 500);
         return;
       }

@@ -4,12 +4,15 @@ import { ArrowRight, CalendarDays, History, Radio, Trophy } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { useSession } from "@/components/session";
+import { PingRing } from "@/components/motion/kit";
 import { useUserContext } from "@/components/user-context";
+import { useGuestApp } from "@/components/discover/guest-start";
+import { startProductTour } from "@/components/onboarding/product-tour";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
 import type { UpcomingFixture } from "@/lib/fixtures";
 import { saDayKey } from "@/lib/format";
-import { partOfDay } from "@/lib/user-context";
+import { partOfDay, type NextAction } from "@/lib/user-context";
 
 /**
  * Top of Discover (the PWA start page). Greets the person, says in one line what Puntr is, and offers the
@@ -17,6 +20,7 @@ import { partOfDay } from "@/lib/user-context";
  */
 export function DiscoverHero({ fixtures, now }: { fixtures: UpcomingFixture[]; now: Date | null }) {
   const { t } = useTranslation("predictions");
+  const { t: tt } = useTranslation("tour");
   const { profile } = useSession();
   const ctx = useUserContext();
   const todayKey = now ? saDayKey(now) : null;
@@ -26,6 +30,9 @@ export function DiscoverHero({ fixtures, now }: { fixtures: UpcomingFixture[]; n
 
   // Neutral copy until context is known, so server HTML and first paint match.
   const segment = ctx.ready ? ctx.segment : "guest-first";
+  // Signed out in the installed app: they chose to install, so lead with joining (or signing back in).
+  const guestApp = useGuestApp();
+  const copyKey = guestApp ? "guest-app" : segment;
   const greeting =
     ctx.ready && now
       ? profile
@@ -34,7 +41,11 @@ export function DiscoverHero({ fixtures, now }: { fixtures: UpcomingFixture[]; n
           })
         : t(`discover.hero.greeting.${partOfDay(now)}Guest`)
       : t("discover.hero.eyebrow");
-  const next = ctx.next;
+  const next: NextAction = guestApp
+    ? ctx.hasAccount
+      ? { key: "signIn", to: "/join", search: { mode: "signin" } }
+      : { key: "join", to: "/join" }
+    : ctx.next;
 
   const stats = [
     { key: "today", icon: CalendarDays, value: today, to: "/fixtures" as const },
@@ -63,28 +74,35 @@ export function DiscoverHero({ fixtures, now }: { fixtures: UpcomingFixture[]; n
       />
       <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">{greeting}</p>
       <h1 id="discover-title" className="mt-2 max-w-2xl text-[28px] leading-tight sm:text-[36px]">
-        {t(`discover.hero.title.${segment}`)}
+        {t(`discover.hero.title.${copyKey}`)}
       </h1>
       <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
-        {t(`discover.hero.body.${segment}`)}
+        {t(`discover.hero.body.${copyKey}`)}
       </p>
 
       <div className="mt-5 flex flex-wrap gap-3">
-        <Button asChild size="lg" className="puntr-sheen h-12 px-5">
-          <Link
-            to={next.to as never}
-            params={next.params as never}
-            search={next.search as never}
-            {...(next.hash ? { hash: next.hash } : {})}
-            onClick={() =>
-              trackEvent("discover_primary_cta_clicked", { action: next.key, segment })
-            }
-          >
-            {t(`discover.hero.cta.${next.key}`)}
-            <ArrowRight className="ml-1 size-4" aria-hidden />
-          </Link>
-        </Button>
-        {ctx.ready && ctx.local.lastMatchId && next.key !== "continueMatch" ? (
+        <span className="relative rounded-md">
+          {guestApp && <PingRing />}
+          <Button asChild size="lg" className="puntr-sheen h-12 px-5">
+            <Link
+              to={next.to as never}
+              params={next.params as never}
+              search={next.search as never}
+              {...(next.hash ? { hash: next.hash } : {})}
+              onClick={() =>
+                trackEvent("discover_primary_cta_clicked", { action: next.key, segment })
+              }
+            >
+              {t(`discover.hero.cta.${next.key}`)}
+              <ArrowRight className="ml-1 size-4" aria-hidden />
+            </Link>
+          </Button>
+        </span>
+        {guestApp ? (
+          <Button asChild size="lg" variant="outline" className="h-12 px-5">
+            <Link to="/how-it-works">{t("discover.hero.cta.learn")}</Link>
+          </Button>
+        ) : ctx.ready && ctx.local.lastMatchId && next.key !== "continueMatch" ? (
           <Button asChild size="lg" variant="outline" className="h-12 px-5">
             <Link to="/match/$fixtureId" params={{ fixtureId: ctx.local.lastMatchId }}>
               <History className="mr-1 size-4" aria-hidden />
@@ -97,6 +115,16 @@ export function DiscoverHero({ fixtures, now }: { fixtures: UpcomingFixture[]; n
           </Button>
         )}
       </div>
+
+      {ctx.ready && ctx.segment === "member-onboarding" && (
+        <button
+          type="button"
+          onClick={startProductTour}
+          className="mt-4 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+        >
+          {tt("retake")}
+        </button>
+      )}
 
       {fixtures.length > 0 && (
         <ul className="mt-6 grid grid-cols-3 gap-2 sm:max-w-md">

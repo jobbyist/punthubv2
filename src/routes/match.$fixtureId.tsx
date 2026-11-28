@@ -15,6 +15,7 @@ import { AnalyticsDrawer } from "@/components/match/analytics-drawer";
 import { CompetitionBadge } from "@/components/match/competition-badge";
 import { FormGuide } from "@/components/match/form-guide";
 import { KickoffPill } from "@/components/match/kickoff-pill";
+import { SlipConverterNudge } from "@/components/match/slip-converter-nudge";
 import { useInsight } from "@/components/match/live-match-card";
 import { TeamLogo } from "@/components/team-logo";
 import { useNow } from "@/hooks/use-now";
@@ -118,7 +119,7 @@ function Match() {
 
   return (
     <AppShell>
-      <Link to="/predictions" className="text-sm text-muted-foreground hover:text-foreground">
+      <Link to="/discover" className="text-sm text-muted-foreground hover:text-foreground">
         ← {t("back")}
       </Link>
 
@@ -244,6 +245,7 @@ function Match() {
           open={fixture.status === "scheduled" && Date.parse(fixture.kickoff_at) > Date.now()}
         />
         <PickForm fixture={fixture} onPosted={() => void load()} />
+        <SlipConverterNudge source="match_room" />
 
         {picks && <CrowdSplit picks={picks} teams={teams} />}
 

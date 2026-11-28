@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowUpRight,
@@ -9,9 +9,10 @@ import {
   Pause,
   Play,
   Radio,
-  Volume2,
   X,
 } from "lucide-react";
+import { GoodSportPlayer } from "@/components/podcast/good-sport-player";
+import { Equalizer, Spotlight, Stagger, StaggerItem, TickNumber } from "@/components/motion/kit";
 import { subscribeToPodcastPremiere } from "@/lib/podcast-notifications.functions";
 import { useSession } from "@/components/session";
 
@@ -318,17 +319,6 @@ export function TheGoodSportPromo() {
   const [episodesOpen, setEpisodesOpen] = useState(false);
   const [notifyOpen, setNotifyOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const audio = useRef<HTMLAudioElement>(null);
-  async function toggle() {
-    if (!isSignedIn) {
-      setAuthOpen(true);
-      return;
-    }
-    if (!AUDIO_URL || !audio.current) return;
-    if (audio.current.paused) await audio.current.play();
-    else audio.current.pause();
-  }
   return (
     <section className="relative isolate mt-12 overflow-hidden rounded-[2rem] border border-border bg-[#0c100d] p-5 text-white sm:mt-16 sm:p-8 lg:p-10">
       <div className="pointer-events-none absolute -right-20 -top-24 -z-10 size-80 rounded-full bg-[#16A34A]/15 blur-3xl" />
@@ -387,47 +377,12 @@ export function TheGoodSportPromo() {
                 <p className="mt-1 text-xs text-white/50">Episode 01 · The game before the game</p>
               </div>
             </div>
-            {AUDIO_URL && isSignedIn && (
-              <audio
-                ref={audio}
-                src={AUDIO_URL}
-                onPlay={() => setPlaying(true)}
-                onPause={() => setPlaying(false)}
-                onEnded={() => setPlaying(false)}
-                controls
-                className="mt-4 w-full accent-[#16A34A]"
-                preload="none"
-              />
-            )}
-            <div className="mt-5 flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => void toggle()}
-                disabled={!AUDIO_URL && isSignedIn}
-                aria-label={playing ? "Pause podcast" : "Play podcast"}
-                className="grid size-11 shrink-0 place-items-center rounded-full bg-[#16A34A] text-white disabled:opacity-50"
-              >
-                {playing ? <Pause className="size-4" /> : <Play className="ml-0.5 size-4" />}
-              </button>
-              <div className="min-w-0 flex-1">
-                <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
-                  <div
-                    className={`h-full w-[8%] rounded-full bg-[#4ADE80] ${playing ? "animate-pulse" : ""}`}
-                  />
-                </div>
-                <div className="mt-2 flex justify-between text-[9px] font-semibold uppercase tracking-wider text-white/35">
-                  <span>
-                    {AUDIO_URL
-                      ? isSignedIn
-                        ? "Episode preview"
-                        : "Sign in to listen"
-                      : "Premieres 5 Jan"}
-                  </span>
-                  <span>—:—</span>
-                </div>
-              </div>
-              <Volume2 className="size-4 text-white/40" />
-            </div>
+            <GoodSportPlayer
+              audioUrl={AUDIO_URL}
+              signedIn={isSignedIn}
+              onRequireAuth={() => setAuthOpen(true)}
+              restLabel={isSignedIn ? "Premieres 5 Jan" : "Sign in to listen"}
+            />
             <button
               type="button"
               onClick={() => setEpisodesOpen(true)}
@@ -460,6 +415,46 @@ export function TheGoodSportPromo() {
       {notifyOpen && <NotifyForm close={() => setNotifyOpen(false)} />}
       {authOpen && <AuthPromptModal close={() => setAuthOpen(false)} />}
     </section>
+  );
+}
+
+/** Days, hours and minutes to the premiere. Starts after mount so server and client markup match. */
+function PremiereCountdown() {
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => {
+    setNow(Date.now());
+    const id = window.setInterval(() => setNow(Date.now()), 30_000);
+    return () => window.clearInterval(id);
+  }, []);
+  if (now === null || now >= PREMIERE_AT) return null;
+  const left = PREMIERE_AT - now;
+  const parts = [
+    { label: "Days", value: Math.floor(left / 86_400_000) },
+    { label: "Hours", value: Math.floor((left % 86_400_000) / 3_600_000) },
+    { label: "Mins", value: Math.floor((left % 3_600_000) / 60_000) },
+  ];
+  return (
+    <div
+      role="timer"
+      aria-label={`${parts[0]!.value} days, ${parts[1]!.value} hours and ${parts[2]!.value} minutes until episode one`}
+      className="mt-5 flex gap-2"
+    >
+      {parts.map((p) => (
+        <div
+          key={p.label}
+          className="min-w-[4.5rem] rounded-xl border border-border bg-surface px-3 py-2 text-center"
+        >
+          <TickNumber
+            value={p.value}
+            format={(n) => String(Math.round(n)).padStart(2, "0")}
+            className="block font-display text-2xl font-black"
+          />
+          <span className="text-[9px] font-bold uppercase tracking-[.16em] text-muted-foreground">
+            {p.label}
+          </span>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -518,8 +513,18 @@ export function TheGoodSportPage() {
           <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Episode 01 premieres Tuesday, 5 January 2027
           </p>
+          <PremiereCountdown />
         </div>
-        <CoverArt />
+        <div className="mx-auto w-full max-w-[320px]">
+          <Spotlight className="rounded-2xl">
+            <CoverArt />
+          </Spotlight>
+          <Equalizer
+            playing={false}
+            bars={32}
+            className="mx-auto mt-4 h-6 w-full justify-center opacity-70"
+          />
+        </div>
       </div>
       <div className="mt-12 grid gap-6 md:grid-cols-[1.1fr_.9fr]">
         <section className="card-surface p-6 sm:p-8">
@@ -566,6 +571,33 @@ export function TheGoodSportPage() {
           )}
         </section>
       </div>
+      <section className="mt-12" aria-labelledby="good-sport-season">
+        <p className="text-[10px] font-bold uppercase tracking-[.2em] text-primary">Season one</p>
+        <h2 id="good-sport-season" className="mt-2 font-display text-3xl font-black">
+          The lineup
+        </h2>
+        <Stagger as="ol" className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {GOOD_SPORT_EPISODES.map((ep) => (
+            <StaggerItem
+              as="li"
+              key={ep.number}
+              className="card-surface card-interactive flex gap-4 p-5"
+            >
+              <span className="font-display text-3xl font-black text-primary/70">{ep.number}</span>
+              <div className="min-w-0">
+                <h3 className="font-bold leading-snug">{ep.title}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  {ep.description}
+                </p>
+                <p className="mt-2 text-[11px] font-semibold text-primary">{ep.date}</p>
+              </div>
+            </StaggerItem>
+          ))}
+        </Stagger>
+        <p className="mt-3 text-xs text-muted-foreground">
+          Titles and dates after the premiere are provisional editorial working titles.
+        </p>
+      </section>
       <section className="mt-12">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -655,7 +687,14 @@ export function TheGoodSportEpisodePage() {
         </div>
         <h2 className="mt-3 font-display text-2xl font-black">The Good Sport · Episode 01</h2>
         {AUDIO_URL && isSignedIn ? (
-          <audio controls preload="none" src={AUDIO_URL} className="mt-5 w-full" />
+          <div className="mt-5 rounded-2xl bg-[#0c100d] p-4 text-white">
+            <GoodSportPlayer
+              audioUrl={AUDIO_URL}
+              signedIn={isSignedIn}
+              onRequireAuth={() => setAuthOpen(true)}
+              restLabel="Episode 01"
+            />
+          </div>
         ) : (
           <div className="mt-5 rounded-2xl border border-dashed border-border p-6 text-center">
             <Play className="mx-auto size-7 text-primary" />

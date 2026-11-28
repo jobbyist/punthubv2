@@ -26,8 +26,6 @@ create table if not exists public.synthetic_personas (
   persona_key text not null,
   persona jsonb not null check (jsonb_typeof(persona) = 'object'),
   active boolean not null default true,
-  last_run_at timestamptz,
-  last_decision_at timestamptz,
   created_at timestamptz not null default now(),
   unique (experiment_id, persona_key)
 );
@@ -50,11 +48,11 @@ create table if not exists public.synthetic_research (
   id uuid primary key default gen_random_uuid(),
   experiment_id uuid not null references public.synthetic_experiments(id) on delete cascade,
   fixture_key text not null,
-  provider text not null default 'parallel-decisions',
+  provider text not null default 'parallel-responses',
   response_json jsonb not null,
   source_urls text[] not null default '{}',
   created_at timestamptz not null default now(),
-  unique (experiment_id, fixture_key, provider)
+  unique (experiment_id, fixture_key)
 );
 
 create table if not exists public.synthetic_budget_ledger (
@@ -199,11 +197,11 @@ grant execute on function public.settle_synthetic_budget(text,numeric,text,boole
 insert into public.synthetic_experiments (
   slug, label, environment, starts_at, ends_at, budget_cap_usd, status
 ) values (
-  'puntr-30-day-synthetic-2026-11-27',
+  'puntr-30-day-synthetic-2026-11-23',
   'Puntr 30-day synthetic QA experiment',
   'production',
-  '2026-11-27 00:00:00+02',
-  '2026-12-27 00:00:00+02',
+  '2026-11-23 00:00:00+02',
+  '2026-12-23 00:00:00+02',
   50.00,
   'paused'
 )

@@ -19,7 +19,8 @@ export type PageArtKind =
   | "responsible"
   | "arena"
   | "directory"
-  | "ambassadors";
+  | "ambassadors"
+  | "support";
 
 const line = "stroke-foreground/25";
 const soft = "fill-primary/12";
@@ -650,6 +651,68 @@ function Ambassadors() {
   );
 }
 
+/**
+ * Tipster Support: a supporter on the left sends a coin along a dashed arc to a tipster standing on a podium block;
+ * the tipster's win streak (three W chips) builds up above them and a heart pops on arrival. Original artwork.
+ */
+function Support() {
+  const path = "M62 92 C 90 30, 150 30, 176 70";
+  return (
+    <Frame>
+      <line className={line} x1="16" y1="132" x2="224" y2="132" />
+      <g className="puntr-pop" style={{ ["--i" as string]: 0 }}>
+        <circle cx="48" cy="106" r="14" className="fill-card stroke-foreground/40" />
+        <circle cx="48" cy="101" r="5" className="fill-foreground/35" strokeWidth="0" />
+        <path d="M38 118 q10 -12 20 0" className="stroke-foreground/40" />
+      </g>
+      <rect
+        x="150"
+        y="92"
+        width="56"
+        height="40"
+        rx="4"
+        className="puntr-grow-y fill-primary/25 stroke-primary"
+        style={{ ["--i" as string]: 1 }}
+      />
+      <g className="puntr-pop" style={{ ["--i" as string]: 3 }}>
+        <circle cx="178" cy="74" r="14" className="fill-card stroke-primary" />
+        <circle cx="178" cy="69" r="5" className="fill-primary/70" strokeWidth="0" />
+        <path d="M168 86 q10 -12 20 0" className="stroke-primary" />
+      </g>
+      <g
+        className="font-display"
+        fontWeight="800"
+        fontSize="10"
+        textAnchor="middle"
+        strokeWidth="0"
+      >
+        {[0, 1, 2].map((i) => (
+          <g key={i} className="puntr-pop" style={{ ["--i" as string]: 5 + i }}>
+            <rect x={154 + i * 18} y="36" width="16" height="16" rx="3" className="fill-primary" />
+            <text x={162 + i * 18} y="48" className="fill-primary-foreground">
+              W
+            </text>
+          </g>
+        ))}
+      </g>
+      <path d={path} className="puntr-dash stroke-primary/70" />
+      <g className="puntr-travel" style={{ offsetPath: `path("${path}")` }}>
+        <circle r="7" className="fill-card stroke-primary" />
+        <circle r="2.5" className="fill-primary" strokeWidth="0" />
+      </g>
+      <g className="puntr-pop" style={{ ["--i" as string]: 9 }}>
+        <path
+          d="M206 52 c-5 -9 -16 -2 -9 6 l9 8 l9 -8 c7 -8 -4 -15 -9 -6 z"
+          className="fill-primary/80"
+          strokeWidth="0"
+        />
+      </g>
+      <circle cx="110" cy="22" r="3" className="puntr-blink fill-primary" strokeWidth="0" />
+      <circle cx="28" cy="60" r="3" className="puntr-blink fill-primary" strokeWidth="0" />
+    </Frame>
+  );
+}
+
 const ART: Record<PageArtKind, () => ReactNode> = {
   pitch: Pitch,
   podium: Podium,
@@ -665,6 +728,7 @@ const ART: Record<PageArtKind, () => ReactNode> = {
   arena: Arena,
   directory: Directory,
   ambassadors: Ambassadors,
+  support: Support,
 };
 
 export function PageArt({ kind, className = "" }: { kind: PageArtKind; className?: string }) {
