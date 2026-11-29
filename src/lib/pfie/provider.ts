@@ -469,9 +469,19 @@ export function resultsGapMs(sinceKickoffMs: number): number {
   return 60 * 60_000;
 }
 
-/** Priority polling is scheduled every five minutes; its lookback window is not fixture age. */
-export function resultsPollingGapMs(priority: boolean, lookbackAgeMs: number): number {
-  return priority ? 5 * 60_000 : resultsGapMs(lookbackAgeMs);
+/** Use the newest targeted fixture's real age for priority polling, never the broad query lookback. */
+export function resultsPollingGapMs(
+  priority: boolean,
+  lookbackAgeMs: number,
+  targetKickoffTimes: number[] = [],
+  nowMs = Date.now(),
+): number {
+  const validKickoffs = targetKickoffTimes.filter(Number.isFinite);
+  const newestTargetKickoff = priority && validKickoffs.length
+    ? Math.max(...validKickoffs)
+    : null;
+  const ageMs = newestTargetKickoff === null ? lookbackAgeMs : nowMs - newestTargetKickoff;
+  return resultsGapMs(ageMs);
 }
 
 export interface PfieDeps {
@@ -809,7 +819,14 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
       }
       for (const c of await prioritizeByMemberInterest(selected(opts))) {
         const last = await deps.store.lastRunAt(c.key, "results").catch(() => null);
-        const gap = resultsPollingGapMs(opts?.priority ?? false, now().getTime() - from.getTime());
+        const nowMs = now().getTime();
+        const targetKickoffTimes = (opts?.fixtures ?? []).map((fixture) => Date.parse(fixture.kickoffAt));
+        const gap = resultsPollingGapMs(
+          opts?.priority ?? false,
+          nowMs - from.getTime(),
+          targetKickoffTimes,
+          nowMs,
+        );
         if (!opts?.force && last && now().getTime() - last.getTime() < gap) {
           out.skipped.push({
             key: c.key,
