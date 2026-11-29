@@ -469,6 +469,11 @@ export function resultsGapMs(sinceKickoffMs: number): number {
   return 60 * 60_000;
 }
 
+/** Priority polling is scheduled every five minutes; its lookback window is not fixture age. */
+export function resultsPollingGapMs(priority: boolean, lookbackAgeMs: number): number {
+  return priority ? 5 * 60_000 : resultsGapMs(lookbackAgeMs);
+}
+
 export interface PfieDeps {
   search: SearchProvider;
   extract: ExtractProvider | null;
@@ -804,7 +809,7 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
       }
       for (const c of await prioritizeByMemberInterest(selected(opts))) {
         const last = await deps.store.lastRunAt(c.key, "results").catch(() => null);
-        const gap = resultsGapMs(now().getTime() - from.getTime());
+        const gap = resultsPollingGapMs(opts?.priority ?? false, now().getTime() - from.getTime());
         if (!opts?.force && last && now().getTime() - last.getTime() < gap) {
           out.skipped.push({
             key: c.key,
