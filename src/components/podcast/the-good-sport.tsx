@@ -56,7 +56,7 @@ export const GOOD_SPORT_EPISODES = [
 ] as const;
 const YOUTUBE_URL =
   (import.meta.env["VITE_PUNTR_YOUTUBE_URL"] as string | undefined) ||
-  "https://youtube.com/@puntr_za?si=URxhuKhi1Yl82gqh";
+  "https://youtube.com/@puntrza";
 const AUDIO_URL = import.meta.env["VITE_GOOD_SPORT_EPISODE_01_AUDIO_URL"] as string | undefined;
 const COVER_URL = import.meta.env["VITE_GOOD_SPORT_COVER_ART_URL"] as string | undefined;
 const PREMIERE_AT = Date.parse("2027-01-05T07:00:00Z");
