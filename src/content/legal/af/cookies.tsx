@@ -101,6 +101,18 @@ export function CookiesAf({
           </ul>
         </section>
         <Separator />
+        <section>
+          <h2 className="font-display text-lg font-bold">Video (slegs wanneer jy speel druk)</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Die „Kyk na die video”-knoppie op die tuisblad maak 'n YouTube Short oop. Niks van
+            YouTube laai voordat jy dit druk nie. Dan laai Google se YouTube-speler vanaf die
+            privaatheidsverbeterde domein youtube-nocookie.com, en Google kan inligting op jou
+            toestel stoor en jou IP-adres ontvang, soos in Google se eie privaatheidsbeleid
+            uiteengesit. Kies „Kyk op YouTube” of slaan die video oor as jy dit liewer nie wil hê
+            nie.
+          </p>
+        </section>
+        <Separator />
         <section className="flex items-start justify-between gap-4">
           <div>
             <Label htmlFor="analytics" className="font-display text-lg font-bold">

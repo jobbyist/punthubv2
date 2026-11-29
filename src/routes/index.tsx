@@ -15,7 +15,7 @@ import { useSession } from "@/components/session";
 import { useUserContext } from "@/components/user-context";
 import type { NextAction } from "@/lib/user-context";
 import { BookmakerIndependenceNotice } from "@/components/bookmaker-independence-notice";
-import { ExplainerVideo } from "@/components/explainer-video";
+import { YouTubeShort } from "@/components/youtube-short";
 import { Button } from "@/components/ui/button";
 import { RgNotice } from "@/components/rg-notice";
 import { SHOW_BOOKMAKER_WALL } from "@/lib/flags";
@@ -430,7 +430,7 @@ function Landing() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
           onClick={handleCloseVideoModal}
         >
-          <div className="relative w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
+          <div className="relative w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
             <button
               onClick={handleCloseVideoModal}
               className="absolute -top-10 right-0 text-white transition-colors hover:text-primary"
@@ -439,7 +439,7 @@ function Landing() {
               <CloseIcon className="size-8" />
             </button>
             <div className="relative overflow-hidden rounded-xl bg-black shadow-2xl">
-              <ExplainerVideo autoPlay ns="home" />
+              <YouTubeShort />
             </div>
           </div>
         </div>
