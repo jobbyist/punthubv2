@@ -1,8 +1,18 @@
 import { describe, expect, it } from "vitest";
 
-import { resultsGapMs } from "./provider";
+import { resultsGapMs, resultsPollingGapMs } from "./provider";
 
 describe("settlement-aware result polling", () => {
+  it("keeps settlement-priority polling at the watchdog cadence, not the 12-hour lookback age", () => {
+    expect(resultsPollingGapMs(true, 12 * 60 * 60_000)).toBe(5 * 60_000);
+    expect(resultsPollingGapMs(true, 30 * 24 * 60 * 60_000)).toBe(5 * 60_000);
+  });
+
+  it("retains the slower age-based backoff for non-priority reconciliation", () => {
+    expect(resultsPollingGapMs(false, 12 * 60 * 60_000)).toBe(60 * 60_000);
+    expect(resultsPollingGapMs(false, 105 * 60_000)).toBe(5 * 60_000);
+  });
+
   it("checks every five minutes during the expected full-time settlement window", () => {
     expect(resultsGapMs(105 * 60_000)).toBe(5 * 60_000);
     expect(resultsGapMs(164 * 60_000)).toBe(5 * 60_000);
