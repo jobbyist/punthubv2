@@ -198,10 +198,10 @@ begin
   if v_preferences.email_enabled
     and v_category = any(v_preferences.categories)
     and (v_category <> 'marketing' or (v_marketing_opt_in and v_email_consent))
-    and coalesce(length(trim(p_email_subject)),0) between 1 and 180
-    and coalesce(length(trim(p_email_body)),0) between 1 and 8000 then
+    and coalesce(length(trim(p_email_subject)),0) between 3 and 140
+    and coalesce(length(trim(p_email_body)),0) between 3 and 5000 then
     insert into public.email_outbox(user_id,kind,subject,body,priority,status,not_before,event_key)
-    values (p_user_id,'personalized_notification',trim(p_email_subject),trim(p_email_body),4,'queued',v_schedule,'personalized:'||v_event_id::text)
+    values (p_user_id,'service',trim(p_email_subject),trim(p_email_body),4,'queued',v_schedule,'personalized:'||v_event_id::text)
     on conflict (event_key) where event_key is not null do nothing;
 
     insert into public.notification_channel_deliveries(event_id,user_id,channel,status,scheduled_at)
