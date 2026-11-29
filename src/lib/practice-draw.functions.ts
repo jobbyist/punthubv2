@@ -3,8 +3,8 @@ import { z } from "zod";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-/** Three R500 OTT vouchers; entries close at the end of December 2026 (South African time). */
-export const DRAW_CLOSES_AT = "2026-12-31T23:59:59+02:00";
+/** Three R500 OTT vouchers; entries close at the 14 December 2026 (South African time). */
+export const DRAW_CLOSES_AT = "2026-12-14T23:59:59+02:00";
 export const DRAW_WINNER_COUNT = 3;
 
 export type DrawEntry = {

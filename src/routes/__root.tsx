@@ -210,7 +210,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                   "https://x.com/puntr_za",
                   "https://facebook.com/puntrza",
                   "https://www.instagram.com/puntr_za",
-                  "https://youtube.com/@puntr_za?si=URxhuKhi1Yl82gqh",
+                  "https://youtube.com/@puntrza",
                 ],
                 contactPoint: [
                   {

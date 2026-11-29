@@ -155,6 +155,17 @@ function Cookies() {
           </ul>
         </section>
         <Separator />
+        <section>
+          <h2 className="font-display text-lg font-bold">Video (only when you press play)</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            The home page &quot;Watch the video&quot; button opens a YouTube Short. Nothing from
+            YouTube loads until you press it. It then loads Google&apos;s YouTube player from the
+            privacy-enhanced domain youtube-nocookie.com, and Google may store information on your
+            device and receive your IP address, as set out in Google&apos;s own privacy policy.
+            Choose &quot;Watch on YouTube&quot; or skip the video if you would rather not.
+          </p>
+        </section>
+        <Separator />
         <section className="flex items-start justify-between gap-4">
           <div>
             <Label htmlFor="analytics" className="font-display text-lg font-bold">

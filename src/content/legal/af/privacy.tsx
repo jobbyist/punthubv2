@@ -329,29 +329,30 @@ export function PrivacyAf() {
           <p>
             Supabase (databasis, aantekening en regstreekse kennisgewings aan ons admins, gehuisves
             in Ierland, EU), Vercel (webwerfhuisvesting), Google (slegs as jy kies om met Google aan
-            te teken), PayFast by Network (Suid-Afrika; dit verwerk betaalde Puntr-transaksies en
-            stuur die transaksieverwysing, bedrag en status terug), en Resend (transaksionele e-pos,
-            insluitend Handelsmerkambassadeur-aansoeke aan partners@puntr.co.za). Ozow is 'n
-            beplande toekomstige betaalopsie; dit is nog nie geïntegreer nie en ontvang tans geen
-            persoonlike of betalingsinligting deur Puntr nie. Ons sal hierdie kennisgewing bywerk
-            voordat dit geaktiveer word. Ons kry ook wedstryde en uitslae van 'n
-            sportdataverskaffer; geen persoonlike inligting word daarheen gestuur nie. Borge van
-            belonings ontvang nie jou persoonlike inligting van ons nie: koopbewyse kom uit
-            grootmaatkodes wat die borg verskaf, en 'n borg se eie webwerf samel data in wanneer jy
-            'n kode gebruik. Om data buite Suid-Afrika te stuur, word ingevolge artikel 72 van POPIA
-            toegelaat waar die ontvangende land of kontrak vergelykbare beskerming bied. Ons stuur
-            nooit persoonlike data na KI-dienste nie. Wanneer jy 'n strokiefoto oplaai, word die
-            teks op jou eie toestel gelees (die foto word nooit na 'n KI-diens gestuur nie). Voordat
-            strokieteks gebruik word, verwyder ons die persoonlike besonderhede wat ons kan opspoor
-            (e-posadresse, telefoonnommers, lang rekening-, ID- of kaartnommers, en reëls met 'n
-            naam, gebruikersnaam, saldo, rekening of ID); as ons eie leser nie die weddenskap kan
-            vind nie, kan net daardie skoongemaakte teks na Google Gemini gestuur word om die
-            wedstryde, markte en pryse te lees. Bedek asseblief jou rekeningnaam en saldo voordat jy
-            oplaai. [attorney review] Om nuuskamerartikels te skryf en sokkerwedstryde en -uitslae
-            van openbare webblaaie te lees, gebruik ons Parallel (soektogte op die web), Firecrawl
-            (lees van bladsye) en Google Gemini (opsomming van daardie bladsye): hulle ontvang slegs
-            openbare webblaaie en Puntr se eie goedgekeurde projekopdaterings, nooit inligting oor
-            jou nie. Ons verkoop nie jou data nie.
+            te teken, en YouTube slegs as jy op „Kyk na die video” op die tuisblad druk, wat dan
+            Google se YouTube-speler in jou blaaier laai), PayFast by Network (Suid-Afrika; dit
+            verwerk betaalde Puntr-transaksies en stuur die transaksieverwysing, bedrag en status
+            terug), en Resend (transaksionele e-pos, insluitend Handelsmerkambassadeur-aansoeke aan
+            partners@puntr.co.za). Ozow is 'n beplande toekomstige betaalopsie; dit is nog nie
+            geïntegreer nie en ontvang tans geen persoonlike of betalingsinligting deur Puntr nie.
+            Ons sal hierdie kennisgewing bywerk voordat dit geaktiveer word. Ons kry ook wedstryde
+            en uitslae van 'n sportdataverskaffer; geen persoonlike inligting word daarheen gestuur
+            nie. Borge van belonings ontvang nie jou persoonlike inligting van ons nie: koopbewyse
+            kom uit grootmaatkodes wat die borg verskaf, en 'n borg se eie webwerf samel data in
+            wanneer jy 'n kode gebruik. Om data buite Suid-Afrika te stuur, word ingevolge artikel
+            72 van POPIA toegelaat waar die ontvangende land of kontrak vergelykbare beskerming
+            bied. Ons stuur nooit persoonlike data na KI-dienste nie. Wanneer jy 'n strokiefoto
+            oplaai, word die teks op jou eie toestel gelees (die foto word nooit na 'n KI-diens
+            gestuur nie). Voordat strokieteks gebruik word, verwyder ons die persoonlike
+            besonderhede wat ons kan opspoor (e-posadresse, telefoonnommers, lang rekening-, ID- of
+            kaartnommers, en reëls met 'n naam, gebruikersnaam, saldo, rekening of ID); as ons eie
+            leser nie die weddenskap kan vind nie, kan net daardie skoongemaakte teks na Google
+            Gemini gestuur word om die wedstryde, markte en pryse te lees. Bedek asseblief jou
+            rekeningnaam en saldo voordat jy oplaai. [attorney review] Om nuuskamerartikels te skryf
+            en sokkerwedstryde en -uitslae van openbare webblaaie te lees, gebruik ons Parallel
+            (soektogte op die web), Firecrawl (lees van bladsye) en Google Gemini (opsomming van
+            daardie bladsye): hulle ontvang slegs openbare webblaaie en Puntr se eie goedgekeurde
+            projekopdaterings, nooit inligting oor jou nie. Ons verkoop nie jou data nie.
           </p>
         </section>
 
