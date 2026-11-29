@@ -427,11 +427,18 @@ function Landing() {
 
       {isVideoModalOpen && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={t("hero.watch")}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
           onClick={handleCloseVideoModal}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") handleCloseVideoModal();
+          }}
         >
           <div className="relative w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
             <button
+              autoFocus
               onClick={handleCloseVideoModal}
               className="absolute -top-10 right-0 text-white transition-colors hover:text-primary"
               aria-label={t("video.close")}
