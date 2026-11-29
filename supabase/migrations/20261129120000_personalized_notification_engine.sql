@@ -105,7 +105,6 @@ as $$
 declare
   v_event_id uuid;
   v_preferences public.notification_preferences%rowtype;
-  v_push_consent boolean := false;
   v_email_consent boolean := false;
   v_whatsapp_consent boolean := false;
   v_marketing_opt_in boolean := false;
