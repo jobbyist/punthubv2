@@ -425,3 +425,75 @@ The Lincoln–Wolves incident showed that a result run can be blocked even when 
 - General Parallel workloads stop at $40 of the $50 monthly core family budget and $175 of the $200 shared Q1 cap. The settlement-priority lane can use the remaining $10 monthly core and $25 Q1 headroom. Both lanes remain subject to the same hard total caps.
 - Provider, family and global budget backoffs are now lane-scoped. Exhausting the general quota/budget does not block settlement reserve calls; genuine upstream provider errors and the hard total caps still block both lanes.
 - The reserved quota aliases are visible in the API quota ledger and are included in global spend reporting. No additional provider or non-Parallel fallback was introduced.
+
+
+---
+
+## PFIE Production Readiness — Phases 4–6 (30 November 2026)
+
+### Phase 4 — Admin observability & controls: complete
+
+Merged and production-verified:
+- PR #482 — PFIE operations dashboard, seven-day run health, source provenance/rejection visibility, provider quota/reserve reporting, scheduler telemetry and allowlisted/audited standings/history recovery.
+- PR #485 — feature-level PFIE spend attribution and anomaly alerts (today's estimated spend above 2x the preceding six-day daily average).
+- Scheduler telemetry uses a service-role-only RPC. Manual recovery is rechecked against admin status, limited to one launch competition and one standings/history job, and logged.
+- No provider cap or approved budget was increased.
+
+### Phase 5 — First-party learning-data integrity: complete
+
+PR #487 merged and production-verified:
+- `pfie_training_dataset` contains approved/verified `real_activity_event` records only.
+- Synthetic forecast research is isolated in `pfie_evaluation_dataset`; synthetic session/route checks are isolated in `pfie_qa_dataset`.
+- All three dataset views are service-role-only and exclude raw member IDs and subject keys.
+- Forecast ground-truth approval uses the corroborated `team_results` pipeline, exact launch competition/date/fixture identity and at least two distinct canonical publisher identities. Subdomains and regional aliases do not count as separate publishers.
+- Live audit: 62 real activity examples from 3 pseudonymous members; all 62 link to source activity events, active PFIE-learning consent and non-AI member profiles. There are 12 synthetic QA examples and 9 forecast research examples pending verification. No synthetic QA examples enter behavioural training.
+- Positive two-publisher probes and an insufficient-source rejection probe passed inside rollback-safe test blocks. No test examples were promoted.
+
+### Phase 6 — Production verification & launch sign-off: in progress, not signed off
+
+The production deployment after Phase 5 is READY (commit `0d15fd66c5e28afff92a49931f8f0e4269b05106`). The Phase 6 verification has identified the following launch risks:
+
+**Standings freshness and pending result reconciliation**
+
+All ten launch competition snapshots exist with expected team counts, but seven are older than 36 hours. Current snapshot position:
+
+| Competition | Teams | Latest persisted snapshot (UTC) |
+|---|---:|---|
+| PSL | 16 | 30 Nov 14:15 |
+| La Liga | 20 | 30 Nov 14:30 |
+| CAF Confederation Cup | 15 confirmed | 30 Nov 02:50 |
+| EFL Championship | 24 | 28 Nov 13:37 |
+| Bundesliga | 18 | 28 Nov 13:48 |
+| Premier League | 20 | 28 Nov 03:58 |
+| Serie A | 20 | 28 Nov 04:32 |
+| Ligue 1 | 18 | 28 Nov 01:02 |
+| UEFA Champions League | 36 | 27 Nov 19:09 |
+| UEFA Conference League | 36 | 27 Nov 19:12 |
+
+Six launch-scope standings ledger entries still require reconciliation: three Championship fixtures and three CAF Confederation Cup fixtures. Their fixtures are marked finished with scores, but the ledger has null applied scores and `needs_refresh=true`. A validated full standings snapshot is required to clear these entries. Championship refresh attempts currently report disagreement between Sky Sports and Stat-Football; EPL attempts report invalid JSON on retry from the official Premier League/Sky sources. Other recent standings attempts have also failed for Bundesliga, Serie A, Ligue 1, UCL and UECL. Do not replace a persisted table with uncorroborated data.
+
+Six other pending ledger rows belong to deferred Saudi Pro League and Liga Portugal competitions. These remain outside launch scope and must not be refreshed or modified.
+
+**Scheduler and quota efficiency**
+
+The `sync-season` cron was scheduled for twelve passes per day across the same launch competitions. Phase 6 reduces this to four passes per day (four `max=3` batches), enough to cover the ten-competition allowlist once daily while reducing repeated failed extraction attempts by approximately 67%. The operations console is also being extended to show every PFIE/settlement scheduler, persisted standings snapshot age, team count and pending result deltas.
+
+**Settlement latency**
+
+The last 30-day production sample contained two settled picks. The settlement worker completed 3m49s and 4m41s after the final score was persisted to the fixture row. However, those scores entered the fixture table 15h35m and 23h05m after estimated full-time. The worker is fast once a result is available; source-result discovery/publication is the bottleneck. The targeted-fixture polling correction in PR #474 makes priority result checks use the actual age of fixtures with unsettled picks/active duels rather than the broad 12-hour query lookback. The target cadence is five-minute checks during the first four hours after kick-off, then fifteen-minute checks through twelve hours, then hourly stale-fixture reconciliation. This improves detection but does not guarantee a 15–20 minute full-time SLA if source publishers have not yet published a verified result. Monitor new fixtures after deployment before claiming that SLA.
+
+**Parallel budget**
+
+The shared Parallel hard allowance remains $200 for 28 Nov 2026–31 Mar 2027. Recorded provider usage is $14.374 across 3,697 calls, leaving $185.626. Family and protected settlement reserves remain unchanged. No quota increase is approved or required by the current usage sample.
+
+**Sign-off gate**
+
+Phase 6 remains open until:
+1. The exact Phase 6 PR head has a READY Vercel Preview and is merged.
+2. The production deployment is READY and the scheduler telemetry/season schedule are verified.
+3. The six pending Championship/CAF standings deltas are reconciled through independently validated snapshots or a separately validated correction path.
+4. Stale standings snapshots are refreshed or explicitly proven current against recent finished fixtures.
+5. Settlement polling changes are deployed and monitored against new finished fixtures; do not claim the 15–20 minute SLA until observed.
+6. Final production run, quota, consent and persisted-data evidence is recorded.
+
+No GitHub Actions run is used as a PR acceptance gate. Vercel exact-head Preview readiness, direct regression probes and production data verification remain the acceptance evidence.

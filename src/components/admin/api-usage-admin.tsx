@@ -117,6 +117,31 @@ export function ApiUsageTab() {
   const month = new Map(data.month.map((r) => [r.provider, r]));
   const prices = new Map(data.prices.map((r) => [r.provider, r]));
 
+  // Effective ceilings combine general-purpose capacity with protected settlement reserves.
+  const effectiveQuotaRows = [
+    { label: "Parallel Search", general: "parallel", reserve: "parallel:settlement" },
+    { label: "Parallel Extract", general: "parallel-extract", reserve: "parallel-extract:settlement" },
+    { label: "Responses Low", general: "parallel-chat:low", reserve: "parallel-chat:low:settlement" },
+    { label: "Responses Medium", general: "parallel-chat:medium", reserve: null },
+  ].map((item) => {
+    const general = data.limits.find((limit) => limit.provider === item.general);
+    const reserve = item.reserve
+      ? data.limits.find((limit) => limit.provider === item.reserve)
+      : undefined;
+    const generalToday = today.get(item.general);
+    const reserveToday = item.reserve ? today.get(item.reserve) : undefined;
+    const generalMonth = month.get(item.general);
+    const reserveMonth = item.reserve ? month.get(item.reserve) : undefined;
+    return {
+      ...item,
+      dailyCap: (general?.dailyCap ?? 0) + (reserve?.dailyCap ?? 0),
+      monthlyCap: (general?.monthlyCap ?? 0) + (reserve?.monthlyCap ?? 0),
+      todayCalls: (generalToday?.calls ?? 0) + (reserveToday?.calls ?? 0),
+      monthCalls: (generalMonth?.calls ?? 0) + (reserveMonth?.calls ?? 0),
+      hasGeneral: Boolean(general),
+    };
+  }).filter((row) => row.hasGeneral);
+
   return (
     <div className="space-y-5">
       <section className={panel}>
@@ -238,6 +263,38 @@ export function ApiUsageTab() {
           )}
         </section>
       )}
+
+      <section className={panel}>
+        <h3 className="font-display text-lg font-bold">Effective provider quota ceilings</h3>
+        <p className="mt-1 text-xs text-muted-foreground">
+          Combined general capacity and protected settlement reserve. The reserve is available only to
+          settlement-priority result verification; it is not general-purpose headroom.
+        </p>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full min-w-[34rem] text-left text-sm">
+            <thead className="text-xs uppercase text-muted-foreground">
+              <tr>
+                <th className="py-2">Provider</th>
+                <th>Today</th>
+                <th>Effective daily cap</th>
+                <th>Month to date</th>
+                <th>Effective monthly cap</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border">
+              {effectiveQuotaRows.map((row) => (
+                <tr key={row.general}>
+                  <td className="py-2 font-semibold">{row.label}</td>
+                  <td className="tnum">{row.todayCalls.toLocaleString()}</td>
+                  <td className="tnum">{row.dailyCap.toLocaleString()}</td>
+                  <td className="tnum">{row.monthCalls.toLocaleString()}</td>
+                  <td className="tnum">{row.monthlyCap.toLocaleString()}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <section className={panel}>
         <h3 className="font-display text-lg font-bold">Provider quota limits</h3>

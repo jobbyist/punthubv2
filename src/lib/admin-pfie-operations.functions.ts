@@ -56,28 +56,36 @@ export const adminPfieOperations = createServerFn({ method: "GET" })
     const db = await requireAdmin(context as { supabase: SupabaseClient; userId: string });
     if (!db) return null;
     const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-    const [runs, observations, quotas, reserves, attribution, spend, schedules] = await Promise.all([
+    const [runs, observations, quotas, reserves, attribution, spend, schedules, snapshots, pending] = await Promise.all([
       db.from("pfie_runs")
         .select("id,competition,kind,started_at,ok,error,model,accepted_count,rejected_count")
         .gte("started_at", since).order("started_at", { ascending: false }).limit(1500),
       db.from("pfie_observations")
-        .select("competition,domain,tier,accepted,reject_reason,created_at,source_url")
+        .select("competition,domain,tier,accepted,reject_reason,created_at,source_url", { count: "exact" })
         .gte("created_at", since).order("created_at", { ascending: false }).limit(500),
       db.from("api_quota_limits").select("provider,daily_cap,monthly_cap,note").order("provider"),
       db.from("api_quota_reserves").select("provider,reserve_provider,feature,reserved_daily,reserved_monthly").order("provider"),
       db.from("api_call_events")
         .select("provider,feature,estimated_cost_usd,claimed_at,status")
-        .gte("claimed_at", since).order("claimed_at", { ascending: false }).limit(2000),
+        .gte("claimed_at", since).order("claimed_at", { ascending: false }).limit(10000),
       db.rpc("api_spend_period_status"),
       db.rpc("admin_pfie_scheduler_status"),
+      db.from("league_standings")
+        .select("competition_key,season,team,synced_at")
+        .order("synced_at", { ascending: false }).limit(1000),
+      db.from("standings_applied")
+        .select("competition_key")
+        .eq("needs_refresh", true).limit(1000),
     ]);
-    for (const result of [runs, observations, quotas, reserves, attribution, spend, schedules]) {
+    for (const result of [runs, observations, quotas, reserves, attribution, spend, schedules, snapshots, pending]) {
       if (result.error) throw new Error("PFIE operations data unavailable: " + result.error.message);
     }
     const runRows = runs.data ?? [];
     const grouped = new Map<string, {
       kind: string; competition: string; total: number; successes: number; failures: number;
-      consecutiveFailures: number; lastAttempt: string; lastSuccess: string | null; lastError: string | null;
+      consecutiveFailures: number; lastAttempt: string | null; lastSuccess: string | null; lastError: string | null;
+      snapshotTeams: number | null; snapshotSeason: string | null; snapshotAgeHours: number | null;
+      pendingRefreshes: number;
     }>();
     for (const row of runRows) {
       const key = row.kind + ":" + row.competition;
@@ -85,7 +93,8 @@ export const adminPfieOperations = createServerFn({ method: "GET" })
       if (!item) {
         item = { kind: row.kind, competition: row.competition, total: 0, successes: 0,
           failures: 0, consecutiveFailures: 0, lastAttempt: row.started_at,
-          lastSuccess: null, lastError: null };
+          lastSuccess: null, lastError: null, snapshotTeams: null, snapshotSeason: null,
+          snapshotAgeHours: null, pendingRefreshes: 0 };
         grouped.set(key, item);
       }
       item.total++;
@@ -95,9 +104,46 @@ export const adminPfieOperations = createServerFn({ method: "GET" })
       } else {
         item.failures++;
         if (item.total === item.failures) item.consecutiveFailures++;
-        if (item.total === 1) item.lastError = row.error;
+        if (item.lastError === null) item.lastError = row.error;
       }
     }
+    const snapshotMap = new Map<string, { season: string; syncedAt: string; teams: Set<string> }>();
+    for (const row of snapshots.data ?? []) {
+      const key = String(row.competition_key);
+      const current = snapshotMap.get(key);
+      if (!current || String(row.synced_at) > current.syncedAt) {
+        snapshotMap.set(key, { season: String(row.season), syncedAt: String(row.synced_at), teams: new Set([String(row.team)]) });
+      } else if (String(row.synced_at) === current.syncedAt) {
+        current.teams.add(String(row.team));
+      }
+    }
+    const pendingMap = new Map<string, number>();
+    for (const row of pending.data ?? []) {
+      const key = String(row.competition_key);
+      pendingMap.set(key, (pendingMap.get(key) ?? 0) + 1);
+    }
+    for (const competition of LAUNCH_COMPETITIONS) {
+      const key = "standings:" + competition;
+      if (!grouped.has(key)) {
+        grouped.set(key, { kind: "standings", competition, total: 0, successes: 0, failures: 0,
+          consecutiveFailures: 0, lastAttempt: null, lastSuccess: null, lastError: null,
+          snapshotTeams: null, snapshotSeason: null, snapshotAgeHours: null, pendingRefreshes: 0 });
+      }
+    }
+    for (const item of grouped.values()) {
+      if (item.kind !== "standings") continue;
+      const snapshot = snapshotMap.get(item.competition);
+      item.pendingRefreshes = pendingMap.get(item.competition) ?? 0;
+      if (snapshot) {
+        item.lastSuccess = snapshot.syncedAt;
+        item.snapshotTeams = snapshot.teams.size;
+        item.snapshotSeason = snapshot.season;
+        item.snapshotAgeHours = Math.max(0, Math.round((Date.now() - new Date(snapshot.syncedAt).getTime()) / 3600000));
+      }
+    }
+    const staleStandings = [...grouped.values()].filter((item) =>
+      item.kind === "standings" && (item.snapshotAgeHours === null || item.snapshotAgeHours > 36 || item.pendingRefreshes > 0)
+    ).length;
     const observationRows = observations.data ?? [];
     const rejected = new Map<string, number>();
     for (const row of observationRows) {
@@ -151,11 +197,13 @@ export const adminPfieOperations = createServerFn({ method: "GET" })
         ok: row.ok, error: row.error, model: row.model, accepted: row.accepted_count ?? 0,
         rejected: row.rejected_count ?? 0,
       })),
+      observationCount: observations.count ?? observationRows.length,
       provenance: observationRows.slice(0, 80).map((row) => ({
         competition: row.competition, domain: row.domain, tier: row.tier, accepted: row.accepted,
         reason: row.reject_reason, createdAt: row.created_at, sourceUrl: row.source_url,
       })),
       rejectedReasons: [...rejected.entries()].map(([reason, count]) => ({ reason, count })).sort((a, b) => b.count - a.count),
+      staleStandings,
       usage: { calls: totalCalls, estimatedUsd: totalSpend, features: [...usageByFeature.values()].sort((a, b) => b.estimatedUsd - a.estimatedUsd).slice(0, 12), alerts: featureAlerts },
       quotas: (quotas.data ?? []).map((row) => ({
         provider: row.provider, dailyCap: row.daily_cap, monthlyCap: row.monthly_cap, note: row.note,
