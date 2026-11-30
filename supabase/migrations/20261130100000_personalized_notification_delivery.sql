@@ -156,7 +156,7 @@ begin
     and coalesce(length(trim(p_email_subject)),0) between 3 and 140
     and coalesce(length(trim(p_email_body)),0) between 3 and 5000 then
     insert into public.email_outbox(user_id,kind,subject,body,priority,status,not_before,event_key)
-    values (p_user_id,'service',trim(p_email_subject),trim(p_email_body),4,'queued',v_schedule,'personalized:'||v_event_id::text)
+    values (p_user_id,'service',left(trim(p_email_subject),140),left(trim(p_email_body),5000),4,'queued',v_schedule,'personalized:'||v_event_id::text)
     on conflict (event_key) where event_key is not null do nothing;
     insert into public.notification_channel_deliveries(event_id,user_id,channel,status,scheduled_at)
     values (v_event_id,p_user_id,'email','queued',v_schedule)
@@ -330,10 +330,10 @@ begin
     v_body := r.home||' vs '||r.away||' starts in about 3 hours.';
     v_event_id := public.enqueue_personalized_notification(
       r.user_id,'matchday_3h:'||r.fixture_id::text,'followed_team_matchday','matchday',
-      'Your followed team plays soon',left(v_body,400),'/fixtures',
+      'Your followed team plays soon',left(v_body,400),'/predictions',
       jsonb_build_object('fixture_id',r.fixture_id,'competition',r.competition,'kickoff_at',r.kickoff_at),
       r.kickoff_at-interval '3 hours',
-      'Matchday reminder: '||r.home||' vs '||r.away,
+      left('Matchday reminder: '||r.home||' vs '||r.away,140),
       left(v_body||E'\n\nOpen Puntr for the fixture and your matchday hub.',5000)
     );
     if v_event_id is not null then v_count := v_count+1; end if;
