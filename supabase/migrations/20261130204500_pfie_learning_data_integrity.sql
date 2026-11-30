@@ -227,5 +227,11 @@ begin
      or private.pfie_publisher_key('www.soccerladuma.co.za') <> 'soccerladuma.co.za' then
     raise exception 'pfie_publisher_identity_regression';
   end if;
+
+  if exists (select 1 from public.pfie_training_dataset where source_kind <> 'real_activity_event')
+     or exists (select 1 from public.pfie_evaluation_dataset where source_kind <> 'synthetic_research')
+     or exists (select 1 from public.pfie_qa_dataset where source_kind <> 'synthetic_session') then
+    raise exception 'pfie_learning_corpus_separation_regression';
+  end if;
 end;
 $$;
