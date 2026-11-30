@@ -147,6 +147,8 @@ begin
   cross join lateral unnest(coalesce(tr.source_domains, array[]::text[])) as d(domain)
   where tr.competition_key = v_competition_key
     and tr.match_date = v_match_date
+    and tr.home_score is not null
+    and tr.away_score is not null
     and lower(trim(tr.home)) = lower(trim(v_home))
     and lower(trim(tr.away)) = lower(trim(v_away))
     and private.pfie_publisher_key(d.domain) is not null
