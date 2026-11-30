@@ -33,6 +33,7 @@ import { QuestsTab } from "@/components/admin/quests-admin";
 import { RewardsTab } from "@/components/admin/rewards-admin";
 import { TranslationsTab } from "@/components/admin/translations-admin";
 import { BookmakerComplianceTab } from "@/components/admin/bookmaker-compliance-admin";
+import { FeedbackOperationsTab } from "@/components/admin/feedback-operations-admin";
 import { useSession } from "@/components/session";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -56,7 +57,7 @@ const TAB_GROUPS = [
       "log",
     ],
   },
-  { label: "Community", items: ["users", "waitlist", "notifications", "push", "reports"] },
+  { label: "Community", items: ["users", "waitlist", "notifications", "push", "reports", "feedback"] },
   {
     label: "Growth & partnerships",
     items: [
@@ -232,6 +233,9 @@ function Admin() {
                   </TabsContent>
                   <TabsContent value="reports" className="mt-0">
                     <ReportsTab />
+                  </TabsContent>
+                  <TabsContent value="feedback" className="mt-0">
+                    <FeedbackOperationsTab />
                   </TabsContent>
                   <TabsContent value="users" className="mt-0">
                     <MembersTab />

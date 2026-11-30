@@ -123,6 +123,11 @@ export function SiteFooter() {
           <div>
             <Logo />
             <p className="mt-3 text-sm text-muted-foreground">{tc("brand.tagline")}</p>
+            <div className="mt-5 rounded-xl border border-border bg-card p-4">
+              <p className="text-sm font-bold">Help shape what Puntr becomes.</p>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Report issues, share ideas or tell us about your experience.</p>
+              <Link to="/feedback" className="mt-3 inline-flex text-sm font-semibold text-primary hover:underline">Send feedback <span aria-hidden="true" className="ml-1">→</span></Link>
+            </div>
           </div>
 
           {columns.map((col) => (
