@@ -497,3 +497,15 @@ Phase 6 remains open until:
 6. Final production run, quota, consent and persisted-data evidence is recorded.
 
 No GitHub Actions run is used as a PR acceptance gate. Vercel exact-head Preview readiness, direct regression probes and production data verification remain the acceptance evidence.
+
+
+### Phase 6 recovery update — 30 November 2026, 21:10 UTC
+
+- PR #488 is merged and production READY. The operations console now reports persisted standings snapshot age/team counts and pending deltas, and exposes all PFIE/settlement scheduler jobs.
+- The `sync-season` schedule is verified at four passes/day (four `max=3` batches), down from twelve passes/day. Provider budgets and caps are unchanged.
+- The settlement polling correction is deployed. The last two settled picks were processed within 3m49s and 4m41s after fixture score persistence; however, source result arrival was 15h35m and 23h05m after estimated full-time. The 15–20 minute full-time SLA remains unproven.
+- Scoped CAF history recovery added six results (six verified, eleven unconfirmed). A subsequent CAF standings refresh now uses nine verified group-stage results and retains 15 confirmed teams across four provisional groups. One pending delta was cleared; two remain.
+- Championship history recovery still found no independently verified results in the rolling window. Its standings refresh continued to attempt only Sky Sports and failed structured extraction, despite the five-page config. PR #490 corrects the fallback condition so trusted independent sources are attempted even when the official EFL page is unavailable; it also deduplicates source identities canonically.
+- Current launch-scope pending standings deltas: Championship 3; CAF Confederation Cup 2. Deferred Saudi Pro League/Liga Portugal ledger entries remain untouched.
+- Phase 6 tracker progress is 85%; it is not signed off. The remaining data blockers are explicit and must not be hidden by a READY deployment.
+- Parallel Q1 usage at this check: $14.374 spent, $185.626 remaining of the $200 shared hard allowance.
