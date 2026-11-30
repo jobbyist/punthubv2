@@ -197,6 +197,7 @@ function SendForm({ wallet: w, onSent }: { wallet: Wallet; onSent: () => void })
         toast.error(t(`send.errors.${r.error}`));
         return;
       }
+      analytics.walletTransferCompleted();
       toast.success(t("send.done", { count: points, to: to.replace(/^@/, "") }));
       setTo("");
       setAmount("");
@@ -291,6 +292,8 @@ function ProPanel() {
         setBusy(false);
         return;
       }
+      analytics.subscriptionCheckoutStarted();
+      analytics.paymentInitiated("pro_subscription", "payfast");
       postToPayfast(r.action, r.fields);
     } catch (err) {
       console.error("start pro failed", err);
@@ -305,6 +308,7 @@ function ProPanel() {
     try {
       const r = await cancelProSubscription();
       if (r.ok) {
+        analytics.subscriptionCancelled();
         toast.success(t("pro.cancelled"));
         setNonce((n) => n + 1);
       } else toast.error(t("pro.cancelError"));
@@ -388,6 +392,7 @@ function BuyCredits() {
         setBusy(null);
         return;
       }
+      analytics.paymentInitiated("credit_pack", "payfast");
       postToPayfast(r.action, r.fields);
     } catch (err) {
       console.error("start purchase failed", err);
