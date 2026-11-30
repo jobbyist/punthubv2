@@ -223,7 +223,7 @@ export function CommunityDiscussions() {
         if (refreshTimer) clearTimeout(refreshTimer);
         refreshTimer = setTimeout(() => { void load(true); }, 250);
       })
-      .on("postgres_changes", { event: "*", schema: "public", table: "social_reactions" }, () => {
+      .on("postgres_changes", { event: "*", schema: "public", table: "social_reactions", filter: "target_type=eq.community_post" }, () => {
         if (refreshTimer) clearTimeout(refreshTimer);
         refreshTimer = setTimeout(() => { void load(true); }, 250);
       })
