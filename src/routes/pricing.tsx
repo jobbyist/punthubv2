@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 
@@ -182,10 +182,16 @@ function Pricing() {
               ))}
             </ul>
             <p className="mt-5 text-xs font-semibold">{t("pro.fine")}</p>
-            {/* No checkout exists yet: the button stays disabled until payments are switched on. */}
-            <Button className="mt-6 w-full sm:w-auto" disabled={!PAYMENTS_ENABLED}>
-              {t("pro.cta")}
-            </Button>
+            {/* Checkout lives in the Wallet (ProPanel); the button is disabled while payments are off. */}
+            {PAYMENTS_ENABLED ? (
+              <Button className="mt-6 w-full sm:w-auto" asChild>
+                <Link to="/wallet">{t("pro.cta")}</Link>
+              </Button>
+            ) : (
+              <Button className="mt-6 w-full sm:w-auto" disabled>
+                {t("pro.cta")}
+              </Button>
+            )}
           </section>
         </StaggerItem>
       </Stagger>
