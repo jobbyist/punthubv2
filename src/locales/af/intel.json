@@ -1,13 +1,13 @@
 {
   "confidence": "Vertrouetelling",
-  "confidencePending": "Beskikbaar met bekendstelling",
+  "confidencePending": "Nog nie beskikbaar nie",
   "algoPick": "Algoritmiese keuse",
-  "algoPickPending": "Algoritmiese lesing kom met bekendstelling",
+  "algoPickPending": "Algoritmiese lesing kom binnekort",
   "consensus": "Konsensuskeuse",
   "odds": "Pryse-vergelyking",
   "oddsSoon": "Pryse-vergelyking kom binnekort",
   "analysis": "Modelontleding",
-  "analysisPending": "Vorm- en kop-aan-kop-ontleding vir hierdie wedstryd verskyn hier wanneer die Puntr-model op 1 Desember regstreeks gaan.",
+  "analysisPending": "Vorm- en kop-aan-kop-ontleding vir hierdie wedstryd verskyn hier sodra die Puntr-model regstreeks is.",
   "gate": {
     "tag": "STIGTERSTOEGANG • 100 PLEKKE",
     "title": "Ontsluit al die wedstryddag-voorspellings",

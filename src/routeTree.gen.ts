@@ -60,6 +60,7 @@ import { Route as AccountSecurityRouteImport } from './routes/account.security'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminFixturesRouteImport } from './routes/admin.fixtures'
 import { Route as AdminFoundingHqRouteImport } from './routes/admin.founding-hq'
+import { Route as ApiGiphyRouteImport } from './routes/api/giphy'
 import { Route as ApiPushRouteImport } from './routes/api.push'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as AuthConfirmRouteImport } from './routes/auth.confirm'
@@ -360,6 +361,11 @@ const AdminFoundingHqRoute = AdminFoundingHqRouteImport.update({
   path: '/admin/founding-hq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiGiphyRoute = ApiGiphyRouteImport.update({
+  id: '/api/giphy',
+  path: '/api/giphy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPushRoute = ApiPushRouteImport.update({
   id: '/api/push',
   path: '/api/push',
@@ -637,6 +643,7 @@ export interface FileRoutesByFullPath {
   '/account/security': typeof AccountSecurityRoute
   '/admin/fixtures': typeof AdminFixturesRoute
   '/admin/founding-hq': typeof AdminFoundingHqRoute
+  '/api/giphy': typeof ApiGiphyRoute
   '/api/push': typeof ApiPushRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirm': typeof AuthConfirmRoute
@@ -734,6 +741,7 @@ export interface FileRoutesByTo {
   '/account/security': typeof AccountSecurityRoute
   '/admin/fixtures': typeof AdminFixturesRoute
   '/admin/founding-hq': typeof AdminFoundingHqRoute
+  '/api/giphy': typeof ApiGiphyRoute
   '/api/push': typeof ApiPushRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirm': typeof AuthConfirmRoute
@@ -832,6 +840,7 @@ export interface FileRoutesById {
   '/account/security': typeof AccountSecurityRoute
   '/admin/fixtures': typeof AdminFixturesRoute
   '/admin/founding-hq': typeof AdminFoundingHqRoute
+  '/api/giphy': typeof ApiGiphyRoute
   '/api/push': typeof ApiPushRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirm': typeof AuthConfirmRoute
@@ -931,6 +940,7 @@ export interface FileRouteTypes {
     | '/account/security'
     | '/admin/fixtures'
     | '/admin/founding-hq'
+    | '/api/giphy'
     | '/api/push'
     | '/auth/callback'
     | '/auth/confirm'
@@ -1028,6 +1038,7 @@ export interface FileRouteTypes {
     | '/account/security'
     | '/admin/fixtures'
     | '/admin/founding-hq'
+    | '/api/giphy'
     | '/api/push'
     | '/auth/callback'
     | '/auth/confirm'
@@ -1125,6 +1136,7 @@ export interface FileRouteTypes {
     | '/account/security'
     | '/admin/fixtures'
     | '/admin/founding-hq'
+    | '/api/giphy'
     | '/api/push'
     | '/auth/callback'
     | '/auth/confirm'
@@ -1223,6 +1235,7 @@ export interface RootRouteChildren {
   AccountSecurityRoute: typeof AccountSecurityRoute
   AdminFixturesRoute: typeof AdminFixturesRoute
   AdminFoundingHqRoute: typeof AdminFoundingHqRoute
+  ApiGiphyRoute: typeof ApiGiphyRoute
   ApiPushRoute: typeof ApiPushRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthConfirmRoute: typeof AuthConfirmRoute
@@ -1629,6 +1642,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminFoundingHqRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/giphy': {
+      id: '/api/giphy'
+      path: '/api/giphy'
+      fullPath: '/api/giphy'
+      preLoaderRoute: typeof ApiGiphyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/push': {
       id: '/api/push'
       path: '/api/push'
@@ -2002,6 +2022,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountSecurityRoute: AccountSecurityRoute,
   AdminFixturesRoute: AdminFixturesRoute,
   AdminFoundingHqRoute: AdminFoundingHqRoute,
+  ApiGiphyRoute: ApiGiphyRoute,
   ApiPushRoute: ApiPushRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthConfirmRoute: AuthConfirmRoute,

@@ -4,8 +4,8 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 let quotaClient: SupabaseClient | null = null;
 function getQuotaClient(): SupabaseClient {
   if (quotaClient) return quotaClient;
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const supabaseUrl = process.env["SUPABASE_URL"];
+  const serviceRoleKey = process.env["SUPABASE_SERVICE_ROLE_KEY"];
   if (!supabaseUrl || !serviceRoleKey) {
     throw new Error("Server-side Supabase credentials are not configured.");
   }
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/api/giphy")({
   server: {
     handlers: {
       GET: async ({ request }) => {
-        const apiKey = process.env.GIPHY_API_KEY;
+        const apiKey = process.env["GIPHY_API_KEY"];
         if (!apiKey) {
           return Response.json(
             { error: "GIF search is not configured yet." },

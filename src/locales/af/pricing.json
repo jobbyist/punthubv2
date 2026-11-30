@@ -1,9 +1,9 @@
 {
   "meta": {
     "title": "Pryse | Gratis vir stigterslede, betaal soos jy gebruik en Puntr Pro",
-    "description": "Puntr is gratis vir die eerste 100 stigterslede. Puntr Pro voeg vanaf 1 Desember 2026 dieper sportontleding, gevorderde tipgewersgereedskap en beplande PuntPoints-tipgewer-ondersteuning by.",
+    "description": "Puntr is gratis vir die eerste 100 stigterslede. Puntr Pro voeg vanaf 14 Desember 2026 dieper sportontleding, gevorderde tipgewersgereedskap en tipgewer-ondersteuningsekstras by.",
     "ogTitle": "Puntr se pryse: gratis vir stigterslede",
-    "ogDescription": "Eis een van 100 stigtersplekke op. Plasings, stemme en die ranglys is altyd gratis."
+    "ogDescription": "Plasings, stemme en die ranglys is altyd gratis."
   },
   "title": "Pryse",
   "subtitle": "Begin gratis. Opsionele Betaal-soos-jy-gaan-krediete en Puntr Pro gaan op 14 Desember 2026 oop.",
@@ -31,10 +31,10 @@
     "a5": "Nee. Puntr neem nie weddenskappe nie, stel nie pryse vas nie en hou nie weddenskapsgeld nie."
   },
   "payg": {
-    "badge": "Met bekendstelling",
+    "badge": "Open 14 Desember",
     "title": "Betaal soos jy gebruik",
     "tagline": "Koop krediete net wanneer jy dit nodig het. Geen intekening nie.",
-    "note": "Aanduidende pryse. Dit kan voor die bekendstelling verander.",
+    "note": "Aanduidende pryse. Dit kan verander voordat Betaal-soos-jy-gaan oopgaan.",
     "packs": "Kredietpakke",
     "uses": "Wat krediete koop",
     "pack": {
@@ -52,7 +52,7 @@
     "alwaysFree": "Plasings, stemme en die ranglys is altyd gratis."
   },
   "pro": {
-    "badge": "Met bekendstelling",
+    "badge": "Open 14 Desember",
     "title": "Puntr Pro",
     "tagline": "Vir sportaanhangers en tipgewers wat dieper ontleding, sterker gereedskap en erkenning vir 'n konsekwente rekord wil hê.",
     "price": "{{price}} per maand",
@@ -62,7 +62,7 @@
     "f3": "Persoonlike waarskuwings vir wedstryde en afgehandelde keuses wat jy volg",
     "f4": "Vroeë toegang tot nuwe gereedskap",
     "f5": "'n Pro-kenteken op jou profiel",
-    "cta": "Beskikbaar met bekendstelling",
+    "cta": "Open 14 Desember 2026",
     "fine": "Puntr Pro koop nie 'n hoër posisie of kwalifikasie vir pryse nie. Tipgewer-ondersteuning is gebaseer op geverifieerde prestasie en vrywillige fooitjies van die gemeenskap, nie op betaling nie.",
     "f6": "Beplande tipgewer-ondersteuning: spelers sal geverifieerde tipgewers met 'n konsekwente rekord kan erken deur vir hulle PuntPoints te stuur. Punte, nie kontant nie.",
     "f7": "<1>Blaai sonder advertensies</1>: geen geborgde baniere, vennootskakels of tussenblaaie oral op Puntr nie",
