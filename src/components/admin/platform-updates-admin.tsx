@@ -29,7 +29,8 @@ const pfiePhases = [
   {
     number: "01",
     title: "Phase 1 — Production audit & issue register",
-    summary: "Establish an evidence-backed baseline across GitHub, Supabase, Vercel, PFIE ingestion, source quality and API expenditure.",
+    summary:
+      "Establish an evidence-backed baseline across GitHub, Supabase, Vercel, PFIE ingestion, source quality and API expenditure.",
     priority: "critical",
     sortOrder: -600,
     criteria: [
@@ -44,7 +45,8 @@ const pfiePhases = [
   {
     number: "02",
     title: "Phase 2 — Ten-competition data reliability",
-    summary: "Repair fixture, result, standings and historical ingestion without relaxing deterministic validation.",
+    summary:
+      "Repair fixture, result, standings and historical ingestion without relaxing deterministic validation.",
     priority: "critical",
     sortOrder: -599,
     criteria: [
@@ -59,7 +61,8 @@ const pfiePhases = [
   {
     number: "03",
     title: "Phase 3 — Parallel budget & consumption controls",
-    summary: "Make every external request attributable, budget-aware, deduplicated and safe under quota exhaustion.",
+    summary:
+      "Make every external request attributable, budget-aware, deduplicated and safe under quota exhaustion.",
     priority: "critical",
     sortOrder: -598,
     criteria: [
@@ -74,7 +77,8 @@ const pfiePhases = [
   {
     number: "04",
     title: "Phase 4 — Admin observability & controls",
-    summary: "Give administrators a reliable operational view of PFIE health, provenance, schedules and spend.",
+    summary:
+      "Give administrators a reliable operational view of PFIE health, provenance, schedules and spend.",
     priority: "high",
     sortOrder: -597,
     criteria: [
@@ -88,7 +92,8 @@ const pfiePhases = [
   {
     number: "05",
     title: "Phase 5 — First-party learning-data integrity",
-    summary: "Make real, consented member activity the primary learning source, with verified outcomes as ground truth and synthetic QA secondary.",
+    summary:
+      "Make real, consented member activity the primary learning source, with verified outcomes as ground truth and synthetic QA secondary.",
     priority: "high",
     sortOrder: -596,
     criteria: [
@@ -103,7 +108,8 @@ const pfiePhases = [
   {
     number: "06",
     title: "Phase 6 — Production verification & launch sign-off",
-    summary: "Prove the fixes in Vercel previews and production, then record evidence before declaring PFIE ready.",
+    summary:
+      "Prove the fixes in Vercel previews and production, then record evidence before declaring PFIE ready.",
     priority: "high",
     sortOrder: -595,
     criteria: [
@@ -152,7 +158,9 @@ export function PlatformUpdatesTab() {
   const [showForm, setShowForm] = useState(false);
   const [saving, setSaving] = useState(false);
   const [syncing, setSyncing] = useState(false);
-  const [realtimeStatus, setRealtimeStatus] = useState<"connecting" | "live" | "reconnecting">("connecting");
+  const [realtimeStatus, setRealtimeStatus] = useState<"connecting" | "live" | "reconnecting">(
+    "connecting",
+  );
 
   // Keep the admin tracker current when a task, audit event or merged-PR record changes.
   // The server function remains the only read path; realtime events merely invalidate the snapshot.
@@ -228,7 +236,6 @@ export function PlatformUpdatesTab() {
     pfiePhaseTasks.reduce((sum, task) => sum + (task?.progress ?? 0), 0) / pfiePhases.length,
   );
 
-
   function startEdit(task: PlatformTask) {
     setDraft({
       id: task.id,
@@ -301,9 +308,17 @@ export function PlatformUpdatesTab() {
               Search the merged pull-request history and manage the forward implementation queue
               from one admin workspace.
             </p>
-            <p className="mt-2 inline-flex items-center gap-2 text-[11px] text-muted-foreground" role="status" aria-live="polite">
-              <span className={`size-1.5 rounded-full ${realtimeStatus === "live" ? "bg-emerald-500" : "bg-amber-500"}`} />
-              {realtimeStatus === "live" ? "Live database sync connected" : "Reconnecting live database sync…"}
+            <p
+              className="mt-2 inline-flex items-center gap-2 text-[11px] text-muted-foreground"
+              role="status"
+              aria-live="polite"
+            >
+              <span
+                className={`size-1.5 rounded-full ${realtimeStatus === "live" ? "bg-emerald-500" : "bg-amber-500"}`}
+              />
+              {realtimeStatus === "live"
+                ? "Live database sync connected"
+                : "Reconnecting live database sync…"}
             </p>
           </div>
           <div className="flex gap-2">
@@ -358,8 +373,9 @@ export function PlatformUpdatesTab() {
             </p>
             <h3 className="mt-1 font-display text-lg font-bold">PFIE Production Readiness</h3>
             <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
-              Track the audit, ten-competition reliability work, Parallel budget controls, admin observability,
-              first-party learning pipeline and production sign-off from this workspace.
+              Track the audit, ten-competition reliability work, Parallel budget controls, admin
+              observability, first-party learning pipeline and production sign-off from this
+              workspace.
             </p>
           </div>
           <div className="min-w-28 rounded-lg border border-border px-3 py-2 text-right">
@@ -368,7 +384,10 @@ export function PlatformUpdatesTab() {
           </div>
         </div>
         <div className="mt-4 h-2 overflow-hidden rounded-full bg-muted">
-          <div className="h-full rounded-full bg-primary transition-all" style={{ width: pfieOverallProgress + "%" }} />
+          <div
+            className="h-full rounded-full bg-primary transition-all"
+            style={{ width: pfieOverallProgress + "%" }}
+          />
         </div>
         <div className="mt-4 grid gap-3 lg:grid-cols-2">
           {pfiePhases.map((phase, index) => {
@@ -391,7 +410,10 @@ export function PlatformUpdatesTab() {
                 <p className="mt-2 text-sm text-muted-foreground">{phase.summary}</p>
                 <div className="mt-3 flex items-center gap-3">
                   <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
-                    <div className="h-full rounded-full bg-primary" style={{ width: progress + "%" }} />
+                    <div
+                      className="h-full rounded-full bg-primary"
+                      style={{ width: progress + "%" }}
+                    />
                   </div>
                   <span className="w-10 text-right text-xs font-semibold tnum">{progress}%</span>
                 </div>
@@ -400,7 +422,9 @@ export function PlatformUpdatesTab() {
                     Acceptance criteria
                   </summary>
                   <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-relaxed text-muted-foreground">
-                    {phase.criteria.map((criterion) => <li key={criterion}>{criterion}</li>)}
+                    {phase.criteria.map((criterion) => (
+                      <li key={criterion}>{criterion}</li>
+                    ))}
                   </ul>
                 </details>
                 <div className="mt-3 flex justify-end">

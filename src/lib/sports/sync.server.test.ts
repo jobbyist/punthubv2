@@ -210,11 +210,15 @@ describe("syncResults lookback", () => {
     } as unknown as FixtureStore;
     const provider = {
       name: "pfie",
-      async listResults(_from: Date, _to: Date, options: {
-        fixtures?: { home: string; away: string; kickoffAt: string }[];
-      }) {
-        const refs = (options.fixtures ?? []).map((fixture) =>
-          open.find((item) => item.home === fixture.home)?.providerRef ?? "",
+      async listResults(
+        _from: Date,
+        _to: Date,
+        options: {
+          fixtures?: { home: string; away: string; kickoffAt: string }[];
+        },
+      ) {
+        const refs = (options.fixtures ?? []).map(
+          (fixture) => open.find((item) => item.home === fixture.home)?.providerRef ?? "",
         );
         batches.push(refs);
         return { fixtures: [], calls: 1, skipped: [] };
@@ -250,13 +254,36 @@ describe("syncResults lookback", () => {
   it("does not request PFIE results for competitions outside the ten-key launch allowlist", async () => {
     const now = new Date("2026-11-28T06:00:00.000Z");
     const deferred = [
-      { provider: "pfie", providerRef: "saudi-1", competition: "Saudi Pro League", home: "Al Hilal", away: "Al Nassr", kickoffAt: "2026-11-27T18:00:00.000Z" },
-      { provider: "pfie", providerRef: "primeira-1", competition: "Liga Portugal", home: "Porto", away: "Benfica", kickoffAt: "2026-11-27T20:00:00.000Z" },
-      { provider: "pfie", providerRef: "eredivisie-1", competition: "Eredivisie", home: "Ajax", away: "PSV", kickoffAt: "2026-11-27T19:00:00.000Z" },
+      {
+        provider: "pfie",
+        providerRef: "saudi-1",
+        competition: "Saudi Pro League",
+        home: "Al Hilal",
+        away: "Al Nassr",
+        kickoffAt: "2026-11-27T18:00:00.000Z",
+      },
+      {
+        provider: "pfie",
+        providerRef: "primeira-1",
+        competition: "Liga Portugal",
+        home: "Porto",
+        away: "Benfica",
+        kickoffAt: "2026-11-27T20:00:00.000Z",
+      },
+      {
+        provider: "pfie",
+        providerRef: "eredivisie-1",
+        competition: "Eredivisie",
+        home: "Ajax",
+        away: "PSV",
+        kickoffAt: "2026-11-27T19:00:00.000Z",
+      },
     ];
     let providerCalls = 0;
     const store = {
-      async openSince() { return deferred; },
+      async openSince() {
+        return deferred;
+      },
     } as unknown as FixtureStore;
     const provider = {
       name: "pfie",
@@ -280,14 +307,16 @@ describe("syncResults lookback", () => {
     const store = {
       async openSince(_since: Date, _now: Date, priority = false) {
         priorityRequested = priority;
-        return [{
-          provider: "pfie",
-          providerRef: "championship:lincoln-wolves",
-          competition: "EFL Championship",
-          home: "Lincoln City",
-          away: "Wolves",
-          kickoffAt: "2026-11-28T12:30:00.000Z",
-        }];
+        return [
+          {
+            provider: "pfie",
+            providerRef: "championship:lincoln-wolves",
+            competition: "EFL Championship",
+            home: "Lincoln City",
+            away: "Wolves",
+            kickoffAt: "2026-11-28T12:30:00.000Z",
+          },
+        ];
       },
       async upsert() {},
     } as unknown as FixtureStore;
@@ -305,5 +334,4 @@ describe("syncResults lookback", () => {
     expect(received).toMatchObject({ only: ["championship"], priority: true });
     expect(received?.force).toBeUndefined();
   });
-
 });

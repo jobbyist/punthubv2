@@ -18,7 +18,13 @@ describe("createModelRouter quota stop policy", () => {
       name: "parallel-responses",
       generate: vi.fn(async (model: string) => {
         if (model === "parallel-low") {
-          throw new ProviderError("parallel-chat:low", "quota", 429, "daily cap reached", "provider_daily_call_cap_exhausted");
+          throw new ProviderError(
+            "parallel-chat:low",
+            "quota",
+            429,
+            "daily cap reached",
+            "provider_daily_call_cap_exhausted",
+          );
         }
         return { model, text: '{"ok":true}' };
       }),
@@ -37,7 +43,8 @@ describe("createModelRouter quota stop policy", () => {
     const provider: LlmProvider = {
       name: "parallel-responses",
       generate: vi.fn(async (model) => {
-        if (model === "parallel-low") throw new ProviderError("parallel-chat:low", "quota", 429, "daily cap reached");
+        if (model === "parallel-low")
+          throw new ProviderError("parallel-chat:low", "quota", 429, "daily cap reached");
         return { model, text: '{"ok":true}' };
       }),
     };

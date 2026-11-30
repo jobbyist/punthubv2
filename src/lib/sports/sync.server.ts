@@ -117,7 +117,12 @@ export async function syncResults(
 
   const names = new Set(open.map((o) => o.competition));
   const only = activeCompetitions()
-    .filter((c) => names.has(c.name) && (provider.name !== "pfie" || isPfieLaunchCompetition(c.key)) && (!options.only || options.only.includes(c.key)))
+    .filter(
+      (c) =>
+        names.has(c.name) &&
+        (provider.name !== "pfie" || isPfieLaunchCompetition(c.key)) &&
+        (!options.only || options.only.includes(c.key)),
+    )
     .map((c) => c.key) as CompetitionKey[];
   if (only.length === 0)
     return {

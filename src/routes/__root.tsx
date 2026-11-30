@@ -40,6 +40,7 @@ import { DEFAULT_LOCALE, type LocaleCode } from "@/locales/config";
 import { useTranslation } from "react-i18next";
 import { headT } from "@/lib/i18n/head";
 import { APPLE_SPLASH_LINKS } from "@/lib/pwa-splash";
+import { Analytics } from "@vercel/analytics/react";
 
 function NotFoundComponent() {
   const { t } = useTranslation("errors");
@@ -312,6 +313,7 @@ function RootComponent() {
             <AdOverlay />
             <ConsentBanner />
             <Toaster />
+            <Analytics />
           </AdsProvider>
         </UserContextProvider>
       </SessionProvider>

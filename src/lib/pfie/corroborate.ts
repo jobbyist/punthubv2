@@ -138,13 +138,18 @@ export function corroborate(input: {
       // between inferred instants is a dispute.
       const groups = new Map<string, Set<string>>();
       for (const o of inferredObs)
-        groups.set(o.kickoffUtc!, (groups.get(o.kickoffUtc!) ?? new Set()).add(publisherKey(o.domain)));
+        groups.set(
+          o.kickoffUtc!,
+          (groups.get(o.kickoffUtc!) ?? new Set()).add(publisherKey(o.domain)),
+        );
       const [value, domains] = [...groups.entries()][0]!;
       if (groups.size > 1) kickoff = { value, verdict: "disputed" };
       else {
         const confirmedByCandidate = c.observations.some(
           (o) =>
-            !domains.has(publisherKey(o.domain)) && !o.kickoffUtc && (o.kickoffCandidates ?? []).includes(value),
+            !domains.has(publisherKey(o.domain)) &&
+            !o.kickoffUtc &&
+            (o.kickoffCandidates ?? []).includes(value),
         );
         kickoff = {
           value,

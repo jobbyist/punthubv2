@@ -497,7 +497,8 @@ export function parseStandingsMarkdown(text: string, source: number): RawStandin
     const indexOf = (keys: readonly string[]) =>
       headers.findIndex((header) => keys.includes(header));
     const columns = {
-      position: indexOf(aliases.position) >= 0 ? indexOf(aliases.position) : (headers[0] === "" ? 0 : -1),
+      position:
+        indexOf(aliases.position) >= 0 ? indexOf(aliases.position) : headers[0] === "" ? 0 : -1,
       team: indexOf(aliases.team),
       played: indexOf(aliases.played),
       won: indexOf(aliases.won),
@@ -511,10 +512,16 @@ export function parseStandingsMarkdown(text: string, source: number): RawStandin
     const hasSplitGoals = columns.goalsFor >= 0 && columns.goalsAgainst >= 0;
     const canUseLeadingRank = columns.position < 0 && columns.team === 0;
     if (
-      (columns.position < 0 && !canUseLeadingRank) || columns.team < 0 || columns.played < 0 ||
-      columns.won < 0 || columns.drawn < 0 || columns.lost < 0 ||
-      columns.points < 0 || (!hasSplitGoals && columns.goalsCombined < 0)
-    ) continue;
+      (columns.position < 0 && !canUseLeadingRank) ||
+      columns.team < 0 ||
+      columns.played < 0 ||
+      columns.won < 0 ||
+      columns.drawn < 0 ||
+      columns.lost < 0 ||
+      columns.points < 0 ||
+      (!hasSplitGoals && columns.goalsCombined < 0)
+    )
+      continue;
 
     const rows: RawStandingRow[] = [];
     for (let rowIndex = i + 1; rowIndex < lines.length; rowIndex++) {
@@ -524,20 +531,33 @@ export function parseStandingsMarkdown(text: string, source: number): RawStandin
         .replace(/^\||\|$/g, "")
         .split("|")
         .map((cell) => cell.trim());
-      const leadingRank = canUseLeadingRank && cells.length === headers.length + 1 && /^\d{1,2}$/.test(cells[0] ?? "");
+      const leadingRank =
+        canUseLeadingRank &&
+        cells.length === headers.length + 1 &&
+        /^\d{1,2}$/.test(cells[0] ?? "");
       const offset = leadingRank ? 1 : 0;
-      if (cells.length !== headers.length + offset || cells.every((cell) => /^:?-{2,}:?$/.test(cell)))
+      if (
+        cells.length !== headers.length + offset ||
+        cells.every((cell) => /^:?-{2,}:?$/.test(cell))
+      )
         continue;
-      const position = integer(leadingRank ? cells[0] ?? "" : cells[columns.position] ?? "");
-      const team = (cells[columns.team + offset] ?? "").replace(/^\d+[.)]?\s*/, "").replace(/^\\?\*\s*/, "").trim();
+      const position = integer(leadingRank ? (cells[0] ?? "") : (cells[columns.position] ?? ""));
+      const team = (cells[columns.team + offset] ?? "")
+        .replace(/^\d+[.)]?\s*/, "")
+        .replace(/^\\?\*\s*/, "")
+        .trim();
       const played = integer(cells[columns.played + offset] ?? "");
       const won = integer(cells[columns.won + offset] ?? "");
       const drawn = integer(cells[columns.drawn + offset] ?? "");
       const lost = integer(cells[columns.lost + offset] ?? "");
-      const combinedGoalsCell = (cells[columns.goalsCombined + offset] ?? "").replace(/~~/g, "").replace(/<[^>]+>/g, "").trim();
-      const combinedGoals = columns.goalsCombined >= 0
-        ? /^(\d{1,3})\s*[:–-]\s*(\d{1,3})$/.exec(combinedGoalsCell)
-        : null;
+      const combinedGoalsCell = (cells[columns.goalsCombined + offset] ?? "")
+        .replace(/~~/g, "")
+        .replace(/<[^>]+>/g, "")
+        .trim();
+      const combinedGoals =
+        columns.goalsCombined >= 0
+          ? /^(\d{1,3})\s*[:–-]\s*(\d{1,3})$/.exec(combinedGoalsCell)
+          : null;
       const goalsFor = hasSplitGoals
         ? integer(cells[columns.goalsFor + offset] ?? "")
         : integer(combinedGoals?.[1] ?? "");
@@ -580,12 +600,29 @@ export function parseStandingsMarkdown(text: string, source: number): RawStandin
   // standings header is present, parse the row's printed numeric columns deterministically instead of
   // asking the language model to reconstruct JSON from an otherwise readable table.
   const plainHeaderIndex = lines.findIndex((line) => {
-    const tokens = line.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/);
+    const tokens = line
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim()
+      .split(/\s+/);
     const has = (keys: readonly string[]) => keys.some((key) => tokens.includes(key));
-    const hasPosition = has(aliases.position) || /^\s*#\s+/.test(line) || tokens[0] === "team" || tokens[0] === "club";
-    const hasGoals = (has(aliases.goalsFor) && has(aliases.goalsAgainst)) || has(aliases.goalsCombined);
-    return hasPosition && has(aliases.team) && has(aliases.played) &&
-      has(aliases.won) && has(aliases.drawn) && has(aliases.lost) && hasGoals && has(aliases.points);
+    const hasPosition =
+      has(aliases.position) ||
+      /^\s*#\s+/.test(line) ||
+      tokens[0] === "team" ||
+      tokens[0] === "club";
+    const hasGoals =
+      (has(aliases.goalsFor) && has(aliases.goalsAgainst)) || has(aliases.goalsCombined);
+    return (
+      hasPosition &&
+      has(aliases.team) &&
+      has(aliases.played) &&
+      has(aliases.won) &&
+      has(aliases.drawn) &&
+      has(aliases.lost) &&
+      hasGoals &&
+      has(aliases.points)
+    );
   });
   if (plainHeaderIndex >= 0) {
     const rowPattern =
@@ -594,7 +631,9 @@ export function parseStandingsMarkdown(text: string, source: number): RawStandin
       /^\s*(\d{1,2})[.)]?\s+(.+?)\s+(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})\s*[:–-]\s*(\d{1,3})\s+([+-]?\d{1,3})\s+([+-]?\d{1,3})(?:\s+.*)?$/;
     const rows: RawStandingRow[] = [];
     for (let rowIndex = plainHeaderIndex + 1; rowIndex < lines.length; rowIndex++) {
-      const line = lines[rowIndex]!.replace(/~~/g, "").replace(/<[^>]+>/g, "").replace(/\\\*/g, "*");
+      const line = lines[rowIndex]!.replace(/~~/g, "")
+        .replace(/<[^>]+>/g, "")
+        .replace(/\\\*/g, "*");
       const match = rowPattern.exec(line) ?? combinedGoalsPattern.exec(line);
       if (!match) {
         if (rows.length) break;
@@ -672,12 +711,31 @@ export function parseStandingsMarkdown(text: string, source: number): RawStandin
     const goalsAgainst = integer(match[8] ?? "");
     const points = integer(match[10] ?? "", true);
     if (
-      position === null || !team || played === null || won === null || drawn === null ||
-      lost === null || goalsFor === null || goalsAgainst === null || points === null
-    ) continue;
+      position === null ||
+      !team ||
+      played === null ||
+      won === null ||
+      drawn === null ||
+      lost === null ||
+      goalsFor === null ||
+      goalsAgainst === null ||
+      points === null
+    )
+      continue;
     flattenedRows.push({
-      source, position, team, played, won, drawn, lost, goalsFor, goalsAgainst, points,
-      quote: match[0].trim(), tableDate: null, tableDateQuote: null,
+      source,
+      position,
+      team,
+      played,
+      won,
+      drawn,
+      lost,
+      goalsFor,
+      goalsAgainst,
+      points,
+      quote: match[0].trim(),
+      tableDate: null,
+      tableDateQuote: null,
     });
   }
   if (flattenedRows.length >= 4) return flattenedRows;
@@ -690,7 +748,10 @@ export interface TableRejection {
 }
 
 /** Extract an explicit source-page update date so stale model metadata cannot override a fresh table. */
-export function extractStandingsTableDate(page: string, now: Date = new Date()): { date: string; quote: string } | null {
+export function extractStandingsTableDate(
+  page: string,
+  now: Date = new Date(),
+): { date: string; quote: string } | null {
   const marker = /(?:last\s+updated|updated|as\s+of|table\s+updated)\s*:?\s*([^\n]{1,80})/i;
   const line = page.split(/\r?\n/).find((item) => marker.test(item));
   if (!line) return null;
@@ -706,7 +767,9 @@ export function extractStandingsTableDate(page: string, now: Date = new Date()):
     month = Number(iso[2]) - 1;
     day = Number(iso[3]);
   } else {
-    const dayFirst = /\b(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})(?:\s*,?\s*(20\d{2}))?/.exec(value);
+    const dayFirst = /\b(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})(?:\s*,?\s*(20\d{2}))?/.exec(
+      value,
+    );
     const monthFirst = /\b([A-Za-z]{3,9})\s+(\d{1,2})(?:,?\s*(20\d{2}))?/.exec(value);
     const match = dayFirst ?? monthFirst;
     if (!match) return null;
@@ -715,13 +778,19 @@ export function extractStandingsTableDate(page: string, now: Date = new Date()):
     if (!Number.isFinite(month)) return null;
     day = Number(dayFirst ? match[1] : match[2]);
     if (match[3]) year = Number(match[3]);
-    else if (new Date(Date.UTC(year, month, day)).getTime() > now.getTime() + 3 * 86_400_000) year -= 1;
+    else if (new Date(Date.UTC(year, month, day)).getTime() > now.getTime() + 3 * 86_400_000)
+      year -= 1;
   }
   const parsed = new Date(Date.UTC(year, month, day));
   if (
-    month < 0 || month > 11 || day < 1 || day > 31 ||
-    parsed.getUTCMonth() !== month || parsed.getUTCDate() !== day
-  ) return null;
+    month < 0 ||
+    month > 11 ||
+    day < 1 ||
+    day > 31 ||
+    parsed.getUTCMonth() !== month ||
+    parsed.getUTCDate() !== day
+  )
+    return null;
   return { date: parsed.toISOString().slice(0, 10), quote: marked[0].trim() };
 }
 
@@ -893,7 +962,13 @@ export function validateTables(
     const hasRowEvidence = (r: RawStandingRow, teamVariants: string[]) => {
       const variants = teamVariants.map(fold).filter(Boolean);
       const cleanEvidence = (value: string) =>
-        fold(value.replace(/\bTeam Badge\b/gi, " ").replace(/~~/g, " ").replace(/\\/g, " ").replace(/\s+/g, " "));
+        fold(
+          value
+            .replace(/\bTeam Badge\b/gi, " ")
+            .replace(/~~/g, " ")
+            .replace(/\\/g, " ")
+            .replace(/\s+/g, " "),
+        );
       const quotedRow = cleanEvidence(r.quote ?? "");
       const cleanedPage = cleanEvidence(source.text);
       const expectedOrders = [
@@ -1071,9 +1146,7 @@ export function tableRegression(
   // Single-table publishers often label the table with the competition name (e.g. "Betway Premiership"),
   // while stored rows use an empty group. Group identity is meaningful only when multiple named groups exist.
   const groupKeys = new Set(
-    [...candidate, ...previous]
-      .map((row) => normaliseTeam(row.group ?? ""))
-      .filter(Boolean),
+    [...candidate, ...previous].map((row) => normaliseTeam(row.group ?? "")).filter(Boolean),
   );
   const hasNamedGroups = groupKeys.size > 1;
   const rowKey = (row: StandingRow) =>

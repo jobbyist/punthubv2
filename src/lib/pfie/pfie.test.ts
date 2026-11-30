@@ -751,9 +751,7 @@ describe("corroboration", () => {
   });
 });
 
-function memory(
-  known: KnownFixture[] = [],
-): PfieStore & {
+function memory(known: KnownFixture[] = []): PfieStore & {
   runs: { ok: boolean; kind: string; error?: string; model?: string }[];
   last: Date | null;
 } {
@@ -825,18 +823,42 @@ describe("provider", () => {
   const base = { search, extract: null, now: () => NOW, sleep: async () => undefined };
 
   it("fails closed when PFIE is wired to a non-Parallel provider or model", () => {
-    const firecrawlSearch: SearchProvider = { name: "firecrawl", async search() { return []; } };
-    const firecrawlExtract: ExtractProvider = { name: "firecrawl", async extract() { return null; } };
-    const gemini: LlmProvider = { name: "gemini", async generate(model) { return { model, text: "{}" }; } };
+    const firecrawlSearch: SearchProvider = {
+      name: "firecrawl",
+      async search() {
+        return [];
+      },
+    };
+    const firecrawlExtract: ExtractProvider = {
+      name: "firecrawl",
+      async extract() {
+        return null;
+      },
+    };
+    const gemini: LlmProvider = {
+      name: "gemini",
+      async generate(model) {
+        return { model, text: "{}" };
+      },
+    };
 
-    expect(() => createPfieProvider({ ...base, search: firecrawlSearch, llm: llm(ANSWER), store: memory() }))
-      .toThrow("PFIE requires Parallel Search");
-    expect(() => createPfieProvider({ ...base, extract: firecrawlExtract, llm: llm(ANSWER), store: memory() }))
-      .toThrow("PFIE requires Parallel Extract");
-    expect(() => createPfieProvider({ ...base, llm: gemini, store: memory() }))
-      .toThrow("PFIE requires Parallel Responses");
-    expect(() => createPfieProvider({ ...base, models: ["gemini-3.8-flash"], llm: llm(ANSWER), store: memory() }))
-      .toThrow("PFIE models must be restricted to Parallel Responses low/medium");
+    expect(() =>
+      createPfieProvider({ ...base, search: firecrawlSearch, llm: llm(ANSWER), store: memory() }),
+    ).toThrow("PFIE requires Parallel Search");
+    expect(() =>
+      createPfieProvider({ ...base, extract: firecrawlExtract, llm: llm(ANSWER), store: memory() }),
+    ).toThrow("PFIE requires Parallel Extract");
+    expect(() => createPfieProvider({ ...base, llm: gemini, store: memory() })).toThrow(
+      "PFIE requires Parallel Responses",
+    );
+    expect(() =>
+      createPfieProvider({
+        ...base,
+        models: ["gemini-3.8-flash"],
+        llm: llm(ANSWER),
+        store: memory(),
+      }),
+    ).toThrow("PFIE models must be restricted to Parallel Responses low/medium");
   });
 
   it("uses a Medium-first retry only for Championship fixture extraction", () => {
@@ -1064,11 +1086,13 @@ describe("page reader fallback", () => {
     await provider.listResults(WINDOW.from, NOW, {
       only: ["psl"],
       priority: true,
-      fixtures: [{
-        home: "Durban City",
-        away: "Polokwane City",
-        kickoffAt: "2026-11-12T17:30:00.000Z",
-      }],
+      fixtures: [
+        {
+          home: "Durban City",
+          away: "Polokwane City",
+          kickoffAt: "2026-11-12T17:30:00.000Z",
+        },
+      ],
     });
     expect(contexts).toHaveLength(1);
     expect(contexts[0]).toMatchObject({
@@ -1077,5 +1101,4 @@ describe("page reader fallback", () => {
     });
     expect(contexts[0]?.jobRunId).toBeTruthy();
   });
-
 });

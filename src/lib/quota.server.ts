@@ -73,22 +73,39 @@ export async function createQuotaClaim(
         p_metadata: context.metadata ?? {},
       });
       if (error) {
-        console.error("quota: contextual budget claim failed; refusing the call", provider, error.message);
+        console.error(
+          "quota: contextual budget claim failed; refusing the call",
+          provider,
+          error.message,
+        );
         return { granted: false, attemptId, reasonCode: "budget_rpc_unavailable" };
       }
-      const result = data as { granted?: boolean; attempt_id?: string; reason_code?: string | null } | null;
+      const result = data as {
+        granted?: boolean;
+        attempt_id?: string;
+        reason_code?: string | null;
+      } | null;
       return {
         granted: result?.granted === true,
         attemptId: result?.attempt_id ?? attemptId,
         ...(result?.reason_code ? { reasonCode: result.reason_code } : {}),
       };
     } catch (error) {
-      console.error("quota: contextual budget claim unavailable; refusing the call", provider, error);
+      console.error(
+        "quota: contextual budget claim unavailable; refusing the call",
+        provider,
+        error,
+      );
       return { granted: false, attemptId, reasonCode: "budget_rpc_unavailable" };
     }
   };
 
-  const recordResult: Claim["recordResult"] = async (attemptId, status, reasonCode, metadata = {}) => {
+  const recordResult: Claim["recordResult"] = async (
+    attemptId,
+    status,
+    reasonCode,
+    metadata = {},
+  ) => {
     try {
       const { error } = await db.rpc("api_call_event_result", {
         p_attempt_id: attemptId,
@@ -96,7 +113,8 @@ export async function createQuotaClaim(
         p_reason_code: reasonCode ?? null,
         p_metadata: metadata,
       });
-      if (error) console.error("quota: could not finalise API call event", attemptId, error.message);
+      if (error)
+        console.error("quota: could not finalise API call event", attemptId, error.message);
     } catch (error) {
       console.error("quota: API call event finalisation unavailable", attemptId, error);
     }

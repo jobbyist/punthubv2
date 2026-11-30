@@ -18,7 +18,10 @@ export const Route = createFileRoute("/api/cron/sync-results")({
           const { createSportsProvider } = await import("@/lib/sports/select.server");
           const provider = await createSportsProvider();
           if (!provider)
-            return Response.json({ ok: false, error: "sports_api_not_configured" }, { status: 503 });
+            return Response.json(
+              { ok: false, error: "sports_api_not_configured" },
+              { status: 503 },
+            );
 
           const { syncResults } = await import("@/lib/sports/sync.server");
           const { createFixtureStore } = await import("@/lib/sports/store.server");
@@ -27,7 +30,10 @@ export const Route = createFileRoute("/api/cron/sync-results")({
             ...(force ? { force: true } : {}),
             ...(priority ? { priority: true } : {}),
           });
-          console.info("sync-results", JSON.stringify({ mode: priority ? "settlement-priority" : "standard", ...report }));
+          console.info(
+            "sync-results",
+            JSON.stringify({ mode: priority ? "settlement-priority" : "standard", ...report }),
+          );
           return Response.json({ mode: priority ? "settlement-priority" : "standard", ...report });
         } catch (error) {
           console.error("sync-results failed", error);

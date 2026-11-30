@@ -7,7 +7,7 @@
  */
 
 export type CachePurpose =
-  | "fixtures" | "results" | "tables" | "odds" | "news" | "research" | "badges" | "chat" | "stats";
+  "fixtures" | "results" | "tables" | "odds" | "news" | "research" | "badges" | "chat" | "stats";
 
 /** Seconds an answer stays fresh, per purpose. Results are short because scores change at full time. */
 export const CACHE_TTL_SECONDS: Readonly<Record<CachePurpose, number>> = {

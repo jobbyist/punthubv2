@@ -350,7 +350,6 @@ export function reconcileSeason(
   return { rows, report };
 }
 
-
 /**
  * Full-season archives must prove that the corroborated results cover most of the
  * competition's expected double round-robin schedule. This catches two publishers
@@ -362,7 +361,13 @@ export function archiveSeasonCompleteness(
   matrix: ResultsMatrix,
   seasonYear: number,
   currentSeasonYear: number,
-): { expectedMatches: number; verifiedMatches: number; coverage: number; requiredMatches: number; complete: boolean } {
+): {
+  expectedMatches: number;
+  verifiedMatches: number;
+  coverage: number;
+  requiredMatches: number;
+  complete: boolean;
+} {
   const expectedMatches = matrix.teams.length * Math.max(0, matrix.teams.length - 1);
   const requiredMatches = seasonYear < currentSeasonYear ? Math.ceil(expectedMatches * 0.9) : 0;
   const coverage = expectedMatches > 0 ? verifiedMatches / expectedMatches : 0;
