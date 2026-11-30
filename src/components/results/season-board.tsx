@@ -11,6 +11,7 @@ import { CountUp } from "@/components/motion/count-up";
 import { CompetitionBadge } from "@/components/match/competition-badge";
 import { FilterChips } from "@/components/match/filter-chips";
 import { Button } from "@/components/ui/button";
+import { ReactionBar } from "@/components/community/reaction-bar";
 import { useAsync } from "@/hooks/use-async";
 import { formatDate, pct } from "@/lib/format";
 import { outcomeSplit } from "@/lib/results-stats";
@@ -95,6 +96,7 @@ function ScoreRow({ r }: { r: SeasonResult }) {
       >
         {r.away}
       </span>
+      <div className="col-span-3 flex justify-center pt-1"><ReactionBar targetType="fixture_result" targetId={r.id} compact /></div>
       <span className="col-span-3 -mt-1 flex min-w-0 items-center justify-center gap-1.5 text-[11px] text-muted-foreground">
         <BadgeCheck className="size-3.5 shrink-0 text-primary" aria-hidden />
         <span className="truncate" title={r.sources.join(", ")}>
