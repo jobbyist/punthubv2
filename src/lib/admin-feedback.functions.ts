@@ -106,6 +106,10 @@ export const adminUpdateFeedback = createServerFn({method:"POST"})
     if(!db) return {ok:false as const,code:"forbidden" as const};
     const {data:before,error:readError}=await db.from("form_submissions").select("id,status,priority,assigned_to,email,form,name,meta").eq("id",data.id).maybeSingle();
     if(readError||!before) return {ok:false as const,code:"not_found" as const};
+    if(data.assignedTo){
+      const {data:assignee}=await db.from("profiles").select("id").eq("id",data.assignedTo).eq("role","admin").eq("is_banned",false).maybeSingle();
+      if(!assignee) return {ok:false as const,code:"invalid_assignee" as const};
+    }
     const patch:Record<string,unknown>={updated_at:new Date().toISOString()};
     if(data.status!==undefined) patch.status=data.status;
     if(data.priority!==undefined) patch.priority=data.priority;
