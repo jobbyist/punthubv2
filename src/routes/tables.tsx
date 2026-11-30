@@ -16,7 +16,6 @@ import { competitions, type CompetitionKey } from "@/lib/sports/competitions";
 import {
   fetchStandings,
   fetchSyncStatuses,
-  freshStandingsKeys,
   isStale,
   type StandingRow,
   type SyncStatus,
@@ -51,10 +50,9 @@ function Standings() {
   const [rows, setRows] = useState<StandingRow[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [statuses, setStatuses] = useState<SyncStatus[] | null>(null);
-  const activeKeys = useMemo(
-    () => (statuses ? freshStandingsKeys(KEYS, statuses) : []),
-    [statuses],
-  );
+  // Keep every configured launch competition discoverable even when its last refresh failed.
+  // Freshness is communicated on the selected table; it must not remove the league from navigation.
+  const activeKeys = statuses === null ? [] : KEYS;
   const selectedLeague = activeKeys.includes(league) ? league : (activeKeys[0] ?? null);
   const name = selectedLeague
     ? (competitions.find((c) => c.key === selectedLeague)?.name ?? selectedLeague)
