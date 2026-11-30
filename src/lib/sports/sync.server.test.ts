@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { SportsProvider } from "./provider";
 import {
   RESULTS_LOOKBACK_DAYS,
+  PRIORITY_RESULTS_LOOKBACK_HOURS,
   RESULTS_TARGET_FIXTURE_LIMIT,
   syncResults,
   type FixtureStore,
@@ -278,10 +279,12 @@ describe("syncResults lookback", () => {
   it("uses the dedicated pending-settlement candidate set and forces a priority verification", async () => {
     const now = new Date("2026-11-28T18:00:00.000Z");
     let priorityRequested = false;
+    let prioritySince: Date | null = null;
     let received = null as { only?: string[]; force?: boolean } | null;
     const store = {
-      async openSince(_since: Date, _now: Date, priority = false) {
+      async openSince(since: Date, _now: Date, priority = false) {
         priorityRequested = priority;
+        if (priority) prioritySince = since;
         return [{
           provider: "pfie",
           providerRef: "championship:lincoln-wolves",
@@ -304,6 +307,8 @@ describe("syncResults lookback", () => {
     await syncResults(provider, store, now, { priority: true, only: ["championship"] });
 
     expect(priorityRequested).toBe(true);
+    expect(PRIORITY_RESULTS_LOOKBACK_HOURS).toBe(24);
+    expect(prioritySince?.toISOString()).toBe("2026-11-27T18:00:00.000Z");
     expect(received).toMatchObject({ only: ["championship"], priority: true });
     expect(received?.force).toBeUndefined();
   });

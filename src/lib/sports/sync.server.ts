@@ -105,6 +105,8 @@ export async function syncFixturesByCompetition(
 
 /** Unresolved fixtures remain eligible for a verified result update for 30 days after kick-off. */
 export const RESULTS_LOOKBACK_DAYS = 30;
+/** Keep unresolved picks/duels on the priority result feed for a full day after kick-off. */
+export const PRIORITY_RESULTS_LOOKBACK_HOURS = 24;
 /** Pass a wider batch of unresolved fixtures into one PFIE result lookup without adding provider calls. */
 export const RESULTS_TARGET_FIXTURE_LIMIT = 12;
 export async function syncResults(
@@ -113,7 +115,7 @@ export async function syncResults(
   now = new Date(),
   options: { force?: boolean; only?: CompetitionKey[]; priority?: boolean } = {},
 ): Promise<SyncReport> {
-  const since = new Date(now.getTime() - (options.priority ? 12 : RESULTS_LOOKBACK_DAYS) * DAY);
+  const since = new Date(now.getTime() - (options.priority ? PRIORITY_RESULTS_LOOKBACK_HOURS * 60 * 60 * 1000 : RESULTS_LOOKBACK_DAYS * DAY));
   const open = await store.openSince(since, now, options.priority ?? false);
   if (open.length === 0) return { ok: true, calls: 0, upserted: 0, skipped: [], competitionKeys: [] };
 
