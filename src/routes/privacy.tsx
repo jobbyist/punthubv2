@@ -55,6 +55,12 @@ const PURPOSES: [string, string, string, string][] = [
     "While your account is open; deleted when you delete your account",
   ],
   [
+    "Prize draw: referral entry",
+    "The Instagram or TikTok handle, or story or post link, you give us (3 to 300 characters), which platform you used, when you entered, and the number of new members who joined with your referral link",
+    "Your request (you register the entry yourself); our legitimate interest in checking entries and preventing fraud",
+    "While your account is open; deleted when you delete your account. Winners are announced by username only [attorney review]",
+  ],
+  [
     "Founding Member survey",
     "Your answers (ratings, what you expect, pricing view, Annual Pass interest, free-text comments), whether you want to enter the draw, and whether we may contact you about it",
     "Your consent (the survey and draw are optional)",
@@ -225,8 +231,8 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 28 November 2026 (version 2026-11-28-ads). Draft pending
-          attorney review.
+          <strong>Last updated:</strong> 30 November 2026 (version
+          2026-11-30-r27-launch-day-draw-referral). Draft pending attorney review.
         </p>
 
         <section>
@@ -317,6 +323,13 @@ function Privacy() {
               your privacy page
             </Link>{" "}
             or by using the unsubscribe link.
+          </p>
+          <p className="mt-3">
+            On 1 December 2026 at 09:00 SAST we send one email to every Founding Member to tell them
+            Puntr is live and what opens next. We send it whether or not you ticked marketing,
+            because it is about your own Founding Member number and benefits. It has an unsubscribe
+            link, we honour it, and we record that the email was sent. It is not repeated. [attorney
+            review]
           </p>
           <p className="mt-3">
             If you join as a Founding Member and ticked marketing, we also send you one welcome

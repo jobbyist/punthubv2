@@ -33,6 +33,7 @@ import { ProductTour } from "@/components/onboarding/product-tour";
 import { RouteProgress } from "@/components/motion/route-progress";
 import { RoutePrefetcher } from "@/components/motion/route-prefetcher";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
+import { LiveCopy } from "@/components/live-copy";
 import { LocaleProvider } from "@/lib/i18n/provider";
 import { detectLocale, detectLocaleOnClient } from "@/lib/i18n/locale";
 import { DEFAULT_LOCALE, type LocaleCode } from "@/locales/config";
@@ -295,6 +296,7 @@ function RootComponent() {
             <RoutePrefetcher />
             <MfaGate />
             <div className="puntr-app-frame flex min-h-dvh flex-col">
+              <LiveCopy />
               <ContextAwareTopStrip />
               <SiteHeader />
               <SecurityPrompt />

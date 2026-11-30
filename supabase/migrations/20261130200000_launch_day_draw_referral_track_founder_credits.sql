@@ -5,8 +5,8 @@
 --    enter: Pro opens on 14 Dec, so a Pro-only draw could not have had a single entry.
 -- 3. Two entry tracks. Founding track: sign up, make a Practice pick, submit the feedback survey (random). Referral track
 --    (members without a Founding number): share your referral link on an Instagram and/or TikTok story and register the
---    entry; ranked by qualified new members referred. Three winners: the top referrer plus random Founding entries; if the
---    referral track has no qualified entry, all three come from the Founding track.
+--    entry; ranked by qualified new members referred. Three winners (owner decision, 30 Nov): the two top referrers plus one
+--    random Founding entry; a track that cannot fill its places hands them to the other track.
 -- 4. Founding Members receive 30 Pay-As-You-Go credits on the 1st of every month at 00:00 SAST, from 1 Dec 2026.
 -- [attorney review] the split of the three prizes, the definition of a qualified referral and the tie-break are product
 -- defaults chosen on launch day; they are one function to change (admin_referral_draw_entries / admin_practice_draw_run).
@@ -166,7 +166,7 @@ revoke all on function public.admin_referral_draw_entries() from public, anon, a
 grant execute on function public.admin_referral_draw_entries() to service_role;
 
 -- ---------------------------------------------------------------------------
--- 3. Draw: no Pro requirement, closes 14 Dec, two tracks.
+-- 3. Draw: no Pro requirement, closes 14 Dec, two tracks (2 referral winners + 1 Founding winner).
 -- ---------------------------------------------------------------------------
 alter table public.practice_draw_log add column if not exists track text not null default 'founding'
   check (track in ('founding', 'referral'));
@@ -229,7 +229,7 @@ begin
   if v_f + v_r = 0 then
     raise exception 'no_entries' using errcode = 'P0001';
   end if;
-  if v_f + least(v_r, 1) < 3 then
+  if v_f + v_r < 3 then
     raise exception 'not_enough_entries' using errcode = 'P0001';
   end if;
 
@@ -237,19 +237,27 @@ begin
     track text, user_id uuid, username text, founding_number integer, email text, phone text
   ) on commit drop;
 
-  -- Referral track: the member with the most qualified referrals; a tie is settled at random.
+  -- Referral track: the two members with the most qualified referrals; a tie is settled at random.
   insert into _draw_winners
   select 'referral', r.user_id, r.username, null::integer, r.email, r.phone
   from public.admin_referral_draw_entries() r
   order by r.referrals desc, random()
-  limit 1;
+  limit 2;
 
-  -- Founding track: random, filling the remaining places (all three if the referral track had no entry).
+  -- Founding track: one random winner, plus any place the referral track could not fill.
   insert into _draw_winners
   select 'founding', e.user_id, e.username, e.founding_number, e.email, e.phone
   from public.admin_practice_draw_entries() e
   order by random()
-  limit 3 - (select count(*) from _draw_winners);
+  limit greatest(1, 3 - (select count(*) from _draw_winners));
+
+  -- Still short (the Founding track had too few entries): the next-ranked referrers fill the remaining places.
+  insert into _draw_winners
+  select 'referral', r.user_id, r.username, null::integer, r.email, r.phone
+  from public.admin_referral_draw_entries() r
+  where r.user_id not in (select w.user_id from _draw_winners w)
+  order by r.referrals desc, random()
+  limit greatest(0, 3 - (select count(*) from _draw_winners));
 
   if (select count(*) from _draw_winners) <> 3 then
     raise exception 'not_enough_entries' using errcode = 'P0001';

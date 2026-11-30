@@ -39,6 +39,12 @@ const PURPOSES: [string, string, string, string][] = [
     "Terwyl jou rekening oop is; geskrap wanneer jy jou rekening skrap",
   ],
   [
+    "Trekking: verwysingsinskrywing",
+    "Die Instagram- of TikTok-gebruikersnaam, of storie- of plasingskakel, wat jy aan ons gee (3 tot 300 karakters), watter platform jy gebruik het, wanneer jy ingeskryf het, en die aantal nuwe lede wat met jou verwysingskakel aangesluit het",
+    "Jou versoek (jy registreer die inskrywing self); ons wettige belang om inskrywings te kontroleer en bedrog te voorkom",
+    "Terwyl jou rekening oop is; geskrap wanneer jy jou rekening skrap. Wenners word slegs by gebruikersnaam aangekondig [attorney review]",
+  ],
+  [
     "Stigterslid-opname",
     "Jou antwoorde (graderings, wat jy verwag, mening oor pryse, belangstelling in die jaarpas, kommentaar in vrye teks), of jy aan die trekking wil deelneem, en of ons jou daaroor mag kontak",
     "Jou toestemming (die opname en trekking is opsioneel)",
@@ -196,8 +202,8 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 28 November 2026 (weergawe 2026-11-28-bookmaker-reviews).
-          Konsep wat op hersiening deur 'n prokureur wag.
+          <strong>Laas bygewerk:</strong> 30 November 2026 (weergawe
+          2026-11-30-r27-launch-day-draw-referral). Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 
         <section>
@@ -289,6 +295,13 @@ export function PrivacyAf() {
               jou privaatheidsbladsy
             </Link>{" "}
             of met die uitteken-skakel verander.
+          </p>
+          <p className="mt-3">
+            Op 1 Desember 2026 om 09:00 SAST stuur ons een e-pos aan elke stigterslid om te sê dat
+            Puntr aan die gang is en wat volgende oopgaan. Ons stuur dit of jy bemarking gemerk het
+            of nie, omdat dit oor jou eie stigtersnommer en voordele gaan. Dit het 'n
+            uitteken-skakel, ons eer dit, en ons teken aan dat die e-pos gestuur is. Dit word nie
+            herhaal nie. [attorney review]
           </p>
           <p className="mt-3">
             As jy as stigterslid aansluit en bemarking gemerk het, stuur ons jou ook kort nadat jy

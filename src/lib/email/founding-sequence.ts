@@ -227,7 +227,7 @@ export function renderPracticeEmail({ name, unsubscribeUrl }: SequenceInput): Ma
       lines: [
         "To be entered into the draw for a R500 OTT voucher, try Practice Mode at least once, then leave your feedback and tick the draw box. Both steps are needed.",
         "Founding Members enter this way; other members enter by sharing their referral link on an Instagram and/or TikTok story. 18+. One entry per member. T&Cs apply.",
-        "The draw closes at 23:59 SAST on 14 December 2026. Three winners are announced on 15 December 2026 on puntr.co.za and our social channels (by username only) and told by email or phone. Founding Member winners are picked at random by computer. There is no cash alternative.",
+        "The draw closes at 23:59 SAST on 14 December 2026. Three winners are announced on 15 December 2026 on puntr.co.za and our social channels (by username only) and told by email or phone. One Founding Member winner is picked at random by computer and two come from the referral track. There is no cash alternative.",
         "The full draw rules are on the feedback page.",
       ],
       link: { label: "Give feedback", url: tracked("/feedback", PRACTICE_CAMPAIGN) },

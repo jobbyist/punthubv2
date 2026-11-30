@@ -35,8 +35,8 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 28 November 2026 (version 2026-11-28-r26). Draft pending
-            attorney review.
+            <strong>Last Updated:</strong> 30 November 2026 (version
+            2026-11-30-r27-launch-day-draw-referral). Draft pending attorney review.
           </p>
 
           <Separator className="my-6" />
@@ -136,9 +136,9 @@ function Terms() {
                 A R500 OTT voucher prize draw (three winners) closing at 23:59 SAST on 14 December
                 2026, with winners announced on 15 December 2026. Founding Members enter through
                 Practice Mode and the feedback survey; other members enter by sharing their referral
-                link on an Instagram and/or TikTok story, and the member with the most qualified
-                referrals wins a place. The full draw rules are on the Feedback page [attorney
-                review].
+                link on an Instagram and/or TikTok story. Three winners are chosen: one Founding
+                Member drawn at random and the two members with the most qualified referrals. The
+                full draw rules are on the Feedback page [attorney review].
               </li>
               <li>Educational content and betting resources</li>
               <li>Links to licensed partners, marked &quot;Ad&quot;</li>

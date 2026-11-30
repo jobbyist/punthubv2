@@ -24,8 +24,9 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 23 November 2026 (weergawe 2026-11-23-r24). Konsep wat
-            op hersiening deur 'n prokureur wag.
+            <strong>Laas bygewerk:</strong> 30 November 2026 (weergawe
+            2026-11-30-r27-launch-day-draw-referral). Konsep wat op hersiening deur 'n prokureur
+            wag.
           </p>
 
           <Separator className="my-6" />
@@ -108,19 +109,36 @@ export function TermsAf() {
               <li>'n Bladsy om na te gaan dat 'n voorspelling nie verander is nie (/verify)</li>
               <li>Gratis stigterslidmaatskap vir die eerste 100 lede</li>
               <li>
-                'n Beperkte aanbod vir die Stigters-jaarpas: die eerste 20 stigterslede wat dit voor
-                31 Desember 2026 bespreek, kry 12 maande se Puntr Pro vir 'n eenmalige R299, vanaf 1
-                Desember 2026, sonder outomatiese hernuwing. Bespreking is gratis op Puntr. Ons
-                e-pos 'n veilige PayFast-betaalskakel; betaling moet binne 48 uur voltooi word,
-                anders verval die bespreking en word die plek vrygestel. Die jaarpas word eers
-                bevestig nadat betaling ontvang is. Soos maandelikse Puntr Pro sluit die jaarpas
-                KI-aksies in tot 'n billike-gebruik-limiet van 40 per maand en 15 per dag; ná die
-                limiet gebruik 'n KI-aksie betaal-soos-jy-gaan-krediete. Alle ander Pro-funksies is
-                nie beperk nie [attorney review]. Terugbetalings word op die Terugbetalings-bladsy
-                gedek. Suksesvolle verwysings kan 10–30% herhalende kommissie op kwalifiserende
-                Puntr Pro-intekeninkomste verdien ingevolge die afsonderlike verwysingsprogram se
-                voorwaardes. Kommissie is nie gebaseer op boekmakerdeposito's, insette, verliese of
-                winste nie.
+                'n Beperkte aanbod vir die Jaarpas: die eerste 20 lede wat dit voor 31 Desember 2026
+                bespreek, kry 12 maande se Puntr Pro vir 'n eenmalige R299, vanaf die dag wat Puntr
+                Pro op 14 Desember 2026 oopgaan, sonder outomatiese hernuwing. Bespreking is gratis
+                op Puntr. Ons e-pos 'n veilige PayFast-betaalskakel; betaling moet binne 48 uur
+                voltooi word, anders verval die bespreking en word die plek vrygestel. Die jaarpas
+                word eers bevestig nadat betaling ontvang is. Soos maandelikse Puntr Pro sluit die
+                jaarpas KI-aksies in tot 'n billike-gebruik-limiet van 40 per maand en 15 per dag;
+                ná die limiet gebruik 'n KI-aksie betaal-soos-jy-gaan-krediete. Alle ander
+                Pro-funksies is nie beperk nie [attorney review]. Terugbetalings word op die
+                Terugbetalings-bladsy gedek. Suksesvolle verwysings kan 10–30% herhalende kommissie
+                op kwalifiserende Puntr Pro-intekeninkomste verdien ingevolge die afsonderlike
+                verwysingsprogram se voorwaardes. Kommissie is nie gebaseer op boekmakerdeposito's,
+                insette, verliese of winste nie.
+              </li>
+              <li>
+                Puntr Pro, betaal-soos-jy-gaan-krediete (Beursie) en die KI-kenmerke gaan op 14
+                Desember 2026 oop. Stigterslede ontvang 30 betaal-soos-jy-gaan-krediete op die 1ste
+                van elke maand om 00:00 SAST, vanaf 1 Desember 2026. Toegekende krediete is nie
+                aankope nie, het geen kontantwaarde nie, kan nie na ander lede gestuur word nie en
+                word in die Beursie gebruik sodra dit oopgaan [attorney review: vervaldatum en
+                einddatum van die maandelikse toekenning is nie vasgestel nie].
+              </li>
+              <li>
+                'n R500 OTT-bewystrekking (drie wenners) wat om 23:59 SAST op 14 Desember 2026
+                sluit, met wenners wat op 15 Desember 2026 aangekondig word. Stigterslede neem deel
+                deur Oefenmodus en die terugvoervraelys; ander lede neem deel deur hul
+                verwysingskakel op 'n Instagram- en/of TikTok-storie te deel. Drie wenners word
+                gekies: een Stigterslid wat ewekansig getrek word en die twee lede met die meeste
+                gekwalifiseerde verwysings. Die volledige trekkingsreëls is op die Terugvoer-bladsy
+                [attorney review].
               </li>
               <li>Opvoedkundige inhoud en hulpbronne oor wed</li>
               <li>Skakels na gelisensieerde vennote, gemerk &quot;Advertensie&quot;</li>
@@ -155,8 +173,8 @@ export function TermsAf() {
               Puntr ontvang die bestelling- of intekeningverwysing, transaksieverwysing, bedrag,
               betalingstatus en toepaslike datums om die gekoopte diens te lewer, transaksies te
               rekonsilieer en ondersteuning te bied. Ons sien of stoor nie jou volle kaart- of
-              bankbesonderhede nie. Die Stigters-jaarpas is 'n eenmalige R299-betaling; om dit op
-              Puntr te bespreek is gratis en die veilige PayFast-skakel word per e-pos gestuur.
+              bankbesonderhede nie. Die Jaarpas is 'n eenmalige R299-betaling; om dit op Puntr te
+              bespreek is gratis en die veilige PayFast-skakel word per e-pos gestuur.
             </p>
             <p className={P}>
               <strong>Betaalmetodes:</strong> PayFast by Network is die huidige betaalopsie. Ozow
@@ -355,7 +373,7 @@ export function TermsAf() {
               geen geborgde vennootplasings aan jou gewys nie. Tensy betaalpunt anders aandui, hernu
               dit maandeliks totdat jy dit in jou Beursie kanselleer. Kansellasie stop toekomstige
               hernuwings, terwyl Pro-toegang tot die einde van die betaalde tydperk voortduur. Die
-              Stigters-jaarpas is 'n afsonderlike eenmalige R299-aanbod en hernu nie outomaties nie.
+              Jaarpas is 'n afsonderlike eenmalige R299-aanbod en hernu nie outomaties nie.
               Terugbetalings en betalingsnavrae word volgens die Terugbetalings-bladsy, die
               voorwaardes by betaalpunt en toepaslike wetgewing hanteer. Krediete wat ons vir
               promosies of toetsing toeken, is nie aankope nie en het geen kontantwaarde nie.
