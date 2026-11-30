@@ -50,6 +50,15 @@ export function FeedbackOperationsTab(){
    <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
     {Object.entries({Total:data?.metrics.total??0,Open:data?.metrics.open??0,Urgent:data?.metrics.urgent??0,Bugs:data?.metrics.bugs??0,Abuse:data?.metrics.abuse??0,Features:data?.metrics.featureRequests??0}).map(([label,value])=><div key={label} className="rounded-xl border border-border p-3"><p className="text-xs text-muted-foreground">{label}</p><p className="mt-1 text-2xl font-extrabold tabular-nums">{value}</p></div>)}
    </div>
+   <div className="mt-5 grid gap-4 border-t border-border pt-5 md:grid-cols-3">
+    <div><p className="text-xs text-muted-foreground">Average experience rating</p><p className="mt-1 text-2xl font-bold">{data?.insights.averageRating??"—"} <span className="text-xs font-normal text-muted-foreground">/ 5 · {data?.insights.ratedCount??0} ratings</span></p></div>
+    <div><p className="text-xs text-muted-foreground">Submissions · last 30 days</p><p className="mt-1 text-2xl font-bold">{data?.insights.last30Days??0}</p><p className="text-xs text-muted-foreground">{data?.insights.previous30Days??0} in the previous 30 days</p></div>
+    <div><p className="text-xs text-muted-foreground">Trend</p><p className="mt-1 text-sm font-semibold">{(data?.insights.last30Days??0)>(data?.insights.previous30Days??0)?"Feedback volume is increasing":(data?.insights.last30Days??0)<(data?.insights.previous30Days??0)?"Feedback volume is decreasing":"Feedback volume is steady"}</p></div>
+   </div>
+   <div className="mt-4 grid gap-4 md:grid-cols-2">
+    <div><h3 className="text-sm font-bold">Recurring feedback categories</h3><ul className="mt-2 space-y-2">{data?.insights.categories.map(x=><li key={x.name} className="flex justify-between gap-3 text-sm"><span className="capitalize">{pretty(x.name)}</span><span className="font-semibold tabular-nums">{x.count}</span></li>)}</ul></div>
+    <div><h3 className="text-sm font-bold">Most reported pages / features</h3><ul className="mt-2 space-y-2">{data?.insights.hotspots.map(x=><li key={x.name} className="flex justify-between gap-3 text-sm"><span>{x.name}</span><span className="font-semibold tabular-nums">{x.count}</span></li>)}</ul>{data?.insights.hotspots.length===0&&<p className="mt-2 text-xs text-muted-foreground">No affected areas identified yet.</p>}</div>
+   </div>
   </section>
   <section className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(360px,0.9fr)]">
    <div className={panel}>
