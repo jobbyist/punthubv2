@@ -88,6 +88,9 @@ begin
   where lower(f.competition)=lower(v_competition)
     and f.status='finished' and f.home_score is not null and f.away_score is not null
     and f.updated_at>v_snapshot_at
+    and case when extract(month from f.kickoff_at at time zone 'UTC')>=7
+      then extract(year from f.kickoff_at at time zone 'UTC')::integer::text
+      else (extract(year from f.kickoff_at at time zone 'UTC')::integer-1)::text end=v_season
     and not exists (select 1 from public.standings_applied sa where sa.fixture_id=f.id);
 
   if v_untracked>0 then raise exception 'finished_fixtures_missing_standings_ledger: %',v_untracked; end if;
@@ -150,12 +153,14 @@ begin
     if exists (
       select 1 from public.team_results tr
       where tr.competition_key=p_competition_key and tr.match_date=v_row.match_date
-        and lower(tr.home)=lower(v_row.home) and lower(tr.away)=lower(v_row.away)
+        and private.pfie_team_match_key(tr.home)=private.pfie_team_match_key(v_row.home)
+        and private.pfie_team_match_key(tr.away)=private.pfie_team_match_key(v_row.away)
     ) then
       if exists (
         select 1 from public.team_results tr
         where tr.competition_key=p_competition_key and tr.match_date=v_row.match_date
-          and lower(tr.home)=lower(v_row.home) and lower(tr.away)=lower(v_row.away)
+          and private.pfie_team_match_key(tr.home)=private.pfie_team_match_key(v_row.home)
+          and private.pfie_team_match_key(tr.away)=private.pfie_team_match_key(v_row.away)
           and (tr.home_score<>v_row.home_score or tr.away_score<>v_row.away_score)
       ) then raise exception 'team_results_score_conflict_for_fixture %',v_row.fixture_id; end if;
       update public.team_results tr
@@ -164,7 +169,8 @@ begin
         from unnest(tr.source_domains || v_row.source_domains) d(domain)
       )
       where tr.competition_key=p_competition_key and tr.match_date=v_row.match_date
-        and lower(tr.home)=lower(v_row.home) and lower(tr.away)=lower(v_row.away);
+        and private.pfie_team_match_key(tr.home)=private.pfie_team_match_key(v_row.home)
+        and private.pfie_team_match_key(tr.away)=private.pfie_team_match_key(v_row.away);
     else
       insert into public.team_results(competition_key,competition,match_date,home,away,home_score,away_score,source_domains)
       values(p_competition_key,v_competition,v_row.match_date,v_row.home,v_row.away,v_row.home_score,v_row.away_score,v_row.source_domains);
