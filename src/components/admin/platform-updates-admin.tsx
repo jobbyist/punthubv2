@@ -152,30 +152,40 @@ export function PlatformUpdatesTab() {
   const [showForm, setShowForm] = useState(false);
   const [saving, setSaving] = useState(false);
   const [syncing, setSyncing] = useState(false);
+  const [realtimeStatus, setRealtimeStatus] = useState<"connecting" | "live" | "reconnecting">("connecting");
 
   // Keep the admin tracker current when a task, audit event or merged-PR record changes.
   // The server function remains the only read path; realtime events merely invalidate the snapshot.
   useEffect(() => {
+    let refreshTimer: ReturnType<typeof setTimeout> | undefined;
+    const invalidateSnapshot = () => {
+      if (refreshTimer) clearTimeout(refreshTimer);
+      // Coalesce a task write and its audit-event insert into one fresh server snapshot.
+      refreshTimer = setTimeout(() => setTick((n) => n + 1), 180);
+    };
     const channel = supabase
       .channel("admin-platform-updates-live")
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "platform_implementation_tasks" },
-        () => setTick((n) => n + 1),
+        invalidateSnapshot,
       )
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "platform_implementation_task_events" },
-        () => setTick((n) => n + 1),
+        invalidateSnapshot,
       )
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "platform_updates" },
-        () => setTick((n) => n + 1),
+        invalidateSnapshot,
       )
-      .subscribe();
+      .subscribe((status) => {
+        setRealtimeStatus(status === "SUBSCRIBED" ? "live" : "reconnecting");
+      });
 
     return () => {
+      if (refreshTimer) clearTimeout(refreshTimer);
       void supabase.removeChannel(channel);
     };
   }, []);
@@ -290,6 +300,10 @@ export function PlatformUpdatesTab() {
             <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
               Search the merged pull-request history and manage the forward implementation queue
               from one admin workspace.
+            </p>
+            <p className="mt-2 inline-flex items-center gap-2 text-[11px] text-muted-foreground" role="status" aria-live="polite">
+              <span className={`size-1.5 rounded-full ${realtimeStatus === "live" ? "bg-emerald-500" : "bg-amber-500"}`} />
+              {realtimeStatus === "live" ? "Live database sync connected" : "Reconnecting live database sync…"}
             </p>
           </div>
           <div className="flex gap-2">
