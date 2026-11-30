@@ -30,7 +30,6 @@ function quotaHeaders(quota: QuotaDecision) {
     "X-RateLimit-Limit": String(quota.limit || GIPHY_HOURLY_LIMIT),
     "X-RateLimit-Remaining": String(Math.max(0, quota.remaining)),
     "X-RateLimit-Reset": String(Math.ceil(resetMs / 1000)),
-    "Retry-After": String(retryAfter),
   };
 }
 
@@ -91,7 +90,7 @@ export const Route = createFileRoute("/api/giphy")({
             },
             {
               status: 429,
-              headers: { ...headers, "Cache-Control": "no-store" },
+              headers: { ...headers, "Retry-After": headers["X-RateLimit-Reset"] ? String(Math.max(1, Math.ceil((new Date(quota.reset_at).getTime() - Date.now()) / 1000))) : "3600", "Cache-Control": "no-store" },
             },
           );
         }
