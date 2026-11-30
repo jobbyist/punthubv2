@@ -149,7 +149,7 @@ export function PfieLearningTab() {
                 <th className="py-2">Task</th>
                 <th>Source</th>
                 <th>Fixture</th>
-                <th>Training status</th>
+                <th>Corpus status</th>
                 <th>Label</th>
                 <th>Captured</th>
                 <th>Review</th>
