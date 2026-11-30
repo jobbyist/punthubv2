@@ -60,7 +60,8 @@ export function PfieOperationsTab() {
       </section>
       <section className={panel}>
         <h3 className="font-display text-lg font-bold">Scheduler status</h3>
-        <div className="mt-3 overflow-x-auto"><table className="w-full min-w-[42rem] text-sm"><thead className="text-left text-xs uppercase text-muted-foreground"><tr><th className="py-2">Job</th><th>Active</th><th>Schedule (UTC)</th><th>Last run</th><th>Last status</th><th>Next run</th></tr></thead><tbody className="divide-y divide-border">
+        <p className="mt-1 text-xs text-muted-foreground">Cron dispatch status confirms the scheduled HTTP request completed; the PFIE job ledger above is the source of truth for data-sync success or failure.</p>
+        <div className="mt-3 overflow-x-auto"><table className="w-full min-w-[42rem] text-sm"><thead className="text-left text-xs uppercase text-muted-foreground"><tr><th className="py-2">Job</th><th>Active</th><th>Schedule (UTC)</th><th>Last run</th><th>Last cron request</th><th>Next run (local)</th></tr></thead><tbody className="divide-y divide-border">
           {data.schedules.map((row) => <tr key={row.jobId}><td className="py-2">{row.name}</td><td>{row.active ? "Active" : "Paused"}</td><td className="font-mono text-xs">{row.schedule}</td><td className="text-xs">{row.lastRunAt ? formatDateTime(row.lastRunAt) : "—"}</td><td>{row.lastStatus ?? "—"}</td><td className="text-xs">{row.nextRunAt ? formatDateTime(row.nextRunAt) : "—"}</td></tr>)}
         </tbody></table></div>
       </section>
