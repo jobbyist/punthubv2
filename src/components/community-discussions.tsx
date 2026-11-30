@@ -283,8 +283,8 @@ export function CommunityDiscussions() {
       status: "published",
       is_ai_generated: false,
     }).select("id").single();
-    setPosting(false);
     if (error || !created) {
+      setPosting(false);
       toast.error(
         "Your post could not be published. Check that your account is verified and in good standing.",
       );
@@ -296,8 +296,11 @@ export function CommunityDiscussions() {
       setThreadMedia([]);
     } catch (mediaError) {
       console.error("community media upload failed", mediaError);
-      toast.error("Your discussion was published, but one or more attachments could not be saved.");
+      threadMedia.forEach((item) => { if (item.kind === "image") URL.revokeObjectURL(item.preview); });
+      setThreadMedia([]);
+      toast.error("Your discussion was published, but its attachments could not be saved.");
     }
+    setPosting(false);
     setTitle("");
     setBody("");
     toast.success("Discussion published.");
@@ -321,8 +324,8 @@ export function CommunityDiscussions() {
       status: "published",
       is_ai_generated: false,
     }).select("id").single();
-    setReplyBusy(null);
     if (error || !created) {
+      setReplyBusy(null);
       toast.error(
         "Your reply could not be published. Check that your account is verified and in good standing.",
       );
@@ -334,8 +337,11 @@ export function CommunityDiscussions() {
       setReplyMediaDrafts((current) => ({ ...current, [thread.id]: [] }));
     } catch (mediaError) {
       console.error("community reply media upload failed", mediaError);
-      toast.error("Your reply was published, but one or more attachments could not be saved.");
+      (replyMediaDrafts[thread.id] ?? []).forEach((item) => { if (item.kind === "image") URL.revokeObjectURL(item.preview); });
+      setReplyMediaDrafts((current) => ({ ...current, [thread.id]: [] }));
+      toast.error("Your reply was published, but its attachments could not be saved.");
     }
+    setReplyBusy(null);
     setReplyDrafts((current) => ({ ...current, [thread.id]: "" }));
     setReplyingTo(null);
     toast.success("Reply published.");
