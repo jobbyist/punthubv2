@@ -4,6 +4,9 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/components/session";
 import { cn } from "@/lib/utils";
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+const db = supabase as unknown as SupabaseClient;
 
 type Reaction = "like" | "love" | "haha" | "wow" | "sad" | "angry";
 type Target = "community_post" | "fixture_result";
@@ -31,7 +34,7 @@ export function ReactionBar({ targetType, targetId, compact = false }: {
   useEffect(() => {
     let active = true;
     const load = async () => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("social_reactions")
         .select("id,user_id,reaction")
         .eq("target_type", targetType)
@@ -75,16 +78,16 @@ export function ReactionBar({ targetType, targetId, compact = false }: {
     const existing = rows.find((row) => row.user_id === profile.id);
     if (existing?.reaction === value) {
       setRows((current) => current.filter((row) => row.user_id !== profile.id));
-      const { error } = await supabase.from("social_reactions").delete().eq("id", existing.id);
+      const { error } = await db.from("social_reactions").delete().eq("id", existing.id);
       if (error) { setRows(previous); toast.error("Reaction could not be removed."); }
     } else if (existing) {
       setRows((current) => current.map((row) => row.id === existing.id ? { ...row, reaction: value } : row));
-      const { error } = await supabase.from("social_reactions").update({ reaction: value }).eq("id", existing.id);
+      const { error } = await db.from("social_reactions").update({ reaction: value }).eq("id", existing.id);
       if (error) { setRows(previous); toast.error("Reaction could not be updated."); }
     } else {
       const optimistic = { id: `pending-${profile.id}`, user_id: profile.id, reaction: value };
       setRows((current) => [...current, optimistic]);
-      const { data, error } = await supabase.from("social_reactions")
+      const { data, error } = await db.from("social_reactions")
         .insert({ target_type: targetType, target_id: targetId, user_id: profile.id, reaction: value })
         .select("id,user_id,reaction").single();
       if (error) { setRows(previous); toast.error("Reaction could not be saved."); }
