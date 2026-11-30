@@ -223,6 +223,7 @@ export const STANDINGS_COMPETITIONS: Partial<
     ],
     // The EFL source remains first. Stat-Football is a trusted independent table with a combined GF:GA column.
     pages: [
+      "https://www.efl.com/competitions/efl-championship/",
       "https://www.efl.com/embeds/league-table/",
       "https://www.skysports.com/championship-table?dcmp=GameOn",
       "https://www.stat-football.com/en/t/eng20.php",
