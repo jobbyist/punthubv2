@@ -27,6 +27,7 @@ import {
   formatSpan,
   parseLine,
   parseOdds,
+  parseStake,
   pickErrorKey,
   validatePick,
   type Market,
@@ -46,6 +47,7 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
   const [selection, setSelection] = useState<string | null>(null);
   const [line, setLine] = useState("");
   const [odds, setOdds] = useState("");
+  const [stake, setStake] = useState("");
   const [confidence, setConfidence] = useState<number | null>(null);
   const [reasoning, setReasoning] = useState("");
   const [busy, setBusy] = useState(false);
@@ -57,6 +59,11 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
   const quotes = useReferenceOdds(fixture.id, Boolean(user));
   const reference = selection ? (quotes[`${market}:${selection}`] ?? null) : null;
   const typedOdds = parseOdds(odds);
+  const typedStake = parseStake(stake);
+  const estimatedReturn = typedOdds !== null && typedStake !== null ? typedOdds * typedStake : null;
+  const estimatedProfit = estimatedReturn !== null && typedStake !== null ? estimatedReturn - typedStake : null;
+  const formatCurrency = (amount: number) =>
+    new Intl.NumberFormat("en-ZA", { style: "currency", currency: "ZAR" }).format(amount);
   const unverified =
     reference && typedOdds !== null && isOddsUnverified(typedOdds, reference.price);
 
@@ -179,6 +186,7 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
     setSelection(null);
     setLine("");
     setOdds("");
+    setStake("");
     setConfidence(null);
     setReasoning("");
     onPosted();
@@ -337,6 +345,22 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
                 {t("form.oddsUnverifiedWarning", { price: formatOdds(reference.price) })}
               </p>
             ) : null}
+            <div className="space-y-1.5 pt-2">
+              <Label htmlFor="p-stake">{t("form.stake")}</Label>
+              <Input
+                id="p-stake"
+                inputMode="decimal"
+                placeholder="100.00"
+                value={stake}
+                onChange={(e) => setStake(e.target.value)}
+                className="tnum"
+                aria-describedby="p-stake-hint"
+              />
+              <p id="p-stake-hint" className="text-xs text-muted-foreground">{t("form.stakeHint")}</p>
+              {stake.trim() && typedStake === null ? (
+                <p className="text-xs text-destructive" role="status">{t("form.stakeInvalid")}</p>
+              ) : null}
+            </div>
           </div>
           <div className="space-y-1.5">
             <Label id="p-conf-label">{t("form.confidence")}</Label>
@@ -362,6 +386,22 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
             <p className="text-xs text-muted-foreground">{t("form.confidenceHint")}</p>
           </div>
         </div>
+
+        {estimatedReturn !== null && estimatedProfit !== null ? (
+          <section className="rounded-lg border border-primary/30 bg-primary/5 p-4" aria-live="polite">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("form.estimatedReturn")}</p>
+            <p className="mt-1 text-2xl font-bold tnum">{formatCurrency(estimatedReturn)}</p>
+            <div className="mt-3 flex flex-wrap justify-between gap-2 text-sm">
+              <span className="text-muted-foreground">{t("form.potentialProfit")}</span>
+              <strong className="tnum">{formatCurrency(estimatedProfit)}</strong>
+            </div>
+            <div className="mt-1 flex flex-wrap justify-between gap-2 text-sm">
+              <span className="text-muted-foreground">{t("form.stakeAmount")}</span>
+              <strong className="tnum">{formatCurrency(typedStake!)}</strong>
+            </div>
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{t("form.estimateDisclaimer")}</p>
+          </section>
+        ) : null}
 
         <div className="space-y-1.5">
           <Label htmlFor="p-reasoning">{t("form.reasoning")}</Label>
