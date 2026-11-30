@@ -509,3 +509,45 @@ No GitHub Actions run is used as a PR acceptance gate. Vercel exact-head Preview
 - Current launch-scope pending standings deltas: Championship 3; CAF Confederation Cup 2. Deferred Saudi Pro League/Liga Portugal ledger entries remain untouched.
 - Phase 6 tracker progress is 85%; it is not signed off. The remaining data blockers are explicit and must not be hidden by a READY deployment.
 - Parallel Q1 usage at this check: $14.374 spent, $185.626 remaining of the $200 shared hard allowance.
+
+
+### Phase 6 live production close-out — 1 December 2026
+
+**Production baseline:** main commit `4f9c98e06a8660019c94bf702c419d59e4f3eb35`; Vercel production deployment `dpl_8g8ByASJmzUmedFSDG8mmdQKB7u4` is `READY` and aliases the live Puntr domains. The deployed commit is a descendant of the merged Phase 6 recovery and verified-history migrations.
+
+**Merged Phase 6 implementation:**
+- PR #488 — operations observability, persisted standings freshness/pending-delta visibility, scheduler telemetry, and settlement-aware result polling.
+- PR #489 — bounded five-page Championship standings source configuration.
+- PR #490 — trusted-source fallback when the official EFL page is unavailable; canonical publisher de-duplication retained. Exact-head Vercel Preview was READY before merge.
+- PR #491 — canonical standings team identity corrections.
+- PR #492 — CAF `1º de Agosto` / `Primeiro de Agosto` identity alias.
+- PR #493 — service-role-only, audited standings delta reconciliation from accepted observations belonging to at least two canonical publishers.
+- PR #494 — service-role-only ingestion of independently verified PFIE fixture observations into `team_results`, with score-conflict protection and audit evidence.
+
+The PR #493 and #494 migrations were applied to production. The latest production deployment includes both merge commits.
+
+**Ten-competition production inventory:**
+- Persisted standings contain 223 teams across the ten launch competitions: PSL 16, EPL 20, Championship 24, La Liga 20, UCL 36, UECL 36, Bundesliga 18, Serie A 20, Ligue 1 18, and CAF Confederation Cup 15.
+- CAF remains correctly provisional at 15 confirmed clubs across four groups; Group C has three confirmed clubs while the postponed qualifier remains unresolved. No placeholder sixteenth club is invented.
+- The 42-day audit found 146 finished fixtures across the ten launch competitions; all 146 have final scores.
+- The standings correction ledger has zero pending rows across the ten launch competitions. Six deferred rows remain outside launch scope (five Saudi Pro League and one Liga Portugal); these were not modified.
+- Canonical `team_results` natural-match duplicate audit returned zero duplicates.
+- 95 verified fixture-result observation records were ingested or reconciled across the ten launch competitions: PSL 5, EPL 7, Championship 30, La Liga 1, UCL 3, UECL 11, Bundesliga 6, Serie A 16, Ligue 1 10, CAF CC 6. The ingestion requires exact fixture identity/date/score and two distinct canonical publishers; existing score conflicts abort rather than overwrite.
+- 29 of the 146 recent finished fixtures still have no exact canonical `team_results` counterpart: 15 currently have zero accepted publishers and 14 have only one. These are intentionally withheld; the two-publisher rule was not relaxed.
+
+**First-party learning pipeline after launch opened:**
+- The 1 December SAST production activity batch ingested 33 consented real-member events into 33 real-activity learning examples.
+- `pfie_training_dataset` now contains 95 approved, verified real-activity examples; `pfie_qa_dataset` contains 16 synthetic-session QA examples; `pfie_evaluation_dataset` contains zero verified synthetic-research labels.
+- Real activity remains the primary learning source. Synthetic sessions remain QA-only, synthetic research remains quarantined until independently verified, AI profiles are excluded, and the ingestion route preserves the consent/pseudonymisation controls.
+
+**Scheduler and budget verification:**
+- Production cron confirms active settlement every 2 minutes, the targeted settlement-results watchdog every 5 minutes, hourly standard results sync, scheduled fixture/archive/season jobs, and the ten PFIE scheduler records exposed by the Admin operations RPC.
+- The `sync-season` job remains bounded to four `max=3` passes/day. No provider ceilings were increased.
+- Shared Parallel allowance remains $200 through 31 March 2027. Metered usage at close-out is $14.614; $185.386 remains. Monthly family ceilings remain core $50, auxiliary $35, newsroom $50, synthetic $50.
+
+**Live exceptions — retained as post-launch monitoring items, not represented as passed:**
+- Several latest standings refresh attempts still fail source validation/extraction (Bundesliga, Championship, EPL, Ligue 1, Serie A, UCL and UECL). Persisted tables remain populated with the expected team counts and the launch-scope standings ledger has no pending corrections, but the next successful independent-source refresh must be monitored. Do not lower consensus or freshness validation to force a green run.
+- The 15–20 minute full-time-to-result-arrival objective is not yet proven. The prior two-pick sample settled 3m49s and 4m41s after score persistence, but source result arrival was 15h35m and 23h05m after estimated full-time. The system can process quickly after verified scores arrive; source publication latency remains the limiting factor.
+- The 29 single-source/unobserved recent results remain outside canonical history until independent evidence arrives.
+
+**Close-out decision:** Phase 6 implementation, release evidence, production migrations, learning ingestion and core launch-scope ledger checks are complete for live operation. The exceptions above remain visible and must be tracked as post-launch reliability work. No unverified score, missing CAF club, deferred competition, or unsupported settlement SLA is being declared complete.
