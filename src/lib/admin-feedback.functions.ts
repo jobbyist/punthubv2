@@ -180,10 +180,12 @@ export interface MyFeedbackItem {
 export const myFeedbackSubmissions=createServerFn({method:"GET"})
   .middleware([requireSupabaseAuth])
   .handler(async({context}):Promise<MyFeedbackItem[]>=>{
-    const email=typeof (context as Ctx & {claims?:{email?:string}}).claims?.email==="string"?(context as Ctx & {claims:{email:string}}).claims.email.toLowerCase():"";
-    if(!email) return [];
+    const userId=(context as Ctx).userId;
     const {supabaseAdmin}=await import("@/integrations/supabase/client.server");
-    const {data,error}=await supabaseAdmin.from("form_submissions").select("id,form,message,meta,status,priority,created_at,updated_at").eq("email",email).order("created_at",{ascending:false}).limit(100);
+    // Only records bound to this verified auth subject are visible; matching a user-entered email is not sufficient.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const db=supabaseAdmin as any;
+    const {data,error}=await db.from("form_submissions").select("id,form,message,meta,status,priority,created_at,updated_at").eq("user_id",userId).order("created_at",{ascending:false}).limit(100);
     if(error) throw error;
     const rows=data??[];
     const ids=rows.map(r=>r.id);
