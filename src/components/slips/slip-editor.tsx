@@ -1,4 +1,5 @@
 import { Camera, ClipboardPaste, Keyboard, Loader2, Plus, ShieldCheck, Trash2 } from "lucide-react";
+import { analytics } from "@/lib/analytics";
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -170,9 +171,11 @@ export function SlipEditor({
     setBusy(true);
     try {
       const id = await saveSlipDraft(draft, { userId, source, showStake, note, image });
+      analytics.slipCreated(source);
       if (publish) {
         try {
           const r = await publishSlip(id, confidence);
+          analytics.slipPublished(r.picks);
           toast.success(t("done.published", { count: r.picks }));
         } catch (e) {
           // The slip is saved as a draft; the member can fix it and publish from "My slips".
