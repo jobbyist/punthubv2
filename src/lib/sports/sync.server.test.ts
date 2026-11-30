@@ -34,9 +34,10 @@ describe("syncResults lookback", () => {
       },
     } as unknown as FixtureStore;
 
-    await syncResults(provider, store, now, { force: true, only: ["epl"] });
+    const report = await syncResults(provider, store, now, { force: true, only: ["epl"] });
 
     expect(received).toMatchObject({ force: true, only: ["epl"] });
+    expect(report.competitionKeys).toEqual(["epl"]);
   });
 
   it("passes a batch of unresolved fixtures into one targeted PFIE result lookup", async () => {
@@ -242,8 +243,9 @@ describe("syncResults lookback", () => {
       },
     } as unknown as FixtureStore;
 
-    await syncResults({ name: "pfie" } as SportsProvider, store, now);
+    const report = await syncResults({ name: "pfie" } as SportsProvider, store, now);
 
+    expect(report.competitionKeys).toEqual([]);
     expect(RESULTS_LOOKBACK_DAYS).toBe(30);
     expect(captured[0]?.toISOString()).toBe("2026-10-29T06:00:00.000Z");
   });
