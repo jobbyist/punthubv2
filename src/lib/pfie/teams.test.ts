@@ -1,0 +1,15 @@
+import { describe, expect, it } from "vitest";
+
+import { normaliseTeam } from "./teams";
+
+describe("CAF team identity", () => {
+  it("keeps FAR as part of FAR Rabat rather than stripping it as a publisher code", () => {
+    expect(normaliseTeam("FAR Rabat")).toBe("royal armed forces");
+    expect(normaliseTeam("AS FAR Rabat")).toBe("royal armed forces");
+  });
+
+  it("normalises the Réal Bamako accent consistently", () => {
+    expect(normaliseTeam("Réal Bamako")).toBe("real bamako");
+    expect(normaliseTeam("Real Bamako")).toBe("real bamako");
+  });
+});
