@@ -49,9 +49,9 @@ export const adminPfieOperations = createServerFn({ method: "GET" })
         .gte("created_at", since).order("created_at", { ascending: false }).limit(500),
       db.from("api_quota_limits").select("provider,daily_cap,monthly_cap,note").order("provider"),
       db.from("api_quota_reserves").select("provider,reserve_provider,feature,reserved_daily,reserved_monthly").order("provider"),
-      db.from("api_call_usage_attribution")
-        .select("provider,feature,calls,estimated_usd,last_call")
-        .gte("last_call", since).order("estimated_usd", { ascending: false }).limit(100),
+      db.from("api_call_events")
+        .select("provider,feature,estimated_cost_usd,claimed_at,status")
+        .gte("claimed_at", since).order("claimed_at", { ascending: false }).limit(2000),
       db.rpc("api_spend_period_status"),
       db.rpc("admin_pfie_scheduler_status"),
     ]);
@@ -91,8 +91,17 @@ export const adminPfieOperations = createServerFn({ method: "GET" })
       }
     }
     const usageRows = (attribution.data ?? []).filter((row) => String(row.feature).toLowerCase().includes("pfie"));
-    const totalCalls = usageRows.reduce((sum, row) => sum + Number(row.calls ?? 0), 0);
-    const totalSpend = usageRows.reduce((sum, row) => sum + Number(row.estimated_usd ?? 0), 0);
+    const usageByFeature = new Map<string, { provider: string; feature: string; calls: number; estimatedUsd: number; lastCall: string }>();
+    for (const row of usageRows) {
+      const feature = String(row.feature);
+      const item = usageByFeature.get(feature) ?? { provider: String(row.provider), feature, calls: 0, estimatedUsd: 0, lastCall: String(row.claimed_at) };
+      item.calls++;
+      item.estimatedUsd += Number(row.estimated_cost_usd ?? 0);
+      if (String(row.claimed_at) > item.lastCall) item.lastCall = String(row.claimed_at);
+      usageByFeature.set(feature, item);
+    }
+    const totalCalls = usageRows.length;
+    const totalSpend = usageRows.reduce((sum, row) => sum + Number(row.estimated_cost_usd ?? 0), 0);
     const spendRows = Array.isArray(spend.data) ? spend.data : spend.data ? [spend.data] : [];
     const parallelPeriod = (spendRows as Record<string, unknown>[]).find((row) => row["family"] === "parallel") ?? null;
     const scheduleRows = (schedules.data ?? []).map((row) => ({
@@ -114,10 +123,7 @@ export const adminPfieOperations = createServerFn({ method: "GET" })
         reason: row.reject_reason, createdAt: row.created_at, sourceUrl: row.source_url,
       })),
       rejectedReasons: [...rejected.entries()].map(([reason, count]) => ({ reason, count })).sort((a, b) => b.count - a.count),
-      usage: { calls: totalCalls, estimatedUsd: totalSpend, features: usageRows.slice(0, 12).map((row) => ({
-        provider: row.provider, feature: row.feature, calls: Number(row.calls ?? 0),
-        estimatedUsd: Number(row.estimated_usd ?? 0), lastCall: row.last_call,
-      })) },
+      usage: { calls: totalCalls, estimatedUsd: totalSpend, features: [...usageByFeature.values()].sort((a, b) => b.estimatedUsd - a.estimatedUsd).slice(0, 12) },
       quotas: (quotas.data ?? []).map((row) => ({
         provider: row.provider, dailyCap: row.daily_cap, monthlyCap: row.monthly_cap, note: row.note,
       })),
