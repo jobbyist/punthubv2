@@ -56,9 +56,10 @@ export function NotificationPreferences({ userId }: { userId: string }) {
           } as Preferences);
         }
       })
+      .catch(() => { if (active) toast.error("Could not load notification preferences."); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [userId]);
+  }, [userId, db]);
 
   async function save() {
     setSaving(true);
