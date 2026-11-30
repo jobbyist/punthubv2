@@ -13,6 +13,7 @@ export const adminPfieLearning = createServerFn({ method: "GET" })
       quarantined: number;
       excluded: number;
       routeQuality: number;
+      evaluationVerified: number;
       forecastPending: number;
       realActivity: number;
       syntheticExamples: number;
@@ -48,6 +49,7 @@ export const adminPfieLearning = createServerFn({ method: "GET" })
         quarantined,
         excluded,
         route,
+        evaluationVerified,
         forecast,
         realActivity,
         syntheticExamples,
@@ -59,7 +61,9 @@ export const adminPfieLearning = createServerFn({ method: "GET" })
         db
           .from("pfie_learning_examples")
           .select("id", { count: "exact", head: true })
-          .eq("training_status", "approved"),
+          .eq("training_status", "approved")
+          .eq("label_status", "verified")
+          .eq("source_kind", "real_activity_event"),
         db
           .from("pfie_learning_examples")
           .select("id", { count: "exact", head: true })
@@ -72,10 +76,19 @@ export const adminPfieLearning = createServerFn({ method: "GET" })
           .from("pfie_learning_examples")
           .select("id", { count: "exact", head: true })
           .eq("task_type", "route_quality")
+          .eq("source_kind", "synthetic_session")
           .eq("training_status", "approved"),
         db
           .from("pfie_learning_examples")
           .select("id", { count: "exact", head: true })
+          .eq("source_kind", "synthetic_research")
+          .eq("task_type", "forecast_evaluation")
+          .eq("training_status", "approved")
+          .eq("label_status", "verified"),
+        db
+          .from("pfie_learning_examples")
+          .select("id", { count: "exact", head: true })
+          .eq("source_kind", "synthetic_research")
           .eq("task_type", "forecast_evaluation")
           .eq("label_status", "pending_verification"),
         db
@@ -100,6 +113,7 @@ export const adminPfieLearning = createServerFn({ method: "GET" })
         quarantined,
         excluded,
         route,
+        evaluationVerified,
         forecast,
         realActivity,
         syntheticExamples,
@@ -113,6 +127,7 @@ export const adminPfieLearning = createServerFn({ method: "GET" })
         quarantined: quarantined.count ?? 0,
         excluded: excluded.count ?? 0,
         routeQuality: route.count ?? 0,
+        evaluationVerified: evaluationVerified.count ?? 0,
         forecastPending: forecast.count ?? 0,
         realActivity: realActivity.count ?? 0,
         syntheticExamples: syntheticExamples.count ?? 0,

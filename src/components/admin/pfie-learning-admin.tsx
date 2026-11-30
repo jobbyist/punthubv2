@@ -25,7 +25,7 @@ export function PfieLearningTab() {
     setBusy(id);
     try {
       await approvePfieLearningExample({ data: { id } });
-      toast.success("Verified example approved for the PFIE training dataset.");
+      toast.success("Verified outcome added to the PFIE evaluation dataset.");
       setNonce((n) => n + 1);
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Could not verify this example.");
@@ -56,7 +56,7 @@ export function PfieLearningTab() {
           Real, consented member activity is the primary PFIE learning source. Published pick
           actions and feature interactions become pseudonymous preference signals. Synthetic QA is
           secondary and diagnoses operational quality. Forecast research stays quarantined until
-          independent PFIE observations verify the final score; synthetic predictions are never
+          the PFIE result pipeline verifies final scores using two independent canonical publishers; synthetic predictions are never
           their own ground truth.
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -66,7 +66,7 @@ export function PfieLearningTab() {
             value={data.total}
             detail="Across current and future experiments"
           />
-          <Metric label="Approved" value={data.approved} detail="Verified and dataset-eligible" />
+          <Metric label="Approved real activity" value={data.approved} detail="Verified member signals eligible for behavioural training" />
           <Metric
             label="Quarantined"
             value={data.quarantined}
@@ -80,9 +80,9 @@ export function PfieLearningTab() {
             detail="Primary, consented learning source"
           />
           <Metric
-            label="Synthetic QA"
+            label="Synthetic QA / research"
             value={data.syntheticExamples}
-            detail="Secondary diagnostics and evaluation"
+            detail="Isolated from behavioural training"
           />
           <Metric
             label="Route QA"
@@ -92,8 +92,9 @@ export function PfieLearningTab() {
           <Metric
             label="Forecast pending"
             value={data.forecastPending}
-            detail="Needs two independent PFIE sources"
+            detail="Needs two independent canonical publishers"
           />
+          <Metric label="Verified forecast outcomes" value={data.evaluationVerified} detail="Ground-truth labels in the evaluation corpus" />
           <Metric label="Excluded" value={data.excluded} detail="Non-training session types" />
         </div>
         <Button className="mt-4" size="sm" variant="outline" onClick={() => setNonce((n) => n + 1)}>
@@ -148,7 +149,7 @@ export function PfieLearningTab() {
                 <th className="py-2">Task</th>
                 <th>Source</th>
                 <th>Fixture</th>
-                <th>Training status</th>
+                <th>Corpus status</th>
                 <th>Label</th>
                 <th>Captured</th>
                 <th>Review</th>
@@ -204,10 +205,7 @@ export function PfieLearningTab() {
         </div>
       </section>
       <p className="text-xs text-muted-foreground">
-        The approved dataset is exposed only to the service role through
-        public.pfie_training_dataset. Forecast approval requires at least two distinct
-        official/trusted PFIE source domains. This pipeline creates supervised data and evaluation
-        corpora; it does not silently fine-tune or replace a language model.
+        The behavioural training dataset contains real_activity_event records only. Verified synthetic_research labels are isolated in public.pfie_evaluation_dataset, while synthetic_session route checks remain in public.pfie_qa_dataset. These views are service-role-only. Forecast approval requires two independent canonical publisher identities in the corroborated team_results record. This pipeline creates supervised data and evaluation corpora; it does not silently fine-tune or replace a language model.
       </p>
     </div>
   );
