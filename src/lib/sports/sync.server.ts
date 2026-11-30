@@ -31,6 +31,8 @@ export interface SyncReport {
   calls: number;
   upserted: number;
   skipped: { key: string; reason: string }[];
+  /** PFIE competitions whose result observations were queried in this run. */
+  competitionKeys?: CompetitionKey[];
 }
 
 const DAY = 24 * 3600 * 1000;
@@ -52,7 +54,7 @@ export async function syncFixtures(
   // A finished fixture keeps its final score; the provider must not move it back to scheduled or live.
   const rows = fixtures.filter((f) => !finished.has(f.providerRef));
   if (rows.length) await store.upsert(rows);
-  return { ok: true, calls, upserted: rows.length, skipped };
+  return { ok: true, calls, upserted: rows.length, skipped, competitionKeys: only };
 }
 
 /**
@@ -113,7 +115,7 @@ export async function syncResults(
 ): Promise<SyncReport> {
   const since = new Date(now.getTime() - (options.priority ? 12 : RESULTS_LOOKBACK_DAYS) * DAY);
   const open = await store.openSince(since, now, options.priority ?? false);
-  if (open.length === 0) return { ok: true, calls: 0, upserted: 0, skipped: [] };
+  if (open.length === 0) return { ok: true, calls: 0, upserted: 0, skipped: [], competitionKeys: [] };
 
   const names = new Set(open.map((o) => o.competition));
   const only = activeCompetitions()
@@ -125,6 +127,7 @@ export async function syncResults(
       calls: 0,
       upserted: 0,
       skipped: [{ key: "csv", reason: "open fixtures are not from a provider competition" }],
+      competitionKeys: [],
     };
 
   // One provider call per competition. Rotate standard batches every 30-minute cron slot and priority
