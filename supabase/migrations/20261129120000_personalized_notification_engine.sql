@@ -58,7 +58,7 @@ alter table public.notifications
 create unique index if not exists notifications_source_event_unique
   on public.notifications(source_event_id) where source_event_id is not null;
 
-create unique index if not exists email_outbox_event_key_unique
+create unique index if not exists email_outbox_event_key_uidx
   on public.email_outbox(event_key) where event_key is not null;
 
 create table if not exists public.notification_channel_deliveries (
