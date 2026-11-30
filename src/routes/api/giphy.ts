@@ -36,7 +36,7 @@ export const Route = createFileRoute("/api/giphy")({
         }
 
         const url = new URL(request.url);
-        const query = (url.searchParams.get("q") ?? "").trim().replace(/\\s+/g, " ").slice(0, 80);
+        const query = (url.searchParams.get("q") ?? "").trim().replace(/\s+/g, " ").slice(0, 80);
         const endpoint = query
           ? "https://api.giphy.com/v1/gifs/search"
           : "https://api.giphy.com/v1/gifs/trending";
@@ -120,8 +120,8 @@ export const Route = createFileRoute("/api/giphy")({
                     const previewHost = new URL(gif.preview).hostname;
                     const originalHost = new URL(gif.url).hostname;
                     return (
-                      /^media[0-9]*\\.giphy\\.com$/.test(previewHost) &&
-                      /^media[0-9]*\\.giphy\\.com$/.test(originalHost)
+                      /^media[0-9]*\.giphy\.com$/.test(previewHost) &&
+                      /^media[0-9]*\.giphy\.com$/.test(originalHost)
                     );
                   } catch {
                     return false;
