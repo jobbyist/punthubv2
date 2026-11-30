@@ -13,6 +13,11 @@ describe("CAF team identity", () => {
     expect(normaliseTeam("Primeiro de Agosto")).toBe("primeiro de agosto");
   });
 
+  it("normalises the Club Sportif Sfaxien publisher name to CS Sfaxien", () => {
+    expect(normaliseTeam("Club Sportif Sfaxien")).toBe("cs sfaxien");
+    expect(normaliseTeam("CS Sfaxien")).toBe("cs sfaxien");
+  });
+
   it("normalises Black Bulls publisher aliases to the CAF table identity", () => {
     expect(normaliseTeam("Black Bulls Maputo")).toBe("black bulls");
     expect(normaliseTeam("Associação Black Bulls")).toBe("black bulls");
