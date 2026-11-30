@@ -303,3 +303,6 @@ where channel='in_app' and status='queued' and scheduled_at<=now();
 select cron.unschedule(jobid) from cron.job where jobname='personalized-matchday-notifications';
 select cron.schedule('personalized-matchday-notifications','*/15 * * * *',
   'select public.enqueue_followed_team_matchday_notifications();');
+select cron.unschedule(jobid) from cron.job where jobname='personalized-push-delivery';
+select cron.schedule('personalized-push-delivery','* * * * *',
+  $select public.invoke_cron('/api/cron/personalized-push');$);
