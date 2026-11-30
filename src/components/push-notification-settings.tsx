@@ -48,14 +48,18 @@ export function PushNotificationSettings() {
       if (enabled) {
         await disablePushNotifications();
         const db = supabase as unknown as SupabaseClient;
-        const { error } = await db.from("notification_preferences").upsert({ user_id: user?.id, push_enabled: false }, { onConflict: "user_id" });
+        const { error } = await db
+          .from("notification_preferences")
+          .upsert({ user_id: user?.id, push_enabled: false }, { onConflict: "user_id" });
         if (error) throw error;
         setEnabled(false);
         toast.success(t("pushNotifications.disabled"));
       } else {
         await enablePushNotifications();
         const db = supabase as unknown as SupabaseClient;
-        const { error } = await db.from("notification_preferences").upsert({ user_id: user?.id, push_enabled: true }, { onConflict: "user_id" });
+        const { error } = await db
+          .from("notification_preferences")
+          .upsert({ user_id: user?.id, push_enabled: true }, { onConflict: "user_id" });
         if (error) throw error;
         setEnabled(true);
         setPermission(Notification.permission);

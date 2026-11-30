@@ -11,7 +11,12 @@
 import { randomUUID } from "node:crypto";
 
 import { ProviderError } from "@/lib/content/http";
-import { withExtractCache, withSearchCache, type CacheEvent, type CacheStore } from "@/lib/parallel/cached";
+import {
+  withExtractCache,
+  withSearchCache,
+  type CacheEvent,
+  type CacheStore,
+} from "@/lib/parallel/cached";
 import { AllModelsFailed, createModelRouter } from "@/lib/content/model-router";
 import { canonicalUrl, cleanText, domainOf, isBlockedDomain } from "@/lib/content/research";
 import type { ExtractProvider, LlmProvider, SearchProvider } from "@/lib/content/types";
@@ -477,11 +482,7 @@ export interface PfieDeps {
   /** Persistent Parallel cache; cache wrappers are applied outside quota guards. */
   cache?: CacheStore | null;
   /** Set before each competition run so API claim events share the same competition/run context. */
-  setUsageContext?: (context: {
-    competition: string;
-    jobRunId: string;
-    feature?: string;
-  }) => void;
+  setUsageContext?: (context: { competition: string; jobRunId: string; feature?: string }) => void;
   /** Ordered model list; extraction prefers the high-allowance lite model. */
   models?: string[];
   dailyCap?: Record<string, number>;
@@ -530,7 +531,8 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
     deps.setUsageContext?.({
       competition: competition.key,
       jobRunId,
-      feature: priority && kind === "results" ? "pfie:settlement-priority" : "pfie:fixtures-results",
+      feature:
+        priority && kind === "results" ? "pfie:settlement-priority" : "pfie:fixtures-results",
     });
     const config = PFIE_SOURCES[competition.key];
     if (!config) return { fixtures: [], calls: 0, skipped: "no PFIE sources configured" };
@@ -566,22 +568,21 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
       const resultQueries = targetedResultQueries.length
         ? [...targetedResultQueries, ...config.queries.results.slice(0, 1)].slice(0, 5)
         : config.queries.results.slice(0, 5);
-      const hits = await searchProvider
-        .search({
-          objective:
-            kind === "fixtures"
-              ? `${competition.name} football fixtures from ${sastDate(from)} to ${sastDate(to)} with dates and ` +
-                `kick-off times. Prefer the official competition site and established sports news sites.`
-              : `${competition.name} football final scores for matches played from ${sastDate(from)} to ` +
-                `${today}. ${targetedMatches.length ? `Prioritise these outstanding matches: ${targetedMatches.join("; ")}. ` : ""}` +
-                `Prefer the official competition site and established sports news sites.`,
-          queries:
-            kind === "fixtures"
-              ? // Parallel Search takes at most 5 phrasings per call.
-                [...config.queries.fixtures, ...(ZONE_QUERIES[competition.key] ?? [])].slice(0, 5)
-              : resultQueries,
-          maxResults: 10,
-        });
+      const hits = await searchProvider.search({
+        objective:
+          kind === "fixtures"
+            ? `${competition.name} football fixtures from ${sastDate(from)} to ${sastDate(to)} with dates and ` +
+              `kick-off times. Prefer the official competition site and established sports news sites.`
+            : `${competition.name} football final scores for matches played from ${sastDate(from)} to ` +
+              `${today}. ${targetedMatches.length ? `Prioritise these outstanding matches: ${targetedMatches.join("; ")}. ` : ""}` +
+              `Prefer the official competition site and established sports news sites.`,
+        queries:
+          kind === "fixtures"
+            ? // Parallel Search takes at most 5 phrasings per call.
+              [...config.queries.fixtures, ...(ZONE_QUERIES[competition.key] ?? [])].slice(0, 5)
+            : resultQueries,
+        maxResults: 10,
+      });
       if (cachedSearchResponses > 0) {
         cachedSearchResponses--;
         calls--;
@@ -627,9 +628,7 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
       // 3. Extraction. Split long historical pages into bounded chunks so the combined Parallel input
       // (instructions + schema + source text) stays comfortably below the 20,000-character endpoint limit.
       const retryPreference = pfieRetryPreference(competition.key, kind);
-      const routerModels = retryPreference
-        ? [...new Set([...models, retryPreference])]
-        : models;
+      const routerModels = retryPreference ? [...new Set([...models, retryPreference])] : models;
       const usage = await deps.store.usageToday().catch(() => ({}) as Record<string, number>);
       const usedToday: Record<string, number> = {};
       for (const m of routerModels) {
@@ -643,7 +642,10 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
         stopOnQuota: true,
         ...(deps.sleep ? { sleep: deps.sleep } : {}),
         onAttempt: async (attempt) => {
-          console.info("pfie-model-attempt", JSON.stringify({ competition: competition.key, kind, ...attempt }));
+          console.info(
+            "pfie-model-attempt",
+            JSON.stringify({ competition: competition.key, kind, ...attempt }),
+          );
         },
       });
 

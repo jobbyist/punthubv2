@@ -17,13 +17,7 @@ export function PushNotificationPrompt() {
   const { bottom, blocked } = useOverlaySlot(show);
 
   useEffect(() => {
-    if (
-      loading ||
-      !profile ||
-      !supportsWebPush() ||
-      Notification.permission !== "default"
-    )
-      return;
+    if (loading || !profile || !supportsWebPush() || Notification.permission !== "default") return;
     let active = true;
     try {
       if (Number(localStorage.getItem(DISMISS_KEY) || 0) > Date.now()) return;

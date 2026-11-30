@@ -16,9 +16,7 @@ describe("Newsroom quota mapping", () => {
     );
 
     expect(usage["parallel-chat:medium"]).toBe(351);
-    expect(
-      modelQuotaOptions(["parallel-medium", "parallel-low"], usage),
-    ).toEqual({
+    expect(modelQuotaOptions(["parallel-medium", "parallel-low"], usage)).toEqual({
       usedToday: { "parallel-medium": 351, "parallel-low": 246 },
       dailyCap: { "parallel-medium": 18, "parallel-low": 500 },
     });
@@ -29,9 +27,7 @@ describe("Newsroom quota mapping", () => {
       [{ provider: "gemini:gemini-3.8-flash", calls: 4, refused: 2 }],
       [],
     );
-    expect(
-      modelQuotaOptions(["gemini-3.8-flash"], usage, { "gemini-3.8-flash": 20 }),
-    ).toEqual({
+    expect(modelQuotaOptions(["gemini-3.8-flash"], usage, { "gemini-3.8-flash": 20 })).toEqual({
       usedToday: { "gemini-3.8-flash": 6 },
       dailyCap: { "gemini-3.8-flash": 20 },
     });

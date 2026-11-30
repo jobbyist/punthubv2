@@ -3,7 +3,11 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
-import { completedMatchCounts, dedupeCompletedMatches, type CompletedMatchEvidence } from "./history";
+import {
+  completedMatchCounts,
+  dedupeCompletedMatches,
+  type CompletedMatchEvidence,
+} from "./history";
 import type { SyncStatusRow, TablesStore } from "./tables";
 import type { StandingRow } from "./standings";
 
@@ -16,7 +20,8 @@ async function canonicalCompetitionTeams(competition: string): Promise<string[]>
     .eq("competition", competition)
     .order("synced_at", { ascending: false })
     .limit(200);
-  if (standingsError) throw new Error(`league_standings team identities: ${standingsError.message}`);
+  if (standingsError)
+    throw new Error(`league_standings team identities: ${standingsError.message}`);
   const rows = (standings ?? []) as { team: string; season: string; synced_at: string }[];
   if (rows.length) {
     const latestSeason = rows[0]!.season;
@@ -92,9 +97,15 @@ export function createTablesStore(): TablesStore {
         day: "2-digit",
       });
       const rows: CompletedMatchEvidence[] = [
-        ...((fixtures.data ?? []) as {
-          home: string; away: string; kickoff_at: string; home_score: number; away_score: number;
-        }[]).map((r) => ({
+        ...(
+          (fixtures.data ?? []) as {
+            home: string;
+            away: string;
+            kickoff_at: string;
+            home_score: number;
+            away_score: number;
+          }[]
+        ).map((r) => ({
           matchDate: dateInSast.format(new Date(r.kickoff_at)),
           home: r.home,
           away: r.away,
@@ -102,9 +113,15 @@ export function createTablesStore(): TablesStore {
           awayScore: r.away_score,
           kickoffAt: r.kickoff_at,
         })),
-        ...((history.data ?? []) as {
-          home: string; away: string; match_date: string; home_score: number; away_score: number;
-        }[]).map((r) => ({
+        ...(
+          (history.data ?? []) as {
+            home: string;
+            away: string;
+            match_date: string;
+            home_score: number;
+            away_score: number;
+          }[]
+        ).map((r) => ({
           matchDate: r.match_date,
           home: r.home,
           away: r.away,
@@ -143,9 +160,15 @@ export function createTablesStore(): TablesStore {
         day: "2-digit",
       });
       const rows: CompletedMatchEvidence[] = [
-        ...((fixtures.data ?? []) as {
-          home: string; away: string; kickoff_at: string; home_score: number; away_score: number;
-        }[]).map((r) => ({
+        ...(
+          (fixtures.data ?? []) as {
+            home: string;
+            away: string;
+            kickoff_at: string;
+            home_score: number;
+            away_score: number;
+          }[]
+        ).map((r) => ({
           matchDate: dateInSast.format(new Date(r.kickoff_at)),
           home: r.home,
           away: r.away,
@@ -153,9 +176,15 @@ export function createTablesStore(): TablesStore {
           awayScore: r.away_score,
           kickoffAt: r.kickoff_at,
         })),
-        ...((history.data ?? []) as {
-          home: string; away: string; match_date: string; home_score: number; away_score: number;
-        }[]).map((r) => ({
+        ...(
+          (history.data ?? []) as {
+            home: string;
+            away: string;
+            match_date: string;
+            home_score: number;
+            away_score: number;
+          }[]
+        ).map((r) => ({
           matchDate: r.match_date,
           home: r.home,
           away: r.away,
@@ -163,7 +192,10 @@ export function createTablesStore(): TablesStore {
           awayScore: r.away_score,
         })),
       ];
-      return dedupeCompletedMatches(rows, await canonicalCompetitionTeams("CAF Confederation Cup")).map((row) => ({
+      return dedupeCompletedMatches(
+        rows,
+        await canonicalCompetitionTeams("CAF Confederation Cup"),
+      ).map((row) => ({
         home: row.home,
         away: row.away,
         kickoffAt: row.kickoffAt ?? `${row.matchDate}T12:00:00.000Z`,

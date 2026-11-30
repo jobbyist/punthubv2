@@ -180,7 +180,9 @@ export async function runContentJob(deps: PipelineDeps, options: RunOptions): Pr
         }
         const effort = /^parallel-(low|medium|high)$/.exec(a.model)?.[1];
         const provider = effort ? `parallel-chat:${effort}` : `gemini:${a.model}`;
-        await store.countUsage(provider, a.outcome === "ok" ? "ok" : "error").catch(() => undefined);
+        await store
+          .countUsage(provider, a.outcome === "ok" ? "ok" : "error")
+          .catch(() => undefined);
         if (a.outcome !== "ok")
           await log("model", "warn", `${a.model} failed: ${a.outcome}`, a.detail);
       },

@@ -242,8 +242,14 @@ describe("EFL Championship source configuration", () => {
     expect(pages).toContain("https://www.skysports.com/championship-table?dcmp=GameOn");
     expect(pages).toContain("https://www.bbc.com/sport/football/championship/table");
     expect(pages).toContain("https://www.stat-football.com/en/t/eng20.php");
-    expect(queries.some((query) => query.includes("site:bbc.com/sport/football/championship/table"))).toBe(true);
-    expect(queries.some((query) => query.includes("site:flashscore.com/football/england/championship/standings"))).toBe(true);
+    expect(
+      queries.some((query) => query.includes("site:bbc.com/sport/football/championship/table")),
+    ).toBe(true);
+    expect(
+      queries.some((query) =>
+        query.includes("site:flashscore.com/football/england/championship/standings"),
+      ),
+    ).toBe(true);
     expect(pages).not.toContain("https://www.cbssports.com/soccer/efl-championship/standings/");
     expect(pages).not.toContain("https://www.sportsmole.co.uk/football/championship/table.html");
   });
@@ -907,8 +913,11 @@ describe("CAF Confederation Cup group validation", () => {
 
 describe("tableRegression", () => {
   it("ignores a source-specific league label for single-table team identity", () => {
-    const previous = validateTables(raw(1), [page("old.com", "trusted", 1, lines)], 4).tables[0]!.rows
-      .map((row) => ({ ...row, group: "" }));
+    const previous = validateTables(
+      raw(1),
+      [page("old.com", "trusted", 1, lines)],
+      4,
+    ).tables[0]!.rows.map((row) => ({ ...row, group: "" }));
     const candidate = previous.map((row) => ({ ...row, group: "Betway Premiership" }));
     expect(tableRegression(candidate, previous)).toBeNull();
   });
@@ -1820,7 +1829,9 @@ describe("official standings fallback", () => {
     expect(records.at(-1)?.ok).toBe(true);
     // The invalid official table is rejected in the first pass and the two independent sources verify
     // the table, so the separate secondary pass is not needed.
-    expect(records.at(-1)?.meta["sourceFailures"]).toContain("1@premierleague.com:team_count_19_expected_20");
+    expect(records.at(-1)?.meta["sourceFailures"]).toContain(
+      "1@premierleague.com:team_count_19_expected_20",
+    );
     expect(records.at(-1)?.meta["sources"]).toEqual(["bbc.com", "skysports.com"]);
     expect(records.at(-1)?.meta["sourceCount"]).toBeGreaterThanOrEqual(2);
   });
@@ -1970,14 +1981,21 @@ describe("plain-text standings source parsing", () => {
   });
 
   it("extracts a fresh source-page update date when the page omits the year", () => {
-    expect(extractStandingsTableDate("Last updated: 27 November, 8:00pm", new Date("2026-11-28T11:00:00Z"))).toEqual({
+    expect(
+      extractStandingsTableDate(
+        "Last updated: 27 November, 8:00pm",
+        new Date("2026-11-28T11:00:00Z"),
+      ),
+    ).toEqual({
       date: "2026-11-27",
       quote: "Last updated: 27 November, 8:00pm",
     });
   });
 
   it("extracts ISO update dates", () => {
-    expect(extractStandingsTableDate("Updated 2026-11-28", new Date("2026-11-28T11:00:00Z"))?.date).toBe("2026-11-28");
+    expect(
+      extractStandingsTableDate("Updated 2026-11-28", new Date("2026-11-28T11:00:00Z"))?.date,
+    ).toBe("2026-11-28");
   });
 });
 
@@ -1991,11 +2009,19 @@ describe("source-specific standings formatting", () => {
       "| 3 | Wolves | 17 | 10 | 4 | 3 | 31~~:~~19 | +12 | 34 |",
       "| 4 | Birmingham City | 17 | 9 | 5 | 3 | 30~~:~~15 | +15 | 32 |",
     ].join("\n");
-    expect(parseStandingsMarkdown(source, 3)?.[0]).toMatchObject({ goalsFor: 34, goalsAgainst: 22 });
+    expect(parseStandingsMarkdown(source, 3)?.[0]).toMatchObject({
+      goalsFor: 34,
+      goalsAgainst: 22,
+    });
   });
 
   it("recognises ordinal dates on source pages", () => {
-    expect(extractStandingsTableDate("Last Updated 27th November 2026 at 21:53", new Date("2026-11-28T11:00:00Z"))?.date).toBe("2026-11-27");
+    expect(
+      extractStandingsTableDate(
+        "Last Updated 27th November 2026 at 21:53",
+        new Date("2026-11-28T11:00:00Z"),
+      )?.date,
+    ).toBe("2026-11-27");
   });
 });
 
@@ -2011,7 +2037,14 @@ describe("ranked source tables with separate team and position cells", () => {
     ].join("\n");
     const rows = parseStandingsMarkdown(sky, 2);
     expect(rows).toHaveLength(4);
-    expect(rows?.[0]).toMatchObject({ position: 1, team: "Middlesbrough", played: 18, goalsFor: 34, goalsAgainst: 22, points: 35 });
+    expect(rows?.[0]).toMatchObject({
+      position: 1,
+      team: "Middlesbrough",
+      played: 18,
+      goalsFor: 34,
+      goalsAgainst: 22,
+      points: 35,
+    });
   });
 });
 
@@ -2047,25 +2080,40 @@ describe("plain-text live standings source layouts", () => {
 
 describe("flattened Parallel Extract standings payloads", () => {
   it("parses flattened Sky Sports rows with badge labels and escaped goal differences", () => {
-    const flat = "EFL Championship Table Last updated: 27 November, 9:37pm Position Team Team Pl Played W Won D Drawn L Lost F Goals For A Goals Against GD Goal Difference Pts Points --- --- --- --- --- --- --- --- --- --- 1 Team Badge Middlesbrough 18 10 5 3 34 22 \\+12 35 2 Team Badge Stoke City 17 11 2 4 27 19 \\+8 35 3 Team Badge Wolverhampton Wanderers 17 10 4 3 31 19 \\+12 34 4 Team Badge Birmingham City 17 9 5 3 30 15 \\+15 32";
+    const flat =
+      "EFL Championship Table Last updated: 27 November, 9:37pm Position Team Team Pl Played W Won D Drawn L Lost F Goals For A Goals Against GD Goal Difference Pts Points --- --- --- --- --- --- --- --- --- --- 1 Team Badge Middlesbrough 18 10 5 3 34 22 \\+12 35 2 Team Badge Stoke City 17 11 2 4 27 19 \\+8 35 3 Team Badge Wolverhampton Wanderers 17 10 4 3 31 19 \\+12 34 4 Team Badge Birmingham City 17 9 5 3 30 15 \\+15 32";
     const rows = parseStandingsMarkdown(flat, 2);
     expect(rows).toHaveLength(4);
-    expect(rows?.[0]).toMatchObject({ team: "Middlesbrough", played: 18, goalsFor: 34, goalsAgainst: 22, points: 35 });
+    expect(rows?.[0]).toMatchObject({
+      team: "Middlesbrough",
+      played: 18,
+      goalsFor: 34,
+      goalsAgainst: 22,
+      points: 35,
+    });
     expect(rows?.[2]?.team).toBe("Wolverhampton Wanderers");
   });
 
   it("parses flattened Stat-Football combined goals with strike-through wrappers", () => {
-    const flat = "EFL Championship table 2026/27 season updated 2026-11-28 Overall Home Away The EFL Championship table covers 24 clubs over 18 matches each. Points run three for a win and one for a draw. Club P W D L Goals GD Pts --- --- --- --- --- --- --- 1 Middlesbrough 18 10 5 3 34 ~~:~~ 22 \\+12 35 2 Stoke City 17 11 2 4 27 ~~:~~ 19 \\+8 35 3 Wolverhampton Wanderers 17 10 4 3 31 ~~:~~ 19 \\+12 34 4 Birmingham City 17 9 5 3 30 ~~:~~ 15 \\+15 32 Top of the table";
+    const flat =
+      "EFL Championship table 2026/27 season updated 2026-11-28 Overall Home Away The EFL Championship table covers 24 clubs over 18 matches each. Points run three for a win and one for a draw. Club P W D L Goals GD Pts --- --- --- --- --- --- --- 1 Middlesbrough 18 10 5 3 34 ~~:~~ 22 \\+12 35 2 Stoke City 17 11 2 4 27 ~~:~~ 19 \\+8 35 3 Wolverhampton Wanderers 17 10 4 3 31 ~~:~~ 19 \\+12 34 4 Birmingham City 17 9 5 3 30 ~~:~~ 15 \\+15 32 Top of the table";
     const rows = parseStandingsMarkdown(flat, 3);
     expect(rows).toHaveLength(4);
-    expect(rows?.[0]).toMatchObject({ team: "Middlesbrough", goalsFor: 34, goalsAgainst: 22, points: 35 });
+    expect(rows?.[0]).toMatchObject({
+      team: "Middlesbrough",
+      goalsFor: 34,
+      goalsAgainst: 22,
+      points: 35,
+    });
   });
 });
 
 describe("standings source group normalisation", () => {
   it("normalises arbitrary source labels for single-table competitions", () => {
     expect(normaliseStandingsGroup("overall", "EFL Championship", false)).toBe("EFL Championship");
-    expect(normaliseStandingsGroup("EFL Championship", "EFL Championship", false)).toBe("EFL Championship");
+    expect(normaliseStandingsGroup("EFL Championship", "EFL Championship", false)).toBe(
+      "EFL Championship",
+    );
   });
   it("preserves named groups for multi-group competitions", () => {
     expect(normaliseStandingsGroup("Group A", "CAF Confederation Cup", true)).toBe("Group A");

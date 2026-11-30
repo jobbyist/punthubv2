@@ -18,18 +18,25 @@ export async function createSportsProvider(
     let usageContext: { competition?: string; jobRunId?: string; feature?: string } = {};
     const claim = await createQuotaClaim("pfie:fixtures-results", () => usageContext);
     const cache = await createCacheStore().catch((error: unknown) => {
-      console.warn("pfie: Parallel cache unavailable; using in-process request deduplication only", error);
+      console.warn(
+        "pfie: Parallel cache unavailable; using in-process request deduplication only",
+        error,
+      );
       return null;
     });
     const cachedLlm = withLlmCache(
       guardLlm(createParallelResponses(parallelKey, {}, { effort: "low" }), claim),
       cache,
       "results",
-      (event) => console.info("pfie-cache", JSON.stringify({
-        competition: usageContext.competition ?? null,
-        job: "fixtures-results",
-        ...event,
-      })),
+      (event) =>
+        console.info(
+          "pfie-cache",
+          JSON.stringify({
+            competition: usageContext.competition ?? null,
+            job: "fixtures-results",
+            ...event,
+          }),
+        ),
     );
     return createPfieProvider({
       search: guardSearch(createParallelSearch(parallelKey), claim),

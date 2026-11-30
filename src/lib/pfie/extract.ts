@@ -208,10 +208,7 @@ function matchEvidenceOnPage(
     const index = page.indexOf(h, from);
     if (index < 0) return false;
     const excerptStart = Math.max(0, index - 120);
-    const excerpt = page.slice(
-      excerptStart,
-      Math.min(page.length, index + h.length + 360),
-    );
+    const excerpt = page.slice(excerptStart, Math.min(page.length, index + h.length + 360));
     if (excerpt.includes(a) && scoreVariants.some((variant) => excerpt.includes(variant)))
       return true;
 

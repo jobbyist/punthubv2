@@ -50,18 +50,25 @@ export const Route = createFileRoute("/api/cron/sync-tables")({
           const parallelKey = env["PARALLEL_API_KEY"]!.trim();
           const pfieStore = createPfieStore();
           const cache = await createCacheStore().catch((error: unknown) => {
-            console.warn("pfie: Parallel cache unavailable for standings/history; using in-process deduplication only", error);
+            console.warn(
+              "pfie: Parallel cache unavailable for standings/history; using in-process deduplication only",
+              error,
+            );
             return null;
           });
           const cachedLlm = withLlmCache(
             guardLlm(createParallelResponses(parallelKey, {}, { effort: "low" }), claim),
             cache,
             "tables",
-            (event) => console.info("pfie-cache", JSON.stringify({
-              competition: usageContext.competition ?? null,
-              job: "tables",
-              ...event,
-            })),
+            (event) =>
+              console.info(
+                "pfie-cache",
+                JSON.stringify({
+                  competition: usageContext.competition ?? null,
+                  job: "tables",
+                  ...event,
+                }),
+              ),
           );
           const report = await runTablesSync(
             {
