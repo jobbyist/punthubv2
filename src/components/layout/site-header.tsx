@@ -453,6 +453,10 @@ export function SiteHeader() {
                   label={t("header.privacy")}
                   onSelect={() => navigate({ to: "/account/privacy" })}
                 />
+                <DropdownMenuSeparator />
+                <DropdownMenuLabel className="px-2 pb-1 pt-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Help & feedback</DropdownMenuLabel>
+                <MenuItem icon={MessageSquare} label="Send feedback or suggestions" onSelect={() => navigate({ to: "/feedback" })} />
+                <MenuItem icon={Bug} label="Report a bug or abuse" onSelect={() => navigate({ to: "/feedback" })} />
                 {isAdmin && (
                   <MenuItem
                     icon={LayoutDashboard}
