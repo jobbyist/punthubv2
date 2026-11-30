@@ -56,7 +56,7 @@ export const adminPfieOperations = createServerFn({ method: "GET" })
     const db = await requireAdmin(context as { supabase: SupabaseClient; userId: string });
     if (!db) return null;
     const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-    const [runs, observations, quotas, reserves, attribution, spend, schedules] = await Promise.all([
+    const [runs, observations, quotas, reserves, attribution, spend, schedules, snapshots, pending] = await Promise.all([
       db.from("pfie_runs")
         .select("id,competition,kind,started_at,ok,error,model,accepted_count,rejected_count")
         .gte("started_at", since).order("started_at", { ascending: false }).limit(1500),
@@ -93,7 +93,8 @@ export const adminPfieOperations = createServerFn({ method: "GET" })
       if (!item) {
         item = { kind: row.kind, competition: row.competition, total: 0, successes: 0,
           failures: 0, consecutiveFailures: 0, lastAttempt: row.started_at,
-          lastSuccess: null, lastError: null };
+          lastSuccess: null, lastError: null, snapshotTeams: null, snapshotSeason: null,
+          snapshotAgeHours: null, pendingRefreshes: 0 };
         grouped.set(key, item);
       }
       item.total++;
