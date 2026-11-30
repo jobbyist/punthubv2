@@ -134,7 +134,8 @@ export const adminUpdateFeedback = createServerFn({method:"POST"})
         updated_at:new Date().toISOString(),
       }).eq("submission_id",data.id);
     }
-    if(data.notifyUser&&before.email){
+    const followUpAllowed=meta["follow_up_requested"]==="yes"||meta["contact_ok"]==="yes";
+    if(data.notifyUser&&before.email&&followUpAllowed){
       try{
         const {sendViaResend}=await import("@/lib/email/resend.server");
         const status=data.status??before.status;
