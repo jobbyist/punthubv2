@@ -24,6 +24,7 @@ import { PracticeDrawTab } from "@/components/admin/practice-draw-admin";
 import { NotificationBanner } from "@/components/admin/launch-panel";
 import { SyntheticExperimentTab } from "@/components/admin/synthetic-experiment-admin";
 import { PfieLearningTab } from "@/components/admin/pfie-learning-admin";
+import { PfieOperationsTab } from "@/components/admin/pfie-operations-admin";
 import { ApiUsageTab } from "@/components/admin/api-usage-admin";
 import { PlatformUpdatesTab } from "@/components/admin/platform-updates-admin";
 import { EndorsementsTab } from "@/components/admin/endorsements-admin";
@@ -136,7 +137,7 @@ function Admin() {
                       <optgroup key={group.label} label={group.label}>
                         {group.items.map((key) => (
                           <option key={key} value={key}>
-                            {key === "pfieLearning" ? "PFIE Learning" : t(`tabs.${key}`)}
+                            {key === "pfieLearning" ? "PFIE Operations & Learning" : t(`tabs.${key}`)}
                           </option>
                         ))}
                       </optgroup>
@@ -215,7 +216,10 @@ function Admin() {
                     <SyntheticExperimentTab />
                   </TabsContent>
                   <TabsContent value="pfieLearning" className="mt-0">
-                    <PfieLearningTab />
+                    <div className="space-y-5">
+                      <PfieOperationsTab />
+                      <PfieLearningTab />
+                    </div>
                   </TabsContent>
                   <TabsContent value="log" className="mt-0">
                     <ActionLogTab />

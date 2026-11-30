@@ -1,0 +1,180 @@
+import { createServerFn } from "@tanstack/react-start";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+
+const LAUNCH_COMPETITIONS = new Set([
+  "psl", "epl", "championship", "laliga", "ucl", "uecl",
+  "bundesliga", "seriea", "ligue1", "caf-cc",
+]);
+
+function nextCronRun(expression: string, from = new Date()): string | null {
+  const fields = expression.trim().split(/\s+/);
+  if (fields.length !== 5 || fields.slice(2).some((field) => field !== "*")) return null;
+  const parse = (field: string, max: number) => {
+    if (field === "*") return Array.from({ length: max + 1 }, (_, i) => i);
+    if (field.startsWith("*/")) {
+      const step = Number(field.slice(2));
+      return Number.isInteger(step) && step > 0
+        ? Array.from({ length: Math.ceil((max + 1) / step) }, (_, i) => i * step).filter((n) => n <= max)
+        : [];
+    }
+    return field.split(",").flatMap((part) => {
+      if (part.includes("-")) {
+        const [start, end] = part.split("-").map(Number);
+        return Number.isInteger(start) && Number.isInteger(end) && start >= 0 && end <= max && start <= end
+          ? Array.from({ length: end - start + 1 }, (_, i) => start + i)
+          : [];
+      }
+      const value = Number(part);
+      return Number.isInteger(value) && value >= 0 && value <= max ? [value] : [];
+    });
+  };
+  const minutes = new Set(parse(fields[0]!, 59));
+  const hours = new Set(parse(fields[1]!, 23));
+  if (!minutes.size || !hours.size) return null;
+  const candidate = new Date(from);
+  candidate.setUTCSeconds(0, 0);
+  candidate.setUTCMinutes(candidate.getUTCMinutes() + 1);
+  for (let i = 0; i < 8 * 24 * 60; i++, candidate.setUTCMinutes(candidate.getUTCMinutes() + 1)) {
+    if (minutes.has(candidate.getUTCMinutes()) && hours.has(candidate.getUTCHours())) {
+      return candidate.toISOString();
+    }
+  }
+  return null;
+}
+
+async function requireAdmin(context: { supabase: SupabaseClient; userId: string }) {
+  const { data } = await context.supabase.rpc("is_admin");
+  if (data !== true) return null;
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  return supabaseAdmin as unknown as SupabaseClient;
+}
+
+export const adminPfieOperations = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const db = await requireAdmin(context as { supabase: SupabaseClient; userId: string });
+    if (!db) return null;
+    const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    const [runs, observations, quotas, reserves, attribution, spend, schedules] = await Promise.all([
+      db.from("pfie_runs")
+        .select("id,competition,kind,started_at,ok,error,model,accepted_count,rejected_count")
+        .gte("started_at", since).order("started_at", { ascending: false }).limit(1500),
+      db.from("pfie_observations")
+        .select("competition,domain,tier,accepted,reject_reason,created_at,source_url")
+        .gte("created_at", since).order("created_at", { ascending: false }).limit(500),
+      db.from("api_quota_limits").select("provider,daily_cap,monthly_cap,note").order("provider"),
+      db.from("api_quota_reserves").select("provider,reserve_provider,feature,reserved_daily,reserved_monthly").order("provider"),
+      db.from("api_call_events")
+        .select("provider,feature,estimated_cost_usd,claimed_at,status")
+        .gte("claimed_at", since).order("claimed_at", { ascending: false }).limit(2000),
+      db.rpc("api_spend_period_status"),
+      db.rpc("admin_pfie_scheduler_status"),
+    ]);
+    for (const result of [runs, observations, quotas, reserves, attribution, spend, schedules]) {
+      if (result.error) throw new Error("PFIE operations data unavailable: " + result.error.message);
+    }
+    const runRows = runs.data ?? [];
+    const grouped = new Map<string, {
+      kind: string; competition: string; total: number; successes: number; failures: number;
+      consecutiveFailures: number; lastAttempt: string; lastSuccess: string | null; lastError: string | null;
+    }>();
+    for (const row of runRows) {
+      const key = row.kind + ":" + row.competition;
+      let item = grouped.get(key);
+      if (!item) {
+        item = { kind: row.kind, competition: row.competition, total: 0, successes: 0,
+          failures: 0, consecutiveFailures: 0, lastAttempt: row.started_at,
+          lastSuccess: null, lastError: null };
+        grouped.set(key, item);
+      }
+      item.total++;
+      if (row.ok) {
+        item.successes++;
+        item.lastSuccess ??= row.started_at;
+      } else {
+        item.failures++;
+        if (item.total === item.failures) item.consecutiveFailures++;
+        if (item.total === 1) item.lastError = row.error;
+      }
+    }
+    const observationRows = observations.data ?? [];
+    const rejected = new Map<string, number>();
+    for (const row of observationRows) {
+      if (!row.accepted) {
+        const key = row.reject_reason || "unspecified";
+        rejected.set(key, (rejected.get(key) ?? 0) + 1);
+      }
+    }
+    const usageRows = (attribution.data ?? []).filter((row) => String(row.feature).toLowerCase().includes("pfie"));
+    const usageByFeature = new Map<string, { provider: string; feature: string; calls: number; estimatedUsd: number; lastCall: string }>();
+    for (const row of usageRows) {
+      const feature = String(row.feature);
+      const item = usageByFeature.get(feature) ?? { provider: String(row.provider), feature, calls: 0, estimatedUsd: 0, lastCall: String(row.claimed_at) };
+      item.calls++;
+      item.estimatedUsd += Number(row.estimated_cost_usd ?? 0);
+      if (String(row.claimed_at) > item.lastCall) item.lastCall = String(row.claimed_at);
+      usageByFeature.set(feature, item);
+    }
+    const totalCalls = usageRows.length;
+    const totalSpend = usageRows.reduce((sum, row) => sum + Number(row.estimated_cost_usd ?? 0), 0);
+    const spendRows = Array.isArray(spend.data) ? spend.data : spend.data ? [spend.data] : [];
+    const parallelPeriod = (spendRows as Record<string, unknown>[]).find((row) => row["family"] === "parallel") ?? null;
+    const scheduleRows = (schedules.data ?? []).map((row) => ({
+      jobId: Number(row.job_id), name: String(row.job_name), schedule: String(row.schedule),
+      active: row.active === true, lastRunAt: row.last_run_at ? String(row.last_run_at) : null,
+      lastStatus: row.last_status ? String(row.last_status) : null,
+      nextRunAt: nextCronRun(String(row.schedule)),
+    }));
+    return {
+      generatedAt: new Date().toISOString(),
+      runs: [...grouped.values()].sort((a, b) => a.kind.localeCompare(b.kind) || a.competition.localeCompare(b.competition)),
+      recentRuns: runRows.slice(0, 40).map((row) => ({
+        id: row.id, competition: row.competition, kind: row.kind, startedAt: row.started_at,
+        ok: row.ok, error: row.error, model: row.model, accepted: row.accepted_count ?? 0,
+        rejected: row.rejected_count ?? 0,
+      })),
+      provenance: observationRows.slice(0, 80).map((row) => ({
+        competition: row.competition, domain: row.domain, tier: row.tier, accepted: row.accepted,
+        reason: row.reject_reason, createdAt: row.created_at, sourceUrl: row.source_url,
+      })),
+      rejectedReasons: [...rejected.entries()].map(([reason, count]) => ({ reason, count })).sort((a, b) => b.count - a.count),
+      usage: { calls: totalCalls, estimatedUsd: totalSpend, features: [...usageByFeature.values()].sort((a, b) => b.estimatedUsd - a.estimatedUsd).slice(0, 12) },
+      quotas: (quotas.data ?? []).map((row) => ({
+        provider: row.provider, dailyCap: row.daily_cap, monthlyCap: row.monthly_cap, note: row.note,
+      })),
+      reserves: (reserves.data ?? []).map((row) => ({
+        provider: row.provider, reserveProvider: row.reserve_provider, feature: row.feature,
+        daily: row.reserved_daily, monthly: row.reserved_monthly,
+      })),
+      parallelSpend: parallelPeriod ? {
+        spentUsd: Number(parallelPeriod["spent_usd"] ?? 0),
+        limitUsd: Number(parallelPeriod["limit_usd"] ?? 0),
+        remainingUsd: Math.max(0, Number(parallelPeriod["limit_usd"] ?? 0) - Number(parallelPeriod["spent_usd"] ?? 0)),
+        periodEnd: parallelPeriod["period_end"] ? String(parallelPeriod["period_end"]) : null,
+      } : null,
+      schedules: scheduleRows,
+    };
+  });
+
+export const adminPfieManualRecovery = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: { competition: string; job: "standings" | "history" }) => {
+    if (!LAUNCH_COMPETITIONS.has(input.competition)) throw new Error("Competition is outside the PFIE launch allowlist.");
+    if (input.job !== "standings" && input.job !== "history") throw new Error("Unsupported recovery job.");
+    return input;
+  })
+  .handler(async ({ context, data }) => {
+    const ctx = context as { supabase: SupabaseClient; userId: string };
+    const db = await requireAdmin(ctx);
+    if (!db) throw new Error("Admin access required.");
+    const path = "/api/cron/sync-tables?job=" + data.job + "&only=" + encodeURIComponent(data.competition) + "&max=1&force=1";
+    const { error } = await db.rpc("invoke_cron", { p_path: path, p_timeout_ms: 90000 });
+    if (error) throw new Error("Could not dispatch PFIE recovery: " + error.message);
+    const { error: auditError } = await db.from("admin_actions").insert({
+      admin_id: ctx.userId, action: "pfie_manual_recovery", target: data.job + ":" + data.competition,
+      detail: { job: data.job, competition: data.competition, path, requested_at: new Date().toISOString() },
+    });
+    if (auditError) throw new Error("Recovery dispatched but audit logging failed: " + auditError.message);
+    return { ok: true };
+  });
