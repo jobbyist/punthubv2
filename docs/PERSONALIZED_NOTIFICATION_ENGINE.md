@@ -1,25 +1,26 @@
-# Personalized notification engine — implementation notes
+# Personalized notification engine
 
-## Architecture
+## Delivery model
+Server-side producers write one deduplicated event per member through `enqueue_personalized_notification`. The event ledger fans out into the existing in-app notification table, quota-aware Resend email outbox, and automated Web Push queue. Delivery rows are idempotent per event and channel.
 
-The personalized engine is event-driven and separate from editorial broadcasts. Server-side producers call the service-role-only `enqueue_personalized_notification` RPC with a stable per-user event key. The RPC deduplicates events and fans them out according to each member's channel/category preferences and recorded consent.
+## Automated event producers
+- Pick settlement: an append-only `settlement_events` insert triggers a member-specific result notice. Only the verified server-side settlement record is trusted.
+- Duel settlement: the existing `duel_notify` entry point now uses the same preference- and consent-aware pipeline.
+- Followed-team matchday: a 15-minute database schedule checks verified upcoming fixtures against explicit `team_follows` rows and queues one reminder roughly three hours before kickoff. Stable event keys prevent duplicates.
 
-- In-app notices are recipient-scoped rows in the existing `notifications` table and retain the existing member read-state model.
-- Email is queued in the existing `email_outbox`; the existing quota-aware Resend worker remains the sender.
-- Push intent is recorded in `notification_channel_deliveries`. A dedicated bounded push worker is a follow-on implementation step; the existing admin campaign sender is not repurposed for automated events.
-- WhatsApp is deliberately marked `unsupported` until a provider, approved templates, verified destination-number source and consent-safe sender are configured. No WhatsApp messages are sent by this migration.
+## Member controls and safeguards
+- Account settings allow members to enable/disable in-app and email delivery, choose categories, and set quiet hours and time zone.
+- Browser push remains a separate explicit opt-in. It requires an active subscription and the latest `push_notifications` consent grant; withdrawing consent deletes device endpoints and the worker rechecks consent before sending.
+- Marketing email and WhatsApp require marketing opt-in and the latest purpose-specific consent. WhatsApp remains unsupported until an approved provider and templates are configured.
+- Quiet hours defer event scheduling and are rechecked by the email and push workers before delivery.
+- Banned/deleted accounts are skipped. Destinations are restricted to safe internal paths. Event payloads contain only minimal identifiers and fixture outcomes.
 
-## Preferences and safeguards
+## Workers and retry policy
+- Email uses the existing `email-outbox` worker and shared Resend quota controls; personalized rows carry stable event keys and delivery-ledger reconciliation.
+- `/api/cron/personalized-push` processes at most 20 queued events per invocation. It uses server-only VAPID secrets, rechecks account status, preferences and current consent, removes expired 404/410 endpoints, and retries transient/network/429/5xx failures with bounded exponential backoff (maximum four attempts).
+- Supabase Realtime subscriptions deliver new in-app notices to the member bell. Scheduled notices become visible at their `published_at` time.
 
-Each member has independent in-app, push, email and WhatsApp switches, a category allowlist and quiet-hour/time-zone fields. Push requires the existing explicit `push_notifications` consent and an active device subscription. Marketing email/WhatsApp additionally require the existing marketing opt-in and the latest corresponding consent-ledger grant. The RPC rejects unsafe external/admin/auth/API destinations, skips banned or missing accounts, and is idempotent by `(user_id,event_key)`.
-
-The first migration does not infer behavioural triggers or send newsroom articles to all members. Event producers must be added only for high-value user-context events (account/security, followed-team matchday events, relevant pick/settlement lifecycle, and user-requested product activity). Quiet-hour scheduling and push delivery execution are explicit next steps, not claimed as complete.
-
-## Rollout sequence
-
-1. Add preferences, event ledger, channel delivery ledger and the trusted enqueue RPC.
-2. Add event producers for verified domain events, with stable dedupe keys and payload minimisation.
-3. Add the push queue worker with bounded batches, retry/backoff, expired-subscription cleanup and delivery-state reconciliation.
-4. Add a preference UI and quiet-hour scheduling, preserving explicit push and WhatsApp consent.
-5. Add WhatsApp only after provider and template approval, phone verification and a separate consent review.
-6. Validate delivery, suppression, dedupe, withdrawal, retention and realtime behaviour before enabling production automation.
+## Operations
+- Cron authentication is fail-closed through the existing `CRON_SECRET` mechanism.
+- Supabase pg_cron invokes the push worker every minute and the followed-team producer every 15 minutes.
+- No marketing or WhatsApp delivery is enabled without the required consent/provider controls.
