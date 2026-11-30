@@ -1,8 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
-import type { SupabaseClient } from "@supabase/supabase-js";
-import { supabase } from "@/integrations/supabase/client";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-const db = supabase as unknown as SupabaseClient;
+let quotaClient: SupabaseClient | null = null;
+function getQuotaClient(): SupabaseClient {
+  if (quotaClient) return quotaClient;
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!supabaseUrl || !serviceRoleKey) {
+    throw new Error("Server-side Supabase credentials are not configured.");
+  }
+  quotaClient = createClient(supabaseUrl, serviceRoleKey, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  });
+  return quotaClient;
+}
 const GIPHY_HOURLY_LIMIT = 90;
 
 type QuotaDecision = {
@@ -52,7 +63,7 @@ export const Route = createFileRoute("/api/giphy")({
         // Fail closed: never call GIPHY if quota enforcement cannot be confirmed.
         let quota: QuotaDecision;
         try {
-          const { data, error } = await db.rpc("consume_giphy_hourly_quota");
+          const { data, error } = await getQuotaClient().rpc("consume_giphy_hourly_quota");
           if (error || !data || typeof data !== "object") {
             console.error("GIPHY quota guard failed", error);
             return Response.json(
