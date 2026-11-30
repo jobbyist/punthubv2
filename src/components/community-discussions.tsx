@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { Activity, MessageCircle, RefreshCw, Send } from "lucide-react";
-import { ReactionBar } from "@/components/community/reaction-bar";
+import { EMPTY_REACTION_ROWS, ReactionBar, type ReactionRow } from "@/components/community/reaction-bar";
 import { CommunityMediaComposer, CommunityMediaGallery, saveCommunityMedia, type PendingCommunityMedia } from "@/components/community/media-composer";
 import { ProBadge } from "@/components/pro-badge";
 import { toast } from "sonner";
@@ -124,6 +124,7 @@ export function CommunityDiscussions() {
   const [threadMedia, setThreadMedia] = useState<PendingCommunityMedia[]>([]);
   const [replyMediaDrafts, setReplyMediaDrafts] = useState<Record<string, PendingCommunityMedia[]>>({});
   const [reactionTotals, setReactionTotals] = useState<Record<string, number>>({});
+  const [reactionRowsByPost, setReactionRowsByPost] = useState<Record<string, ReactionRow[]>>({});
 
   const load = useCallback(async (quiet = false) => {
     if (!quiet) setLoading(true);
@@ -161,12 +162,17 @@ export function CommunityDiscussions() {
       }
       if (allPostIds.length) {
         const { data: reactionRows, error: reactionError } = await db.from("social_reactions")
-          .select("target_id").eq("target_type", "community_post").in("target_id", allPostIds);
+          .select("id,target_id,user_id,reaction").eq("target_type", "community_post").in("target_id", allPostIds);
         if (reactionError) throw reactionError;
         const totals: Record<string, number> = {};
-        for (const row of reactionRows ?? []) totals[row.target_id] = (totals[row.target_id] ?? 0) + 1;
+        const byPost: Record<string, ReactionRow[]> = {};
+        for (const row of reactionRows ?? []) {
+          totals[row.target_id] = (totals[row.target_id] ?? 0) + 1;
+          byPost[row.target_id] = [...(byPost[row.target_id] ?? []), row as ReactionRow];
+        }
         setReactionTotals(totals);
-      } else setReactionTotals({});
+        setReactionRowsByPost(byPost);
+      } else { setReactionTotals({}); setReactionRowsByPost({}); }
       const mediaByPost = new Map<string, StoredMedia[]>();
       for (const media of mediaRows as (StoredMedia & { post_id: string })[]) {
         mediaByPost.set(media.post_id, [...(mediaByPost.get(media.post_id) ?? []), media]);
@@ -525,7 +531,7 @@ export function CommunityDiscussions() {
                 {thread.body}
               </p>
               <CommunityMediaGallery media={thread.media} />
-              <div className="mt-4"><ReactionBar targetType="community_post" targetId={thread.id} /></div>
+              <div className="mt-4"><ReactionBar targetType="community_post" targetId={thread.id} initialRows={reactionRowsByPost[thread.id] ?? EMPTY_REACTION_ROWS} /></div>
 
               <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
                 <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -558,7 +564,7 @@ export function CommunityDiscussions() {
                         {reply.body}
                       </p>
                       <CommunityMediaGallery media={reply.media} />
-                      <div className="mt-2"><ReactionBar targetType="community_post" targetId={reply.id} compact /></div>
+                      <div className="mt-2"><ReactionBar targetType="community_post" targetId={reply.id} compact initialRows={reactionRowsByPost[reply.id] ?? EMPTY_REACTION_ROWS} /></div>
                     </li>
                   ))}
                 </ul>
