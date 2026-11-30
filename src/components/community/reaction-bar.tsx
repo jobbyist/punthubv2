@@ -98,6 +98,7 @@ export function ReactionBar({ targetType, targetId, compact = false, initialRows
         .select("id,user_id,reaction").single();
       if (error) { setRows(previous); toast.error("Reaction could not be saved."); }
       else if (data) setRows((current) => current.map((row) => row.id === optimistic.id ? data as ReactionRow : row));
+      else setRows(previous);
     }
     setBusy(false);
     setPickerOpen(false);
