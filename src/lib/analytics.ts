@@ -97,9 +97,9 @@ async function storeEvent(event: string, payload: AnalyticsPayload) {
     await supabase.rpc("log_application_event", {
       p_event: event,
       p_visitor: visitor,
-      p_session_id: getAnalyticsSessionId(),
-      p_route: typeof location !== "undefined" ? location.pathname : null,
-      p_properties: payload,
+      p_session_id: getAnalyticsSessionId() ?? undefined,
+      p_route: typeof location !== "undefined" ? location.pathname : undefined,
+      p_properties: payload as unknown as import('@/integrations/supabase/types').Json,
       ...(utm.utm_source ? { p_utm_source: utm.utm_source } : {}),
       ...(utm.utm_medium ? { p_utm_medium: utm.utm_medium } : {}),
       ...(utm.utm_campaign ? { p_utm_campaign: utm.utm_campaign } : {}),
