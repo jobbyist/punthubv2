@@ -127,6 +127,11 @@ export const analytics = {
   feedbackSubmitted: (kind: string) => trackEvent("feedback_submitted", { category: kind }),
   searchPerformed: (surface: string) => trackEvent("search_performed", { surface }),
   profileUpdated: () => trackEvent("profile_updated"),
+  paymentInitiated: (itemType: string, method: string) =>
+    trackEvent("payment_initiated", { item_type: itemType, method }),
+  walletTransferCompleted: () => trackEvent("wallet_transfer_completed"),
+  subscriptionCheckoutStarted: () => trackEvent("subscription_checkout_started", { method: "payfast" }),
+  subscriptionCancelled: () => trackEvent("subscription_cancelled"),
   paymentCompleted: (method: string) => trackEvent("payment_completed", { method }),
   paymentFailed: (code: string) => trackEvent("payment_failed", { error_code: code }),
   planSelected: (plan: string, source: string) =>
