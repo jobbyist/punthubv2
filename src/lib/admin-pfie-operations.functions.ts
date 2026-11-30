@@ -118,23 +118,6 @@ export const adminPfieOperations = createServerFn({ method: "GET" })
     }
     const totalCalls = usageRows.length;
     const totalSpend = usageRows.reduce((sum, row) => sum + Number(row.estimated_cost_usd ?? 0), 0);
-    const todayUtc = new Date().toISOString().slice(0, 10);
-    const dailyByFeature = new Map<string, Map<string, number>>();
-    for (const row of usageRows) {
-      const feature = String(row.feature);
-      const day = String(row.claimed_at).slice(0, 10);
-      const daily = dailyByFeature.get(feature) ?? new Map<string, number>();
-      daily.set(day, (daily.get(day) ?? 0) + Number(row.estimated_cost_usd ?? 0));
-      dailyByFeature.set(feature, daily);
-    }
-    const featureAlerts = [...dailyByFeature.entries()].flatMap(([feature, daily]) => {
-      const todaySpend = daily.get(todayUtc) ?? 0;
-      const priorDays = [...daily.entries()].filter(([day]) => day < todayUtc).map(([, amount]) => amount);
-      const baselineDaily = priorDays.length ? priorDays.reduce((sum, amount) => sum + amount, 0) / 6 : 0;
-      return baselineDaily > 0 && todaySpend > baselineDaily * 2
-        ? [{ feature, todaySpend, baselineDaily, multiple: todaySpend / baselineDaily }]
-        : [];
-    }).sort((a, b) => b.multiple - a.multiple);
     const spendRows = Array.isArray(spend.data) ? spend.data : spend.data ? [spend.data] : [];
     const parallelPeriod = (spendRows as Record<string, unknown>[]).find((row) => row["family"] === "parallel") ?? null;
     const scheduleRows = (schedules.data ?? []).map((row) => ({
@@ -156,7 +139,7 @@ export const adminPfieOperations = createServerFn({ method: "GET" })
         reason: row.reject_reason, createdAt: row.created_at, sourceUrl: row.source_url,
       })),
       rejectedReasons: [...rejected.entries()].map(([reason, count]) => ({ reason, count })).sort((a, b) => b.count - a.count),
-      usage: { calls: totalCalls, estimatedUsd: totalSpend, features: [...usageByFeature.values()].sort((a, b) => b.estimatedUsd - a.estimatedUsd).slice(0, 12), alerts: featureAlerts },
+      usage: { calls: totalCalls, estimatedUsd: totalSpend, features: [...usageByFeature.values()].sort((a, b) => b.estimatedUsd - a.estimatedUsd).slice(0, 12) },
       quotas: (quotas.data ?? []).map((row) => ({
         provider: row.provider, dailyCap: row.daily_cap, monthlyCap: row.monthly_cap, note: row.note,
       })),
