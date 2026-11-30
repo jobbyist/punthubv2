@@ -61,7 +61,7 @@ export const adminPfieOperations = createServerFn({ method: "GET" })
         .select("id,competition,kind,started_at,ok,error,model,accepted_count,rejected_count")
         .gte("started_at", since).order("started_at", { ascending: false }).limit(1500),
       db.from("pfie_observations")
-        .select("competition,domain,tier,accepted,reject_reason,created_at,source_url")
+        .select("competition,domain,tier,accepted,reject_reason,created_at,source_url", { count: "exact" })
         .gte("created_at", since).order("created_at", { ascending: false }).limit(500),
       db.from("api_quota_limits").select("provider,daily_cap,monthly_cap,note").order("provider"),
       db.from("api_quota_reserves").select("provider,reserve_provider,feature,reserved_daily,reserved_monthly").order("provider"),
@@ -197,6 +197,7 @@ export const adminPfieOperations = createServerFn({ method: "GET" })
         ok: row.ok, error: row.error, model: row.model, accepted: row.accepted_count ?? 0,
         rejected: row.rejected_count ?? 0,
       })),
+      observationCount: observations.count ?? observationRows.length,
       provenance: observationRows.slice(0, 80).map((row) => ({
         competition: row.competition, domain: row.domain, tier: row.tier, accepted: row.accepted,
         reason: row.reject_reason, createdAt: row.created_at, sourceUrl: row.source_url,
