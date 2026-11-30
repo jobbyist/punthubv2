@@ -106,6 +106,9 @@ const ALIASES: Record<string, string> = {
   "lamontville golden arrows": "golden arrows",
   gallants: "marumo gallants",
   usuthu: "amazulu",
+  "far rabat": "royal armed forces",
+  "as far rabat": "royal armed forces",
+  "far de rabat": "royal armed forces",
 };
 
 export function normaliseTeam(name: string): string {
