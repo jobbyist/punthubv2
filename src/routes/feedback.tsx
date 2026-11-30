@@ -71,7 +71,6 @@ function Feedback() {
           subject: subject.trim().slice(0, 180) || "No subject",
           page_or_feature: page.trim().slice(0, 180) || "Not specified",
           severity: isReport ? severity : "not_applicable",
-          user_id: user?.id ?? "anonymous",
           username: profile?.username ?? "guest",
           rating: rating ? String(rating) : "not_provided",
           follow_up_requested: followUp && !!email.trim() ? "yes" : "no",
