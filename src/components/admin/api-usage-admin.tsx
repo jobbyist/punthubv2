@@ -284,6 +284,47 @@ export function ApiUsageTab() {
       </section>
 
       <section className={panel}>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h3 className="font-display text-lg font-bold">GIPHY shared rolling-hour quota</h3>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Server-enforced across all Vercel instances. Each upstream GIPHY request counts once;
+              cached browser and edge responses do not consume another request.
+            </p>
+          </div>
+          <span className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${
+            data.giphyQuota.remaining === 0
+              ? "border-destructive/30 bg-destructive/10 text-destructive"
+              : data.giphyQuota.remaining <= 18
+                ? "border-amber-500/30 bg-amber-500/10 text-amber-700"
+                : "border-emerald-500/30 bg-emerald-500/10 text-emerald-700"
+          }`}>
+            {data.giphyQuota.remaining === 0 ? "Quota exhausted" : data.giphyQuota.remaining <= 18 ? "Low headroom" : "Operational"}
+          </span>
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div className="rounded-xl border border-border p-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Used / rolling limit</p>
+            <p className="mt-1 text-2xl font-bold tnum">{data.giphyQuota.used} <span className="text-sm font-normal text-muted-foreground">/ {data.giphyQuota.limit}</span></p>
+            <Meter used={data.giphyQuota.used} cap={data.giphyQuota.limit} />
+          </div>
+          <div className="rounded-xl border border-border p-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Requests remaining</p>
+            <p className="mt-1 text-2xl font-bold tnum">{data.giphyQuota.remaining}</p>
+            <p className="mt-1 text-xs text-muted-foreground">Available in the current rolling 60-minute window</p>
+          </div>
+          <div className="rounded-xl border border-border p-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Next quota release</p>
+            <p className="mt-1 text-sm font-semibold tnum">{data.giphyQuota.resetAt ? formatDateTime(data.giphyQuota.resetAt) : "No active usage"}</p>
+            <p className="mt-1 text-xs text-muted-foreground">Oldest active request expires from the rolling window</p>
+          </div>
+        </div>
+        <p className="mt-3 text-xs text-muted-foreground">
+          Hard limit: 90 upstream requests per rolling 60 minutes. Refresh this page section to read the live database counter.
+        </p>
+      </section>
+
+      <section className={panel}>
         <h3 className="font-display text-lg font-bold">Usage attribution · last 7 days</h3>
         <p className="mt-1 text-xs text-muted-foreground">
           Feature-level calls are read from the quota-claim ledger. Historical rows marked
