@@ -10,7 +10,8 @@ const db = supabase as unknown as SupabaseClient;
 
 type Reaction = "like" | "love" | "haha" | "wow" | "sad" | "angry";
 type Target = "community_post" | "fixture_result";
-type ReactionRow = { id: string; user_id: string; reaction: Reaction };
+export type ReactionRow = { id: string; user_id: string; reaction: Reaction };
+export const EMPTY_REACTION_ROWS: ReactionRow[] = [];
 
 const choices: { value: Reaction; label: string; emoji: string }[] = [
   { value: "like", label: "Like", emoji: "👍" },
@@ -21,10 +22,11 @@ const choices: { value: Reaction; label: string; emoji: string }[] = [
   { value: "angry", label: "Angry", emoji: "😡" },
 ];
 
-export function ReactionBar({ targetType, targetId, compact = false }: {
+export function ReactionBar({ targetType, targetId, compact = false, initialRows }: {
   targetType: Target;
   targetId: string;
   compact?: boolean;
+  initialRows?: ReactionRow[];
 }) {
   const { profile, isSignedIn } = useSession();
   const [rows, setRows] = useState<ReactionRow[]>([]);
@@ -32,6 +34,10 @@ export function ReactionBar({ targetType, targetId, compact = false }: {
   const [pickerOpen, setPickerOpen] = useState(false);
 
   useEffect(() => {
+    if (initialRows !== undefined) {
+      setRows(initialRows);
+      return;
+    }
     let active = true;
     const load = async () => {
       const { data, error } = await db
@@ -58,7 +64,7 @@ export function ReactionBar({ targetType, targetId, compact = false }: {
       active = false;
       void supabase.removeChannel(channel);
     };
-  }, [targetType, targetId]);
+  }, [targetType, targetId, initialRows]);
 
   const counts = useMemo(() => {
     const result = new Map<Reaction, number>();
