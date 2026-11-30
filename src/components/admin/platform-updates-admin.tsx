@@ -552,10 +552,6 @@ export function PlatformUpdatesTab() {
               </Button>
             </div>
 
-              <div className="flex justify-end gap-2">
-                <Button type="button" size="sm" variant="outline" onClick={() => { setShowForm(false); setEditingId(null); }}>Cancel</Button>
-                <Button size="sm" type="submit" disabled={saving}>{saving ? "Saving…" : editingId ? "Save changes" : "Add task"}</Button>
-              </div>
             </form>
           </DialogContent>
         </Dialog>
