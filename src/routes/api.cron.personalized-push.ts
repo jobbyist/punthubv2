@@ -7,12 +7,10 @@ type Delivery = {
   event_id: string;
   user_id: string;
   attempt_count: number;
-  personalized_notification_events: {
-    title: string;
-    message: string;
-    target_url: string | null;
-    category: string;
-  } | null;
+  title: string | null;
+  message: string | null;
+  target_url: string | null;
+  category: string | null;
 };
 
 function json(body: unknown, status = 200) {
@@ -37,14 +35,9 @@ export const Route = createFileRoute("/api/cron/personalized-push")({
           privateKey,
         );
 
-        const { data, error } = await db
-          .from("notification_channel_deliveries")
-          .select("id,event_id,user_id,attempt_count,personalized_notification_events!inner(title,message,target_url,category)")
-          .eq("channel", "push")
-          .eq("status", "queued")
-          .lte("scheduled_at", new Date().toISOString())
-          .order("scheduled_at", { ascending: true })
-          .limit(BATCH);
+        const { data, error } = await db.rpc("claim_personalized_push_deliveries", {
+          p_limit: BATCH,
+        });
         if (error) {
           console.error("personalized-push claim query failed", error.message);
           return json({ ok: false, error: "queue_read_failed" }, 500);
@@ -56,11 +49,11 @@ export const Route = createFileRoute("/api/cron/personalized-push")({
         let retried = 0;
         let failed = 0;
         for (const row of rows) {
-          const event = row.personalized_notification_events;
-          if (!event) {
+          const event = row;
+          if (!event.title || !event.message || !event.category) {
             await db.from("notification_channel_deliveries").update({
               status: "failed", last_error: "missing_event", error_code: "missing_event",
-              updated_at: new Date().toISOString(),
+              claimed_at: null, updated_at: new Date().toISOString(),
             }).eq("id", row.id);
             failed++;
             continue;
@@ -77,7 +70,7 @@ export const Route = createFileRoute("/api/cron/personalized-push")({
               || !(preference.categories ?? []).includes(event.category) || consent?.granted !== true) {
             await db.from("notification_channel_deliveries").update({
               status: "suppressed", error_code: "consent_or_preference_changed",
-              updated_at: new Date().toISOString(),
+              claimed_at: null, updated_at: new Date().toISOString(),
             }).eq("id", row.id);
             suppressed++;
             continue;
@@ -87,9 +80,18 @@ export const Route = createFileRoute("/api/cron/personalized-push")({
             p_user_id: row.user_id,
             p_requested_at: new Date().toISOString(),
           });
-          if (!quietError && nextAllowed && new Date(String(nextAllowed)).getTime() > Date.now()) {
+          if (quietError) {
             await db.from("notification_channel_deliveries").update({
-              scheduled_at: nextAllowed, updated_at: new Date().toISOString(),
+              status: "queued", scheduled_at: new Date(Date.now() + 5 * 60_000).toISOString(),
+              claimed_at: null, last_error: "quiet_hours_check_unavailable", updated_at: new Date().toISOString(),
+            }).eq("id", row.id);
+            retried++;
+            continue;
+          }
+          if (nextAllowed && new Date(String(nextAllowed)).getTime() > Date.now()) {
+            await db.from("notification_channel_deliveries").update({
+              status: "queued", scheduled_at: nextAllowed, claimed_at: null,
+              updated_at: new Date().toISOString(),
             }).eq("id", row.id);
             continue;
           }
@@ -100,7 +102,7 @@ export const Route = createFileRoute("/api/cron/personalized-push")({
           if (subscriptionError || !subscriptions?.length) {
             await db.from("notification_channel_deliveries").update({
               status: "suppressed", error_code: "no_active_subscription",
-              updated_at: new Date().toISOString(),
+              claimed_at: null, updated_at: new Date().toISOString(),
             }).eq("id", row.id);
             suppressed++;
             continue;
@@ -139,12 +141,12 @@ export const Route = createFileRoute("/api/cron/personalized-push")({
           }
           if (results.some((result) => result.ok)) {
             await db.from("notification_channel_deliveries").update({
-              status: "sent", attempt_count: row.attempt_count + 1,
-              error_code: null, last_error: null, updated_at: new Date().toISOString(),
+              status: "sent", error_code: null, last_error: null, claimed_at: null,
+              updated_at: new Date().toISOString(),
             }).eq("id", row.id);
             sent++;
           } else {
-            const attempt = row.attempt_count + 1;
+            const attempt = row.attempt_count;
             const retryable = results.some((result) => result.statusCode === 0
               || result.statusCode === 408 || result.statusCode === 429 || result.statusCode >= 500);
             if (retryable && attempt < 4) {
@@ -153,7 +155,7 @@ export const Route = createFileRoute("/api/cron/personalized-push")({
                 status: "queued", attempt_count: attempt,
                 scheduled_at: new Date(Date.now() + delayMinutes * 60_000).toISOString(),
                 error_code: String(results[0]?.statusCode ?? "network_error"),
-                last_error: results[0]?.message ?? "delivery_failed",
+                last_error: results[0]?.message ?? "delivery_failed", claimed_at: null,
                 updated_at: new Date().toISOString(),
               }).eq("id", row.id);
               retried++;
@@ -161,7 +163,7 @@ export const Route = createFileRoute("/api/cron/personalized-push")({
               await db.from("notification_channel_deliveries").update({
                 status: "failed", attempt_count: attempt,
                 error_code: String(results[0]?.statusCode ?? "delivery_failed"),
-                last_error: results[0]?.message ?? "delivery_failed",
+                last_error: results[0]?.message ?? "delivery_failed", claimed_at: null,
                 updated_at: new Date().toISOString(),
               }).eq("id", row.id);
               failed++;
@@ -170,7 +172,7 @@ export const Route = createFileRoute("/api/cron/personalized-push")({
         }
 
         await db.from("notification_channel_deliveries").update({
-          status: "sent", updated_at: new Date().toISOString(),
+          status: "sent", claimed_at: null, updated_at: new Date().toISOString(),
         }).eq("channel", "in_app").eq("status", "queued").lte("scheduled_at", new Date().toISOString());
 
         return json({ ok: true, claimed: rows.length, sent, suppressed, retried, failed });
