@@ -50,6 +50,10 @@ export const submitForm = createServerFn({ method: "POST" })
         email: data.email ?? null,
         message: data.message ?? null,
         meta: data.meta ?? {},
+        priority:
+          data.meta?.["severity"] === "urgent" ? "urgent" :
+          data.meta?.["severity"] === "high" ? "high" :
+          data.meta?.["category"] === "abuse" ? "high" : "normal",
       })
       .select("id")
       .single();
@@ -80,7 +84,7 @@ export const submitForm = createServerFn({ method: "POST" })
       const ambassadorApplication =
         data.form === "other" && data.meta?.["application_type"] === "brand_ambassador";
       const recipient = ambassadorApplication ? "partners@puntr.co.za" : SUPPORT_INBOX;
-      const formLabel = ambassadorApplication ? "Brand ambassador application" : data.form;
+      const formLabel = ambassadorApplication ? "Brand ambassador application" : (data.meta?.["category"] ?? data.form);
       const rows = [
         ["Form", formLabel],
         ["Name", data.name ?? "-"],
@@ -97,7 +101,7 @@ export const submitForm = createServerFn({ method: "POST" })
         ...(data.email ? { reply_to: data.email } : {}),
         subject: ambassadorApplication
           ? `[Puntr Partners] Brand ambassador application from ${data.name ?? "applicant"}`
-          : `[Puntr form] ${data.form}${data.name ? ` from ${data.name}` : ""}`,
+          : `[Puntr ${data.meta?.["severity"] === "urgent" ? "URGENT " : ""}${formLabel}] ${data.name ? `from ${data.name}` : "new submission"}`,
         html: `<div style="font-family:Helvetica,Arial,sans-serif;font-size:15px;color:#111;"><h2 style="margin:0 0 12px;">New ${esc(formLabel)} submission</h2><table>${rows}</table>${data.message ? `<p style="white-space:pre-wrap;">${esc(data.message)}</p>` : ""}</div>`,
         text: [
           `New ${formLabel} submission`,
