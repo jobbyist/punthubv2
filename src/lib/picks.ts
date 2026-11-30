@@ -38,6 +38,14 @@ export function parseOdds(text: string): number | null {
   return n >= 1.01 && n <= 50 ? n : null;
 }
 
+/** Optional ZAR stake amount, from R0.01 to R1,000,000 with at most two decimals. */
+export function parseStake(text: string): number | null {
+  const clean = text.trim().replace(",", ".");
+  if (!/^\d{1,7}(\.\d{1,2})?$/.test(clean)) return null;
+  const n = Number(clean);
+  return Number.isFinite(n) && n >= 0.01 && n <= 1_000_000 ? n : null;
+}
+
 /** A handicap line such as -6.5 or 3, from -60 to 60 with at most two decimals. */
 export function parseLine(text: string): number | null {
   const clean = text.trim().replace(",", ".").replace("−", "-");

@@ -8,6 +8,7 @@ import {
   lockedBefore,
   parseLine,
   parseOdds,
+  parseStake,
   pickErrorKey,
   signedLine,
   validatePick,
@@ -33,6 +34,19 @@ describe("parseOdds", () => {
   it("rejects out of range and badly formatted prices", () => {
     for (const bad of ["1", "1.00", "0.99", "50.01", "51", "2.123", "abc", "", "-2", "1e1"]) {
       expect(parseOdds(bad), bad).toBeNull();
+    }
+  });
+});
+
+describe("parseStake", () => {
+  it("accepts optional ZAR stakes with up to two decimals", () => {
+    expect(parseStake("100")).toBe(100);
+    expect(parseStake("250.50")).toBe(250.5);
+    expect(parseStake("2,5")).toBe(2.5);
+  });
+  it("rejects zero, negative, excessive and malformed stakes", () => {
+    for (const bad of ["", "0", "-1", "1000000.01", "1.234", "abc", "1e3"]) {
+      expect(parseStake(bad), bad).toBeNull();
     }
   });
 });
