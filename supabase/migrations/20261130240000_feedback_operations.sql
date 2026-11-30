@@ -1,5 +1,6 @@
 -- Puntr feedback operations: triage, audit trail, roadmap linkage and user-visible updates.
 alter table public.form_submissions
+  add column if not exists user_id uuid references public.profiles(id) on delete set null,
   add column if not exists status text not null default 'new'
     check (status in ('new','under_review','in_progress','resolved','closed')),
   add column if not exists priority text not null default 'normal'
@@ -8,6 +9,8 @@ alter table public.form_submissions
   add column if not exists resolution_note text,
   add column if not exists updated_at timestamptz not null default now();
 
+create index if not exists form_submissions_user_created_idx
+  on public.form_submissions(user_id, created_at desc);
 create index if not exists form_submissions_status_created_idx
   on public.form_submissions(status, created_at desc);
 create index if not exists form_submissions_priority_created_idx
