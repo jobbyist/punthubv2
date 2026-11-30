@@ -27,7 +27,7 @@ export function CommunityMediaComposer({ value, onChange }: {
   const [gifErrorMessage, setGifErrorMessage] = useState("");
 
   async function searchGifs(term = query) {
-    const normalized = term.trim().replace(/\\s+/g, " ").slice(0, 80);
+    const normalized = term.trim().replace(/\s+/g, " ").slice(0, 80);
     const cacheKey = normalized.toLowerCase();
     const cached = gifSearchCache.get(cacheKey);
     if (cached && cached.expiresAt > Date.now()) {
