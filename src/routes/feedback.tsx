@@ -128,6 +128,7 @@ function Feedback() {
       return;
     }
     analytics.surveySubmitted(draw);
+    analytics.feedbackSubmitted("founding_survey");
     void submitForm({
       data: {
         form: "survey",
