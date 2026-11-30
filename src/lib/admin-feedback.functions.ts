@@ -3,6 +3,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
+const escHtml=(value:string)=>value.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
 type Ctx = { supabase: SupabaseClient; userId: string };
 type Status = "new" | "under_review" | "in_progress" | "resolved" | "closed";
 type Priority = "low" | "normal" | "high" | "urgent";
@@ -141,7 +143,7 @@ export const adminUpdateFeedback = createServerFn({method:"POST"})
           to:[before.email],reply_to:"support@puntr.co.za",
           subject:"Update on your Puntr feedback submission",
           text:`Hi ${before.name??"there"},\n\nThere is an update to your Puntr submission (${String(meta.subject??meta.category??before.form)}).\n\nStatus: ${status.replaceAll("_"," ")}\n\n${body}\n\nYou can review your submissions from your Puntr account.\n\nPuntr Support`,
-          html:`<div style="font-family:Arial,sans-serif;color:#111;line-height:1.6"><h2>Puntr feedback update</h2><p>Hi ${before.name??"there"},</p><p>There is an update to your submission.</p><p><b>Status:</b> ${status.replaceAll("_"," ")}</p><p>${body.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}</p><p>Sign in to Puntr to review your feedback history.</p></div>`,
+          html:`<div style="font-family:Arial,sans-serif;color:#111;line-height:1.6"><h2>Puntr feedback update</h2><p>Hi ${escHtml(before.name??"there")},</p><p>There is an update to your submission.</p><p><b>Status:</b> ${status.replaceAll("_"," ")}</p><p>${body.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}</p><p>Sign in to Puntr to review your feedback history.</p></div>`,
         });
       }catch(e){console.error("feedback user notification failed",e);}
     }
@@ -189,7 +191,7 @@ export const myFeedbackSubmissions=createServerFn({method:"GET"})
     if(error) throw error;
     const rows=data??[];
     const ids=rows.map(r=>r.id);
-    const {data:updates}=ids.length?await supabaseAdmin.from("feedback_updates").select("id,submission_id,event_type,public_message,created_at").in("submission_id",ids).not("public_message","is",null).order("created_at",{ascending:true}):{data:[]};
+    const {data:updates}=ids.length?await db.from("feedback_updates").select("id,submission_id,event_type,public_message,created_at").in("submission_id",ids).not("public_message","is",null).order("created_at",{ascending:true}):{data:[]};
     return rows.map(r=>{
       const meta=(r.meta&&typeof r.meta==="object"?r.meta:{}) as Record<string,string>;
       return {id:r.id,category:meta.category??r.form,subject:meta.subject??"Feedback submission",message:r.message,status:r.status,priority:r.priority,createdAt:r.created_at,updatedAt:r.updated_at,updates:(updates??[]).filter(u=>u.submission_id===r.id).map(u=>({id:u.id,eventType:u.event_type,publicMessage:u.public_message,createdAt:u.created_at}))};
