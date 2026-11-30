@@ -104,7 +104,7 @@ drop policy if exists community_post_media_insert on public.community_post_media
 create policy community_post_media_insert on public.community_post_media
 for insert to authenticated with check (
   author_id = auth.uid()
-  and public.community_can_post()
+  and exists (select 1 from public.profiles member where member.id = auth.uid() and not member.is_ai_participant and public.member_can_transact(member) is null)
   and exists (
     select 1 from public.community_posts p
     where p.id = post_id and p.author_id = auth.uid() and p.status = 'published'
@@ -128,7 +128,7 @@ create policy community_media_member_upload on storage.objects
 for insert to authenticated with check (
   bucket_id = 'community-media'
   and (storage.foldername(name))[1] = auth.uid()::text
-  and public.community_can_post()
+  and exists (select 1 from public.profiles member where member.id = auth.uid() and not member.is_ai_participant and public.member_can_transact(member) is null)
 );
 drop policy if exists community_media_owner_delete on storage.objects;
 create policy community_media_owner_delete on storage.objects
