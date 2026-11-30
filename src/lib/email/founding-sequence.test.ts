@@ -19,17 +19,19 @@ describe("founding practice + feedback email", () => {
     expect(m.text).toContain("utm_campaign=founding-practice-1");
   });
 
-  it("states the approved draw terms: both steps, founding only, 18+, one entry, closes at launch, random winner", () => {
+  it("states the approved draw terms: both steps, two tracks, 18+, one entry, closes 14 Dec, three winners on 15 Dec", () => {
     expect(m.text).toContain("R500 OTT voucher");
     expect(m.text).toContain("try Practice Mode at least once");
     expect(m.text).toContain("Both steps are needed");
-    expect(m.text).toContain("Founding Members only");
+    expect(m.text).toContain("Founding Members enter this way");
+    expect(m.text).toContain("sharing their referral link");
     expect(m.text).toContain("18+");
     expect(m.text).toContain("One entry per member");
     expect(m.text).toContain("T&Cs apply");
-    expect(m.text).toContain("closes when Puntr goes live on Tuesday 1 December 2026");
-    expect(m.text).toContain("picked at random");
-    expect(m.text).toContain("by username and Founding number");
+    expect(m.text).toContain("closes at 23:59 SAST on 14 December 2026");
+    expect(m.text).toContain("Three winners are announced on 15 December 2026");
+    expect(m.text).toContain("picked at random by computer");
+    expect(m.text).toContain("by username only");
     expect(m.text).toContain("email or phone");
     expect(m.text).toContain("no cash alternative");
     expect(m.text).toContain("full draw rules are on the feedback page");
@@ -53,5 +55,25 @@ describe("founding practice + feedback email", () => {
     const entry = SEQUENCE[PRACTICE_CAMPAIGN];
     expect(entry?.memberOnly).toBe(true);
     expect(entry?.requires).toBe(PRACTICE_GATE);
+  });
+});
+
+describe("launch-day email", () => {
+  const m = SEQUENCE["founding-launch-day-1"]!.render({
+    name: "Thandi Mokoena",
+    unsubscribeUrl: "https://puntr.co.za/u",
+  });
+  it("is for Founding Members only and states the launch-day facts", () => {
+    expect(SEQUENCE["founding-launch-day-1"]!.foundingOnly).toBe(true);
+    expect(m.text).toContain("Hi Thandi,");
+    expect(m.text).toContain("30 Pay-As-You-Go credits on the 1st of every month");
+    expect(m.text).toContain("14 December 2026");
+    expect(m.text).toContain("31 December 2026");
+    expect(m.text).toContain("0800 006 008");
+    expect(m.text).toContain("18+");
+  });
+  it("never implies profit", () => {
+    for (const w of ["earn more", "win money", "guaranteed", "value bet"])
+      expect(m.text.toLowerCase()).not.toContain(w);
   });
 });

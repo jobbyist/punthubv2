@@ -35,8 +35,8 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 28 November 2026 (version 2026-11-28-r26). Draft pending
-            attorney review.
+            <strong>Last Updated:</strong> 30 November 2026 (version
+            2026-11-30-r27-launch-day-draw-referral). Draft pending attorney review.
           </p>
 
           <Separator className="my-6" />
@@ -112,10 +112,10 @@ function Terms() {
               <li>A page to check that a prediction has not been changed (/verify)</li>
               <li>Founding Membership for the first 100 members, free</li>
               <li>
-                A limited Founding Annual Pass offer: the first 20 Founding Members to reserve it
-                before 31 December 2026 get 12 months of Puntr Pro for a once-off R299, starting on
-                1 December 2026, with no automatic renewal. Reserving is free on Puntr. We email a
-                secure PayFast payment link; payment must be completed within 48 hours or the
+                A limited Annual Pass offer: the first 20 members to reserve it before 31 December
+                2026 get 12 months of Puntr Pro for a once-off R299, starting when Puntr Pro opens
+                on 14 December 2026, with no automatic renewal. Reserving is free on Puntr. We email
+                a secure PayFast payment link; payment must be completed within 48 hours or the
                 reservation expires and the place is released. The Annual Pass is confirmed only
                 after payment is received. Like monthly Puntr Pro, the Annual Pass includes AI
                 actions up to a fair-use limit of 40 a month and 15 a day; past the limit an AI
@@ -124,6 +124,21 @@ function Terms() {
                 10–30% recurring commission on eligible Puntr Pro subscription revenue under the
                 separate referral programme terms. Commission is not based on bookmaker deposits,
                 stakes, losses or winnings.
+              </li>
+              <li>
+                Puntr Pro, Pay-As-You-Go credits (Wallet) and the AI features open on 14 December
+                2026. Founding Members receive 30 Pay-As-You-Go credits on the 1st of every month at
+                00:00 SAST, starting 1 December 2026. Granted credits are not purchases, have no
+                cash value, cannot be sent to other members and are used in the Wallet once it opens
+                [attorney review: expiry and the end date of the monthly grant are not set].
+              </li>
+              <li>
+                A R500 OTT voucher prize draw (three winners) closing at 23:59 SAST on 14 December
+                2026, with winners announced on 15 December 2026. Founding Members enter through
+                Practice Mode and the feedback survey; other members enter by sharing their referral
+                link on an Instagram and/or TikTok story. Three winners are chosen: one Founding
+                Member drawn at random and the two members with the most qualified referrals. The
+                full draw rules are on the Feedback page [attorney review].
               </li>
               <li>Educational content and betting resources</li>
               <li>Links to licensed partners, marked &quot;Ad&quot;</li>
@@ -157,8 +172,8 @@ function Terms() {
               credentials directly. Puntr receives the order or subscription reference, transaction
               reference, amount, payment status and relevant dates so we can provide the purchased
               service, reconcile transactions and handle support requests. We do not see or store
-              your full card or bank details. The Founding Annual Pass is a once-off R299 payment;
-              reserving it on Puntr is free and the secure PayFast payment link is sent by email.
+              your full card or bank details. The Annual Pass is a once-off R299 payment; reserving
+              it on Puntr is free and the secure PayFast payment link is sent by email.
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               <strong>Payment methods:</strong> PayFast by Network is the current payment option.
@@ -347,9 +362,9 @@ function Terms() {
               includes ad-free browsing: while Pro is active, no sponsored partner placements are
               shown to you. Unless the checkout says otherwise, it renews monthly until you cancel
               it from your Wallet. Cancellation stops future renewals, while Pro access continues
-              until the end of the paid period. The Founding Annual Pass is a separate once-off R299
-              offer and does not renew automatically. Refunds and payment queries are handled under
-              the Refunds page, the terms shown at checkout and applicable law. Credits we grant for
+              until the end of the paid period. The Annual Pass is a separate once-off R299 offer
+              and does not renew automatically. Refunds and payment queries are handled under the
+              Refunds page, the terms shown at checkout and applicable law. Credits we grant for
               promotions or testing are not purchases and have no cash value. Paying never earns
               extra points, a higher prediction ranking or prize eligibility.
             </p>

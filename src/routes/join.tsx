@@ -23,6 +23,7 @@ import {
   signInWithUsername,
 } from "@/lib/accounts.functions";
 import { analytics, trackEvent } from "@/lib/analytics";
+import { usePhase } from "@/lib/phase";
 import { parseIdentifier } from "@/lib/identifier";
 import { mfaRequired } from "@/lib/mfa";
 import { validatePassword } from "@/lib/password";
@@ -824,6 +825,7 @@ function DoneStep({
 }) {
   const { t } = useTranslation("auth");
   const { profile, emailConfirmed } = useSession();
+  const { launched } = usePhase();
   const number = foundingNumber ?? profile?.founding_number ?? null;
   // Three clear first moves instead of a wall of options. Each is one tap from here.
   const moves = [
@@ -852,7 +854,9 @@ function DoneStep({
                 ? t("join.done.full")
                 : t("join.done.unconfirmed")}
           </h2>
-          <p className="mt-2 text-sm text-muted-foreground">{t("join.done.body")}</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {launched ? t("join.done.bodyLive") : t("join.done.body")}
+          </p>
         </div>
       </div>
       {!emailConfirmed && (

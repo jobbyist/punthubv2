@@ -7,7 +7,7 @@
   "eyebrow": "Founding Member survey",
   "title1": "Help shape Puntr.",
   "title2": "Three winners. Three R500 OTT vouchers.",
-  "lead": "A few quick questions, one at a time. Your answers decide what we build first before launch on 1 December 2026.",
+  "lead": "A few quick questions, one at a time. Your answers decide what we build next.",
   "signIn": "Sign in or join free to take the Founding Member survey.",
   "signInCta": "Join free",
   "done": "Thank you. Your feedback has been received.",
@@ -128,7 +128,7 @@
       }
     },
     "pass": {
-      "q": "Would the Founding Member Annual Pass suit you? 12 months of Puntr Pro for a once-off R299, starting 1 December 2026. No auto-renewal.",
+      "q": "Would the Annual Pass suit you? 12 months of Puntr Pro for a once-off R299, starting when Puntr Pro opens on 14 December 2026. No auto-renewal.",
       "opts": {
         "interested": "Yes, I'm interested",
         "maybe": "Maybe, tell me more",
@@ -144,22 +144,25 @@
     }
   },
   "upsell": {
-    "title": "The Founding Member Annual Pass",
-    "body": "12 months of Puntr Pro for a once-off R299, instead of R1,188 on R99 a month. You save R889. Your 12 months start on launch day, 1 December 2026, and it does not renew automatically.",
-    "note": "A prepaid membership, not an investment. Reserve one of 20 places and complete the R299 PayFast payment within 48 hours. Reservations close 31 December 2026.",
+    "title": "The Annual Pass",
+    "body": "12 months of Puntr Pro for a once-off R299, instead of R1,188 on R99 a month. You save R889. Your 12 months start when Puntr Pro opens on 14 December 2026, and it does not renew automatically.",
+    "note": "A prepaid membership, not an investment. Open to every member: reserve one of 20 places and complete the R299 PayFast payment within 48 hours. Reservations close 31 December 2026.",
     "cta": "See the Founding offer"
   },
   "drawRules": {
     "title": "Three R500 OTT voucher draw: rules",
     "items": [
-      "Open to Founding Members with an active Puntr Pro entitlement, aged 18 or older.",
-      "To enter, make at least one Practice Mode pick and submit this survey with the draw box ticked. Both steps are needed. One entry per member.",
+      "Open to anyone aged 18 or older with a Puntr account. There are two ways to enter, and each member has one entry.",
+      "Founding Members: make at least one Practice Mode pick and submit this survey with the draw box ticked. Both steps are needed.",
+      "Other members: share your referral link on your Instagram and/or TikTok story and register your entry on the Referrals page. Do not share on a Facebook timeline or tag people in order to enter.",
+      "A qualified referral is a new member who joins with your link between go-live and 23:59 SAST on 14 December 2026, confirms their email and is not a duplicate, banned or synthetic account. Referring yourself does not count.",
       "Entries close at 23:59 SAST on 14 December 2026.",
-      "Three distinct winners are picked at random from all valid entries. The draw is recorded with a witness.",
+      "Three distinct winners are chosen. Two come from the referral track: the two members with the most qualified referrals (a tie is settled at random). One is picked at random by computer from all valid Founding Member entries. If a track has too few valid entries, its places go to the other track. The draw is recorded with a witness.",
+      "Entries that look fake, bought or automated can be disqualified.",
       "Each winner receives one R500 OTT voucher. There is no cash alternative and prizes cannot be transferred.",
-      "Winners are announced on puntr.co.za and our social channels on 15 December 2026, by username and Founding number only.",
+      "Winners are announced on puntr.co.za and our social channels on 15 December 2026, by username only.",
       "We contact winners by email, or by phone if they supplied a number. If a winner cannot be reached, we may select a replacement.",
-      "Puntr team members and their immediate family cannot enter. T&Cs apply. Helpline 0800 006 008."
+      "Puntr team members and their immediate family cannot enter. Not sponsored, endorsed or administered by Instagram, TikTok or Facebook. T&Cs apply. 18+. Helpline 0800 006 008."
     ]
   }
 }

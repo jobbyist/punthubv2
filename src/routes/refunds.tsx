@@ -12,7 +12,7 @@ export const Route = createFileRoute("/refunds")({
       {
         name: "description",
         content:
-          "How refunds and cancellations work for Puntr paid features processed by PayFast by Network, including the Founding Annual Pass, credit packs and Puntr Pro.",
+          "How refunds and cancellations work for Puntr paid features processed by PayFast by Network, including the Annual Pass, credit packs and Puntr Pro.",
       },
       { property: "og:title", content: "Refunds | Puntr" },
       {
@@ -43,12 +43,12 @@ function Refunds() {
           a company registered in South Africa.
         </p>
         <section className="card-surface p-6">
-          <h2 className="text-xl">Founding Annual Pass</h2>
+          <h2 className="text-xl">Annual Pass</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            The Founding Annual Pass provides 12 months of Puntr Pro for a once-off R299 payment,
-            processed by PayFast by Network. It starts on 1 December 2026 and does not renew
-            automatically. The offer is for the first 20 Founding Members who claim it before 30
-            November 2026. To request a refund, email support@puntr.co.za from the email address on
+            The Annual Pass provides 12 months of Puntr Pro for a once-off R299 payment, processed
+            by PayFast by Network. It starts when Puntr Pro opens on 14 December 2026 and does not
+            renew automatically. The offer is for the first 20 members who reserve it before 31
+            December 2026. To request a refund, email support@puntr.co.za from the email address on
             your account and include your PayFast payment reference. Your rights under the Consumer
             Protection Act and the Electronic Communications and Transactions Act, including any
             applicable cooling-off period, are not affected. [attorney review]

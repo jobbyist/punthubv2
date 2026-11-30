@@ -20,8 +20,8 @@
   "perks": {
     "title": "Jou voordele as stigterslid",
     "f1": "'n Permanente stigterskenteken, genommer #1 tot #100",
-    "f2": "Volle toegang tot plasings, jou rekord en die weeklikse ranglys vanaf die bekendstelling op 1 Desember 2026",
-    "f3": "30 gratis betaal-soos-jy-gebruik-krediete per maand vir 3 maande sodra dit bekendgestel word"
+    "f2": "Volle toegang tot voorspellings, jou rekord en die weeklikse ranglys vanaf die begin op 1 Desember 2026",
+    "f3": "30 gratis Betaal-soos-jy-gaan-krediete op die 1ste van elke maand, vanaf 1 Desember 2026. Krediete word in jou Beursie gebruik sodra Puntr Pro, Betaal-soos-jy-gaan en die KI-kenmerke op 14 Desember 2026 oopgaan"
   },
   "steps": {
     "title": "Hoe dit werk",
@@ -44,8 +44,8 @@
     "body": "Die eerste 100 plekke is die enigste geleentheid om 'n permanente genommerde stigterskenteken te kry."
   },
   "pass": {
-    "title": "Stigters-jaarpas",
-    "body": "12 maande se Puntr Pro vir 'n eenmalige R299 (standaard Pro is R99 per maand, R1,188 per jaar). Oop vir die eerste {{spots}} stigterslede wat dit voor {{deadline}} bespreek. Jou 12 maande begin op bekendstellingsdag, 1 Desember 2026, en dit hernu nie outomaties nie.",
+    "title": "Jaarpas",
+    "body": "12 maande Puntr Pro vir 'n eenmalige R299 (standaard Pro is R99 per maand, R1 188 per jaar). Oop vir elke Puntr-lid: die eerste {{spots}} wat voor {{deadline}} bespreek. Puntr Pro gaan op 14 Desember 2026 oop.",
     "note": "Bespreking is gratis op Puntr. Ons e-pos vir jou 'n veilige PayFast-betaalskakel. Voltooi die betaling van R299 binne 48 uur, anders verval jou bespreking en word die plek vrygestel.",
     "left_one": "{{count}} plek oor",
     "left_other": "{{count}} plekke oor",
@@ -58,13 +58,13 @@
     "emailSent": "Betalingsinstruksies gestuur. Betaal voor {{until}} (Suid-Afrikaanse tyd).",
     "resendEmail": "Stuur betalingsinstruksies weer",
     "pending": "Jou plek is bespreek tot {{until}}. Kyk in jou inkassie vir die veilige PayFast-betaalskakel en betaal binne 48 uur.",
-    "paid": "Betaal. Jou Stigters-jaarpas begin op 1 Desember 2026.",
+    "paid": "Betaal. Jou Jaarlikse Pas begin wanneer Puntr Pro op 14 Desember 2026 oopgaan.",
     "full": "Al {{spots}} plekke is opgeëis.",
     "closed": "Hierdie aanbod het op {{deadline}} gesluit.",
     "error": "Ons kon nie nou jou aansoek begin nie. Probeer asseblief weer.",
-    "onboardingTitle": "Nog een ding: die Stigters-jaarpas",
+    "onboardingTitle": "Nog een ding: die Jaarpas",
     "leftOf": "{{count}}/{{total}} jaarpasse oor",
-    "teaser": "Stigterslede kan een van net 20 Jaarpasse bespreek: 12 maande Puntr Pro vir 'n eenmalige R299 in plaas van R1 188 teen die gewone maandelikse tarief. Bespreek gratis op Puntr en betaal dan binne 48 uur via die veilige PayFast-skakel wat per e-pos gestuur word. Besprekings sluit op 31 Desember 2026."
+    "teaser": "Enige Puntr-lid kan een van slegs 20 Jaarlikse Passe bespreek: 12 maande Puntr Pro vir 'n eenmalige R299 in plaas van R1 188 teen die standaard maandelikse tarief. Bespreek gratis op Puntr, tot 31 Desember 2026."
   },
   "trust": {
     "t1": "Gratis om aan te sluit. Geen kaart nodig nie.",
@@ -78,18 +78,25 @@
     "q2": "Is Puntr 'n boekmaker?",
     "a2": "Nee. Puntr is 'n voorspellingsgemeenskap. Jy plaas keuses en bou 'n openbare rekord. Ons neem nie weddenskappe nie.",
     "q3": "Wanneer word Puntr bekendgestel?",
-    "a3": "Puntr word amptelik op {{launch}} bekendgestel. Stigterslede registreer nou, kry hul genommerde kenteken sodra hulle hul e-pos bevestig, en is eerste in wanneer ons bekendgestel word.",
+    "a3": "Puntr gaan om middernag op 1 Desember 2026 (Dinsdag, Suid-Afrikaanse tyd) aan die gang. Stigterslid-registrasie sluit op daardie oomblik. Puntr Pro, Betaal-soos-jy-gaan-krediete en die KI-kenmerke gaan op 14 Desember 2026 oop.",
     "q4": "Wie kan aansluit?",
     "a4": "Enigiemand in Suid-Afrika wat 18 of ouer is. Jy bevestig jou e-pos voordat jy kan aanteken."
   },
   "marqueePick": "Jy het {{team}} in die {{matchup}} gesteun. Sluit hieronder aan om vanaf {{launch}} sulke keuses op jou openbare rekord te maak.",
   "marqueePickDraw": "Jy het gelykop in die {{matchup}} gekies. Sluit hieronder aan om vanaf {{launch}} sulke keuses op jou openbare rekord te maak.",
   "giveaway": {
-    "eyebrow": "Puntr Pro-lid-weggee",
+    "eyebrow": "Prystrekking",
     "title": "Drie wenners. Drie R500 OTT-bewyse.",
-    "body": "Drie kwalifiserende lede ontvang elk 'n R500 OTT-bewys. Slegs lede met 'n aktiewe Puntr Pro-lidmaatskap kwalifiseer.",
-    "eligibility": "Jy moet 'n Stigterslid wees, 'n aktiewe Puntr Pro-reg hê, vir die trekking ingeteken het en minstens een aangetekende Practice Mode-keuse hê. KI-deelnemerrekeninge word uitgesluit.",
-    "closing": "Inskrywings sluit op 14 Desember 2026 om 23:59 SAST. Wenners word op 15 Desember 2026 aangekondig. Drie verskillende wenners word ná sluiting lukraak gekies.",
-    "cta": "Ontdek Puntr Pro"
+    "body": "Drie lede ontvang elk 'n R500 OTT-bewys: een Stigterslid wat ewekansig getrek word en die twee lede met die meeste gekwalifiseerde verwysings. Daar is twee maniere om deel te neem: Stigterslede neem deel deur Oefenmodus en die terugvoervraelys, en elke ander lid neem deel deur hul verwysingskakel op 'n Instagram- en/of TikTok-storie te deel.",
+    "eligibility": "Stigterslede: maak minstens een Oefenmodus-voorspelling en dien die terugvoervraelys in met die trekking-blokkie gemerk. Ander lede: deel jou verwysingskakel op jou storie en registreer jou inskrywing op die Verwysings-bladsy. Die twee lede met die meeste gekwalifiseerde nuwe aanmeldings wen plekke. 18+, een inskrywing per lid. KI-deelnemerrekeninge en Puntr-spanlede mag nie deelneem nie.",
+    "closing": "Inskrywings sluit om 23:59 SAST op 14 Desember 2026. Wenners word op 15 Desember 2026 aangekondig. Die Stigterslid-wenner word ewekansig deur rekenaar getrek, en die twee verwysingswenners is die lede met die meeste gekwalifiseerde verwysings.",
+    "cta": "Lees die trekkingsreëls"
+  },
+  "closed": {
+    "eyebrow": "Stigterslid-registrasie is nou gesluit",
+    "body": "Puntr is aan die gang. Die eerste 100 Stigterslede hou die permanente genommerde kentekens. Jy kan steeds gratis aansluit: plaas voorspellings, bou jou openbare rekord en klim die ranglyste. Jaarlikse Pas-besprekings bly oop tot 31 Desember 2026.",
+    "cta": "Sluit gratis by Puntr aan",
+    "openValue": "Gesluit",
+    "launchValue": "Nou aan die gang"
   }
 }

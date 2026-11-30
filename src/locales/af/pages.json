@@ -128,5 +128,28 @@
   "legal": {
     "translationNotice": "Dit is 'n vertaling van die Engelse bladsy. As die twee verskil, geld die Engelse weergawe.",
     "readEnglish": "Lees die Engelse weergawe"
+  },
+  "giveawayReferral": {
+    "eyebrow": "Prystrekking: verwysingsinskrywing",
+    "title": "Neem deel aan die R500 OTT-bewystrekking",
+    "body": "Nie 'n Stigterslid nie? Deel jou verwysingskakel op jou Instagram- en/of TikTok-storie en registreer dan jou inskrywing hier. Die twee lede met die meeste gekwalifiseerde nuwe aanmeldings deur hul skakels wen plekke. 'n Gekwalifiseerde aanmelding is 'n nuwe lid wat tussen die begin en 23:59 SAST op 14 Desember 2026 met jou skakel aansluit en hul e-pos bevestig. Inskrywings sluit om 23:59 SAST op 14 Desember 2026 en wenners word op 15 Desember 2026 aangekondig.",
+    "founding": "Jy het 'n Stigterslid-nommer, so jy neem deel deur Oefenmodus en die terugvoervraelys.",
+    "rulesLink": "Lees die trekkingsreëls",
+    "platform": "Waar het jy jou skakel gedeel?",
+    "proof": "Jou Instagram- of TikTok-gebruikersnaam, of 'n skakel na jou storie of plasing",
+    "proofPlaceholder": "@jougebruikersnaam",
+    "submit": "Registreer my inskrywing",
+    "entered_one": "Jy is ingeskryf. {{count}} gekwalifiseerde verwysing tot dusver.",
+    "entered_other": "Jy is ingeskryf. {{count}} gekwalifiseerde verwysings tot dusver.",
+    "disqualified": "Hierdie inskrywing is nie ingevolge die trekkingsreëls aanvaar nie.",
+    "closed": "Inskrywings vir hierdie trekking het gesluit.",
+    "fine": "Deel slegs op Instagram en/of TikTok. Moenie op 'n Facebook-tydlyn deel of mense merk om deel te neem nie. Ons gebruik die gebruikersnaam slegs om jou inskrywing te kontroleer. Nie geborg, onderskryf of geadministreer deur Instagram of TikTok nie. 18+. T&Cs geld. Hulplyn 0800 006 008.",
+    "error": {
+      "failed": "Ons kon nie jou inskrywing registreer nie. Probeer asseblief weer.",
+      "invalid": "Voeg jou gebruikersnaam of 'n skakel by, tussen 3 en 300 karakters.",
+      "closed": "Inskrywings vir hierdie trekking het gesluit.",
+      "not_eligible": "Hierdie rekening kwalifiseer nie vir die trekking nie.",
+      "founding_member": "Stigterslede neem deel deur Oefenmodus en die terugvoervraelys."
+    }
   }
 }

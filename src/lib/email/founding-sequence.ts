@@ -226,8 +226,8 @@ export function renderPracticeEmail({ name, unsubscribeUrl }: SequenceInput): Ma
       title: "Feedback draw: a chance at a R500 OTT voucher",
       lines: [
         "To be entered into the draw for a R500 OTT voucher, try Practice Mode at least once, then leave your feedback and tick the draw box. Both steps are needed.",
-        "Open to Founding Members only. 18+. One entry per member. T&Cs apply.",
-        "The draw closes when Puntr goes live on Tuesday 1 December 2026. One winner is picked at random, announced on puntr.co.za and our social channels (by username and Founding number) and told by email or phone. There is no cash alternative.",
+        "Founding Members enter this way; other members enter by sharing their referral link on an Instagram and/or TikTok story. 18+. One entry per member. T&Cs apply.",
+        "The draw closes at 23:59 SAST on 14 December 2026. Three winners are announced on 15 December 2026 on puntr.co.za and our social channels (by username only) and told by email or phone. One Founding Member winner is picked at random by computer and two come from the referral track. There is no cash alternative.",
         "The full draw rules are on the feedback page.",
       ],
       link: { label: "Give feedback", url: tracked("/feedback", PRACTICE_CAMPAIGN) },
@@ -242,6 +242,50 @@ export function renderPracticeEmail({ name, unsubscribeUrl }: SequenceInput): Ma
   });
 }
 
+export const LAUNCH_DAY_CAMPAIGN = "founding-launch-day-1";
+/**
+ * Sent to every Founding Member at 09:00 SAST on 1 Dec 2026. A message about their own Founding membership, so it is
+ * account news rather than promotion; unsubscribes are still honoured. No partner or bookmaker content.
+ */
+export function renderLaunchDayEmail({ name, unsubscribeUrl }: SequenceInput): Mail {
+  return buildEmail({
+    subject: "Puntr is live: your Founding Member badge is waiting",
+    preheader: "Predict what's next. Prove your worth. Post your first pick today.",
+    heading: "Puntr is live",
+    greeting: hi(name),
+    paragraphs: [
+      "Puntr went live at midnight. Thank you for being one of the first 100: your numbered Founding badge is permanent and Founding Member sign-ups are now closed.",
+      "Predict what's next. Prove your worth. Your first pick takes about a minute, and every pick is locked before kick-off and kept on your public record.",
+    ],
+    bullets: [
+      {
+        title: "Open now",
+        body: "Post football picks, build your public record and climb the leaderboards. Betway Premiership (PSL), the EPL and the UEFA Champions League are first.",
+      },
+      {
+        title: "30 credits on the 1st of every month",
+        body: "As a Founding Member you receive 30 Pay-As-You-Go credits on the 1st of every month at 00:00 SAST, starting today. They sit in your Wallet and can be used once Puntr Pro, Pay-As-You-Go and the AI features open on 14 December 2026.",
+      },
+      {
+        title: "Annual Pass until 31 December",
+        body: "12 months of Puntr Pro for a once-off R299, limited to 20 passes and open to every member until 31 December 2026. Reserving is free.",
+      },
+      {
+        title: "R500 OTT voucher draw",
+        body: "Three winners. Make a Practice Mode pick and submit the feedback survey to enter. Entries close at 23:59 SAST on 14 December 2026 and winners are announced on 15 December 2026. T&Cs apply.",
+      },
+    ],
+    cta: { label: "Post my first pick", url: tracked("/", LAUNCH_DAY_CAMPAIGN) },
+    afterCta: [
+      "Know someone who should join? Other members can still join free and enter the draw by sharing their referral link on an Instagram and/or TikTok story.",
+    ],
+    sign: ["Michael", "Founder, Puntr"],
+    unsubscribeUrl,
+    reason:
+      "You are getting this because you hold a Founding Member number on Puntr. This is a one-off message about your membership.",
+  });
+}
+
 /**
  * Campaigns the sequence runner can send, by id. Member-only ones need a Puntr account to make sense;
  * early-only ones go to early-access sign-ups who have not created an account yet.
@@ -251,6 +295,8 @@ export const SEQUENCE: Record<
   {
     memberOnly: boolean;
     earlyOnly?: boolean;
+    /** Only members who hold a Founding number (served by founding_launch_recipients). */
+    foundingOnly?: boolean;
     /** A feature that must be switched on before this campaign goes to real recipients (test sends are always allowed). */
     requires?: typeof PRACTICE_GATE;
     render: (i: SequenceInput) => Mail;
@@ -261,6 +307,7 @@ export const SEQUENCE: Record<
   [SURVEY_CAMPAIGN]: { memberOnly: true, render: renderSurveyEmail },
   [REFERRAL_CAMPAIGN]: { memberOnly: true, render: renderReferralEmail },
   [COUNTDOWN_CAMPAIGN]: { memberOnly: false, render: renderCountdownEmail },
+  [LAUNCH_DAY_CAMPAIGN]: { memberOnly: true, foundingOnly: true, render: renderLaunchDayEmail },
   [PRACTICE_CAMPAIGN]: {
     memberOnly: true,
     requires: PRACTICE_GATE,

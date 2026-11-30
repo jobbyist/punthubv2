@@ -88,6 +88,7 @@ import { Route as ApiCronFoundingSequenceRouteImport } from './routes/api.cron.f
 import { Route as ApiCronFoundingWelcomeRouteImport } from './routes/api.cron.founding-welcome'
 import { Route as ApiCronIdentityRetentionRouteImport } from './routes/api.cron.identity-retention'
 import { Route as ApiCronLaunchNotifyRouteImport } from './routes/api.cron.launch-notify'
+import { Route as ApiCronPersonalizedPushRouteImport } from './routes/api.cron.personalized-push'
 import { Route as ApiCronPfieLearningIngestRouteImport } from './routes/api.cron.pfie-learning-ingest'
 import { Route as ApiCronPodcastPremiereRouteImport } from './routes/api.cron.podcast-premiere'
 import { Route as ApiCronPracticeTickRouteImport } from './routes/api.cron.practice-tick'
@@ -502,6 +503,11 @@ const ApiCronLaunchNotifyRoute = ApiCronLaunchNotifyRouteImport.update({
   path: '/api/cron/launch-notify',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCronPersonalizedPushRoute = ApiCronPersonalizedPushRouteImport.update({
+  id: '/api/cron/personalized-push',
+  path: '/api/cron/personalized-push',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCronPfieLearningIngestRoute =
   ApiCronPfieLearningIngestRouteImport.update({
     id: '/api/cron/pfie-learning-ingest',
@@ -661,6 +667,7 @@ export interface FileRoutesByFullPath {
   '/api/cron/founding-welcome': typeof ApiCronFoundingWelcomeRoute
   '/api/cron/identity-retention': typeof ApiCronIdentityRetentionRoute
   '/api/cron/launch-notify': typeof ApiCronLaunchNotifyRoute
+  '/api/cron/personalized-push': typeof ApiCronPersonalizedPushRoute
   '/api/cron/pfie-learning-ingest': typeof ApiCronPfieLearningIngestRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
@@ -757,6 +764,7 @@ export interface FileRoutesByTo {
   '/api/cron/founding-welcome': typeof ApiCronFoundingWelcomeRoute
   '/api/cron/identity-retention': typeof ApiCronIdentityRetentionRoute
   '/api/cron/launch-notify': typeof ApiCronLaunchNotifyRoute
+  '/api/cron/personalized-push': typeof ApiCronPersonalizedPushRoute
   '/api/cron/pfie-learning-ingest': typeof ApiCronPfieLearningIngestRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
@@ -854,6 +862,7 @@ export interface FileRoutesById {
   '/api/cron/founding-welcome': typeof ApiCronFoundingWelcomeRoute
   '/api/cron/identity-retention': typeof ApiCronIdentityRetentionRoute
   '/api/cron/launch-notify': typeof ApiCronLaunchNotifyRoute
+  '/api/cron/personalized-push': typeof ApiCronPersonalizedPushRoute
   '/api/cron/pfie-learning-ingest': typeof ApiCronPfieLearningIngestRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
@@ -952,6 +961,7 @@ export interface FileRouteTypes {
     | '/api/cron/founding-welcome'
     | '/api/cron/identity-retention'
     | '/api/cron/launch-notify'
+    | '/api/cron/personalized-push'
     | '/api/cron/pfie-learning-ingest'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
@@ -1048,6 +1058,7 @@ export interface FileRouteTypes {
     | '/api/cron/founding-welcome'
     | '/api/cron/identity-retention'
     | '/api/cron/launch-notify'
+    | '/api/cron/personalized-push'
     | '/api/cron/pfie-learning-ingest'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
@@ -1144,6 +1155,7 @@ export interface FileRouteTypes {
     | '/api/cron/founding-welcome'
     | '/api/cron/identity-retention'
     | '/api/cron/launch-notify'
+    | '/api/cron/personalized-push'
     | '/api/cron/pfie-learning-ingest'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
@@ -1240,6 +1252,7 @@ export interface RootRouteChildren {
   ApiCronFoundingWelcomeRoute: typeof ApiCronFoundingWelcomeRoute
   ApiCronIdentityRetentionRoute: typeof ApiCronIdentityRetentionRoute
   ApiCronLaunchNotifyRoute: typeof ApiCronLaunchNotifyRoute
+  ApiCronPersonalizedPushRoute: typeof ApiCronPersonalizedPushRoute
   ApiCronPfieLearningIngestRoute: typeof ApiCronPfieLearningIngestRoute
   ApiCronPodcastPremiereRoute: typeof ApiCronPodcastPremiereRoute
   ApiCronPracticeTickRoute: typeof ApiCronPracticeTickRoute
@@ -1812,6 +1825,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCronLaunchNotifyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/cron/personalized-push': {
+      id: '/api/cron/personalized-push'
+      path: '/api/cron/personalized-push'
+      fullPath: '/api/cron/personalized-push'
+      preLoaderRoute: typeof ApiCronPersonalizedPushRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/cron/pfie-learning-ingest': {
       id: '/api/cron/pfie-learning-ingest'
       path: '/api/cron/pfie-learning-ingest'
@@ -2011,6 +2031,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCronFoundingWelcomeRoute: ApiCronFoundingWelcomeRoute,
   ApiCronIdentityRetentionRoute: ApiCronIdentityRetentionRoute,
   ApiCronLaunchNotifyRoute: ApiCronLaunchNotifyRoute,
+  ApiCronPersonalizedPushRoute: ApiCronPersonalizedPushRoute,
   ApiCronPfieLearningIngestRoute: ApiCronPfieLearningIngestRoute,
   ApiCronPodcastPremiereRoute: ApiCronPodcastPremiereRoute,
   ApiCronPracticeTickRoute: ApiCronPracticeTickRoute,

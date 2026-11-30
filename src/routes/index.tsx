@@ -21,6 +21,7 @@ import { RgNotice } from "@/components/rg-notice";
 import { SHOW_BOOKMAKER_WALL } from "@/lib/flags";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { usePhase } from "@/lib/phase";
 
 import { headT } from "@/lib/i18n/head";
 import { fetchUpcomingFixtures } from "@/lib/fixtures";
@@ -65,6 +66,7 @@ const fade = {
 function Landing() {
   const { t } = useTranslation("home");
   const { t: tc } = useTranslation("common");
+  const { launched } = usePhase();
   const navigate = useNavigate();
   const { next } = Route.useLoaderData();
   const { loading: sessionLoading, isSignedIn } = useSession();
@@ -131,7 +133,9 @@ function Landing() {
             </p>
           ) : (
             <>
-              <p className="mt-4 text-base font-semibold sm:text-lg">{t("hero.free")}</p>
+              <p className="mt-4 text-base font-semibold sm:text-lg">
+                {launched ? t("hero.freeLive") : t("hero.free")}
+              </p>
               <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-muted-foreground sm:text-base">
                 {t("hero.lede")}
               </p>
@@ -154,7 +158,9 @@ function Landing() {
                   })
                 }
               >
-                {t(`hero.cta.${primary.key}`)}
+                {primary.key === "join" && launched
+                  ? t("hero.cta.joinLive")
+                  : t(`hero.cta.${primary.key}`)}
               </Link>
             </Button>
             <Button
@@ -427,11 +433,18 @@ function Landing() {
 
       {isVideoModalOpen && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={t("hero.watch")}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
           onClick={handleCloseVideoModal}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") handleCloseVideoModal();
+          }}
         >
           <div className="relative w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
             <button
+              autoFocus
               onClick={handleCloseVideoModal}
               className="absolute -top-10 right-0 text-white transition-colors hover:text-primary"
               aria-label={t("video.close")}

@@ -6,23 +6,23 @@
     "ogDescription": "Claim one of 100 Founding spots. Posting, voting and the leaderboard are always free."
   },
   "title": "Pricing",
-  "subtitle": "Start free as a Founding Member. Optional Pay-As-You-Go credits and Puntr Pro are planned for the official launch on 1 December 2026.",
+  "subtitle": "Start free. Optional Pay-As-You-Go credits and Puntr Pro open on 14 December 2026.",
   "founding": {
     "badge": "Open now",
     "title": "Your place in the founding community",
     "spots": "100 spots. No card needed.",
     "f1": "A permanent Founding badge, numbered #1 to #100",
-    "f2": "Full access to posting, your record and the weekly leaderboard from launch on 1 December 2026",
-    "f3": "30 free Pay-As-You-Go credits a month for 3 months once they launch",
+    "f2": "Full access to posting, your record and the weekly leaderboard from go-live on 1 December 2026",
+    "f3": "30 free Pay-As-You-Go credits on the 1st of every month, from 1 December 2026",
     "cta": "Claim a Founding spot"
   },
   "never": "Paying never buys points, a higher ranking or prize eligibility. Verified Tipsters who unlock Tipster Support may receive PuntPoints from members who back them.",
   "faq": {
     "title": "Pricing questions",
     "q1": "Is Puntr free?",
-    "a1": "Yes. Founding Members use Puntr free. Posting, voting and the leaderboard are always free.",
+    "a1": "Yes. Joining is free. Posting, voting and the leaderboard are always free.",
     "q2": "When do Pay-As-You-Go and Puntr Pro launch?",
-    "a2": "Both are available from the official launch on 1 December 2026. We will confirm final prices and terms before anything goes on sale. The prices here are indicative.",
+    "a2": "Both open on 14 December 2026. We will confirm final prices and terms before anything goes on sale. The prices here are indicative.",
     "q3": "What is the difference between Pay-As-You-Go and Puntr Pro?",
     "a3": "Pay-As-You-Go lets you purchase credits when you need an eligible extra. Puntr Pro adds deeper analysis, additional tools and Tipster Support extras: back up to 10 tipsters instead of 2, and pay no platform fee on support you receive.",
     "q4": "Can paying improve my ranking?",
@@ -68,9 +68,9 @@
     "f7": "<1>Ad-free browsing</1>: no sponsored banners, partner links or interstitials anywhere on Puntr"
   },
   "annualPass": {
-    "badge": "Limited founding offer · 20 places",
-    "title": "Founding Annual Pass",
-    "description": "12 months of Puntr Pro. One payment, no automatic renewal. Your 12 months start on launch day, 1 December 2026.",
+    "badge": "Limited offer · 20 places",
+    "title": "Annual Pass",
+    "description": "12 months of Puntr Pro. One payment, no automatic renewal. Your 12 months start when Puntr Pro opens on 14 December 2026.",
     "price": "R299",
     "was": "R1,188 at R99/month",
     "saving": "Save R889 · 75% less",

@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { formatDate } from "@/lib/format";
 import { DEFAULT_LAUNCH_DATE } from "@/lib/launch";
+import { usePhase } from "@/lib/phase";
 import { getFoundingSpots } from "@/lib/founding.functions";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -32,6 +33,7 @@ export function FoundingBar() {
   const { t } = useTranslation("common");
   const path = useRouterState({ select: (s) => s.location.pathname });
   const [counts, setCounts] = useState<ScarcityCounts | null>(null);
+  const { launched, giveawayOpen, annualPassOpen } = usePhase();
 
   useEffect(() => {
     let active = true;
@@ -53,13 +55,17 @@ export function FoundingBar() {
   if (path === "/join" || path === "/founding" || path.startsWith("/admin")) return null;
 
   const launch = formatDate(`${DEFAULT_LAUNCH_DATE}T12:00:00+02:00`);
-  const foundingText = counts
-    ? `Founding Sign-Ups: ${counts.foundingClaimed} of ${counts.foundingCap} spots claimed`
-    : t("foundingBar.text", { launch });
-  const annualText = counts
-    ? ` · ${counts.annualPassRemaining}/${ANNUAL_PASS_CAP} Annual Passes remaining`
-    : "";
-  const giveawayText = t("foundingBar.giveaway");
+  // At go-live (midnight SAST) Founding sign-ups close and this strip switches to the post-launch message by itself.
+  const foundingText = launched
+    ? t("foundingBar.closed")
+    : counts
+      ? `Founding Sign-Ups: ${counts.foundingClaimed} of ${counts.foundingCap} spots claimed`
+      : t("foundingBar.text", { launch });
+  const annualText =
+    counts && annualPassOpen
+      ? ` · ${counts.annualPassRemaining}/${ANNUAL_PASS_CAP} Annual Passes remaining`
+      : "";
+  const giveawayText = giveawayOpen ? t("foundingBar.giveaway") : null;
 
   return (
     <div className="bg-foreground px-3 py-2.5 text-center text-[11px] leading-snug text-background sm:px-4 sm:py-2 sm:text-sm">
@@ -68,12 +74,12 @@ export function FoundingBar() {
           {foundingText}
           {annualText}
         </span>
-        <span className="font-bold text-primary">{giveawayText}</span>
+        {giveawayText ? <span className="font-bold text-primary">{giveawayText}</span> : null}
         <Link
           to="/founding"
           className="inline-flex shrink-0 items-center font-bold underline underline-offset-2"
         >
-          {t("foundingBar.cta")}
+          {launched ? t("foundingBar.ctaClosed") : t("foundingBar.cta")}
         </Link>
       </div>
     </div>

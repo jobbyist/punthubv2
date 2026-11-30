@@ -17,7 +17,9 @@
   "foundingBar": {
     "text": "Registrasie vir stigterslede is oop: die eerste 100 kry gratis 'n genommerde kenteken. Puntr word {{launch}} bekendgestel.",
     "cta": "Eis jou plek op",
-    "giveaway": "3 × R500 OTT-bewyse · 3 wenners · Slegs Pro-lede · sluit 14 Des 2026"
+    "giveaway": "3 × R500 OTT-bewyse · 3 wenners · sluit 14 Des 2026",
+    "closed": "Stigterslid-registrasie is gesluit. Sluit gratis by Puntr aan: voorspellings, rekord en ranglyste is oop vir almal.",
+    "ctaClosed": "Sluit gratis aan"
   },
   "badge": {
     "example": "Voorbeeld",

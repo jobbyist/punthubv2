@@ -23,15 +23,16 @@ export function RefundsAf() {
           maatskappy wat in Suid-Afrika geregistreer is, bedryf.
         </p>
         <section className="card-surface p-6">
-          <h2 className="text-xl">Stigters-jaarpas</h2>
+          <h2 className="text-xl">Jaarpas</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Die Stigters-jaarpas bied 12 maande se Puntr Pro vir 'n eenmalige R299-betaling wat deur
-            PayFast by Network verwerk word. Dit begin op 1 Desember 2026 en hernu nie outomaties
-            nie. Die aanbod is vir die eerste 20 stigterslede wat dit voor 30 November 2026 opeis.
-            Om 'n terugbetaling te vra, e-pos support@puntr.co.za vanaf die e-posadres op jou
-            rekening en sluit jou PayFast-betalingsverwysing in. Jou regte ingevolge die Wet op
-            Verbruikersbeskerming en die Wet op Elektroniese Kommunikasie en Transaksies, insluitend
-            enige toepaslike afkoeltydperk, word nie geraak nie. [attorney review]
+            Die Jaarpas bied 12 maande se Puntr Pro vir 'n eenmalige R299-betaling wat deur PayFast
+            by Network verwerk word. Dit begin wanneer Puntr Pro op 14 Desember 2026 oopgaan en
+            hernu nie outomaties nie. Die aanbod is vir die eerste 20 lede wat dit voor 31 Desember
+            2026 bespreek. Om 'n terugbetaling te vra, e-pos support@puntr.co.za vanaf die
+            e-posadres op jou rekening en sluit jou PayFast-betalingsverwysing in. Jou regte
+            ingevolge die Wet op Verbruikersbeskerming en die Wet op Elektroniese Kommunikasie en
+            Transaksies, insluitend enige toepaslike afkoeltydperk, word nie geraak nie. [attorney
+            review]
           </p>
         </section>
 
