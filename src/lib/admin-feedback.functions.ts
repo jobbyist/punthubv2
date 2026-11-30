@@ -34,6 +34,7 @@ export interface FeedbackItem {
   resolutionNote: string | null;
   createdAt: string;
   updatedAt: string;
+  updates: { id:string; eventType:string; oldValue:string|null; newValue:string|null; publicMessage:string|null; internalNote:string|null; createdAt:string }[];
 }
 export interface FeedbackOverview {
   items: FeedbackItem[];
@@ -55,12 +56,19 @@ export const adminFeedbackOverview = createServerFn({ method: "GET" })
     if (submissions.error) throw submissions.error;
     if (staff.error) throw staff.error;
     if (roadmap.error) throw roadmap.error;
-    const items: FeedbackItem[] = (submissions.data ?? []).map((r) => {
+    const submissionRows = submissions.data ?? [];
+    const submissionIds = submissionRows.map(r=>r.id);
+    const {data: updateRows,error:updateError}=submissionIds.length
+      ? await db.from("feedback_updates").select("id,submission_id,event_type,old_value,new_value,public_message,internal_note,created_at").in("submission_id",submissionIds).order("created_at",{ascending:true})
+      : {data:[],error:null};
+    if(updateError) throw updateError;
+    const items: FeedbackItem[] = submissionRows.map((r) => {
       const meta = (r.meta && typeof r.meta === "object" ? r.meta : {}) as Record<string,string>;
       return {
         id:r.id, form:r.form, category:meta.category ?? r.form, subject:meta.subject ?? meta.page_or_feature ?? "Feedback submission",
         name:r.name, email:r.email, message:r.message, meta, status:r.status as Status, priority:r.priority as Priority,
         assignedTo:r.assigned_to, resolutionNote:r.resolution_note, createdAt:r.created_at, updatedAt:r.updated_at,
+        updates:(updateRows??[]).filter(u=>u.submission_id===r.id).map(u=>({id:u.id,eventType:u.event_type,oldValue:u.old_value,newValue:u.new_value,publicMessage:u.public_message,internalNote:u.internal_note,createdAt:u.created_at})),
       };
     });
     const count=(fn:(i:FeedbackItem)=>boolean)=>items.filter(fn).length;
