@@ -525,6 +525,7 @@ export function PlatformUpdatesTab() {
                 type="number"
                 min={0}
                 max={100}
+                step={1}
                 value={draft.status === "completed" ? 100 : draft.progress}
                 onChange={(e) => setDraft((d) => ({ ...d, progress: Number(e.target.value) }))}
               />
