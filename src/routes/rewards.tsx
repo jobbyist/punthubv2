@@ -15,6 +15,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { formatDate, money, points } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
 import { rewardImage } from "@/lib/reward-images";
+import { analytics } from "@/lib/analytics";
 import {
   affordability,
   groupByCategory,
@@ -126,6 +127,7 @@ function Catalogue({
         });
       else toast.error(t(`redeem.error.${key}`));
     } else {
+      analytics.rewardRedeemed("catalogue");
       toast.success(t("redeem.done"));
     }
     notifyPointsChanged();
