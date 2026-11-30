@@ -48,14 +48,15 @@ begin
     return new;
   end if;
 
-  if tg_op = 'UPDATE'
-     and old.status = 'finished'
-     and old.home_score is not distinct from new.home_score
-     and old.away_score is not distinct from new.away_score
-     and exists (
-       select 1 from public.pfie_result_sla_events e where e.fixture_id = new.id
-     ) then
-    return new;
+  if tg_op = 'UPDATE' then
+    if old.status = 'finished'
+       and old.home_score is not distinct from new.home_score
+       and old.away_score is not distinct from new.away_score
+       and exists (
+         select 1 from public.pfie_result_sla_events e where e.fixture_id = new.id
+       ) then
+      return new;
+    end if;
   end if;
 
   v_competition_key := case new.competition
