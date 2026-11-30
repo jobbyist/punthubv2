@@ -10,9 +10,25 @@ const LAUNCH_COMPETITIONS = new Set([
 function nextCronRun(expression: string, from = new Date()): string | null {
   const fields = expression.trim().split(/\s+/);
   if (fields.length !== 5 || fields.slice(2).some((field) => field !== "*")) return null;
-  const parse = (field: string, max: number) =>
-    field === "*" ? Array.from({ length: max + 1 }, (_, i) => i) :
-      field.split(",").map(Number).filter((n) => Number.isInteger(n) && n >= 0 && n <= max);
+  const parse = (field: string, max: number) => {
+    if (field === "*") return Array.from({ length: max + 1 }, (_, i) => i);
+    if (field.startsWith("*/")) {
+      const step = Number(field.slice(2));
+      return Number.isInteger(step) && step > 0
+        ? Array.from({ length: Math.ceil((max + 1) / step) }, (_, i) => i * step).filter((n) => n <= max)
+        : [];
+    }
+    return field.split(",").flatMap((part) => {
+      if (part.includes("-")) {
+        const [start, end] = part.split("-").map(Number);
+        return Number.isInteger(start) && Number.isInteger(end) && start >= 0 && end <= max && start <= end
+          ? Array.from({ length: end - start + 1 }, (_, i) => start + i)
+          : [];
+      }
+      const value = Number(part);
+      return Number.isInteger(value) && value >= 0 && value <= max ? [value] : [];
+    });
+  };
   const minutes = new Set(parse(fields[0]!, 59));
   const hours = new Set(parse(fields[1]!, 23));
   if (!minutes.size || !hours.size) return null;
