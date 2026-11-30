@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { Activity, MessageCircle, RefreshCw, Send, Sparkles } from "lucide-react";
+import { Activity, MessageCircle, RefreshCw, Send } from "lucide-react";
+import { ReactionBar } from "@/components/community/reaction-bar";
+import { CommunityMediaComposer, CommunityMediaGallery, saveCommunityMedia, type PendingCommunityMedia } from "@/components/community/media-composer";
 import { ProBadge } from "@/components/pro-badge";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
@@ -31,8 +33,9 @@ type PublicProfile = {
   avatar_url: string | null;
 };
 
-type CommunityReply = RawPost & { author: PublicProfile | null };
-type CommunityThread = RawPost & { author: PublicProfile | null; replies: CommunityReply[] };
+type StoredMedia = { id: string; media_type: "image" | "gif"; storage_path: string | null; external_url: string | null; alt_text: string | null };
+type CommunityReply = RawPost & { author: PublicProfile | null; media: StoredMedia[] };
+type CommunityThread = RawPost & { author: PublicProfile | null; replies: CommunityReply[]; media: StoredMedia[] };
 
 const CATEGORIES = [
   { value: "matchday_chat", label: "Matchday chat" },
@@ -110,7 +113,7 @@ export function CommunityDiscussions() {
   const [realtimeConnected, setRealtimeConnected] = useState(false);
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [sortMode, setSortMode] = useState<"newest" | "most_replied">("newest");
+  const [sortMode, setSortMode] = useState<"newest" | "top" | "most_replied">("newest");
   const [posting, setPosting] = useState(false);
   const [replyingTo, setReplyingTo] = useState<string | null>(null);
   const [replyBusy, setReplyBusy] = useState<string | null>(null);
@@ -118,6 +121,8 @@ export function CommunityDiscussions() {
   const [body, setBody] = useState("");
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]["value"]>("matchday_chat");
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
+  const [threadMedia, setThreadMedia] = useState<PendingCommunityMedia[]>([]);
+  const [replyMediaDrafts, setReplyMediaDrafts] = useState<Record<string, PendingCommunityMedia[]>>({});
 
   const load = useCallback(async (quiet = false) => {
     if (!quiet) setLoading(true);
@@ -145,6 +150,18 @@ export function CommunityDiscussions() {
         rawReplies = (replyRows ?? []) as unknown as RawPost[];
       }
 
+      const allPostIds = [...threadIds, ...rawReplies.map((row) => row.id)];
+      let mediaRows: StoredMedia[] = [];
+      if (allPostIds.length) {
+        const { data: mediaData, error: mediaError } = await db.from("community_post_media")
+          .select("id,post_id,media_type,storage_path,external_url,alt_text").in("post_id", allPostIds);
+        if (mediaError) throw mediaError;
+        mediaRows = (mediaData ?? []) as unknown as (StoredMedia & { post_id: string })[];
+      }
+      const mediaByPost = new Map<string, StoredMedia[]>();
+      for (const media of mediaRows as (StoredMedia & { post_id: string })[]) {
+        mediaByPost.set(media.post_id, [...(mediaByPost.get(media.post_id) ?? []), media]);
+      }
       const authorIds = [...new Set([...rawThreads, ...rawReplies].map((row) => row.author_id))];
       let profiles: PublicProfile[] = [];
       if (authorIds.length > 0) {
@@ -160,7 +177,7 @@ export function CommunityDiscussions() {
       for (const reply of rawReplies) {
         if (!reply.parent_id) continue;
         const list = repliesByThread.get(reply.parent_id) ?? [];
-        list.push({ ...reply, author: byProfile.get(reply.author_id) ?? null });
+        list.push({ ...reply, author: byProfile.get(reply.author_id) ?? null, media: mediaByPost.get(reply.id) ?? [] });
         repliesByThread.set(reply.parent_id, list);
       }
       setThreads(
@@ -168,6 +185,7 @@ export function CommunityDiscussions() {
           ...thread,
           author: byProfile.get(thread.author_id) ?? null,
           replies: repliesByThread.get(thread.id) ?? [],
+          media: mediaByPost.get(thread.id) ?? [],
         })),
       );
       setFailed(false);
@@ -233,7 +251,7 @@ export function CommunityDiscussions() {
       return;
     }
     setPosting(true);
-    const { error } = await db.from("community_posts").insert({
+    const { data: created, error } = await db.from("community_posts").insert({
       author_id: profile.id,
       parent_id: null,
       title: cleanTitle,
@@ -241,13 +259,21 @@ export function CommunityDiscussions() {
       category,
       status: "published",
       is_ai_generated: false,
-    });
+    }).select("id").single();
     setPosting(false);
-    if (error) {
+    if (error || !created) {
       toast.error(
         "Your post could not be published. Check that your account is verified and in good standing.",
       );
       return;
+    }
+    try {
+      await saveCommunityMedia(created.id, profile.id, threadMedia);
+      threadMedia.forEach((item) => { if (item.kind === "image") URL.revokeObjectURL(item.preview); });
+      setThreadMedia([]);
+    } catch (mediaError) {
+      console.error("community media upload failed", mediaError);
+      toast.error("Your discussion was published, but one or more attachments could not be saved.");
     }
     setTitle("");
     setBody("");
@@ -263,7 +289,7 @@ export function CommunityDiscussions() {
       return;
     }
     setReplyBusy(thread.id);
-    const { error } = await db.from("community_posts").insert({
+    const { data: created, error } = await db.from("community_posts").insert({
       author_id: profile.id,
       parent_id: thread.id,
       title: null,
@@ -271,13 +297,21 @@ export function CommunityDiscussions() {
       category: thread.category,
       status: "published",
       is_ai_generated: false,
-    });
+    }).select("id").single();
     setReplyBusy(null);
-    if (error) {
+    if (error || !created) {
       toast.error(
         "Your reply could not be published. Check that your account is verified and in good standing.",
       );
       return;
+    }
+    try {
+      await saveCommunityMedia(created.id, profile.id, replyMediaDrafts[thread.id] ?? []);
+      (replyMediaDrafts[thread.id] ?? []).forEach((item) => { if (item.kind === "image") URL.revokeObjectURL(item.preview); });
+      setReplyMediaDrafts((current) => ({ ...current, [thread.id]: [] }));
+    } catch (mediaError) {
+      console.error("community reply media upload failed", mediaError);
+      toast.error("Your reply was published, but one or more attachments could not be saved.");
     }
     setReplyDrafts((current) => ({ ...current, [thread.id]: "" }));
     setReplyingTo(null);
@@ -335,6 +369,7 @@ export function CommunityDiscussions() {
             aria-label="Discussion title"
             className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
           />
+          <CommunityMediaComposer value={threadMedia} onChange={setThreadMedia} />
           <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_220px]">
             <textarea
               value={body}
@@ -398,7 +433,8 @@ export function CommunityDiscussions() {
             onChange={(event) => setSortMode(event.target.value as typeof sortMode)}
             className="h-10 w-full rounded-xl border border-input bg-background px-3 text-sm"
           >
-            <option value="newest">Newest first</option>
+            <option value="newest">New</option>
+            <option value="top">Top</option>
             <option value="most_replied">Most discussed</option>
           </select>
         </label>
@@ -471,6 +507,8 @@ export function CommunityDiscussions() {
               <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">
                 {thread.body}
               </p>
+              <CommunityMediaGallery media={thread.media} />
+              <div className="mt-4"><ReactionBar targetType="community_post" targetId={thread.id} /></div>
 
               <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
                 <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -502,6 +540,8 @@ export function CommunityDiscussions() {
                       <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">
                         {reply.body}
                       </p>
+                      <CommunityMediaGallery media={reply.media} />
+                      <div className="mt-2"><ReactionBar targetType="community_post" targetId={reply.id} compact /></div>
                     </li>
                   ))}
                 </ul>
@@ -521,6 +561,7 @@ export function CommunityDiscussions() {
                     aria-label="Reply text"
                     className="w-full resize-y rounded-lg border border-input bg-background px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
                   />
+                  <CommunityMediaComposer value={replyMediaDrafts[thread.id] ?? []} onChange={(items) => setReplyMediaDrafts((current) => ({ ...current, [thread.id]: items }))} />
                   <div className="flex justify-end">
                     <Button
                       size="sm"
