@@ -1,7 +1,14 @@
 -- Complete personalized notifications: quiet-hour scheduling, verified event producers and push queue support.
 alter table public.notification_channel_deliveries
   add column if not exists attempt_count integer not null default 0,
-  add column if not exists last_error text;
+  add column if not exists last_error text,
+  add column if not exists claimed_at timestamptz;
+
+alter table public.notification_channel_deliveries
+  drop constraint if exists notification_channel_deliveries_status_check;
+alter table public.notification_channel_deliveries
+  add constraint notification_channel_deliveries_status_check
+  check (status in ('queued','sending','sent','failed','suppressed','unsupported'));
 
 create or replace function public.notification_next_delivery_at(
   p_user_id uuid,
@@ -195,6 +202,48 @@ revoke all on function public.enqueue_personalized_notification(uuid,text,text,t
   from public, anon, authenticated;
 grant execute on function public.enqueue_personalized_notification(uuid,text,text,text,text,text,text,jsonb,timestamptz,text,text)
   to service_role;
+
+
+create or replace function public.claim_personalized_push_deliveries(p_limit integer default 20)
+returns table (
+  id bigint,
+  event_id uuid,
+  user_id uuid,
+  attempt_count integer,
+  title text,
+  message text,
+  target_url text,
+  category text
+)
+language sql
+security definer
+set search_path = public, pg_temp
+as $
+  with candidates as (
+    select d.id
+    from public.notification_channel_deliveries d
+    where d.channel='push'
+      and (
+        (d.status='queued' and d.scheduled_at<=now())
+        or (d.status='sending' and d.claimed_at<=now()-interval '5 minutes')
+      )
+    order by d.scheduled_at, d.id
+    limit least(greatest(coalesce(p_limit,20),1),50)
+    for update skip locked
+  ), claimed as (
+    update public.notification_channel_deliveries d
+       set status='sending', attempt_count=d.attempt_count+1,
+           claimed_at=now(), updated_at=now()
+      from candidates c where d.id=c.id
+    returning d.id,d.event_id,d.user_id,d.attempt_count
+  )
+  select c.id,c.event_id,c.user_id,c.attempt_count,
+         e.title,e.message,e.target_url,e.category
+  from claimed c
+  left join public.personalized_notification_events e on e.id=c.event_id;
+$;
+revoke all on function public.claim_personalized_push_deliveries(integer) from public, anon, authenticated;
+grant execute on function public.claim_personalized_push_deliveries(integer) to service_role;
 
 -- A pick settlement is a verified domain event; no client-side prediction of outcomes is trusted.
 create or replace function public.notify_personalized_pick_settlement()
