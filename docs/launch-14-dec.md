@@ -9,3 +9,6 @@ Do these in order. Do not merge this PR before 14 December: it switches payments
 4. **Merge this PR** (`PAYMENTS_ENABLED` and `SHOW_PUNT_AI_CHAT` become true; pricing copy says "Live now"; the Pro button links to the Wallet).
 5. **Check**: `/wallet` credits no longer show "Pending" (that flips by date at 00:00 SAST on 14 Dec), a R-pack checkout opens PayFast, Pro subscribe works, `/roadmap` shows the three cards as Live, Punt AI chat appears.
 6. **Legal changelog** entry: payments and Punt AI are now live. Confirm the Founding Member credits are usable and that Annual Pass holders' Pro starts.
+
+## Copy that changes on merge day
+`src/lib/i18n/live-copy-launch.ts` on this branch already uses 14 December wording ("now live", "opened on 14 December", "get your Annual Pass", "pay securely in your Wallet"). The `mvp/launch` version keeps the 1 to 13 December wording ("opens on 14 December", "reserve"). Resolve any conflict in favour of this branch's strings.
