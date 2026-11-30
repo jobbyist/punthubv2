@@ -114,6 +114,11 @@ function Account() {
             <p className="font-semibold">{t("home.privacyLink")}</p>
             <p className="mt-1 text-sm text-muted-foreground">{t("home.privacyBody")}</p>
           </Link>
+
+          <Link to="/account/feedback" className="card-surface mt-4 block p-4 transition hover:border-primary/40 hover:bg-muted/40">
+            <p className="font-semibold">My feedback & support requests</p>
+            <p className="mt-1 text-sm text-muted-foreground">Track your bug reports, complaints and suggestions, and read updates from the Puntr team.</p>
+          </Link>
         </AccountPage>
       )}
     </RequireMember>
