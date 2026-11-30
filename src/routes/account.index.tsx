@@ -9,6 +9,7 @@ import { AnnualPassClaim } from "@/components/annual-pass-claim";
 import { AvatarUploader } from "@/components/avatar-uploader";
 import { IdentityCard } from "@/components/identity-card";
 import { PushNotificationSettings } from "@/components/push-notification-settings";
+import { NotificationPreferences } from "@/components/notification-preferences";
 import { MemberDetailsForm } from "@/components/member-details-form";
 import { ProfileCompletion } from "@/components/profile-completion";
 import { QuestsChecklist } from "@/components/quests-checklist";
@@ -69,6 +70,7 @@ function Account() {
 
           <IdentityCard />
           <PushNotificationSettings />
+          {user ? <NotificationPreferences userId={user.id} /> : null}
 
           <dl className="card-surface mt-6 divide-y divide-border">
             <UsernameEditor initialUsername={profile.username} />
