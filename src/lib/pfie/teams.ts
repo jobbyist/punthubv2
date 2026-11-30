@@ -112,6 +112,7 @@ const ALIASES: Record<string, string> = {
   "1 de agosto": "primeiro de agosto",
   "black bulls maputo": "black bulls",
   "associacao black bulls": "black bulls",
+  "sportif sfaxien": "cs sfaxien",
 };
 
 export function normaliseTeam(name: string): string {
