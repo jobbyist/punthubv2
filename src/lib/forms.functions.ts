@@ -1,5 +1,28 @@
 import { createServerFn } from "@tanstack/react-start";
+import { getRequest } from "@tanstack/react-start/server";
+import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
+
+async function verifiedSubmitterId(): Promise<string | null> {
+  try {
+    const request = getRequest();
+    const authorization = request.headers.get("authorization");
+    if (!authorization?.startsWith("Bearer ")) return null;
+    const token = authorization.slice(7);
+    const url = process.env["SUPABASE_URL"];
+    const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
+    if (!url || !key || !token) return null;
+    const client = createClient(url, key, {
+      global: { headers: { Authorization: `Bearer ${token}` } },
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const { data, error } = await client.auth.getClaims(token);
+    const sub = data?.claims?.sub;
+    return !error && typeof sub === "string" && /^[0-9a-f-]{36}$/i.test(sub) ? sub : null;
+  } catch {
+    return null;
+  }
+}
 
 const schema = z.object({
   form: z.enum(["support", "privacy_request", "survey", "report", "other"]),
@@ -42,18 +65,23 @@ export const submitForm = createServerFn({ method: "POST" })
         .eq("email", data.email);
       if ((count ?? 0) >= 5) return { ok: false, error: "rate_limited" };
     }
+    const userId = await verifiedSubmitterId();
+    const safeMeta = { ...(data.meta ?? {}) };
+    // Identity is derived from the verified auth token, never from client-supplied metadata.
+    delete safeMeta["user_id"];
     const { data: row, error } = await db
       .from("form_submissions")
       .insert({
         form: data.form,
+        user_id: userId,
         name: data.name ?? null,
         email: data.email ?? null,
         message: data.message ?? null,
-        meta: data.meta ?? {},
+        meta: safeMeta,
         priority:
-          data.meta?.["severity"] === "urgent" ? "urgent" :
-          data.meta?.["severity"] === "high" ? "high" :
-          data.meta?.["category"] === "abuse" ? "high" : "normal",
+          safeMeta["severity"] === "urgent" ? "urgent" :
+          safeMeta["severity"] === "high" ? "high" :
+          safeMeta["category"] === "abuse" ? "high" : "normal",
       })
       .select("id")
       .single();
@@ -68,10 +96,10 @@ export const submitForm = createServerFn({ method: "POST" })
       public_message: null,
       internal_note: null,
     });
-    if (data.meta?.["category"] === "feature") {
+    if (safeMeta["category"] === "feature") {
       await db.from("feedback_roadmap_items").insert({
         submission_id: row.id,
-        title: (data.meta?.["subject"] ?? "Feature suggestion").slice(0, 180),
+        title: (safeMeta["subject"] ?? "Feature suggestion").slice(0, 180),
         description: (data.message ?? "").slice(0, 4000),
         status: "under_review",
         priority: data.meta?.["severity"] === "urgent" ? "urgent" : "normal",
@@ -84,12 +112,12 @@ export const submitForm = createServerFn({ method: "POST" })
       const ambassadorApplication =
         data.form === "other" && data.meta?.["application_type"] === "brand_ambassador";
       const recipient = ambassadorApplication ? "partners@puntr.co.za" : SUPPORT_INBOX;
-      const formLabel = ambassadorApplication ? "Brand ambassador application" : (data.meta?.["category"] ?? data.form);
+      const formLabel = ambassadorApplication ? "Brand ambassador application" : (safeMeta["category"] ?? data.form);
       const rows = [
         ["Form", formLabel],
         ["Name", data.name ?? "-"],
         ["Email", data.email ?? "-"],
-        ...Object.entries(data.meta ?? {}),
+        ...Object.entries(safeMeta),
       ]
         .map(
           ([k = "", v = ""]) =>
@@ -101,13 +129,13 @@ export const submitForm = createServerFn({ method: "POST" })
         ...(data.email ? { reply_to: data.email } : {}),
         subject: ambassadorApplication
           ? `[Puntr Partners] Brand ambassador application from ${data.name ?? "applicant"}`
-          : `[Puntr ${data.meta?.["severity"] === "urgent" ? "URGENT " : ""}${formLabel}] ${data.name ? `from ${data.name}` : "new submission"}`,
+          : `[Puntr ${safeMeta["severity"] === "urgent" ? "URGENT " : ""}${formLabel}] ${data.name ? `from ${data.name}` : "new submission"}`,
         html: `<div style="font-family:Helvetica,Arial,sans-serif;font-size:15px;color:#111;"><h2 style="margin:0 0 12px;">New ${esc(formLabel)} submission</h2><table>${rows}</table>${data.message ? `<p style="white-space:pre-wrap;">${esc(data.message)}</p>` : ""}</div>`,
         text: [
           `New ${formLabel} submission`,
           `Name: ${data.name ?? "-"}`,
           `Email: ${data.email ?? "-"}`,
-          ...Object.entries(data.meta ?? {}).map(([key, value]) => `${key}: ${value}`),
+          ...Object.entries(safeMeta).map(([key, value]) => `${key}: ${value}`),
           "",
           data.message ?? "",
         ].join("\n"),
