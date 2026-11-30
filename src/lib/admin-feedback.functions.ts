@@ -43,6 +43,7 @@ export interface FeedbackItem {
 export interface FeedbackOverview {
   items: FeedbackItem[];
   metrics: { total: number; open: number; urgent: number; bugs: number; abuse: number; featureRequests: number; resolved: number };
+  insights: { averageRating: number | null; ratedCount: number; categories: {name:string;count:number}[]; hotspots: {name:string;count:number}[]; last30Days:number; previous30Days:number };
   staff: { id: string; username: string }[];
   roadmap: { id: string; submissionId: string; title: string; description: string; status: RoadmapStatus; priority: Priority; impactScore: number; publicUpdate: string | null; createdAt: string }[];
 }
@@ -76,9 +77,24 @@ export const adminFeedbackOverview = createServerFn({ method: "GET" })
       };
     });
     const count=(fn:(i:FeedbackItem)=>boolean)=>items.filter(fn).length;
+    const categoryCounts=new Map<string,number>();
+    const hotspotCounts=new Map<string,number>();
+    const ratings:number[]=[];
+    const now=Date.now(),day=86_400_000;
+    const last30Days=count(i=>now-new Date(i.createdAt).getTime()<=30*day);
+    const previous30Days=count(i=>{const age=now-new Date(i.createdAt).getTime();return age>30*day&&age<=60*day;});
+    for(const item of items){
+      categoryCounts.set(item.category,(categoryCounts.get(item.category)??0)+1);
+      const area=item.meta["page_or_feature"];
+      if(area&&area!=="Not specified")hotspotCounts.set(area,(hotspotCounts.get(area)??0)+1);
+      const rating=Number(item.meta["rating"]);
+      if(Number.isFinite(rating)&&rating>=1&&rating<=5)ratings.push(rating);
+    }
+    const top=(map:Map<string,number>)=>[...map.entries()].map(([name,count])=>({name,count})).sort((a,b)=>b.count-a.count).slice(0,8);
     return {
       items,
       metrics:{total:items.length,open:count(i=>!["resolved","closed"].includes(i.status)),urgent:count(i=>i.priority==="urgent"),bugs:count(i=>i.category==="bug"),abuse:count(i=>i.category==="abuse"),featureRequests:count(i=>i.category==="feature"),resolved:count(i=>i.status==="resolved")},
+      insights:{averageRating:ratings.length?Math.round((ratings.reduce((a,b)=>a+b,0)/ratings.length)*10)/10:null,ratedCount:ratings.length,categories:top(categoryCounts),hotspots:top(hotspotCounts),last30Days,previous30Days},
       staff:(staff.data??[]).map(p=>({id:p.id,username:p.username})),
       roadmap:(roadmap.data??[]).map(r=>({id:r.id,submissionId:r.submission_id,title:r.title,description:r.description,status:r.status as RoadmapStatus,priority:r.priority as Priority,impactScore:r.impact_score,publicUpdate:r.public_update,createdAt:r.created_at})),
     };
