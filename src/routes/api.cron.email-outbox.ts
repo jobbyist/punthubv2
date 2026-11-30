@@ -69,8 +69,11 @@ export const Route = createFileRoute("/api/cron/email-outbox")({
             const { data: nextAllowed, error: quietError } = await db.rpc("notification_next_delivery_at", {
               p_user_id: row.user_id, p_requested_at: new Date().toISOString(),
             });
-            if (!quietError && nextAllowed && new Date(String(nextAllowed)).getTime() > Date.now()) {
-              await db.from("email_outbox").update({ not_before: nextAllowed }).eq("id", row.id);
+            if (quietError || (nextAllowed && new Date(String(nextAllowed)).getTime() > Date.now())) {
+              const deferUntil = quietError
+                ? new Date(Date.now() + 5 * 60_000).toISOString()
+                : nextAllowed;
+              await db.from("email_outbox").update({ not_before: deferUntil }).eq("id", row.id);
               const left = rows.slice(rows.indexOf(row)).map((item) => item.id);
               const { error: releaseError } = await db.rpc("email_outbox_release", { p_ids: left });
               if (releaseError) console.error("email-outbox quiet-hours release failed", releaseError.message);
@@ -88,6 +91,9 @@ export const Route = createFileRoute("/api/cron/email-outbox")({
               .from("email_outbox")
               .update({ status: "skipped", last_error: "no address" })
               .eq("id", row.id);
+            if (personalizedId) await db.from("notification_channel_deliveries").update({
+              status: "suppressed", error_code: "no_email_address", updated_at: new Date().toISOString(),
+            }).eq("event_id", personalizedId).eq("channel", "email");
             continue;
           }
           const { html, text } = outboxEmail(row.subject, row.body);
