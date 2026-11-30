@@ -52,6 +52,10 @@ export function CommunityMediaComposer({ value, onChange }: {
       }
       const data = Array.isArray(payload.data) ? payload.data as Gif[] : [];
       gifSearchCache.set(cacheKey, { data, expiresAt: Date.now() + 60_000 });
+      if (gifSearchCache.size > 40) {
+        const oldestKey = gifSearchCache.keys().next().value;
+        if (oldestKey) gifSearchCache.delete(oldestKey);
+      }
       setGifs(data);
     } catch (error) {
       setGifError(true);
@@ -139,21 +143,31 @@ export function CommunityMediaComposer({ value, onChange }: {
 export async function saveCommunityMedia(postId: string, authorId: string, media: PendingCommunityMedia[]) {
   if (!media.length) return;
   const records: { post_id: string; author_id: string; media_type: "image" | "gif"; storage_path: string | null; external_url: string | null; alt_text: string }[] = [];
-  for (const item of media) {
-    if (item.kind === "gif") {
-      records.push({ post_id: postId, author_id: authorId, media_type: "gif", storage_path: null, external_url: item.url, alt_text: item.alt });
-      continue;
+  const uploadedPaths: string[] = [];
+  try {
+    for (const item of media) {
+      if (item.kind === "gif") {
+        records.push({ post_id: postId, author_id: authorId, media_type: "gif", storage_path: null, external_url: item.url, alt_text: item.alt });
+        continue;
+      }
+      const extension = item.file.type === "image/png" ? "png" : item.file.type === "image/webp" ? "webp" : "jpg";
+      const path = `${authorId}/${postId}/${crypto.randomUUID()}.${extension}`;
+      const { error } = await supabase.storage.from("community-media").upload(path, item.file, {
+        contentType: item.file.type, cacheControl: "31536000", upsert: false,
+      });
+      if (error) throw error;
+      uploadedPaths.push(path);
+      records.push({ post_id: postId, author_id: authorId, media_type: "image", storage_path: path, external_url: null, alt_text: item.alt });
     }
-    const extension = item.file.type === "image/png" ? "png" : item.file.type === "image/webp" ? "webp" : "jpg";
-    const path = `${authorId}/${postId}/${crypto.randomUUID()}.${extension}`;
-    const { error } = await supabase.storage.from("community-media").upload(path, item.file, {
-      contentType: item.file.type, cacheControl: "31536000", upsert: false,
-    });
+    const { error } = await db.from("community_post_media").insert(records);
     if (error) throw error;
-    records.push({ post_id: postId, author_id: authorId, media_type: "image", storage_path: path, external_url: null, alt_text: item.alt });
+  } catch (error) {
+    if (uploadedPaths.length) {
+      const { error: cleanupError } = await supabase.storage.from("community-media").remove(uploadedPaths);
+      if (cleanupError) console.error("community media rollback cleanup failed", cleanupError);
+    }
+    throw error;
   }
-  const { error } = await db.from("community_post_media").insert(records);
-  if (error) throw error;
 }
 
 export function CommunityMediaGallery({ media }: { media: StoredMedia[] }) {
