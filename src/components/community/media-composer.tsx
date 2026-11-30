@@ -3,6 +3,9 @@ import { ImagePlus, Search, X } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+const db = supabase as unknown as SupabaseClient;
 
 export type PendingCommunityMedia =
   | { kind: "image"; file: File; preview: string; alt: string }
@@ -127,7 +130,7 @@ export async function saveCommunityMedia(postId: string, authorId: string, media
     if (error) throw error;
     records.push({ post_id: postId, author_id: authorId, media_type: "image", storage_path: path, external_url: null, alt_text: item.alt });
   }
-  const { error } = await supabase.from("community_post_media").insert(records);
+  const { error } = await db.from("community_post_media").insert(records);
   if (error) throw error;
 }
 
