@@ -263,7 +263,7 @@ begin
     raise exception 'not_enough_entries' using errcode = 'P0001';
   end if;
 
-  for v_win in select * from _draw_winners order by (track = 'referral') desc, random() loop
+  for v_win in select * from _draw_winners w order by (w.track = 'referral') desc, random() loop
     v_rank := v_rank + 1;
     insert into public.practice_draw_log (
       draw_group_id, winner_rank, drawn_by, witness, entries,
