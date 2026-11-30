@@ -27,8 +27,35 @@ export const Route = createFileRoute("/api/cron/sync-results")({
             ...(force ? { force: true } : {}),
             ...(priority ? { priority: true } : {}),
           });
-          console.info("sync-results", JSON.stringify({ mode: priority ? "settlement-priority" : "standard", ...report }));
-          return Response.json({ mode: priority ? "settlement-priority" : "standard", ...report });
+
+          // Result observations are persisted by PFIE before this point. Immediately reconcile only the
+          // launch competitions queried in this run, so independently verified history is not dependent
+          // on a one-off manual database invocation. This is deliberately best-effort: history ingestion
+          // failure must not block fixture publication or the settlement worker.
+          const historyIngest: Record<string, number | string> = {};
+          if (provider.name === "pfie" && report.competitionKeys?.length) {
+            const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+            for (const key of report.competitionKeys) {
+              const { data, error } = await supabaseAdmin.rpc(
+                "ingest_verified_pfie_observations_to_team_results",
+                { p_competition_key: key, p_match_date: null },
+              );
+              if (error) {
+                historyIngest[key] = `error: ${error.message}`;
+                console.error("pfie verified history ingestion failed", key, error);
+              } else {
+                historyIngest[key] = Number(data ?? 0);
+              }
+            }
+          }
+
+          const response = {
+            mode: priority ? "settlement-priority" : "standard",
+            ...report,
+            historyIngest,
+          };
+          console.info("sync-results", JSON.stringify(response));
+          return Response.json(response);
         } catch (error) {
           console.error("sync-results failed", error);
           return Response.json({ ok: false, error: "sync_failed" }, { status: 500 });
