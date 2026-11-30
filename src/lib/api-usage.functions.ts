@@ -249,8 +249,8 @@ export const adminApiUsage = createServerFn({ method: "GET" })
         const quota = (giphyQuota.data ?? {}) as Record<string, unknown>;
         return {
           limit: Number(quota["limit"] ?? 90),
-          used: Number(quota["used"] ?? 0),
-          remaining: Number(quota["remaining"] ?? 90),
+          used: Number(quota["used"] ?? 90),
+          remaining: Number(quota["remaining"] ?? 0),
           resetAt: quota["reset_at"] == null ? null : String(quota["reset_at"]),
           oldestCallAt: quota["oldest_call_at"] == null ? null : String(quota["oldest_call_at"]),
         };
