@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -25,6 +26,7 @@ import { PuntAI } from "@/components/punt-ai";
 import { SHOW_PUNT_AI_CHAT } from "@/lib/flags";
 import { ConsentBanner } from "@/components/consent-banner";
 import { captureUtm } from "@/lib/campaign";
+import { analytics } from "@/lib/analytics";
 import { Toaster } from "@/components/ui/sonner";
 import { Preloader } from "@/components/motion/preloader";
 import { PwaExperience } from "@/components/pwa-experience";
@@ -280,8 +282,23 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   // Remember which ad link brought this visit (UTM tags only; nothing is sent without Analytics consent).
   useEffect(() => captureUtm(), []);
+  useEffect(() => {
+    // Keep internal admin/developer navigation out of product analytics.
+    if (pathname.startsWith("/admin") || pathname.startsWith("/dev")) return;
+    analytics.pageViewed(pathname);
+    try {
+      const key = "puntr:analytics:session-started";
+      if (!window.sessionStorage.getItem(key)) {
+        window.sessionStorage.setItem(key, "1");
+        analytics.sessionStarted();
+      }
+    } catch {
+      analytics.sessionStarted();
+    }
+  }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>
