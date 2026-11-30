@@ -124,7 +124,12 @@ export const adminUpdateFeedback = createServerFn({method:"POST"})
     if(data.internalNote) events.push({event_type:"note_added",old_value:null,new_value:"internal"});
     if(data.publicMessage||data.resolutionNote) events.push({event_type:"note_added",old_value:null,new_value:"public"});
     if(events.length){
-      const {error:logError}=await db.from("feedback_updates").insert(events.map(e=>({...e,submission_id:data.id,actor_id:(context as Ctx).userId,public_message:data.publicMessage||data.resolutionNote||null,internal_note:data.internalNote||null,notify_user:data.notifyUser})));
+      const {error:logError}=await db.from("feedback_updates").insert(events.map(e=>({
+        ...e,submission_id:data.id,actor_id:(context as Ctx).userId,
+        public_message:e.event_type==="note_added"?(data.publicMessage||data.resolutionNote||null):null,
+        internal_note:e.event_type==="note_added"?(data.internalNote||null):null,
+        notify_user:data.notifyUser,
+      })));
       if(logError) throw logError;
     }
     const meta=(before.meta&&typeof before.meta==="object"?before.meta:{}) as Record<string,string>;
