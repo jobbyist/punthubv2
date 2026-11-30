@@ -12,6 +12,7 @@ export type PendingCommunityMedia =
   | { kind: "gif"; url: string; preview: string; alt: string };
 
 type Gif = { id: string; title: string; preview: string; url: string; width: number; height: number };
+const gifSearchCache = new Map<string, { data: Gif[]; expiresAt: number }>();
 type StoredMedia = { id: string; media_type: "image" | "gif"; storage_path: string | null; external_url: string | null; alt_text: string | null };
 
 export function CommunityMediaComposer({ value, onChange }: {
@@ -23,17 +24,38 @@ export function CommunityMediaComposer({ value, onChange }: {
   const [gifs, setGifs] = useState<Gif[]>([]);
   const [gifLoading, setGifLoading] = useState(false);
   const [gifError, setGifError] = useState(false);
+  const [gifErrorMessage, setGifErrorMessage] = useState("");
 
   async function searchGifs(term = query) {
+    const normalized = term.trim().replace(/\\s+/g, " ").slice(0, 80);
+    const cacheKey = normalized.toLowerCase();
+    const cached = gifSearchCache.get(cacheKey);
+    if (cached && cached.expiresAt > Date.now()) {
+      setGifs(cached.data);
+      setGifError(false);
+      setGifErrorMessage("");
+      return;
+    }
+
     setGifLoading(true);
     setGifError(false);
+    setGifErrorMessage("");
     try {
-      const response = await fetch(`/api/giphy${term.trim() ? `?q=${encodeURIComponent(term.trim())}` : ""}`);
-      if (!response.ok) throw new Error("GIF search unavailable");
-      const payload = await response.json();
-      setGifs(Array.isArray(payload.data) ? payload.data : []);
-    } catch {
+      const response = await fetch(`/api/giphy${normalized ? `?q=${encodeURIComponent(normalized)}` : ""}`);
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const retryAfter = response.headers.get("Retry-After");
+        const message = response.status === 429
+          ? `Puntr has reached its shared GIF search allowance. Try again in about ${Math.max(1, Math.ceil(Number(retryAfter ?? 60) / 60))} minute(s).`
+          : payload.error ?? "GIF search is temporarily unavailable. Please try again shortly.";
+        throw new Error(message);
+      }
+      const data = Array.isArray(payload.data) ? payload.data as Gif[] : [];
+      gifSearchCache.set(cacheKey, { data, expiresAt: Date.now() + 60_000 });
+      setGifs(data);
+    } catch (error) {
       setGifError(true);
+      setGifErrorMessage(error instanceof Error ? error.message : "GIF search is temporarily unavailable.");
       setGifs([]);
     } finally {
       setGifLoading(false);
@@ -93,7 +115,7 @@ export function CommunityMediaComposer({ value, onChange }: {
             </div>
             <Button type="submit" size="sm" disabled={gifLoading}>Search</Button>
           </form>
-          {gifError ? <p className="text-xs text-muted-foreground">GIF search is unavailable. Add GIPHY_API_KEY to the Vercel project and redeploy to enable it.</p>
+          {gifError ? <p className="text-xs text-muted-foreground">{gifErrorMessage || "GIF search is temporarily unavailable."}</p>
             : gifLoading ? <p className="py-4 text-center text-xs text-muted-foreground">Loading GIFs…</p>
             : gifs.length === 0 ? <p className="py-4 text-center text-xs text-muted-foreground">No GIFs found.</p>
             : <div className="grid max-h-64 grid-cols-3 gap-2 overflow-y-auto sm:grid-cols-4">
