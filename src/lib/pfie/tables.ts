@@ -1178,13 +1178,19 @@ async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => D
         chosenTables = chooseTables(validation.tables, cfg.groups);
       }
     }
-    if (!chosenTables && sources.some((source) => source.tier === "official")) {
+    if (!chosenTables) {
+      // A missing official page must not prevent a bounded trusted-source fallback.
+      // Exclude publishers already attempted, using canonical identity rather than raw hostnames.
+      const attemptedPublishers = new Set(sources.map((source) => independentSourceKey(source.domain)));
       const secondary = (
         await gatherSources(
           deps, key, objective, queries, false, [], true, cfg.sourceLimit ?? MAX_STANDINGS_SOURCE_LIMIT,
         )
-      ).filter((source) => source.tier !== "official").slice(0, Math.max(2, (cfg.sourceLimit ?? MAX_STANDINGS_SOURCE_LIMIT) - 1));
-      const secondaryDomains = new Set(secondary.map((source) => source.domain));
+      )
+        .filter((source) => source.tier !== "official")
+        .filter((source) => !attemptedPublishers.has(independentSourceKey(source.domain)))
+        .slice(0, Math.max(2, (cfg.sourceLimit ?? MAX_STANDINGS_SOURCE_LIMIT) - 1));
+      const secondaryDomains = new Set(secondary.map((source) => independentSourceKey(source.domain)));
       if (secondaryDomains.size >= 2) {
         usedSecondaryFallback = true;
         sources = secondary;
