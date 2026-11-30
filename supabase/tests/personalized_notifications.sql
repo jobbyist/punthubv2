@@ -23,7 +23,7 @@ select ok(
   'in-app materialization is idempotent per source event'
 );
 select ok(
-  exists(select 1 from pg_indexes where schemaname='public' and indexname='email_outbox_event_key_unique'),
+  exists(select 1 from pg_indexes where schemaname='public' and indexname='email_outbox_event_key_uidx'),
   'email outbox event keys are deduplicated'
 );
 
