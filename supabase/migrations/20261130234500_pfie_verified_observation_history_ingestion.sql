@@ -29,6 +29,7 @@ begin
     when '1 de agosto' then 'primeiro de agosto'
     when 'black bulls maputo' then 'black bulls'
     when 'associacao black bulls' then 'black bulls'
+    when 'sportif sfaxien' then 'cs sfaxien'
     when 'wolves' then 'wolverhampton wanderers'
     when 'blackburn' then 'blackburn rovers'
     when 'preston' then 'preston north end'
