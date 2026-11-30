@@ -10,8 +10,11 @@ export const Route=createFileRoute("/account/feedback")({
  component:MyFeedback,
 });
 function MyFeedback(){
+ return <RequireMember>{()=> <MyFeedbackContent/>}</RequireMember>;
+}
+function MyFeedbackContent(){
  const {data,loading,failed}=useAsync(()=>myFeedbackSubmissions(),[]);
- return <RequireMember>{()=> <AccountPage>
+ return <AccountPage>
   <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-wider text-primary">Your Puntr account</p><h1 className="mt-1 text-3xl font-extrabold">My feedback</h1><p className="mt-2 text-sm text-muted-foreground">Track reports, suggestions and support requests you submitted while signed in to this account.</p></div><Button asChild><Link to="/feedback">Send feedback</Link></Button></div>
   {loading&&!data?<p className="mt-8 text-sm text-muted-foreground">Loading your submissions…</p>:null}
   {failed?<p role="alert" className="mt-8 text-sm text-destructive">We could not load your feedback history. Please try again later.</p>:null}
@@ -23,5 +26,5 @@ function MyFeedback(){
    {item.updates.length>0&&<div className="mt-4 border-t border-border pt-4"><h3 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Updates from Puntr</h3><ol className="mt-3 space-y-3">{item.updates.map(u=><li key={u.id} className="border-l-2 border-primary/30 pl-3"><p className="text-xs text-muted-foreground">{u.eventType.replaceAll("_"," ")} · {formatDateTime(u.createdAt)}</p><p className="mt-1 text-sm">{u.publicMessage}</p></li>)}</ol></div>}
   </article>)}</div>
   <p className="mt-6 text-xs leading-relaxed text-muted-foreground">Only submissions made while signed in to this account are shown. Anonymous submissions cannot be linked to your account automatically. For help with one of those, contact <a className="text-primary underline" href="mailto:support@puntr.co.za">Puntr Support</a>.</p>
- </AccountPage>}</RequireMember>;
+ </AccountPage>;
 }
