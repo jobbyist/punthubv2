@@ -38,7 +38,7 @@ const esc = (v: string) =>
   v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /**
- * Logs a form submission and emails it to support@puntr.co.za. Public (the support and privacy forms are
+ * Logs a form submission and emails both Puntr operational inboxes. Public (the support and privacy forms are
  * open to signed-out visitors), so it is size-limited, honeypotted and rate-limited per address and overall.
  * It never receives passwords or tokens. Delivery failure does not lose the submission: it stays in
  * form_submissions with emailed = false.
@@ -111,7 +111,11 @@ export const submitForm = createServerFn({ method: "POST" })
       const { SUPPORT_INBOX, sendViaResend } = await import("@/lib/email/resend.server");
       const ambassadorApplication =
         data.form === "other" && data.meta?.["application_type"] === "brand_ambassador";
-      const recipient = ambassadorApplication ? "partners@puntr.co.za" : SUPPORT_INBOX;
+      // Keep partner operations copied on ambassador applications, while ensuring both
+      // core admin/support inboxes receive every public user submission.
+      const recipients = ambassadorApplication
+        ? ["partners@puntr.co.za", "admin@puntr.co.za", SUPPORT_INBOX]
+        : [SUPPORT_INBOX, "admin@puntr.co.za"];
       const formLabel = ambassadorApplication ? "Brand ambassador application" : (safeMeta["category"] ?? data.form);
       const rows = [
         ["Form", formLabel],
@@ -125,7 +129,7 @@ export const submitForm = createServerFn({ method: "POST" })
         )
         .join("");
       const res = await sendViaResend({
-        to: [recipient],
+        to: recipients,
         ...(data.email ? { reply_to: data.email } : {}),
         subject: ambassadorApplication
           ? `[Puntr Partners] Brand ambassador application from ${data.name ?? "applicant"}`
