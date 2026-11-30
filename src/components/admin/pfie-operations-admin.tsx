@@ -74,11 +74,6 @@ export function PfieOperationsTab() {
         </tbody></table></div>
       </section>
       <section className={panel}>
-        <h3 className="font-display text-lg font-bold">Feature spend alerts</h3>
-        {data.usage.alerts.length ? <div className="mt-3 space-y-2">{data.usage.alerts.map((alert) => <div key={alert.feature} className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-sm"><p className="font-semibold">{alert.feature}</p><p className="text-xs text-muted-foreground">Today's estimated spend {money(alert.todaySpend)} is {alert.multiple.toFixed(1)}× its previous six-day daily average ({money(alert.baselineDaily)}).</p></div>)}</div> : <p className="mt-2 text-sm text-muted-foreground">No PFIE feature has exceeded twice its prior six-day daily spend average.</p>}
-        <p className="mt-2 text-xs text-muted-foreground">These are anomaly alerts, not new hard caps. Existing provider-family and shared budget limits remain authoritative.</p>
-      </section>
-      <section className={panel}>
         <h3 className="font-display text-lg font-bold">PFIE spend by feature · last 7 days</h3>
         <p className="mt-1 text-xs text-muted-foreground">Estimated from individual provider call events. Feature totals are attribution estimates; family and shared hard caps remain the enforcement boundary.</p>
         <div className="mt-3 overflow-x-auto"><table className="w-full min-w-[34rem] text-sm"><thead className="text-left text-xs uppercase text-muted-foreground"><tr><th className="py-2">Feature</th><th>Provider</th><th>Calls</th><th>Estimated spend</th><th>Last call</th></tr></thead><tbody className="divide-y divide-border">
