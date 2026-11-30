@@ -123,6 +123,7 @@ export function CommunityDiscussions() {
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
   const [threadMedia, setThreadMedia] = useState<PendingCommunityMedia[]>([]);
   const [replyMediaDrafts, setReplyMediaDrafts] = useState<Record<string, PendingCommunityMedia[]>>({});
+  const [reactionTotals, setReactionTotals] = useState<Record<string, number>>({});
 
   const load = useCallback(async (quiet = false) => {
     if (!quiet) setLoading(true);
@@ -158,6 +159,14 @@ export function CommunityDiscussions() {
         if (mediaError) throw mediaError;
         mediaRows = (mediaData ?? []) as unknown as (StoredMedia & { post_id: string })[];
       }
+      if (allPostIds.length) {
+        const { data: reactionRows, error: reactionError } = await db.from("social_reactions")
+          .select("target_id").eq("target_type", "community_post").in("target_id", allPostIds);
+        if (reactionError) throw reactionError;
+        const totals: Record<string, number> = {};
+        for (const row of reactionRows ?? []) totals[row.target_id] = (totals[row.target_id] ?? 0) + 1;
+        setReactionTotals(totals);
+      } else setReactionTotals({});
       const mediaByPost = new Map<string, StoredMedia[]>();
       for (const media of mediaRows as (StoredMedia & { post_id: string })[]) {
         mediaByPost.set(media.post_id, [...(mediaByPost.get(media.post_id) ?? []), media]);
@@ -231,9 +240,11 @@ export function CommunityDiscussions() {
     return [...filtered].sort((a, b) =>
       sortMode === "most_replied"
         ? b.replies.length - a.replies.length || b.created_at.localeCompare(a.created_at)
-        : b.created_at.localeCompare(a.created_at),
+        : sortMode === "top"
+          ? (reactionTotals[b.id] ?? 0) - (reactionTotals[a.id] ?? 0) || b.created_at.localeCompare(a.created_at)
+          : b.created_at.localeCompare(a.created_at),
     );
-  }, [threads, activeCategory, searchQuery, sortMode]);
+  }, [threads, activeCategory, searchQuery, sortMode, reactionTotals]);
   const threadCount = useMemo(() => visibleThreads.length, [visibleThreads]);
 
   async function createThread(event: FormEvent<HTMLFormElement>) {
