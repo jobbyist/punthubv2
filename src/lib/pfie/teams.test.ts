@@ -8,6 +8,11 @@ describe("CAF team identity", () => {
     expect(normaliseTeam("AS FAR Rabat")).toBe("royal armed forces");
   });
 
+  it("normalises 1º de Agosto to the canonical Primeiro de Agosto name", () => {
+    expect(normaliseTeam("1º de Agosto")).toBe("primeiro de agosto");
+    expect(normaliseTeam("Primeiro de Agosto")).toBe("primeiro de agosto");
+  });
+
   it("normalises the Réal Bamako accent consistently", () => {
     expect(normaliseTeam("Réal Bamako")).toBe("real bamako");
     expect(normaliseTeam("Real Bamako")).toBe("real bamako");
