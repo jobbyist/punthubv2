@@ -116,7 +116,8 @@ export function normaliseTeam(name: string): string {
   // Strip an uppercase code before canonicalizing so those rows match publishers that omit the code.
   const trimmed = name.trim();
   // RC is part of the official club name in "RC Deportivo", not a publisher table code.
-  const withoutCode = trimmed === "RC Deportivo" ? trimmed : trimmed.replace(/^[A-Z]{2,4}\s+/, "");
+  const isFarRabat = /^(?:AS\s+)?FAR\s+RABAT$/i.test(trimmed);
+  const withoutCode = trimmed === "RC Deportivo" || isFarRabat ? trimmed : trimmed.replace(/^[A-Z]{2,4}\s+/, "");
   const rawBase = withoutCode
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "")
