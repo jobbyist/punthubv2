@@ -6447,6 +6447,7 @@ export type Database = {
         Returns: number
       }
       admin_analytics: { Args: { p_days?: number }; Returns: Json }
+      admin_analytics_enhanced: { Args: { p_days?: number }; Returns: Json }
       admin_approve_pfie_learning_example: {
         Args: { p_admin_id: string; p_example_id: string }
         Returns: boolean
@@ -7101,6 +7102,21 @@ export type Database = {
           p_utm_source?: string
           p_utm_term?: string
           p_visitor: string
+        }
+        Returns: undefined
+      }
+      log_application_event: {
+        Args: {
+          p_event: string
+          p_visitor: string
+          p_session_id?: string
+          p_route?: string
+          p_properties?: Json
+          p_utm_source?: string
+          p_utm_medium?: string
+          p_utm_campaign?: string
+          p_utm_content?: string
+          p_utm_term?: string
         }
         Returns: undefined
       }

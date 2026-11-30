@@ -22,11 +22,13 @@ function isSyntheticQaBrowser(): boolean {
   return document.cookie.split(";").some((part) => part.trim() === "puntr_synthetic_qa=1");
 }
 
-export function trackEvent(event: string, payload: AnalyticsPayload = {}) {
+type TrackOptions = { pfie?: boolean };
+
+export function trackEvent(event: string, payload: AnalyticsPayload = {}, options: TrackOptions = {}) {
   if (typeof window === "undefined" || isSyntheticQaBrowser()) return;
 
   // PFIE learning is a separate, explicit purpose and can be enabled independently of analytics.
-  if (hasConsent("pfie_learning")) {
+  if (options.pfie !== false && hasConsent("pfie_learning")) {
     void import("@/lib/pfie-learning.functions")
       .then(({ recordPfieActivity }) =>
         recordPfieActivity({
@@ -66,33 +68,67 @@ export function trackEvent(event: string, payload: AnalyticsPayload = {}) {
   if (import.meta.env.DEV) console.info("[analytics]", event, payload);
 }
 
-/** First-party campaign analytics. Synthetic QA browsers are rejected before any write. */
+/** Stable per-tab session identifier. It is pseudonymous and never contains account details. */
+function getAnalyticsSessionId(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const key = "puntr:analytics:session";
+    const existing = window.sessionStorage.getItem(key);
+    if (existing) return existing;
+    const id =
+      typeof crypto !== "undefined" && "randomUUID" in crypto
+        ? crypto.randomUUID()
+        : `s_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 12)}`;
+    window.sessionStorage.setItem(key, id);
+    return id;
+  } catch {
+    return null;
+  }
+}
+
+/** First-party application analytics. The server derives user_id from auth.uid() and sanitises properties. */
 async function storeEvent(event: string, payload: AnalyticsPayload) {
   if (isSyntheticQaBrowser()) return;
   const visitor = readConsent()?.id;
   if (!visitor) return;
   const utm = currentUtm();
-  const detailValue =
-    payload["position"] ?? payload["plan"] ?? payload["source"] ?? payload["what"];
   try {
     const { supabase } = await import("@/integrations/supabase/client");
-    await supabase.rpc("log_campaign_event", {
+    await supabase.rpc("log_application_event", {
       p_event: event,
       p_visitor: visitor,
+      p_session_id: getAnalyticsSessionId() ?? undefined,
+      p_route: typeof location !== "undefined" ? location.pathname : undefined,
+      p_properties: payload as unknown as import('@/integrations/supabase/types').Json,
       ...(utm.utm_source ? { p_utm_source: utm.utm_source } : {}),
       ...(utm.utm_medium ? { p_utm_medium: utm.utm_medium } : {}),
       ...(utm.utm_campaign ? { p_utm_campaign: utm.utm_campaign } : {}),
       ...(utm.utm_content ? { p_utm_content: utm.utm_content } : {}),
       ...(utm.utm_term ? { p_utm_term: utm.utm_term } : {}),
-      ...(typeof location !== "undefined" ? { p_path: location.pathname } : {}),
-      ...(detailValue === undefined ? {} : { p_detail: String(detailValue) }),
     });
   } catch {
-    /* analytics must never break the UI */
+    /* analytics must never affect product UX */
   }
 }
 
 export const analytics = {
+  pageViewed: (route: string) => trackEvent("page_viewed", { screen: route }, { pfie: false }),
+  sessionStarted: () => trackEvent("session_started", {}, { pfie: false }),
+  duelCreated: () => trackEvent("duel_created"),
+  duelAccepted: () => trackEvent("duel_accepted"),
+  slipCreated: (source: string) => trackEvent("slip_created", { source }),
+  slipPublished: (count: number) => trackEvent("slip_published", { count }),
+  rewardRedeemed: (category: string) => trackEvent("reward_redeemed", { category }),
+  walletTopupStarted: (method: string) => trackEvent("wallet_topup_started", { method }),
+  walletTopupCompleted: (method: string) => trackEvent("wallet_topup_completed", { method }),
+  walletTopupFailed: (code: string) => trackEvent("wallet_topup_failed", { error_code: code }),
+  referralInviteCreated: (source: string) => trackEvent("referral_invite_created", { source }),
+  forumPostCreated: (category: string) => trackEvent("forum_post_created", { category }),
+  feedbackSubmitted: (kind: string) => trackEvent("feedback_submitted", { category: kind }),
+  searchPerformed: (surface: string) => trackEvent("search_performed", { surface }),
+  profileUpdated: () => trackEvent("profile_updated"),
+  paymentCompleted: (method: string) => trackEvent("payment_completed", { method }),
+  paymentFailed: (code: string) => trackEvent("payment_failed", { error_code: code }),
   planSelected: (plan: string, source: string) =>
     trackEvent("pricing_plan_selected", { plan, source }),
   earlyAccessOpened: (plan?: string) =>

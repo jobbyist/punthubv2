@@ -648,7 +648,7 @@ export const adminAnalytics = createServerFn({ method: "POST" })
     const { data: ok } = await ctx.supabase.rpc("is_admin");
     if (ok !== true) return null;
     // admin_analytics re-checks is_admin(), so it runs with the admin's own session.
-    const { data: result, error } = await ctx.supabase.rpc("admin_analytics", {
+    const { data: result, error } = await ctx.supabase.rpc("admin_analytics_enhanced", {
       p_days: data.days,
     });
     if (error) throw new Error(error.message);

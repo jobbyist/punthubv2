@@ -1,6 +1,8 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Lock, Swords } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
+
+import { analytics } from "@/lib/analytics";
 import { useTranslation } from "react-i18next";
 
 import { useSession } from "@/components/session";
@@ -109,6 +111,7 @@ export function ChallengeDialog({
         calls,
         message: message.trim() || null,
       });
+      analytics.duelCreated();
       setOpen(false);
       if (shareAfterCreate) {
         const share = `Challenge accepted? Take my ${stake} PuntPoints matchday duel: ${fixture.home} vs ${fixture.away}. Join on Puntr: https://puntr.co.za/duels/${id}`;
