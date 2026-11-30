@@ -469,19 +469,19 @@ export function resultsGapMs(sinceKickoffMs: number): number {
   return 60 * 60_000;
 }
 
-/** Use the newest targeted fixture's real age for priority polling, never the broad query lookback. */
+/**
+ * Pending picks and active duels stay on a five-minute result-verification cadence for the full
+ * priority window. Slowing a still-unsettled fixture to 15/60 minutes after four hours defeats the
+ * settlement SLA precisely when source publication is delayed. Broad, non-priority polling keeps
+ * its lower-cost age-based back-off.
+ */
 export function resultsPollingGapMs(
   priority: boolean,
   lookbackAgeMs: number,
-  targetKickoffTimes: number[] = [],
-  nowMs = Date.now(),
+  _targetKickoffTimes: number[] = [],
+  _nowMs = Date.now(),
 ): number {
-  const validKickoffs = targetKickoffTimes.filter(Number.isFinite);
-  const newestTargetKickoff = priority && validKickoffs.length
-    ? Math.max(...validKickoffs)
-    : null;
-  const ageMs = newestTargetKickoff === null ? lookbackAgeMs : nowMs - newestTargetKickoff;
-  return resultsGapMs(ageMs);
+  return priority ? 5 * 60_000 : resultsGapMs(lookbackAgeMs);
 }
 
 export interface PfieDeps {
