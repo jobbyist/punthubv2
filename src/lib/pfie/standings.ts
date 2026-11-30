@@ -43,6 +43,7 @@ export const STANDINGS_COMPETITIONS: Partial<
       teamsPerGroup?: number;
       groupTeamRanges?: Record<string, { min: number; max: number }>;
       groupNotes?: string;
+      sourceLimit?: number;
       allowTeamCountIncrease?: boolean;
       allowVerifiedGoalCorrections?: boolean;
       allowVerifiedPlayedCorrections?: string[];
@@ -210,6 +211,8 @@ export const STANDINGS_COMPETITIONS: Partial<
   championship: {
     teams: 24,
     refreshHours: 12,
+    // Use the full independent-source fallback set for the launch-critical Championship table.
+    sourceLimit: 5,
     queries: [
       "EFL Championship 2026/27 full 24-team table played won drawn lost goals for goals against points updated 27 November 2026",
       "site:skysports.com/championship-table EFL Championship full table updated 27 November 2026",

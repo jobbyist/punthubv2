@@ -888,7 +888,7 @@ async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => D
       false,
       [],
       shouldIncludeSecondaryStandingsSources(key),
-      MAX_STANDINGS_SOURCE_LIMIT,
+      cfg.sourceLimit ?? MAX_STANDINGS_SOURCE_LIMIT,
     );
     primarySources = [...sources];
     if (sources.length === 0) throw new Error("no usable source");
@@ -1181,9 +1181,9 @@ async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => D
     if (!chosenTables && sources.some((source) => source.tier === "official")) {
       const secondary = (
         await gatherSources(
-          deps, key, objective, queries, false, [], true, MAX_STANDINGS_SOURCE_LIMIT,
+          deps, key, objective, queries, false, [], true, cfg.sourceLimit ?? MAX_STANDINGS_SOURCE_LIMIT,
         )
-      ).filter((source) => source.tier !== "official").slice(0, 2);
+      ).filter((source) => source.tier !== "official").slice(0, Math.max(2, (cfg.sourceLimit ?? MAX_STANDINGS_SOURCE_LIMIT) - 1));
       const secondaryDomains = new Set(secondary.map((source) => source.domain));
       if (secondaryDomains.size >= 2) {
         usedSecondaryFallback = true;
