@@ -151,7 +151,7 @@ function Admin() {
                       className="flex h-auto w-full flex-col items-stretch gap-2 rounded-2xl border border-border bg-card p-3 shadow-sm"
                     >
                       {TAB_GROUPS.map((group) => (
-                        <details key={group.label} open={group.items.includes(tab)} className="group space-y-1">
+                        <details key={group.label} open={group.items.some((item) => item === tab)} className="group space-y-1">
                           <summary className="flex cursor-pointer list-none items-center justify-between rounded-lg px-3 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground hover:bg-muted/60">
                             {group.label}
                             <span aria-hidden="true" className="text-xs transition-transform group-open:rotate-90">›</span>
