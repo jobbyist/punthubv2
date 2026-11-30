@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import { useAsync } from "@/hooks/use-async";
 import { getFoundingSpots } from "@/lib/founding.functions";
+import { usePhase } from "@/lib/phase";
 
 export function FoundingCounter({
   className = "",
@@ -14,7 +15,9 @@ export function FoundingCounter({
 }) {
   const { t } = useTranslation("common");
   const { data } = useAsync(() => getFoundingSpots(), []);
-  if (!data) return null;
+  const { launched } = usePhase();
+  // Sign-ups close at go-live: never show remaining spots after midnight.
+  if (!data || launched) return null;
 
   const claimed = Math.max(0, Math.min(data.cap, data.cap - data.left));
   const progress = data.cap > 0 ? (claimed / data.cap) * 100 : 0;

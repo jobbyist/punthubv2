@@ -4,9 +4,11 @@
  * moment `usePhase().launched` turns true, then re-renders, so open tabs change at midnight with no reload or deploy.
  * Only keys that describe sign-ups as open belong here. Missing af keys fall back to en-ZA.
  */
+import { LIVE_COPY_LAUNCH } from "./live-copy-launch";
+
 type Bundle = Record<string, unknown>;
 
-export const LIVE_COPY: Record<string, Record<string, Bundle>> = {
+const LIVE_COPY_CORE: Record<string, Record<string, Bundle>> = {
   "en-ZA": {
     home: {
       hero: {
@@ -136,3 +138,23 @@ export function applyLiveCopy(i18n: {
   }
   return merged;
 }
+
+function mergeBundles(a: Bundle, b: Bundle): Bundle {
+  const out: Bundle = { ...a };
+  for (const [k, v] of Object.entries(b)) {
+    const cur = out[k];
+    out[k] =
+      v && typeof v === "object" && cur && typeof cur === "object"
+        ? mergeBundles(cur as Bundle, v as Bundle)
+        : v;
+  }
+  return out;
+}
+
+/** Core overrides plus the launch-wide ones from `live-copy-launch.ts`; the later file wins on a clash. */
+export const LIVE_COPY: Record<string, Record<string, Bundle>> = Object.fromEntries(
+  [...new Set([...Object.keys(LIVE_COPY_CORE), ...Object.keys(LIVE_COPY_LAUNCH)])].map((lng) => [
+    lng,
+    mergeBundles(LIVE_COPY_CORE[lng] ?? {}, LIVE_COPY_LAUNCH[lng] ?? {}) as Record<string, Bundle>,
+  ]),
+);

@@ -1,13 +1,13 @@
 {
   "confidence": "Confidence Score",
-  "confidencePending": "Available at launch",
+  "confidencePending": "Not available yet",
   "algoPick": "Algorithmic Pick",
-  "algoPickPending": "Algorithmic Read coming at launch",
+  "algoPickPending": "Algorithmic Read coming soon",
   "consensus": "Consensus Pick",
   "odds": "Odds comparison",
   "oddsSoon": "Odds comparison coming soon",
   "analysis": "Model analysis",
-  "analysisPending": "Form and head-to-head analysis for this match will appear here when the Puntr model goes live on 1 December.",
+  "analysisPending": "Form and head-to-head analysis for this match will appear here once the Puntr model is live.",
   "gate": {
     "tag": "FOUNDING ACCESS • 100 SPOTS",
     "title": "Unlock All Matchday Predictions",
