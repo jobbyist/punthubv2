@@ -1,7 +1,7 @@
 -- Personalized notification engine schema and safety regression checks.
 begin;
 
-select plan(8);
+select plan(14);
 
 select has_table('public','notification_preferences','member notification preferences exist');
 select has_table('public','personalized_notification_events','personalized event ledger exists');
@@ -27,5 +27,20 @@ select ok(
   'email outbox event keys are deduplicated'
 );
 
+select has_function('public','notification_next_delivery_at',array['uuid','timestamp with time zone'],'quiet-hour scheduler exists');
+select has_function('public','claim_personalized_push_deliveries',array['integer'],'atomic push queue claim exists');
+select has_function('public','enqueue_followed_team_matchday_notifications',array[]::text[],'followed-team matchday producer exists');
+select ok(
+  exists(select 1 from pg_trigger where tgrelid='public.settlement_events'::regclass and tgname='personalized_pick_settlement'),
+  'verified pick settlement emits personalized events'
+);
+select ok(
+  exists(select 1 from cron.job where jobname='personalized-matchday-notifications'),
+  'followed-team reminders have an active schedule'
+);
+select ok(
+  exists(select 1 from cron.job where jobname='personalized-push-delivery'),
+  'push delivery worker has an active schedule'
+);
 select * from finish();
 rollback;
