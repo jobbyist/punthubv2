@@ -218,7 +218,7 @@ returns table (
 language sql
 security definer
 set search_path = public, pg_temp
-as $
+as $$
   with candidates as (
     select d.id
     from public.notification_channel_deliveries d
@@ -241,7 +241,7 @@ as $
          e.title,e.message,e.target_url,e.category
   from claimed c
   left join public.personalized_notification_events e on e.id=c.event_id;
-$;
+$$;
 revoke all on function public.claim_personalized_push_deliveries(integer) from public, anon, authenticated;
 grant execute on function public.claim_personalized_push_deliveries(integer) to service_role;
 
@@ -354,4 +354,4 @@ select cron.schedule('personalized-matchday-notifications','*/15 * * * *',
   'select public.enqueue_followed_team_matchday_notifications();');
 select cron.unschedule(jobid) from cron.job where jobname='personalized-push-delivery';
 select cron.schedule('personalized-push-delivery','* * * * *',
-  $select public.invoke_cron('/api/cron/personalized-push');$);
+  'select public.invoke_cron(''/api/cron/personalized-push'');');
