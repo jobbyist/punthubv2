@@ -73,10 +73,6 @@
       "title": "PuntPoints rewards",
       "body": "Points for taking part, redeemable for vouchers, sponsored rewards and perks. Never cash."
     },
-    "pro": {
-      "title": "Puntr Pro",
-      "body": "Deeper sports analysis and advanced Tipster tools, plus Tipster Support extras: back up to 10 tipsters at once and keep 100% of support you receive as a tipster. Points, not cash."
-    },
     "referrals": {
       "title": "Refer and earn recurring commission",
       "body": "Earn 10–30% recurring commission on eligible Puntr Pro subscription revenue from successful referrals, under the programme’s approved tier and payment terms. Commission is not based on bookmaker deposits, stakes, losses or winnings."
@@ -99,5 +95,25 @@
     "title": "Want a sport or league sooner?",
     "body": "Tell us what you'd use. Requests from members shape the order.",
     "cta": "Suggest something"
+  },
+  "releasesTitle": "Opening {{date}}",
+  "releasesIntro": "These features open together on {{date}}. Founding Member credits show as pending in your Wallet until then.",
+  "release": {
+    "wallet": {
+      "title": "Pay-As-You-Go credits (Wallet)",
+      "body": "Buy credits for premium tools one use at a time. Founding Members get 30 credits on the 1st of every month. Credits have no cash value and cannot be sent to other members."
+    },
+    "ai": {
+      "title": "Punt AI",
+      "body": "AI-powered match previews and slip checks. Included in Puntr Pro up to a fair-use limit; otherwise use credits."
+    },
+    "pro": {
+      "title": "Puntr Pro",
+      "body": "Deeper sports analysis and advanced Tipster tools, ad-free browsing, custom alerts, WhatsApp notifications (coming soon) and Tipster Support extras: back up to 10 tipsters at once and keep 100% of support you receive as a tipster. Points, not cash."
+    }
+  },
+  "releaseStage": {
+    "scheduled": "Opens {{date}}",
+    "live": "Live"
   }
 }

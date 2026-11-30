@@ -23,7 +23,10 @@
     "buyError": "Ons kon nie die betaling begin nie. Probeer asseblief weer.",
     "packs": "Koop 'n kredietpakket",
     "buyPack": "Koop",
-    "payfastNote": "Betaling word veilig deur PayFast geneem. Krediete word bygevoeg sodra PayFast die betaling bevestig. 18+. Bepalings en voorwaardes geld."
+    "payfastNote": "Betaling word veilig deur PayFast geneem. Krediete word bygevoeg sodra PayFast die betaling bevestig. 18+. Bepalings en voorwaardes geld.",
+    "pendingBadge": "Hangend",
+    "pendingPlan": "Hangend tot {{date}}",
+    "pendingNote": "Dit is jou Stigterslid-krediete. Dit wys as hangend omdat Betaal-soos-jy-gaan-krediete, Punt AI en Puntr Pro op {{date}} oopgaan. Niks gaan verlore nie: jou krediete bly op jou rekening en kan van daardie dag af gebruik word. Stigterslede kry 30 nuwe krediete op die 1ste van elke maand. Krediete kan nie aan ander lede gestuur of as kontant terugbetaal word nie."
   },
   "prices": {
     "title": "Wat krediete ontsluit",

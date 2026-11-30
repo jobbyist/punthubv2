@@ -202,5 +202,9 @@
     "error": "Couldn't update push notification settings.",
     "loading": "Loading…",
     "updating": "Updating…"
+  },
+  "notifications": {
+    "whatsappSoon": "WhatsApp notifications coming soon",
+    "whatsappPro": "Puntr Pro"
   }
 }
