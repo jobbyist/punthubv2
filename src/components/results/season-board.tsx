@@ -140,7 +140,7 @@ export function SeasonBoard() {
     };
     void loadReactions();
     const channel = db.channel("puntr-season-result-reactions")
-      .on("postgres_changes", { event: "*", schema: "public", table: "social_reactions" }, () => void loadReactions())
+      .on("postgres_changes", { event: "*", schema: "public", table: "social_reactions", filter: "target_type=eq.fixture_result" }, () => void loadReactions())
       .subscribe();
     return () => { active = false; void db.removeChannel(channel); };
   }, [rows]);
