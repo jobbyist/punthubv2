@@ -13,6 +13,11 @@ describe("CAF team identity", () => {
     expect(normaliseTeam("Primeiro de Agosto")).toBe("primeiro de agosto");
   });
 
+  it("normalises Black Bulls publisher aliases to the CAF table identity", () => {
+    expect(normaliseTeam("Black Bulls Maputo")).toBe("black bulls");
+    expect(normaliseTeam("Associação Black Bulls")).toBe("black bulls");
+  });
+
   it("normalises the Réal Bamako accent consistently", () => {
     expect(normaliseTeam("Réal Bamako")).toBe("real bamako");
     expect(normaliseTeam("Real Bamako")).toBe("real bamako");
