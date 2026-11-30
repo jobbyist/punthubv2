@@ -1,0 +1,85 @@
+import { useState } from "react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { useAsync } from "@/hooks/use-async";
+import { adminPfieManualRecovery, adminPfieOperations } from "@/lib/admin-pfie-operations.functions";
+import { formatDateTime } from "@/lib/format";
+
+const panel = "card-surface p-5";
+const label = (value: string) => value.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+const money = (value: number) => "$" + value.toFixed(2);
+
+export function PfieOperationsTab() {
+  const [tick, setTick] = useState(0);
+  const [busy, setBusy] = useState<string | null>(null);
+  const query = useAsync(() => adminPfieOperations(), [tick]);
+  const data = query.data;
+  const recover = async (competition: string, job: "standings" | "history") => {
+    const key = job + ":" + competition;
+    setBusy(key);
+    try {
+      await adminPfieManualRecovery({ data: { competition, job } });
+      toast.success("Scoped PFIE recovery request dispatched. Refresh shortly to inspect its run record.");
+      setTick((n) => n + 1);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not dispatch recovery.");
+    } finally {
+      setBusy(null);
+    }
+  };
+  if (query.loading) return <div className="h-40 animate-pulse rounded-xl bg-muted" aria-hidden />;
+  if (query.failed || data === null) return <p className="text-sm text-destructive">Could not load PFIE operations. Verify admin access and the scheduler telemetry migration.</p>;
+  if (!data) return <p className="text-sm text-muted-foreground">Admin access required.</p>;
+  const failed = data.runs.filter((row) => row.failures > 0).sort((a, b) => b.consecutiveFailures - a.consecutiveFailures);
+  const accepted = data.provenance.filter((row) => row.accepted).length;
+  const rejected = data.provenance.filter((row) => !row.accepted).length;
+  return (
+    <div className="space-y-5">
+      <section className={panel}>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">PFIE / production operations</p>
+            <h2 className="mt-1 font-display text-xl font-bold">Operational health & recovery</h2>
+            <p className="mt-1 text-sm text-muted-foreground">Seven-day run health, source evidence, scheduler telemetry and bounded provider consumption. Secrets and raw member identifiers are never returned.</p>
+          </div>
+          <Button size="sm" variant="outline" onClick={() => setTick((n) => n + 1)}>Refresh snapshot</Button>
+        </div>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div><p className="text-xs uppercase text-muted-foreground">PFIE provider calls · 7d</p><p className="mt-1 font-display text-2xl font-bold tnum">{data.usage.calls.toLocaleString()}</p><p className="text-xs text-muted-foreground">{money(data.usage.estimatedUsd)} estimated spend</p></div>
+          <div><p className="text-xs uppercase text-muted-foreground">Parallel runway</p><p className="mt-1 font-display text-2xl font-bold tnum">{data.parallelSpend ? money(data.parallelSpend.remainingUsd) : "—"}</p><p className="text-xs text-muted-foreground">of {money(data.parallelSpend?.limitUsd ?? 0)} remaining</p></div>
+          <div><p className="text-xs uppercase text-muted-foreground">Observations · 7d</p><p className="mt-1 font-display text-2xl font-bold tnum">{data.provenance.length}</p><p className="text-xs text-muted-foreground">{accepted} accepted · {rejected} rejected in recent sample</p></div>
+          <div><p className="text-xs uppercase text-muted-foreground">Failed job groups</p><p className="mt-1 font-display text-2xl font-bold tnum">{failed.length}</p><p className="text-xs text-muted-foreground">Across recorded PFIE job types</p></div>
+        </div>
+      </section>
+      <section className={panel}>
+        <h3 className="font-display text-lg font-bold">Job health by competition</h3>
+        <p className="mt-1 text-xs text-muted-foreground">Last seven days. Consecutive failures are calculated from the newest run records returned for each job/competition pair.</p>
+        <div className="mt-3 overflow-x-auto"><table className="w-full min-w-[58rem] text-sm"><thead className="text-left text-xs uppercase text-muted-foreground"><tr><th className="py-2">Job</th><th>Competition</th><th>Runs</th><th>Success</th><th>Failures</th><th>Last attempt</th><th>Last success</th><th>Recovery</th></tr></thead><tbody className="divide-y divide-border">
+          {data.runs.map((row) => <tr key={row.kind + row.competition}><td className="py-2">{label(row.kind)}</td><td>{label(row.competition)}</td><td className="tnum">{row.total}</td><td className="tnum">{row.successes}</td><td className={row.failures ? "font-semibold text-destructive tnum" : "tnum"}>{row.failures}</td><td className="text-xs">{formatDateTime(row.lastAttempt)}</td><td className="text-xs">{row.lastSuccess ? formatDateTime(row.lastSuccess) : "—"}</td><td>{(row.kind === "standings" || row.kind === "history") && ["psl","epl","championship","laliga","ucl","uecl","bundesliga","seriea","ligue1","caf-cc"].includes(row.competition) ? <div className="flex gap-1"><Button size="sm" variant="outline" disabled={busy !== null} onClick={() => void recover(row.competition, row.kind as "standings" | "history")}>{busy === row.kind + ":" + row.competition ? "Dispatching…" : "Retry"}</Button></div> : "—"}</td></tr>)}
+        </tbody></table></div>
+      </section>
+      <section className={panel}>
+        <h3 className="font-display text-lg font-bold">Scheduler status</h3>
+        <div className="mt-3 overflow-x-auto"><table className="w-full min-w-[42rem] text-sm"><thead className="text-left text-xs uppercase text-muted-foreground"><tr><th className="py-2">Job</th><th>Active</th><th>Schedule (UTC)</th><th>Last run</th><th>Last status</th><th>Next run</th></tr></thead><tbody className="divide-y divide-border">
+          {data.schedules.map((row) => <tr key={row.jobId}><td className="py-2">{row.name}</td><td>{row.active ? "Active" : "Paused"}</td><td className="font-mono text-xs">{row.schedule}</td><td className="text-xs">{row.lastRunAt ? formatDateTime(row.lastRunAt) : "—"}</td><td>{row.lastStatus ?? "—"}</td><td className="text-xs">{row.nextRunAt ? formatDateTime(row.nextRunAt) : "—"}</td></tr>)}
+        </tbody></table></div>
+      </section>
+      <section className={panel}>
+        <h3 className="font-display text-lg font-bold">Source provenance & rejected observations</h3>
+        <p className="mt-1 text-xs text-muted-foreground">Recent source rows are shown as evidence records, not as proof of independent publisher consensus. Rejected records remain visible for diagnosis and are not promoted.</p>
+        <div className="mt-3 flex flex-wrap gap-2">{data.rejectedReasons.slice(0,8).map((r) => <span key={r.reason} className="rounded-full border border-border px-3 py-1 text-xs">{label(r.reason)} · {r.count}</span>)}</div>
+        <div className="mt-3 overflow-x-auto"><table className="w-full min-w-[52rem] text-sm"><thead className="text-left text-xs uppercase text-muted-foreground"><tr><th className="py-2">Competition</th><th>Publisher</th><th>Tier</th><th>Decision</th><th>Reason</th><th>Captured</th></tr></thead><tbody className="divide-y divide-border">
+          {data.provenance.slice(0,60).map((row,i) => <tr key={row.competition + row.domain + row.createdAt + i}><td className="py-2">{label(row.competition)}</td><td>{row.sourceUrl ? <a className="text-primary underline" href={row.sourceUrl} target="_blank" rel="noreferrer">{row.domain ?? "Source page"}</a> : row.domain ?? "—"}</td><td>{row.tier ?? "—"}</td><td>{row.accepted ? "Accepted" : "Rejected"}</td><td className="text-xs">{row.reason ?? "—"}</td><td className="text-xs">{formatDateTime(row.createdAt)}</td></tr>)}
+        </tbody></table></div>
+      </section>
+      <section className={panel}>
+        <h3 className="font-display text-lg font-bold">Parallel quota ceilings</h3>
+        <p className="mt-1 text-xs text-muted-foreground">Protected settlement capacity is shown separately; the API Usage tab contains full spend attribution and family budget details.</p>
+        <div className="mt-3 overflow-x-auto"><table className="w-full min-w-[40rem] text-sm"><thead className="text-left text-xs uppercase text-muted-foreground"><tr><th className="py-2">Provider pool</th><th>Daily cap</th><th>Monthly cap</th><th>Protected reserve</th></tr></thead><tbody className="divide-y divide-border">
+          {data.quotas.filter((q) => q.provider.startsWith("parallel")).map((q) => { const reserve = data.reserves.find((r) => r.provider === q.provider); return <tr key={q.provider}><td className="py-2">{q.provider}</td><td className="tnum">{q.dailyCap}</td><td className="tnum">{q.monthlyCap}</td><td className="tnum">{reserve ? reserve.daily + "/day · " + reserve.monthly + "/month" : "—"}</td></tr>; })}
+        </tbody></table></div>
+      </section>
+      <p className="text-xs text-muted-foreground">Recovery dispatches are allowlisted to the ten launch competitions and a single standings/history job. They respect the PFIE scheduler, quota backoff and deterministic validation; a dispatch is not reported as a successful data refresh until a new successful run appears above.</p>
+    </div>
+  );
+}
