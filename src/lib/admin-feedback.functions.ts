@@ -13,7 +13,9 @@ async function adminDb(context: Ctx) {
   if (error) throw new Error("Unable to verify administrator permissions");
   if (data !== true) return null;
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  return supabaseAdmin;
+  // These operational tables are introduced by the migration in this PR; generated Supabase types are refreshed after deployment.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  return supabaseAdmin as any;
 }
 
 const uuid = (v: unknown) =>
