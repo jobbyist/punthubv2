@@ -3,6 +3,7 @@ import {
   Check,
   CircleDot,
   Clock,
+  Coins,
   Gift,
   Languages,
   Share2,
@@ -17,7 +18,16 @@ import { HeroBackdrop } from "@/components/motion/hero-backdrop";
 import { Button } from "@/components/ui/button";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
-import { buildRoadmap, countLive, type RoadmapItem, type RoadmapStage } from "@/lib/roadmap";
+import { PAYMENTS_ENABLED, SHOW_PUNT_AI_CHAT } from "@/lib/flags";
+import { PAID_FEATURES_AT } from "@/lib/phase";
+import {
+  buildRoadmap,
+  countLive,
+  PLATFORM_RELEASES,
+  type PlatformRelease,
+  type RoadmapItem,
+  type RoadmapStage,
+} from "@/lib/roadmap";
 import { getRoadmapStatus } from "@/lib/roadmap.functions";
 
 export const Route = createFileRoute("/roadmap")({
@@ -130,10 +140,16 @@ function SportRow({ item, launch, last }: { item: RoadmapItem; launch: string; l
   );
 }
 
+const RELEASE_ICON = { wallet: Coins, ai: Sparkles, pro: Check } as const;
+
+/** Live only when the feature is switched on in code; the date alone never claims a feature is live. */
+function releaseLive(key: PlatformRelease): boolean {
+  return key === "ai" ? SHOW_PUNT_AI_CHAT : PAYMENTS_ENABLED;
+}
+
 const ALSO = [
   ["languages", Languages],
   ["rewards", Gift],
-  ["pro", Sparkles],
   ["referrals", Share2],
   ["fantasyArena", Swords],
   ["ambassadors", Handshake],
@@ -146,6 +162,7 @@ function Roadmap() {
   const items = buildRoadmap(status);
   const live = countLive(items);
   const onTheWay = items.length - live;
+  const releaseDate = formatDate(PAID_FEATURES_AT);
 
   return (
     <div className="relative isolate mx-auto max-w-[920px] px-4 py-10 sm:px-6 sm:py-14">
@@ -183,6 +200,41 @@ function Roadmap() {
           ))}
         </ol>
         <p className="text-xs text-muted-foreground">{t("note")}</p>
+      </section>
+
+      <section className="puntr-reveal mt-12" aria-labelledby="roadmap-releases">
+        <h2 id="roadmap-releases" className="text-2xl">
+          {t("releasesTitle", { date: releaseDate })}
+        </h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {t("releasesIntro", { date: releaseDate })}
+        </p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-3">
+          {PLATFORM_RELEASES.map((key) => {
+            const Icon = RELEASE_ICON[key];
+            const isLive = releaseLive(key);
+            return (
+              <div key={key} className="card-surface flex flex-col gap-2 p-4">
+                <div className="flex items-center gap-2">
+                  <span className="grid size-9 shrink-0 place-items-center bg-primary-soft text-primary">
+                    <Icon className="size-[18px]" aria-hidden />
+                  </span>
+                  <h3 className="text-base">{t(`release.${key}.title`)}</h3>
+                </div>
+                <span
+                  className={`w-fit px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
+                    isLive ? STAGE_STYLE.live : STAGE_STYLE.next
+                  }`}
+                >
+                  {isLive
+                    ? t("releaseStage.live")
+                    : t("releaseStage.scheduled", { date: releaseDate })}
+                </span>
+                <p className="text-sm text-muted-foreground">{t(`release.${key}.body`)}</p>
+              </div>
+            );
+          })}
+        </div>
       </section>
 
       <section className="puntr-reveal mt-12" aria-labelledby="roadmap-also">

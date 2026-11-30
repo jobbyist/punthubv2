@@ -73,10 +73,6 @@
       "title": "PuntPoints-belonings",
       "body": "Punte vir deelname, inruilbaar vir koopbewyse, geborgde belonings en voordele. Nooit kontant nie."
     },
-    "pro": {
-      "title": "Puntr Pro",
-      "body": "Dieper sportontleding, gevorderde tipgewersgereedskap en beplande tipgewer-ondersteuning, waarmee spelers geverifieerde tipgewers met 'n konsekwente rekord kan erken deur vir hulle PuntPoints te stuur. Punte, nie kontant nie."
-    },
     "referrals": {
       "title": "Verwys en verdien herhalende kommissie",
       "body": "Verdien 10–30% herhalende kommissie op kwalifiserende Puntr Pro-intekeninkomste uit suksesvolle verwysings, volgens die program se goedgekeurde vlak- en betalingsvoorwaardes. Kommissie is nie gebaseer op boekmakerdeposito’s, insette, verliese of winste nie."
@@ -99,5 +95,25 @@
     "title": "Wil jy 'n sport of liga gouer hê?",
     "body": "Vertel ons wat jy sou gebruik. Versoeke van lede bepaal die volgorde.",
     "cta": "Stel iets voor"
+  },
+  "releasesTitle": "Gaan oop op {{date}}",
+  "releasesIntro": "Hierdie kenmerke gaan saam oop op {{date}}. Stigterslid-krediete wys tot dan as hangend in jou Beursie.",
+  "release": {
+    "wallet": {
+      "title": "Betaal-soos-jy-gaan-krediete (Beursie)",
+      "body": "Koop krediete vir premium-gereedskap, een gebruik op 'n slag. Stigterslede kry 30 krediete op die 1ste van elke maand. Krediete het geen kontantwaarde nie en kan nie aan ander lede gestuur word nie."
+    },
+    "ai": {
+      "title": "Punt AI",
+      "body": "KI-aangedrewe wedstrydvoorskoue en strokie-kontroles. Ingesluit in Puntr Pro tot 'n regverdige-gebruik-limiet; andersins gebruik krediete."
+    },
+    "pro": {
+      "title": "Puntr Pro",
+      "body": "Dieper sportontleding en gevorderde tipgewer-gereedskap, blaai sonder advertensies, persoonlike waarskuwings, WhatsApp-kennisgewings (kom binnekort) en tipgewer-ondersteuningsekstras: ondersteun tot 10 tipgewers op een slag en hou 100% van die ondersteuning wat jy as tipgewer ontvang. Punte, nie kontant nie."
+    }
+  },
+  "releaseStage": {
+    "scheduled": "Gaan oop op {{date}}",
+    "live": "Beskikbaar"
   }
 }

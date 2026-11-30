@@ -67,6 +67,10 @@ export function buildRoadmap(input: {
   );
 }
 
+/** Platform features that open together on 14 December 2026 (owner decision, 30 Nov 2026). */
+export const PLATFORM_RELEASES = ["wallet", "ai", "pro"] as const;
+export type PlatformRelease = (typeof PLATFORM_RELEASES)[number];
+
 export function countLive(items: readonly RoadmapItem[]): number {
   return items.filter((i) => i.stage === "live").length;
 }

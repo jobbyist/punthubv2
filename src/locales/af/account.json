@@ -202,5 +202,9 @@
     "error": "Kon nie drukkennisgewinginstellings bywerk nie.",
     "loading": "Laai…",
     "updating": "Werk by…"
+  },
+  "notifications": {
+    "whatsappSoon": "WhatsApp-kennisgewings kom binnekort",
+    "whatsappPro": "Puntr Pro"
   }
 }

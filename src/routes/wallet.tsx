@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAsync } from "@/hooks/use-async";
 import { formatDate, formatDateTime, money } from "@/lib/format";
+import { PAID_FEATURES_AT, usePhase } from "@/lib/phase";
 import { PACKS } from "@/lib/economics";
 import {
   cancelProSubscription,
@@ -60,6 +61,7 @@ function WalletPage() {
 
 function WalletBody() {
   const { t } = useTranslation("wallet");
+  const { paidLive } = usePhase();
   const [nonce, setNonce] = useState(0);
   const wallet = useAsync(() => fetchWallet(), [nonce]);
   const history = useAsync(() => fetchWalletHistory(50), [nonce]);
@@ -98,10 +100,26 @@ function WalletBody() {
           <p className="mt-2 font-display text-4xl font-bold">
             <TickNumber value={w.credits} />
           </p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {t(`credits.plan.${w.accountType}`, { defaultValue: w.accountType })}
-          </p>
-          <p className="mt-3 text-xs text-muted-foreground">{t("credits.note")}</p>
+          {paidLive ? (
+            <>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {t(`credits.plan.${w.accountType}`, { defaultValue: w.accountType })}
+              </p>
+              <p className="mt-3 text-xs text-muted-foreground">{t("credits.note")}</p>
+            </>
+          ) : (
+            <>
+              <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                <span className="bg-primary-soft px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-primary">
+                  {t("credits.pendingBadge")}
+                </span>
+                {t("credits.pendingPlan", { date: formatDate(PAID_FEATURES_AT) })}
+              </p>
+              <p className="mt-3 text-xs text-muted-foreground">
+                {t("credits.pendingNote", { date: formatDate(PAID_FEATURES_AT) })}
+              </p>
+            </>
+          )}
           <BuyCredits />
         </Spotlight>
       </div>
