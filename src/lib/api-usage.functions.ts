@@ -43,6 +43,7 @@ export interface ApiUsageSnapshot {
     metadata: Record<string, Json>;
   }[];
   runRate: SpendRunRate | null;
+  giphyQuota: { limit: number; used: number; remaining: number; resetAt: string | null; oldestCallAt: string | null };
   generatedAt: string;
 }
 
@@ -71,6 +72,7 @@ export const adminApiUsage = createServerFn({ method: "GET" })
       recentEvents,
       attribution,
       spendStatus,
+      giphyQuota,
     ] = await Promise.all([
       db
         .from("api_quota_limits")
@@ -106,6 +108,7 @@ export const adminApiUsage = createServerFn({ method: "GET" })
         .order("calls", { ascending: false })
         .limit(50),
       db.rpc("api_spend_period_status"),
+      db.rpc("admin_giphy_quota_status"),
     ]);
     for (const result of [
       limits,
@@ -117,6 +120,7 @@ export const adminApiUsage = createServerFn({ method: "GET" })
       recentEvents,
       attribution,
       spendStatus,
+      giphyQuota,
     ]) {
       if (result.error) throw new Error("API usage data unavailable: " + result.error.message);
     }
@@ -241,6 +245,16 @@ export const adminApiUsage = createServerFn({ method: "GET" })
         metadata: (r["metadata"] as Record<string, Json>) ?? {},
       })),
       runRate,
+      giphyQuota: (() => {
+        const quota = (giphyQuota.data ?? {}) as Record<string, unknown>;
+        return {
+          limit: Number(quota["limit"] ?? 90),
+          used: Number(quota["used"] ?? 90),
+          remaining: Number(quota["remaining"] ?? 0),
+          resetAt: quota["reset_at"] == null ? null : String(quota["reset_at"]),
+          oldestCallAt: quota["oldest_call_at"] == null ? null : String(quota["oldest_call_at"]),
+        };
+      })(),
       generatedAt: now.toISOString(),
     };
   });
