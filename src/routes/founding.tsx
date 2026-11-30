@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AnnualPassClaim } from "@/components/annual-pass-claim";
+import { usePhase } from "@/lib/phase";
 import { FoundingCounter } from "@/components/founding-counter";
 import { HeroBackdrop } from "@/components/motion/hero-backdrop";
 import { Button } from "@/components/ui/button";
@@ -103,12 +104,13 @@ function Founding() {
   const launch = formatDate(`${DEFAULT_LAUNCH_DATE}T12:00:00+02:00`);
   useLandingView("founding");
   const pick = useMarqueePick();
+  const { launched } = usePhase();
 
   return (
     <div className="relative isolate mx-auto w-full max-w-[920px] px-4 py-7 sm:px-6 sm:py-14">
       <HeroBackdrop variant="grid" />
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-        {t("eyebrow")}
+        {launched ? t("closed.eyebrow") : t("eyebrow")}
       </p>
       {pick ? (
         <p className="mt-3 inline-flex max-w-[640px] items-start gap-2 border border-primary/30 bg-primary-soft px-3 py-2 text-sm font-medium">
@@ -125,7 +127,7 @@ function Founding() {
       </h1>
       <p className="mt-5 text-lg font-semibold sm:text-xl">{t("lead")}</p>
       <p className="mt-3 max-w-[640px] text-sm leading-relaxed text-muted-foreground sm:text-base">
-        {t("body", { launch })}
+        {launched ? t("closed.body") : t("body", { launch })}
       </p>
 
       <p className="mt-3 max-w-[640px] border-l-2 border-primary pl-3 text-sm text-muted-foreground">
@@ -140,7 +142,7 @@ function Founding() {
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <Button asChild size="lg" className="h-12 w-full px-6 text-[15px] sm:w-auto">
           <Link to="/join" onClick={() => analytics.foundingCtaClicked("hero")}>
-            {t("cta")}
+            {launched ? t("closed.cta") : t("cta")}
           </Link>
         </Button>
         <Button
@@ -164,11 +166,15 @@ function Founding() {
       <dl className="mt-10 grid gap-4 sm:grid-cols-2">
         <div className="border border-border p-5">
           <dt className="text-sm text-muted-foreground">{t("dates.open")}</dt>
-          <dd className="mt-1 text-2xl font-extrabold">{t("dates.openValue")}</dd>
+          <dd className="mt-1 text-2xl font-extrabold">
+            {launched ? t("closed.openValue") : t("dates.openValue")}
+          </dd>
         </div>
         <div className="border border-primary p-5">
           <dt className="text-sm text-muted-foreground">{t("dates.launch")}</dt>
-          <dd className="mt-1 text-2xl font-extrabold text-primary">{launch}</dd>
+          <dd className="mt-1 text-2xl font-extrabold text-primary">
+            {launched ? t("closed.launchValue") : launch}
+          </dd>
         </div>
       </dl>
 
@@ -227,7 +233,7 @@ function Founding() {
           ))}
         </ul>
         <Button asChild size="lg" variant="outline" className="mt-5 h-11 px-5">
-          <Link to="/pricing">{t("giveaway.cta")}</Link>
+          <Link to="/feedback">{t("giveaway.cta")}</Link>
         </Button>
       </section>
 

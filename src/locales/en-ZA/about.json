@@ -262,7 +262,7 @@
   "launch": {
     "eyebrow": "Join the founding community",
     "title": "Official launch: 1 December 2026",
-    "body": "Founding Member registration is free. The Founding Member Annual Pass is {{pass}} once-off for 12 months of Puntr Pro, compared with {{annual}} at the standard rate of {{monthly}} per month. Membership activates on 1 December 2026 and does not renew automatically.",
+    "body": "Founding Member registration closes at go-live on 1 December 2026; joining Puntr stays free. The Annual Pass, open to every member until 31 December 2026, is {{pass}} once-off for 12 months of Puntr Pro, compared with {{annual}} at the standard rate of {{monthly}} per month. It starts when Puntr Pro opens on 14 December 2026 and does not renew automatically.",
     "note": "Insights on Puntr are informational and do not guarantee outcomes. The Founding Member Annual Pass is a prepaid membership, not an investment or donation.",
     "free": "Join free",
     "pricing": "See pricing",

@@ -1,3 +1,4 @@
+import { GiveawayReferralEntry } from "@/components/giveaway-referral-entry";
 import { useTranslation } from "react-i18next";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Share2, Users } from "lucide-react";
@@ -101,6 +102,8 @@ function ReferralsPage() {
           <ArrowRight className="size-4" />
         </Link>
       </section>
+
+      {isSignedIn ? <GiveawayReferralEntry /> : null}
 
       {isSignedIn && profile?.referral_code ? (
         <ReferralCard />

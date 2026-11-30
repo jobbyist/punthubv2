@@ -92,9 +92,12 @@ export const Route = createFileRoute("/api/cron/founding-sequence")({
             ) => Promise<unknown>;
           };
         };
-        const { data, error } = await db.rpc("founding_campaign_recipients", {
-          p_campaign: campaign,
-        });
+        const { data, error } = await db.rpc(
+          entry.foundingOnly ? "founding_launch_recipients" : "founding_campaign_recipients",
+          {
+            p_campaign: campaign,
+          },
+        );
         if (error) {
           console.error("founding-sequence recipients failed", error.message);
           return Response.json({ ok: false, error: "recipients_failed" }, { status: 500 });

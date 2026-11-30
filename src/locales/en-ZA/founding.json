@@ -20,8 +20,8 @@
   "perks": {
     "title": "Your Founding Member benefits",
     "f1": "A permanent Founding badge, numbered #1 to #100",
-    "f2": "Full access to posting, your record and the weekly leaderboard from launch on 1 December 2026",
-    "f3": "30 free Pay-As-You-Go credits a month for 3 months once they launch"
+    "f2": "Full access to posting, your record and the weekly leaderboard from go-live on 1 December 2026",
+    "f3": "30 free Pay-As-You-Go credits on the 1st of every month, from 1 December 2026. Credits are used in your Wallet once Puntr Pro, Pay-As-You-Go and the AI features open on 14 December 2026"
   },
   "steps": {
     "title": "How it works",
@@ -45,7 +45,7 @@
   },
   "pass": {
     "title": "Founding Annual Pass",
-    "body": "12 months of Puntr Pro for a once-off R299 (standard Pro is R99 a month, R1,188 a year). Open to the first {{spots}} founding members who reserve it before {{deadline}}. Your 12 months start on launch day, 1 December 2026, and it does not renew automatically.",
+    "body": "12 months of Puntr Pro for a once-off R299 (standard Pro is R99 a month, R1,188 a year). Open to every Puntr member: the first {{spots}} to reserve before {{deadline}}. Puntr Pro opens on 14 December 2026.",
     "note": "Reserving is free on Puntr. We email you a secure PayFast payment link. Complete the R299 payment within 48 hours or your reservation expires and the place is released.",
     "left_one": "{{count}} place left",
     "left_other": "{{count}} places left",
@@ -58,13 +58,13 @@
     "emailSent": "Payment instructions sent. Pay by {{until}} (South African time).",
     "resendEmail": "Resend payment instructions",
     "pending": "Your place is reserved until {{until}}. Check your inbox for the secure PayFast payment link and pay within 48 hours.",
-    "paid": "Paid. Your Founding Annual Pass starts on 1 December 2026.",
+    "paid": "Paid. Your Annual Pass starts when Puntr Pro opens on 14 December 2026.",
     "full": "All {{spots}} places have been claimed.",
     "closed": "This offer closed on {{deadline}}.",
     "error": "We couldn't start your claim just now. Please try again.",
     "onboardingTitle": "One more thing: the Founding Annual Pass",
     "leftOf": "{{count}}/{{total}} Annual Passes remaining",
-    "teaser": "Founding Members can reserve one of just 20 Annual Passes: 12 months of Puntr Pro for R299 once-off instead of R1,188 at the standard monthly rate. Reserve free on Puntr, then pay through the secure PayFast link emailed to you within 48 hours. Reservations close 31 December 2026."
+    "teaser": "Any Puntr member can reserve one of just 20 Annual Passes: 12 months of Puntr Pro for R299 once-off instead of R1,188 at the standard monthly rate. Reserve free on Puntr, until 31 December 2026."
   },
   "trust": {
     "t1": "Free to join. No card needed.",
@@ -78,18 +78,25 @@
     "q2": "Is Puntr a bookmaker?",
     "a2": "No. Puntr is a prediction community. You post picks and build a public record. We don't take bets.",
     "q3": "When does Puntr launch?",
-    "a3": "Puntr launches officially on {{launch}}. Founding Members sign up now, get their numbered badge as soon as they confirm their email, and are first in when we launch.",
+    "a3": "Puntr goes live at midnight on 1 December 2026 (Tuesday, South African time). Founding Member sign-ups close at that moment. Puntr Pro, Pay-As-You-Go credits and the AI features open on 14 December 2026.",
     "q4": "Who can join?",
     "a4": "Anyone in South Africa who is 18 or older. You confirm your email before you can sign in."
   },
   "marqueePick": "You backed {{team}} in the {{matchup}}. Join below to make calls like this on your public record from {{launch}}.",
   "marqueePickDraw": "You backed a draw in the {{matchup}}. Join below to make calls like this on your public record from {{launch}}.",
   "giveaway": {
-    "eyebrow": "Puntr Pro member giveaway",
+    "eyebrow": "Prize draw",
     "title": "Three winners. Three R500 OTT vouchers.",
-    "body": "Three eligible members will each receive a R500 OTT voucher. The draw is open to active Puntr Pro members only.",
-    "eligibility": "You must be a Founding Member, hold an active Puntr Pro entitlement, have opted into the draw, and have at least one recorded Practice Mode pick. AI participant accounts are excluded.",
-    "closing": "Entries close at 23:59 SAST on 14 December 2026. Winners are announced on 15 December 2026. Three distinct winners are selected at random after the draw closes.",
-    "cta": "Explore Puntr Pro"
+    "body": "Three members will each receive a R500 OTT voucher. There are two ways in: Founding Members enter through Practice Mode and the feedback survey, and every other member enters by sharing their referral link on an Instagram and/or TikTok story.",
+    "eligibility": "Founding Members: make at least one Practice Mode pick and submit the feedback survey with the draw box ticked. Other members: share your referral link on your story and register your entry on the Referrals page. The member with the most qualified new sign-ups wins a place. 18+, one entry per member. AI participant accounts and Puntr team members cannot enter.",
+    "closing": "Entries close at 23:59 SAST on 14 December 2026. Winners are announced on 15 December 2026. Founding Member winners are drawn at random by computer, and the referral winner is the member with the most qualified referrals.",
+    "cta": "Read the draw rules"
+  },
+  "closed": {
+    "eyebrow": "Founding Member sign-ups are now closed",
+    "body": "Puntr is live. The first 100 Founding Members hold the permanent numbered badge. You can still join free: post picks, build your public record and climb the leaderboards. Annual Pass reservations stay open until 31 December 2026.",
+    "cta": "Join Puntr free",
+    "openValue": "Closed",
+    "launchValue": "Live now"
   }
 }

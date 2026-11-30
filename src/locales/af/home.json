@@ -9,7 +9,7 @@
     "title1": "Voorspel wat volgende kom.",
     "title2": "Bewys jou waarde.",
     "tagline": "Kom vroeg in. Word 'n stigterslid. Wees deel van wat volgende kom.",
-    "body": "Puntr is 'n sportvoorspellingsgemeenskap vir Suid-Afrikaanse aanhangers. Keuses open wanneer ons op Dinsdag 1 Desember 2026 bekendgestel word, met sokker eerste. Registrasie vir stigterslede is nou oop: sluit gratis aan en eis 'n genommerde kenteken op. Elke keuse sal 'n <1>tydstempel kry en gesluit word</1>, outomaties gegradeer word en in jou <1>openbare rekord</1> bewaar word — oorwinnings en verliese ingesluit.",
+    "body": "Puntr is 'n sportvoorspellingsgemeenskap vir Suid-Afrikaanse aanhangers. Keuses open wanneer ons op Dinsdag 1 Desember 2026 aan die gang kom, met sokker eerste. Registrasie vir stigterslede is nou oop: sluit gratis aan en eis 'n genommerde kenteken op. Elke keuse sal 'n <1>tydstempel kry en gesluit word</1>, outomaties gegradeer word en in jou <1>openbare rekord</1> bewaar word — oorwinnings en verliese ingesluit.",
     "watch": "Kyk na die video",
     "eyebrow": "Suid-Afrika se tuiste vir aanspreeklike sportvoorspellings",
     "headlineA1": "Voorspel slimmer.",
@@ -30,11 +30,13 @@
       "practice": "Probeer Oefenmodus",
       "continueMatch": "Terug na my laaste wedstryd",
       "leaderboard": "Sien waar ek staan",
-      "discover": "Maak Discover oop"
+      "discover": "Maak Discover oop",
+      "joinLive": "Sluit gratis by Puntr aan"
     },
     "secondary": {
       "discover": "Verken Discover"
-    }
+    },
+    "freeLive": "Gratis om aan te sluit. Geen kaart nodig nie. Registrasie vir stigterslede is nou gesluit."
   },
   "pillars": {
     "locked": {

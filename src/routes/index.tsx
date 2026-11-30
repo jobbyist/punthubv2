@@ -21,6 +21,7 @@ import { RgNotice } from "@/components/rg-notice";
 import { SHOW_BOOKMAKER_WALL } from "@/lib/flags";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { usePhase } from "@/lib/phase";
 
 import { headT } from "@/lib/i18n/head";
 import { fetchUpcomingFixtures } from "@/lib/fixtures";
@@ -65,6 +66,7 @@ const fade = {
 function Landing() {
   const { t } = useTranslation("home");
   const { t: tc } = useTranslation("common");
+  const { launched } = usePhase();
   const navigate = useNavigate();
   const { next } = Route.useLoaderData();
   const { loading: sessionLoading, isSignedIn } = useSession();
@@ -131,7 +133,9 @@ function Landing() {
             </p>
           ) : (
             <>
-              <p className="mt-4 text-base font-semibold sm:text-lg">{t("hero.free")}</p>
+              <p className="mt-4 text-base font-semibold sm:text-lg">
+                {launched ? t("hero.freeLive") : t("hero.free")}
+              </p>
               <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-muted-foreground sm:text-base">
                 {t("hero.lede")}
               </p>
@@ -154,7 +158,9 @@ function Landing() {
                   })
                 }
               >
-                {t(`hero.cta.${primary.key}`)}
+                {primary.key === "join" && launched
+                  ? t("hero.cta.joinLive")
+                  : t(`hero.cta.${primary.key}`)}
               </Link>
             </Button>
             <Button

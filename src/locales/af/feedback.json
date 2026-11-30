@@ -7,7 +7,7 @@
   "eyebrow": "Stigterslid-opname",
   "title1": "Help om Puntr te vorm.",
   "title2": "Drie wenners. Drie R500 OTT-bewyse.",
-  "lead": "'n Paar vinnige vrae, een op 'n slag. Jou antwoorde bepaal wat ons eerste bou voor die bekendstelling op 1 Desember 2026.",
+  "lead": "'n Paar vinnige vrae, een op 'n slag. Jou antwoorde bepaal wat ons volgende bou.",
   "signIn": "Teken aan of sluit gratis aan om die stigterslid-opname te voltooi.",
   "signInCta": "Sluit gratis aan",
   "done": "Dankie. Jou terugvoer is ontvang.",
@@ -128,7 +128,7 @@
       }
     },
     "pass": {
-      "q": "Sou die Stigters-jaarpas jou pas? 12 maande se Puntr Pro vir 'n eenmalige R299, vanaf 1 Desember 2026. Geen outomatiese hernuwing nie.",
+      "q": "Sou die Jaarpas jou pas? 12 maande se Puntr Pro vir 'n eenmalige R299, vanaf die dag wat Puntr Pro op 14 Desember 2026 oopgaan. Geen outomatiese hernuwing nie.",
       "opts": {
         "interested": "Ja, ek stel belang",
         "maybe": "Miskien, vertel my meer",
@@ -144,22 +144,25 @@
     }
   },
   "upsell": {
-    "title": "Die Stigters-jaarpas",
-    "body": "12 maande se Puntr Pro vir 'n eenmalige R299, in plaas van R1,188 teen R99 per maand. Jy spaar R889. Jou 12 maande begin op bekendstellingsdag, 1 Desember 2026, en dit hernu nie outomaties nie.",
-    "note": "'n Voorafbetaalde lidmaatskap, nie 'n belegging nie. Bespreek een van 20 plekke en voltooi die R299 PayFast-betaling binne 48 uur. Besprekings sluit op 31 Desember 2026.",
+    "title": "Die Jaarpas",
+    "body": "12 maande se Puntr Pro vir 'n eenmalige R299, in plaas van R1,188 teen R99 per maand. Jy spaar R889. Jou 12 maande begin wanneer Puntr Pro op 14 Desember 2026 oopgaan, en dit hernu nie outomaties nie.",
+    "note": "'n Voorafbetaalde lidmaatskap, nie 'n belegging nie. Oop vir elke lid: bespreek een van 20 plekke en voltooi die R299 PayFast-betaling binne 48 uur. Besprekings sluit op 31 Desember 2026.",
     "cta": "Sien die stigtersaanbod"
   },
   "drawRules": {
     "title": "Trekking vir drie R500 OTT-bewyse: reëls",
     "items": [
-      "Oop vir stigterslede met 'n aktiewe Puntr Pro-reg wat 18 of ouer is.",
-      "Om deel te neem, moet jy ten minste een Oefenmodus-keuse maak en hierdie opname indien met die blokkie vir die trekking gemerk. Albei stappe is nodig. Een inskrywing per lid.",
-      "Inskrywings sluit op 14 Desember 2026 om 23:59 SAST.",
-      "Drie verskillende wenners word lukraak uit alle geldige inskrywings gekies. Die trekking word met 'n getuie aangeteken.",
-      "Elke wenner ontvang een R500 OTT-bewys. Daar is geen kontantalternatief nie en pryse kan nie oorgedra word nie.",
-      "Wenners word op puntr.co.za en ons sosiale kanale aangekondig, slegs met gebruikersnaam en stigtersnommer.",
-      "Ons kontak wenners per e-pos, of telefonies indien hulle 'n nommer verskaf het. Indien 'n wenner nie bereik kan word nie, kan ons 'n plaasvervanger kies.",
-      "Lede van die Puntr-span en hul onmiddellike familie mag nie deelneem nie. Bepalings en voorwaardes geld. Hulplyn 0800 006 008."
+      "Oop vir enigiemand van 18 jaar of ouer met 'n Puntr-rekening. Daar is twee maniere om deel te neem, en elke lid het een inskrywing.",
+      "Stigterslede: maak minstens een Oefenmodus-voorspelling en dien hierdie vraelys in met die trekking-blokkie gemerk. Albei stappe is nodig.",
+      "Ander lede: deel jou verwysingskakel op jou Instagram- en/of TikTok-storie en registreer jou inskrywing op die Verwysings-bladsy. Moenie op 'n Facebook-tydlyn deel of mense merk om deel te neem nie.",
+      "'n Gekwalifiseerde verwysing is 'n nuwe lid wat tussen die begin en 23:59 SAST op 14 Desember 2026 met jou skakel aansluit, hul e-pos bevestig en nie 'n duplikaat-, verbanne of sintetiese rekening is nie. Om jouself te verwys tel nie.",
+      "Inskrywings sluit om 23:59 SAST op 14 Desember 2026.",
+      "Drie afsonderlike wenners word gekies. Die verwysingswenner is die lid met die meeste gekwalifiseerde verwysings (gelykop word ewekansig besleg). Die oorblywende wenners word ewekansig deur rekenaar uit alle geldige Stigterslid-inskrywings getrek, en al drie kom uit daardie groep as daar geen geldige verwysingsinskrywing is nie. Die trekking word met 'n getuie aangeteken.",
+      "Inskrywings wat vals, gekoop of outomaties lyk, kan gediskwalifiseer word.",
+      "Elke wenner ontvang een R500 OTT-bewys. Daar is geen kontant-alternatief nie en pryse kan nie oorgedra word nie.",
+      "Wenners word op 15 Desember 2026 op puntr.co.za en ons sosiale kanale aangekondig, slegs by gebruikersnaam.",
+      "Ons kontak wenners per e-pos, of per foon indien 'n nommer verskaf is. As 'n wenner nie bereik kan word nie, kan ons 'n plaasvervanger kies.",
+      "Puntr-spanlede en hul onmiddellike familie mag nie deelneem nie. Nie geborg, onderskryf of geadministreer deur Instagram, TikTok of Facebook nie. T&Cs geld. 18+. Hulplyn 0800 006 008."
     ]
   }
 }

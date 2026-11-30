@@ -42,7 +42,9 @@ export function NotificationPreferences({ userId }: { userId: string }) {
 
   useEffect(() => {
     let active = true;
-    void db.from("notification_preferences").select("*").eq("user_id", userId).maybeSingle()
+    void Promise.resolve(
+      db.from("notification_preferences").select("*").eq("user_id", userId).maybeSingle(),
+    )
       .then(({ data, error }) => {
         if (!active) return;
         if (error) {
@@ -56,20 +58,29 @@ export function NotificationPreferences({ userId }: { userId: string }) {
           } as Preferences);
         }
       })
-      .catch(() => { if (active) toast.error("Could not load notification preferences."); })
-      .finally(() => { if (active) setLoading(false); });
-    return () => { active = false; };
+      .catch(() => {
+        if (active) toast.error("Could not load notification preferences.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, [userId, db]);
 
   async function save() {
     setSaving(true);
-    const { error } = await db.from("notification_preferences").upsert({
-      user_id: userId,
-      ...value,
-      quiet_hours_start: value.quiet_hours_start || null,
-      quiet_hours_end: value.quiet_hours_end || null,
-      updated_at: new Date().toISOString(),
-    }, { onConflict: "user_id" });
+    const { error } = await db.from("notification_preferences").upsert(
+      {
+        user_id: userId,
+        ...value,
+        quiet_hours_start: value.quiet_hours_start || null,
+        quiet_hours_end: value.quiet_hours_end || null,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: "user_id" },
+    );
     setSaving(false);
     if (error) toast.error("Could not save notification preferences.");
     else toast.success("Notification preferences saved.");
@@ -89,25 +100,34 @@ export function NotificationPreferences({ userId }: { userId: string }) {
       <div>
         <h2 className="text-lg font-semibold">Notification preferences</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Choose what Puntr sends and when. Your browser push permission remains separately controlled above.
+          Choose what Puntr sends and when. Your browser push permission remains separately
+          controlled above.
         </p>
       </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <label className="flex items-center gap-3 rounded-lg border border-border p-3 text-sm">
-          <input type="checkbox" checked={value.in_app_enabled}
-            onChange={(e) => setValue((v) => ({ ...v, in_app_enabled: e.target.checked }))} />
+          <input
+            type="checkbox"
+            checked={value.in_app_enabled}
+            onChange={(e) => setValue((v) => ({ ...v, in_app_enabled: e.target.checked }))}
+          />
           In-app notifications
         </label>
         <label className="flex items-center gap-3 rounded-lg border border-border p-3 text-sm">
-          <input type="checkbox" checked={value.email_enabled}
-            onChange={(e) => setValue((v) => ({ ...v, email_enabled: e.target.checked }))} />
+          <input
+            type="checkbox"
+            checked={value.email_enabled}
+            onChange={(e) => setValue((v) => ({ ...v, email_enabled: e.target.checked }))}
+          />
           Email notifications
         </label>
         <div className="rounded-lg border border-border p-3 text-sm text-muted-foreground">
-          Push notifications are managed by the opt-in control above. Promotional push still requires the latest consent.
+          Push notifications are managed by the opt-in control above. Promotional push still
+          requires the latest consent.
         </div>
         <div className="rounded-lg border border-border p-3 text-sm text-muted-foreground">
-          WhatsApp delivery is not enabled until Puntr configures an approved provider and templates.
+          WhatsApp delivery is not enabled until Puntr configures an approved provider and
+          templates.
         </div>
       </div>
       <div className="mt-5">
@@ -115,8 +135,11 @@ export function NotificationPreferences({ userId }: { userId: string }) {
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
           {categoryOptions.map(([key, label]) => (
             <label key={key} className="flex items-center gap-3 text-sm">
-              <input type="checkbox" checked={value.categories.includes(key)}
-                onChange={(e) => toggleCategory(key, e.target.checked)} />
+              <input
+                type="checkbox"
+                checked={value.categories.includes(key)}
+                onChange={(e) => toggleCategory(key, e.target.checked)}
+              />
               {label}
             </label>
           ))}
@@ -124,22 +147,38 @@ export function NotificationPreferences({ userId }: { userId: string }) {
       </div>
       <div className="mt-5">
         <h3 className="text-sm font-semibold">Quiet hours</h3>
-        <p className="mt-1 text-xs text-muted-foreground">Automated notifications are deferred during this window. Leave both times blank to disable quiet hours.</p>
+        <p className="mt-1 text-xs text-muted-foreground">
+          Automated notifications are deferred during this window. Leave both times blank to disable
+          quiet hours.
+        </p>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
-          <label className="text-xs text-muted-foreground">Start
-            <input type="time" className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+          <label className="text-xs text-muted-foreground">
+            Start
+            <input
+              type="time"
+              className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
               value={value.quiet_hours_start ?? ""}
-              onChange={(e) => setValue((v) => ({ ...v, quiet_hours_start: e.target.value || null }))} />
+              onChange={(e) =>
+                setValue((v) => ({ ...v, quiet_hours_start: e.target.value || null }))
+              }
+            />
           </label>
-          <label className="text-xs text-muted-foreground">End
-            <input type="time" className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+          <label className="text-xs text-muted-foreground">
+            End
+            <input
+              type="time"
+              className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
               value={value.quiet_hours_end ?? ""}
-              onChange={(e) => setValue((v) => ({ ...v, quiet_hours_end: e.target.value || null }))} />
+              onChange={(e) => setValue((v) => ({ ...v, quiet_hours_end: e.target.value || null }))}
+            />
           </label>
-          <label className="text-xs text-muted-foreground">Time zone
-            <select className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+          <label className="text-xs text-muted-foreground">
+            Time zone
+            <select
+              className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
               value={value.timezone}
-              onChange={(e) => setValue((v) => ({ ...v, timezone: e.target.value }))}>
+              onChange={(e) => setValue((v) => ({ ...v, timezone: e.target.value }))}
+            >
               <option value="Africa/Johannesburg">South Africa (SAST)</option>
               <option value="Europe/London">United Kingdom</option>
               <option value="America/New_York">US Eastern</option>
@@ -148,8 +187,12 @@ export function NotificationPreferences({ userId }: { userId: string }) {
         </div>
       </div>
       <div className="mt-4 flex justify-end">
-        <Button disabled={loading || saving || (Boolean(value.quiet_hours_start) !== Boolean(value.quiet_hours_end))}
-          onClick={() => void save()}>
+        <Button
+          disabled={
+            loading || saving || Boolean(value.quiet_hours_start) !== Boolean(value.quiet_hours_end)
+          }
+          onClick={() => void save()}
+        >
           {saving ? "Saving…" : "Save preferences"}
         </Button>
       </div>

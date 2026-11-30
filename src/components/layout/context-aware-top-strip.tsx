@@ -1,9 +1,7 @@
-import { useEffect, useState } from "react";
-
 import { useSession } from "@/components/session";
 import { FoundingBar } from "@/components/founding-bar";
 import { FixtureTickerBar } from "@/components/layout/fixture-ticker-bar";
-import { DEFAULT_LAUNCH_DATE } from "@/lib/launch";
+import { usePhase } from "@/lib/phase";
 
 /**
  * SSR starts in the pre-launch state. The launch phase is resolved after hydration so the server
@@ -11,18 +9,11 @@ import { DEFAULT_LAUNCH_DATE } from "@/lib/launch";
  */
 export function ContextAwareTopStrip() {
   const { loading, isSignedIn } = useSession();
-  const [postLaunch, setPostLaunch] = useState(false);
+  const { giveawayOpen, annualPassOpen } = usePhase();
 
-  useEffect(() => {
-    const today = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Africa/Johannesburg",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    }).format(new Date());
-    setPostLaunch(today >= DEFAULT_LAUNCH_DATE);
-  }, []);
-
-  if (loading || (!isSignedIn && !postLaunch)) return <FoundingBar />;
+  // Signed-out visitors keep seeing the campaign strip (it switches to its post-launch text at go-live) for as long
+  // as the draw or the Annual Pass is open; signed-in members get the fixture ticker.
+  const campaignOpen = giveawayOpen || annualPassOpen;
+  if (loading || (!isSignedIn && campaignOpen)) return <FoundingBar />;
   return <FixtureTickerBar />;
 }
