@@ -56,7 +56,7 @@ export function PfieLearningTab() {
           Real, consented member activity is the primary PFIE learning source. Published pick
           actions and feature interactions become pseudonymous preference signals. Synthetic QA is
           secondary and diagnoses operational quality. Forecast research stays quarantined until
-          independent PFIE observations verify the final score; synthetic predictions are never
+          the PFIE result pipeline verifies final scores using two independent canonical publishers; synthetic predictions are never
           their own ground truth.
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
