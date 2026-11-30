@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useAsync } from "@/hooks/use-async";
@@ -290,7 +291,8 @@ export function PlatformUpdatesTab() {
 
   return (
     <div className="space-y-5">
-      <section className={panel}>
+      <nav aria-label="Platform Updates quick navigation" className="sticky top-2 z-20 flex flex-wrap gap-2 rounded-xl border border-border bg-background/95 p-2 shadow-sm backdrop-blur"><a href="#pfie-readiness" className="rounded-lg px-3 py-2 text-xs font-semibold hover:bg-muted">PFIE readiness</a><a href="#implementation-checklist" className="rounded-lg px-3 py-2 text-xs font-semibold hover:bg-muted">Implementation tasks</a><a href="#repository-updates" className="rounded-lg px-3 py-2 text-xs font-semibold hover:bg-muted">Merged PR history</a></nav>
+      <section id="pfie-readiness" className={panel}>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
@@ -370,7 +372,9 @@ export function PlatformUpdatesTab() {
         <div className="mt-4 h-2 overflow-hidden rounded-full bg-muted">
           <div className="h-full rounded-full bg-primary transition-all" style={{ width: pfieOverallProgress + "%" }} />
         </div>
-        <div className="mt-4 grid gap-3 lg:grid-cols-2">
+        <details className="group mt-4 rounded-xl border border-border">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold hover:bg-muted/40"><span>View six phases and acceptance criteria</span><span className="text-xs text-muted-foreground group-open:hidden">Expand</span><span className="hidden text-xs text-muted-foreground group-open:inline">Collapse</span></summary>
+          <div className="grid gap-3 border-t border-border p-3 lg:grid-cols-2">
           {pfiePhases.map((phase, index) => {
             const task = pfiePhaseTasks[index];
             const status = task?.status ?? "planned";
@@ -430,10 +434,11 @@ export function PlatformUpdatesTab() {
               </article>
             );
           })}
-        </div>
+          </div>
+        </details>
       </section>
 
-      <section className={panel}>
+      <section id="implementation-checklist" className={panel}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="font-display text-lg font-bold">Implementation checklist</h3>
@@ -446,27 +451,13 @@ export function PlatformUpdatesTab() {
             Add implementation task
           </Button>
         </div>
-        {showForm && (
-          <form
-            onSubmit={(e) => void saveTask(e)}
-            className="mt-4 space-y-3 rounded-xl border border-border p-4"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <h4 className="font-semibold">
-                {editingId ? "Update implementation task" : "New implementation task"}
-              </h4>
-              <Button
-                type="button"
-                size="sm"
-                variant="ghost"
-                onClick={() => {
-                  setShowForm(false);
-                  setEditingId(null);
-                }}
-              >
-                Close
-              </Button>
-            </div>
+        <Dialog open={showForm} onOpenChange={(open) => { setShowForm(open); if (!open) setEditingId(null); }}>
+          <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+            <DialogHeader>
+              <DialogTitle>{editingId ? "Update implementation task" : "New implementation task"}</DialogTitle>
+              <DialogDescription>Define scope, status, priority and delivery progress for this implementation item.</DialogDescription>
+            </DialogHeader>
+            <form onSubmit={(e) => void saveTask(e)} className="space-y-3">
             <Input
               required
               minLength={3}
@@ -534,6 +525,7 @@ export function PlatformUpdatesTab() {
                 type="number"
                 min={0}
                 max={100}
+                step={1}
                 value={draft.status === "completed" ? 100 : draft.progress}
                 onChange={(e) => setDraft((d) => ({ ...d, progress: Number(e.target.value) }))}
               />
@@ -560,8 +552,10 @@ export function PlatformUpdatesTab() {
                 {saving ? "Saving…" : editingId ? "Save changes" : "Add task"}
               </Button>
             </div>
-          </form>
-        )}
+
+            </form>
+          </DialogContent>
+        </Dialog>
         <div className="mt-4 grid gap-2 sm:grid-cols-[1fr_12rem]">
           <Input
             placeholder="Search tasks by title, scope or category…"
@@ -584,7 +578,9 @@ export function PlatformUpdatesTab() {
         </div>
         <div className="mt-3 space-y-3">
           {filteredTasks.map((task) => (
-            <article key={task.id} className="rounded-xl border border-border p-4">
+            <details key={task.id} className="group rounded-xl border border-border">
+              <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2 p-4 hover:bg-muted/30"><span className="min-w-0 flex-1 font-semibold">{task.title}</span><span className="rounded-full bg-muted px-2 py-0.5 text-[11px]">{statusLabel(task.status)}</span><span className="text-[11px] text-muted-foreground">{priorityLabel(task.priority)} priority</span><span className="text-xs font-semibold tnum">{task.progress}%</span></summary>
+              <div className="border-t border-border p-4">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
@@ -623,7 +619,8 @@ export function PlatformUpdatesTab() {
                 Updated {formatDateTime(task.updatedAt)}
                 {task.completedAt ? " · Completed " + formatDateTime(task.completedAt) : ""}
               </p>
-            </article>
+              </div>
+            </details>
           ))}
           {data && filteredTasks.length === 0 && (
             <p className="py-5 text-center text-sm text-muted-foreground">
@@ -632,8 +629,8 @@ export function PlatformUpdatesTab() {
           )}
         </div>
         {(data?.events ?? []).length > 0 && (
-          <div className="mt-5 border-t border-border pt-4">
-            <h4 className="text-sm font-semibold">Recent implementation activity</h4>
+          <details className="mt-5 border-t border-border pt-4">
+            <summary className="cursor-pointer py-2 text-sm font-semibold">Recent implementation activity ({(data?.events ?? []).length})</summary>
             <ul className="mt-2 divide-y divide-border">
               {(data?.events ?? []).slice(0, 12).map((event) => {
                 const task = data?.tasks.find((item) => item.id === event.taskId);
@@ -657,11 +654,11 @@ export function PlatformUpdatesTab() {
                 );
               })}
             </ul>
-          </div>
+          </details>
         )}
       </section>
 
-      <section className={panel}>
+      <section id="repository-updates" className={panel}>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h3 className="font-display text-lg font-bold">Implemented repository updates</h3>
@@ -680,7 +677,8 @@ export function PlatformUpdatesTab() {
           value={updateSearch}
           onChange={(e) => setUpdateSearch(e.target.value)}
         />
-        <div className="mt-4 divide-y divide-border">
+        <details className="mt-3 rounded-xl border border-border"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold hover:bg-muted/30">Browse {filteredUpdates.length} matching merged pull requests</summary>
+          <div className="divide-y divide-border border-t border-border px-4">
           {filteredUpdates.map((update) => (
             <article key={update.prNumber} className="py-4 first:pt-0 last:pb-0">
               <div className="flex flex-wrap items-start justify-between gap-2">
@@ -709,7 +707,8 @@ export function PlatformUpdatesTab() {
               No merged updates match that search.
             </p>
           )}
-        </div>
+          </div>
+        </details>
       </section>
     </div>
   );
