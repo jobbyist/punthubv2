@@ -14,11 +14,11 @@ create index if not exists social_reactions_target_idx
   on public.social_reactions (target_type, target_id, reaction);
 
 create or replace function public.social_reactions_guard()
-returns trigger language plpgsql security definer
-set search_path = public, auth, pg_temp
+returns trigger language plpgsql
+set search_path = ''
 as $$
 begin
-  if new.user_id <> auth.uid() then
+  if new.user_id <> (select auth.uid()) then
     raise exception 'reaction_user_mismatch' using errcode = '42501';
   end if;
   if new.target_type = 'community_post' then
@@ -31,7 +31,7 @@ begin
       raise exception 'fixture_result_unavailable' using errcode = '23503';
     end if;
   end if;
-  new.updated_at := now();
+  new.updated_at := pg_catalog.now();
   return new;
 end;
 $$;
@@ -52,21 +52,21 @@ for select to anon, authenticated using (true);
 drop policy if exists social_reactions_insert on public.social_reactions;
 create policy social_reactions_insert on public.social_reactions
 for insert to authenticated with check (
-  user_id = auth.uid()
+  user_id = (select auth.uid())
   and exists (
     select 1 from public.profiles p
-    where p.id = auth.uid()
+    where p.id = (select auth.uid())
       and not p.is_ai_participant
       and public.member_can_transact(p) is null
   )
 );
 drop policy if exists social_reactions_update on public.social_reactions;
 create policy social_reactions_update on public.social_reactions
-for update to authenticated using (user_id = auth.uid())
-with check (user_id = auth.uid());
+for update to authenticated using (user_id = (select auth.uid()))
+with check (user_id = (select auth.uid()));
 drop policy if exists social_reactions_delete on public.social_reactions;
 create policy social_reactions_delete on public.social_reactions
-for delete to authenticated using (user_id = auth.uid());
+for delete to authenticated using (user_id = (select auth.uid()));
 
 create table if not exists public.community_post_media (
   id uuid primary key default gen_random_uuid(),
@@ -79,7 +79,7 @@ create table if not exists public.community_post_media (
   created_at timestamptz not null default now(),
   constraint community_media_source_check check (
     (media_type = 'image' and storage_path is not null and external_url is null)
-    or (media_type = 'gif' and external_url ~ '^https://media[0-9]*[.]giphy[.]com/') and storage_path is null
+    or (media_type = 'gif' and external_url is not null and external_url ~ '^https://media[0-9]*[.]giphy[.]com/' and storage_path is null)
   )
 );
 
@@ -103,16 +103,16 @@ for select to anon, authenticated using (
 drop policy if exists community_post_media_insert on public.community_post_media;
 create policy community_post_media_insert on public.community_post_media
 for insert to authenticated with check (
-  author_id = auth.uid()
-  and exists (select 1 from public.profiles member where member.id = auth.uid() and not member.is_ai_participant and public.member_can_transact(member) is null)
+  author_id = (select auth.uid())
+  and exists (select 1 from public.profiles member where member.id = (select auth.uid()) and not member.is_ai_participant and public.member_can_transact(member) is null)
   and exists (
     select 1 from public.community_posts p
-    where p.id = post_id and p.author_id = auth.uid() and p.status = 'published'
+    where p.id = post_id and p.author_id = (select auth.uid()) and p.status = 'published'
   )
 );
 drop policy if exists community_post_media_delete on public.community_post_media;
 create policy community_post_media_delete on public.community_post_media
-for delete to authenticated using (author_id = auth.uid());
+for delete to authenticated using (author_id = (select auth.uid()));
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('community-media', 'community-media', true, 5242880, array['image/jpeg','image/png','image/webp'])
@@ -127,14 +127,14 @@ drop policy if exists community_media_member_upload on storage.objects;
 create policy community_media_member_upload on storage.objects
 for insert to authenticated with check (
   bucket_id = 'community-media'
-  and (storage.foldername(name))[1] = auth.uid()::text
-  and exists (select 1 from public.profiles member where member.id = auth.uid() and not member.is_ai_participant and public.member_can_transact(member) is null)
+  and (storage.foldername(name))[1] = (select auth.uid())::text
+  and exists (select 1 from public.profiles member where member.id = (select auth.uid()) and not member.is_ai_participant and public.member_can_transact(member) is null)
 );
 drop policy if exists community_media_owner_delete on storage.objects;
 create policy community_media_owner_delete on storage.objects
 for delete to authenticated using (
   bucket_id = 'community-media'
-  and (storage.foldername(name))[1] = auth.uid()::text
+  and (storage.foldername(name))[1] = (select auth.uid())::text
 );
 
 do $$
