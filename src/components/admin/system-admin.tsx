@@ -406,6 +406,10 @@ export function AnalyticsTab() {
   const a = data.data;
   const totals = (a?.["totals"] as JsonObject | undefined) ?? {};
   const daily = list(a?.["daily"]);
+  const tracking = (a?.["tracking"] as JsonObject | undefined) ?? {};
+  const categories = list(a?.["categories"]);
+  const funnel = list(a?.["funnel"]);
+  const eventHealth = (a?.["event_health"] as JsonObject | undefined) ?? {};
   const max = Math.max(1, ...daily.map((d) => num(d["visitors"])));
 
   return (
@@ -438,6 +442,19 @@ export function AnalyticsTab() {
               </div>
             ))}
           </section>
+          <section className={`${panel} grid gap-4 sm:grid-cols-4`}>
+            {[
+              ["Tracked events", tracking["events"]],
+              ["Unique visitors", tracking["visitors"]],
+              ["Active members", tracking["active_users"]],
+              ["Sessions", tracking["sessions"]],
+            ].map(([label, value]) => (
+              <div key={String(label)}>
+                <p className="text-xs uppercase tracking-wide text-muted-foreground">{label}</p>
+                <p className="mt-1 font-display text-2xl font-bold tnum">{num(value as Json)}</p>
+              </div>
+            ))}
+          </section>
           <section className={panel}>
             <h2 className="font-display text-lg font-bold">{t("analytics.daily")}</h2>
             <div
@@ -458,6 +475,14 @@ export function AnalyticsTab() {
           </section>
           <div className="grid gap-5 sm:grid-cols-2">
             <Ranked
+              title="Events by category"
+              rows={categories.map((e) => [String(e["category"]), num(e["count"])])}
+            />
+            <Ranked
+              title="Activation funnel"
+              rows={funnel.map((e) => [String(e["stage"]), num(e["users"])])}
+            />
+            <Ranked
               title={t("analytics.events")}
               rows={list(a["events"]).map((e) => [String(e["event"]), num(e["count"])])}
             />
@@ -470,6 +495,11 @@ export function AnalyticsTab() {
               rows={list(a["sources"]).map((e) => [String(e["source"]), num(e["count"])])}
             />
           </div>
+          <p className="text-xs text-muted-foreground">
+            Event pipeline: last event {eventHealth["last_event_at"] ? formatDateTime(String(eventHealth["last_event_at"])) : "not yet recorded"} ·
+            {num(eventHealth["events_without_session"] as Json)} events without a session ·
+            {num(eventHealth["events_without_user"] as Json)} anonymous events
+          </p>
           <p className="text-xs text-muted-foreground">{t("analytics.consent")}</p>
         </>
       )}
