@@ -215,9 +215,15 @@ export function CommunityDiscussions() {
       .channel("puntr-community-discussions")
       .on("postgres_changes", { event: "*", schema: "public", table: "community_posts" }, () => {
         if (refreshTimer) clearTimeout(refreshTimer);
-        refreshTimer = setTimeout(() => {
-          void load(true);
-        }, 250);
+        refreshTimer = setTimeout(() => { void load(true); }, 250);
+      })
+      .on("postgres_changes", { event: "*", schema: "public", table: "social_reactions" }, () => {
+        if (refreshTimer) clearTimeout(refreshTimer);
+        refreshTimer = setTimeout(() => { void load(true); }, 250);
+      })
+      .on("postgres_changes", { event: "*", schema: "public", table: "community_post_media" }, () => {
+        if (refreshTimer) clearTimeout(refreshTimer);
+        refreshTimer = setTimeout(() => { void load(true); }, 250);
       })
       .subscribe((status) => setRealtimeConnected(status === "SUBSCRIBED"));
 
