@@ -55,6 +55,25 @@ export const submitForm = createServerFn({ method: "POST" })
       .single();
     if (error || !row) return { ok: false, error: "save_failed" };
 
+    // Every submission starts with an auditable lifecycle event. Feature ideas are
+    // automatically added to the internal product-feedback roadmap for triage.
+    await db.from("feedback_updates").insert({
+      submission_id: row.id,
+      event_type: "created",
+      new_value: "new",
+      public_message: null,
+      internal_note: null,
+    });
+    if (data.meta?.["category"] === "feature") {
+      await db.from("feedback_roadmap_items").insert({
+        submission_id: row.id,
+        title: (data.meta?.["subject"] ?? "Feature suggestion").slice(0, 180),
+        description: (data.message ?? "").slice(0, 4000),
+        status: "under_review",
+        priority: data.meta?.["severity"] === "urgent" ? "urgent" : "normal",
+      });
+    }
+
     let emailSent = false;
     try {
       const { SUPPORT_INBOX, sendViaResend } = await import("@/lib/email/resend.server");
