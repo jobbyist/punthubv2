@@ -378,6 +378,7 @@ const TRUSTED = [
   "espn.com",
   "theguardian.com",
   "reuters.com",
+  "sueddeutsche.de",
   "kickoff.com",
   "soccerladuma.co.za",
   "ladumaanalytics.co.za",

@@ -259,15 +259,25 @@ export function cleanStandingsMarkdown(markdown: string, maxChars = MAX_CHARS): 
 export function hasStandingsTableEvidence(text: string): boolean {
   const clean = text.replace(/\\/g, "").replace(/&nbsp;/gi, " ");
   if (parseStandingsMarkdown(clean, 1)?.length) return true;
-  const hasStandingsContext = /\b(?:standings|league table|log table|live table|table)\b/i.test(clean);
-  const hasHeader =
-    /(?:^|\n)\s*\|?\s*(?:#|pos(?:ition)?)\s*\|?\s*(?:team|club)\b/im.test(clean) ||
-    /(?:^|\n)\s*(?:pos(?:ition)?|#)\s+(?:team|club)\b/im.test(clean);
-  const hasPoints = /\b(?:pts|points)\b/i.test(clean);
-  const hasPlayed = /\b(?:played|pld|mp|pl|p)\b/i.test(clean);
-  return hasStandingsContext && hasHeader && hasPoints && hasPlayed;
+  const hasStandingsContext =
+    /\\b(?:standings|league table|log table|live table|table|tabelle|classement|classifica|clasificación|clasificacion|tabela)\\b/i.test(clean);
+  const headerLines = clean.split(/\\r?\\n/).slice(0, 60);
+  const hasEnglishHeader = headerLines.some((line) =>
+    /(?:^|[|\\s])(?:#|pos(?:ition)?)(?:$|[|\\s])/i.test(line) &&
+    /\\b(?:team|club)\\b/i.test(line) &&
+    /\\b(?:played|pld|mp|pl|p)\\b/i.test(line) &&
+    /\\b(?:pts|points)\\b/i.test(line)
+  );
+  // Competition publishers often expose their native-language column names. Require position,
+  // team, played and points tokens on the same header line; generic numeric content is not enough.
+  const hasLocalizedHeader = headerLines.some((line) =>
+    /\\b(?:pos|position|platz|pl|rang|posizione|posición|posicion|posição|posicao)\\b/i.test(line) &&
+    /(?:\\bteam\\b|\\bclub\\b|\\bmannschaft\\b|équipe|equipe|\\bsquadra\\b|\\bequipo\\b|\\bequipa\\b|\\btime\\b|\\bclube\\b)/i.test(line) &&
+    /\\b(?:sp|spiele|j|joués|jouees|pg|partite|pj|partidos|jogos)\\b/i.test(line) &&
+    /\\b(?:pts|points|pkt|punkte|puntos|punti|pti|pontos)\\b/i.test(line)
+  );
+  return hasStandingsContext && (hasEnglishHeader || hasLocalizedHeader);
 }
-
 function historySourceDiagnostics(sources: PfieSource[]): Record<string, unknown>[] {
   return sources.map((source) => {
     const text = source.text ?? "";

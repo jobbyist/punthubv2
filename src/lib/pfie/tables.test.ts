@@ -90,6 +90,39 @@ describe("PFIE standings source selection", () => {
     ).toBe(true);
   });
 
+  it("recognises complete native-language standings headers without weakening table evidence", () => {
+    expect(
+      hasStandingsTableEvidence(
+        "Bundesliga Tabelle 2026/27\\nPlatz | Mannschaft | SP | S | U | N | Tore | Diff | Pkt\\n1 | Borussia Dortmund | 11 | 7 | 3 | 1 | 18:9 | 9 | 24",
+      ),
+    ).toBe(true);
+    expect(
+      hasStandingsTableEvidence(
+        "Ligue 1 classement\\nPos | Équipe | Pts | J | G | N | P | BP | BC\\n1 | Paris SG | 12 | 9 | 2 | 1 | 27 | 12",
+      ),
+    ).toBe(true);
+    expect(
+      hasStandingsTableEvidence(
+        "Serie A classifica\\nPos | Squadra | Pti | PG | V | N | P | GF | GS\\n1 | Lazio | 13 | 11 | 2 | 0 | 30 | 10",
+      ),
+    ).toBe(true);
+    expect(
+      hasStandingsTableEvidence(
+        "La Liga clasificación\\nPos | Equipo | Pts | PJ | G | E | P | GF | GC\\n1 | Real Madrid | 13 | 10 | 2 | 1 | 30 | 10",
+      ),
+    ).toBe(true);
+    expect(
+      hasStandingsTableEvidence(
+        "Liga tabela\\nPos | Equipa | Pts | J | V | E | D | GM | GS\\n1 | Porto | 13 | 10 | 2 | 1 | 30 | 10",
+      ),
+    ).toBe(true);
+    expect(
+      hasStandingsTableEvidence(
+        "Bundesliga Tabelle\\nPlatz | Mannschaft | Tore | Diff\\n1 | Borussia Dortmund | 18:9 | 9",
+      ),
+    ).toBe(false);
+  });
+
   it("enables secondary publishers only for the ten pre-launch competitions", () => {
     for (const key of [
       "psl",
