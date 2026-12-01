@@ -145,26 +145,29 @@ function Admin() {
                     ))}
                   </select>
 
-                  <aside className="hidden lg:block">
+                  <aside className="hidden lg:sticky lg:top-4 lg:block lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto">
                     <TabsList
                       aria-label="Admin sections"
-                      className="flex h-auto w-full flex-col items-stretch gap-3 rounded-2xl border border-border bg-card p-3 shadow-sm"
+                      className="flex h-auto w-full flex-col items-stretch gap-2 rounded-2xl border border-border bg-card p-3 shadow-sm"
                     >
                       {TAB_GROUPS.map((group) => (
-                        <div key={group.label} className="space-y-1">
-                          <p className="px-3 pt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
+                        <details key={group.label} open={group.items.some((item) => item === tab)} className="group space-y-1">
+                          <summary className="flex cursor-pointer list-none items-center justify-between rounded-lg px-3 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground hover:bg-muted/60">
                             {group.label}
-                          </p>
-                          {group.items.map((key) => (
-                            <TabsTrigger
-                              key={key}
-                              value={key}
-                              className="w-full justify-start rounded-lg px-3 py-2.5 text-left text-sm data-[state=active]:bg-primary/10 data-[state=active]:font-semibold data-[state=active]:text-primary data-[state=active]:shadow-none"
-                            >
-                              {t(`tabs.${key}`)}
-                            </TabsTrigger>
-                          ))}
-                        </div>
+                            <span aria-hidden="true" className="text-xs transition-transform group-open:rotate-90">›</span>
+                          </summary>
+                          <div className="space-y-1 pb-1">
+                            {group.items.map((key) => (
+                              <TabsTrigger
+                                key={key}
+                                value={key}
+                                className="w-full justify-start rounded-lg px-3 py-2.5 text-left text-sm data-[state=active]:bg-primary/10 data-[state=active]:font-semibold data-[state=active]:text-primary data-[state=active]:shadow-none"
+                              >
+                                {key === "pfieLearning" ? "PFIE Operations & Learning" : t(`tabs.${key}`)}
+                              </TabsTrigger>
+                            ))}
+                          </div>
+                        </details>
                       ))}
                     </TabsList>
                   </aside>
