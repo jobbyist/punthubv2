@@ -18,9 +18,6 @@
     "src/lib/duels-data.ts",
     "src/lib/quests.ts",
     "src/lib/teams/follows.ts",
-    "src/routes/discover.tsx",
-    "src/router.tsx",
-    "src/routeTree.gen.ts",
     "src/lib/push-notifications.ts"
   ]
 }
