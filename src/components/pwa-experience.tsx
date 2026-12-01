@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Apple, BellRing, Check, ChevronLeft, Download, LockKeyhole, Plus, Share2,
-  Smartphone, Swords, Trophy, X, Zap,
+  Smartphone, Swords, X, Zap,
 } from "lucide-react";
 
 import { useConsentBannerPending, useOverlaySlot } from "@/hooks/use-overlay-slot";
@@ -290,7 +290,6 @@ export function PwaExperience() {
                   <img src="/brand/icon-192.png" alt="" width={48} height={48} className="size-12 rounded-xl" />
                   <div>
                     <p className="font-display text-base font-extrabold">puntr<span className="text-[#16A34A]">.</span></p>
-                    <p className="text-xs text-white/55">{t("pwa.drawer.poweredBy")}</p>
                   </div>
                 </div>
                 <h2 className="mt-6 font-display text-xl font-extrabold">{t("pwa.drawer.iosTitle")}</h2>
@@ -334,7 +333,6 @@ export function PwaExperience() {
                 <DrawerHeader className="px-5 pb-0 pt-5 text-left sm:px-7">
                   <div className="mb-2 flex items-center gap-2">
                     <span className="rounded-full bg-[#16A34A]/15 px-2.5 py-1 text-[9px] font-extrabold tracking-[.14em] text-[#86efac]">{t("pwa.badge")}</span>
-                    <span className="text-[9px] font-bold tracking-wider text-white/35">{t("pwa.drawer.poweredBy")}</span>
                   </div>
                   <DrawerTitle className="font-display text-[22px] font-extrabold leading-tight tracking-tight text-white sm:text-2xl">{t("pwa.drawer.title")}</DrawerTitle>
                   <DrawerDescription className="mt-2 max-w-xl text-sm leading-relaxed text-white/60">{t("pwa.drawer.subtitle")}</DrawerDescription>
@@ -396,7 +394,7 @@ export function PwaExperience() {
               </>
             )}
             <div className="flex items-center justify-center gap-1 text-[9px] font-bold tracking-[.18em] text-white/25">
-              <Trophy className="size-3" /> {t("pwa.drawer.poweredBy")}
+              {t("pwa.drawer.poweredBy")}
             </div>
           </DrawerFooter>
         </DrawerContent>
