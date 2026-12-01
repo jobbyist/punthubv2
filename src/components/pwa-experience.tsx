@@ -243,8 +243,19 @@ export function PwaExperience() {
   const onCarouselScroll = () => {
     const node = carouselRef.current;
     if (!node) return;
-    const slideWidth = node.clientWidth;
-    if (slideWidth > 0) setActiveSlide(Math.min(3, Math.round(node.scrollLeft / slideWidth)));
+    const center = node.getBoundingClientRect().left + node.clientWidth / 2;
+    const nextIndex = Array.from(node.children).reduce(
+      (closest, child, index, children) => {
+        const distance = Math.abs(
+          (child as HTMLElement).getBoundingClientRect().left +
+            (child as HTMLElement).getBoundingClientRect().width / 2 -
+            center,
+        );
+        return distance < closest.distance ? { index, distance } : closest;
+      },
+      { index: 0, distance: Number.POSITIVE_INFINITY },
+    ).index;
+    setActiveSlide(nextIndex);
   };
 
   if ((!showPrompt && !showNotch) || isStandalone()) return null;
