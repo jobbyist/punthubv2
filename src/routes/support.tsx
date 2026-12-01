@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Mail, MessageSquare } from "lucide-react";
 import { toast } from "sonner";
 import { submitForm } from "@/lib/forms.functions";
@@ -53,13 +53,14 @@ export const Route = createFileRoute("/support")({
   component: Support,
 });
 
-const FAQ_KEYS = Array.from({ length: 49 }, (_, index) => index + 1);
+const FAQ_KEYS = Array.from({ length: 50 }, (_, index) => index + 1);
 
 function Support() {
   const { t } = useTranslation("support");
   return (
     <AppShell>
       <PageHeading art="chat" title={t("title")} subtitle={t("subtitle")} />
+      <div className="card-surface mb-5 flex flex-wrap items-center justify-between gap-3 p-4"><div><p className="text-sm font-semibold">Check platform availability</p><p className="text-xs text-muted-foreground">See live service status and planned maintenance before reporting a technical issue.</p></div><Link to="/status" className="text-sm font-semibold text-primary hover:underline">System Status →</Link></div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="card-surface p-5 text-center">
