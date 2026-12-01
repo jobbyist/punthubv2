@@ -140,8 +140,16 @@ with work(title, description, category, priority, sort_order) as (
 insert into public.platform_implementation_tasks
   (title, description, category, status, priority, progress, sort_order)
 select title, description, category,
-  case when title = 'Kickoff Pass — verified quest foundation' then 'in_progress' else 'planned' end,
-  priority, case when title = 'Kickoff Pass — verified quest foundation' then 10 else 0 end,
+  case when title like 'Onboarding — release verification%' then 'planned' else 'in_progress' end,
+  priority,
+  case
+    when title = 'Kickoff Pass — verified quest foundation' then 75
+    when title = 'Kickoff Pass — interactive dock and mobile experience' then 65
+    when title = 'Discover — first-time welcome and personalisation' then 70
+    when title = 'PWA — event-driven install milestone engine' then 75
+    when title = 'Onboarding — A/B experiment and retention cohorts' then 70
+    else 0
+  end,
   sort_order
 from work w
 where not exists (
@@ -150,7 +158,7 @@ where not exists (
 
 insert into public.platform_implementation_task_events (task_id, event_type, detail)
 select t.id, 'implementation_started',
-  jsonb_build_object('feature', 'kickoff_pass_onboarding', 'source', 'implementation_spec', 'status', t.status)
+  jsonb_build_object('feature', 'kickoff_pass_onboarding', 'source', 'implementation_spec', 'status', t.status, 'progress', t.progress, 'category', t.category)
 from public.platform_implementation_tasks t
 where (
     t.title like 'Kickoff Pass — %'
