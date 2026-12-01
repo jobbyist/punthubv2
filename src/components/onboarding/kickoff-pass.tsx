@@ -11,7 +11,7 @@ import { notifyPointsChanged } from "@/lib/rewards-data";
 import { assignOnboardingVariant, trackRetentionCohort, type OnboardingVariant } from "@/lib/ab-testing";
 import { trackEvent } from "@/lib/analytics";
 
-type QuestCode = "follow_team" | "select_bookmaker" | "first_prediction" | "duel_vote" | "kickoff_install_pwa";
+export type QuestCode = "follow_team" | "select_bookmaker" | "first_prediction" | "duel_vote" | "kickoff_install_pwa";
 type Quest = { code: QuestCode; title: string; description: string; points: number; href: string; action: string };
 type Progress = { quest_code: QuestCode; status: string; points_awarded: number };
 
