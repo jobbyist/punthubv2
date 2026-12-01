@@ -26,9 +26,12 @@ function isSyntheticQaBrowser(): boolean {
 
 type TrackOptions = { pfie?: boolean };
 
-export function trackEvent(event: string, payload: AnalyticsPayload = {}, options: TrackOptions = {}) {
+export function trackEvent(
+  event: string,
+  payload: AnalyticsPayload = {},
+  options: TrackOptions = {},
+) {
   if (typeof window === "undefined" || isSyntheticQaBrowser()) return;
-
 
   // PFIE learning is a separate, explicit purpose and can be enabled independently of analytics.
   if (options.pfie !== false && hasConsent("pfie_learning")) {
@@ -97,11 +100,13 @@ async function storeEvent(event: string, payload: AnalyticsPayload) {
   const utm = currentUtm();
   try {
     const { supabase } = await import("@/integrations/supabase/client");
+    const analyticsSessionId = getAnalyticsSessionId();
+    const analyticsRoute = typeof location !== "undefined" ? location.pathname : null;
     await supabase.rpc("log_application_event", {
       p_event: event,
       p_visitor: visitor,
-      p_session_id: getAnalyticsSessionId() ?? undefined,
-      p_route: typeof location !== "undefined" ? location.pathname : undefined,
+      ...(analyticsSessionId ? { p_session_id: analyticsSessionId } : {}),
+      ...(analyticsRoute ? { p_route: analyticsRoute } : {}),
       p_properties: payload as unknown as import("@/integrations/supabase/types").Json,
       ...(utm.utm_source ? { p_utm_source: utm.utm_source } : {}),
       ...(utm.utm_medium ? { p_utm_medium: utm.utm_medium } : {}),
@@ -158,7 +163,8 @@ export const analytics = {
   paymentInitiated: (itemType: string, method: string) =>
     trackEvent("payment_initiated", { item_type: itemType, method }),
   walletTransferCompleted: () => trackEvent("wallet_transfer_completed"),
-  subscriptionCheckoutStarted: () => trackEvent("subscription_checkout_started", { method: "payfast" }),
+  subscriptionCheckoutStarted: () =>
+    trackEvent("subscription_checkout_started", { method: "payfast" }),
   subscriptionCancelled: () => trackEvent("subscription_cancelled"),
   paymentCompleted: (method: string) => trackEvent("payment_completed", { method }),
   paymentFailed: (code: string) => trackEvent("payment_failed", { error_code: code }),
