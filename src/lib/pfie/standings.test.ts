@@ -80,7 +80,7 @@ describe("PFIE deterministic Bundesliga standings parsing", () => {
   it("parses combined W-D-L and goals columns and resolves concatenated club labels", () => {
     const knownTeams = [
       "Borussia Dortmund",
-      "FC Bayern München",
+      "Bayern Munich",
       "Sport-Club Freiburg",
       "RB Leipzig",
     ];
@@ -107,7 +107,7 @@ describe("PFIE deterministic Bundesliga standings parsing", () => {
       goalsAgainst: 9,
       points: 24,
     });
-    expect(parsed?.[1]?.team).toBe("FC Bayern München");
+    expect(parsed?.[1]?.team).toBe("Bayern Munich");
     expect(parsed?.[2]?.team).toBe("Sport-Club Freiburg");
     expect(parsed?.[3]?.team).toBe("RB Leipzig");
   });
