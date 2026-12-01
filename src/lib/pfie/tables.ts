@@ -261,24 +261,22 @@ export function hasStandingsTableEvidence(text: string): boolean {
   if (parseStandingsMarkdown(clean, 1)?.length) return true;
   const hasStandingsContext =
     /\\b(?:standings|league table|log table|live table|table|tabelle|classement|classifica|clasificación|clasificacion|tabela)\\b/i.test(clean);
-  const englishHeader =
-    /(?:^|\\n)\\s*\\|?\\s*(?:#|pos(?:ition)?)\\s*\\|?\\s*(?:team|club)\\b/im.test(clean) ||
-    /(?:^|\\n)\\s*(?:pos(?:ition)?|#)\\s+(?:team|club)\\b/im.test(clean);
-  // Competition publishers often expose their native-language column names. Recognise the full
-  // position/team/played/points header rather than weakening the evidence requirement to generic numbers.
-  const germanHeader =
-    /(?:^|\\n)\\s*(?:platz|pl)\\b.{0,80}\\b(?:mannschaft|team|club)\\b.{0,160}\\b(?:sp|spiele)\\b.{0,160}\\b(?:pkt|punkte)\\b/im.test(clean);
-  const frenchHeader =
-    /(?:^|\\n)\\s*(?:pos|rang)\\b.{0,80}\\b(?:équipe|equipe|club)\\b.{0,160}\\b(?:j|joués|jouees)\\b.{0,160}\\b(?:pts|points)\\b/im.test(clean);
-  const italianHeader =
-    /(?:^|\\n)\\s*(?:pos|posizione)\\b.{0,80}\\b(?:squadra|club)\\b.{0,160}\\b(?:pg|partite)\\b.{0,160}\\b(?:pti|punti|pt)\\b/im.test(clean);
-  const spanishHeader =
-    /(?:^|\\n)\\s*(?:pos|posición|posicion)\\b.{0,80}\\b(?:equipo|club)\\b.{0,160}\\b(?:pj|partidos)\\b.{0,160}\\b(?:pts|puntos)\\b/im.test(clean);
-  const portugueseHeader =
-    /(?:^|\\n)\\s*(?:pos|posição|posicao)\\b.{0,80}\\b(?:equipa|time|clube)\\b.{0,160}\\b(?:j|jogos)\\b.{0,160}\\b(?:pts|pontos)\\b/im.test(clean);
-  return hasStandingsContext && (
-    englishHeader || germanHeader || frenchHeader || italianHeader || spanishHeader || portugueseHeader
+  const headerLines = clean.split(/\\r?\\n/).slice(0, 60);
+  const hasEnglishHeader = headerLines.some((line) =>
+    /(?:^|[|\\s])(?:#|pos(?:ition)?)(?:$|[|\\s])/i.test(line) &&
+    /\\b(?:team|club)\\b/i.test(line) &&
+    /\\b(?:played|pld|mp|pl)\\b/i.test(line) &&
+    /\\b(?:pts|points)\\b/i.test(line)
   );
+  // Competition publishers often expose their native-language column names. Require position,
+  // team, played and points tokens on the same header line; generic numeric content is not enough.
+  const hasLocalizedHeader = headerLines.some((line) =>
+    /\\b(?:pos|position|platz|rang|posizione|posición|posicion|posição|posicao)\\b/i.test(line) &&
+    /(?:\\bteam\\b|\\bclub\\b|\\bmannschaft\\b|équipe|equipe|\\bsquadra\\b|\\bequipo\\b|\\bequipa\\b|\\btime\\b|\\bclube\\b)/i.test(line) &&
+    /\\b(?:sp|spiele|j|joués|jouees|pg|partite|pj|partidos|jogos)\\b/i.test(line) &&
+    /\\b(?:pts|points|pkt|punkte|puntos|punti|pti|pontos)\\b/i.test(line)
+  );
+  return hasStandingsContext && (hasEnglishHeader || hasLocalizedHeader);
 }
 function historySourceDiagnostics(sources: PfieSource[]): Record<string, unknown>[] {
   return sources.map((source) => {
