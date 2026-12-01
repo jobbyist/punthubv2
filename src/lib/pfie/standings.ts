@@ -261,7 +261,7 @@ export const STANDINGS_COMPETITIONS: Partial<
   ucl: {
     teams: 36,
     refreshHours: 24,
-    sourceLimit: 5,
+    sourceLimit: 4,
     queries: [
       "UEFA Champions League 2026/27 full 36-team league phase standings played wins draws losses goals for goals against points",
       "site:cbssports.com/soccer/champions-league/standings Champions League table",
@@ -280,7 +280,7 @@ export const STANDINGS_COMPETITIONS: Partial<
   uecl: {
     teams: 36,
     refreshHours: 24,
-    sourceLimit: 5,
+    sourceLimit: 4,
     queries: [
       "UEFA Conference League 2026/27 full 36-team league phase standings played wins draws losses goals for goals against points",
       "site:foxsports.com/soccer/europa-conference-league/standings Conference League table",
@@ -291,10 +291,10 @@ export const STANDINGS_COMPETITIONS: Partial<
     pages: [
       "https://www.uefa.com/uefaconferenceleague/standings/",
       "https://www.foxsports.com/soccer/europa-conference-league/standings",
-      "https://www.skysports.com/europa-conference-league-table",
       "https://standings.nz/conference-league/",
       "https://www.keepstandings.com/conference-league/table",
       "https://swissfootballdata.com/conference-league-standings/",
+      "https://www.skysports.com/europa-conference-league-table",
     ],
   },
 };
