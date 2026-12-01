@@ -653,7 +653,18 @@ export function parseStandingsMarkdown(text: string, source: number, knownTeams:
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i]!;
       let team = teamAt(line);
-      let position = integer(lines[i - 1] ?? "");
+      let position: number | null = null;
+      for (let back = 1; back <= 3; back++) {
+        const candidatePosition = integer(lines[i - back] ?? "");
+        if (
+          candidatePosition !== null &&
+          candidatePosition >= 1 &&
+          candidatePosition <= knownTeams.length
+        ) {
+          position = candidatePosition;
+          break;
+        }
+      }
       const inline = /^(\d{1,2})\s+(.+)$/.exec(line);
       if (!team && inline) {
         team = teamAt(inline[2] ?? "");
@@ -662,7 +673,7 @@ export function parseStandingsMarkdown(text: string, source: number, knownTeams:
       if (!team || position === null || position < 1) continue;
 
       const values: number[] = [];
-      const quoteLines = [lines[i - 1] ?? "", line];
+      const quoteLines = lines.slice(Math.max(0, i - 3), i + 1);
       let end = i + 1;
       for (; end < lines.length && end <= i + 12; end++) {
         if (teamAt(lines[end]!)) break;
@@ -681,7 +692,7 @@ export function parseStandingsMarkdown(text: string, source: number, knownTeams:
         goalsFor === undefined || goalsAgainst === undefined || goalDifference === undefined || points === undefined ||
         played !== won + drawn + lost ||
         goalDifference !== goalsFor - goalsAgainst ||
-        points !== won * 3 + drawn
+        points > won * 3 + drawn
       ) continue;
 
       verticalRows.push({
@@ -1007,12 +1018,20 @@ export function validateTables(
       normalise(value)
         .normalize("NFKD")
         .replace(/\p{Diacritic}/gu, "");
-    const page = fold(source.text);
-    const canonicalPage = normaliseTeam(source.text);
     const sourceLines = source.text.split("\n");
+    const cleanTeamLabel = (line: string) =>
+      line
+        .replace(/^\s*\d{1,2}\s+/, "")
+        .replace(/\s+\d[\d,]*(?:\s|$).*$/, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    const hasTeamNameOnLine = (line: string, names: readonly string[]) => {
+      const normalizedLine = normaliseTeam(cleanTeamLabel(line));
+      return !!normalizedLine && names.some((name) => normaliseTeam(name) === normalizedLine);
+    };
+    const hasCanonicalTeamOnPage = (names: readonly string[]) =>
+      sourceLines.some((line) => hasTeamNameOnLine(line, names));
     const hasRowEvidence = (r: RawStandingRow, teamVariants: string[]) => {
-      const variants = teamVariants.map(fold).filter(Boolean);
-      const canonicalVariants = teamVariants.map(normaliseTeam).filter(Boolean);
       const cleanEvidence = (value: string) =>
         fold(value.replace(/\bTeam Badge\b/gi, " ").replace(/~~/g, " ").replace(/\\/g, " ").replace(/\s+/g, " "));
       const quotedRow = cleanEvidence(r.quote ?? "");
@@ -1037,12 +1056,7 @@ export function validateTables(
       // statistics: a genuine quote must not be able to vouch for wrong figures.
       if (quotedRow && cleanedPage.includes(quotedRow) && hasOrderedStats(quotedRow)) return true;
       for (let i = 0; i < sourceLines.length; i++) {
-        const line = fold(sourceLines[i] ?? "");
-        const canonicalLine = normaliseTeam(sourceLines[i] ?? "");
-        if (
-          !variants.some((team) => line.includes(team)) &&
-          !canonicalVariants.some((team) => canonicalLine.includes(team))
-        ) continue;
+        if (!hasTeamNameOnLine(sourceLines[i] ?? "", teamVariants)) continue;
         if (hasOrderedStats(fold(sourceLines.slice(i, i + 10).join(" ")))) return true;
       }
       return false;
@@ -1085,10 +1099,7 @@ export function validateTables(
       if (r.won + r.drawn + r.lost !== r.played) bad = `wdl_${r.team}`;
       else if (r.points > 3 * r.won + r.drawn) bad = `points_${r.team}`;
       else if (!hasRowEvidence(r, teamVariants)) bad = `row_evidence_not_on_page_${r.team}`;
-      else if (
-        !teamVariants.some((name) => page.includes(fold(name))) &&
-        !teamVariants.some((name) => canonicalPage.includes(normaliseTeam(name)))
-      )
+      else if (!hasCanonicalTeamOnPage(teamVariants))
         bad = `team_not_on_page_${r.team}`;
       if (bad) break;
       const key = normaliseTeam(team);
