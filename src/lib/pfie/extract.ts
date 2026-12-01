@@ -169,6 +169,15 @@ const rawSchema = z.object({
   ),
 });
 
+/**
+ * Bind observations from an isolated one-publisher extraction to that sole input page.
+ * The model occasionally echoes the page's pre-isolation index; because this request contains
+ * exactly one source, there is no publisher ambiguity. Quote and on-page evidence are still validated.
+ */
+export function bindSingleSourceObservationIndexes(raw: RawObservation[]): RawObservation[] {
+  return raw.map((observation) => ({ ...observation, source: 1 }));
+}
+
 export function parseObservations(text: string): RawObservation[] | null {
   const json = parseJsonObject(text);
   if (!json) return null;
