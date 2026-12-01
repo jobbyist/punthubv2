@@ -93,7 +93,11 @@ describe("PFIE standings source selection", () => {
   it("recognises complete native-language standings headers without weakening table evidence", () => {
     expect(
       hasStandingsTableEvidence(
-        "Bundesliga Tabelle\\n| | | Club | | Sp | Siege-Unentschieden-Niederlagen | Pkt |\\n| | 1 | | Borussia Dortmund | | 11 | 7-3-1 | 24 |",
+        [
+          "Bundesliga Tabelle",
+          "| | | Club | | Sp | Siege-Unentschieden-Niederlagen | Pkt |",
+          "| | 1 | | Borussia Dortmund | | 11 | 7-3-1 | 24 |",
+        ].join("\n"),
       ),
     ).toBe(true);
     expect(
