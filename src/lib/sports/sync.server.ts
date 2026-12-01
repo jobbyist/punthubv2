@@ -54,7 +54,7 @@ export async function syncFixtures(
   // A finished fixture keeps its final score; the provider must not move it back to scheduled or live.
   const rows = fixtures.filter((f) => !finished.has(f.providerRef));
   if (rows.length) await store.upsert(rows);
-  return { ok: true, calls, upserted: rows.length, skipped, competitionKeys: only };
+  return { ok: true, calls, upserted: rows.length, skipped };
 }
 
 /**
@@ -119,7 +119,7 @@ export async function syncResults(
   const open = await store.openSince(since, now, options.priority ?? false);
   if (open.length === 0) return { ok: true, calls: 0, upserted: 0, skipped: [], competitionKeys: [] };
 
-  const names = new Set(open.map((o) => o.competition));
+  const names = new Set(open.filter((o) => o.provider === provider.name).map((o) => o.competition));
   const only = activeCompetitions()
     .filter((c) => names.has(c.name) && (provider.name !== "pfie" || isPfieLaunchCompetition(c.key)) && (!options.only || options.only.includes(c.key)))
     .map((c) => c.key) as CompetitionKey[];
@@ -226,5 +226,5 @@ export async function syncResults(
   }
   const rows = [...rowsByRef.values()];
   if (rows.length) await store.upsert(rows);
-  return { ok: true, calls, upserted: rows.length, skipped };
+  return { ok: true, calls, upserted: rows.length, skipped, competitionKeys: only };
 }
