@@ -90,3 +90,14 @@ export const adminReviewResponsiblePlayReinstatement = createServerFn({method:'P
  if(reviewError) return {ok:false,message:'Could not save the review.'};
  return {ok:true};
 });
+
+export const adminInternalDocumentsList = createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async ({context})=>{
+ const db=await adminDb(context as Ctx);if(!db)return null;
+ const {data,error}=await db.storage.from('puntr-internal-documents').list('',{limit:200,sortBy:{column:'created_at',order:'desc'}});
+ if(error)throw new Error('Internal documents unavailable.');
+ return Promise.all((data??[]).filter((x:any)=>x.id).map(async(x:any)=>{
+  const {data:s}=await db.storage.from('puntr-internal-documents').createSignedUrl(x.name,300);
+  return {name:x.name,createdAt:x.created_at??null,size:x.metadata?.size??null,url:s?.signedUrl??null};
+ }));
+});
+export const adminDeleteInternalDocument=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).validator((v:unknown)=>{const x=(v&&typeof v==='object'?v:{}) as any;if(typeof x.name!=='string'||x.name.length>240||x.name.includes('..'))throw new Error('Invalid path');return {name:x.name};}).handler(async({data,context}):Promise<Result>=>{const db=await adminDb(context as Ctx);if(!db)return {ok:false,message:'Admin only.'};const {error}=await db.storage.from('puntr-internal-documents').remove([data.name]);return error?{ok:false,message:'Delete failed.'}:{ok:true};});
