@@ -230,8 +230,9 @@
       "iosBack": "Back",
       "installUnavailable": "Your browser has not offered its install prompt yet. Open the browser menu and choose “Install app” or “Add to Home Screen”.",
       "installing": "Opening install prompt…",
-      "poweredBy": "POWERED BY VAUL",
-      "slideLabel": "Feature {{current}} of {{total}}"
+      "slideLabel": "Feature {{current}} of {{total}}",
+      "homeTeamAlt": "Kaizer Chiefs team crest",
+      "awayTeamAlt": "Orlando Pirates team crest"
     }
   },
   "proBadge": "PRO",
