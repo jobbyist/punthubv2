@@ -62,7 +62,8 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
   const typedOdds = parseOdds(odds);
   const typedStake = parseStake(stake);
   const estimatedReturn = typedOdds !== null && typedStake !== null ? typedOdds * typedStake : null;
-  const estimatedProfit = estimatedReturn !== null && typedStake !== null ? estimatedReturn - typedStake : null;
+  const estimatedProfit =
+    estimatedReturn !== null && typedStake !== null ? estimatedReturn - typedStake : null;
   const formatCurrency = (amount: number) =>
     new Intl.NumberFormat("en-ZA", { style: "currency", currency: "ZAR" }).format(amount);
   const unverified =
@@ -185,17 +186,39 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
       analytics.userActivated();
       trackEvent("first_pick_locked", {
         fixture_id: fixture.id,
-        time_from_signup_sec: Math.max(0, Math.floor((Date.now() - new Date(user?.created_at ?? Date.now()).getTime()) / 1000)),
+        time_from_signup_sec: Math.max(
+          0,
+          Math.floor((Date.now() - new Date(user?.created_at ?? Date.now()).getTime()) / 1000),
+        ),
         variant: getOnboardingVariant(),
       });
     }
     window.dispatchEvent(new Event("puntr:kickoff:refresh"));
 
     setBusy(false);
-    toast.success(t("form.success"), isFirstPick ? {
-      onAutoClose: () => window.setTimeout(() => window.dispatchEvent(new CustomEvent("puntr:pwa:trigger", { detail: { reason: "first_pick" } })), 1500),
-      onDismiss: () => window.setTimeout(() => window.dispatchEvent(new CustomEvent("puntr:pwa:trigger", { detail: { reason: "first_pick" } })), 1500),
-    } : undefined);
+    toast.success(
+      t("form.success"),
+      isFirstPick
+        ? {
+            onAutoClose: () =>
+              window.setTimeout(
+                () =>
+                  window.dispatchEvent(
+                    new CustomEvent("puntr:pwa:trigger", { detail: { reason: "first_pick" } }),
+                  ),
+                1500,
+              ),
+            onDismiss: () =>
+              window.setTimeout(
+                () =>
+                  window.dispatchEvent(
+                    new CustomEvent("puntr:pwa:trigger", { detail: { reason: "first_pick" } }),
+                  ),
+                1500,
+              ),
+          }
+        : undefined,
+    );
     setSelection(null);
     setLine("");
     setOdds("");
@@ -369,9 +392,13 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
                 className="tnum"
                 aria-describedby="p-stake-hint"
               />
-              <p id="p-stake-hint" className="text-xs text-muted-foreground">{t("form.stakeHint")}</p>
+              <p id="p-stake-hint" className="text-xs text-muted-foreground">
+                {t("form.stakeHint")}
+              </p>
               {stake.trim() && typedStake === null ? (
-                <p className="text-xs text-destructive" role="status">{t("form.stakeInvalid")}</p>
+                <p className="text-xs text-destructive" role="status">
+                  {t("form.stakeInvalid")}
+                </p>
               ) : null}
             </div>
           </div>
@@ -401,8 +428,13 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
         </div>
 
         {estimatedReturn !== null && estimatedProfit !== null ? (
-          <section className="rounded-lg border border-primary/30 bg-primary/5 p-4" aria-live="polite">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("form.estimatedReturn")}</p>
+          <section
+            className="rounded-lg border border-primary/30 bg-primary/5 p-4"
+            aria-live="polite"
+          >
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              {t("form.estimatedReturn")}
+            </p>
             <p className="mt-1 text-2xl font-bold tnum">{formatCurrency(estimatedReturn)}</p>
             <div className="mt-3 flex flex-wrap justify-between gap-2 text-sm">
               <span className="text-muted-foreground">{t("form.potentialProfit")}</span>
@@ -412,7 +444,9 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
               <span className="text-muted-foreground">{t("form.stakeAmount")}</span>
               <strong className="tnum">{formatCurrency(typedStake!)}</strong>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{t("form.estimateDisclaimer")}</p>
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+              {t("form.estimateDisclaimer")}
+            </p>
           </section>
         ) : null}
 
