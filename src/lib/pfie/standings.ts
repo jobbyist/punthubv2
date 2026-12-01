@@ -1071,7 +1071,7 @@ export function validateTables(
       // A model-extracted date is metadata only when its quote (or ISO date) is verifiably present on the page.
       // If the page formats dates differently, ignore the unverified date and rely on fresh Parallel retrieval.
       const dateEvidence =
-        (!!dateQuote && cleanedPage.includes(normalise(dateQuote))) ||
+        (!!dateQuote && fold(source.text).includes(fold(dateQuote))) ||
         dateAppearsOnPage(source.text, proposedTableDate);
       if (dateEvidence) {
         tableDate = proposedTableDate;
