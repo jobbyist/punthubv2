@@ -28,3 +28,18 @@ describe("CAF team identity", () => {
     expect(normaliseTeam("Real Bamako")).toBe("real bamako");
   });
 });
+
+
+describe("German and CAF publisher aliases", () => {
+  it("normalises numbered German club prefixes", () => {
+    expect(normaliseTeam("1. FC Union Berlin")).toBe(normaliseTeam("Union Berlin"));
+  });
+
+  it("normalises 1º de Agosto to Primeiro de Agosto", () => {
+    expect(normaliseTeam("1º de Agosto")).toBe("primeiro de agosto");
+  });
+
+  it("normalises Club Sportif Sfaxien to CS Sfaxien", () => {
+    expect(normaliseTeam("Club Sportif Sfaxien")).toBe("cs sfaxien");
+  });
+});
