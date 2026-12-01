@@ -5,6 +5,8 @@
  * Nothing is sent or queued until the visitor has said yes to the Analytics purpose (POPIA).
  * Synthetic QA is excluded independently of consent as a second, explicit guardrail.
  */
+import type { SupabaseClient } from "@supabase/supabase-js";
+
 import { currentUtm } from "@/lib/campaign";
 import { hasConsent, readConsent } from "@/lib/consent";
 
@@ -24,7 +26,11 @@ function isSyntheticQaBrowser(): boolean {
 
 type TrackOptions = { pfie?: boolean };
 
-export function trackEvent(event: string, payload: AnalyticsPayload = {}, options: TrackOptions = {}) {
+export function trackEvent(
+  event: string,
+  payload: AnalyticsPayload = {},
+  options: TrackOptions = {},
+) {
   if (typeof window === "undefined" || isSyntheticQaBrowser()) return;
 
   // PFIE learning is a separate, explicit purpose and can be enabled independently of analytics.
@@ -94,18 +100,51 @@ async function storeEvent(event: string, payload: AnalyticsPayload) {
   const utm = currentUtm();
   try {
     const { supabase } = await import("@/integrations/supabase/client");
+    const analyticsSessionId = getAnalyticsSessionId();
+    const analyticsRoute = typeof location !== "undefined" ? location.pathname : null;
     await supabase.rpc("log_application_event", {
       p_event: event,
       p_visitor: visitor,
-      p_session_id: getAnalyticsSessionId() ?? undefined,
-      p_route: typeof location !== "undefined" ? location.pathname : undefined,
-      p_properties: payload as unknown as import('@/integrations/supabase/types').Json,
+      ...(analyticsSessionId ? { p_session_id: analyticsSessionId } : {}),
+      ...(analyticsRoute ? { p_route: analyticsRoute } : {}),
+      p_properties: payload as unknown as import("@/integrations/supabase/types").Json,
       ...(utm.utm_source ? { p_utm_source: utm.utm_source } : {}),
       ...(utm.utm_medium ? { p_utm_medium: utm.utm_medium } : {}),
       ...(utm.utm_campaign ? { p_utm_campaign: utm.utm_campaign } : {}),
       ...(utm.utm_content ? { p_utm_content: utm.utm_content } : {}),
       ...(utm.utm_term ? { p_utm_term: utm.utm_term } : {}),
     });
+
+    const onboardingEvents = new Set([
+      "onboarding_experiment_assigned",
+      "kickoff_quest_completed",
+      "pwa_prompt_triggered",
+      "pwa_prompt_action",
+      "first_pick_locked",
+      "retention_ping",
+    ]);
+    if (onboardingEvents.has(event)) {
+      // Campaign reporting is authenticated-only; anonymous visitors remain in consented GA4.
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      if (session?.user) {
+        // The RPC independently allow-lists event properties before persisting them.
+        const campaignDb = supabase as unknown as SupabaseClient;
+        await campaignDb.rpc("log_campaign_event_v2", {
+          p_event: event,
+          p_visitor: visitor,
+          p_utm_source: utm.utm_source ?? null,
+          p_utm_medium: utm.utm_medium ?? null,
+          p_utm_campaign: utm.utm_campaign ?? null,
+          p_utm_content: utm.utm_content ?? null,
+          p_utm_term: utm.utm_term ?? null,
+          p_path: typeof location !== "undefined" ? location.pathname : null,
+          p_detail: typeof payload["variant"] === "string" ? payload["variant"] : null,
+          p_properties: payload as unknown as import("@/integrations/supabase/types").Json,
+        });
+      }
+    }
   } catch {
     /* analytics must never affect product UX */
   }
@@ -130,7 +169,8 @@ export const analytics = {
   paymentInitiated: (itemType: string, method: string) =>
     trackEvent("payment_initiated", { item_type: itemType, method }),
   walletTransferCompleted: () => trackEvent("wallet_transfer_completed"),
-  subscriptionCheckoutStarted: () => trackEvent("subscription_checkout_started", { method: "payfast" }),
+  subscriptionCheckoutStarted: () =>
+    trackEvent("subscription_checkout_started", { method: "payfast" }),
   subscriptionCancelled: () => trackEvent("subscription_cancelled"),
   paymentCompleted: (method: string) => trackEvent("payment_completed", { method }),
   paymentFailed: (code: string) => trackEvent("payment_failed", { error_code: code }),

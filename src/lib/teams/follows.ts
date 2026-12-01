@@ -71,6 +71,8 @@ export async function setTeamFollow(
   });
   if (error) throw error;
   trackEvent(follow ? "team_followed" : "team_unfollowed", { sport, what: team.name, source });
+  if (follow && typeof window !== "undefined")
+    window.dispatchEvent(new Event("puntr:kickoff:refresh"));
 }
 
 /** Follow state for the signed-in member, with optimistic toggling. */

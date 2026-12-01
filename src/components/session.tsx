@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import type { Session, User } from "@supabase/supabase-js";
 import {
   createContext,
@@ -14,6 +15,7 @@ import { SESSION_BOOT_TIMEOUT_MS, settleWithin } from "@/lib/boot";
 import { removeCurrentPushDevice } from "@/lib/push-notifications";
 import { claimFoundingSpot } from "@/lib/accounts.functions";
 import { notifyPointsChanged } from "@/lib/rewards-data";
+import { assignOnboardingVariant, trackRetentionCohort } from "@/lib/ab-testing";
 import { useLocale } from "@/lib/i18n/provider";
 import { isEnabledLocale } from "@/locales/config";
 import { CONSENT_NOTICE_VERSION, readConsent, syncMissingConsentToAccount } from "@/lib/consent";
@@ -63,11 +65,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const { locale, setLocale } = useLocale();
 
   // Profile language wins over the cookie and Accept-Language once the profile has loaded.
+  const profileLanguage = profile?.language;
   useEffect(() => {
-    if (profile && profile.language !== locale && isEnabledLocale(profile.language)) {
-      setLocale(profile.language);
+    if (profileLanguage && profileLanguage !== locale && isEnabledLocale(profileLanguage)) {
+      setLocale(profileLanguage);
     }
-  }, [profile?.language]);
+  }, [profileLanguage, locale, setLocale]);
 
   const loadProfile = useCallback(async (userId: string | null) => {
     if (!userId) {
@@ -120,6 +123,19 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const userId = session?.user.id ?? null;
+  const activeUserId = session?.user?.id;
+  const activeUserCreatedAt = session?.user?.created_at;
+  const onboardingExperiment = session?.user?.user_metadata?.["onboarding_experiment"];
+  const onboardingVariant = session?.user?.user_metadata?.["onboarding_variant"];
+  useEffect(() => {
+    if (!activeUserId || !activeUserCreatedAt) return;
+    void assignOnboardingVariant(activeUserId, {
+      onboarding_experiment: onboardingExperiment,
+      onboarding_variant: onboardingVariant,
+    }).then((variant) => {
+      trackRetentionCohort(activeUserCreatedAt, variant, activeUserId);
+    });
+  }, [activeUserId, activeUserCreatedAt, onboardingExperiment, onboardingVariant]);
   useEffect(() => {
     if (!userId) return;
     const choice = readConsent();

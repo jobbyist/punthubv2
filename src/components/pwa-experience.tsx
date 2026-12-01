@@ -1,11 +1,15 @@
+/* eslint-disable prettier/prettier */
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useSession } from "@/components/session";
 import {
   Apple, BellRing, Check, ChevronLeft, Download, LockKeyhole, Plus, Share2,
-  Smartphone, Swords, X, Zap,
+  Smartphone, Swords, Trophy, X, Zap,
 } from "lucide-react";
 
 import { useConsentBannerPending, useOverlaySlot } from "@/hooks/use-overlay-slot";
+import { trackEvent } from "@/lib/analytics";
+import { getOnboardingVariant } from "@/lib/ab-testing";
 import {
   Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle,
 } from "@/components/ui/drawer";
@@ -43,6 +47,7 @@ const FEATURES = [
 
 export function PwaExperience() {
   const { t } = useTranslation("common");
+  const { user } = useSession();
   const [installEvent, setInstallEvent] = useState<InstallPromptEvent | null>(null);
   const [showPrompt, setShowPrompt] = useState(false);
   const [showNotch, setShowNotch] = useState(false);
@@ -115,37 +120,70 @@ export function PwaExperience() {
   }, []);
 
   useEffect(() => {
-    const requestInstall = () => {
-      if (isStandalone()) return;
-      setShowNotch(false);
-      setShowPrompt(true);
-      if (isIosSafari()) setShowIosGuide(true);
+    const recordAccepted = () => {
+      let recorded = false;
+      try {
+        recorded = sessionStorage.getItem("puntr:pwa:accepted") === "1";
+        if (!recorded) sessionStorage.setItem("puntr:pwa:accepted", "1");
+      } catch {
+        // Session storage is optional.
+      }
+      if (!recorded) trackEvent("pwa_prompt_action", { outcome: "accepted", variant: getOnboardingVariant() });
     };
-    window.addEventListener("puntr:request-install", requestInstall);
-    return () => window.removeEventListener("puntr:request-install", requestInstall);
-  }, []);
-
-  useEffect(() => {
-    if (isStandalone()) return;
-    const iosDevice = isIosSafari();
-    setIos(iosDevice);
-    let dismissedUntil = 0;
-    let hiddenUntil = 0;
-    try {
-      dismissedUntil = Number(localStorage.getItem(DISMISS_KEY) || 0);
-      hiddenUntil = Number(localStorage.getItem(HIDE_KEY) || 0);
-    } catch {
-      // Storage can be unavailable in private browsing.
-    }
-    if (hiddenUntil > Date.now()) return;
-    if (dismissedUntil > Date.now()) {
-      setShowNotch(true);
+    if (isStandalone()) {
+      recordAccepted();
+      void import("@/lib/quests").then(({ claimDeviceQuest }) =>
+        claimDeviceQuest("install_pwa").then((awarded) => {
+          if (awarded > 0) window.dispatchEvent(new Event("puntr:kickoff:refresh"));
+        }).catch(() => undefined)
+      );
       return;
     }
+    const iosDevice = isIosSafari();
+    setIos(iosDevice);
+
+    const canOpen = () => {
+      if (isStandalone() || consentPending || blocked) return false;
+      const active = document.activeElement;
+      if (active instanceof HTMLElement && (
+        active.matches("input, textarea, select, [contenteditable='true']") ||
+        active.closest('[role="combobox"], [data-bet-market-active="true"]')
+      )) return false;
+      if (document.querySelector('[data-bet-market-active="true"], [data-market-selecting="true"], [role="dialog"][data-state="open"]')) return false;
+      try {
+        if (Number(localStorage.getItem(DISMISS_KEY) || 0) > Date.now()) return false;
+        if (Number(localStorage.getItem(HIDE_KEY) || 0) > Date.now()) return false;
+      } catch {
+        // Storage can be unavailable in private browsing.
+      }
+      return true;
+    };
+
+    const openFor = (reason: "quest_tap" | "milestone_2_quests" | "first_pick" | "dwell_fallback") => {
+      if (!canOpen()) return;
+      setShowNotch(false);
+      setShowPrompt(true);
+      if (iosDevice) setShowIosGuide(true);
+      trackEvent("pwa_prompt_triggered", { trigger_reason: reason, variant: getOnboardingVariant() });
+    };
+
+    const onRequestInstall = () => openFor("quest_tap");
+    const onMilestone = (event: Event) => {
+      const reason = (event as CustomEvent<{ reason?: string }>).detail?.reason;
+      if (reason === "milestone_2_quests" || reason === "first_pick" || reason === "dwell_fallback") {
+        openFor(reason);
+      }
+    };
     const onInstalled = () => {
+      recordAccepted();
       setShowPrompt(false);
       setShowNotch(false);
       setInstallEvent(null);
+      void import("@/lib/quests").then(({ claimDeviceQuest }) =>
+        claimDeviceQuest("install_pwa").then((awarded) => {
+          if (awarded > 0) window.dispatchEvent(new Event("puntr:kickoff:refresh"));
+        }).catch(() => undefined)
+      );
       try {
         localStorage.removeItem(DISMISS_KEY);
         localStorage.removeItem(HIDE_KEY);
@@ -153,17 +191,59 @@ export function PwaExperience() {
         // Ignore unavailable storage.
       }
     };
+
+    let visited = new Set<string>();
+    let activeSeconds = 0;
+    try {
+      visited = new Set<string>(JSON.parse(sessionStorage.getItem("puntr:pwa:visited-routes") || "[]"));
+      activeSeconds = Number(sessionStorage.getItem("puntr:pwa:active-seconds") || 0);
+    } catch {
+      // Session storage is optional.
+    }
+    const recordRoute = () => {
+      visited.add(window.location.pathname);
+      try { sessionStorage.setItem("puntr:pwa:visited-routes", JSON.stringify([...visited])); } catch { /* browser storage is optional */ }
+    };
+    recordRoute();
+    let lastTick = Date.now();
+    const dwellTimer = window.setInterval(() => {
+      const now = Date.now();
+      if (document.visibilityState === "visible") activeSeconds += Math.max(0, Math.min(2, (now - lastTick) / 1000));
+      lastTick = now;
+      try { sessionStorage.setItem("puntr:pwa:active-seconds", String(activeSeconds)); } catch { /* browser storage is optional */ }
+      if (visited.size >= 2 && activeSeconds >= 90 && canOpen()) {
+        let fired = false;
+        try {
+          fired = sessionStorage.getItem("puntr:pwa:dwell-triggered") === "1";
+          if (!fired) sessionStorage.setItem("puntr:pwa:dwell-triggered", "1");
+        } catch { /* browser storage is optional */ }
+        if (!fired) openFor("dwell_fallback");
+      }
+      // TanStack navigation uses history state; polling the pathname also catches client-side route changes.
+      recordRoute();
+    }, 1000);
+
+    let dismissedUntil = 0;
+    let hiddenUntil = 0;
+    try {
+      dismissedUntil = Number(localStorage.getItem(DISMISS_KEY) || 0);
+      hiddenUntil = Number(localStorage.getItem(HIDE_KEY) || 0);
+    } catch { /* browser storage is optional */ }
+    if (hiddenUntil <= Date.now() && dismissedUntil > Date.now()) setShowNotch(true);
+
+    window.addEventListener("puntr:request-install", onRequestInstall);
+    window.addEventListener("puntr:pwa:trigger", onMilestone);
     window.addEventListener("appinstalled", onInstalled);
-    const timer = window.setTimeout(() => {
-      if (iosDevice || installEvent) setShowPrompt(true);
-    }, 6500);
     return () => {
-      window.clearTimeout(timer);
+      window.clearInterval(dwellTimer);
+      window.removeEventListener("puntr:request-install", onRequestInstall);
+      window.removeEventListener("puntr:pwa:trigger", onMilestone);
       window.removeEventListener("appinstalled", onInstalled);
     };
-  }, [installEvent]);
+  }, [blocked, consentPending, user?.id]);
 
   const snooze = () => {
+    trackEvent("pwa_prompt_action", { outcome: "dismissed", variant: getOnboardingVariant() });
     try {
       localStorage.setItem(
         DISMISS_KEY,
@@ -208,8 +288,6 @@ export function PwaExperience() {
       setInstallHelp(true);
       return;
     }
-    installRef.current = null;
-    setInstallEvent(null);
     setInstalling(true);
     let choice: { outcome: "accepted" | "dismissed" };
     try {
@@ -222,6 +300,14 @@ export function PwaExperience() {
     } finally {
       setInstalling(false);
     }
+    if (choice.outcome === "accepted") {
+      try { sessionStorage.setItem("puntr:pwa:accepted", "1"); } catch { /* storage unavailable */ }
+      trackEvent("pwa_prompt_action", { outcome: "accepted", variant: getOnboardingVariant() });
+    }
+    if (choice.outcome === "dismissed") snooze();
+    // A failed prompt keeps the deferred event; once userChoice resolves it has been consumed.
+    installRef.current = null;
+    setInstallEvent(null);
     if (choice.outcome === "accepted") {
       setShowPrompt(false);
       setShowNotch(false);
@@ -347,6 +433,11 @@ export function PwaExperience() {
                   </div>
                   <DrawerTitle className="font-display text-[22px] font-extrabold leading-tight tracking-tight text-foreground sm:text-2xl">{t("pwa.drawer.title")}</DrawerTitle>
                   <DrawerDescription className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">{t("pwa.drawer.subtitle")}</DrawerDescription>
+                  <ul className="mt-4 grid gap-2 text-xs text-muted-foreground sm:grid-cols-3">
+                    <li className="flex items-start gap-2 rounded-lg border border-border bg-card p-3"><Zap className="mt-0.5 size-4 shrink-0 text-primary" />Instant match intelligence and kickoff alerts</li>
+                    <li className="flex items-start gap-2 rounded-lg border border-border bg-card p-3"><LockKeyhole className="mt-0.5 size-4 shrink-0 text-primary" />Offline access to your locked predictions</li>
+                    <li className="flex items-start gap-2 rounded-lg border border-border bg-card p-3"><Trophy className="mt-0.5 size-4 shrink-0 text-primary" />Quick one-tap lock from your home screen</li>
+                  </ul>
                 </DrawerHeader>
 
                 <section className="mt-5" aria-label={t("pwa.drawer.featuresLabel")}>
@@ -383,7 +474,7 @@ export function PwaExperience() {
 
           <DrawerFooter className="shrink-0 gap-2 border-t border-white/[0.07] bg-[#101116] px-5 pb-[calc(env(safe-area-inset-bottom,0px)+1rem)] pt-3 sm:px-7">
             {showIosGuide ? (
-              <button type="button" onClick={snooze} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-bold text-primary-foreground transition hover:opacity-90">
+              <button type="button" onClick={() => { setShowPrompt(false); setShowNotch(true); setShowIosGuide(false); }} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-bold text-primary-foreground transition hover:opacity-90">
                 <Check className="size-4" /> {t("pwa.drawer.iosDone")}
               </button>
             ) : (

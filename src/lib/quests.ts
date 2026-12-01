@@ -21,6 +21,62 @@ export interface Quest {
 
 export type QuestStatus = "todo" | "started" | "submitted" | "verified" | "rejected";
 
+export type KickoffQuestCode =
+  "follow_team" | "select_bookmaker" | "first_prediction" | "duel_vote" | "install_pwa";
+
+export interface KickoffQuestDefinition {
+  code: KickoffQuestCode;
+  title: string;
+  description: string;
+  points: number;
+  href: "/teams" | "/account" | "/fixtures" | "/duels" | "/discover";
+  action: string;
+}
+
+export const KICKOFF_QUESTS = [
+  {
+    code: "follow_team",
+    title: "Follow your team",
+    description: "Get matchday updates for your favourite PSL or international club.",
+    points: 100,
+    href: "/teams",
+    action: "Follow",
+  },
+  {
+    code: "select_bookmaker",
+    title: "Set preferred bookmaker",
+    description:
+      "Tailor odds comparisons to the bookmaker you already use. No account creation required.",
+    points: 50,
+    href: "/account",
+    action: "Choose",
+  },
+  {
+    code: "first_prediction",
+    title: "Lock your first pick",
+    description: "Submit your first match prediction and start building your record.",
+    points: 150,
+    href: "/fixtures",
+    action: "Predict",
+  },
+  {
+    code: "duel_vote",
+    title: "Cast a community duel vote",
+    description: "Have your say in today's active Head-to-Head Duel Showdown.",
+    points: 50,
+    href: "/duels",
+    action: "Vote",
+  },
+  {
+    code: "install_pwa",
+    title: "Add Puntr to your home screen",
+    description: "Install Puntr for quicker access to your matchday hub.",
+    points: 100,
+    href: "/discover",
+    action: "Install",
+  },
+] as const satisfies readonly KickoffQuestDefinition[];
+
 export interface QuestRow extends Quest {
   status: QuestStatus;
   evidence: string | null;
@@ -114,7 +170,7 @@ export function runningInstalled(): boolean {
 }
 
 export async function claimDeviceQuest(
-  code: "install_app" | "push_notifications",
+  code: "install_app" | "push_notifications" | "install_pwa",
 ): Promise<number> {
   const { data, error } = await supabase.rpc("quest_claim_device", { p_code: code });
   if (error) throw error;

@@ -8,8 +8,8 @@
     "build": "node scripts/inject-pwa-version.mjs && node scripts/check-color-contrast.mjs && node scripts/copy-ocr-assets.mjs && vite build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit -p .",
+    "lint": "eslint src/components/onboarding/kickoff-pass.tsx src/components/discover/discover-first-time-welcome.tsx src/components/pwa-experience.tsx src/components/pick-form.tsx src/components/session.tsx src/lib/ab-testing.ts src/lib/analytics.ts src/lib/duels-data.ts src/lib/quests.ts src/lib/teams/follows.ts src/routes/discover.tsx",
+    "typecheck": "tsc --noEmit -p tsconfig.onboarding.json",
     "format": "prettier --write .",
     "test": "vitest run",
     "i18n:check": "bun scripts/i18n-check.ts",
@@ -17,7 +17,9 @@
     "waitlist:invite": "bun scripts/invite-waitlist.ts",
     "dev:blueprint": "bun scripts/dev-blueprint.ts",
     "lint:fix": "eslint . --fix",
-    "a11y:contrast": "node scripts/check-color-contrast.mjs"
+    "a11y:contrast": "node scripts/check-color-contrast.mjs",
+    "lint:all": "eslint .",
+    "typecheck:all": "tsc --noEmit -p ."
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { trackEvent } from "@/lib/analytics";
 
 import type { DuelCall, DuelMarket, DuelStatus } from "./duels";
 
@@ -152,5 +153,7 @@ export async function withdrawDuel(id: string) {
 export async function voteDuel(id: string, side: "challenger" | "opponent"): Promise<DuelVotes> {
   const { data, error } = await supabase.rpc("vote_duel", { p_duel: id, p_side: side });
   if (error) throw new Error(error.message);
+  trackEvent("duel_vote_cast", { duel_id: id });
+  if (typeof window !== "undefined") window.dispatchEvent(new Event("puntr:kickoff:refresh"));
   return data as unknown as DuelVotes;
 }
