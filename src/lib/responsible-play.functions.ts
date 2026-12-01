@@ -1,6 +1,5 @@
 import { createServerFn } from '@tanstack/react-start';
 import { requireSupabaseAuth, requireResponsiblePlayIdentity } from '@/integrations/supabase/auth-middleware';
-import { notifySupportOnce } from '@/lib/support-notify.server';
 
 type Ctx = { supabase: any; userId: string; claims: Record<string, unknown> };
 type Result = { ok: true; id?: string } | { ok: false; message: string };
@@ -34,6 +33,7 @@ export const requestResponsiblePlayReinstatement = createServerFn({method:'POST'
   if(error) return {ok:false,message:'A reinstatement request is only available after the restriction period ends.'};
   const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
   await supabaseAdmin.from('responsible_play_restrictions').update({status:'reinstatement_requested',reinstatement_requested_at:new Date().toISOString()}).eq('id',id);
+  const {notifySupportOnce}=await import('@/lib/support-notify.server');
   await notifySupportOnce({event:'responsible_play_reinstatement',key:`rp-reinstate:${id}`,subject:'Puntr Responsible Play reinstatement request',rows:[['Member ID',context.userId],['Request ID',String(id)]]});
   return {ok:true,id:String(id)};
 });
@@ -54,6 +54,7 @@ export const submitCounsellingRequest = createServerFn({method:'POST'})
     contact_method:data.contactMethod,preferred_time:data.preferredTime,message:data.message||null
   }).select('id').single();
   if(error||!row) return {ok:false,message:'Your request could not be submitted. Please use the helpline on this page.'};
+  const {notifySupportOnce}=await import('@/lib/support-notify.server');
   await notifySupportOnce({event:'responsible_play_counselling',key:`rp-counselling:${row.id}`,subject:'Puntr counselling / referral request',rows:[['Request ID',row.id],['Preferred name',data.preferredName],['Contact',data.contactDetail],['Contact method',data.contactMethod],['Preferred time',data.preferredTime],['Message',data.message||'Not provided']]});
   return {ok:true,id:row.id};
 });
