@@ -24,7 +24,8 @@ type Integration = { id: string; provider: string; purpose: string; status: stri
 type ActivityRow = { id: string; ambassador_id: string; activity_date: string; activity_type: string; platform: string; description: string; evidence_url: string | null; verified: boolean };
 type LinkRow = { id: string; label: string; link_type: string; destination_url: string; tracking_url: string | null; clicks: number; conversions: number; revenue_zar: number; active: boolean };
 type CampaignMetric = { id:string; campaign_id:string; metric_date:string; source:string; spend_amount:number; currency:string; impressions:number; reach:number; clicks:number; landing_page_views:number; registrations:number; paid_conversions:number; revenue_zar:number; notes:string };
-type AttributionRow = { utm_source: string; utm_campaign: string; utm_content: string; event: string; visitors: number; events: number };
+type AttributionRow = { utm_source: string; utm_medium: string; utm_campaign: string; utm_content: string; event: string; visitors: number; authenticated_users: number; events: number };
+type RawAttributionEvent = { utm_source: string | null; utm_medium: string | null; utm_campaign: string | null; utm_content: string | null; event: string; visitor: string; user_id: string | null };
 type Commission = { id:string; ambassador_id:string; commission_type:string; period_start:string; period_end:string; qualifying_revenue:number; commission_rate:number; commission_amount:number; currency:string; status:string; transaction_reference:string|null; notes:string };
 type Keyword = { id: string; keyword: string; intent: string; topic_cluster: string; priority: string; status: string; notes: string };
 type EmailCampaign = { id: string; name: string; audience: string; subject: string; status: string; scheduled_at: string | null; sent_count: number; open_count: number; click_count: number; notes: string };
@@ -49,6 +50,40 @@ const initialGoals = { posts_per_month: 12, qualified_registrations: 20, pro_con
 function asRows<T>(value: unknown): T[] { return Array.isArray(value) ? value as T[] : []; }
 function dateLabel(value: string | null | undefined) { return value ? new Date(value).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" }) : "Not set"; }
 function metric(value: number | null | undefined) { return Number(value ?? 0).toLocaleString("en-ZA"); }
+
+function summarizeAttribution(value: unknown): AttributionRow[] {
+  const groups = new Map<string, {
+    utm_source: string; utm_medium: string; utm_campaign: string; utm_content: string;
+    event: string; visitors: Set<string>; users: Set<string>; events: number;
+  }>();
+  for (const event of asRows<RawAttributionEvent>(value)) {
+    const row = {
+      utm_source: event.utm_source ?? "(direct)",
+      utm_medium: event.utm_medium ?? "(none)",
+      utm_campaign: event.utm_campaign ?? "(none)",
+      utm_content: event.utm_content ?? "(none)",
+      event: event.event,
+    };
+    const key = JSON.stringify([row.utm_source, row.utm_medium, row.utm_campaign, row.utm_content, row.event]);
+    const group = groups.get(key) ?? { ...row, visitors: new Set<string>(), users: new Set<string>(), events: 0 };
+    group.visitors.add(event.visitor);
+    if (event.user_id) group.users.add(event.user_id);
+    group.events += 1;
+    groups.set(key, group);
+  }
+  return [...groups.values()]
+    .map((group) => ({
+      utm_source: group.utm_source,
+      utm_medium: group.utm_medium,
+      utm_campaign: group.utm_campaign,
+      utm_content: group.utm_content,
+      event: group.event,
+      visitors: group.visitors.size,
+      authenticated_users: group.users.size,
+      events: group.events,
+    }))
+    .sort((a, b) => b.events - a.events);
+}
 
 export function MarketingCommandCentreTab() {
   const [section, setSection] = useState<Section>("overview");
@@ -136,14 +171,14 @@ export function MarketingCommandCentreTab() {
         db.from("marketing_lighthouse_reports").select("*").order("report_month", { ascending: false }).limit(100),
         db.from("marketing_campaign_metrics").select("*").order("metric_date", { ascending: false }).limit(500),
         db.from("marketing_ambassador_commissions").select("*").order("period_start", { ascending: false }).limit(500),
-        db.rpc("admin_campaign_report", { p_since: new Date(Date.now() - 30 * 86400000).toISOString(), p_campaign: null }),
+        db.from("campaign_events").select("event, visitor, user_id, utm_source, utm_medium, utm_campaign, utm_content").gte("created_at", new Date(Date.now() - 30 * 86400000).toISOString()).order("created_at", { ascending: false }).limit(5000),
       ]);
-      const errors = [c.error,a.error,b.error,act.error,w.error,i.error,l.error,k.error,e.error,r.error,cm.error,co.error].filter(Boolean);
+      const errors = [c.error,a.error,b.error,act.error,w.error,i.error,l.error,k.error,e.error,r.error,cm.error,co.error,attribution.error].filter(Boolean);
       if (errors.length) throw errors[0];
       setCampaigns(asRows<Campaign>(c.data)); setAssets(asRows<Asset>(a.data)); setAmbassadors(asRows<Ambassador>(b.data));
       setActivities(asRows<ActivityRow>(act.data)); setWorkItems(asRows<WorkItem>(w.data)); setIntegrations(asRows<Integration>(i.data));
       setLinks(asRows<LinkRow>(l.data)); setKeywords(asRows<Keyword>(k.data)); setEmails(asRows<EmailCampaign>(e.data)); setReports(asRows<Lighthouse>(r.data)); setCampaignMetrics(asRows<CampaignMetric>(cm.data)); setCommissions(asRows<Commission>(co.data));
-      setAttributionRows(attribution.error ? [] : asRows<AttributionRow>(attribution.data));
+      setAttributionRows(summarizeAttribution(attribution.data));
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Marketing workspace could not be loaded.");
     } finally { setLoading(false); setRefreshing(false); }
@@ -374,10 +409,10 @@ export function MarketingCommandCentreTab() {
         </section>
         <section className={panel}>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div><h3 className="font-semibold">First-party campaign attribution</h3><p className="mt-1 text-xs text-muted-foreground">Last 30 days · grouped by source, campaign, ad content and event. Counts are consent-dependent and deduplicated by visitor.</p></div>
+            <div><h3 className="font-semibold">First-party campaign attribution</h3><p className="mt-1 text-xs text-muted-foreground">Last 30 days · grouped by source, campaign, ad content and event. Authenticated users are deduplicated account IDs observed on those events; counts are consent-dependent.</p></div>
             <Button size="sm" variant="outline" onClick={()=>void load(true)} disabled={refreshing}><RefreshCw size={13} className={refreshing?"animate-spin":""}/> Refresh</Button>
           </div>
-          <div className="mt-3 overflow-x-auto"><table className="w-full text-left text-xs"><thead className="text-muted-foreground"><tr><th className="p-2">Source</th><th className="p-2">Campaign ID / name</th><th className="p-2">Ad / content ID</th><th className="p-2">Event</th><th className="p-2">Visitors</th><th className="p-2">Events</th></tr></thead><tbody>{attributionRows.slice(0,60).map((row,index)=><tr key={row.utm_source+row.utm_campaign+row.utm_content+row.event+index} className="border-t border-border"><td className="p-2">{row.utm_source}</td><td className="p-2 font-mono">{row.utm_campaign}</td><td className="p-2 font-mono">{row.utm_content}</td><td className="p-2">{row.event}</td><td className="p-2 tabular-nums">{metric(row.visitors)}</td><td className="p-2 tabular-nums">{metric(row.events)}</td></tr>)}</tbody></table></div>
+          <div className="mt-3 overflow-x-auto"><table className="w-full text-left text-xs"><thead className="text-muted-foreground"><tr><th className="p-2">Source</th><th className="p-2">Medium</th><th className="p-2">Campaign ID / name</th><th className="p-2">Ad / content ID</th><th className="p-2">Event</th><th className="p-2">Visitors</th><th className="p-2">Authenticated users</th><th className="p-2">Events</th></tr></thead><tbody>{attributionRows.slice(0,60).map((row,index)=><tr key={row.utm_source+row.utm_campaign+row.utm_content+row.event+index} className="border-t border-border"><td className="p-2">{row.utm_source}</td><td className="p-2">{row.utm_medium}</td><td className="p-2 font-mono">{row.utm_campaign}</td><td className="p-2 font-mono">{row.utm_content}</td><td className="p-2">{row.event}</td><td className="p-2 tabular-nums">{metric(row.visitors)}</td><td className="p-2 tabular-nums">{metric(row.authenticated_users)}</td><td className="p-2 tabular-nums">{metric(row.events)}</td></tr>)}</tbody></table></div>
           {!attributionRows.length&&<p className="mt-3 text-sm text-muted-foreground">No consented campaign events have been recorded in the last 30 days yet.</p>}
           <p className="mt-3 text-[11px] text-muted-foreground">Meta may append its own campaign and ad IDs as UTM values. Those IDs are retained here for ad-level attribution; your custom campaign name and carousel label remain available in the UTM builder.</p>
         </section>
