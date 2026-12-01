@@ -6,6 +6,8 @@ import {
 } from "lucide-react";
 
 import { useConsentBannerPending, useOverlaySlot } from "@/hooks/use-overlay-slot";
+import { trackEvent } from "@/lib/analytics";
+import { getOnboardingVariant } from "@/lib/ab-testing";
 import {
   Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle,
 } from "@/components/ui/drawer";
@@ -115,37 +117,51 @@ export function PwaExperience() {
   }, []);
 
   useEffect(() => {
-    const requestInstall = () => {
-      if (isStandalone()) return;
-      setShowNotch(false);
-      setShowPrompt(true);
-      if (isIosSafari()) setShowIosGuide(true);
-    };
-    window.addEventListener("puntr:request-install", requestInstall);
-    return () => window.removeEventListener("puntr:request-install", requestInstall);
-  }, []);
-
-  useEffect(() => {
     if (isStandalone()) return;
     const iosDevice = isIosSafari();
     setIos(iosDevice);
-    let dismissedUntil = 0;
-    let hiddenUntil = 0;
-    try {
-      dismissedUntil = Number(localStorage.getItem(DISMISS_KEY) || 0);
-      hiddenUntil = Number(localStorage.getItem(HIDE_KEY) || 0);
-    } catch {
-      // Storage can be unavailable in private browsing.
-    }
-    if (hiddenUntil > Date.now()) return;
-    if (dismissedUntil > Date.now()) {
-      setShowNotch(true);
-      return;
-    }
+
+    const canOpen = () => {
+      if (isStandalone() || consentPending || blocked) return false;
+      const active = document.activeElement;
+      if (active instanceof HTMLElement && (
+        active.matches("input, textarea, select, [contenteditable='true']") ||
+        active.closest('[role="combobox"], [data-bet-market-active="true"]')
+      )) return false;
+      if (document.querySelector('[data-bet-market-active="true"], [data-market-selecting="true"], [role="dialog"][data-state="open"]')) return false;
+      try {
+        if (Number(localStorage.getItem(DISMISS_KEY) || 0) > Date.now()) return false;
+        if (Number(localStorage.getItem(HIDE_KEY) || 0) > Date.now()) return false;
+      } catch {
+        // Storage can be unavailable in private browsing.
+      }
+      return true;
+    };
+
+    const openFor = (reason: "quest_tap" | "milestone_2_quests" | "first_pick" | "dwell_fallback") => {
+      if (!canOpen()) return;
+      setShowNotch(false);
+      setShowPrompt(true);
+      if (iosDevice) setShowIosGuide(true);
+      trackEvent("pwa_prompt_triggered", { trigger_reason: reason, variant: getOnboardingVariant() });
+    };
+
+    const onRequestInstall = () => openFor("quest_tap");
+    const onMilestone = (event: Event) => {
+      const reason = (event as CustomEvent<{ reason?: string }>).detail?.reason;
+      if (reason === "milestone_2_quests" || reason === "first_pick" || reason === "dwell_fallback") {
+        openFor(reason);
+      }
+    };
     const onInstalled = () => {
       setShowPrompt(false);
       setShowNotch(false);
       setInstallEvent(null);
+      void import("@/lib/quests").then(({ claimDeviceQuest }) =>
+        claimDeviceQuest("kickoff_install_pwa").then((awarded) => {
+          if (awarded > 0) window.dispatchEvent(new Event("puntr:kickoff:refresh"));
+        }).catch(() => undefined)
+      );
       try {
         localStorage.removeItem(DISMISS_KEY);
         localStorage.removeItem(HIDE_KEY);
@@ -153,17 +169,59 @@ export function PwaExperience() {
         // Ignore unavailable storage.
       }
     };
+
+    let visited = new Set<string>();
+    let activeSeconds = 0;
+    try {
+      visited = new Set<string>(JSON.parse(sessionStorage.getItem("puntr:pwa:visited-routes") || "[]"));
+      activeSeconds = Number(sessionStorage.getItem("puntr:pwa:active-seconds") || 0);
+    } catch {
+      // Session storage is optional.
+    }
+    const recordRoute = () => {
+      visited.add(window.location.pathname);
+      try { sessionStorage.setItem("puntr:pwa:visited-routes", JSON.stringify([...visited])); } catch {}
+    };
+    recordRoute();
+    let lastTick = Date.now();
+    const dwellTimer = window.setInterval(() => {
+      const now = Date.now();
+      if (document.visibilityState === "visible") activeSeconds += Math.max(0, Math.min(2, (now - lastTick) / 1000));
+      lastTick = now;
+      try { sessionStorage.setItem("puntr:pwa:active-seconds", String(activeSeconds)); } catch {}
+      if (visited.size >= 2 && activeSeconds >= 90 && canOpen()) {
+        let fired = false;
+        try {
+          fired = sessionStorage.getItem("puntr:pwa:dwell-triggered") === "1";
+          if (!fired) sessionStorage.setItem("puntr:pwa:dwell-triggered", "1");
+        } catch {}
+        if (!fired) openFor("dwell_fallback");
+      }
+      // TanStack navigation uses history state; polling the pathname also catches client-side route changes.
+      recordRoute();
+    }, 1000);
+
+    let dismissedUntil = 0;
+    let hiddenUntil = 0;
+    try {
+      dismissedUntil = Number(localStorage.getItem(DISMISS_KEY) || 0);
+      hiddenUntil = Number(localStorage.getItem(HIDE_KEY) || 0);
+    } catch {}
+    if (hiddenUntil <= Date.now() && dismissedUntil > Date.now()) setShowNotch(true);
+
+    window.addEventListener("puntr:request-install", onRequestInstall);
+    window.addEventListener("puntr:pwa:trigger", onMilestone);
     window.addEventListener("appinstalled", onInstalled);
-    const timer = window.setTimeout(() => {
-      if (iosDevice || installEvent) setShowPrompt(true);
-    }, 6500);
     return () => {
-      window.clearTimeout(timer);
+      window.clearInterval(dwellTimer);
+      window.removeEventListener("puntr:request-install", onRequestInstall);
+      window.removeEventListener("puntr:pwa:trigger", onMilestone);
       window.removeEventListener("appinstalled", onInstalled);
     };
-  }, [installEvent]);
+  }, [blocked, consentPending]);
 
   const snooze = () => {
+    trackEvent("pwa_prompt_action", { outcome: "dismissed", variant: getOnboardingVariant() });
     try {
       localStorage.setItem(
         DISMISS_KEY,
@@ -222,6 +280,8 @@ export function PwaExperience() {
     } finally {
       setInstalling(false);
     }
+    trackEvent("pwa_prompt_action", { outcome: choice.outcome, variant: getOnboardingVariant() });
+    if (choice.outcome === "dismissed") snooze();
     if (choice.outcome === "accepted") {
       setShowPrompt(false);
       setShowNotch(false);
