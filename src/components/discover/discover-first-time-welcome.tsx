@@ -20,7 +20,12 @@ export function DiscoverFirstTimeWelcome({
   }, [user?.id, user?.created_at]);
 
   const activationComplete = completed.includes("follow_team") && completed.includes("first_prediction");
-  const handleProgressChange = useCallback((codes: QuestCode[]) => setCompleted(codes), []);
+  const handleProgressChange = useCallback((codes: QuestCode[]) => {
+    setCompleted(codes);
+    const created = user?.created_at ? new Date(user.created_at).getTime() : 0;
+    const recent = !!user && Date.now() - created < 48 * 60 * 60 * 1000;
+    setFirstTime(recent || codes.length < 3);
+  }, [user?.created_at]);
   useEffect(() => {
     onStateChange?.({ firstTime, activationComplete });
   }, [firstTime, activationComplete, onStateChange]);
