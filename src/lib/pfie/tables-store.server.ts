@@ -64,6 +64,17 @@ export function createTablesStore(): TablesStore {
         out.set(r.competition, Math.max(out.get(r.competition) ?? 0, Date.parse(r.kickoff_at)));
       return out;
     },
+    async finishedFixtureCount(competition, from, to) {
+      const { count, error } = await db
+        .from("fixtures")
+        .select("id", { count: "exact", head: true })
+        .eq("competition", competition)
+        .eq("status", "finished")
+        .gte("kickoff_at", from.toISOString())
+        .lte("kickoff_at", to.toISOString());
+      if (error) throw new Error(`finished fixture count: ${error.message}`);
+      return count ?? 0;
+    },
     async knownTeams(competition) {
       return canonicalCompetitionTeams(competition);
     },

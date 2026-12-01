@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { resultsGapMs, resultsPollingGapMs } from "./provider";
+import { resultsGapMs, resultsPollingGapMs, selectTargetedResultBatch } from "./provider";
 
 describe("settlement-aware result polling", () => {
   it("uses targeted fixture age rather than the broad 12-hour priority lookback", () => {
@@ -32,5 +32,19 @@ describe("settlement-aware result polling", () => {
   it("keeps stale unresolved fixtures in a bounded hourly retry cycle", () => {
     expect(resultsGapMs(720 * 60_000)).toBe(60 * 60_000);
     expect(resultsGapMs(24 * 60 * 60_000)).toBe(60 * 60_000);
+  });
+});
+
+describe("priority result search rotation", () => {
+  it("covers twelve active fixtures in three five-minute batches", () => {
+    const fixtures = Array.from({ length: 12 }, (_, index) => index);
+    const first = selectTargetedResultBatch(fixtures, 0);
+    const second = selectTargetedResultBatch(fixtures, 5 * 60_000);
+    const third = selectTargetedResultBatch(fixtures, 10 * 60_000);
+
+    expect(first).toEqual([0, 1, 2, 3]);
+    expect(second).toEqual([4, 5, 6, 7]);
+    expect(third).toEqual([8, 9, 10, 11]);
+    expect(new Set([...first, ...second, ...third]).size).toBe(12);
   });
 });

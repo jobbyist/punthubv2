@@ -39,6 +39,8 @@ const ALIASES: Record<string, string> = {
   "paris sg": "paris saint germain",
   bayern: "bayern munich",
   "bayern munchen": "bayern munich",
+  "1o de agosto": "primeiro de agosto",
+  sfaxien: "cs sfaxien",
   "bayer 04 leverkusen": "bayer leverkusen",
   "stade rennais": "rennes",
   lille: "lille osc",
@@ -122,7 +124,8 @@ export function normaliseTeam(name: string): string {
   // RC is part of the official club name in "RC Deportivo", not a publisher table code.
   const isFarRabat = /^(?:AS\s+)?FAR\s+RABAT$/i.test(trimmed);
   const withoutCode = trimmed === "RC Deportivo" || isFarRabat ? trimmed : trimmed.replace(/^[A-Z]{2,4}\s+/, "");
-  const rawBase = withoutCode
+  const withoutNumberedFcPrefix = withoutCode.replace(/^1\.\s*FC\s+/i, "");
+  const rawBase = withoutNumberedFcPrefix
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()

@@ -251,7 +251,10 @@ export function validateObservations(
 
   for (const o of raw) {
     const reject = (reason: string) => rejected.push({ raw: o, reason });
-    const source = byIndex.get(o.source);
+    // An isolated extraction has exactly one possible provenance target. Some
+    // model responses still emit a zero-based/stale index; safely bind those to
+    // the sole page. Never guess when multiple publishers were supplied.
+    const source = byIndex.get(o.source) ?? (sources.length === 1 ? sources[0] : undefined);
     if (!source) {
       reject("unknown_source");
       continue;

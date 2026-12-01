@@ -96,7 +96,7 @@ export const Route = createFileRoute("/api/cron/pfie-history-recovery")({
             // This also safely picks up any corroborated observations saved before a source fetch failed.
             const { data: ingested, error: ingestError } = await supabaseAdmin.rpc(
               "ingest_verified_pfie_observations_to_team_results",
-              { p_competition_key: key, p_match_date: null },
+              { p_competition_key: key },
             );
             const ingestCount = ingestError ? 0 : Number(ingested ?? 0);
             if (ingestError) console.error("pfie history recovery ingestion failed", key, ingestError);

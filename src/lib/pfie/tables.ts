@@ -61,6 +61,8 @@ export interface TablesStore {
   statuses(): Promise<SyncStatusRow[]>;
   /** Latest kick-off (ms) of a finished match per competition name, for matches since `since`. */
   latestFinished(since: Date): Promise<Map<string, number>>;
+  /** Count finished fixtures in a local competition date window; used to avoid empty season extraction jobs. */
+  finishedFixtureCount?(competition: string, from: Date, to: Date): Promise<number>;
   knownTeams(competition: string): Promise<string[]>;
   completedCounts(competition: string): Promise<Map<string, number>>;
   currentStandings(key: CompetitionKey, season: string): Promise<StandingRow[]>;
@@ -338,7 +340,7 @@ export function seasonArchiveUrls(name: string, start: string): string[] {
   if (name === "UEFA Champions League") {
     const official =
       seasonStart === 2026
-        ? ["https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-league-phase-fixtures-and-results/"]
+        ? ["https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-and-results/"]
         : seasonStart === 2025
           ? ["https://www.uefa.com/uefachampionsleague/news/029c-1e9a2f63fe2d-ebf9ad643892-1000--2025-26-champions-league-all-the-results/"]
           : [];
@@ -353,7 +355,7 @@ export function seasonArchiveUrls(name: string, start: string): string[] {
   if (name === "UEFA Conference League") {
     const official =
       seasonStart === 2026
-        ? ["https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures-a/"]
+        ? ["https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-league-phase-fixtures/"]
         : seasonStart === 2025
           ? ["https://www.uefa.com/uefaconferenceleague/news/029c-1e9ad66c8169-aaecb38941a7-1000--2025-26-conference-league-all-the-league-phase-results/"]
           : [];
@@ -471,7 +473,7 @@ export function seasonQueries(
         " " +
         longDate(end),
       'site:uefa.com/uefachampionsleague/news/ "2026/27 Champions League: All the league phase fixtures and results"',
-      "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-league-phase-fixtures-and-results/",
+      "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-and-results/",
       "https://www.uefa.com/uefachampionsleague/news/029c-1e9a2f63fe2d-ebf9ad643892-1000--2025-26-champions-league-all-the-results/",
       `site:bbc.com/sport/football/champions-league/scores-fixtures ${longDate(start)} ${seasonLabel}`,
       `site:fbref.com/en/comps/8/schedule/Champions-League-Scores-and-Fixtures ${seasonLabel} results`,
@@ -489,7 +491,7 @@ export function seasonQueries(
         " " +
         longDate(end),
       'site:uefa.com/uefaconferenceleague/news/ "2026/27 Conference League: All the league phase fixtures and results"',
-      "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures-a/",
+      "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-league-phase-fixtures/",
       "https://www.uefa.com/uefaconferenceleague/news/029c-1e9ad66c8169-aaecb38941a7-1000--2025-26-conference-league-all-the-league-phase-results/",
       `site:bbc.com/sport/football/europa-conference-league/scores-fixtures ${longDate(start)} ${seasonLabel}`,
       `site:espn.com/soccer/scoreboard/_/league/uefa.europa.conf ${longDate(start)} ${seasonLabel}`,
@@ -1613,7 +1615,7 @@ async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => D
     return { ok: false, detail: message(e) };
   }
 }
-async function syncSeasonWindow(
+export async function syncSeasonWindow(
   deps: TablesDeps,
   key: CompetitionKey,
   start: string,
@@ -1625,6 +1627,24 @@ async function syncSeasonWindow(
   const from = new Date(`${start}T00:00:00+02:00`);
   const to = new Date(`${end}T23:59:59+02:00`);
   try {
+    const finishedFixtureCount = await deps.store.finishedFixtureCount?.(c.name, from, to);
+    if (finishedFixtureCount === 0) {
+      const meta = {
+        windowStart: start,
+        windowEnd: end,
+        finishedFixtures: 0,
+        skipped: true,
+        reason: "no_finished_fixtures_in_window",
+      };
+      await deps.store.record("season", scope, true, null, meta);
+      return {
+        ok: true,
+        detail: "no finished fixtures in this date window; source extraction skipped",
+        inserted: 0,
+        verified: 0,
+        unverified: 0,
+      };
+    }
     const known = await deps.store.knownTeams(c.name).catch(() => []);
     const queries = seasonQueries(c.name, start, end, known);
     const preferredUrls = seasonArchiveUrls(c.name, start);

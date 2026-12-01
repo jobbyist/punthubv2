@@ -13,6 +13,7 @@ import {
   PFIE_SOURCES,
   pfieRetryPreference,
   resultsGapMs,
+  selectTargetedResultBatch,
   tierOf,
 } from "./provider";
 import { isGenericTeamName, normaliseTeam, resolveTeam, teamSlug } from "./teams";
@@ -449,6 +450,23 @@ describe("validation", () => {
     const valid = JSON.stringify({ matches: [raw({})] });
     expect(parseObservations(`\`\`\`json\n${valid}\n\`\`\``)).toHaveLength(1);
     expect(parseObservations(`Here is the result:\n${valid}\nDone.`)).toHaveLength(1);
+  });
+});
+
+describe("isolated publisher source attribution", () => {
+  it("binds a zero-based model source to the only supplied page before checking its quote", () => {
+    const result = validateObservations(
+      [raw({ source: 0, time: null, quote: "This quote is not present on the source page" })],
+      [SOURCES[0]!],
+      WINDOW,
+    );
+    expect(result.rejected[0]?.reason).toBe("quote_not_on_page");
+  });
+
+  it("does not guess provenance when multiple pages were supplied", () => {
+    const result = validateObservations([raw({ source: 0 })], SOURCES.slice(0, 2), WINDOW);
+    expect(result.accepted).toHaveLength(0);
+    expect(result.rejected[0]?.reason).toBe("unknown_source");
   });
 });
 
@@ -996,7 +1014,7 @@ describe("provider", () => {
       "Home Club 12 vs Away Club 12 full-time result final score FT 2026-11-12",
     );
     expect(captured.value?.queries).toHaveLength(5);
-    for (const target of targets) {
+    for (const target of selectTargetedResultBatch(targets, NOW.getTime())) {
       expect(captured.value?.objective).toContain(`${target.home} vs ${target.away}`);
     }
   });
