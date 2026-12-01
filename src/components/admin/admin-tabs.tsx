@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
@@ -395,12 +395,27 @@ export function UsersTab() {
   const [hideId, setHideId] = useState("");
   const [hideWhy, setHideWhy] = useState("");
 
+  useEffect(() => {
+    let active = true;
+    void adminFindUsers({ data: { query: "" } })
+      .then((users) => {
+        if (active) setRows(users ?? []);
+      })
+      .catch(() => {
+        if (active) setRows([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   async function search(e?: React.FormEvent) {
     e?.preventDefault();
     try {
       setRows((await adminFindUsers({ data: { query } })) ?? []);
     } catch {
       setRows([]);
+      toast.error(t("users.searchError"));
     }
   }
 
@@ -441,10 +456,13 @@ export function UsersTab() {
   return (
     <div className="space-y-5">
       <section className={panel}>
+        <p className="mb-3 text-sm text-muted-foreground">
+          All Supabase Auth signups appear here, including accounts that have not completed onboarding. Search by username, email or account ID.
+        </p>
         <form onSubmit={(e) => void search(e)} className="flex gap-2">
           <Input
             aria-label={t("users.search")}
-            placeholder={t("users.search")}
+            placeholder="Search username or email"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -456,18 +474,29 @@ export function UsersTab() {
         {rows && rows.length > 0 && (
           <ul className="mt-3 divide-y divide-border text-sm">
             {rows.map((u) => (
-              <li key={u.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
-                <span className="font-semibold">{u.username}</span>
-                {u.foundingNumber !== null && (
-                  <span className="text-xs text-muted-foreground">
-                    {t("users.founding", { number: u.foundingNumber })}
-                  </span>
-                )}
-                {u.isBanned && (
-                  <span className="text-xs font-semibold text-destructive">
-                    {t("users.banned")}
-                  </span>
-                )}
+              <li key={u.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-3">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold">{u.username ?? "Profile pending"}</span>
+                    <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
+                      {u.accountStatus === "onboarding" ? "Onboarding incomplete" : "Member"}
+                    </span>
+                    {u.foundingNumber !== null && (
+                      <span className="text-xs text-muted-foreground">
+                        {t("users.founding", { number: u.foundingNumber })}
+                      </span>
+                    )}
+                    {u.isBanned && (
+                      <span className="text-xs font-semibold text-destructive">
+                        {t("users.banned")}
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-0.5 truncate text-xs text-muted-foreground">{u.email ?? u.id}</p>
+                  <p className="text-[10px] text-muted-foreground">
+                    Registered {formatDateTime(u.createdAt)} · {u.emailConfirmedAt ? "Email confirmed" : "Email not confirmed"}
+                  </p>
+                </div>
                 {u.role !== "admin" && (
                   <Button
                     size="sm"
