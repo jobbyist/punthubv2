@@ -110,6 +110,26 @@ describe("PFIE deterministic Bundesliga standings parsing", () => {
     expect(parsed?.[1]?.team).toBe("Bayern Munich");
     expect(parsed?.[2]?.team).toBe("Sport-Club Freiburg");
     expect(parsed?.[3]?.team).toBe("RB Leipzig");
+    const skySports = [
+      "## German Bundesliga",
+      "| Team | Pl | W | D | L | F | A | GD | Pts |",
+      "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+      "| 1 | Borussia Dortmund | 11 | 7 | 3 | 1 | 18 | 9 | +9 | 24 |",
+      "| 2 | Bayern Munich | 11 | 6 | 5 | 0 | 30 | 10 | +20 | 23 |",
+      "| 3 | SC Freiburg | 11 | 7 | 2 | 2 | 23 | 12 | +11 | 23 |",
+      "| 4 | RB Leipzig | 11 | 7 | 1 | 3 | 34 | 16 | +18 | 22 |",
+    ].join("\n");
+    const secondaryParsed = parseStandingsMarkdown(skySports, 2, knownTeams);
+    expect(secondaryParsed).toHaveLength(4);
+    expect(secondaryParsed?.[0]).toMatchObject({
+      team: "Borussia Dortmund",
+      won: 7,
+      drawn: 3,
+      lost: 1,
+      goalsFor: 18,
+      goalsAgainst: 9,
+      points: 24,
+    });
   });
 });
 
