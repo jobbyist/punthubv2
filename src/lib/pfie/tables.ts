@@ -877,6 +877,15 @@ async function gatherSources(
     acceptedSources: sources.map((source) => ({ domain: source.domain, url: source.url, textLength: source.text.length })),
     rejectedSources: rejected,
   }));
+  if (sources.length === 0) {
+    const rejectionSummary = rejected
+      .slice(0, 8)
+      .map((item) => `${item.domain}:${item.reason}${item.textLength ? `(${item.textLength})` : ""}`)
+      .join("; ");
+    throw new Error(
+      `no usable source (pool=${sourcePool.length}, candidates=${candidates.length}; ${rejectionSummary || "no trusted candidates"})`,
+    );
+  }
   return sources;
 }
 
