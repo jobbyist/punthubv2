@@ -31,7 +31,7 @@ type Lighthouse = { id: string; report_month: string; page_url: string; performa
 const db = supabase as unknown as SupabaseClient;
 const panel = "card-surface rounded-2xl p-4 sm:p-5";
 const field = "h-10 w-full rounded-lg border border-input bg-background px-3 text-sm";
-const nav: { id: Section; label: string; icon: typeof Activity }[] = [
+const nav: { id: Section; label: string; icon: typeof BarChart3 }[] = [
   { id: "overview", label: "Overview", icon: BarChart3 },
   { id: "campaigns", label: "Campaigns", icon: Megaphone },
   { id: "assets", label: "Asset library", icon: FileText },
