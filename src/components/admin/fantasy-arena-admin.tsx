@@ -210,8 +210,7 @@ export function FantasyArenaAdminTab() {
   const completed = deliveryPhases.filter((phase) => phase.task?.status === "completed").length;
   const blocked = deliveryPhases.filter((phase) => phase.task?.status === "blocked").length;
   const active = deliveryPhases.filter((phase) => phase.task?.status === "in_progress").length;
-  const initialised = phases.every((phase) => !!phase.task);
-  const launchTask = deliveryPhases.find((phase) => phase.title.startsWith("08 —"));
+  const initialised = deliveryPhases.every((phase) => !!phase.task);
 
   async function initialiseProgramme() {
     setSeeding(true);
@@ -297,9 +296,14 @@ export function FantasyArenaAdminTab() {
       ready: deliveryPhases[6]?.task?.status === "completed",
     },
     {
+      title: t("fantasyArena.gates.admin"),
+      description: t("fantasyArena.gates.adminDescription"),
+      ready: deliveryPhases[7]?.task?.status === "completed",
+    },
+    {
       title: t("fantasyArena.gates.release"),
       description: t("fantasyArena.gates.releaseDescription"),
-      ready: deliveryPhases[8]?.task?.status === "completed",
+      ready: deliveryPhases.every((phase) => phase.task?.status === "completed"),
     },
   ];
 
