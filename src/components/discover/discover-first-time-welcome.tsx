@@ -16,7 +16,7 @@ const KICKOFF_CODES = [
   "select_bookmaker",
   "first_prediction",
   "duel_vote",
-  "kickoff_install_pwa",
+  "install_pwa,
 ];
 
 export function DiscoverFirstTimeWelcome({
