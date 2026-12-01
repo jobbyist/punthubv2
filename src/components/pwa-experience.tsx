@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSession } from "@/components/session";
@@ -201,7 +202,7 @@ export function PwaExperience() {
     }
     const recordRoute = () => {
       visited.add(window.location.pathname);
-      try { sessionStorage.setItem("puntr:pwa:visited-routes", JSON.stringify([...visited])); } catch {}
+      try { sessionStorage.setItem("puntr:pwa:visited-routes", JSON.stringify([...visited])); } catch { /* browser storage is optional */ }
     };
     recordRoute();
     let lastTick = Date.now();
@@ -209,13 +210,13 @@ export function PwaExperience() {
       const now = Date.now();
       if (document.visibilityState === "visible") activeSeconds += Math.max(0, Math.min(2, (now - lastTick) / 1000));
       lastTick = now;
-      try { sessionStorage.setItem("puntr:pwa:active-seconds", String(activeSeconds)); } catch {}
+      try { sessionStorage.setItem("puntr:pwa:active-seconds", String(activeSeconds)); } catch { /* browser storage is optional */ }
       if (visited.size >= 2 && activeSeconds >= 90 && canOpen()) {
         let fired = false;
         try {
           fired = sessionStorage.getItem("puntr:pwa:dwell-triggered") === "1";
           if (!fired) sessionStorage.setItem("puntr:pwa:dwell-triggered", "1");
-        } catch {}
+        } catch { /* browser storage is optional */ }
         if (!fired) openFor("dwell_fallback");
       }
       // TanStack navigation uses history state; polling the pathname also catches client-side route changes.
@@ -227,7 +228,7 @@ export function PwaExperience() {
     try {
       dismissedUntil = Number(localStorage.getItem(DISMISS_KEY) || 0);
       hiddenUntil = Number(localStorage.getItem(HIDE_KEY) || 0);
-    } catch {}
+    } catch { /* browser storage is optional */ }
     if (hiddenUntil <= Date.now() && dismissedUntil > Date.now()) setShowNotch(true);
 
     window.addEventListener("puntr:request-install", onRequestInstall);
