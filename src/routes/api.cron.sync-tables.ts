@@ -85,13 +85,14 @@ export const Route = createFileRoute("/api/cron/sync-tables")({
               setUsageContext: (context) => {
                 usageContext = context;
               },
+              // Standings runs have no result observations, but their source identities and
+              // validation decisions are essential production diagnostics. Keep those while
+              // deliberately excluding result-observation payloads from this standings-only path.
               recordRun: (run) =>
                 pfieStore.recordRun({
                   ...run,
-                  sources: [],
                   accepted: [],
                   rejected: [],
-                  decisions: [],
                 }),
               models: ["parallel-low"],
               usageToday: () => pfieStore.usageToday(),
