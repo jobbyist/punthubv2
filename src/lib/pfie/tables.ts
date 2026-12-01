@@ -268,7 +268,7 @@ export function hasStandingsTableEvidence(text: string): boolean {
   const hasTeam = /(?:\\bteam\\b|\\bclub\\b|\\bmannschaft\\b|\\bverein\\b|équipe|equipe|\\bsquadra\\b|\\bequipo\\b|\\bequipa\\b|\\btime\\b|\\bclube\\b)/i.test(headerWindow);
   const hasPoints = /\\b(?:pts|points|pkt|punkte|puntos|punti|pti|pontos)\\b/i.test(headerWindow);
   const hasPlayed = /\\b(?:played|pld|mp|pl|p|sp|spiele|j|joués|jouees|pg|partite|pj|partidos|jogos)\\b/i.test(headerWindow);
-  return hasPosition && hasTeam && hasPoints && hasPlayed && (hasStandingsContext || hasPosition);
+  return hasStandingsContext && hasPosition && hasTeam && hasPoints && hasPlayed;
 }
 function historySourceDiagnostics(sources: PfieSource[]): Record<string, unknown>[] {
   return sources.map((source) => {
