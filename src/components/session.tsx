@@ -68,7 +68,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     if (profile && profile.language !== locale && isEnabledLocale(profile.language)) {
       setLocale(profile.language);
     }
-  }, [profile?.language]);
+  }, [profile?.language, locale, setLocale]);
 
   const loadProfile = useCallback(async (userId: string | null) => {
     if (!userId) {
