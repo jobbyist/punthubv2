@@ -34,7 +34,11 @@ export async function assignOnboardingVariant(
       : null;
   const variant: OnboardingVariant = storedVariant ?? getOnboardingVariant();
   if (typeof window !== "undefined") {
-    try { window.localStorage.setItem(STORAGE_KEY, variant); } catch { /* storage unavailable */ }
+    try {
+      window.localStorage.setItem(STORAGE_KEY, variant);
+    } catch {
+      /* storage unavailable */
+    }
   }
   const assignedKey = `puntr:exp:assigned:${userId ?? "anonymous"}`;
   let shouldTrack = true;
@@ -66,7 +70,11 @@ export async function assignOnboardingVariant(
   return variant;
 }
 
-export function trackRetentionCohort(createdAt: string | undefined, variant: OnboardingVariant, userId?: string) {
+export function trackRetentionCohort(
+  createdAt: string | undefined,
+  variant: OnboardingVariant,
+  userId?: string,
+) {
   if (!createdAt || !userId || typeof window === "undefined") return;
   const ageDays = Math.floor((Date.now() - new Date(createdAt).getTime()) / 86_400_000);
   if (ageDays !== 1 && ageDays !== 7 && ageDays !== 30) return;
