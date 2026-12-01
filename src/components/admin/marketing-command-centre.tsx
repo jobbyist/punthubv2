@@ -65,6 +65,7 @@ export function MarketingCommandCentreTab() {
   const [campaignMetrics, setCampaignMetrics] = useState<CampaignMetric[]>([]);
   const [attributionRows, setAttributionRows] = useState<AttributionRow[]>([]);
   const [utmLinkLabel, setUtmLinkLabel] = useState("Puntr Meta Carousel — Founding Members");
+  const [utmCampaignRecord, setUtmCampaignRecord] = useState("");
   const [utmDestination, setUtmDestination] = useState("https://puntr.co.za/");
   const [utmSource, setUtmSource] = useState("meta");
   const [utmMedium, setUtmMedium] = useState("paid_social");
@@ -192,6 +193,12 @@ export function MarketingCommandCentreTab() {
   }, [utmDestination, utmSource, utmMedium, utmCampaign, utmContent, utmTerm]);
   const filteredAmbassadors = useMemo(() => ambassadors.filter((a) => [a.full_name,a.x_handle,a.email,a.status].join(" ").toLowerCase().includes(search.toLowerCase())), [ambassadors,search]);
 
+  useEffect(() => {
+    if (utmCampaignRecord) return;
+    const campaign = campaigns.find((item) => item.name === "Meta Carousel — Founding Members");
+    if (campaign) setUtmCampaignRecord(campaign.id);
+  }, [campaigns, utmCampaignRecord]);
+
   async function insert(table: string, values: Row, success: string) {
     setBusy(true);
     const { error } = await db.from(table).insert(values);
@@ -261,6 +268,7 @@ export function MarketingCommandCentreTab() {
       source: utmSource.trim() || null,
       medium: utmMedium.trim() || null,
       campaign: utmCampaign.trim() || null,
+      campaign_id: utmCampaignRecord || null,
       notes: "Generated in Marketing → Measurement. Content: " + (utmContent.trim() || "not set"),
     }, "UTM tracking link saved");
   }
@@ -341,6 +349,7 @@ export function MarketingCommandCentreTab() {
           <form onSubmit={(e)=>void saveUtmLink(e)} className="mt-4 grid gap-3 sm:grid-cols-2">
             <div className="sm:col-span-2"><label className="mb-1 block text-xs font-medium">Link label</label><Input value={utmLinkLabel} onChange={(e)=>setUtmLinkLabel(e.target.value)} placeholder="Meta Carousel — Founding Members"/></div>
             <div className="sm:col-span-2"><label className="mb-1 block text-xs font-medium">Destination URL</label><Input value={utmDestination} onChange={(e)=>setUtmDestination(e.target.value)} placeholder="https://puntr.co.za/"/></div>
+            <div className="sm:col-span-2"><label className="mb-1 block text-xs font-medium">Link to campaign record</label><select className={field} value={utmCampaignRecord} onChange={(e)=>setUtmCampaignRecord(e.target.value)}><option value="">No campaign selected</option>{campaigns.map((campaign)=><option key={campaign.id} value={campaign.id}>{campaign.name}</option>)}</select></div>
             <div><label className="mb-1 block text-xs font-medium">utm_source</label><Input value={utmSource} onChange={(e)=>setUtmSource(e.target.value)} placeholder="meta"/></div>
             <div><label className="mb-1 block text-xs font-medium">utm_medium</label><Input value={utmMedium} onChange={(e)=>setUtmMedium(e.target.value)} placeholder="paid_social"/></div>
             <div><label className="mb-1 block text-xs font-medium">utm_campaign</label><Input value={utmCampaign} onChange={(e)=>setUtmCampaign(e.target.value)} placeholder="founding_members_dec2026"/></div>
