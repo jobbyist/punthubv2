@@ -326,7 +326,7 @@ export const adminFindUsers = createServerFn({ method: "POST" })
           ),
         )
       : rows;
-    return filtered.slice(0, 100);
+    return filtered.slice(0, 1000);
   });
 
 export interface LaunchStatus {
