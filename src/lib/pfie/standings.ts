@@ -485,15 +485,15 @@ export function parseStandingsMarkdown(text: string, source: number, knownTeams:
   const aliases = {
     position: ["pos", "position", "rank", "no"],
     team: ["team", "club", "squad"],
-    played: ["p", "pl", "pld", "played", "mp", "matchesplayed"],
+    played: ["p", "pl", "pld", "played", "mp", "matchesplayed", "sp", "spiele"],
     won: ["w", "won"],
     drawn: ["d", "drawn"],
     lost: ["l", "lost"],
     recordCombined: ["wondrawlostwdl", "wondrawlost", "siegeunentschiedenniederlagensun"],
     goalsFor: ["gf", "f", "for", "goalsfor"],
     goalsAgainst: ["ga", "a", "against", "goalsagainst"],
-    goalsCombined: ["g", "goals", "goalsscored"],
-    points: ["pts", "points", "pt"],
+    goalsCombined: ["g", "t", "tore", "goals", "goalsscored"],
+    points: ["pts", "points", "pt", "pkt", "punkte"],
   } as const;
   const integer = (value: string, signed = false): number | null => {
     const cleaned = value.replace(/,/g, "").trim();
