@@ -79,7 +79,7 @@ export function DiscoverFirstTimeWelcome({
           (prefs.data as { preferred_bookmaker?: string | null } | null)?.preferred_bookmaker ??
             null,
         );
-        setFirstTime(recent || done.length < 3);
+        setFirstTime(done.length < KICKOFF_CODES.length);
       })
       .catch(() => setFirstTime(recent));
   }, [userId, createdAt]);
@@ -91,7 +91,7 @@ export function DiscoverFirstTimeWelcome({
       setCompleted(codes);
       const created = createdAt ? new Date(createdAt).getTime() : 0;
       const recent = !!userId && Date.now() - created < 48 * 60 * 60 * 1000;
-      setFirstTime(recent || codes.length < 3);
+      setFirstTime(codes.length < KICKOFF_CODES.length);
     },
     [userId, createdAt],
   );
