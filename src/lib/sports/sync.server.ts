@@ -54,7 +54,7 @@ export async function syncFixtures(
   // A finished fixture keeps its final score; the provider must not move it back to scheduled or live.
   const rows = fixtures.filter((f) => !finished.has(f.providerRef));
   if (rows.length) await store.upsert(rows);
-  return { ok: true, calls, upserted: rows.length, skipped, competitionKeys: only };
+  return { ok: true, calls, upserted: rows.length, skipped };
 }
 
 /**
@@ -226,5 +226,5 @@ export async function syncResults(
   }
   const rows = [...rowsByRef.values()];
   if (rows.length) await store.upsert(rows);
-  return { ok: true, calls, upserted: rows.length, skipped };
+  return { ok: true, calls, upserted: rows.length, skipped, competitionKeys: only };
 }
