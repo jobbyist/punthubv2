@@ -133,7 +133,7 @@ export function PwaExperience() {
     if (isStandalone()) {
       recordAccepted();
       void import("@/lib/quests").then(({ claimDeviceQuest }) =>
-        claimDeviceQuest("kickoff_install_pwa").then((awarded) => {
+        claimDeviceQuest("install_pwa).then((awarded) => {
           if (awarded > 0) window.dispatchEvent(new Event("puntr:kickoff:refresh"));
         }).catch(() => undefined)
       );
@@ -180,7 +180,7 @@ export function PwaExperience() {
       setShowNotch(false);
       setInstallEvent(null);
       void import("@/lib/quests").then(({ claimDeviceQuest }) =>
-        claimDeviceQuest("kickoff_install_pwa").then((awarded) => {
+        claimDeviceQuest("install_pwa).then((awarded) => {
           if (awarded > 0) window.dispatchEvent(new Event("puntr:kickoff:refresh"));
         }).catch(() => undefined)
       );
