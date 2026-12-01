@@ -61,6 +61,8 @@ export interface TablesStore {
   statuses(): Promise<SyncStatusRow[]>;
   /** Latest kick-off (ms) of a finished match per competition name, for matches since `since`. */
   latestFinished(since: Date): Promise<Map<string, number>>;
+  /** Count finished fixtures in a local competition date window; used to avoid empty season extraction jobs. */
+  finishedFixtureCount?(competition: string, from: Date, to: Date): Promise<number>;
   knownTeams(competition: string): Promise<string[]>;
   completedCounts(competition: string): Promise<Map<string, number>>;
   currentStandings(key: CompetitionKey, season: string): Promise<StandingRow[]>;
@@ -1613,7 +1615,7 @@ async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => D
     return { ok: false, detail: message(e) };
   }
 }
-async function syncSeasonWindow(
+export async function syncSeasonWindow(
   deps: TablesDeps,
   key: CompetitionKey,
   start: string,
@@ -1625,6 +1627,24 @@ async function syncSeasonWindow(
   const from = new Date(`${start}T00:00:00+02:00`);
   const to = new Date(`${end}T23:59:59+02:00`);
   try {
+    const finishedFixtureCount = await deps.store.finishedFixtureCount?.(c.name, from, to);
+    if (finishedFixtureCount === 0) {
+      const meta = {
+        windowStart: start,
+        windowEnd: end,
+        finishedFixtures: 0,
+        skipped: true,
+        reason: "no_finished_fixtures_in_window",
+      };
+      await deps.store.record("season", scope, true, null, meta);
+      return {
+        ok: true,
+        detail: "no finished fixtures in this date window; source extraction skipped",
+        inserted: 0,
+        verified: 0,
+        unverified: 0,
+      };
+    }
     const known = await deps.store.knownTeams(c.name).catch(() => []);
     const queries = seasonQueries(c.name, start, end, known);
     const preferredUrls = seasonArchiveUrls(c.name, start);
