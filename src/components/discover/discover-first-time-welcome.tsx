@@ -5,15 +5,11 @@ import { useSession } from "@/components/session";
 import { KickoffPass } from "@/components/onboarding/kickoff-pass";
 import type { QuestCode } from "@/components/onboarding/kickoff-pass";
 import { supabase } from "@/integrations/supabase/client";
-import { formatDateTime } from "@/lib/format";
+import { LiveMatchCard } from "@/components/match/live-match-card";
+import type { DrawerFixture } from "@/components/match/analytics-drawer";
+import type { FinishedRow, TeamForm } from "@/lib/match/form";
 
-type WelcomeFixture = {
-  id: string;
-  home: string;
-  away: string;
-  competition: string;
-  kickoff_at: string;
-};
+type WelcomeFixture = DrawerFixture;
 
 const db = supabase as unknown as SupabaseClient;
 const KICKOFF_CODES = [
