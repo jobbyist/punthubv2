@@ -261,7 +261,9 @@ export function KickoffPass({
               </h2>
               <p className="mt-1 text-xs text-muted-foreground">
                 {doneCount} of {visibleQuests.length} done ·{" "}
-                {visibleQuests.length > 0 ? Math.round((doneCount / visibleQuests.length) * 100) : 0}%
+                {visibleQuests.length > 0
+                  ? Math.round((doneCount / visibleQuests.length) * 100)
+                  : 0}%
               </p>
             </div>
             <div
