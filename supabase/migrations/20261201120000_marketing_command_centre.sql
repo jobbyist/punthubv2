@@ -230,7 +230,7 @@ using (bucket_id='puntr-marketing' and public.is_admin());
 -- Any meaningful marketing record change creates an event against the Marketing Admin task,
 -- which is already subscribed to by the Platform Updates realtime tracker.
 create or replace function public.log_marketing_platform_update()
-returns trigger language plpgsql security definer set search_path=public as $
+returns trigger language plpgsql security definer set search_path=public as $marketing$
 declare task uuid := '3161d681-fbfe-4fb6-9677-e47449cc6ddd';
 declare row_id text;
 begin
@@ -241,7 +241,7 @@ begin
     jsonb_build_object('table',tg_table_name,'operation',tg_op,'record_id',row_id,'at',now()));
   update public.platform_implementation_tasks set updated_at=now() where id=task;
   if tg_op = 'DELETE' then return old; else return new; end if;
-end $;
+end $marketing$;
 revoke all on function public.log_marketing_platform_update() from public, anon, authenticated;
 
 do $$
