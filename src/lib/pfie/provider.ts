@@ -476,6 +476,26 @@ export function resultsGapMs(sinceKickoffMs: number): number {
  * settlement SLA precisely when source publication is delayed. Broad, non-priority polling keeps
  * its lower-cost age-based back-off.
  */
+export const PRIORITY_RESULT_SEARCH_BATCH_SIZE = 4;
+export const PRIORITY_RESULT_SEARCH_ROTATION_MS = 5 * 60_000;
+
+/**
+ * Rotate the bounded priority-search batch on the same five-minute cadence as
+ * the settlement watchdog. This keeps Parallel usage capped while ensuring
+ * every active target fixture gets a targeted search within each rotation.
+ */
+export function selectTargetedResultBatch<T>(
+  items: readonly T[],
+  nowMs: number,
+  batchSize = PRIORITY_RESULT_SEARCH_BATCH_SIZE,
+): T[] {
+  if (items.length <= batchSize) return [...items];
+  const batchCount = Math.ceil(items.length / batchSize);
+  const batchIndex = Math.floor(nowMs / PRIORITY_RESULT_SEARCH_ROTATION_MS) % batchCount;
+  const start = batchIndex * batchSize;
+  return items.slice(start, start + batchSize);
+}
+
 export function resultsPollingGapMs(
   priority: boolean,
   lookbackAgeMs: number,
@@ -579,8 +599,7 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
         });
       // Search each outstanding fixture separately. Bundling several matches into one
       // query often returns evidence for only one fixture and leaves the others single-source.
-      const targetedResultQueries = targetedMatches
-        .slice(0, 4)
+      const targetedResultQueries = selectTargetedResultBatch(targetedMatches, now().getTime())
         .map((match) => `${competition.name} match report and final score: ${match}`);
       const resultQueries = targetedResultQueries.length
         ? [...targetedResultQueries, ...config.queries.results.slice(0, 1)].slice(0, 5)
