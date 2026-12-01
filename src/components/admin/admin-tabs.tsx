@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
@@ -392,31 +392,54 @@ export function UsersTab() {
   const { t } = useTranslation("admin");
   const [query, setQuery] = useState("");
   const [rows, setRows] = useState<AdminUserRow[] | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [hideId, setHideId] = useState("");
   const [hideWhy, setHideWhy] = useState("");
 
-  useEffect(() => {
-    let active = true;
-    void adminFindUsers({ data: { query: "" } })
-      .then((users) => {
-        if (active) setRows(users ?? []);
-      })
-      .catch(() => {
-        if (active) setRows([]);
-      });
-    return () => {
-      active = false;
-    };
+  const refreshUsers = useCallback(async () => {
+    setLoading(true);
+    setLoadError(false);
+    try {
+      const users = await adminFindUsers({ data: { query: "" } });
+      if (users === null) throw new Error("Admin access check failed");
+      setRows(users);
+      setLastUpdated(new Date());
+    } catch {
+      // Preserve the last successful result rather than showing a misleading empty list.
+      setLoadError(true);
+      toast.error("Could not load accounts. The previous list has been preserved.");
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    void refreshUsers();
+    // Keep the list current while the admin page remains open. Also refresh immediately
+    // when the admin returns to this browser tab after being away.
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") void refreshUsers();
+    }, 30_000);
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") void refreshUsers();
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
+  }, [refreshUsers]);
+
+  const visibleRows = (rows ?? []).filter((u) =>
+    [u.username ?? "", u.email ?? "", u.id].some((value) =>
+      value.toLowerCase().includes(query.trim().toLowerCase()),
+    ),
+  );
 
   async function search(e?: React.FormEvent) {
     e?.preventDefault();
-    try {
-      setRows((await adminFindUsers({ data: { query } })) ?? []);
-    } catch {
-      setRows([]);
-      toast.error("Could not search accounts. Please try again.");
-    }
   }
 
   async function ban(u: AdminUserRow) {
@@ -427,7 +450,7 @@ export function UsersTab() {
         return;
       }
       toast.success(t("users.banDone"));
-      await search();
+      await refreshUsers();
     } catch {
       toast.error(t("users.banError"));
     }
@@ -456,24 +479,41 @@ export function UsersTab() {
   return (
     <div className="space-y-5">
       <section className={panel}>
-        <p className="mb-3 text-sm text-muted-foreground">
-          All Supabase Auth signups appear here, including accounts that have not completed onboarding. Search by username, email or account ID.
-        </p>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-sm text-muted-foreground">
+            All Supabase Auth signups appear here, including accounts that have not completed onboarding.
+            New registrations are checked automatically every 30 seconds.
+          </p>
+          <Button type="button" variant="outline" size="sm" onClick={() => void refreshUsers()} disabled={loading}>
+            {loading ? "Refreshing…" : "Refresh users"}
+          </Button>
+        </div>
         <form onSubmit={(e) => void search(e)} className="flex gap-2">
           <Input
             aria-label={t("users.search")}
-            placeholder="Search username or email"
+            placeholder="Search username, email or account ID"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
           <Button type="submit">{t("users.go")}</Button>
         </form>
-        {rows && rows.length === 0 && (
-          <p className="mt-3 text-sm text-muted-foreground">{t("users.none")}</p>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+          <span>{rows ? `${visibleRows.length} of ${rows.length} accounts` : "Loading accounts…"}</span>
+          <span>{lastUpdated ? `Updated ${formatDateTime(lastUpdated.toISOString())}` : ""}</span>
+        </div>
+        {loadError && (
+          <p role="alert" className="mt-3 text-sm text-destructive">
+            Account refresh failed. The last successfully loaded list is still shown; try Refresh users again.
+          </p>
         )}
-        {rows && rows.length > 0 && (
+        {rows && visibleRows.length === 0 && (
+          <p className="mt-3 text-sm text-muted-foreground">
+            {query.trim() ? "No accounts match this search." : t("users.none")}
+          </p>
+        )}
+        {visibleRows.length > 0 && (
           <ul className="mt-3 divide-y divide-border text-sm">
-            {rows.map((u) => (
+            {visibleRows.map((u) => (
               <li key={u.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">

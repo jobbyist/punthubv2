@@ -286,22 +286,41 @@ export const adminFindUsers = createServerFn({ method: "POST" })
   .handler(async ({ data, context }): Promise<AdminUserRow[] | null> => {
     if (!(await isAdmin(context))) return null;
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: authResult, error: authError } = await supabaseAdmin.auth.admin.listUsers({
-      page: 1,
-      perPage: 1000,
-    });
-    if (authError) throw authError;
-
-    const authUsers = authResult.users ?? [];
+    // Supabase Auth's admin list is paginated. Read every page so accounts never disappear
+    // merely because the project grows beyond the first 1,000 users.
+    const perPage = 1000;
+    const authUsers: Awaited<ReturnType<typeof supabaseAdmin.auth.admin.listUsers>>["data"]["users"] = [];
+    for (let page = 1; ; page += 1) {
+      const { data: authResult, error: authError } = await supabaseAdmin.auth.admin.listUsers({
+        page,
+        perPage,
+      });
+      if (authError) throw authError;
+      const batch = authResult.users ?? [];
+      authUsers.push(...batch);
+      if (batch.length < perPage) break;
+    }
     if (authUsers.length === 0) return [];
-    const ids = authUsers.map((user) => user.id);
-    const { data: profiles, error: profileError } = await supabaseAdmin
-      .from("profiles")
-      .select("id, username, role, is_banned, founding_number")
-      .in("id", ids);
-    if (profileError) throw profileError;
 
-    const profileById = new Map((profiles ?? []).map((profile) => [profile.id, profile] as const));
+    // Keep each PostgREST IN filter comfortably below URL/request-size limits.
+    const profiles: Array<{
+      id: string;
+      username: string | null;
+      role: string;
+      is_banned: boolean;
+      founding_number: number | null;
+    }> = [];
+    for (let offset = 0; offset < authUsers.length; offset += 500) {
+      const ids = authUsers.slice(offset, offset + 500).map((user) => user.id);
+      const { data: batch, error: profileError } = await supabaseAdmin
+        .from("profiles")
+        .select("id, username, role, is_banned, founding_number")
+        .in("id", ids);
+      if (profileError) throw profileError;
+      profiles.push(...(batch ?? []));
+    }
+
+    const profileById = new Map(profiles.map((profile) => [profile.id, profile] as const));
     const rows = authUsers.map((authUser): AdminUserRow => {
       const profile = profileById.get(authUser.id);
       const bannedUntil = (authUser as typeof authUser & { banned_until?: string | null }).banned_until;
@@ -326,7 +345,7 @@ export const adminFindUsers = createServerFn({ method: "POST" })
           ),
         )
       : rows;
-    return filtered.slice(0, 1000);
+    return filtered.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   });
 
 export interface LaunchStatus {
