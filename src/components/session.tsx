@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import type { Session, User } from "@supabase/supabase-js";
 import {
   createContext,
@@ -64,11 +65,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const { locale, setLocale } = useLocale();
 
   // Profile language wins over the cookie and Accept-Language once the profile has loaded.
+  const profileLanguage = profile?.language;
   useEffect(() => {
-    if (profile && profile.language !== locale && isEnabledLocale(profile.language)) {
-      setLocale(profile.language);
+    if (profileLanguage && profileLanguage !== locale && isEnabledLocale(profileLanguage)) {
+      setLocale(profileLanguage);
     }
-  }, [profile?.language, locale, setLocale]);
+  }, [profileLanguage, locale, setLocale]);
 
   const loadProfile = useCallback(async (userId: string | null) => {
     if (!userId) {
