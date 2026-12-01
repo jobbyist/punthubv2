@@ -13,7 +13,7 @@ import { assignOnboardingVariant, trackRetentionCohort, type OnboardingVariant }
 import { trackEvent } from "@/lib/analytics";
 
 export type QuestCode = "follow_team" | "select_bookmaker" | "first_prediction" | "duel_vote" | "kickoff_install_pwa";
-type Quest = { code: QuestCode; title: string; description: string; points: number; href: string; action: string };
+type Quest = { code: QuestCode; title: string; description: string; points: number; href: "/teams" | "/account" | "/fixtures" | "/duels" | "/discover"; action: string };
 type Progress = { quest_code: QuestCode; status: string; points_awarded: number };
 
 const QUESTS: Quest[] = [
@@ -43,6 +43,7 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
   const [dockVisible, setDockVisible] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
   const previousDone = useRef(new Set<QuestCode>());
+  const milestoneTriggered = useRef(false);
   const progressLoaded = useRef(false);
 
   const refresh = useCallback(async () => {
@@ -70,9 +71,11 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
       if (user?.id) trackRetentionCohort(user.created_at, assigned, user.id);
     });
     return () => { live = false; };
-  }, [user?.id, user?.created_at, variant]);
+  }, [user?.id, user?.created_at]);
 
   useEffect(() => {
+    progressLoaded.current = false;
+    previousDone.current = new Set();
     try { setHiddenToday(localStorage.getItem("puntr:kickoff:hidden") === new Date().toDateString()); } catch { /* storage unavailable */ }
     void refresh();
     const onRefresh = () => void refresh();
@@ -92,7 +95,7 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
     const observer = new IntersectionObserver(([entry]) => setDockVisible(!entry?.isIntersecting), { threshold: 0.1 });
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
+  }, [user?.id]);
 
   const visibleQuests = useMemo(
     () => variant === "variant_a" ? QUESTS.filter((q) => q.code !== "select_bookmaker" && q.code !== "duel_vote") : QUESTS,
@@ -129,7 +132,8 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
       const timer = window.setTimeout(() => setExpanded(false), 5000);
       return () => window.clearTimeout(timer);
     }
-    if (doneCount >= 2) {
+    if (doneCount >= 2 && !milestoneTriggered.current) {
+      milestoneTriggered.current = true;
       window.dispatchEvent(new CustomEvent("puntr:pwa:trigger", { detail: { reason: "milestone_2_quests" } }));
     }
   }, [completed, progress, doneCount, visibleQuests.length, onProgressChange, user?.created_at, variant]);
