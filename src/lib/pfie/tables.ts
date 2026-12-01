@@ -260,15 +260,15 @@ export function hasStandingsTableEvidence(text: string): boolean {
   const clean = text.replace(/\\/g, "").replace(/&nbsp;/gi, " ");
   if (parseStandingsMarkdown(clean, 1)?.length) return true;
   const hasStandingsContext =
-    /\\b(?:standings|league table|log table|live table|table|tabelle|classement|classifica|clasificación|clasificacion|tabela)\\b/i.test(clean);
-  // Extractors frequently split table headings across adjacent lines. Check a bounded header
-  // window instead of requiring every column label to be on the same line.
-  const headerWindow = clean.split(/\\r?\\n/).slice(0, 80).join(" ");
-  const hasPosition = /\\b(?:#|pos(?:ition)?|platz|pl|rang|posizione|posición|posicion|posição|posicao)\\b/i.test(headerWindow);
-  const hasRankedRows = /(?:^|\\n)\\s*\\|(?:\\s*\\|)*\\s*\\d{1,2}\\s*\\|/m.test(clean);
-  const hasTeam = /(?:\\bteam\\b|\\bclub\\b|\\bmannschaft\\b|\\bverein\\b|équipe|equipe|\\bsquadra\\b|\\bequipo\\b|\\bequipa\\b|\\btime\\b|\\bclube\\b)/i.test(headerWindow);
-  const hasPoints = /\\b(?:pts|points|pkt|punkte|puntos|punti|pti|pontos)\\b/i.test(headerWindow);
-  const hasPlayed = /\\b(?:played|pld|mp|pl|p|sp|spiele|j|joués|jouees|pg|partite|pj|partidos|jogos)\\b/i.test(headerWindow);
+    /\b(?:standings|league table|log table|live table|table|tabelle|classement|classifica|clasificación|clasificacion|tabela)\b/i.test(clean);
+  // Extractors can place the real table after long navigation, competition menus and page chrome.
+  // Scan the complete bounded extraction rather than only its first 80 lines.
+  const headerWindow = clean.replace(/\r?\n/g, " ");
+  const hasPosition = /\b(?:#|pos(?:ition)?|platz|pl|rang|posizione|posición|posicion|posição|posicao)\b/i.test(headerWindow);
+  const hasRankedRows = /(?:^|\n)\s*\|(?:\s*\|)*\s*\d{1,2}\s*\|/m.test(clean);
+  const hasTeam = /(?:\bteam\b|\bclub\b|\bmannschaft\b|\bverein\b|équipe|equipe|\bsquadra\b|\bequipo\b|\bequipa\b|\btime\b|\bclube\b)/i.test(headerWindow);
+  const hasPoints = /\b(?:pts|points|pkt|punkte|puntos|punti|pti|pontos)\b/i.test(headerWindow);
+  const hasPlayed = /\b(?:played|pld|mp|pl|p|sp|spiele|j|joués|jouees|pg|partite|pj|partidos|jogos)\b/i.test(headerWindow);
   // Some official tables omit a position-column label but still include numbered rows.
   return hasStandingsContext && (hasPosition || hasRankedRows) && hasTeam && hasPoints && hasPlayed;
 }
