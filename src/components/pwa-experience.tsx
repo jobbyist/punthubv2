@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Apple, BellRing, Check, ChevronLeft, Download, LockKeyhole, Plus, Share2,
-  Smartphone, Swords, X, Zap,
+  Smartphone, Swords, Trophy, X, Zap,
 } from "lucide-react";
 
 import { useConsentBannerPending, useOverlaySlot } from "@/hooks/use-overlay-slot";
@@ -117,7 +117,14 @@ export function PwaExperience() {
   }, []);
 
   useEffect(() => {
-    if (isStandalone()) return;
+    if (isStandalone()) {
+      void import("@/lib/quests").then(({ claimDeviceQuest }) =>
+        claimDeviceQuest("kickoff_install_pwa").then((awarded) => {
+          if (awarded > 0) window.dispatchEvent(new Event("puntr:kickoff:refresh"));
+        }).catch(() => undefined)
+      );
+      return;
+    }
     const iosDevice = isIosSafari();
     setIos(iosDevice);
 
@@ -409,6 +416,11 @@ export function PwaExperience() {
                   </div>
                   <DrawerTitle className="font-display text-[22px] font-extrabold leading-tight tracking-tight text-foreground sm:text-2xl">{t("pwa.drawer.title")}</DrawerTitle>
                   <DrawerDescription className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">{t("pwa.drawer.subtitle")}</DrawerDescription>
+                  <ul className="mt-4 grid gap-2 text-xs text-muted-foreground sm:grid-cols-3">
+                    <li className="flex items-start gap-2 rounded-lg border border-border bg-card p-3"><Zap className="mt-0.5 size-4 shrink-0 text-primary" />Instant match intelligence and kickoff alerts</li>
+                    <li className="flex items-start gap-2 rounded-lg border border-border bg-card p-3"><LockKeyhole className="mt-0.5 size-4 shrink-0 text-primary" />Offline access to your locked predictions</li>
+                    <li className="flex items-start gap-2 rounded-lg border border-border bg-card p-3"><Trophy className="mt-0.5 size-4 shrink-0 text-primary" />Quick one-tap lock from your home screen</li>
+                  </ul>
                 </DrawerHeader>
 
                 <section className="mt-5" aria-label={t("pwa.drawer.featuresLabel")}>
