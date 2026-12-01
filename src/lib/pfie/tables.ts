@@ -261,16 +261,14 @@ export function hasStandingsTableEvidence(text: string): boolean {
   if (parseStandingsMarkdown(clean, 1)?.length) return true;
   const hasStandingsContext =
     /\\b(?:standings|league table|log table|live table|table|tabelle|classement|classifica|clasificación|clasificacion|tabela)\\b/i.test(clean);
-  // Keep the original English evidence rule (column labels may be spread across extracted lines).
-  const englishHeader =
-    /(?:^|\\n)\\s*\\|?\\s*(?:#|pos(?:ition)?)\\s*\\|?\\s*(?:team|club)\\b/im.test(clean) ||
-    /(?:^|\\n)\\s*(?:pos(?:ition)?|#)\\s+(?:team|club)\\b/im.test(clean);
-  // Local publishers use native-language labels for position and club/team columns.
-  const localizedHeader =
-    /(?:^|\\n)\\s*(?:platz|pl|pos|rang|posizione|posición|posicion|posição|posicao)\\b[^\\n]{0,160}(?:\\bteam\\b|\\bclub\\b|\\bmannschaft\\b|\\bverein\\b|équipe|equipe|\\bsquadra\\b|\\bequipo\\b|\\bequipa\\b|\\btime\\b|\\bclube\\b)/im.test(clean);
-  const hasPoints = /\\b(?:pts|points|pkt|punkte|puntos|punti|pti|pontos)\\b/i.test(clean);
-  const hasPlayed = /\\b(?:played|pld|mp|pl|p|sp|spiele|j|joués|jouees|pg|partite|pj|partidos|jogos)\\b/i.test(clean);
-  return hasStandingsContext && (englishHeader || localizedHeader) && hasPoints && hasPlayed;
+  // Extractors frequently split table headings across adjacent lines. Check a bounded header
+  // window instead of requiring every column label to be on the same line.
+  const headerWindow = clean.split(/\\r?\\n/).slice(0, 80).join(" ");
+  const hasPosition = /\\b(?:#|pos(?:ition)?|platz|pl|rang|posizione|posición|posicion|posição|posicao)\\b/i.test(headerWindow);
+  const hasTeam = /(?:\\bteam\\b|\\bclub\\b|\\bmannschaft\\b|\\bverein\\b|équipe|equipe|\\bsquadra\\b|\\bequipo\\b|\\bequipa\\b|\\btime\\b|\\bclube\\b)/i.test(headerWindow);
+  const hasPoints = /\\b(?:pts|points|pkt|punkte|puntos|punti|pti|pontos)\\b/i.test(headerWindow);
+  const hasPlayed = /\\b(?:played|pld|mp|pl|p|sp|spiele|j|joués|jouees|pg|partite|pj|partidos|jogos)\\b/i.test(headerWindow);
+  return hasPosition && hasTeam && hasPoints && hasPlayed && (hasStandingsContext || hasPosition);
 }
 function historySourceDiagnostics(sources: PfieSource[]): Record<string, unknown>[] {
   return sources.map((source) => {
