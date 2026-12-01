@@ -7,7 +7,7 @@ export const Route=createFileRoute("/api/cron/service-status")({server:{handlers
  const {supabaseAdmin}=await import("@/integrations/supabase/client.server");const db=supabaseAdmin as unknown as SupabaseClient;
  const origin=new URL(request.url).origin;
  const web=await fetch(origin,{method:"HEAD",signal:AbortSignal.timeout(12000)}).then(r=>r.ok).catch(()=>false);
- const {data:rows,error}=await db.from("service_status").select("service_key,status,manual_status,manual_message");
+ const {data:rows,error}=await db.from("service_status").select("service_key,status,manual_status,manual_message,last_checked_at");
  if(error||!rows)return Response.json({ok:false,error:"status_store_unavailable"},{status:500});
  const existing=new Map(rows.map(r=>[r.service_key,r]));const results=[];
  for(const service of SERVICE_STATUS_CATALOGUE){
@@ -23,12 +23,13 @@ export const Route=createFileRoute("/api/cron/service-status")({server:{handlers
   const effective=(current.manual_status??automatic) as ServiceState;
   const effectiveMessage=current.manual_status?(current.manual_message??"Manually set by Puntr administrators"):message;
   const changed=current.status!==effective;
+  const initialCheck=!current.last_checked_at;
   const now=new Date().toISOString();
   const {error:updateError}=await db.from("service_status").update({status:effective,description:effectiveMessage,last_checked_at:now,updated_at:now,check_details:detail}).eq("service_key",service.key);
   if(updateError){results.push({service:service.key,ok:false,error:updateError.message});continue;}
   if(changed){
    await db.from("service_status_events").insert({service_key:service.key,previous_status:current.status,new_status:effective,message:effectiveMessage,source:"automated"});
-   await db.from("notifications").insert({title:service.name+" status update",message:service.name+" is now "+effective+". "+effectiveMessage+" View the System Status page for details.",category:"Product",target_url:"/status",audience:"all",published_at:now});
+   if(!initialCheck) await db.from("notifications").insert({title:service.name+" status update",message:service.name+" is now "+effective+". "+effectiveMessage+" View the System Status page for details.",category:"Product",target_url:"/status",audience:"all",published_at:now});
   }
   results.push({service:service.key,status:effective,changed});
  }
