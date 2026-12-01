@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   isConfirmedNoMatchesInWindow,
@@ -15,6 +15,7 @@ import {
   cleanStandingsMarkdown,
   MAX_STANDINGS_SOURCE_LIMIT,
   seasonQueries,
+  syncSeasonWindow,
 } from "./tables";
 import { parseStandingsMarkdown, validateTables, STANDINGS_COMPETITIONS } from "./standings";
 import type { PfieSource } from "./types";
@@ -413,5 +414,34 @@ describe("Flashscore history result evidence", () => {
   });
   it("still rejects standings goal-difference rows without dated result rounds", () => {
     expect(hasHistoryResultEvidence("Premier League Table Wrexham 17 -1 22 Pts 35 Form")).toBe(false);
+  });
+});
+
+
+describe("fixture-aware season verification", () => {
+  it("records empty fixture windows as successful skips without spending extraction credits", async () => {
+    const finishedFixtureCount = vi.fn().mockResolvedValue(0);
+    const record = vi.fn().mockResolvedValue(undefined);
+    const deps = { store: { finishedFixtureCount, record } } as never;
+    const result = await syncSeasonWindow(
+      deps,
+      "ucl",
+      "2026-08-01",
+      "2026-08-07",
+      () => new Date("2026-12-01T00:00:00.000Z"),
+    );
+    expect(result.ok).toBe(true);
+    expect(finishedFixtureCount).toHaveBeenCalledWith(
+      "UEFA Champions League",
+      expect.any(Date),
+      expect.any(Date),
+    );
+    expect(record).toHaveBeenCalledWith(
+      "season",
+      "ucl:2026-08-01",
+      true,
+      null,
+      expect.objectContaining({ finishedFixtures: 0, reason: "no_finished_fixtures_in_window" }),
+    );
   });
 });
