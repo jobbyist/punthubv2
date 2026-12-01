@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useSession } from "@/components/session";
 import {
   Apple, BellRing, Check, ChevronLeft, Download, LockKeyhole, Plus, Share2,
   Smartphone, Swords, Trophy, X, Zap,
@@ -45,6 +46,7 @@ const FEATURES = [
 
 export function PwaExperience() {
   const { t } = useTranslation("common");
+  const { user } = useSession();
   const [installEvent, setInstallEvent] = useState<InstallPromptEvent | null>(null);
   const [showPrompt, setShowPrompt] = useState(false);
   const [showNotch, setShowNotch] = useState(false);
@@ -225,7 +227,7 @@ export function PwaExperience() {
       window.removeEventListener("puntr:pwa:trigger", onMilestone);
       window.removeEventListener("appinstalled", onInstalled);
     };
-  }, [blocked, consentPending]);
+  }, [blocked, consentPending, user?.id]);
 
   const snooze = () => {
     trackEvent("pwa_prompt_action", { outcome: "dismissed", variant: getOnboardingVariant() });
