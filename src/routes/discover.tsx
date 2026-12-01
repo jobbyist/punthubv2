@@ -94,10 +94,13 @@ function Predictions() {
   const { fixtures } = Route.useLoaderData();
   const [firstTimeWelcome, setFirstTimeWelcome] = useState(false);
   const [activationComplete, setActivationComplete] = useState(false);
-  const handleWelcomeState = useCallback((state: { firstTime: boolean; activationComplete: boolean }) => {
-    setFirstTimeWelcome(state.firstTime);
-    setActivationComplete(state.activationComplete);
-  }, []);
+  const handleWelcomeState = useCallback(
+    (state: { firstTime: boolean; activationComplete: boolean }) => {
+      setFirstTimeWelcome(state.firstTime);
+      setActivationComplete(state.activationComplete);
+    },
+    [],
+  );
   const { sport, competition, when } = Route.useSearch();
   const now = useNow(60_000);
   const todayKey = now ? saDayKey(now) : null;
@@ -142,7 +145,12 @@ function Predictions() {
   return (
     <AppShell>
       {/* PWA start page: greeting, one clear next step and a live snapshot, then every destination one tap away. */}
-      <DiscoverFirstTimeWelcome onStateChange={handleWelcomeState} fixtures={fixtures} forms={forms} rows={rows} />
+      <DiscoverFirstTimeWelcome
+        onStateChange={handleWelcomeState}
+        fixtures={fixtures}
+        forms={forms}
+        rows={rows}
+      />
       {!firstTimeWelcome && <DiscoverHero fixtures={fixtures} now={now} />}
       {(!firstTimeWelcome || activationComplete) && (
         <>
