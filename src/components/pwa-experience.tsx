@@ -56,7 +56,8 @@ export function PwaExperience() {
   installRef.current = installEvent;
   const consentPending = useConsentBannerPending();
   const { bottom, blocked } = useOverlaySlot(showPrompt || showNotch);
-  // Vaul itself locks body scrolling while open; ignore that self-lock, but still respect other overlays before opening.\n  const quiet = consentPending || (blocked && !showPrompt);
+  // Vaul itself locks body scrolling while open; ignore that self-lock, but still respect other overlays before opening.
+  const quiet = consentPending || (blocked && !showPrompt);
 
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
