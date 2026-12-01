@@ -408,6 +408,25 @@ describe("validateTables", () => {
     expect(result.tables[0]?.rows.map((row) => row.team)).toEqual(knownTeams);
   });
 
+  it("matches German team names when the publisher prints statistics on the same line", () => {
+    const knownTeams = ["Bayern Munich", "Union Berlin", "Borussia Dortmund", "RB Leipzig"];
+    const rows: RawStandingRow[] = [
+      { source: 1, position: 1, team: "Bayern Munich", played: 10, won: 8, drawn: 1, lost: 1, goalsFor: 20, goalsAgainst: 5, points: 25, quote: "Bayern Munich 10 8 1 1 20 5 25", tableDate: null, tableDateQuote: null },
+      { source: 1, position: 2, team: "Union Berlin", played: 10, won: 6, drawn: 2, lost: 2, goalsFor: 18, goalsAgainst: 10, points: 20, quote: "Union Berlin 10 6 2 2 18 10 8 20", tableDate: null, tableDateQuote: null },
+      { source: 1, position: 3, team: "Borussia Dortmund", played: 10, won: 5, drawn: 3, lost: 2, goalsFor: 17, goalsAgainst: 11, points: 18, quote: "Borussia Dortmund 10 5 3 2 17 11 6 18", tableDate: null, tableDateQuote: null },
+      { source: 1, position: 4, team: "RB Leipzig", played: 10, won: 4, drawn: 2, lost: 4, goalsFor: 15, goalsAgainst: 13, points: 14, quote: "RB Leipzig 10 4 2 4 15 13 2 14", tableDate: null, tableDateQuote: null },
+    ];
+    const source = page("bundesliga.com", "official", 1, [
+      "1 FC Bayern München 10 8 1 1 20 5 15 25",
+      "2 1. FC Union Berlin 10 6 2 2 18 10 8 20",
+      "3 Borussia Dortmund 10 5 3 2 17 11 6 18",
+      "4 RB Leipzig 10 4 2 4 15 13 2 14",
+    ]);
+    const result = validateTables(rows, [source], 4, knownTeams);
+    expect(result.rejected).toEqual([]);
+    expect(result.tables[0]?.rows.map((row) => row.team)).toEqual(knownTeams);
+  });
+
   it("accepts source-published points below the WDL total when a deduction is applied", () => {
     const deductionQuote = "1 Alpha FC 10 7 2 1 20 8 20";
     const sourceLines = lines.map((line) =>
@@ -2139,6 +2158,20 @@ describe("official standings extraction layouts", () => {
       position: 1, team: "Real Madrid", played: 15, won: 12, drawn: 2, lost: 1,
       goalsFor: 35, goalsAgainst: 10, points: 38,
     });
+  });
+
+  it("handles intervening badge cells and point deductions in vertical official tables", () => {
+    const knownTeams = ["Bayern Munich", "Union Berlin", "Borussia Dortmund", "RB Leipzig"];
+    const source = [
+      "Position", "Team", "Played", "Won", "Drawn", "Lost", "GF", "GA", "GD", "Pts",
+      "1", "TEAM BADGE", "Bayern München", "10", "8", "1", "1", "20", "5", "15", "24",
+      "2", "TEAM BADGE", "1. FC Union Berlin", "10", "6", "2", "2", "18", "10", "8", "20",
+      "3", "TEAM BADGE", "Borussia Dortmund", "10", "5", "3", "2", "17", "11", "6", "18",
+      "4", "TEAM BADGE", "RB Leipzig", "10", "4", "2", "4", "15", "13", "2", "14",
+    ].join("\n");
+    const rows = parseStandingsMarkdown(source, 1, knownTeams);
+    expect(rows).toHaveLength(4);
+    expect(rows?.[0]).toMatchObject({ position: 1, team: "Bayern Munich", points: 24 });
   });
 
   it("reconstructs complete rows from one-cell-per-line official table text", () => {
