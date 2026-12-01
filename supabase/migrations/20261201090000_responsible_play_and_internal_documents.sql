@@ -81,8 +81,8 @@ begin
   if exists(select 1 from public.responsible_play_restrictions where user_id=v_uid and status in ('active','reinstatement_requested')) then
     raise exception 'restriction_already_active';
   end if;
-  insert into public.responsible_play_restrictions(user_id,kind,ends_at)
-  values(v_uid,p_kind,v_end) returning id into v_id;
+  insert into public.responsible_play_restrictions(user_id,kind,ends_at,reinstatement_eligible_at)
+  values(v_uid,p_kind,v_end,v_eligible) returning id into v_id;
   update public.profiles set responsible_play_locked=true,
     responsible_play_lock_reason=p_kind, responsible_play_locked_until=v_end
   where id=v_uid;
