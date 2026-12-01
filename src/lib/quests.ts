@@ -114,7 +114,7 @@ export function runningInstalled(): boolean {
 }
 
 export async function claimDeviceQuest(
-  code: "install_app" | "push_notifications",
+  code: "install_app" | "push_notifications" | "kickoff_install_pwa",
 ): Promise<number> {
   const { data, error } = await supabase.rpc("quest_claim_device", { p_code: code });
   if (error) throw error;
