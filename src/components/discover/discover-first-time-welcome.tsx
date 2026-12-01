@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { supabase } from "@/integrations/supabase/client";
+import { formatDateTime } from "@/lib/format";
 import { useSession } from "@/components/session";
 import { KickoffPass } from "@/components/onboarding/kickoff-pass";
 import type { QuestCode } from "@/components/onboarding/kickoff-pass";
 
-export function DiscoverFirstTimeWelcome({
+type WelcomeFixture = { id: string; home: string; away: string; competition: string; kickoff_at: string };\nconst db = supabase as unknown as SupabaseClient;\n\nexport function DiscoverFirstTimeWelcome({
   onStateChange,
 }: {
   onStateChange?: (state: { firstTime: boolean; activationComplete: boolean }) => void;
@@ -11,7 +14,7 @@ export function DiscoverFirstTimeWelcome({
   const { user, profile } = useSession();
   const [ready, setReady] = useState(false);
   const [firstTime, setFirstTime] = useState(false);
-  const [completed, setCompleted] = useState<QuestCode[]>([]);
+  const [completed, setCompleted] = useState<QuestCode[]>([]);\n  const [followedTeam, setFollowedTeam] = useState<string | null>(null);\n  const [preferredBookmaker, setPreferredBookmaker] = useState<string | null>(null);
 
   useEffect(() => {
     setReady(true);
