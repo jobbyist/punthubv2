@@ -1825,7 +1825,7 @@ describe("cup history source attribution", () => {
 describe("official standings fallback", () => {
   it("uses two independent full-table sources when the official table is incomplete", () => {
     const teamNames = Array.from({ length: 20 }, (_, index) =>
-      `Club ${String(index + 1).padStart(2, "0")}`,
+      `Club ${String.fromCharCode(65 + index)}`,
     );
     const makeRows = (source: number, count: number): RawStandingRow[] =>
       teamNames.slice(0, count).map((team, index) => {
