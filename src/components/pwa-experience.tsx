@@ -243,7 +243,7 @@ export function PwaExperience() {
   };
 
   useEffect(() => {
-    if (!showPrompt || showIosGuide) return;
+    if (!showPrompt || showIosGuide || quiet) return;
     const interval = window.setInterval(() => {
       const node = carouselRef.current;
       if (!node || node.children.length === 0) return;
@@ -257,7 +257,7 @@ export function PwaExperience() {
       });
     }, 3500);
     return () => window.clearInterval(interval);
-  }, [showPrompt, showIosGuide]);
+  }, [showPrompt, showIosGuide, quiet]);
 
   const onCarouselScroll = () => {
     const node = carouselRef.current;
