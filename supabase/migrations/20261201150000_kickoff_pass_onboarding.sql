@@ -26,7 +26,7 @@ values
   ('select_bookmaker','Set preferred bookmaker','Choose a bookmaker to tailor odds comparisons. No account creation or registration is required.','account','auto',50,'/account',102,true,false),
   ('first_prediction','Lock your first pick','Submit your first match prediction and start building your record.','account','auto',150,'/discover',103,true,false),
   ('duel_vote','Cast a community duel vote','Vote in an active community Head-to-Head Duel Showdown.','account','auto',50,'/duels',104,true,false),
-  ('kickoff_install_pwa','Add Puntr to your home screen','Install Puntr and open it from your home screen.','app','device',100,null,105,true,false)
+  ('install_pwa','Add Puntr to your home screen','Install Puntr and open it from your home screen.','app','device',100,null,105,true,false)
 on conflict (code) do update set
   title = excluded.title,
   description = excluded.description,
