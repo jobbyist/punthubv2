@@ -121,16 +121,19 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const userId = session?.user.id ?? null;
+  const activeUserId = session?.user?.id;
+  const activeUserCreatedAt = session?.user?.created_at;
+  const onboardingExperiment = session?.user?.user_metadata?.["onboarding_experiment"];
+  const onboardingVariant = session?.user?.user_metadata?.["onboarding_variant"];
   useEffect(() => {
-    const activeUser = session?.user;
-    if (!activeUser) return;
-    void assignOnboardingVariant(activeUser.id, {
-      onboarding_experiment: activeUser.user_metadata["onboarding_experiment"],
-      onboarding_variant: activeUser.user_metadata["onboarding_variant"],
+    if (!activeUserId || !activeUserCreatedAt) return;
+    void assignOnboardingVariant(activeUserId, {
+      onboarding_experiment: onboardingExperiment,
+      onboarding_variant: onboardingVariant,
     }).then((variant) => {
-      trackRetentionCohort(activeUser.created_at, variant, activeUser.id);
+      trackRetentionCohort(activeUserCreatedAt, variant, activeUserId);
     });
-  }, [session?.user?.id, session?.user?.created_at, session?.user?.user_metadata?.onboarding_experiment, session?.user?.user_metadata?.onboarding_variant]);
+  }, [activeUserId, activeUserCreatedAt, onboardingExperiment, onboardingVariant]);
   useEffect(() => {
     if (!userId) return;
     const choice = readConsent();
