@@ -2,10 +2,11 @@ import { TipsterUnlockProgress } from "@/components/tipster-support/unlock-progr
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "motion/react";
-import { Fragment } from "react";
+import { Fragment, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AppShell } from "@/components/layout/app-shell";
+import { DiscoverFirstTimeWelcome } from "@/components/discover/discover-first-time-welcome";
 import { DiscoverHero } from "@/components/discover/discover-hero";
 import { ForYou } from "@/components/discover/for-you";
 import { GuestStart } from "@/components/discover/guest-start";
@@ -91,6 +92,12 @@ function Predictions() {
   const { t: tm } = useTranslation("matchcard");
   const navigate = useNavigate({ from: "/discover" });
   const { fixtures } = Route.useLoaderData();
+  const [firstTimeWelcome, setFirstTimeWelcome] = useState(false);
+  const [activationComplete, setActivationComplete] = useState(false);
+  const handleWelcomeState = useCallback((state: { firstTime: boolean; activationComplete: boolean }) => {
+    setFirstTimeWelcome(state.firstTime);
+    setActivationComplete(state.activationComplete);
+  }, []);
   const { sport, competition, when } = Route.useSearch();
   const now = useNow(60_000);
   const todayKey = now ? saDayKey(now) : null;
@@ -135,11 +142,16 @@ function Predictions() {
   return (
     <AppShell>
       {/* PWA start page: greeting, one clear next step and a live snapshot, then every destination one tap away. */}
-      <DiscoverHero fixtures={fixtures} now={now} />
-      <GuestStart />
-      <QuickActions liveCount={fixtures.filter((f) => f.status === "live").length} />
-      <ForYou fixtures={fixtures} />
-      <TipsterUnlockProgress compact className="mb-8" />
+      <DiscoverFirstTimeWelcome onStateChange={handleWelcomeState} />
+      {!firstTimeWelcome && <DiscoverHero fixtures={fixtures} now={now} />}
+      {(!firstTimeWelcome || activationComplete) && (
+        <>
+          <GuestStart />
+          <QuickActions liveCount={fixtures.filter((f) => f.status === "live").length} />
+          <ForYou fixtures={fixtures} />
+          <TipsterUnlockProgress compact className="mb-8" />
+        </>
+      )}
       <div className="mb-3 flex items-end justify-between gap-3">
         <h2 className="text-xl sm:text-2xl">{t("hub.next.title")}</h2>
         <Link
@@ -236,21 +248,28 @@ function Predictions() {
         </div>
       )}
 
-      <div className="mt-12">
-        <LeagueRail fixtures={fixtures} />
-      </div>
-
-      <div className="grid gap-4 lg:grid-cols-2">
-        <SlipConverterPromo />
-        <FantasyArenaPromo />
-      </div>
+      {(!firstTimeWelcome || activationComplete) && (
+        <>
+          <div className="mt-12">
+            <LeagueRail fixtures={fixtures} />
+          </div>
+          <div className="grid gap-4 lg:grid-cols-2">
+            <SlipConverterPromo />
+            <FantasyArenaPromo />
+          </div>
+        </>
+      )}
 
       <div className="mt-8 grid gap-4 lg:grid-cols-2">
-        <LatestResults />
-        <TableSnapshot />
         <DuelsTeaser />
-        <LeadersTeaser />
-        <NewsroomTeaser />
+        {(!firstTimeWelcome || activationComplete) && (
+          <>
+            <LatestResults />
+            <TableSnapshot />
+            <LeadersTeaser />
+            <NewsroomTeaser />
+          </>
+        )}
       </div>
 
       <p className="mt-6 text-xs text-muted-foreground">{t("note")}</p>
