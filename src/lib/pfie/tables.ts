@@ -1361,6 +1361,93 @@ async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => D
         chosenTables = chooseTables(validation.tables, cfg.groups);
       }
     }
+    if (
+      !chosenTables &&
+      ESPN_STANDINGS_LEAGUES[key] &&
+      !sources.some((source) => independentSourceKey(source.domain) === "espn.com")
+    ) {
+      const espnSource = await fetchEspnStandingsSource(
+        key,
+        season,
+        sources.length + 1,
+        cfg.teams,
+        now,
+      );
+      if (espnSource) {
+        const espnParsed = stampPageDate(
+          parseStandingsMarkdown(espnSource.text, espnSource.index, known),
+          espnSource,
+        );
+        const espnValidation = espnParsed
+          ? validateTables(
+              espnParsed,
+              [espnSource],
+              cfg.teams,
+              known,
+              now(),
+              key === "ucl",
+              cfg.groups,
+              cfg.teamsPerGroup ?? cfg.teams,
+              cfg.groupTeamRanges,
+            )
+          : {
+              ...validateTables(
+                [],
+                [espnSource],
+                cfg.teams,
+                known,
+                now(),
+                key === "ucl",
+                cfg.groups,
+                cfg.teamsPerGroup ?? cfg.teams,
+                cfg.groupTeamRanges,
+              ),
+              rejected: [{ source: espnSource.index, reason: "invalid_espn_standings_table" }],
+            };
+        if (espnParsed && espnValidation.tables.length > 0) {
+          sources = [...sources, espnSource];
+          raw = [...raw, ...espnParsed];
+          validation = validateTables(
+            raw,
+            sources,
+            cfg.teams,
+            known,
+            now(),
+            key === "ucl",
+            cfg.groups,
+            cfg.teamsPerGroup ?? cfg.teams,
+            cfg.groupTeamRanges,
+          );
+          sourceDiagnostics = validation.tables.map((table) => ({
+            domain: table.source.domain,
+            url: table.source.url,
+            group: table.group ?? null,
+            tableDate: table.tableDate ?? null,
+            rowCount: table.rows.length,
+            rows: table.rows.map((row) => ({
+              position: row.position,
+              team: row.team,
+              played: row.played,
+              won: row.won,
+              drawn: row.drawn,
+              lost: row.lost,
+              goalsFor: row.goalsFor,
+              goalsAgainst: row.goalsAgainst,
+              points: row.points,
+            })),
+          }));
+          chosenTables = chooseTables(validation.tables, cfg.groups);
+        } else {
+          const reason =
+            espnValidation.rejected.map((item) => item.reason).join(";") ||
+            "incomplete_espn_standings_table";
+          sourceFailures.push(`espn.com:${reason}`);
+        }
+      } else {
+        sourceFailures.push("espn_standings_unavailable");
+      }
+    }
+
     if (!chosenTables) {
       // A missing official page must not prevent a bounded trusted-source fallback.
       // Exclude publishers already attempted, using canonical identity rather than raw hostnames.
