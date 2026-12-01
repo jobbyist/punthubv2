@@ -309,13 +309,11 @@ begin
   update public.league_standings set
    won=won+((v_new_home_points=3)::int-(v_old_home_points=3)::int),drawn=drawn+((v_new_home_points=1)::int-(v_old_home_points=1)::int),lost=lost+((v_new_home_points=0)::int-(v_old_home_points=0)::int),
    goals_for=goals_for+(v_row.home_score-v_row.applied_home_score),goals_against=goals_against+(v_row.away_score-v_row.applied_away_score),
-   goal_diff=(goals_for+(v_row.home_score-v_row.applied_home_score))-(goals_against+(v_row.away_score-v_row.applied_away_score)),
    points=points+(v_new_home_points-v_old_home_points),updated_at=v_now
   where competition_key=p_competition_key and season=v_season and team=v_row.home_team;
   update public.league_standings set
    won=won+((v_new_away_points=3)::int-(v_old_away_points=3)::int),drawn=drawn+((v_new_away_points=1)::int-(v_old_away_points=1)::int),lost=lost+((v_new_away_points=0)::int-(v_old_away_points=0)::int),
    goals_for=goals_for+(v_row.away_score-v_row.applied_away_score),goals_against=goals_against+(v_row.home_score-v_row.applied_home_score),
-   goal_diff=(goals_for+(v_row.away_score-v_row.applied_away_score))-(goals_against+(v_row.home_score-v_row.applied_home_score)),
    points=points+(v_new_away_points-v_old_away_points),updated_at=v_now
   where competition_key=p_competition_key and season=v_season and team=v_row.away_team;
   update public.standings_applied set home_team=v_row.home_team,away_team=v_row.away_team,applied_home_score=v_row.home_score,applied_away_score=v_row.away_score,needs_refresh=false,applied_at=v_now where fixture_id=v_row.fixture_id;
