@@ -115,7 +115,7 @@ export function DiscoverFirstTimeWelcome({
         Your matchday starts here
       </p>
       <h1 className="mt-2 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
-        Welcome to Puntr, {profile.display_name || "Punter"}.
+        Welcome to Puntr, {profile.display_name || "Punter"} 🇿🇦.
       </h1>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
         Your sports intelligence hub is ready. Follow your club and lock your first prediction to
