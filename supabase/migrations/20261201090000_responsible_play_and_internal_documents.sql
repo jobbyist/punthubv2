@@ -66,7 +66,7 @@ create or replace function public.start_responsible_play_restriction(p_kind text
 returns uuid language plpgsql security definer
 set search_path = public, pg_temp
 as $$
-declare v_uid uuid := auth.uid(); v_end timestamptz; v_id uuid;
+declare v_uid uuid := auth.uid(); v_end timestamptz; v_eligible timestamptz; v_id uuid;
 begin
   if v_uid is null then raise exception 'not_authenticated'; end if;
   if p_kind not in ('self_exclusion','take_a_break') then raise exception 'invalid_kind'; end if;
@@ -77,7 +77,7 @@ begin
     if p_duration not in (1,7,30) then raise exception 'invalid_duration'; end if;
     v_end := now() + make_interval(days => p_duration);
   end if;
-  if not exists(select 1 from public.profiles where id=v_uid) then raise exception 'profile_required'; end if;
+  v_eligible := coalesce(v_end, now() + interval '6 months');\n  if not exists(select 1 from public.profiles where id=v_uid) then raise exception 'profile_required'; end if;
   if exists(select 1 from public.responsible_play_restrictions where user_id=v_uid and status in ('active','reinstatement_requested')) then
     raise exception 'restriction_already_active';
   end if;
@@ -101,7 +101,7 @@ begin
   if v_uid is null then raise exception 'not_authenticated'; end if;
   update public.responsible_play_restrictions
   set status='reinstatement_requested', reinstatement_requested_at=now()
-  where user_id=v_uid and status='active' and (ends_at is null or ends_at <= now())
+  where user_id=v_uid and status='active' and reinstatement_eligible_at <= now()
   returning id into v_id;
   if v_id is null then raise exception 'not_eligible_for_reinstatement'; end if;
   return v_id;
@@ -189,7 +189,7 @@ begin
   select * into v_request from public.responsible_play_restrictions
     where id=p_request_id for update;
   if not found or v_request.status<>'reinstatement_requested' then raise exception 'review_not_pending'; end if;
-  if v_request.ends_at is not null and v_request.ends_at>now() then raise exception 'restriction_period_active'; end if;
+  if v_request.reinstatement_eligible_at is not null and v_request.reinstatement_eligible_at>now() then raise exception 'restriction_period_active'; end if;
   if p_approve then
     update public.profiles set responsible_play_locked=false,
       responsible_play_lock_reason=null,responsible_play_locked_until=null
