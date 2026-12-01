@@ -1050,7 +1050,9 @@
       "pfie": "PFIE 3.0",
       "pfieDescription": "Separate fantasy intelligence, verified learning data, model evaluation and usage controls.",
       "release": "Production release",
-      "releaseDescription": "QA, legal sign-off, private beta, deployment, smoke tests and the sports-category release dependency."
+      "releaseDescription": "QA, legal sign-off, private beta, deployment, smoke tests and the sports-category release dependency.",
+      "admin": "Admin & trust controls",
+      "adminDescription": "Arena operations, audit trails, moderation, dispute handling, responsible-play controls and PFIE operational visibility."
     },
     "pointsGateTitle": "PuntPoints stakes — disabled pending written legal approval",
     "pointsGateBody": "Arena Points remain separate from the real PuntPoints wallet. No PuntPoints staking, cash prizes or cash-equivalent mechanic should be enabled until South African legal advice and product-policy approval are recorded.",
