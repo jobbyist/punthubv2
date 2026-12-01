@@ -561,7 +561,12 @@ export function parseStandingsMarkdown(text: string, source: number, knownTeams:
         .replace(/^\\?\*\s*/, "")
         .trim();
       const compactTeamKey = (value: string) =>
-        value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        value
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .replace(/\bmunich\b/g, "munchen")
+          .replace(/[^a-z0-9]/g, "");
       const compactCell = compactTeamKey(rawTeam);
       const matchedTeam = knownTeams
         .map((name) => ({ name, key: compactTeamKey(name) }))
