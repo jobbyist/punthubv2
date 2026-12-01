@@ -2102,6 +2102,44 @@ describe("plain-text live standings source layouts", () => {
   });
 });
 
+describe("official standings extraction layouts", () => {
+  it("reconstructs La Liga rows when crest codes and club names occupy separate cells", () => {
+    const knownTeams = ["Real Madrid", "Barcelona", "Atletico Madrid", "Girona"];
+    const source = [
+      "| Pos | Team | P | W | D | L | GF | GA | GD | Pts |",
+      "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+      "| 1 | RMA | Real Madrid | 15 | 12 | 2 | 1 | 35 | 10 | 25 | 38 |",
+      "| 2 | BAR | Barcelona | 15 | 11 | 3 | 1 | 33 | 12 | 21 | 36 |",
+      "| 3 | ATM | Atletico Madrid | 15 | 10 | 3 | 2 | 28 | 11 | 17 | 33 |",
+      "| 4 | GIR | Girona | 15 | 9 | 4 | 2 | 30 | 15 | 15 | 31 |",
+    ].join("\n");
+    const rows = parseStandingsMarkdown(source, 1, knownTeams);
+    expect(rows).toHaveLength(4);
+    expect(rows?.[0]).toMatchObject({
+      position: 1, team: "Real Madrid", played: 15, won: 12, drawn: 2, lost: 1,
+      goalsFor: 35, goalsAgainst: 10, points: 38,
+    });
+  });
+
+  it("reconstructs complete rows from one-cell-per-line official table text", () => {
+    const knownTeams = ["Arsenal", "Aston Villa", "Chelsea", "Liverpool"];
+    const source = [
+      "Position", "Team", "Played", "Won", "Drawn", "Lost", "GF", "GA", "GD", "Pts",
+      "1", "Arsenal", "10", "7", "2", "1", "20", "8", "12", "23",
+      "2", "Aston Villa", "10", "6", "2", "2", "18", "10", "8", "20",
+      "3", "Chelsea", "10", "5", "3", "2", "17", "11", "6", "18",
+      "4", "Liverpool", "10", "5", "2", "3", "16", "12", "4", "17",
+    ].join("\n");
+    const rows = parseStandingsMarkdown(source, 1, knownTeams);
+    expect(rows).toHaveLength(4);
+    expect(rows?.[0]).toMatchObject({
+      position: 1, team: "Arsenal", played: 10, won: 7, drawn: 2, lost: 1,
+      goalsFor: 20, goalsAgainst: 8, points: 23,
+    });
+    expect(rows?.[0]?.quote).toContain("Arsenal");
+  });
+});
+
 describe("flattened Parallel Extract standings payloads", () => {
   it("parses flattened Sky Sports rows with badge labels and escaped goal differences", () => {
     const flat = "EFL Championship Table Last updated: 27 November, 9:37pm Position Team Team Pl Played W Won D Drawn L Lost F Goals For A Goals Against GD Goal Difference Pts Points --- --- --- --- --- --- --- --- --- --- 1 Team Badge Middlesbrough 18 10 5 3 34 22 \\+12 35 2 Team Badge Stoke City 17 11 2 4 27 19 \\+8 35 3 Team Badge Wolverhampton Wanderers 17 10 4 3 31 19 \\+12 34 4 Team Badge Birmingham City 17 9 5 3 30 15 \\+15 32";
