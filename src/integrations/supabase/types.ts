@@ -6385,6 +6385,7 @@ export type Database = {
           id: string
           match_date: string
           source_domains: string[]
+          updated_at: string
         }
         Insert: {
           away: string
@@ -6397,6 +6398,7 @@ export type Database = {
           id?: string
           match_date: string
           source_domains?: string[]
+          updated_at?: string
         }
         Update: {
           away?: string
@@ -7995,6 +7997,10 @@ export type Database = {
       }
       ingest_verified_pfie_observations_to_team_results: {
         Args: { p_competition_key: string; p_match_date?: string }
+        Returns: number
+      }
+      reconcile_verified_standings_score_corrections: {
+        Args: { p_competition_key: string }
         Returns: number
       }
       insert_team_results: { Args: { p_rows: Json }; Returns: number }
