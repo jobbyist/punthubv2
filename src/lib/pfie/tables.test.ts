@@ -98,6 +98,11 @@ describe("PFIE standings source selection", () => {
     ).toBe(true);
     expect(
       hasStandingsTableEvidence(
+        "Premier League table\\nPos | Team\\nPlayed: 11\\nPoints: 24",
+      ),
+    ).toBe(true);
+    expect(
+      hasStandingsTableEvidence(
         "Bundesliga Tabelle 2026/27\\nPlatz | Verein | Sp | S | U | N | Tore | Diff | Pkt\\n1 | Borussia Dortmund | 11 | 7 | 3 | 1 | 18:9 | 9 | 24",
       ),
     ).toBe(true);
