@@ -31,6 +31,8 @@ export function DiscoverFirstTimeWelcome({
   rows: FinishedRow[];
 }) {
   const { user, profile } = useSession();
+  const userId = user?.id;
+  const createdAt = user?.created_at;
   const [ready, setReady] = useState(false);
   const [firstTime, setFirstTime] = useState(false);
   const [completed, setCompleted] = useState<QuestCode[]>([]);
@@ -39,32 +41,32 @@ export function DiscoverFirstTimeWelcome({
 
   useEffect(() => {
     setReady(true);
-    if (!user) {
+    if (!userId) {
       setFirstTime(false);
       setCompleted([]);
       return;
     }
 
-    const created = user.created_at ? new Date(user.created_at).getTime() : 0;
+    const created = createdAt ? new Date(createdAt).getTime() : 0;
     const recent = Date.now() - created < 48 * 60 * 60 * 1000;
 
     void Promise.all([
       db
         .from("quest_progress")
         .select("quest_code,status")
-        .eq("user_id", user.id)
+        .eq("user_id", userId)
         .in("quest_code", KICKOFF_CODES)
         .eq("status", "verified"),
       db
         .from("team_follows")
         .select("team_name")
-        .eq("user_id", user.id)
+        .eq("user_id", userId)
         .order("created_at", { ascending: true })
         .limit(1),
       db
         .from("member_preferences")
         .select("preferred_bookmaker")
-        .eq("user_id", user.id)
+        .eq("user_id", userId)
         .maybeSingle(),
     ])
       .then(([quests, follows, prefs]) => {
@@ -80,18 +82,18 @@ export function DiscoverFirstTimeWelcome({
         setFirstTime(recent || done.length < 3);
       })
       .catch(() => setFirstTime(recent));
-  }, [user?.id, user?.created_at]);
+  }, [userId, createdAt]);
 
   const activationComplete =
     completed.includes("follow_team") && completed.includes("first_prediction");
   const handleProgressChange = useCallback(
     (codes: QuestCode[]) => {
       setCompleted(codes);
-      const created = user?.created_at ? new Date(user.created_at).getTime() : 0;
-      const recent = !!user && Date.now() - created < 48 * 60 * 60 * 1000;
+      const created = createdAt ? new Date(createdAt).getTime() : 0;
+      const recent = !!userId && Date.now() - created < 48 * 60 * 60 * 1000;
       setFirstTime(recent || codes.length < 3);
     },
-    [user?.created_at],
+    [userId, createdAt],
   );
 
   useEffect(() => {
