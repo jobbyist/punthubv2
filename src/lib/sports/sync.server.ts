@@ -119,7 +119,7 @@ export async function syncResults(
   const open = await store.openSince(since, now, options.priority ?? false);
   if (open.length === 0) return { ok: true, calls: 0, upserted: 0, skipped: [], competitionKeys: [] };
 
-  const names = new Set(open.map((o) => o.competition));
+  const names = new Set(open.filter((o) => o.provider === provider.name).map((o) => o.competition));
   const only = activeCompetitions()
     .filter((c) => names.has(c.name) && (provider.name !== "pfie" || isPfieLaunchCompetition(c.key)) && (!options.only || options.only.includes(c.key)))
     .map((c) => c.key) as CompetitionKey[];
