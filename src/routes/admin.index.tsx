@@ -140,7 +140,7 @@ function Admin() {
                       <optgroup key={group.label} label={group.label}>
                         {group.items.map((key) => (
                           <option key={key} value={key}>
-                            {key === "pfieLearning" ? "PFIE Operations & Learning" : t(`tabs.${key}`)}
+                            {key === "pfieLearning" ? "PFIE Operations & Learning" : key === "serviceStatus" ? "Service Status" : t(`tabs.${key}`)}
                           </option>
                         ))}
                       </optgroup>
@@ -179,7 +179,9 @@ function Admin() {
                         Current section
                       </p>
                       <h2 className="mt-0.5 text-xl font-semibold tracking-tight">
-                        {activeTab === "pfieLearning"
+                        {activeTab === "serviceStatus"
+                          ? "Service Status"
+                          : activeTab === "pfieLearning"
                           ? "PFIE Learning"
                           : activeTab
                             ? t(`tabs.${activeTab}`)
