@@ -81,7 +81,7 @@ export function DiscoverFirstTimeWelcome({
         );
         setFirstTime(done.length < KICKOFF_CODES.length);
       })
-      .catch(() => setFirstTime(recent));
+      .catch(() => setFirstTime(true));
   }, [userId, createdAt]);
 
   const activationComplete =
