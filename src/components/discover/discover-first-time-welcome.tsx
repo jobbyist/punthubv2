@@ -4,13 +4,12 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { useSession } from "@/components/session";
 import { KickoffPass } from "@/components/onboarding/kickoff-pass";
 import type { QuestCode } from "@/components/onboarding/kickoff-pass";
-import { supabase } from "@/integrations/supabase/client";
 import { LiveMatchCard } from "@/components/match/live-match-card";
 import type { DrawerFixture } from "@/components/match/analytics-drawer";
+import { supabase } from "@/integrations/supabase/client";
 import type { FinishedRow, TeamForm } from "@/lib/match/form";
 
 type WelcomeFixture = DrawerFixture;
-
 const db = supabase as unknown as SupabaseClient;
 const KICKOFF_CODES = [
   "follow_team",
@@ -23,9 +22,13 @@ const KICKOFF_CODES = [
 export function DiscoverFirstTimeWelcome({
   onStateChange,
   fixtures,
+  forms,
+  rows,
 }: {
   onStateChange?: (state: { firstTime: boolean; activationComplete: boolean }) => void;
   fixtures: WelcomeFixture[];
+  forms: Record<string, TeamForm>;
+  rows: FinishedRow[];
 }) {
   const { user, profile } = useSession();
   const [ready, setReady] = useState(false);
@@ -119,16 +122,11 @@ export function DiscoverFirstTimeWelcome({
       </p>
 
       {nextClubFixture && (
-        <div className="mt-5 rounded-xl border border-border bg-muted/40 p-4">
+        <div className="mt-5 space-y-3">
           <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
             Your club&apos;s next clash
           </p>
-          <p className="mt-1 font-display text-base font-bold">
-            {nextClubFixture.home} vs {nextClubFixture.away}
-          </p>
-          <p className="mt-1 text-xs text-muted-foreground">
-            {nextClubFixture.competition} · {formatDateTime(nextClubFixture.kickoff_at)}
-          </p>
+          <LiveMatchCard fixture={nextClubFixture} forms={forms} rows={rows} />
         </div>
       )}
 
