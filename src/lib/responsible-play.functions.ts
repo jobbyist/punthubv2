@@ -22,7 +22,7 @@ export const startResponsiblePlayRestriction = createServerFn({method:'POST'})
   return {kind,duration};
 })
 .handler(async ({data,context}):Promise<Result> => {
-  const {data:id,error} = await context.supabase.rpc('start_responsible_play_restriction',{p_kind:data.kind,p_duration:data.duration});
+  const {data:id,error} = await (context.supabase as any).rpc('start_responsible_play_restriction',{p_kind:data.kind,p_duration:data.duration});
   if(error) return {ok:false,message:error.message.includes('restriction_already_active')?'An active restriction already exists.': 'Could not activate the restriction. Please contact support.'};
   return {ok:true,id:String(id)};
 });
@@ -30,7 +30,7 @@ export const startResponsiblePlayRestriction = createServerFn({method:'POST'})
 export const requestResponsiblePlayReinstatement = createServerFn({method:'POST'})
 .middleware([requireResponsiblePlayIdentity])
 .handler(async ({context}):Promise<Result> => {
-  const {data:id,error}=await context.supabase.rpc('request_responsible_play_reinstatement');
+  const {data:id,error}=await (context.supabase as any).rpc('request_responsible_play_reinstatement');
   if(error) return {ok:false,message:'A reinstatement request is only available after the restriction period ends.'};
   const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
   await supabaseAdmin.from('responsible_play_restrictions').update({status:'reinstatement_requested',reinstatement_requested_at:new Date().toISOString()}).eq('id',id);

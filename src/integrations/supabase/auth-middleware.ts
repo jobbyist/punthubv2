@@ -33,7 +33,7 @@ function authMiddleware(enforceAccess: boolean) {
     const userId = data?.claims?.sub;
     if (error || !userId) throw new Error('Unauthorized');
     if (enforceAccess) {
-      const { data: allowed, error: accessError } = await supabase.rpc('is_puntr_access_allowed');
+      const { data: allowed, error: accessError } = await (supabase as any).rpc('is_puntr_access_allowed');
       if (accessError || allowed !== true) throw new Error('Account access is restricted under Responsible Play. Use the Responsible Play page to request reinstatement when eligible.');
     }
     return next({ context: { supabase, userId, claims: data.claims } });
