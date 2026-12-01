@@ -5,7 +5,7 @@ export interface ListOptions {
   /** Limit the call to these competitions (saves quota). Defaults to all with a configured league ID. */
   only?: CompetitionKey[];
   /** Specific unresolved fixtures that should be prioritised in a results search. */
-  fixtures?: { home: string; away: string; kickoffAt: string }[];
+  fixtures?: { home: string; away: string; kickoffAt: string; homeScore?: number; awayScore?: number }[];
   /** Authenticated operator retry: bypass provider cooldown for the selected competitions only. */
   force?: boolean;
   /** Member-impacting result polling uses its own protected API quota reserve. */
