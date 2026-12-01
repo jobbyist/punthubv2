@@ -1056,7 +1056,7 @@ async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => D
         // never erase an already parsed source table; retaining it also exposes the real validation reason
         // (team count, arithmetic, identity or freshness) instead of mislabelling it as invalid JSON.
         const deterministicRetry =
-          !cfg.groups?.length && result.source.via === "extract"
+          !cfg.groups?.length
             ? stampPageDate(parseStandingsMarkdown(result.source.text, result.source.index, known), result.source)
             : null;
         const parsed =
