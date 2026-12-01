@@ -87,12 +87,30 @@ export const adminSetBanned = createServerFn({ method: "POST" })
     if (!(await isAdmin(context))) return { ok: false, code: "forbidden" };
     if (data.userId === context.userId) return { ok: false, code: "invalid" };
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: target } = await supabaseAdmin
+    const { data: target, error: targetError } = await supabaseAdmin
       .from("profiles")
       .select("role")
       .eq("id", data.userId)
       .maybeSingle();
-    if (!target || target.role === "admin") return { ok: false, code: "invalid" };
+    if (targetError) return { ok: false, code: "error" };
+    if (target?.role === "admin") return { ok: false, code: "invalid" };
+
+    // Auth users can exist before onboarding creates their public profile. Keep those accounts manageable
+    // without fabricating a profile that would bypass the age, consent and onboarding workflow.
+    if (!target) {
+      const { data: authTarget, error: authLookupError } =
+        await supabaseAdmin.auth.admin.getUserById(data.userId);
+      if (authLookupError || !authTarget.user) return { ok: false, code: "invalid" };
+      const { error } = await supabaseAdmin.auth.admin.updateUserById(data.userId, {
+        ban_duration: data.banned ? "876000h" : "none",
+      });
+      if (error) {
+        console.error("pending signup ban update failed", error);
+        return { ok: false, code: "error" };
+      }
+      return { ok: true };
+    }
+
     const { error } = await supabaseAdmin
       .from("profiles")
       .update({ is_banned: data.banned })
@@ -240,14 +258,20 @@ export const adminResync = createServerFn({ method: "POST" })
 
 export interface AdminUserRow {
   id: string;
-  username: string;
+  username: string | null;
+  email: string | null;
   role: string;
   isBanned: boolean;
+  accountStatus: "member" | "onboarding";
+  emailConfirmedAt: string | null;
   foundingNumber: number | null;
   createdAt: string;
 }
 
-/** Finds members by username. Profiles are private to their owner, so this reads them with the service role. */
+/**
+ * Lists Auth accounts, not just public profiles. A successful email/OAuth signup exists in auth.users
+ * before the member completes the age, consent and profile onboarding flow.
+ */
 export const adminFindUsers = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((input: unknown) => {
@@ -255,32 +279,54 @@ export const adminFindUsers = createServerFn({ method: "POST" })
     return {
       query:
         typeof q === "string"
-          ? q
-              .trim()
-              .slice(0, 40)
-              .replace(/[%_,()]/g, "")
+          ? q.trim().slice(0, 80).replace(/[%_,()]/g, "").toLowerCase()
           : "",
     };
   })
   .handler(async ({ data, context }): Promise<AdminUserRow[] | null> => {
     if (!(await isAdmin(context))) return null;
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    let q = supabaseAdmin
+    const { data: authResult, error: authError } = await supabaseAdmin.auth.admin.listUsers({
+      page: 1,
+      perPage: 1000,
+    });
+    if (authError) throw authError;
+
+    const authUsers = authResult.users ?? [];
+    if (authUsers.length === 0) return [];
+    const ids = authUsers.map((user) => user.id);
+    const { data: profiles, error: profileError } = await supabaseAdmin
       .from("profiles")
-      .select("id, username, role, is_banned, founding_number, created_at")
-      .order("created_at", { ascending: false })
-      .limit(25);
-    if (data.query) q = q.ilike("username", `%${data.query}%`);
-    const { data: rows, error } = await q;
-    if (error) throw error;
-    return (rows ?? []).map((r) => ({
-      id: r.id,
-      username: r.username,
-      role: r.role,
-      isBanned: r.is_banned,
-      foundingNumber: r.founding_number,
-      createdAt: r.created_at,
-    }));
+      .select("id, username, role, is_banned, founding_number")
+      .in("id", ids);
+    if (profileError) throw profileError;
+
+    const profileById = new Map((profiles ?? []).map((profile) => [profile.id, profile]));
+    const rows = authUsers.map((authUser): AdminUserRow => {
+      const profile = profileById.get(authUser.id);
+      const bannedUntil = (authUser as typeof authUser & { banned_until?: string | null }).banned_until;
+      const authBanned = !!bannedUntil && new Date(bannedUntil).getTime() > Date.now();
+      return {
+        id: authUser.id,
+        username: profile?.username ?? null,
+        email: authUser.email ?? null,
+        role: profile?.role ?? "user",
+        isBanned: profile?.is_banned ?? authBanned,
+        accountStatus: profile ? "member" : "onboarding",
+        emailConfirmedAt: authUser.email_confirmed_at ?? null,
+        foundingNumber: profile?.founding_number ?? null,
+        createdAt: authUser.created_at,
+      };
+    });
+
+    const filtered = data.query
+      ? rows.filter((row) =>
+          [row.username ?? "", row.email ?? "", row.id].some((value) =>
+            value.toLowerCase().includes(data.query),
+          ),
+        )
+      : rows;
+    return filtered.slice(0, 100);
   });
 
 export interface LaunchStatus {
