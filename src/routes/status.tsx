@@ -6,9 +6,10 @@ import {supabase} from "@/integrations/supabase/client";
 import {getPublicServiceStatus} from "@/lib/service-status.functions";
 type State="online"|"maintenance"|"offline";
 type Row={service_key:string;name:string;category:string;status:State;description:string|null;is_coming_soon:boolean;last_checked_at:string|null;updated_at:string};
-export const Route=createFileRoute("/status")({head:()=>({meta:[{title:"System Status | Puntr"},{name:"description",content:"Live operational status of Puntr services and features."},{name:"robots",content:"index,follow"}]}),component:StatusPage});
+export const Route=createFileRoute("/status")({loader:()=>getPublicServiceStatus(),head:()=>({meta:[{title:"System Status | Puntr"},{name:"description",content:"Live operational status of Puntr services and features."},{name:"robots",content:"index,follow"}]}),component:StatusPage});
 function StatusPage(){
- const [rows,setRows]=useState<Row[]>([]);const [loading,setLoading]=useState(true);const [lastRefresh,setLastRefresh]=useState<string|null>(null);
+ const initialRows=Route.useLoaderData() as Row[];
+ const [rows,setRows]=useState<Row[]>(initialRows??[]);const [loading,setLoading]=useState(false);const [lastRefresh,setLastRefresh]=useState<string|null>(initialRows?.length?new Date().toISOString():null);
  async function load(){try{const data=await getPublicServiceStatus();setRows(data as Row[]);setLastRefresh(new Date().toISOString());}catch{}finally{setLoading(false);}}
  useEffect(()=>{void load();const timer=setInterval(()=>void load(),60000);const channel=supabase.channel("public-service-status").on("postgres_changes",{event:"UPDATE",schema:"public",table:"service_status"},()=>void load()).subscribe();return()=>{clearInterval(timer);void supabase.removeChannel(channel);};},[]);
  const counts=useMemo(()=>({online:rows.filter(r=>r.status==="online").length,maintenance:rows.filter(r=>r.status==="maintenance").length,offline:rows.filter(r=>r.status==="offline").length}),[rows]);
