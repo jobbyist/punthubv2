@@ -20,7 +20,7 @@ const columns = [
       ["teams", "/teams"],
       ["roadmap", "/roadmap"],
       ["pricing", "/pricing"],
-      ["fantasyArena", "/fantasy-arena"],
+      ["systemStatus", "/status"],
     ],
   },
   {
@@ -140,7 +140,7 @@ export function SiteFooter() {
                       to={to}
                       className="text-sm text-muted-foreground transition-colors hover:text-primary"
                     >
-                      {t(`footer.link.${label}`)}
+                      {label === "systemStatus" ? "System Status" : t(`footer.link.${label}`)}
                     </Link>
                   </li>
                 ))}
