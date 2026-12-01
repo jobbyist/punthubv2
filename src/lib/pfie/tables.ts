@@ -272,7 +272,7 @@ export function hasStandingsTableEvidence(text: string): boolean {
   // team, played and points tokens on the same header line; generic numeric content is not enough.
   const hasLocalizedHeader = headerLines.some((line) =>
     /\\b(?:pos|position|platz|pl|rang|posizione|posición|posicion|posição|posicao)\\b/i.test(line) &&
-    /(?:\\bteam\\b|\\bclub\\b|\\bmannschaft\\b|équipe|equipe|\\bsquadra\\b|\\bequipo\\b|\\bequipa\\b|\\btime\\b|\\bclube\\b)/i.test(line) &&
+    /(?:\\bteam\\b|\\bclub\\b|\\bmannschaft\\b|verein\\b|équipe|equipe|\\bsquadra\\b|\\bequipo\\b|\\bequipa\\b|\\btime\\b|\\bclube\\b)/i.test(line) &&
     /\\b(?:sp|spiele|j|joués|jouees|pg|partite|pj|partidos|jogos)\\b/i.test(line) &&
     /\\b(?:pts|points|pkt|punkte|puntos|punti|pti|pontos)\\b/i.test(line)
   );
