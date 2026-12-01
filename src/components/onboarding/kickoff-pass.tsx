@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { Link } from "@tanstack/react-router";
-import { Check, ChevronDown, ChevronUp, Compass, Coins, Download, LockKeyhole, Swords, Trophy, Users } from "lucide-react";
+import { Check, ChevronDown, ChevronUp, Compass, Coins, Download, Trophy } from "lucide-react";
 import { toast } from "sonner";
 
 import { useSession } from "@/components/session";
@@ -43,6 +43,7 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
   const [dockVisible, setDockVisible] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
   const previousDone = useRef(new Set<QuestCode>());
+  const progressLoaded = useRef(false);
 
   const refresh = useCallback(async () => {
     if (!user) return;
@@ -52,7 +53,12 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
       db.from("member_preferences").select("preferred_bookmaker").eq("user_id", user.id).maybeSingle(),
     ]);
     const rows = (data ?? []) as Progress[];
-    setProgress(rows.filter((row) => QUESTS.some((q) => q.code === row.quest_code)));
+    const kickoffRows = rows.filter((row) => QUESTS.some((q) => q.code === row.quest_code));
+    if (!progressLoaded.current) {
+      previousDone.current = new Set(kickoffRows.filter((row) => row.status === "verified").map((row) => row.quest_code));
+      progressLoaded.current = true;
+    }
+    setProgress(kickoffRows);
     setBookmaker((prefs as { preferred_bookmaker?: string | null } | null)?.preferred_bookmaker ?? "");
   }, [user]);
 
@@ -100,7 +106,7 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
 
   useEffect(() => {
     const newlyDone = [...completed].filter((code) => !previousDone.current.has(code));
-    if (previousDone.current.size > 0 && newlyDone.length > 0) {
+    if (progressLoaded.current && newlyDone.length > 0) {
       const row = progress.find((item) => item.quest_code === newlyDone[0]);
       const quest = QUESTS.find((item) => item.code === newlyDone[0]);
       if (quest) {
@@ -155,7 +161,7 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
 
   return (
     <section ref={sectionRef} className="relative mb-6 overflow-visible rounded-2xl border border-border bg-card text-card-foreground shadow-sm" aria-labelledby="kickoff-pass-title">
-      {celebrating && doneCount === visibleQuests.length ? (
+      {celebrating && expanded && doneCount === visibleQuests.length ? (
         <div className="rounded-2xl border border-primary/30 bg-primary/10 p-5">
           <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-primary"><Trophy className="size-4" /> Kickoff Pass completed</p>
           <h2 className="mt-2 font-display text-xl font-extrabold">You earned {points(earned)} PuntPoints.</h2>
@@ -171,7 +177,7 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
               <h2 id="kickoff-pass-title" className="mt-1 text-sm font-semibold">Complete your kickoff missions to unlock up to {points(totalPoints)} free PuntPoints</h2>
               <p className="mt-1 text-xs text-muted-foreground">{doneCount} of {visibleQuests.length} done · {Math.round(doneCount / visibleQuests.length * 100)}%</p>
             </div>
-            <div className="grid size-12 shrink-0 place-items-center rounded-full border-2 border-primary/30 text-xs font-bold tabular-nums" style={{ background: `conic-gradient(hsl(var(--primary)) ${doneCount / visibleQuests.length * 100}%, transparent 0)` }}>
+            <div className="grid size-12 shrink-0 place-items-center rounded-full border-2 border-primary/30 text-xs font-bold tabular-nums" style={{ background: `conic-gradient(var(--primary) ${doneCount / visibleQuests.length * 100}%, transparent 0)` }}>
               <span className="grid size-9 place-items-center rounded-full bg-card">{Math.round(doneCount / visibleQuests.length * 100)}%</span>
             </div>
             <Button variant="ghost" size="icon" aria-label={expanded ? "Collapse kickoff pass" : "Expand kickoff pass"} onClick={() => setExpanded((v) => !v)}>{expanded ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}</Button>
