@@ -288,8 +288,6 @@ export function PwaExperience() {
       setInstallHelp(true);
       return;
     }
-    installRef.current = null;
-    setInstallEvent(null);
     setInstalling(true);
     let choice: { outcome: "accepted" | "dismissed" };
     try {
@@ -307,6 +305,9 @@ export function PwaExperience() {
       trackEvent("pwa_prompt_action", { outcome: "accepted", variant: getOnboardingVariant() });
     }
     if (choice.outcome === "dismissed") snooze();
+    // A failed prompt keeps the deferred event; once userChoice resolves it has been consumed.
+    installRef.current = null;
+    setInstallEvent(null);
     if (choice.outcome === "accepted") {
       setShowPrompt(false);
       setShowNotch(false);
