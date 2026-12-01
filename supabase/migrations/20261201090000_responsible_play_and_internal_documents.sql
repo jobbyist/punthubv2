@@ -133,3 +133,75 @@ drop policy if exists puntr_internal_docs_admin_all on storage.objects;
 create policy puntr_internal_docs_admin_all on storage.objects
   for all to authenticated using (bucket_id='puntr-internal-documents' and public.is_admin())
   with check (bucket_id='puntr-internal-documents' and public.is_admin());
+
+-- Protect the new restriction fields from member-side profile updates. Security-definer workflows
+-- execute as the database owner and may update them; ordinary authenticated clients may not.
+create or replace function public.profiles_guard()
+returns trigger language plpgsql
+set search_path = public, pg_temp
+as $$
+declare
+  v_client boolean := coalesce(auth.role(), '') in ('anon','authenticated')
+    and current_user not in ('postgres','service_role','supabase_admin');
+begin
+  if new.birth_year is not null and new.birth_year > extract(year from now())::integer - 18 then
+    raise exception 'birth_year must be at least 18 years ago' using errcode='check_violation';
+  end if;
+  if v_client then
+    if new.username::text like 'deleted-%' then raise exception 'reserved username' using errcode='check_violation'; end if;
+    if tg_op='INSERT' then
+      new.role:='user'; new.founding_number:=null; new.is_banned:=false; new.posting_paused_until:=null;
+      new.responsible_play_locked:=false; new.responsible_play_lock_reason:=null; new.responsible_play_locked_until:=null;
+    else
+      if new.role is distinct from old.role
+        or new.founding_number is distinct from old.founding_number
+        or new.is_banned is distinct from old.is_banned
+        or new.posting_paused_until is distinct from old.posting_paused_until
+        or new.referral_code is distinct from old.referral_code
+        or new.referred_by is distinct from old.referred_by
+        or new.popia_consent_at is distinct from old.popia_consent_at
+        or new.created_at is distinct from old.created_at
+        or new.id is distinct from old.id
+        or new.responsible_play_locked is distinct from old.responsible_play_locked
+        or new.responsible_play_lock_reason is distinct from old.responsible_play_lock_reason
+        or new.responsible_play_locked_until is distinct from old.responsible_play_locked_until then
+        raise exception 'protected profile columns cannot be changed' using errcode='insufficient_privilege';
+      end if;
+    end if;
+  end if;
+  return new;
+end;
+$$;
+
+-- Reinstatement and restriction status changes commit together; no account can be unlocked
+-- while its reinstatement review remains pending (or vice versa).
+create or replace function public.admin_review_responsible_play(
+  p_request_id uuid, p_approve boolean, p_admin_id uuid
+)
+returns boolean language plpgsql security definer
+set search_path = public, pg_temp
+as $$
+declare v_request public.responsible_play_restrictions%rowtype;
+begin
+  if not exists(select 1 from public.profiles where id=p_admin_id and role='admin' and not is_banned) then
+    raise exception 'admin_required' using errcode='insufficient_privilege';
+  end if;
+  select * into v_request from public.responsible_play_restrictions
+    where id=p_request_id for update;
+  if not found or v_request.status<>'reinstatement_requested' then raise exception 'review_not_pending'; end if;
+  if v_request.ends_at is not null and v_request.ends_at>now() then raise exception 'restriction_period_active'; end if;
+  if p_approve then
+    update public.profiles set responsible_play_locked=false,
+      responsible_play_lock_reason=null,responsible_play_locked_until=null
+    where id=v_request.user_id;
+    update public.responsible_play_restrictions set status='reinstated',
+      reviewed_at=now(),reviewed_by=p_admin_id where id=p_request_id;
+  else
+    update public.responsible_play_restrictions set status='active',
+      reviewed_at=now(),reviewed_by=p_admin_id where id=p_request_id;
+  end if;
+  return true;
+end;
+$$;
+revoke all on function public.admin_review_responsible_play(uuid,boolean,uuid) from public,anon,authenticated;
+grant execute on function public.admin_review_responsible_play(uuid,boolean,uuid) to service_role;

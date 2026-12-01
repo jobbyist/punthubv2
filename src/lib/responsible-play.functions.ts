@@ -78,16 +78,9 @@ export const adminReviewResponsiblePlayReinstatement = createServerFn({method:'P
  return {id:x.id,approve:x.approve};
 })
 .handler(async ({data,context}):Promise<Result>=>{
- const db=await adminDb(context as Ctx); if(!db) return {ok:false,message:'Admin only.'};
- const {data:request,error}=await db.from('responsible_play_restrictions').select('id,user_id,kind,status,ends_at').eq('id',data.id).maybeSingle();
- if(error||!request||request.status!=='reinstatement_requested') return {ok:false,message:'No pending reinstatement request found.'};
- if(request.kind==='self_exclusion'&&request.ends_at&&new Date(request.ends_at)>new Date()) return {ok:false,message:'The self-exclusion period has not ended.'};
- if(data.approve){
-   const {error:updateError}=await db.from('profiles').update({responsible_play_locked:false,responsible_play_lock_reason:null,responsible_play_locked_until:null}).eq('id',request.user_id);
-   if(updateError) return {ok:false,message:'Could not restore account access.'};
- }
- const {error:reviewError}=await db.from('responsible_play_restrictions').update({status:data.approve?'reinstated':'active',reviewed_at:new Date().toISOString(),reviewed_by:context.userId}).eq('id',data.id);
- if(reviewError) return {ok:false,message:'Could not save the review.'};
+ const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
+ const {error}=await supabaseAdmin.rpc('admin_review_responsible_play' as any,{p_request_id:data.id,p_approve:data.approve,p_admin_id:context.userId} as any);
+ if(error) return {ok:false,message:error.message==='restriction_period_active'?'The restriction period has not ended.':'Could not complete the reinstatement review.'};
  return {ok:true};
 });
 
