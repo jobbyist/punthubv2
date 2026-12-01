@@ -62,5 +62,5 @@ begin
 end;
 $$;
 
-revoke all on function public.log_campaign_event_v2(text,text,text,text,text,text,text,text,text,jsonb) from public;
-grant execute on function public.log_campaign_event_v2(text,text,text,text,text,text,text,text,text,jsonb) to anon, authenticated;
+revoke all on function public.log_campaign_event_v2(text,text,text,text,text,text,text,text,text,jsonb) from public, anon;
+grant execute on function public.log_campaign_event_v2(text,text,text,text,text,text,text,text,text,jsonb) to authenticated;
