@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { Link } from "@tanstack/react-router";
 import { Check, ChevronDown, ChevronUp, Compass, Coins, Download, LockKeyhole, Swords, Trophy, Users } from "lucide-react";
 import { toast } from "sonner";
@@ -22,6 +23,8 @@ const QUESTS: Quest[] = [
   { code: "duel_vote", title: "Cast a community duel vote", description: "Have your say in today's active Head-to-Head Duel Showdown.", points: 50, href: "/duels", action: "Vote" },
   { code: "kickoff_install_pwa", title: "Add Puntr to your home screen", description: "Install Puntr for quicker access to your matchday hub.", points: 100, href: "/discover", action: "Install" },
 ];
+const db = supabase as unknown as SupabaseClient;
+
 const BOOKMAKERS = [
   ["betway", "Betway"], ["hollywoodbets", "Hollywoodbets"], ["supabets", "Supabets"],
   ["sportingbet", "Sportingbet"], ["playabets", "Playabets"], ["betfair", "Betfair"],
@@ -41,10 +44,10 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
 
   const refresh = useCallback(async () => {
     if (!user) return;
-    await supabase.rpc("kickoff_quests_sync");
+    await db.rpc("kickoff_quests_sync");
     const [{ data }, { data: prefs }] = await Promise.all([
-      supabase.from("quest_progress").select("quest_code,status,points_awarded").eq("user_id", user.id),
-      supabase.from("member_preferences").select("preferred_bookmaker").eq("user_id", user.id).maybeSingle(),
+      db.from("quest_progress").select("quest_code,status,points_awarded").eq("user_id", user.id),
+      db.from("member_preferences").select("preferred_bookmaker").eq("user_id", user.id).maybeSingle(),
     ]);
     const rows = (data ?? []) as Progress[];
     setProgress(rows.filter((row) => QUESTS.some((q) => q.code === row.quest_code)));
@@ -54,13 +57,15 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
   useEffect(() => {
     let live = true;
     void assignOnboardingVariant(user?.id).then((assigned) => {
-      if (live) setVariant(assigned);
+      if (!live) return;
+      setVariant(assigned);
+      if (user?.id) trackRetentionCohort(user.created_at, assigned, user.id);
     });
-    if (user?.id) trackRetentionCohort(user.created_at, variant, user.id);
     return () => { live = false; };
   }, [user?.id, user?.created_at, variant]);
 
   useEffect(() => {
+    try { setHiddenToday(localStorage.getItem("puntr:kickoff:hidden") === new Date().toDateString()); } catch { /* storage unavailable */ }
     void refresh();
     const onRefresh = () => void refresh();
     window.addEventListener("puntr:kickoff:refresh", onRefresh);
@@ -116,7 +121,7 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
     if (!user || !value) return;
     setBusy(true);
     try {
-      const { error } = await supabase.from("member_preferences").upsert(
+      const { error } = await db.from("member_preferences").upsert(
         { user_id: user.id, preferred_bookmaker: value },
         { onConflict: "user_id" },
       );
@@ -131,7 +136,6 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
   };
 
   const install = () => {
-    trackEvent("pwa_prompt_triggered", { trigger_reason: "quest_tap", variant });
     window.dispatchEvent(new Event("puntr:request-install"));
   };
 
