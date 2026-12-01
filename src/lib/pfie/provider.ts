@@ -570,10 +570,13 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
       calls++;
       const targetedMatches = targetFixtures
         .slice(0, 12)
-        .map(
-          (fixture) =>
-            `${fixture.home} vs ${fixture.away} full-time result final score FT ${sastDate(new Date(fixture.kickoffAt))}`,
-        );
+        .map((fixture) => {
+          const expectedScore =
+            Number.isInteger(fixture.homeScore) && Number.isInteger(fixture.awayScore)
+              ? ` ${fixture.homeScore}-${fixture.awayScore}`
+              : "";
+          return `${fixture.home} vs ${fixture.away}${expectedScore} full-time result final score FT ${sastDate(new Date(fixture.kickoffAt))}`;
+        });
       // Search each outstanding fixture separately. Bundling several matches into one
       // query often returns evidence for only one fixture and leaves the others single-source.
       const targetedResultQueries = targetedMatches
