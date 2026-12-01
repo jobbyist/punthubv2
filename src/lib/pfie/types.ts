@@ -14,7 +14,7 @@ export interface PfieSource {
   /** Time this source page was fetched for the current PFIE run. */
   retrievedAt?: string;
   /** Search excerpt or freshly fetched full page. */
-  via?: "search" | "extract";
+  via?: "search" | "extract" | "api";
 }
 
 /** What the model says one page states about one match. Untrusted until validated. */
