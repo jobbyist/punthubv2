@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { BarChart3, CalendarDays, FileText, Mail, Megaphone, Plus, Search, Target, Upload, Users } from "lucide-react";
+import { BarChart3, CalendarDays, Copy, ExternalLink, FileText, Mail, Megaphone, Plus, RefreshCw, Search, Target, Upload, Users } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -24,6 +24,7 @@ type Integration = { id: string; provider: string; purpose: string; status: stri
 type ActivityRow = { id: string; ambassador_id: string; activity_date: string; activity_type: string; platform: string; description: string; evidence_url: string | null; verified: boolean };
 type LinkRow = { id: string; label: string; link_type: string; destination_url: string; tracking_url: string | null; clicks: number; conversions: number; revenue_zar: number; active: boolean };
 type CampaignMetric = { id:string; campaign_id:string; metric_date:string; source:string; spend_amount:number; currency:string; impressions:number; reach:number; clicks:number; landing_page_views:number; registrations:number; paid_conversions:number; revenue_zar:number; notes:string };
+type AttributionRow = { utm_source: string; utm_campaign: string; utm_content: string; event: string; visitors: number; events: number };
 type Commission = { id:string; ambassador_id:string; commission_type:string; period_start:string; period_end:string; qualifying_revenue:number; commission_rate:number; commission_amount:number; currency:string; status:string; transaction_reference:string|null; notes:string };
 type Keyword = { id: string; keyword: string; intent: string; topic_cluster: string; priority: string; status: string; notes: string };
 type EmailCampaign = { id: string; name: string; audience: string; subject: string; status: string; scheduled_at: string | null; sent_count: number; open_count: number; click_count: number; notes: string };
@@ -62,6 +63,14 @@ export function MarketingCommandCentreTab() {
   const [integrations, setIntegrations] = useState<Integration[]>([]);
   const [links, setLinks] = useState<LinkRow[]>([]);
   const [campaignMetrics, setCampaignMetrics] = useState<CampaignMetric[]>([]);
+  const [attributionRows, setAttributionRows] = useState<AttributionRow[]>([]);
+  const [utmLinkLabel, setUtmLinkLabel] = useState("Puntr Meta Carousel — Founding Members");
+  const [utmDestination, setUtmDestination] = useState("https://puntr.co.za/");
+  const [utmSource, setUtmSource] = useState("meta");
+  const [utmMedium, setUtmMedium] = useState("paid_social");
+  const [utmCampaign, setUtmCampaign] = useState("founding_members_dec2026");
+  const [utmContent, setUtmContent] = useState("carousel_01");
+  const [utmTerm, setUtmTerm] = useState("");
   const [commissions, setCommissions] = useState<Commission[]>([]);
   const [metricCampaign, setMetricCampaign] = useState("");
   const [metricSpend, setMetricSpend] = useState("0");
@@ -113,7 +122,7 @@ export function MarketingCommandCentreTab() {
     if (!quiet) setLoading(true);
     else setRefreshing(true);
     try {
-      const [c, a, b, act, w, i, l, k, e, r, cm, co] = await Promise.all([
+      const [c, a, b, act, w, i, l, k, e, r, cm, co, attribution] = await Promise.all([
         db.from("marketing_campaigns").select("*").order("created_at", { ascending: false }).limit(100),
         db.from("marketing_assets").select("*").order("created_at", { ascending: false }).limit(200),
         db.from("marketing_ambassadors").select("*").order("created_at", { ascending: false }).limit(100),
@@ -126,12 +135,14 @@ export function MarketingCommandCentreTab() {
         db.from("marketing_lighthouse_reports").select("*").order("report_month", { ascending: false }).limit(100),
         db.from("marketing_campaign_metrics").select("*").order("metric_date", { ascending: false }).limit(500),
         db.from("marketing_ambassador_commissions").select("*").order("period_start", { ascending: false }).limit(500),
+        db.rpc("admin_campaign_report", { p_since: new Date(Date.now() - 30 * 86400000).toISOString(), p_campaign: null }),
       ]);
       const errors = [c.error,a.error,b.error,act.error,w.error,i.error,l.error,k.error,e.error,r.error,cm.error,co.error].filter(Boolean);
       if (errors.length) throw errors[0];
       setCampaigns(asRows<Campaign>(c.data)); setAssets(asRows<Asset>(a.data)); setAmbassadors(asRows<Ambassador>(b.data));
       setActivities(asRows<ActivityRow>(act.data)); setWorkItems(asRows<WorkItem>(w.data)); setIntegrations(asRows<Integration>(i.data));
       setLinks(asRows<LinkRow>(l.data)); setKeywords(asRows<Keyword>(k.data)); setEmails(asRows<EmailCampaign>(e.data)); setReports(asRows<Lighthouse>(r.data)); setCampaignMetrics(asRows<CampaignMetric>(cm.data)); setCommissions(asRows<Commission>(co.data));
+      setAttributionRows(attribution.error ? [] : asRows<AttributionRow>(attribution.data));
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Marketing workspace could not be loaded.");
     } finally { setLoading(false); setRefreshing(false); }
@@ -160,6 +171,25 @@ export function MarketingCommandCentreTab() {
   const activeAmbassadors = ambassadors.filter((a) => ["trial","active"].includes(a.status)).length;
   const completedWork = workItems.filter((w) => w.status === "done").length;
   const filteredAssets = useMemo(() => assets.filter((a) => [a.name,a.asset_type,a.channel,...a.tags].join(" ").toLowerCase().includes(search.toLowerCase())), [assets,search]);
+  const generatedUtmUrl = useMemo(() => {
+    try {
+      const url = new URL(utmDestination.trim());
+      const params: Record<string, string> = {
+        utm_source: utmSource,
+        utm_medium: utmMedium,
+        utm_campaign: utmCampaign,
+        utm_content: utmContent,
+        utm_term: utmTerm,
+      };
+      Object.entries(params).forEach(([key, value]) => {
+        if (value.trim()) url.searchParams.set(key, value.trim());
+        else url.searchParams.delete(key);
+      });
+      return url.toString();
+    } catch {
+      return "";
+    }
+  }, [utmDestination, utmSource, utmMedium, utmCampaign, utmContent, utmTerm]);
   const filteredAmbassadors = useMemo(() => ambassadors.filter((a) => [a.full_name,a.x_handle,a.email,a.status].join(" ").toLowerCase().includes(search.toLowerCase())), [ambassadors,search]);
 
   async function insert(table: string, values: Row, success: string) {
@@ -217,6 +247,35 @@ export function MarketingCommandCentreTab() {
     e.preventDefault(); if (!linkLabel.trim()||!linkDestination.trim()) return;
     if (await insert("marketing_links",{label:linkLabel.trim(),destination_url:linkDestination.trim(),link_type:"campaign"},"Tracking link registered")) {setLinkLabel("");setLinkDestination("");}
   }
+  async function saveUtmLink(e: FormEvent) {
+    e.preventDefault();
+    if (!utmLinkLabel.trim() || !generatedUtmUrl) {
+      toast.error("Enter a valid destination URL and campaign label.");
+      return;
+    }
+    await insert("marketing_links", {
+      label: utmLinkLabel.trim(),
+      destination_url: utmDestination.trim(),
+      tracking_url: generatedUtmUrl,
+      link_type: "campaign",
+      source: utmSource.trim() || null,
+      medium: utmMedium.trim() || null,
+      campaign: utmCampaign.trim() || null,
+      notes: "Generated in Marketing → Measurement. Content: " + (utmContent.trim() || "not set"),
+    }, "UTM tracking link saved");
+  }
+  async function copyUtmLink() {
+    if (!generatedUtmUrl) {
+      toast.error("Enter a valid destination URL first.");
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(generatedUtmUrl);
+      toast.success("UTM tracking link copied");
+    } catch {
+      toast.error("Clipboard access is unavailable in this browser.");
+    }
+  }
   async function saveCampaignMetric(e: FormEvent) {
     e.preventDefault();
     if (!metricCampaign) { toast.error("Select a campaign first."); return; }
@@ -270,7 +329,63 @@ export function MarketingCommandCentreTab() {
       {section==="ambassadors"&&<div className="space-y-4"><section className={panel}><div className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="font-semibold">Brand ambassador pipeline</h3><p className="mt-1 text-xs text-muted-foreground">Add prospect details manually after review. Starting commercial terms: 15% recurring qualifying Pro commission and 10% PAYG credit sales commission.</p></div><Input className="max-w-56" value={search} onChange={(e)=>setSearch(e.target.value)} placeholder="Search ambassadors"/></div><form onSubmit={(e)=>void createAmbassador(e)} className="mt-4 grid gap-2 sm:grid-cols-4"><Input value={ambassadorName} onChange={(e)=>setAmbassadorName(e.target.value)} placeholder="Full name" required/><Input value={ambassadorHandle} onChange={(e)=>setAmbassadorHandle(e.target.value)} placeholder="X handle"/><Input value={ambassadorEmail} onChange={(e)=>setAmbassadorEmail(e.target.value)} placeholder="Email"/><Button disabled={busy||!ambassadorName.trim()}><Plus size={14}/> Add prospect</Button></form></section><div className="grid gap-4 lg:grid-cols-2">{filteredAmbassadors.map((a)=>{const rows=activities.filter((v)=>v.ambassador_id===a.id);const community=rows.filter((v)=>v.platform==="puntr_community");const verified=community.filter((v)=>v.verified);const goals={...initialGoals,...a.goals};return <section key={a.id} className={panel}><div className="flex flex-wrap items-start justify-between gap-2"><div><h3 className="font-semibold">{a.full_name}</h3><p className="text-xs text-muted-foreground">{a.x_handle?"@"+a.x_handle:"X handle pending"} · {a.email??"Email pending"}</p></div><select aria-label={`Status for ${a.full_name}`} className="h-9 rounded-lg border border-input bg-background px-2 text-xs" value={a.status} onChange={(e)=>void update("marketing_ambassadors",a.id,{status:e.target.value,activated_at:e.target.value==="trial"?new Date().toISOString():undefined,trial_started_at:e.target.value==="trial"?new Date().toISOString().slice(0,10):undefined,trial_ends_at:e.target.value==="trial"?new Date(Date.now()+30*86400000).toISOString().slice(0,10):undefined},"Ambassador status updated")}><option value="prospect">Prospect</option><option value="invited">Invited</option><option value="trial">30-day trial</option><option value="active">Active</option><option value="paused">Paused</option><option value="declined">Declined</option><option value="completed">Completed</option></select></div><div className="mt-3 grid grid-cols-2 gap-2"><div className="rounded-lg bg-muted/50 p-3"><p className="text-[10px] text-muted-foreground">Community contributions (logged)</p><p className="text-xl font-bold">{community.length}</p></div><div className="rounded-lg bg-muted/50 p-3"><p className="text-[10px] text-muted-foreground">Verified community activity</p><p className="text-xl font-bold">{verified.length}</p></div></div><div className="mt-3 space-y-1 text-xs"><p><strong>Trial:</strong> {dateLabel(a.trial_started_at)} – {dateLabel(a.trial_ends_at)}</p><p><strong>Commission:</strong> {a.recurring_pro_commission}% recurring Pro · {a.payg_commission}% PAYG</p><p><strong>Discount code:</strong> {a.discount_code??"To be assigned"} · {a.discount_redemptions}/{a.discount_max_redemptions}</p><p><strong>Referral code:</strong> {a.referral_code??"To be assigned"} · Agreement: {a.agreement_status}</p></div><div className="mt-3 rounded-xl border border-primary/20 bg-primary/5 p-3"><p className="text-xs font-bold">Community participation is a core performance requirement</p><p className="mt-1 text-xs text-muted-foreground">Weekly targets: {goals.community_contributions_per_week} useful contributions, {goals.helpful_replies_per_week} helpful replies and activity across {goals.community_days_per_week} separate days. Community participation remains a continuing requirement after the 30-day trial.</p></div><div className="mt-3 grid grid-cols-3 gap-2"><div><label className="text-[10px] text-muted-foreground">Trial start</label><Input type="date" defaultValue={a.trial_started_at??""} onBlur={(e)=>{if(e.target.value!==a.trial_started_at)void update("marketing_ambassadors",a.id,{trial_started_at:e.target.value||null,trial_ends_at:e.target.value?new Date(new Date(e.target.value).getTime()+29*86400000).toISOString().slice(0,10):null},"Trial dates saved")}}/></div><div><label className="text-[10px] text-muted-foreground">Discount code</label><Input defaultValue={a.discount_code??""} placeholder="Code" onBlur={(e)=>{if(e.target.value!==a.discount_code)void update("marketing_ambassadors",a.id,{discount_code:e.target.value||null},"Discount code saved")}}/></div><div><label className="text-[10px] text-muted-foreground">Referral code</label><Input defaultValue={a.referral_code??""} placeholder="Code" onBlur={(e)=>{if(e.target.value!==a.referral_code)void update("marketing_ambassadors",a.id,{referral_code:e.target.value||null},"Referral code saved")}}/></div></div><div className="mt-3 flex flex-wrap gap-2"><Button size="sm" variant="outline" onClick={()=>void update("marketing_ambassadors",a.id,{agreement_status:"sent"},"Agreement marked sent")}>Mark agreement sent</Button><Button size="sm" variant="outline" onClick={()=>void update("marketing_ambassadors",a.id,{agreement_status:"accepted"},"Agreement accepted")}>Mark accepted</Button></div></section>})}{!filteredAmbassadors.length&&<p className="text-sm text-muted-foreground">No prospects recorded yet. Add the two registrants and the interested X prospect once their details are ready.</p>}</div><section className={panel}><h3 className="font-semibold">Log ambassador community / campaign activity</h3><p className="mt-1 text-xs text-muted-foreground">Track contributions to Puntr's own community separately from promotional posts on X. Verify quality before counting an activity toward goals.</p><form onSubmit={(e)=>void logActivity(e)} className="mt-3 grid gap-2 sm:grid-cols-2"><select className={field} value={activityAmbassador} onChange={(e)=>setActivityAmbassador(e.target.value)}><option value="">Select ambassador</option>{ambassadors.map((a)=><option key={a.id} value={a.id}>{a.full_name}</option>)}</select><select className={field} value={activityType} onChange={(e)=>setActivityType(e.target.value)}>{[["community_post","Community post"],["helpful_reply","Helpful reply"],["discussion_started","Discussion started"],["event_participation","Community event"],["moderation_support","Moderation support"],["social_post","Social post"],["campaign_share","Campaign share"],["referral","Referral"],["other","Other"]].map(([v,l])=><option key={v} value={v}>{l}</option>)}</select><Textarea className="sm:col-span-2" rows={2} value={activityDescription} onChange={(e)=>setActivityDescription(e.target.value)} placeholder="Describe contribution and value to members"/><Input className="sm:col-span-2" value={activityEvidence} onChange={(e)=>setActivityEvidence(e.target.value)} placeholder="Evidence URL (optional)"/><Button className="sm:col-span-2" disabled={busy||!activityAmbassador||!activityDescription.trim()}>Log activity</Button></form><div className="mt-4 space-y-2">{activities.slice(0,12).map((a)=><div key={a.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border p-3"><div><p className="text-sm">{ambassadors.find((v)=>v.id===a.ambassador_id)?.full_name??"Ambassador"} · {a.activity_type.replaceAll("_"," ")}</p><p className="text-xs text-muted-foreground">{a.description} · {dateLabel(a.activity_date)}</p></div><Button size="sm" variant={a.verified?"secondary":"outline"} onClick={()=>void update("marketing_ambassador_activity",a.id,{verified:!a.verified},"Activity verification updated")}>{a.verified?"Verified":"Verify"}</Button></div>)}</div></section></div>}
       <section className={panel}><h3 className="font-semibold">Ambassador commission ledger</h3><p className="mt-1 text-xs text-muted-foreground">Record qualifying net revenue only. Refunds and chargebacks must be reversed; approve payouts after reconciliation.</p><form onSubmit={(e)=>void saveCommission(e)} className="mt-3 grid gap-2 sm:grid-cols-5"><select className={field} value={commissionAmbassador} onChange={(e)=>setCommissionAmbassador(e.target.value)}><option value="">Ambassador</option>{ambassadors.map((a)=><option key={a.id} value={a.id}>{a.full_name}</option>)}</select><select className={field} value={commissionType} onChange={(e)=>{setCommissionType(e.target.value);setCommissionRate(e.target.value==="pro_recurring"?"15":"10")}}><option value="pro_recurring">Pro recurring</option><option value="payg_credit">PAYG credits</option></select><Input value={commissionRevenue} onChange={(e)=>setCommissionRevenue(e.target.value)} placeholder="Qualifying revenue (R)"/><Input value={commissionRate} onChange={(e)=>setCommissionRate(e.target.value)} placeholder="Rate %"/><Button disabled={busy||!commissionAmbassador}>Add commission</Button><Input className="sm:col-span-5" value={commissionReference} onChange={(e)=>setCommissionReference(e.target.value)} placeholder="Transaction / reconciliation reference (optional)"/></form><div className="mt-3 space-y-2">{commissions.slice(0,30).map((v)=><div key={v.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border p-3"><div><p className="text-sm font-medium">{ambassadors.find((a)=>a.id===v.ambassador_id)?.full_name??"Ambassador"} · {v.commission_type==="pro_recurring"?"Puntr Pro":"PAYG credits"}</p><p className="text-xs text-muted-foreground">R{metric(v.qualifying_revenue)} qualifying · {v.commission_rate}% · {dateLabel(v.period_start)} · {v.transaction_reference??"No reference"}</p></div><div className="flex items-center gap-2"><strong className="text-sm">R{Number(v.commission_amount).toFixed(2)}</strong><select aria-label="Commission payout status" className="h-8 rounded-md border border-input bg-background px-2 text-xs" value={v.status} onChange={(e)=>void update("marketing_ambassador_commissions",v.id,{status:e.target.value},"Commission status updated")}><option value="pending">Pending</option><option value="approved">Approved</option><option value="paid">Paid</option><option value="reversed">Reversed</option></select></div></div>)}{!commissions.length&&<p className="text-sm text-muted-foreground">No commission entries yet.</p>}</div></section>{section==="email"&&<div className="grid gap-4 xl:grid-cols-[.8fr_1.2fr]"><form onSubmit={(e)=>void addEmail(e)} className={panel}><h3 className="font-semibold">Marketing email draft</h3><p className="mt-1 text-xs text-muted-foreground">Brevo will send marketing campaigns. Resend remains reserved for transactional/internal email. Drafts are stored here; sending is not enabled until Brevo credentials and consent checks are configured.</p><label className="mt-3 block text-xs">Internal campaign name</label><Input className="mt-1" value={emailName} onChange={(e)=>setEmailName(e.target.value)} placeholder="Founding member welcome"/><label className="mt-3 block text-xs">Subject</label><Input className="mt-1" value={emailSubject} onChange={(e)=>setEmailSubject(e.target.value)}/><label className="mt-3 block text-xs">Email content</label><Textarea className="mt-1" rows={8} value={emailBody} onChange={(e)=>setEmailBody(e.target.value)} placeholder="Draft email content…"/><Button className="mt-3 w-full" disabled={busy||!emailName.trim()||!emailSubject.trim()}>Save draft</Button></form><section className={panel}><h3 className="font-semibold">Email campaign register</h3><div className="mt-3 space-y-2">{emails.map((e)=><div key={e.id} className="rounded-xl border border-border p-3"><div className="flex justify-between gap-2"><div><p className="font-medium">{e.name}</p><p className="text-xs text-muted-foreground">{e.subject} · {e.audience}</p></div><span className="text-xs text-muted-foreground">{e.status}</span></div><p className="mt-2 text-xs text-muted-foreground">Sent {e.sent_count} · Opens {e.open_count} · Clicks {e.click_count}</p></div>)}{!emails.length&&<p className="text-sm text-muted-foreground">No email campaigns drafted.</p>}</div></section></div>}
       {section==="seo"&&<div className="grid gap-4 xl:grid-cols-[.8fr_1.2fr]"><form onSubmit={(e)=>void addKeyword(e)} className={panel}><h3 className="font-semibold">Keyword research backlog</h3><p className="mt-1 text-xs text-muted-foreground">Capture target phrases, intent and content opportunities. AI research generation is not activated until a free-tier model is configured server-side.</p><Input className="mt-4" value={keyword} onChange={(e)=>setKeyword(e.target.value)} placeholder="e.g. South African football predictions"/><select className={field+" mt-2"} value={keywordIntent} onChange={(e)=>setKeywordIntent(e.target.value)}><option value="informational">Informational</option><option value="commercial">Commercial</option><option value="navigational">Navigational</option><option value="transactional">Transactional</option></select><Button className="mt-3 w-full" disabled={busy||!keyword.trim()}>Add keyword</Button><div className="mt-5 border-t border-border pt-4"><h4 className="text-sm font-semibold">SEO workflow</h4><ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-muted-foreground"><li>Map one primary intent to each target page.</li><li>Build topic clusters and internal links.</li><li>Prioritise helpful sports analysis and original content.</li><li>Review titles, metadata, schema and indexability.</li><li>Measure organic visits and assisted registrations.</li></ul></div></form><section className={panel}><h3 className="font-semibold">Keyword register</h3><div className="mt-3 space-y-2">{keywords.map((k)=><div key={k.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border p-3"><div><p className="text-sm font-medium">{k.keyword}</p><p className="text-xs text-muted-foreground">{k.intent} · {k.topic_cluster||"Unassigned cluster"}</p></div><select className="h-8 rounded-md border border-input bg-background px-2 text-xs" value={k.status} onChange={(e)=>void update("marketing_keyword_research",k.id,{status:e.target.value},"Keyword status updated")}><option value="research">Research</option><option value="prioritised">Prioritised</option><option value="content_planned">Content planned</option><option value="published">Published</option><option value="archived">Archived</option></select></div>)}{!keywords.length&&<p className="text-sm text-muted-foreground">No keywords saved.</p>}</div></section></div>}
-      {section==="measurement"&&<div className="space-y-4"><section className={panel}><h3 className="font-semibold">Tracking link registry</h3><p className="mt-1 text-xs text-muted-foreground">Register canonical destination links and UTM conventions. Click and conversion totals remain manual/imported until channel APIs or first-party event ingestion are connected.</p><form onSubmit={(e)=>void addLink(e)} className="mt-3 grid gap-2 sm:grid-cols-[1fr_2fr_auto]"><Input value={linkLabel} onChange={(e)=>setLinkLabel(e.target.value)} placeholder="Link label"/><Input value={linkDestination} onChange={(e)=>setLinkDestination(e.target.value)} placeholder="https://puntr.co.za/..."/><Button disabled={busy||!linkLabel.trim()||!linkDestination.trim()}>Add link</Button></form><div className="mt-3 overflow-x-auto"><table className="w-full text-left text-xs"><thead className="text-muted-foreground"><tr><th className="p-2">Name</th><th className="p-2">Destination</th><th className="p-2">Clicks</th><th className="p-2">Conversions</th><th className="p-2">Revenue</th></tr></thead><tbody>{links.map((l)=><tr key={l.id} className="border-t border-border"><td className="p-2 font-medium">{l.label}</td><td className="max-w-56 truncate p-2">{l.tracking_url??l.destination_url}</td><td className="p-2 tabular-nums">{metric(l.clicks)}</td><td className="p-2 tabular-nums">{metric(l.conversions)}</td><td className="p-2 tabular-nums">R{metric(l.revenue_zar)}</td></tr>)}</tbody></table></div></section><section className={panel}><h3 className="font-semibold">Meta Pixel and channel measurement</h3><div className="mt-3 grid gap-3 sm:grid-cols-2">{["PageView","ViewContent","Lead","CompleteRegistration","InitiateCheckout","Purchase"].map((event)=><div key={event} className="flex items-center justify-between rounded-lg border border-border p-3"><span className="text-sm font-medium">{event}</span><span className="text-[10px] text-muted-foreground">Awaiting Pixel connection</span></div>)}</div><p className="mt-3 text-xs text-muted-foreground">Implement consent-aware event firing, deduplication, event IDs, domain verification and test-event diagnostics. Do not store Meta access tokens in browser code.</p></section></div>}
+      {section==="measurement"&&<div className="space-y-4">
+        <section className={panel}>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h3 className="font-semibold">Campaign UTM link builder</h3>
+              <p className="mt-1 text-xs text-muted-foreground">Build and save the exact landing-page URL used by the Meta carousel. The browser stores the UTM source for the session and first-party analytics records events only after Analytics consent.</p>
+            </div>
+            <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-600">First-party attribution active</span>
+          </div>
+          <form onSubmit={(e)=>void saveUtmLink(e)} className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="sm:col-span-2"><label className="mb-1 block text-xs font-medium">Link label</label><Input value={utmLinkLabel} onChange={(e)=>setUtmLinkLabel(e.target.value)} placeholder="Meta Carousel — Founding Members"/></div>
+            <div className="sm:col-span-2"><label className="mb-1 block text-xs font-medium">Destination URL</label><Input value={utmDestination} onChange={(e)=>setUtmDestination(e.target.value)} placeholder="https://puntr.co.za/"/></div>
+            <div><label className="mb-1 block text-xs font-medium">utm_source</label><Input value={utmSource} onChange={(e)=>setUtmSource(e.target.value)} placeholder="meta"/></div>
+            <div><label className="mb-1 block text-xs font-medium">utm_medium</label><Input value={utmMedium} onChange={(e)=>setUtmMedium(e.target.value)} placeholder="paid_social"/></div>
+            <div><label className="mb-1 block text-xs font-medium">utm_campaign</label><Input value={utmCampaign} onChange={(e)=>setUtmCampaign(e.target.value)} placeholder="founding_members_dec2026"/></div>
+            <div><label className="mb-1 block text-xs font-medium">utm_content</label><Input value={utmContent} onChange={(e)=>setUtmContent(e.target.value)} placeholder="carousel_01"/></div>
+            <div className="sm:col-span-2"><label className="mb-1 block text-xs font-medium">utm_term (optional)</label><Input value={utmTerm} onChange={(e)=>setUtmTerm(e.target.value)} placeholder="Optional audience / keyword identifier"/></div>
+            <div className="sm:col-span-2 rounded-xl border border-border bg-muted/30 p-3">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Generated tracking URL</p>
+              <p className="mt-2 break-all font-mono text-xs">{generatedUtmUrl || "Enter a valid destination URL to generate the link."}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Button type="button" size="sm" variant="outline" onClick={()=>void copyUtmLink()} disabled={!generatedUtmUrl}><Copy size={13}/> Copy URL</Button>
+                {generatedUtmUrl&&<a className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-medium hover:bg-muted" href={generatedUtmUrl} target="_blank" rel="noreferrer"><ExternalLink size={13}/> Test destination</a>}
+                <Button type="submit" size="sm" disabled={busy||!utmLinkLabel.trim()||!generatedUtmUrl}>Save to tracking registry</Button>
+              </div>
+            </div>
+          </form>
+        </section>
+        <section className={panel}>
+          <h3 className="font-semibold">Tracking link registry</h3>
+          <p className="mt-1 text-xs text-muted-foreground">First-party events are recorded after Analytics consent. Paid-media spend, impressions and click totals remain manual until channel reporting APIs are connected.</p>
+          <form onSubmit={(e)=>void addLink(e)} className="mt-3 grid gap-2 sm:grid-cols-[1fr_2fr_auto]"><Input value={linkLabel} onChange={(e)=>setLinkLabel(e.target.value)} placeholder="Link label"/><Input value={linkDestination} onChange={(e)=>setLinkDestination(e.target.value)} placeholder="https://puntr.co.za/..."/><Button disabled={busy||!linkLabel.trim()||!linkDestination.trim()}>Add link</Button></form>
+          <div className="mt-3 overflow-x-auto"><table className="w-full text-left text-xs"><thead className="text-muted-foreground"><tr><th className="p-2">Name</th><th className="p-2">Tracking URL</th><th className="p-2">Clicks</th><th className="p-2">Conversions</th><th className="p-2">Revenue</th></tr></thead><tbody>{links.map((l)=><tr key={l.id} className="border-t border-border"><td className="p-2 font-medium">{l.label}</td><td className="max-w-56 truncate p-2">{l.tracking_url??l.destination_url}</td><td className="p-2 tabular-nums">{metric(l.clicks)}</td><td className="p-2 tabular-nums">{metric(l.conversions)}</td><td className="p-2 tabular-nums">R{metric(l.revenue_zar)}</td></tr>)}</tbody></table></div>
+        </section>
+        <section className={panel}>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div><h3 className="font-semibold">First-party campaign attribution</h3><p className="mt-1 text-xs text-muted-foreground">Last 30 days · grouped by source, campaign, ad content and event. Counts are consent-dependent and deduplicated by visitor.</p></div>
+            <Button size="sm" variant="outline" onClick={()=>void load(true)} disabled={refreshing}><RefreshCw size={13} className={refreshing?"animate-spin":""}/> Refresh</Button>
+          </div>
+          <div className="mt-3 overflow-x-auto"><table className="w-full text-left text-xs"><thead className="text-muted-foreground"><tr><th className="p-2">Source</th><th className="p-2">Campaign ID / name</th><th className="p-2">Ad / content ID</th><th className="p-2">Event</th><th className="p-2">Visitors</th><th className="p-2">Events</th></tr></thead><tbody>{attributionRows.slice(0,60).map((row,index)=><tr key={row.utm_source+row.utm_campaign+row.utm_content+row.event+index} className="border-t border-border"><td className="p-2">{row.utm_source}</td><td className="p-2 font-mono">{row.utm_campaign}</td><td className="p-2 font-mono">{row.utm_content}</td><td className="p-2">{row.event}</td><td className="p-2 tabular-nums">{metric(row.visitors)}</td><td className="p-2 tabular-nums">{metric(row.events)}</td></tr>)}</tbody></table></div>
+          {!attributionRows.length&&<p className="mt-3 text-sm text-muted-foreground">No consented campaign events have been recorded in the last 30 days yet.</p>}
+          <p className="mt-3 text-[11px] text-muted-foreground">Meta may append its own campaign and ad IDs as UTM values. Those IDs are retained here for ad-level attribution; your custom campaign name and carousel label remain available in the UTM builder.</p>
+        </section>
+        <section className={panel}>
+          <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">Meta Pixel event map</h3><span className="rounded-full bg-muted px-2.5 py-1 text-[10px] font-semibold text-muted-foreground">Pixel not connected</span></div>
+          <p className="mt-1 text-xs text-muted-foreground">These are the intended Meta standard events and their existing first-party analytics equivalents. Meta Pixel delivery remains pending until the Pixel is configured and verified.</p>
+          <div className="mt-3 overflow-x-auto"><table className="w-full text-left text-xs"><thead className="text-muted-foreground"><tr><th className="p-2">Meta event</th><th className="p-2">Puntr first-party event</th><th className="p-2">Meta Pixel</th></tr></thead><tbody>{[
+            ["PageView","page_viewed","Pending"],
+            ["ViewContent","landing_viewed / newsroom_article_viewed","Pending"],
+            ["Lead","early_access_submitted / feedback_submitted","Pending"],
+            ["CompleteRegistration","signup_completed / profile_created","Pending"],
+            ["InitiateCheckout","payment_initiated / subscription_checkout_started","Pending"],
+            ["Purchase","payment_completed / wallet_topup_completed","Pending"],
+          ].map(([event,source,status])=><tr key={event} className="border-t border-border"><td className="p-2 font-semibold">{event}</td><td className="p-2 font-mono">{source}</td><td className="p-2 text-muted-foreground">{status}</td></tr>)}</tbody></table></div>
+          <p className="mt-3 text-xs text-muted-foreground">The first-party event pipeline already stores UTM attribution with consent. Next step: configure the public Pixel ID, event matching and browser/server deduplication. Never store Meta access tokens in browser code.</p>
+        </section>
+      </div>}
       {section==="operations"&&<div className="space-y-4"><section className={panel}><h3 className="font-semibold">Integration registry</h3><p className="mt-1 text-xs text-muted-foreground">Operational status only. API credentials must be added as server-side secrets and never pasted into this interface.</p><div className="mt-3 grid gap-3 md:grid-cols-2">{integrations.map((it)=> <div key={it.id} className="rounded-xl border border-border p-3"><div className="flex items-center justify-between gap-2"><p className="font-semibold">{providerNames[it.provider]??it.provider}</p><select aria-label={`Status for ${it.provider}`} className="h-8 rounded-md border border-input bg-background px-2 text-xs" value={it.status} onChange={(e)=>void update("marketing_integrations",it.id,{status:e.target.value,last_checked_at:new Date().toISOString()},"Integration status updated")}><option value="not_connected">Not connected</option><option value="configured">Configured</option><option value="connected">Connected</option><option value="attention">Needs attention</option><option value="not_applicable">Not applicable</option></select></div><p className="mt-2 text-xs text-muted-foreground">{it.purpose}</p><p className="mt-2 text-xs text-muted-foreground">{it.notes}</p></div>)}</div></section><section className={panel}><h3 className="font-semibold">Monthly Lighthouse report register</h3><p className="mt-1 text-xs text-muted-foreground">Store monthly Google Lighthouse / PageSpeed reports. Scheduling and automated collection require the server-side job and provider configuration.</p><form onSubmit={(e)=>void uploadReport(e)} className="mt-3 grid gap-2 sm:grid-cols-2"><Input value={reportUrl} onChange={(e)=>setReportUrl(e.target.value)} placeholder="Page URL"/>{["Performance","Accessibility","Best practices","SEO"].map((label,i)=><Input key={label} value={reportScores[i]} onChange={(e)=>setReportScores((old)=>old.map((v,j)=>i===j?e.target.value:v))} placeholder={label+" score (0–100)"} inputMode="numeric"/>)}<Button className="sm:col-span-2">Save monthly report</Button></form><div className="mt-3 space-y-2">{reports.map((r)=><div key={r.id} className="rounded-lg border border-border p-3"><p className="text-sm font-medium">{r.page_url}</p><p className="text-xs text-muted-foreground">{dateLabel(r.report_month)} · Performance {r.performance_score??"–"} · Accessibility {r.accessibility_score??"–"} · Best practices {r.best_practices_score??"–"} · SEO {r.seo_score??"–"}</p>{r.report_url&&<a className="text-xs text-primary underline" href={r.report_url} target="_blank" rel="noreferrer">Open report</a>}</div>)}</div></section></div>}
       <p className="text-center text-[10px] text-muted-foreground">Admin-only workspace · Updates sync through Supabase Realtime · Changes are also written to Admin → Platform Updates.</p>
     </div>
