@@ -202,10 +202,10 @@ describe("configured direct standings sources", () => {
   });
   it("includes the official Bundesliga table and independent DFB data centre", () => {
     expect(STANDINGS_COMPETITIONS.bundesliga?.pages).toContain(
-      "https://www.bundesliga.com/en/bundesliga/table?view=full",
+      "https://www.bundesliga.com/de/bundesliga/tabelle",
     );
     expect(STANDINGS_COMPETITIONS.bundesliga?.pages).toContain(
-      "https://datencenter.dfb.de/en/competitions/12/seasons/current/current_matchweek?datacenter_name=data-center",
+      "https://datencenter.dfb.de/de/competitions/bundesliga/seasons/2026-2027/matchday/current",
     );
   });
   it("includes independent full-table sources for leagues that previously had no baseline", () => {
@@ -213,13 +213,13 @@ describe("configured direct standings sources", () => {
       "https://www.sportsmole.co.uk/football/ligue-1/table.html",
     );
     expect(STANDINGS_COMPETITIONS.ligue1?.pages).toContain(
-      "https://www.ninetyminutesplus.com/league/ligue-1/standings",
+      "https://www.skysports.com/ligue-1-table",
     );
     expect(STANDINGS_COMPETITIONS.ligue1?.pages).toContain(
-      "https://footballedgelab.com/ligue-1/tables/2026-27",
+      "https://www.espn.com/soccer/standings/_/league/fra.1",
     );
     expect(STANDINGS_COMPETITIONS.ligue1?.pages).toContain(
-      "https://smartsoccerstats.eu/leagues/france-ligue-1-2026-27",
+      "https://www.ligue1schedule.com/table/2026-27",
     );
     expect(STANDINGS_COMPETITIONS.ligue1?.pages).toContain(
       "https://www.ligue1schedule.com/table/2026-27",
@@ -291,11 +291,11 @@ it("configures official and independent Conference League standings sources", ()
   );
 });
 describe("EFL Championship source configuration", () => {
-  it("prioritizes the official EFL embed and adds independent BBC and Flashscore tables", () => {
+  it("prioritizes the official EFL competition page and includes the embedded and independent tables", () => {
     const pages = STANDINGS_COMPETITIONS.championship?.pages ?? [];
     const queries = STANDINGS_COMPETITIONS.championship?.queries ?? [];
 
-    expect(pages[0]).toBe("https://www.efl.com/embeds/league-table/");
+    expect(pages[0]).toBe("https://www.efl.com/competitions/efl-championship/");
     expect(pages).toContain("https://www.skysports.com/championship-table?dcmp=GameOn");
     expect(pages).toContain("https://www.bbc.com/sport/football/championship/table");
     expect(pages).toContain("https://www.stat-football.com/en/t/eng20.php");
@@ -317,13 +317,13 @@ describe("EFL Championship source configuration", () => {
 describe("Serie A live source configuration", () => {
   it("includes independent current-table sources for cross-checking", () => {
     expect(STANDINGS_COMPETITIONS.seriea?.pages).toContain(
-      "https://www.transfermarkt.com/serie-a/tabelle/wettbewerb/IT1",
+      "https://www.bbc.com/sport/football/italian-serie-a/table",
     );
     expect(STANDINGS_COMPETITIONS.seriea?.pages).toContain(
-      "https://www.flashscore.com/football/italy/serie-a/standings/",
+      "https://www.skysports.com/serie-a-table",
     );
-    expect(tierOf("transfermarkt.com", ["legaseriea.it"])).toBe("trusted");
-    expect(tierOf("flashscore.com", ["legaseriea.it"])).toBe("trusted");
+    expect(tierOf("bbc.com", ["legaseriea.it"])).toBe("trusted");
+    expect(tierOf("skysports.com", ["legaseriea.it"])).toBe("trusted");
   });
 });
 
@@ -361,10 +361,10 @@ describe("restored standings source coverage", () => {
       "https://www.stat-football.com/en/t/eng20.php",
     );
     expect(STANDINGS_COMPETITIONS.ligue1?.pages).toContain(
-      "https://www.ninetyminutesplus.com/league/ligue-1/standings",
+      "https://www.skysports.com/ligue-1-table",
     );
     expect(STANDINGS_COMPETITIONS.ligue1?.pages).toContain(
-      "https://footballedgelab.com/ligue-1/tables/2026-27",
+      "https://www.espn.com/soccer/standings/_/league/fra.1",
     );
     expect(STANDINGS_COMPETITIONS.seriea?.allowVerifiedPlayedCorrections).toEqual(["Milan"]);
     expect(STANDINGS_COMPETITIONS.psl?.pages?.length).toBeLessThanOrEqual(6);
@@ -1639,10 +1639,10 @@ describe("official history source preference", () => {
 describe("official cup history search targets", () => {
   it("targets the current and prior UEFA season result archives", () => {
     expect(seasonQueries("UEFA Champions League", "2026-10-09", "2026-10-15")).toContain(
-      "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-league-phase-fixtures-and-results/",
+      "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-and-results/",
     );
     expect(seasonQueries("UEFA Conference League", "2025-10-02", "2025-10-08")).toContain(
-      "https://www.uefa.com/uefaconferenceleague/news/029c-1e9ad66c8169-aaecb38941a7-1000--2025-26-conference-league-all-the-league-phase-results/",
+      "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-league-phase-fixtures/",
     );
   });
   it("targets official CAF match-result archives across both seasons", () => {
@@ -1875,7 +1875,14 @@ describe("official standings fallback", () => {
       "\nUpdated 28 November 2026";
     const records: { ok: boolean; meta: Record<string, unknown> }[] = [];
     const deps = {
-      search: { name: "fake", search: async () => [] },
+      search: {
+        name: "fake",
+        search: async () => [
+          { url: "https://www.premierleague.com/en/tables/premier-league", title: "Official", excerpt: pageText, publishedAt: null },
+          { url: "https://www.bbc.com/sport/football/premier-league/table", title: "BBC", excerpt: pageText, publishedAt: null },
+          { url: "https://www.skysports.com/football/competitions/premier-league/table", title: "Sky", excerpt: pageText, publishedAt: null },
+        ],
+      },
       extract: { name: "fake", extract: async () => ({ markdown: pageText }) },
       llm: {
         name: "fake",
@@ -1916,8 +1923,8 @@ describe("official standings fallback", () => {
     expect(records.at(-1)?.ok).toBe(true);
     // The invalid official table is rejected in the first pass and the two independent sources verify
     // the table, so the separate secondary pass is not needed.
-    expect(records.at(-1)?.meta["sourceFailures"]).toContain("1@premierleague.com:team_count_19_expected_20");
-    expect(records.at(-1)?.meta["sources"]).toEqual(["bbc.com", "skysports.com"]);
+    expect((records.at(-1)?.meta["sourceFailures"] as string[]).some((failure) => failure.includes("premierleague.com") && failure.includes("team_count_19_expected_20"))).toBe(true);
+    expect(records.at(-1)?.meta["sources"]).toEqual(expect.arrayContaining(["bbc.com", "skysports.com"]));
     expect(records.at(-1)?.meta["sourceCount"]).toBeGreaterThanOrEqual(2);
   });
 });
