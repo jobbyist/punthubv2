@@ -33,6 +33,7 @@ import {
   standingsRequest,
   standingsDisagreementHint,
   validateTables,
+  type RawStandingRow,
   type StandingRow,
 } from "./standings";
 import type { Observation, PfieSource } from "./types";
@@ -908,6 +909,133 @@ const message = (e: unknown) =>
 /** Secondary publishers are enabled only for the ten pre-launch standings competitions. */
 export function shouldIncludeSecondaryStandingsSources(key: CompetitionKey): boolean {
   return STANDINGS_LAUNCH_KEYS.some((launchKey) => launchKey === key);
+}
+
+const ESPN_STANDINGS_LEAGUES: Partial<Record<CompetitionKey, string>> = {
+  epl: "eng.1",
+  championship: "eng.2",
+  laliga: "esp.1",
+  seriea: "ita.1",
+  bundesliga: "ger.1",
+  ligue1: "fra.1",
+};
+
+function isObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function espnStatValue(stats: unknown[], name: string): number | null {
+  const item = stats.find((value) => isObject(value) && value["name"] === name);
+  if (!isObject(item)) return null;
+  const value = item["value"];
+  return typeof value === "number" && Number.isFinite(value) ? Math.round(value) : null;
+}
+
+/** ESPN's public standings API is a bounded, read-only corroboration source when publisher extraction fails. */
+async function fetchEspnStandingsSource(
+  key: CompetitionKey,
+  season: string,
+  index: number,
+  expectedTeams: number,
+  now: () => Date,
+): Promise<PfieSource | null> {
+  const league = ESPN_STANDINGS_LEAGUES[key];
+  if (!league) return null;
+
+  const url = new URL(`https://site.api.espn.com/apis/v2/sports/soccer/${league}/standings`);
+  url.searchParams.set("season", season);
+  try {
+    const response = await fetch(url, {
+      headers: { accept: "application/json" },
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) return null;
+    const payload: unknown = await response.json();
+    if (!isObject(payload) || !Array.isArray(payload["children"])) return null;
+
+    const tables = payload["children"]
+      .filter(isObject)
+      .map((child) => child["standings"])
+      .filter(isObject);
+    const table = tables.find(
+      (candidate) =>
+        Number(candidate["season"]) === Number(season) && Array.isArray(candidate["entries"]),
+    );
+    if (!table || !Array.isArray(table["entries"])) return null;
+
+    const entries = table["entries"];
+    if (entries.length !== expectedTeams) return null;
+    const rows: RawStandingRow[] = [];
+    for (const [rowIndex, entry] of entries.entries()) {
+      if (!isObject(entry) || !isObject(entry["team"]) || !Array.isArray(entry["stats"])) return null;
+      const team = entry["team"]["displayName"] ?? entry["team"]["name"];
+      if (typeof team !== "string" || !team.trim()) return null;
+      const stats = entry["stats"];
+      const played = espnStatValue(stats, "gamesPlayed");
+      const won = espnStatValue(stats, "wins");
+      const drawn = espnStatValue(stats, "ties");
+      const lost = espnStatValue(stats, "losses");
+      const goalsFor = espnStatValue(stats, "pointsFor");
+      const goalsAgainst = espnStatValue(stats, "pointsAgainst");
+      const points = espnStatValue(stats, "points");
+      const rank = espnStatValue(stats, "rank") ?? rowIndex + 1;
+      if (
+        played === null ||
+        won === null ||
+        drawn === null ||
+        lost === null ||
+        goalsFor === null ||
+        goalsAgainst === null ||
+        points === null
+      ) return null;
+      const quote = `${team} ${played} ${won} ${drawn} ${lost} ${goalsFor} ${goalsAgainst} ${points}`;
+      rows.push({
+        source: index,
+        position: rank,
+        team,
+        played,
+        won,
+        drawn,
+        lost,
+        goalsFor,
+        goalsAgainst,
+        points,
+        quote,
+        tableDate: null,
+        tableDateQuote: null,
+      });
+    }
+
+    const seasonLabel =
+      typeof table["seasonDisplayName"] === "string" ? table["seasonDisplayName"] : season;
+    const text = [
+      `# ESPN standings — ${seasonLabel}`,
+      "POS | TEAM | P | W | D | L | GF | GA | PTS",
+      ...rows.map((row) =>
+        `${row.position} | ${row.team} | ${row.played} | ${row.won} | ${row.drawn} | ${row.lost} | ${row.goalsFor} | ${row.goalsAgainst} | ${row.points}`,
+      ),
+    ].join("\n");
+
+    return {
+      index,
+      url: url.toString(),
+      domain: "espn.com",
+      tier: "trusted",
+      text,
+      retrievedAt: now().toISOString(),
+      via: "api",
+    };
+  } catch (error) {
+    console.warn(
+      "pfie-espn-standings-fetch-failed",
+      JSON.stringify({
+        competition: key,
+        season,
+        error: error instanceof Error ? error.message : "unknown_error",
+      }),
+    );
+    return null;
+  }
 }
 
 async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => Date) {
