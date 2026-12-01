@@ -126,18 +126,21 @@ export const STANDINGS_COMPETITIONS: Partial<
   bundesliga: {
     teams: 18,
     refreshHours: 12,
-    sourceLimit: 4,
+    sourceLimit: 5,
     queries: [
       "Bundesliga 2026/27 full table standings played wins draws losses goals for goals against points",
       "site:bundesliga.com/en/bundesliga/table Bundesliga current table",
       "site:skysports.com/bundesliga-table German Bundesliga standings",
       "site:bbc.com/sport/football/german-bundesliga/table German Bundesliga full table",
+      "site:espn.com/soccer/standings/_/league/ger.1 German Bundesliga 2026/27 table",
+      "site:transfermarkt.com/bundesliga/tabelle/wettbewerb/L1 Bundesliga 2026/27 table",
     ],
     pages: [
       "https://www.bundesliga.com/en/bundesliga/table?view=full",
       "https://www.skysports.com/bundesliga-table",
       "https://www.bbc.com/sport/football/german-bundesliga/table",
-      "https://datencenter.dfb.de/en/competitions/12/seasons/current/current_matchweek?datacenter_name=data-center",
+      "https://www.espn.com/soccer/standings/_/league/ger.1",
+      "https://www.transfermarkt.com/bundesliga/tabelle/wettbewerb/L1",
     ],
   },
   ligue1: {
