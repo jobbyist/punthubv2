@@ -966,7 +966,7 @@ async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => D
     const initial = await Promise.all(
       sources.map(async (source) => {
         const deterministic =
-          !cfg.groups?.length && source.via === "extract"
+          !cfg.groups?.length
             ? stampPageDate(parseStandingsMarkdown(source.text, source.index, known), source)
             : null;
         if (deterministic) {
