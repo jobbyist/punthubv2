@@ -789,7 +789,10 @@ async function gatherSources(
   const seenDomains = new Set<string>();
   const candidates = [] as typeof ranked;
   const extract = extractProvider;
-  if (!extract) return [];
+  if (!extract) {
+    console.warn("pfie-standings-extract-provider-unavailable", JSON.stringify({ competition: key }));
+    return [];
+  }
   // Search is discovery only. Current tables require a freshly extracted full page from each independent domain.
   for (const hit of sourcePool) {
     const domain = domainOf(hit.url);
@@ -809,22 +812,54 @@ async function gatherSources(
     if (candidates.length >= candidateLimit) break;
   }
   // Parallelise the small, bounded set of full-page reads to stay inside the serverless request window.
+  console.info("pfie-standings-source-candidates", JSON.stringify({
+    competition: key,
+    sourcePoolCount: sourcePool.length,
+    candidates: candidates.map((hit) => ({ domain: domainOf(hit.url), url: hit.url })),
+  }));
   const fetched = await Promise.all(
     candidates.map(async (hit) => ({
       hit,
-      page: await extract.extract(hit.url).catch(() => null),
+      page: await extract.extract(hit.url).catch((error) => {
+        console.warn("pfie-standings-source-extract-error", JSON.stringify({
+          competition: key,
+          domain: domainOf(hit.url),
+          url: hit.url,
+          error: error instanceof Error ? error.message : String(error),
+        }));
+        return null;
+      }),
     })),
   );
+  const rejected: Array<{ domain: string; url: string; reason: string; textLength?: number; excerpt?: string }> = [];
   for (const { hit, page } of fetched) {
-    if (!page?.markdown) continue;
     const domain = domainOf(hit.url);
+    if (!page?.markdown) {
+      rejected.push({ domain, url: hit.url, reason: "no_markdown" });
+      continue;
+    }
     // cleanText strips table pipes/headings; inspect raw markdown before normalising it.
-    if (!preferSearchResults && !hasStandingsTableEvidence(page.markdown)) continue;
+    if (!preferSearchResults && !hasStandingsTableEvidence(page.markdown)) {
+      rejected.push({
+        domain,
+        url: hit.url,
+        reason: "missing_standings_header_evidence",
+        textLength: page.markdown.length,
+        excerpt: page.markdown.slice(0, 220).replace(/\\s+/g, " "),
+      });
+      continue;
+    }
     const clean = preferSearchResults
       ? cleanHistoryText(page.markdown, MAX_CHARS)
       : cleanStandingsMarkdown(page.markdown, MAX_CHARS);
-    if (clean.length < 300) continue;
-    if (preferSearchResults && !hasHistoryResultEvidence(clean)) continue;
+    if (clean.length < 300) {
+      rejected.push({ domain, url: hit.url, reason: "extracted_text_too_short", textLength: clean.length });
+      continue;
+    }
+    if (preferSearchResults && !hasHistoryResultEvidence(clean)) {
+      rejected.push({ domain, url: hit.url, reason: "missing_result_evidence", textLength: clean.length });
+      continue;
+    }
     sources.push({
       index: sources.length + 1,
       url: hit.url,
@@ -837,6 +872,11 @@ async function gatherSources(
     });
     if (sources.length >= maxSources) break;
   }
+  console.info("pfie-standings-source-outcome", JSON.stringify({
+    competition: key,
+    acceptedSources: sources.map((source) => ({ domain: source.domain, url: source.url, textLength: source.text.length })),
+    rejectedSources: rejected,
+  }));
   return sources;
 }
 
