@@ -18,7 +18,7 @@
     "dev:blueprint": "bun scripts/dev-blueprint.ts",
     "lint:fix": "eslint . --fix",
     "a11y:contrast": "node scripts/check-color-contrast.mjs",
-    "lint:all": "eslint src",
+    "lint:all": "eslint .",
     "typecheck:all": "tsc --noEmit -p ."
   },
   "dependencies": {
