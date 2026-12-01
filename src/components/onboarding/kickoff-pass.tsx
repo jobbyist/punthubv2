@@ -40,6 +40,8 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
   const [busy, setBusy] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
   const [hiddenToday, setHiddenToday] = useState(false);
+  const [dockVisible, setDockVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const previousDone = useRef(new Set<QuestCode>());
 
   const refresh = useCallback(async () => {
@@ -78,12 +80,21 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
     };
   }, [refresh, user]);
 
+  useEffect(() => {
+    const element = sectionRef.current;
+    if (!element || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setDockVisible(!entry?.isIntersecting), { threshold: 0.1 });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   const visibleQuests = useMemo(
     () => variant === "variant_a" ? QUESTS.filter((q) => q.code !== "select_bookmaker" && q.code !== "duel_vote") : QUESTS,
     [variant],
   );
   const completed = useMemo(() => new Set(progress.filter((row) => row.status === "verified").map((row) => row.quest_code)), [progress]);
   const doneCount = visibleQuests.filter((q) => completed.has(q.code)).length;
+  const nextCode = visibleQuests.find((q) => !completed.has(q.code))?.code;
   const totalPoints = visibleQuests.reduce((sum, q) => sum + q.points, 0);
   const earned = visibleQuests.filter((q) => completed.has(q.code)).reduce((sum, q) => sum + q.points, 0);
 
@@ -143,7 +154,7 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
   if (hiddenToday) return null;
 
   return (
-    <section className="relative mb-6 overflow-visible rounded-2xl border border-border bg-card text-card-foreground shadow-sm" aria-labelledby="kickoff-pass-title">
+    <section ref={sectionRef} className="relative mb-6 overflow-visible rounded-2xl border border-border bg-card text-card-foreground shadow-sm" aria-labelledby="kickoff-pass-title">
       {celebrating && doneCount === visibleQuests.length ? (
         <div className="rounded-2xl border border-primary/30 bg-primary/10 p-5">
           <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-primary"><Trophy className="size-4" /> Kickoff Pass completed</p>
@@ -170,8 +181,8 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
               {visibleQuests.map((quest, index) => {
                 const done = completed.has(quest.code);
                 return (
-                  <li key={quest.code} className={`flex flex-wrap items-center gap-3 p-3.5 transition-colors sm:p-4 ${done ? "bg-primary/10" : ""}`}>
-                    <span className={`grid size-8 shrink-0 place-items-center rounded-full border text-xs font-mono font-bold ${done ? "border-primary bg-primary text-primary-foreground" : "border-dashed border-border text-muted-foreground"}`}>
+                  <li key={quest.code} className={`flex flex-wrap items-center gap-3 p-3.5 transition-colors sm:p-4 ${done ? "bg-primary/10" : quest.code === nextCode ? "bg-primary/[0.04]" : ""}`}>
+                    <span className={`grid size-8 shrink-0 place-items-center rounded-full border text-xs font-mono font-bold ${done ? "border-primary bg-primary text-primary-foreground" : quest.code === nextCode ? "animate-pulse border-primary text-primary" : "border-dashed border-border text-muted-foreground"}`}>
                       {done ? <Check className="size-4" /> : String(index + 1).padStart(2, "0")}
                     </span>
                     <div className="min-w-0 flex-1">
@@ -201,7 +212,7 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
         </>
       )}
       {!expanded && !celebrating && (
-        <button type="button" onClick={() => setExpanded(true)} className="fixed bottom-24 right-4 z-[65] inline-flex items-center gap-3 rounded-full border border-border bg-card/95 px-4 py-2.5 text-sm font-semibold text-card-foreground shadow-2xl backdrop-blur-md">
+        <button type="button" onClick={() => setExpanded(true)} className="fixed bottom-24 right-4 z-[65] inline-flex items-center gap-3 rounded-full md:hidden border border-border bg-card/95 px-4 py-2.5 text-sm font-semibold text-card-foreground shadow-2xl backdrop-blur-md">
           <span className="grid size-7 place-items-center rounded-full border-2 border-primary/40 text-[10px] font-bold text-primary">{doneCount}/{visibleQuests.length}</span>
           Kickoff · {points(totalPoints - earned)} PTS waiting
         </button>
