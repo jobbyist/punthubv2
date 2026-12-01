@@ -1,7 +1,7 @@
 -- The first six-fixture history recovery batch exceeded the 90-second cron request budget.
 -- Two fixtures per five-minute run keeps each invocation bounded while preserving steady backlog progress.
 
-do $$
+do $do$
 declare
   v_job_id bigint;
 begin
@@ -20,4 +20,4 @@ begin
     $$select public.invoke_cron('/api/cron/pfie-history-recovery', 90000)$$
   );
 end
-$$;
+$do$;
