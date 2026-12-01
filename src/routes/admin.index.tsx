@@ -27,6 +27,8 @@ import { PfieLearningTab } from "@/components/admin/pfie-learning-admin";
 import { PfieOperationsTab } from "@/components/admin/pfie-operations-admin";
 import { ApiUsageTab } from "@/components/admin/api-usage-admin";
 import { PlatformUpdatesTab } from "@/components/admin/platform-updates-admin";
+import { AdminInternalDocumentsTab } from "@/components/admin/internal-documents-admin";
+import { AdminResponsiblePlayTab } from "@/components/responsible-play-controls";
 import { EndorsementsTab } from "@/components/admin/endorsements-admin";
 import { LogosTab } from "@/components/admin/logos-admin";
 import { QuestsTab } from "@/components/admin/quests-admin";
@@ -59,7 +61,7 @@ const TAB_GROUPS = [
       "log",
     ],
   },
-  { label: "Community", items: ["users", "waitlist", "notifications", "push", "reports", "feedback"] },
+  { label: "Community", items: ["users", "waitlist", "notifications", "push", "reports", "feedback", "responsiblePlay"] },
   {
     label: "Growth & partnerships",
     items: [
@@ -74,7 +76,7 @@ const TAB_GROUPS = [
   },
   {
     label: "Platform",
-    items: ["fixtures", "settlement", "identity", "rewards", "quests", "logos", "translations"],
+    items: ["fixtures", "settlement", "identity", "rewards", "quests", "logos", "translations", "documents"],
   },
 ] as const;
 
@@ -140,7 +142,7 @@ function Admin() {
                       <optgroup key={group.label} label={group.label}>
                         {group.items.map((key) => (
                           <option key={key} value={key}>
-                            {key === "pfieLearning" ? "PFIE Operations & Learning" : key === "serviceStatus" ? "Service Status" : t(`tabs.${key}`)}
+                            {key === "pfieLearning" ? "PFIE Operations & Learning" : key === "serviceStatus" ? "Service Status" : key === "documents" ? "Internal documents" : key === "responsiblePlay" ? "Responsible Play" : t(`tabs.${key}`)}
                           </option>
                         ))}
                       </optgroup>
@@ -165,7 +167,7 @@ function Admin() {
                                 value={key}
                                 className="w-full justify-start rounded-lg px-3 py-2.5 text-left text-sm data-[state=active]:bg-primary/10 data-[state=active]:font-semibold data-[state=active]:text-primary data-[state=active]:shadow-none"
                               >
-                                {key === "pfieLearning" ? "PFIE Operations & Learning" : t(`tabs.${key}`)}
+                                {key === "pfieLearning" ? "PFIE Operations & Learning" : key === "documents" ? "Internal documents" : key === "responsiblePlay" ? "Responsible Play" : t(`tabs.${key}`)}
                               </TabsTrigger>
                             ))}
                           </div>
@@ -186,6 +188,10 @@ function Admin() {
                           ? "Service Status"
                           : activeTab === "pfieLearning"
                           ? "PFIE Learning"
+                          : activeTab === "documents"
+                            ? "Internal documents"
+                            : activeTab === "responsiblePlay"
+                              ? "Responsible Play"
                           : activeTab
                             ? t(`tabs.${activeTab}`)
                             : t("title")}
@@ -218,6 +224,8 @@ function Admin() {
                   <TabsContent value="apiUsage" className="mt-0">
                     <ApiUsageTab />
                   </TabsContent>
+                  <TabsContent value="documents" className="mt-0"><AdminInternalDocumentsTab /></TabsContent>
+                  <TabsContent value="responsiblePlay" className="mt-0"><AdminResponsiblePlayTab /></TabsContent>
                   <TabsContent value="platformUpdates" className="mt-0">
                     <PlatformUpdatesTab />
                   </TabsContent>

@@ -105,6 +105,8 @@ function Account() {
             <p className="mt-1 text-sm text-muted-foreground">{t("home.rewardsBody")}</p>
           </Link>
 
+          <Link to="/account/responsible-play" className="card-surface mt-4 block p-4 hover:bg-muted/40"><p className="font-semibold">Responsible Play controls</p><p className="mt-1 text-sm text-muted-foreground">Self-exclusion, Take A Break and confidential counselling referrals.</p></Link>
+
           <Link to="/account/security" className="card-surface mt-4 block p-4 hover:bg-muted/40">
             <p className="font-semibold">{t("home.securityLink")}</p>
             <p className="mt-1 text-sm text-muted-foreground">{t("home.securityBody")}</p>
