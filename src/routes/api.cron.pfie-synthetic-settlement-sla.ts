@@ -34,7 +34,10 @@ export const Route = createFileRoute("/api/cron/pfie-synthetic-settlement-sla")(
 
         const url = new URL(request.url);
         const delayMinutes = Number(url.searchParams.get("delay_minutes") ?? 18);
-        const batchSize = Math.min(50, Math.max(1, Number(url.searchParams.get("batch_size") ?? 50)));
+        const requestedBatchSize = Number(url.searchParams.get("batch_size") ?? 50);
+        const batchSize = Number.isInteger(requestedBatchSize)
+          ? Math.min(50, Math.max(1, requestedBatchSize))
+          : 50;
         const slug =
           url.searchParams.get("experiment_slug") ?? "puntr-30-day-synthetic-2026-11-27";
 
@@ -115,16 +118,18 @@ export const Route = createFileRoute("/api/cron/pfie-synthetic-settlement-sla")(
         });
 
         const latencies: number[] = [];
-        let settledAt: Date | null = null;
+        let settledAtIso: string | null = null;
+        let processingLatencyMs = 0;
         const store: SettlementStore = {
           async pending() {
             return pending;
           },
           async apply(rows) {
-            settledAt = new Date();
+            const settledAt = new Date();
+            settledAtIso = settledAt.toISOString();
             const latencyMinutes =
               (settledAt.getTime() - estimatedFullTimeAt.getTime()) / 60_000;
-            const processingLatencyMs = settledAt.getTime() - startedAt.getTime();
+            processingLatencyMs = settledAt.getTime() - startedAt.getTime();
             const sessions = rows.map((row) => {
               const persona = personaByPrediction.get(row.prediction_id);
               if (!persona) throw new Error("synthetic_persona_mapping_missing");
@@ -135,7 +140,7 @@ export const Route = createFileRoute("/api/cron/pfie-synthetic-settlement-sla")(
                 persona_key: persona.persona_key,
                 session_type: "settlement_sla",
                 started_at: startedAt.toISOString(),
-                finished_at: settledAt!.toISOString(),
+                finished_at: settledAt.toISOString(),
                 outcome: latencyMinutes <= 20 ? "passed" : "failed",
                 page_paths: [],
                 error_code: null,
@@ -158,7 +163,7 @@ export const Route = createFileRoute("/api/cron/pfie-synthetic-settlement-sla")(
                   odds: 2,
                   estimated_full_time_at: estimatedFullTimeAt.toISOString(),
                   result_persisted_at: resultPersistedAt.toISOString(),
-                  settled_at: settledAt!.toISOString(),
+                  settled_at: settledAt.toISOString(),
                   estimated_full_time_to_settlement_minutes: roundedLatency,
                   within_15_minutes: latencyMinutes <= 15,
                   within_20_minutes: latencyMinutes <= 20,
@@ -177,7 +182,7 @@ export const Route = createFileRoute("/api/cron/pfie-synthetic-settlement-sla")(
 
         try {
           const report = await runSettlement(store);
-          const completedAt = settledAt ?? new Date();
+          
           return Response.json({
             ok: true,
             synthetic: true,
@@ -187,7 +192,7 @@ export const Route = createFileRoute("/api/cron/pfie-synthetic-settlement-sla")(
             fixture,
             estimatedFullTimeAt: estimatedFullTimeAt.toISOString(),
             resultPersistedAt: resultPersistedAt.toISOString(),
-            settledAt: settledAt?.toISOString() ?? null,
+            settledAt: settledAtIso,
             delayMinutes,
             batchSize: personas.length,
             ...report,
@@ -198,7 +203,7 @@ export const Route = createFileRoute("/api/cron/pfie-synthetic-settlement-sla")(
               within15Minutes: latencies.filter((value) => value <= 15).length,
               within20Minutes: latencies.filter((value) => value <= 20).length,
             },
-            processingLatencyMs: completedAt.getTime() - startedAt.getTime(),
+            processingLatencyMs,
           });
         } catch (error) {
           return Response.json(
