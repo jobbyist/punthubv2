@@ -27,6 +27,13 @@ type TrackOptions = { pfie?: boolean };
 export function trackEvent(event: string, payload: AnalyticsPayload = {}, options: TrackOptions = {}) {
   if (typeof window === "undefined" || isSyntheticQaBrowser()) return;
 
+  // The first-pick install milestone is a product event, not an analytics-consent dependency.
+  if (event === "first_pick_locked") {
+    window.setTimeout(() => {
+      window.dispatchEvent(new CustomEvent("puntr:pwa:trigger", { detail: { reason: "first_pick" } }));
+    }, 1500);
+  }
+
   // PFIE learning is a separate, explicit purpose and can be enabled independently of analytics.
   if (options.pfie !== false && hasConsent("pfie_learning")) {
     void import("@/lib/pfie-learning.functions")
