@@ -1008,11 +1008,25 @@ export function validateTables(
         .normalize("NFKD")
         .replace(/\p{Diacritic}/gu, "");
     const page = fold(source.text);
-    const canonicalPage = normaliseTeam(source.text);
     const sourceLines = source.text.split("\n");
+    const hasTeamNameOnLine = (line: string, names: readonly string[]) => {
+      const normalizedLine = normaliseTeam(line);
+      if (!normalizedLine) return false;
+      return names.some((name) => {
+        const normalizedName = normaliseTeam(name);
+        if (!normalizedName) return false;
+        return (
+          normalizedLine === normalizedName ||
+          normalizedLine.startsWith(normalizedName + " ") ||
+          normalizedLine.endsWith(" " + normalizedName) ||
+          normalizedLine.includes(" " + normalizedName + " ")
+        );
+      });
+    };
+    const hasCanonicalTeamOnPage = (names: readonly string[]) =>
+      sourceLines.some((line) => hasTeamNameOnLine(line, names));
     const hasRowEvidence = (r: RawStandingRow, teamVariants: string[]) => {
       const variants = teamVariants.map(fold).filter(Boolean);
-      const canonicalVariants = teamVariants.map(normaliseTeam).filter(Boolean);
       const cleanEvidence = (value: string) =>
         fold(value.replace(/\bTeam Badge\b/gi, " ").replace(/~~/g, " ").replace(/\\/g, " ").replace(/\s+/g, " "));
       const quotedRow = cleanEvidence(r.quote ?? "");
@@ -1037,12 +1051,7 @@ export function validateTables(
       // statistics: a genuine quote must not be able to vouch for wrong figures.
       if (quotedRow && cleanedPage.includes(quotedRow) && hasOrderedStats(quotedRow)) return true;
       for (let i = 0; i < sourceLines.length; i++) {
-        const line = fold(sourceLines[i] ?? "");
-        const canonicalLine = normaliseTeam(sourceLines[i] ?? "");
-        if (
-          !variants.some((team) => line.includes(team)) &&
-          !canonicalVariants.some((team) => canonicalLine.includes(team))
-        ) continue;
+        if (!hasTeamNameOnLine(sourceLines[i] ?? "", teamVariants)) continue;
         if (hasOrderedStats(fold(sourceLines.slice(i, i + 10).join(" ")))) return true;
       }
       return false;
@@ -1085,10 +1094,7 @@ export function validateTables(
       if (r.won + r.drawn + r.lost !== r.played) bad = `wdl_${r.team}`;
       else if (r.points > 3 * r.won + r.drawn) bad = `points_${r.team}`;
       else if (!hasRowEvidence(r, teamVariants)) bad = `row_evidence_not_on_page_${r.team}`;
-      else if (
-        !teamVariants.some((name) => page.includes(fold(name))) &&
-        !teamVariants.some((name) => canonicalPage.includes(normaliseTeam(name)))
-      )
+      else if (!hasCanonicalTeamOnPage(teamVariants))
         bad = `team_not_on_page_${r.team}`;
       if (bad) break;
       const key = normaliseTeam(team);
