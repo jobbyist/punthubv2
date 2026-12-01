@@ -259,15 +259,27 @@ export function cleanStandingsMarkdown(markdown: string, maxChars = MAX_CHARS): 
 export function hasStandingsTableEvidence(text: string): boolean {
   const clean = text.replace(/\\/g, "").replace(/&nbsp;/gi, " ");
   if (parseStandingsMarkdown(clean, 1)?.length) return true;
-  const hasStandingsContext = /\b(?:standings|league table|log table|live table|table)\b/i.test(clean);
-  const hasHeader =
-    /(?:^|\n)\s*\|?\s*(?:#|pos(?:ition)?)\s*\|?\s*(?:team|club)\b/im.test(clean) ||
-    /(?:^|\n)\s*(?:pos(?:ition)?|#)\s+(?:team|club)\b/im.test(clean);
-  const hasPoints = /\b(?:pts|points)\b/i.test(clean);
-  const hasPlayed = /\b(?:played|pld|mp|pl|p)\b/i.test(clean);
-  return hasStandingsContext && hasHeader && hasPoints && hasPlayed;
+  const hasStandingsContext =
+    /\\b(?:standings|league table|log table|live table|table|tabelle|classement|classifica|clasificación|clasificacion|tabela)\\b/i.test(clean);
+  const englishHeader =
+    /(?:^|\\n)\\s*\\|?\\s*(?:#|pos(?:ition)?)\\s*\\|?\\s*(?:team|club)\\b/im.test(clean) ||
+    /(?:^|\\n)\\s*(?:pos(?:ition)?|#)\\s+(?:team|club)\\b/im.test(clean);
+  // Competition publishers often expose their native-language column names. Recognise the full
+  // position/team/played/points header rather than weakening the evidence requirement to generic numbers.
+  const germanHeader =
+    /(?:^|\\n)\\s*(?:platz|pl)\\b.{0,80}\\b(?:mannschaft|team|club)\\b.{0,160}\\b(?:sp|spiele)\\b.{0,160}\\b(?:pkt|punkte)\\b/im.test(clean);
+  const frenchHeader =
+    /(?:^|\\n)\\s*(?:pos|rang)\\b.{0,80}\\b(?:équipe|equipe|club)\\b.{0,160}\\b(?:j|joués|jouees)\\b.{0,160}\\b(?:pts|points)\\b/im.test(clean);
+  const italianHeader =
+    /(?:^|\\n)\\s*(?:pos|posizione)\\b.{0,80}\\b(?:squadra|club)\\b.{0,160}\\b(?:pg|partite)\\b.{0,160}\\b(?:pti|punti|pt)\\b/im.test(clean);
+  const spanishHeader =
+    /(?:^|\\n)\\s*(?:pos|posición|posicion)\\b.{0,80}\\b(?:equipo|club)\\b.{0,160}\\b(?:pj|partidos)\\b.{0,160}\\b(?:pts|puntos)\\b/im.test(clean);
+  const portugueseHeader =
+    /(?:^|\\n)\\s*(?:pos|posição|posicao)\\b.{0,80}\\b(?:equipa|time|clube)\\b.{0,160}\\b(?:j|jogos)\\b.{0,160}\\b(?:pts|pontos)\\b/im.test(clean);
+  return hasStandingsContext && (
+    englishHeader || germanHeader || frenchHeader || italianHeader || spanishHeader || portugueseHeader
+  );
 }
-
 function historySourceDiagnostics(sources: PfieSource[]): Record<string, unknown>[] {
   return sources.map((source) => {
     const text = source.text ?? "";
