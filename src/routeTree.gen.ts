@@ -45,6 +45,7 @@ import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SlipsRouteImport } from './routes/slips'
 import { Route as StandingsRouteImport } from './routes/standings'
+import { Route as StatusRouteImport } from './routes/status'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as TablesRouteImport } from './routes/tables'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -55,7 +56,9 @@ import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as WalletRouteImport } from './routes/wallet'
 import { Route as AccountIndexRouteImport } from './routes/account.index'
+import { Route as AccountFeedbackRouteImport } from './routes/account.feedback'
 import { Route as AccountPrivacyRouteImport } from './routes/account.privacy'
+import { Route as AccountResponsiblePlayRouteImport } from './routes/account.responsible-play'
 import { Route as AccountSecurityRouteImport } from './routes/account.security'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminFixturesRouteImport } from './routes/admin.fixtures'
@@ -90,11 +93,15 @@ import { Route as ApiCronFoundingWelcomeRouteImport } from './routes/api.cron.fo
 import { Route as ApiCronIdentityRetentionRouteImport } from './routes/api.cron.identity-retention'
 import { Route as ApiCronLaunchNotifyRouteImport } from './routes/api.cron.launch-notify'
 import { Route as ApiCronPersonalizedPushRouteImport } from './routes/api.cron.personalized-push'
+import { Route as ApiCronPfieHistoryRecoveryRouteImport } from './routes/api.cron.pfie-history-recovery'
 import { Route as ApiCronPfieLearningIngestRouteImport } from './routes/api.cron.pfie-learning-ingest'
+import { Route as ApiCronPfieSyntheticSettlementSlaRouteImport } from './routes/api.cron.pfie-synthetic-settlement-sla'
 import { Route as ApiCronPodcastPremiereRouteImport } from './routes/api.cron.podcast-premiere'
 import { Route as ApiCronPracticeTickRouteImport } from './routes/api.cron.practice-tick'
+import { Route as ApiCronServiceStatusRouteImport } from './routes/api.cron.service-status'
 import { Route as ApiCronSettleRouteImport } from './routes/api.cron.settle'
 import { Route as ApiCronSlipImagesRouteImport } from './routes/api.cron.slip-images'
+import { Route as ApiCronSportsApiDiscoveryRouteImport } from './routes/api.cron.sports-api-discovery'
 import { Route as ApiCronSyncFixturesRouteImport } from './routes/api.cron.sync-fixtures'
 import { Route as ApiCronSyncOddsRouteImport } from './routes/api.cron.sync-odds'
 import { Route as ApiCronSyncResultsRouteImport } from './routes/api.cron.sync-results'
@@ -286,6 +293,11 @@ const StandingsRoute = StandingsRouteImport.update({
   path: '/standings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StatusRoute = StatusRouteImport.update({
+  id: '/status',
+  path: '/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SupportRoute = SupportRouteImport.update({
   id: '/support',
   path: '/support',
@@ -336,9 +348,19 @@ const AccountIndexRoute = AccountIndexRouteImport.update({
   path: '/account/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountFeedbackRoute = AccountFeedbackRouteImport.update({
+  id: '/account/feedback',
+  path: '/account/feedback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AccountPrivacyRoute = AccountPrivacyRouteImport.update({
   id: '/account/privacy',
   path: '/account/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountResponsiblePlayRoute = AccountResponsiblePlayRouteImport.update({
+  id: '/account/responsible-play',
+  path: '/account/responsible-play',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AccountSecurityRoute = AccountSecurityRouteImport.update({
@@ -514,10 +536,22 @@ const ApiCronPersonalizedPushRoute = ApiCronPersonalizedPushRouteImport.update({
   path: '/api/cron/personalized-push',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCronPfieHistoryRecoveryRoute =
+  ApiCronPfieHistoryRecoveryRouteImport.update({
+    id: '/api/cron/pfie-history-recovery',
+    path: '/api/cron/pfie-history-recovery',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiCronPfieLearningIngestRoute =
   ApiCronPfieLearningIngestRouteImport.update({
     id: '/api/cron/pfie-learning-ingest',
     path: '/api/cron/pfie-learning-ingest',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiCronPfieSyntheticSettlementSlaRoute =
+  ApiCronPfieSyntheticSettlementSlaRouteImport.update({
+    id: '/api/cron/pfie-synthetic-settlement-sla',
+    path: '/api/cron/pfie-synthetic-settlement-sla',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiCronPodcastPremiereRoute = ApiCronPodcastPremiereRouteImport.update({
@@ -530,6 +564,11 @@ const ApiCronPracticeTickRoute = ApiCronPracticeTickRouteImport.update({
   path: '/api/cron/practice-tick',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCronServiceStatusRoute = ApiCronServiceStatusRouteImport.update({
+  id: '/api/cron/service-status',
+  path: '/api/cron/service-status',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCronSettleRoute = ApiCronSettleRouteImport.update({
   id: '/api/cron/settle',
   path: '/api/cron/settle',
@@ -540,6 +579,12 @@ const ApiCronSlipImagesRoute = ApiCronSlipImagesRouteImport.update({
   path: '/api/cron/slip-images',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCronSportsApiDiscoveryRoute =
+  ApiCronSportsApiDiscoveryRouteImport.update({
+    id: '/api/cron/sports-api-discovery',
+    path: '/api/cron/sports-api-discovery',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiCronSyncFixturesRoute = ApiCronSyncFixturesRouteImport.update({
   id: '/api/cron/sync-fixtures',
   path: '/api/cron/sync-fixtures',
@@ -630,6 +675,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slips': typeof SlipsRoute
   '/standings': typeof StandingsRoute
+  '/status': typeof StatusRoute
   '/support': typeof SupportRoute
   '/tables': typeof TablesRoute
   '/terms': typeof TermsRoute
@@ -639,7 +685,9 @@ export interface FileRoutesByFullPath {
   '/unsubscribe': typeof UnsubscribeRoute
   '/verify': typeof VerifyRoute
   '/wallet': typeof WalletRoute
+  '/account/feedback': typeof AccountFeedbackRoute
   '/account/privacy': typeof AccountPrivacyRoute
+  '/account/responsible-play': typeof AccountResponsiblePlayRoute
   '/account/security': typeof AccountSecurityRoute
   '/admin/fixtures': typeof AdminFixturesRoute
   '/admin/founding-hq': typeof AdminFoundingHqRoute
@@ -675,11 +723,15 @@ export interface FileRoutesByFullPath {
   '/api/cron/identity-retention': typeof ApiCronIdentityRetentionRoute
   '/api/cron/launch-notify': typeof ApiCronLaunchNotifyRoute
   '/api/cron/personalized-push': typeof ApiCronPersonalizedPushRoute
+  '/api/cron/pfie-history-recovery': typeof ApiCronPfieHistoryRecoveryRoute
   '/api/cron/pfie-learning-ingest': typeof ApiCronPfieLearningIngestRoute
+  '/api/cron/pfie-synthetic-settlement-sla': typeof ApiCronPfieSyntheticSettlementSlaRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
+  '/api/cron/service-status': typeof ApiCronServiceStatusRoute
   '/api/cron/settle': typeof ApiCronSettleRoute
   '/api/cron/slip-images': typeof ApiCronSlipImagesRoute
+  '/api/cron/sports-api-discovery': typeof ApiCronSportsApiDiscoveryRoute
   '/api/cron/sync-fixtures': typeof ApiCronSyncFixturesRoute
   '/api/cron/sync-odds': typeof ApiCronSyncOddsRoute
   '/api/cron/sync-results': typeof ApiCronSyncResultsRoute
@@ -728,6 +780,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slips': typeof SlipsRoute
   '/standings': typeof StandingsRoute
+  '/status': typeof StatusRoute
   '/support': typeof SupportRoute
   '/tables': typeof TablesRoute
   '/terms': typeof TermsRoute
@@ -737,7 +790,9 @@ export interface FileRoutesByTo {
   '/unsubscribe': typeof UnsubscribeRoute
   '/verify': typeof VerifyRoute
   '/wallet': typeof WalletRoute
+  '/account/feedback': typeof AccountFeedbackRoute
   '/account/privacy': typeof AccountPrivacyRoute
+  '/account/responsible-play': typeof AccountResponsiblePlayRoute
   '/account/security': typeof AccountSecurityRoute
   '/admin/fixtures': typeof AdminFixturesRoute
   '/admin/founding-hq': typeof AdminFoundingHqRoute
@@ -773,11 +828,15 @@ export interface FileRoutesByTo {
   '/api/cron/identity-retention': typeof ApiCronIdentityRetentionRoute
   '/api/cron/launch-notify': typeof ApiCronLaunchNotifyRoute
   '/api/cron/personalized-push': typeof ApiCronPersonalizedPushRoute
+  '/api/cron/pfie-history-recovery': typeof ApiCronPfieHistoryRecoveryRoute
   '/api/cron/pfie-learning-ingest': typeof ApiCronPfieLearningIngestRoute
+  '/api/cron/pfie-synthetic-settlement-sla': typeof ApiCronPfieSyntheticSettlementSlaRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
+  '/api/cron/service-status': typeof ApiCronServiceStatusRoute
   '/api/cron/settle': typeof ApiCronSettleRoute
   '/api/cron/slip-images': typeof ApiCronSlipImagesRoute
+  '/api/cron/sports-api-discovery': typeof ApiCronSportsApiDiscoveryRoute
   '/api/cron/sync-fixtures': typeof ApiCronSyncFixturesRoute
   '/api/cron/sync-odds': typeof ApiCronSyncOddsRoute
   '/api/cron/sync-results': typeof ApiCronSyncResultsRoute
@@ -827,6 +886,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slips': typeof SlipsRoute
   '/standings': typeof StandingsRoute
+  '/status': typeof StatusRoute
   '/support': typeof SupportRoute
   '/tables': typeof TablesRoute
   '/terms': typeof TermsRoute
@@ -836,7 +896,9 @@ export interface FileRoutesById {
   '/unsubscribe': typeof UnsubscribeRoute
   '/verify': typeof VerifyRoute
   '/wallet': typeof WalletRoute
+  '/account/feedback': typeof AccountFeedbackRoute
   '/account/privacy': typeof AccountPrivacyRoute
+  '/account/responsible-play': typeof AccountResponsiblePlayRoute
   '/account/security': typeof AccountSecurityRoute
   '/admin/fixtures': typeof AdminFixturesRoute
   '/admin/founding-hq': typeof AdminFoundingHqRoute
@@ -872,11 +934,15 @@ export interface FileRoutesById {
   '/api/cron/identity-retention': typeof ApiCronIdentityRetentionRoute
   '/api/cron/launch-notify': typeof ApiCronLaunchNotifyRoute
   '/api/cron/personalized-push': typeof ApiCronPersonalizedPushRoute
+  '/api/cron/pfie-history-recovery': typeof ApiCronPfieHistoryRecoveryRoute
   '/api/cron/pfie-learning-ingest': typeof ApiCronPfieLearningIngestRoute
+  '/api/cron/pfie-synthetic-settlement-sla': typeof ApiCronPfieSyntheticSettlementSlaRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
+  '/api/cron/service-status': typeof ApiCronServiceStatusRoute
   '/api/cron/settle': typeof ApiCronSettleRoute
   '/api/cron/slip-images': typeof ApiCronSlipImagesRoute
+  '/api/cron/sports-api-discovery': typeof ApiCronSportsApiDiscoveryRoute
   '/api/cron/sync-fixtures': typeof ApiCronSyncFixturesRoute
   '/api/cron/sync-odds': typeof ApiCronSyncOddsRoute
   '/api/cron/sync-results': typeof ApiCronSyncResultsRoute
@@ -927,6 +993,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/slips'
     | '/standings'
+    | '/status'
     | '/support'
     | '/tables'
     | '/terms'
@@ -936,7 +1003,9 @@ export interface FileRouteTypes {
     | '/unsubscribe'
     | '/verify'
     | '/wallet'
+    | '/account/feedback'
     | '/account/privacy'
+    | '/account/responsible-play'
     | '/account/security'
     | '/admin/fixtures'
     | '/admin/founding-hq'
@@ -972,11 +1041,15 @@ export interface FileRouteTypes {
     | '/api/cron/identity-retention'
     | '/api/cron/launch-notify'
     | '/api/cron/personalized-push'
+    | '/api/cron/pfie-history-recovery'
     | '/api/cron/pfie-learning-ingest'
+    | '/api/cron/pfie-synthetic-settlement-sla'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
+    | '/api/cron/service-status'
     | '/api/cron/settle'
     | '/api/cron/slip-images'
+    | '/api/cron/sports-api-discovery'
     | '/api/cron/sync-fixtures'
     | '/api/cron/sync-odds'
     | '/api/cron/sync-results'
@@ -1025,6 +1098,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/slips'
     | '/standings'
+    | '/status'
     | '/support'
     | '/tables'
     | '/terms'
@@ -1034,7 +1108,9 @@ export interface FileRouteTypes {
     | '/unsubscribe'
     | '/verify'
     | '/wallet'
+    | '/account/feedback'
     | '/account/privacy'
+    | '/account/responsible-play'
     | '/account/security'
     | '/admin/fixtures'
     | '/admin/founding-hq'
@@ -1070,11 +1146,15 @@ export interface FileRouteTypes {
     | '/api/cron/identity-retention'
     | '/api/cron/launch-notify'
     | '/api/cron/personalized-push'
+    | '/api/cron/pfie-history-recovery'
     | '/api/cron/pfie-learning-ingest'
+    | '/api/cron/pfie-synthetic-settlement-sla'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
+    | '/api/cron/service-status'
     | '/api/cron/settle'
     | '/api/cron/slip-images'
+    | '/api/cron/sports-api-discovery'
     | '/api/cron/sync-fixtures'
     | '/api/cron/sync-odds'
     | '/api/cron/sync-results'
@@ -1123,6 +1203,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/slips'
     | '/standings'
+    | '/status'
     | '/support'
     | '/tables'
     | '/terms'
@@ -1132,7 +1213,9 @@ export interface FileRouteTypes {
     | '/unsubscribe'
     | '/verify'
     | '/wallet'
+    | '/account/feedback'
     | '/account/privacy'
+    | '/account/responsible-play'
     | '/account/security'
     | '/admin/fixtures'
     | '/admin/founding-hq'
@@ -1168,11 +1251,15 @@ export interface FileRouteTypes {
     | '/api/cron/identity-retention'
     | '/api/cron/launch-notify'
     | '/api/cron/personalized-push'
+    | '/api/cron/pfie-history-recovery'
     | '/api/cron/pfie-learning-ingest'
+    | '/api/cron/pfie-synthetic-settlement-sla'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
+    | '/api/cron/service-status'
     | '/api/cron/settle'
     | '/api/cron/slip-images'
+    | '/api/cron/sports-api-discovery'
     | '/api/cron/sync-fixtures'
     | '/api/cron/sync-odds'
     | '/api/cron/sync-results'
@@ -1222,6 +1309,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SlipsRoute: typeof SlipsRoute
   StandingsRoute: typeof StandingsRoute
+  StatusRoute: typeof StatusRoute
   SupportRoute: typeof SupportRoute
   TablesRoute: typeof TablesRoute
   TermsRoute: typeof TermsRoute
@@ -1231,7 +1319,9 @@ export interface RootRouteChildren {
   UnsubscribeRoute: typeof UnsubscribeRoute
   VerifyRoute: typeof VerifyRoute
   WalletRoute: typeof WalletRoute
+  AccountFeedbackRoute: typeof AccountFeedbackRoute
   AccountPrivacyRoute: typeof AccountPrivacyRoute
+  AccountResponsiblePlayRoute: typeof AccountResponsiblePlayRoute
   AccountSecurityRoute: typeof AccountSecurityRoute
   AdminFixturesRoute: typeof AdminFixturesRoute
   AdminFoundingHqRoute: typeof AdminFoundingHqRoute
@@ -1266,11 +1356,15 @@ export interface RootRouteChildren {
   ApiCronIdentityRetentionRoute: typeof ApiCronIdentityRetentionRoute
   ApiCronLaunchNotifyRoute: typeof ApiCronLaunchNotifyRoute
   ApiCronPersonalizedPushRoute: typeof ApiCronPersonalizedPushRoute
+  ApiCronPfieHistoryRecoveryRoute: typeof ApiCronPfieHistoryRecoveryRoute
   ApiCronPfieLearningIngestRoute: typeof ApiCronPfieLearningIngestRoute
+  ApiCronPfieSyntheticSettlementSlaRoute: typeof ApiCronPfieSyntheticSettlementSlaRoute
   ApiCronPodcastPremiereRoute: typeof ApiCronPodcastPremiereRoute
   ApiCronPracticeTickRoute: typeof ApiCronPracticeTickRoute
+  ApiCronServiceStatusRoute: typeof ApiCronServiceStatusRoute
   ApiCronSettleRoute: typeof ApiCronSettleRoute
   ApiCronSlipImagesRoute: typeof ApiCronSlipImagesRoute
+  ApiCronSportsApiDiscoveryRoute: typeof ApiCronSportsApiDiscoveryRoute
   ApiCronSyncFixturesRoute: typeof ApiCronSyncFixturesRoute
   ApiCronSyncOddsRoute: typeof ApiCronSyncOddsRoute
   ApiCronSyncResultsRoute: typeof ApiCronSyncResultsRoute
@@ -1537,6 +1631,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StandingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/status': {
+      id: '/status'
+      path: '/status'
+      fullPath: '/status'
+      preLoaderRoute: typeof StatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/support': {
       id: '/support'
       path: '/support'
@@ -1607,11 +1708,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account/feedback': {
+      id: '/account/feedback'
+      path: '/account/feedback'
+      fullPath: '/account/feedback'
+      preLoaderRoute: typeof AccountFeedbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/account/privacy': {
       id: '/account/privacy'
       path: '/account/privacy'
       fullPath: '/account/privacy'
       preLoaderRoute: typeof AccountPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account/responsible-play': {
+      id: '/account/responsible-play'
+      path: '/account/responsible-play'
+      fullPath: '/account/responsible-play'
+      preLoaderRoute: typeof AccountResponsiblePlayRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/account/security': {
@@ -1852,11 +1967,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCronPersonalizedPushRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/cron/pfie-history-recovery': {
+      id: '/api/cron/pfie-history-recovery'
+      path: '/api/cron/pfie-history-recovery'
+      fullPath: '/api/cron/pfie-history-recovery'
+      preLoaderRoute: typeof ApiCronPfieHistoryRecoveryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/cron/pfie-learning-ingest': {
       id: '/api/cron/pfie-learning-ingest'
       path: '/api/cron/pfie-learning-ingest'
       fullPath: '/api/cron/pfie-learning-ingest'
       preLoaderRoute: typeof ApiCronPfieLearningIngestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cron/pfie-synthetic-settlement-sla': {
+      id: '/api/cron/pfie-synthetic-settlement-sla'
+      path: '/api/cron/pfie-synthetic-settlement-sla'
+      fullPath: '/api/cron/pfie-synthetic-settlement-sla'
+      preLoaderRoute: typeof ApiCronPfieSyntheticSettlementSlaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/cron/podcast-premiere': {
@@ -1873,6 +2002,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCronPracticeTickRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/cron/service-status': {
+      id: '/api/cron/service-status'
+      path: '/api/cron/service-status'
+      fullPath: '/api/cron/service-status'
+      preLoaderRoute: typeof ApiCronServiceStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/cron/settle': {
       id: '/api/cron/settle'
       path: '/api/cron/settle'
@@ -1885,6 +2021,13 @@ declare module '@tanstack/react-router' {
       path: '/api/cron/slip-images'
       fullPath: '/api/cron/slip-images'
       preLoaderRoute: typeof ApiCronSlipImagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cron/sports-api-discovery': {
+      id: '/api/cron/sports-api-discovery'
+      path: '/api/cron/sports-api-discovery'
+      fullPath: '/api/cron/sports-api-discovery'
+      preLoaderRoute: typeof ApiCronSportsApiDiscoveryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/cron/sync-fixtures': {
@@ -2009,6 +2152,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SlipsRoute: SlipsRoute,
   StandingsRoute: StandingsRoute,
+  StatusRoute: StatusRoute,
   SupportRoute: SupportRoute,
   TablesRoute: TablesRoute,
   TermsRoute: TermsRoute,
@@ -2018,7 +2162,9 @@ const rootRouteChildren: RootRouteChildren = {
   UnsubscribeRoute: UnsubscribeRoute,
   VerifyRoute: VerifyRoute,
   WalletRoute: WalletRoute,
+  AccountFeedbackRoute: AccountFeedbackRoute,
   AccountPrivacyRoute: AccountPrivacyRoute,
+  AccountResponsiblePlayRoute: AccountResponsiblePlayRoute,
   AccountSecurityRoute: AccountSecurityRoute,
   AdminFixturesRoute: AdminFixturesRoute,
   AdminFoundingHqRoute: AdminFoundingHqRoute,
@@ -2053,11 +2199,16 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCronIdentityRetentionRoute: ApiCronIdentityRetentionRoute,
   ApiCronLaunchNotifyRoute: ApiCronLaunchNotifyRoute,
   ApiCronPersonalizedPushRoute: ApiCronPersonalizedPushRoute,
+  ApiCronPfieHistoryRecoveryRoute: ApiCronPfieHistoryRecoveryRoute,
   ApiCronPfieLearningIngestRoute: ApiCronPfieLearningIngestRoute,
+  ApiCronPfieSyntheticSettlementSlaRoute:
+    ApiCronPfieSyntheticSettlementSlaRoute,
   ApiCronPodcastPremiereRoute: ApiCronPodcastPremiereRoute,
   ApiCronPracticeTickRoute: ApiCronPracticeTickRoute,
+  ApiCronServiceStatusRoute: ApiCronServiceStatusRoute,
   ApiCronSettleRoute: ApiCronSettleRoute,
   ApiCronSlipImagesRoute: ApiCronSlipImagesRoute,
+  ApiCronSportsApiDiscoveryRoute: ApiCronSportsApiDiscoveryRoute,
   ApiCronSyncFixturesRoute: ApiCronSyncFixturesRoute,
   ApiCronSyncOddsRoute: ApiCronSyncOddsRoute,
   ApiCronSyncResultsRoute: ApiCronSyncResultsRoute,
