@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useSession } from "@/components/session";
 import { KickoffPass } from "@/components/onboarding/kickoff-pass";
 import type { QuestCode } from "@/components/onboarding/kickoff-pass";
@@ -20,6 +20,7 @@ export function DiscoverFirstTimeWelcome({
   }, [user?.id, user?.created_at]);
 
   const activationComplete = completed.includes("follow_team") && completed.includes("first_prediction");
+  const handleProgressChange = useCallback((codes: QuestCode[]) => setCompleted(codes), []);
   useEffect(() => {
     onStateChange?.({ firstTime, activationComplete });
   }, [firstTime, activationComplete, onStateChange]);
@@ -36,7 +37,7 @@ export function DiscoverFirstTimeWelcome({
         Your sports intelligence hub is ready. Follow your club and lock your first prediction to start climbing the leaderboard.
       </p>
       <div className="mt-5">
-        <KickoffPass onProgressChange={(codes) => setCompleted(codes as QuestCode[])} />
+        <KickoffPass onProgressChange={handleProgressChange} />
       </div>
     </section>
   );
