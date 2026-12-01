@@ -965,7 +965,7 @@ async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => D
       sources.map(async (source) => {
         const deterministic =
           !cfg.groups?.length && source.via === "extract"
-            ? stampPageDate(parseStandingsMarkdown(source.text, source.index), source)
+            ? stampPageDate(parseStandingsMarkdown(source.text, source.index, known), source)
             : null;
         if (deterministic) {
           const validation = validateTables(
@@ -1055,7 +1055,7 @@ async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => D
         // (team count, arithmetic, identity or freshness) instead of mislabelling it as invalid JSON.
         const deterministicRetry =
           !cfg.groups?.length && result.source.via === "extract"
-            ? stampPageDate(parseStandingsMarkdown(result.source.text, result.source.index), result.source)
+            ? stampPageDate(parseStandingsMarkdown(result.source.text, result.source.index, known), result.source)
             : null;
         const parsed =
           stampPageDate(parseStandings(answer.text), result.source) ?? deterministicRetry;
