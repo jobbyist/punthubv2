@@ -10,7 +10,8 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
-import { analytics } from "@/lib/analytics";
+import { analytics, trackEvent } from "@/lib/analytics";
+import { getOnboardingVariant } from "@/lib/ab-testing";
 import { formatTime, odds as formatOdds } from "@/lib/format";
 import { isOddsUnverified } from "@/lib/odds/reference";
 import { useReferenceOdds } from "@/lib/odds/use-reference-odds";
@@ -179,7 +180,15 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
       .from("predictions")
       .select("id", { count: "exact", head: true })
       .eq("user_id", profile.id);
-    if (count === 1) analytics.userActivated();
+    if (count === 1) {
+      analytics.userActivated();
+      trackEvent("first_pick_locked", {
+        fixture_id: fixture.id,
+        time_from_signup_sec: Math.max(0, Math.floor((Date.now() - new Date(user?.created_at ?? Date.now()).getTime()) / 1000)),
+        variant: getOnboardingVariant(),
+      });
+    }
+    window.dispatchEvent(new Event("puntr:kickoff:refresh"));
 
     setBusy(false);
     toast.success(t("form.success"));
