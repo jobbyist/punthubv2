@@ -173,7 +173,7 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
       ) : (
         <>
           <div className="flex items-center gap-3 p-4 sm:p-5">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary shadow-sm"><Compass className="size-5" /></span>
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary shadow-sm"><Compass className="size-5 animate-pulse" /></span>
             <div className="min-w-0 flex-1">
               <p className="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Matchday Kickoff Quests</p>
               <h2 id="kickoff-pass-title" className="mt-1 text-sm font-semibold">Complete your kickoff missions to unlock up to {points(totalPoints)} free PuntPoints</h2>
@@ -226,8 +226,8 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
           </div>
         </>
       )}
-      {!expanded && !celebrating && (
-        <button type="button" onClick={() => setExpanded(true)} className="fixed bottom-24 right-4 z-[65] inline-flex items-center gap-3 rounded-full md:hidden border border-border bg-card/95 px-4 py-2.5 text-sm font-semibold text-card-foreground shadow-2xl backdrop-blur-md">
+      {(!expanded || dockVisible) && (
+        <button type="button" onClick={() => { setExpanded(true); sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className="fixed bottom-24 right-4 z-[65] inline-flex items-center gap-3 rounded-full md:hidden border border-border bg-card/95 px-4 py-2.5 text-sm font-semibold text-card-foreground shadow-2xl backdrop-blur-md">
           <span className="grid size-7 place-items-center rounded-full border-2 border-primary/40 text-[10px] font-bold text-primary">{doneCount}/{visibleQuests.length}</span>
           Kickoff · {points(totalPoints - earned)} PTS waiting
         </button>
