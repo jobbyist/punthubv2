@@ -261,17 +261,17 @@ export function KickoffPass({
               </h2>
               <p className="mt-1 text-xs text-muted-foreground">
                 {doneCount} of {visibleQuests.length} done ·{" "}
-                {Math.round((doneCount / visibleQuests.length) * 100)}%
+                {visibleQuests.length > 0 ? Math.round((doneCount / visibleQuests.length) * 100) : 0}%
               </p>
             </div>
             <div
               className="grid size-12 shrink-0 place-items-center rounded-full border-2 border-primary/30 text-xs font-bold tabular-nums"
               style={{
-                background: `conic-gradient(var(--primary) ${(doneCount / visibleQuests.length) * 100}%, transparent 0)`,
+                background: `conic-gradient(var(--primary) ${visibleQuests.length > 0 ? (doneCount / visibleQuests.length) * 100 : 0}%, transparent 0)`,
               }}
             >
               <span className="grid size-9 place-items-center rounded-full bg-card">
-                {Math.round((doneCount / visibleQuests.length) * 100)}%
+                {visibleQuests.length > 0 ? Math.round((doneCount / visibleQuests.length) * 100) : 0}%
               </span>
             </div>
             <Button
