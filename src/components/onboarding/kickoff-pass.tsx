@@ -12,62 +12,10 @@ import { points } from "@/lib/format";
 import { notifyPointsChanged } from "@/lib/rewards-data";
 import { assignOnboardingVariant, type OnboardingVariant } from "@/lib/ab-testing";
 import { trackEvent } from "@/lib/analytics";
+import { KICKOFF_QUESTS, type KickoffQuestCode } from "@/lib/quests";
 
-export type QuestCode =
-  "follow_team" | "select_bookmaker" | "first_prediction" | "duel_vote" | "kickoff_install_pwa";
-type Quest = {
-  code: QuestCode;
-  title: string;
-  description: string;
-  points: number;
-  href: "/teams" | "/account" | "/fixtures" | "/duels" | "/discover";
-  action: string;
-};
-type Progress = { quest_code: QuestCode; status: string; points_awarded: number };
-
-const QUESTS: Quest[] = [
-  {
-    code: "follow_team",
-    title: "Follow your team",
-    description: "Get matchday updates for your favourite PSL or international club.",
-    points: 100,
-    href: "/teams",
-    action: "Follow",
-  },
-  {
-    code: "select_bookmaker",
-    title: "Set preferred bookmaker",
-    description:
-      "Tailor odds comparisons to the bookmaker you already use. No account creation required.",
-    points: 50,
-    href: "/account",
-    action: "Choose",
-  },
-  {
-    code: "first_prediction",
-    title: "Lock your first pick",
-    description: "Submit your first match prediction and start building your record.",
-    points: 150,
-    href: "/fixtures",
-    action: "Predict",
-  },
-  {
-    code: "duel_vote",
-    title: "Cast a community duel vote",
-    description: "Have your say in today's active Head-to-Head Duel Showdown.",
-    points: 50,
-    href: "/duels",
-    action: "Vote",
-  },
-  {
-    code: "kickoff_install_pwa",
-    title: "Add Puntr to your home screen",
-    description: "Install Puntr for quicker access to your matchday hub.",
-    points: 100,
-    href: "/discover",
-    action: "Install",
-  },
-];
+export type QuestCode = KickoffQuestCode;
+const QUESTS = KICKOFF_QUESTS;
 const db = supabase as unknown as SupabaseClient;
 
 const BOOKMAKERS = [
@@ -399,7 +347,7 @@ export function KickoffPass({
                           </option>
                         ))}
                       </select>
-                    ) : quest.code === "kickoff_install_pwa" ? (
+                    ) : quest.code === "install_pwa" ? (
                       <Button size="sm" variant="outline" onClick={install} disabled={done}>
                         <Download className="mr-1 size-3.5" /> Install
                       </Button>
