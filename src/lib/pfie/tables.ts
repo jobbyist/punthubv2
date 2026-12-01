@@ -789,7 +789,10 @@ async function gatherSources(
   const seenDomains = new Set<string>();
   const candidates = [] as typeof ranked;
   const extract = extractProvider;
-  if (!extract) return [];
+  if (!extract) {
+    console.warn("pfie-standings-extract-provider-unavailable", JSON.stringify({ competition: key }));
+    return [];
+  }
   // Search is discovery only. Current tables require a freshly extracted full page from each independent domain.
   for (const hit of sourcePool) {
     const domain = domainOf(hit.url);
