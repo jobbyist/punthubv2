@@ -18,8 +18,24 @@ export function getOnboardingVariant(): OnboardingVariant {
   }
 }
 
-export async function assignOnboardingVariant(userId?: string): Promise<OnboardingVariant> {
-  const variant = getOnboardingVariant();
+type OnboardingMetadata = {
+  onboarding_experiment?: unknown;
+  onboarding_variant?: unknown;
+};
+
+export async function assignOnboardingVariant(
+  userId?: string,
+  metadata?: OnboardingMetadata,
+): Promise<OnboardingVariant> {
+  const storedVariant =
+    metadata?.onboarding_experiment === ONBOARDING_EXPERIMENT &&
+    (metadata.onboarding_variant === "variant_a" || metadata.onboarding_variant === "variant_b")
+      ? metadata.onboarding_variant
+      : null;
+  const variant: OnboardingVariant = storedVariant ?? getOnboardingVariant();
+  if (typeof window !== "undefined") {
+    try { window.localStorage.setItem(STORAGE_KEY, variant); } catch { /* storage unavailable */ }
+  }
   const assignedKey = `puntr:exp:assigned:${userId ?? "anonymous"}`;
   let shouldTrack = true;
   try {
@@ -34,7 +50,11 @@ export async function assignOnboardingVariant(userId?: string): Promise<Onboardi
       variant,
     });
   }
-  if (userId) {
+  if (
+    userId &&
+    (metadata?.onboarding_experiment !== ONBOARDING_EXPERIMENT ||
+      metadata?.onboarding_variant !== variant)
+  ) {
     try {
       await supabase.auth.updateUser({
         data: { onboarding_experiment: ONBOARDING_EXPERIMENT, onboarding_variant: variant },
