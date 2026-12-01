@@ -180,7 +180,8 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
       .from("predictions")
       .select("id", { count: "exact", head: true })
       .eq("user_id", profile.id);
-    if (count === 1) {
+    const isFirstPick = count === 1;
+    if (isFirstPick) {
       analytics.userActivated();
       trackEvent("first_pick_locked", {
         fixture_id: fixture.id,
@@ -191,7 +192,10 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
     window.dispatchEvent(new Event("puntr:kickoff:refresh"));
 
     setBusy(false);
-    toast.success(t("form.success"));
+    toast.success(t("form.success"), isFirstPick ? {
+      onAutoClose: () => window.setTimeout(() => window.dispatchEvent(new CustomEvent("puntr:pwa:trigger", { detail: { reason: "first_pick" } })), 1500),
+      onDismiss: () => window.setTimeout(() => window.dispatchEvent(new CustomEvent("puntr:pwa:trigger", { detail: { reason: "first_pick" } })), 1500),
+    } : undefined);
     setSelection(null);
     setLine("");
     setOdds("");
