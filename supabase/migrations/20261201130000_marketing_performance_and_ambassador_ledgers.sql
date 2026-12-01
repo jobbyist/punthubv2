@@ -50,7 +50,8 @@ create policy marketing_campaign_metrics_admin_all on public.marketing_campaign_
 alter table public.marketing_ambassador_commissions enable row level security;
 revoke all on public.marketing_ambassador_commissions from anon, authenticated;
 grant select,insert,update,delete on public.marketing_ambassador_commissions to authenticated;
-drop policy if exists marketing_ambassador_commissions_admin_all on public.marketing_ambassador_commissions for all to authenticated using (public.is_admin()) with check (public.is_admin());
+drop policy if exists marketing_ambassador_commissions_admin_all on public.marketing_ambassador_commissions;
+create policy marketing_ambassador_commissions_admin_all on public.marketing_ambassador_commissions for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
 drop trigger if exists marketing_campaign_metrics_platform_update on public.marketing_campaign_metrics;
 create trigger marketing_campaign_metrics_platform_update after insert or update or delete on public.marketing_campaign_metrics for each row execute function public.log_marketing_platform_update();
