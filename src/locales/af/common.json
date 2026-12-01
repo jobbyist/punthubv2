@@ -230,8 +230,9 @@
       "iosBack": "Terug",
       "installUnavailable": "Jou blaaier het nog nie die installasie-aanporboodskap gewys nie. Maak die blaaierkieslys oop en kies “Installeer app” of “Voeg by tuisskerm”.",
       "installing": "Maak installasie-aanporboodskap oop…",
-      "poweredBy": "AANGEDRYF DEUR VAUL",
-      "slideLabel": "Kenmerk {{current}} van {{total}}"
+      "slideLabel": "Kenmerk {{current}} van {{total}}",
+      "homeTeamAlt": "Wapen van Kaizer Chiefs",
+      "awayTeamAlt": "Wapen van Orlando Pirates"
     }
   },
   "proBadge": "PRO",
