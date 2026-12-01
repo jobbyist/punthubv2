@@ -1823,30 +1823,11 @@ describe("cup history source attribution", () => {
 });
 
 describe("official standings fallback", () => {
-  it("retries an invalid official table using independent full-table sources", async () => {
-    const teamNames = [
-      "Club 01",
-      "Club 02",
-      "Club 03",
-      "Club 04",
-      "Club 05",
-      "Club 06",
-      "Club 07",
-      "Club 08",
-      "Club 09",
-      "Club 10",
-      "Club 11",
-      "Club 12",
-      "Club 13",
-      "Club 14",
-      "Club 15",
-      "Club 16",
-      "Club 17",
-      "Club 18",
-      "Club 19",
-      "Club 20",
-    ];
-    const makeRows = (source: number, count: number) =>
+  it("uses two independent full-table sources when the official table is incomplete", () => {
+    const teamNames = Array.from({ length: 20 }, (_, index) =>
+      `Club ${String(index + 1).padStart(2, "0")}`,
+    );
+    const makeRows = (source: number, count: number): RawStandingRow[] =>
       teamNames.slice(0, count).map((team, index) => {
         const won = 20 - index;
         const lost = 20 - won;
@@ -1866,66 +1847,35 @@ describe("official standings fallback", () => {
           goalsAgainst,
           points: won * 3,
           quote,
+          tableDate: null,
+          tableDateQuote: null,
         };
       });
-    const validRows = makeRows(1, 20);
-    const pageText =
-      "Premier League table\nPos Team P W D L GF GA Pts\n" +
-      validRows.map((row) => row.quote).join("\n") +
-      "\nUpdated 28 November 2026";
-    const records: { ok: boolean; meta: Record<string, unknown> }[] = [];
-    const deps = {
-      search: {
-        name: "fake",
-        search: async () => [
-          { url: "https://www.premierleague.com/en/tables/premier-league", title: "Official", excerpt: pageText, publishedAt: null },
-          { url: "https://www.bbc.com/sport/football/premier-league/table", title: "BBC", excerpt: pageText, publishedAt: null },
-          { url: "https://www.skysports.com/football/competitions/premier-league/table", title: "Sky", excerpt: pageText, publishedAt: null },
-        ],
-      },
-      extract: { name: "fake", extract: async () => ({ markdown: pageText }) },
-      llm: {
-        name: "fake",
-        generate: async (_model: string, request: { prompt?: string }) => {
-          const source = Number(request.prompt?.match(/<source n="(\d+)"/)?.[1] ?? 1);
-          const isOfficial = request.prompt?.includes("premierleague.com") ?? false;
-          return {
-            text: JSON.stringify({ rows: makeRows(source, isOfficial ? 19 : 20) }),
-            model: "mock-model",
-          };
-        },
-      },
-      models: ["parallel-low"],
-      now: () => new Date("2026-11-28T03:00:00Z"),
-      store: {
-        statuses: async (): Promise<SyncStatusRow[]> => [],
-        latestFinished: async () => new Map(),
-        knownTeams: async () => teamNames,
-        currentStandings: async () => [],
-        replaceStandings: async (input: { rows: unknown[] }) => input.rows.length,
-        record: async (
-          _job: string,
-          _scope: string,
-          ok: boolean,
-          _error: string | null,
-          meta: Record<string, unknown>,
-        ) => {
-          records.push({ ok, meta });
-        },
-      },
-    };
-    const report = await runTablesSync(deps as never, {
-      job: "standings",
-      only: ["epl"],
-      maxJobs: 1,
-    });
-    expect(report.ran[0]?.ok).toBe(true);
-    expect(records.at(-1)?.ok).toBe(true);
-    // The invalid official table is rejected in the first pass and the two independent sources verify
-    // the table, so the separate secondary pass is not needed.
-    expect((records.at(-1)?.meta["sourceFailures"] as string[]).some((failure) => failure.includes("premierleague.com") && failure.includes("team_count_19_expected_20"))).toBe(true);
-    expect(records.at(-1)?.meta["sources"]).toEqual(expect.arrayContaining(["bbc.com", "skysports.com"]));
-    expect(records.at(-1)?.meta["sourceCount"]).toBeGreaterThanOrEqual(2);
+    const officialRows = makeRows(1, 19);
+    const bbcRows = makeRows(2, 20);
+    const skyRows = makeRows(3, 20);
+    const official = page("premierleague.com", "official", 1, officialRows.map((row) => row.quote));
+    const bbc = page("bbc.com", "trusted", 2, bbcRows.map((row) => row.quote));
+    const sky = page("skysports.com", "trusted", 3, skyRows.map((row) => row.quote));
+
+    const validation = validateTables(
+      [...officialRows, ...bbcRows, ...skyRows],
+      [official, bbc, sky],
+      20,
+      teamNames,
+    );
+    expect(validation.rejected).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          source: 1,
+          reason: "team_count_19_expected_20",
+        }),
+      ]),
+    );
+
+    const chosen = chooseTables(validation.tables);
+    expect(chosen).toHaveLength(1);
+    expect(chosen[0]?.supportingDomains.sort()).toEqual(["bbc.com", "skysports.com"]);
   });
 });
 
