@@ -240,7 +240,9 @@ AS $function$
     c.accepted_publishers,
     c.attempts
   from candidates c
-  where c.accepted_publishers < 2
+  -- Candidates are already filtered to missing two-publisher canonical history above.
+  -- Keep rows with two accepted observations so recovery can ingest saved evidence
+  -- without paying for another provider search.
   order by c.accepted_publishers desc, c.kickoff_at asc
   limit greatest(1, least(coalesce(p_limit, 6), 12));
 $function$
@@ -335,3 +337,9 @@ $function$;
 revoke all on function public.reconcile_verified_standings_score_corrections(text) from public,anon,authenticated;
 grant execute on function public.reconcile_verified_standings_score_corrections(text) to service_role;
 
+revoke all on function public.insert_team_results(jsonb) from public, anon, authenticated;
+grant execute on function public.insert_team_results(jsonb) to service_role;
+revoke all on function public.ingest_verified_pfie_observations_to_team_results(text, date) from public, anon, authenticated;
+grant execute on function public.ingest_verified_pfie_observations_to_team_results(text, date) to service_role;
+revoke all on function public.pfie_unreconciled_finished_fixtures(integer, integer) from public, anon, authenticated;
+grant execute on function public.pfie_unreconciled_finished_fixtures(integer, integer) to service_role;
