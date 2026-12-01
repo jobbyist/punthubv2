@@ -11,6 +11,7 @@ create table if not exists public.responsible_play_restrictions (
   status text not null default 'active' check (status in ('active','reinstatement_requested','reinstated','expired')),
   started_at timestamptz not null default now(),
   ends_at timestamptz,
+  reinstatement_eligible_at timestamptz,
   reinstatement_requested_at timestamptz,
   reviewed_at timestamptz,
   reviewed_by uuid references public.profiles(id),
@@ -77,7 +78,8 @@ begin
     if p_duration not in (1,7,30) then raise exception 'invalid_duration'; end if;
     v_end := now() + make_interval(days => p_duration);
   end if;
-  v_eligible := coalesce(v_end, now() + interval '6 months');\n  if not exists(select 1 from public.profiles where id=v_uid) then raise exception 'profile_required'; end if;
+  v_eligible := coalesce(v_end, now() + interval '6 months');
+  if not exists(select 1 from public.profiles where id=v_uid) then raise exception 'profile_required'; end if;
   if exists(select 1 from public.responsible_play_restrictions where user_id=v_uid and status in ('active','reinstatement_requested')) then
     raise exception 'restriction_already_active';
   end if;
