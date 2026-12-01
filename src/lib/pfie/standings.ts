@@ -544,8 +544,19 @@ export function parseStandingsMarkdown(text: string, source: number, knownTeams:
         .map((cell) => cell.trim());
       const leadingRank = canUseLeadingRank && cells.length === headers.length + 1 && /^\d{1,2}$/.test(cells[0] ?? "");
       const offset = leadingRank ? 1 : 0;
-      if (cells.length !== headers.length + offset || cells.every((cell) => /^:?-{2,}:?$/.test(cell)))
-        continue;
+      // Official La Liga extraction exposes a club crest code and the club name
+      // as separate cells although the header has only one TEAM column.
+      const splitTeamLabel =
+        !leadingRank &&
+        cells.length === headers.length + 1 &&
+        /^[A-Z]{2,4}$/.test(cells[columns.team] ?? "") &&
+        !/^\d+$/.test(cells[columns.team + 1] ?? "");
+      if (
+        (cells.length !== headers.length + offset && !splitTeamLabel) ||
+        cells.every((cell) => /^:?-{2,}:?$/.test(cell))
+      ) continue;
+      const cellAt = (column: number) =>
+        cells[column + offset + (splitTeamLabel && column > columns.team ? 1 : 0)] ?? "";
       const positionCell = leadingRank ? cells[0] ?? "" : cells[columns.position] ?? "";
       const blankRankCell =
         columns.position >= 0 && headers[columns.position] === ""
@@ -553,9 +564,10 @@ export function parseStandingsMarkdown(text: string, source: number, knownTeams:
           : undefined;
       const position = integer(positionCell) ?? integer(blankRankCell ?? "");
       const teamColumn = columns.team + offset;
-      const teamCell =
-        (cells[teamColumn] ?? "").trim() ||
-        (!/^\d+$/.test((cells[teamColumn + 1] ?? "").trim()) ? cells[teamColumn + 1] ?? "" : "");
+      const teamCell = splitTeamLabel
+        ? [cells[teamColumn], cells[teamColumn + 1]].filter(Boolean).join(" ")
+        : (cells[teamColumn] ?? "").trim() ||
+          (!/^\d+$/.test((cells[teamColumn + 1] ?? "").trim()) ? cells[teamColumn + 1] ?? "" : "");
       const rawTeam = teamCell
         .replace(/^\d+[.)]?\s*/, "")
         .replace(/^\\?\*\s*/, "")
@@ -573,30 +585,30 @@ export function parseStandingsMarkdown(text: string, source: number, knownTeams:
         .filter(({ key }) => key.length >= 4 && compactCell.includes(key))
         .sort((a, b) => b.key.length - a.key.length)[0]?.name;
       const team = matchedTeam ?? rawTeam;
-      const played = integer(cells[columns.played + offset] ?? "");
+      const played = integer(cellAt(columns.played));
       const combinedRecordCell =
-        columns.recordCombined >= 0 ? (cells[columns.recordCombined + offset] ?? "").trim() : "";
+        columns.recordCombined >= 0 ? cellAt(columns.recordCombined).trim() : "";
       const combinedRecord = /^(\d{1,3})\s*[-–/]\s*(\d{1,3})\s*[-–/]\s*(\d{1,3})$/.exec(combinedRecordCell);
       const won = hasSplitRecord
-        ? integer(cells[columns.won + offset] ?? "")
+        ? integer(cellAt(columns.won))
         : integer(combinedRecord?.[1] ?? "");
       const drawn = hasSplitRecord
-        ? integer(cells[columns.drawn + offset] ?? "")
+        ? integer(cellAt(columns.drawn))
         : integer(combinedRecord?.[2] ?? "");
       const lost = hasSplitRecord
-        ? integer(cells[columns.lost + offset] ?? "")
+        ? integer(cellAt(columns.lost))
         : integer(combinedRecord?.[3] ?? "");
-      const combinedGoalsCell = (cells[columns.goalsCombined + offset] ?? "").replace(/~~/g, "").replace(/<[^>]+>/g, "").trim();
+      const combinedGoalsCell = cellAt(columns.goalsCombined).replace(/~~/g, "").replace(/<[^>]+>/g, "").trim();
       const combinedGoals = columns.goalsCombined >= 0
         ? /^(\d{1,3})\s*[:–-]\s*(\d{1,3})$/.exec(combinedGoalsCell)
         : null;
       const goalsFor = hasSplitGoals
-        ? integer(cells[columns.goalsFor + offset] ?? "")
+        ? integer(cellAt(columns.goalsFor))
         : integer(combinedGoals?.[1] ?? "");
       const goalsAgainst = hasSplitGoals
-        ? integer(cells[columns.goalsAgainst + offset] ?? "")
+        ? integer(cellAt(columns.goalsAgainst))
         : integer(combinedGoals?.[2] ?? "");
-      const points = integer(cells[columns.points + offset] ?? "", true);
+      const points = integer(cellAt(columns.points), true);
       if (
         position === null ||
         !team ||
@@ -626,6 +638,61 @@ export function parseStandingsMarkdown(text: string, source: number, knownTeams:
       });
     }
     if (rows.length >= 4) return rows;
+  }
+
+  // Some official sites render standings as a vertical sequence of cells rather
+  // than a Markdown table. Reconstruct only against the competition roster and
+  // require printed positions plus complete, arithmetically consistent records.
+  if (knownTeams.length >= 4) {
+    const teamAt = (value: string): string | null => {
+      const candidate = value.replace(/^\s*\d{1,2}\s+/, "").trim();
+      const resolved = resolveTeam(candidate, knownTeams);
+      return resolved && resolved !== "ambiguous" ? resolved : null;
+    };
+    const verticalRows: RawStandingRow[] = [];
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i]!;
+      let team = teamAt(line);
+      let position = integer(lines[i - 1] ?? "");
+      const inline = /^(\d{1,2})\s+(.+)$/.exec(line);
+      if (!team && inline) {
+        team = teamAt(inline[2] ?? "");
+        position = integer(inline[1] ?? "");
+      }
+      if (!team || position === null || position < 1) continue;
+
+      const values: number[] = [];
+      const quoteLines = [lines[i - 1] ?? "", line];
+      let end = i + 1;
+      for (; end < lines.length && end <= i + 12; end++) {
+        if (teamAt(lines[end]!)) break;
+        const cell = lines[end]!.replace(/,/g, "").trim();
+        if (/^-?\d{1,3}$/.test(cell)) values.push(Number(cell));
+        quoteLines.push(lines[end]!);
+        if (values.length >= 8) {
+          end++;
+          break;
+        }
+      }
+      if (values.length < 8) continue;
+      const [played, won, drawn, lost, goalsFor, goalsAgainst, goalDifference, points] = values;
+      if (
+        played === undefined || won === undefined || drawn === undefined || lost === undefined ||
+        goalsFor === undefined || goalsAgainst === undefined || goalDifference === undefined || points === undefined ||
+        played !== won + drawn + lost ||
+        goalDifference !== goalsFor - goalsAgainst ||
+        points !== won * 3 + drawn
+      ) continue;
+
+      verticalRows.push({
+        source, position, team, played, won, drawn, lost, goalsFor, goalsAgainst, points,
+        quote: quoteLines.join(" | ").slice(0, 200),
+        tableDate: null,
+        tableDateQuote: null,
+      });
+      i = end - 1;
+    }
+    if (verticalRows.length >= 4) return verticalRows;
   }
 
   // Some trusted publishers are extracted as plain text rather than Markdown tables. If a complete
