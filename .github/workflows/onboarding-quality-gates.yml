@@ -1,0 +1,44 @@
+name: Onboarding quality gates
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/components/onboarding/**"
+      - "src/components/discover/**"
+      - "src/components/pwa-experience.tsx"
+      - "src/components/pick-form.tsx"
+      - "src/components/session.tsx"
+      - "src/lib/ab-testing.ts"
+      - "src/lib/analytics.ts"
+      - "src/lib/duels-data.ts"
+      - "src/lib/quests.ts"
+      - "src/lib/teams/follows.ts"
+      - "src/routes/discover.tsx"
+      - "supabase/migrations/**"
+      - "package.json"
+      - "bun.lock"
+      - ".github/workflows/onboarding-quality-gates.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Lint
+        run: bun run lint
+      - name: Typecheck
+        run: bun run typecheck
+      - name: Production build
+        run: bun run build
