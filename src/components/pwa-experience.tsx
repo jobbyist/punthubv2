@@ -119,7 +119,18 @@ export function PwaExperience() {
   }, []);
 
   useEffect(() => {
+    const recordAccepted = () => {
+      let recorded = false;
+      try {
+        recorded = sessionStorage.getItem("puntr:pwa:accepted") === "1";
+        if (!recorded) sessionStorage.setItem("puntr:pwa:accepted", "1");
+      } catch {
+        // Session storage is optional.
+      }
+      if (!recorded) trackEvent("pwa_prompt_action", { outcome: "accepted", variant: getOnboardingVariant() });
+    };
     if (isStandalone()) {
+      recordAccepted();
       void import("@/lib/quests").then(({ claimDeviceQuest }) =>
         claimDeviceQuest("kickoff_install_pwa").then((awarded) => {
           if (awarded > 0) window.dispatchEvent(new Event("puntr:kickoff:refresh"));
@@ -163,6 +174,7 @@ export function PwaExperience() {
       }
     };
     const onInstalled = () => {
+      recordAccepted();
       setShowPrompt(false);
       setShowNotch(false);
       setInstallEvent(null);
@@ -290,6 +302,7 @@ export function PwaExperience() {
       setInstalling(false);
     }
     if (choice.outcome === "accepted") {
+      try { sessionStorage.setItem("puntr:pwa:accepted", "1"); } catch { /* storage unavailable */ }
       trackEvent("pwa_prompt_action", { outcome: "accepted", variant: getOnboardingVariant() });
     }
     if (choice.outcome === "dismissed") snooze();
@@ -459,7 +472,7 @@ export function PwaExperience() {
 
           <DrawerFooter className="shrink-0 gap-2 border-t border-white/[0.07] bg-[#101116] px-5 pb-[calc(env(safe-area-inset-bottom,0px)+1rem)] pt-3 sm:px-7">
             {showIosGuide ? (
-              <button type="button" onClick={snooze} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-bold text-primary-foreground transition hover:opacity-90">
+              <button type="button" onClick={() => { setShowPrompt(false); setShowNotch(true); setShowIosGuide(false); }} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-bold text-primary-foreground transition hover:opacity-90">
                 <Check className="size-4" /> {t("pwa.drawer.iosDone")}
               </button>
             ) : (
