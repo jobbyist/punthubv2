@@ -1,5 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import {
+  requireResponsiblePlayIdentity,
+  requireSupabaseAuth,
+} from "@/integrations/supabase/auth-middleware";
 import {
   runCompleteSignup,
   signupSchema,
@@ -48,7 +51,11 @@ export const updateMyUsername = createServerFn({ method: "POST" })
  * no consent row, and the bare auth user (the only place the email lives) is deleted.
  */
 export const completeSignup = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  // Profileless users must be allowed to create their first profile. The standard access middleware
+  // checks is_puntr_access_allowed(), which intentionally returns false until that profile exists.
+  // Identity-only auth is safe here: complete_signup uses auth.uid(), validates age, and writes only
+  // the caller's own profile and consent records transactionally.
+  .middleware([requireResponsiblePlayIdentity])
   .validator((input: unknown) => signupSchema.parse(input))
   .handler(async ({ data, context }): Promise<SignupResult> => {
     const { supabase, userId } = context;
@@ -72,7 +79,8 @@ export const completeSignup = createServerFn({ method: "POST" })
  * removes the bare auth user (and with it the email) if no profile exists yet.
  */
 export const discardUnderageSignup = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  // The account has no profile yet, so use identity validation rather than the profile-based access gate.
+  .middleware([requireResponsiblePlayIdentity])
   .handler(async ({ context }): Promise<{ ok: boolean }> => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: existing } = await supabaseAdmin
