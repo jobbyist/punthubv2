@@ -57,7 +57,7 @@ export async function enablePushNotifications(
   source: "account" | "pwa_prompt" = "account",
 ): Promise<void> {
   if (!supportsWebPush()) throw new Error("Push notifications are not supported by this browser.");
-  const publicKey = import.meta.env.VITE_WEB_PUSH_PUBLIC_KEY;
+  const publicKey = import.meta.env["VITE_WEB_PUSH_PUBLIC_KEY"];
   if (!publicKey) throw new Error("Puntr push notifications are not configured yet.");
   const permission = await Notification.requestPermission();
   if (permission !== "granted")
