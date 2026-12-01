@@ -79,6 +79,8 @@ export const Route = createFileRoute("/api/cron/pfie-history-recovery")({
                   home: fixture.home,
                   away: fixture.away,
                   kickoffAt: fixture.kickoff_at,
+                  homeScore: fixture.home_score,
+                  awayScore: fixture.away_score,
                 })),
                 force: true,
                 priority: true,
