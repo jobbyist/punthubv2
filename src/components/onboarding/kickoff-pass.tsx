@@ -145,7 +145,8 @@ export function KickoffPass({
     [progress],
   );
   const doneCount = visibleQuests.filter((q) => completed.has(q.code)).length;
-  const completionPercent = visibleQuests.length > 0 ? Math.round((doneCount / visibleQuests.length) * 100) : 0;
+  const completionPercent =
+    visibleQuests.length > 0 ? Math.round((doneCount / visibleQuests.length) * 100) : 0;
   const nextCode = visibleQuests.find((q) => !completed.has(q.code))?.code;
   const totalPoints = visibleQuests.reduce((sum, q) => sum + q.points, 0);
   const earned = visibleQuests
@@ -261,8 +262,7 @@ export function KickoffPass({
                 Complete your kickoff missions to unlock up to {points(totalPoints)} free PuntPoints
               </h2>
               <p className="mt-1 text-xs text-muted-foreground">
-                {doneCount} of {visibleQuests.length} done ·{" "}
-                {completionPercent}%
+                {doneCount} of {visibleQuests.length} done · {completionPercent}%
               </p>
             </div>
             <div
