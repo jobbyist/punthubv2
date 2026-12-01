@@ -1,9 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { BellRing, Download, Maximize2, Plus, Share2, Smartphone, X, Zap } from "lucide-react";
+import {
+  Apple, BellRing, Check, ChevronLeft, Download, LockKeyhole, Plus, Share2,
+  Smartphone, Swords, X, Zap,
+} from "lucide-react";
 
 import { useConsentBannerPending, useOverlaySlot } from "@/hooks/use-overlay-slot";
+import {
+  Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle,
+} from "@/components/ui/drawer";
 
 type InstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -20,6 +25,7 @@ function isStandalone() {
     (window.navigator as Navigator & { standalone?: boolean }).standalone === true
   );
 }
+
 function isIosSafari() {
   const ua = window.navigator.userAgent;
   const ios =
@@ -28,30 +34,33 @@ function isIosSafari() {
   return ios && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
 }
 
+const FEATURES = [
+  { icon: BellRing, title: "alertsTitle", body: "alertsBody" },
+  { icon: Swords, title: "communityTitle", body: "communityBody" },
+  { icon: LockKeyhole, title: "recordsTitle", body: "recordsBody" },
+  { icon: Zap, title: "nativeTitle", body: "nativeBody" },
+] as const;
+
 export function PwaExperience() {
   const { t } = useTranslation("common");
   const [installEvent, setInstallEvent] = useState<InstallPromptEvent | null>(null);
   const [showPrompt, setShowPrompt] = useState(false);
   const [showNotch, setShowNotch] = useState(false);
   const [showIosGuide, setShowIosGuide] = useState(false);
+  const [installHelp, setInstallHelp] = useState(false);
   const [ios, setIos] = useState(false);
-  const [scrolling, setScrolling] = useState(false);
   const [installing, setInstalling] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const carouselRef = useRef<HTMLDivElement>(null);
   const installRef = useRef<InstallPromptEvent | null>(null);
   installRef.current = installEvent;
-  const reduceMotion = useReducedMotion();
-  // Nothing install-related shows while the cookie banner is up (or about to be), or over a dialog or the dock menu.
   const consentPending = useConsentBannerPending();
   const { bottom, blocked } = useOverlaySlot(showPrompt || showNotch);
-  const quiet = consentPending || blocked;
+  // Vaul itself locks body scrolling while open; ignore that self-lock, but still respect other overlays before opening.
+  const quiet = consentPending || (blocked && !showPrompt);
 
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
-
-    // A newly activated worker means the deployed application has changed.
-    // Reload once when it takes control so installed PWAs cannot remain on an old JS bundle.
-    // Only when a previous worker was already in control: the very first install also fires controllerchange, and a
-    // reload then would interrupt a signed-out visitor's first paint for nothing. Guarded so it can only run once.
     let reloaded = false;
     const hadController = !!navigator.serviceWorker.controller;
     const onControllerChange = () => {
@@ -60,42 +69,32 @@ export function PwaExperience() {
       window.location.reload();
     };
     navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
-
     let registration: ServiceWorkerRegistration | undefined;
     let disposed = false;
     const refreshWorker = async () => {
       try {
         registration = await navigator.serviceWorker.register("/sw.js", {
-          scope: "/",
-          updateViaCache: "none",
+          scope: "/", updateViaCache: "none",
         });
         if (!disposed) await registration.update();
       } catch (error) {
         console.error("[Puntr PWA] Service worker update check failed", error);
       }
     };
-
     if (document.readyState === "complete") void refreshWorker();
     else window.addEventListener("load", refreshWorker, { once: true });
-
-    // Re-check whenever a user returns to the installed PWA after a deployment.
     const onFocus = () =>
-      void registration?.update().catch((error) => {
-        console.error("[Puntr PWA] Service worker focus update failed", error);
-      });
+      void registration?.update().catch((error) =>
+        console.error("[Puntr PWA] Service worker focus update failed", error),
+      );
     const onVisibility = () => {
       if (document.visibilityState === "visible") onFocus();
     };
     window.addEventListener("focus", onFocus);
     document.addEventListener("visibilitychange", onVisibility);
-    // Check periodically while an installed PWA remains open, not only on navigation or refocus.
-    const updateInterval = window.setInterval(
-      () => {
-        if (document.visibilityState === "visible") onFocus();
-      },
-      5 * 60 * 1000,
-    );
-
+    const updateInterval = window.setInterval(() => {
+      if (document.visibilityState === "visible") onFocus();
+    }, 5 * 60 * 1000);
     return () => {
       disposed = true;
       window.clearInterval(updateInterval);
@@ -116,28 +115,11 @@ export function PwaExperience() {
   }, []);
 
   useEffect(() => {
-    // An explicit "Get the app" tap. The native dialog and the iOS guide are full-screen, so they can open at once;
-    // the card itself still waits for the consent banner.
     const requestInstall = () => {
       if (isStandalone()) return;
       setShowNotch(false);
-      if (isIosSafari()) {
-        setShowPrompt(true);
-        setShowIosGuide(true);
-        return;
-      }
-      const deferred = installRef.current;
-      if (deferred) {
-        installRef.current = null;
-        setInstallEvent(null);
-        void deferred.prompt().then(async () => {
-          const choice = await deferred.userChoice;
-          setInstallEvent(null);
-          if (choice.outcome !== "accepted") setShowNotch(true);
-        });
-        return;
-      }
       setShowPrompt(true);
+      if (isIosSafari()) setShowIosGuide(true);
     };
     window.addEventListener("puntr:request-install", requestInstall);
     return () => window.removeEventListener("puntr:request-install", requestInstall);
@@ -153,14 +135,13 @@ export function PwaExperience() {
       dismissedUntil = Number(localStorage.getItem(DISMISS_KEY) || 0);
       hiddenUntil = Number(localStorage.getItem(HIDE_KEY) || 0);
     } catch {
-      /* Storage may be unavailable in private browsing. */
+      // Storage can be unavailable in private browsing.
     }
     if (hiddenUntil > Date.now()) return;
     if (dismissedUntil > Date.now()) {
       setShowNotch(true);
       return;
     }
-
     const onInstalled = () => {
       setShowPrompt(false);
       setShowNotch(false);
@@ -169,7 +150,7 @@ export function PwaExperience() {
         localStorage.removeItem(DISMISS_KEY);
         localStorage.removeItem(HIDE_KEY);
       } catch {
-        /* Ignore unavailable storage. */
+        // Ignore unavailable storage.
       }
     };
     window.addEventListener("appinstalled", onInstalled);
@@ -182,56 +163,51 @@ export function PwaExperience() {
     };
   }, [installEvent]);
 
-  // The notch tucks away while the page scrolls, so it never sits on top of text being read.
-  useEffect(() => {
-    if (!showNotch) return;
-    let timer: number | undefined;
-    const onScroll = () => {
-      setScrolling(true);
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => setScrolling(false), 900);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, [showNotch]);
-
   const snooze = () => {
     try {
-      localStorage.setItem(DISMISS_KEY, String(Date.now() + DISMISS_DAYS * 24 * 60 * 60 * 1000));
+      localStorage.setItem(
+        DISMISS_KEY,
+        String(Date.now() + DISMISS_DAYS * 24 * 60 * 60 * 1000),
+      );
     } catch {
-      /* Keep the notch for this render when storage is unavailable. */
+      // Keep the notch available for this render.
     }
     setShowPrompt(false);
     setShowNotch(true);
     setShowIosGuide(false);
+    setInstallHelp(false);
   };
+
   const dismissPermanently = () => {
     try {
       localStorage.removeItem(DISMISS_KEY);
       localStorage.setItem(HIDE_KEY, String(Date.now() + DISMISS_DAYS * 24 * 60 * 60 * 1000));
     } catch {
-      /* Keep it hidden for this render when storage is unavailable. */
+      // Keep it hidden for this render.
     }
     setShowPrompt(false);
     setShowNotch(false);
     setShowIosGuide(false);
   };
+
   const reopenPrompt = () => {
     setShowNotch(false);
     setShowPrompt(true);
-    if (isIosSafari()) setShowIosGuide(true);
+    setShowIosGuide(isIosSafari());
+    setInstallHelp(false);
   };
+
   const install = async () => {
     if (ios) {
       setShowIosGuide(true);
+      setInstallHelp(false);
       return;
     }
-    // A deferred install prompt can only be shown once: consume it before awaiting so a double tap is a no-op.
     const deferred = installRef.current;
-    if (!deferred || installing) return;
+    if (!deferred || installing) {
+      setInstallHelp(true);
+      return;
+    }
     installRef.current = null;
     setInstallEvent(null);
     setInstalling(true);
@@ -241,6 +217,7 @@ export function PwaExperience() {
       choice = await deferred.userChoice;
     } catch (error) {
       console.error("[Puntr PWA] Install prompt failed", error);
+      setInstallHelp(true);
       return;
     } finally {
       setInstalling(false);
@@ -252,15 +229,39 @@ export function PwaExperience() {
         localStorage.removeItem(DISMISS_KEY);
         localStorage.removeItem(HIDE_KEY);
       } catch {
-        /* Ignore unavailable storage. */
+        // Ignore unavailable storage.
       }
     }
     setInstallEvent(null);
   };
 
-  if ((!showPrompt && !showNotch && !showIosGuide) || isStandalone()) return null;
+  const onDrawerChange = (open: boolean) => {
+    if (!open && showPrompt) snooze();
+    else setShowPrompt(open);
+  };
+
+  const onCarouselScroll = () => {
+    const node = carouselRef.current;
+    if (!node) return;
+    const center = node.getBoundingClientRect().left + node.clientWidth / 2;
+    const nextIndex = Array.from(node.children).reduce(
+      (closest, child, index, children) => {
+        const distance = Math.abs(
+          (child as HTMLElement).getBoundingClientRect().left +
+            (child as HTMLElement).getBoundingClientRect().width / 2 -
+            center,
+        );
+        return distance < closest.distance ? { index, distance } : closest;
+      },
+      { index: 0, distance: Number.POSITIVE_INFINITY },
+    ).index;
+    setActiveSlide(nextIndex);
+  };
+
+  if ((!showPrompt && !showNotch) || isStandalone()) return null;
   const notchVisible = showNotch && !showPrompt && !quiet;
   const promptVisible = showPrompt && !quiet;
+
   return (
     <>
       {notchVisible && (
@@ -269,168 +270,143 @@ export function PwaExperience() {
           onClick={reopenPrompt}
           aria-label={t("pwa.notchLabel")}
           title={t("pwa.notchLabel")}
-          className={`group fixed left-0 top-[58%] z-[60] inline-flex -translate-y-1/2 items-center gap-2 rounded-r-lg border border-l-0 border-white/15 bg-[#101510]/95 py-2.5 pl-1.5 pr-2 text-xs font-extrabold text-white shadow-lg shadow-black/25 backdrop-blur transition-[transform,opacity,background-color] duration-300 ease-out hover:bg-[#17351f] focus-visible:translate-x-0 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4ADE80] motion-reduce:transition-none lg:top-1/2 lg:px-3 lg:py-3 ${
-            scrolling ? "-translate-x-[70%] opacity-60" : "translate-x-0 opacity-100"
-          }`}
+          className="group fixed left-0 top-[58%] z-[60] inline-flex -translate-y-1/2 items-center gap-2 rounded-r-lg border border-l-0 border-border bg-card py-2.5 pl-1.5 pr-2 text-xs font-extrabold text-card-foreground shadow-lg shadow-black/15 backdrop-blur transition-[transform,opacity,background-color] duration-300 hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none lg:top-1/2 lg:px-3 lg:py-3"
         >
-          <Download className="size-4 text-[#4ADE80]" aria-hidden="true" />
+          <Download className="size-4 text-primary" aria-hidden="true" />
           <span className="hidden rotate-180 tracking-wide [writing-mode:vertical-rl] lg:inline">
             {t("pwa.notch")}
           </span>
         </button>
       )}
-      <AnimatePresence>
-        {promptVisible && (
-          <motion.aside
-            key="pwa-install"
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-x-3 z-[60] mx-auto max-w-md rounded-2xl border border-white/10 bg-[#0D0D0D] p-4 text-white shadow-2xl shadow-black/30 transition-[bottom] duration-300 ease-out motion-reduce:transition-none lg:left-6 lg:right-auto lg:mx-0 lg:w-[380px]"
-            style={{ bottom }}
-            aria-label={t("pwa.promptLabel")}
-          >
-            <div className="flex items-start gap-3">
-              <img
-                src="/brand/icon-192.png"
-                alt=""
-                width={48}
-                height={48}
-                className="size-12 shrink-0 rounded-xl"
-              />
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <p className="font-display text-sm font-extrabold tracking-tight">
-                    puntr<span className="text-[#16A34A]">.</span>
-                  </p>
-                  <span className="rounded-full bg-[#16A34A]/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#4ADE80]">
-                    {t("pwa.badge")}
-                  </span>
-                </div>
-                <p className="mt-1 text-sm font-semibold">{t("pwa.title")}</p>
-                <p className="mt-0.5 text-xs leading-relaxed text-white/65">{t("pwa.body")}</p>
-              </div>
-              <button
-                type="button"
-                onClick={dismissPermanently}
-                aria-label={t("action.close")}
-                className="-mr-1 -mt-1 grid size-9 shrink-0 place-items-center rounded-full text-white/55 transition hover:bg-white/10 hover:text-white"
-              >
-                <X className="size-4" />
-              </button>
-            </div>
-            <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={t("pwa.perksLabel")}>
-              {(
-                [
-                  [Maximize2, "pwa.perkFullScreen"],
-                  [Zap, "pwa.perkFaster"],
-                  [BellRing, "pwa.perkAlerts"],
-                ] as const
-              ).map(([Icon, key]) => (
-                <li
-                  key={key}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-semibold text-white/80"
-                >
-                  <Icon className="size-3 text-[#4ADE80]" aria-hidden="true" />
-                  {t(key)}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-3 flex items-center gap-2">
-              <button
-                type="button"
-                onClick={install}
-                disabled={installing}
-                aria-busy={installing}
-                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#15803D] disabled:opacity-70"
-              >
-                {ios ? <Share2 className="size-4" /> : <Download className="size-4" />}
-                {t("pwa.install")}
-              </button>
-              <button
-                type="button"
-                onClick={snooze}
-                className="min-h-11 rounded-xl px-3 py-2.5 text-xs font-semibold text-white/65 transition hover:bg-white/10"
-              >
-                {t("pwa.notNow")}
-              </button>
-            </div>
-          </motion.aside>
-        )}
-      </AnimatePresence>
-      {showIosGuide && (
-        <div
-          className="fixed inset-0 z-[110] flex items-end justify-center bg-black/65 p-3 sm:items-center"
-          role="presentation"
-          onClick={() => setShowIosGuide(false)}
+
+      <Drawer open={promptVisible} onOpenChange={onDrawerChange} shouldScaleBackground>
+        <DrawerContent
+          aria-label={t("pwa.promptLabel")}
+          className="z-[110] mx-auto flex max-h-[88vh] w-full max-w-none flex-col overflow-hidden rounded-t-[28px] border border-border bg-background p-0 text-foreground shadow-2xl shadow-black/20 [&>div:first-child]:hidden lg:inset-x-auto lg:bottom-6 lg:left-6 lg:mt-0 lg:w-[min(480px,calc(100vw-3rem))] lg:rounded-[28px]"
+          style={{ paddingBottom: bottom }}
         >
-          <section
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="puntr-ios-install-title"
-            onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-sm rounded-3xl border border-white/10 bg-[#101010] p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] text-white shadow-2xl"
-          >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <img
-                  src="/brand/icon-192.png"
-                  alt=""
-                  width={44}
-                  height={44}
-                  className="rounded-xl"
-                />
-                <div>
-                  <p className="font-display text-sm font-extrabold">
-                    puntr<span className="text-[#16A34A]">.</span>
-                  </p>
-                  <p className="text-xs text-white/55">{t("pwa.iosSubtitle")}</p>
+          <div className="mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-muted-foreground/40" aria-hidden="true" />
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            {showIosGuide ? (
+              <div className="px-5 pb-2 pt-5 sm:px-7">
+                <div className="flex items-center justify-between">
+                  <button type="button" onClick={() => setShowIosGuide(false)} className="inline-flex items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-foreground">
+                    <ChevronLeft className="size-4" /> {t("pwa.drawer.iosBack")}
+                  </button>
+                  <button type="button" onClick={snooze} aria-label={t("action.close")} className="rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground">
+                    <X className="size-4" />
+                  </button>
                 </div>
+                <div className="mt-5 flex items-center gap-3">
+                  <img src="/brand/icon-192.png" alt="" width={48} height={48} className="size-12 rounded-xl" />
+                  <div>
+                    <p className="font-display text-base font-extrabold text-foreground">puntr<span className="text-primary">.</span></p>
+                  </div>
+                </div>
+                <h2 className="mt-6 font-display text-xl font-extrabold">{t("pwa.drawer.iosTitle")}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("pwa.drawer.iosIntro")}</p>
+                <ol className="mt-6 space-y-3">
+                  {([
+                    { icon: Share2, key: "iosStep1" },
+                    { icon: Plus, key: "iosStep2" },
+                    { icon: Check, key: "iosStep3" },
+                  ] as const).map(({ icon: Icon, key }, index) => (
+                    <li key={key} className="flex items-center gap-3 rounded-2xl border border-border bg-muted/50 p-3.5">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><Icon className="size-5" /></span>
+                      <span className="text-sm font-semibold text-foreground">{index + 1}. {t(`pwa.drawer.${key}`)}</span>
+                    </li>
+                  ))}
+                </ol>
               </div>
-              <button
-                type="button"
-                onClick={() => setShowIosGuide(false)}
-                aria-label={t("action.close")}
-                className="rounded-full p-2 text-white/60 hover:bg-white/10"
-              >
-                <X className="size-4" />
+            ) : (
+              <>
+                <div className="mx-4 mt-3 overflow-hidden rounded-[22px] border border-border bg-gradient-to-br from-primary/10 via-card to-muted px-4 py-4 text-card-foreground dark:from-primary/15 dark:via-card dark:to-background sm:mx-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-[9px] font-extrabold tracking-[.2em] text-primary">{t("pwa.drawer.matchLabel")}</span>
+                    <span className="rounded-full border border-border bg-background/75 px-2 py-1 text-[9px] font-bold tracking-wider text-muted-foreground">{t("pwa.drawer.matchStatus")}</span>
+                  </div>
+                  <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center">
+                    <div className="flex min-w-0 flex-col items-center gap-2">
+                      <span className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-full border border-border bg-white p-1 shadow-sm"><img src="https://a.espncdn.com/i/teamlogos/soccer/500/7081.png" alt={t("pwa.drawer.homeTeamAlt")} width={44} height={44} loading="lazy" decoding="async" className="size-full object-contain" /></span>
+                      <span className="text-xs font-extrabold sm:text-sm">Kaizer Chiefs</span>
+                    </div>
+                    <div className="px-1">
+                      <span className="block font-display text-xl font-black tracking-widest text-foreground">VS</span>
+                      <span className="mt-1 block text-[9px] font-bold tracking-wider text-muted-foreground">{t("pwa.drawer.matchTime")}</span>
+                    </div>
+                    <div className="flex min-w-0 flex-col items-center gap-2">
+                      <span className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-full border border-border bg-white p-1 shadow-sm"><img src="https://s3-eu-west-1.amazonaws.com/inqaku-master/liveclublogos/4256_logo.png" alt={t("pwa.drawer.awayTeamAlt")} width={44} height={44} loading="lazy" decoding="async" className="size-full object-contain" /></span>
+                      <span className="text-xs font-extrabold sm:text-sm">Orlando Pirates</span>
+                    </div>
+                  </div>
+                </div>
+
+                <DrawerHeader className="px-5 pb-0 pt-5 text-left sm:px-7">
+                  <div className="mb-2 flex items-center gap-2">
+                    <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[9px] font-extrabold tracking-[.14em] text-primary">{t("pwa.badge")}</span>
+                  </div>
+                  <DrawerTitle className="font-display text-[22px] font-extrabold leading-tight tracking-tight text-foreground sm:text-2xl">{t("pwa.drawer.title")}</DrawerTitle>
+                  <DrawerDescription className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">{t("pwa.drawer.subtitle")}</DrawerDescription>
+                </DrawerHeader>
+
+                <section className="mt-5" aria-label={t("pwa.drawer.featuresLabel")}>
+                  <div
+                    ref={carouselRef}
+                    onScroll={onCarouselScroll}
+                    className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:px-7"
+                    aria-roledescription="carousel"
+                  >
+                    {FEATURES.map(({ icon: Icon, title, body }, index) => (
+                      <article key={title} className="w-[86%] shrink-0 snap-center rounded-2xl border border-border bg-card p-4 text-card-foreground shadow-sm sm:w-[78%]">
+                        <div className="flex items-center justify-between">
+                          <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary"><Icon className="size-5" /></span>
+                          <span className="text-[10px] font-bold tabular-nums text-muted-foreground">0{index + 1} / 04</span>
+                        </div>
+                        <h3 className="mt-4 font-display text-base font-extrabold">{t(`pwa.drawer.${title}`)}</h3>
+                        <p className="mt-1.5 min-h-[3.25rem] text-sm leading-relaxed text-muted-foreground">{t(`pwa.drawer.${body}`)}</p>
+                      </article>
+                    ))}
+                  </div>
+                  <div className="mt-2 flex items-center justify-center gap-1.5" aria-label={t("pwa.drawer.slideLabel", { current: activeSlide + 1, total: 4 })}>
+                    {FEATURES.map((feature, index) => (
+                      <button key={feature.title} type="button" onClick={() => {
+                        carouselRef.current?.children[index]?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+                      }} aria-label={t("pwa.drawer.slideLabel", { current: index + 1, total: 4 })} aria-current={activeSlide === index ? "true" : undefined}
+                        className={`h-1.5 rounded-full transition-all ${activeSlide === index ? "w-6 bg-primary" : "w-1.5 bg-muted-foreground/30"}`}
+                      />
+                    ))}
+                  </div>
+                </section>
+              </>
+            )}
+          </div>
+
+          <DrawerFooter className="shrink-0 gap-2 border-t border-white/[0.07] bg-[#101116] px-5 pb-[calc(env(safe-area-inset-bottom,0px)+1rem)] pt-3 sm:px-7">
+            {showIosGuide ? (
+              <button type="button" onClick={snooze} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-bold text-primary-foreground transition hover:opacity-90">
+                <Check className="size-4" /> {t("pwa.drawer.iosDone")}
               </button>
-            </div>
-            <h2 id="puntr-ios-install-title" className="mt-5 font-display text-lg font-extrabold">
-              {t("pwa.iosTitle")}
-            </h2>
-            <p className="mt-1 text-sm text-white/65">{t("pwa.iosBody")}</p>
-            <ol className="mt-4 space-y-3 text-sm">
-              <li className="flex items-center gap-3">
-                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white/10">
-                  <Share2 className="size-4 text-[#4ADE80]" />
-                </span>
-                <span>{t("pwa.iosStep1")}</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white/10">
-                  <Plus className="size-4 text-[#4ADE80]" />
-                </span>
-                <span>{t("pwa.iosStep2")}</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white/10">
-                  <Smartphone className="size-4 text-[#4ADE80]" />
-                </span>
-                <span>{t("pwa.iosStep3")}</span>
-              </li>
-            </ol>
-            <button
-              type="button"
-              onClick={() => setShowIosGuide(false)}
-              className="mt-5 w-full rounded-xl bg-[#16A34A] px-4 py-3 text-sm font-bold text-white"
-            >
-              {t("pwa.gotIt")}
-            </button>
-          </section>
-        </div>
-      )}
+            ) : (
+              <>
+                {installHelp && <p role="status" className="rounded-xl bg-muted px-3 py-2 text-xs leading-relaxed text-muted-foreground">{t("pwa.drawer.installUnavailable")}</p>}
+                <button
+                  type="button"
+                  onClick={install}
+                  disabled={installing}
+                  aria-busy={installing}
+                  className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-primary-foreground transition hover:opacity-90 disabled:cursor-wait disabled:opacity-70"
+                >
+                  {ios ? <Apple className="size-5" /> : <Smartphone className="size-5" />}
+                  {installing ? t("pwa.drawer.installing") : ios ? t("pwa.drawer.addHome") : t("pwa.drawer.install")}
+                </button>
+                <button type="button" onClick={snooze} className="min-h-10 w-full text-center text-sm font-semibold text-muted-foreground transition hover:text-foreground">
+                  {t("pwa.drawer.continue")}
+                </button>
+              </>
+            )}
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
     </>
   );
 }
