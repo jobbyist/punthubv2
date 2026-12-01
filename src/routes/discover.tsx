@@ -142,7 +142,7 @@ function Predictions() {
   return (
     <AppShell>
       {/* PWA start page: greeting, one clear next step and a live snapshot, then every destination one tap away. */}
-      <DiscoverFirstTimeWelcome onStateChange={handleWelcomeState} />
+      <DiscoverFirstTimeWelcome onStateChange={handleWelcomeState} fixtures={fixtures} />
       {!firstTimeWelcome && <DiscoverHero fixtures={fixtures} now={now} />}
       {(!firstTimeWelcome || activationComplete) && (
         <>
