@@ -124,10 +124,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const activeUser = session?.user;
     if (!activeUser) return;
-    void assignOnboardingVariant(activeUser.id).then((variant) => {
+    void assignOnboardingVariant(activeUser.id, {
+      onboarding_experiment: activeUser.user_metadata["onboarding_experiment"],
+      onboarding_variant: activeUser.user_metadata["onboarding_variant"],
+    }).then((variant) => {
       trackRetentionCohort(activeUser.created_at, variant, activeUser.id);
     });
-  }, [session?.user?.id, session?.user?.created_at]);
+  }, [session?.user?.id, session?.user?.created_at, session?.user?.user_metadata?.onboarding_experiment, session?.user?.user_metadata?.onboarding_variant]);
   useEffect(() => {
     if (!userId) return;
     const choice = readConsent();
