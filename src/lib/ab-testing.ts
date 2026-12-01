@@ -42,11 +42,13 @@ export async function assignOnboardingVariant(
   }
   const assignedKey = `puntr:exp:assigned:${userId ?? "anonymous"}`;
   let shouldTrack = true;
-  try {
-    shouldTrack = window.sessionStorage.getItem(assignedKey) !== variant;
-    if (shouldTrack) window.sessionStorage.setItem(assignedKey, variant);
-  } catch {
-    // Analytics is consent-gated independently; assignment still works for this session.
+  if (typeof window !== "undefined") {
+    try {
+      shouldTrack = window.sessionStorage.getItem(assignedKey) !== variant;
+      if (shouldTrack) window.sessionStorage.setItem(assignedKey, variant);
+    } catch {
+      // Analytics is consent-gated independently; assignment still works for this session.
+    }
   }
   if (shouldTrack) {
     trackEvent("onboarding_experiment_assigned", {
