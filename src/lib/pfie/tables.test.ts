@@ -92,61 +92,46 @@ describe("PFIE standings source selection", () => {
 
   it("recognises complete native-language standings headers without weakening table evidence", () => {
     expect(
-      hasStandingsTableEvidence(
-        [
-          "Bundesliga Tabelle",
-          "| | | Club | | Sp | Siege-Unentschieden-Niederlagen | Pkt |",
-          "| | 1 | | Borussia Dortmund | | 11 | 7-3-1 | 24 |",
-        ].join("\n"),
-      ),
+      hasStandingsTableEvidence([
+        "Bundesliga Tabelle",
+        "| | | Club | | Sp | Siege-Unentschieden-Niederlagen | Pkt |",
+        "| | 1 | | Borussia Dortmund | | 11 | 7-3-1 | 24 |",
+      ].join("\n")),
+    ).toBe(true);
+    expect(hasStandingsTableEvidence(["Bundesliga Tabelle", "Platz", "Verein", "Sp", "Pkt"].join("\n"))).toBe(true);
+    expect(
+      hasStandingsTableEvidence([
+        "Bundesliga Tabelle 2026/27",
+        "Platz | Mannschaft | SP | S | U | N | Tore | Diff | Pkt",
+        "1 | Borussia Dortmund | 11 | 7 | 3 | 1 | 18:9 | 9 | 24",
+      ].join("\n")),
     ).toBe(true);
     expect(
-      hasStandingsTableEvidence(
-        "Bundesliga Tabelle\\nPlatz\\nVerein\\nSp\\nPkt",
-      ),
+      hasStandingsTableEvidence(["Premier League table", "Pos | Team", "Played: 11", "Points: 24"].join("\n")),
     ).toBe(true);
     expect(
-      hasStandingsTableEvidence(
-        "Bundesliga Tabelle 2026/27\\nPlatz | Mannschaft | SP | S | U | N | Tore | Diff | Pkt\\n1 | Borussia Dortmund | 11 | 7 | 3 | 1 | 18:9 | 9 | 24",
-      ),
+      hasStandingsTableEvidence([
+        "Bundesliga Tabelle 2026/27",
+        "Platz | Verein | Sp | S | U | N | Tore | Diff | Pkt",
+        "1 | Borussia Dortmund | 11 | 7 | 3 | 1 | 18:9 | 9 | 24",
+      ].join("\n")),
     ).toBe(true);
     expect(
-      hasStandingsTableEvidence(
-        "Premier League table\\nPos | Team\\nPlayed: 11\\nPoints: 24",
-      ),
+      hasStandingsTableEvidence(["Ligue 1 classement", "Pos | Équipe | Pts | J | G | N | P | BP | BC", "1 | Paris SG | 12 | 9 | 2 | 1 | 27 | 12"].join("\n")),
     ).toBe(true);
     expect(
-      hasStandingsTableEvidence(
-        "Bundesliga Tabelle 2026/27\\nPlatz | Verein | Sp | S | U | N | Tore | Diff | Pkt\\n1 | Borussia Dortmund | 11 | 7 | 3 | 1 | 18:9 | 9 | 24",
-      ),
+      hasStandingsTableEvidence(["Serie A classifica", "Pos | Squadra | Pti | PG | V | N | P | GF | GS", "1 | Lazio | 13 | 11 | 2 | 0 | 30 | 10"].join("\n")),
     ).toBe(true);
     expect(
-      hasStandingsTableEvidence(
-        "Ligue 1 classement\\nPos | Équipe | Pts | J | G | N | P | BP | BC\\n1 | Paris SG | 12 | 9 | 2 | 1 | 27 | 12",
-      ),
+      hasStandingsTableEvidence(["La Liga clasificación", "Pos | Equipo | Pts | PJ | G | E | P | GF | GC", "1 | Real Madrid | 13 | 10 | 2 | 1 | 30 | 10"].join("\n")),
     ).toBe(true);
     expect(
-      hasStandingsTableEvidence(
-        "Serie A classifica\\nPos | Squadra | Pti | PG | V | N | P | GF | GS\\n1 | Lazio | 13 | 11 | 2 | 0 | 30 | 10",
-      ),
+      hasStandingsTableEvidence(["Liga tabela", "Pos | Equipa | Pts | J | V | E | D | GM | GS", "1 | Porto | 13 | 10 | 2 | 1 | 30 | 10"].join("\n")),
     ).toBe(true);
     expect(
-      hasStandingsTableEvidence(
-        "La Liga clasificación\\nPos | Equipo | Pts | PJ | G | E | P | GF | GC\\n1 | Real Madrid | 13 | 10 | 2 | 1 | 30 | 10",
-      ),
-    ).toBe(true);
-    expect(
-      hasStandingsTableEvidence(
-        "Liga tabela\\nPos | Equipa | Pts | J | V | E | D | GM | GS\\n1 | Porto | 13 | 10 | 2 | 1 | 30 | 10",
-      ),
-    ).toBe(true);
-    expect(
-      hasStandingsTableEvidence(
-        "Bundesliga Tabelle\\nPlatz | Mannschaft | Tore | Diff\\n1 | Borussia Dortmund | 18:9 | 9",
-      ),
+      hasStandingsTableEvidence(["Bundesliga Tabelle", "Platz | Mannschaft | Tore | Diff", "1 | Borussia Dortmund | 18:9 | 9"].join("\n")),
     ).toBe(false);
   });
-
   it("finds native standings headers after long page navigation", () => {
     const navigation = Array.from({ length: 100 }, (_, index) => "Navigation item " + index).join("\n");
     const laLigaTable = navigation + "\nLa Liga clasificación\nPos | Equipo | Pts | PJ | G | E | P | GF | GC\n1 | Real Madrid | 13 | 10 | 2 | 1 | 30 | 10";
