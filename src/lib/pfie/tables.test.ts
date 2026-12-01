@@ -143,6 +143,20 @@ describe("PFIE standings source selection", () => {
     ).toBe(false);
   });
 
+  it("finds native standings headers after long page navigation", () => {
+    const navigation = Array.from({ length: 100 }, (_, index) => \`Navigation item \${index}\`).join("\n");
+    expect(
+      hasStandingsTableEvidence(
+        \`\${navigation}\nLa Liga clasificación\nPos | Equipo | Pts | PJ | G | E | P | GF | GC\n1 | Real Madrid | 13 | 10 | 2 | 1 | 30 | 10\`,
+      ),
+    ).toBe(true);
+    expect(
+      hasStandingsTableEvidence(
+        "Bundesliga Tabelle\n| | | Club | | Sp | Siege-Unentschieden-Niederlagen | Pkt |\n| --- | --- | --- | --- | --- | --- | --- |\n| | 1 | | Borussia Dortmund | | 11 | 7-3-1 | 24 |",
+      ),
+    ).toBe(true);
+  });
+
   it("enables secondary publishers only for the ten pre-launch competitions", () => {
     for (const key of [
       "psl",
