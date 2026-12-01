@@ -6,7 +6,9 @@ export function hasDatabaseConfig() {
 }
 
 export async function supabaseRest(path, { method = "GET", body, prefer } = {}) {
-  if (!hasDatabaseConfig()) throw new Error("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required");
+  if (!hasDatabaseConfig()) {
+    throw new Error("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required");
+  }
   const response = await fetch(new URL(`/rest/v1/${path}`, SUPABASE_URL), {
     method,
     headers: {
