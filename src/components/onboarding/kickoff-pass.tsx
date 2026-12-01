@@ -334,20 +334,27 @@ export function KickoffPass({
                       <Coins className="size-3" /> +{quest.points} PTS
                     </span>
                     {quest.code === "select_bookmaker" ? (
-                      <select
+                      <div
                         aria-label="Preferred bookmaker for odds tailoring"
-                        value={bookmaker}
-                        disabled={busy || done}
-                        onChange={(event) => void saveBookmaker(event.target.value)}
-                        className="h-9 min-w-32 rounded-lg border border-border bg-background px-2 text-xs"
+                        className="flex max-w-full flex-wrap justify-end gap-1.5"
                       >
-                        <option value="">Choose bookmaker</option>
                         {BOOKMAKERS.map(([value, label]) => (
-                          <option key={value} value={value}>
+                          <button
+                            key={value}
+                            type="button"
+                            aria-pressed={bookmaker === value}
+                            disabled={busy || done}
+                            onClick={() => void saveBookmaker(value)}
+                            className={`rounded-full border px-2.5 py-1 text-[10px] font-semibold transition-colors ${
+                              bookmaker === value
+                                ? "border-primary bg-primary text-primary-foreground"
+                                : "border-border bg-background text-muted-foreground hover:border-primary/40"
+                            }`}
+                          >
                             {label}
-                          </option>
+                          </button>
                         ))}
-                      </select>
+                      </div>
                     ) : quest.code === "install_pwa" ? (
                       <Button size="sm" variant="outline" onClick={install} disabled={done}>
                         <Download className="mr-1 size-3.5" /> Install
