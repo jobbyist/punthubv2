@@ -34,6 +34,7 @@ import { RewardsTab } from "@/components/admin/rewards-admin";
 import { TranslationsTab } from "@/components/admin/translations-admin";
 import { BookmakerComplianceTab } from "@/components/admin/bookmaker-compliance-admin";
 import { FeedbackOperationsTab } from "@/components/admin/feedback-operations-admin";
+import { ServiceStatusAdmin } from "@/components/admin/service-status-admin";
 import { useSession } from "@/components/session";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -49,6 +50,7 @@ const TAB_GROUPS = [
     label: "Overview",
     items: [
       "system",
+      "serviceStatus",
       "analytics",
       "apiUsage",
       "platformUpdates",
@@ -189,6 +191,7 @@ function Admin() {
                     </span>
                   </div>
 
+                  <TabsContent value="serviceStatus" className="mt-0"><ServiceStatusAdmin /></TabsContent>
                   <TabsContent value="system" className="mt-0">
                     <SystemTab />
                   </TabsContent>
