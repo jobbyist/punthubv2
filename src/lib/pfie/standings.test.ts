@@ -2273,3 +2273,33 @@ describe("standings corroboration fallbacks", () => {
     ]);
   });
 });
+
+
+describe("standings table-date evidence", () => {
+  it("checks an explicit table-date quote against the normalized source text", () => {
+    const knownTeams = ["Arsenal", "Chelsea", "Liverpool", "Manchester City"];
+    const dateQuote = "Last updated 29 November 2026";
+    const rows: RawStandingRow[] = [
+      { source: 1, position: 1, team: "Arsenal", played: 10, won: 7, drawn: 2, lost: 1, goalsFor: 20, goalsAgainst: 8, points: 23, quote: "Arsenal 10 7 2 1 20 8 23", tableDate: "2026-11-29", tableDateQuote: dateQuote },
+      { source: 1, position: 2, team: "Chelsea", played: 10, won: 6, drawn: 3, lost: 1, goalsFor: 18, goalsAgainst: 9, points: 21, quote: "Chelsea 10 6 3 1 18 9 21", tableDate: "2026-11-29", tableDateQuote: dateQuote },
+      { source: 1, position: 3, team: "Liverpool", played: 10, won: 6, drawn: 2, lost: 2, goalsFor: 17, goalsAgainst: 10, points: 20, quote: "Liverpool 10 6 2 2 17 10 20", tableDate: "2026-11-29", tableDateQuote: dateQuote },
+      { source: 1, position: 4, team: "Manchester City", played: 10, won: 6, drawn: 1, lost: 3, goalsFor: 19, goalsAgainst: 12, points: 19, quote: "Manchester City 10 6 1 3 19 12 19", tableDate: "2026-11-29", tableDateQuote: dateQuote },
+    ];
+    const source = page("skysports.com", "trusted", 1, [
+      dateQuote,
+      ...rows.map((row) => row.quote),
+    ]);
+
+    const validation = validateTables(
+      rows,
+      [source],
+      4,
+      knownTeams,
+      new Date("2026-11-29T12:00:00.000Z"),
+    );
+
+    expect(validation.rejected).toEqual([]);
+    expect(validation.tables).toHaveLength(1);
+    expect(validation.tables[0]?.tableDate).toBe("2026-11-29");
+  });
+});
