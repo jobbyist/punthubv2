@@ -51,6 +51,8 @@ export function PwaExperience() {
   const [ios, setIos] = useState(false);
   const [installing, setInstalling] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
+  const activeSlideRef = useRef(0);
+  activeSlideRef.current = activeSlide;
   const carouselRef = useRef<HTMLDivElement>(null);
   const installRef = useRef<InstallPromptEvent | null>(null);
   installRef.current = installEvent;
@@ -245,14 +247,13 @@ export function PwaExperience() {
     const interval = window.setInterval(() => {
       const node = carouselRef.current;
       if (!node || node.children.length === 0) return;
-      setActiveSlide((current) => {
-        const next = (current + 1) % FEATURES.length;
-        node.children[next]?.scrollIntoView({
-          behavior: "smooth",
-          block: "nearest",
-          inline: "center",
-        });
-        return next;
+      const next = (activeSlideRef.current + 1) % FEATURES.length;
+      activeSlideRef.current = next;
+      setActiveSlide(next);
+      node.children[next]?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "nearest",
+        inline: "center",
       });
     }, 3500);
     return () => window.clearInterval(interval);
@@ -270,6 +271,7 @@ export function PwaExperience() {
       },
       { index: 0, distance: Number.POSITIVE_INFINITY },
     ).index;
+    activeSlideRef.current = nextIndex;
     setActiveSlide(nextIndex);
   };
 
