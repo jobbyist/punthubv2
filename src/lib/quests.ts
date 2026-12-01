@@ -21,12 +21,7 @@ export interface Quest {
 
 export type QuestStatus = "todo" | "started" | "submitted" | "verified" | "rejected";
 
-export type KickoffQuestCode =
-  | "follow_team"
-  | "select_bookmaker"
-  | "first_prediction"
-  | "duel_vote"
-  | "install_pwa";
+export type KickoffQuestCode = "follow_team" | "select_bookmaker" | "first_prediction" | "duel_vote" | "install_pwa";
 
 export interface KickoffQuestDefinition {
   code: KickoffQuestCode;
