@@ -683,7 +683,11 @@ function OnboardingStep({
         marketingWhatsapp,
         ref: storedRef(),
       },
-    }).catch(() => null);
+    }).catch((error: unknown) => {
+      // Keep the member-facing message generic, but retain the server-function failure for production diagnosis.
+      console.error("signup profile completion failed", error);
+      return null;
+    });
     setBusy(false);
 
     if (!result) return setError(t("join.error.generic"));
