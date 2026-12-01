@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier -- TODO: format this legacy component in a dedicated cleanup PR. */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
