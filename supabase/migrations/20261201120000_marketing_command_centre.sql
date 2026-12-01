@@ -202,6 +202,7 @@ begin
     execute format('alter table public.%I enable row level security',t);
     execute format('revoke all on public.%I from anon, authenticated',t);
     execute format('grant select, insert, update, delete on public.%I to authenticated',t);
+    execute format('drop policy if exists %I on public.%I', t || '_admin_all', t);
     execute format('create policy %I on public.%I for all to authenticated using (public.is_admin()) with check (public.is_admin())',
       t || '_admin_all',t);
   end loop;
@@ -234,7 +235,6 @@ returns trigger language plpgsql security definer set search_path=public as $mar
 declare task uuid := '3161d681-fbfe-4fb6-9677-e47449cc6ddd';
 declare row_id text;
 begin
-  if not public.is_admin() then raise exception 'forbidden'; end if;
   row_id := coalesce(to_jsonb(new)->>'id',to_jsonb(old)->>'id');
   insert into public.platform_implementation_task_events(task_id,actor_id,event_type,detail)
   values(task,auth.uid(),'marketing_'||tg_table_name,
