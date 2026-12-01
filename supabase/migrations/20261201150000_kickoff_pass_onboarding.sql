@@ -152,10 +152,12 @@ insert into public.platform_implementation_task_events (task_id, event_type, det
 select t.id, 'implementation_started',
   jsonb_build_object('feature', 'kickoff_pass_onboarding', 'source', 'implementation_spec', 'status', t.status)
 from public.platform_implementation_tasks t
-where t.title like 'Kickoff Pass — %'
-   or t.title like 'Discover — first-time%'
-   or t.title like 'PWA — event-driven%'
-   or t.title like 'Onboarding — %'
+where (
+    t.title like 'Kickoff Pass — %'
+    or t.title like 'Discover — first-time%'
+    or t.title like 'PWA — event-driven%'
+    or t.title like 'Onboarding — %'
+  )
   and not exists (
     select 1 from public.platform_implementation_task_events e
     where e.task_id = t.id and e.event_type = 'implementation_started'
