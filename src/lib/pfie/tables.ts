@@ -265,13 +265,13 @@ export function hasStandingsTableEvidence(text: string): boolean {
   const hasEnglishHeader = headerLines.some((line) =>
     /(?:^|[|\\s])(?:#|pos(?:ition)?)(?:$|[|\\s])/i.test(line) &&
     /\\b(?:team|club)\\b/i.test(line) &&
-    /\\b(?:played|pld|mp|pl)\\b/i.test(line) &&
+    /\\b(?:played|pld|mp|pl|p)\\b/i.test(line) &&
     /\\b(?:pts|points)\\b/i.test(line)
   );
   // Competition publishers often expose their native-language column names. Require position,
   // team, played and points tokens on the same header line; generic numeric content is not enough.
   const hasLocalizedHeader = headerLines.some((line) =>
-    /\\b(?:pos|position|platz|rang|posizione|posición|posicion|posição|posicao)\\b/i.test(line) &&
+    /\\b(?:pos|position|platz|pl|rang|posizione|posición|posicion|posição|posicao)\\b/i.test(line) &&
     /(?:\\bteam\\b|\\bclub\\b|\\bmannschaft\\b|équipe|equipe|\\bsquadra\\b|\\bequipo\\b|\\bequipa\\b|\\btime\\b|\\bclube\\b)/i.test(line) &&
     /\\b(?:sp|spiele|j|joués|jouees|pg|partite|pj|partidos|jogos)\\b/i.test(line) &&
     /\\b(?:pts|points|pkt|punkte|puntos|punti|pti|pontos)\\b/i.test(line)
