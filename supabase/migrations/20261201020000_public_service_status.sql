@@ -41,4 +41,4 @@ insert into public.service_status(service_key,name,category,status,description,i
 ('live-scores','Live scores','Data & intelligence','maintenance','Coming soon',true),
 ('newsroom','Newsroom','Content','maintenance','Awaiting first automated audit',false)
 on conflict(service_key) do nothing;
-DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_publication_tables WHERE pubname='supabase_realtime' AND schemaname='public' AND tablename='service_status') THEN ALTER PUBLICATION supabase_realtime ADD TABLE public.service_status; END IF; END $$;
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_publication_tables WHERE pubname='supabase_realtime' AND schemaname='public' AND tablename='service_status') THEN ALTER PUBLICATION supabase_realtime ADD TABLE public.service_status; END IF; END; $;
