@@ -125,7 +125,9 @@ async function storeEvent(event: string, payload: AnalyticsPayload) {
     ]);
     if (onboardingEvents.has(event)) {
       // Campaign reporting is authenticated-only; anonymous visitors remain in consented GA4.
-      const { data: { session } } = await supabase.auth.getSession();
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
       if (session?.user) {
         // The RPC independently allow-lists event properties before persisting them.
         const campaignDb = supabase as unknown as SupabaseClient;
