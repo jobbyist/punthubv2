@@ -76,6 +76,43 @@ const raw = (source: number, tweak?: (r: RawStandingRow) => RawStandingRow): Raw
     return tweak ? tweak(r) : r;
   });
 
+describe("PFIE deterministic Bundesliga standings parsing", () => {
+  it("parses combined W-D-L and goals columns and resolves concatenated club labels", () => {
+    const knownTeams = [
+      "Borussia Dortmund",
+      "FC Bayern München",
+      "Sport-Club Freiburg",
+      "RB Leipzig",
+    ];
+    const text = [
+      "# Standings",
+      "2026-2027",
+      "|  |  | Club |  | P | Won-Draw-LostW-D-L | G | +/- | Pts |",
+      "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+      "|  | 1 |  | BVBDortmundBorussia Dortmund | 11 | 7-3-1 | 18:9 | +9 | 24 |",
+      "|  | 2 |  | FCBFC BayernFC Bayern München | 11 | 6-5-0 | 30:10 | +20 | 23 |",
+      "|  | 3 |  | SCFSC FreiburgSport-Club Freiburg | 11 | 7-2-2 | 23:12 | +11 | 23 |",
+      "|  | 4 |  | RBLLeipzigRB Leipzig | 11 | 7-1-3 | 34:16 | +18 | 22 |",
+    ].join("\n");
+    const parsed = parseStandingsMarkdown(text, 1, knownTeams);
+    expect(parsed).toHaveLength(4);
+    expect(parsed?.[0]).toMatchObject({
+      position: 1,
+      team: "Borussia Dortmund",
+      played: 11,
+      won: 7,
+      drawn: 3,
+      lost: 1,
+      goalsFor: 18,
+      goalsAgainst: 9,
+      points: 24,
+    });
+    expect(parsed?.[1]?.team).toBe("FC Bayern München");
+    expect(parsed?.[2]?.team).toBe("Sport-Club Freiburg");
+    expect(parsed?.[3]?.team).toBe("RB Leipzig");
+  });
+});
+
 describe("PFIE standings extraction model", () => {
   it("uses Parallel Responses low effort as its only structured extraction model", () => {
     expect(DEFAULT_PFIE_MODELS).toEqual(["parallel-low"]);
