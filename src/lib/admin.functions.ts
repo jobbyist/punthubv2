@@ -301,7 +301,7 @@ export const adminFindUsers = createServerFn({ method: "POST" })
       .in("id", ids);
     if (profileError) throw profileError;
 
-    const profileById = new Map((profiles ?? []).map((profile) => [profile.id, profile]));
+    const profileById = new Map((profiles ?? []).map((profile) => [profile.id, profile] as const));
     const rows = authUsers.map((authUser): AdminUserRow => {
       const profile = profileById.get(authUser.id);
       const bannedUntil = (authUser as typeof authUser & { banned_until?: string | null }).banned_until;
