@@ -16,6 +16,7 @@ import { KICKOFF_QUESTS, type KickoffQuestCode } from "@/lib/quests";
 
 export type QuestCode = KickoffQuestCode;
 const QUESTS = KICKOFF_QUESTS;
+type Progress = { quest_code: QuestCode; status: string; points_awarded: number };
 const db = supabase as unknown as SupabaseClient;
 
 const BOOKMAKERS = [
