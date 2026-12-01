@@ -476,7 +476,7 @@ export function parseStandings(text: string): RawStandingRow[] | null {
  * W/D/L, GF/GA and points columns. The normal validation pipeline still checks
  * completeness, team identity, arithmetic, freshness and source quotes.
  */
-export function parseStandingsMarkdown(text: string, source: number): RawStandingRow[] | null {
+export function parseStandingsMarkdown(text: string, source: number, knownTeams: readonly string[] = []): RawStandingRow[] | null {
   const lines = text
     .split(/\r?\n/)
     .map((line) => line.trim())
@@ -489,9 +489,10 @@ export function parseStandingsMarkdown(text: string, source: number): RawStandin
     won: ["w", "won"],
     drawn: ["d", "drawn"],
     lost: ["l", "lost"],
+    recordCombined: ["wondrawlostwdl", "wondrawlost", "siegeunentschiedenniederlagensun"],
     goalsFor: ["gf", "f", "for", "goalsfor"],
     goalsAgainst: ["ga", "a", "against", "goalsagainst"],
-    goalsCombined: ["goals", "goalsscored"],
+    goalsCombined: ["g", "goals", "goalsscored"],
     points: ["pts", "points", "pt"],
   } as const;
   const integer = (value: string, signed = false): number | null => {
@@ -517,16 +518,19 @@ export function parseStandingsMarkdown(text: string, source: number): RawStandin
       won: indexOf(aliases.won),
       drawn: indexOf(aliases.drawn),
       lost: indexOf(aliases.lost),
+      recordCombined: indexOf(aliases.recordCombined),
       goalsFor: indexOf(aliases.goalsFor),
       goalsAgainst: indexOf(aliases.goalsAgainst),
       goalsCombined: indexOf(aliases.goalsCombined),
       points: indexOf(aliases.points),
     };
     const hasSplitGoals = columns.goalsFor >= 0 && columns.goalsAgainst >= 0;
+    const hasSplitRecord = columns.won >= 0 && columns.drawn >= 0 && columns.lost >= 0;
+    const hasCombinedRecord = columns.recordCombined >= 0;
     const canUseLeadingRank = columns.position < 0 && columns.team === 0;
     if (
       (columns.position < 0 && !canUseLeadingRank) || columns.team < 0 || columns.played < 0 ||
-      columns.won < 0 || columns.drawn < 0 || columns.lost < 0 ||
+      (!hasSplitRecord && !hasCombinedRecord) ||
       columns.points < 0 || (!hasSplitGoals && columns.goalsCombined < 0)
     ) continue;
 
@@ -542,12 +546,46 @@ export function parseStandingsMarkdown(text: string, source: number): RawStandin
       const offset = leadingRank ? 1 : 0;
       if (cells.length !== headers.length + offset || cells.every((cell) => /^:?-{2,}:?$/.test(cell)))
         continue;
-      const position = integer(leadingRank ? cells[0] ?? "" : cells[columns.position] ?? "");
-      const team = (cells[columns.team + offset] ?? "").replace(/^\d+[.)]?\s*/, "").replace(/^\\?\*\s*/, "").trim();
+      const positionCell = leadingRank ? cells[0] ?? "" : cells[columns.position] ?? "";
+      const blankRankCell =
+        columns.position >= 0 && headers[columns.position] === ""
+          ? cells.slice(columns.position, columns.team).find((cell) => /^\d{1,2}$/.test(cell))
+          : undefined;
+      const position = integer(positionCell) ?? integer(blankRankCell ?? "");
+      const teamColumn = columns.team + offset;
+      const teamCell =
+        (cells[teamColumn] ?? "").trim() ||
+        (!/^\d+$/.test((cells[teamColumn + 1] ?? "").trim()) ? cells[teamColumn + 1] ?? "" : "");
+      const rawTeam = teamCell
+        .replace(/^\d+[.)]?\s*/, "")
+        .replace(/^\\?\*\s*/, "")
+        .trim();
+      const compactTeamKey = (value: string) =>
+        value
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .replace(/\bmunich\b/g, "munchen")
+          .replace(/[^a-z0-9]/g, "");
+      const compactCell = compactTeamKey(rawTeam);
+      const matchedTeam = knownTeams
+        .map((name) => ({ name, key: compactTeamKey(name) }))
+        .filter(({ key }) => key.length >= 4 && compactCell.includes(key))
+        .sort((a, b) => b.key.length - a.key.length)[0]?.name;
+      const team = matchedTeam ?? rawTeam;
       const played = integer(cells[columns.played + offset] ?? "");
-      const won = integer(cells[columns.won + offset] ?? "");
-      const drawn = integer(cells[columns.drawn + offset] ?? "");
-      const lost = integer(cells[columns.lost + offset] ?? "");
+      const combinedRecordCell =
+        columns.recordCombined >= 0 ? (cells[columns.recordCombined + offset] ?? "").trim() : "";
+      const combinedRecord = /^(\d{1,3})\s*[-–/]\s*(\d{1,3})\s*[-–/]\s*(\d{1,3})$/.exec(combinedRecordCell);
+      const won = hasSplitRecord
+        ? integer(cells[columns.won + offset] ?? "")
+        : integer(combinedRecord?.[1] ?? "");
+      const drawn = hasSplitRecord
+        ? integer(cells[columns.drawn + offset] ?? "")
+        : integer(combinedRecord?.[2] ?? "");
+      const lost = hasSplitRecord
+        ? integer(cells[columns.lost + offset] ?? "")
+        : integer(combinedRecord?.[3] ?? "");
       const combinedGoalsCell = (cells[columns.goalsCombined + offset] ?? "").replace(/~~/g, "").replace(/<[^>]+>/g, "").trim();
       const combinedGoals = columns.goalsCombined >= 0
         ? /^(\d{1,3})\s*[:–-]\s*(\d{1,3})$/.exec(combinedGoalsCell)
