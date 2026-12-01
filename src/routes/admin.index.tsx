@@ -254,6 +254,21 @@ function Admin() {
                     <FeedbackOperationsTab />
                   </TabsContent>
                   <TabsContent value="users" className="mt-0">
+                    <section className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-primary/5 p-4">
+                      <div>
+                        <h3 className="font-semibold">Responsible Play reinstatement reviews</h3>
+                        <p className="mt-1 text-sm text-muted-foreground">
+                          Review member requests and manually approve or deny account reinstatement.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setTab("responsiblePlay")}
+                        className="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90"
+                      >
+                        Open review queue
+                      </button>
+                    </section>
                     <MembersTab />
                     <div className="mt-5">
                       <UsersTab />
