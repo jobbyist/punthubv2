@@ -20,7 +20,7 @@ export const Route = createFileRoute("/api/cron/pfie-history-recovery")({
           const now = new Date();
           const { data, error } = await supabaseAdmin.rpc(
             "pfie_unreconciled_finished_fixtures",
-            { p_lookback_days: 42, p_limit: 6 },
+            { p_lookback_days: 42, p_limit: 2 },
           );
           if (error) throw error;
 
