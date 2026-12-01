@@ -280,7 +280,9 @@ export function PwaExperience() {
     } finally {
       setInstalling(false);
     }
-    trackEvent("pwa_prompt_action", { outcome: choice.outcome, variant: getOnboardingVariant() });
+    if (choice.outcome === "accepted") {
+      trackEvent("pwa_prompt_action", { outcome: "accepted", variant: getOnboardingVariant() });
+    }
     if (choice.outcome === "dismissed") snooze();
     if (choice.outcome === "accepted") {
       setShowPrompt(false);
