@@ -87,12 +87,12 @@ describe("PFIE deterministic Bundesliga standings parsing", () => {
     const text = [
       "# Standings",
       "2026-2027",
-      "|  |  | Club |  | P | Won-Draw-LostW-D-L | G | +/- | Pts |",
+      "|  |  | Club |  | Sp | Siege-Unentschieden-NiederlagenS-U-N | T | +/- | Pkt |",
       "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
-      "|  | 1 |  | BVBDortmundBorussia Dortmund | 11 | 7-3-1 | 18:9 | +9 | 24 |",
+      "|  | 1 |  | BVBBorussia DortmundBorussia Dortmund | 11 | 7-3-1 | 18:9 | +9 | 24 |",
       "|  | 2 |  | FCBFC BayernFC Bayern München | 11 | 6-5-0 | 30:10 | +20 | 23 |",
       "|  | 3 |  | SCFSC FreiburgSport-Club Freiburg | 11 | 7-2-2 | 23:12 | +11 | 23 |",
-      "|  | 4 |  | RBLLeipzigRB Leipzig | 11 | 7-1-3 | 34:16 | +18 | 22 |",
+      "|  | 4 |  | RBLRB LeipzigRB Leipzig | 11 | 7-1-3 | 34:16 | +18 | 22 |",
     ].join("\n");
     const parsed = parseStandingsMarkdown(text, 1, knownTeams);
     expect(parsed).toHaveLength(4);
