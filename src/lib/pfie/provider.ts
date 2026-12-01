@@ -574,11 +574,11 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
           (fixture) =>
             `${fixture.home} vs ${fixture.away} full-time result final score FT ${sastDate(new Date(fixture.kickoffAt))}`,
         );
-      const targetedResultQueries = Array.from(
-        { length: Math.ceil(targetedMatches.length / 3) },
-        (_, index) =>
-          `${competition.name} results and final scores: ${targetedMatches.slice(index * 3, index * 3 + 3).join("; ")}`,
-      );
+      // Search each outstanding fixture separately. Bundling several matches into one
+      // query often returns evidence for only one fixture and leaves the others single-source.
+      const targetedResultQueries = targetedMatches
+        .slice(0, 4)
+        .map((match) => `${competition.name} match report and final score: ${match}`);
       const resultQueries = targetedResultQueries.length
         ? [...targetedResultQueries, ...config.queries.results.slice(0, 1)].slice(0, 5)
         : config.queries.results.slice(0, 5);
