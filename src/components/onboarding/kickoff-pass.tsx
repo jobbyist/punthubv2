@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { Link } from "@tanstack/react-router";
+import { AnimatePresence, motion } from "motion/react";
 import { Check, ChevronDown, ChevronUp, Compass, Coins, Download, Trophy } from "lucide-react";
 import { toast } from "sonner";
 
@@ -39,6 +40,7 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
   const [expanded, setExpanded] = useState(true);
   const [busy, setBusy] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
+  const [rewardBurst, setRewardBurst] = useState<{ code: QuestCode; points: number } | null>(null);
   const [hiddenToday, setHiddenToday] = useState(false);
   const [dockVisible, setDockVisible] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -114,6 +116,8 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
           time_to_complete_sec: Math.max(0, Math.floor((Date.now() - new Date(user?.created_at ?? Date.now()).getTime()) / 1000)),
           variant,
         });
+        setRewardBurst({ code: quest.code, points: pointsAwarded });
+        window.setTimeout(() => setRewardBurst(null), 1200);
         toast.success(`+${points(pointsAwarded)} PuntPoints unlocked`);
         notifyPointsChanged();
         if ("vibrate" in navigator) navigator.vibrate?.(20);
@@ -185,10 +189,17 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
               {visibleQuests.map((quest, index) => {
                 const done = completed.has(quest.code);
                 return (
-                  <li key={quest.code} className={`flex flex-wrap items-center gap-3 p-3.5 transition-colors sm:p-4 ${done ? "bg-primary/10" : quest.code === nextCode ? "bg-primary/[0.04]" : ""}`}>
+                  <li key={quest.code} className={`relative flex flex-wrap items-center gap-3 p-3.5 transition-colors sm:p-4 ${done ? "bg-primary/10" : quest.code === nextCode ? "bg-primary/[0.04]" : ""}`}>
                     <span className={`grid size-8 shrink-0 place-items-center rounded-full border text-xs font-mono font-bold ${done ? "border-primary bg-primary text-primary-foreground" : quest.code === nextCode ? "animate-pulse border-primary text-primary" : "border-dashed border-border text-muted-foreground"}`}>
-                      {done ? <Check className="size-4" /> : String(index + 1).padStart(2, "0")}
+                      {done ? <motion.span initial={{ scale: 0.8 }} animate={{ scale: [0.8, 1.25, 1] }} transition={{ type: "spring", stiffness: 420, damping: 16 }}><Check className="size-4" /></motion.span> : String(index + 1).padStart(2, "0")}
                     </span>
+                    <AnimatePresence>
+                      {rewardBurst?.code === quest.code && (
+                        <motion.span initial={{ opacity: 0, y: 8, scale: 0.85 }} animate={{ opacity: 1, y: -18, scale: 1 }} exit={{ opacity: 0, y: -30 }} transition={{ duration: 1.2 }} className="absolute right-4 top-1 z-10 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[11px] font-bold text-primary">
+                          +{rewardBurst.points} PuntPoints!
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
                     <div className="min-w-0 flex-1">
                       <p className={`font-display text-sm font-semibold ${done ? "text-muted-foreground line-through" : ""}`}>{quest.title}</p>
                       <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{quest.description}</p>
