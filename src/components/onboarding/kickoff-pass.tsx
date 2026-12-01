@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { points } from "@/lib/format";
 import { notifyPointsChanged } from "@/lib/rewards-data";
-import { assignOnboardingVariant, trackRetentionCohort, type OnboardingVariant } from "@/lib/ab-testing";
+import { getOnboardingVariant, type OnboardingVariant } from "@/lib/ab-testing";
 import { trackEvent } from "@/lib/analytics";
 
 export type QuestCode = "follow_team" | "select_bookmaker" | "first_prediction" | "duel_vote" | "kickoff_install_pwa";
@@ -64,14 +64,8 @@ export function KickoffPass({ onProgressChange }: { onProgressChange?: (codes: Q
   }, [user]);
 
   useEffect(() => {
-    let live = true;
-    void assignOnboardingVariant(user?.id).then((assigned) => {
-      if (!live) return;
-      setVariant(assigned);
-      if (user?.id) trackRetentionCohort(user.created_at, assigned, user.id);
-    });
-    return () => { live = false; };
-  }, [user?.id, user?.created_at]);
+    setVariant(getOnboardingVariant());
+  }, []);
 
   useEffect(() => {
     progressLoaded.current = false;
