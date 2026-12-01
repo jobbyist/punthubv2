@@ -265,10 +265,12 @@ export function hasStandingsTableEvidence(text: string): boolean {
   // window instead of requiring every column label to be on the same line.
   const headerWindow = clean.split(/\\r?\\n/).slice(0, 80).join(" ");
   const hasPosition = /\\b(?:#|pos(?:ition)?|platz|pl|rang|posizione|posición|posicion|posição|posicao)\\b/i.test(headerWindow);
+  const hasRankedRows = /(?:^|\\n)\\s*\\|(?:\\s*\\|)*\\s*\\d{1,2}\\s*\\|/m.test(clean);
   const hasTeam = /(?:\\bteam\\b|\\bclub\\b|\\bmannschaft\\b|\\bverein\\b|équipe|equipe|\\bsquadra\\b|\\bequipo\\b|\\bequipa\\b|\\btime\\b|\\bclube\\b)/i.test(headerWindow);
   const hasPoints = /\\b(?:pts|points|pkt|punkte|puntos|punti|pti|pontos)\\b/i.test(headerWindow);
   const hasPlayed = /\\b(?:played|pld|mp|pl|p|sp|spiele|j|joués|jouees|pg|partite|pj|partidos|jogos)\\b/i.test(headerWindow);
-  return hasStandingsContext && hasPosition && hasTeam && hasPoints && hasPlayed;
+  // Some official tables omit a position-column label but still include numbered rows.
+  return hasStandingsContext && (hasPosition || hasRankedRows) && hasTeam && hasPoints && hasPlayed;
 }
 function historySourceDiagnostics(sources: PfieSource[]): Record<string, unknown>[] {
   return sources.map((source) => {
