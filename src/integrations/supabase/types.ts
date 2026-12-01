@@ -6411,6 +6411,7 @@ export type Database = {
           id?: string
           match_date?: string
           source_domains?: string[]
+          updated_at?: string
         }
         Relationships: []
       }
@@ -7999,10 +8000,6 @@ export type Database = {
         Args: { p_competition_key: string; p_match_date?: string }
         Returns: number
       }
-      reconcile_verified_standings_score_corrections: {
-        Args: { p_competition_key: string }
-        Returns: number
-      }
       insert_team_results: { Args: { p_rows: Json }; Returns: number }
       invoke_cron:
         | { Args: { p_path: string }; Returns: undefined }
@@ -8350,6 +8347,10 @@ export type Database = {
       }
       quests_sync: { Args: never; Returns: number }
       reconcile_verified_standings_deltas: {
+        Args: { p_competition_key: string }
+        Returns: number
+      }
+      reconcile_verified_standings_score_corrections: {
         Args: { p_competition_key: string }
         Returns: number
       }
