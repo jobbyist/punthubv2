@@ -52,3 +52,13 @@ describe("German and CAF publisher aliases", () => {
     expect(normaliseTeam("Club Sportif Sfaxien")).toBe("cs sfaxien");
   });
 });
+
+
+describe("Bundesliga publisher aliases", () => {
+  it("normalises Hamburg and Cologne to their canonical Bundesliga clubs", () => {
+    expect(normaliseTeam("Hamburg")).toBe("hamburger sv");
+    expect(normaliseTeam("Hamburger SV")).toBe("hamburger sv");
+    expect(normaliseTeam("Cologne")).toBe("koln");
+    expect(normaliseTeam("1. FC Köln")).toBe("koln");
+  });
+});
