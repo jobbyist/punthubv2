@@ -115,7 +115,9 @@
     "q48": "How can I contact Puntr?",
     "a48": "Email support@puntr.co.za or use the contact form on the Support Centre. Include enough detail for the team to identify the account or fixture involved, but never send your password.",
     "q49": "Does Puntr encourage gambling?",
-    "a49": "Puntr is a sports prediction and performance-tracking community, not a bookmaker. If you choose to use third-party betting services, do so legally and responsibly, set limits and seek help if gambling stops being recreational. South Africa's National Responsible Gambling Programme helpline is 0800 006 008."
+    "a49": "Puntr is a sports prediction and performance-tracking community, not a bookmaker. If you choose to use third-party betting services, do so legally and responsibly, set limits and seek help if gambling stops being recreational. South Africa's National Responsible Gambling Programme helpline is 0800 006 008.",
+    "q50": "How can I check whether a Puntr feature is experiencing an outage?",
+    "a50": "Visit the System Status page from the Platform links in the footer. It shows the latest availability of Puntr services, maintenance notices and the time of the last automated check. If the issue is not listed, contact Support or submit feedback."
   },
   "contact": {
     "title": "Contact us",
