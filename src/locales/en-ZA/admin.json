@@ -61,7 +61,8 @@
     "pfieLearning": "PFIE Learning",
     "bookmakers": "Bookmakers",
     "apiUsage": "API Usage",
-    "platformUpdates": "Platform Updates"
+    "platformUpdates": "Platform Updates",
+    "fantasyArena": "Fantasy Arena 3.0"
   },
   "settle": {
     "title": "Settlement",
@@ -1015,5 +1016,61 @@
       "invalid": "That request was not valid.",
       "error": "Something went wrong. Try again."
     }
+  },
+  "fantasyArena": {
+    "eyebrow": "Fantasy product & delivery control",
+    "title": "Fantasy Arena 3.0 Control Room",
+    "intro": "Plan, track and govern the Fantasy Arena rebuild, the dedicated fantasy.puntr.co.za release and the Arena-specific PFIE 3.0 intelligence programme.",
+    "refresh": "Refresh programme",
+    "metrics": {
+      "progress": "Programme progress",
+      "completed": "Workstreams complete",
+      "active": "In progress",
+      "blocked": "Blocked"
+    },
+    "initialiseTitle": "Add the Fantasy Arena 3.0 delivery programme",
+    "initialiseBody": "Create the phased launch checklist in Platform Updates. Existing tasks are preserved; already-created workstreams are skipped.",
+    "initialise": "Create implementation plan",
+    "seeding": "Creating workstreams…",
+    "seeded": "Added {{count}} Fantasy Arena workstreams to Platform Updates.",
+    "alreadySeeded": "The Fantasy Arena implementation plan is already initialised.",
+    "seedFailed": "The implementation plan could not be initialised.",
+    "loadFailed": "Could not load the Fantasy Arena programme. Check Platform Updates access and admin permissions.",
+    "loading": "Loading Fantasy Arena delivery status…",
+    "releaseGates": "Release gates",
+    "releaseGatesBody": "These indicators are derived from the implementation checklist. They are readiness controls, not production feature switches.",
+    "releaseLocked": "Public release locked",
+    "ready": "Ready",
+    "notReady": "Not ready",
+    "gates": {
+      "arena": "Arena foundation",
+      "arenaDescription": "Product scope, UX prototype, IP/legal foundations, subdomain architecture and the core competition engine.",
+      "duels": "Duels & private leagues",
+      "duelsDescription": "Social competition, invitation controls, scoring rules, moderation and dispute handling.",
+      "pfie": "PFIE 3.0",
+      "pfieDescription": "Separate fantasy intelligence, verified learning data, model evaluation and usage controls.",
+      "release": "Production release",
+      "releaseDescription": "QA, legal sign-off, private beta, deployment, smoke tests and the sports-category release dependency."
+    },
+    "pointsGateTitle": "PuntPoints stakes — disabled pending written legal approval",
+    "pointsGateBody": "Arena Points remain separate from the real PuntPoints wallet. No PuntPoints staking, cash prizes or cash-equivalent mechanic should be enabled until South African legal advice and product-policy approval are recorded.",
+    "workstreams": "Implementation workstreams",
+    "workstreamsBody": "Update progress and status here. These records are shared with the Implementation checklist in Admin → Platform Updates.",
+    "phase": "WORKSTREAM {{number}}",
+    "status": "Status",
+    "progress": "Progress (%)",
+    "saving": "Saving…",
+    "save": "Save progress",
+    "saved": "Workstream updated.",
+    "saveFailed": "Could not update the workstream.",
+    "notInitialised": "Not created",
+    "createPlanFirst": "Create the implementation plan to begin tracking this workstream.",
+    "ipRegister": "Fictional team & asset IP register",
+    "ipRegisterBody": "The current Practice Mode clubs and crests are inventoried below. Formal ownership evidence, clearance and registration advice remain outstanding.",
+    "protectionPending": "Protection review pending",
+    "ipDisclaimer": "Treat these assets as Puntr-designated IP inventory. Maintain original source files and authorship/assignment evidence; complete name and mark clearance and obtain appropriate IP counsel before making claims of formal registration or exclusivity.",
+    "futureLabel": "Deferred expansion · Not in the 6–8 week launch path",
+    "futureBody": "Fantasy Connect is intentionally separate from the Arena 3.0 MVP. Research Yahoo Fantasy and local fantasy-league partnerships after the Arena core is stable; no provider integration is implied or enabled.",
+    "viewDeferredCriteria": "View deferred research scope"
   }
 }
