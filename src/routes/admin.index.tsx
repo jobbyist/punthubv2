@@ -27,6 +27,7 @@ import { PfieLearningTab } from "@/components/admin/pfie-learning-admin";
 import { PfieOperationsTab } from "@/components/admin/pfie-operations-admin";
 import { ApiUsageTab } from "@/components/admin/api-usage-admin";
 import { PlatformUpdatesTab } from "@/components/admin/platform-updates-admin";
+import { MarketingCommandCentreTab } from "@/components/admin/marketing-command-centre";
 import { AdminInternalDocumentsTab } from "@/components/admin/internal-documents-admin";
 import { AdminResponsiblePlayTab } from "@/components/responsible-play-controls";
 import { EndorsementsTab } from "@/components/admin/endorsements-admin";
@@ -67,6 +68,7 @@ const TAB_GROUPS = [
     items: [
       "newsroom",
       "campaigns",
+      "marketing",
       "annualPass",
       "affiliates",
       "endorsements",

@@ -1,17 +1,3 @@
-create or replace function public.log_marketing_platform_update()
-returns trigger language plpgsql security definer set search_path=public as $marketing$
-declare task uuid := '3161d681-fbfe-4fb6-9677-e47449cc6ddd';
-declare row_id text;
-begin
-  if auth.uid() is not null and not public.is_admin() then raise exception 'forbidden'; end if;
-  row_id := coalesce(to_jsonb(new)->>'id',to_jsonb(old)->>'id');
-  insert into public.platform_implementation_task_events(task_id,actor_id,event_type,detail)
-  values(task,auth.uid(),'marketing_'||tg_table_name,
-    jsonb_build_object('table',tg_table_name,'operation',tg_op,'record_id',row_id,'at',now()));
-  update public.platform_implementation_tasks set updated_at=now() where id=task;
-  if tg_op = 'DELETE' then return old; else return new; end if;
-end $marketing$;
-
 -- Marketing performance and ambassador commission ledgers.
 create table if not exists public.marketing_campaign_metrics (
   id uuid primary key default gen_random_uuid(),
@@ -58,11 +44,13 @@ create index if not exists marketing_ambassador_commissions_ambassador_idx on pu
 alter table public.marketing_campaign_metrics enable row level security;
 revoke all on public.marketing_campaign_metrics from anon, authenticated;
 grant select,insert,update,delete on public.marketing_campaign_metrics to authenticated;
+drop policy if exists marketing_campaign_metrics_admin_all on public.marketing_campaign_metrics;
 create policy marketing_campaign_metrics_admin_all on public.marketing_campaign_metrics for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
 alter table public.marketing_ambassador_commissions enable row level security;
 revoke all on public.marketing_ambassador_commissions from anon, authenticated;
 grant select,insert,update,delete on public.marketing_ambassador_commissions to authenticated;
+drop policy if exists marketing_ambassador_commissions_admin_all on public.marketing_ambassador_commissions;
 create policy marketing_ambassador_commissions_admin_all on public.marketing_ambassador_commissions for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
 drop trigger if exists marketing_campaign_metrics_platform_update on public.marketing_campaign_metrics;
