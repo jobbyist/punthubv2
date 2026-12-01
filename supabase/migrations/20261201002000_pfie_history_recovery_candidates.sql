@@ -1,6 +1,22 @@
 -- Recover finished PFIE fixtures that have not yet reached the two-publisher team_results ledger.
 -- The worker only fetches additional source evidence; it never changes fixture scores or relaxes consensus.
 
+create table if not exists public.pfie_history_recovery_attempts (
+  fixture_id uuid primary key references public.fixtures(id) on delete cascade,
+  attempts integer not null default 0,
+  last_attempt_at timestamptz,
+  last_accepted_publishers integer not null default 0,
+  last_error text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+alter table public.pfie_history_recovery_attempts enable row level security;
+revoke all on public.pfie_history_recovery_attempts from public, anon, authenticated;
+grant select, insert, update on public.pfie_history_recovery_attempts to service_role;
+create index if not exists pfie_history_recovery_attempts_last_attempt_idx
+  on public.pfie_history_recovery_attempts (last_attempt_at);
+
 create or replace function public.pfie_unreconciled_finished_fixtures(
   p_lookback_days integer default 42,
   p_limit integer default 6
@@ -14,7 +30,8 @@ returns table (
   kickoff_at timestamptz,
   home_score integer,
   away_score integer,
-  accepted_publishers integer
+  accepted_publishers integer,
+  attempts integer
 )
 language sql
 stable
@@ -53,8 +70,11 @@ as $$
   candidates as (
     select
       s.*,
-      coalesce(e.accepted_publishers, 0)::integer as accepted_publishers
+      coalesce(e.accepted_publishers, 0)::integer as accepted_publishers,
+      coalesce(a.attempts, 0)::integer as attempts,
+      a.last_attempt_at
     from scoped s
+    left join public.pfie_history_recovery_attempts a on a.fixture_id = s.id
     left join lateral (
       select count(distinct private.pfie_publisher_key(o.domain))::integer as accepted_publishers
       from public.pfie_observations o
@@ -78,6 +98,14 @@ as $$
           and tr.home_score = s.home_score
           and tr.away_score = s.away_score
       )
+      and (
+        a.last_attempt_at is null
+        or a.last_attempt_at < now() - case coalesce(a.attempts, 0)
+          when 1 then interval '6 hours'
+          when 2 then interval '24 hours'
+          else interval '72 hours'
+        end
+      )
   )
   select
     c.id,
@@ -88,7 +116,8 @@ as $$
     c.kickoff_at,
     c.home_score,
     c.away_score,
-    c.accepted_publishers
+    c.accepted_publishers,
+    c.attempts
   from candidates c
   where c.accepted_publishers < 2
   order by c.accepted_publishers desc, c.kickoff_at asc
