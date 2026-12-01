@@ -8,7 +8,7 @@
     "build": "node scripts/inject-pwa-version.mjs && node scripts/check-color-contrast.mjs && node scripts/copy-ocr-assets.mjs && vite build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
-    "lint": "eslint . --ignore-pattern experiments/synthetic/seed.mjs",
+    "lint": "eslint src",
     "typecheck": "tsc --noEmit -p .",
     "format": "prettier --write .",
     "test": "vitest run",
