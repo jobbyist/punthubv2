@@ -12,7 +12,7 @@ import type { ExtractProvider, LlmProvider, SearchProvider } from "@/lib/content
 import { sastDate } from "@/lib/sast";
 import { competitions, seasonFor, type CompetitionKey } from "@/lib/sports/competitions";
 
-import { extractionRequest, parseObservations, validateObservations } from "./extract";
+import { bindSingleSourceObservationIndexes, extractionRequest, parseObservations, validateObservations } from "./extract";
 import { ARCHIVE_SOURCES, archiveUrls } from "./archive";
 import { archiveJobsDue, runArchiveJob } from "./archive-run";
 import { verifyHistory, type HistoryRow } from "./history";
@@ -1660,12 +1660,14 @@ async function syncSeasonWindow(
           });
         let answer = await generate(deps, sourceRequest([isolated]));
         let raw = parseObservations(answer.text);
+        if (raw) raw = bindSingleSourceObservationIndexes(raw);
         if (!raw) {
           answer = await generate(
             deps,
             sourceRequest([{ ...isolated, text: isolated.text.slice(0, 8_000) }]),
           );
           raw = parseObservations(answer.text);
+          if (raw) raw = bindSingleSourceObservationIndexes(raw);
         }
         models.add(answer.model);
         if (!raw) {
