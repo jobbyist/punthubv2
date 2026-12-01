@@ -145,6 +145,7 @@ export function KickoffPass({
     [progress],
   );
   const doneCount = visibleQuests.filter((q) => completed.has(q.code)).length;
+  const completionPercent = visibleQuests.length > 0 ? Math.round((doneCount / visibleQuests.length) * 100) : 0;
   const nextCode = visibleQuests.find((q) => !completed.has(q.code))?.code;
   const totalPoints = visibleQuests.reduce((sum, q) => sum + q.points, 0);
   const earned = visibleQuests
@@ -261,19 +262,17 @@ export function KickoffPass({
               </h2>
               <p className="mt-1 text-xs text-muted-foreground">
                 {doneCount} of {visibleQuests.length} done ·{" "}
-                {visibleQuests.length > 0
-                  ? Math.round((doneCount / visibleQuests.length) * 100)
-                  : 0}%
+                {completionPercent}%
               </p>
             </div>
             <div
               className="grid size-12 shrink-0 place-items-center rounded-full border-2 border-primary/30 text-xs font-bold tabular-nums"
               style={{
-                background: `conic-gradient(var(--primary) ${visibleQuests.length > 0 ? (doneCount / visibleQuests.length) * 100 : 0}%, transparent 0)`,
+                background: `conic-gradient(var(--primary) ${completionPercent}%, transparent 0)`,
               }}
             >
               <span className="grid size-9 place-items-center rounded-full bg-card">
-                {visibleQuests.length > 0 ? Math.round((doneCount / visibleQuests.length) * 100) : 0}%
+                {completionPercent}%
               </span>
             </div>
             <Button
