@@ -2186,3 +2186,57 @@ describe("standings source group normalisation", () => {
     expect(normaliseStandingsGroup("Group A", "CAF Confederation Cup", true)).toBe("Group A");
   });
 });
+
+
+describe("standings corroboration fallbacks", () => {
+  it("parses ESPN's current La Liga API table and corroborates it with Sky Sports", () => {
+    const knownTeams = ["FC Barcelona", "Atlético de Madrid", "Real Madrid", "Real Betis"];
+    const espnSource = page("espn.com", "trusted", 1, [
+      "POS | TEAM | P | W | D | L | GF | GA | PTS",
+      "1 | Barcelona | 14 | 13 | 0 | 1 | 56 | 16 | 39",
+      "2 | Atlético Madrid | 14 | 11 | 1 | 2 | 29 | 12 | 34",
+      "3 | Real Madrid | 14 | 11 | 0 | 3 | 34 | 13 | 33",
+      "4 | Real Betis | 14 | 8 | 3 | 3 | 21 | 17 | 27",
+    ]);
+    const espnRows = parseStandingsMarkdown(espnSource.text, 1, knownTeams);
+    expect(espnRows).toHaveLength(4);
+
+    const skyRows: RawStandingRow[] = [
+      { source: 2, position: 1, team: "FC Barcelona", played: 14, won: 13, drawn: 0, lost: 1, goalsFor: 56, goalsAgainst: 16, points: 39, quote: "FC Barcelona 14 13 0 1 56 16 39", tableDate: null, tableDateQuote: null },
+      { source: 2, position: 2, team: "ATM Atlético de Madrid", played: 14, won: 11, drawn: 1, lost: 2, goalsFor: 29, goalsAgainst: 12, points: 34, quote: "ATM Atlético de Madrid 14 11 1 2 29 12 34", tableDate: null, tableDateQuote: null },
+      { source: 2, position: 3, team: "Real Madrid", played: 14, won: 11, drawn: 0, lost: 3, goalsFor: 34, goalsAgainst: 13, points: 33, quote: "Real Madrid 14 11 0 3 34 13 33", tableDate: null, tableDateQuote: null },
+      { source: 2, position: 4, team: "BET Real Betis", played: 14, won: 8, drawn: 3, lost: 3, goalsFor: 21, goalsAgainst: 17, points: 27, quote: "BET Real Betis 14 8 3 3 21 17 27", tableDate: null, tableDateQuote: null },
+    ];
+    const skySource = page("skysports.com", "trusted", 2, skyRows.map((row) => row.quote));
+    const validation = validateTables([...(espnRows ?? []), ...skyRows], [espnSource, skySource], 4, knownTeams);
+    expect(validation.rejected).toEqual([]);
+    expect(chooseTables(validation.tables)?.supportingDomains.sort()).toEqual([
+      "espn.com",
+      "skysports.com",
+    ]);
+  });
+
+  it("reconciles DFB and Sky Sports Bundesliga aliases without weakening row evidence", () => {
+    const knownTeams = ["Hamburger SV", "1. FC Köln", "Bayern Munich", "Union Berlin"];
+    const dfbRows: RawStandingRow[] = [
+      { source: 1, position: 1, team: "Bayern Munich", played: 10, won: 8, drawn: 1, lost: 1, goalsFor: 20, goalsAgainst: 5, points: 25, quote: "Bayern Munich 10 8 1 1 20 5 25", tableDate: null, tableDateQuote: null },
+      { source: 1, position: 2, team: "1. FC Union Berlin", played: 10, won: 6, drawn: 2, lost: 2, goalsFor: 18, goalsAgainst: 10, points: 20, quote: "1. FC Union Berlin 10 6 2 2 18 10 20", tableDate: null, tableDateQuote: null },
+      { source: 1, position: 3, team: "Hamburger SV", played: 10, won: 5, drawn: 2, lost: 3, goalsFor: 17, goalsAgainst: 12, points: 17, quote: "Hamburger SV 10 5 2 3 17 12 17", tableDate: null, tableDateQuote: null },
+      { source: 1, position: 4, team: "1. FC Köln", played: 10, won: 4, drawn: 3, lost: 3, goalsFor: 16, goalsAgainst: 13, points: 15, quote: "1. FC Köln 10 4 3 3 16 13 15", tableDate: null, tableDateQuote: null },
+    ];
+    const skyRows: RawStandingRow[] = [
+      { source: 2, position: 1, team: "Bayern Munich", played: 10, won: 8, drawn: 1, lost: 1, goalsFor: 20, goalsAgainst: 5, points: 25, quote: "Bayern Munich 10 8 1 1 20 5 25", tableDate: null, tableDateQuote: null },
+      { source: 2, position: 2, team: "Union Berlin", played: 10, won: 6, drawn: 2, lost: 2, goalsFor: 18, goalsAgainst: 10, points: 20, quote: "Union Berlin 10 6 2 2 18 10 20", tableDate: null, tableDateQuote: null },
+      { source: 2, position: 3, team: "Hamburg", played: 10, won: 5, drawn: 2, lost: 3, goalsFor: 17, goalsAgainst: 12, points: 17, quote: "Hamburg 10 5 2 3 17 12 17", tableDate: null, tableDateQuote: null },
+      { source: 2, position: 4, team: "Cologne", played: 10, won: 4, drawn: 3, lost: 3, goalsFor: 16, goalsAgainst: 13, points: 15, quote: "Cologne 10 4 3 3 16 13 15", tableDate: null, tableDateQuote: null },
+    ];
+    const dfbSource = page("datencenter.dfb.de", "official", 1, dfbRows.map((row) => row.quote));
+    const skySource = page("skysports.com", "trusted", 2, skyRows.map((row) => row.quote));
+    const validation = validateTables([...dfbRows, ...skyRows], [dfbSource, skySource], 4, knownTeams);
+    expect(validation.rejected).toEqual([]);
+    expect(chooseTables(validation.tables)?.supportingDomains.sort()).toEqual([
+      "datencenter.dfb.de",
+      "skysports.com",
+    ]);
+  });
+});
