@@ -5,6 +5,8 @@
  * Nothing is sent or queued until the visitor has said yes to the Analytics purpose (POPIA).
  * Synthetic QA is excluded independently of consent as a second, explicit guardrail.
  */
+import type { SupabaseClient } from "@supabase/supabase-js";
+
 import { currentUtm } from "@/lib/campaign";
 import { hasConsent, readConsent } from "@/lib/consent";
 
@@ -100,12 +102,27 @@ async function storeEvent(event: string, payload: AnalyticsPayload) {
       p_visitor: visitor,
       p_session_id: getAnalyticsSessionId() ?? undefined,
       p_route: typeof location !== "undefined" ? location.pathname : undefined,
-      p_properties: payload as unknown as import('@/integrations/supabase/types').Json,
+      p_properties: payload as unknown as import("@/integrations/supabase/types").Json,
       ...(utm.utm_source ? { p_utm_source: utm.utm_source } : {}),
       ...(utm.utm_medium ? { p_utm_medium: utm.utm_medium } : {}),
       ...(utm.utm_campaign ? { p_utm_campaign: utm.utm_campaign } : {}),
       ...(utm.utm_content ? { p_utm_content: utm.utm_content } : {}),
       ...(utm.utm_term ? { p_utm_term: utm.utm_term } : {}),
+    });
+
+    // Campaign reporting receives only the onboarding event's explicit allow-listed properties.
+    const campaignDb = supabase as unknown as SupabaseClient;
+    await campaignDb.rpc("log_campaign_event_v2", {
+      p_event: event,
+      p_visitor: visitor,
+      p_utm_source: utm.utm_source ?? null,
+      p_utm_medium: utm.utm_medium ?? null,
+      p_utm_campaign: utm.utm_campaign ?? null,
+      p_utm_content: utm.utm_content ?? null,
+      p_utm_term: utm.utm_term ?? null,
+      p_path: typeof location !== "undefined" ? location.pathname : null,
+      p_detail: typeof payload["variant"] === "string" ? payload["variant"] : null,
+      p_properties: payload as unknown as import("@/integrations/supabase/types").Json,
     });
   } catch {
     /* analytics must never affect product UX */
