@@ -14,6 +14,7 @@ import { SESSION_BOOT_TIMEOUT_MS, settleWithin } from "@/lib/boot";
 import { removeCurrentPushDevice } from "@/lib/push-notifications";
 import { claimFoundingSpot } from "@/lib/accounts.functions";
 import { notifyPointsChanged } from "@/lib/rewards-data";
+import { assignOnboardingVariant, trackRetentionCohort } from "@/lib/ab-testing";
 import { useLocale } from "@/lib/i18n/provider";
 import { isEnabledLocale } from "@/locales/config";
 import { CONSENT_NOTICE_VERSION, readConsent, syncMissingConsentToAccount } from "@/lib/consent";
@@ -120,6 +121,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const userId = session?.user.id ?? null;
+  useEffect(() => {
+    const activeUser = session?.user;
+    if (!activeUser) return;
+    void assignOnboardingVariant(activeUser.id).then((variant) => {
+      trackRetentionCohort(activeUser.created_at, variant, activeUser.id);
+    });
+  }, [session?.user?.id, session?.user?.created_at]);
   useEffect(() => {
     if (!userId) return;
     const choice = readConsent();
