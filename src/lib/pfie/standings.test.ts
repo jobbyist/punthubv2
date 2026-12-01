@@ -2243,7 +2243,7 @@ describe("standings corroboration fallbacks", () => {
     const skySource = page("skysports.com", "trusted", 2, skyRows.map((row) => row.quote));
     const validation = validateTables([...(espnRows ?? []), ...skyRows], [espnSource, skySource], 4, knownTeams);
     expect(validation.rejected).toEqual([]);
-    expect(chooseTables(validation.tables)?.supportingDomains.sort()).toEqual([
+    expect(chooseTables(validation.tables)?.[0]?.supportingDomains.sort()).toEqual([
       "espn.com",
       "skysports.com",
     ]);
@@ -2267,7 +2267,7 @@ describe("standings corroboration fallbacks", () => {
     const skySource = page("skysports.com", "trusted", 2, skyRows.map((row) => row.quote));
     const validation = validateTables([...dfbRows, ...skyRows], [dfbSource, skySource], 4, knownTeams);
     expect(validation.rejected).toEqual([]);
-    expect(chooseTables(validation.tables)?.supportingDomains.sort()).toEqual([
+    expect(chooseTables(validation.tables)?.[0]?.supportingDomains.sort()).toEqual([
       "datencenter.dfb.de",
       "skysports.com",
     ]);
