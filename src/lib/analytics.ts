@@ -110,20 +110,30 @@ async function storeEvent(event: string, payload: AnalyticsPayload) {
       ...(utm.utm_term ? { p_utm_term: utm.utm_term } : {}),
     });
 
-    // Campaign reporting receives only the onboarding event's explicit allow-listed properties.
-    const campaignDb = supabase as unknown as SupabaseClient;
-    await campaignDb.rpc("log_campaign_event_v2", {
-      p_event: event,
-      p_visitor: visitor,
-      p_utm_source: utm.utm_source ?? null,
-      p_utm_medium: utm.utm_medium ?? null,
-      p_utm_campaign: utm.utm_campaign ?? null,
-      p_utm_content: utm.utm_content ?? null,
-      p_utm_term: utm.utm_term ?? null,
-      p_path: typeof location !== "undefined" ? location.pathname : null,
-      p_detail: typeof payload["variant"] === "string" ? payload["variant"] : null,
-      p_properties: payload as unknown as import("@/integrations/supabase/types").Json,
-    });
+    const onboardingEvents = new Set([
+      "onboarding_experiment_assigned",
+      "kickoff_quest_completed",
+      "pwa_prompt_triggered",
+      "pwa_prompt_action",
+      "first_pick_locked",
+      "retention_ping",
+    ]);
+    if (onboardingEvents.has(event)) {
+      // Campaign reporting receives only the onboarding event's explicit allow-listed properties.
+      const campaignDb = supabase as unknown as SupabaseClient;
+      await campaignDb.rpc("log_campaign_event_v2", {
+        p_event: event,
+        p_visitor: visitor,
+        p_utm_source: utm.utm_source ?? null,
+        p_utm_medium: utm.utm_medium ?? null,
+        p_utm_campaign: utm.utm_campaign ?? null,
+        p_utm_content: utm.utm_content ?? null,
+        p_utm_term: utm.utm_term ?? null,
+        p_path: typeof location !== "undefined" ? location.pathname : null,
+        p_detail: typeof payload["variant"] === "string" ? payload["variant"] : null,
+        p_properties: payload as unknown as import("@/integrations/supabase/types").Json,
+      });
+    }
   } catch {
     /* analytics must never affect product UX */
   }
