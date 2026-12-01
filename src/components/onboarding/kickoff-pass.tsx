@@ -95,7 +95,7 @@ export function KickoffPass({
     progressLoaded.current = false;
     previousDone.current = new Set();
     try {
-      setHiddenToday(localStorage.getItem("puntr:kickoff:hidden") === new Date().toDateString());
+      setHiddenToday(localStorage.getItem("puntr:kickoff:hidden:v2") === new Date().toDateString());
     } catch {
       /* storage unavailable */
     }
@@ -379,7 +379,7 @@ export function KickoffPass({
               onClick={() => {
                 setHiddenToday(true);
                 try {
-                  localStorage.setItem("puntr:kickoff:hidden", new Date().toDateString());
+                  localStorage.setItem("puntr:kickoff:hidden:v2", new Date().toDateString());
                 } catch {
                   /* local storage is optional */
                 }
