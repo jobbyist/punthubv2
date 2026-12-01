@@ -2,6 +2,15 @@ import { describe, expect, it } from "vitest";
 
 import { normaliseTeam } from "./teams";
 
+describe("Bundesliga publisher aliases", () => {
+  it("normalises Hamburg and Cologne to their canonical Bundesliga clubs", () => {
+    expect(normaliseTeam("Hamburg")).toBe("hamburger sv");
+    expect(normaliseTeam("Hamburger SV")).toBe("hamburger sv");
+    expect(normaliseTeam("Cologne")).toBe("koln");
+    expect(normaliseTeam("1. FC Köln")).toBe("koln");
+  });
+});
+
 describe("CAF team identity", () => {
   it("keeps FAR as part of FAR Rabat rather than stripping it as a publisher code", () => {
     expect(normaliseTeam("FAR Rabat")).toBe("royal armed forces");
@@ -41,5 +50,15 @@ describe("German and CAF publisher aliases", () => {
 
   it("normalises Club Sportif Sfaxien to CS Sfaxien", () => {
     expect(normaliseTeam("Club Sportif Sfaxien")).toBe("cs sfaxien");
+  });
+});
+
+
+describe("Bundesliga publisher aliases", () => {
+  it("normalises Hamburg and Cologne to their canonical Bundesliga clubs", () => {
+    expect(normaliseTeam("Hamburg")).toBe("hamburger sv");
+    expect(normaliseTeam("Hamburger SV")).toBe("hamburger sv");
+    expect(normaliseTeam("Cologne")).toBe("koln");
+    expect(normaliseTeam("1. FC Köln")).toBe("koln");
   });
 });

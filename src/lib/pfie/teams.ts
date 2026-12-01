@@ -18,6 +18,8 @@ const ALIASES: Record<string, string> = {
   "nottm forest": "nottingham forest",
   "nott m forest": "nottingham forest",
   hsv: "hamburger sv",
+  hamburg: "hamburger sv",
+  cologne: "koln",
   newcastle: "newcastle united",
   "west ham": "west ham united",
   qpr: "queens park rangers",
