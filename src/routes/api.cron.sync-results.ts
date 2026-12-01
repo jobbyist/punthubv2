@@ -33,12 +33,13 @@ export const Route = createFileRoute("/api/cron/sync-results")({
           // on a one-off manual database invocation. This is deliberately best-effort: history ingestion
           // failure must not block fixture publication or the settlement worker.
           const historyIngest: Record<string, number | string> = {};
+          const standingsCorrections: Record<string, number | string> = {};
           if (provider.name === "pfie" && report.competitionKeys?.length) {
             const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
             for (const key of report.competitionKeys) {
               const { data, error } = await supabaseAdmin.rpc(
                 "ingest_verified_pfie_observations_to_team_results",
-                { p_competition_key: key, p_match_date: null },
+                { p_competition_key: key },
               );
               if (error) {
                 historyIngest[key] = `error: ${error.message}`;
@@ -46,6 +47,14 @@ export const Route = createFileRoute("/api/cron/sync-results")({
               } else {
                 historyIngest[key] = Number(data ?? 0);
               }
+
+              const { data: corrected, error: correctionError } = await supabaseAdmin.rpc(
+                "reconcile_verified_standings_score_corrections",
+                { p_competition_key: key },
+              );
+              standingsCorrections[key] = correctionError
+                ? `error: ${correctionError.message}`
+                : Number(corrected ?? 0);
             }
           }
 
@@ -53,6 +62,7 @@ export const Route = createFileRoute("/api/cron/sync-results")({
             mode: priority ? "settlement-priority" : "standard",
             ...report,
             historyIngest,
+            standingsCorrections,
           };
           console.info("sync-results", JSON.stringify(response));
           return Response.json(response);
