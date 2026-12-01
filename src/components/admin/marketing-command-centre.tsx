@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { Activity, BarChart3, BookOpen, CalendarDays, CheckCircle2, FileText, Flag, Link2, Mail, Megaphone, Plus, Search, ShieldCheck, Target, Upload, Users, Zap } from "lucide-react";
+import { BarChart3, CalendarDays, FileText, Mail, Megaphone, Plus, Search, Target, Upload, Users } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -39,7 +39,6 @@ const nav: { id: Section; label: string; icon: typeof Activity }[] = [
   { id: "measurement", label: "Measurement", icon: Target },
   { id: "operations", label: "Operations", icon: CalendarDays },
 ];
-const providers = ["meta_pixel", "meta_ads", "x", "brevo", "resend", "google_lighthouse", "keyword_ai"];
 const providerNames: Record<string, string> = { meta_pixel: "Meta Pixel", meta_ads: "Meta Ads", x: "X", brevo: "Brevo", resend: "Resend", google_lighthouse: "Google Lighthouse", keyword_ai: "AI keyword research" };
 const channelNames: Record<string, string> = { instagram: "Instagram", facebook: "Facebook", x: "X", whatsapp: "WhatsApp", youtube: "YouTube", telegram: "Telegram", website: "Website", email: "Email", other: "Other", all: "All channels" };
 const initialGoals = { posts_per_month: 12, qualified_registrations: 20, pro_conversions: 5, community_contributions_per_week: 5, helpful_replies_per_week: 10, community_days_per_week: 3 };
