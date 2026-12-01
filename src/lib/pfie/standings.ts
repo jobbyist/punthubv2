@@ -552,7 +552,11 @@ export function parseStandingsMarkdown(text: string, source: number, knownTeams:
           ? cells.slice(columns.position, columns.team).find((cell) => /^\d{1,2}$/.test(cell))
           : undefined;
       const position = integer(positionCell) ?? integer(blankRankCell ?? "");
-      const rawTeam = (cells[columns.team + offset] ?? "")
+      const teamColumn = columns.team + offset;
+      const teamCell =
+        (cells[teamColumn] ?? "").trim() ||
+        (!/^\d+$/.test((cells[teamColumn + 1] ?? "").trim()) ? cells[teamColumn + 1] ?? "" : "");
+      const rawTeam = teamCell
         .replace(/^\d+[.)]?\s*/, "")
         .replace(/^\\?\*\s*/, "")
         .trim();
