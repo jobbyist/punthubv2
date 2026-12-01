@@ -340,7 +340,7 @@ export function seasonArchiveUrls(name: string, start: string): string[] {
   if (name === "UEFA Champions League") {
     const official =
       seasonStart === 2026
-        ? ["https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-league-phase-fixtures-and-results/"]
+        ? ["https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-and-results/"]
         : seasonStart === 2025
           ? ["https://www.uefa.com/uefachampionsleague/news/029c-1e9a2f63fe2d-ebf9ad643892-1000--2025-26-champions-league-all-the-results/"]
           : [];
@@ -355,7 +355,7 @@ export function seasonArchiveUrls(name: string, start: string): string[] {
   if (name === "UEFA Conference League") {
     const official =
       seasonStart === 2026
-        ? ["https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures-a/"]
+        ? ["https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-league-phase-fixtures/"]
         : seasonStart === 2025
           ? ["https://www.uefa.com/uefaconferenceleague/news/029c-1e9ad66c8169-aaecb38941a7-1000--2025-26-conference-league-all-the-league-phase-results/"]
           : [];
@@ -473,7 +473,7 @@ export function seasonQueries(
         " " +
         longDate(end),
       'site:uefa.com/uefachampionsleague/news/ "2026/27 Champions League: All the league phase fixtures and results"',
-      "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-league-phase-fixtures-and-results/",
+      "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-and-results/",
       "https://www.uefa.com/uefachampionsleague/news/029c-1e9a2f63fe2d-ebf9ad643892-1000--2025-26-champions-league-all-the-results/",
       `site:bbc.com/sport/football/champions-league/scores-fixtures ${longDate(start)} ${seasonLabel}`,
       `site:fbref.com/en/comps/8/schedule/Champions-League-Scores-and-Fixtures ${seasonLabel} results`,
@@ -491,7 +491,7 @@ export function seasonQueries(
         " " +
         longDate(end),
       'site:uefa.com/uefaconferenceleague/news/ "2026/27 Conference League: All the league phase fixtures and results"',
-      "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures-a/",
+      "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-league-phase-fixtures/",
       "https://www.uefa.com/uefaconferenceleague/news/029c-1e9ad66c8169-aaecb38941a7-1000--2025-26-conference-league-all-the-league-phase-results/",
       `site:bbc.com/sport/football/europa-conference-league/scores-fixtures ${longDate(start)} ${seasonLabel}`,
       `site:espn.com/soccer/scoreboard/_/league/uefa.europa.conf ${longDate(start)} ${seasonLabel}`,
