@@ -271,5 +271,3 @@ begin
     end if;
   end loop;
 end $$;
-
-grant usage, select on all sequences in schema public to authenticated;
