@@ -207,3 +207,17 @@ end;
 $$;
 revoke all on function public.admin_review_responsible_play(uuid,boolean,uuid) from public,anon,authenticated;
 grant execute on function public.admin_review_responsible_play(uuid,boolean,uuid) to service_role;
+
+-- Keep private internal files isolated even if another storage policy is added later.
+-- Also apply Responsible Play account locks to authenticated storage access.
+drop policy if exists responsible_play_storage_access_guard on storage.objects;
+create policy responsible_play_storage_access_guard on storage.objects
+  as restrictive for all to authenticated
+  using (
+    public.is_puntr_access_allowed()
+    and (bucket_id <> 'puntr-internal-documents' or public.is_admin())
+  )
+  with check (
+    public.is_puntr_access_allowed()
+    and (bucket_id <> 'puntr-internal-documents' or public.is_admin())
+  );
