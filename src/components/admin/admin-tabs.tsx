@@ -415,7 +415,7 @@ export function UsersTab() {
       setRows((await adminFindUsers({ data: { query } })) ?? []);
     } catch {
       setRows([]);
-      toast.error(t("users.searchError"));
+      toast.error("Could not search accounts. Please try again.");
     }
   }
 
