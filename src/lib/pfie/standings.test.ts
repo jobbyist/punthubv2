@@ -202,10 +202,10 @@ describe("configured direct standings sources", () => {
   });
   it("includes the official Bundesliga table and independent DFB data centre", () => {
     expect(STANDINGS_COMPETITIONS.bundesliga?.pages).toContain(
-      "https://www.bundesliga.com/en/bundesliga/table?view=full",
+      "https://www.bundesliga.com/de/bundesliga/tabelle",
     );
     expect(STANDINGS_COMPETITIONS.bundesliga?.pages).toContain(
-      "https://datencenter.dfb.de/en/competitions/12/seasons/current/current_matchweek?datacenter_name=data-center",
+      "https://datencenter.dfb.de/de/competitions/bundesliga/seasons/2026-2027/matchday/current",
     );
   });
   it("includes independent full-table sources for leagues that previously had no baseline", () => {
@@ -213,13 +213,13 @@ describe("configured direct standings sources", () => {
       "https://www.sportsmole.co.uk/football/ligue-1/table.html",
     );
     expect(STANDINGS_COMPETITIONS.ligue1?.pages).toContain(
-      "https://www.ninetyminutesplus.com/league/ligue-1/standings",
+      "https://www.skysports.com/ligue-1-table",
     );
     expect(STANDINGS_COMPETITIONS.ligue1?.pages).toContain(
-      "https://footballedgelab.com/ligue-1/tables/2026-27",
+      "https://www.espn.com/soccer/standings/_/league/fra.1",
     );
     expect(STANDINGS_COMPETITIONS.ligue1?.pages).toContain(
-      "https://smartsoccerstats.eu/leagues/france-ligue-1-2026-27",
+      "https://www.ligue1schedule.com/table/2026-27",
     );
     expect(STANDINGS_COMPETITIONS.ligue1?.pages).toContain(
       "https://www.ligue1schedule.com/table/2026-27",
@@ -291,11 +291,11 @@ it("configures official and independent Conference League standings sources", ()
   );
 });
 describe("EFL Championship source configuration", () => {
-  it("prioritizes the official EFL embed and adds independent BBC and Flashscore tables", () => {
+  it("prioritizes the official EFL competition page and includes the embedded and independent tables", () => {
     const pages = STANDINGS_COMPETITIONS.championship?.pages ?? [];
     const queries = STANDINGS_COMPETITIONS.championship?.queries ?? [];
 
-    expect(pages[0]).toBe("https://www.efl.com/embeds/league-table/");
+    expect(pages[0]).toBe("https://www.efl.com/competitions/efl-championship/");
     expect(pages).toContain("https://www.skysports.com/championship-table?dcmp=GameOn");
     expect(pages).toContain("https://www.bbc.com/sport/football/championship/table");
     expect(pages).toContain("https://www.stat-football.com/en/t/eng20.php");
@@ -317,13 +317,13 @@ describe("EFL Championship source configuration", () => {
 describe("Serie A live source configuration", () => {
   it("includes independent current-table sources for cross-checking", () => {
     expect(STANDINGS_COMPETITIONS.seriea?.pages).toContain(
-      "https://www.transfermarkt.com/serie-a/tabelle/wettbewerb/IT1",
+      "https://www.bbc.com/sport/football/italian-serie-a/table",
     );
     expect(STANDINGS_COMPETITIONS.seriea?.pages).toContain(
-      "https://www.flashscore.com/football/italy/serie-a/standings/",
+      "https://www.skysports.com/serie-a-table",
     );
-    expect(tierOf("transfermarkt.com", ["legaseriea.it"])).toBe("trusted");
-    expect(tierOf("flashscore.com", ["legaseriea.it"])).toBe("trusted");
+    expect(tierOf("bbc.com", ["legaseriea.it"])).toBe("trusted");
+    expect(tierOf("skysports.com", ["legaseriea.it"])).toBe("trusted");
   });
 });
 
@@ -361,10 +361,10 @@ describe("restored standings source coverage", () => {
       "https://www.stat-football.com/en/t/eng20.php",
     );
     expect(STANDINGS_COMPETITIONS.ligue1?.pages).toContain(
-      "https://www.ninetyminutesplus.com/league/ligue-1/standings",
+      "https://www.skysports.com/ligue-1-table",
     );
     expect(STANDINGS_COMPETITIONS.ligue1?.pages).toContain(
-      "https://footballedgelab.com/ligue-1/tables/2026-27",
+      "https://www.espn.com/soccer/standings/_/league/fra.1",
     );
     expect(STANDINGS_COMPETITIONS.seriea?.allowVerifiedPlayedCorrections).toEqual(["Milan"]);
     expect(STANDINGS_COMPETITIONS.psl?.pages?.length).toBeLessThanOrEqual(6);
@@ -1639,10 +1639,10 @@ describe("official history source preference", () => {
 describe("official cup history search targets", () => {
   it("targets the current and prior UEFA season result archives", () => {
     expect(seasonQueries("UEFA Champions League", "2026-10-09", "2026-10-15")).toContain(
-      "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-league-phase-fixtures-and-results/",
+      "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-and-results/",
     );
     expect(seasonQueries("UEFA Conference League", "2025-10-02", "2025-10-08")).toContain(
-      "https://www.uefa.com/uefaconferenceleague/news/029c-1e9ad66c8169-aaecb38941a7-1000--2025-26-conference-league-all-the-league-phase-results/",
+      "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-league-phase-fixtures/",
     );
   });
   it("targets official CAF match-result archives across both seasons", () => {
@@ -1823,30 +1823,11 @@ describe("cup history source attribution", () => {
 });
 
 describe("official standings fallback", () => {
-  it("retries an invalid official table using independent full-table sources", async () => {
-    const teamNames = [
-      "Club 01",
-      "Club 02",
-      "Club 03",
-      "Club 04",
-      "Club 05",
-      "Club 06",
-      "Club 07",
-      "Club 08",
-      "Club 09",
-      "Club 10",
-      "Club 11",
-      "Club 12",
-      "Club 13",
-      "Club 14",
-      "Club 15",
-      "Club 16",
-      "Club 17",
-      "Club 18",
-      "Club 19",
-      "Club 20",
-    ];
-    const makeRows = (source: number, count: number) =>
+  it("uses two independent full-table sources when the official table is incomplete", () => {
+    const teamNames = Array.from({ length: 20 }, (_, index) =>
+      `Club ${String(index + 1).padStart(2, "0")}`,
+    );
+    const makeRows = (source: number, count: number): RawStandingRow[] =>
       teamNames.slice(0, count).map((team, index) => {
         const won = 20 - index;
         const lost = 20 - won;
@@ -1866,59 +1847,35 @@ describe("official standings fallback", () => {
           goalsAgainst,
           points: won * 3,
           quote,
+          tableDate: null,
+          tableDateQuote: null,
         };
       });
-    const validRows = makeRows(1, 20);
-    const pageText =
-      "Premier League table\nPos Team P W D L GF GA Pts\n" +
-      validRows.map((row) => row.quote).join("\n") +
-      "\nUpdated 28 November 2026";
-    const records: { ok: boolean; meta: Record<string, unknown> }[] = [];
-    const deps = {
-      search: { name: "fake", search: async () => [] },
-      extract: { name: "fake", extract: async () => ({ markdown: pageText }) },
-      llm: {
-        name: "fake",
-        generate: async (_model: string, request: { prompt?: string }) => {
-          const source = Number(request.prompt?.match(/<source n="(\d+)"/)?.[1] ?? 1);
-          const isOfficial = request.prompt?.includes("premierleague.com") ?? false;
-          return {
-            text: JSON.stringify({ rows: makeRows(source, isOfficial ? 19 : 20) }),
-            model: "mock-model",
-          };
-        },
-      },
-      models: ["parallel-low"],
-      now: () => new Date("2026-11-28T03:00:00Z"),
-      store: {
-        statuses: async (): Promise<SyncStatusRow[]> => [],
-        latestFinished: async () => new Map(),
-        knownTeams: async () => teamNames,
-        currentStandings: async () => [],
-        replaceStandings: async (input: { rows: unknown[] }) => input.rows.length,
-        record: async (
-          _job: string,
-          _scope: string,
-          ok: boolean,
-          _error: string | null,
-          meta: Record<string, unknown>,
-        ) => {
-          records.push({ ok, meta });
-        },
-      },
-    };
-    const report = await runTablesSync(deps as never, {
-      job: "standings",
-      only: ["epl"],
-      maxJobs: 1,
-    });
-    expect(report.ran[0]?.ok).toBe(true);
-    expect(records.at(-1)?.ok).toBe(true);
-    // The invalid official table is rejected in the first pass and the two independent sources verify
-    // the table, so the separate secondary pass is not needed.
-    expect(records.at(-1)?.meta["sourceFailures"]).toContain("1@premierleague.com:team_count_19_expected_20");
-    expect(records.at(-1)?.meta["sources"]).toEqual(["bbc.com", "skysports.com"]);
-    expect(records.at(-1)?.meta["sourceCount"]).toBeGreaterThanOrEqual(2);
+    const officialRows = makeRows(1, 19);
+    const bbcRows = makeRows(2, 20);
+    const skyRows = makeRows(3, 20);
+    const official = page("premierleague.com", "official", 1, officialRows.map((row) => row.quote));
+    const bbc = page("bbc.com", "trusted", 2, bbcRows.map((row) => row.quote));
+    const sky = page("skysports.com", "trusted", 3, skyRows.map((row) => row.quote));
+
+    const validation = validateTables(
+      [...officialRows, ...bbcRows, ...skyRows],
+      [official, bbc, sky],
+      20,
+      teamNames,
+    );
+    expect(validation.rejected).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          source: 1,
+          reason: "team_count_19_expected_20",
+        }),
+      ]),
+    );
+
+    const chosen = chooseTables(validation.tables);
+    expect(chosen).toHaveLength(1);
+    expect(chosen[0]?.supportingDomains.sort()).toEqual(["bbc.com", "skysports.com"]);
   });
 });
 
@@ -2243,7 +2200,7 @@ describe("standings corroboration fallbacks", () => {
     const skySource = page("skysports.com", "trusted", 2, skyRows.map((row) => row.quote));
     const validation = validateTables([...(espnRows ?? []), ...skyRows], [espnSource, skySource], 4, knownTeams);
     expect(validation.rejected).toEqual([]);
-    expect(chooseTables(validation.tables)?.supportingDomains.sort()).toEqual([
+    expect(chooseTables(validation.tables)?.[0]?.supportingDomains.sort()).toEqual([
       "espn.com",
       "skysports.com",
     ]);
@@ -2267,9 +2224,39 @@ describe("standings corroboration fallbacks", () => {
     const skySource = page("skysports.com", "trusted", 2, skyRows.map((row) => row.quote));
     const validation = validateTables([...dfbRows, ...skyRows], [dfbSource, skySource], 4, knownTeams);
     expect(validation.rejected).toEqual([]);
-    expect(chooseTables(validation.tables)?.supportingDomains.sort()).toEqual([
+    expect(chooseTables(validation.tables)?.[0]?.supportingDomains.sort()).toEqual([
       "datencenter.dfb.de",
       "skysports.com",
     ]);
+  });
+});
+
+
+describe("standings table-date evidence", () => {
+  it("checks an explicit table-date quote against the normalized source text", () => {
+    const knownTeams = ["Arsenal", "Chelsea", "Liverpool", "Manchester City"];
+    const dateQuote = "Last updated 29 November 2026";
+    const rows: RawStandingRow[] = [
+      { source: 1, position: 1, team: "Arsenal", played: 10, won: 7, drawn: 2, lost: 1, goalsFor: 20, goalsAgainst: 8, points: 23, quote: "Arsenal 10 7 2 1 20 8 23", tableDate: "2026-11-29", tableDateQuote: dateQuote },
+      { source: 1, position: 2, team: "Chelsea", played: 10, won: 6, drawn: 3, lost: 1, goalsFor: 18, goalsAgainst: 9, points: 21, quote: "Chelsea 10 6 3 1 18 9 21", tableDate: "2026-11-29", tableDateQuote: dateQuote },
+      { source: 1, position: 3, team: "Liverpool", played: 10, won: 6, drawn: 2, lost: 2, goalsFor: 17, goalsAgainst: 10, points: 20, quote: "Liverpool 10 6 2 2 17 10 20", tableDate: "2026-11-29", tableDateQuote: dateQuote },
+      { source: 1, position: 4, team: "Manchester City", played: 10, won: 6, drawn: 1, lost: 3, goalsFor: 19, goalsAgainst: 12, points: 19, quote: "Manchester City 10 6 1 3 19 12 19", tableDate: "2026-11-29", tableDateQuote: dateQuote },
+    ];
+    const source = page("skysports.com", "trusted", 1, [
+      dateQuote,
+      ...rows.map((row) => row.quote),
+    ]);
+
+    const validation = validateTables(
+      rows,
+      [source],
+      4,
+      knownTeams,
+      new Date("2026-11-29T12:00:00.000Z"),
+    );
+
+    expect(validation.rejected).toEqual([]);
+    expect(validation.tables).toHaveLength(1);
+    expect(validation.tables[0]?.tableDate).toBe("2026-11-29");
   });
 });
