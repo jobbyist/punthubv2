@@ -1,3 +1,9 @@
+## 2026-12-04, betslip converter rate limits and unpaid Gemini disclosure (Privacy 2026-12-04-slip-converter)
+
+- **What changed:** the converter now allows 3 conversions a minute, 20 in 24 hours and 5 AI-assisted reads in 24 hours per member. Every conversion is logged (time, source, text length, AI used; no slip text). Firecrawl and Gemini calls, refused since 28 November, are restored on free plans.
+- **Pages:** `/privacy` (English and Afrikaans): slip retention row and the Gemini paragraph. Notice version in `20261204141000_privacy_notice_slip_converter.sql`, applied when the text deploys.
+- **Review `[attorney review]`:** Google's terms for unpaid Gemini services allow use of content for product improvement and human review, and say not to submit personal information. Slip text is scrubbed but detection is not guaranteed, and the same paragraph says we never send personal data to AI services. Please decide whether the AI fallback needs explicit consent, a paid Gemini tier, or removal.
+
 ## 2026-12-04, push preference fix, Kickoff Quests merge, followed teams only (no notice version change)
 
 - **What changed:** (1) Switching push on for a device now records the member's push preference on the server; a one-off migration switched it on for members who already had an enabled device and a granted push consent. Turning push off clears it. (2) The account "Get started" list is now "KICKOFF QUESTS" and includes the 150-point profile quest; the duplicate install quest was retired and "odds comparisons" wording removed from the bookmaker preference quest. (3) The separate favourite-teams list was removed. Followed teams are now the only team list; earlier favourites were carried over as follows, which can award the follow-team quest once.

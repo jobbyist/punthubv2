@@ -72,7 +72,7 @@ const PURPOSES: [string, string, string, string][] = [
     "Wedstrokies (opsioneel)",
     "Strokies wat jy byvoeg: wedstryde, markte, pryse, en as jy dit invoer die boekmaker, inset en moontlike opbrengs; 'n opsionele foto of skermskoot van die strokie. Die boekmaker word net aan jou gewys; jou inset en opbrengs word net op 'n gepubliseerde strokie gewys as jy dit aanskakel. Gepubliseerde bene word gewone voorspellings wat met jou gebruikersnaam gewys word",
     "Jou toestemming (jy kies om 'n strokie by te voeg) en kontrak (die publisering van voorspellings wat jy vra dat ons publiseer)",
-    "Strokiefoto's: 30 dae ná oplaai geskrap, of wanneer jy die strokie of jou rekening skrap. Strokiebesonderhede: solank jou rekening oop is; met skrapping word konsepte geskrap en die boekmaker, inset, opbrengs en nota uitgevee, terwyl voorspellings wat reeds gepubliseer is by die anonieme rekening bly soos elke ander voorspelling. 'n Telling van KI-gesteunde lesings (sonder strokieteks) word vir 24-uur-limiete gehou en saam met jou rekening geskrap [attorney review]",
+    "Strokiefoto's: 30 dae ná oplaai geskrap, of wanneer jy die strokie of jou rekening skrap. Strokiebesonderhede: solank jou rekening oop is; met skrapping word konsepte geskrap en die boekmaker, inset, opbrengs en nota uitgevee, terwyl voorspellings wat reeds gepubliseer is by die anonieme rekening bly soos elke ander voorspelling. 'n Logboek van omskakelpogings (tyd, of dit van teks of 'n foto kom, tekslengte en of KI gebruik is; geen strokieteks nie) word gehou om tempolimiete toe te pas en saam met jou rekening geskrap [attorney review]",
   ],
   [
     "Gemeenskapsduelle (vanaf bekendstelling)",
@@ -202,8 +202,8 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 30 November 2026 (weergawe
-          2026-11-30-r27-launch-day-draw-referral). Konsep wat op hersiening deur 'n prokureur wag.
+          <strong>Laas bygewerk:</strong> 4 Desember 2026 (weergawe 2026-12-04-slip-converter).
+          Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 
         <section>
@@ -360,12 +360,16 @@ export function PrivacyAf() {
             besonderhede wat ons kan opspoor (e-posadresse, telefoonnommers, lang rekening-, ID- of
             kaartnommers, en reëls met 'n naam, gebruikersnaam, saldo, rekening of ID); as ons eie
             leser nie die weddenskap kan vind nie, kan net daardie skoongemaakte teks na Google
-            Gemini gestuur word om die wedstryde, markte en pryse te lees. Bedek asseblief jou
-            rekeningnaam en saldo voordat jy oplaai. [attorney review] Om nuuskamerartikels te skryf
-            en sokkerwedstryde en -uitslae van openbare webblaaie te lees, gebruik ons Parallel
-            (soektogte op die web), Firecrawl (lees van bladsye) en Google Gemini (opsomming van
-            daardie bladsye): hulle ontvang slegs openbare webblaaie en Puntr se eie goedgekeurde
-            projekopdaterings, nooit inligting oor jou nie. Ons verkoop nie jou data nie.
+            Gemini gestuur word om die wedstryde, markte en pryse te lees. Ons gebruik tans Google
+            se onbetaalde Gemini-diens, waaronder Google dit wat gestuur word mag gebruik om sy
+            produkte te verbeter en mense by Google dit mag nagaan. Ons kan nie waarborg dat ons
+            verwydering van persoonlike besonderhede alles vang nie, so bedek asseblief jou
+            rekeningnaam en saldo voordat jy oplaai, en verwyder persoonlike besonderhede uit teks
+            wat jy plak. [attorney review] Om nuuskamerartikels te skryf en sokkerwedstryde en
+            -uitslae van openbare webblaaie te lees, gebruik ons Parallel (soektogte op die web),
+            Firecrawl (lees van bladsye) en Google Gemini (opsomming van daardie bladsye): hulle
+            ontvang slegs openbare webblaaie en Puntr se eie goedgekeurde projekopdaterings, nooit
+            inligting oor jou nie. Ons verkoop nie jou data nie.
           </p>
         </section>
 

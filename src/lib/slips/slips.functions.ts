@@ -6,12 +6,12 @@ import { resolveTeam } from "@/lib/pfie/teams";
 import { coerceDraft, parseSlipText, type SlipDraft } from "./parse";
 import { scrubSlipText } from "./scrub";
 
-/** AI-assisted read attempts per member per 24 h (text and photos together). Deterministic parsing is unlimited. */
-export const DAILY_PARSE_CAP = 20;
+/** Converter limits per member, enforced in Postgres so parallel requests cannot slip past them. */
+export const SLIP_LIMITS = { perMinute: 3, perDay: 20, aiPerDay: 5 } as const;
 
 export type ParseSlipResult =
   | { ok: true; draft: SlipDraft; removed: number; usedAi: boolean; aiLeft: number }
-  | { ok: false; error: "empty" | "daily_limit" | "unreadable" };
+  | { ok: false; error: "empty" | "slow_down" | "daily_limit" | "unreadable" };
 
 interface ParseInput {
   text: string;
@@ -68,27 +68,41 @@ export const parseSlip = createServerFn({ method: "POST" })
     const { text, removed } = scrubSlipText(data.text);
     if (text.replace(/\[removed\]/g, "").trim().length < 5) return { ok: false, error: "empty" };
     const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
-    const since = new Date(Date.now() - 24 * 3600_000).toISOString();
-    const { count } = await db
-      .from("slip_parses" as never)
-      .select("id", { count: "exact", head: true })
-      .eq("user_id", context.userId)
-      // Every AI attempt counts, readable or not, so unreadable text cannot buy unlimited Gemini calls.
-      .gte("created_at", since);
-    const used = count ?? 0;
+    // Every conversion is claimed before any work, whether or not it ends up needing AI.
+    const { data: claimed, error: claimError } = await db.rpc(
+      "claim_slip_conversion" as never,
+      {
+        p_user: context.userId,
+        p_source: data.source,
+        p_chars: text.length,
+        p_per_minute: SLIP_LIMITS.perMinute,
+        p_per_day: SLIP_LIMITS.perDay,
+      } as never,
+    );
+    if (claimError) throw claimError;
+    const claim = claimed as unknown as {
+      id: number | null;
+      reason: string | null;
+      ai_used: number;
+    };
+    if (claim.id === null)
+      return { ok: false, error: claim.reason === "slow_down" ? "slow_down" : "daily_limit" };
 
     let draft = parseSlipText(text);
     let usedAi = false;
     if (!draft.legs.length) {
-      if (used >= DAILY_PARSE_CAP) return { ok: false, error: "daily_limit" };
+      const { data: allowed, error: aiError } = await db.rpc(
+        "claim_slip_ai_read" as never,
+        { p_user: context.userId, p_id: claim.id, p_ai_per_day: SLIP_LIMITS.aiPerDay } as never,
+      );
+      if (aiError) throw aiError;
+      if (!(allowed as unknown as boolean)) return { ok: false, error: "daily_limit" };
       draft = await readWithGemini(text);
       usedAi = true;
-      await db.from("slip_parses" as never).insert({
-        user_id: context.userId,
-        source: data.source,
-        chars: text.length,
-        ok: draft.legs.length > 0,
-      } as never);
+      await db
+        .from("slip_parses" as never)
+        .update({ ok: draft.legs.length > 0 } as never)
+        .eq("id", claim.id);
       if (!draft.legs.length) return { ok: false, error: "unreadable" };
     }
     draft = await matchFixtures(db, draft);
@@ -97,7 +111,7 @@ export const parseSlip = createServerFn({ method: "POST" })
       draft,
       removed,
       usedAi,
-      aiLeft: Math.max(0, DAILY_PARSE_CAP - used - (usedAi ? 1 : 0)),
+      aiLeft: Math.max(0, SLIP_LIMITS.aiPerDay - claim.ai_used - (usedAi ? 1 : 0)),
     };
   });
 

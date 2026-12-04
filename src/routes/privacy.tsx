@@ -88,7 +88,7 @@ const PURPOSES: [string, string, string, string][] = [
     "Betting slips (optional)",
     "Slips you add: matches, markets, odds, and if you enter them the bookmaker, stake and potential return; an optional photo or screenshot of the slip. The bookmaker is shown only to you; your stake and return are shown on a published slip only if you switch that on. Published legs become normal picks shown with your username",
     "Your consent (you choose to add a slip) and contract (publishing picks you ask us to publish)",
-    "Slip photos: deleted 30 days after upload, or when you delete the slip or your account. Slip details: while your account is open; on deletion drafts are deleted and the bookmaker, stake, return and note are cleared, while picks already published stay with the anonymous account like every other pick. A count of AI-assisted reads (no slip text) is kept for 24-hour limits and deleted with your account [attorney review]",
+    "Slip photos: deleted 30 days after upload, or when you delete the slip or your account. Slip details: while your account is open; on deletion drafts are deleted and the bookmaker, stake, return and note are cleared, while picks already published stay with the anonymous account like every other pick. A log of conversion attempts (time, whether it came from text or a photo, text length and whether AI was used; no slip text) is kept to apply rate limits and deleted with your account [attorney review]",
   ],
   [
     "Community Duels (from launch)",
@@ -231,8 +231,8 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 30 November 2026 (version
-          2026-11-30-r27-launch-day-draw-referral). Draft pending attorney review.
+          <strong>Last updated:</strong> 4 December 2026 (version 2026-12-04-slip-converter). Draft
+          pending attorney review.
         </p>
 
         <section>
@@ -384,11 +384,14 @@ function Privacy() {
             (email addresses, phone numbers, long account, ID or card numbers, and lines labelled
             with a name, username, balance, account or ID); if our own reader cannot find the bet,
             that cleaned text alone may be sent to Google Gemini to read the matches, markets and
-            odds. Please cover your account name and balance before uploading. [attorney review] To
-            write newsroom articles and to read football fixtures and results from public web pages
-            we use Parallel (web search), Firecrawl (page reading) and Google Gemini (summarising
-            those pages): they receive only public web pages and Puntr&apos;s own approved project
-            updates, never information about you. We do not sell your data.
+            odds. We currently use Google&apos;s unpaid Gemini service, under which Google may use
+            what is sent to improve its products and people at Google may review it. Our removal of
+            personal details cannot be guaranteed to catch everything, so please cover your account
+            name and balance before uploading, and remove personal details from text you paste.
+            [attorney review] To write newsroom articles and to read football fixtures and results
+            from public web pages we use Parallel (web search), Firecrawl (page reading) and Google
+            Gemini (summarising those pages): they receive only public web pages and Puntr&apos;s
+            own approved project updates, never information about you. We do not sell your data.
           </p>
         </section>
 

@@ -145,6 +145,7 @@
     "age_not_attested": "Bevestig in jou rekening dat jy 18 of ouer is om voorspellings te publiseer.",
     "posting_paused": "Jou voorspellings is gestaak terwyl jy 'n blaaskans neem.",
     "banned": "Jou rekening kan nie voorspellings publiseer nie.",
-    "duplicate": "Jy het reeds 'n voorspelling op een van hierdie wedstryde en markte."
+    "duplicate": "Jy het reeds 'n voorspelling op een van hierdie wedstryde en markte.",
+    "slow_down": "Te veel omskakelings gelyk. Wag 'n minuut en probeer weer."
   }
 }

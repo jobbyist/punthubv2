@@ -145,6 +145,7 @@
     "age_not_attested": "Confirm that you're 18 or older in your account to publish picks.",
     "posting_paused": "Your picks are paused while you're on a break.",
     "banned": "Your account can't publish picks.",
-    "duplicate": "You already have a pick on one of these matches and markets."
+    "duplicate": "You already have a pick on one of these matches and markets.",
+    "slow_down": "Too many conversions at once. Wait a minute and try again."
   }
 }
