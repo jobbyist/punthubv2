@@ -208,7 +208,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 4 Desember 2026 (weergawe 2026-12-04-partner-attribution).
+          <strong>Laas bygewerk:</strong> 4 Desember 2026 (weergawe 2026-12-04-partner-portal).
           Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 
@@ -265,6 +265,15 @@ export function PrivacyAf() {
             toestelbesonderhede saam met jou registrasie nie. Betalings word op PayFast gedoen, dus
             hou ons geen kaart- of bankbesonderhede nie. Ons sien nooit jou wagwoord nie: ons
             aantekenverskaffer hou slegs 'n eenrigting-hash daarvan.
+          </p>
+          <p className="mt-3">
+            Besigheidsvennote: as jy vir 'n boekmaker of ander operateur werk en ons jou
+            Puntr-rekening aan daardie vennoot koppel, stoor ons die koppeling, jou
+            werkskontakbesonderhede, notas van besigheidsvergaderings en 'n log van elke keer dat
+            die vennootpaneelbord bekyk word. Die paneelbord wys net daardie vennoot se totale,
+            nooit individuele lede nie. Wedstryddata wat 'n vennoot onder 'n getekende ooreenkoms
+            stuur, word apart gehou; persoonlike en weddata word geweier en die data word nie na
+            enige KI-diens gestuur nie. [prokureursoorsig]
           </p>
         </section>
 

@@ -5,7 +5,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAsync } from "@/hooks/use-async";
 import { supabase } from "@/integrations/supabase/client";
-import { DOCUMENT_FOLDERS, documentMime, safeDocumentName } from "@/lib/internal-documents";
+import {
+  DOCUMENT_FOLDERS,
+  documentMime,
+  safeDocumentName,
+  zipEntries,
+} from "@/lib/internal-documents";
 import {
   adminDeleteInternalDocument,
   adminInternalDocumentsList,
@@ -22,7 +27,7 @@ export function AdminInternalDocumentsTab() {
   const [busy, setBusy] = useState(false);
   const { data, loading } = useAsync(() => adminInternalDocumentsList(), [tick]);
 
-  async function uploadOne(file: File) {
+  async function uploadOne(file: File, folder: string = target) {
     const type = documentMime(file.name);
     if (!type) return `${file.name}: this file type is not accepted.`;
     if (file.size > MAX) return `${file.name}: larger than 20 MB.`;
@@ -30,9 +35,9 @@ export function AdminInternalDocumentsTab() {
     // Storage reads the type from the file itself, so set it on the file.
     const body = new File([file], name, { type });
     const store = supabase.storage.from(BUCKET);
-    let { error } = await store.upload(`${target}/${name}`, body, { upsert: false });
+    let { error } = await store.upload(`${folder}/${name}`, body, { upsert: false });
     if (error && /exists|duplicate/i.test(error.message)) {
-      ({ error } = await store.upload(`${target}/${Date.now()}_${name}`, body, { upsert: false }));
+      ({ error } = await store.upload(`${folder}/${Date.now()}_${name}`, body, { upsert: false }));
     }
     return error ? `${file.name}: ${error.message}` : null;
   }
@@ -48,6 +53,29 @@ export function AdminInternalDocumentsTab() {
     }
     setBusy(false);
     if (done) toast.success(done === 1 ? "Document uploaded." : `${done} documents uploaded.`);
+    setTick((x) => x + 1);
+  }
+
+  /** Unpacks a ZIP in the browser and files each document by its top folder name. */
+  async function importZip(file: File) {
+    setBusy(true);
+    let done = 0;
+    try {
+      if (file.size > MAX * 3) throw new Error("The ZIP is larger than 60 MB.");
+      const { unzipSync } = await import("fflate");
+      for (const entry of zipEntries(unzipSync(new Uint8Array(await file.arrayBuffer())), target)) {
+        const problem = await uploadOne(
+          new File([entry.bytes as BlobPart], entry.name),
+          entry.folder,
+        );
+        if (problem) toast.error(`Upload failed. ${problem}`);
+        else done += 1;
+      }
+      toast.success(`${done} documents filed from the ZIP.`);
+    } catch (e) {
+      toast.error(`The ZIP could not be read. ${e instanceof Error ? e.message : ""}`);
+    }
+    setBusy(false);
     setTick((x) => x + 1);
   }
 
@@ -101,6 +129,21 @@ export function AdminInternalDocumentsTab() {
               void upload(files);
             }}
           />
+          <label className="text-sm">
+            Or import a ZIP and file everything by folder
+            <input
+              type="file"
+              accept=".zip,application/zip"
+              data-testid="internal-document-zip"
+              disabled={busy}
+              className="mt-1 block max-w-full text-sm file:mr-3 file:border-0 file:bg-primary file:px-3 file:py-2 file:font-semibold file:text-primary-foreground"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                e.target.value = "";
+                if (file) void importZip(file);
+              }}
+            />
+          </label>
           {busy && <p className="text-sm">Uploading…</p>}
         </div>
       </section>

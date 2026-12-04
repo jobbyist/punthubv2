@@ -248,6 +248,9 @@ export type Profile = {
   partner_id: string;
   stage: Stage;
   tier: string;
+  portal_analytics?: boolean;
+  portal_reports?: boolean;
+  portal_intelligence?: boolean;
   licence_progress: string;
   agreement_status: string;
   contact_position: string;

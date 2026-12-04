@@ -8,7 +8,13 @@ import { isOffshorePartner } from "@/lib/offshore";
 import { STAGES, type Profile } from "@/lib/partners/report";
 import { Badge, db, Field, field, label, panel, type Partner, type PartnerData } from "./shared";
 
-const TIERS = ["none", "standard", "featured", "strategic"];
+const TIERS = [
+  ["none", "None"],
+  ["standard", "Standard Operator"],
+  ["featured", "Featured Operator"],
+  ["sponsored", "Sponsored Partner"],
+  ["strategic_data", "Strategic Data Partner (needs an authorisation)"],
+] as const;
 const LICENCE = ["not_checked", "requested", "under_review", "not_accepted"];
 const AGREEMENT = ["none", "drafting", "sent", "signed", "expired", "terminated"];
 
@@ -188,6 +194,9 @@ function Editor({
           partner_id: partner.id,
           stage: text("stage"),
           tier: text("tier"),
+          portal_analytics: f.has("portal_analytics"),
+          portal_reports: f.has("portal_reports"),
+          portal_intelligence: f.has("portal_intelligence"),
           licence_progress: text("licence_progress"),
           agreement_status: text("agreement_status"),
           contact_position: text("contact_position"),
@@ -239,7 +248,7 @@ function Editor({
         />
       </Field>
       <Field label="Pipeline stage">{select("stage", profile?.stage ?? "prospect", STAGES)}</Field>
-      <Field label="Tier">{select("tier", profile?.tier ?? "none", plain(TIERS))}</Field>
+      <Field label="Tier">{select("tier", profile?.tier ?? "none", TIERS)}</Field>
       <Field label="Commercial agreement">
         {select("agreement_status", profile?.agreement_status ?? "none", plain(AGREEMENT))}
       </Field>
@@ -282,6 +291,26 @@ function Editor({
       <Field label="Internal notes">
         <Textarea name="notes" rows={4} defaultValue={partner.notes ?? ""} />
       </Field>
+      <fieldset className="flex flex-wrap gap-4 text-sm sm:col-span-2 lg:col-span-3">
+        <legend className="mb-1 text-xs font-medium text-muted-foreground">
+          Partner dashboard access (Sponsored Partner and above, signed agreement, within dates)
+        </legend>
+        {(
+          [
+            ["portal_analytics", "Analytics", profile?.portal_analytics ?? true],
+            ["portal_reports", "Reports", profile?.portal_reports ?? true],
+            [
+              "portal_intelligence",
+              "Sports intelligence (only after distribution rights are cleared)",
+              profile?.portal_intelligence ?? false,
+            ],
+          ] as const
+        ).map(([name, text, on]) => (
+          <label key={name} className="flex items-center gap-2">
+            <input type="checkbox" name={name} defaultChecked={on} /> {text}
+          </label>
+        ))}
+      </fieldset>
       <p className="text-xs text-muted-foreground sm:col-span-2 lg:col-span-3">
         Campaigns:{" "}
         {campaigns.length ? campaigns.map((c) => `${c.name} (${c.status})`).join(", ") : "none"}.

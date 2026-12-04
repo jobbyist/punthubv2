@@ -2,17 +2,35 @@ import { useState } from "react";
 
 import { Campaigns } from "./campaigns";
 import { Dashboard } from "./dashboard";
+import { DataAuthorisations } from "./data";
+import { Services } from "./services";
 import { Documents } from "./documents";
 import { Performance } from "./performance";
 import { Pipeline } from "./pipeline";
 import { usePartnerData } from "./shared";
 
-const TABS = ["Dashboard", "Pipeline", "Documents", "Campaigns", "Performance"] as const;
+const TABS = [
+  "Dashboard",
+  "Pipeline",
+  "Documents",
+  "Campaigns",
+  "Performance",
+  "Services",
+  "Data",
+] as const;
 
 export function Partnerships() {
   const [tab, setTab] = useState<(typeof TABS)[number]>("Dashboard");
   const store = usePartnerData();
-  const View = { Dashboard, Pipeline, Documents, Campaigns, Performance }[tab];
+  const View = {
+    Dashboard,
+    Pipeline,
+    Documents,
+    Campaigns,
+    Performance,
+    Services,
+    Data: DataAuthorisations,
+  }[tab];
   return (
     <div className="space-y-4">
       <div

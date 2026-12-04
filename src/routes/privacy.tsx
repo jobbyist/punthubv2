@@ -237,7 +237,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 4 December 2026 (version 2026-12-04-partner-attribution). Draft
+          <strong>Last updated:</strong> 4 December 2026 (version 2026-12-04-partner-portal). Draft
           pending attorney review.
         </p>
 
@@ -294,6 +294,14 @@ function Privacy() {
             the service and keep accounting records. We do not see or store your full card or bank
             details. We never see your password: our sign-in provider keeps only a one-way hash of
             it.
+          </p>
+          <p className="mt-3">
+            Business partners: if you work for a bookmaker or other operator and we link your Puntr
+            account to that partner, we keep the link, your work contact details, notes of business
+            meetings and a log of each time the partner dashboard is viewed. The dashboard shows
+            only that partner&apos;s totals, never individual members. Match data a partner sends
+            under a signed agreement is held separately; personal and betting data are refused and
+            the data is not sent to any AI service. [attorney review]
           </p>
         </section>
 

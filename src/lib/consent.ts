@@ -22,7 +22,7 @@ export interface ConsentState {
 }
 
 export const CONSENT_COOKIE = "puntr_consent";
-export const CONSENT_NOTICE_VERSION = "2026-12-04-partner-attribution";
+export const CONSENT_NOTICE_VERSION = "2026-12-04-partner-portal";
 export const CONSENT_CHANGED_EVENT = "puntr:consent-changed";
 export const CONSENT_OPEN_EVENT = "puntr:open-consent";
 /** Fired by the consent banner whenever it shows or hides (detail: { open: boolean }). */

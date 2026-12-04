@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "title": "Partner dashboard | Puntr",
+    "description": "Secure workspace for Puntr bookmaker partners."
+  },
+  "title": "Partner dashboard",
+  "tagline": "Predict smarter. Prove it.",
+  "loading": "Loading your dashboard…",
+  "error": "The dashboard could not be loaded. Please try again.",
+  "notLinked": "This account is not linked to a partner. Contact partners@puntr.co.za.",
+  "mfa": "Two-step sign-in is required for the partner dashboard.",
+  "mfaCta": "Set up two-step sign-in",
+  "notEntitled": "Your partnership does not currently include the dashboard. Speak to your account manager.",
+  "tier": {
+    "sponsored": "Sponsored Partner",
+    "strategic_data": "Strategic Data Partner"
+  },
+  "contractEnd": "Agreement ends {{date}}",
+  "from": "From",
+  "to": "To",
+  "campaigns": "Campaigns",
+  "none": "Nothing to show for this period.",
+  "analytics": "Analytics",
+  "impressions": "Impressions",
+  "clicks": "Clicks",
+  "ctr": "Click-through rate",
+  "unique": "Unique daily clickers",
+  "registrations": "Attributed registrations",
+  "confirmed": "Operator-confirmed registrations",
+  "day": "Day",
+  "note": "Only visitors who consent are measured. An outbound click is not a registration. Counts below five are masked.",
+  "export": "Download CSV",
+  "reports": "Released monthly reports",
+  "reportsNote": "Your account manager sends the report files.",
+  "intelligence": "Sports intelligence",
+  "team": "Team",
+  "competition": "Competition",
+  "position": "Pos",
+  "played": "P",
+  "points": "Pts"
+}

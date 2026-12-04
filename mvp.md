@@ -640,3 +640,13 @@ Owner decision (4 December): payments stay on.
 ## 4 December 2026: strategic partner programme (prompt 6)
 
 Five partner documents (delivered privately, not in the repo) and the implementation plan in `docs/partners/strategic-programme-plan.md`. No PFIE, schema or permission change: the build waits for the owner's review of the plan.
+
+
+### Strategic partner programme, phases 1–3 (4 December 2026)
+- [x] Tiers (Sponsored Partner R8 500/month pilot; Strategic Data Partner only with a signed authorisation).
+- [x] Authorisation register, creative requests, account notes, partner dashboard sign-ins (Admin → Partnerships).
+- [x] Partner dashboard `/partner` (two-step sign-in, tenant isolation, intelligence off by default).
+- [x] Quarantine ingestion `POST /api/partner/ingest`; database acceptance test `supabase/tests/partner_programme.sql`.
+- [x] Internal Docs ZIP import.
+- [ ] Counsel review of the draft data agreement and distribution rights.
+- [ ] Phase 4 (corroboration and learning permission): not built until a first signed authorisation.
