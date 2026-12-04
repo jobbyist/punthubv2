@@ -236,6 +236,12 @@ function renderCampaign(
     heading: c["heading"] ?? null,
     cta: c["cta_label"] && c["cta_url"] ? { label: c["cta_label"], url: c["cta_url"] } : null,
     ...(c["kind"] === "marketing" ? { unsubscribeUrl: "https://puntr.co.za/account" } : {}),
+    ...(c["automation_key"] === "finish_signup"
+      ? {
+          reason:
+            "You are receiving this because a Puntr sign-up was started with this email address.",
+        }
+      : {}),
   });
 }
 
