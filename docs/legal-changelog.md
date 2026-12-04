@@ -1,3 +1,9 @@
+## 2026-12-04, analytics accuracy: partner ID on click events (no notice version change)
+
+- **What changed:** with Analytics consent, partner click events now keep the Puntr partner record ID (which operator was clicked; not a person's detail). Signed-in onboarding events are stored once instead of twice.
+- **Pages:** none.
+- **Review `[attorney review]`:** whether the existing analytics wording covers recording which partner was clicked.
+
 ## 2026-12-04, gap remediation: ad-free legal and help pages, separate consent choices (no notice version change)
 
 - **What changed:** (1) the site-wide bookmaker banner is no longer shown on sign-up, founding, pricing, wallet, account, admin, help, support or legal pages (same list as the full-screen advertisement). (2) The first-visit cookie banner's "Choose" now opens three unticked boxes (Analytics, Affiliate tracking, PFIE learning) with "Save my choices"; Accept all and Reject all are unchanged. Purposes and wording are unchanged, so nobody is asked again.

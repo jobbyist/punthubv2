@@ -660,4 +660,7 @@ Five partner documents (delivered privately, not in the repo) and the implementa
 ### Bookmaker gap remediation: measurement, part 1 (4 December 2026)
 - [x] G2-04: site-wide banner records the section it was shown on (homepage bookings before 4 December cover mixed pages).
 - [x] G2-07: one partner banner on fixtures and match pages.
-- [ ] G1-01, G1-04, G1-07, G4-07: database changes, next.
+- [x] G1-01: partner click events keep the partner ID (applied to the live database).
+- [x] G1-04: signed-in onboarding events stored once.
+- [x] G1-07: bot, staff and double-tap exclusion confirmed in the attribution ledger.
+- [ ] G4-07: marketing link click counts and the 5 000-event summary cap.

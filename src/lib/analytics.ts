@@ -102,18 +102,6 @@ async function storeEvent(event: string, payload: AnalyticsPayload) {
     const { supabase } = await import("@/integrations/supabase/client");
     const analyticsSessionId = getAnalyticsSessionId();
     const analyticsRoute = typeof location !== "undefined" ? location.pathname : null;
-    await supabase.rpc("log_application_event", {
-      p_event: event,
-      p_visitor: visitor,
-      ...(analyticsSessionId ? { p_session_id: analyticsSessionId } : {}),
-      ...(analyticsRoute ? { p_route: analyticsRoute } : {}),
-      p_properties: payload as unknown as import("@/integrations/supabase/types").Json,
-      ...(utm.utm_source ? { p_utm_source: utm.utm_source } : {}),
-      ...(utm.utm_medium ? { p_utm_medium: utm.utm_medium } : {}),
-      ...(utm.utm_campaign ? { p_utm_campaign: utm.utm_campaign } : {}),
-      ...(utm.utm_content ? { p_utm_content: utm.utm_content } : {}),
-      ...(utm.utm_term ? { p_utm_term: utm.utm_term } : {}),
-    });
 
     const onboardingEvents = new Set([
       "onboarding_experiment_assigned",
@@ -129,6 +117,7 @@ async function storeEvent(event: string, payload: AnalyticsPayload) {
         data: { session },
       } = await supabase.auth.getSession();
       if (session?.user) {
+        // One row per event: signed-in onboarding events go to the campaign writer only.
         // The RPC independently allow-lists event properties before persisting them.
         const campaignDb = supabase as unknown as SupabaseClient;
         await campaignDb.rpc("log_campaign_event_v2", {
@@ -143,8 +132,22 @@ async function storeEvent(event: string, payload: AnalyticsPayload) {
           p_detail: typeof payload["variant"] === "string" ? payload["variant"] : null,
           p_properties: payload as unknown as import("@/integrations/supabase/types").Json,
         });
+        return;
       }
     }
+
+    await supabase.rpc("log_application_event", {
+      p_event: event,
+      p_visitor: visitor,
+      ...(analyticsSessionId ? { p_session_id: analyticsSessionId } : {}),
+      ...(analyticsRoute ? { p_route: analyticsRoute } : {}),
+      p_properties: payload as unknown as import("@/integrations/supabase/types").Json,
+      ...(utm.utm_source ? { p_utm_source: utm.utm_source } : {}),
+      ...(utm.utm_medium ? { p_utm_medium: utm.utm_medium } : {}),
+      ...(utm.utm_campaign ? { p_utm_campaign: utm.utm_campaign } : {}),
+      ...(utm.utm_content ? { p_utm_content: utm.utm_content } : {}),
+      ...(utm.utm_term ? { p_utm_term: utm.utm_term } : {}),
+    });
   } catch {
     /* analytics must never affect product UX */
   }
