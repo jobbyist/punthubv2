@@ -305,7 +305,7 @@ function Fixtures() {
   ];
 
   return (
-    <AppShell>
+    <AppShell showAffiliateBanner={false}>
       <PageHeading art="pitch" title={t("title")} subtitle={t("subtitle")} />
 
       <div className="mb-6 flex flex-wrap items-center gap-2 text-xs">

@@ -656,3 +656,8 @@ Five partner documents (delivered privately, not in the repo) and the implementa
 - [x] G1-08: separate consent choices in the first-visit banner. Counsel to confirm.
 - [ ] G2-01: owner to supply evidence that 1xBet may operate in South Africa.
 - [ ] G2-03: owner to supply partner-approved creatives or written permission for Puntr wording.
+
+### Bookmaker gap remediation: measurement, part 1 (4 December 2026)
+- [x] G2-04: site-wide banner records the section it was shown on (homepage bookings before 4 December cover mixed pages).
+- [x] G2-07: one partner banner on fixtures and match pages.
+- [ ] G1-01, G1-04, G1-07, G4-07: database changes, next.
