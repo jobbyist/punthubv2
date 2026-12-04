@@ -612,3 +612,9 @@ Prompt 1 of a 6-prompt pack. Read-only audit; no schema, tracking or analytics d
 
 Privacy and Terms notice versions applied after deploy. Merges use local checks, not GitHub Actions (owner, 4 December).
 Owner check before 14 December: confirm PayFast checkout is switched on, so free members can buy credits.
+
+## Internal Docs and member upload fix (4 December 2026)
+
+- [x] Fix signed-in uploads, post media and reactions blocked by an upload rule (`20261204160000_fix_member_upload_policies.sql`, applied; admin upload verified in a rolled-back test).
+- [x] Admin Internal Docs: folders, search, multi-file upload, file types read from the extension.
+- [ ] File the company documents into Internal Docs.
