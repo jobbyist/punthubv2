@@ -4,9 +4,13 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { PUNT_AI_DAILY_CEILING_USD, PUNT_AI_MONTHLY_CEILING_USD } from "./punt-ai.logic";
-
-export const PUNT_AI_CHAT_NOTICE_VERSION = "2026-12-04-punt-ai-v1";
+import {
+  hasActivePlayRestriction,
+  PUNT_AI_CHAT_NOTICE_VERSION,
+  PUNT_AI_DAILY_CEILING_USD,
+  PUNT_AI_MONTHLY_CEILING_USD,
+} from "./punt-ai.logic";
+import { buildPuntAiPrompts, type PromptFixture } from "./punt-ai-prompts";
 
 type Ctx = { userId: string; supabase: SupabaseClient };
 
@@ -32,36 +36,155 @@ export const getPuntAiStatus = createServerFn({ method: "GET" }).handler(async (
   }
 });
 
-export const getPuntAiChatOptIn = createServerFn({ method: "POST" })
+/** Everything the chat needs when it opens: the data notice, the plan and this member's prompt cards. */
+export const getPuntAiHome = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const { userId } = context as unknown as Ctx;
-    const { data } = await (
-      await admin()
-    )
-      .from("consent_records")
-      .select("granted")
-      .eq("user_id", userId)
-      .eq("purpose", "punt_ai_chat")
-      .order("seq", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-    return { granted: data?.granted === true };
+    const { userId, supabase } = context as unknown as Ctx;
+    const db = await admin();
+    const now = new Date();
+    const [consent, unlimited, pro, balance, profile, restrictions, follows, upcoming, mine] =
+      await Promise.all([
+        db
+          .from("consent_records")
+          .select("granted, notice_version")
+          .eq("user_id", userId)
+          .eq("purpose", "punt_ai_chat")
+          .order("seq", { ascending: false })
+          .limit(1)
+          .maybeSingle(),
+        supabase.rpc("has_entitlement", { p_user: userId, p_entitlement: "unlimited_ai" }),
+        supabase.rpc("has_entitlement", { p_user: userId, p_entitlement: "pro" }),
+        supabase.rpc("credit_balance", { p_user: userId }),
+        db
+          .from("profiles")
+          .select("account_type, posting_paused_until")
+          .eq("id", userId)
+          .maybeSingle(),
+        db
+          .from("responsible_play_restrictions")
+          .select("kind, ends_at")
+          .eq("user_id", userId)
+          .in("status", ["active", "reinstatement_requested"]),
+        db
+          .from("team_follows")
+          .select("team_name")
+          .eq("user_id", userId)
+          .eq("sport", "soccer")
+          .order("created_at", { ascending: true })
+          .limit(10),
+        db
+          .from("fixtures")
+          .select("id, home, away, competition, kickoff_at")
+          .eq("sport", "soccer")
+          .eq("status", "scheduled")
+          .gte("kickoff_at", now.toISOString())
+          .lt("kickoff_at", new Date(now.getTime() + 14 * 86_400_000).toISOString())
+          .order("kickoff_at", { ascending: true })
+          .limit(400),
+        db
+          .from("predictions")
+          .select("id, fixture_id, market")
+          .eq("user_id", userId)
+          .order("seq", { ascending: false })
+          .limit(300),
+      ]);
+
+    const picks = (mine.data ?? []) as { id: string; fixture_id: string; market: string }[];
+    const fixtures: PromptFixture[] = (upcoming.data ?? []).map((f) => ({
+      id: String(f.id),
+      home: String(f.home),
+      away: String(f.away),
+      competition: String(f.competition),
+      kickoffAt: String(f.kickoff_at),
+    }));
+    const upcomingIds = fixtures.map((f) => f.id);
+    const [results, crowd] = await Promise.all([
+      picks.length
+        ? db
+            .from("prediction_results")
+            .select("prediction_id, result, units, settled_at")
+            .in(
+              "prediction_id",
+              picks.map((p) => p.id),
+            )
+        : Promise.resolve({ data: [] }),
+      upcomingIds.length
+        ? db
+            .from("predictions")
+            .select("fixture_id")
+            .in("fixture_id", upcomingIds.slice(0, 150))
+            .limit(2000)
+        : Promise.resolve({ data: [] }),
+    ]);
+    const marketOf = new Map(picks.map((p) => [p.id, p.market]));
+    const settled = (results.data ?? []).map((r) => ({
+      market: marketOf.get(String(r.prediction_id)) ?? "",
+      result: String(r.result),
+      units: Number(r.units ?? 0),
+      settledAt: String(r.settled_at),
+    }));
+    const mineIds = new Set(picks.map((p) => p.fixture_id));
+    const counts = new Map<string, number>();
+    for (const row of crowd.data ?? [])
+      counts.set(String(row.fixture_id), (counts.get(String(row.fixture_id)) ?? 0) + 1);
+    const popular = fixtures
+      .filter((f) => counts.has(f.id))
+      .sort((a, b) => (counts.get(b.id) ?? 0) - (counts.get(a.id) ?? 0));
+
+    const paused =
+      profile.data?.posting_paused_until &&
+      Date.parse(profile.data.posting_paused_until) > now.getTime();
+    const restricted =
+      Boolean(restrictions.error) ||
+      Boolean(paused) ||
+      hasActivePlayRestriction(restrictions.data ?? [], now);
+
+    return {
+      noticeAccepted:
+        consent.data?.granted === true &&
+        consent.data.notice_version === PUNT_AI_CHAT_NOTICE_VERSION,
+      plan:
+        unlimited.data === true
+          ? ("unlimited" as const)
+          : pro.data === true || profile.data?.account_type === "pro"
+            ? ("pro" as const)
+            : ("credits" as const),
+      balance: typeof balance.data === "number" ? balance.data : 0,
+      prompts: restricted
+        ? []
+        : buildPuntAiPrompts({
+            teams: (follows.data ?? []).map((t) => String(t.team_name)),
+            fixtures,
+            openPicks: fixtures.filter((f) => mineIds.has(f.id)),
+            settled,
+            popular,
+            now,
+          }),
+    };
   });
 
-export const setPuntAiChatOptIn = createServerFn({ method: "POST" })
+/** Records that the member has read how PUNT AI data is stored and used, before their first question. */
+export const acceptPuntAiNotice = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .validator((input: unknown) => z.object({ granted: z.boolean() }).parse(input))
-  .handler(async ({ data, context }) => {
+  .handler(async ({ context }) => {
     const { userId } = context as unknown as Ctx;
     const { error } = await (await admin()).from("consent_records").insert({
       user_id: userId,
       purpose: "punt_ai_chat",
-      granted: data.granted,
+      granted: true,
       notice_version: PUNT_AI_CHAT_NOTICE_VERSION,
       source: "account",
     });
     return { ok: !error };
+  });
+
+export const trackPuntAiInsight = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { userId } = context as unknown as Ctx;
+    await (await admin()).from("punt_ai_events").insert({ user_id: userId, kind: "insight_view" });
+    return { ok: true };
   });
 
 export const ratePuntAi = createServerFn({ method: "POST" })
@@ -149,6 +272,7 @@ export const adminPuntAiOverview = createServerFn({ method: "POST" })
       upgradeClicks: count("upgrade_click"),
       harmResponses: count("harm_response"),
       historyDeletions: count("history_deleted"),
+      insightViews: count("insight_view"),
       storedChats: stored.count ?? 0,
     };
   });

@@ -6,6 +6,8 @@ export const SLIP_LIMITS = {
   aiPerDay: 5,
   /** AI reads per 24 h included in Puntr Pro. */
   proAiPerDay: 10,
+  /** Owner admin accounts with the unlimited_ai entitlement. */
+  unlimitedAiPerDay: 1000,
 } as const;
 
 /** Credits for one successful AI read on Pay-As-You-Go. Mirrors credit_prices.slip_analysis. */

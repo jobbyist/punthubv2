@@ -1,5 +1,7 @@
 export const PUNT_AI_MAX_MESSAGE_CHARS = 1_000;
 export const PUNT_AI_LIVE_CREDIT_COST = 2;
+/** The data notice a member accepts before their first PUNT AI question. */
+export const PUNT_AI_CHAT_NOTICE_VERSION = "2026-12-04-punt-ai-v2";
 
 export function normalizePuntAiQuestion(value: string): string {
   return value

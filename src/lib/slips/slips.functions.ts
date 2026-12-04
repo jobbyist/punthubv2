@@ -85,7 +85,7 @@ export const parseSlip = createServerFn({ method: "POST" })
         p_source: data.source,
         p_chars: text.length,
         p_per_minute: SLIP_LIMITS.perMinute,
-        p_per_day: SLIP_LIMITS.perDay,
+        p_per_day: Math.max(SLIP_LIMITS.perDay, access.aiCap),
       } as never,
     );
     if (claimError) throw claimError;
@@ -162,12 +162,16 @@ async function readAccess(
   const paidLive = phaseAt(Date.now()).paidLive;
   // A member who may not transact cannot spend credits.
   const plan = slipPlan({ paidLive, pro: row.pro, balance: row.problem ? 0 : row.balance });
+  const { data: unlimited } = await db.rpc("has_entitlement", {
+    p_user: userId,
+    p_entitlement: "unlimited_ai",
+  });
   return {
     plan,
     balance: row.balance,
     price: row.price,
     aiUsed: row.ai_used,
-    aiCap: aiCapFor(plan),
+    aiCap: unlimited === true && !row.problem ? SLIP_LIMITS.unlimitedAiPerDay : aiCapFor(plan),
   };
 }
 

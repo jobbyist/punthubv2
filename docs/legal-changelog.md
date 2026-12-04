@@ -1,3 +1,9 @@
+## 2026-12-04, PUNT AI switched on; chat storage required; personalised prompts (Privacy and Terms 2026-12-04-punt-ai-v2)
+
+- **What changed:** the owner switched PUNT AI on. Storing and using cleaned questions and answers to improve Puntr's services (including PUNT AI and PFIE) is now a condition of using PUNT AI, replacing the optional tick box. A notice must be accepted before the first question (recorded in `consent_records`, purpose `punt_ai_chat`). Retention stays 12 months; members can still delete. Suggested prompts are built server-side from followed teams and picks; "your numbers" cards never reach an AI service. Owner admin account given unlimited AI access (no member-facing effect).
+- **Pages:** `/privacy`, `/terms` (English and Afrikaans). Pricing, plans and roadmap copy no longer say PUNT AI is planned.
+- **Review `[attorney review]`:** (1) whether storage and service-improvement use can be a condition of the feature under POPIA (consent is not freely given when bundled; consider legitimate interest under s11(1)(f) and the s11(3) right to object); (2) use of chat text for PFIE; (3) personalised prompts as processing of pick history; (4) Afrikaans wording.
+
 ## 2026-12-04, PUNT AI v1 built, switched off (Privacy and Terms 2026-12-04-punt-ai-v1)
 
 - **What changed:** PUNT AI v1 is deployed behind an off switch (admins can test). Scrubbed questions go to Parallel, with unpaid Gemini as backup. Pro included; otherwise 2 credits per delivered answer; no free answers. Analytics per question; optional consent (`punt_ai_chat`) stores scrubbed chat text up to 12 months; history in browser storage, deletable. Closed during a break or self-exclusion; gambling-harm wording gets the helpline.
@@ -136,6 +142,7 @@
 - **Export:** the account data export now includes team follows and the follow log.
 - **Pages:** Privacy (Favourites row renamed "Favourites and followed teams", PFIE learning row), English and Afrikaans; notice version `2026-11-28-team-follows` in migration `20261128080000_team_follows.sql`.
 - **Review `[attorney review]`:** confirm consent as the lawful basis for follows, the public anonymous follower count, admin aggregate analytics, retention of the follow log while the account is open, and the Afrikaans wording.
+
 ## 2026-11-27, simpler sign-up flow (no notice version change)
 
 - **What changed:** the first sign-up screen no longer shows a separate "I am 18 or older" checkbox. The line under the form now reads "By continuing you confirm you're 18 or older, agree to the Terms and have read the Privacy notice." The binding age check is unchanged: the profile step still asks for year of birth and an unticked "I am 18 or older" box plus Terms acceptance before any profile is created, and under-18 sign-ins are still discarded. Marketing consent stays as two separate, unticked, optional boxes.
@@ -171,7 +178,7 @@
 - **Review `[attorney review]`:** confirm the contracting-party and POPIA responsible-party wording, Information
   Officer details/registration, retention of internal support alerts, and the English/Afrikaans translations before
   treating either legal page as approved.
- 
+
 # Legal changelog (for the owner and counsel)
 
 One entry per PR that changes the legal copy or should have. Newest first. "Review" lists what counsel should look
@@ -182,7 +189,6 @@ at. Everything is a draft until approved; approvals are recorded here once given
 - Added service-role-only experiment tables for synthetic persona definitions, read-only browser sessions, fixture research outputs and a capped API budget ledger. The 50 persona records contain no real names, email addresses, phone numbers or account identifiers. The production browser runner is guest/read-only and does not create Auth users, founding memberships, public picks, rewards, referral records or campaign conversion events. Parallel receives public fixture/team/competition context only; no member or customer personal data is sent.
 - No public Privacy or Terms wording changed because this is an internal QA-only dataset and does not collect real member activity. `[attorney review]`: confirm this internal operational telemetry and use of the existing Parallel processor do not require a public notice amendment under POPIA or the existing processor disclosure.
 - The experiment is seeded as paused. No migration has been applied to the live database and no scheduled production runs are enabled by this PR.
-
 
 ## 2026-11-15, Season archive import (PR: feat/season-archive-import), no page changed
 
@@ -219,7 +225,7 @@ at. Everything is a draft until approved; approvals are recorded here once given
 - **Review `[attorney review]`:**
   - Reading bookmakers' public pages automatically: check each site's terms of use (list in
     `src/lib/odds/reference.ts`, `ODDS_SOURCE_DOMAINS` overrides it) and record the provincial licence check.
-  - CLAUDE.md bans odds *comparison* at launch: we show one reference price, never a per-bookmaker table.
+  - CLAUDE.md bans odds _comparison_ at launch: we show one reference price, never a per-bookmaker table.
   - Hollywoodbets 2.10 (approved material only): no bookmaker names or logos next to reference prices.
   - Applying the lower price to "odds unverified" picks after they are posted: is the Terms wording enough notice?
   - Whether a reference price shown to members counts as gambling advertising (it carries no link or brand).
@@ -248,6 +254,7 @@ at. Everything is a draft until approved; approvals are recorded here once given
   feature is unlimited. `pro_cap_annual_pass = 40`. `notice_versions` terms r20 (migration `20261114231000`).
   `[attorney review]`: adding a limit after the pass was sold (4 holders; the limit starts with Pro on 1 Dec, and
   no AI feature had been promised in numbers); consider telling holders by email before 1 Dec.
+
 ## 2026-11-14, Fixtures surfacing and season results backfill (PR: feat/fixtures-and-history), no page changed
 
 - **Product:** the daily PFIE fixture sync now writes each competition as soon as it is verified, in several short
@@ -374,6 +381,7 @@ at. Everything is a draft until approved; approvals are recorded here once given
 - **Product:** 15 quests (13 live; install app and push notifications switch on with the PWA work). Profile completion tracker on `/account`. Quest checklist on the sign-up done screen and `/account`. Admin > Quests review queue; approvals and rejections go to the admin action log.
 - `notice_versions` r14 rows in migration `20261113230000_onboarding_quests.sql`. Cookies, Affiliate disclosure, Refunds: not changed.
 - Review `[attorney review]`: (1) POPIA s11 and the Consumer Protection Act on giving points for turning on marketing email and WhatsApp/SMS: consent must stay voluntary and specific, which is why points are kept if consent is withdrawn; (2) points for social follows/likes and the platforms' own promotion rules (Meta, X and TikTok restrict incentivised likes/follows in some cases); (3) "install the app" and "push on" are reported by the member's device and can't be fully proven; (4) 90-day retention for social usernames.
+
 ## 2026-11-13, Privacy and Terms r13 (PR: rewards catalogue)
 
 - **Terms (`/terms`, 2026-11-13-r13), section 6:** names the catalogue types (OTT vouchers, Pay-As-You-Go credit packs, free Puntr Pro passes, Puntr and sports merchandise, match tickets); redemption opens at launch on 1 December 2026 (preview before); costs and stock may change; how each type is delivered; Pro passes never renew or bill; physical rewards and tickets to SA addresses only; tickets depend on availability and exclude travel; rewards provided by Puntr or partners.
@@ -394,12 +402,14 @@ at. Everything is a draft until approved; approvals are recorded here once given
 - **Data:** the member's email address and a one-time code/link go to Resend, which `/privacy` already lists for sending email. Nothing new is collected or stored by Puntr; codes and addresses are never logged.
 - Security notices are service messages (no unsubscribe), sent for every sign-in change.
 - Privacy, Terms, Privacy choices, Affiliate disclosure, Refunds: reviewed, not changed. Review: none.
+
 ## 2026-11-13, no legal page text changed (PR: admin notifications composer)
 
 - **What was added:** admins can send in-app notifications (the header bell) by hand to all members, Founding Members only or one member, with an optional link and schedule, see read counts and withdraw a notice. Founding-only notices are hidden from other members by the database.
 - **Data:** no new personal data. The admin who sent each notice is recorded for the admin action log; read state was already stored.
 - `/privacy` already covers this under "Account administration" ("messages we send you"). Terms, Privacy choices, Affiliate disclosure and Refunds: not changed.
 - Review: none. Marketing-style notices in the bell are in-app only; email still follows the opt-in rules.
+
 ## 2026-11-13, no legal page text changed (PR: Annual Pass bank transfers)
 
 - **What was added:** admins can record Founding Annual Pass payments made by bank transfer (EFT) and match them to a member. They count toward the 20-pass cap, so the public counter shows 16/20 after the 4 transfers the owner confirmed.
@@ -453,6 +463,7 @@ at. Everything is a draft until approved; approvals are recorded here once given
 
 - The explainer video is now served from Supabase Storage (a public `media` bucket) instead of a YouTube embed, on the home page and `/about`. No YouTube request or cookie is made; the file only downloads when a visitor presses play. Supabase is already a listed processor, so Privacy §6 is unchanged.
 - Tipster Support copy (from #57) toned down to match the copy rules: "monetise their knowledge" and "long winning streaks" are replaced with "recognise verified Tipsters with a consistent track record", and every mention says it is planned, not available yet, that points have no cash value and that it never affects rankings. Review: the planned transfer of PuntPoints between members still needs Terms §6 and attorney sign-off before it is built `[attorney review]`.
+
 ## 2026-11-06, Privacy `2026-11-06-r10` (PR: account deletion erases member details; survey retention)
 
 - **Gap fixed:** deleting an account anonymises the profile row but keeps it (pick chain), so the optional `member_details` (first/last name, phone, date of birth, province) were NOT removed. `anonymise_account()` now deletes that row. The authenticated role loses `DELETE` on `member_details` (erasure is server-side).
@@ -619,12 +630,12 @@ Brought the pages in line with the platform as built through PRs #18 to #27.
   need the pass position before it goes on sale.
 
 ## 6 Nov 2026: forms to support, member details, Founding-only survey, campaign email
+
 - Every public form now also writes to `form_submissions` and emails support@puntr.co.za. Contact form: name, email, subject, message. Privacy request: email and request type (details stay in the database). Survey: member number, rating, Annual Pass answer. Pages: `/privacy` (what we collect, who receives it) [attorney review].
 - New private table `member_details` (first and last name, mobile, date of birth, province), optional, member and admins only, never on public profiles. Pages: `/privacy` [attorney review].
 - Survey is for Founding Members only, stores structured answers and Annual Pass interest. R500 OTT voucher draw rules and closing date still to be published [attorney review].
 - One-off marketing email about the Founding Member Annual Pass, sent only to people who opted in, with unsubscribe. Pages: `/privacy`, `/refunds` (Annual Pass is prepaid, no auto-renewal; checkout not live yet) [attorney review].
 - Email sender is now Puntr - South Africa <support@puntr.co.za> through Resend (processor already disclosed).
-
 
 ## 6 November 2026 — South African English and plain-language review
 
@@ -634,38 +645,47 @@ Brought the pages in line with the platform as built through PRs #18 to #27.
 - **Counsel review:** Please review the wording refinements alongside the existing draft legal notices before approval.
 
 ## 8 Nov 2026: rewritten Founding Member emails and support inbox alerts
+
 - **Emails (marketing, opted-in members only, one send per address, unsubscribe in every one):** welcome, launch checklist, Annual Pass offer, Founding Member survey (links to `/feedback`), referral invitation and launch countdown, all rewritten to match the live product (confirm email first, Annual Pass is reserve-then-pay by PayFast link within 48 hours, 1 December 2026 launch, football first). The referral email says referral bonus PuntPoints are "coming soon" and does not promise earnings. The survey email does not mention the R500 voucher draw because its rules are not yet published. No new processor or tracker; links carry `utm_` tags only, never personal data.
 - **Support inbox alerts (support@puntr.co.za):** now also sent when a Founding spot is claimed (number, name, username, email), when an Annual Pass is reserved (name, email, pay-by time), when a survey is submitted (now includes the free-text comment, price view, username and whether follow-up is allowed) and when a prediction is reported. Each alert is sent once; the only thing stored for that is a dedupe key in `form_submissions`.
 - **Pages to check `[attorney review]`:** `/privacy` (support inbox receives these alerts; survey comment now included in the alert), `/affiliate-disclosure` and `/terms` (referral wording stays "coming soon"). No legal page text changed in this PR.
 - **Sending limits:** Resend's free plan allows 100 emails a day, so the senders stop at `EMAIL_DAILY_CAP` (default 90) and continue on the next run.
 
 ## 9 Nov 2026: Newsroom articles
+
 - What changed: the three Newsroom articles were rewritten in full (author Michael C., publish dates 6, 7 and 8 Nov 2026) and the Newsroom pages now render them. No new data is collected, stored or sent.
 - Pages: none of `/terms`, `/privacy`, `/cookies`, `/affiliate-disclosure` or `/refunds` needed changing.
 - Counsel should look at: the Annual Pass article (R299 once-off, R99/month comparison, "saves R889", no auto-renewal) and the roadmap article ("not launching with" list, PuntPoints never cash). `[attorney review]`
 
 ## 9 Nov 2026: Default share image
+
 - What changed: a new default Open Graph / Twitter image (`/og/puntr.png`) with the brand line, "18+ | T&Cs apply | Helpline 0800 006 008". No data collected; no legal page changed.
 
 ## 9 Nov 2026: Sign-up confirmation wording
+
 - What changed: the post-sign-up card no longer says "Post your first pick before kick-off" (the platform is not live until 1 Dec 2026). It now states the launch date. CTA changed from "See predictions" to "See the roadmap". No legal page changed; this removes a claim the product did not match.
 
 ## 9 Nov 2026: Pre-launch copy sweep
+
 - What changed: copy on home, community, predictions, how-it-works, Founding, pricing, rewards, matchday gate and sign-up now states that picks, the leaderboard and rewards open at launch on 1 Dec 2026, instead of implying they are live. Home hero now carries the owner's campaign positioning. No data collection changed; no legal page text changed. List of strings to flip at launch: `docs/launch-day-copy.md`.
 
 ## 9 Nov 2026: Annual Pass PayFast short links
+
 - What changed: the Annual Pass payment redirect now also accepts PayFast's own short-link domain `payf.st` (https only). No new processor, no data collected, no legal page changed; PayFast was already the stated processor.
 
 ## 11 Nov 2026: Practice Mode and the R500 OTT voucher draw rules
+
 - What changed: new `/practice` page for Founding Members (fictional league, practice points, demo rewards with masked DEMO codes, Practice Graduate badge). Practice data lives in separate `practice_*` tables, is never public (except username on the practice leaderboard), never converts to PuntPoints and is deleted with the account (`anonymise_account` updated). The draw rules are now published on `/feedback`: Founding Members only, 18+, must have tried Practice Mode at least once and submitted the survey with the draw box ticked, one entry each, closes when Puntr goes live on Tuesday 1 December 2026, one winner picked at random with a witness, announced by username and Founding number on puntr.co.za and socials, told by email or phone, R500 OTT voucher with no cash alternative. A Founding Member email (`founding-practice-1`) invites members to try Practice Mode, then leave feedback.
 - Pages changed: `/privacy` (new Practice Mode row, version 2026-11-11-r11), `/terms` (section 6: practice points have no value; version 2026-11-11-r11), `/feedback` (draw rules). `notice_versions` rows added in migration `20261111213000_practice_mode.sql`. `/cookies`, `/affiliate-disclosure` and `/refunds` unchanged: no new tracker, processor or cookie.
 - Counsel should look at (owner says no review is needed; marked per project rules `[attorney review]`): the draw is a promotional competition (Consumer Protection Act s36 and the National Gambling Act "free-to-enter" position); retention of practice data; the winner being published by username and Founding number.
 - Staff exclusion line and "we may pick another winner" were added to the rules as standard terms, so the owner should confirm them.
 
 ## 11 Nov 2026: Draw admin screen
+
 - What changed: admin-only `/admin` Draw tab to run the R500 OTT voucher draw (lists valid entries, picks one winner at random through a service-role-only database function, records witness and result in `practice_draw_log`). It cannot run before the draw closes (Tue 1 Dec 2026, 00:00 SAST). The winner's email and phone are shown to admins only; the announcement uses username and Founding number only, as the published rules say. No new data is collected and no legal page changed.
 
 ## 13 Nov 2026 (evening): missing database privileges fixed (migration 20261113180000)
+
 - What changed: table privileges only. Signed-in members can now read their own notifications and ID-check status (the policies already limited them to their own rows), and the server can write notifications and save newsroom articles. TRUNCATE, REFERENCES and TRIGGER removed from client roles on every table.
 - Pages: none. Nothing new is collected, stored, shown or sent; the product now does what the pages already describe.
 
@@ -686,37 +706,43 @@ Brought the pages in line with the platform as built through PRs #18 to #27.
 - Pages: none changed. Business contact details of third-party organisations are stored. `[attorney review]`: whether `/privacy` should say Puntr keeps business contact details of organisations it corresponds with (POPIA covers named individuals at them); the opt-out line in B2B outreach (ECTA s45); sender identity "Michael from Puntr" / "Puntr Partners" for Puntr (Pty) Ltd.
 
 ## 2026-11-14: Founding Annual Pass close date moved to 30 November 2026 (migration 20261114170000)
+
 - What changed: the Annual Pass offer (first 20 founding members, R299 once-off, 12 months of Puntr Pro from 1 December) now closes at 23:59 SAST on 30 November 2026 instead of 16 November 2026 (owner decision, 14 Nov). Cap, price, hold period and benefits are unchanged. `annual_pass_offer()` and `claim_annual_pass()` carry the new deadline; the claim card, Founding copy, admin label and the expiry email use it.
 - Pages: `/terms` (version 2026-11-14-r19, English and Afrikaans), `/refunds` (English and Afrikaans), Founding claim copy. New `notice_versions` row: terms 2026-11-14-r19.
 - Counsel should look at `[attorney review]`: extending a stated offer period after it was published (members who saw "16 November"); the owner has decided this and the change only extends the period.
 - Note: the scheduled Annual Pass promotion emails still stop at 15 November. They were not extended.
 
 ## 2026-11-14: PAYG credit packs through PayFast built (migration 20261114200000), switched off
+
 - What changed: code and database for buying credit packs (R25, R60, R120) through PayFast. `payment_orders` stores the member, pack, amount and status; credits are granted on a verified PayFast notification. No personal information is sent to PayFast. Nothing is live: `payments_enabled` is false. One credit price list (AI preview 5, deep stats 2, match insight 2) now matches `/pricing` in the database.
 - Pages: none changed yet, because the product does not take payments yet. `[attorney review]` before the switch is turned on: `/terms` (purchase and credit terms), `/privacy` (PayFast as operator, payment records kept), `/refunds` (credits are not refundable as cash; unused credits and failed payments), `/pricing` ("planned" wording) and the Privacy choices page. Prices are shown in rand; Puntr is not VAT-registered.
 - New processor: PayFast (payments). The owner decides under their compliance policy; it is not enabled by this change.
 
-
 ## 11 Nov 2026: Draw terms confirmed by owner
+
 - What changed: no copy change. The owner confirmed (11 Nov 2026, 21:53 SAST) the two terms already published on /feedback: Puntr team members and their immediate family cannot enter, and if the winner cannot be reached Puntr may select another winner. The Draw admin screen is documented separately.
 - Pages changed: none. No new data is collected; no legal page text changed. Counsel retroactive review remains optional per the owner.
 
 ## 28 Nov 2026: Sponsored units, interstitial advertisements and ad-free Puntr Pro (migration 20261128300000)
+
 - What changed: live affiliate partners (Hollywoodbets, 1xBet) now appear in sponsored banners, feed cards and text links in the Newsroom (list and articles) and Teams directory, plus a rare full-screen advertisement between page loads (from the 3rd page view, then every 4th, at least 3 minutes apart, at most 3 per visit, closes itself after 8 seconds, can be closed at once, never on sign-up, payment, help or legal pages, and only after the cookie banner is answered). Every unit is labelled "Sponsored" or "Advertisement", carries 18+, T&Cs and the helpline (`<RgNotice />`), and is hidden from Puntr Pro members, visitors who have not confirmed 18+, and members on a break. Admins manage partner-approved creatives in Admin > Affiliates; a creative cannot be switched on without a recorded partner approval date. Views, clicks and closes are counted anonymously (no account, browser ID, IP or device ID), only with Affiliate tracking consent, and pruned after 90 days. Ad-free browsing is a Puntr Pro entitlement.
 - Pages: `/privacy` (Affiliate tracking row, version 2026-11-28-ads), `/cookies` (two session keys: `puntr:affiliate-age-confirmed`, `puntr:ads:overlay`; tracking r4), `/terms` section 10 (Pro includes ad-free browsing, r26), `/affiliate-disclosure` (labels, approved creatives, interstitial, Pro ad-free), English and Afrikaans. `/refunds` unchanged. New `notice_versions` rows in the migration.
 - Counsel should look at `[attorney review]`: whether full-screen gambling advertisements between page loads fit the provincial advertising rules and the NGB/ASA codes; the neutral default unit copy ("Sign up at {partner}", "Set a budget before you play", "18+ only. New customers. T&Cs apply.") when a partner has not supplied approved copy; 1xBet's licence position for South African placements (recorded in Admin > Affiliates as a Curaçao licence).
 
 ## 29 Nov 2026: Homepage "Watch the video" now plays a YouTube Short (no migration)
+
 - What changed: the hero button no longer plays the Supabase-hosted MP4. It opens a modal that loads a YouTube Short (video ID 4hfiwWrwprw) through the privacy-enhanced domain youtube-nocookie.com, autoplaying on click. Nothing from YouTube loads on page view; the iframe is created only after the visitor presses the button. The About page still uses the Supabase video. No Puntr data is sent; YouTube/Google may set storage and receive the visitor's IP address once the player loads.
 - Pages: `/privacy` section 6 (Google/YouTube named as a processor-style third party, only on click), `/cookies` (new "Video (only when you press play)" section), English and Afrikaans. "Last updated" and the `notice_versions` rows were not bumped in this PR. `[attorney review]`: whether clicking to play counts as consent for the YouTube player's storage, or whether a consent-record entry is wanted, and whether the notice version should be bumped (a `notice_versions` migration was left for the owner to approve).
 - New third party: YouTube (Google). The owner decides under their compliance policy.
 
 ## 29 Nov 2026: R500 OTT voucher draw now closes 14 December 2026, winners announced 15 December (no migration)
+
 - What changed (owner decision, 29 Nov): draw entries close at 23:59 SAST on 14 December 2026 (was 31 December), winners are announced on 15 December 2026. Three winners, R500 OTT voucher each, are unchanged. The homepage top bar, `/feedback` draw rules, Founding page, Practice page and admin Draw tab (English and Afrikaans where they exist) and `DRAW_CLOSES_AT` now agree. The Annual Pass deadline (31 December) is a separate offer and was not changed.
 - Pages: homepage top bar, `/feedback` rules, `/founding`, `/practice`. `/terms`, `/privacy`, `/cookies`, `/refunds` not changed. No `notice_versions` row added.
 - `[attorney review]`: (1) the close date moves EARLIER than the 31 December published on 28 Nov: counsel should confirm this is acceptable for entrants who relied on it. (2) The owner also described a second entry route (new members sign up and share a referral link on an Instagram/TikTok story; the most new members referred wins). It is NOT built and is NOT in the published rules, and the draw logic still admits only Founding Members with active Puntr Pro. Nothing here promises it. Before it is advertised, the rules, eligibility, fraud rules, tie-break and legal copy must be written and built. (3) Winner announcement date added to the rules.
 
 ## 30 Nov 2026: Launch-day alignment: draw tracks, referral entry, founder credits, phases (migration 20261130200000, NOT yet applied)
+
 - What changed (owner decisions, 30 Nov): (1) Founding sign-ups close at go-live; site copy switches by itself at 00:00 SAST on 1 Dec (`src/lib/phase.ts`). (2) The draw no longer requires Puntr Pro (Pro opens 14 Dec, so a Pro-only draw could have no entrants) and the database draw function now closes 14 Dec (it still said 31 Dec). (3) Two entry routes: Founding Members (Practice pick + survey, random) and other members (share the referral link on an Instagram and/or TikTok story, register the entry on `/referrals`; ranked by qualified referrals). Three winners (owner decision, 30 Nov 20:21): the two top referrers plus one random Founding entry; a track that cannot fill its places hands them to the other. (4) Founding Members receive 30 PAYG credits on the 1st of every month at 00:00 SAST from 1 Dec (daily job, once per SAST month). (5) Puntr Pro, PAYG credits (Wallet) and AI features open 14 Dec; Annual Pass open to every member until 31 Dec, starting when Pro opens. (6) One-off launch-day email to every Founding Member at 09:00 SAST.
 - Pages: `/terms` (Annual Pass eligibility and start date, new bullets for Wallet/founder credits and the prize draw), `/refunds` (Annual Pass eligibility, start, deadline; the old "30 November" and "Founding Members" text removed), `/feedback` draw rules (EN and AF), `/founding`, `/pricing`, `/about`, `/referrals`, home hero, join confirmation. `/privacy` (new row for the referral-entry handle or story link, up to 300 characters, and a paragraph on the one-off launch-day email to every Founding Member regardless of marketing consent), English and Afrikaans, plus Afrikaans `/terms` and `/refunds`. `/cookies`, `/affiliate-disclosure` unchanged (no new cookie or tracker). `notice_versions` rows `2026-11-30-r27-launch-day-draw-referral` (terms, privacy) are in the migration.
 - `[attorney review]`: (a) the definition of a qualified referral (new member, signed up with the link from go-live to 23:59 SAST 14 Dec, email confirmed, not banned or synthetic), the random tie-break and disqualification for fake or automated entries are product defaults, not owner-approved terms. (b) The referral track ranks entrants by sign-ups, a skill-free contest element: confirm it fits the Consumer Protection Act promotion rules and that no purchase is required. (c) Instagram, TikTok and Facebook promotion rules: no Facebook timeline sharing or tagging, and the "not sponsored, endorsed or administered by" line is on the rules and the entry form. (d) The launch-day email goes to every Founding Member whether or not they ticked marketing consent, as a message about their own membership; unsubscribes are honoured. (e) Founder credits have no stated expiry and no end date for the monthly grant. (f) Annual Pass wording "starting when Puntr Pro opens" replaces "starting 1 December". (g) Afrikaans legal text is a translation; the English version governs.

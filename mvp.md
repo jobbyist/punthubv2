@@ -52,6 +52,14 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 4 December 2026 (PUNT AI v2)
+
+- New PUNT AI mark and logo, redesigned edge tab, chat and admin tab.
+- Personalised prompt cards from followed teams, picks and fixtures; free "your numbers" cards that never reach an AI service. Context leads with teams named in the question.
+- Chat storage and service-improvement use is now a condition of use, accepted on first use. `[attorney review]`
+- Owner admin account: Pro plus unlimited AI access (`unlimited_ai`). Provider spend ceiling unchanged.
+- PUNT AI switched on by the owner. Follow-up: owner test, then release pop-up, Newsroom article and email (screenshot approval).
+
 ### 28 November 2026 (motion, PWA and onboarding pass)
 
 - **PWA signed-out start:** session bootstrap can no longer hang (4 s timeout, never rejects), the service worker falls back to the offline page after 15 s on a stalled navigation, and the controllerchange reload is guarded. `/discover` now has a guest start (how it works in three steps, Join/Sign-in primary) for signed-out PWA visitors only; the website is unchanged.
