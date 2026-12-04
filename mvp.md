@@ -563,6 +563,6 @@ The PR #493 and #494 migrations were applied to production. The latest productio
 | Teams: remove favourite teams, surface follows only | Built on `mvp/launch`, carry-over applied | 8 Dec |
 | Soweto derby 12 Dec: fixture, onboarding email sequence and derby promo | Planned; no send before owner sees copy | 9 Dec |
 | Code quality: clear all typecheck and lint errors | Planned, after implementation | 14 Dec |
-| Quota guard: enforce Resend and Parallel claims | Code on `mvp/launch`; Resend price migration not yet applied | 5 Dec |
+| Quota guard: enforce Resend and Parallel claims | Resend price migration applied 4 Dec; code on `mvp/launch` awaiting merge | 5 Dec |
 
 Excluded by owner: social login providers; leaked password protection stays off until implemented in the codebase.
