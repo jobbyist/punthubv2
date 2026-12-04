@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
@@ -8,15 +8,15 @@ import { adminPuntAiOverview, adminSetPuntAiEnabled } from "@/lib/punt-ai-member
 
 export function PuntAiAdmin() {
   const { t } = useTranslation("punt-ai");
-  const load = useCallback(() => adminPuntAiOverview(), []);
-  const { data, reload } = useAsync(load);
+  const [version, setVersion] = useState(0);
+  const { data } = useAsync(() => adminPuntAiOverview(), [version]);
 
   if (!data) return <p className="text-sm text-muted-foreground">{t("admin.loading")}</p>;
 
   const toggle = async () => {
     const result = await adminSetPuntAiEnabled({ data: { enabled: !data.enabled } });
     if (!result.ok) toast.error(t("admin.saveFailed"));
-    reload();
+    setVersion((v) => v + 1);
   };
 
   const stats: [string, string | number][] = [

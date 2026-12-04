@@ -51,7 +51,7 @@ export const getPuntAiChatOptIn = createServerFn({ method: "POST" })
 
 export const setPuntAiChatOptIn = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => z.object({ granted: z.boolean() }).parse(input))
+  .validator((input: unknown) => z.object({ granted: z.boolean() }).parse(input))
   .handler(async ({ data, context }) => {
     const { userId } = context as unknown as Ctx;
     const { error } = await (await admin()).from("consent_records").insert({
@@ -66,7 +66,7 @@ export const setPuntAiChatOptIn = createServerFn({ method: "POST" })
 
 export const ratePuntAi = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
+  .validator((input: unknown) =>
     z
       .object({ usageId: z.string().uuid(), rating: z.union([z.literal(1), z.literal(-1)]) })
       .parse(input),
@@ -155,7 +155,7 @@ export const adminPuntAiOverview = createServerFn({ method: "POST" })
 
 export const adminSetPuntAiEnabled = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => z.object({ enabled: z.boolean() }).parse(input))
+  .validator((input: unknown) => z.object({ enabled: z.boolean() }).parse(input))
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context as unknown as Ctx;
     const { data: allowed } = await supabase.rpc("is_admin");
