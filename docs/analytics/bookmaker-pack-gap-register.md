@@ -1,6 +1,6 @@
 # Bookmaker partnership pack: gap register
 
-Owner instruction (4 Dec 2026): record gaps after each prompt; address them all after prompt 6. Nothing below is fixed yet.
+Owner instruction (4 Dec 2026): record gaps after each prompt; address them all after prompt 6. 40 open as of 4 December; the Status column shows what has changed since.
 
 ## Prompt 1: analytics and audience audit
 
