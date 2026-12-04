@@ -91,7 +91,12 @@
     "actions": "Aksies onder antwoorde (hierdie maand)",
     "action": "Aksie",
     "shown": "Gewys",
-    "pressed": "Gedruk"
+    "pressed": "Gedruk",
+    "sponsors": "Geborgde kaarte in gesprek",
+    "sponsorsHelp": "Wys net advertensies met die punt-ai-chat-plasing in Affiliates, nooit 1xBet nie. Kry eers die vennoot se skriftelike goedkeuring.",
+    "sponsorsConfirm": "Het jy skriftelike goedkeuring van elke vennoot met 'n punt-ai-chat-advertensie?",
+    "sponsorsOn": "Skakel geborgde kaarte aan",
+    "sponsorsOff": "Skakel geborgde kaarte af"
   },
   "hero": {
     "title": "Wat gaan ons ontleed?",
@@ -344,5 +349,10 @@
       "no_sources": "Ons kon nog nie betroubare bronne vind nie. Jy is nie gehef nie.",
       "unavailable": "Die verslag kon nie oopmaak nie. Probeer weer."
     }
+  },
+  "sponsor": {
+    "label": "Advertensie",
+    "dismiss": "Sluit advertensie",
+    "terms": "Advertensie · 18+ · Bepalings en voorwaardes geld"
   }
 }

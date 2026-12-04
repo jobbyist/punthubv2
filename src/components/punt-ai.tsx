@@ -21,6 +21,8 @@ import type { TFunction } from "i18next";
 import { PuntAiFeedback } from "@/components/punt-ai-feedback";
 import { PuntAiLogo, PuntAiMark } from "@/components/punt-ai-logo";
 import { PuntAiRatingReply } from "@/components/punt-ai-rating-reply";
+import { PuntAiSponsor } from "@/components/punt-ai-sponsor";
+import { sponsorFollows } from "@/lib/punt-ai-actions";
 import { PuntAiActions } from "@/components/punt-ai-actions";
 import { PuntAiNotch } from "@/components/punt-ai-notch";
 import { MatchHero, QuickQuestions } from "@/components/punt-ai-quick";
@@ -68,6 +70,8 @@ type Msg = {
   /** A gambling-harm reply. */
   quiet?: boolean | undefined;
   fresh?: boolean;
+  /** A sponsored card may follow this answer, in this visit only. */
+  sponsorTurn?: number | undefined;
 };
 
 const historyKey = (userId: string) => `puntr:punt-ai:history:${userId}`;
@@ -203,7 +207,9 @@ export function PuntAI() {
     if (!id || messages.length === 0) return;
     writeStore(
       historyKey(id),
-      JSON.stringify(messages.slice(-MAX_STORED).map((m) => ({ ...m, fresh: false }))),
+      JSON.stringify(
+        messages.slice(-MAX_STORED).map((m) => ({ ...m, fresh: false, sponsorTurn: undefined })),
+      ),
     );
   }, [messages]);
 
@@ -323,6 +329,7 @@ export function PuntAI() {
             followups: result.followups,
             quiet: result.quiet,
             fresh: true,
+            sponsorTurn: sponsorFollows(answered.current + 1) ? answered.current + 1 : undefined,
           });
           answered.current += 1;
           const since = Date.now() - Number(readStore(FEEDBACK_KEY) ?? 0);
@@ -611,6 +618,15 @@ export function PuntAI() {
                 {message.usageId && message.rating && (
                   <PuntAiRatingReply usageId={message.usageId} rating={message.rating} />
                 )}
+                {message.sponsorTurn !== undefined &&
+                  home?.sponsors === true &&
+                  home.plan === "credits" &&
+                  !home.quiet &&
+                  !home.proCheaper &&
+                  home.balance >= PUNT_AI_LIVE_CREDIT_COST * 2 &&
+                  !pending &&
+                  !message.upgrade &&
+                  !thread.some((m) => m.quiet) && <PuntAiSponsor turn={message.sponsorTurn} />}
               </div>
             </div>
           ),

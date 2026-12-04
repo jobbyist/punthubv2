@@ -72,3 +72,6 @@ export function kickoffCalendar(m: {
     "END:VCALENDAR",
   ].join("\r\n");
 }
+
+/** A sponsored card follows the 3rd answer of a visit and the 8th: every 5th after the first, two at most. */
+export const sponsorFollows = (answer: number) => answer === 3 || answer === 8;

@@ -4,6 +4,12 @@
 - **Pages:** `/terms` (English and Afrikaans). `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure`: nothing needed.
 - **Review `[attorney review]`:** (1) whether "Confidence Score" and "Leans <team>" could be read as a tip; (2) Afrikaans.
 
+## 2026-12-05, PUNT AI 1.3.1 stage 4: sponsored cards in chat, switched off (Affiliate disclosure)
+
+- **What changed:** an admin-switched card can appear after the 3rd and 8th answer of a visit for 18+ attested members without Pro, not on a break, never after a gambling-harm message, not targeted on typed content, counted only with Affiliate tracking consent. Off, and no creative has the placement. 1xBet is excluded.
+- **Pages:** `/affiliate-disclosure` (English and Afrikaans; it has no notice version). Privacy and Cookies: existing affiliate counting wording covers it.
+- **Review `[attorney review]`:** (1) gambling advertising inside an AI chat; (2) partner terms (Hollywoodbets written approval before switching on); (3) Afrikaans.
+
 ## 2026-12-05, PUNT AI 1.3.1 stage 3: paid match write-ups (Terms and Privacy 2026-12-05-punt-ai-writeups)
 
 - **What changed:** researched write-up per upcoming football match. 2 credits, or Pro fair use. Charged only on delivery; unlock kept per member; one shared write-up per match and language, refreshed after 24 hours before kick-off. New record: which member unlocked which match. Only teams, competition and date go to the research and writing providers. The data notice acceptance used for chat is not required, since the member types nothing.

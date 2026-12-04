@@ -460,6 +460,7 @@ export const AD_PLACEMENTS = [
   "teams-grid",
   "bookmakers-list",
   "interstitial",
+  "punt-ai-chat",
 ] as const;
 
 /** Untyped handle: the creatives tables arrive with migration 20261128300000. */

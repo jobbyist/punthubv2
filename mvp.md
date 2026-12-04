@@ -718,7 +718,7 @@ Mirrors Admin > Platform Updates. Match write-ups are paid with PAYG credits or 
 - [x] Match-aware chat, Ask PUNT AI bottom sheet, analytics drawer, notch and /punt-ai
 - [x] Contextual actions and admin figures
 - [x] Paid match write-ups (2 credits or Pro fair use)
-- [ ] Sponsored units in chat (partner and legal decisions first) [attorney review]
+- [x] Sponsored units in chat built, switched off (awaiting Hollywoodbets written approval and an approved punt-ai-chat creative) [attorney review]
 - [ ] Promo video reel
 
 ### 5 December 2026: onboarding email hardening (Platform Updates 944)
