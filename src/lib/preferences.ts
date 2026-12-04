@@ -21,23 +21,34 @@ export const FAVOURITE_SPORTS = [
 export const MAX_FAVOURITES = 10;
 
 export async function fetchFavourites(userId: string): Promise<Favourites> {
-  const { data, error } = await supabase
-    .from("member_preferences")
-    .select("sports, competitions, teams")
-    .eq("user_id", userId)
-    .maybeSingle();
-  if (error) throw error;
-  return data ?? EMPTY_FAVOURITES;
+  const [preferences, follows] = await Promise.all([
+    supabase
+      .from("member_preferences")
+      .select("sports, competitions")
+      .eq("user_id", userId)
+      .maybeSingle(),
+    // Followed teams are the only source of a member's teams.
+    supabase.from("team_follows").select("team_name").eq("user_id", userId).eq("sport", "soccer"),
+  ]);
+  if (preferences.error) throw preferences.error;
+  if (follows.error) throw follows.error;
+  return {
+    sports: preferences.data?.sports ?? [],
+    competitions: preferences.data?.competitions ?? [],
+    teams: (follows.data ?? []).map((row) => row.team_name),
+  };
 }
 
-export async function saveFavourites(userId: string, f: Favourites): Promise<void> {
+export async function saveFavourites(
+  userId: string,
+  f: Pick<Favourites, "sports" | "competitions">,
+): Promise<void> {
   const clean = (xs: string[]) =>
     Array.from(new Set(xs.map((x) => x.trim()).filter(Boolean))).slice(0, MAX_FAVOURITES);
   const { error } = await supabase.from("member_preferences").upsert({
     user_id: userId,
     sports: clean(f.sports),
     competitions: clean(f.competitions),
-    teams: clean(f.teams),
   });
   if (error) throw error;
 }

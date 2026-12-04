@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { profileCompletion, summariseQuests, type Quest } from "./quests";
+import {
+  KICKOFF_QUESTS,
+  profileCompletion,
+  splitKickoff,
+  summariseQuests,
+  type Quest,
+} from "./quests";
 
 const q = (code: string, points: number, extra: Partial<Quest> = {}): Quest => ({
   code,
@@ -63,5 +69,18 @@ describe("profileCompletion", () => {
     });
     expect(half.percent).toBe(13);
     expect(half.items.filter((i) => !i.done).map((i) => i.key)).toContain("avatar");
+  });
+});
+
+describe("splitKickoff", () => {
+  it("keeps the 150-point profile quest in the Kickoff Quests, in the defined order", () => {
+    const { kickoff, other } = splitKickoff([
+      { code: "follow_x" },
+      { code: "follow_team" },
+      { code: "complete_profile" },
+    ]);
+    expect(kickoff.map((row) => row.code)).toEqual(["complete_profile", "follow_team"]);
+    expect(other.map((row) => row.code)).toEqual(["follow_x"]);
+    expect(KICKOFF_QUESTS.find((quest) => quest.code === "complete_profile")?.points).toBe(150);
   });
 });

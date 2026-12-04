@@ -1,3 +1,4 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { Link } from "@tanstack/react-router";
 import {
   AtSign,
@@ -9,6 +10,10 @@ import {
   MessageCircle,
   ShieldCheck,
   Smartphone,
+  Star,
+  Store,
+  Swords,
+  Target,
   UserRoundCheck,
   Users,
   type LucideIcon,
@@ -18,15 +23,19 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { useSession } from "@/components/session";
+import { BookmakerPicker } from "@/components/onboarding/bookmaker-picker";
 import { SocialIcon } from "@/components/social-links";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { supabase } from "@/integrations/supabase/client";
 import { points } from "@/lib/format";
 import { notifyPointsChanged } from "@/lib/rewards-data";
 import {
   claimDeviceQuest,
+  isKickoffQuest,
   loadQuests,
   runningInstalled,
+  splitKickoff,
   startQuest,
   submitQuest,
   type QuestRow,
@@ -52,6 +61,11 @@ const ICON: Record<string, LucideIcon> = {
   whatsapp_updates: MessageCircle,
   push_notifications: BellRing,
   install_app: Smartphone,
+  install_pwa: Smartphone,
+  follow_team: Star,
+  select_bookmaker: Store,
+  first_prediction: Target,
+  duel_vote: Swords,
   refer_friend: Users,
 };
 
@@ -68,10 +82,12 @@ export function QuestsChecklist({ compact = false }: { compact?: boolean }) {
   const reload = useCallback(async () => {
     if (!profile) return;
     try {
+      const matchday = await (supabase as unknown as SupabaseClient).rpc("kickoff_quests_sync");
       const r = await loadQuests(profile.id);
       setSummary(r.summary);
-      if (r.newlyAwarded > 0) {
-        toast.success(t("awarded", { points: points(r.newlyAwarded) }));
+      const added = r.newlyAwarded + (typeof matchday.data === "number" ? matchday.data : 0);
+      if (added > 0) {
+        toast.success(t("awarded", { points: points(added) }));
         notifyPointsChanged();
       }
     } catch {
@@ -94,7 +110,9 @@ export function QuestsChecklist({ compact = false }: { compact?: boolean }) {
   const pct = summary.total ? Math.round((summary.done / summary.total) * 100) : 0;
   const quests = summary.rows.filter((r) => r.rewarded !== false);
   const visits = summary.rows.filter((r) => r.rewarded === false && r.action_url);
-  const rows = compact ? quests.filter((r) => r.status !== "verified").slice(0, 6) : quests;
+  const groups = splitKickoff(quests);
+  const kickoff = compact ? groups.kickoff.filter((r) => r.status !== "verified") : groups.kickoff;
+  const other = compact ? [] : groups.other;
 
   return (
     <section className="card-surface mt-6 overflow-hidden" aria-labelledby="quests-title">
@@ -131,10 +149,22 @@ export function QuestsChecklist({ compact = false }: { compact?: boolean }) {
         </p>
       </div>
       <ul className="divide-y divide-border">
-        {rows.map((r) => (
+        {kickoff.map((r) => (
           <QuestItem key={r.code} row={r} onChange={() => void reload()} />
         ))}
       </ul>
+      {other.length > 0 && (
+        <>
+          <h3 className="border-y border-border bg-muted px-4 py-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+            {t("more")}
+          </h3>
+          <ul className="divide-y divide-border">
+            {other.map((r) => (
+              <QuestItem key={r.code} row={r} onChange={() => void reload()} />
+            ))}
+          </ul>
+        </>
+      )}
       {visits.length > 0 && (
         <div className="border-t border-border p-4">
           <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
@@ -185,6 +215,9 @@ function QuestItem({ row, onChange }: { row: QuestRow; onChange: () => void }) {
   const social = SOCIAL[row.code];
   const Icon = ICON[row.code] ?? AtSign;
   const done = row.status === "verified";
+  const kickoffCode = isKickoffQuest(row.code) ? row.code : null;
+  const title = kickoffCode ? t(`kickoff.quest.${kickoffCode}.title`) : row.title;
+  const description = kickoffCode ? t(`kickoff.quest.${kickoffCode}.description`) : row.description;
 
   async function open() {
     try {
@@ -214,8 +247,8 @@ function QuestItem({ row, onChange }: { row: QuestRow; onChange: () => void }) {
     }
   }
   async function claimDevice() {
-    const code = row.code as "install_app" | "push_notifications";
-    if (code === "install_app" && !runningInstalled()) {
+    const code = row.code as "install_pwa" | "push_notifications";
+    if (code === "install_pwa" && !runningInstalled()) {
       window.dispatchEvent(new Event("puntr:request-install"));
       toast.info(
         t("installPrompt", {
@@ -277,7 +310,7 @@ function QuestItem({ row, onChange }: { row: QuestRow; onChange: () => void }) {
       </span>
       <div className="min-w-0 flex-1">
         <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
-          {row.title}
+          {title}
           <span className="bg-foreground px-1.5 py-0.5 text-[11px] font-bold text-background tnum">
             +{points(row.points)}
           </span>
@@ -287,7 +320,7 @@ function QuestItem({ row, onChange }: { row: QuestRow; onChange: () => void }) {
             </span>
           )}
         </p>
-        <p className="mt-0.5 text-xs text-muted-foreground">{row.description}</p>
+        <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>
         {row.status === "submitted" && (
           <p className="mt-1 flex items-center gap-1 text-xs text-primary">
             <Clock className="size-3.5" aria-hidden="true" />{" "}
@@ -331,11 +364,11 @@ function QuestItem({ row, onChange }: { row: QuestRow; onChange: () => void }) {
               {t(`cta.${row.code}`, { defaultValue: t("cta.open") })}
             </Button>
           )
-        ) : row.verification === "device" ? (
+        ) : row.code === "select_bookmaker" ? null : row.verification === "device" ? (
           <Button size="sm" disabled={busy} onClick={() => void claimDevice()}>
             {row.code === "push_notifications"
               ? t("cta.enablePush", { defaultValue: "Enable notifications" })
-              : row.code === "install_app"
+              : row.code === "install_pwa"
                 ? runningInstalled()
                   ? t("cta.check")
                   : t("cta.installApp", { defaultValue: "Install app" })
@@ -347,6 +380,11 @@ function QuestItem({ row, onChange }: { row: QuestRow; onChange: () => void }) {
           </Button>
         ) : null}
       </div>
+      {row.code === "select_bookmaker" && !done && (
+        <div className="w-full">
+          <BookmakerPicker done={done} onSaved={onChange} />
+        </div>
+      )}
     </li>
   );
 }

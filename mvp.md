@@ -551,3 +551,17 @@ The PR #493 and #494 migrations were applied to production. The latest productio
 - The 29 single-source/unobserved recent results remain outside canonical history until independent evidence arrives.
 
 **Close-out decision:** Phase 6 implementation, release evidence, production migrations, learning ingestion and core launch-scope ledger checks are complete for live operation. The exceptions above remain visible and must be tracked as post-launch reliability work. No unverified score, missing CAF club, deferred competition, or unsupported settlement SLA is being declared complete.
+
+---
+
+## 4 December 2026: owner-approved fix batch (mirrors Admin > Platform Updates)
+
+| Task | Status | Due |
+| --- | --- | --- |
+| Push fix: enable push preference on device subscription | Built on `mvp/launch`, backfill applied; device test pending | 4 Dec |
+| Kickoff Quests: merge account quests with onboarding Kickoff Pass | Built on `mvp/launch` | 8 Dec |
+| Teams: remove favourite teams, surface follows only | Built on `mvp/launch`, carry-over applied | 8 Dec |
+| Soweto derby 12 Dec: fixture, onboarding email sequence and derby promo | Planned; no send before owner sees copy | 9 Dec |
+| Code quality: clear all typecheck and lint errors | Planned, after implementation | 14 Dec |
+
+Excluded by owner: social login providers; leaked password protection stays off until implemented in the codebase.

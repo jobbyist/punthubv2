@@ -36,7 +36,7 @@ const STEPS: Step[] = [
   { key: "duels", icon: Swords, to: "/duels" },
   { key: "slips", icon: ReceiptText, to: "/slips" },
   { key: "rank", icon: Award, to: "/leaderboards" },
-  { key: "teams", icon: Heart, to: "/account", hash: "favourites" },
+  { key: "teams", icon: Heart, to: "/teams" },
 ];
 
 /** Remembered in the on-device "tips hidden" list (puntr:context:v1), already disclosed on /cookies. */

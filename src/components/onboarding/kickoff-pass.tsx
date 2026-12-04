@@ -3,9 +3,11 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, ChevronDown, ChevronUp, Compass, Coins, Download, Trophy } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { useSession } from "@/components/session";
+import { BookmakerPicker } from "@/components/onboarding/bookmaker-picker";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { points } from "@/lib/format";
@@ -19,31 +21,19 @@ const QUESTS = KICKOFF_QUESTS;
 type Progress = { quest_code: QuestCode; status: string; points_awarded: number };
 const db = supabase as unknown as SupabaseClient;
 
-const BOOKMAKERS = [
-  ["betway", "Betway"],
-  ["hollywoodbets", "Hollywoodbets"],
-  ["supabets", "Supabets"],
-  ["sportingbet", "Sportingbet"],
-  ["playabets", "Playabets"],
-  ["betfair", "Betfair"],
-  ["10bet", "10bet"],
-  ["worldsportsbetting", "World Sports Betting"],
-] as const;
-
 export function KickoffPass({
   onProgressChange,
 }: {
   onProgressChange?: (codes: QuestCode[]) => void;
 }) {
+  const { t } = useTranslation("quests");
   const { user, profile } = useSession();
   const userId = user?.id;
   const onboardingExperiment = user?.user_metadata?.["onboarding_experiment"];
   const onboardingVariant = user?.user_metadata?.["onboarding_variant"];
   const [variant, setVariant] = useState<OnboardingVariant>("variant_b");
   const [progress, setProgress] = useState<Progress[]>([]);
-  const [bookmaker, setBookmaker] = useState("");
   const [expanded, setExpanded] = useState(true);
-  const [busy, setBusy] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
   const [rewardBurst, setRewardBurst] = useState<{ code: QuestCode; points: number } | null>(null);
   const [hiddenToday, setHiddenToday] = useState(false);
@@ -55,15 +45,12 @@ export function KickoffPass({
 
   const refresh = useCallback(async () => {
     if (!user) return;
-    await db.rpc("kickoff_quests_sync");
-    const [{ data }, { data: prefs }] = await Promise.all([
-      db.from("quest_progress").select("quest_code,status,points_awarded").eq("user_id", user.id),
-      db
-        .from("member_preferences")
-        .select("preferred_bookmaker")
-        .eq("user_id", user.id)
-        .maybeSingle(),
-    ]);
+    // quests_sync covers the profile quest; kickoff_quests_sync covers the matchday ones.
+    await Promise.all([db.rpc("quests_sync"), db.rpc("kickoff_quests_sync")]);
+    const { data } = await db
+      .from("quest_progress")
+      .select("quest_code,status,points_awarded")
+      .eq("user_id", user.id);
     const rows = (data ?? []) as Progress[];
     const kickoffRows = rows.filter((row) => QUESTS.some((q) => q.code === row.quest_code));
     if (!progressLoaded.current) {
@@ -73,9 +60,6 @@ export function KickoffPass({
       progressLoaded.current = true;
     }
     setProgress(kickoffRows);
-    setBookmaker(
-      (prefs as { preferred_bookmaker?: string | null } | null)?.preferred_bookmaker ?? "",
-    );
   }, [user]);
 
   useEffect(() => {
@@ -171,7 +155,7 @@ export function KickoffPass({
         });
         setRewardBurst({ code: quest.code, points: pointsAwarded });
         window.setTimeout(() => setRewardBurst(null), 1200);
-        toast.success(`+${points(pointsAwarded)} PuntPoints unlocked`);
+        toast.success(t("kickoff.unlocked", { points: points(pointsAwarded) }));
         notifyPointsChanged();
         if ("vibrate" in navigator) navigator.vibrate?.(20);
       }
@@ -198,24 +182,8 @@ export function KickoffPass({
     onProgressChange,
     user?.created_at,
     variant,
+    t,
   ]);
-
-  const saveBookmaker = async (value: string) => {
-    if (!user || !value) return;
-    setBusy(true);
-    try {
-      const { error } = await db
-        .from("member_preferences")
-        .upsert({ user_id: user.id, preferred_bookmaker: value }, { onConflict: "user_id" });
-      if (error) throw error;
-      await refresh();
-      toast.success("Odds preference saved.");
-    } catch {
-      toast.error("Could not save your bookmaker preference.");
-    } finally {
-      setBusy(false);
-    }
-  };
 
   const install = () => {
     window.dispatchEvent(new Event("puntr:request-install"));
@@ -233,19 +201,17 @@ export function KickoffPass({
       {celebrating && expanded && doneCount === visibleQuests.length ? (
         <div className="rounded-2xl border border-primary/30 bg-primary/10 p-5">
           <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-primary">
-            <Trophy className="size-4" /> Kickoff Pass completed
+            <Trophy className="size-4" /> {t("kickoff.completedEyebrow")}
           </p>
           <h2 className="mt-2 font-display text-xl font-extrabold">
-            You earned {points(earned)} PuntPoints.
+            {t("kickoff.completedTitle", { earned: points(earned) })}
           </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Your feed is personalised and your streak has started. You're ready for matchday.
-          </p>
+          <p className="mt-1 text-sm text-muted-foreground">{t("kickoff.completedBody")}</p>
           <Link
             to="/fixtures"
             className="mt-4 inline-flex h-10 items-center rounded-lg bg-primary px-4 text-sm font-bold text-primary-foreground"
           >
-            Browse live matches
+            {t("kickoff.browse")}
           </Link>
         </div>
       ) : (
@@ -256,13 +222,17 @@ export function KickoffPass({
             </span>
             <div className="min-w-0 flex-1">
               <p className="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
-                Matchday Kickoff Quests
+                {t("title")}
               </p>
               <h2 id="kickoff-pass-title" className="mt-1 text-sm font-semibold">
-                Complete your kickoff missions to unlock up to {points(totalPoints)} free PuntPoints
+                {t("kickoff.intro", { total: points(totalPoints) })}
               </h2>
               <p className="mt-1 text-xs text-muted-foreground">
-                {doneCount} of {visibleQuests.length} done · {completionPercent}%
+                {t("kickoff.summary", {
+                  done: doneCount,
+                  count: visibleQuests.length,
+                  percent: completionPercent,
+                })}
               </p>
             </div>
             <div
@@ -278,7 +248,7 @@ export function KickoffPass({
             <Button
               variant="ghost"
               size="icon"
-              aria-label={expanded ? "Collapse kickoff pass" : "Expand kickoff pass"}
+              aria-label={t(expanded ? "kickoff.collapse" : "kickoff.expand")}
               onClick={() => setExpanded((v) => !v)}
             >
               {expanded ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}
@@ -317,7 +287,7 @@ export function KickoffPass({
                           transition={{ duration: 1.2 }}
                           className="absolute right-4 top-1 z-10 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[11px] font-bold text-primary"
                         >
-                          +{rewardBurst.points} PuntPoints!
+                          {t("kickoff.burst", { points: rewardBurst.points })}
                         </motion.span>
                       )}
                     </AnimatePresence>
@@ -325,44 +295,27 @@ export function KickoffPass({
                       <p
                         className={`font-display text-sm font-semibold ${done ? "text-muted-foreground line-through" : ""}`}
                       >
-                        {quest.title}
+                        {t(`kickoff.quest.${quest.code}.title`)}
                       </p>
                       <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                        {quest.description}
+                        {t(`kickoff.quest.${quest.code}.description`)}
                       </p>
                     </div>
                     <span className="inline-flex items-center gap-1 rounded-full border border-primary/20 bg-primary/10 px-2 py-1 text-[10px] font-bold text-primary">
-                      <Coins className="size-3" /> +{quest.points} PTS
+                      <Coins className="size-3" />{" "}
+                      {t("kickoff.pointsBadge", { points: quest.points })}
                     </span>
                     {quest.code === "select_bookmaker" ? (
-                      <div
-                        aria-label="Preferred bookmaker for odds tailoring"
-                        className="flex max-w-full flex-wrap justify-end gap-1.5"
-                      >
-                        {BOOKMAKERS.map(([value, label]) => (
-                          <button
-                            key={value}
-                            type="button"
-                            aria-pressed={bookmaker === value}
-                            disabled={busy || done}
-                            onClick={() => void saveBookmaker(value)}
-                            className={`rounded-full border px-2.5 py-1 text-[10px] font-semibold transition-colors ${
-                              bookmaker === value
-                                ? "border-primary bg-primary text-primary-foreground"
-                                : "border-border bg-background text-muted-foreground hover:border-primary/40"
-                            }`}
-                          >
-                            {label}
-                          </button>
-                        ))}
-                      </div>
+                      <BookmakerPicker done={done} onSaved={() => void refresh()} />
                     ) : quest.code === "install_pwa" ? (
                       <Button size="sm" variant="outline" onClick={install} disabled={done}>
-                        <Download className="mr-1 size-3.5" /> Install
+                        <Download className="mr-1 size-3.5" /> {t("kickoff.install")}
                       </Button>
                     ) : (
                       <Button size="sm" variant="outline" asChild disabled={done}>
-                        <Link to={quest.href}>{quest.action}</Link>
+                        <Link to={quest.href} {...("hash" in quest ? { hash: quest.hash } : {})}>
+                          {t(`kickoff.quest.${quest.code}.action`)}
+                        </Link>
                       </Button>
                     )}
                   </li>
@@ -372,7 +325,10 @@ export function KickoffPass({
           )}
           <div className="flex items-center justify-between border-t border-border px-4 py-3 text-xs text-muted-foreground">
             <span>
-              {points(earned)} PuntPoints earned · {points(totalPoints - earned)} waiting
+              {t("kickoff.footer", {
+                earned: points(earned),
+                waiting: points(totalPoints - earned),
+              })}
             </span>
             <button
               type="button"
@@ -386,7 +342,7 @@ export function KickoffPass({
               }}
               className="font-semibold hover:text-foreground"
             >
-              Hide for today
+              {t("kickoff.hide")}
             </button>
           </div>
         </>
@@ -403,7 +359,7 @@ export function KickoffPass({
           <span className="grid size-7 place-items-center rounded-full border-2 border-primary/40 text-[10px] font-bold text-primary">
             {doneCount}/{visibleQuests.length}
           </span>
-          Kickoff · {points(totalPoints - earned)} PTS waiting
+          {t("kickoff.dock", { waiting: points(totalPoints - earned) })}
         </button>
       )}
     </section>

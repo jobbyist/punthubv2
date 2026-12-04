@@ -32,8 +32,7 @@ export function ForYou({ fixtures }: { fixtures: UpcomingFixture[] }) {
           <p className="text-xs text-muted-foreground">{t("discover.forYou.nudgeBody")}</p>
         </div>
         <Link
-          to="/account"
-          hash="favourites"
+          to="/teams"
           className="shrink-0 rounded-md bg-primary px-3 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90"
         >
           {t("discover.forYou.nudgeCta")}
@@ -62,11 +61,7 @@ export function ForYou({ fixtures }: { fixtures: UpcomingFixture[] }) {
           <Star className="size-4 fill-primary text-primary" aria-hidden />
           {t("discover.forYou.title")}
         </h2>
-        <Link
-          to="/account"
-          hash="favourites"
-          className="text-xs font-semibold text-primary hover:underline"
-        >
+        <Link to="/teams" className="text-xs font-semibold text-primary hover:underline">
           {t("discover.forYou.edit")}
         </Link>
       </div>

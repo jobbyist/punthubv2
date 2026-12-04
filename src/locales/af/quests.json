@@ -1,6 +1,6 @@
 {
-  "eyebrow": "Begin hier",
-  "title": "Verdien gratis PuntPoints",
+  "eyebrow": "Afskoptake",
+  "title": "AFSKOPTAKE",
   "subtitle": "Voltooi hierdie stappe om tot {{available}} ekstra PuntPoints in te samel. Elke stap word nagegaan voordat punte bygevoeg word.",
   "progressLabel": "Take voltooi",
   "progress": "{{done}}/{{total}} klaar",
@@ -63,5 +63,58 @@
     "open": "Maak Puntr se bladsy oop"
   },
   "stayConnected": "Bly in verbinding (geen punte nie, net die jongste van Puntr)",
-  "installPrompt": "Installeer Puntr en maak dit dan vanaf jou tuisskerm oop. Tik Kontroleer om jou punte op te eis."
+  "installPrompt": "Installeer Puntr en maak dit dan vanaf jou tuisskerm oop. Tik Kontroleer om jou punte op te eis.",
+  "more": "Nog maniere om te verdien",
+  "kickoff": {
+    "intro": "Voltooi jou afskoptake om tot {{total}} gratis PuntPoints te ontsluit",
+    "summary": "{{done}} van {{count}} klaar · {{percent}}%",
+    "completedEyebrow": "Afskoptake voltooi",
+    "completedTitle": "Jy het {{earned}} PuntPoints verdien.",
+    "completedBody": "Jou voer is verpersoonlik. Jy is gereed vir wedstryddag.",
+    "browse": "Blaai deur wedstryde",
+    "collapse": "Vou Afskoptake toe",
+    "expand": "Vou Afskoptake oop",
+    "burst": "+{{points}} PuntPoints!",
+    "pointsBadge": "+{{points}} PTE",
+    "unlocked": "+{{points}} PuntPoints ontsluit",
+    "footer": "{{earned}} PuntPoints verdien · {{waiting}} wag",
+    "hide": "Versteek vir vandag",
+    "dock": "Afskop · {{waiting}} PTE wag",
+    "install": "Installeer",
+    "bookmakerLabel": "Voorkeur-beroepswedder",
+    "bookmakerSaved": "Beroepswedder-voorkeur gestoor.",
+    "bookmakerError": "Kon nie jou beroepswedder-voorkeur stoor nie.",
+    "quest": {
+      "complete_profile": {
+        "title": "Voltooi jou profiel",
+        "description": "Voeg 'n profielfoto, jou naam, foon, geboortedatum en provinsie by.",
+        "action": "Voltooi"
+      },
+      "follow_team": {
+        "title": "Volg jou span",
+        "description": "Kry wedstryddag-opdaterings vir jou PSL- of internasionale klub.",
+        "action": "Volg"
+      },
+      "select_bookmaker": {
+        "title": "Stel voorkeur-beroepswedder",
+        "description": "Sê vir ons watter beroepswedder jy reeds gebruik. Geen registrasie nodig nie.",
+        "action": "Kies"
+      },
+      "first_prediction": {
+        "title": "Sluit jou eerste keuse",
+        "description": "Dien jou eerste wedstrydvoorspelling in en begin jou rekord bou.",
+        "action": "Voorspel"
+      },
+      "duel_vote": {
+        "title": "Stem in 'n gemeenskapsduel",
+        "description": "Gee jou mening in 'n aktiewe duel.",
+        "action": "Stem"
+      },
+      "install_pwa": {
+        "title": "Voeg Puntr by jou tuisskerm",
+        "description": "Installeer Puntr vir vinniger toegang tot jou wedstryddag.",
+        "action": "Installeer"
+      }
+    }
+  }
 }

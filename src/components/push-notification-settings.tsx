@@ -2,11 +2,9 @@ import { useEffect, useState } from "react";
 import { Bell, BellOff, LoaderCircle } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
-import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { Button } from "@/components/ui/button";
 import { useSession } from "@/components/session";
-import { supabase } from "@/integrations/supabase/client";
 import {
   disablePushNotifications,
   enablePushNotifications,
@@ -47,16 +45,10 @@ export function PushNotificationSettings() {
     try {
       if (enabled) {
         await disablePushNotifications();
-        const db = supabase as unknown as SupabaseClient;
-        const { error } = await db.from("notification_preferences").upsert({ user_id: user?.id, push_enabled: false }, { onConflict: "user_id" });
-        if (error) throw error;
         setEnabled(false);
         toast.success(t("pushNotifications.disabled"));
       } else {
         await enablePushNotifications();
-        const db = supabase as unknown as SupabaseClient;
-        const { error } = await db.from("notification_preferences").upsert({ user_id: user?.id, push_enabled: true }, { onConflict: "user_id" });
-        if (error) throw error;
         setEnabled(true);
         setPermission(Notification.permission);
         toast.success(t("pushNotifications.enabled"));
