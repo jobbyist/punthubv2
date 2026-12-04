@@ -110,7 +110,7 @@ export function PuntAiActions({
       link.href = url;
       link.download = "kick-off.ics";
       link.click();
-      URL.revokeObjectURL(url);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1_000);
     } else if (action === "share") {
       // The answer and the safety line only: never the member's name or question.
       const text = `${answer.slice(0, 900)}\n\n${t("action.shareNote")}`;

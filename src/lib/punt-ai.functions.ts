@@ -824,9 +824,9 @@ export const matchWriteup = createServerFn({ method: "POST" })
     }
     if (unlocked) return state(0, true);
 
-    const { data: paid, error: payError } = await supabase.rpc("spend_credits", {
-      p_feature: "punt_ai_writeup",
-      p_ref: `writeup:${data.fixtureId}`,
+    // Payment and unlock are one transaction: a member is never charged without getting the write-up.
+    const { data: paid, error: payError } = await supabase.rpc("unlock_match_writeup", {
+      p_fixture: data.fixtureId,
     });
     if (payError || !paid) {
       const reason = payError?.message ?? "";
@@ -835,11 +835,6 @@ export const matchWriteup = createServerFn({ method: "POST" })
       if (reason.includes("fair_use_reached")) return { ok: false, code: "fair_use_reached" };
       return { ok: false, code: "unavailable" };
     }
-    const { error: unlockError } = await db
-      .from("punt_ai_writeup_unlocks")
-      .upsert({ user_id: userId, fixture_id: data.fixtureId });
-    // A retry is not charged twice: the spend is keyed to this match.
-    if (unlockError) return { ok: false, code: "unavailable" };
     const receipt = paid as { charged?: number; balance?: number };
     return state(Number(receipt.charged ?? 0), true, receipt.balance ?? balance);
   });
