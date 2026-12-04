@@ -27,6 +27,7 @@ import { PfieLearningTab } from "@/components/admin/pfie-learning-admin";
 import { PfieOperationsTab } from "@/components/admin/pfie-operations-admin";
 import { ApiUsageTab } from "@/components/admin/api-usage-admin";
 import { PlatformUpdatesTab } from "@/components/admin/platform-updates-admin";
+import { FantasyArenaAdminTab } from "@/components/admin/fantasy-arena-admin";
 import { MarketingCommandCentreTab } from "@/components/admin/marketing-command-centre";
 import { AdminInternalDocumentsTab } from "@/components/admin/internal-documents-admin";
 import { AdminResponsiblePlayTab } from "@/components/responsible-play-controls";
@@ -78,7 +79,7 @@ const TAB_GROUPS = [
   },
   {
     label: "Platform",
-    items: ["fixtures", "settlement", "identity", "rewards", "quests", "logos", "translations", "documents"],
+    items: ["fantasyArena", "fixtures", "settlement", "identity", "rewards", "quests", "logos", "translations", "documents"],
   },
 ] as const;
 
@@ -230,6 +231,9 @@ function Admin() {
                   <TabsContent value="responsiblePlay" className="mt-0"><AdminResponsiblePlayTab /></TabsContent>
                   <TabsContent value="platformUpdates" className="mt-0">
                     <PlatformUpdatesTab />
+                  </TabsContent>
+                  <TabsContent value="fantasyArena" className="mt-0">
+                    <FantasyArenaAdminTab />
                   </TabsContent>
                   <TabsContent value="synthetic" className="mt-0">
                     <SyntheticExperimentTab />
