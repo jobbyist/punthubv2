@@ -47,7 +47,8 @@
       "slip": "KI-strokielesing (plak of foto)",
       "puntAi": "PUNT AI-antwoord",
       "cost": "{{count}} krediete",
-      "deepStats": "Gevorderde tipster-ontledings (een tipster, vir die dag)"
+      "deepStats": "Gevorderde tipster-ontledings (een tipster, vir die dag)",
+      "matchWriteup": "PUNT AI-wedstrydverslag (jy behou dit)"
     },
     "alwaysFree": "Plasings, stemme en die ranglys is altyd gratis.",
     "cta": "Koop krediete"

@@ -1,3 +1,4 @@
+import { PUNT_AI_LIVE_CREDIT_COST } from "@/lib/punt-ai.logic";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
@@ -45,6 +46,7 @@ const PACKS = [
 ] as const;
 
 const USES = [
+  ["matchWriteup", PUNT_AI_LIVE_CREDIT_COST],
   ["slip", SLIP_AI_CREDITS],
   ["deepStats", DEEP_STATS_CREDITS],
 ] as const;

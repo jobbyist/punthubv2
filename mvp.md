@@ -717,7 +717,7 @@ Mirrors Admin > Platform Updates. Match write-ups are paid with PAYG credits or 
 - [x] Owner approval of the plan (5 Dec; chat sponsors exclude 1xBet and wait for Hollywoodbets written approval; write-ups 2 credits; square corners)
 - [x] Match-aware chat, Ask PUNT AI bottom sheet, analytics drawer, notch and /punt-ai
 - [x] Contextual actions and admin figures
-- [ ] Paid match write-ups
+- [x] Paid match write-ups (2 credits or Pro fair use)
 - [ ] Sponsored units in chat (partner and legal decisions first) [attorney review]
 - [ ] Promo video reel
 

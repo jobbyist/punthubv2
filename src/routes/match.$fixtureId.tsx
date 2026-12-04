@@ -1,4 +1,5 @@
 import { PuntAiLink } from "@/components/punt-ai";
+import { MatchWriteupCard } from "@/components/match/match-writeup";
 import { setPuntAiPageMatch } from "@/lib/punt-ai-events";
 import { EmptyState } from "@/components/empty-state";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -259,6 +260,7 @@ function Match() {
         <FirstPickCoach
           open={fixture.status === "scheduled" && Date.parse(fixture.kickoff_at) > Date.now()}
         />
+        {fixture.sport === "soccer" && <MatchWriteupCard fixtureId={fixture.id} />}
         <PickForm fixture={fixture} onPosted={() => void load()} />
         <SlipConverterNudge source="match_room" />
 
