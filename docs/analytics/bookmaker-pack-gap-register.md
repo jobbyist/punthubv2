@@ -1,0 +1,44 @@
+# Bookmaker partnership pack: gap register
+
+Owner instruction (4 Dec 2026): record gaps after each prompt; address them all after prompt 6. Nothing below is fixed yet.
+
+## Prompt 1: analytics and audience audit
+
+| ID | Severity | Area | Gap | Status |
+|---|---|---|---|---|
+| G1-01 | High | Tracking | affiliate_partner_click loses partner_id (property allow-list). | Open |
+| G1-02 | High | Tracking | Profile clicks and homepage banner impressions are missing from the ad ledger (see G2-05). | Open |
+| G1-03 | High | Data integrity | admin_analytics counts 50 AI accounts; public founding_spots_taken() returned 71, consistent with counting them. Needs owner decision. | Open |
+| G1-04 | Medium | Data integrity | Onboarding events are written twice for signed-in members. | Open |
+| G1-05 | Medium | Measurement | No device, browser, geography, referrer or gender data. | Open |
+| G1-06 | Medium | Measurement | Page views and sessions exist only from 1 Dec; first full 30-day window is 1 to 30 Dec. | Open |
+| G1-07 | Medium | Measurement | Ad ledger has no internal or bot exclusion and no de-duplication; no publishable click-through rate. | Open |
+| G1-08 | Medium | Privacy | One consent 'accept' bundles analytics, affiliate tracking and PFIE learning. [attorney review] | Open |
+| G1-09 | Medium | Measurement | No external operator registrations or CPA conversion reconciliation. | Open |
+| G1-10 | Low | Measurement | Two visitor IDs produced 53% of page views in 1 to 3 Dec; audience is too small for media-kit claims. | Open |
+
+## Prompt 2: directory and advertising inventory audit
+
+| ID | Severity | Area | Gap | Status |
+|---|---|---|---|---|
+| G2-01 | High | Compliance | 1xBet is live with a Curacao licence and no South African provincial licence, against the rule that a bookmaker goes live only with a recorded provincial licence check. The offshore warning shows only on its profile, not on banners, cards, text links or the interstitial. [attorney review] | Open |
+| G2-02 | High | Compliance | Profile sign-up box (P13) checks only a session 18+ click. It does not check Puntr Pro, profile attestation or 'on a break', so a member on a break can see it. | Open |
+| G2-03 | High | Compliance | No partner-approved creative is active. Live units use Puntr-written copy, 'New customers' terms and Puntr-held logos. Confirm this is allowed, especially under Hollywoodbets' approved-creative terms. | Open |
+| G2-04 | High | Tracking | The global banner records every page as 'homepage'. Placement reporting is unreliable, including the single click reported in the prompt 1 audit, which cannot be attributed to the home page. | Open |
+| G2-05 | High | Tracking | No impression tracking on the partner banner (P01 to P04). Profile box clicks are missing from the ad ledger. | Open |
+| G2-06 | High | Inventory | In-page slot selection is a fixed hash of placement and position, so a given slot keeps showing the same partner while the live list is unchanged (the interstitial does rotate). Share of voice cannot be sold or promised fairly. | Open |
+| G2-07 | Medium | Placement | Match and fixtures pages show the partner banner twice. | Open |
+| G2-08 | Medium | Placement | Partner banner appears on legal, privacy, pricing and support pages. Decide whether gambling ads belong there. | Open |
+| G2-09 | Medium | Licensing | All 46 internal permission rows are 'pending_review'. No listing has a completed internal licence review. | Open |
+| G2-10 | Medium | Data | Permission table (46) and directory (44) differ, including website domains for some operators. Playbet is in the registry and permission table but has no listing (profile URL returns 404). | Open |
+| G2-11 | Medium | Data | Registry inconsistencies: YesPlay has a go-live date while 'approved' without a link; Hollywoodbets has no licence note. | Open |
+| G2-12 | Medium | Brand assets | 36 of 44 cards showed initials in the audit browser. Brandfetch fallback appears blocked by hotlink rules (verify in a normal browser). No logo permission is recorded for any operator, including the home logo wall. | Open |
+| G2-13 | Medium | Brand assets | Admin brand-logo records have codes and names swapped (for example code 'parallel-ai' is named Hollywoodbets). | Open |
+| G2-14 | Medium | SEO | Sitemap lists /bookmakers but none of the 44 profile pages. | Open |
+| G2-15 | Medium | Commercial | No rate card, inventory booking, insertion-order or agreement record exists for paid placements. | Open |
+| G2-16 | Low | Directory | Profiles show the website as plain text; there is no tracked official-site link for non-partners. | Open |
+| G2-17 | Low | Directory | Default order uses third-party popularity (Semrush, October 2026, top 20); it needs a refresh schedule and an on-page statement that order is not paid. | Open |
+
+## Correction to prompt 1
+
+The one recorded 'homepage' banner click (1xBet) may have happened on any page: the global banner labels every page 'homepage' (G2-04).
