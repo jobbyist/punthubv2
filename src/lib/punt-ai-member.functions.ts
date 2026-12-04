@@ -159,7 +159,14 @@ export const getPuntAiHome = createServerFn({ method: "POST" })
     const spent = (recent.data ?? []).reduce((sum, r) => sum + Number(r.credits_charged ?? 0), 0);
     const paidSpent = spent - (founder.data?.founding_number ? 30 : 0);
 
+    const sponsorSwitch = await db
+      .from("app_settings")
+      .select("value")
+      .eq("key", "punt_ai_sponsors_enabled")
+      .maybeSingle();
+
     return {
+      sponsors: sponsorSwitch.data?.value === "true",
       quiet: restricted,
       pickedFixtureIds: [...mineIds],
       proCheaper: proWouldCostLess(paidSpent),
@@ -364,6 +371,14 @@ export const adminPuntAiOverview = createServerFn({ method: "POST" })
     const count = (kind: string) => (events.data ?? []).filter((e) => e.kind === kind).length;
     return {
       enabled: await switchedOn(db),
+      sponsors:
+        (
+          await db
+            .from("app_settings")
+            .select("value")
+            .eq("key", "punt_ai_sponsors_enabled")
+            .maybeSingle()
+        ).data?.value === "true",
       questions: rows.length,
       members: new Set(rows.map((r) => r.user_id)).size,
       completed: done.length,
@@ -408,6 +423,22 @@ export const adminSetPuntAiEnabled = createServerFn({ method: "POST" })
     if (allowed !== true) return { ok: false };
     const { error } = await (await admin()).from("app_settings").upsert({
       key: "punt_ai_enabled",
+      value: String(data.enabled),
+      updated_at: new Date().toISOString(),
+      updated_by: userId,
+    });
+    return { ok: !error };
+  });
+
+export const adminSetPuntAiSponsors = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: unknown) => z.object({ enabled: z.boolean() }).parse(input))
+  .handler(async ({ data, context }) => {
+    const { supabase, userId } = context as unknown as Ctx;
+    const { data: allowed } = await supabase.rpc("is_admin");
+    if (allowed !== true) return { ok: false };
+    const { error } = await (await admin()).from("app_settings").upsert({
+      key: "punt_ai_sponsors_enabled",
       value: String(data.enabled),
       updated_at: new Date().toISOString(),
       updated_by: userId,

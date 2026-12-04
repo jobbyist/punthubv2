@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { choosePuntAiActions, kickoffCalendar, proWouldCostLess } from "@/lib/punt-ai-actions";
+import {
+  choosePuntAiActions,
+  kickoffCalendar,
+  proWouldCostLess,
+  sponsorFollows,
+} from "@/lib/punt-ai-actions";
 
 const now = new Date("2026-12-05T08:00:00Z");
 const base = { quiet: false, plan: "pro" as const, balance: 0, proCheaper: false, now };
@@ -26,6 +31,10 @@ describe("PUNT AI actions", () => {
   it("suggests Pro only when it would have cost less", () => {
     expect(proWouldCostLess(60)).toBe(false);
     expect(proWouldCostLess(120)).toBe(true);
+  });
+
+  it("places at most two sponsored cards", () => {
+    expect([1, 2, 3, 4, 8, 9, 13].filter(sponsorFollows)).toEqual([3, 8]);
   });
 
   it("writes a calendar entry with no member details", () => {

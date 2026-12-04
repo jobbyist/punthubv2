@@ -91,7 +91,12 @@
     "actions": "Actions under answers (this month)",
     "action": "Action",
     "shown": "Shown",
-    "pressed": "Pressed"
+    "pressed": "Pressed",
+    "sponsors": "Sponsored cards in chat",
+    "sponsorsHelp": "Shows only creatives given the punt-ai-chat placement in Affiliates, never 1xBet. Get the partner's written approval first.",
+    "sponsorsConfirm": "Do you have written approval from every partner with a punt-ai-chat creative?",
+    "sponsorsOn": "Switch sponsored cards on",
+    "sponsorsOff": "Switch sponsored cards off"
   },
   "hero": {
     "title": "What are we breaking down?",
@@ -344,5 +349,10 @@
       "no_sources": "We could not find reliable sources for this match yet. You have not been charged.",
       "unavailable": "The write-up could not be opened. Please try again."
     }
+  },
+  "sponsor": {
+    "label": "Advertisement",
+    "dismiss": "Close advertisement",
+    "terms": "Ad · 18+ · T&Cs apply"
   }
 }

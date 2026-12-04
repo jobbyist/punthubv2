@@ -7,7 +7,11 @@ import { PuntAiLogo } from "@/components/punt-ai-logo";
 import { openPuntAi } from "@/lib/punt-ai-events";
 import { Button } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
-import { adminPuntAiOverview, adminSetPuntAiEnabled } from "@/lib/punt-ai-member.functions";
+import {
+  adminPuntAiOverview,
+  adminSetPuntAiEnabled,
+  adminSetPuntAiSponsors,
+} from "@/lib/punt-ai-member.functions";
 
 export function PuntAiAdmin() {
   const { t } = useTranslation("punt-ai");
@@ -117,6 +121,22 @@ export function PuntAiAdmin() {
             ))}
           </tbody>
         </table>
+      </section>
+      <section className="border border-border p-4">
+        <h3 className="text-sm font-bold">{t("admin.sponsors")}</h3>
+        <p className="mt-1 text-xs text-muted-foreground">{t("admin.sponsorsHelp")}</p>
+        <Button
+          variant="outline"
+          className="mt-3"
+          onClick={async () => {
+            if (!data.sponsors && !window.confirm(t("admin.sponsorsConfirm"))) return;
+            const result = await adminSetPuntAiSponsors({ data: { enabled: !data.sponsors } });
+            if (!result.ok) toast.error(t("admin.saveFailed"));
+            setVersion((v) => v + 1);
+          }}
+        >
+          {t(data.sponsors ? "admin.sponsorsOff" : "admin.sponsorsOn")}
+        </Button>
       </section>
       <PuntAiImprovements />
       {data.comments.length > 0 && (

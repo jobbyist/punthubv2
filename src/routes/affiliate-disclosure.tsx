@@ -62,7 +62,11 @@ function AffiliateDisclosure() {
             Privacy choices
           </a>
           . Ads are not shown to anyone who has not confirmed they are 18+ or who is on a break.
-          Puntr Pro members browse ad-free: no sponsored placements are shown to them.
+          Puntr Pro members browse ad-free: no sponsored placements are shown to them. We may also
+          show a labelled partner advertisement between answers in PUNT AI, our football assistant
+          (switched off until a partner approves that placement): never inside an answer, never
+          chosen from what you typed, at most two in a visit, and never during a break or after a
+          message that suggests gambling harm.
         </p>
         <p>
           Some rewards you can redeem with PuntPoints are funded by partners. Sponsored rewards say
