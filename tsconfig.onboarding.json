@@ -18,6 +18,10 @@
     "src/lib/duels-data.ts",
     "src/lib/quests.ts",
     "src/lib/teams/follows.ts",
-    "src/lib/push-notifications.ts"
+    "src/lib/push-notifications.ts",
+    "src/components/punt-ai.tsx",
+    "src/components/admin/punt-ai-admin.tsx",
+    "src/lib/punt-ai.functions.ts",
+    "src/lib/punt-ai-member.functions.ts"
   ]
 }

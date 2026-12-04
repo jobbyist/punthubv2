@@ -86,6 +86,11 @@ export function CookiesAf({
               aangemeld het, sodat die aanmeldvorm eerste oopmaak.
             </li>
             <li>
+              Blaaierberging <code>puntr:punt-ai:history:…</code> en{" "}
+              <code>puntr:punt-ai:notch-dismissed</code>: jou PUNT AI-geskiedenis op hierdie toestel
+              (tot 60 boodskappe, totdat jy dit uitvee) en dat jy die PUNT AI-oortjie versteek het.
+            </li>
+            <li>
               Blaaierberging <code>puntr:search:recent</code>: jou laaste ses soektogte op hierdie
               toestel, gewys wanneer jy soek oopmaak. Maak dit skoon in die soekvenster.
             </li>
