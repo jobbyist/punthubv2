@@ -62,7 +62,7 @@ function ToolsPage() {
                       : "border border-border px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground"
                   }
                 >
-                  {t(tool.paid ? "tools.access.pro" : "tools.access.free")}
+                  {t(tool.paid ? "tools.access.planned" : "tools.access.free")}
                 </span>
               </div>
               <h2 className="mt-5 text-lg font-bold leading-snug">
@@ -73,11 +73,8 @@ function ToolsPage() {
               </p>
               <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
                 <span className="text-xs font-semibold text-muted-foreground">
-                  {t(tool.paid ? "tools.status.paid" : "tools.status.soon")}
+                  {t(tool.paid ? "tools.status.planned" : "tools.status.soon")}
                 </span>
-                {tool.paid && (
-                  <span className="text-xs font-bold text-primary">{t("tools.price")}</span>
-                )}
               </div>
             </article>
           ))}

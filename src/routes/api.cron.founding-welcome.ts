@@ -31,12 +31,15 @@ export const Route = createFileRoute("/api/cron/founding-welcome")({
           });
           let res: { ok: boolean; status: number };
           try {
-            res = await sendViaResend({
-              to: [SUPPORT_INBOX],
-              subject: `[TEST welcome] ${mail.subject}`,
-              html: mail.html,
-              text: mail.text,
-            });
+            res = await sendViaResend(
+              {
+                to: [SUPPORT_INBOX],
+                subject: `[TEST welcome] ${mail.subject}`,
+                html: mail.html,
+                text: mail.text,
+              },
+              { emailKey: "founding_welcome" },
+            );
           } catch (err) {
             console.error("founding-welcome test send failed", err);
             res = { ok: false, status: 500 };
@@ -76,17 +79,20 @@ export const Route = createFileRoute("/api/cron/founding-welcome")({
           });
           let ok = false;
           try {
-            ({ ok } = await sendViaResend({
-              to: [r.recipient_email],
-              reply_to: REPLY_TO,
-              subject: mail.subject,
-              html: mail.html,
-              text: mail.text,
-              headers: {
-                "List-Unsubscribe": `<${unsub}>`,
-                "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+            ({ ok } = await sendViaResend(
+              {
+                to: [r.recipient_email],
+                reply_to: REPLY_TO,
+                subject: mail.subject,
+                html: mail.html,
+                text: mail.text,
+                headers: {
+                  "List-Unsubscribe": `<${unsub}>`,
+                  "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+                },
               },
-            }));
+              { emailKey: "founding_welcome" },
+            ));
           } catch (err) {
             console.error("founding-welcome send failed", err);
           }

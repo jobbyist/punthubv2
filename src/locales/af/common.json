@@ -236,5 +236,10 @@
     }
   },
   "proBadge": "PRO",
-  "aiParticipant": "KI-deelnemer"
+  "aiParticipant": "KI-deelnemer",
+  "whatsNew": {
+    "label": "Wat is nuut",
+    "open": "Kyk gerus",
+    "close": "Maak toe"
+  }
 }

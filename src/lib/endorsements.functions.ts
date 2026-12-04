@@ -373,14 +373,17 @@ export const adminSendEndorsementEmail = createServerFn({ method: "POST" })
     const text = finalBody(email.body, org.contactName, email.sender);
     let res: { ok: boolean; status: number; body: string };
     try {
-      res = await sendViaResend({
-        from: sender.from,
-        to: [org.contactEmail],
-        reply_to: sender.address,
-        subject: email.subject,
-        text,
-        html: toHtml(text),
-      });
+      res = await sendViaResend(
+        {
+          from: sender.from,
+          to: [org.contactEmail],
+          reply_to: sender.address,
+          subject: email.subject,
+          text,
+          html: toHtml(text),
+        },
+        { emailKey: "endorsement_outreach" },
+      );
     } catch (error) {
       // A thrown network error must not leave the draft marked as sent.
       res = {

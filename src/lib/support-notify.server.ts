@@ -50,13 +50,16 @@ export async function notifySupportOnce(e: SupportEvent): Promise<void> {
           `<tr><td style="padding:4px 12px 4px 0;color:#4B5563;">${esc(k)}</td><td style="padding:4px 0;font-weight:700;color:#111111;">${esc(v)}</td></tr>`,
       )
       .join("");
-    const res = await sendViaResend({
-      to: [SUPPORT_INBOX],
-      ...(e.replyTo ? { reply_to: e.replyTo } : {}),
-      subject: e.subject,
-      html: `<div style="font-family:Helvetica,Arial,sans-serif;font-size:15px;color:#111111;"><h2 style="margin:0 0 12px;">${esc(e.subject)}</h2><table>${table}</table></div>`,
-      text: `${e.subject}\n\n${e.rows.map(([k, v]) => `${k}: ${v}`).join("\n")}`,
-    });
+    const res = await sendViaResend(
+      {
+        to: [SUPPORT_INBOX],
+        ...(e.replyTo ? { reply_to: e.replyTo } : {}),
+        subject: e.subject,
+        html: `<div style="font-family:Helvetica,Arial,sans-serif;font-size:15px;color:#111111;"><h2 style="margin:0 0 12px;">${esc(e.subject)}</h2><table>${table}</table></div>`,
+        text: `${e.subject}\n\n${e.rows.map(([k, v]) => `${k}: ${v}`).join("\n")}`,
+      },
+      { emailKey: "support_alert" },
+    );
     if (res.ok) await db.from("form_submissions").update({ emailed: true }).eq("id", row.id);
     else console.error(`support notice failed [${res.status}] ${e.event}`);
   } catch (err) {

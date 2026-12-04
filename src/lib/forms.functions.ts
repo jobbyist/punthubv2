@@ -79,9 +79,13 @@ export const submitForm = createServerFn({ method: "POST" })
         message: data.message ?? null,
         meta: safeMeta,
         priority:
-          safeMeta["severity"] === "urgent" ? "urgent" :
-          safeMeta["severity"] === "high" ? "high" :
-          safeMeta["category"] === "abuse" ? "high" : "normal",
+          safeMeta["severity"] === "urgent"
+            ? "urgent"
+            : safeMeta["severity"] === "high"
+              ? "high"
+              : safeMeta["category"] === "abuse"
+                ? "high"
+                : "normal",
       })
       .select("id")
       .single();
@@ -116,7 +120,9 @@ export const submitForm = createServerFn({ method: "POST" })
       const recipients = ambassadorApplication
         ? ["partners@puntr.co.za", "admin@puntr.co.za", SUPPORT_INBOX]
         : [SUPPORT_INBOX, "admin@puntr.co.za"];
-      const formLabel = ambassadorApplication ? "Brand ambassador application" : (safeMeta["category"] ?? data.form);
+      const formLabel = ambassadorApplication
+        ? "Brand ambassador application"
+        : (safeMeta["category"] ?? data.form);
       const rows = [
         ["Form", formLabel],
         ["Name", data.name ?? "-"],
@@ -128,22 +134,25 @@ export const submitForm = createServerFn({ method: "POST" })
             `<tr><td style="padding:4px 12px 4px 0;color:#4B5563;">${esc(k)}</td><td style="padding:4px 0;font-weight:700;">${esc(String(v))}</td></tr>`,
         )
         .join("");
-      const res = await sendViaResend({
-        to: recipients,
-        ...(data.email ? { reply_to: data.email } : {}),
-        subject: ambassadorApplication
-          ? `[Puntr Partners] Brand ambassador application from ${data.name ?? "applicant"}`
-          : `[Puntr ${safeMeta["severity"] === "urgent" ? "URGENT " : ""}${formLabel}] ${data.name ? `from ${data.name}` : "new submission"}`,
-        html: `<div style="font-family:Helvetica,Arial,sans-serif;font-size:15px;color:#111;"><h2 style="margin:0 0 12px;">New ${esc(formLabel)} submission</h2><table>${rows}</table>${data.message ? `<p style="white-space:pre-wrap;">${esc(data.message)}</p>` : ""}</div>`,
-        text: [
-          `New ${formLabel} submission`,
-          `Name: ${data.name ?? "-"}`,
-          `Email: ${data.email ?? "-"}`,
-          ...Object.entries(safeMeta).map(([key, value]) => `${key}: ${value}`),
-          "",
-          data.message ?? "",
-        ].join("\n"),
-      });
+      const res = await sendViaResend(
+        {
+          to: recipients,
+          ...(data.email ? { reply_to: data.email } : {}),
+          subject: ambassadorApplication
+            ? `[Puntr Partners] Brand ambassador application from ${data.name ?? "applicant"}`
+            : `[Puntr ${safeMeta["severity"] === "urgent" ? "URGENT " : ""}${formLabel}] ${data.name ? `from ${data.name}` : "new submission"}`,
+          html: `<div style="font-family:Helvetica,Arial,sans-serif;font-size:15px;color:#111;"><h2 style="margin:0 0 12px;">New ${esc(formLabel)} submission</h2><table>${rows}</table>${data.message ? `<p style="white-space:pre-wrap;">${esc(data.message)}</p>` : ""}</div>`,
+          text: [
+            `New ${formLabel} submission`,
+            `Name: ${data.name ?? "-"}`,
+            `Email: ${data.email ?? "-"}`,
+            ...Object.entries(safeMeta).map(([key, value]) => `${key}: ${value}`),
+            "",
+            data.message ?? "",
+          ].join("\n"),
+        },
+        { emailKey: "form_submission" },
+      );
       if (res.ok) {
         emailSent = true;
         await db.from("form_submissions").update({ emailed: true }).eq("id", row.id);

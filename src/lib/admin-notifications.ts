@@ -20,6 +20,8 @@ export interface NotificationInput {
   audience: NotificationAudience;
   username: string | null;
   publishAt: string | null;
+  /** Days the notice also pops up once for members after they sign in; 0 for the bell only. */
+  popupDays: number;
 }
 
 const MAX_SCHEDULE_DAYS = 60;
@@ -81,5 +83,6 @@ export function parseNotificationInput(input: unknown, now = Date.now()): Notifi
     audience,
     username,
     publishAt,
+    popupDays: Math.min(30, Math.max(0, Math.trunc(Number(o["popupDays"]) || 0))),
   };
 }

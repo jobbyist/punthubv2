@@ -237,7 +237,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 4 December 2026 (version 2026-12-04-partner-portal). Draft
+          <strong>Last updated:</strong> 4 December 2026 (version 2026-12-04-email-providers). Draft
           pending attorney review.
         </p>
 
@@ -385,27 +385,30 @@ function Privacy() {
             player in your browser), PayFast by Network (South Africa; it processes paid Puntr
             transactions and returns the transaction reference, amount and status), and Resend
             (transactional email, including Brand Ambassador applications sent to
-            partners@puntr.co.za). Ozow is a planned future payment option; it is not currently
-            integrated and does not receive your personal or payment information through Puntr. We
-            will update this notice before enabling it. We also get match fixtures and results from
-            a sports-data provider; no personal information is sent to it. Reward sponsors do not
-            receive your personal information from us: vouchers come from bulk codes the sponsor
-            supplies, and a sponsor&apos;s own site collects data when you use a code. Sending data
-            outside South Africa is allowed under POPIA section 72 where the receiving country or
-            contract gives comparable protection. We never send personal data to AI services. When
-            you upload a slip photo, its text is read on your own device (the photo is never sent to
-            an AI service). Before slip text is used, we remove the personal details we can detect
-            (email addresses, phone numbers, long account, ID or card numbers, and lines labelled
-            with a name, username, balance, account or ID); if our own reader cannot find the bet,
-            that cleaned text alone may be sent to Google Gemini to read the matches, markets and
-            odds. We currently use Google&apos;s unpaid Gemini service, under which Google may use
-            what is sent to improve its products and people at Google may review it. Our removal of
-            personal details cannot be guaranteed to catch everything, so please cover your account
-            name and balance before uploading, and remove personal details from text you paste.
-            [attorney review] To write newsroom articles and to read football fixtures and results
-            from public web pages we use Parallel (web search), Firecrawl (page reading) and Google
-            Gemini (summarising those pages): they receive only public web pages and Puntr&apos;s
-            own approved project updates, never information about you. We do not sell your data.
+            partners@puntr.co.za). We may send some emails through Brevo (an email provider) instead
+            of Resend; whichever provider sends an email receives your email address, the name in
+            the greeting and the content of that email. Ozow is a planned future payment option; it
+            is not currently integrated and does not receive your personal or payment information
+            through Puntr. We will update this notice before enabling it. We also get match fixtures
+            and results from a sports-data provider; no personal information is sent to it. Reward
+            sponsors do not receive your personal information from us: vouchers come from bulk codes
+            the sponsor supplies, and a sponsor&apos;s own site collects data when you use a code.
+            Sending data outside South Africa is allowed under POPIA section 72 where the receiving
+            country or contract gives comparable protection. We never send personal data to AI
+            services. When you upload a slip photo, its text is read on your own device (the photo
+            is never sent to an AI service). Before slip text is used, we remove the personal
+            details we can detect (email addresses, phone numbers, long account, ID or card numbers,
+            and lines labelled with a name, username, balance, account or ID); if our own reader
+            cannot find the bet, that cleaned text alone may be sent to Google Gemini to read the
+            matches, markets and odds. We currently use Google&apos;s unpaid Gemini service, under
+            which Google may use what is sent to improve its products and people at Google may
+            review it. Our removal of personal details cannot be guaranteed to catch everything, so
+            please cover your account name and balance before uploading, and remove personal details
+            from text you paste. [attorney review] To write newsroom articles and to read football
+            fixtures and results from public web pages we use Parallel (web search), Firecrawl (page
+            reading) and Google Gemini (summarising those pages): they receive only public web pages
+            and Puntr&apos;s own approved project updates, never information about you. We do not
+            sell your data.
           </p>
         </section>
 

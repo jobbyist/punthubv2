@@ -49,3 +49,10 @@ describe("parseNotificationInput", () => {
     expect(() => parseNotificationInput({ ...base, message: "x".repeat(401) }, NOW)).toThrow();
   });
 });
+
+describe("pop-up days", () => {
+  it("is off by default and capped at 30", () => {
+    expect(parseNotificationInput(base, NOW).popupDays).toBe(0);
+    expect(parseNotificationInput({ ...base, popupDays: 90 }, NOW).popupDays).toBe(30);
+  });
+});

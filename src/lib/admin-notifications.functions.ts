@@ -160,6 +160,11 @@ export const adminSendNotification = createServerFn({ method: "POST" })
         audience: data.audience === "founding" ? "founding" : "all",
         recipient_id: recipientId,
         published_at: data.publishAt ?? new Date().toISOString(),
+        popup_until: data.popupDays
+          ? new Date(
+              Date.parse(data.publishAt ?? new Date().toISOString()) + data.popupDays * 86_400_000,
+            ).toISOString()
+          : null,
         created_by: ctx.userId,
       })
       .select("id")

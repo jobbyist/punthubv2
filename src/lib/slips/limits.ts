@@ -13,6 +13,9 @@ export const SLIP_AI_CREDITS = 3;
 /** Credits for one PUNT AI live-web answer. Mirrors credit_prices.punt_ai_live. */
 export const PUNT_AI_CREDITS = 2;
 
+/** Credits to open one tipster's advanced analytics for a day. Mirrors credit_prices.tipster_deep_stats. */
+export const DEEP_STATS_CREDITS = 2;
+
 export type SlipPlan = "open" | "pro" | "payg" | "free";
 
 /** Which converter plan applies. Pro members get their allowance at once; others are open until paid features start. */

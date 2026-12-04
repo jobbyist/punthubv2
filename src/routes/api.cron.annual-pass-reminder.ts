@@ -61,12 +61,15 @@ export const Route = createFileRoute("/api/cron/annual-pass-reminder")({
             paymentUrl: payLink("00000000-0000-4000-8000-000000000000", hold),
             holdExpiresAt: hold,
           });
-          const res = await sendViaResend({
-            to: [SUPPORT_INBOX],
-            subject: `[TEST] ${mail.subject}`,
-            html: mail.html,
-            text: mail.text,
-          });
+          const res = await sendViaResend(
+            {
+              to: [SUPPORT_INBOX],
+              subject: `[TEST] ${mail.subject}`,
+              html: mail.html,
+              text: mail.text,
+            },
+            { emailKey: "annual_pass_reminder" },
+          );
           return Response.json({ ok: res.ok, test: true, status: res.status });
         }
 
@@ -136,13 +139,16 @@ export const Route = createFileRoute("/api/cron/annual-pass-reminder")({
             paymentUrl: payLink(r.user_id, r.hold_expires_at),
             holdExpiresAt: r.hold_expires_at,
           });
-          const res = await sendViaResend({
-            to: [r.recipient_email],
-            reply_to: REPLY_TO,
-            subject: mail.subject,
-            html: mail.html,
-            text: mail.text,
-          });
+          const res = await sendViaResend(
+            {
+              to: [r.recipient_email],
+              reply_to: REPLY_TO,
+              subject: mail.subject,
+              html: mail.html,
+              text: mail.text,
+            },
+            { emailKey: "annual_pass_reminder" },
+          );
           if (res.ok) {
             sent += 1;
           } else {

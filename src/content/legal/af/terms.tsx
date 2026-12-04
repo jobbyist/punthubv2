@@ -25,7 +25,7 @@ export function TermsAf() {
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
             <strong>Laas bygewerk:</strong> 4 December 2026 (weergawe
-            2026-12-04-r29-payments-on-sale). Konsep wat op hersiening deur 'n prokureur wag.
+            2026-12-04-r30-paid-features-live). Konsep wat op hersiening deur 'n prokureur wag.
           </p>
 
           <Separator className="my-6" />
@@ -126,14 +126,19 @@ export function TermsAf() {
               </li>
               <li>
                 Betaal-soos-jy-gaan-kredietpakke en maandelikse Puntr Pro is deur PayFast te koop.
-                Die KI-kenmerke wat krediete gebruik gaan op 14 Desember 2026 oop; tot dan bly
-                aangekoopte krediete in jou Beursie. Puntr Pro word gehef vanaf die dag wat jy
-                inteken en sy KI-strokietoelaag (10 lesings in 24 uur) geld van dan af [attorney
-                review]. Stigterslede ontvang 30 betaal-soos-jy-gaan-krediete op die 1ste van elke
-                maand om 00:00 SAST, vanaf 1 Desember 2026. Toegekende krediete is nie aankope nie,
-                het geen kontantwaarde nie, kan nie na ander lede gestuur word nie en word gebruik
-                sodra daardie KI-kenmerke oopgaan [attorney review: vervaldatum en einddatum van die
-                maandelikse toekenning is nie vasgestel nie].
+                Vanaf 4 Desember 2026 kan krediete gebruik word sodra PayFast die betaling bevestig:
+                3 krediete vir 'n suksesvolle KI-strokielesing, of 2 krediete om een tipster se
+                gevorderde ontledings tot middernag (Suid-Afrikaanse tyd) oop te maak. Puntr Pro
+                word gehef vanaf die dag wat jy inteken en sluit 10 KI-strokielesings in 24 uur,
+                gevorderde tipster-ontledings, advertensievrye blaai, 'n Pro-kenteken op jou
+                openbare profiel en Tipster Support-ekstras in. Ontledings beskryf slegs vorige
+                keuses. Krediete en Pro word net verkoop aan bevestigde 18+-rekeninge sonder 'n
+                aktiewe verbod, opskorting of breek [attorney review]. Stigterslede ontvang 30
+                betaal-soos-jy-gaan-krediete op die 1ste van elke maand om 00:00 SAST, vanaf 1
+                Desember 2026. Toegekende krediete is nie aankope nie, het geen kontantwaarde nie,
+                kan nie na ander lede gestuur word nie en kan op dieselfde kenmerke as gekoopte
+                krediete gebruik word [attorney review: vervaldatum en einddatum van die maandelikse
+                toekenning is nie vasgestel nie].
               </li>
               <li>
                 'n R500 OTT-bewystrekking (drie wenners) wat om 23:59 SAST op 14 Desember 2026
@@ -287,13 +292,12 @@ export function TermsAf() {
               kontroleer nie dat 'n weddenskap geplaas is nie, neem nie weddenskappe nie en koppel
               nie strokies aan boekmakers nie. Jy kan tot 20 strokies per dag publiseer. Ons kan
               strokies verwyder wat hierdie Bepalings oortree. Die lees van 'n geplakte of
-              gefotografeerde strokie is beperk tot 3 omskakelings per minuut en 20 in 24 uur. Tot
-              14 Desember 2026 mag tot 5 daarvan per dag (10 vir Puntr Pro) ons KI-assistent
-              gebruik. Vanaf 14 Desember 2026 benodig geplakte en gefotografeerde strokies Puntr Pro
-              (tot 10 KI-ondersteunde lesings in 24 uur ingesluit, wat nie teen ander Pro-limiete
-              tel nie) of betaal-soos-jy-gaan-krediete (3 krediete vir elke suksesvolle
-              KI-ondersteunde lesing; geen krediete wanneer ons eie leser voldoende is of die lesing
-              misluk nie). Om 'n strokie in te tik bly gratis. [attorney review]
+              gefotografeerde strokie is beperk tot 3 omskakelings per minuut en 20 in 24 uur. Vanaf
+              4 Desember 2026 benodig geplakte en gefotografeerde strokies Puntr Pro (tot 10
+              KI-ondersteunde lesings in 24 uur ingesluit, wat nie teen ander Pro-limiete tel nie)
+              of betaal-soos-jy-gaan-krediete (3 krediete vir elke suksesvolle KI-ondersteunde
+              lesing; geen krediete wanneer ons eie leser voldoende is of die lesing misluk nie). Om
+              'n strokie in te tik bly gratis. [attorney review]
             </p>
             <p className={P}>
               PuntPoints het geen kontantwaarde nie. Dit kan nie gekoop, verkoop of vir geld

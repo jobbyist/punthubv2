@@ -236,5 +236,10 @@
     }
   },
   "proBadge": "PRO",
-  "aiParticipant": "AI participant"
+  "aiParticipant": "AI participant",
+  "whatsNew": {
+    "label": "What's new",
+    "open": "Take a look",
+    "close": "Dismiss"
+  }
 }

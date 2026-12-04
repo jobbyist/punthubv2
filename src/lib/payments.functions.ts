@@ -8,9 +8,20 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 export interface PaymentsStatus {
   enabled: boolean;
 }
+/** Credits and Pro are only sold to members who are able to use them (18+, no ban, suspension or pause). */
+async function canBuy(userId: string): Promise<boolean> {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin.rpc(
+    "slip_access" as never,
+    { p_user: userId } as never,
+  );
+  if (error) return false;
+  return !(data as unknown as { problem: string | null }).problem;
+}
+
 export type StartPurchaseResult =
   | { ok: true; action: string; fields: [string, string][] }
-  | { ok: false; error: "disabled" | "invalid" | "not_member" | "error" };
+  | { ok: false; error: "disabled" | "invalid" | "not_member" | "not_eligible" | "error" };
 
 async function paymentsOn(): Promise<boolean> {
   const { payfastConfig } = await import("@/lib/payfast.server");
@@ -45,6 +56,7 @@ export const startCreditPurchase = createServerFn({ method: "POST" })
       .eq("id", ctx.userId)
       .maybeSingle();
     if (!profile || profile.role === "admin") return { ok: false, error: "not_member" };
+    if (!(await canBuy(ctx.userId))) return { ok: false, error: "not_eligible" };
     const { data: order, error } = await (
       db as never as {
         from: (t: string) => {
@@ -169,7 +181,7 @@ export const getProStatus = createServerFn({ method: "GET" })
 
 export type StartProResult =
   | { ok: true; action: string; fields: [string, string][] }
-  | { ok: false; error: "disabled" | "not_member" | "already_pro" | "error" };
+  | { ok: false; error: "disabled" | "not_member" | "not_eligible" | "already_pro" | "error" };
 
 export const startProSubscription = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -187,6 +199,7 @@ export const startProSubscription = createServerFn({ method: "POST" })
       .eq("id", ctx.userId)
       .maybeSingle();
     if (!profile || profile.role === "admin") return { ok: false, error: "not_member" };
+    if (!(await canBuy(ctx.userId))) return { ok: false, error: "not_eligible" };
     if (await liveSubscription(db, ctx.userId)) return { ok: false, error: "already_pro" };
     const { data: sub, error } = await db
       .from("pro_subscriptions")

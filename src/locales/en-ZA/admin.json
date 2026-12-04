@@ -56,12 +56,13 @@
     "logos": "Logos/Branding",
     "endorsements": "Endorsements",
     "translations": "Translations",
-    "push": "Push notifications",
+    "push": "Web push",
     "synthetic": "Synthetic QA",
     "pfieLearning": "PFIE Learning",
     "bookmakers": "Bookmakers",
     "apiUsage": "API Usage",
-    "platformUpdates": "Platform Updates"
+    "platformUpdates": "Platform Updates",
+    "emails": "Emails"
   },
   "settle": {
     "title": "Settlement",
@@ -787,7 +788,10 @@
     "reads_one": "{{count}} read",
     "reads_other": "{{count}} reads",
     "withdraw": "Withdraw",
-    "withdrawConfirm": "Withdraw this notification? It disappears from every member's bell."
+    "withdrawConfirm": "Withdraw this notification? It disappears from every member's bell.",
+    "inApp": "In-app and pop-ups",
+    "popup": "Pop-up after sign-in (days)",
+    "popupHint": "0 shows it in the bell only. Otherwise each member also sees it once as a short pop-up. Use it for new features and relevant platform updates, and send the matching email from Emails."
   },
   "pass": {
     "title": "Founding Annual Pass",
@@ -1015,5 +1019,44 @@
       "invalid": "That request was not valid.",
       "error": "Something went wrong. Try again."
     }
+  },
+  "emails": {
+    "campaigns": "Email campaigns",
+    "reach": "Reaches about {{service}} members for service updates and {{marketing}} with marketing consent.",
+    "new": "New campaign",
+    "name": "Internal name",
+    "type": "Type",
+    "kind": {
+      "service": "Service update",
+      "marketing": "Marketing"
+    },
+    "kindHint": {
+      "service": "Only for information every member needs about their account or the platform. No promotion of partners or bookmakers.",
+      "marketing": "Sent only to members who agreed to marketing email, with an unsubscribe link."
+    },
+    "audience": "Audience",
+    "provider": "Send with",
+    "subject": "Subject",
+    "heading": "Heading (optional, defaults to the subject)",
+    "content": "Message. A blank line starts a new paragraph.",
+    "ctaLabel": "Button label (optional)",
+    "ctaUrl": "Button link, for example /pricing",
+    "saveDraft": "Save draft",
+    "preview": "Preview",
+    "test": "Send test to me",
+    "send": "Send to members",
+    "confirmSend": "Queue this email for every eligible member? It cannot be recalled once sent.",
+    "cancel": "Stop unsent emails",
+    "counts": "{{queued}} queued, {{sent}} sent, {{failed}} failed",
+    "system": "System emails",
+    "systemHint": "Choose the provider and optionally change the subject, heading or add a note. Links, codes and figures stay generated. {{subject}} in a new subject keeps the original. Sign-in emails fall back to Resend if Brevo refuses.",
+    "edited": "wording changed",
+    "subjectOverride": "New subject (empty keeps the default)",
+    "headingOverride": "New heading (empty keeps the default)",
+    "noteOverride": "Note added under the heading (empty for none)",
+    "save": "Save",
+    "saved": "Saved",
+    "error": "That did not work. Try again.",
+    "brevoMissing": "Brevo is not set up (BREVO_API_KEY missing), so emails set to Brevo are sent with Resend."
   }
 }

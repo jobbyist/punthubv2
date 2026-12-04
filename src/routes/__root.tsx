@@ -23,6 +23,7 @@ import { MfaGate } from "@/components/mfa-gate";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { PuntAI } from "@/components/punt-ai";
+import { WhatsNewPopup } from "@/components/whats-new-popup";
 import { SHOW_PUNT_AI_CHAT } from "@/lib/flags";
 import { ConsentBanner } from "@/components/consent-banner";
 import { CONSENT_CHANGED_EVENT } from "@/lib/consent";
@@ -336,6 +337,7 @@ function RootComponent() {
             <AdOverlay />
             <ConsentBanner />
             <Toaster />
+            <WhatsNewPopup />
           </AdsProvider>
         </UserContextProvider>
       </SessionProvider>

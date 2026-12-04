@@ -28,12 +28,15 @@ export async function notifySupport(input: WelcomeEmailInput): Promise<void> {
       )
       .join("");
 
-    const result = await sendViaResend({
-      to: [SUPPORT_INBOX],
-      reply_to: input.email,
-      subject: `New Early Access signup — ${input.name} (${input.plan})`,
-      html: `<div style="font-family:Helvetica,Arial,sans-serif;font-size:15px;color:#111111;"><h2 style="margin:0 0 12px;">New Early Access signup</h2><table>${rows}</table></div>`,
-    });
+    const result = await sendViaResend(
+      {
+        to: [SUPPORT_INBOX],
+        reply_to: input.email,
+        subject: `New Early Access signup — ${input.name} (${input.plan})`,
+        html: `<div style="font-family:Helvetica,Arial,sans-serif;font-size:15px;color:#111111;"><h2 style="margin:0 0 12px;">New Early Access signup</h2><table>${rows}</table></div>`,
+      },
+      { emailKey: "early_access_alert" },
+    );
 
     if (!result.ok) {
       console.error(`Support notification failed [${result.status}]: ${result.body}`);
@@ -50,12 +53,15 @@ export async function sendWelcomeEmail(
   const notify = notifySupport(input);
 
   try {
-    const result = await sendViaResend({
-      to: [input.email],
-      reply_to: REPLY_TO,
-      subject: welcomeSubject,
-      html: renderWelcomeEmail({ name: input.name, plan: input.plan }),
-    });
+    const result = await sendViaResend(
+      {
+        to: [input.email],
+        reply_to: REPLY_TO,
+        subject: welcomeSubject,
+        html: renderWelcomeEmail({ name: input.name, plan: input.plan }),
+      },
+      { emailKey: "early_access_welcome" },
+    );
 
     await notify;
 

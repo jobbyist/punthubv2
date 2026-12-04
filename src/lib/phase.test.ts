@@ -9,9 +9,9 @@ describe("phaseAt", () => {
     expect(phaseAt(at("2026-11-30T21:59:59Z")).launched).toBe(false);
     expect(phaseAt(at("2026-11-30T22:00:00Z")).launched).toBe(true);
   });
-  it("opens Pro, Wallet and AI on 14 Dec 00:00 SAST", () => {
-    expect(phaseAt(at("2026-12-13T21:59:59Z")).paidLive).toBe(false);
-    expect(phaseAt(at("2026-12-13T22:00:00Z")).paidLive).toBe(true);
+  it("opens Pro, Wallet and AI on 4 Dec 00:00 SAST", () => {
+    expect(phaseAt(at("2026-12-03T21:59:59Z")).paidLive).toBe(false);
+    expect(phaseAt(at("2026-12-03T22:00:00Z")).paidLive).toBe(true);
   });
   it("closes the giveaway at 23:59:59 SAST on 14 Dec", () => {
     expect(phaseAt(at("2026-12-14T21:59:59Z")).giveawayOpen).toBe(true);

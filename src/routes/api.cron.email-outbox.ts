@@ -8,6 +8,60 @@ import type {} from "@tanstack/react-start";
  */
 const BATCH = 15;
 
+interface CampaignRow {
+  kind: "service" | "marketing";
+  provider: "resend" | "brevo";
+  heading: string | null;
+  cta_label: string | null;
+  cta_url: string | null;
+  status: string;
+}
+
+/** A campaign is "sent" once none of its emails are waiting or being sent. */
+async function finishCampaign(db: import("@supabase/supabase-js").SupabaseClient, id: string) {
+  const count = (statuses: string[]) =>
+    db
+      .from("email_outbox")
+      .select("id", { count: "exact", head: true })
+      .eq("campaign_id", id)
+      .in("status", statuses);
+  const [open, sent] = await Promise.all([count(["queued", "sending"]), count(["sent"])]);
+  if (open.error || sent.error || open.count !== 0) return;
+  const { error } = await db
+    .from("marketing_email_campaigns")
+    .update({ status: "sent", sent_count: sent.count ?? 0 })
+    .eq("id", id)
+    .eq("status", "sending");
+  if (error) console.error("email-outbox: could not finish campaign", error.message);
+}
+
+/** Checked at send time, so a ban, a withdrawn consent or a cancelled campaign stops what is still queued. */
+async function campaignSkipReason(
+  db: import("@supabase/supabase-js").SupabaseClient,
+  campaign: CampaignRow | null,
+  userId: string | null,
+): Promise<string | null> {
+  if (!campaign || campaign.status === "cancelled" || campaign.status === "paused")
+    return "campaign_stopped";
+  if (!userId) return "no_member";
+  const { data: profile } = await db
+    .from("profiles")
+    .select("is_banned, marketing_opt_in")
+    .eq("id", userId)
+    .maybeSingle();
+  if (!profile || profile.is_banned) return "member_unavailable";
+  if (campaign.kind !== "marketing") return null;
+  const { data: consent } = await db
+    .from("consent_records")
+    .select("granted")
+    .eq("user_id", userId)
+    .eq("purpose", "marketing_email")
+    .order("seq", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  return profile.marketing_opt_in && consent?.granted === true ? null : "no_marketing_consent";
+}
+
 export const Route = createFileRoute("/api/cron/email-outbox")({
   server: {
     handlers: {
@@ -37,7 +91,9 @@ export const Route = createFileRoute("/api/cron/email-outbox")({
           body: string;
           kind: string;
           event_key: string | null;
+          campaign_id?: string | null;
         }[];
+        const campaignIds = new Set<string>();
 
         let sent = 0;
         let failed = 0;
@@ -48,35 +104,75 @@ export const Route = createFileRoute("/api/cron/email-outbox")({
             : null;
           if (personalizedId && row.user_id) {
             const [{ data: event }, { data: preference }, { data: consent }] = await Promise.all([
-              db.from("personalized_notification_events").select("category").eq("id", personalizedId).eq("user_id", row.user_id).maybeSingle(),
-              db.from("notification_preferences").select("email_enabled,categories").eq("user_id", row.user_id).maybeSingle(),
-              db.from("consent_records").select("granted").eq("user_id", row.user_id)
-                .eq("purpose", "marketing_email").order("seq", { ascending: false }).limit(1).maybeSingle(),
+              db
+                .from("personalized_notification_events")
+                .select("category")
+                .eq("id", personalizedId)
+                .eq("user_id", row.user_id)
+                .maybeSingle(),
+              db
+                .from("notification_preferences")
+                .select("email_enabled,categories")
+                .eq("user_id", row.user_id)
+                .maybeSingle(),
+              db
+                .from("consent_records")
+                .select("granted")
+                .eq("user_id", row.user_id)
+                .eq("purpose", "marketing_email")
+                .order("seq", { ascending: false })
+                .limit(1)
+                .maybeSingle(),
             ]);
-            const { data: profile } = await db.from("profiles").select("is_banned,marketing_opt_in")
-              .eq("id", row.user_id).maybeSingle();
-            const allowed = Boolean(event && preference?.email_enabled
-              && (preference.categories ?? []).includes(event.category)
-              && profile && !profile.is_banned
-              && (event.category !== "marketing" || (profile.marketing_opt_in && consent?.granted === true)));
+            const { data: profile } = await db
+              .from("profiles")
+              .select("is_banned,marketing_opt_in")
+              .eq("id", row.user_id)
+              .maybeSingle();
+            const allowed = Boolean(
+              event &&
+              preference?.email_enabled &&
+              (preference.categories ?? []).includes(event.category) &&
+              profile &&
+              !profile.is_banned &&
+              (event.category !== "marketing" ||
+                (profile.marketing_opt_in && consent?.granted === true)),
+            );
             if (!allowed) {
-              await db.from("email_outbox").update({ status: "cancelled", last_error: "preference_or_consent_withdrawn" }).eq("id", row.id);
-              await db.from("notification_channel_deliveries").update({
-                status: "suppressed", error_code: "preference_or_consent_withdrawn", updated_at: new Date().toISOString(),
-              }).eq("event_id", personalizedId).eq("channel", "email");
+              await db
+                .from("email_outbox")
+                .update({ status: "cancelled", last_error: "preference_or_consent_withdrawn" })
+                .eq("id", row.id);
+              await db
+                .from("notification_channel_deliveries")
+                .update({
+                  status: "suppressed",
+                  error_code: "preference_or_consent_withdrawn",
+                  updated_at: new Date().toISOString(),
+                })
+                .eq("event_id", personalizedId)
+                .eq("channel", "email");
               continue;
             }
-            const { data: nextAllowed, error: quietError } = await db.rpc("notification_next_delivery_at", {
-              p_user_id: row.user_id, p_requested_at: new Date().toISOString(),
-            });
-            if (quietError || (nextAllowed && new Date(String(nextAllowed)).getTime() > Date.now())) {
+            const { data: nextAllowed, error: quietError } = await db.rpc(
+              "notification_next_delivery_at",
+              {
+                p_user_id: row.user_id,
+                p_requested_at: new Date().toISOString(),
+              },
+            );
+            if (
+              quietError ||
+              (nextAllowed && new Date(String(nextAllowed)).getTime() > Date.now())
+            ) {
               const deferUntil = quietError
                 ? new Date(Date.now() + 5 * 60_000).toISOString()
                 : nextAllowed;
               await db.from("email_outbox").update({ not_before: deferUntil }).eq("id", row.id);
               const left = rows.slice(rows.indexOf(row)).map((item) => item.id);
               const { error: releaseError } = await db.rpc("email_outbox_release", { p_ids: left });
-              if (releaseError) console.error("email-outbox quiet-hours release failed", releaseError.message);
+              if (releaseError)
+                console.error("email-outbox quiet-hours release failed", releaseError.message);
               stopped = true;
               break;
             }
@@ -91,19 +187,51 @@ export const Route = createFileRoute("/api/cron/email-outbox")({
               .from("email_outbox")
               .update({ status: "skipped", last_error: "no address" })
               .eq("id", row.id);
-            if (personalizedId) await db.from("notification_channel_deliveries").update({
-              status: "suppressed", error_code: "no_email_address", updated_at: new Date().toISOString(),
-            }).eq("event_id", personalizedId).eq("channel", "email");
+            if (personalizedId)
+              await db
+                .from("notification_channel_deliveries")
+                .update({
+                  status: "suppressed",
+                  error_code: "no_email_address",
+                  updated_at: new Date().toISOString(),
+                })
+                .eq("event_id", personalizedId)
+                .eq("channel", "email");
             continue;
           }
-          const { html, text } = outboxEmail(row.subject, row.body);
-          const res = await sendViaResend({
-            to,
-            subject: row.subject,
-            html,
-            text,
-            reply_to: REPLY_TO,
+          let campaign: CampaignRow | null = null;
+          if (row.campaign_id) {
+            campaignIds.add(row.campaign_id);
+            // Read for every row, so a campaign cancelled during this batch stops at the next email.
+            const { data: found } = await db
+              .from("marketing_email_campaigns")
+              .select("kind, provider, heading, cta_label, cta_url, status")
+              .eq("id", row.campaign_id)
+              .maybeSingle();
+            campaign = (found as CampaignRow | null) ?? null;
+            const skip = await campaignSkipReason(db, campaign, row.user_id);
+            if (skip) {
+              await db
+                .from("email_outbox")
+                .update({ status: "cancelled", last_error: skip })
+                .eq("id", row.id);
+              continue;
+            }
+          }
+          const { html, text } = outboxEmail(row.subject, row.body, {
+            heading: campaign?.heading ?? null,
+            cta:
+              campaign?.cta_label && campaign.cta_url
+                ? { label: campaign.cta_label, url: campaign.cta_url }
+                : null,
+            ...(campaign?.kind === "marketing"
+              ? { unsubscribeUrl: "https://puntr.co.za/account" }
+              : {}),
           });
+          const res = await sendViaResend(
+            { to, subject: row.subject, html, text, reply_to: REPLY_TO },
+            campaign ? { provider: campaign.provider } : { emailKey: "outbox_message" },
+          );
           if (isEmailQuotaStop(res)) {
             // Put this one and the rest of the batch back for the next run.
             const left = rows.slice(rows.indexOf(row)).map((r) => r.id);
@@ -119,16 +247,32 @@ export const Route = createFileRoute("/api/cron/email-outbox")({
               .from("email_outbox")
               .update({ status: "sent", sent_at: new Date().toISOString(), last_error: null })
               .eq("id", row.id);
-            if (personalizedId) await db.from("notification_channel_deliveries").update({ status: "sent", updated_at: new Date().toISOString() }).eq("event_id", personalizedId).eq("channel", "email");
+            if (personalizedId)
+              await db
+                .from("notification_channel_deliveries")
+                .update({ status: "sent", updated_at: new Date().toISOString() })
+                .eq("event_id", personalizedId)
+                .eq("channel", "email");
           } else {
             failed++;
             await db
               .from("email_outbox")
               .update({ status: "failed", last_error: `${res.status} ${res.body}`.slice(0, 300) })
               .eq("id", row.id);
-            if (personalizedId) await db.from("notification_channel_deliveries").update({ status: "failed", last_error: `${res.status}`.slice(0, 100), error_code: String(res.status), updated_at: new Date().toISOString() }).eq("event_id", personalizedId).eq("channel", "email");
+            if (personalizedId)
+              await db
+                .from("notification_channel_deliveries")
+                .update({
+                  status: "failed",
+                  last_error: `${res.status}`.slice(0, 100),
+                  error_code: String(res.status),
+                  updated_at: new Date().toISOString(),
+                })
+                .eq("event_id", personalizedId)
+                .eq("channel", "email");
           }
         }
+        for (const id of campaignIds) await finishCampaign(db, id);
         console.info(
           "email-outbox",
           JSON.stringify({ claimed: rows.length, sent, failed, stopped }),

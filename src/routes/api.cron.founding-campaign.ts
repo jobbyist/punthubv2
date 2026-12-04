@@ -33,12 +33,15 @@ export const Route = createFileRoute("/api/cron/founding-campaign")({
             });
             let res: { ok: boolean; status: number };
             try {
-              res = await sendTest({
-                to: [SUPPORT_INBOX],
-                subject: `[TEST ${isMember ? "member" : "reserved"}] ${mail.subject}`,
-                html: mail.html,
-                text: mail.text,
-              });
+              res = await sendTest(
+                {
+                  to: [SUPPORT_INBOX],
+                  subject: `[TEST ${isMember ? "member" : "reserved"}] ${mail.subject}`,
+                  html: mail.html,
+                  text: mail.text,
+                },
+                { emailKey: "founding_campaign" },
+              );
             } catch (err) {
               console.error("founding-campaign test send failed", err);
               res = { ok: false, status: 500 };
@@ -105,17 +108,20 @@ export const Route = createFileRoute("/api/cron/founding-campaign")({
             isMember: r.is_member,
             unsubscribeUrl: unsub,
           });
-          const res = await sendViaResend({
-            to: [r.recipient_email],
-            reply_to: REPLY_TO,
-            subject: mail.subject,
-            html: mail.html,
-            text: mail.text,
-            headers: {
-              "List-Unsubscribe": `<${unsub}>`,
-              "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+          const res = await sendViaResend(
+            {
+              to: [r.recipient_email],
+              reply_to: REPLY_TO,
+              subject: mail.subject,
+              html: mail.html,
+              text: mail.text,
+              headers: {
+                "List-Unsubscribe": `<${unsub}>`,
+                "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+              },
             },
-          });
+            { emailKey: "founding_campaign" },
+          );
           if (isEmailQuotaStop(res)) break;
           const status = res.ok ? "sent" : "failed";
           if (res.ok) sent += 1;

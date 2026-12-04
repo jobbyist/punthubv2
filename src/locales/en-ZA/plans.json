@@ -11,7 +11,8 @@
   "row": {
     "manual": "Type a slip in",
     "slip": "Paste or photo betslip read",
-    "puntAi": "PUNT AI live-web answer (planned)"
+    "puntAi": "PUNT AI live-web answer (planned)",
+    "deepStats": "Advanced tipster analytics"
   },
   "cell": {
     "included": "Included",
@@ -19,7 +20,8 @@
     "credits_one": "{{count}} credit",
     "credits_other": "{{count}} credits",
     "perDay": "{{count}} AI reads a day",
-    "fairUse": "Fair-use limit"
+    "fairUse": "Fair-use limit",
+    "perDayUnlock": "{{count}} credits per tipster per day"
   },
   "pack": {
     "starter": "Starter",

@@ -22,9 +22,9 @@
     "q1": "Is Puntr free?",
     "a1": "Yes. Joining is free. Posting, voting and the leaderboard are always free.",
     "q2": "Can I buy Pay-As-You-Go credits or Puntr Pro now?",
-    "a2": "Yes, both are on sale through PayFast. The AI features start using credits on 14 December 2026. Until then every member can use the betslip converter with up to 5 AI reads a day, and Puntr Pro includes 10 a day.",
+    "a2": "Yes, both are on sale through PayFast and work as soon as PayFast confirms your payment. AI betslip reads use credits or your Pro allowance. You need a confirmed 18+ account in good standing.",
     "q3": "What is the difference between Pay-As-You-Go and Puntr Pro?",
-    "a3": "Pay-As-You-Go lets you purchase credits when you need an eligible extra. Puntr Pro adds deeper analysis, additional tools and Tipster Support extras: back up to 10 tipsters instead of 2, and pay no platform fee on support you receive.",
+    "a3": "Pay-As-You-Go is once-off credit packs: 3 credits for an AI betslip read, 2 credits to open a tipster's advanced analytics for the day. Puntr Pro is monthly and includes 10 AI betslip reads a day, advanced analytics, ad-free browsing, a Pro badge and Tipster Support extras.",
     "q4": "Can paying improve my ranking?",
     "a4": "No. Payment does not buy points, improve your position on the leaderboard or change prize eligibility. Rankings are based on recorded performance.",
     "q5": "Is Puntr a bookmaker?",
@@ -34,7 +34,7 @@
     "badge": "On sale now",
     "title": "Pay-As-You-Go",
     "tagline": "Buy credits only when you need them. No subscription.",
-    "note": "Paid once through PayFast. AI features start using credits on 14 December 2026.",
+    "note": "Paid once through PayFast. Credits are ready to use once the payment is confirmed.",
     "packs": "Credit packs",
     "uses": "What credits buy",
     "pack": {
@@ -46,7 +46,8 @@
     "use": {
       "slip": "AI betslip read (paste or photo)",
       "puntAi": "PUNT AI live-web answer (planned)",
-      "cost": "{{count}} credits"
+      "cost": "{{count}} credits",
+      "deepStats": "Advanced tipster analytics (one tipster, for the day)"
     },
     "alwaysFree": "Posting, voting and the leaderboard are always free.",
     "cta": "Buy credits"
@@ -58,9 +59,7 @@
     "price": "{{price}} per month",
     "note": "Tipster Support is open to every verified member who wins 10 picks in a row; Pro adds capacity and removes the 10% platform fee. Support is paid in PuntPoints, not cash; points cannot be withdrawn and never affect rankings.",
     "f1": "<1>10 AI betslip reads a day</1> included: paste or photograph a slip",
-    "f2": "Advanced tipster analytics: units, ROI and form by market, sport and odds range",
-    "f3": "Custom alerts for fixtures and settled picks you follow",
-    "f4": "Early access to new tools",
+    "f2": "Advanced tipster analytics: units, ROI and win rate by market, sport and odds range",
     "f5": "A Pro badge on your profile",
     "cta": "Get Puntr Pro",
     "fine": "Puntr Pro does not buy a higher ranking or prize eligibility. Tipster Support is unlocked by verified performance, never by payment.",

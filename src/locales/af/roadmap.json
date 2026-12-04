@@ -96,8 +96,8 @@
     "body": "Vertel ons wat jy sou gebruik. Versoeke van lede bepaal die volgorde.",
     "cta": "Stel iets voor"
   },
-  "releasesTitle": "Gaan oop op {{date}}",
-  "releasesIntro": "Hierdie kenmerke gaan saam oop op {{date}}. Stigterslid-krediete wys tot dan as hangend in jou Beursie.",
+  "releasesTitle": "Krediete en Puntr Pro",
+  "releasesIntro": "Betaal-soos-jy-gaan-krediete en Puntr Pro is oop.",
   "release": {
     "wallet": {
       "title": "Betaal-soos-jy-gaan-krediete (Beursie)",
@@ -105,11 +105,11 @@
     },
     "ai": {
       "title": "Punt AI",
-      "body": "KI-strokielesings en, sodra aangeskakel, PUNT AI. Puntr Pro sluit 10 strokielesings per dag in; betaal-soos-jy-gaan gebruik 3 krediete per lesing."
+      "body": "KI-strokielesings is beskikbaar: Puntr Pro sluit 10 per dag in en Betaal-soos-jy-gaan gebruik 3 krediete per lesing. Die PUNT AI-assistent word beplan."
     },
     "pro": {
       "title": "Puntr Pro",
-      "body": "Dieper sportontleding en gevorderde tipgewer-gereedskap, blaai sonder advertensies, persoonlike waarskuwings, WhatsApp-kennisgewings (kom binnekort) en tipgewer-ondersteuningsekstras: ondersteun tot 10 tipgewers op een slag en hou 100% van die ondersteuning wat jy as tipgewer ontvang. Punte, nie kontant nie."
+      "body": "10 KI-strokielesings per dag, gevorderde tipster-ontledings, advertensievrye blaai, 'n Pro-kenteken en Tipster Support-ekstras: ondersteun tot 10 tipsters tegelyk en hou 100% van die ondersteuning wat jy as tipster ontvang. Punte, nie kontant nie."
     }
   },
   "releaseStage": {

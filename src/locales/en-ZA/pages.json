@@ -80,13 +80,12 @@
     "lead": "A growing toolkit for South African sports fans who want clearer context and better ways to understand the game. The features below are in development and are not yet available.",
     "access": {
       "free": "Free",
-      "pro": "Puntr Pro"
+      "planned": "Planned"
     },
     "status": {
       "soon": "Coming soon",
-      "paid": "Paid feature"
+      "planned": "Not on sale yet"
     },
-    "price": "R99 / month",
     "items": {
       "converter": {
         "name": "Betting Slip Converter",
@@ -103,7 +102,7 @@
     },
     "pro": {
       "title": "Go deeper with Puntr Pro",
-      "body": "These optional tools are planned for Puntr Pro at R99 per month. Core community features remain free.",
+      "body": "Puntr Pro (R99 a month) includes the AI betslip reads and advanced tipster analytics available today. The tools marked planned are not on sale yet. Core community features remain free.",
       "cta": "Explore Pro"
     },
     "fine": "Tools provide information and context for general use. AI-generated content may be incomplete or inaccurate; check important details independently. Nothing on Puntr guarantees an outcome or constitutes financial advice. 18+ only. Gamble responsibly."

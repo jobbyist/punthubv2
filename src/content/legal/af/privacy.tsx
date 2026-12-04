@@ -208,7 +208,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 4 Desember 2026 (weergawe 2026-12-04-partner-portal).
+          <strong>Laas bygewerk:</strong> 4 Desember 2026 (weergawe 2026-12-04-email-providers).
           Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 
@@ -361,30 +361,32 @@ export function PrivacyAf() {
             Google se YouTube-speler in jou blaaier laai), PayFast by Network (Suid-Afrika; dit
             verwerk betaalde Puntr-transaksies en stuur die transaksieverwysing, bedrag en status
             terug), en Resend (transaksionele e-pos, insluitend Handelsmerkambassadeur-aansoeke aan
-            partners@puntr.co.za). Ozow is 'n beplande toekomstige betaalopsie; dit is nog nie
-            geïntegreer nie en ontvang tans geen persoonlike of betalingsinligting deur Puntr nie.
-            Ons sal hierdie kennisgewing bywerk voordat dit geaktiveer word. Ons kry ook wedstryde
-            en uitslae van 'n sportdataverskaffer; geen persoonlike inligting word daarheen gestuur
-            nie. Borge van belonings ontvang nie jou persoonlike inligting van ons nie: koopbewyse
-            kom uit grootmaatkodes wat die borg verskaf, en 'n borg se eie webwerf samel data in
-            wanneer jy 'n kode gebruik. Om data buite Suid-Afrika te stuur, word ingevolge artikel
-            72 van POPIA toegelaat waar die ontvangende land of kontrak vergelykbare beskerming
-            bied. Ons stuur nooit persoonlike data na KI-dienste nie. Wanneer jy 'n strokiefoto
-            oplaai, word die teks op jou eie toestel gelees (die foto word nooit na 'n KI-diens
-            gestuur nie). Voordat strokieteks gebruik word, verwyder ons die persoonlike
-            besonderhede wat ons kan opspoor (e-posadresse, telefoonnommers, lang rekening-, ID- of
-            kaartnommers, en reëls met 'n naam, gebruikersnaam, saldo, rekening of ID); as ons eie
-            leser nie die weddenskap kan vind nie, kan net daardie skoongemaakte teks na Google
-            Gemini gestuur word om die wedstryde, markte en pryse te lees. Ons gebruik tans Google
-            se onbetaalde Gemini-diens, waaronder Google dit wat gestuur word mag gebruik om sy
-            produkte te verbeter en mense by Google dit mag nagaan. Ons kan nie waarborg dat ons
-            verwydering van persoonlike besonderhede alles vang nie, so bedek asseblief jou
-            rekeningnaam en saldo voordat jy oplaai, en verwyder persoonlike besonderhede uit teks
-            wat jy plak. [attorney review] Om nuuskamerartikels te skryf en sokkerwedstryde en
-            -uitslae van openbare webblaaie te lees, gebruik ons Parallel (soektogte op die web),
-            Firecrawl (lees van bladsye) en Google Gemini (opsomming van daardie bladsye): hulle
-            ontvang slegs openbare webblaaie en Puntr se eie goedgekeurde projekopdaterings, nooit
-            inligting oor jou nie. Ons verkoop nie jou data nie.
+            partners@puntr.co.za). Ons kan sommige e-posse deur Brevo ('n e-posverskaffer) in plaas
+            van Resend stuur; die verskaffer wat 'n e-pos stuur, ontvang jou e-posadres, die naam in
+            die aanhef en die inhoud van daardie e-pos. Ozow is 'n beplande toekomstige betaalopsie;
+            dit is nog nie geïntegreer nie en ontvang tans geen persoonlike of betalingsinligting
+            deur Puntr nie. Ons sal hierdie kennisgewing bywerk voordat dit geaktiveer word. Ons kry
+            ook wedstryde en uitslae van 'n sportdataverskaffer; geen persoonlike inligting word
+            daarheen gestuur nie. Borge van belonings ontvang nie jou persoonlike inligting van ons
+            nie: koopbewyse kom uit grootmaatkodes wat die borg verskaf, en 'n borg se eie webwerf
+            samel data in wanneer jy 'n kode gebruik. Om data buite Suid-Afrika te stuur, word
+            ingevolge artikel 72 van POPIA toegelaat waar die ontvangende land of kontrak
+            vergelykbare beskerming bied. Ons stuur nooit persoonlike data na KI-dienste nie.
+            Wanneer jy 'n strokiefoto oplaai, word die teks op jou eie toestel gelees (die foto word
+            nooit na 'n KI-diens gestuur nie). Voordat strokieteks gebruik word, verwyder ons die
+            persoonlike besonderhede wat ons kan opspoor (e-posadresse, telefoonnommers, lang
+            rekening-, ID- of kaartnommers, en reëls met 'n naam, gebruikersnaam, saldo, rekening of
+            ID); as ons eie leser nie die weddenskap kan vind nie, kan net daardie skoongemaakte
+            teks na Google Gemini gestuur word om die wedstryde, markte en pryse te lees. Ons
+            gebruik tans Google se onbetaalde Gemini-diens, waaronder Google dit wat gestuur word
+            mag gebruik om sy produkte te verbeter en mense by Google dit mag nagaan. Ons kan nie
+            waarborg dat ons verwydering van persoonlike besonderhede alles vang nie, so bedek
+            asseblief jou rekeningnaam en saldo voordat jy oplaai, en verwyder persoonlike
+            besonderhede uit teks wat jy plak. [attorney review] Om nuuskamerartikels te skryf en
+            sokkerwedstryde en -uitslae van openbare webblaaie te lees, gebruik ons Parallel
+            (soektogte op die web), Firecrawl (lees van bladsye) en Google Gemini (opsomming van
+            daardie bladsye): hulle ontvang slegs openbare webblaaie en Puntr se eie goedgekeurde
+            projekopdaterings, nooit inligting oor jou nie. Ons verkoop nie jou data nie.
           </p>
         </section>
 

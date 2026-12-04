@@ -16,8 +16,8 @@ import { CampaignsTab } from "@/components/admin/campaigns-admin";
 import { IdentityTab } from "@/components/admin/identity-admin";
 import { MembersTab } from "@/components/admin/members-admin";
 import { NewsroomTab } from "@/components/admin/newsroom-admin";
-import { NotificationsTab } from "@/components/admin/notifications-admin";
-import { PushNotificationsAdmin } from "@/components/admin/push-notifications-admin";
+import { EmailsAdmin } from "@/components/admin/emails-admin";
+import { NotificationsHub } from "@/components/admin/notifications-hub";
 import { ActionLogTab, AnalyticsTab, SystemTab } from "@/components/admin/system-admin";
 import { TeamFollowsPanel } from "@/components/admin/team-follows-admin";
 import { PracticeDrawTab } from "@/components/admin/practice-draw-admin";
@@ -62,7 +62,18 @@ const TAB_GROUPS = [
       "log",
     ],
   },
-  { label: "Community", items: ["users", "waitlist", "notifications", "push", "reports", "feedback", "responsiblePlay"] },
+  {
+    label: "Community",
+    items: [
+      "users",
+      "waitlist",
+      "notifications",
+      "emails",
+      "reports",
+      "feedback",
+      "responsiblePlay",
+    ],
+  },
   {
     label: "Growth & partnerships",
     items: [
@@ -78,7 +89,16 @@ const TAB_GROUPS = [
   },
   {
     label: "Platform",
-    items: ["fixtures", "settlement", "identity", "rewards", "quests", "logos", "translations", "documents"],
+    items: [
+      "fixtures",
+      "settlement",
+      "identity",
+      "rewards",
+      "quests",
+      "logos",
+      "translations",
+      "documents",
+    ],
   },
 ] as const;
 
@@ -144,7 +164,15 @@ function Admin() {
                       <optgroup key={group.label} label={group.label}>
                         {group.items.map((key) => (
                           <option key={key} value={key}>
-                            {key === "pfieLearning" ? "PFIE Operations & Learning" : key === "serviceStatus" ? "Service Status" : key === "documents" ? "Internal documents" : key === "responsiblePlay" ? "Responsible Play" : t(`tabs.${key}`)}
+                            {key === "pfieLearning"
+                              ? "PFIE Operations & Learning"
+                              : key === "serviceStatus"
+                                ? "Service Status"
+                                : key === "documents"
+                                  ? "Internal documents"
+                                  : key === "responsiblePlay"
+                                    ? "Responsible Play"
+                                    : t(`tabs.${key}`)}
                           </option>
                         ))}
                       </optgroup>
@@ -157,10 +185,19 @@ function Admin() {
                       className="flex h-auto w-full flex-col items-stretch gap-2 rounded-2xl border border-border bg-card p-3 shadow-sm"
                     >
                       {TAB_GROUPS.map((group) => (
-                        <details key={group.label} open={group.items.some((item) => item === tab)} className="group space-y-1">
+                        <details
+                          key={group.label}
+                          open={group.items.some((item) => item === tab)}
+                          className="group space-y-1"
+                        >
                           <summary className="flex cursor-pointer list-none items-center justify-between rounded-lg px-3 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground hover:bg-muted/60">
                             {group.label}
-                            <span aria-hidden="true" className="text-xs transition-transform group-open:rotate-90">›</span>
+                            <span
+                              aria-hidden="true"
+                              className="text-xs transition-transform group-open:rotate-90"
+                            >
+                              ›
+                            </span>
                           </summary>
                           <div className="space-y-1 pb-1">
                             {group.items.map((key) => (
@@ -169,7 +206,13 @@ function Admin() {
                                 value={key}
                                 className="w-full justify-start rounded-lg px-3 py-2.5 text-left text-sm data-[state=active]:bg-primary/10 data-[state=active]:font-semibold data-[state=active]:text-primary data-[state=active]:shadow-none"
                               >
-                                {key === "pfieLearning" ? "PFIE Operations & Learning" : key === "documents" ? "Internal documents" : key === "responsiblePlay" ? "Responsible Play" : t(`tabs.${key}`)}
+                                {key === "pfieLearning"
+                                  ? "PFIE Operations & Learning"
+                                  : key === "documents"
+                                    ? "Internal documents"
+                                    : key === "responsiblePlay"
+                                      ? "Responsible Play"
+                                      : t(`tabs.${key}`)}
                               </TabsTrigger>
                             ))}
                           </div>
@@ -189,14 +232,14 @@ function Admin() {
                         {activeTab === "serviceStatus"
                           ? "Service Status"
                           : activeTab === "pfieLearning"
-                          ? "PFIE Learning"
-                          : activeTab === "documents"
-                            ? "Internal documents"
-                            : activeTab === "responsiblePlay"
-                              ? "Responsible Play"
-                          : activeTab
-                            ? t(`tabs.${activeTab}`)
-                            : t("title")}
+                            ? "PFIE Learning"
+                            : activeTab === "documents"
+                              ? "Internal documents"
+                              : activeTab === "responsiblePlay"
+                                ? "Responsible Play"
+                                : activeTab
+                                  ? t(`tabs.${activeTab}`)
+                                  : t("title")}
                       </h2>
                     </div>
                     <span className="hidden rounded-full border border-border bg-muted/40 px-3 py-1 text-[11px] font-medium text-muted-foreground sm:inline-flex">
@@ -204,7 +247,9 @@ function Admin() {
                     </span>
                   </div>
 
-                  <TabsContent value="serviceStatus" className="mt-0"><ServiceStatusAdmin /></TabsContent>
+                  <TabsContent value="serviceStatus" className="mt-0">
+                    <ServiceStatusAdmin />
+                  </TabsContent>
                   <TabsContent value="system" className="mt-0">
                     <SystemTab />
                   </TabsContent>
@@ -212,10 +257,10 @@ function Admin() {
                     <NewsroomTab />
                   </TabsContent>
                   <TabsContent value="notifications" className="mt-0">
-                    <NotificationsTab />
+                    <NotificationsHub />
                   </TabsContent>
-                  <TabsContent value="push" className="mt-0">
-                    <PushNotificationsAdmin />
+                  <TabsContent value="emails" className="mt-0">
+                    <EmailsAdmin />
                   </TabsContent>
                   <TabsContent value="analytics" className="mt-0">
                     <div className="space-y-5">
@@ -226,8 +271,12 @@ function Admin() {
                   <TabsContent value="apiUsage" className="mt-0">
                     <ApiUsageTab />
                   </TabsContent>
-                  <TabsContent value="documents" className="mt-0"><AdminInternalDocumentsTab /></TabsContent>
-                  <TabsContent value="responsiblePlay" className="mt-0"><AdminResponsiblePlayTab /></TabsContent>
+                  <TabsContent value="documents" className="mt-0">
+                    <AdminInternalDocumentsTab />
+                  </TabsContent>
+                  <TabsContent value="responsiblePlay" className="mt-0">
+                    <AdminResponsiblePlayTab />
+                  </TabsContent>
                   <TabsContent value="platformUpdates" className="mt-0">
                     <PlatformUpdatesTab />
                   </TabsContent>

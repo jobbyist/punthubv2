@@ -11,7 +11,8 @@
   "row": {
     "manual": "Tik 'n strokie in",
     "slip": "Plak- of foto-strokielesing",
-    "puntAi": "PUNT AI regstreekse-web-antwoord (beplan)"
+    "puntAi": "PUNT AI regstreekse-web-antwoord (beplan)",
+    "deepStats": "Gevorderde tipster-ontledings"
   },
   "cell": {
     "included": "Ingesluit",
@@ -19,7 +20,8 @@
     "credits_one": "{{count}} krediet",
     "credits_other": "{{count}} krediete",
     "perDay": "{{count}} KI-lesings per dag",
-    "fairUse": "Billike-gebruik-limiet"
+    "fairUse": "Billike-gebruik-limiet",
+    "perDayUnlock": "{{count}} krediete per tipster per dag"
   },
   "pack": {
     "starter": "Starter",

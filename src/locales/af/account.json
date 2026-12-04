@@ -206,5 +206,33 @@
   "notifications": {
     "whatsappSoon": "WhatsApp-kennisgewings kom binnekort",
     "whatsappPro": "Puntr Pro"
+  },
+  "analytics": {
+    "title": "Gevorderde ontledings",
+    "intro": "Eenhede, ROI en wenkoers volgens mark, sport en kansreeks, uit besleste keuses op hierdie rekord. Vorige resultate voorspel nie toekomstiges nie.",
+    "signIn": "Teken in om gevorderde ontledings oop te maak.",
+    "unlock": "Ontsluit vir vandag ({{count}} krediete)",
+    "balance": "Jy het {{count}} krediete.",
+    "pricing": "Sien krediete en Puntr Pro",
+    "empty": "Nog geen besleste keuses nie.",
+    "error": "Ons kon nie die ontledings oopmaak nie. Geen krediete is geneem as dit nie oopgemaak het nie.",
+    "dim": {
+      "market": "Volgens mark",
+      "sport": "Volgens sport",
+      "odds": "Volgens kansreeks"
+    },
+    "band": {
+      "under_1_50": "Onder 1.50",
+      "1_50_to_1_99": "1.50 tot 1.99",
+      "2_00_to_2_99": "2.00 tot 2.99",
+      "3_00_plus": "3.00 en meer"
+    },
+    "col": {
+      "group": "Groep",
+      "settled": "Beslis",
+      "winRate": "Wenkoers",
+      "units": "Eenhede",
+      "roi": "ROI"
+    }
   }
 }

@@ -2,7 +2,8 @@
  * Launch phases, derived from fixed dates so site copy changes by itself at go-live (no deploy, no manual switch).
  * Owner decisions, 30 Nov 2026:
  * - Go-live is midnight SAST at the start of 1 Dec 2026; Founding Member sign-ups close then.
- * - Puntr Pro, Pay-As-You-Go credits (Wallet) and the AI features open on 14 Dec 2026.
+ * - Puntr Pro, Pay-As-You-Go credits (Wallet) and the AI betslip reads are open from 4 Dec 2026 (owner decision,
+ *   4 Dec: brought forward from 14 Dec).
  * - The prize draw closes 23:59 SAST on 14 Dec 2026 and winners are announced on 15 Dec.
  * - Annual Pass reservations stay open to every member until 23:59 SAST on 31 Dec 2026.
  * The database enforces its own copies of these dates (mvp_open, profiles_assign_founding, claim_annual_pass, draw run).
@@ -12,7 +13,7 @@ import { useEffect, useState } from "react";
 import { DEFAULT_LAUNCH_AT } from "@/lib/launch-gate";
 
 export const GO_LIVE_AT = DEFAULT_LAUNCH_AT;
-export const PAID_FEATURES_AT = "2026-12-14T00:00:00+02:00";
+export const PAID_FEATURES_AT = "2026-12-04T00:00:00+02:00";
 export const GIVEAWAY_CLOSES_AT = "2026-12-14T23:59:59+02:00";
 export const ANNUAL_PASS_CLOSES_AT = "2026-12-31T23:59:59+02:00";
 /** Founding Member credits: 30 on the 1st of every month at 00:00 SAST, from 1 Dec 2026. */
@@ -41,7 +42,10 @@ export function phaseAt(now: number): Phase {
  * and re-checked every 15 seconds, so an open tab flips at midnight without a reload.
  */
 export function usePhase(): Phase {
-  const [phase, setPhase] = useState<Phase>(() => phaseAt(0));
+  const [phase, setPhase] = useState<Phase>(() => ({
+    ...phaseAt(0),
+    paidLive: phaseAt(Date.now()).paidLive,
+  }));
   useEffect(() => {
     const tick = () =>
       setPhase((p) => {
