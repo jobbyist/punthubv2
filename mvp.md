@@ -52,6 +52,13 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 4 December 2026 (PUNT AI 1.3.0 beta)
+
+- Owner switched PUNT AI on. Chat shows "Release Version 1.3.0 (beta)"; thumbs up and down get a reply, with reasons and comments on a thumbs down.
+- Admin > PUNT AI: add future update tasks (shared with Platform Updates), review marked-down answers, and write answer guidance applied from the next question.
+- Odds comparison copy: in development from 11 December, not available.
+- Next: release pop-up, Newsroom article and email (owner approves the screenshot first), streamed answers, Deep Analytics.
+
 ### 4 December 2026 (PUNT AI v3, production readiness)
 
 - Owner tested v2 and switched PUNT AI off. Football questions are now researched on verified external sources with citations; Puntr data personalises.

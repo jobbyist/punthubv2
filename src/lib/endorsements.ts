@@ -110,7 +110,7 @@ export const FACT_SHEET = [
   "Puntr (puntr.co.za) is a free South African sports prediction community and intelligence platform. It is not a bookmaker and does not take bets.",
   "Official launch: Tuesday 1 December 2026. Founding Member sign-ups opened 2 November 2026. Football (soccer) only at launch, with more sports on a published roadmap.",
   "18+ only. The responsible-gambling notice and the national helpline 0800 006 008 appear on every page.",
-  "No cash prizes, no cash referrals and no odds comparison at launch. Rewards (PuntPoints) are loyalty points redeemable only for vouchers and perks, never cash.",
+  "No cash prizes, no cash referrals and no odds comparison yet. Rewards (PuntPoints) are loyalty points redeemable only for vouchers and perks, never cash.",
   "Affiliate links, if any, appear only for licensed operators after a recorded licence check, always labelled as ads.",
   "Personal information is handled under POPIA; no trackers before consent.",
 ];

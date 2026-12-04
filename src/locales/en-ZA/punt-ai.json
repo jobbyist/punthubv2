@@ -1,5 +1,4 @@
 {
-  "subtitle": "Football only · Live research with sources",
   "intro": "Howzit! ⚽ Ask me about any match, team or player. I research verified football sources, show you where I got it, and keep it real: nobody knows the score before the final whistle.",
   "placeholder": "Ask about football…",
   "send": "Send",
@@ -31,7 +30,19 @@
   },
   "rate": {
     "up": "Good answer",
-    "down": "Poor answer"
+    "down": "Poor answer",
+    "thanksUp": "Lekker, glad that one hit the spot! 🙌",
+    "thanksDown": "Eish, sorry about that. 😅 What was off?",
+    "reason": {
+      "wrong": "Wrong info",
+      "outdated": "Out of date",
+      "missing": "Missing detail",
+      "sources": "Weak sources",
+      "other": "Something else"
+    },
+    "placeholder": "Tell us more (optional)",
+    "send": "Send",
+    "sent": "Got it, thank you. We use this to sharpen PUNT AI. 🔧"
   },
   "history": {
     "delete": "Delete my PUNT AI history",
@@ -178,6 +189,41 @@
     "form": {
       "title": "📈 Recent form and head to head",
       "question": "Compare recent form and head to head for {{home}} vs {{away}}."
+    }
+  },
+  "version": "Release Version {{version}}",
+  "improve": {
+    "tasks": "Future updates",
+    "tasksHelp": "Tasks added here also appear in Platform Updates.",
+    "title": "Task title",
+    "description": "Details (optional)",
+    "priority": "Priority",
+    "status": "Status",
+    "add": "Add task",
+    "none": "No PUNT AI tasks yet.",
+    "saved": "Saved.",
+    "guidance": "Answer guidance",
+    "guidanceHelp": "Write what you learn from feedback as short instructions. PUNT AI follows them from the next question. The safety rules always win. Don't paste member information.",
+    "saveGuidance": "Save guidance",
+    "down": "Answers marked down",
+    "noDown": "No thumbs-down yet.",
+    "noReason": "No reason given",
+    "deleted": "Chat deleted by the member",
+    "answer": "Show answer",
+    "makeTask": "Make a task",
+    "fromDown": "Fix: {{reason}}",
+    "priorities": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "statuses": {
+      "planned": "Planned",
+      "in_progress": "In progress",
+      "blocked": "Blocked",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
     }
   }
 }

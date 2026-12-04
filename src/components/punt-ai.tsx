@@ -21,10 +21,12 @@ import type { TFunction } from "i18next";
 
 import { PuntAiFeedback } from "@/components/punt-ai-feedback";
 import { PuntAiLogo, PuntAiMark } from "@/components/punt-ai-logo";
+import { PuntAiRatingReply } from "@/components/punt-ai-rating-reply";
 import { PuntAiText } from "@/components/punt-ai-text";
 import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
 import { openPuntAi, PUNT_AI_OPEN_EVENT, type PuntAiOpenDetail } from "@/lib/punt-ai-events";
+import { PUNT_AI_VERSION } from "@/lib/punt-ai.logic";
 import {
   acceptPuntAiNotice,
   deletePuntAiHistory,
@@ -461,7 +463,9 @@ export function PuntAI() {
                   </div>
                 </div>
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="text-ink-foreground/70">{t("subtitle")}</span>
+                  <span className="text-ink-foreground/70">
+                    {t("version", { version: PUNT_AI_VERSION })}
+                  </span>
                   {home && (
                     <span className="tnum border border-ink-foreground/30 px-2 py-1 font-bold">
                       {home.plan === "credits"
@@ -610,6 +614,9 @@ export function PuntAI() {
                               </button>
                             ))}
                           </div>
+                        )}
+                        {message.usageId && message.rating && (
+                          <PuntAiRatingReply usageId={message.usageId} rating={message.rating} />
                         )}
                       </div>
                     </div>

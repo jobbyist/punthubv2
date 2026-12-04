@@ -301,7 +301,7 @@
         },
         {
           "q": "Does Puntr show live scores or odds comparison?",
-          "a": "No. Picks lock at kick-off and are graded once the final score is verified. Puntr does not compare bookmaker odds."
+          "a": "No. Picks lock at kick-off and are graded once the final score is verified. Puntr does not compare bookmaker odds yet: odds comparison is in development from 11 December and is not available now."
         },
         {
           "q": "Can I try Puntr without risking anything?",

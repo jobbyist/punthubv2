@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 /**
  * Intelligence metadata for a fixture: Confidence Score, Algorithmic Pick, odds comparison and model analysis.
  * Owner decision (6 Nov 2026): placeholders until the Puntr model is live; odds comparison shows "coming soon"
- * (no odds comparison at launch, no bookmaker names). Nothing here invents a number.
+ * (in development from 11 December, not available yet, no bookmaker names). Nothing here invents a number.
  */
 export function IntelPanel({ compact = false }: { compact?: boolean }) {
   const { t } = useTranslation("intel");

@@ -237,7 +237,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 4 December 2026 (version 2026-12-04-punt-ai-v3). Draft
+          <strong>Last updated:</strong> 4 December 2026 (version 2026-12-04-punt-ai-130). Draft
           pending attorney review.
         </p>
 
@@ -433,13 +433,15 @@ function Privacy() {
             names in it. &quot;Your numbers&quot; cards are worked out from your own record on our
             servers and are never sent to an AI service. Now and then the chat asks how PUNT AI is
             doing; if you answer, we store your rating and any comment (contact details removed,
-            comment kept up to 12 months and cleared when you delete your history). We record that
-            you asked, when, the language, which model answered, how long it took, credits charged,
-            whether it worked, any rating you give, and when you open a &quot;your numbers&quot;
-            card, see or press an upgrade prompt, see a gambling-harm message or delete your
-            history. A copy of the chat is also kept in your browser. We check for words that
-            suggest gambling harm and reply with the helpline instead of an AI answer. [attorney
-            review]
+            comment kept up to 12 months and cleared when you delete your history). If you tap
+            thumbs down you can also pick a reason and add a comment, kept the same way. Our
+            administrators review marked-down answers, with the question but without your name, to
+            improve PUNT AI. We record that you asked, when, the language, which model answered, how
+            long it took, credits charged, whether it worked, any rating you give, and when you open
+            a &quot;your numbers&quot; card, see or press an upgrade prompt, see a gambling-harm
+            message or delete your history. A copy of the chat is also kept in your browser. We
+            check for words that suggest gambling harm and reply with the helpline instead of an AI
+            answer. [attorney review]
           </p>
         </section>
 
