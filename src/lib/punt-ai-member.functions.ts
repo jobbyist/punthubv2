@@ -13,6 +13,7 @@ import {
   PUNT_AI_GUIDANCE_MAX,
   PUNT_AI_MONTHLY_CEILING_USD,
   scrubPuntAiMessage,
+  quotedCost,
 } from "./punt-ai.logic";
 import { PUNT_AI_ACTIONS, proWouldCostLess } from "./punt-ai-actions";
 import { buildPuntAiPrompts, type PromptFixture } from "./punt-ai-prompts";
@@ -163,6 +164,8 @@ export const getPuntAiHome = createServerFn({ method: "POST" })
     const spent = (recent.data ?? []).reduce((sum, r) => sum + Number(r.credits_charged ?? 0), 0);
     const paidSpent = spent - (founder.data?.founding_number ? 30 : 0);
 
+    const liveQuote = await db.rpc("credit_quote", { p_user: userId, p_feature: "punt_ai_live" });
+
     const sponsorSwitch = await db
       .from("app_settings")
       .select("value")
@@ -170,6 +173,7 @@ export const getPuntAiHome = createServerFn({ method: "POST" })
       .maybeSingle();
 
     return {
+      cost: quotedCost(liveQuote.data),
       sponsors: sponsorSwitch.data?.value === "true",
       quiet: restricted,
       pickedFixtureIds: [...mineIds],

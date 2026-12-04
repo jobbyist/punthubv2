@@ -62,7 +62,7 @@ export function MatchWriteupCard({ fixtureId }: { fixtureId: string }) {
     setBusy(false);
   };
 
-  const short = data.plan === "credits" && data.balance < PUNT_AI_LIVE_CREDIT_COST;
+  const short = data.plan === "credits" && data.balance < data.cost;
 
   return (
     <section className="border-2 border-ink">
@@ -88,7 +88,7 @@ export function MatchWriteupCard({ fixtureId }: { fixtureId: string }) {
             <p className="tnum text-xs">
               {data.plan === "pro"
                 ? t("writeup.pro", { cost: PUNT_AI_LIVE_CREDIT_COST })
-                : t("writeup.cost", { cost: PUNT_AI_LIVE_CREDIT_COST, balance: data.balance })}
+                : t("writeup.cost", { cost: data.cost, balance: data.balance })}
             </p>
             {short ? (
               <Button asChild className="w-full">

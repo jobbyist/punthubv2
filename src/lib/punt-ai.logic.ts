@@ -1,5 +1,13 @@
 export const PUNT_AI_MAX_MESSAGE_CHARS = 1_000;
 export const PUNT_AI_LIVE_CREDIT_COST = 2;
+/** The price when paid from free Founding Member credits. Mirrors credit_prices.founding_credits. */
+export const PUNT_AI_FOUNDING_CREDIT_COST = 3;
+
+/** The price in a credit_quote() reply; the standard price if there is no usable one. */
+export function quotedCost(quote: unknown): number {
+  const value = (quote as { credits?: unknown } | null)?.credits;
+  return typeof value === "number" && value > 0 ? value : PUNT_AI_LIVE_CREDIT_COST;
+}
 /** The data notice a member accepts before their first PUNT AI question. */
 export const PUNT_AI_VERSION = "1.3.0 (beta)";
 export const PUNT_AI_GUIDANCE_KEY = "punt_ai_guidance";
@@ -74,12 +82,12 @@ export function puntAiAccess(input: {
   pro: boolean;
   balance: number;
   confirmed: boolean;
+  cost?: number;
 }): PuntAiAccess {
+  const cost = input.cost ?? PUNT_AI_LIVE_CREDIT_COST;
   if (input.pro) return { ok: true, charge: 0 };
-  if (input.balance < PUNT_AI_LIVE_CREDIT_COST) return { ok: false, code: "upgrade_required" };
-  return input.confirmed
-    ? { ok: true, charge: PUNT_AI_LIVE_CREDIT_COST }
-    : { ok: false, code: "confirm_required" };
+  if (input.balance < cost) return { ok: false, code: "upgrade_required" };
+  return input.confirmed ? { ok: true, charge: cost } : { ok: false, code: "confirm_required" };
 }
 
 /** An active self-exclusion or break closes PUNT AI. A lapsed timed break does not. */

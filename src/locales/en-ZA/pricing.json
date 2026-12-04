@@ -13,7 +13,7 @@
     "spots": "100 spots. No card needed.",
     "f1": "A permanent Founding badge, numbered #1 to #100",
     "f2": "Full access to posting, your record and the weekly leaderboard from go-live on 1 December 2026",
-    "f3": "30 free Pay-As-You-Go credits on the 1st of every month, from 1 December 2026",
+    "f3": "30 free Pay-As-You-Go credits on the 1st of every month, from 1 December 2026. PUNT AI uses 3 of them per answer or match write-up.",
     "cta": "Claim a Founding spot"
   },
   "never": "Paying never buys points, a higher ranking or prize eligibility. Verified Tipsters who unlock Tipster Support may receive PuntPoints from members who back them.",
@@ -51,7 +51,8 @@
       "matchWriteup": "PUNT AI match write-up (kept for that match)"
     },
     "alwaysFree": "Posting, voting and the leaderboard are always free.",
-    "cta": "Buy credits"
+    "cta": "Buy credits",
+    "foundingRate": "Paid from free Founding Member credits, a PUNT AI answer or match write-up costs {{count}} credits. Free credits are used first."
   },
   "pro": {
     "badge": "On sale now",
