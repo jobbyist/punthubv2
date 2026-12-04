@@ -405,8 +405,10 @@ async function runPuntAi(
 
   const [entitlement, balanceResult] = await Promise.all([
     context.supabase.rpc("has_entitlement", { p_user: context.userId, p_entitlement: "pro" }),
-    context.supabase.rpc("credit_balance", { p_user: context.userId }),
+    // credit_balance is service-role only; the member id comes from the verified session.
+    db.rpc("credit_balance", { p_user: context.userId }),
   ]);
+  if (balanceResult.error) throw new Error("Could not read the credit balance");
   const balance: number = typeof balanceResult.data === "number" ? balanceResult.data : 0;
   const pro = entitlement.data === true || profile.account_type === "pro";
   const access = puntAiAccess({ pro, balance, confirmed: data.confirmed });
@@ -700,7 +702,7 @@ export const matchWriteup = createServerFn({ method: "POST" })
           .eq("language", data.language)
           .maybeSingle(),
         supabase.rpc("has_entitlement", { p_user: userId, p_entitlement: "pro" }),
-        supabase.rpc("credit_balance", { p_user: userId }),
+        db.rpc("credit_balance", { p_user: userId }),
       ]);
     const member = profile.data;
     if (launched !== true || !member || member.is_banned || member.is_ai_participant)
@@ -715,6 +717,7 @@ export const matchWriteup = createServerFn({ method: "POST" })
     if (!match || match.sport !== "soccer" || unlock.error || stored.error)
       return { ok: false, code: "not_available" };
 
+    if (balanceResult.error) return { ok: false, code: "unavailable" };
     const unlocked = Boolean(unlock.data);
     const upcoming = match.status === "scheduled" && Date.parse(match.kickoff_at) > now.getTime();
     const pro = entitlement.data === true || member.account_type === "pro";

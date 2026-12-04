@@ -60,7 +60,8 @@ export const getPuntAiHome = createServerFn({ method: "POST" })
           .maybeSingle(),
         supabase.rpc("has_entitlement", { p_user: userId, p_entitlement: "unlimited_ai" }),
         supabase.rpc("has_entitlement", { p_user: userId, p_entitlement: "pro" }),
-        supabase.rpc("credit_balance", { p_user: userId }),
+        // credit_balance is service-role only; the member id comes from the verified session.
+        db.rpc("credit_balance", { p_user: userId }),
         db
           .from("profiles")
           .select("account_type, posting_paused_until")
@@ -94,6 +95,9 @@ export const getPuntAiHome = createServerFn({ method: "POST" })
           .order("seq", { ascending: false })
           .limit(300),
       ]);
+
+    // An unreadable wallet is an error, never an empty one.
+    if (balance.error) throw new Error("Could not read the credit balance");
 
     const picks = (mine.data ?? []) as { id: string; fixture_id: string; market: string }[];
     const fixtures: PromptFixture[] = (upcoming.data ?? []).map((f) => ({
