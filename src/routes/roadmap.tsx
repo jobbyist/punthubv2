@@ -18,7 +18,7 @@ import { HeroBackdrop } from "@/components/motion/hero-backdrop";
 import { Button } from "@/components/ui/button";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
-import { PAYMENTS_ENABLED, SHOW_PUNT_AI_CHAT } from "@/lib/flags";
+import { PAYMENTS_ENABLED } from "@/lib/flags";
 import { PAID_FEATURES_AT } from "@/lib/phase";
 import {
   buildRoadmap,
@@ -144,7 +144,7 @@ const RELEASE_ICON = { wallet: Coins, ai: Sparkles, pro: Check } as const;
 
 /** Live only when the feature is switched on in code; the date alone never claims a feature is live. */
 function releaseLive(key: PlatformRelease): boolean {
-  return key === "ai" ? SHOW_PUNT_AI_CHAT : PAYMENTS_ENABLED;
+  return PAYMENTS_ENABLED;
 }
 
 const ALSO = [

@@ -13,7 +13,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { PUNT_AI_CREDITS, SLIP_AI_CREDITS } from "@/lib/slips/limits";
+import { DEEP_STATS_CREDITS, SLIP_AI_CREDITS } from "@/lib/slips/limits";
 import { money } from "@/lib/format";
 import { useAsync } from "@/hooks/use-async";
 import { getPaymentsStatus } from "@/lib/payments.functions";
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/pricing")({
 });
 
 const FOUNDING = ["f1", "f2", "f3"] as const;
-const PRO = ["f1", "f7", "f2", "f3", "f8", "f4", "f5", "f6"] as const;
+const PRO = ["f1", "f7", "f2", "f8", "f5", "f6"] as const;
 
 const PACKS = [
   ["starter", 25, 25],
@@ -46,7 +46,7 @@ const PACKS = [
 
 const USES = [
   ["slip", SLIP_AI_CREDITS],
-  ["puntAi", PUNT_AI_CREDITS],
+  ["deepStats", DEEP_STATS_CREDITS],
 ] as const;
 
 const FAQS = ["1", "2", "3", "4", "5"] as const;

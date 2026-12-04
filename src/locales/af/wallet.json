@@ -23,10 +23,11 @@
     "buyError": "Ons kon nie die betaling begin nie. Probeer asseblief weer.",
     "packs": "Koop 'n kredietpakket",
     "buyPack": "Koop",
-    "payfastNote": "Betaling word veilig deur PayFast geneem. Krediete word bygevoeg sodra PayFast die betaling bevestig. KI-kenmerke begin krediete op 14 Desember 2026 gebruik. 18+. T's en V's geld.",
+    "payfastNote": "Betaling word veilig deur PayFast geneem. Krediete word bygevoeg sodra PayFast die betaling bevestig en kan dadelik gebruik word. 18+. T&V's geld.",
     "pendingBadge": "Hangend",
     "pendingPlan": "Hangend tot {{date}}",
-    "pendingNote": "Dit is jou Stigterslid-krediete. Dit wys as hangend omdat die KI-kenmerke wat krediete gebruik op {{date}} oopgaan. Niks gaan verlore nie: jou krediete bly op jou rekening. Stigterslede kry 30 nuwe krediete op die 1ste van elke maand. Jy kan nou ekstra pakke koop; krediete kan nie aan ander lede gestuur of as kontant terugbetaal word nie."
+    "pendingNote": "Dit is jou Stigterslid-krediete. Dit wys as hangend omdat die KI-kenmerke wat krediete gebruik op {{date}} oopgaan. Niks gaan verlore nie: jou krediete bly op jou rekening. Stigterslede kry 30 nuwe krediete op die 1ste van elke maand. Jy kan nou ekstra pakke koop; krediete kan nie aan ander lede gestuur of as kontant terugbetaal word nie.",
+    "notEligible": "Bevestig dat jy 18+ is en dat jou rekening geen aktiewe breek of beperking het nie voordat jy koop."
   },
   "send": {
     "title": "Stuur PuntPoints",
@@ -71,20 +72,20 @@
   },
   "pro": {
     "title": "Puntr Pro",
-    "pitch": "Dieper ontleding en KI-gereedskap ingesluit, {{price}} per maand. Kanselleer enige tyd.",
+    "pitch": "10 KI-strokielesings per dag, gevorderde tipster-ontledings en advertensievrye blaai, {{price}} per maand. Kanselleer enige tyd.",
     "subscribe": "Kry Pro, {{price}}/maand",
     "renewsOn": "Aktief. Hernu op {{date}}.",
     "endsOn": "Gekanselleer. Pro bly aan tot {{date}}; jy sal nie weer gehef word nie.",
     "pastDue": "Jou laaste hernuwing het nie deurgegaan nie. PayFast sal weer probeer; Pro bly aan totdat die betaalde tydperk en 'n grasietyd van 3 dae verstryk.",
     "included": "Pro is by jou rekening ingesluit (byvoorbeeld die Stigterslid-jaarpas).",
-    "usage": "KI-aksies hierdie maand: {{used}} van {{cap}} ingesluit. Ná die limiet gebruik aksies krediete.",
+    "usage": "Billike-gebruik KI-aksies in die laaste 30 dae: {{used}} van {{cap}}. Strokielesings het hul eie daaglikse limiet.",
     "cancel": "Kanselleer Pro",
     "cancelConfirm": "Kanselleer Puntr Pro? Jy hou Pro tot die einde van die maand waarvoor jy betaal het en sal nie weer gehef word nie.",
     "cancelled": "Pro gekanselleer. Jy hou dit tot die einde van jou betaalde maand.",
     "cancelError": "Ons kon nie nou kanselleer nie. Probeer asseblief weer of kontak support@puntr.co.za.",
     "error": "Pro-betaling kon nie begin nie. Probeer asseblief weer.",
     "already": "Jy het reeds Puntr Pro.",
-    "terms": "Maandeliks deur PayFast gehef vanaf die dag wat jy inteken, totdat jy kanselleer. KI-strokielesings (10 per dag) is dadelik ingesluit; kredietheffing vir ander lede begin op 14 Desember 2026. Pro koop nooit 'n hoër rang of pryskwalifikasie nie. Sien Bepalings en Terugbetalings.",
+    "terms": "Maandeliks deur PayFast gehef vanaf die dag wat jy inteken, totdat jy kanselleer. Sluit 10 KI-strokielesings per dag, gevorderde tipster-ontledings, advertensievrye blaai, 'n Pro-kenteken en Tipster Support-ekstras in. Pro koop nooit 'n hoër rang of prysgeskiktheid nie. Sien Bepalings en Terugbetalings.",
     "adFree": "Blaai sonder advertensies is aan: jy sien geen geborgde plasings terwyl Pro aktief is nie."
   },
   "return": {

@@ -18,7 +18,7 @@ export const LIVE_COPY_LAUNCH: Record<string, Record<string, Bundle>> = {
     about: {
       launch: {
         eyebrow: "Puntr is live",
-        body: "Puntr launched on 1 December 2026 and Founding Member registration has closed; joining Puntr stays free. The Annual Pass, open to every member until 31 December 2026, is {{pass}} once-off for 12 months of Puntr Pro, compared with {{annual}} at the standard rate of {{monthly}} per month. It starts when Puntr Pro opens on 14 December 2026 and does not renew automatically.",
+        body: "Puntr launched on 1 December 2026 and Founding Member registration has closed; joining Puntr stays free. The Annual Pass, open to every member until 31 December 2026, is {{pass}} once-off for 12 months of Puntr Pro, compared with {{annual}} at the standard rate of {{monthly}} per month. Its 12 months are counted from 14 December 2026 and it does not renew automatically.",
       },
       points: {
         tipsters: {
@@ -51,7 +51,7 @@ export const LIVE_COPY_LAUNCH: Record<string, Record<string, Bundle>> = {
       steps: { s1: { b1: "Free to join" } },
     },
     insights: {
-      body: "Match previews, form and performance tracking arrive with Puntr Pro on 14 December 2026. Join free and make your picks in the meantime.",
+      body: "Match previews and form insights are planned. Advanced tipster analytics are available now on public profiles with Puntr Pro or credits.",
       perks: {
         tipsterSupport: {
           body: "Verified members who win 10 picks in a row unlock Tipster Support, and other members can back them with PuntPoints to get their picks copied as they post. Points have no cash value, can't be withdrawn and never affect rankings.",
@@ -92,7 +92,7 @@ export const LIVE_COPY_LAUNCH: Record<string, Record<string, Bundle>> = {
         s3: { body: "Picks are graded automatically, so your record speaks for you." },
       },
       faq: {
-        a3: "Puntr went live at midnight on 1 December 2026 (Tuesday, South African time) and Founding Member sign-ups closed at that moment. Puntr Pro, Pay-As-You-Go credits and the AI features open on 14 December 2026.",
+        a3: "Puntr went live at midnight on 1 December 2026 (Tuesday, South African time) and Founding Member sign-ups closed at that moment. Puntr Pro and Pay-As-You-Go credits are on sale and work now.",
       },
       marqueePick:
         "You backed {{team}} in the {{matchup}}. Join below to make calls like this on your public record.",
@@ -134,7 +134,7 @@ export const LIVE_COPY_LAUNCH: Record<string, Record<string, Bundle>> = {
     about: {
       launch: {
         eyebrow: "Puntr is regstreeks",
-        body: "Puntr is op 1 Desember 2026 bekendgestel en registrasie as stigterslid het gesluit; aansluiting by Puntr bly gratis. Die Jaarpas, oop vir elke lid tot 31 Desember 2026, is eenmalig {{pass}} vir 12 maande se Puntr Pro, vergeleke met {{annual}} teen die standaardtarief van {{monthly}} per maand. Dit begin wanneer Puntr Pro op 14 Desember 2026 oopgaan en hernu nie outomaties nie.",
+        body: "Puntr is op 1 Desember 2026 bekendgestel en registrasie as stigterslid het gesluit; aansluiting by Puntr bly gratis. Die Jaarpas, oop vir elke lid tot 31 Desember 2026, is eenmalig {{pass}} vir 12 maande se Puntr Pro, vergeleke met {{annual}} teen die standaardtarief van {{monthly}} per maand. Die 12 maande word vanaf 14 Desember 2026 getel en dit hernu nie outomaties nie.",
       },
       points: {
         tipsters: {
@@ -167,7 +167,7 @@ export const LIVE_COPY_LAUNCH: Record<string, Record<string, Bundle>> = {
       steps: { s1: { b1: "Gratis om aan te sluit" } },
     },
     insights: {
-      body: "Wedstrydvoorskoue, vorm- en prestasienasporing kom met Puntr Pro op 14 Desember 2026. Sluit gratis aan en maak intussen jou keuses.",
+      body: "Wedstrydvoorskoue en vorm-insigte word beplan. Gevorderde tipster-ontledings is nou op openbare profiele beskikbaar met Puntr Pro of krediete.",
       perks: {
         tipsterSupport: {
           body: "Geverifieerde lede wat 10 keuses op 'n ry wen, ontsluit tipgewer-ondersteuning, en ander lede kan hulle met PuntPoints ondersteun om hul keuses te kopieer soos hulle plaas. Punte het geen kontantwaarde nie, kan nie onttrek word nie en beïnvloed nooit ranglyste nie.",
@@ -208,7 +208,7 @@ export const LIVE_COPY_LAUNCH: Record<string, Record<string, Bundle>> = {
         s3: { body: "Keuses word outomaties gegradeer, sodat jou rekord vir jou praat." },
       },
       faq: {
-        a3: "Puntr het om middernag op 1 Desember 2026 (Dinsdag, Suid-Afrikaanse tyd) regstreeks gegaan en registrasie vir stigterslede het op daardie oomblik gesluit. Puntr Pro, Betaal-soos-jy-gaan-krediete en die KI-kenmerke gaan op 14 Desember 2026 oop.",
+        a3: "Puntr het om middernag op 1 Desember 2026 (Dinsdag, Suid-Afrikaanse tyd) regstreeks gegaan en registrasie vir stigterslede het op daardie oomblik gesluit. Puntr Pro en Betaal-soos-jy-gaan-krediete is te koop en werk nou.",
       },
       marqueePick:
         "Jy het {{team}} in die {{matchup}} gesteun. Sluit hieronder aan om sulke keuses op jou openbare rekord te maak.",

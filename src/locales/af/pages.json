@@ -80,13 +80,12 @@
     "lead": "'n Groeiende gereedskapstel vir Suid-Afrikaanse sportaanhangers wat duideliker konteks en beter maniere wil hê om die spel te verstaan. Die funksies hieronder is in ontwikkeling en nog nie beskikbaar nie.",
     "access": {
       "free": "Gratis",
-      "pro": "Puntr Pro"
+      "planned": "Beplan"
     },
     "status": {
       "soon": "Kom binnekort",
-      "paid": "Betaalde funksie"
+      "planned": "Nog nie te koop nie"
     },
-    "price": "R99 / maand",
     "items": {
       "converter": {
         "name": "Omskakelaar vir wedstrokies",
@@ -103,7 +102,7 @@
     },
     "pro": {
       "title": "Gaan dieper met Puntr Pro",
-      "body": "Hierdie opsionele gereedskap word vir Puntr Pro teen R99 per maand beplan. Die kern-gemeenskapsfunksies bly gratis.",
+      "body": "Puntr Pro (R99 per maand) sluit die KI-strokielesings en gevorderde tipster-ontledings in wat vandag beskikbaar is. Die beplande gereedskap is nog nie te koop nie. Kernfunksies bly gratis.",
       "cta": "Verken Pro"
     },
     "fine": "Gereedskap verskaf inligting en konteks vir algemene gebruik. KI-gegenereerde inhoud kan onvolledig of onakkuraat wees; kontroleer belangrike besonderhede self. Niks op Puntr waarborg 'n uitkoms of is finansiële advies nie. Slegs 18+. Dobbel verantwoordelik."

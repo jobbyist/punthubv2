@@ -38,12 +38,15 @@ export const Route = createFileRoute("/api/cron/annual-pass-expired")({
               holdExpiredAt: expiredAt,
               offerOpen,
             });
-            const res = await sendViaResend({
-              to: [SUPPORT_INBOX],
-              subject: `[TEST ${offerOpen ? "offer open" : "offer closed"}] ${mail.subject}`,
-              html: mail.html,
-              text: mail.text,
-            });
+            const res = await sendViaResend(
+              {
+                to: [SUPPORT_INBOX],
+                subject: `[TEST ${offerOpen ? "offer open" : "offer closed"}] ${mail.subject}`,
+                html: mail.html,
+                text: mail.text,
+              },
+              { emailKey: "annual_pass_expired" },
+            );
             results.push({ offerOpen, ok: res.ok, status: res.status });
           }
           return Response.json({ ok: results.every((r) => r.ok), test: true, results });
@@ -116,13 +119,16 @@ export const Route = createFileRoute("/api/cron/annual-pass-expired")({
             holdExpiredAt: r.hold_expires_at,
             offerOpen: isOfferOpen(),
           });
-          const res = await sendViaResend({
-            to: [r.recipient_email],
-            reply_to: REPLY_TO,
-            subject: mail.subject,
-            html: mail.html,
-            text: mail.text,
-          });
+          const res = await sendViaResend(
+            {
+              to: [r.recipient_email],
+              reply_to: REPLY_TO,
+              subject: mail.subject,
+              html: mail.html,
+              text: mail.text,
+            },
+            { emailKey: "annual_pass_expired" },
+          );
           if (res.ok) {
             sent += 1;
           } else {

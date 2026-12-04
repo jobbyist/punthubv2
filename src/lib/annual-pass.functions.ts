@@ -95,13 +95,16 @@ export const reserveAnnualPass = createServerFn({ method: "POST" })
         paymentUrl: paymentLink.toString(),
         holdExpiresAt,
       });
-      const sent = await sendViaResend({
-        to: [email],
-        reply_to: REPLY_TO,
-        subject: mail.subject,
-        html: mail.html,
-        text: mail.text,
-      });
+      const sent = await sendViaResend(
+        {
+          to: [email],
+          reply_to: REPLY_TO,
+          subject: mail.subject,
+          html: mail.html,
+          text: mail.text,
+        },
+        { emailKey: "annual_pass_confirmation" },
+      );
       if (!sent.ok) {
         console.error("Annual Pass reservation email failed", sent.status, sent.body);
         return { ok: false, reason: "email_failed" };

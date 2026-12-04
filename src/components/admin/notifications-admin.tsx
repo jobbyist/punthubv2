@@ -30,6 +30,7 @@ export function NotificationsTab() {
   const [audience, setAudience] = useState<NotificationAudience>("all");
   const [username, setUsername] = useState("");
   const [publishAt, setPublishAt] = useState("");
+  const [popupDays, setPopupDays] = useState(0);
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
 
@@ -52,6 +53,7 @@ export function NotificationsTab() {
           audience,
           username,
           publishAt: publishAt ? new Date(publishAt).toISOString() : "",
+          popupDays,
         },
       });
       if (res.ok) {
@@ -61,6 +63,7 @@ export function NotificationsTab() {
         setTargetUrl("");
         setUsername("");
         setPublishAt("");
+        setPopupDays(0);
         setTick((n) => n + 1);
       } else toast.error(res.message ?? t("notify.error"));
     } catch (e) {
@@ -163,6 +166,22 @@ export function NotificationsTab() {
               />
               <span className="mt-1 block text-xs text-muted-foreground">
                 {t("notify.scheduleHint")}
+              </span>
+            </label>
+            <label className="block text-sm">
+              <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                {t("notify.popup")}
+              </span>
+              <Input
+                type="number"
+                min={0}
+                max={30}
+                className="mt-2 max-w-24"
+                value={popupDays}
+                onChange={(e) => setPopupDays(Number(e.target.value))}
+              />
+              <span className="mt-1 block text-xs text-muted-foreground">
+                {t("notify.popupHint")}
               </span>
             </label>
             {!confirming ? (

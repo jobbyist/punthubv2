@@ -7,8 +7,11 @@
  * <support@puntr.co.za>", overridable with RESEND_FROM. If Resend rejects that sender because the domain is
  * not verified yet, the send is retried once from the older verified community sender.
  */
+import { applyOverride, toBrevo, type EmailKey, type EmailProvider } from "./registry";
+
 const GATEWAY_URL = "https://connector-gateway.lovable.dev/resend";
 const RESEND_URL = "https://api.resend.com/emails";
+const BREVO_URL = "https://api.brevo.com/v3/smtp/email";
 
 /** Single inbox that receives every reply and internal notification, and the main sender. */
 export const SUPPORT_INBOX = "support@puntr.co.za";
@@ -41,6 +44,41 @@ async function post(payload: Record<string, unknown>, idempotencyKey?: string) {
   return { ok: true as const, status: response.status, body: "" };
 }
 
+export interface SendOptions {
+  idempotencyKey?: string | undefined;
+  /** Which system email this is, so Admin > Emails wording and provider apply. */
+  emailKey?: EmailKey;
+  /** Overrides the provider chosen for the key (campaigns carry their own). */
+  provider?: EmailProvider;
+}
+
+async function prepare(payload: Record<string, unknown>, options?: SendOptions) {
+  if (!options?.emailKey) return { payload, provider: options?.provider ?? "resend" };
+  const { emailOverride } = await import("./settings.server");
+  const override = await emailOverride(options.emailKey);
+  return {
+    payload: override ? applyOverride(payload, override) : payload,
+    provider: options.provider ?? override?.provider ?? "resend",
+  };
+}
+
+/** Null when Brevo is not set up, so the caller uses Resend instead. */
+async function postBrevo(payload: Record<string, unknown>) {
+  const key = process.env["BREVO_API_KEY"];
+  if (!key) {
+    console.warn("email: Brevo is selected but BREVO_API_KEY is not set; using Resend");
+    return null;
+  }
+  const response = await fetch(BREVO_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", accept: "application/json", "api-key": key },
+    body: JSON.stringify(toBrevo(payload, process.env["BREVO_FROM"] || SENDER)),
+  });
+  if (!response.ok)
+    return { ok: false as const, status: response.status, body: await response.text() };
+  return { ok: true as const, status: response.status, body: "" };
+}
+
 /** Body returned when Puntr's own email cap is reached. Batch senders stop their run when they see it. */
 export const EMAIL_QUOTA_REACHED = "EMAIL_QUOTA_REACHED";
 
@@ -52,10 +90,12 @@ export function isEmailQuotaStop(res: { status: number; body: string }): boolean
  * Every email the app sends claims one unit of the `resend` quota first (Resend's free plan: 100 a day, 3,000 a
  * month; Puntr caps itself lower to leave room for sign-in emails). A refused claim sends nothing.
  */
-export async function sendViaResend(
-  payload: Record<string, unknown>,
-  options?: { idempotencyKey?: string },
-) {
+export async function sendViaResend(input: Record<string, unknown>, options?: SendOptions) {
+  const { payload, provider } = await prepare(input, options);
+  if (provider === "brevo") {
+    const sent = await postBrevo(payload);
+    if (sent) return sent;
+  }
   if (!process.env["RESEND_API_KEY"])
     return { ok: false as const, status: 0, body: "EMAIL_NOT_CONFIGURED" };
   const { createQuotaClaim } = await import("@/lib/quota.server");
@@ -83,7 +123,13 @@ export async function sendViaResend(
  * own cap (a member must always be able to sign in), but each one still claims a unit of the `resend` quota when
  * there is room, so the marketing and service senders see the real usage and stop earlier.
  */
-export async function sendAuthViaResend(payload: Record<string, unknown>) {
+export async function sendAuthViaResend(input: Record<string, unknown>) {
+  const { payload, provider } = await prepare(input, { emailKey: "auth" });
+  if (provider === "brevo") {
+    const sent = await postBrevo(payload).catch(() => null);
+    // A member must always be able to sign in: any refusal falls through to Resend.
+    if (sent?.ok) return sent;
+  }
   if (!process.env["RESEND_API_KEY"])
     return { ok: false as const, status: 0, body: "EMAIL_NOT_CONFIGURED" };
   try {

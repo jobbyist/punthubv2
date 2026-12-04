@@ -264,7 +264,7 @@ export function renderLaunchDayEmail({ name, unsubscribeUrl }: SequenceInput): M
       },
       {
         title: "30 credits on the 1st of every month",
-        body: "As a Founding Member you receive 30 Pay-As-You-Go credits on the 1st of every month at 00:00 SAST, starting today. They sit in your Wallet and can be used once Puntr Pro, Pay-As-You-Go and the AI features open on 14 December 2026.",
+        body: "As a Founding Member you receive 30 Pay-As-You-Go credits on the 1st of every month at 00:00 SAST, starting today. They sit in your Wallet and can be used on AI betslip reads and advanced tipster analytics.",
       },
       {
         title: "Annual Pass until 31 December",

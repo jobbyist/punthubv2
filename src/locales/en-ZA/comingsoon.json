@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "AI-Powered Insights | Puntr Pro",
-    "description": "Understand the game with AI-Powered Insights, available with Puntr Pro for R99 per month.",
-    "ogDescription": "AI-powered sports intelligence for Puntr Pro members."
+    "title": "AI-Powered Insights (planned) | Puntr",
+    "description": "AI-Powered Insights is planned for Puntr and is not on sale yet.",
+    "ogDescription": "Planned AI-powered sports intelligence from Puntr."
   },
-  "badge": "Puntr Pro feature",
+  "badge": "Planned feature",
   "title1": "See the game",
   "title2": "differently.",
-  "body": "AI-Powered Insights brings match context, performance trends and data-led summaries together to help you make more informed decisions. Coming soon with <1>Puntr Pro</1>.",
-  "queue": "<1>{{feature}}</1> is being prepared for Puntr Pro",
+  "body": "AI-Powered Insights is planned to bring match context, performance trends and data-led summaries together. It is not part of <1>Puntr Pro</1> yet.",
+  "queue": "<1>{{feature}}</1> is planned",
   "cta": "Explore Puntr Pro",
   "explore": "Explore predictions",
-  "fine": "Puntr Pro: R99 per month. 18+ only. Gamble responsibly.",
+  "fine": "18+ only. Gamble responsibly.",
   "example": "Example",
   "card": {
     "confidence": "Example confidence",

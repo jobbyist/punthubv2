@@ -3,6 +3,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ProBadge } from "@/components/pro-badge";
+import { TipsterAnalytics } from "@/components/tipster-analytics";
+import { fetchProBadge } from "@/lib/tipster-analytics";
 
 import { PickCard } from "@/components/pick-card";
 import { ReferralCard } from "@/components/referral-card";
@@ -44,6 +46,11 @@ function PublicProfile() {
   const userId = profile?.id;
   const { data: stats } = useAsync(
     () => (userId ? fetchTipsterStats(userId) : Promise.resolve(undefined)),
+    [userId],
+  );
+
+  const { data: isPro } = useAsync(
+    () => (userId ? fetchProBadge(userId) : Promise.resolve(false)),
     [userId],
   );
 
@@ -112,6 +119,11 @@ function PublicProfile() {
         {profile.founding_number
           ? t("record.founding", { number: profile.founding_number })
           : t("record.member")}
+        {isPro && !profile.is_ai_participant && (
+          <span className="ml-2">
+            <ProBadge />
+          </span>
+        )}
         {profile.is_ai_participant && (
           <span className="ml-2">
             <ProBadge aiParticipant />
@@ -157,6 +169,8 @@ function PublicProfile() {
           </div>
         </section>
       )}
+
+      {userId && <TipsterAnalytics tipsterId={userId} />}
 
       <TipsterSupportCard username={profile.username} isSelf={!!me && me.id === profile.id} />
 

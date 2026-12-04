@@ -303,7 +303,15 @@ function ProPanel() {
     try {
       const r = await startProSubscription();
       if (!r.ok) {
-        toast.error(t(r.error === "already_pro" ? "pro.already" : "pro.error"));
+        toast.error(
+          t(
+            r.error === "already_pro"
+              ? "pro.already"
+              : r.error === "not_eligible"
+                ? "credits.notEligible"
+                : "pro.error",
+          ),
+        );
         setBusy(false);
         return;
       }
@@ -403,7 +411,7 @@ function BuyCredits() {
     try {
       const r = await startCreditPurchase({ data: { pack } });
       if (!r.ok) {
-        toast.error(t("credits.buyError"));
+        toast.error(t(r.error === "not_eligible" ? "credits.notEligible" : "credits.buyError"));
         setBusy(null);
         return;
       }

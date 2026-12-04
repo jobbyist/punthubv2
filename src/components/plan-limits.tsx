@@ -6,7 +6,7 @@ import { useAsync } from "@/hooks/use-async";
 import { PACKS, PRO_MONTHLY_PRICE } from "@/lib/economics";
 import { formatDate, money } from "@/lib/format";
 import { PAID_FEATURES_AT, usePhase } from "@/lib/phase";
-import { PUNT_AI_CREDITS, SLIP_AI_CREDITS, SLIP_LIMITS } from "@/lib/slips/limits";
+import { DEEP_STATS_CREDITS, SLIP_AI_CREDITS, SLIP_LIMITS } from "@/lib/slips/limits";
 import { getSlipAccess } from "@/lib/slips/slips.functions";
 
 /** The signed-in member's converter allowance today. */
@@ -56,10 +56,10 @@ export function PlanLimits({
       pro: t("cell.perDay", { count: SLIP_LIMITS.proAiPerDay }),
     },
     {
-      key: "puntAi",
+      key: "deepStats",
       free: t("cell.none"),
-      payg: t("cell.credits", { count: PUNT_AI_CREDITS }),
-      pro: t("cell.fairUse"),
+      payg: t("cell.perDayUnlock", { count: DEEP_STATS_CREDITS }),
+      pro: t("cell.included"),
     },
   ] as const;
 

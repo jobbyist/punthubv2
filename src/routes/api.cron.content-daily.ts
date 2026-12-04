@@ -71,14 +71,17 @@ export const Route = createFileRoute("/api/cron/content-daily")({
                   await import("@/lib/email/newsroom-alert");
                 const { sendViaResend, REPLY_TO } = await import("@/lib/email/resend.server");
                 const email = newsroomAlertEmail(notice);
-                const res = await sendViaResend({
-                  to: [process.env["NEWSROOM_ALERT_EMAIL"] || NEWSROOM_ALERT_TO],
-                  subject: email.subject,
-                  html: email.html,
-                  text: email.text,
-                  reply_to: REPLY_TO,
-                  tags: [{ name: "category", value: "newsroom_alert" }],
-                });
+                const res = await sendViaResend(
+                  {
+                    to: [process.env["NEWSROOM_ALERT_EMAIL"] || NEWSROOM_ALERT_TO],
+                    subject: email.subject,
+                    html: email.html,
+                    text: email.text,
+                    reply_to: REPLY_TO,
+                    tags: [{ name: "category", value: "newsroom_alert" }],
+                  },
+                  { emailKey: "newsroom_alert" },
+                );
                 if (!res.ok) console.error("content-daily: admin alert not sent", res.status);
               },
             },

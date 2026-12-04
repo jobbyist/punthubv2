@@ -96,8 +96,8 @@
     "body": "Tell us what you'd use. Requests from members shape the order.",
     "cta": "Suggest something"
   },
-  "releasesTitle": "Opening {{date}}",
-  "releasesIntro": "These features open together on {{date}}. Founding Member credits show as pending in your Wallet until then.",
+  "releasesTitle": "Credits and Puntr Pro",
+  "releasesIntro": "Pay-As-You-Go credits and Puntr Pro are open.",
   "release": {
     "wallet": {
       "title": "Pay-As-You-Go credits (Wallet)",
@@ -105,11 +105,11 @@
     },
     "ai": {
       "title": "Punt AI",
-      "body": "AI betslip reads and, once switched on, PUNT AI. Puntr Pro includes 10 betslip reads a day; Pay-As-You-Go uses 3 credits a read."
+      "body": "AI betslip reads are live: Puntr Pro includes 10 a day and Pay-As-You-Go uses 3 credits a read. The PUNT AI assistant is planned."
     },
     "pro": {
       "title": "Puntr Pro",
-      "body": "Deeper sports analysis and advanced Tipster tools, ad-free browsing, custom alerts, WhatsApp notifications (coming soon) and Tipster Support extras: back up to 10 tipsters at once and keep 100% of support you receive as a tipster. Points, not cash."
+      "body": "10 AI betslip reads a day, advanced tipster analytics, ad-free browsing, a Pro badge and Tipster Support extras: back up to 10 tipsters at once and keep 100% of support you receive as a tipster. Points, not cash."
     }
   },
   "releaseStage": {

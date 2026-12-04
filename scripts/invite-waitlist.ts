@@ -97,13 +97,16 @@ for (const email of batch) {
     cap: FOUNDING_CAP,
     unsubscribeUrl: unsubscribeUrl(email, secret),
   });
-  const result = await sendViaResend({
-    to: [email],
-    reply_to: REPLY_TO,
-    subject: mail.subject,
-    html: mail.html,
-    text: mail.text,
-  });
+  const result = await sendViaResend(
+    {
+      to: [email],
+      reply_to: REPLY_TO,
+      subject: mail.subject,
+      html: mail.html,
+      text: mail.text,
+    },
+    { emailKey: "waitlist_invite" },
+  );
   const row = result.ok
     ? { email, status: "sent", detail: null }
     : { email, status: "failed", detail: `${result.status} ${result.body}`.slice(0, 300) };

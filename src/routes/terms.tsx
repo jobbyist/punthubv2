@@ -36,7 +36,7 @@ function Terms() {
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
             <strong>Last Updated:</strong> 4 December 2026 (version
-            2026-12-04-r29-payments-on-sale). Draft pending attorney review.
+            2026-12-04-r30-paid-features-live). Draft pending attorney review.
           </p>
 
           <Separator className="my-6" />
@@ -128,13 +128,17 @@ function Terms() {
                 winnings.
               </li>
               <li>
-                Pay-As-You-Go credit packs and monthly Puntr Pro are on sale through PayFast. The AI
-                features that use credits open on 14 December 2026; until then purchased credits
-                stay in your Wallet. Puntr Pro is billed from the day you subscribe and its betslip
-                AI allowance (10 reads in 24 hours) applies from then [attorney review]. Founding
-                Members receive 30 Pay-As-You-Go credits on the 1st of every month at 00:00 SAST,
-                starting 1 December 2026. Granted credits are not purchases, have no cash value,
-                cannot be sent to other members and are used once those AI features open [attorney
+                Pay-As-You-Go credit packs and monthly Puntr Pro are on sale through PayFast. From 4
+                December 2026 credits can be used as soon as PayFast confirms payment: 3 credits for
+                a successful AI betslip read, or 2 credits to open one tipster&apos;s advanced
+                analytics until midnight (South African time). Puntr Pro is billed from the day you
+                subscribe and includes 10 AI betslip reads in 24 hours, advanced tipster analytics,
+                ad-free browsing, a Pro badge on your public profile and Tipster Support extras.
+                Analytics describe past picks only. Credits and Pro are sold only to confirmed 18+
+                accounts with no active ban, suspension or break [attorney review]. Founding Members
+                receive 30 Pay-As-You-Go credits on the 1st of every month at 00:00 SAST, starting 1
+                December 2026. Granted credits are not purchases, have no cash value, cannot be sent
+                to other members and can be used on the same features as purchased credits [attorney
                 review: expiry and the end date of the monthly grant are not set].
               </li>
               <li>
@@ -280,12 +284,11 @@ function Terms() {
               but do not count on your record. Puntr does not check that a bet was placed, does not
               take bets and does not link slips to bookmakers. You can publish up to 20 slips a day.
               We may remove slips that break these Terms. Reading a pasted or photographed slip is
-              limited to 3 conversions a minute and 20 in 24 hours. Until 14 December 2026 up to 5
-              of those a day (10 for Puntr Pro) may use our AI assistant. From 14 December 2026,
-              pasted and photographed slips need Puntr Pro (up to 10 AI-assisted reads in 24 hours
-              included, not counted towards other Pro limits) or Pay-As-You-Go credits (3 credits
-              for each successful AI-assisted read; no credits when our own reader is enough or the
-              read fails). Typing a slip in stays free. [attorney review]
+              limited to 3 conversions a minute and 20 in 24 hours. From 4 December 2026, pasted and
+              photographed slips need Puntr Pro (up to 10 AI-assisted reads in 24 hours included,
+              not counted towards other Pro limits) or Pay-As-You-Go credits (3 credits for each
+              successful AI-assisted read; no credits when our own reader is enough or the read
+              fails). Typing a slip in stays free. [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               PuntPoints have no cash value. They cannot be bought, sold or exchanged for money, and

@@ -45,12 +45,15 @@ export const Route = createFileRoute("/api/cron/founding-sequence")({
             unsubscribeUrl: unsubscribeUrl(SUPPORT_INBOX, secret),
             foundingNumber: 3,
           });
-          const res = await sendViaResend({
-            to: [SUPPORT_INBOX],
-            subject: `[TEST] ${mail.subject}`,
-            html: mail.html,
-            text: mail.text,
-          });
+          const res = await sendViaResend(
+            {
+              to: [SUPPORT_INBOX],
+              subject: `[TEST] ${mail.subject}`,
+              html: mail.html,
+              text: mail.text,
+            },
+            { emailKey: "founding_sequence" },
+          );
           return Response.json({ ok: res.ok, test: true, campaign, status: res.status });
         }
 
@@ -148,17 +151,20 @@ export const Route = createFileRoute("/api/cron/founding-sequence")({
             unsubscribeUrl: unsub,
             foundingNumber: numbers.get(r.recipient_email.toLowerCase()),
           });
-          const res = await sendViaResend({
-            to: [r.recipient_email],
-            reply_to: REPLY_TO,
-            subject: mail.subject,
-            html: mail.html,
-            text: mail.text,
-            headers: {
-              "List-Unsubscribe": `<${unsub}>`,
-              "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+          const res = await sendViaResend(
+            {
+              to: [r.recipient_email],
+              reply_to: REPLY_TO,
+              subject: mail.subject,
+              html: mail.html,
+              text: mail.text,
+              headers: {
+                "List-Unsubscribe": `<${unsub}>`,
+                "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+              },
             },
-          });
+            { emailKey: "founding_sequence" },
+          );
           if (isEmailQuotaStop(res)) break;
           const status = res.ok ? "sent" : "failed";
           if (res.ok) sent += 1;

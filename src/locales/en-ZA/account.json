@@ -206,5 +206,33 @@
   "notifications": {
     "whatsappSoon": "WhatsApp notifications coming soon",
     "whatsappPro": "Puntr Pro"
+  },
+  "analytics": {
+    "title": "Advanced analytics",
+    "intro": "Units, ROI and win rate by market, sport and odds range, from settled picks on this record. Past results do not predict future ones.",
+    "signIn": "Sign in to open advanced analytics.",
+    "unlock": "Unlock for today ({{count}} credits)",
+    "balance": "You have {{count}} credits.",
+    "pricing": "See credits and Puntr Pro",
+    "empty": "No settled picks yet.",
+    "error": "We could not open the analytics. No credits were taken if it did not open.",
+    "dim": {
+      "market": "By market",
+      "sport": "By sport",
+      "odds": "By odds range"
+    },
+    "band": {
+      "under_1_50": "Under 1.50",
+      "1_50_to_1_99": "1.50 to 1.99",
+      "2_00_to_2_99": "2.00 to 2.99",
+      "3_00_plus": "3.00 and up"
+    },
+    "col": {
+      "group": "Group",
+      "settled": "Settled",
+      "winRate": "Win rate",
+      "units": "Units",
+      "roi": "ROI"
+    }
   }
 }

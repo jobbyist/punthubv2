@@ -1,3 +1,9 @@
+## 2026-12-04, paid features live, analytics, email providers (Terms 2026-12-04-r30-paid-features-live, Privacy 2026-12-04-email-providers)
+
+- **What changed:** credits and Puntr Pro features work from 4 December (not 14 December). New: advanced tipster analytics (Pro, or 2 credits per tipster per day) built from public picks; public Pro badge. Pro custom alerts and early access are no longer advertised. Credits and Pro are sold only to members able to use them. Admins can route emails through Brevo (new processor, used only if selected and configured) or Resend, and send member campaigns. New login pop-ups record when a member saw one.
+- **Pages:** `/terms`, `/refunds`, `/privacy` (English and Afrikaans where changed). Notices in `20261204210000_paid_live_whats_new_email_admin.sql`.
+- **Review `[attorney review]`:** (1) bringing the date forward for people who bought credits or reserved an Annual Pass under the earlier wording; (2) removal of two advertised Pro benefits; (3) the public Pro badge as disclosure of membership tier; (4) Brevo as operator and cross-border transfer; (5) what may be sent as a service email without marketing consent.
+
 ## 2026-12-04, analytics accuracy: partner ID on click events (no notice version change)
 
 - **What changed:** with Analytics consent, partner click events now keep the Puntr partner record ID (which operator was clicked; not a person's detail). Signed-in onboarding events are stored once instead of twice.
