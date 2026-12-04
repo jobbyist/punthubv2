@@ -3,7 +3,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { playRestrictedMembers } from "./audience.server";
 import { isMajorMatch, matchDraft, type MatchFixture } from "./major-matches";
-import { isDue, isOnboardingStep, type OnboardingStep } from "./onboarding";
+import { isDue, isOnboardingStep, MAX_AGE_DAYS, type OnboardingStep } from "./onboarding";
+import { allRows, batches } from "./pages";
 
 const LOOK_AHEAD_DAYS = 7;
 
@@ -57,20 +58,10 @@ export async function queueOnboarding(db: SupabaseClient, now = new Date()): Pro
   if (error) throw new Error(error.message);
   if (!campaigns?.length) return 0;
   const accounts = (await recentAccounts(db)).filter(
-    (a) => now.getTime() - Date.parse(a.createdAt) <= 31 * 86_400_000,
+    (a) => now.getTime() - Date.parse(a.createdAt) <= MAX_AGE_DAYS * 86_400_000,
   );
   if (!accounts.length) return 0;
   const ids = accounts.map((a) => a.id);
-  const [profiles, picks, follows, restricted] = await Promise.all([
-    db
-      .from("profiles")
-      .select("id, is_banned, is_ai_participant, is_18_attested, marketing_opt_in")
-      .in("id", ids),
-    db.from("predictions").select("user_id").in("user_id", ids).limit(10000),
-    db.from("team_follows").select("user_id").in("user_id", ids).limit(10000),
-    playRestrictedMembers(db),
-  ]);
-  for (const r of [profiles, picks, follows]) if (r.error) throw new Error(r.error.message);
   type Profile = {
     id: string;
     is_banned: boolean;
@@ -78,9 +69,38 @@ export async function queueOnboarding(db: SupabaseClient, now = new Date()): Pro
     is_18_attested: boolean;
     marketing_opt_in: boolean | null;
   };
-  const byId = new Map(((profiles.data ?? []) as Profile[]).map((p) => [p.id, p]));
-  const picked = new Set((picks.data ?? []).map((r) => r["user_id"] as string));
-  const following = new Set((follows.data ?? []).map((r) => r["user_id"] as string));
+  const byId = new Map<string, Profile>();
+  const picked = new Set<string>();
+  const following = new Set<string>();
+  for (const chunk of batches(ids)) {
+    const [profiles, picks, follows] = await Promise.all([
+      allRows<Profile>((from, to) =>
+        db
+          .from("profiles")
+          .select("id, is_banned, is_ai_participant, is_18_attested, marketing_opt_in")
+          .in("id", chunk)
+          .order("id")
+          .range(from, to),
+      ),
+      allRows<{ user_id: string }>((from, to) =>
+        db.from("predictions").select("user_id").in("user_id", chunk).order("id").range(from, to),
+      ),
+      allRows<{ user_id: string }>((from, to) =>
+        db
+          .from("team_follows")
+          .select("user_id")
+          .in("user_id", chunk)
+          .order("user_id")
+          .order("sport")
+          .order("team_key")
+          .range(from, to),
+      ),
+    ]);
+    for (const p of profiles) byId.set(p.id, p);
+    for (const r of picks) picked.add(r.user_id);
+    for (const r of follows) following.add(r.user_id);
+  }
+  const restricted = await playRestrictedMembers(db);
 
   let queued = 0;
   for (const c of campaigns as Record<string, string>[]) {

@@ -49,7 +49,13 @@ async function campaignSkipReason(
   if (campaign.automation_key && campaign.status !== "active") return "campaign_stopped";
   if (campaign.send_by && Date.parse(campaign.send_by) <= Date.now()) return "too_late";
   // The one reminder to an account that never finished signing up has no member profile yet.
-  if (!userId && campaign.automation_key === "finish_signup" && toEmail) return null;
+  if (
+    !userId &&
+    toEmail &&
+    campaign.kind === "service" &&
+    campaign.automation_key === "finish_signup"
+  )
+    return null;
   // The team's own copy of a service update has no member behind it.
   if (!userId)
     return campaign.kind === "service" && toEmail === "support@puntr.co.za" ? null : "no_member";

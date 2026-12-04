@@ -720,3 +720,7 @@ Mirrors Admin > Platform Updates. Match write-ups are paid with PAYG credits or 
 - [ ] Paid match write-ups
 - [ ] Sponsored units in chat (partner and legal decisions first) [attorney review]
 - [ ] Promo video reel
+
+### 5 December 2026: onboarding email hardening (Platform Updates 944)
+
+- [x] Sign-up lookups are batched and paged, the restriction list is read in full, the 30-day limit is shared, and the profile-less reminder must be a service email.
