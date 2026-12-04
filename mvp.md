@@ -1,6 +1,13 @@
 # Puntr MVP — Launch Scope & Change Log
 
-Last updated: 28 November 2026
+Last updated: 4 December 2026
+
+## Bookmaker directory and advertising inventory audit, prompt 2 of 6 (4 December 2026)
+
+- Audit only: no listing, placement, schema or tracking change. Deliverables (directory audit, inventory catalogue, placement map, inventory JSON) were handed to the owner and are not stored in the repo.
+- 44 listings (A 26, B 0, C 2, D 3, E 13); 13 existing placements (P01 to P13).
+- Gaps from every prompt in the pack are kept in `docs/analytics/bookmaker-pack-gap-register.md` and will be addressed after prompt 6 (owner, 4 December 2026).
+- Platform Updates task: `c53e9c3e-d596-4bbe-b6c8-c05d26448425`.
 
 ## Pre-launch release priorities
 
@@ -569,3 +576,15 @@ The PR #493 and #494 migrations were applied to production. The latest productio
 | Betslip converter: require PAYG credits or Puntr Pro from 14 Dec | Planned; owner to set credit cost and limits | 11 Dec |
 
 Excluded by owner: social login providers; leaked password protection stays off until implemented in the codebase.
+
+
+## Bookmaker partnership audit: production analytics and audience intelligence (4 December 2026)
+
+Prompt 1 of a 6-prompt pack. Read-only audit; no schema, tracking or analytics data changes.
+
+- Report delivered to the owner (DOCX, PDF, JSON). Metrics are kept out of the repository.
+- Page views and sessions exist only from 1 December; first complete 30-day window is 1–30 December.
+- P0 gaps: partner id stripped from click events; incomplete click and impression ledger; no operator-level reporting; admin analytics includes AI and internal accounts.
+- Proposed plan (awaiting approval): `docs/analytics/media-kit-instrumentation-plan.md`.
+- Platform Updates: audit task `93475077-64c4-4e60-b842-b58ce3e1cb9a`; instrumentation task `ff8637a0-0d9a-4609-bc6d-ffaf2bb92176` (planned).
+- Validation: documentation only; lint, typecheck and build not run. Not merged.
