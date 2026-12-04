@@ -23,8 +23,9 @@ const suggestions = [
 ];
 
 function errorMessage(
-  code: "not_launched" | "rate_limited" | "account_restricted" | "unavailable",
+  code: "not_launched" | "switched_off" | "rate_limited" | "account_restricted" | "unavailable",
 ): string {
+  if (code === "switched_off") return "PUNT AI is not switched on yet.";
   if (code === "not_launched")
     return "PUNT AI will be available when your Puntr launch access is active.";
   if (code === "rate_limited")
@@ -47,13 +48,16 @@ export function PuntAI() {
     },
   ]);
   const [typing, setTyping] = useState(false);
+  const [pending, setPending] = useState<{ text: string; cost: number; balance: number } | null>(
+    null,
+  );
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, typing]);
 
-  async function send(value: string) {
+  async function send(value: string, confirmed = false) {
     const text = value.trim();
     if (!text || typing) return;
     if (!isSignedIn) {
@@ -65,7 +69,22 @@ export function PuntAI() {
     setInput("");
     setTyping(true);
     try {
-      const result = await askPuntAi({ data: { message: text } });
+      const result = await askPuntAi({ data: { message: text, confirmed } });
+      if (!result.ok && "cost" in result) {
+        if (result.code === "upgrade_required") {
+          setMessages((current) => [
+            ...current,
+            {
+              role: "ai",
+              text: `PUNT AI is included with Puntr Pro, or costs ${result.cost} credits an answer. Your balance is ${result.balance}.`,
+              sources: [{ title: "See Pro and credits", url: "/pricing" }],
+            },
+          ]);
+          return;
+        }
+        setPending({ text, cost: result.cost, balance: result.balance });
+        return;
+      }
       if (!result.ok) {
         setMessages((current) => [...current, { role: "ai", text: errorMessage(result.code) }]);
         return;
@@ -214,6 +233,33 @@ export function PuntAI() {
                         className="size-1.5 rounded-full bg-muted-foreground"
                       />
                     ))}
+                  </div>
+                )}
+                {pending && (
+                  <div className="border border-primary p-3 text-sm">
+                    <p>
+                      This answer costs {pending.cost} credits. Your balance is {pending.balance}.
+                    </p>
+                    <div className="mt-2 flex gap-2">
+                      <button
+                        type="button"
+                        className="bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground"
+                        onClick={() => {
+                          const { text } = pending;
+                          setPending(null);
+                          void send(text, true);
+                        }}
+                      >
+                        Confirm
+                      </button>
+                      <button
+                        type="button"
+                        className="border border-border px-3 py-1.5 text-xs font-bold"
+                        onClick={() => setPending(null)}
+                      >
+                        Cancel
+                      </button>
+                    </div>
                   </div>
                 )}
                 <div ref={endRef} />
