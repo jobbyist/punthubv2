@@ -24,8 +24,8 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 4 December 2026 (weergawe 2026-12-04-punt-ai-v3). Konsep
-            wat op hersiening deur 'n prokureur wag.
+            <strong>Laas bygewerk:</strong> 4 December 2026 (weergawe 2026-12-04-deep-analytics).
+            Konsep wat op hersiening deur 'n prokureur wag.
           </p>
 
           <Separator className="my-6" />
@@ -405,8 +405,13 @@ export function TermsAf() {
               Sonder Pro kos elke antwoord 2 krediete, wat jy eers bevestig, en jy betaal net
               wanneer 'n antwoord gelewer word. Daar is geen gratis antwoorde nie. Antwoorde word
               deur KI geskep, kan verkeerd of verouderd wees, en is nie wedwenke, inset- of
-              finansiële advies nie. PUNT AI is tydens 'n breek of selfuitsluiting gesluit.
-              [attorney review]
+              finansiële advies nie. PUNT AI is tydens 'n breek of selfuitsluiting gesluit. In
+              &apos;n wedstryd se Diep ontleding sien aangemelde lede ook &apos;n Vertrouetelling,
+              &apos;n Algoritmiese lesing en &apos;n kort modelontleding vir komende
+              sokkerwedstryde. Puntr bereken dit uit aangetekende uitslae met &apos;n vaste metode,
+              nie KI nie. Die telling wys hoe sterk die uitslae in een rigting wys, nie die kans om
+              reg te wees nie. Dit is nie weddenskapwenke of advies nie. [attorney review] [attorney
+              review]
             </p>
           </section>
 

@@ -348,6 +348,8 @@ export const WORKSTREAMS: Workstream[] = [
         title: "Confidence Score model and Deep Analysis drawer on real data",
         weight: 3,
         blocker: true,
+        done: true,
+        ref: "src/lib/match/model.ts",
       },
       {
         id: "punt-ai-chat",
