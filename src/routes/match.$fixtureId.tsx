@@ -1,4 +1,5 @@
 import { PuntAiLink } from "@/components/punt-ai";
+import { setPuntAiPageMatch } from "@/lib/punt-ai-events";
 import { EmptyState } from "@/components/empty-state";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
@@ -12,7 +13,7 @@ import { PickCard } from "@/components/pick-card";
 import { PickForm } from "@/components/pick-form";
 import { FirstPickCoach } from "@/components/first-pick-coach";
 import { MatchDuels } from "@/components/duels/match-duels";
-import { AnalyticsDrawer } from "@/components/match/analytics-drawer";
+import { AnalyticsDrawer, puntAiMatchOf } from "@/components/match/analytics-drawer";
 import { CompetitionBadge } from "@/components/match/competition-badge";
 import { FormGuide } from "@/components/match/form-guide";
 import { KickoffPill } from "@/components/match/kickoff-pill";
@@ -72,7 +73,6 @@ function MatchNotFound() {
 }
 
 function Match() {
-  const { t: tAi } = useTranslation("punt-ai");
   const { t } = useTranslation("match");
   const { t: tc } = useTranslation("common");
   const { t: tm } = useTranslation("matchcard");
@@ -91,6 +91,13 @@ function Match() {
       competition: fixture.competition,
     });
   }, [fixture.id, fixture.sport, fixture.competition]);
+
+  // The PUNT AI tab opens on this match while its page is open.
+  useEffect(() => {
+    if (fixture.sport !== "soccer") return;
+    setPuntAiPageMatch(puntAiMatchOf(fixture));
+    return () => setPuntAiPageMatch(null);
+  }, [fixture]);
 
   const [picks, setPicks] = useState<PickRow[] | null>(null);
 
@@ -126,7 +133,7 @@ function Match() {
       </Link>
       {fixture.sport === "soccer" && (
         <PuntAiLink
-          question={tAi("aboutMatch", { home: fixture.home, away: fixture.away })}
+          match={puntAiMatchOf(fixture)}
           className="float-right inline-flex items-center gap-1.5 border border-border px-3 py-1.5 text-xs font-bold hover:border-primary"
         />
       )}

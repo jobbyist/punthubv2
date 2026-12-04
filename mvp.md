@@ -714,8 +714,8 @@ Five partner documents (delivered privately, not in the repo) and the implementa
 
 Mirrors Admin > Platform Updates. Match write-ups are paid with PAYG credits or within Puntr Pro fair use (owner, 4 December).
 
-- [ ] Owner approval of the plan
-- [ ] Match-aware chat, Ask PUNT AI bottom sheet, analytics drawer and notch
+- [x] Owner approval of the plan (5 Dec; chat sponsors exclude 1xBet and wait for Hollywoodbets written approval; write-ups 2 credits; square corners)
+- [x] Match-aware chat, Ask PUNT AI bottom sheet, analytics drawer, notch and /punt-ai
 - [ ] Contextual actions
 - [ ] Paid match write-ups
 - [ ] Sponsored units in chat (partner and legal decisions first) [attorney review]

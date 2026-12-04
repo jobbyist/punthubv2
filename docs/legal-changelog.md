@@ -4,6 +4,12 @@
 - **Pages:** `/terms` (English and Afrikaans). `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure`: nothing needed.
 - **Review `[attorney review]`:** (1) whether "Confidence Score" and "Leans <team>" could be read as a tip; (2) Afrikaans.
 
+## 2026-12-05, PUNT AI 1.3.1 stage 1: match chat and tab (Cookies page wording)
+
+- **What changed:** new PUNT AI match sheet, quick questions, tab behaviour and `/punt-ai` page. The browser now also stores where a member dragged the tab (`puntr:punt-ai:notch-position`). No new data leaves the device and no new processor.
+- **Pages:** `/cookies` (English and Afrikaans). `/privacy`, `/terms`, `/refunds`, `/affiliate-disclosure`: nothing needed.
+- **Review `[attorney review]`:** Afrikaans wording.
+
 ## 2026-12-05, major-match campaign drafts and onboarding emails (Privacy 2026-12-05-email-automations)
 
 - **What changed:** Puntr drafts campaigns for major matches (an admin sends each one; consented members only). Three onboarding emails exist, all switched off until an admin switches each on: one reminder to a confirmed address with no finished account (sent without marketing consent), and, with marketing consent, first-pick and follow-teams emails. All promotional campaigns now also require the 18+ attestation and exclude members on a break or self-excluded.

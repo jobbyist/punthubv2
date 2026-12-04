@@ -4,8 +4,15 @@ import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { FixtureCard } from "@/components/fixture-card";
-import { AnalyticsDrawer, type DrawerFixture } from "@/components/match/analytics-drawer";
+import { PuntAiMark } from "@/components/punt-ai-logo";
+import {
+  AnalyticsDrawer,
+  puntAiMatchOf,
+  type DrawerFixture,
+} from "@/components/match/analytics-drawer";
 import { KickoffPill } from "@/components/match/kickoff-pill";
+import { usePuntAiAvailable } from "@/hooks/use-punt-ai-available";
+import { openPuntAi } from "@/lib/punt-ai-events";
 import { perMatch, type FinishedRow, type TeamForm } from "@/lib/match/form";
 
 /** The one-line read under the matchup, only from recorded results and only with enough of them. */
@@ -46,6 +53,8 @@ export function LiveMatchCard({
 }) {
   const { t } = useTranslation("matchcard");
   const [open, setOpen] = useState(false);
+  const { t: tAi } = useTranslation("punt-ai");
+  const puntAi = usePuntAiAvailable() && fixture.sport === "soccer";
   const insight = useInsight(fixture.home, fixture.away, forms);
 
   return (
@@ -76,6 +85,17 @@ export function LiveMatchCard({
                 <Sparkles className="size-3.5 text-primary" aria-hidden="true" />
                 {t("actions.analytics")}
               </button>
+              {puntAi && (
+                <button
+                  type="button"
+                  onClick={() => openPuntAi(undefined, false, puntAiMatchOf(fixture))}
+                  className="inline-flex items-center gap-1.5 font-semibold text-foreground transition-colors hover:text-primary"
+                  aria-haspopup="dialog"
+                >
+                  <PuntAiMark className="size-4" />
+                  {tAi("ask")}
+                </button>
+              )}
               <Link
                 to="/match/$fixtureId"
                 params={{ fixtureId: fixture.id }}
