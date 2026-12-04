@@ -148,11 +148,14 @@ export const Route = createFileRoute("/api/push")({
               .select("id", { count: "exact", head: true })
               .eq("user_id", user.id)
               .eq("enabled", true);
-            if (!countError && (count ?? 0) === 0) {
-              await db
+            if (countError) return json({ error: "Could not turn off push notifications." }, 500);
+            if ((count ?? 0) === 0) {
+              const { error: preferenceError } = await db
                 .from("notification_preferences")
                 .update({ push_enabled: false })
                 .eq("user_id", user.id);
+              if (preferenceError)
+                return json({ error: "Could not turn off push notifications." }, 500);
             }
             return json({ ok: true });
           }
