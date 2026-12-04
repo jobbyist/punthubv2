@@ -60,6 +60,8 @@ type AskPuntAiResult =
       creditsCharged: number;
       balance: number | null;
       usageId?: string;
+      /** A gambling-harm reply: nothing is offered alongside it. */
+      quiet?: boolean;
     }
   | { ok: false; code: "confirm_required" | "upgrade_required"; cost: number; balance: number }
   | {
@@ -329,6 +331,7 @@ async function runPuntAi(
       model: "policy",
       creditsCharged: 0,
       balance: null,
+      quiet: true,
     };
   }
 

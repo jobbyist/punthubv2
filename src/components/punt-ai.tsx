@@ -21,6 +21,7 @@ import type { TFunction } from "i18next";
 import { PuntAiFeedback } from "@/components/punt-ai-feedback";
 import { PuntAiLogo, PuntAiMark } from "@/components/punt-ai-logo";
 import { PuntAiRatingReply } from "@/components/punt-ai-rating-reply";
+import { PuntAiActions } from "@/components/punt-ai-actions";
 import { PuntAiNotch } from "@/components/punt-ai-notch";
 import { MatchHero, QuickQuestions } from "@/components/punt-ai-quick";
 import { PuntAiSources } from "@/components/punt-ai-sources";
@@ -64,6 +65,8 @@ type Msg = {
   /** Set on messages in a match thread. */
   matchId?: string | undefined;
   followups?: string[];
+  /** A gambling-harm reply. */
+  quiet?: boolean | undefined;
   fresh?: boolean;
 };
 
@@ -318,6 +321,7 @@ export function PuntAI() {
             usageId: result.usageId,
             question: text,
             followups: result.followups,
+            quiet: result.quiet,
             fresh: true,
           });
           answered.current += 1;
@@ -611,6 +615,25 @@ export function PuntAI() {
             </div>
           ),
         )}
+        {(() => {
+          const last = thread[thread.length - 1];
+          if (!home || typing || pending || !last || last.role !== "ai") return null;
+          if (!last.usageId || last.upgrade) return null;
+          return (
+            <PuntAiActions
+              key={last.usageId}
+              match={match}
+              answer={last.text}
+              quiet={home.quiet || thread.some((m) => m.quiet)}
+              plan={home.plan}
+              balance={home.balance}
+              proCheaper={home.proCheaper}
+              picked={match ? home.pickedFixtureIds.includes(match.id) : false}
+              rating={last.rating}
+              onLeave={() => setOpen(false)}
+            />
+          );
+        })()}
         {typing && (
           <div className="flex items-center gap-2">
             <PuntAiMark className="size-7 shrink-0" />
