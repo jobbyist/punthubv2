@@ -700,3 +700,12 @@ Five partner documents (delivered privately, not in the repo) and the implementa
 - [x] G1-04: signed-in onboarding events stored once.
 - [x] G1-07: bot, staff and double-tap exclusion confirmed in the attribution ledger.
 - [ ] G4-07: marketing link click counts and the 5 000-event summary cap.
+
+### 5 December 2026: major-match campaigns and onboarding emails (Platform Updates 933, 943)
+
+- [x] Daily job drafts a Brevo campaign for each major match in the next 7 days; Admin > Emails also has a button. Nothing sends until an admin presses Send, and nothing sends after kick-off.
+- [x] Pirates v Chiefs Carling Knockout final (12 December) draft. The match is not in fixtures, so it offers no pick.
+- [x] Three onboarding emails, off until switched on in Admin > Emails.
+- [x] Promotional email excludes under-attested, locked, on-break and self-excluded members.
+- [ ] Owner: add `BREVO_API_KEY` in Vercel, send a test, approve copy.
+- [x] 943: PayFast notification fix recorded (live R25 test still pending).

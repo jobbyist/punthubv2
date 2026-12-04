@@ -237,7 +237,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 4 December 2026 (version 2026-12-04-punt-ai-130). Draft
+          <strong>Last updated:</strong> 5 December 2026 (version 2026-12-05-email-automations). Draft
           pending attorney review.
         </p>
 
@@ -356,6 +356,13 @@ function Privacy() {
             application to partners@puntr.co.za using our email provider. If you add a profile
             picture, we store a compressed copy and show it publicly on your profile and next to
             your username; you can remove it at any time on your account page. [attorney review]
+          </p>
+          <p className="mt-3">
+            We may also send automatic emails. If you confirm your email address but do not finish
+            creating your account, we may send you one reminder to finish. If you ticked marketing,
+            we may send one email each about making your first pick and following teams, and emails
+            about big matches that a person at Puntr approves first. We do not send promotional email
+            to members on a break or self-excluded. We record what was sent. [attorney review]
           </p>
         </section>
 

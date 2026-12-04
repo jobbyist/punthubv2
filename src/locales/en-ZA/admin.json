@@ -1023,6 +1023,10 @@
   },
   "emails": {
     "campaigns": "Email campaigns",
+    "draftMatches": "Draft major-match emails",
+    "switchOn": "Switch on",
+    "switchOff": "Switch off",
+    "confirmOn": "Switch this on? Eligible new accounts will receive it automatically, once each.",
     "reach": "Reaches about {{service}} members for service updates and {{marketing}} with marketing consent.",
     "new": "New campaign",
     "name": "Internal name",

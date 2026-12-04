@@ -15,6 +15,8 @@ interface CampaignRow {
   cta_label: string | null;
   cta_url: string | null;
   status: string;
+  automation_key: string | null;
+  send_by: string | null;
 }
 
 /** A campaign is "sent" once none of its emails are waiting or being sent. */
@@ -44,16 +46,31 @@ async function campaignSkipReason(
 ): Promise<string | null> {
   if (!campaign || campaign.status === "cancelled" || campaign.status === "paused")
     return "campaign_stopped";
+  if (campaign.automation_key && campaign.status !== "active") return "campaign_stopped";
+  if (campaign.send_by && Date.parse(campaign.send_by) <= Date.now()) return "too_late";
+  // The one reminder to an account that never finished signing up has no member profile yet.
+  if (!userId && campaign.automation_key === "finish_signup" && toEmail) return null;
   // The team's own copy of a service update has no member behind it.
   if (!userId)
     return campaign.kind === "service" && toEmail === "support@puntr.co.za" ? null : "no_member";
   const { data: profile } = await db
     .from("profiles")
-    .select("is_banned, marketing_opt_in")
+    .select("is_banned, marketing_opt_in, is_18_attested, responsible_play_locked")
     .eq("id", userId)
     .maybeSingle();
   if (!profile || profile.is_banned) return "member_unavailable";
   if (campaign.kind !== "marketing") return null;
+  if (!profile.is_18_attested || profile.responsible_play_locked) return "not_eligible";
+  const { playRestrictedMembers } = await import("@/lib/email/audience.server");
+  if ((await playRestrictedMembers(db, userId)).has(userId)) return "play_restriction";
+  if (campaign.automation_key === "first_pick" || campaign.automation_key === "follow_teams") {
+    const table = campaign.automation_key === "first_pick" ? "predictions" : "team_follows";
+    const done = await db
+      .from(table)
+      .select("user_id", { count: "exact", head: true })
+      .eq("user_id", userId);
+    if (done.count) return "step_already_done";
+  }
   const { data: consent } = await db
     .from("consent_records")
     .select("granted")
@@ -208,7 +225,9 @@ export const Route = createFileRoute("/api/cron/email-outbox")({
             // Read for every row, so a campaign cancelled during this batch stops at the next email.
             const { data: found } = await db
               .from("marketing_email_campaigns")
-              .select("kind, provider, heading, cta_label, cta_url, status")
+              .select(
+                "kind, provider, heading, cta_label, cta_url, status, automation_key, send_by",
+              )
               .eq("id", row.campaign_id)
               .maybeSingle();
             campaign = (found as CampaignRow | null) ?? null;

@@ -30,14 +30,19 @@ async function log(db: SupabaseClient, adminId: string, action: string, target: 
 async function recipients(db: SupabaseClient, audience: CampaignAudience, kind: string) {
   let query = db
     .from("profiles")
-    .select("id, marketing_opt_in")
+    .select("id, marketing_opt_in, is_18_attested, responsible_play_locked")
     .eq("is_banned", false)
     .eq("is_ai_participant", false)
     .not("username", "like", "deleted-%");
   if (audience === "founding") query = query.not("founding_number", "is", null);
   const { data, error } = await query.limit(5000);
   if (error) throw new Error(error.message);
-  let rows = (data ?? []) as { id: string; marketing_opt_in: boolean | null }[];
+  let rows = (data ?? []) as {
+    id: string;
+    marketing_opt_in: boolean | null;
+    is_18_attested: boolean | null;
+    responsible_play_locked: boolean | null;
+  }[];
   if (kind === "marketing") {
     const { data: consents, error: consentError } = await db
       .from("consent_records")
@@ -49,7 +54,16 @@ async function recipients(db: SupabaseClient, audience: CampaignAudience, kind: 
     const latest = new Map<string, boolean>();
     for (const c of (consents ?? []) as { user_id: string; granted: boolean }[])
       latest.set(c.user_id, c.granted);
-    rows = rows.filter((r) => r.marketing_opt_in && latest.get(r.id) === true);
+    const { playRestrictedMembers } = await import("@/lib/email/audience.server");
+    const restricted = await playRestrictedMembers(db);
+    rows = rows.filter(
+      (r) =>
+        r.marketing_opt_in &&
+        latest.get(r.id) === true &&
+        r.is_18_attested &&
+        !r.responsible_play_locked &&
+        !restricted.has(r.id),
+    );
   }
   return rows.map((r) => r.id);
 }
@@ -66,6 +80,8 @@ export interface CampaignView {
   ctaLabel: string | null;
   ctaUrl: string | null;
   status: string;
+  automationKey: string | null;
+  sendBy: string | null;
   queued: number;
   sent: number;
   failed: number;
@@ -80,7 +96,7 @@ export const adminEmailOverview = createServerFn({ method: "POST" })
       db
         .from("marketing_email_campaigns")
         .select(
-          "id, name, kind, audience, provider, subject, heading, content, cta_label, cta_url, status",
+          "id, name, kind, audience, provider, subject, heading, content, cta_label, cta_url, status, automation_key, send_by",
         )
         .order("created_at", { ascending: false })
         .limit(40),
@@ -119,6 +135,8 @@ export const adminEmailOverview = createServerFn({ method: "POST" })
         ctaLabel: c["cta_label"] ?? null,
         ctaUrl: c["cta_url"] ?? null,
         status: c["status"] ?? "draft",
+        automationKey: c["automation_key"] ?? null,
+        sendBy: c["send_by"] ?? null,
         queued,
         sent,
         failed,
@@ -252,6 +270,11 @@ export const adminSendCampaign = createServerFn({ method: "POST" })
   .validator(parseId)
   .handler(async ({ data, context }): Promise<Result> => {
     const { db, userId } = await adminDb(context);
+    const before = await loadCampaign(db, data.id);
+    if (before?.["automation_key"])
+      return { ok: false, message: "This one is automatic: switch it on instead." };
+    if (before?.["send_by"] && Date.parse(before["send_by"]) <= Date.now())
+      return { ok: false, message: "Kick-off has passed, so this can no longer be sent." };
     const claim = await db
       .from("marketing_email_campaigns")
       .update({ status: "sending" })
@@ -304,4 +327,43 @@ export const adminCancelCampaign = createServerFn({ method: "POST" })
       .eq("status", "queued");
     await log(db, userId, "email.campaign.cancel", data.id);
     return { ok: true };
+  });
+
+/** Switches an onboarding email on or off. Off returns it to a draft that can be reworded. */
+export const adminSetAutomation = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: unknown) => ({
+    ...parseId(input),
+    on: (input as { on?: unknown } | null)?.on === true,
+  }))
+  .handler(async ({ data, context }): Promise<Result> => {
+    const { db, userId } = await adminDb(context);
+    const { data: rows, error } = await db
+      .from("marketing_email_campaigns")
+      .update({ status: data.on ? "active" : "draft" })
+      .eq("id", data.id)
+      .not("automation_key", "is", null)
+      .select("id");
+    if (error || !rows?.length) return { ok: false, message: error?.message ?? "Not found." };
+    if (!data.on) {
+      // Removed, not cancelled, so switching on again can queue them again.
+      const cleared = await db
+        .from("email_outbox")
+        .delete()
+        .eq("campaign_id", data.id)
+        .eq("status", "queued");
+      if (cleared.error) return { ok: false, message: cleared.error.message };
+    }
+    await log(db, userId, data.on ? "email.automation.on" : "email.automation.off", data.id);
+    return { ok: true };
+  });
+
+export const adminDraftMatchEmails = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }): Promise<Result> => {
+    const { db, userId } = await adminDb(context);
+    const { draftMajorMatches } = await import("@/lib/email/automations.server");
+    const drafted = await draftMajorMatches(db);
+    await log(db, userId, "email.matches.draft", String(drafted));
+    return { ok: true, message: `New match drafts: ${drafted}` };
   });

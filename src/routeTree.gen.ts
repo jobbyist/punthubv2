@@ -87,6 +87,7 @@ import { Route as ApiCronAnnualPassExpiredRouteImport } from './routes/api.cron.
 import { Route as ApiCronAnnualPassReminderRouteImport } from './routes/api.cron.annual-pass-reminder'
 import { Route as ApiCronChainHeadRouteImport } from './routes/api.cron.chain-head'
 import { Route as ApiCronContentDailyRouteImport } from './routes/api.cron.content-daily'
+import { Route as ApiCronEmailAutomationsRouteImport } from './routes/api.cron.email-automations'
 import { Route as ApiCronEmailOutboxRouteImport } from './routes/api.cron.email-outbox'
 import { Route as ApiCronFoundingCampaignRouteImport } from './routes/api.cron.founding-campaign'
 import { Route as ApiCronFoundingSequenceRouteImport } from './routes/api.cron.founding-sequence'
@@ -507,6 +508,11 @@ const ApiCronContentDailyRoute = ApiCronContentDailyRouteImport.update({
   path: '/api/cron/content-daily',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCronEmailAutomationsRoute = ApiCronEmailAutomationsRouteImport.update({
+  id: '/api/cron/email-automations',
+  path: '/api/cron/email-automations',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCronEmailOutboxRoute = ApiCronEmailOutboxRouteImport.update({
   id: '/api/cron/email-outbox',
   path: '/api/cron/email-outbox',
@@ -729,6 +735,7 @@ export interface FileRoutesByFullPath {
   '/api/cron/annual-pass-reminder': typeof ApiCronAnnualPassReminderRoute
   '/api/cron/chain-head': typeof ApiCronChainHeadRoute
   '/api/cron/content-daily': typeof ApiCronContentDailyRoute
+  '/api/cron/email-automations': typeof ApiCronEmailAutomationsRoute
   '/api/cron/email-outbox': typeof ApiCronEmailOutboxRoute
   '/api/cron/founding-campaign': typeof ApiCronFoundingCampaignRoute
   '/api/cron/founding-sequence': typeof ApiCronFoundingSequenceRoute
@@ -836,6 +843,7 @@ export interface FileRoutesByTo {
   '/api/cron/annual-pass-reminder': typeof ApiCronAnnualPassReminderRoute
   '/api/cron/chain-head': typeof ApiCronChainHeadRoute
   '/api/cron/content-daily': typeof ApiCronContentDailyRoute
+  '/api/cron/email-automations': typeof ApiCronEmailAutomationsRoute
   '/api/cron/email-outbox': typeof ApiCronEmailOutboxRoute
   '/api/cron/founding-campaign': typeof ApiCronFoundingCampaignRoute
   '/api/cron/founding-sequence': typeof ApiCronFoundingSequenceRoute
@@ -944,6 +952,7 @@ export interface FileRoutesById {
   '/api/cron/annual-pass-reminder': typeof ApiCronAnnualPassReminderRoute
   '/api/cron/chain-head': typeof ApiCronChainHeadRoute
   '/api/cron/content-daily': typeof ApiCronContentDailyRoute
+  '/api/cron/email-automations': typeof ApiCronEmailAutomationsRoute
   '/api/cron/email-outbox': typeof ApiCronEmailOutboxRoute
   '/api/cron/founding-campaign': typeof ApiCronFoundingCampaignRoute
   '/api/cron/founding-sequence': typeof ApiCronFoundingSequenceRoute
@@ -1053,6 +1062,7 @@ export interface FileRouteTypes {
     | '/api/cron/annual-pass-reminder'
     | '/api/cron/chain-head'
     | '/api/cron/content-daily'
+    | '/api/cron/email-automations'
     | '/api/cron/email-outbox'
     | '/api/cron/founding-campaign'
     | '/api/cron/founding-sequence'
@@ -1160,6 +1170,7 @@ export interface FileRouteTypes {
     | '/api/cron/annual-pass-reminder'
     | '/api/cron/chain-head'
     | '/api/cron/content-daily'
+    | '/api/cron/email-automations'
     | '/api/cron/email-outbox'
     | '/api/cron/founding-campaign'
     | '/api/cron/founding-sequence'
@@ -1267,6 +1278,7 @@ export interface FileRouteTypes {
     | '/api/cron/annual-pass-reminder'
     | '/api/cron/chain-head'
     | '/api/cron/content-daily'
+    | '/api/cron/email-automations'
     | '/api/cron/email-outbox'
     | '/api/cron/founding-campaign'
     | '/api/cron/founding-sequence'
@@ -1374,6 +1386,7 @@ export interface RootRouteChildren {
   ApiCronAnnualPassReminderRoute: typeof ApiCronAnnualPassReminderRoute
   ApiCronChainHeadRoute: typeof ApiCronChainHeadRoute
   ApiCronContentDailyRoute: typeof ApiCronContentDailyRoute
+  ApiCronEmailAutomationsRoute: typeof ApiCronEmailAutomationsRoute
   ApiCronEmailOutboxRoute: typeof ApiCronEmailOutboxRoute
   ApiCronFoundingCampaignRoute: typeof ApiCronFoundingCampaignRoute
   ApiCronFoundingSequenceRoute: typeof ApiCronFoundingSequenceRoute
@@ -1951,6 +1964,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCronContentDailyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/cron/email-automations': {
+      id: '/api/cron/email-automations'
+      path: '/api/cron/email-automations'
+      fullPath: '/api/cron/email-automations'
+      preLoaderRoute: typeof ApiCronEmailAutomationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/cron/email-outbox': {
       id: '/api/cron/email-outbox'
       path: '/api/cron/email-outbox'
@@ -2233,6 +2253,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCronAnnualPassReminderRoute: ApiCronAnnualPassReminderRoute,
   ApiCronChainHeadRoute: ApiCronChainHeadRoute,
   ApiCronContentDailyRoute: ApiCronContentDailyRoute,
+  ApiCronEmailAutomationsRoute: ApiCronEmailAutomationsRoute,
   ApiCronEmailOutboxRoute: ApiCronEmailOutboxRoute,
   ApiCronFoundingCampaignRoute: ApiCronFoundingCampaignRoute,
   ApiCronFoundingSequenceRoute: ApiCronFoundingSequenceRoute,
