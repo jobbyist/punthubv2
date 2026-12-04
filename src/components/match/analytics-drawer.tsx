@@ -10,6 +10,7 @@ import { useSession } from "@/components/session";
 import { AskPuntAi } from "@/components/match/ask-punt-ai";
 import { CompetitionBadge } from "@/components/match/competition-badge";
 import { FormGuide } from "@/components/match/form-guide";
+import { MatchWriteupCard } from "@/components/match/match-writeup";
 import { KickoffPill } from "@/components/match/kickoff-pill";
 import { TeamLogo } from "@/components/team-logo";
 import { Button } from "@/components/ui/button";
@@ -152,6 +153,8 @@ export function AnalyticsDrawer({
 
         <div className="space-y-6 p-5">
           <AskPuntAi match={puntAiMatchOf(fixture)} onAsk={() => onOpenChange(false)} />
+
+          {open && fixture.sport === "soccer" && <MatchWriteupCard fixtureId={fixture.id} />}
 
           <section>
             <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">

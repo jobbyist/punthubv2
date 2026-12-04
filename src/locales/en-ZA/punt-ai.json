@@ -323,5 +323,26 @@
     "failed": "That did not save. Please try again.",
     "copied": "Answer copied",
     "shareNote": "From PUNT AI on puntr.co.za. It can be wrong: check the sources. No betting tips. 18+. Helpline 0800 006 008."
+  },
+  "writeup": {
+    "title": "Match write-up",
+    "lead": "A researched write-up on this match: form, team news, head-to-head and what to watch, with its sources.",
+    "cost": "{{cost}} credits, yours to keep for this match. You have {{balance}}.",
+    "pro": "Included in Puntr Pro and counts towards fair use. Past the limit it costs {{cost}} credits.",
+    "unlock": "Unlock write-up",
+    "working": "Researching…",
+    "researched": "Researched {{date}}",
+    "note": "Written by AI from the sources shown. It can be wrong or out of date, and it is not a betting tip.",
+    "safety": "18+. Gambling helpline: 0800 006 008.",
+    "error": {
+      "switched_off": "PUNT AI is switched off right now. You have not been charged.",
+      "account_restricted": "PUNT AI is not available on your account right now.",
+      "not_available": "A write-up is not available for this match.",
+      "insufficient_credits": "You do not have enough credits.",
+      "fair_use_reached": "You have reached the Pro fair-use limit and do not have enough credits.",
+      "rate_limited": "You have reached your PUNT AI limit for now. Try again later.",
+      "no_sources": "We could not find reliable sources for this match yet. You have not been charged.",
+      "unavailable": "The write-up could not be opened. Please try again."
+    }
   }
 }

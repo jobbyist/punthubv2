@@ -208,7 +208,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 5 Desember 2026 (weergawe 2026-12-05-punt-ai-131-actions).
+          <strong>Laas bygewerk:</strong> 5 Desember 2026 (weergawe 2026-12-05-punt-ai-writeups).
           Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 
@@ -430,9 +430,11 @@ export function PrivacyAf() {
             volgende-stap-knoppies onder antwoorde gewys en gedruk word; daardie tellings word
             sonder jou rekening, vraag of wedstryd gestoor. Watter knoppies verskyn, word deur vaste
             reëls op jou plan, balans, keuses, gevolgde spanne en ons rekord van gebruikte krediete
-            bepaal, nie deur 'n KI nie. 'n Kopie van die gesprek word ook in jou blaaier gehou. Ons
-            kyk vir woorde wat op dobbelskade dui en antwoord dan met die hulplyn in plaas van 'n
-            KI-antwoord. [attorney review]
+            bepaal, nie deur 'n KI nie. As jy 'n wedstrydverslag ontsluit, teken ons aan watter
+            wedstryd en wanneer; om dit te skryf stuur ons net die spanne, kompetisie en datum aan
+            Parallel (of die rugsteunskrywer), niks oor jou nie. 'n Kopie van die gesprek word ook
+            in jou blaaier gehou. Ons kyk vir woorde wat op dobbelskade dui en antwoord dan met die
+            hulplyn in plaas van 'n KI-antwoord. [attorney review]
           </p>
         </section>
 

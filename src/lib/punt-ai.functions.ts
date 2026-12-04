@@ -618,3 +618,228 @@ export const askPuntAi = createServerFn({ method: "POST" })
       });
     }
   });
+
+export type MatchWriteup = {
+  answer: string;
+  sources: AiSource[];
+  researchedAt: string;
+};
+
+export type MatchWriteupResult =
+  | {
+      ok: true;
+      unlocked: boolean;
+      plan: "pro" | "credits";
+      balance: number;
+      writeup: MatchWriteup | null;
+      charged: number;
+    }
+  | {
+      ok: false;
+      code:
+        | "switched_off"
+        | "account_restricted"
+        | "not_available"
+        | "insufficient_credits"
+        | "fair_use_reached"
+        | "rate_limited"
+        | "no_sources"
+        | "unavailable";
+    };
+
+/**
+ * The researched write-up for one upcoming football match. Without `unlock` it only reports where the member
+ * stands. It is written once per match and language, shared, and refreshed after a day while the match is still to
+ * come. An unlock is kept for good, and credits or Pro fair use are taken only once there is a write-up to show.
+ */
+export const matchWriteup = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: unknown) =>
+    z
+      .object({
+        fixtureId: z.string().uuid(),
+        language: z.enum(["en", "af"]).default("en"),
+        unlock: z.boolean().default(false),
+      })
+      .parse(input),
+  )
+  .handler(async ({ data, context }): Promise<MatchWriteupResult> => {
+    const { userId, supabase } = context as unknown as AskContext;
+    const { data: launched } = await supabase.rpc("mvp_open");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const db = supabaseAdmin as unknown as SupabaseClient;
+    const now = new Date();
+    const [profile, setting, restrictions, fixture, unlock, stored, entitlement, balanceResult] =
+      await Promise.all([
+        db
+          .from("profiles")
+          .select("account_type, is_ai_participant, is_banned, role, posting_paused_until")
+          .eq("id", userId)
+          .maybeSingle(),
+        db.from("app_settings").select("value").eq("key", "punt_ai_enabled").maybeSingle(),
+        db
+          .from("responsible_play_restrictions")
+          .select("kind, ends_at")
+          .eq("user_id", userId)
+          .in("status", ["active", "reinstatement_requested"]),
+        db
+          .from("fixtures")
+          .select("sport, competition, home, away, kickoff_at, status")
+          .eq("id", data.fixtureId)
+          .maybeSingle(),
+        db
+          .from("punt_ai_writeup_unlocks")
+          .select("fixture_id")
+          .eq("user_id", userId)
+          .eq("fixture_id", data.fixtureId)
+          .maybeSingle(),
+        db
+          .from("punt_ai_writeups")
+          .select("answer, sources, researched_at")
+          .eq("fixture_id", data.fixtureId)
+          .eq("language", data.language)
+          .maybeSingle(),
+        supabase.rpc("has_entitlement", { p_user: userId, p_entitlement: "pro" }),
+        supabase.rpc("credit_balance", { p_user: userId }),
+      ]);
+    const member = profile.data;
+    if (launched !== true || !member || member.is_banned || member.is_ai_participant)
+      return { ok: false, code: "unavailable" };
+    if (setting.data?.value !== "true" && member.role !== "admin")
+      return { ok: false, code: "switched_off" };
+    const paused =
+      member.posting_paused_until && Date.parse(member.posting_paused_until) > now.getTime();
+    if (restrictions.error || paused || hasActivePlayRestriction(restrictions.data ?? [], now))
+      return { ok: false, code: "account_restricted" };
+    const match = fixture.data;
+    if (!match || match.sport !== "soccer" || unlock.error || stored.error)
+      return { ok: false, code: "not_available" };
+
+    const unlocked = Boolean(unlock.data);
+    const upcoming = match.status === "scheduled" && Date.parse(match.kickoff_at) > now.getTime();
+    const pro = entitlement.data === true || member.account_type === "pro";
+    const balance: number = typeof balanceResult.data === "number" ? balanceResult.data : 0;
+    let writeup: MatchWriteup | null = stored.data
+      ? {
+          answer: String(stored.data.answer),
+          sources: (stored.data.sources ?? []) as AiSource[],
+          researchedAt: String(stored.data.researched_at),
+        }
+      : null;
+    const state = (charged: number, open: boolean, left = balance): MatchWriteupResult => ({
+      ok: true,
+      unlocked: open,
+      plan: pro ? "pro" : "credits",
+      balance: left,
+      writeup: open ? writeup : null,
+      charged,
+    });
+    if (!upcoming && !unlocked) return { ok: false, code: "not_available" };
+    const stale =
+      upcoming &&
+      (!writeup || now.getTime() - Date.parse(writeup.researchedAt) > 24 * 60 * 60 * 1000);
+    if (!data.unlock) return state(0, unlocked);
+    if (unlocked && !stale) return state(0, true);
+    if (!unlocked && !pro && member.role !== "admin" && balance < PUNT_AI_LIVE_CREDIT_COST)
+      return { ok: false, code: "insufficient_credits" };
+
+    if (stale) {
+      const { data: usageId, error: usageError } = await db.rpc("punt_ai_claim", {
+        p_user: userId,
+        p_mode: "live_web",
+        p_cache_key: `punt-ai:writeup:${data.fixtureId}:${data.language}`,
+      });
+      if (usageError)
+        return {
+          ok: false,
+          code: usageError.message.includes("member_not_eligible")
+            ? "account_restricted"
+            : "unavailable",
+        };
+      if (!usageId) return { ok: false, code: "rate_limited" };
+      const mark = (status: "completed" | "failed", model?: string) =>
+        db
+          .from("punt_ai_usage")
+          .update({
+            status,
+            ...(model ? { model } : {}),
+            language: data.language,
+            latency_ms: Date.now() - now.getTime(),
+            updated_at: new Date().toISOString(),
+          })
+          .eq("id", usageId);
+      try {
+        const { data: spend, error: spendError } = await db
+          .from("api_call_events")
+          .select("estimated_cost_usd, claimed_at")
+          .like("feature", "punt-ai:%")
+          .gte("claimed_at", `${now.toISOString().slice(0, 7)}-01T00:00:00Z`)
+          .limit(10000);
+        if (spendError || puntAiOverCeiling(spend ?? [], now))
+          throw new Error("PUNT AI spend ceiling reached or unreadable");
+        const { data: guidance } = await db
+          .from("app_settings")
+          .select("value")
+          .eq("key", PUNT_AI_GUIDANCE_KEY)
+          .maybeSingle();
+        const day = String(match.kickoff_at).slice(0, 10);
+        const written = await researchAnswer(
+          `Match write-up for ${match.home} vs ${match.away}, ${match.competition}, ${day}: recent form of both sides, confirmed team news and absences, head-to-head, line-ups only if reported, and what to watch.`,
+          [],
+          [`${match.home} vs ${match.away} ${match.competition} ${day}`],
+          process.env,
+          data.language,
+          now,
+          String(guidance?.value ?? "").slice(0, PUNT_AI_GUIDANCE_MAX),
+          () => undefined,
+        );
+        if (!written) {
+          await mark("failed");
+          // An older write-up is still worth showing to someone who already has it.
+          return unlocked && writeup ? state(0, true) : { ok: false, code: "no_sources" };
+        }
+        writeup = {
+          answer: written.answer,
+          sources: written.sources,
+          researchedAt: now.toISOString(),
+        };
+        const { error } = await db.from("punt_ai_writeups").upsert(
+          {
+            fixture_id: data.fixtureId,
+            language: data.language,
+            answer: written.answer,
+            sources: written.sources,
+            model: written.model,
+            researched_at: writeup.researchedAt,
+          },
+          { onConflict: "fixture_id,language" },
+        );
+        if (error) throw error;
+        await mark("completed", written.model);
+      } catch (error) {
+        console.error("PUNT AI write-up failed", error);
+        await mark("failed");
+        return unlocked && writeup ? state(0, true) : { ok: false, code: "unavailable" };
+      }
+    }
+    if (unlocked) return state(0, true);
+
+    const { data: paid, error: payError } = await supabase.rpc("spend_credits", {
+      p_feature: "punt_ai_writeup",
+      p_ref: `writeup:${data.fixtureId}`,
+    });
+    if (payError || !paid) {
+      const reason = payError?.message ?? "";
+      if (reason.includes("insufficient_credits"))
+        return { ok: false, code: "insufficient_credits" };
+      if (reason.includes("fair_use_reached")) return { ok: false, code: "fair_use_reached" };
+      return { ok: false, code: "unavailable" };
+    }
+    const { error: unlockError } = await db
+      .from("punt_ai_writeup_unlocks")
+      .upsert({ user_id: userId, fixture_id: data.fixtureId });
+    // A retry is not charged twice: the spend is keyed to this match.
+    if (unlockError) return { ok: false, code: "unavailable" };
+    const receipt = paid as { charged?: number; balance?: number };
+    return state(Number(receipt.charged ?? 0), true, receipt.balance ?? balance);
+  });

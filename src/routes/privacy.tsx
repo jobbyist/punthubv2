@@ -237,7 +237,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 5 December 2026 (version 2026-12-05-punt-ai-131-actions).
+          <strong>Last updated:</strong> 5 December 2026 (version 2026-12-05-punt-ai-writeups).
           Draft pending attorney review.
         </p>
 
@@ -450,9 +450,11 @@ function Privacy() {
             (such as &quot;Make your pick&quot; or &quot;Top up credits&quot;) are shown and
             pressed; those counts are stored without your account, question or match. Which buttons
             appear is set by fixed rules on your plan, balance, picks, followed teams and our record
-            of credits used, not by an AI. A copy of the chat is also kept in your browser. We check
-            for words that suggest gambling harm and reply with the helpline instead of an AI
-            answer. [attorney review]
+            of credits used, not by an AI. If you unlock a match write-up we record which match you
+            unlocked and when; to write it we send only the teams, competition and date to Parallel
+            (or the backup writer), nothing about you. A copy of the chat is also kept in your
+            browser. We check for words that suggest gambling harm and reply with the helpline
+            instead of an AI answer. [attorney review]
           </p>
         </section>
 

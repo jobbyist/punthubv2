@@ -323,5 +323,26 @@
     "failed": "Dit is nie gestoor nie. Probeer weer.",
     "copied": "Antwoord gekopieer",
     "shareNote": "Van PUNT AI op puntr.co.za. Dit kan verkeerd wees: gaan die bronne na. Geen weddenskapwenke nie. 18+. Hulplyn 0800 006 008."
+  },
+  "writeup": {
+    "title": "Wedstrydverslag",
+    "lead": "'n Nagevorste verslag oor hierdie wedstryd: vorm, spannuus, onderlinge uitslae en waarvoor om op te let, met bronne.",
+    "cost": "{{cost}} krediete, en jy behou dit vir hierdie wedstryd. Jy het {{balance}}.",
+    "pro": "By Puntr Pro ingesluit en tel teen billike gebruik. Daarna kos dit {{cost}} krediete.",
+    "unlock": "Ontsluit verslag",
+    "working": "Besig met navorsing…",
+    "researched": "Nagevors {{date}}",
+    "note": "Deur KI geskryf uit die bronne hieronder. Dit kan verkeerd of verouderd wees, en is nie 'n weddenskapwenk nie.",
+    "safety": "18+. Dobbelhulplyn: 0800 006 008.",
+    "error": {
+      "switched_off": "PUNT AI is nou afgeskakel. Jy is nie gehef nie.",
+      "account_restricted": "PUNT AI is nie nou op jou rekening beskikbaar nie.",
+      "not_available": "Daar is nie 'n verslag vir hierdie wedstryd nie.",
+      "insufficient_credits": "Jy het nie genoeg krediete nie.",
+      "fair_use_reached": "Jy het die Pro-limiet bereik en het nie genoeg krediete nie.",
+      "rate_limited": "Jy het jou PUNT AI-limiet vir eers bereik. Probeer later.",
+      "no_sources": "Ons kon nog nie betroubare bronne vind nie. Jy is nie gehef nie.",
+      "unavailable": "Die verslag kon nie oopmaak nie. Probeer weer."
+    }
   }
 }

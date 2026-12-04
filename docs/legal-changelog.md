@@ -4,6 +4,12 @@
 - **Pages:** `/terms` (English and Afrikaans). `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure`: nothing needed.
 - **Review `[attorney review]`:** (1) whether "Confidence Score" and "Leans <team>" could be read as a tip; (2) Afrikaans.
 
+## 2026-12-05, PUNT AI 1.3.1 stage 3: paid match write-ups (Terms and Privacy 2026-12-05-punt-ai-writeups)
+
+- **What changed:** researched write-up per upcoming football match. 2 credits, or Pro fair use. Charged only on delivery; unlock kept per member; one shared write-up per match and language, refreshed after 24 hours before kick-off. New record: which member unlocked which match. Only teams, competition and date go to the research and writing providers. The data notice acceptance used for chat is not required, since the member types nothing.
+- **Pages:** `/terms`, `/privacy` (English and Afrikaans), `/pricing` list. `/refunds`: existing credit rules apply, nothing changed. `/cookies`, `/affiliate-disclosure`: nothing needed.
+- **Review `[attorney review]`:** (1) refund position for an AI write-up the member finds wrong; (2) shared and refreshed content sold as an unlock; (3) Afrikaans.
+
 ## 2026-12-05, PUNT AI 1.3.1 stage 2: actions under answers (Privacy 2026-12-05-punt-ai-131-actions)
 
 - **What changed:** up to two fixed-rule buttons under an answer (pick, match, follow, calendar file, top up, compare Pro, share, invite). Shown/pressed are counted without account, question or match. None during a break, self-exclusion, pause or after a gambling-harm message. "Compare Puntr Pro" appears only when paid credits used in 30 days would have cost at least a month of Pro.

@@ -47,7 +47,8 @@
       "slip": "AI betslip read (paste or photo)",
       "puntAi": "PUNT AI answer",
       "cost": "{{count}} credits",
-      "deepStats": "Advanced tipster analytics (one tipster, for the day)"
+      "deepStats": "Advanced tipster analytics (one tipster, for the day)",
+      "matchWriteup": "PUNT AI match write-up (kept for that match)"
     },
     "alwaysFree": "Posting, voting and the leaderboard are always free.",
     "cta": "Buy credits"
