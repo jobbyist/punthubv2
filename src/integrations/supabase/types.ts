@@ -14,6 +14,351 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_audit_log: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          detail: Json
+          id: number
+          partner_id: string | null
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          detail?: Json
+          id?: number
+          partner_id?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          detail?: Json
+          id?: number
+          partner_id?: string | null
+        }
+        Relationships: []
+      }
+      partner_conversions: {
+        Row: {
+          campaign_id: string | null
+          created_at: string
+          id: string
+          imported_by: string | null
+          partner_id: string
+          period_end: string
+          period_start: string
+          qualified: number
+          registrations: number
+          revenue_share_zar: number
+          source_reference: string
+          sub_id: string
+        }
+        Insert: {
+          campaign_id?: string | null
+          created_at?: string
+          id?: string
+          imported_by?: string | null
+          partner_id: string
+          period_end: string
+          period_start: string
+          qualified?: number
+          registrations?: number
+          revenue_share_zar?: number
+          source_reference: string
+          sub_id?: string
+        }
+        Update: {
+          campaign_id?: string | null
+          created_at?: string
+          id?: string
+          imported_by?: string | null
+          partner_id?: string
+          period_end?: string
+          period_start?: string
+          qualified?: number
+          registrations?: number
+          revenue_share_zar?: number
+          source_reference?: string
+          sub_id?: string
+        }
+        Relationships: []
+      }
+      partner_daily_stats: {
+        Row: {
+          campaign_id: string | null
+          clicks: number
+          day: string
+          dismissals: number
+          id: number
+          impressions: number
+          partner_id: string
+          placement: string
+          unique_clickers: number
+        }
+        Insert: {
+          campaign_id?: string | null
+          clicks?: number
+          day: string
+          dismissals?: number
+          id?: number
+          impressions?: number
+          partner_id: string
+          placement: string
+          unique_clickers?: number
+        }
+        Update: {
+          campaign_id?: string | null
+          clicks?: number
+          day?: string
+          dismissals?: number
+          id?: number
+          impressions?: number
+          partner_id?: string
+          placement?: string
+          unique_clickers?: number
+        }
+        Relationships: []
+      }
+      partner_placements: {
+        Row: {
+          campaign_id: string
+          created_at: string
+          ends_on: string
+          id: string
+          partner_id: string
+          placement: string
+          starts_on: string
+        }
+        Insert: {
+          campaign_id: string
+          created_at?: string
+          ends_on: string
+          id?: string
+          partner_id: string
+          placement: string
+          starts_on: string
+        }
+        Update: {
+          campaign_id?: string
+          created_at?: string
+          ends_on?: string
+          id?: string
+          partner_id?: string
+          placement?: string
+          starts_on?: string
+        }
+        Relationships: []
+      }
+      partner_reports: {
+        Row: {
+          created_at: string
+          id: string
+          month: string
+          partner_id: string
+          sent_at: string | null
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          month: string
+          partner_id: string
+          sent_at?: string | null
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          month?: string
+          partner_id?: string
+          sent_at?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
+      partnership_documents: {
+        Row: {
+          created_at: string
+          doc_type: string
+          file_name: string
+          file_size: number | null
+          group_id: string
+          id: string
+          partner_id: string | null
+          storage_path: string
+          title: string
+          uploaded_by: string | null
+          version: number
+          visibility: string
+        }
+        Insert: {
+          created_at?: string
+          doc_type: string
+          file_name: string
+          file_size?: number | null
+          group_id?: string
+          id?: string
+          partner_id?: string | null
+          storage_path: string
+          title: string
+          uploaded_by?: string | null
+          version?: number
+          visibility?: string
+        }
+        Update: {
+          created_at?: string
+          doc_type?: string
+          file_name?: string
+          file_size?: number | null
+          group_id?: string
+          id?: string
+          partner_id?: string | null
+          storage_path?: string
+          title?: string
+          uploaded_by?: string | null
+          version?: number
+          visibility?: string
+        }
+        Relationships: []
+      }
+      partnership_profiles: {
+        Row: {
+          account_manager: string | null
+          agreement_status: string
+          contact_position: string
+          contract_end: string | null
+          contract_start: string | null
+          created_at: string
+          follow_up_date: string | null
+          interests: string[]
+          licence_progress: string
+          next_action: string
+          objectives: string[]
+          partner_id: string
+          proposed_value_zar: number | null
+          stage: string
+          tier: string
+          updated_at: string
+        }
+        Insert: {
+          account_manager?: string | null
+          agreement_status?: string
+          contact_position?: string
+          contract_end?: string | null
+          contract_start?: string | null
+          created_at?: string
+          follow_up_date?: string | null
+          interests?: string[]
+          licence_progress?: string
+          next_action?: string
+          objectives?: string[]
+          partner_id: string
+          proposed_value_zar?: number | null
+          stage?: string
+          tier?: string
+          updated_at?: string
+        }
+        Update: {
+          account_manager?: string | null
+          agreement_status?: string
+          contact_position?: string
+          contract_end?: string | null
+          contract_start?: string | null
+          created_at?: string
+          follow_up_date?: string | null
+          interests?: string[]
+          licence_progress?: string
+          next_action?: string
+          objectives?: string[]
+          partner_id?: string
+          proposed_value_zar?: number | null
+          stage?: string
+          tier?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      partnership_revenue: {
+        Row: {
+          amount_zar: number
+          campaign_id: string | null
+          created_at: string
+          id: string
+          partner_id: string
+          recorded_by: string | null
+          reference: string
+          revenue_month: string
+          status: string
+          stream: string
+        }
+        Insert: {
+          amount_zar: number
+          campaign_id?: string | null
+          created_at?: string
+          id?: string
+          partner_id: string
+          recorded_by?: string | null
+          reference: string
+          revenue_month: string
+          status?: string
+          stream: string
+        }
+        Update: {
+          amount_zar?: number
+          campaign_id?: string | null
+          created_at?: string
+          id?: string
+          partner_id?: string
+          recorded_by?: string | null
+          reference?: string
+          revenue_month?: string
+          status?: string
+          stream?: string
+        }
+        Relationships: []
+      }
+      signup_attribution: {
+        Row: {
+          created_at: string
+          first_at: string | null
+          first_campaign: string | null
+          first_medium: string | null
+          first_source: string | null
+          last_at: string | null
+          last_campaign: string | null
+          last_medium: string | null
+          last_source: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          first_at?: string | null
+          first_campaign?: string | null
+          first_medium?: string | null
+          first_source?: string | null
+          last_at?: string | null
+          last_campaign?: string | null
+          last_medium?: string | null
+          last_source?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          first_at?: string | null
+          first_campaign?: string | null
+          first_medium?: string | null
+          first_source?: string | null
+          last_at?: string | null
+          last_campaign?: string | null
+          last_medium?: string | null
+          last_source?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       account_warnings: {
         Row: {
           acknowledged_at: string | null
@@ -153,6 +498,9 @@ export type Database = {
       }
       affiliate_ad_events: {
         Row: {
+          campaign_id: string | null
+          event_key: string | null
+          visitor_day: string | null
           created_at: string
           creative_id: string | null
           id: number
@@ -162,6 +510,9 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          campaign_id?: string | null
+          event_key?: string | null
+          visitor_day?: string | null
           created_at?: string
           creative_id?: string | null
           id?: never
@@ -170,6 +521,9 @@ export type Database = {
           placement: string
         }
         Update: {
+          campaign_id?: string | null
+          event_key?: string | null
+          visitor_day?: string | null
           created_at?: string
           creative_id?: string | null
           id?: never
@@ -3485,6 +3839,11 @@ export type Database = {
       }
       marketing_campaigns: {
         Row: {
+          code: string | null
+          commercial_value_zar: number | null
+          partner_id: string | null
+          renewal_reminder_date: string | null
+          value_status: string
           budget_amount: number | null
           budget_currency: string
           campaign_type: string
@@ -3507,6 +3866,11 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          code?: string | null
+          commercial_value_zar?: number | null
+          partner_id?: string | null
+          renewal_reminder_date?: string | null
+          value_status?: string
           budget_amount?: number | null
           budget_currency?: string
           campaign_type?: string
@@ -3528,6 +3892,11 @@ export type Database = {
           utm_source?: string | null
         }
         Update: {
+          code?: string | null
+          commercial_value_zar?: number | null
+          partner_id?: string | null
+          renewal_reminder_date?: string | null
+          value_status?: string
           budget_amount?: number | null
           budget_currency?: string
           campaign_type?: string
@@ -8381,6 +8750,36 @@ export type Database = {
       }
     }
     Functions: {
+      admin_partner_report: {
+        Args: {
+          p_campaign?: string
+          p_from: string
+          p_partner: string
+          p_placement?: string
+          p_to: string
+          p_window_days?: number
+        }
+        Returns: Json
+      }
+      log_partner_action: {
+        Args: { p_action: string; p_detail?: Json; p_partner: string }
+        Returns: undefined
+      }
+      record_ad_event_v2: {
+        Args: {
+          p_creative: string
+          p_event_key?: string
+          p_kind: string
+          p_partner: string
+          p_placement: string
+          p_visitor?: string
+        }
+        Returns: undefined
+      }
+      record_signup_attribution: {
+        Args: { p_first: Json; p_last: Json }
+        Returns: undefined
+      }
       accept_duel: { Args: { p_duel: string; p_picks: Json }; Returns: Json }
       acknowledge_warnings: {
         Args: Record<PropertyKey, never>

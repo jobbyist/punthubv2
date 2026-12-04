@@ -628,3 +628,11 @@ Owner decision (4 December): payments stay on.
 - [x] Fix signed-in uploads, post media and reactions blocked by an upload rule (`20261204160000_fix_member_upload_policies.sql`, applied; admin upload verified in a rolled-back test).
 - [x] Admin Internal Docs: folders, search, multi-file upload, file types read from the extension.
 - [ ] File the company documents into Internal Docs.
+
+## 4 December 2026: bookmaker attribution, reporting and partnership management (prompts 4 and 5)
+
+- **Attribution:** partner events carry campaign (from placement bookings), a retry-safe event key and a daily per-partner visitor hash; bots and staff are dropped; directory cards, profile views and homepage boxes are now counted. Consented first/last campaign touch is recorded against new accounts. Daily totals roll up hourly.
+- **Reporting:** Admin > Marketing > Partners > Performance: totals, CTR, previous-period comparison, placement/campaign/day, registrations (under 5 masked), operator-confirmed imports, CSV and PDF, monthly drafts on the 1st (nothing emailed), audit log.
+- **Partnership management:** Dashboard, 10-stage Pipeline, versioned Documents (internal or external-facing), Campaigns, placement bookings and verified revenue records. Playbet recorded as Information requested.
+- **Migrations:** `20261204180000`, `20261204181000`, `20261204182000` (privacy notice; consent banner version bumped).
+- **Validation:** `supabase/tests/partnerships.sql` passed against the live database inside a rolled-back transaction; unit tests, lint, typecheck, build; desktop and 375 px layout check with stubbed data. Not verified: signed-in admin session on production, real operator traffic, operator postbacks (none exist).

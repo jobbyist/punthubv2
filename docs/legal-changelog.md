@@ -1,3 +1,9 @@
+## 2026-12-04, bookmaker campaign attribution and partnership records (Privacy 2026-12-04-partner-attribution)
+
+- **What changed:** with Affiliate tracking consent, partner events now carry a daily, per-partner hashed key derived from the consent ID (to count unique clickers and remove double taps); directory cards, partner profile views and homepage bookmaker boxes are now counted. With Analytics consent, first and last campaign touch is held in the browser for up to 90 days and stored against a new account. Admins can produce operator reports (totals only, registration counts under 5 masked) and keep partner contacts, contracts, documents and revenue records.
+- **Pages:** `/privacy` and `/cookies` (English and Afrikaans). Notice in `20261204182000_privacy_notice_partner_attribution.sql`.
+- **Review `[attorney review]`:** (1) the daily hashed key is pseudonymous personal information: the consent notice version was bumped so visitors are asked again, and the key and attribution storage stay off until they accept the new wording; confirm; (2) retention of key-free daily totals and of signup attribution; (3) business contact details of operator staff in the CRM (legitimate interest, notice to contacts).
+
 ## 2026-12-04, member upload fix and admin Internal Docs folders (no notice version change)
 
 - **What changed:** three database upload rules called a function members may not run, so signed-in file uploads (any bucket), community post media and reactions failed. They now use a caller-only helper with the same eligibility test. The admin Internal Docs tab gained folders, search and multi-file upload.

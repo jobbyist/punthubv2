@@ -14,7 +14,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { supabase } from "@/integrations/supabase/client";
 import type { AdCreative, AdPartner } from "@/lib/ads";
-import { hasConsent } from "@/lib/consent";
+import { hasConsent, hasCurrentNoticeConsent, readConsent } from "@/lib/consent";
 import { AFFILIATES_ENABLED } from "@/lib/flags";
 import { platforms } from "@/lib/mock-data";
 
@@ -88,7 +88,10 @@ function loadInventory() {
   return inventory;
 }
 
-/** Fire-and-forget aggregate count (no personal data), only with Affiliate tracking consent. */
+/**
+ * Fire-and-forget count, only with Affiliate tracking consent. The server turns the consent cookie id into
+ * a key that changes daily and per partner, and never stores the id itself.
+ */
 export function recordAdEvent(
   partnerId: string,
   creativeId: string | null,
@@ -97,11 +100,13 @@ export function recordAdEvent(
 ) {
   if (typeof window === "undefined" || !hasConsent("affiliate_tracking")) return;
   void db
-    .rpc("record_ad_event", {
+    .rpc("record_ad_event_v2", {
       p_partner: partnerId,
       p_creative: creativeId,
       p_placement: placement,
       p_kind: kind,
+      p_event_key: crypto.randomUUID(),
+      p_visitor: hasCurrentNoticeConsent("affiliate_tracking") ? (readConsent()?.id ?? null) : null,
     })
     .then(
       () => undefined,

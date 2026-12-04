@@ -1,16 +1,17 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { BarChart3, CalendarDays, Copy, ExternalLink, FileText, Mail, Megaphone, Plus, RefreshCw, Search, Target, Upload, Users } from "lucide-react";
+import { BarChart3, CalendarDays, Copy, ExternalLink, FileText, Handshake, Mail, Megaphone, Plus, RefreshCw, Search, Target, Upload, Users } from "lucide-react";
 import { toast } from "sonner";
 
+import { Partnerships } from "@/components/admin/partnerships";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 
 type Row = Record<string, unknown>;
-type Section = "overview" | "campaigns" | "assets" | "ambassadors" | "email" | "seo" | "measurement" | "operations";
+type Section = "overview" | "partners" | "campaigns" | "assets" | "ambassadors" | "email" | "seo" | "measurement" | "operations";
 type Ambassador = {
   id: string; full_name: string; email: string | null; x_handle: string | null; status: string;
   trial_started_at: string | null; trial_ends_at: string | null; recurring_pro_commission: number;
@@ -35,6 +36,7 @@ const panel = "card-surface rounded-2xl p-4 sm:p-5";
 const field = "h-10 w-full rounded-lg border border-input bg-background px-3 text-sm";
 const nav: { id: Section; label: string; icon: typeof BarChart3 }[] = [
   { id: "overview", label: "Overview", icon: BarChart3 },
+  { id: "partners", label: "Partners", icon: Handshake },
   { id: "campaigns", label: "Campaigns", icon: Megaphone },
   { id: "assets", label: "Asset library", icon: FileText },
   { id: "ambassadors", label: "Ambassadors", icon: Users },
@@ -430,6 +432,7 @@ export function MarketingCommandCentreTab() {
           <p className="mt-3 text-xs text-muted-foreground">The first-party event pipeline already stores UTM attribution with consent. Next step: configure the public Pixel ID, event matching and browser/server deduplication. Never store Meta access tokens in browser code.</p>
         </section>
       </div>}
+      {section==="partners"&&<Partnerships />}
       {section==="operations"&&<div className="space-y-4"><section className={panel}><h3 className="font-semibold">Integration registry</h3><p className="mt-1 text-xs text-muted-foreground">Operational status only. API credentials must be added as server-side secrets and never pasted into this interface.</p><div className="mt-3 grid gap-3 md:grid-cols-2">{integrations.map((it)=> <div key={it.id} className="rounded-xl border border-border p-3"><div className="flex items-center justify-between gap-2"><p className="font-semibold">{providerNames[it.provider]??it.provider}</p><select aria-label={`Status for ${it.provider}`} className="h-8 rounded-md border border-input bg-background px-2 text-xs" value={it.status} onChange={(e)=>void update("marketing_integrations",it.id,{status:e.target.value,last_checked_at:new Date().toISOString()},"Integration status updated")}><option value="not_connected">Not connected</option><option value="configured">Configured</option><option value="connected">Connected</option><option value="attention">Needs attention</option><option value="not_applicable">Not applicable</option></select></div><p className="mt-2 text-xs text-muted-foreground">{it.purpose}</p><p className="mt-2 text-xs text-muted-foreground">{it.notes}</p></div>)}</div></section><section className={panel}><h3 className="font-semibold">Monthly Lighthouse report register</h3><p className="mt-1 text-xs text-muted-foreground">Store monthly Google Lighthouse / PageSpeed reports. Scheduling and automated collection require the server-side job and provider configuration.</p><form onSubmit={(e)=>void uploadReport(e)} className="mt-3 grid gap-2 sm:grid-cols-2"><Input value={reportUrl} onChange={(e)=>setReportUrl(e.target.value)} placeholder="Page URL"/>{["Performance","Accessibility","Best practices","SEO"].map((label,i)=><Input key={label} value={reportScores[i]} onChange={(e)=>setReportScores((old)=>old.map((v,j)=>i===j?e.target.value:v))} placeholder={label+" score (0–100)"} inputMode="numeric"/>)}<Button className="sm:col-span-2">Save monthly report</Button></form><div className="mt-3 space-y-2">{reports.map((r)=><div key={r.id} className="rounded-lg border border-border p-3"><p className="text-sm font-medium">{r.page_url}</p><p className="text-xs text-muted-foreground">{dateLabel(r.report_month)} · Performance {r.performance_score??"–"} · Accessibility {r.accessibility_score??"–"} · Best practices {r.best_practices_score??"–"} · SEO {r.seo_score??"–"}</p>{r.report_url&&<a className="text-xs text-primary underline" href={r.report_url} target="_blank" rel="noreferrer">Open report</a>}</div>)}</div></section></div>}
       <p className="text-center text-[10px] text-muted-foreground">Admin-only workspace · Updates sync through Supabase Realtime · Changes are also written to Admin → Platform Updates.</p>
     </div>

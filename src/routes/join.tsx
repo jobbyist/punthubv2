@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Trans, useTranslation } from "react-i18next";
 
 import { MfaChallenge } from "@/components/mfa-challenge";
+import { recordSignupAttribution } from "@/lib/partners/attribution";
 import { RgNotice } from "@/components/rg-notice";
 import { AvatarStep } from "@/components/onboarding/avatar-step";
 import { JoinProgress } from "@/components/onboarding/join-progress";
@@ -708,6 +709,7 @@ function OnboardingStep({
     forgetRef();
     analytics.profileCreated();
     analytics.signupCompleted(result.foundingNumber !== null);
+    void recordSignupAttribution();
     await onDone(result.foundingNumber);
   };
 
