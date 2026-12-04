@@ -1,0 +1,27 @@
+-- Release article for credits and Puntr Pro, linked from the "Take a look" pop-up; revised release email;
+-- keep the core Parallel budget (owner, 4 December 2026).
+insert into public.newsroom_articles
+  (slug, title, excerpt, body, cover_image_url, og_image_url, category, status, published_at, seo_title, seo_description)
+values ('credits-and-puntr-pro-are-live', E'Credits and Puntr Pro are live', E'Puntr Pro and Pay-As-You-Go credits are on sale from 4 December 2026. Here is what each one unlocks, and what stays free. 18+. T&Cs apply.',
+  E'From 4 December 2026, Puntr Pro and Pay-As-You-Go credits are on sale through PayFast and work as soon as PayFast confirms your payment.\n\n## Puntr Pro: R99 a month\n\n- 10 AI betslip reads a day: paste or photograph a slip\n- Advanced tipster analytics: units, ROI and win rate by market, sport and odds range\n- Ad-free browsing: no sponsored banners, partner links or interstitials anywhere on Puntr\n- A Pro badge on your profile\n- Tipster Support extras: back up to 10 tipsters at once, and keep 100% of the PuntPoints supporters send you (the free plan has a 10% platform fee). Points, not cash\n- WhatsApp notifications for alerts you choose (coming soon, not available yet)\n\n## Pay-As-You-Go credits: once-off, no subscription\n\n- AI betslip read (paste or photo): 3 credits, charged only when the read succeeds\n- Advanced tipster analytics: 2 credits opens one tipster for the day\n- PUNT AI live-web answer: 2 credits (planned, not available yet)\n\n- Starter: R25 for 25 credits\n- Match Day: R60 for 65 credits\n- Season: R120 for 140 credits\n\n## Founding Members\n\nFree credits are for Founding Members only. They receive 30 credits in their Wallet every month.\n\n## What stays free\n\nTyping a betslip in, picks, voting, records and leaderboards stay free. Pasted and photographed betslips now need credits or Puntr Pro.\n\nPaying never buys points, a higher ranking or prize eligibility. Past results never predict future ones.\n\nFull prices are on the Pricing page. 18+ only. T&Cs apply. National Responsible Gambling Programme helpline: 0800 006 008.',
+  'https://puntr.co.za/newsroom/credits-and-puntr-pro-are-live.png', 'https://puntr.co.za/newsroom/credits-and-puntr-pro-are-live.png', 'product', 'PUBLISHED', now(), 'Credits and Puntr Pro are live | Puntr',
+  'What Puntr Pro and Pay-As-You-Go credits unlock from 4 December 2026, and what stays free. 18+.')
+on conflict (slug) do nothing;
+
+-- Publishing adds its own bell notification; keep the one pop-up and point it at the article instead.
+delete from public.notifications n using public.newsroom_articles a
+where a.slug = 'credits-and-puntr-pro-are-live' and n.newsroom_article_id = a.id and n.popup_until is null;
+update public.notifications n set target_url = '/newsroom/credits-and-puntr-pro-are-live', newsroom_article_id = a.id, category = 'Product Development'
+from public.newsroom_articles a
+where a.slug = 'credits-and-puntr-pro-are-live' and n.title = E'Credits and Puntr Pro are live' and n.popup_until is not null;
+
+update public.marketing_email_campaigns set content = E'This is a service update about changes to your Puntr account. From 4 December 2026, Puntr Pro and Pay-As-You-Go credits are on sale through PayFast and work as soon as PayFast confirms your payment.\n\n**PUNTR PRO**: R99 a month\n\n• 10 AI betslip reads a day: paste or photograph a slip\n\n• Advanced tipster analytics: units, ROI and win rate by market, sport and odds range\n\n• Ad-free browsing: no sponsored banners, partner links or interstitials anywhere on Puntr\n\n• A Pro badge on your profile\n\n• Tipster Support extras: back up to 10 tipsters at once, and keep 100% of the PuntPoints supporters send you (the free plan has a 10% platform fee). Points, not cash\n\n• WhatsApp notifications for alerts you choose (coming soon, not available yet)\n\n**PAY-AS-YOU-GO CREDITS**: once-off, no subscription\n\n• AI betslip read (paste or photo): 3 credits, charged only when the read succeeds\n\n• Advanced tipster analytics: 2 credits opens one tipster for the day\n\n• PUNT AI live-web answer: 2 credits (planned, not available yet)\n\nCredit packs: Starter R25 for 25 credits. Match Day R60 for 65 credits. Season R120 for 140 credits.\n\nFree credits are for Founding Members only: they receive 30 credits in their Wallet every month, and can use them now.\n\nWhat changes for free members: pasted and photographed betslips now need credits or Puntr Pro. Typing a slip in stays free, and so do picks, voting, records and leaderboards.\n\nPaying never buys points, a higher ranking or prize eligibility. We have updated our Terms, Refunds and Privacy pages to match. Past results never predict future ones.'
+where name = 'Release: credits and Puntr Pro are live' and status = 'draft';
+
+select cron.unschedule(jobid) from cron.job where jobname = 'parallel-budget-dec';
+
+insert into public.platform_implementation_tasks (title, description, category, status, priority, progress, sort_order)
+select 'Parallel budget review to 31 March 2027',
+  'Review how the monthly Parallel ceilings are split so the shared cumulative allowance covers all Puntr usage until the end of March 2027. The core budget stays at US$50: the scheduled 7 December cut was removed.',
+  'PFIE / PUNT AI', 'planned', 'high', 0, -561
+where not exists (select 1 from public.platform_implementation_tasks where title = 'Parallel budget review to 31 March 2027');

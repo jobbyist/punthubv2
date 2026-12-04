@@ -40,10 +40,13 @@ async function campaignSkipReason(
   db: import("@supabase/supabase-js").SupabaseClient,
   campaign: CampaignRow | null,
   userId: string | null,
+  toEmail: string | null,
 ): Promise<string | null> {
   if (!campaign || campaign.status === "cancelled" || campaign.status === "paused")
     return "campaign_stopped";
-  if (!userId) return "no_member";
+  // The team's own copy of a service update has no member behind it.
+  if (!userId)
+    return campaign.kind === "service" && toEmail === "support@puntr.co.za" ? null : "no_member";
   const { data: profile } = await db
     .from("profiles")
     .select("is_banned, marketing_opt_in")
@@ -209,7 +212,7 @@ export const Route = createFileRoute("/api/cron/email-outbox")({
               .eq("id", row.campaign_id)
               .maybeSingle();
             campaign = (found as CampaignRow | null) ?? null;
-            const skip = await campaignSkipReason(db, campaign, row.user_id);
+            const skip = await campaignSkipReason(db, campaign, row.user_id, row.to_email);
             if (skip) {
               await db
                 .from("email_outbox")

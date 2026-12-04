@@ -77,7 +77,7 @@ export interface BuiltEmailInput {
 
 export function buildEmail(i: BuiltEmailInput): { subject: string; html: string; text: string } {
   const p = (t: string, extra = "") =>
-    `<p class="dm-p" style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#374151;${extra}">${esc(t)}</p>`;
+    `<p class="dm-p" style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#374151;${extra}">${esc(t).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")}</p>`;
   const bullets = (i.bullets ?? [])
     .map(
       (b) => `<tr><td style="padding:10px 0 10px 12px;border-left:3px solid #16a34a;">
@@ -142,7 +142,7 @@ export function buildEmail(i: BuiltEmailInput): { subject: string; html: string;
     "",
     i.greeting,
     "",
-    ...i.paragraphs.flatMap((t) => [t, ""]),
+    ...i.paragraphs.flatMap((t) => [t.replace(/\*\*([^*]+)\*\*/g, "$1"), ""]),
     ...(i.bullets ?? []).map((b) => `- ${b.title ? `${b.title}: ` : ""}${b.body}`),
     ...(i.bullets?.length ? [""] : []),
     ...(i.panel
