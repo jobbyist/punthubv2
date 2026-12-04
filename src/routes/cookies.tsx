@@ -142,8 +142,10 @@ function Cookies() {
             </li>
             <li>
               Browser storage <code>puntr:punt-ai:history:…</code> and{" "}
-              <code>puntr:punt-ai:notch-dismissed</code>: your PUNT AI chat history on this device
-              (up to 60 messages, until you delete it) and that you hid the PUNT AI tab.
+              <code>puntr:punt-ai:notch-dismissed</code> and{" "}
+              <code>puntr:punt-ai:notch-position</code>: your PUNT AI chat history on this device
+              (up to 60 messages, until you delete it), whether you collapsed the PUNT AI tab and
+              where you dragged it.
             </li>
             <li>
               Browser storage <code>puntr:search:recent</code>: your last six searches on this

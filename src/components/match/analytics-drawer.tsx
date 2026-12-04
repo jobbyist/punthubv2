@@ -30,7 +30,18 @@ import {
   type TeamForm,
 } from "@/lib/match/form";
 import { matchModel, type MatchModel } from "@/lib/match/model";
+import type { PuntAiMatch } from "@/lib/punt-ai-events";
 import { fetchPicksForFixture, type PickRow } from "@/lib/pick-data";
+
+export function puntAiMatchOf(f: DrawerFixture): PuntAiMatch {
+  return {
+    id: f.id,
+    home: f.home,
+    away: f.away,
+    competition: f.competition,
+    kickoffAt: f.kickoff_at,
+  };
+}
 
 export interface DrawerFixture {
   id: string;
@@ -109,9 +120,7 @@ export function AnalyticsDrawer({
       <SheetContent
         side={mobile ? "bottom" : "right"}
         className={
-          mobile
-            ? "max-h-[88dvh] overflow-y-auto rounded-t-2xl p-0"
-            : "w-full overflow-y-auto p-0 sm:max-w-md"
+          mobile ? "max-h-[88dvh] overflow-y-auto p-0" : "w-full overflow-y-auto p-0 sm:max-w-md"
         }
       >
         <SheetHeader className="border-b border-border p-5 text-left">
@@ -142,7 +151,7 @@ export function AnalyticsDrawer({
         </SheetHeader>
 
         <div className="space-y-6 p-5">
-          <AskPuntAi home={fixture.home} away={fixture.away} onAsk={() => onOpenChange(false)} />
+          <AskPuntAi match={puntAiMatchOf(fixture)} onAsk={() => onOpenChange(false)} />
 
           <section>
             <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">
@@ -167,7 +176,7 @@ export function AnalyticsDrawer({
                 const gf = form ? perMatch(form.scored, form.played) : null;
                 const ga = form ? perMatch(form.conceded, form.played) : null;
                 return (
-                  <div key={team} className="rounded-lg border border-border p-3">
+                  <div key={team} className="border border-border p-3">
                     <p className="truncate text-xs font-semibold">{team}</p>
                     <dl className="mt-2 grid grid-cols-2 gap-1 text-center">
                       <div>
@@ -197,7 +206,7 @@ export function AnalyticsDrawer({
             {h2h.length === 0 ? (
               <p className="text-sm text-muted-foreground">{t("drawer.h2hNone")}</p>
             ) : (
-              <ul className="divide-y divide-border rounded-lg border border-border text-sm">
+              <ul className="divide-y divide-border border border-border text-sm">
                 {h2h.map((r) => (
                   <li key={r.id} className="flex items-center justify-between gap-2 px-3 py-2">
                     <span className="text-[11px] text-muted-foreground tnum">
@@ -223,10 +232,7 @@ export function AnalyticsDrawer({
             {failed ? (
               <p className="text-sm text-muted-foreground">{t("drawer.error")}</p>
             ) : picks === null ? (
-              <div
-                className="h-16 animate-pulse rounded-lg bg-muted"
-                aria-label={t("drawer.loading")}
-              />
+              <div className="h-16 animate-pulse bg-muted" aria-label={t("drawer.loading")} />
             ) : picks.length === 0 ? (
               <p className="text-sm text-muted-foreground">{t("drawer.crowdNone")}</p>
             ) : (

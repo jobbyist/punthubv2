@@ -17,6 +17,7 @@ import type { NextAction } from "@/lib/user-context";
 import { BookmakerIndependenceNotice } from "@/components/bookmaker-independence-notice";
 import { YouTubeShort } from "@/components/youtube-short";
 import { Button } from "@/components/ui/button";
+import { PuntAiPromo } from "@/components/punt-ai-promo";
 import { RgNotice } from "@/components/rg-notice";
 import { SHOW_BOOKMAKER_WALL } from "@/lib/flags";
 import { useEffect, useRef, useState } from "react";
@@ -280,6 +281,9 @@ function Landing() {
 
       <div className="pt-8 sm:pt-10">
         <HomePreview />
+      </div>
+      <div className="mt-10 empty:hidden">
+        <PuntAiPromo />
       </div>
       {/* Next fixtures: real data from the daily sync. Hidden when there are none. */}
       {next.length > 0 && (

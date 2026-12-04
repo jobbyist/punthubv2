@@ -27,6 +27,7 @@ function staticEntries(today: string): SitemapEntry[] {
     { path: "/forum", changefreq: "daily", priority: "0.85", lastmod: today },
     { path: "/pricing", changefreq: "weekly", priority: "0.8", lastmod: today },
     { path: "/how-it-works", changefreq: "monthly", priority: "0.75", lastmod: today },
+    { path: "/punt-ai", changefreq: "monthly", priority: "0.7", lastmod: today },
     { path: "/support", changefreq: "monthly", priority: "0.7", lastmod: today },
     { path: "/newsroom", changefreq: "daily", priority: "0.7", lastmod: today },
     { path: "/about", changefreq: "monthly", priority: "0.6", lastmod: today },

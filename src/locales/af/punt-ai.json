@@ -10,7 +10,8 @@
   "aboutMatch": "Wat moet ek weet van {{home}} teen {{away}}?",
   "notch": {
     "open": "Maak PUNT AI oop",
-    "dismiss": "Versteek die PUNT AI-oortjie. Jy kan dit weer uit die kieslys oopmaak."
+    "collapse": "Vou die PUNT AI-oortjie toe",
+    "expand": "Wys die PUNT AI-oortjie"
   },
   "mode": {
     "live": "Nagevors uit geverifieerde bronne",
@@ -89,7 +90,9 @@
     "comments": "Jongste kommentaar"
   },
   "hero": {
-    "title": "Wat gaan ons ontleed?"
+    "title": "Wat gaan ons ontleed?",
+    "match": "Kom ons ontleed {{home}} teen {{away}}.",
+    "matchLead": "Navorsing met bronne om jou eie keuse te help maak."
   },
   "plan": {
     "unlimited": "Onbeperk",
@@ -176,19 +179,52 @@
     "failed": "Dit is nie gestuur nie. Probeer weer."
   },
   "match": {
-    "lead": "Vors hierdie wedstryd na met intydse bronne.",
-    "placeholder": "Vra jou eie vraag…",
+    "quick": "Vinnige vrae",
+    "fullChat": "Volle klets",
+    "cost_one": "{{count}} krediet per antwoord",
+    "cost_other": "{{count}} krediete per antwoord",
+    "examples": "Byvoorbeeld: “Spannuus vir {{team}}”",
+    "lead": "Vors hierdie wedstryd na met regstreekse bronne.",
+    "placeholder": "Vra oor hierdie wedstryd…",
     "preview": {
-      "title": "⚽ Voorskou van die wedstryd",
-      "question": "Gee ’n voorskou van {{home}} vs {{away}}: vorm, sleutelspelers en waarop om te let."
+      "title": "Wedstrydvoorskou",
+      "hint": "Konteks en vooruitsig",
+      "question": "Gee 'n voorskou van {{home}} teen {{away}}: vorm, sleutelspelers en waarna om te kyk."
     },
     "news": {
-      "title": "🩹 Spannuus en afwesiges",
-      "question": "Wat is die jongste spannuus, beserings en skorsings vir {{home}} vs {{away}}?"
+      "title": "Spannuus",
+      "hint": "Jongste nuus",
+      "question": "Wat is die jongste spannuus vir {{home}} teen {{away}}?"
+    },
+    "absences": {
+      "title": "Afwesiges",
+      "hint": "Beserings en skorsings",
+      "question": "Wie is beseer of geskors vir {{home}} teen {{away}}?"
     },
     "form": {
-      "title": "📈 Onlangse vorm en onderlinge rekord",
-      "question": "Vergelyk onlangse vorm en die onderlinge rekord van {{home}} vs {{away}}."
+      "title": "Onlangse vorm",
+      "hint": "Laaste vyf wedstryde",
+      "question": "Vergelyk die laaste vyf wedstryde van {{home}} en {{away}}."
+    },
+    "h2h": {
+      "title": "Onderlinge stryd",
+      "hint": "Vorige ontmoetings",
+      "question": "Wat het in vorige ontmoetings tussen {{home}} en {{away}} gebeur?"
+    },
+    "lineups": {
+      "title": "Spanne",
+      "hint": "Indien aangekondig",
+      "question": "Is enige spanne al aangekondig vir {{home}} teen {{away}}?"
+    },
+    "watch": {
+      "title": "Waarna om te kyk",
+      "hint": "Spelers en tweegevegte",
+      "question": "Watter spelers en tweegevegte moet ek dophou in {{home}} teen {{away}}?"
+    },
+    "trends": {
+      "title": "Sleuteltendense",
+      "hint": "Patrone in uitslae",
+      "question": "Watter onlangse tendense val op vir {{home}} en {{away}}?"
     }
   },
   "version": "Vrystellingsweergawe {{version}}",
@@ -226,5 +262,47 @@
       "cancelled": "Gekanselleer"
     }
   },
-  "writing": "Skryf uit {{sources}}…"
+  "writing": "Skryf uit {{sources}}…",
+  "chip": {
+    "research": "Regstreekse navorsing",
+    "sources": "Aangehaalde bronne",
+    "analysis": "KI-ontleding"
+  },
+  "sourcesCited": "Aangehaalde bronne",
+  "sourceCount_one": "{{count}} bron",
+  "sourceCount_other": "{{count}} bronne",
+  "promo": {
+    "new": "Nuut",
+    "title": "Jou KI-sokkerassistent",
+    "body": "Navorsing met bronne oor wedstryde, spannuus, vorm en spanne wanneer dit aangekondig is.",
+    "try": "Probeer PUNT AI",
+    "more": "Lees meer"
+  },
+  "page": {
+    "lead": "Vra oor enige wedstryd en sien die bronne agter die antwoord.",
+    "costTitle": "Wat dit kos",
+    "cost": "Ingesluit by Puntr Pro binne billike gebruik, of {{count}} Betaal-soos-jy-gaan-krediete per antwoord, slegs gehef wanneer ’n antwoord aankom.",
+    "pricing": "Sien pryse",
+    "dataTitle": "Jou data",
+    "data": "Vrae en antwoorde word gestoor en gebruik om Puntr se dienste te verbeter. Jy aanvaar dit voor jou eerste vraag en kan jou geskiedenis uitvee.",
+    "off": "PUNT AI is tans nie aangeskakel nie.",
+    "feature": {
+      "research": {
+        "title": "Wedstrydnavorsing",
+        "body": "Voorskoue, spannuus, afwesiges, onlangse vorm en onderlinge stryd, uit eksterne bronne."
+      },
+      "sources": {
+        "title": "Aangehaalde bronne",
+        "body": "Elke nagevorsde antwoord wys waar dit vandaan kom, sodat jy dit kan nagaan."
+      },
+      "matches": {
+        "title": "Deel van jou wedstryde",
+        "body": "Tik Vra PUNT AI op ’n wedstryd om dit met daardie wedstryd oop te maak."
+      },
+      "yours": {
+        "title": "Jou keuse bly joune",
+        "body": "Geen wenke en geen sekere uitslae nie. PUNT AI kan verkeerd wees."
+      }
+    }
+  }
 }

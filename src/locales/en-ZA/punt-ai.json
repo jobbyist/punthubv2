@@ -10,7 +10,8 @@
   "aboutMatch": "What should I know about {{home}} vs {{away}}?",
   "notch": {
     "open": "Open PUNT AI",
-    "dismiss": "Hide the PUNT AI tab. You can reopen it from the menu."
+    "collapse": "Collapse the PUNT AI tab",
+    "expand": "Show the PUNT AI tab"
   },
   "mode": {
     "live": "Researched from verified sources",
@@ -89,7 +90,9 @@
     "comments": "Latest comments"
   },
   "hero": {
-    "title": "What are we breaking down?"
+    "title": "What are we breaking down?",
+    "match": "Let’s break down {{home}} vs {{away}}.",
+    "matchLead": "Cited research to help you make your own pick."
   },
   "plan": {
     "unlimited": "Unlimited",
@@ -176,19 +179,52 @@
     "failed": "That didn't send. Please try again."
   },
   "match": {
+    "quick": "Quick questions",
+    "fullChat": "Full chat",
+    "cost_one": "{{count}} credit an answer",
+    "cost_other": "{{count}} credits an answer",
+    "examples": "For example: “Team news for {{team}}”",
     "lead": "Research this match with live, cited sources.",
-    "placeholder": "Ask your own question…",
+    "placeholder": "Ask about this match…",
     "preview": {
-      "title": "⚽ Preview this match",
+      "title": "Match preview",
+      "hint": "Context and outlook",
       "question": "Preview {{home}} vs {{away}}: form, key players and what to watch."
     },
     "news": {
-      "title": "🩹 Team news and absences",
-      "question": "What is the latest team news, injuries and suspensions for {{home}} vs {{away}}?"
+      "title": "Team news",
+      "hint": "Latest updates",
+      "question": "What is the latest team news for {{home}} vs {{away}}?"
+    },
+    "absences": {
+      "title": "Absences",
+      "hint": "Injuries and suspensions",
+      "question": "Who is injured or suspended for {{home}} vs {{away}}?"
     },
     "form": {
-      "title": "📈 Recent form and head to head",
-      "question": "Compare recent form and head to head for {{home}} vs {{away}}."
+      "title": "Recent form",
+      "hint": "Last five matches",
+      "question": "Compare the last five matches for {{home}} and {{away}}."
+    },
+    "h2h": {
+      "title": "Head to head",
+      "hint": "Previous meetings",
+      "question": "What happened in previous meetings between {{home}} and {{away}}?"
+    },
+    "lineups": {
+      "title": "Line-ups",
+      "hint": "If reported",
+      "question": "Have any line-ups been reported for {{home}} vs {{away}}?"
+    },
+    "watch": {
+      "title": "What to watch",
+      "hint": "Players and battles",
+      "question": "Which players and match-ups should I watch in {{home}} vs {{away}}?"
+    },
+    "trends": {
+      "title": "Key trends",
+      "hint": "Patterns in results",
+      "question": "What recent trends stand out for {{home}} and {{away}}?"
     }
   },
   "version": "Release Version {{version}}",
@@ -226,5 +262,47 @@
       "cancelled": "Cancelled"
     }
   },
-  "writing": "Writing from {{sources}}…"
+  "writing": "Writing from {{sources}}…",
+  "chip": {
+    "research": "Live research",
+    "sources": "Cited sources",
+    "analysis": "AI analysis"
+  },
+  "sourcesCited": "Cited sources",
+  "sourceCount_one": "{{count}} source",
+  "sourceCount_other": "{{count}} sources",
+  "promo": {
+    "new": "New",
+    "title": "Your AI football assistant",
+    "body": "Cited research on matches, team news, form and line-ups when they are reported.",
+    "try": "Try PUNT AI",
+    "more": "Learn more"
+  },
+  "page": {
+    "lead": "Ask about any match and see the sources behind the answer.",
+    "costTitle": "What it costs",
+    "cost": "Included in Puntr Pro within fair-use limits, or {{count}} Pay-As-You-Go credits an answer, charged only when an answer arrives.",
+    "pricing": "See pricing",
+    "dataTitle": "Your data",
+    "data": "Questions and answers are stored and used to improve Puntr’s services. You accept this before your first question and can delete your history.",
+    "off": "PUNT AI is not switched on at the moment.",
+    "feature": {
+      "research": {
+        "title": "Match research",
+        "body": "Previews, team news, absences, recent form and head to head, from external sources."
+      },
+      "sources": {
+        "title": "Cited sources",
+        "body": "Each researched answer lists where it came from, so you can check it."
+      },
+      "matches": {
+        "title": "Built into your matches",
+        "body": "Tap Ask PUNT AI on a match to open it with that match ready."
+      },
+      "yours": {
+        "title": "Your pick stays yours",
+        "body": "No tips and no certain outcomes. PUNT AI can be wrong."
+      }
+    }
+  }
 }

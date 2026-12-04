@@ -87,8 +87,10 @@ export function CookiesAf({
             </li>
             <li>
               Blaaierberging <code>puntr:punt-ai:history:…</code> en{" "}
-              <code>puntr:punt-ai:notch-dismissed</code>: jou PUNT AI-geskiedenis op hierdie toestel
-              (tot 60 boodskappe, totdat jy dit uitvee) en dat jy die PUNT AI-oortjie versteek het.
+              <code>puntr:punt-ai:notch-dismissed</code> en{" "}
+              <code>puntr:punt-ai:notch-position</code>: jou PUNT AI-geskiedenis op hierdie toestel
+              (tot 60 boodskappe, totdat jy dit uitvee), of jy die PUNT AI-oortjie toegevou het en
+              waarheen jy dit gesleep het.
             </li>
             <li>
               Blaaierberging <code>puntr:search:recent</code>: jou laaste ses soektogte op hierdie
