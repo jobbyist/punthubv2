@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import { CrowdSplit } from "@/components/crowd-split";
 import { IntelPanel } from "@/components/intel/intel-panel";
+import { AskPuntAi } from "@/components/match/ask-punt-ai";
 import { CompetitionBadge } from "@/components/match/competition-badge";
 import { FormGuide } from "@/components/match/form-guide";
 import { KickoffPill } from "@/components/match/kickoff-pill";
@@ -117,6 +118,8 @@ export function AnalyticsDrawer({
         </SheetHeader>
 
         <div className="space-y-6 p-5">
+          <AskPuntAi home={fixture.home} away={fixture.away} onAsk={() => onOpenChange(false)} />
+
           <section>
             <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">
               {t("drawer.formTitle")}

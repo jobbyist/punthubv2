@@ -1,10 +1,10 @@
 {
-  "subtitle": "Football only · Puntr data first",
-  "intro": "Howzit. I talk football: your teams, your fixtures, the tables and the news. Nobody knows the score before the final whistle, me included.",
+  "subtitle": "Football only · Live research with sources",
+  "intro": "Howzit! ⚽ Ask me about any match, team or player. I research verified football sources, show you where I got it, and keep it real: nobody knows the score before the final whistle.",
   "placeholder": "Ask about football…",
   "send": "Send",
   "close": "Close PUNT AI",
-  "thinking": "Checking the tape…",
+  "thinking": "Researching the sources…",
   "sources": "Sources",
   "menu": "PUNT AI",
   "ask": "Ask PUNT AI",
@@ -14,8 +14,8 @@
     "dismiss": "Hide the PUNT AI tab. You can reopen it from the menu."
   },
   "mode": {
-    "live": "Live web research",
-    "internal": "Puntr verified data",
+    "live": "Researched from verified sources",
+    "internal": "Puntr help",
     "own": "From your Puntr record"
   },
   "charged_one": "{{count}} credit",
@@ -48,7 +48,8 @@
     "unavailable": "PUNT AI is temporarily unavailable. You have not been charged for this answer.",
     "confirm_required": "Please confirm the credit cost.",
     "upgrade_required": "PUNT AI needs Puntr Pro or credits.",
-    "notice_required": "Please read and accept the PUNT AI data notice first."
+    "notice_required": "Please read and accept the PUNT AI data notice first.",
+    "no_sources": "I couldn't find a verified source for that one, so I won't guess. 🤷 Try naming the teams or competition. You have not been charged."
   },
   "admin": {
     "loading": "Loading PUNT AI figures…",
@@ -72,7 +73,9 @@
     "stored": "Chats stored",
     "insights": "“Your numbers” cards opened",
     "usage": "Usage this month",
-    "quality": "Quality, money and safety"
+    "quality": "Quality, money and safety",
+    "feedback": "Check-ins: spot on / okay / not helpful",
+    "comments": "Latest comments"
   },
   "hero": {
     "title": "What are we breaking down?"
@@ -92,7 +95,7 @@
   "data": {
     "title": "Before you start",
     "body": "Everything you ask PUNT AI, and its answers, is stored and used to improve Puntr's services, including PUNT AI and PFIE. This is part of using PUNT AI.",
-    "detail": "Contact details are removed before chats are stored, chats are kept for up to 12 months, and you can delete them. Don't type personal information.",
+    "detail": "Contact details are removed before chats are stored, chats are kept for up to 12 months, and you can delete them. Your question (and the team you follow, if you ask about “my team”) is sent to our AI research providers. Don't type personal information.",
     "accept": "I understand, start chatting",
     "short": "Chats are stored and used to improve Puntr."
   },
@@ -147,5 +150,34 @@
     "BTTS": "Both teams to score",
     "DC": "Double chance",
     "OU25": "Over/under 2.5 goals"
+  },
+  "refresh": "Refresh my plan and credits",
+  "feedback": {
+    "title": "Quick one: how is PUNT AI doing?",
+    "great": "Spot on",
+    "okay": "Okay",
+    "poor": "Not helpful",
+    "placeholder": "What should we improve? (optional)",
+    "send": "Send feedback",
+    "later": "Not now",
+    "close": "Close",
+    "thanks": "Sharp, thank you! 🙌",
+    "failed": "That didn't send. Please try again."
+  },
+  "match": {
+    "lead": "Research this match with live, cited sources.",
+    "placeholder": "Ask your own question…",
+    "preview": {
+      "title": "⚽ Preview this match",
+      "question": "Preview {{home}} vs {{away}}: form, key players and what to watch."
+    },
+    "news": {
+      "title": "🩹 Team news and absences",
+      "question": "What is the latest team news, injuries and suspensions for {{home}} vs {{away}}?"
+    },
+    "form": {
+      "title": "📈 Recent form and head to head",
+      "question": "Compare recent form and head to head for {{home}} vs {{away}}."
+    }
   }
 }

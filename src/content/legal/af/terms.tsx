@@ -24,7 +24,7 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 4 December 2026 (weergawe 2026-12-04-punt-ai-v2). Konsep
+            <strong>Laas bygewerk:</strong> 4 December 2026 (weergawe 2026-12-04-punt-ai-v3). Konsep
             wat op hersiening deur 'n prokureur wag.
           </p>
 

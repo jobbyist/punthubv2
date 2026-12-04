@@ -1,10 +1,10 @@
 {
-  "subtitle": "Net sokker · Puntr-data eerste",
-  "intro": "Haai. Ek praat sokker: jou spanne, jou wedstryde, die lere en die nuus. Niemand ken die telling voor die eindfluitjie nie, ek ook nie.",
+  "subtitle": "Net sokker · Intydse navorsing met bronne",
+  "intro": "Hallo! ⚽ Vra my oor enige wedstryd, span of speler. Ek vors geverifieerde sokkerbronne na, wys waar ek dit gekry het, en hou dit eerlik: niemand weet die telling voor die eindfluitjie nie.",
   "placeholder": "Vra oor sokker…",
   "send": "Stuur",
   "close": "Maak PUNT AI toe",
-  "thinking": "Ek kyk gou na die beeldmateriaal…",
+  "thinking": "Besig om bronne na te vors…",
   "sources": "Bronne",
   "menu": "PUNT AI",
   "ask": "Vra PUNT AI",
@@ -14,8 +14,8 @@
     "dismiss": "Versteek die PUNT AI-oortjie. Jy kan dit weer uit die kieslys oopmaak."
   },
   "mode": {
-    "live": "Regstreekse webnavorsing",
-    "internal": "Puntr se geverifieerde data",
+    "live": "Nagevors uit geverifieerde bronne",
+    "internal": "Puntr-hulp",
     "own": "Uit jou Puntr-rekord"
   },
   "charged_one": "{{count}} krediet",
@@ -48,7 +48,8 @@
     "unavailable": "PUNT AI is tydelik nie beskikbaar nie. Jy is nie vir hierdie antwoord gehef nie.",
     "confirm_required": "Bevestig asseblief die kredietkoste.",
     "upgrade_required": "PUNT AI vereis Puntr Pro of krediete.",
-    "notice_required": "Lees en aanvaar asseblief eers die PUNT AI-datakennisgewing."
+    "notice_required": "Lees en aanvaar asseblief eers die PUNT AI-datakennisgewing.",
+    "no_sources": "Ek kon nie ’n geverifieerde bron daarvoor kry nie, so ek raai nie. 🤷 Noem die spanne of kompetisie. Jy is nie gehef nie."
   },
   "admin": {
     "loading": "PUNT AI-syfers laai…",
@@ -72,7 +73,9 @@
     "stored": "Gesprekke gestoor",
     "insights": "“Jou syfers”-kaarte oopgemaak",
     "usage": "Gebruik hierdie maand",
-    "quality": "Gehalte, geld en veiligheid"
+    "quality": "Gehalte, geld en veiligheid",
+    "feedback": "Terugvoer: kolskoot / redelik / nie nuttig nie",
+    "comments": "Jongste kommentaar"
   },
   "hero": {
     "title": "Wat gaan ons ontleed?"
@@ -92,7 +95,7 @@
   "data": {
     "title": "Voor jy begin",
     "body": "Alles wat jy PUNT AI vra, en sy antwoorde, word gestoor en gebruik om Puntr se dienste te verbeter, insluitend PUNT AI en PFIE. Dit is deel van die gebruik van PUNT AI.",
-    "detail": "Kontakbesonderhede word verwyder voordat gesprekke gestoor word, gesprekke word tot 12 maande gehou, en jy kan hulle uitvee. Moenie persoonlike inligting tik nie.",
+    "detail": "Kontakbesonderhede word verwyder voordat kletse gestoor word, kletse word tot 12 maande gehou, en jy kan dit uitvee. Jou vraag (en die span wat jy volg, as jy oor “my span” vra) word aan ons KI-navorsingsverskaffers gestuur. Moenie persoonlike inligting tik nie.",
     "accept": "Ek verstaan, begin gesels",
     "short": "Gesprekke word gestoor en gebruik om Puntr te verbeter."
   },
@@ -147,5 +150,34 @@
     "BTTS": "Albei spanne teken aan",
     "DC": "Dubbele kans",
     "OU25": "Meer/minder as 2.5 doele"
+  },
+  "refresh": "Verfris my plan en krediete",
+  "feedback": {
+    "title": "Gou vraag: hoe vaar PUNT AI?",
+    "great": "Kolskoot",
+    "okay": "Redelik",
+    "poor": "Nie nuttig nie",
+    "placeholder": "Wat moet ons verbeter? (opsioneel)",
+    "send": "Stuur terugvoer",
+    "later": "Nie nou nie",
+    "close": "Maak toe",
+    "thanks": "Baie dankie! 🙌",
+    "failed": "Dit is nie gestuur nie. Probeer weer."
+  },
+  "match": {
+    "lead": "Vors hierdie wedstryd na met intydse bronne.",
+    "placeholder": "Vra jou eie vraag…",
+    "preview": {
+      "title": "⚽ Voorskou van die wedstryd",
+      "question": "Gee ’n voorskou van {{home}} vs {{away}}: vorm, sleutelspelers en waarop om te let."
+    },
+    "news": {
+      "title": "🩹 Spannuus en afwesiges",
+      "question": "Wat is die jongste spannuus, beserings en skorsings vir {{home}} vs {{away}}?"
+    },
+    "form": {
+      "title": "📈 Onlangse vorm en onderlinge rekord",
+      "question": "Vergelyk onlangse vorm en die onderlinge rekord van {{home}} vs {{away}}."
+    }
   }
 }

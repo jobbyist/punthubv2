@@ -237,7 +237,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 4 December 2026 (version 2026-12-04-punt-ai-v2). Draft
+          <strong>Last updated:</strong> 4 December 2026 (version 2026-12-04-punt-ai-v3). Draft
           pending attorney review.
         </p>
 
@@ -419,20 +419,27 @@ function Privacy() {
             catch everything, so do not type personal details. We keep the cleaned questions and
             answers for up to 12 months, and you can delete them with &quot;Delete my PUNT AI
             history&quot;. If you do not want your questions stored or used this way, do not use
-            PUNT AI; the rest of Puntr works without it. Cleaned questions go with public Puntr
-            football data to Parallel, which writes the answer and may search trusted public
-            football sites. If Parallel fails, Google Gemini (unpaid service, under which Google may
-            use what is sent and people at Google may review it) is used as a backup. Questions
-            about your account or personal information are not sent. Suggested prompts are built on
-            our servers from the teams you follow, your picks and upcoming fixtures; pressing a
-            football prompt sends only that question, with the team or fixture names in it.
-            &quot;Your numbers&quot; cards are worked out from your own record on our servers and
-            are never sent to an AI service. We record that you asked, when, the language, which
-            model answered, how long it took, credits charged, whether it worked, any rating you
-            give, and when you open a &quot;your numbers&quot; card, see or press an upgrade prompt,
-            see a gambling-harm message or delete your history. A copy of the chat is also kept in
-            your browser. We check for words that suggest gambling harm and reply with the helpline
-            instead of an AI answer. [attorney review]
+            PUNT AI; the rest of Puntr works without it. To answer a football question we send the
+            cleaned question, up to three earlier exchanges from the same chat and, if you ask about
+            &quot;my team&quot;, the name of the first team you follow, to Parallel. Parallel
+            searches external football sources (competition, club and federation sites, established
+            sports news and statistics sites) and writes the answer, and we show you the sources
+            used. Questions about how Puntr works are answered from our own product notes. If
+            Parallel&apos;s writing step fails, Google Gemini (unpaid service, under which Google
+            may use what is sent and people at Google may review it) is used as a backup. Questions
+            we detect as being about your account or personal information are not sent. Suggested
+            prompts are built on our servers from the teams you follow, your picks and upcoming
+            fixtures; pressing a football prompt sends only that question, with the team or fixture
+            names in it. &quot;Your numbers&quot; cards are worked out from your own record on our
+            servers and are never sent to an AI service. Now and then the chat asks how PUNT AI is
+            doing; if you answer, we store your rating and any comment (contact details removed,
+            comment kept up to 12 months and cleared when you delete your history). We record that
+            you asked, when, the language, which model answered, how long it took, credits charged,
+            whether it worked, any rating you give, and when you open a &quot;your numbers&quot;
+            card, see or press an upgrade prompt, see a gambling-harm message or delete your
+            history. A copy of the chat is also kept in your browser. We check for words that
+            suggest gambling harm and reply with the helpline instead of an AI answer. [attorney
+            review]
           </p>
         </section>
 

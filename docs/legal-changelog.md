@@ -1,3 +1,9 @@
+## 2026-12-04, PUNT AI v3: external research, chat context and feedback (Privacy and Terms 2026-12-04-punt-ai-v3)
+
+- **What changed:** football questions are now researched through Parallel on external sources (filtered to a verified publisher list) with sources shown; Puntr data only personalises. Up to three earlier exchanges and, for "my team", the first followed team name are sent. Gemini remains the unpaid backup writer. Optional in-chat check-ins store a rating and a scrubbed comment (12 months, cleared on history deletion). Members re-accept the data notice. PUNT AI was switched off by the owner after testing v2.
+- **Pages:** `/privacy` (English and Afrikaans); `/terms` version only.
+- **Review `[attorney review]`:** (1) followed team name and chat context sent to Parallel; (2) summarising and citing third-party publisher content in answers; (3) feedback comments; (4) Afrikaans.
+
 ## 2026-12-04, PUNT AI switched on; chat storage required; personalised prompts (Privacy and Terms 2026-12-04-punt-ai-v2)
 
 - **What changed:** the owner switched PUNT AI on. Storing and using cleaned questions and answers to improve Puntr's services (including PUNT AI and PFIE) is now a condition of using PUNT AI, replacing the optional tick box. A notice must be accepted before the first question (recorded in `consent_records`, purpose `punt_ai_chat`). Retention stays 12 months; members can still delete. Suggested prompts are built server-side from followed teams and picks; "your numbers" cards never reach an AI service. Owner admin account given unlimited AI access (no member-facing effect).

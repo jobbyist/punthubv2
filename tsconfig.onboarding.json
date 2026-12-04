@@ -19,6 +19,11 @@
     "src/components/punt-ai.tsx",
     "src/components/punt-ai-logo.tsx",
     "src/lib/punt-ai-prompts.ts",
+    "src/lib/punt-ai-research.ts",
+    "src/lib/punt-ai-format.ts",
+    "src/components/punt-ai-text.tsx",
+    "src/components/punt-ai-feedback.tsx",
+    "src/components/match/ask-punt-ai.tsx",
     "src/components/admin/punt-ai-admin.tsx",
     "src/lib/punt-ai.functions.ts",
     "src/lib/punt-ai-member.functions.ts"

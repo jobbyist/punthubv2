@@ -208,7 +208,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 4 Desember 2026 (weergawe 2026-12-04-punt-ai-v2). Konsep
+          <strong>Laas bygewerk:</strong> 4 Desember 2026 (weergawe 2026-12-04-punt-ai-v3). Konsep
           wat op hersiening deur 'n prokureur wag.
         </p>
 
@@ -397,21 +397,28 @@ export function PrivacyAf() {
             dat alles verwyder word nie, dus moenie persoonlike besonderhede tik nie. Ons hou die
             skoongemaakte vrae en antwoorde tot 12 maande, en jy kan hulle uitvee met &quot;Vee my
             PUNT AI-geskiedenis uit&quot;. As jy nie wil hê jou vrae moet so gestoor of gebruik word
-            nie, moenie PUNT AI gebruik nie; die res van Puntr werk daarsonder. Skoongemaakte vrae
-            gaan saam met openbare Puntr-sokkerdata na Parallel, wat die antwoord skryf en vertroude
-            openbare sokkerwebwerwe kan deursoek. As Parallel misluk, word Google Gemini (onbetaalde
-            diens, waaronder Google mag gebruik wat gestuur word en mense by Google dit mag nagaan)
-            as rugsteun gebruik. Vrae oor jou rekening of persoonlike inligting word nie gestuur
-            nie. Voorgestelde vrae word op ons bedieners gebou uit die spanne wat jy volg, jou
-            keuses en komende wedstryde; as jy 'n sokkervoorstel druk, word net daardie vraag, met
-            die span- of wedstrydname daarin, gestuur. &quot;Jou syfers&quot;-kaarte word uit jou
-            eie rekord op ons bedieners bereken en word nooit na 'n KI-diens gestuur nie. Ons teken
-            aan dat jy gevra het, wanneer, die taal, watter model geantwoord het, hoe lank dit
-            geneem het, krediete gehef, of dit gewerk het, enige gradering, en wanneer jy 'n
-            &quot;jou syfers&quot;-kaart oopmaak, 'n opgraderingsaansporing sien of druk, 'n
-            dobbelskade-boodskap sien of jou geskiedenis uitvee. 'n Kopie van die gesprek word ook
-            in jou blaaier gehou. Ons kyk vir woorde wat op dobbelskade dui en antwoord dan met die
-            hulplyn in plaas van 'n KI-antwoord. [attorney review]
+            nie, moenie PUNT AI gebruik nie; die res van Puntr werk daarsonder. Om 'n sokkervraag te
+            beantwoord, stuur ons die skoongemaakte vraag, tot drie vorige uitruilings uit dieselfde
+            gesprek en, as jy oor &quot;my span&quot; vra, die naam van die eerste span wat jy volg,
+            na Parallel. Parallel deursoek eksterne sokkerbronne (kompetisie-, klub- en
+            federasiewerwe, gevestigde sportnuus- en statistiekwerwe) en skryf die antwoord, en ons
+            wys die bronne wat gebruik is. Vrae oor hoe Puntr werk, word uit ons eie produknotas
+            beantwoord. As Parallel se skryfstap misluk, word Google Gemini (onbetaalde diens,
+            waaronder Google mag gebruik wat gestuur word en mense by Google dit mag nagaan) as
+            rugsteun gebruik. Vrae wat ons bespeur as oor jou rekening of persoonlike inligting,
+            word nie gestuur nie. Voorgestelde vrae word op ons bedieners gebou uit die spanne wat
+            jy volg, jou keuses en komende wedstryde; as jy 'n sokkervoorstel druk, word net daardie
+            vraag, met die span- of wedstrydname daarin, gestuur. &quot;Jou syfers&quot;-kaarte word
+            uit jou eie rekord op ons bedieners bereken en word nooit na 'n KI-diens gestuur nie.
+            Die gesprek vra nou en dan hoe PUNT AI vaar; as jy antwoord, stoor ons jou gradering en
+            enige kommentaar (kontakbesonderhede verwyder, kommentaar tot 12 maande gehou en
+            uitgevee wanneer jy jou geskiedenis uitvee). Ons teken aan dat jy gevra het, wanneer,
+            die taal, watter model geantwoord het, hoe lank dit geneem het, krediete gehef, of dit
+            gewerk het, enige gradering, en wanneer jy 'n &quot;jou syfers&quot;-kaart oopmaak, 'n
+            opgraderingsaansporing sien of druk, 'n dobbelskade-boodskap sien of jou geskiedenis
+            uitvee. 'n Kopie van die gesprek word ook in jou blaaier gehou. Ons kyk vir woorde wat
+            op dobbelskade dui en antwoord dan met die hulplyn in plaas van 'n KI-antwoord.
+            [attorney review]
           </p>
         </section>
 

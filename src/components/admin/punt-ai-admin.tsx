@@ -42,6 +42,7 @@ export function PuntAiAdmin() {
         [t("admin.harm"), data.harmResponses],
         [t("admin.stored"), data.storedChats],
         [t("admin.deletions"), data.historyDeletions],
+        [t("admin.feedback"), data.feedback.join(" / ")],
       ],
     },
   ];
@@ -95,6 +96,21 @@ export function PuntAiAdmin() {
           </dl>
         </section>
       ))}
+      {data.comments.length > 0 && (
+        <section>
+          <h3 className="mb-2 text-sm font-extrabold uppercase tracking-wide">
+            {t("admin.comments")}
+          </h3>
+          <ul className="divide-y divide-border border border-border text-sm">
+            {data.comments.map((entry, index) => (
+              <li key={index} className="flex gap-3 p-3">
+                <span aria-hidden="true">{["👎", "🙂", "🔥"][entry.score - 1]}</span>
+                <span className="min-w-0 break-words">{entry.comment}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }
