@@ -621,3 +621,10 @@ Owner decision (4 December): payments stay on.
 | 941 Annual Pass entitlement and copy | Done | 12 months counted from 14 December (entitlement ends 14 December 2027). Hosted-link payments are confirmed by an admin. |
 | 942 Remove GitHub Actions workflows | Done | Merges use local checks. |
 | 933 Major-match email campaigns and onboarding sequence | Deferred to the evening of 4 December | Larger system covering all major matches; needs the Brevo marketing integration. Copy approval before any send. |
+
+
+## Internal Docs and member upload fix (4 December 2026)
+
+- [x] Fix signed-in uploads, post media and reactions blocked by an upload rule (`20261204160000_fix_member_upload_policies.sql`, applied; admin upload verified in a rolled-back test).
+- [x] Admin Internal Docs: folders, search, multi-file upload, file types read from the extension.
+- [ ] File the company documents into Internal Docs.

@@ -1,6 +1,184 @@
-import {useState} from 'react';import {toast} from 'sonner';import {Button} from '@/components/ui/button';import {supabase} from '@/integrations/supabase/client';import {useAsync} from '@/hooks/use-async';import {adminDeleteInternalDocument,adminInternalDocumentsList} from '@/lib/responsible-play.functions';
-const bucket='puntr-internal-documents',cats=['PFIE','Implementation plans','Design mock-ups','Reports','Legal','Contracts','Other'];
-export function AdminInternalDocumentsTab(){const[tick,setTick]=useState(0),[cat,setCat]=useState('PFIE'),[busy,setBusy]=useState(false);const{data,loading}=useAsync(()=>adminInternalDocumentsList(),[tick]);
-async function upload(file?:File){if(!file)return;if(file.size>20*1024*1024){toast.error('Maximum file size is 20 MB.');return;}setBusy(true);const name=file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'-').slice(-100);const path=cat.replace(/[^a-zA-Z0-9-]/g,'-')+'--'+Date.now()+'--'+(name||'document');const{error}=await supabase.storage.from(bucket).upload(path,file,{upsert:false,contentType:file.type||'application/octet-stream'});setBusy(false);if(error){console.error('[admin-internal-documents] upload failed', {name:file.name,type:file.type,size:file.size,code:(error as any).statusCode,message:error.message});toast.error(`Upload failed: ${error.message||'Storage rejected the file.'}`);return;}toast.success('Document uploaded.');setTick(x=>x+1);}
-async function remove(name:string){if(!window.confirm('Permanently delete this internal document?'))return;const r=await adminDeleteInternalDocument({data:{name}});if(!r.ok){toast.error(r.message);return;}setTick(x=>x+1);toast.success('Document deleted.');}
-return <div className="space-y-5"><section className="card-surface p-5"><p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Private workspace</p><h3 className="mt-1 text-xl font-bold">Internal documents</h3><p className="mt-2 text-sm text-muted-foreground">Private storage for PFIE versions, plans, design mock-ups, reports, legal documents and contracts. Download links expire after five minutes. Maximum file size: 20 MB.</p><div className="mt-4 flex flex-wrap items-end gap-3"><label className="text-sm">Category<select className="mt-1 block h-10 rounded-lg border border-input bg-background px-3" value={cat} onChange={e=>setCat(e.target.value)}>{cats.map(c=><option key={c}>{c}</option>)}</select></label><div className="text-sm"><label htmlFor="internal-document-upload" className="block">Upload</label><input id="internal-document-upload" name="internal-document-upload" data-testid="internal-document-upload" type="file" aria-label="Choose an internal document to upload" aria-describedby="internal-document-upload-help" accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.md,.html,.htm,.doc,.docx,.xls,.xlsx,.csv,.ppt,.pptx,.json,.zip" disabled={busy} className="mt-1 block max-w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-2 file:font-semibold file:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" onChange={e=>{void upload(e.target.files?.[0]);e.currentTarget.value='';}} /></div><p id="internal-document-upload-help" className="max-w-xl text-xs text-muted-foreground">Accepted: PDF, PNG/JPG/WebP, TXT/MD/HTML, Word, Excel, CSV, PowerPoint, JSON and ZIP. Maximum 20 MB.</p></div></section><section className="card-surface p-5"><div className="flex justify-between"><h3 className="font-semibold">Stored files</h3><Button size="sm" variant="outline" onClick={()=>setTick(x=>x+1)}>Refresh</Button></div>{loading?<p className="mt-3 text-sm">Loading…</p>:!data?.length?<p className="mt-3 text-sm text-muted-foreground">No files stored yet.</p>:<div className="mt-3 divide-y divide-border">{data.map((x:any)=><div key={x.name} className="flex flex-wrap items-center justify-between gap-3 py-3"><div className="min-w-0"><p className="break-all text-sm font-medium">{x.name}</p><p className="text-xs text-muted-foreground">{x.createdAt?new Date(x.createdAt).toLocaleString():''} {x.size?Math.round(x.size/1024)+' KB':''}</p></div><div className="flex gap-3">{x.url&&<a href={x.url} target="_blank" rel="noreferrer" className="text-sm font-semibold text-primary underline">Download</a>}<Button size="sm" variant="destructive" onClick={()=>void remove(x.name)}>Delete</Button></div></div>)}</div>}</section></div>}
+import { useState } from "react";
+import { toast } from "sonner";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useAsync } from "@/hooks/use-async";
+import { supabase } from "@/integrations/supabase/client";
+import { DOCUMENT_FOLDERS, documentMime, safeDocumentName } from "@/lib/internal-documents";
+import {
+  adminDeleteInternalDocument,
+  adminInternalDocumentsList,
+} from "@/lib/responsible-play.functions";
+
+const BUCKET = "puntr-internal-documents";
+const MAX = 20 * 1024 * 1024;
+
+export function AdminInternalDocumentsTab() {
+  const [tick, setTick] = useState(0);
+  const [target, setTarget] = useState<string>("reports");
+  const [filter, setFilter] = useState("all");
+  const [query, setQuery] = useState("");
+  const [busy, setBusy] = useState(false);
+  const { data, loading } = useAsync(() => adminInternalDocumentsList(), [tick]);
+
+  async function uploadOne(file: File) {
+    const type = documentMime(file.name);
+    if (!type) return `${file.name}: this file type is not accepted.`;
+    if (file.size > MAX) return `${file.name}: larger than 20 MB.`;
+    const name = safeDocumentName(file.name);
+    // Storage reads the type from the file itself, so set it on the file.
+    const body = new File([file], name, { type });
+    const store = supabase.storage.from(BUCKET);
+    let { error } = await store.upload(`${target}/${name}`, body, { upsert: false });
+    if (error && /exists|duplicate/i.test(error.message)) {
+      ({ error } = await store.upload(`${target}/${Date.now()}_${name}`, body, { upsert: false }));
+    }
+    return error ? `${file.name}: ${error.message}` : null;
+  }
+
+  async function upload(files: File[]) {
+    if (!files.length) return;
+    setBusy(true);
+    let done = 0;
+    for (const file of files) {
+      const problem = await uploadOne(file);
+      if (problem) toast.error(`Upload failed. ${problem}`);
+      else done += 1;
+    }
+    setBusy(false);
+    if (done) toast.success(done === 1 ? "Document uploaded." : `${done} documents uploaded.`);
+    setTick((x) => x + 1);
+  }
+
+  async function remove(path: string) {
+    if (!window.confirm("Permanently delete this internal document?")) return;
+    const result = await adminDeleteInternalDocument({ data: { name: path } });
+    if (!result.ok) return toast.error(result.message);
+    setTick((x) => x + 1);
+    toast.success("Document deleted.");
+  }
+
+  const needle = query.trim().toLowerCase();
+  const rows = (data ?? []).filter(
+    (d) => (filter === "all" || d.folder === filter) && d.file.toLowerCase().includes(needle),
+  );
+  const select = "block h-10 border border-input bg-background px-3 text-sm";
+
+  return (
+    <div className="space-y-5">
+      <section className="card-surface p-5">
+        <h3 className="text-xl font-bold">Internal documents</h3>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Private storage for company documents, visible to admins only. Download links expire after
+          five minutes. PDF, Office, image, text, CSV, JSON and ZIP files up to 20 MB.
+        </p>
+        <div className="mt-4 flex flex-wrap items-end gap-3">
+          <label className="text-sm">
+            Upload to folder
+            <select
+              className={`mt-1 ${select}`}
+              value={target}
+              onChange={(e) => setTarget(e.target.value)}
+            >
+              {DOCUMENT_FOLDERS.map((f) => (
+                <option key={f.id} value={f.id}>
+                  {f.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <input
+            type="file"
+            multiple
+            data-testid="internal-document-upload"
+            aria-label="Choose internal documents to upload"
+            disabled={busy}
+            className="block max-w-full text-sm file:mr-3 file:border-0 file:bg-primary file:px-3 file:py-2 file:font-semibold file:text-primary-foreground"
+            onChange={(e) => {
+              const files = Array.from(e.target.files ?? []);
+              e.target.value = "";
+              void upload(files);
+            }}
+          />
+          {busy && <p className="text-sm">Uploading…</p>}
+        </div>
+      </section>
+      <section className="card-surface p-5">
+        <div className="flex flex-wrap items-center gap-3">
+          <Input
+            className="max-w-xs"
+            placeholder="Search file names"
+            aria-label="Search file names"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          <select
+            aria-label="Filter by folder"
+            className={select}
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+          >
+            <option value="all">All folders</option>
+            {DOCUMENT_FOLDERS.map((f) => (
+              <option key={f.id} value={f.id}>
+                {f.label}
+              </option>
+            ))}
+          </select>
+          <Button size="sm" variant="outline" onClick={() => setTick((x) => x + 1)}>
+            Refresh
+          </Button>
+        </div>
+        {loading ? (
+          <p className="mt-3 text-sm">Loading…</p>
+        ) : !rows.length ? (
+          <p className="mt-3 text-sm text-muted-foreground">No documents found.</p>
+        ) : (
+          DOCUMENT_FOLDERS.map((folder) => {
+            const files = rows.filter((d) => d.folder === folder.id);
+            if (!files.length) return null;
+            return (
+              <div key={folder.id} className="mt-5">
+                <h4 className="font-semibold">
+                  {folder.label} ({files.length})
+                </h4>
+                <p className="text-xs text-muted-foreground">{folder.note}</p>
+                <ul className="divide-y divide-border">
+                  {files.map((d) => (
+                    <li
+                      key={d.path}
+                      className="flex flex-wrap items-center justify-between gap-3 py-3"
+                    >
+                      <div className="min-w-0">
+                        <p className="break-all text-sm font-medium">{d.file}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {d.createdAt
+                            ? new Date(d.createdAt).toLocaleString("en-ZA", {
+                                timeZone: "Africa/Johannesburg",
+                              })
+                            : ""}{" "}
+                          {d.size ? `${Math.round(d.size / 1024)} KB` : ""}
+                        </p>
+                      </div>
+                      <div className="flex gap-3">
+                        {d.url && (
+                          <a href={d.url} className="text-sm font-semibold text-primary underline">
+                            Download
+                          </a>
+                        )}
+                        <Button size="sm" variant="destructive" onClick={() => void remove(d.path)}>
+                          Delete
+                        </Button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })
+        )}
+      </section>
+    </div>
+  );
+}
