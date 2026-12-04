@@ -44,9 +44,8 @@
       "credits": "{{count}} krediete"
     },
     "use": {
-      "preview": "KI-wedstrydvoorskou",
-      "slip": "KI-kontrole van strokie",
-      "stats": "Diepgaande tipgewerstatistiek",
+      "slip": "KI-strokielesing (plak of foto)",
+      "puntAi": "PUNT AI regstreekse-web-antwoord (beplan)",
       "cost": "{{count}} krediete"
     },
     "alwaysFree": "Plasings, stemme en die ranglys is altyd gratis."
@@ -57,7 +56,7 @@
     "tagline": "Vir sportaanhangers en tipgewers wat dieper ontleding, sterker gereedskap en erkenning vir 'n konsekwente rekord wil hê.",
     "price": "{{price}} per maand",
     "note": "Tipgewer-ondersteuning word bekendgestel onderhewig aan verifikasie, kwalifikasiedrempels en gepubliseerde programreëls. Fooitjies verdien PuntPoints, nie kontant nie; punte kan nie onttrek word nie en beïnvloed nooit posisies nie.",
-    "f1": "<1>Beplande KI-aangedrewe insigte</1>: wedstrydvoorskoue en strokie-kontroles",
+    "f1": "<1>10 KI-strokielesings per dag</1> ingesluit: plak of fotografeer 'n strokie",
     "f2": "Gevorderde tipgewer-ontledings: eenhede, opbrengs en vorm volgens mark, sport en prysreeks",
     "f3": "Persoonlike waarskuwings vir wedstryde en afgehandelde keuses wat jy volg",
     "f4": "Vroeë toegang tot nuwe gereedskap",

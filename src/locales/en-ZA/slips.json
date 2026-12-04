@@ -146,6 +146,8 @@
     "posting_paused": "Your picks are paused while you're on a break.",
     "banned": "Your account can't publish picks.",
     "duplicate": "You already have a pick on one of these matches and markets.",
-    "slow_down": "Too many conversions at once. Wait a minute and try again."
-  }
+    "slow_down": "Too many conversions at once. Wait a minute and try again.",
+    "upgrade_required": "You need Puntr Pro or Pay-As-You-Go credits to read a pasted or photographed slip. You can still type it in for free."
+  },
+  "creditsUsed": "{{count}} credits used for this AI read."
 }

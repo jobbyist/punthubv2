@@ -3,6 +3,7 @@ import { Check } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 
 import { Em } from "@/components/em";
+import { PlanLimits } from "@/components/plan-limits";
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
 import { Stagger, StaggerItem } from "@/components/motion/kit";
 import {
@@ -13,6 +14,7 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { PAYMENTS_ENABLED } from "@/lib/flags";
+import { PUNT_AI_CREDITS, SLIP_AI_CREDITS } from "@/lib/slips/limits";
 import { money } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
 
@@ -42,9 +44,8 @@ const PACKS = [
 ] as const;
 
 const USES = [
-  ["preview", 5],
-  ["slip", 3],
-  ["stats", 2],
+  ["slip", SLIP_AI_CREDITS],
+  ["puntAi", PUNT_AI_CREDITS],
 ] as const;
 
 const FAQS = ["1", "2", "3", "4", "5"] as const;
@@ -189,6 +190,8 @@ function Pricing() {
           </section>
         </StaggerItem>
       </Stagger>
+
+      <PlanLimits full className="mt-6" />
 
       <p className="mt-6 border border-border bg-primary-soft/50 p-4 text-sm font-semibold">
         {t("never")}

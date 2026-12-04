@@ -588,3 +588,13 @@ Prompt 1 of a 6-prompt pack. Read-only audit; no schema, tracking or analytics d
 - Proposed plan (awaiting approval): `docs/analytics/media-kit-instrumentation-plan.md`.
 - Platform Updates: audit task `93475077-64c4-4e60-b842-b58ce3e1cb9a`; instrumentation task `ff8637a0-0d9a-4609-bc6d-ffaf2bb92176` (planned).
 - Validation: documentation only; lint, typecheck and build not run. Not merged.
+
+### 4 December 2026: betslip converter paid access (Platform Updates 938 and 939)
+
+| Task | Status | Notes |
+| --- | --- | --- |
+| 938 Betslip converter: Pro or PAYG from 14 Dec | In review (PR #555) | Pro 10 AI reads a day; PAYG 3 credits per successful AI read; typing a slip stays free; 3 a minute for everyone. Database migration applied and tested. |
+| 939 Plans and limits table, PAYG copy alignment, Wallet analytics crash fix | In review (PR #555) | Shown on Pricing (with packs), Wallet (with packs and usage), Account and the converter. Terms r28 and Refunds updated. |
+
+After deploy: apply the privacy and terms notice-version migrations (20261204141000, 20261204151000).
+Owner check before 14 December: confirm PayFast checkout is switched on, so free members can buy credits.

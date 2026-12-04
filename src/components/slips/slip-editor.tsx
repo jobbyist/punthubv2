@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
+import { PlanLimits } from "@/components/plan-limits";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -99,7 +100,8 @@ export function SlipEditor({
     setNotice(
       [
         removed > 0 ? t("removed", { count: removed }) : null,
-        r.usedAi ? t("aiLeft", { count: r.aiLeft }) : null,
+        r.creditsCharged > 0 ? t("creditsUsed", { count: r.creditsCharged }) : null,
+        r.usedAi && r.plan !== "payg" ? t("aiLeft", { count: r.aiLeft }) : null,
       ]
         .filter(Boolean)
         .join(" "),
@@ -223,6 +225,7 @@ export function SlipEditor({
             </button>
           ))}
         </div>
+        <PlanLimits usage className="mt-6" />
       </section>
     );
   }

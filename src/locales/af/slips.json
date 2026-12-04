@@ -146,6 +146,8 @@
     "posting_paused": "Jou voorspellings is gestaak terwyl jy 'n blaaskans neem.",
     "banned": "Jou rekening kan nie voorspellings publiseer nie.",
     "duplicate": "Jy het reeds 'n voorspelling op een van hierdie wedstryde en markte.",
-    "slow_down": "Te veel omskakelings gelyk. Wag 'n minuut en probeer weer."
-  }
+    "slow_down": "Te veel omskakelings gelyk. Wag 'n minuut en probeer weer.",
+    "upgrade_required": "Jy benodig Puntr Pro of krediete om 'n geplakte of gefotografeerde strokie te lees. Jy kan dit steeds gratis intik."
+  },
+  "creditsUsed": "{{count}} krediete is vir hierdie KI-lesing gebruik."
 }

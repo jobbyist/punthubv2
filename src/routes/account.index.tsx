@@ -9,6 +9,7 @@ import { AnnualPassClaim } from "@/components/annual-pass-claim";
 import { AvatarUploader } from "@/components/avatar-uploader";
 import { IdentityCard } from "@/components/identity-card";
 import { PushNotificationSettings } from "@/components/push-notification-settings";
+import { PlanLimits } from "@/components/plan-limits";
 import { NotificationPreferences } from "@/components/notification-preferences";
 import { MemberDetailsForm } from "@/components/member-details-form";
 import { ProfileCompletion } from "@/components/profile-completion";
@@ -65,6 +66,8 @@ function Account() {
           {user ? <FollowedTeams /> : null}
 
           {user ? <FavouritesEditor userId={user.id} /> : null}
+
+          <PlanLimits usage className="mt-6" />
 
           <TipsterUnlockProgress compact className="mt-6" />
 

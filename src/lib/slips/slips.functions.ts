@@ -3,15 +3,21 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { resolveTeam } from "@/lib/pfie/teams";
 
+import { aiCapFor, SLIP_LIMITS, slipPlan, type SlipPlan } from "./limits";
 import { coerceDraft, parseSlipText, type SlipDraft } from "./parse";
 import { scrubSlipText } from "./scrub";
 
-/** Converter limits per member, enforced in Postgres so parallel requests cannot slip past them. */
-export const SLIP_LIMITS = { perMinute: 3, perDay: 20, aiPerDay: 5 } as const;
-
 export type ParseSlipResult =
-  | { ok: true; draft: SlipDraft; removed: number; usedAi: boolean; aiLeft: number }
-  | { ok: false; error: "empty" | "slow_down" | "daily_limit" | "unreadable" };
+  | {
+      ok: true;
+      draft: SlipDraft;
+      removed: number;
+      usedAi: boolean;
+      aiLeft: number;
+      plan: SlipPlan;
+      creditsCharged: number;
+    }
+  | { ok: false; error: "empty" | "slow_down" | "daily_limit" | "unreadable" | "upgrade_required" };
 
 interface ParseInput {
   text: string;
@@ -68,6 +74,9 @@ export const parseSlip = createServerFn({ method: "POST" })
     const { text, removed } = scrubSlipText(data.text);
     if (text.replace(/\[removed\]/g, "").trim().length < 5) return { ok: false, error: "empty" };
     const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
+    const access = await readAccess(db, context.userId);
+    if (access.plan === "free") return { ok: false, error: "upgrade_required" };
+
     // Every conversion is claimed before any work, whether or not it ends up needing AI.
     const { data: claimed, error: claimError } = await db.rpc(
       "claim_slip_conversion" as never,
@@ -90,10 +99,11 @@ export const parseSlip = createServerFn({ method: "POST" })
 
     let draft = parseSlipText(text);
     let usedAi = false;
+    let creditsCharged = 0;
     if (!draft.legs.length) {
       const { data: allowed, error: aiError } = await db.rpc(
         "claim_slip_ai_read" as never,
-        { p_user: context.userId, p_id: claim.id, p_ai_per_day: SLIP_LIMITS.aiPerDay } as never,
+        { p_user: context.userId, p_id: claim.id, p_ai_per_day: access.aiCap } as never,
       );
       if (aiError) throw aiError;
       if (!(allowed as unknown as boolean)) return { ok: false, error: "daily_limit" };
@@ -104,6 +114,16 @@ export const parseSlip = createServerFn({ method: "POST" })
         .update({ ok: draft.legs.length > 0 } as never)
         .eq("id", claim.id);
       if (!draft.legs.length) return { ok: false, error: "unreadable" };
+      if (access.plan === "payg") {
+        // Charged only after a successful read.
+        const { data: paid, error: chargeError } = await db.rpc(
+          "charge_slip_ai_read" as never,
+          { p_user: context.userId, p_id: claim.id } as never,
+        );
+        if (chargeError) throw chargeError;
+        if (!(paid as unknown as boolean)) return { ok: false, error: "upgrade_required" };
+        creditsCharged = access.price;
+      }
     }
     draft = await matchFixtures(db, draft);
     return {
@@ -111,8 +131,51 @@ export const parseSlip = createServerFn({ method: "POST" })
       draft,
       removed,
       usedAi,
-      aiLeft: Math.max(0, SLIP_LIMITS.aiPerDay - claim.ai_used - (usedAi ? 1 : 0)),
+      aiLeft: Math.max(0, access.aiCap - claim.ai_used - (usedAi ? 1 : 0)),
+      plan: access.plan,
+      creditsCharged,
     };
+  });
+
+export interface SlipAccess {
+  plan: SlipPlan;
+  balance: number;
+  price: number;
+  aiUsed: number;
+  aiCap: number;
+}
+
+async function readAccess(
+  db: Awaited<typeof import("@/integrations/supabase/client.server")>["supabaseAdmin"],
+  userId: string,
+): Promise<SlipAccess> {
+  const { phaseAt } = await import("@/lib/phase");
+  const { data, error } = await db.rpc("slip_access" as never, { p_user: userId } as never);
+  if (error) throw error;
+  const row = data as unknown as {
+    pro: boolean;
+    balance: number;
+    price: number;
+    problem: string | null;
+    ai_used: number;
+  };
+  const paidLive = phaseAt(Date.now()).paidLive;
+  // A member who may not transact cannot spend credits.
+  const plan = slipPlan({ paidLive, pro: row.pro, balance: row.problem ? 0 : row.balance });
+  return {
+    plan,
+    balance: row.balance,
+    price: row.price,
+    aiUsed: row.ai_used,
+    aiCap: aiCapFor(plan),
+  };
+}
+
+export const getSlipAccess = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }): Promise<SlipAccess> => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    return readAccess(supabaseAdmin, context.userId);
   });
 
 async function readWithGemini(text: string): Promise<SlipDraft> {

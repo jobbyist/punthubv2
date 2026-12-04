@@ -35,8 +35,8 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 30 November 2026 (version
-            2026-11-30-r27-launch-day-draw-referral). Draft pending attorney review.
+            <strong>Last Updated:</strong> 4 December 2026 (version
+            2026-12-04-r28-betslip-paid-access). Draft pending attorney review.
           </p>
 
           <Separator className="my-6" />
@@ -119,11 +119,12 @@ function Terms() {
                 reservation expires and the place is released. The Annual Pass is confirmed only
                 after payment is received. Like monthly Puntr Pro, the Annual Pass includes AI
                 actions up to a fair-use limit of 40 a month and 15 a day; past the limit an AI
-                action uses Pay-As-You-Go credits. All other Pro features are not limited [attorney
-                review]. Refunds are covered on the Refunds page. Successful referrals may earn
-                10–30% recurring commission on eligible Puntr Pro subscription revenue under the
-                separate referral programme terms. Commission is not based on bookmaker deposits,
-                stakes, losses or winnings.
+                action uses Pay-As-You-Go credits. Betslip AI reads have their own daily limit (see
+                Betting slips). All other Pro features are not limited [attorney review]. Refunds
+                are covered on the Refunds page. Successful referrals may earn 10–30% recurring
+                commission on eligible Puntr Pro subscription revenue under the separate referral
+                programme terms. Commission is not based on bookmaker deposits, stakes, losses or
+                winnings.
               </li>
               <li>
                 Puntr Pro, Pay-As-You-Go credits (Wallet) and the AI features open on 14 December
@@ -272,7 +273,13 @@ function Terms() {
               limit rules apply) and cannot be edited afterwards; other legs are shown on the slip
               but do not count on your record. Puntr does not check that a bet was placed, does not
               take bets and does not link slips to bookmakers. You can publish up to 20 slips a day.
-              We may remove slips that break these Terms. [attorney review]
+              We may remove slips that break these Terms. Reading a pasted or photographed slip is
+              limited to 3 conversions a minute and 20 in 24 hours. Until 14 December 2026 up to 5
+              of those a day may use our AI assistant. From 14 December 2026, pasted and
+              photographed slips need Puntr Pro (up to 10 AI-assisted reads in 24 hours included,
+              not counted towards other Pro limits) or Pay-As-You-Go credits (3 credits for each
+              successful AI-assisted read; no credits when our own reader is enough or the read
+              fails). Typing a slip in stays free. [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               PuntPoints have no cash value. They cannot be bought, sold or exchanged for money, and

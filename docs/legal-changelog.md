@@ -1,3 +1,9 @@
+## 2026-12-04, betslip converter paid access from 14 December (Terms 2026-12-04-r28-betslip-paid-access)
+
+- **What changed:** from 00:00 SAST on 14 December, pasted and photographed slips need Puntr Pro (10 AI reads in 24 hours) or Pay-As-You-Go credits (3 per successful AI read). Typing a slip in stays free. A plans-and-limits table now shows on Pricing, Wallet, Account and the converter. The unbuilt "AI match preview" and "deep statistics" credit prices were removed from the public price lists; PUNT AI is labelled planned.
+- **Pages:** `/terms` and `/refunds` (English and Afrikaans), `/pricing`, `/roadmap`, `/wallet`, `/account`, `/slips`. Terms notice in `20261204151000_terms_notice_betslip_paid_access.sql`, applied when the text deploys.
+- **Review `[attorney review]`:** (1) a feature free until 13 December becomes paid: confirm notice to members is sufficient; (2) Annual Pass buyers get the same 10 reads a day, outside the 40 a month fair-use cap; (3) a Pro member past 10 reads cannot buy more with credits that day; (4) confirm the refunds wording.
+
 ## 2026-12-04, betslip converter rate limits and unpaid Gemini disclosure (Privacy 2026-12-04-slip-converter)
 
 - **What changed:** the converter now allows 3 conversions a minute, 20 in 24 hours and 5 AI-assisted reads in 24 hours per member. Every conversion is logged (time, source, text length, AI used; no slip text). Firecrawl and Gemini calls, refused since 28 November, are restored on free plans.

@@ -63,7 +63,8 @@ function Refunds() {
             payment is duplicated, a completed payment is not reflected in your Wallet, or the
             amount appears incorrect, contact support@puntr.co.za from your account email and
             include the PayFast transaction reference. We will investigate the payment and correct
-            or refund it where appropriate under the terms shown at checkout and applicable law.
+            or refund it where appropriate under the terms shown at checkout and applicable law. An
+            AI betslip read uses 3 credits only when the read succeeds. [attorney review]
           </p>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             Puntr Pro is a monthly subscription at the price shown at checkout. You can cancel

@@ -1,0 +1,29 @@
+/** Betslip converter limits and prices: the single source for the server and for every price table. */
+export const SLIP_LIMITS = {
+  perMinute: 3,
+  perDay: 20,
+  /** AI reads per 24 h before paid features open. */
+  aiPerDay: 5,
+  /** AI reads per 24 h included in Puntr Pro. */
+  proAiPerDay: 10,
+} as const;
+
+/** Credits for one successful AI read on Pay-As-You-Go. Mirrors credit_prices.slip_analysis. */
+export const SLIP_AI_CREDITS = 3;
+/** Credits for one PUNT AI live-web answer. Mirrors credit_prices.punt_ai_live. */
+export const PUNT_AI_CREDITS = 2;
+
+export type SlipPlan = "open" | "pro" | "payg" | "free";
+
+/** Which converter plan applies. Before paid features open, everyone is on the open plan. */
+export function slipPlan(input: { paidLive: boolean; pro: boolean; balance: number }): SlipPlan {
+  if (!input.paidLive) return "open";
+  if (input.pro) return "pro";
+  return input.balance >= SLIP_AI_CREDITS ? "payg" : "free";
+}
+
+export function aiCapFor(plan: SlipPlan): number {
+  if (plan === "pro") return SLIP_LIMITS.proAiPerDay;
+  if (plan === "payg") return SLIP_LIMITS.perDay;
+  return plan === "open" ? SLIP_LIMITS.aiPerDay : 0;
+}
