@@ -710,7 +710,9 @@ Five partner documents (delivered privately, not in the repo) and the implementa
 - [ ] Owner: add `BREVO_API_KEY` in Vercel, send a test, approve copy.
 - [x] 943: PayFast notification fix recorded (live R25 test still pending).
 
-## PUNT AI 1.3.1 plan (drafted 5 December 2026, awaiting approval)
+## PUNT AI 1.3.1 plan (approved 5 December 2026; stages 1-4 shipped, release pending)
+
+- [x] Review findings fix: atomic write-up payment and unlock, notch import, calendar download (PR #597)
 
 Mirrors Admin > Platform Updates. Match write-ups are paid with PAYG credits or within Puntr Pro fair use (owner, 4 December).
 
