@@ -1,6 +1,6 @@
 # Puntr MVP — Launch Scope & Change Log
 
-Last updated: 28 November 2026
+Last updated: 4 December 2026
 
 ## Pre-launch release priorities
 
