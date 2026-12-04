@@ -1,3 +1,9 @@
+## 2026-12-04, strategic partner programme: dashboard, data register and quarantine (Privacy 2026-12-04-partner-portal)
+
+- **What changed:** operators on Sponsored Partner or above with a signed agreement get a dashboard at `/partner` (two-step sign-in, own totals only, views logged). Admins keep a match-data authorisation register, creative requests and account notes. Data sent with an authorisation key goes to a locked quarantine; it does not change fixtures, results or PFIE learning data. Tier "Strategic" renamed to Sponsored Partner; Strategic Data Partner requires a signed authorisation.
+- **Pages:** `/privacy` (English and Afrikaans), notice in `20261204190200_privacy_notice_partner_portal.sql`. Terms, cookies, refunds and affiliate disclosure unchanged (no member-facing change).
+- **Review `[attorney review]`:** (1) the draft match-data authorisation agreement; (2) rights to distribute any PFIE-derived intelligence to operators (the dashboard's intelligence section is off by default); (3) retention, revocation and deletion terms, including data already used if training permission is ever granted (no training path exists); (4) operator staff as data subjects; (5) processor or joint responsible party position for contributed data.
+
 ## 2026-12-04, bookmaker campaign attribution and partnership records (Privacy 2026-12-04-partner-attribution)
 
 - **What changed:** with Affiliate tracking consent, partner events now carry a daily, per-partner hashed key derived from the consent ID (to count unique clickers and remove double taps); directory cards, partner profile views and homepage bookmaker boxes are now counted. With Analytics consent, first and last campaign touch is held in the browser for up to 90 days and stored against a new account. Admins can produce operator reports (totals only, registration counts under 5 masked) and keep partner contacts, contracts, documents and revenue records.

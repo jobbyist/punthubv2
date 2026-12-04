@@ -44,3 +44,19 @@ export function safeDocumentName(name: string): string {
       .slice(-120) || "document"
   );
 }
+
+export type ZipEntry = { name: string; folder: string; bytes: Uint8Array };
+
+/**
+ * Files from an unpacked ZIP, filed by the first path segment that names a known folder; anything else goes
+ * to `fallback`. Directory entries, hidden files and macOS metadata are skipped.
+ */
+export function zipEntries(files: Record<string, Uint8Array>, fallback: string): ZipEntry[] {
+  const known = new Set<string>(DOCUMENT_FOLDERS.map((f) => f.id));
+  return Object.entries(files).flatMap(([path, bytes]) => {
+    const parts = path.split("/");
+    const name = parts.pop() ?? "";
+    if (!name || name.startsWith(".") || parts.includes("__MACOSX")) return [];
+    return [{ name, bytes, folder: parts.find((p) => known.has(p)) ?? fallback }];
+  });
+}

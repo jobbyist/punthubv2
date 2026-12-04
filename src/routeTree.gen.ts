@@ -30,6 +30,7 @@ import { Route as JoinRouteImport } from './routes/join'
 import { Route as LeaderboardRouteImport } from './routes/leaderboard'
 import { Route as LeaderboardsRouteImport } from './routes/leaderboards'
 import { Route as LiveScoresRouteImport } from './routes/live-scores'
+import { Route as PartnerRouteImport } from './routes/partner'
 import { Route as PracticeRouteImport } from './routes/practice'
 import { Route as PredictionsRouteImport } from './routes/predictions'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -111,6 +112,7 @@ import { Route as ApiCronSyntheticDecisionsDailyRouteImport } from './routes/api
 import { Route as ApiCronSyntheticRunRouteImport } from './routes/api.cron.synthetic-run'
 import { Route as ApiCronTeamBadgesRouteImport } from './routes/api.cron.team-badges'
 import { Route as ApiNewsroomCoverSlugRouteImport } from './routes/api.newsroom-cover.$slug'
+import { Route as ApiPartnerIngestRouteImport } from './routes/api.partner.ingest'
 import { Route as ApiPayfastItnRouteImport } from './routes/api.payfast.itn'
 
 const IndexRoute = IndexRouteImport.update({
@@ -216,6 +218,11 @@ const LeaderboardsRoute = LeaderboardsRouteImport.update({
 const LiveScoresRoute = LiveScoresRouteImport.update({
   id: '/live-scores',
   path: '/live-scores',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnerRoute = PartnerRouteImport.update({
+  id: '/partner',
+  path: '/partner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PracticeRoute = PracticeRouteImport.update({
@@ -632,6 +639,11 @@ const ApiNewsroomCoverSlugRoute = ApiNewsroomCoverSlugRouteImport.update({
   path: '/api/newsroom-cover/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPartnerIngestRoute = ApiPartnerIngestRouteImport.update({
+  id: '/api/partner/ingest',
+  path: '/api/partner/ingest',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPayfastItnRoute = ApiPayfastItnRouteImport.update({
   id: '/api/payfast/itn',
   path: '/api/payfast/itn',
@@ -660,6 +672,7 @@ export interface FileRoutesByFullPath {
   '/leaderboard': typeof LeaderboardRoute
   '/leaderboards': typeof LeaderboardsRoute
   '/live-scores': typeof LiveScoresRoute
+  '/partner': typeof PartnerRoute
   '/practice': typeof PracticeRoute
   '/predictions': typeof PredictionsRoute
   '/pricing': typeof PricingRoute
@@ -741,6 +754,7 @@ export interface FileRoutesByFullPath {
   '/api/cron/synthetic-run': typeof ApiCronSyntheticRunRoute
   '/api/cron/team-badges': typeof ApiCronTeamBadgesRoute
   '/api/newsroom-cover/$slug': typeof ApiNewsroomCoverSlugRoute
+  '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
 }
 export interface FileRoutesByTo {
@@ -765,6 +779,7 @@ export interface FileRoutesByTo {
   '/leaderboard': typeof LeaderboardRoute
   '/leaderboards': typeof LeaderboardsRoute
   '/live-scores': typeof LiveScoresRoute
+  '/partner': typeof PartnerRoute
   '/practice': typeof PracticeRoute
   '/predictions': typeof PredictionsRoute
   '/pricing': typeof PricingRoute
@@ -846,6 +861,7 @@ export interface FileRoutesByTo {
   '/api/cron/synthetic-run': typeof ApiCronSyntheticRunRoute
   '/api/cron/team-badges': typeof ApiCronTeamBadgesRoute
   '/api/newsroom-cover/$slug': typeof ApiNewsroomCoverSlugRoute
+  '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
 }
 export interface FileRoutesById {
@@ -871,6 +887,7 @@ export interface FileRoutesById {
   '/leaderboard': typeof LeaderboardRoute
   '/leaderboards': typeof LeaderboardsRoute
   '/live-scores': typeof LiveScoresRoute
+  '/partner': typeof PartnerRoute
   '/practice': typeof PracticeRoute
   '/predictions': typeof PredictionsRoute
   '/pricing': typeof PricingRoute
@@ -952,6 +969,7 @@ export interface FileRoutesById {
   '/api/cron/synthetic-run': typeof ApiCronSyntheticRunRoute
   '/api/cron/team-badges': typeof ApiCronTeamBadgesRoute
   '/api/newsroom-cover/$slug': typeof ApiNewsroomCoverSlugRoute
+  '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
 }
 export interface FileRouteTypes {
@@ -978,6 +996,7 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/leaderboards'
     | '/live-scores'
+    | '/partner'
     | '/practice'
     | '/predictions'
     | '/pricing'
@@ -1059,6 +1078,7 @@ export interface FileRouteTypes {
     | '/api/cron/synthetic-run'
     | '/api/cron/team-badges'
     | '/api/newsroom-cover/$slug'
+    | '/api/partner/ingest'
     | '/api/payfast/itn'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -1083,6 +1103,7 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/leaderboards'
     | '/live-scores'
+    | '/partner'
     | '/practice'
     | '/predictions'
     | '/pricing'
@@ -1164,6 +1185,7 @@ export interface FileRouteTypes {
     | '/api/cron/synthetic-run'
     | '/api/cron/team-badges'
     | '/api/newsroom-cover/$slug'
+    | '/api/partner/ingest'
     | '/api/payfast/itn'
   id:
     | '__root__'
@@ -1188,6 +1210,7 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/leaderboards'
     | '/live-scores'
+    | '/partner'
     | '/practice'
     | '/predictions'
     | '/pricing'
@@ -1269,6 +1292,7 @@ export interface FileRouteTypes {
     | '/api/cron/synthetic-run'
     | '/api/cron/team-badges'
     | '/api/newsroom-cover/$slug'
+    | '/api/partner/ingest'
     | '/api/payfast/itn'
   fileRoutesById: FileRoutesById
 }
@@ -1294,6 +1318,7 @@ export interface RootRouteChildren {
   LeaderboardRoute: typeof LeaderboardRoute
   LeaderboardsRoute: typeof LeaderboardsRoute
   LiveScoresRoute: typeof LiveScoresRoute
+  PartnerRoute: typeof PartnerRoute
   PracticeRoute: typeof PracticeRoute
   PredictionsRoute: typeof PredictionsRoute
   PricingRoute: typeof PricingRoute
@@ -1374,6 +1399,7 @@ export interface RootRouteChildren {
   ApiCronSyntheticRunRoute: typeof ApiCronSyntheticRunRoute
   ApiCronTeamBadgesRoute: typeof ApiCronTeamBadgesRoute
   ApiNewsroomCoverSlugRoute: typeof ApiNewsroomCoverSlugRoute
+  ApiPartnerIngestRoute: typeof ApiPartnerIngestRoute
   ApiPayfastItnRoute: typeof ApiPayfastItnRoute
 }
 
@@ -1524,6 +1550,13 @@ declare module '@tanstack/react-router' {
       path: '/live-scores'
       fullPath: '/live-scores'
       preLoaderRoute: typeof LiveScoresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partner': {
+      id: '/partner'
+      path: '/partner'
+      fullPath: '/partner'
+      preLoaderRoute: typeof PartnerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/practice': {
@@ -2093,6 +2126,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiNewsroomCoverSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/partner/ingest': {
+      id: '/api/partner/ingest'
+      path: '/api/partner/ingest'
+      fullPath: '/api/partner/ingest'
+      preLoaderRoute: typeof ApiPartnerIngestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/payfast/itn': {
       id: '/api/payfast/itn'
       path: '/api/payfast/itn'
@@ -2137,6 +2177,7 @@ const rootRouteChildren: RootRouteChildren = {
   LeaderboardRoute: LeaderboardRoute,
   LeaderboardsRoute: LeaderboardsRoute,
   LiveScoresRoute: LiveScoresRoute,
+  PartnerRoute: PartnerRoute,
   PracticeRoute: PracticeRoute,
   PredictionsRoute: PredictionsRoute,
   PricingRoute: PricingRoute,
@@ -2218,6 +2259,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCronSyntheticRunRoute: ApiCronSyntheticRunRoute,
   ApiCronTeamBadgesRoute: ApiCronTeamBadgesRoute,
   ApiNewsroomCoverSlugRoute: ApiNewsroomCoverSlugRoute,
+  ApiPartnerIngestRoute: ApiPartnerIngestRoute,
   ApiPayfastItnRoute: ApiPayfastItnRoute,
 }
 export const routeTree = rootRouteImport

@@ -36,3 +36,5 @@ legal pages in the same PR. The owner and counsel approve afterwards, so each ch
 Supabase (database, sign-in, Realtime to admins; Ireland), Vercel (hosting), Resend via the Lovable email gateway (transactional email and partner application delivery), PayFast by Network (current payment processor; South Africa), and Google only when a member chooses Google sign-in. Ozow is planned but not yet integrated.way
 (email), Google (only when a member chooses Google sign-in), API-Sports (fixtures and results; no personal data).
 X/Twitter sign-in is **not** enabled (decision, 29 October 2026).
+
+- Partner dashboard (`/partner`), match-data authorisation register and quarantine: `/privacy` (business partners paragraph). Intelligence distribution rights not established `[attorney review]`.

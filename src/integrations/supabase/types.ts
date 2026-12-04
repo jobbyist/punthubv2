@@ -224,6 +224,213 @@ export type Database = {
         }
         Relationships: []
       }
+      creative_requests: {
+        Row: {
+          billing: string
+          brief: string
+          campaign_id: string | null
+          created_at: string
+          delivery_date: string | null
+          files: string
+          formats: string
+          id: string
+          partner_id: string
+          quote_approved_on: string | null
+          quote_zar: number | null
+          status: string
+          title: string
+          updated_at: string
+          usage_rights: string
+        }
+        Insert: {
+          billing?: string
+          brief?: string
+          campaign_id?: string | null
+          created_at?: string
+          delivery_date?: string | null
+          files?: string
+          formats?: string
+          id?: string
+          partner_id: string
+          quote_approved_on?: string | null
+          quote_zar?: number | null
+          status?: string
+          title: string
+          updated_at?: string
+          usage_rights?: string
+        }
+        Update: {
+          billing?: string
+          brief?: string
+          campaign_id?: string | null
+          created_at?: string
+          delivery_date?: string | null
+          files?: string
+          formats?: string
+          id?: string
+          partner_id?: string
+          quote_approved_on?: string | null
+          quote_zar?: number | null
+          status?: string
+          title?: string
+          updated_at?: string
+          usage_rights?: string
+        }
+        Relationships: []
+      }
+      data_authorizations: {
+        Row: {
+          agreement_document_id: string | null
+          agreement_version: string
+          allow_combine: boolean
+          allow_commercial: boolean
+          allow_derived: boolean
+          allow_evaluation: boolean
+          allow_ingest: boolean
+          allow_normalise: boolean
+          allow_redistribution: boolean
+          allow_retention_after: boolean
+          allow_training: boolean
+          authorised_purposes: string
+          created_at: string
+          data_categories: string[]
+          data_provider: string
+          data_source: string
+          effective_date: string | null
+          expiry_date: string | null
+          id: string
+          partner_id: string
+          permitted_fields: string[]
+          redistribution_restrictions: string
+          retention_days: number | null
+          revocation_reason: string
+          revoked_at: string | null
+          rights_evidence: string
+          status: string
+          territory: string
+          updated_at: string
+        }
+        Insert: {
+          agreement_document_id?: string | null
+          agreement_version?: string
+          allow_combine?: boolean
+          allow_commercial?: boolean
+          allow_derived?: boolean
+          allow_evaluation?: boolean
+          allow_ingest?: boolean
+          allow_normalise?: boolean
+          allow_redistribution?: boolean
+          allow_retention_after?: boolean
+          allow_training?: boolean
+          authorised_purposes?: string
+          created_at?: string
+          data_categories?: string[]
+          data_provider: string
+          data_source: string
+          effective_date?: string | null
+          expiry_date?: string | null
+          id?: string
+          partner_id: string
+          permitted_fields?: string[]
+          redistribution_restrictions?: string
+          retention_days?: number | null
+          revocation_reason?: string
+          revoked_at?: string | null
+          rights_evidence?: string
+          status?: string
+          territory?: string
+          updated_at?: string
+        }
+        Update: {
+          agreement_document_id?: string | null
+          agreement_version?: string
+          allow_combine?: boolean
+          allow_commercial?: boolean
+          allow_derived?: boolean
+          allow_evaluation?: boolean
+          allow_ingest?: boolean
+          allow_normalise?: boolean
+          allow_redistribution?: boolean
+          allow_retention_after?: boolean
+          allow_training?: boolean
+          authorised_purposes?: string
+          created_at?: string
+          data_categories?: string[]
+          data_provider?: string
+          data_source?: string
+          effective_date?: string | null
+          expiry_date?: string | null
+          id?: string
+          partner_id?: string
+          permitted_fields?: string[]
+          redistribution_restrictions?: string
+          retention_days?: number | null
+          revocation_reason?: string
+          revoked_at?: string | null
+          rights_evidence?: string
+          status?: string
+          territory?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      partner_interactions: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          done: boolean
+          due_date: string | null
+          happened_on: string
+          id: string
+          kind: string
+          partner_id: string
+          summary: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          done?: boolean
+          due_date?: string | null
+          happened_on?: string
+          id?: string
+          kind: string
+          partner_id: string
+          summary: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          done?: boolean
+          due_date?: string | null
+          happened_on?: string
+          id?: string
+          kind?: string
+          partner_id?: string
+          summary?: string
+        }
+        Relationships: []
+      }
+      partner_users: {
+        Row: {
+          created_at: string
+          disabled_at: string | null
+          partner_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          disabled_at?: string | null
+          partner_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          disabled_at?: string | null
+          partner_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       partnership_profiles: {
         Row: {
           account_manager: string | null
@@ -238,6 +445,9 @@ export type Database = {
           next_action: string
           objectives: string[]
           partner_id: string
+          portal_analytics: boolean
+          portal_intelligence: boolean
+          portal_reports: boolean
           proposed_value_zar: number | null
           stage: string
           tier: string
@@ -256,6 +466,9 @@ export type Database = {
           next_action?: string
           objectives?: string[]
           partner_id: string
+          portal_analytics?: boolean
+          portal_intelligence?: boolean
+          portal_reports?: boolean
           proposed_value_zar?: number | null
           stage?: string
           tier?: string
@@ -274,6 +487,9 @@ export type Database = {
           next_action?: string
           objectives?: string[]
           partner_id?: string
+          portal_analytics?: boolean
+          portal_intelligence?: boolean
+          portal_reports?: boolean
           proposed_value_zar?: number | null
           stage?: string
           tier?: string
@@ -8750,6 +8966,12 @@ export type Database = {
       }
     }
     Functions: {
+      admin_data_batches: { Args: { p_partner: string }; Returns: Json }
+      admin_issue_ingest_key: { Args: { p_authorization: string }; Returns: string }
+      admin_link_partner_user: { Args: { p_partner: string; p_email: string }; Returns: undefined }
+      admin_purge_partner_data: { Args: { p_authorization: string }; Returns: number }
+      partner_ingest: { Args: { p_key_hash: string; p_records: Json }; Returns: Json }
+      partner_portal: { Args: { p_from: string; p_to: string }; Returns: Json }
       admin_partner_report: {
         Args: {
           p_campaign?: string
