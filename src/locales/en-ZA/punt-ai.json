@@ -225,5 +225,6 @@
       "completed": "Completed",
       "cancelled": "Cancelled"
     }
-  }
+  },
+  "writing": "Writing from {{sources}}…"
 }

@@ -225,5 +225,6 @@
       "completed": "Voltooi",
       "cancelled": "Gekanselleer"
     }
-  }
+  },
+  "writing": "Skryf uit {{sources}}…"
 }
