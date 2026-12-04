@@ -39,6 +39,20 @@ Owner instruction (4 Dec 2026): record gaps after each prompt; address them all 
 | G2-16 | Low | Directory | Profiles show the website as plain text; there is no tracked official-site link for non-partners. | Open |
 | G2-17 | Low | Directory | Default order uses third-party popularity (Semrush, October 2026, top 20); it needs a refresh schedule and an on-page statement that order is not paid. | Open |
 
+## Prompt 3: partnership programme and rate card
+
+| ID | Severity | Area | Gap | Status |
+|---|---|---|---|---|
+| G3-01 | High | Commercial | Featured, reserved, homepage, section, sponsored article, landing page, fair display rotation and partner report products are priced but not built. | Open |
+| G3-02 | High | Legal | Advertising Terms are a draft: attorney approval, registered entity details and VAT status needed. [attorney review] | Open |
+| G3-03 | High | Licensing | Confirm whether affiliate or revenue-share income needs provincial board registration or approval. [attorney review] | Open |
+| G3-04 | Medium | Legal copy | Update /affiliate-disclosure and /terms when featured, sponsorship or sponsored content go live; publish the editorial independence policy. | Open |
+| G3-05 | Medium | Commercial | No insertion order or order template, booking record or invoice process. | Open |
+| G3-06 | Medium | Process | partners@puntr.co.za handling, quarterly listing checks and the proposed five-day correction response are not set up or verified. | Open |
+| G3-07 | Medium | Commercial | Existing accepted affiliate programme terms are not yet reconciled with the new framework. | Open |
+| G3-08 | Medium | Regulatory | Monitor DTIC advertising norms and draft Online Gambling Policy before terms longer than the pilot. [attorney review] | Open |
+| G3-09 | Low | Pricing | Labour cost, hours and list prices are assumptions awaiting owner confirmation. | Open |
+
 ## Correction to prompt 1
 
 The one recorded 'homepage' banner click (1xBet) may have happened on any page: the global banner labels every page 'homepage' (G2-04).
