@@ -1,3 +1,9 @@
+## 2026-12-04, PUNT AI v1 and OpenRouter planned (documentation only, no notice version change)
+
+- **What changed:** nothing in the product. PFIE documentation v3 records the owner's decision to capture PUNT AI chat history and analytics for admin and PFIE learning, and a planned OpenRouter answer path. Neither is built or enabled.
+- **Pages:** none yet. Required before either is switched on: privacy notice wording and a new consent notice version (today's learning pipeline excludes free text), plus processor and cross-border wording for OpenRouter and its model providers.
+- **Review `[attorney review]`:** (1) lawful basis, scrubbing, retention and deletion for chat text; (2) OpenRouter as a new operator and onward model providers.
+
 ## 2026-12-04, paid features live, analytics, email providers (Terms 2026-12-04-r30-paid-features-live, Privacy 2026-12-04-email-providers)
 
 - **What changed:** credits and Puntr Pro features work from 4 December (not 14 December). New: advanced tipster analytics (Pro, or 2 credits per tipster per day) built from public picks; public Pro badge. Pro custom alerts and early access are no longer advertised. Credits and Pro are sold only to members able to use them. Admins can route emails through Brevo (new processor, used only if selected and configured) or Resend, and send member campaigns. New login pop-ups record when a member saw one.
