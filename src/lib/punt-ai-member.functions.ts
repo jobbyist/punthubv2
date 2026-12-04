@@ -14,6 +14,7 @@ import {
   PUNT_AI_MONTHLY_CEILING_USD,
   scrubPuntAiMessage,
 } from "./punt-ai.logic";
+import { PUNT_AI_ACTIONS, proWouldCostLess } from "./punt-ai-actions";
 import { buildPuntAiPrompts, type PromptFixture } from "./punt-ai-prompts";
 
 type Ctx = { userId: string; supabase: SupabaseClient };
@@ -144,7 +145,24 @@ export const getPuntAiHome = createServerFn({ method: "POST" })
       Boolean(paused) ||
       hasActivePlayRestriction(restrictions.data ?? [], now);
 
+    // Paid credits spent on PUNT AI in 30 days; a founder's 30 free monthly credits are left out.
+    const [recent, founder] = await Promise.all([
+      db
+        .from("punt_ai_usage")
+        .select("credits_charged")
+        .eq("user_id", userId)
+        .eq("status", "completed")
+        .gte("created_at", new Date(now.getTime() - 30 * 86_400_000).toISOString())
+        .limit(2000),
+      db.from("profiles").select("founding_number").eq("id", userId).maybeSingle(),
+    ]);
+    const spent = (recent.data ?? []).reduce((sum, r) => sum + Number(r.credits_charged ?? 0), 0);
+    const paidSpent = spent - (founder.data?.founding_number ? 30 : 0);
+
     return {
+      quiet: restricted,
+      pickedFixtureIds: [...mineIds],
+      proCheaper: proWouldCostLess(paidSpent),
       noticeAccepted:
         consent.data?.granted === true &&
         consent.data.notice_version === PUNT_AI_CHAT_NOTICE_VERSION,
@@ -287,6 +305,23 @@ export const deletePuntAiHistory = createServerFn({ method: "POST" })
     return { ok: !error };
   });
 
+/** Counts an action shown or pressed under an answer. No member, question or match is recorded. */
+export const trackPuntAiAction = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: unknown) =>
+    z
+      .object({ action: z.enum(PUNT_AI_ACTIONS), kind: z.enum(["cta_shown", "cta_click"]) })
+      .parse(input),
+  )
+  .handler(async ({ data }) => {
+    const { error } = await (
+      await admin()
+    )
+      .from("punt_ai_events")
+      .insert({ user_id: null, kind: data.kind, action: data.action });
+    return { ok: !error };
+  });
+
 export const trackPuntAiUpgradeClick = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
@@ -312,7 +347,7 @@ export const adminPuntAiOverview = createServerFn({ method: "POST" })
         .limit(10000),
       db
         .from("punt_ai_events")
-        .select("kind, score, comment, created_at")
+        .select("kind, score, comment, action, created_at")
         .gte("created_at", since)
         .order("created_at", { ascending: false })
         .limit(10000),
@@ -352,6 +387,11 @@ export const adminPuntAiOverview = createServerFn({ method: "POST" })
         (score) =>
           (events.data ?? []).filter((e) => e.kind === "feedback" && e.score === score).length,
       ),
+      actions: PUNT_AI_ACTIONS.map((action) => {
+        const of = (kind: string) =>
+          (events.data ?? []).filter((e) => e.kind === kind && e.action === action).length;
+        return { action, shown: of("cta_shown"), clicks: of("cta_click") };
+      }),
       comments: (events.data ?? [])
         .filter((e) => e.kind === "feedback" && e.comment)
         .slice(0, 8)

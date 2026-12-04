@@ -87,7 +87,11 @@
     "usage": "Usage this month",
     "quality": "Quality, money and safety",
     "feedback": "Check-ins: spot on / okay / not helpful",
-    "comments": "Latest comments"
+    "comments": "Latest comments",
+    "actions": "Actions under answers (this month)",
+    "action": "Action",
+    "shown": "Shown",
+    "pressed": "Pressed"
   },
   "hero": {
     "title": "What are we breaking down?",
@@ -304,5 +308,20 @@
         "body": "No tips and no certain outcomes. PUNT AI can be wrong."
       }
     }
+  },
+  "action": {
+    "makePick": "Make your pick",
+    "openMatch": "Open match room",
+    "followTeam": "Follow {{team}}",
+    "calendar": "Add kick-off to calendar",
+    "topUp": "Top up credits",
+    "comparePro": "Compare Puntr Pro",
+    "share": "Share answer",
+    "invite": "Invite a friend",
+    "dismiss": "Hide these actions",
+    "followed": "Following {{team}}",
+    "failed": "That did not save. Please try again.",
+    "copied": "Answer copied",
+    "shareNote": "From PUNT AI on puntr.co.za. It can be wrong: check the sources. No betting tips. 18+. Helpline 0800 006 008."
   }
 }

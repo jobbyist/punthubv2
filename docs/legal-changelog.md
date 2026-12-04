@@ -4,6 +4,12 @@
 - **Pages:** `/terms` (English and Afrikaans). `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure`: nothing needed.
 - **Review `[attorney review]`:** (1) whether "Confidence Score" and "Leans <team>" could be read as a tip; (2) Afrikaans.
 
+## 2026-12-05, PUNT AI 1.3.1 stage 2: actions under answers (Privacy 2026-12-05-punt-ai-131-actions)
+
+- **What changed:** up to two fixed-rule buttons under an answer (pick, match, follow, calendar file, top up, compare Pro, share, invite). Shown/pressed are counted without account, question or match. None during a break, self-exclusion, pause or after a gambling-harm message. "Compare Puntr Pro" appears only when paid credits used in 30 days would have cost at least a month of Pro.
+- **Pages:** `/privacy` (English and Afrikaans). `/terms`, `/cookies`, `/refunds`, `/affiliate-disclosure`: nothing needed.
+- **Review `[attorney review]`:** (1) upgrade and top-up buttons based on the member's own usage; (2) Afrikaans.
+
 ## 2026-12-05, PUNT AI 1.3.1 stage 1: match chat and tab (Cookies page wording)
 
 - **What changed:** new PUNT AI match sheet, quick questions, tab behaviour and `/punt-ai` page. The browser now also stores where a member dragged the tab (`puntr:punt-ai:notch-position`). No new data leaves the device and no new processor.

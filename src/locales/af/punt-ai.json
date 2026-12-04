@@ -87,7 +87,11 @@
     "usage": "Gebruik hierdie maand",
     "quality": "Gehalte, geld en veiligheid",
     "feedback": "Terugvoer: kolskoot / redelik / nie nuttig nie",
-    "comments": "Jongste kommentaar"
+    "comments": "Jongste kommentaar",
+    "actions": "Aksies onder antwoorde (hierdie maand)",
+    "action": "Aksie",
+    "shown": "Gewys",
+    "pressed": "Gedruk"
   },
   "hero": {
     "title": "Wat gaan ons ontleed?",
@@ -304,5 +308,20 @@
         "body": "Geen wenke en geen sekere uitslae nie. PUNT AI kan verkeerd wees."
       }
     }
+  },
+  "action": {
+    "makePick": "Maak jou keuse",
+    "openMatch": "Maak wedstrydkamer oop",
+    "followTeam": "Volg {{team}}",
+    "calendar": "Voeg aftrap by kalender",
+    "topUp": "Laai krediete",
+    "comparePro": "Vergelyk Puntr Pro",
+    "share": "Deel antwoord",
+    "invite": "Nooi 'n vriend",
+    "dismiss": "Versteek hierdie aksies",
+    "followed": "Jy volg nou {{team}}",
+    "failed": "Dit is nie gestoor nie. Probeer weer.",
+    "copied": "Antwoord gekopieer",
+    "shareNote": "Van PUNT AI op puntr.co.za. Dit kan verkeerd wees: gaan die bronne na. Geen weddenskapwenke nie. 18+. Hulplyn 0800 006 008."
   }
 }

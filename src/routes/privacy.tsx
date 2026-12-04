@@ -237,8 +237,8 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 5 December 2026 (version 2026-12-05-email-automations). Draft
-          pending attorney review.
+          <strong>Last updated:</strong> 5 December 2026 (version 2026-12-05-punt-ai-131-actions).
+          Draft pending attorney review.
         </p>
 
         <section>
@@ -361,8 +361,8 @@ function Privacy() {
             We may also send automatic emails. If you confirm your email address but do not finish
             creating your account, we may send you one reminder to finish. If you ticked marketing,
             we may send one email each about making your first pick and following teams, and emails
-            about big matches that a person at Puntr approves first. We do not send promotional email
-            to members on a break or self-excluded. We record what was sent. [attorney review]
+            about big matches that a person at Puntr approves first. We do not send promotional
+            email to members on a break or self-excluded. We record what was sent. [attorney review]
           </p>
         </section>
 
@@ -446,8 +446,12 @@ function Privacy() {
             improve PUNT AI. We record that you asked, when, the language, which model answered, how
             long it took, credits charged, whether it worked, any rating you give, and when you open
             a &quot;your numbers&quot; card, see or press an upgrade prompt, see a gambling-harm
-            message or delete your history. A copy of the chat is also kept in your browser. We
-            check for words that suggest gambling harm and reply with the helpline instead of an AI
+            message or delete your history. We also count which next-step buttons under answers
+            (such as &quot;Make your pick&quot; or &quot;Top up credits&quot;) are shown and
+            pressed; those counts are stored without your account, question or match. Which buttons
+            appear is set by fixed rules on your plan, balance, picks, followed teams and our record
+            of credits used, not by an AI. A copy of the chat is also kept in your browser. We check
+            for words that suggest gambling harm and reply with the helpline instead of an AI
             answer. [attorney review]
           </p>
         </section>

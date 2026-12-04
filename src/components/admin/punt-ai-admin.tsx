@@ -97,6 +97,27 @@ export function PuntAiAdmin() {
           </dl>
         </section>
       ))}
+      <section className="border border-border p-4">
+        <h3 className="mb-3 text-sm font-bold">{t("admin.actions")}</h3>
+        <table className="tnum w-full text-sm">
+          <thead>
+            <tr className="text-left text-xs text-muted-foreground">
+              <th className="py-1 font-medium">{t("admin.action")}</th>
+              <th className="py-1 text-right font-medium">{t("admin.shown")}</th>
+              <th className="py-1 text-right font-medium">{t("admin.pressed")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.actions.map((row) => (
+              <tr key={row.action} className="border-t border-border">
+                <td className="py-1">{t(`action.${row.action}`, { team: "…" })}</td>
+                <td className="py-1 text-right">{row.shown}</td>
+                <td className="py-1 text-right">{row.clicks}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
       <PuntAiImprovements />
       {data.comments.length > 0 && (
         <section>

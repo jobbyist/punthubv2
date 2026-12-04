@@ -208,8 +208,8 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 5 Desember 2026 (weergawe 2026-12-05-email-automations). Konsep
-          wat op hersiening deur 'n prokureur wag.
+          <strong>Laas bygewerk:</strong> 5 Desember 2026 (weergawe 2026-12-05-punt-ai-131-actions).
+          Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 
         <section>
@@ -426,9 +426,13 @@ export function PrivacyAf() {
             teken aan dat jy gevra het, wanneer, die taal, watter model geantwoord het, hoe lank dit
             geneem het, krediete gehef, of dit gewerk het, enige gradering, en wanneer jy 'n
             &quot;jou syfers&quot;-kaart oopmaak, 'n opgraderingsaansporing sien of druk, 'n
-            dobbelskade-boodskap sien of jou geskiedenis uitvee. 'n Kopie van die gesprek word ook
-            in jou blaaier gehou. Ons kyk vir woorde wat op dobbelskade dui en antwoord dan met die
-            hulplyn in plaas van 'n KI-antwoord. [attorney review]
+            dobbelskade-boodskap sien of jou geskiedenis uitvee. Ons tel ook watter
+            volgende-stap-knoppies onder antwoorde gewys en gedruk word; daardie tellings word
+            sonder jou rekening, vraag of wedstryd gestoor. Watter knoppies verskyn, word deur vaste
+            reëls op jou plan, balans, keuses, gevolgde spanne en ons rekord van gebruikte krediete
+            bepaal, nie deur 'n KI nie. 'n Kopie van die gesprek word ook in jou blaaier gehou. Ons
+            kyk vir woorde wat op dobbelskade dui en antwoord dan met die hulplyn in plaas van 'n
+            KI-antwoord. [attorney review]
           </p>
         </section>
 
