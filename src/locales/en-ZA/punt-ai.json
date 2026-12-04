@@ -354,5 +354,18 @@
     "label": "Advertisement",
     "dismiss": "Close advertisement",
     "terms": "Ad · 18+ · T&Cs apply"
-  }
+  },
+  "threads": "Your match chats",
+  "walkthrough": {
+    "title": "How PUNT AI works",
+    "ask": "Ask about a match, a team or a competition.",
+    "check": "Open the sources and check them. PUNT AI can be wrong.",
+    "decide": "Make your own pick. PUNT AI gives no betting tips.",
+    "done": "Got it"
+  },
+  "card": {
+    "share": "Share this answer as an image",
+    "footer": "AI-generated, can be wrong. Not a betting tip. 18+. T&Cs apply. Helpline 0800 006 008. puntr.co.za"
+  },
+  "again": "Try again"
 }

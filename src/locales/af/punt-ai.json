@@ -354,5 +354,18 @@
     "label": "Advertensie",
     "dismiss": "Sluit advertensie",
     "terms": "Advertensie · 18+ · Bepalings en voorwaardes geld"
-  }
+  },
+  "threads": "Jou wedstrydgesprekke",
+  "walkthrough": {
+    "title": "Hoe PUNT AI werk",
+    "ask": "Vra oor 'n wedstryd, 'n span of 'n kompetisie.",
+    "check": "Maak die bronne oop en gaan hulle na. PUNT AI kan verkeerd wees.",
+    "decide": "Maak jou eie keuse. PUNT AI gee geen wedwenke nie.",
+    "done": "Reg so"
+  },
+  "card": {
+    "share": "Deel hierdie antwoord as 'n prent",
+    "footer": "Deur KI geskep, kan verkeerd wees. Nie 'n wedwenk nie. 18+. Bepalings en voorwaardes geld. Hulplyn 0800 006 008. puntr.co.za"
+  },
+  "again": "Probeer weer"
 }

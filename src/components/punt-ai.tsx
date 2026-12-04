@@ -45,6 +45,14 @@ import {
   trackPuntAiInsight,
   trackPuntAiUpgradeClick,
 } from "@/lib/punt-ai-member.functions";
+import {
+  MatchThreads,
+  ResearchSkeleton,
+  RetryButton,
+  ShareCardButton,
+  Walkthrough,
+} from "@/components/punt-ai-extras";
+import { matchThreads, PUNT_AI_RETRYABLE } from "@/lib/punt-ai-extras";
 import type { InsightPrompt, PuntAiPrompt } from "@/lib/punt-ai-prompts";
 import { askPuntAi, type PuntAiStreamEvent } from "@/lib/punt-ai.functions";
 
@@ -65,6 +73,9 @@ type Msg = {
   question?: string;
   /** Set on messages in a match thread. */
   matchId?: string | undefined;
+  match?: PuntAiMatch | undefined;
+  /** The question to ask again after a failure that cost nothing. */
+  retry?: string | undefined;
   followups?: string[];
   /** A gambling-harm reply. */
   quiet?: boolean | undefined;
@@ -284,13 +295,15 @@ export function PuntAI() {
   }, [messages, typing, pending, open]);
 
   const matchId = match?.id;
-  const add = (message: Msg) => setMessages((current) => [...current, { ...message, matchId }]);
+  const add = (message: Msg) =>
+    setMessages((current) => [...current, { ...message, matchId, match: match ?? undefined }]);
   const thread = matchId ? messages.filter((m) => m.matchId === matchId) : messages;
 
   const send = useCallback(
     async (value: string, confirmed = false) => {
       const text = value.trim();
-      const say = (message: Msg) => setMessages((current) => [...current, { ...message, matchId }]);
+      const say = (message: Msg) =>
+        setMessages((current) => [...current, { ...message, matchId, match: match ?? undefined }]);
       if (!text || typing) return;
       if (!isSignedIn) {
         void navigate({ to: "/join" });
@@ -352,16 +365,20 @@ export function PuntAI() {
         } else {
           if (result.code === "notice_required")
             setHome((current) => (current ? { ...current, noticeAccepted: false } : current));
-          say({ role: "ai", text: t(`error.${result.code}`) });
+          say({
+            role: "ai",
+            text: t(`error.${result.code}`),
+            retry: PUNT_AI_RETRYABLE.includes(result.code) ? text : undefined,
+          });
         }
       } catch (error) {
         console.error("PUNT AI request failed", error);
-        say({ role: "ai", text: t("error.unavailable") });
+        say({ role: "ai", text: t("error.unavailable"), retry: text });
       } finally {
         setTyping(false);
       }
     },
-    [typing, isSignedIn, navigate, language, t, messages, matchId],
+    [typing, isSignedIn, navigate, language, t, messages, matchId, match],
   );
 
   // A question sent from elsewhere (a match drawer) is asked once the chat is ready for it.
@@ -520,6 +537,9 @@ export function PuntAI() {
           </div>
         )}
 
+        {!match && ready && <MatchThreads matches={matchThreads(messages)} onOpen={setMatch} />}
+        {isSignedIn && ready && home && <Walkthrough />}
+
         {thread.length === 0 && !match && ready && (
           <PromptList
             prompts={isSignedIn ? prompts : generic}
@@ -590,8 +610,20 @@ export function PuntAI() {
                       ))}
                     </div>
                   )}
+                {message.retry && index === thread.length - 1 && (
+                  <RetryButton
+                    disabled={typing}
+                    onRetry={() => void send(message.retry as string)}
+                  />
+                )}
                 {message.usageId && (
                   <div className="mt-3 flex justify-end gap-2">
+                    {message.mode === "live_web" && !message.quiet && (
+                      <ShareCardButton
+                        answer={message.text}
+                        sources={(message.sources ?? []).map((s) => s.domain ?? s.title)}
+                      />
+                    )}
                     {([1, -1] as const).map((value) => (
                       <button
                         key={value}
@@ -668,6 +700,7 @@ export function PuntAI() {
             </span>
           </div>
         )}
+        {typing && <ResearchSkeleton />}
         {pending && (
           <div className="border-2 border-primary bg-background p-4 text-sm">
             <p>{t("confirm.body", { cost: pending.cost, balance: pending.balance })}</p>
