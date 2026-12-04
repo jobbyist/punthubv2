@@ -1,3 +1,8 @@
+## 2026-12-04, member upload fix and admin Internal Docs folders (no notice version change)
+
+- **What changed:** three database upload rules called a function members may not run, so signed-in file uploads (any bucket), community post media and reactions failed. They now use a caller-only helper with the same eligibility test. The admin Internal Docs tab gained folders, search and multi-file upload.
+- **Pages:** no Terms, Privacy, Cookies, Refunds or Affiliate disclosure text changed. Nothing new is collected or promised.
+
 ## 2026-12-04, ad audience gating and offshore licence note (no notice version change)
 
 - **What changed:** (1) The sign-up box on bookmaker profiles now follows the same rules as other units: hidden from Puntr Pro members and members on a break, with the shared 18+ confirmation. (2) Every 1xBet unit now says it holds a Curaçao licence only. (3) The disclosure no longer says all partner copy and images are partner-approved.
