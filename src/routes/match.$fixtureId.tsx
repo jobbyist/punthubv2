@@ -118,7 +118,7 @@ function Match() {
           : null;
 
   return (
-    <AppShell>
+    <AppShell showAffiliateBanner={false}>
       <Link to="/discover" className="text-sm text-muted-foreground hover:text-foreground">
         ← {t("back")}
       </Link>

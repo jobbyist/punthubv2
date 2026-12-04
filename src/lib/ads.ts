@@ -190,3 +190,9 @@ export function withAdBreaks<T>(
   });
   return out;
 }
+
+/** Ledger placement for the site-wide banner: the section it was shown on, e.g. "newsroom-banner". */
+export function bannerPlacement(path: string): string {
+  const section = (path.split("/")[1] ?? "").toLowerCase().replace(/[^a-z0-9-]/g, "");
+  return section ? `${section.slice(0, 33)}-banner` : "homepage";
+}

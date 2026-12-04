@@ -5,6 +5,7 @@ import {
   OVERLAY_MAX_PER_SESSION,
   OVERLAY_MIN_GAP_MS,
   adsAllowedOn,
+  bannerPlacement,
   overlayDue,
   parseOverlayState,
   pickAdUnit,
@@ -127,6 +128,11 @@ describe("interstitial frequency cap", () => {
 });
 
 describe("helpers", () => {
+  it("names the banner placement after the section shown", () => {
+    expect(bannerPlacement("/")).toBe("homepage");
+    expect(bannerPlacement("/newsroom/some-story")).toBe("newsroom-banner");
+    expect(bannerPlacement(`/${"x".repeat(80)}`)).toMatch(/^[a-z0-9-]{1,40}$/);
+  });
   it("gives a stable roll per seed", () => {
     expect(slotRoll("newsroom-1")).toBe(slotRoll("newsroom-1"));
     expect(slotRoll("a")).toBeGreaterThanOrEqual(0);
