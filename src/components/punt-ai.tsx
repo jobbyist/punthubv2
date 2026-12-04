@@ -6,6 +6,7 @@ import {
   Database,
   ExternalLink,
   Newspaper,
+  RefreshCw,
   ShieldCheck,
   Table2,
   ThumbsDown,
@@ -18,10 +19,12 @@ import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 
+import { PuntAiFeedback } from "@/components/punt-ai-feedback";
 import { PuntAiLogo, PuntAiMark } from "@/components/punt-ai-logo";
+import { PuntAiText } from "@/components/punt-ai-text";
 import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
-import { openPuntAi, PUNT_AI_OPEN_EVENT } from "@/lib/punt-ai-events";
+import { openPuntAi, PUNT_AI_OPEN_EVENT, type PuntAiOpenDetail } from "@/lib/punt-ai-events";
 import {
   acceptPuntAiNotice,
   deletePuntAiHistory,
@@ -48,12 +51,19 @@ type Msg = {
   upgrade?: boolean;
   /** A "your numbers" card worked out by Puntr, not an AI answer. */
   own?: boolean;
+  question?: string;
+  followups?: string[];
   fresh?: boolean;
 };
 
 const NOTCH_KEY = "puntr:punt-ai:notch-dismissed";
 const historyKey = (userId: string) => `puntr:punt-ai:history:${userId}`;
 const MAX_STORED = 60;
+/** The check-in appears after the second answer, then every fourth, and not twice in three days. */
+const FEEDBACK_KEY = "puntr:punt-ai:feedback";
+const FEEDBACK_FIRST = 2;
+const FEEDBACK_EVERY = 4;
+const FEEDBACK_QUIET_MS = 3 * 86_400_000;
 
 function readStore(key: string): string | null {
   try {
@@ -120,7 +130,9 @@ function Reveal({ text, animate }: { text: string; animate: boolean }) {
     const timer = window.setTimeout(() => setLength((n) => n + 6), 16);
     return () => window.clearTimeout(timer);
   }, [length, text]);
-  return <div className="whitespace-pre-wrap">{text.slice(0, length)}</div>;
+  return (
+    <PuntAiText text={text} limit={length >= text.length ? Number.MAX_SAFE_INTEGER : length} />
+  );
 }
 
 export function PuntAI() {
@@ -140,6 +152,10 @@ export function PuntAI() {
   const [pending, setPending] = useState<{ text: string; cost: number; balance: number } | null>(
     null,
   );
+  const [queued, setQueued] = useState<string | null>(null);
+  const [askFeedback, setAskFeedback] = useState(false);
+  const [syncing, setSyncing] = useState(false);
+  const answered = useRef(0);
   const endRef = useRef<HTMLDivElement>(null);
   const loadedFor = useRef<string | null>(null);
   const available = enabled || isAdmin;
@@ -178,25 +194,61 @@ export function PuntAI() {
 
   const loadHome = useCallback(() => {
     setHomeFailed(false);
+    setSyncing(true);
     void getPuntAiHome()
-      .then(setHome)
-      .catch(() => setHomeFailed(true));
+      .then((next) => {
+        setHome(next);
+        // A purchase or upgrade clears any earlier "needs credits" state.
+        if (next.plan !== "credits" || next.balance > 0)
+          setMessages((current) =>
+            current.some((m) => m.upgrade)
+              ? current.map((m) => (m.upgrade ? { ...m, upgrade: false } : m))
+              : current,
+          );
+        setPending((current) =>
+          current && next.plan === "credits" ? { ...current, balance: next.balance } : null,
+        );
+      })
+      .catch(() => setHomeFailed(true))
+      .finally(() => setSyncing(false));
   }, []);
 
   useEffect(() => {
     setHome(null);
   }, [user?.id]);
 
+  // Plan and balance stay in step with the wallet: on open, on return to the tab (for example from checkout),
+  // and every 20 seconds while a credits member has the chat open.
+  const onCredits = home?.plan === "credits";
   useEffect(() => {
-    if (open && isSignedIn) loadHome();
+    if (!open || !isSignedIn) return;
+    loadHome();
+    const refresh = () => {
+      if (document.visibilityState === "visible") loadHome();
+    };
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
   }, [open, isSignedIn, user?.id, loadHome]);
 
   useEffect(() => {
+    if (!open || !isSignedIn || !onCredits) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") loadHome();
+    }, 20_000);
+    return () => window.clearInterval(timer);
+  }, [open, isSignedIn, onCredits, loadHome]);
+
+  useEffect(() => {
     const onOpen = (event: Event) => {
-      const question = (event as CustomEvent<{ question?: string }>).detail?.question;
+      const { question, send: sendNow } = (event as CustomEvent<PuntAiOpenDetail>).detail ?? {};
       writeStore(NOTCH_KEY, null);
       setNotchHidden(false);
       if (question) setInput(question);
+      if (question && sendNow) setQueued(question);
       setOpen(true);
     };
     window.addEventListener(PUNT_AI_OPEN_EVENT, onOpen);
@@ -220,9 +272,14 @@ export function PuntAI() {
       if (!confirmed) add({ role: "user", text });
       setInput("");
       setPending(null);
+      setAskFeedback(false);
       setTyping(true);
+      const history = messages
+        .filter((m) => m.role === "ai" && m.question)
+        .slice(-3)
+        .map((m) => ({ question: m.question as string, answer: m.text.slice(0, 8_000) }));
       try {
-        const result = await askPuntAi({ data: { message: text, language, confirmed } });
+        const result = await askPuntAi({ data: { message: text, language, confirmed, history } });
         if (result.ok) {
           add({
             role: "ai",
@@ -232,8 +289,17 @@ export function PuntAI() {
             notice: result.notice,
             creditsCharged: result.creditsCharged,
             usageId: result.usageId,
+            question: text,
+            followups: result.followups,
             fresh: true,
           });
+          answered.current += 1;
+          const since = Date.now() - Number(readStore(FEEDBACK_KEY) ?? 0);
+          if (
+            (answered.current - FEEDBACK_FIRST) % FEEDBACK_EVERY === 0 &&
+            since > FEEDBACK_QUIET_MS
+          )
+            setAskFeedback(true);
           if (result.balance !== null) {
             const balance = result.balance;
             setHome((current) => (current ? { ...current, balance } : current));
@@ -258,8 +324,17 @@ export function PuntAI() {
         setTyping(false);
       }
     },
-    [typing, isSignedIn, navigate, language, t],
+    [typing, isSignedIn, navigate, language, t, messages],
   );
+
+  // A question sent from elsewhere (a match drawer) is asked once the chat is ready for it.
+  useEffect(() => {
+    if (!queued || !open || typing) return;
+    if (isSignedIn && !home) return;
+    if (isSignedIn && home && !home.noticeAccepted) return;
+    setQueued(null);
+    void send(queued);
+  }, [queued, open, typing, isSignedIn, home, send]);
 
   const rate = (index: number, usageId: string, rating: 1 | -1) => {
     setMessages((current) => current.map((m, i) => (i === index ? { ...m, rating } : m)));
@@ -275,6 +350,7 @@ export function PuntAI() {
     }
     if (user?.id) writeStore(historyKey(user.id), null);
     setMessages([]);
+    setAskFeedback(false);
   };
 
   const accept = async () => {
@@ -305,17 +381,14 @@ export function PuntAI() {
   return (
     <>
       {!notchHidden && !open && (
-        <div className="fixed right-0 top-1/2 z-45 flex w-11 -translate-y-1/2 flex-col bg-ink text-ink-foreground shadow-lift">
+        <div className="fixed right-0 top-1/2 z-45 flex w-7 -translate-y-1/2 flex-col bg-ink text-ink-foreground shadow-lift">
           <button
             type="button"
             onClick={() => setOpen(true)}
             aria-label={t("notch.open")}
-            className="group flex flex-col items-center gap-3 border-l-4 border-primary py-4 transition-colors hover:bg-ink/90"
+            className="grid h-11 place-items-center border-l-2 border-primary transition-colors hover:bg-ink/90"
           >
-            <PuntAiMark className="size-7 transition-transform group-hover:scale-110 motion-reduce:transform-none" />
-            <span className="font-display text-xs font-extrabold uppercase tracking-[0.2em] [writing-mode:vertical-rl]">
-              Punt AI
-            </span>
+            <PuntAiMark className="size-5" />
           </button>
           <button
             type="button"
@@ -324,9 +397,9 @@ export function PuntAI() {
               setNotchHidden(true);
             }}
             aria-label={t("notch.dismiss")}
-            className="grid h-8 place-items-center border-l-4 border-t border-primary border-t-ink-foreground/20 text-ink-foreground/70 hover:text-ink-foreground"
+            className="grid h-6 place-items-center border-l-2 border-t border-primary border-t-ink-foreground/20 text-ink-foreground/60 hover:text-ink-foreground"
           >
-            <X className="size-3.5" />
+            <X className="size-3" />
           </button>
         </div>
       )}
@@ -354,6 +427,18 @@ export function PuntAI() {
                 <div className="flex items-center justify-between gap-2">
                   <PuntAiLogo onInk />
                   <div className="flex">
+                    {isSignedIn && (
+                      <button
+                        type="button"
+                        onClick={loadHome}
+                        disabled={syncing}
+                        aria-label={t("refresh")}
+                        title={t("refresh")}
+                        className="grid size-10 place-items-center text-ink-foreground/70 hover:text-ink-foreground"
+                      >
+                        <RefreshCw className={`size-4 ${syncing ? "animate-spin" : ""}`} />
+                      </button>
+                    )}
                     {isSignedIn && messages.length > 0 && (
                       <button
                         type="button"
@@ -457,7 +542,7 @@ export function PuntAI() {
                               {t("sources")}
                             </p>
                             <div className="flex flex-wrap gap-2">
-                              {message.sources.map((source) => (
+                              {message.sources.map((source, sourceIndex) => (
                                 <a
                                   key={source.url}
                                   href={source.url}
@@ -469,7 +554,14 @@ export function PuntAI() {
                                   }
                                   className="inline-flex items-center gap-1 border border-border px-2 py-1 text-[11px] font-medium hover:border-primary hover:text-primary"
                                 >
-                                  {source.title}
+                                  {message.mode === "live_web" && (
+                                    <span className="font-bold text-primary">
+                                      [{sourceIndex + 1}]
+                                    </span>
+                                  )}
+                                  <span className="max-w-[14rem] truncate">
+                                    {source.domain ?? source.title.replace(/[*#]/g, "")}
+                                  </span>
                                   {source.url.startsWith("http") && (
                                     <ExternalLink className="size-3" />
                                   )}
@@ -478,6 +570,23 @@ export function PuntAI() {
                             </div>
                           </div>
                         )}
+                        {index === messages.length - 1 &&
+                          message.followups &&
+                          message.followups.length > 0 && (
+                            <div className="mt-3 flex flex-col items-start gap-2">
+                              {message.followups.map((followup) => (
+                                <button
+                                  key={followup}
+                                  type="button"
+                                  disabled={typing}
+                                  onClick={() => void send(followup)}
+                                  className="border border-primary px-3 py-2 text-left text-xs font-semibold hover:bg-primary hover:text-primary-foreground"
+                                >
+                                  {followup.replace(/[*#]/g, "")}
+                                </button>
+                              ))}
+                            </div>
+                          )}
                         {message.usageId && (
                           <div className="mt-3 flex justify-end gap-2">
                             {([1, -1] as const).map((value) => (
@@ -541,6 +650,14 @@ export function PuntAI() {
                       </button>
                     </div>
                   </div>
+                )}
+                {askFeedback && !typing && (
+                  <PuntAiFeedback
+                    onDone={() => {
+                      writeStore(FEEDBACK_KEY, String(Date.now()));
+                      setAskFeedback(false);
+                    }}
+                  />
                 )}
                 {needsNotice && (
                   <div className="border-2 border-ink bg-background p-4 text-sm">

@@ -9,6 +9,7 @@ import {
   PUNT_AI_CHAT_NOTICE_VERSION,
   PUNT_AI_DAILY_CEILING_USD,
   PUNT_AI_MONTHLY_CEILING_USD,
+  scrubPuntAiMessage,
 } from "./punt-ai.logic";
 import { buildPuntAiPrompts, type PromptFixture } from "./punt-ai-prompts";
 
@@ -206,6 +207,36 @@ export const ratePuntAi = createServerFn({ method: "POST" })
     return { ok: !error };
   });
 
+export const submitPuntAiFeedback = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: unknown) =>
+    z
+      .object({
+        score: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+        comment: z.string().trim().max(500).default(""),
+      })
+      .parse(input),
+  )
+  .handler(async ({ data, context }) => {
+    const { userId } = context as unknown as Ctx;
+    const db = await admin();
+    const dayAgo = new Date(Date.now() - 86_400_000).toISOString();
+    const { count } = await db
+      .from("punt_ai_events")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", userId)
+      .eq("kind", "feedback")
+      .gte("created_at", dayAgo);
+    if ((count ?? 0) >= 5) return { ok: true };
+    const { error } = await db.from("punt_ai_events").insert({
+      user_id: userId,
+      kind: "feedback",
+      score: data.score,
+      comment: data.comment ? scrubPuntAiMessage(data.comment) : null,
+    });
+    return { ok: !error };
+  });
+
 /** Deletes the server copies; the browser copy is cleared by the caller. */
 export const deletePuntAiHistory = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -213,6 +244,8 @@ export const deletePuntAiHistory = createServerFn({ method: "POST" })
     const { userId } = context as unknown as Ctx;
     const db = await admin();
     const { error } = await db.from("punt_ai_messages").delete().eq("user_id", userId);
+    // Written feedback goes with the chats; the score stays as an anonymous-in-use rating.
+    if (!error) await db.from("punt_ai_events").update({ comment: null }).eq("user_id", userId);
     if (!error)
       await db.from("punt_ai_events").insert({ user_id: userId, kind: "history_deleted" });
     return { ok: !error };
@@ -241,7 +274,12 @@ export const adminPuntAiOverview = createServerFn({ method: "POST" })
         .select("user_id, status, credits_charged, rating, latency_ms")
         .gte("created_at", since)
         .limit(10000),
-      db.from("punt_ai_events").select("kind").gte("created_at", since).limit(10000),
+      db
+        .from("punt_ai_events")
+        .select("kind, score, comment, created_at")
+        .gte("created_at", since)
+        .order("created_at", { ascending: false })
+        .limit(10000),
       db
         .from("api_call_events")
         .select("estimated_cost_usd")
@@ -274,6 +312,14 @@ export const adminPuntAiOverview = createServerFn({ method: "POST" })
       historyDeletions: count("history_deleted"),
       insightViews: count("insight_view"),
       storedChats: stored.count ?? 0,
+      feedback: [3, 2, 1].map(
+        (score) =>
+          (events.data ?? []).filter((e) => e.kind === "feedback" && e.score === score).length,
+      ),
+      comments: (events.data ?? [])
+        .filter((e) => e.kind === "feedback" && e.comment)
+        .slice(0, 8)
+        .map((e) => ({ score: Number(e.score), comment: String(e.comment) })),
     };
   });
 

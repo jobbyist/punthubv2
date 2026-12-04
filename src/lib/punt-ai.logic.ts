@@ -1,7 +1,7 @@
 export const PUNT_AI_MAX_MESSAGE_CHARS = 1_000;
 export const PUNT_AI_LIVE_CREDIT_COST = 2;
 /** The data notice a member accepts before their first PUNT AI question. */
-export const PUNT_AI_CHAT_NOTICE_VERSION = "2026-12-04-punt-ai-v2";
+export const PUNT_AI_CHAT_NOTICE_VERSION = "2026-12-04-punt-ai-v3";
 
 export function normalizePuntAiQuestion(value: string): string {
   return value
@@ -10,20 +10,6 @@ export function normalizePuntAiQuestion(value: string): string {
     .toLowerCase()
     .replace(/\s+/g, " ")
     .slice(0, PUNT_AI_MAX_MESSAGE_CHARS);
-}
-
-/** Puntr's stored fixtures, results and tables are the default source; live web is for external updates. */
-export function needsPuntAiLiveWeb(value: string): boolean {
-  const text = value.toLowerCase();
-  if (
-    /\b(table|standings|fixtures|schedule|today'?s matches|recent results)\b/.test(text) &&
-    !/\b(injury|injured|suspension|transfer|breaking|news|line[- ]?up|starting eleven)\b/.test(text)
-  ) {
-    return false;
-  }
-  return /\b(latest|breaking|news|injury|injured|suspension|transfer|line[- ]?up|starting eleven|weather|live score|live now|what happened|rumou?rs?|press conference|official announcement)\b/i.test(
-    value,
-  );
 }
 
 export function isPuntAiOddsQuestion(value: string): boolean {
@@ -68,7 +54,7 @@ export const PUNT_AI_HARM_ANSWER: Record<PuntAiLanguage, string> = {
 export function puntAiVoice(language: PuntAiLanguage): string {
   return [
     language === "af" ? "Answer in clear Afrikaans." : "Answer in South African English.",
-    "Voice: casual and South African, with a little humour and sarcasm and real confidence about football.",
+    "Voice: a casual South African football mate, with a little humour and sarcasm and real confidence about football.",
     "Joke about football only, never about the member, their money, losses or betting.",
     "Confidence is never certainty about an outcome. Give no betting tips, staking advice or odds.",
     "Cover football only. For any other sport or subject, say briefly that you only cover football for now.",

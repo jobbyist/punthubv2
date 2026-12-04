@@ -35,7 +35,7 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 4 December 2026 (version 2026-12-04-punt-ai-v2). Draft
+            <strong>Last Updated:</strong> 4 December 2026 (version 2026-12-04-punt-ai-v3). Draft
             pending attorney review.
           </p>
 

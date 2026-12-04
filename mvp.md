@@ -52,6 +52,13 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 4 December 2026 (PUNT AI v3, production readiness)
+
+- Owner tested v2 and switched PUNT AI off. Football questions are now researched on verified external sources with citations; Puntr data personalises.
+- Chat formatting with real bold and italics and emojis, follow-up chips, conversation context, feedback check-ins, plan and credit auto-sync with a refresh button.
+- Smaller edge tab; "Ask PUNT AI" in every match's Deep Analytics drawer.
+- Planned: wire Confidence Score, Algorithmic Read and Model Analysis to the same research framework; odds comparison from 11 December; release pop-up, Newsroom article, email and promo reel once PUNT AI is live.
+
 ### 4 December 2026 (PUNT AI v2)
 
 - New PUNT AI mark and logo, redesigned edge tab, chat and admin tab.
