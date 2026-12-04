@@ -18,6 +18,13 @@ import { withExtractCache, withSearchCache } from "@/lib/parallel/cached";
 import { STANDINGS_LAUNCH_KEYS } from "@/lib/pfie/standings";
 import {
   containsPuntAiPrivateContext,
+  hasActivePlayRestriction,
+  PUNT_AI_HARM_ANSWER,
+  puntAiAccess,
+  puntAiOverCeiling,
+  puntAiVoice,
+  showsPuntAiHarmSigns,
+  type PuntAiLanguage,
   isPuntAiOddsQuestion,
   needsPuntAiLiveWeb,
   normalizePuntAiQuestion,
@@ -38,8 +45,13 @@ type AskPuntAiResult =
       notice?: string;
       creditsCharged: number;
       balance: number | null;
+      usageId?: string;
     }
-  | { ok: false; code: "not_launched" | "rate_limited" | "account_restricted" | "unavailable" };
+  | { ok: false; code: "confirm_required" | "upgrade_required"; cost: number; balance: number }
+  | {
+      ok: false;
+      code: "not_launched" | "switched_off" | "rate_limited" | "account_restricted" | "unavailable";
+    };
 
 type ContextBundle = { text: string; sources: AiSource[] };
 
@@ -217,27 +229,40 @@ async function loadPuntrContext(db: SupabaseClient, now: Date): Promise<ContextB
   return { text: sections.join("\n\n").slice(0, 14_000), sources };
 }
 
+/** Answers from Puntr's stored data. Parallel first (two tries); Gemini only when every Parallel try has failed. */
 async function generateInternalAnswer(
   safeMessage: string,
   context: ContextBundle,
   env: NodeJS.ProcessEnv,
+  language: PuntAiLanguage,
 ): Promise<{ answer: string; model: string }> {
-  if (!env["GEMINI_API_KEY"]?.trim())
-    throw new Error("Gemini is not configured for internal-data answers.");
   const claim = await createQuotaClaim("punt-ai:internal");
-  const provider = guardLlm(createGemini(env["GEMINI_API_KEY"]!.trim()), claim);
-  const configured = parseModelList(env["PFIE_GEMINI_MODELS"] ?? DEFAULT_PFIE_MODELS.join(","));
-  const models = configured.models.filter((model) => model.startsWith("gemini-"));
-  const router = createModelRouter(provider, { models });
-  const result = await router.generate({
-    system:
-      SYSTEM_PROMPT +
-      "\nAnswer strictly from the supplied Puntr context and product context. If the answer is not in that context, say what is missing.",
+  const request = {
+    system: `${SYSTEM_PROMPT}\n${puntAiVoice(language)}\nAnswer strictly from the supplied Puntr context and product context. If the answer is not in that context, say what is missing.`,
     prompt: `MEMBER QUESTION:\n${safeMessage}\n\nPUNTR VERIFIED DATA:\n${context.text}\n\nReturn a concise answer. Do not invent external facts.`,
     schema: ANSWER_SCHEMA,
-    temperature: 0.2,
+    temperature: 0.4,
     maxOutputTokens: 900,
+  };
+  const parallelKey = env["PARALLEL_API_KEY"]?.trim();
+  if (parallelKey) {
+    const parallel = guardLlm(createParallelResponses(parallelKey, {}, { effort: "low" }), claim);
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const result = await parallel.generate("parallel-low", request);
+        return { answer: parseAnswer(result.text), model: result.model };
+      } catch (error) {
+        console.warn("PUNT AI Parallel attempt failed", error);
+      }
+    }
+  }
+  const geminiKey = env["GEMINI_API_KEY"]?.trim();
+  if (!geminiKey) throw new Error("No answer provider is available.");
+  const configured = parseModelList(env["PFIE_GEMINI_MODELS"] ?? DEFAULT_PFIE_MODELS.join(","));
+  const router = createModelRouter(guardLlm(createGemini(geminiKey), claim), {
+    models: configured.models.filter((model) => model.startsWith("gemini-")),
   });
+  const result = await router.generate(request);
   return { answer: parseAnswer(result.text), model: result.model };
 }
 
@@ -245,6 +270,7 @@ async function generateLiveAnswer(
   safeMessage: string,
   context: ContextBundle,
   parallelKey: string,
+  language: PuntAiLanguage,
 ): Promise<{ answer: string; model: string; sources: AiSource[] } | null> {
   const claim = await createQuotaClaim("punt-ai:live-web");
   const cache = await createCacheStore();
@@ -299,7 +325,7 @@ async function generateLiveAnswer(
     claim,
   ).generate("parallel-low", {
     system:
-      SYSTEM_PROMPT +
+      `${SYSTEM_PROMPT}\n${puntAiVoice(language)}` +
       "\nUse the live source extracts and Puntr context. Cite live source references as [1], [2] etc. Never cite a source that was not supplied.",
     prompt: `MEMBER QUESTION:\n${safeMessage}\n\nPUNTR VERIFIED DATA:\n${context.text}\n\nLIVE SOURCES:\n${sourceText}\n\nAnswer the question using the strongest available evidence. If sources disagree or do not answer it, say so.`,
     schema: ANSWER_SCHEMA,
@@ -339,7 +365,13 @@ async function writeCache(
 export const askPuntAi = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((input: unknown) =>
-    z.object({ message: z.string().trim().min(1).max(PUNT_AI_MAX_MESSAGE_CHARS) }).parse(input),
+    z
+      .object({
+        message: z.string().trim().min(1).max(PUNT_AI_MAX_MESSAGE_CHARS),
+        language: z.enum(["en", "af"]).default("en"),
+        confirmed: z.boolean().default(false),
+      })
+      .parse(input),
   )
   .handler(async ({ data, context }): Promise<AskPuntAiResult> => {
     const { data: launched, error: launchError } = await context.supabase.rpc("mvp_open");
@@ -349,19 +381,56 @@ export const askPuntAi = createServerFn({ method: "POST" })
     const db = supabaseAdmin as unknown as SupabaseClient;
     const { data: profile, error: profileError } = await db
       .from("profiles")
-      .select("account_type, is_ai_participant, is_banned")
+      .select("account_type, is_ai_participant, is_banned, role, posting_paused_until")
       .eq("id", context.userId)
       .maybeSingle();
     if (profileError || !profile || profile.is_banned || profile.is_ai_participant) {
       return { ok: false, code: "unavailable" };
     }
 
+    // Harm signs come first: free, unmetered and shown even when PUNT AI is switched off.
+    if (showsPuntAiHarmSigns(data.message)) {
+      await db.from("punt_ai_events").insert({ user_id: context.userId, kind: "harm_response" });
+      return {
+        ok: true,
+        answer: PUNT_AI_HARM_ANSWER[data.language],
+        sources: [],
+        mode: "internal",
+        model: "policy",
+        creditsCharged: 0,
+        balance: null,
+      };
+    }
+
+    // Off until the owner switches it on in app_settings; admins can test it meanwhile.
+    const { data: setting } = await db
+      .from("app_settings")
+      .select("value")
+      .eq("key", "punt_ai_enabled")
+      .maybeSingle();
+    if (setting?.value !== "true" && profile.role !== "admin")
+      return { ok: false, code: "switched_off" };
+
+    const now = new Date();
+    const { data: restrictions, error: restrictionError } = await db
+      .from("responsible_play_restrictions")
+      .select("kind, ends_at")
+      .eq("user_id", context.userId)
+      .in("status", ["active", "reinstatement_requested"]);
+    const paused =
+      profile.posting_paused_until && Date.parse(profile.posting_paused_until) > now.getTime();
+    // Fail closed: an unanswered restriction check never opens PUNT AI.
+    if (restrictionError || paused || hasActivePlayRestriction(restrictions ?? [], now))
+      return { ok: false, code: "account_restricted" };
+
     const normalized = normalizePuntAiQuestion(data.message);
     if (containsPuntAiPrivateContext(data.message)) {
       return {
         ok: true,
         answer:
-          "I can't access or disclose personal account, contact, financial or health information. Please use your account settings or contact Puntr support for account-specific help.",
+          data.language === "af"
+            ? "Ek kan nie persoonlike rekening-, kontak-, finansiële of gesondheidsinligting sien of deel nie. Gebruik asseblief jou rekeninginstellings of kontak Puntr-ondersteuning."
+            : "I can't access or disclose personal account, contact, financial or health information. Please use your account settings or contact Puntr support for account-specific help.",
         sources: [],
         mode: "internal",
         model: "policy",
@@ -371,29 +440,28 @@ export const askPuntAi = createServerFn({ method: "POST" })
     }
     const safeMessage = scrubPuntAiMessage(data.message);
     const oddsQuestion = isPuntAiOddsQuestion(data.message);
-    const liveRequested = needsPuntAiLiveWeb(data.message) && !oddsQuestion;
 
-    let mode: AiMode = "internal";
-    let notice: string | undefined;
-    let balance: number | null = null;
-    if (oddsQuestion) {
-      notice =
-        "Automated bookmaker prices are not available in PUNT AI while data-use permissions are being finalised. I can explain the market or discuss odds you enter yourself.";
-    }
-    if (liveRequested) {
-      const [entitlement, balanceResult] = await Promise.all([
-        context.supabase.rpc("has_entitlement", { p_user: context.userId, p_entitlement: "pro" }),
-        context.supabase.rpc("credit_balance", { p_user: context.userId }),
-      ]);
-      balance = typeof balanceResult.data === "number" ? balanceResult.data : 0;
-      const pro = entitlement.data === true || profile.account_type === "pro";
-      if (pro || balance >= PUNT_AI_LIVE_CREDIT_COST) mode = "live_web";
-      else
-        notice =
-          "Live web answers require Pro or 2 credits. This answer uses Puntr's stored data only.";
-    }
+    const [entitlement, balanceResult] = await Promise.all([
+      context.supabase.rpc("has_entitlement", { p_user: context.userId, p_entitlement: "pro" }),
+      context.supabase.rpc("credit_balance", { p_user: context.userId }),
+    ]);
+    const balance: number = typeof balanceResult.data === "number" ? balanceResult.data : 0;
+    const pro = entitlement.data === true || profile.account_type === "pro";
+    const access = puntAiAccess({ pro, balance, confirmed: data.confirmed });
+    if (access.ok === false && access.code === "upgrade_required")
+      await db.from("punt_ai_events").insert({ user_id: context.userId, kind: "upgrade_shown" });
+    if (!access.ok)
+      return { ok: false, code: access.code, cost: PUNT_AI_LIVE_CREDIT_COST, balance };
 
-    const cacheKey = `punt-ai:v1:${mode}:${await sha256(normalized)}`;
+    let mode: AiMode = needsPuntAiLiveWeb(data.message) && !oddsQuestion ? "live_web" : "internal";
+    let notice: string | undefined = oddsQuestion
+      ? data.language === "af"
+        ? "Outomatiese beroepswedderpryse is nie in PUNT AI beskikbaar terwyl datagebruiktoestemmings gefinaliseer word nie."
+        : "Automated bookmaker prices are not available in PUNT AI while data-use permissions are being finalised."
+      : undefined;
+
+    const questionHash = await sha256(`${data.language}:${normalized}`);
+    const cacheKey = `punt-ai:v2:${mode}:${questionHash}`;
     const { data: usageId, error: usageError } = await db.rpc("punt_ai_claim", {
       p_user: context.userId,
       p_mode: mode,
@@ -407,7 +475,6 @@ export const askPuntAi = createServerFn({ method: "POST" })
     }
     if (!usageId) return { ok: false, code: "rate_limited" };
 
-    const now = new Date();
     const { data: cached } = await db
       .from("punt_ai_cache")
       .select("answer, sources, model, mode")
@@ -423,11 +490,10 @@ export const askPuntAi = createServerFn({ method: "POST" })
       if (error) console.warn("PUNT AI usage update failed", error.message);
     };
 
-    const spendLiveCredit = async (): Promise<{
-      charged: number;
-      balance: number | null;
-    } | null> => {
-      const ref = `punt-ai:${await sha256(normalized)}:${Math.floor(now.getTime() / CACHE_TTL_MS)}`;
+    /** Charges only after an answer exists. Pro is included. Null means the debit failed: serve nothing. */
+    const charge = async (): Promise<{ charged: number; balance: number | null } | null> => {
+      if (!access.charge) return { charged: 0, balance };
+      const ref = `punt-ai:${questionHash}:${Math.floor(now.getTime() / CACHE_TTL_MS)}`;
       const { data, error } = await context.supabase.rpc("spend_credits", {
         p_feature: "punt_ai_live",
         p_ref: ref,
@@ -440,131 +506,112 @@ export const askPuntAi = createServerFn({ method: "POST" })
       };
     };
 
-    if (cached && mode === "internal") {
-      await markUsage({ status: "completed", cache_hit: true });
+    /** Chat text is kept only with the member's current opt-in, and only the scrubbed copy. */
+    const remember = async (answer: string) => {
+      const { data: consent } = await db
+        .from("consent_records")
+        .select("granted")
+        .eq("user_id", context.userId)
+        .eq("purpose", "punt_ai_chat")
+        .order("seq", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (consent?.granted !== true) return;
+      const { error } = await db.from("punt_ai_messages").insert({
+        user_id: context.userId,
+        usage_id: usageId,
+        question: safeMessage,
+        answer: scrubPuntAiMessage(answer).slice(0, 6000),
+        language: data.language,
+      });
+      if (error) console.warn("PUNT AI history was not stored", error.message);
+    };
+
+    const deliver = async (
+      answer: { answer: string; sources: AiSource[]; model: string },
+      answerMode: AiMode,
+      cacheHit: boolean,
+    ): Promise<AskPuntAiResult> => {
+      const paid = await charge();
+      if (!paid) {
+        await markUsage({ status: "failed" });
+        return { ok: false, code: "unavailable" };
+      }
+      await markUsage({
+        mode: answerMode,
+        status: "completed",
+        cache_hit: cacheHit,
+        credits_charged: paid.charged,
+        language: data.language,
+        model: answer.model,
+        latency_ms: Date.now() - now.getTime(),
+      });
+      await remember(answer.answer);
       return {
         ok: true,
-        answer: String(cached.answer),
-        sources: (cached.sources ?? []) as AiSource[],
-        mode,
-        model: String(cached.model),
+        ...answer,
+        mode: answerMode,
         ...(notice ? { notice } : {}),
-        creditsCharged: 0,
-        balance,
+        creditsCharged: paid.charged,
+        balance: paid.balance,
+        usageId,
       };
-    }
+    };
 
-    if (cached && mode === "live_web") {
-      const charged = await spendLiveCredit();
-      if (charged) {
-        await markUsage({ status: "completed", cache_hit: true, credits_charged: charged.charged });
-        return {
-          ok: true,
-          answer: String(cached.answer),
-          sources: (cached.sources ?? []) as AiSource[],
-          mode,
-          model: String(cached.model),
-          creditsCharged: charged.charged,
-          balance: charged.balance,
-        };
-      }
-
-      // Never serve a cached live answer without a successful credit debit.
-      // Fall through to the internal cache/generation path instead.
-      await markUsage({
-        mode: "internal",
-        status: "started",
-        cache_hit: false,
-        credits_charged: 0,
-      });
-      mode = "internal";
-      notice =
-        "Live web access could not be charged to your account, so this answer uses Puntr's stored data only.";
-    }
+    const fromRow = (row: { answer: unknown; sources: unknown; model: unknown }) => ({
+      answer: String(row.answer),
+      sources: (row.sources ?? []) as AiSource[],
+      model: String(row.model),
+    });
+    if (cached) return deliver(fromRow(cached), mode, true);
 
     try {
+      const monthStart = `${now.toISOString().slice(0, 7)}-01T00:00:00Z`;
+      const { data: spend, error: spendError } = await db
+        .from("api_call_events")
+        .select("estimated_cost_usd, claimed_at")
+        .like("feature", "punt-ai:%")
+        .gte("claimed_at", monthStart)
+        .limit(10000);
+      if (spendError || puntAiOverCeiling(spend ?? [], now)) {
+        console.warn("PUNT AI spend ceiling reached or unreadable", spendError?.message);
+        await markUsage({ status: "failed" });
+        return { ok: false, code: "unavailable" };
+      }
       const env = process.env;
       const contextBundle = await loadPuntrContext(db, now);
-      let generated: { answer: string; model: string; sources: AiSource[] };
-      if (mode === "live_web" && env["PARALLEL_API_KEY"]?.trim()) {
-        let live: Awaited<ReturnType<typeof generateLiveAnswer>> = null;
-        try {
-          live = await generateLiveAnswer(
-            safeMessage,
-            contextBundle,
-            env["PARALLEL_API_KEY"]!.trim(),
-          );
-        } catch (error) {
-          console.warn("PUNT AI live-web path unavailable; falling back to Puntr data", error);
-        }
+      if (mode === "live_web") {
+        const key = env["PARALLEL_API_KEY"]?.trim();
+        const live = key
+          ? await generateLiveAnswer(safeMessage, contextBundle, key, data.language).catch(
+              (error: unknown) => {
+                console.warn("PUNT AI live-web path unavailable; using Puntr data", error);
+                return null;
+              },
+            )
+          : null;
         if (live) {
-          const charged = await spendLiveCredit();
-          if (charged) {
-            generated = live;
-            await writeCache(
-              db,
-              cacheKey,
-              mode,
-              generated.answer,
-              generated.sources,
-              generated.model,
-              now,
-            );
-            await markUsage({
-              status: "completed",
-              cache_hit: false,
-              credits_charged: charged.charged,
-            });
-            return {
-              ok: true,
-              answer: generated.answer,
-              sources: generated.sources,
-              mode,
-              model: generated.model,
-              creditsCharged: charged.charged,
-              balance: charged.balance,
-            };
-          }
+          await writeCache(db, cacheKey, mode, live.answer, live.sources, live.model, now);
+          return deliver(live, "live_web", false);
         }
         notice =
-          "Live sources or account credit were unavailable, so this answer uses Puntr's stored data only.";
-        mode = "internal";
-      } else if (mode === "live_web") {
-        notice = "Live web is temporarily unavailable. This answer uses Puntr's stored data only.";
+          data.language === "af"
+            ? "Regstreekse bronne is nie beskikbaar nie, daarom gebruik hierdie antwoord net Puntr se gestoorde data."
+            : "Live sources are unavailable, so this answer uses Puntr's stored data only.";
         mode = "internal";
       }
 
-      const internalCacheKey = `punt-ai:v1:internal:${await sha256(normalized)}`;
-      const internalCached =
-        cacheKey === internalCacheKey
-          ? cached
-          : (
-              await db
-                .from("punt_ai_cache")
-                .select("answer, sources, model")
-                .eq("cache_key", internalCacheKey)
-                .gt("expires_at", now.toISOString())
-                .maybeSingle()
-            ).data;
-      if (internalCached) {
-        generated = {
-          answer: String(internalCached.answer),
-          model: String(internalCached.model),
-          sources: (internalCached.sources ?? []) as AiSource[],
-        };
-        await markUsage({ mode: "internal", status: "completed", cache_hit: true });
-        return {
-          ok: true,
-          ...generated,
-          mode: "internal",
-          ...(notice ? { notice } : {}),
-          creditsCharged: 0,
-          balance,
-        };
-      }
+      const internalCacheKey = `punt-ai:v2:internal:${questionHash}`;
+      const { data: stored } = await db
+        .from("punt_ai_cache")
+        .select("answer, sources, model")
+        .eq("cache_key", internalCacheKey)
+        .gt("expires_at", now.toISOString())
+        .maybeSingle();
+      if (stored) return deliver(fromRow(stored), "internal", true);
 
-      const internal = await generateInternalAnswer(safeMessage, contextBundle, env);
-      generated = { ...internal, sources: contextBundle.sources };
+      const internal = await generateInternalAnswer(safeMessage, contextBundle, env, data.language);
+      const generated = { ...internal, sources: contextBundle.sources };
       await writeCache(
         db,
         internalCacheKey,
@@ -574,15 +621,7 @@ export const askPuntAi = createServerFn({ method: "POST" })
         generated.model,
         now,
       );
-      await markUsage({ mode: "internal", status: "completed", cache_hit: false });
-      return {
-        ok: true,
-        ...generated,
-        mode: "internal",
-        ...(notice ? { notice } : {}),
-        creditsCharged: 0,
-        balance,
-      };
+      return deliver(generated, "internal", false);
     } catch (error) {
       await markUsage({ status: "failed" });
       if (error instanceof AllModelsFailed)
