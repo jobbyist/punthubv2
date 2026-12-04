@@ -63,7 +63,7 @@ export function kickoffCalendar(m: {
     "PRODID:-//Puntr//PUNT AI//EN",
     "BEGIN:VEVENT",
     `UID:${m.id}@puntr.co.za`,
-    `DTSTAMP:${stamp(start)}`,
+    `DTSTAMP:${stamp(new Date())}`,
     `DTSTART:${stamp(start)}`,
     `DTEND:${stamp(new Date(start.getTime() + 2 * 3_600_000))}`,
     `SUMMARY:${clean(`${m.home} vs ${m.away}`)}`,
@@ -73,5 +73,5 @@ export function kickoffCalendar(m: {
   ].join("\r\n");
 }
 
-/** A sponsored card follows the 3rd answer of a visit and the 8th: every 5th after the first, two at most. */
+/** A sponsored card follows the 3rd and the 8th answer of a visit, and no others. */
 export const sponsorFollows = (answer: number) => answer === 3 || answer === 8;
