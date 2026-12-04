@@ -4,7 +4,7 @@ alter table public.punt_ai_events drop constraint if exists punt_ai_events_kind_
 alter table public.punt_ai_events add constraint punt_ai_events_kind_check
   check (kind in ('upgrade_shown', 'upgrade_click', 'harm_response', 'history_deleted', 'insight_view', 'feedback', 'cta_shown', 'cta_click'));
 
-insert into public.notice_versions (purpose, version, published_at, url) values
+insert into public.notice_versions (kind, version, effective_at, url) values
   ('privacy', '2026-12-05-punt-ai-131-actions', now(), '/privacy')
 on conflict do nothing;
 
