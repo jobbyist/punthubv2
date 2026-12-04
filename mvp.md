@@ -2,6 +2,13 @@
 
 Last updated: 4 December 2026
 
+## Bookmaker directory and advertising inventory audit, prompt 2 of 6 (4 December 2026)
+
+- Audit only: no listing, placement, schema or tracking change. Deliverables (directory audit, inventory catalogue, placement map, inventory JSON) were handed to the owner and are not stored in the repo.
+- 44 listings (A 26, B 0, C 2, D 3, E 13); 13 existing placements (P01 to P13).
+- Gaps from every prompt in the pack are kept in `docs/analytics/bookmaker-pack-gap-register.md` and will be addressed after prompt 6 (owner, 4 December 2026).
+- Platform Updates task: `c53e9c3e-d596-4bbe-b6c8-c05d26448425`.
+
 ## Pre-launch release priorities
 
 The MVP remains focused on stabilising the existing Puntr product and making PFIE dependable before the 1 December 2026 launch. PUNT AI feature implementation is deferred to the post-MVP phase.
