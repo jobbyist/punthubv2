@@ -36,7 +36,8 @@ export function AffiliateDisclosureAf() {
           aanvaar. Advertensies word nie gewys aan iemand wat nie bevestig het dat hulle 18+ is nie,
           of wat op 'n blaaskans is nie. Elke vennootbanier, -kaart, -teksskakel en
           volskermadvertensie is gemerk &quot;Geborg&quot; of &quot;Advertensie&quot;. Puntr
-          Pro-lede blaai sonder advertensies.
+          Pro-lede blaai sonder advertensies. Geen vennootbanier of volskermadvertensie word op
+          aanmeld-, rekening-, betaal-, hulp- of regsbladsye gewys nie.
         </p>
         <p>
           Sommige belonings wat jy met PuntPoints kan inruil, word deur vennote befonds. Geborgde

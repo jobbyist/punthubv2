@@ -4,7 +4,7 @@ import {
   EMPTY_OVERLAY_STATE,
   OVERLAY_MAX_PER_SESSION,
   OVERLAY_MIN_GAP_MS,
-  overlayAllowedOn,
+  adsAllowedOn,
   overlayDue,
   parseOverlayState,
   pickAdUnit,
@@ -95,7 +95,7 @@ describe("interstitial frequency cap", () => {
       false,
     );
   });
-  it("never shows on sign-up, payment, legal or help pages", () => {
+  it("shows no banner or interstitial on sign-up, payment, legal or help pages", () => {
     for (const p of [
       "/join",
       "/pricing",
@@ -103,12 +103,17 @@ describe("interstitial frequency cap", () => {
       "/admin",
       "/responsible-play",
       "/terms",
+      "/privacy",
+      "/cookies",
+      "/refunds",
+      "/affiliate-disclosure",
+      "/support",
       "/auth/callback",
     ]) {
-      expect(overlayAllowedOn(p)).toBe(false);
+      expect(adsAllowedOn(p)).toBe(false);
     }
-    expect(overlayAllowedOn("/newsroom")).toBe(true);
-    expect(overlayAllowedOn("/teams")).toBe(true);
+    expect(adsAllowedOn("/newsroom")).toBe(true);
+    expect(adsAllowedOn("/teams")).toBe(true);
   });
   it("parses stored state defensively", () => {
     expect(parseOverlayState("not json")).toEqual(EMPTY_OVERLAY_STATE);

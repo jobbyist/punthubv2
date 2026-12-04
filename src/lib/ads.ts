@@ -56,15 +56,15 @@ export const OVERLAY_EVERY = 4;
 export const OVERLAY_MIN_GAP_MS = 3 * 60_000;
 export const OVERLAY_MAX_PER_SESSION = 3;
 
-/** Routes that never show an interstitial: sign-up, payments, help, legal and admin. */
-const OVERLAY_EXCLUDED = [
+/** Routes that never show a bookmaker banner or interstitial: sign-up, payments, help, legal and admin. */
+const AD_FREE_ROUTES = [
   /^\/(join|verify|auth|reset-password|unsubscribe|coming-soon|founding)(\/|$)/,
   /^\/(admin|dev|account|wallet|pricing)(\/|$)/,
   /^\/(responsible-play|terms|privacy|cookies|refunds|affiliate-disclosure|support)(\/|$)/,
 ];
 
-export function overlayAllowedOn(path: string): boolean {
-  return !OVERLAY_EXCLUDED.some((re) => re.test(path));
+export function adsAllowedOn(path: string): boolean {
+  return !AD_FREE_ROUTES.some((re) => re.test(path));
 }
 
 export type OverlayState = {

@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
 import {
   Activity,
@@ -16,6 +16,7 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AffiliateBanner } from "@/components/affiliate";
+import { adsAllowedOn } from "@/lib/ads";
 import { InteractionFeedback } from "@/components/interaction-feedback";
 import { PageArt, type PageArtKind } from "@/components/motion/page-art";
 import { BookmakerIndependenceNotice } from "@/components/bookmaker-independence-notice";
@@ -276,6 +277,7 @@ export function AppShell({
   children: ReactNode;
   showAffiliateBanner?: boolean;
 }) {
+  const path = useRouterState({ select: (s) => s.location.pathname });
   return (
     <div className="mx-auto flex max-w-[1400px] gap-7 px-4 sm:px-6">
       <InteractionFeedback />
@@ -285,7 +287,7 @@ export function AppShell({
         <div className="mt-10">
           <BookmakerIndependenceNotice compact />
         </div>
-        {showAffiliateBanner && (
+        {showAffiliateBanner && adsAllowedOn(path) && (
           <div className="mt-6">
             <AffiliateBanner />
           </div>

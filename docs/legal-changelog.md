@@ -1,3 +1,9 @@
+## 2026-12-04, gap remediation: ad-free legal and help pages, separate consent choices (no notice version change)
+
+- **What changed:** (1) the site-wide bookmaker banner is no longer shown on sign-up, founding, pricing, wallet, account, admin, help, support or legal pages (same list as the full-screen advertisement). (2) The first-visit cookie banner's "Choose" now opens three unticked boxes (Analytics, Affiliate tracking, PFIE learning) with "Save my choices"; Accept all and Reject all are unchanged. Purposes and wording are unchanged, so nobody is asked again.
+- **Pages:** `/affiliate-disclosure` (English and Afrikaans).
+- **Review `[attorney review]`:** whether granular choice one tap away, beside "Accept all", is sufficient unbundling of the PFIE learning consent under POPIA.
+
 ## 2026-12-04, strategic partner programme: dashboard, data register and quarantine (Privacy 2026-12-04-partner-portal)
 
 - **What changed:** operators on Sponsored Partner or above with a signed agreement get a dashboard at `/partner` (two-step sign-in, own totals only, views logged). Admins keep a match-data authorisation register, creative requests and account notes. Data sent with an authorisation key goes to a locked quarantine; it does not change fixtures, results or PFIE learning data. Tier "Strategic" renamed to Sponsored Partner; Strategic Data Partner requires a signed authorisation.
