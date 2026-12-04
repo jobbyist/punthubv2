@@ -1,13 +1,9 @@
 {
   "confidence": "Confidence Score",
-  "confidencePending": "Not available yet",
-  "algoPick": "Algorithmic Pick",
-  "algoPickPending": "Algorithmic Read coming soon",
   "consensus": "Consensus Pick",
   "odds": "Odds comparison",
   "oddsSoon": "In development from 11 December. Not available yet.",
   "analysis": "Model analysis",
-  "analysisPending": "Form and head-to-head analysis for this match will appear here once the Puntr model is live.",
   "gate": {
     "tag": "FOUNDING ACCESS • 100 SPOTS",
     "title": "Unlock All Matchday Predictions",
@@ -18,5 +14,16 @@
     "modalTitle": "Reserve your Founding Annual Pass for R0",
     "modalBody": "Create your free founding account. Your place on this page will be right here when you close the window.",
     "signupFrameTitle": "Puntr multi-step sign-up"
-  }
+  },
+  "algoRead": "Algorithmic Read",
+  "preview": "Shown in Deep Analytics",
+  "notEnough": "Needs at least 5 recorded results for each side",
+  "outOf": "{{score}} / 100",
+  "confidenceMeans": "How strongly recorded results point one way. Not the chance of being right.",
+  "leans": "Leans {{team}}",
+  "leansDraw": "Leans draw",
+  "even": "Too close to call",
+  "sideLine": "{{team}}: {{scored}} scored and {{conceded}} conceded per match (last {{played}}).",
+  "stale": "Older results: a side has not recorded a match in 60 days, so the score is lowered.",
+  "method": "Puntr's goals method, from recorded results only, with a small home adjustment. It ignores injuries, line-ups and opponent strength. Not betting advice."
 }

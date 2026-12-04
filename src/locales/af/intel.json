@@ -1,13 +1,9 @@
 {
   "confidence": "Vertrouetelling",
-  "confidencePending": "Nog nie beskikbaar nie",
-  "algoPick": "Algoritmiese keuse",
-  "algoPickPending": "Algoritmiese lesing kom binnekort",
   "consensus": "Konsensuskeuse",
   "odds": "Pryse-vergelyking",
   "oddsSoon": "Word vanaf 11 Desember ontwikkel. Nog nie beskikbaar nie.",
   "analysis": "Modelontleding",
-  "analysisPending": "Vorm- en kop-aan-kop-ontleding vir hierdie wedstryd verskyn hier sodra die Puntr-model regstreeks is.",
   "gate": {
     "tag": "STIGTERSTOEGANG • 100 PLEKKE",
     "title": "Ontsluit al die wedstryddag-voorspellings",
@@ -18,5 +14,16 @@
     "modalTitle": "Bespreek jou Stigters-jaarpas vir R0",
     "modalBody": "Skep jou gratis stigtersrekening. Jou plek op hierdie bladsy wag hier wanneer jy die venster toemaak.",
     "signupFrameTitle": "Puntr se registrasie in stappe"
-  }
+  },
+  "algoRead": "Algoritmiese lesing",
+  "preview": "Word in Diep ontleding gewys",
+  "notEnough": "Benodig minstens 5 aangetekende uitslae vir elke span",
+  "outOf": "{{score}} / 100",
+  "confidenceMeans": "Hoe sterk aangetekende uitslae in een rigting wys. Nie die kans om reg te wees nie.",
+  "leans": "Neig na {{team}}",
+  "leansDraw": "Neig na gelykop",
+  "even": "Te na om te sê",
+  "sideLine": "{{team}}: {{scored}} aangeteken en {{conceded}} afgestaan per wedstryd (laaste {{played}}).",
+  "stale": "Ouer uitslae: 'n span het in 60 dae geen wedstryd aangeteken nie, daarom is die telling verlaag.",
+  "method": "Puntr se doelmetode, slegs uit aangetekende uitslae, met 'n klein tuisaanpassing. Dit ignoreer beserings, spanne en teenstanders se sterkte. Nie weddenskapadvies nie."
 }

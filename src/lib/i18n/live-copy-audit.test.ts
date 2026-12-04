@@ -62,9 +62,6 @@ const STAYS_TRUE: string[] = [
   "support:faq.",
   "insights:meta.",
   "howitworks:meta.", // head metadata is not switched at runtime
-  "intel:confidencePending",
-  "intel:algoPickPending",
-  "intel:analysisPending",
 ];
 
 function walk(o: unknown, path: string, out: [string, string][]) {

@@ -52,6 +52,12 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 4 December 2026 (Deep Analytics)
+- [x] Confidence Score, Algorithmic Read and model analysis live in the match drawer for signed-in members (upcoming football, 5+ recorded results a side). Method: `src/lib/match/model.ts`, tested.
+- [x] Terms updated (English and Afrikaans).
+- [ ] Researched match write-up with Parallel and Gemini, cached per match: needs the owner's decision on who pays. Until then "Ask PUNT AI" in the drawer gives the researched view.
+- [ ] Back-test the method against settled results before tuning it.
+
 ### 4 December 2026 (PUNT AI streamed answers)
 - [x] Release pop-up and Newsroom article for 1.3.0 beta published.
 - [ ] Release email: draft, waiting for the owner's approval.

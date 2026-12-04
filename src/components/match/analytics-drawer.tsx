@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { CrowdSplit } from "@/components/crowd-split";
+import { Blurred } from "@/components/intel/guest-gate";
 import { IntelPanel } from "@/components/intel/intel-panel";
+import { useSession } from "@/components/session";
 import { AskPuntAi } from "@/components/match/ask-punt-ai";
 import { CompetitionBadge } from "@/components/match/competition-badge";
 import { FormGuide } from "@/components/match/form-guide";
@@ -20,7 +22,14 @@ import {
 } from "@/components/ui/sheet";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { formatDate, formatTime } from "@/lib/format";
-import { headToHead, perMatch, type FinishedRow, type TeamForm } from "@/lib/match/form";
+import {
+  fetchFinishedFor,
+  headToHead,
+  perMatch,
+  type FinishedRow,
+  type TeamForm,
+} from "@/lib/match/form";
+import { matchModel, type MatchModel } from "@/lib/match/model";
 import { fetchPicksForFixture, type PickRow } from "@/lib/pick-data";
 
 export interface DrawerFixture {
@@ -36,7 +45,7 @@ export interface DrawerFixture {
 /**
  * Instant preview of a match's intelligence in a sheet (bottom on phones, right on larger screens), so members
  * scan many matches without leaving the list. Only Puntr's own recorded data: form, goals per game, head to head
- * and the community split. Model outputs stay labelled "at launch" until the model is live.
+ * and the community split. Model figures show to signed-in members for upcoming football matches.
  */
 export function AnalyticsDrawer({
   fixture,
@@ -55,6 +64,21 @@ export function AnalyticsDrawer({
   const mobile = useIsMobile();
   const [picks, setPicks] = useState<PickRow[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const { isSignedIn } = useSession();
+  const [model, setModel] = useState<MatchModel | null | undefined>(undefined);
+  const modelled = fixture.sport === "soccer" && fixture.status === "scheduled";
+
+  useEffect(() => {
+    setModel(undefined);
+    if (!open || !modelled || !isSignedIn) return;
+    let live = true;
+    fetchFinishedFor([fixture.home, fixture.away], 100)
+      .then((r) => live && setModel(matchModel(r, fixture.home, fixture.away, fixture.kickoff_at)))
+      .catch((e: unknown) => console.error("drawer model failed", e));
+    return () => {
+      live = false;
+    };
+  }, [open, modelled, isSignedIn, fixture.home, fixture.away, fixture.kickoff_at]);
 
   useEffect(() => {
     if (!open) return;
@@ -210,12 +234,20 @@ export function AnalyticsDrawer({
             )}
           </section>
 
-          <section>
-            <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-              {t("drawer.modelTitle")}
-            </h3>
-            <IntelPanel compact />
-          </section>
+          {modelled && (
+            <section>
+              <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                {t("drawer.modelTitle")}
+              </h3>
+              <Blurred gated={!isSignedIn}>
+                <IntelPanel
+                  compact
+                  model={model}
+                  teams={{ home: fixture.home, away: fixture.away }}
+                />
+              </Blurred>
+            </section>
+          )}
 
           <p className="text-[11px] leading-snug text-muted-foreground">{t("drawer.source")}</p>
 

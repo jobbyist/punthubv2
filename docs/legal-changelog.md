@@ -1,3 +1,9 @@
+## 2026-12-04, Deep Analytics: Confidence Score, Algorithmic Read, model analysis (Terms 2026-12-04-deep-analytics)
+
+- **What changed:** signed-in members see three figures for upcoming football matches, calculated in the browser from public match results with a fixed goals method. No AI, no personal data, no new processor, no extra charge.
+- **Pages:** `/terms` (English and Afrikaans). `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure`: nothing needed.
+- **Review `[attorney review]`:** (1) whether "Confidence Score" and "Leans <team>" could be read as a tip; (2) Afrikaans.
+
 ## 2026-12-04, PUNT AI 1.3.0 (beta): thumbs-down reasons and admin review (Privacy 2026-12-04-punt-ai-130)
 
 - **What changed:** a thumbs down can carry a reason and a scrubbed comment (12 months, cleared on history deletion). Admins review marked-down answers with the question, without the member's name, and can write answer guidance and backlog tasks. Odds comparison wording now says it is in development from 11 December and not available.
