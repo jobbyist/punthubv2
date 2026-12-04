@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Coins, Sparkles } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
@@ -76,6 +76,7 @@ function WalletBody() {
 
   return (
     <div className="space-y-6">
+      <PaymentReturn onRefresh={refresh} />
       <div className="grid gap-4 sm:grid-cols-2">
         <Spotlight className="card-surface p-5">
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -161,6 +162,33 @@ function WalletBody() {
         )}
       </section>
     </div>
+  );
+}
+
+/** What a member sees on the way back from PayFast. Credits and Pro are only granted by PayFast's notification. */
+function PaymentReturn({ onRefresh }: { onRefresh: () => void }) {
+  const { t } = useTranslation("wallet");
+  const [state, setState] = useState<"success" | "pro" | "cancelled" | null>(null);
+  const refresh = useRef(onRefresh);
+  refresh.current = onRefresh;
+
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const payment = q.get("payment");
+    const pro = q.get("pro");
+    if (payment === "cancelled" || pro === "cancelled") return setState("cancelled");
+    if (payment !== "success" && pro !== "success") return;
+    setState(pro === "success" ? "pro" : "success");
+    // The notification usually arrives within seconds: re-read the balance a few times.
+    const timers = [5_000, 15_000, 45_000].map((ms) => setTimeout(() => refresh.current(), ms));
+    return () => timers.forEach(clearTimeout);
+  }, []);
+
+  if (!state) return null;
+  return (
+    <p role="status" className="border border-primary/40 bg-primary-soft/50 p-4 text-sm">
+      {t(`return.${state}`)}
+    </p>
   );
 }
 

@@ -13,6 +13,8 @@ import {
   pfEncode,
   pfApiSignature,
   pfSignature,
+  pfItnSignature,
+  isPayfastSource,
 } from "./payfast.server";
 
 const cfg = { merchantId: "10000100", merchantKey: "k", passphrase: "pass phrase", sandbox: true };
@@ -65,7 +67,7 @@ describe("payfast", () => {
     ];
     const body = new URLSearchParams([
       ...fields,
-      ["signature", pfSignature(fields, cfg.passphrase)],
+      ["signature", pfItnSignature(new URLSearchParams(fields).toString(), cfg.passphrase)],
     ]).toString();
     const ok = checkItn(body, cfg);
     expect(ok).toMatchObject({
@@ -90,7 +92,7 @@ describe("payfast", () => {
     ];
     const body = new URLSearchParams([
       ...fields,
-      ["signature", pfSignature(fields, cfg.passphrase)],
+      ["signature", pfItnSignature(new URLSearchParams(fields).toString(), cfg.passphrase)],
     ]).toString();
     expect(checkItn(body, cfg)).toMatchObject({ ok: false, reason: "missing_ids" });
   });
@@ -178,7 +180,7 @@ describe("payfast", () => {
     ];
     const body = new URLSearchParams([
       ...fields,
-      ["signature", pfSignature(fields, cfg.passphrase)],
+      ["signature", pfItnSignature(new URLSearchParams(fields).toString(), cfg.passphrase)],
     ]).toString();
     expect(checkItn(body, cfg)).toMatchObject({
       ok: true,
@@ -186,5 +188,49 @@ describe("payfast", () => {
       token: "tok-1",
       amountCents: 9900,
     });
+  });
+});
+
+describe("payfast notifications", () => {
+  const sign = (fields: [string, string][]) => {
+    const raw = new URLSearchParams(fields).toString();
+    return `${raw}&signature=${pfItnSignature(raw, cfg.passphrase)}`;
+  };
+
+  it("signs empty fields, as PayFast does on notifications", () => {
+    const fields: [string, string][] = [
+      ["m_payment_id", "o-1"],
+      ["pf_payment_id", "123"],
+      ["payment_status", "COMPLETE"],
+      ["item_description", ""],
+      ["amount_gross", "25.00"],
+      ["custom_str2", ""],
+      ["name_first", ""],
+      ["merchant_id", cfg.merchantId],
+    ];
+    const expected = createHash("md5")
+      .update(
+        `m_payment_id=o-1&pf_payment_id=123&payment_status=COMPLETE&item_description=&amount_gross=25.00&custom_str2=&name_first=&merchant_id=${cfg.merchantId}&passphrase=pass+phrase`,
+      )
+      .digest("hex");
+    const body = sign(fields);
+    expect(body.endsWith(expected)).toBe(true);
+    expect(checkItn(body, cfg)).toMatchObject({ ok: true, amountCents: 2500 });
+  });
+
+  it("accepts a cancellation without an amount but not a payment without one", () => {
+    const base: [string, string][] = [
+      ["m_payment_id", "s-1"],
+      ["merchant_id", cfg.merchantId],
+    ];
+    expect(checkItn(sign([...base, ["payment_status", "CANCELLED"]]), cfg).ok).toBe(true);
+    expect(checkItn(sign([...base, ["payment_status", "COMPLETE"]]), cfg).ok).toBe(false);
+  });
+
+  it("accepts a notification host's current address and refuses others", async () => {
+    const resolve = async () => ["198.51.100.7"];
+    expect(await isPayfastSource("198.51.100.7", false, resolve)).toBe(true);
+    expect(await isPayfastSource("203.0.113.9", false, resolve)).toBe(false);
+    expect(await isPayfastSource(null, false, resolve)).toBe(false);
   });
 });

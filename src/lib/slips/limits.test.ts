@@ -8,6 +8,7 @@ describe("betslip converter plans", () => {
   it("is open to everyone before paid features start", () => {
     expect(slipPlan({ paidLive: false, pro: false, balance: 0 })).toBe("open");
     expect(aiCapFor("open")).toBe(5);
+    expect(slipPlan({ paidLive: false, pro: true, balance: 0 })).toBe("pro");
   });
 
   it("needs Pro or enough credits afterwards", () => {

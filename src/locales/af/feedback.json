@@ -128,7 +128,7 @@
       }
     },
     "pass": {
-      "q": "Sou die Jaarpas jou pas? 12 maande se Puntr Pro vir 'n eenmalige R299, vanaf die dag wat Puntr Pro op 14 Desember 2026 oopgaan. Geen outomatiese hernuwing nie.",
+      "q": "Sou die Jaarpas jou pas? 12 maande se Puntr Pro vir 'n eenmalige R299, getel vanaf 14 Desember 2026. Geen outomatiese hernuwing nie.",
       "opts": {
         "interested": "Ja, ek stel belang",
         "maybe": "Miskien, vertel my meer",
@@ -145,7 +145,7 @@
   },
   "upsell": {
     "title": "Die Jaarpas",
-    "body": "12 maande se Puntr Pro vir 'n eenmalige R299, in plaas van R1,188 teen R99 per maand. Jy spaar R889. Jou 12 maande begin wanneer Puntr Pro op 14 Desember 2026 oopgaan, en dit hernu nie outomaties nie.",
+    "body": "12 maande se Puntr Pro vir 'n eenmalige R299, in plaas van R1,188 teen R99 per maand. Jy spaar R889. Jou 12 maande word vanaf 14 Desember 2026 getel, en Pro is reeds aan sodra jy betaal het, en dit hernu nie outomaties nie.",
     "note": "'n Voorafbetaalde lidmaatskap, nie 'n belegging nie. Oop vir elke lid: bespreek een van 20 plekke en voltooi die R299 PayFast-betaling binne 48 uur. Besprekings sluit op 31 Desember 2026.",
     "cta": "Sien die stigtersaanbod"
   },

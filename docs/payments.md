@@ -8,6 +8,15 @@ Status: PayFast checkout is the current payment route. The production `app_setti
 3. PayFast by Network calls `POST /api/payfast/itn`. Credits are granted only if the source address is PayFast's, the signature matches, PayFast's own `/eng/query/validate` answers VALID, and `grant_credit_purchase()` finds the amount equal to the order. It writes one `credit_ledger` purchase row keyed on `pf_payment_id`; a repeat ITN grants nothing.
 4. `/wallet` shows the new balance.
 
+## Notification signature (fixed 4 December 2026)
+PayFast signs every posted field before `signature`, in order, including empty ones (`pfItnSignature`). The old check
+skipped empty fields, which real notifications contain, so they were refused. Checkout signatures still skip empty
+fields. Source check: published ranges, 13.245.74.88, then a DNS lookup of PayFast's notification hosts.
+
+## Annual Pass
+Reservation emails a signed link that forwards to `ANNUAL_PASS_PAYFAST_URL` (a PayFast hosted link). That payment is
+not confirmed automatically: an admin records it in Admin > Annual Pass and links it to the member, which grants Pro.
+
 ## Security notes
 - Source-address check: relies on `x-real-ip` / `x-forwarded-for`, which Vercel's edge overwrites with the real connecting address. If Puntr ever moves behind another proxy or CDN, that proxy must overwrite both headers, or the check must change. The signature (with passphrase), PayFast's `/eng/query/validate` postback and the exact amount match still protect the grant on their own.
 - `payments_enabled()` is executable by the service role only (migration `20261114210000`).

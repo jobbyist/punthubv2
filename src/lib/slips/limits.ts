@@ -15,10 +15,10 @@ export const PUNT_AI_CREDITS = 2;
 
 export type SlipPlan = "open" | "pro" | "payg" | "free";
 
-/** Which converter plan applies. Before paid features open, everyone is on the open plan. */
+/** Which converter plan applies. Pro members get their allowance at once; others are open until paid features start. */
 export function slipPlan(input: { paidLive: boolean; pro: boolean; balance: number }): SlipPlan {
-  if (!input.paidLive) return "open";
   if (input.pro) return "pro";
+  if (!input.paidLive) return "open";
   return input.balance >= SLIP_AI_CREDITS ? "payg" : "free";
 }
 

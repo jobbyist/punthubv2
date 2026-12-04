@@ -128,7 +128,7 @@
       }
     },
     "pass": {
-      "q": "Would the Annual Pass suit you? 12 months of Puntr Pro for a once-off R299, starting when Puntr Pro opens on 14 December 2026. No auto-renewal.",
+      "q": "Would the Annual Pass suit you? 12 months of Puntr Pro for a once-off R299, counted from 14 December 2026. No auto-renewal.",
       "opts": {
         "interested": "Yes, I'm interested",
         "maybe": "Maybe, tell me more",
@@ -145,7 +145,7 @@
   },
   "upsell": {
     "title": "The Annual Pass",
-    "body": "12 months of Puntr Pro for a once-off R299, instead of R1,188 on R99 a month. You save R889. Your 12 months start when Puntr Pro opens on 14 December 2026, and it does not renew automatically.",
+    "body": "12 months of Puntr Pro for a once-off R299, instead of R1,188 on R99 a month. You save R889. Your 12 months are counted from 14 December 2026, with Pro already on once you have paid, and it does not renew automatically.",
     "note": "A prepaid membership, not an investment. Open to every member: reserve one of 20 places and complete the R299 PayFast payment within 48 hours. Reservations close 31 December 2026.",
     "cta": "See the Founding offer"
   },

@@ -611,4 +611,13 @@ Prompt 1 of a 6-prompt pack. Read-only audit; no schema, tracking or analytics d
 | 939 Plans and limits table, PAYG copy alignment, Wallet analytics crash fix | Done (PR #555, deployed 4 December) | Shown on Pricing (with packs), Wallet (with packs and usage), Account and the converter. Terms r28 and Refunds updated. |
 
 Privacy and Terms notice versions applied after deploy. Merges use local checks, not GitHub Actions (owner, 4 December).
-Owner check before 14 December: confirm PayFast checkout is switched on, so free members can buy credits.
+Owner decision (4 December): payments stay on.
+
+### 4 December 2026: payments fix, local-checks merging (Platform Updates 940 to 942)
+
+| Task | Status | Notes |
+| --- | --- | --- |
+| 940 PayFast notifications for credits and Pro | Fixed in code; live test payment pending | Signature now includes empty fields; cancellations without an amount accepted; wallet shows a return message; Pricing buttons work. |
+| 941 Annual Pass entitlement and copy | Done | 12 months counted from 14 December (entitlement ends 14 December 2027). Hosted-link payments are confirmed by an admin. |
+| 942 Remove GitHub Actions workflows | Done | Merges use local checks. |
+| 933 Major-match email campaigns and onboarding sequence | Deferred to the evening of 4 December | Larger system covering all major matches; needs the Brevo marketing integration. Copy approval before any send. |

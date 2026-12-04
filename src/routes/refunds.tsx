@@ -46,7 +46,7 @@ function Refunds() {
           <h2 className="text-xl">Annual Pass</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             The Annual Pass provides 12 months of Puntr Pro for a once-off R299 payment, processed
-            by PayFast by Network. It starts when Puntr Pro opens on 14 December 2026 and does not
+            by PayFast by Network. Its 12 months are counted from 14 December 2026 and it does not
             renew automatically. The offer is for the first 20 members who reserve it before 31
             December 2026. To request a refund, email support@puntr.co.za from the email address on
             your account and include your PayFast payment reference. Your rights under the Consumer

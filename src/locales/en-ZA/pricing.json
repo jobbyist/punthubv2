@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Pricing | Free for Founding Members, Pay-As-You-Go and Puntr Pro",
-    "description": "Puntr is free for the first 100 Founding Members. Puntr Pro adds deeper sports analysis, advanced Tipster tools and Tipster Support extras from 14 December 2026.",
+    "description": "Puntr is free to join. Optional Pay-As-You-Go credits and Puntr Pro add deeper sports analysis, advanced Tipster tools and Tipster Support extras.",
     "ogTitle": "Puntr pricing: free for Founding Members",
     "ogDescription": "Posting, voting and the leaderboard are always free."
   },
   "title": "Pricing",
-  "subtitle": "Start free. Optional Pay-As-You-Go credits and Puntr Pro open on 14 December 2026.",
+  "subtitle": "Start free. Add Pay-As-You-Go credits or Puntr Pro when you want more.",
   "founding": {
     "badge": "Open now",
     "title": "Your place in the founding community",
@@ -21,8 +21,8 @@
     "title": "Pricing questions",
     "q1": "Is Puntr free?",
     "a1": "Yes. Joining is free. Posting, voting and the leaderboard are always free.",
-    "q2": "When do Pay-As-You-Go and Puntr Pro launch?",
-    "a2": "Both open on 14 December 2026. We will confirm final prices and terms before anything goes on sale. The prices here are indicative.",
+    "q2": "Can I buy Pay-As-You-Go credits or Puntr Pro now?",
+    "a2": "Yes, both are on sale through PayFast. The AI features start using credits on 14 December 2026. Until then every member can use the betslip converter with up to 5 AI reads a day, and Puntr Pro includes 10 a day.",
     "q3": "What is the difference between Pay-As-You-Go and Puntr Pro?",
     "a3": "Pay-As-You-Go lets you purchase credits when you need an eligible extra. Puntr Pro adds deeper analysis, additional tools and Tipster Support extras: back up to 10 tipsters instead of 2, and pay no platform fee on support you receive.",
     "q4": "Can paying improve my ranking?",
@@ -31,10 +31,10 @@
     "a5": "No. Puntr does not take bets, set odds or hold betting funds."
   },
   "payg": {
-    "badge": "Opens 14 December",
+    "badge": "On sale now",
     "title": "Pay-As-You-Go",
     "tagline": "Buy credits only when you need them. No subscription.",
-    "note": "Indicative prices. They may change before Pay-As-You-Go opens.",
+    "note": "Paid once through PayFast. AI features start using credits on 14 December 2026.",
     "packs": "Credit packs",
     "uses": "What credits buy",
     "pack": {
@@ -48,10 +48,11 @@
       "puntAi": "PUNT AI live-web answer (planned)",
       "cost": "{{count}} credits"
     },
-    "alwaysFree": "Posting, voting and the leaderboard are always free."
+    "alwaysFree": "Posting, voting and the leaderboard are always free.",
+    "cta": "Buy credits"
   },
   "pro": {
-    "badge": "Opens 14 December",
+    "badge": "On sale now",
     "title": "Puntr Pro",
     "tagline": "For sports fans and Tipsters who want deeper analysis, stronger tools and recognition for a consistent track record.",
     "price": "{{price}} per month",
@@ -61,16 +62,17 @@
     "f3": "Custom alerts for fixtures and settled picks you follow",
     "f4": "Early access to new tools",
     "f5": "A Pro badge on your profile",
-    "cta": "Opens 14 December 2026",
+    "cta": "Get Puntr Pro",
     "fine": "Puntr Pro does not buy a higher ranking or prize eligibility. Tipster Support is unlocked by verified performance, never by payment.",
     "f6": "Tipster Support extras: back up to 10 tipsters at once and keep 100% of the PuntPoints supporters send you (10% platform fee on the free plan). Points, not cash.",
     "f7": "<1>Ad-free browsing</1>: no sponsored banners, partner links or interstitials anywhere on Puntr",
-    "f8": "<1>WhatsApp notifications</1> for alerts you choose (coming soon)"
+    "f8": "<1>WhatsApp notifications</1> for alerts you choose (coming soon)",
+    "ctaOff": "Unavailable right now"
   },
   "annualPass": {
     "badge": "Limited offer · 20 places",
     "title": "Annual Pass",
-    "description": "12 months of Puntr Pro. One payment, no automatic renewal. Your 12 months start when Puntr Pro opens on 14 December 2026.",
+    "description": "12 months of Puntr Pro. One payment, no automatic renewal. Your 12 months are counted from 14 December 2026, with Pro already on once you have paid.",
     "price": "R299",
     "was": "R1,188 at R99/month",
     "saving": "Save R889 · 75% less",

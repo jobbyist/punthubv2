@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Pryse | Gratis vir stigterslede, betaal soos jy gebruik en Puntr Pro",
-    "description": "Puntr is gratis vir die eerste 100 stigterslede. Puntr Pro voeg vanaf 14 Desember 2026 dieper sportontleding, gevorderde tipgewersgereedskap en tipgewer-ondersteuningsekstras by.",
+    "description": "Dit is gratis om by Puntr aan te sluit. Opsionele Betaal-soos-jy-gaan-krediete en Puntr Pro voeg dieper sportontleding, gevorderde tipgewersgereedskap en tipgewer-ondersteuningsekstras by.",
     "ogTitle": "Puntr se pryse: gratis vir stigterslede",
     "ogDescription": "Plasings, stemme en die ranglys is altyd gratis."
   },
   "title": "Pryse",
-  "subtitle": "Begin gratis. Opsionele Betaal-soos-jy-gaan-krediete en Puntr Pro gaan op 14 Desember 2026 oop.",
+  "subtitle": "Begin gratis. Voeg Betaal-soos-jy-gaan-krediete of Puntr Pro by wanneer jy meer wil hê.",
   "founding": {
     "badge": "Nou oop",
     "title": "Jou plek in die stigtersgemeenskap",
@@ -21,8 +21,8 @@
     "title": "Vrae oor pryse",
     "q1": "Is Puntr gratis?",
     "a1": "Ja. Aansluiting is gratis. Voorspellings, stemme en die ranglys is altyd gratis.",
-    "q2": "Wanneer word betaal-soos-jy-gebruik en Puntr Pro bekendgestel?",
-    "a2": "Albei gaan op 14 Desember 2026 oop. Ons bevestig finale pryse en bepalings voordat enigiets te koop is. Die pryse hier is aanduidend.",
+    "q2": "Kan ek nou Betaal-soos-jy-gaan-krediete of Puntr Pro koop?",
+    "a2": "Ja, albei is deur PayFast te koop. Die KI-kenmerke begin krediete op 14 Desember 2026 gebruik. Tot dan kan elke lid die strokie-omskakelaar met tot 5 KI-lesings per dag gebruik, en Puntr Pro sluit 10 per dag in.",
     "q3": "Wat is die verskil tussen betaal-soos-jy-gebruik en Puntr Pro?",
     "a3": "Met betaal-soos-jy-gebruik koop jy krediete wanneer jy 'n kwalifiserende ekstra nodig het. Puntr Pro voeg dieper ontleding, ekstra gereedskap en die beplande tipgewer-ondersteuning vir kwalifiserende geverifieerde tipgewers by.",
     "q4": "Kan betaling my posisie verbeter?",
@@ -31,10 +31,10 @@
     "a5": "Nee. Puntr neem nie weddenskappe nie, stel nie pryse vas nie en hou nie weddenskapsgeld nie."
   },
   "payg": {
-    "badge": "Open 14 Desember",
+    "badge": "Nou te koop",
     "title": "Betaal soos jy gebruik",
     "tagline": "Koop krediete net wanneer jy dit nodig het. Geen intekening nie.",
-    "note": "Aanduidende pryse. Dit kan verander voordat Betaal-soos-jy-gaan oopgaan.",
+    "note": "Een keer deur PayFast betaal. KI-kenmerke begin krediete op 14 Desember 2026 gebruik.",
     "packs": "Kredietpakke",
     "uses": "Wat krediete koop",
     "pack": {
@@ -48,10 +48,11 @@
       "puntAi": "PUNT AI regstreekse-web-antwoord (beplan)",
       "cost": "{{count}} krediete"
     },
-    "alwaysFree": "Plasings, stemme en die ranglys is altyd gratis."
+    "alwaysFree": "Plasings, stemme en die ranglys is altyd gratis.",
+    "cta": "Koop krediete"
   },
   "pro": {
-    "badge": "Open 14 Desember",
+    "badge": "Nou te koop",
     "title": "Puntr Pro",
     "tagline": "Vir sportaanhangers en tipgewers wat dieper ontleding, sterker gereedskap en erkenning vir 'n konsekwente rekord wil hê.",
     "price": "{{price}} per maand",
@@ -61,16 +62,17 @@
     "f3": "Persoonlike waarskuwings vir wedstryde en afgehandelde keuses wat jy volg",
     "f4": "Vroeë toegang tot nuwe gereedskap",
     "f5": "'n Pro-kenteken op jou profiel",
-    "cta": "Open 14 Desember 2026",
+    "cta": "Kry Puntr Pro",
     "fine": "Puntr Pro koop nie 'n hoër posisie of kwalifikasie vir pryse nie. Tipgewer-ondersteuning is gebaseer op geverifieerde prestasie en vrywillige fooitjies van die gemeenskap, nie op betaling nie.",
     "f6": "Beplande tipgewer-ondersteuning: spelers sal geverifieerde tipgewers met 'n konsekwente rekord kan erken deur vir hulle PuntPoints te stuur. Punte, nie kontant nie.",
     "f7": "<1>Blaai sonder advertensies</1>: geen geborgde baniere, vennootskakels of tussenblaaie oral op Puntr nie",
-    "f8": "<1>WhatsApp-kennisgewings</1> vir waarskuwings wat jy kies (kom binnekort)"
+    "f8": "<1>WhatsApp-kennisgewings</1> vir waarskuwings wat jy kies (kom binnekort)",
+    "ctaOff": "Tans nie beskikbaar nie"
   },
   "annualPass": {
     "badge": "Beperkte aanbod · 20 plekke",
     "title": "Jaarpas",
-    "description": "12 maande Puntr Pro. Een betaling, geen outomatiese hernuwing. Jou 12 maande begin wanneer Puntr Pro op 14 Desember 2026 oopgaan.",
+    "description": "12 maande Puntr Pro. Een betaling, geen outomatiese hernuwing. Jou 12 maande word vanaf 14 Desember 2026 getel, en Pro is reeds aan sodra jy betaal het.",
     "price": "R299",
     "was": "R1,188 teen R99/maand",
     "saving": "Spaar R889 · 75% minder",

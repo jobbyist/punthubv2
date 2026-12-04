@@ -147,14 +147,33 @@ export async function cancelPayfastSubscription(
   return res.ok;
 }
 
-/** PayFast's published ITN source ranges (IPv4). */
+/** PayFast's published ITN source ranges (IPv4), plus the address its notification hosts w1w/w2w resolve to. */
 const RANGES: [string, number][] = [
   ["197.97.145.144", 28],
   ["41.74.179.192", 27],
   ["102.216.36.0", 28],
   ["102.216.36.128", 28],
   ["144.126.193.139", 32],
+  ["13.245.74.88", 32],
 ];
+/** The hostnames PayFast's integration guide says notifications may come from. */
+const ITN_HOSTS = ["www.payfast.co.za", "w1w.payfast.co.za", "w2w.payfast.co.za"];
+
+type Resolver = (host: string) => Promise<string[]>;
+const dnsResolve: Resolver = async (host) => (await import("node:dns/promises")).resolve4(host);
+
+/** Static ranges first; otherwise the current addresses of PayFast's notification hosts, so a new IP is not refused. */
+export async function isPayfastSource(
+  ip: string | null | undefined,
+  sandbox: boolean,
+  resolve: Resolver = dnsResolve,
+): Promise<boolean> {
+  if (isPayfastIp(ip)) return true;
+  if (!ip) return false;
+  const hosts = sandbox ? [...ITN_HOSTS, "sandbox.payfast.co.za"] : ITN_HOSTS;
+  const found = await Promise.all(hosts.map((h) => resolve(h).catch(() => [] as string[])));
+  return found.some((ips) => ips.includes(ip));
+}
 const ipNum = (ip: string) => ip.split(".").reduce((n, p) => n * 256 + Number(p), 0);
 export function isPayfastIp(ip: string | null | undefined): boolean {
   if (!ip || !/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)) return false;
@@ -179,25 +198,48 @@ export interface ItnResult {
   token?: string;
 }
 
+/**
+ * The string PayFast signs on a notification: every posted field before `signature`, in order, **including empty
+ * ones**, urlencoded exactly as posted. (Checkout signatures leave empty fields out; notifications do not.)
+ */
+export function pfItnParamString(body: string): string {
+  const parts: string[] = [];
+  for (const [k, v] of new URLSearchParams(body)) {
+    if (k === "signature") break;
+    parts.push(`${k}=${pfEncode(v)}`);
+  }
+  return parts.join("&");
+}
+
+export function pfItnSignature(body: string, passphrase: string): string {
+  const base = pfItnParamString(body);
+  const signed = passphrase ? `${base}&passphrase=${pfEncode(passphrase.trim())}` : base;
+  return createHash("md5").update(signed).digest("hex");
+}
+
 /** Local checks on an ITN body (signature, merchant, status, amount). The server postback is done by the route. */
 export function checkItn(body: string, cfg: PayfastConfig): ItnResult {
   const fields = [...new URLSearchParams(body).entries()];
   const get = (k: string) => fields.find(([key]) => key === k)?.[1] ?? "";
   const sig = get("signature");
-  if (!sig || pfSignature(fields, cfg.passphrase) !== sig.toLowerCase())
+  if (!sig || pfItnSignature(body, cfg.passphrase) !== sig.toLowerCase())
     return { ok: false, reason: "bad_signature" };
   if (get("merchant_id") !== cfg.merchantId) return { ok: false, reason: "wrong_merchant" };
-  const gross = Number(get("amount_gross"));
-  if (!Number.isFinite(gross) || gross <= 0) return { ok: false, reason: "bad_amount" };
+  const status = get("payment_status");
+  const paid = status === "COMPLETE";
+  const gross = Number(get("amount_gross") || "0");
+  // Only a completed payment must carry an amount and a payment id; a cancellation notice need not.
+  if (!Number.isFinite(gross) || gross < 0 || (paid && gross === 0))
+    return { ok: false, reason: "bad_amount" };
   const orderId = get("m_payment_id");
   const pfPaymentId = get("pf_payment_id");
-  if (!orderId || !pfPaymentId) return { ok: false, reason: "missing_ids" };
+  if (!orderId || (paid && !pfPaymentId)) return { ok: false, reason: "missing_ids" };
   return {
     ok: true,
     orderId,
     pfPaymentId,
     amountCents: Math.round(gross * 100),
-    status: get("payment_status"),
+    status,
     kind: get("custom_str1") || "credits",
     token: get("token"),
   };
