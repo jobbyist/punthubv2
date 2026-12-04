@@ -203,7 +203,7 @@ export const Route = createFileRoute("/api/cron/synthetic-decisions")({
                 throw new Error("Synthetic experiment budget reservation denied");
               budgetReserved = true;
 
-              if (!(await claim("parallel"))) {
+              if (!(await claim("parallel")).granted) {
                 const { error: releaseError } = await db.rpc("settle_synthetic_budget", {
                   p_request_key: requestKey,
                   p_settled_usd: 0,
