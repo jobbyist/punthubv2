@@ -1,0 +1,18 @@
+-- PUNT AI 1.3.1 (beta) release, Friday 11 December 2026 12:00 SAST. Nothing here is visible before then.
+-- The article is published by the newsroom-publish-due job. The pop-up row carries the article id, so
+-- publishing adds no second bell notification. The email stays a draft until the owner approves it.
+insert into public.newsroom_articles
+  (slug, title, excerpt, body, cover_image_url, og_image_url, category, status, published_at, seo_title, seo_description)
+values ('punt-ai-1-3-1-beta', E'PUNT AI 1.3.1 (beta) is here', E'Ask about a match in one tap, unlock match write-ups and return to your match chats. 18+. T&Cs apply.', E'PUNT AI moves to Release Version 1.3.1 (beta) on 11 December 2026.\n\n## What is new\n\n- Open PUNT AI on a match and ask with one tap: preview, team news, absences, form, head to head and more\n- A new PUNT AI tab, a match sheet on your phone and an entry in Deep Analytics\n- Answers start with a short summary, with key points and recent form shown as W, D and L where sources report it\n- Match write-ups you can unlock\n- Return to your match chats, try again when an answer does not load, and share an answer as an image with its sources\n- A short first-run guide\n\n## What it costs\n\n- Puntr Pro members: included, within fair-use limits\n- Pay-As-You-Go credits: 2 credits for each answer or match write-up\n- Free Founding Member credits: 3 credits for each answer or match write-up\n\n## Fixed\n\nPUNT AI showed a balance of 0 credits to members who had credits. It now shows your balance.\n\nPUNT AI is in beta and can be wrong, so check the sources. It gives no betting tips and no certain outcomes. Football only for now.\n\n18+ only. T&Cs apply. National Responsible Gambling Programme helpline: 0800 006 008.', E'https://puntr.co.za/newsroom/punt-ai-1-3-1.png', E'https://puntr.co.za/newsroom/punt-ai-1-3-1.png', 'product', 'SCHEDULED', '2026-12-11T10:00:00Z',
+  E'PUNT AI 1.3.1 (beta) is here | Puntr', E'What is new in PUNT AI, Release Version 1.3.1 (beta), and what it costs. 18+.')
+on conflict (slug) do nothing;
+
+insert into public.notifications (title, message, category, target_url, newsroom_article_id, audience, published_at, popup_until)
+select a.title, a.excerpt, 'Product Development', '/newsroom/punt-ai-1-3-1-beta', a.id, 'all', a.published_at, a.published_at + interval '14 days'
+from public.newsroom_articles a where a.slug = 'punt-ai-1-3-1-beta'
+on conflict (newsroom_article_id) do nothing;
+
+insert into public.marketing_email_campaigns (name, kind, audience, provider, subject, heading, content, cta_label, cta_url, status)
+select 'Release: PUNT AI 1.3.1 (beta)', 'service', 'all', 'resend', 'PUNT AI 1.3.1 (beta) is here', E'PUNT AI 1.3.1 (beta) is here', E'This is a service update about Puntr features. PUNT AI is now Release Version 1.3.1 (beta).\n\n**What is new**\n\n• Open PUNT AI on a match and ask with one tap\n\n• A summary, key points and recent form in answers, with sources\n\n• Match write-ups, saved match chats, try again, and share an answer as an image\n\n• Fixed: PUNT AI showing 0 credits to members who had credits\n\n**What it costs**\n\n• **PUNTR PRO**: included, within fair-use limits\n\n• **PAY-AS-YOU-GO CREDITS**: 2 credits for each answer or match write-up\n\n• **FREE FOUNDING MEMBER CREDITS**: 3 credits for each answer or match write-up. Credits you buy stay at 2\n\nPUNT AI can be wrong, so check the sources. No betting tips, no certain outcomes. 18+ only. T&Cs apply. National Responsible Gambling Programme helpline: 0800 006 008.',
+  'Read the update', 'https://puntr.co.za/newsroom/punt-ai-1-3-1-beta', 'draft'
+where not exists (select 1 from public.marketing_email_campaigns where name = 'Release: PUNT AI 1.3.1 (beta)');

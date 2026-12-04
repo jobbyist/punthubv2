@@ -35,7 +35,7 @@ import { PuntAiText } from "@/components/punt-ai-text";
 import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
 import { openPuntAi, PUNT_AI_OPEN_EVENT, type PuntAiOpenDetail } from "@/lib/punt-ai-events";
-import { PUNT_AI_VERSION } from "@/lib/punt-ai.logic";
+import { puntAiVersion } from "@/lib/punt-ai.logic";
 import {
   acceptPuntAiNotice,
   deletePuntAiHistory,
@@ -477,7 +477,7 @@ export function PuntAI() {
         </div>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="text-ink-foreground/70">
-            {t("version", { version: PUNT_AI_VERSION })}
+            {t("version", { version: puntAiVersion() })}
           </span>
           {home && (
             <span className="tnum border border-ink-foreground/30 px-2 py-1 font-bold">

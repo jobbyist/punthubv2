@@ -9,7 +9,10 @@ export function quotedCost(quote: unknown): number {
   return typeof value === "number" && value > 0 ? value : PUNT_AI_LIVE_CREDIT_COST;
 }
 /** The data notice a member accepts before their first PUNT AI question. */
-export const PUNT_AI_VERSION = "1.3.0 (beta)";
+/** 1.3.1 is announced on Friday 11 December 2026 at 12:00 SAST; the number changes then. */
+export function puntAiVersion(now = Date.now()): string {
+  return now >= Date.parse("2026-12-11T10:00:00Z") ? "1.3.1 (beta)" : "1.3.0 (beta)";
+}
 export const PUNT_AI_GUIDANCE_KEY = "punt_ai_guidance";
 export const PUNT_AI_GUIDANCE_MAX = 1500;
 export const PUNT_AI_DOWN_REASONS = ["wrong", "outdated", "missing", "sources", "other"] as const;
