@@ -37,7 +37,6 @@ import { RewardsTab } from "@/components/admin/rewards-admin";
 import { TranslationsTab } from "@/components/admin/translations-admin";
 import { BookmakerComplianceTab } from "@/components/admin/bookmaker-compliance-admin";
 import { FeedbackOperationsTab } from "@/components/admin/feedback-operations-admin";
-import { PuntAiAdmin } from "@/components/admin/punt-ai-admin";
 import { ServiceStatusAdmin } from "@/components/admin/service-status-admin";
 import { useSession } from "@/components/session";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -60,7 +59,6 @@ const TAB_GROUPS = [
       "platformUpdates",
       "synthetic",
       "pfieLearning",
-      "puntAi",
       "log",
     ],
   },
@@ -235,9 +233,7 @@ function Admin() {
                           ? "Service Status"
                           : activeTab === "pfieLearning"
                             ? "PFIE Learning"
-                            : activeTab === "puntAi"
-                              ? "PUNT AI"
-                              : activeTab === "documents"
+                            : activeTab === "documents"
                               ? "Internal documents"
                               : activeTab === "responsiblePlay"
                                 ? "Responsible Play"
@@ -251,9 +247,6 @@ function Admin() {
                     </span>
                   </div>
 
-                  <TabsContent value="puntAi" className="mt-0">
-                    <PuntAiAdmin />
-                  </TabsContent>
                   <TabsContent value="serviceStatus" className="mt-0">
                     <ServiceStatusAdmin />
                   </TabsContent>

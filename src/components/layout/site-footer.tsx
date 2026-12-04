@@ -1,4 +1,3 @@
-import { PuntAiLink } from "@/components/punt-ai";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -129,7 +128,6 @@ export function SiteFooter() {
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Report issues, share ideas or tell us about your experience.</p>
               <Link to="/feedback" className="mt-3 inline-flex text-sm font-semibold text-primary hover:underline">Send feedback <span aria-hidden="true" className="ml-1">→</span></Link>
             </div>
-            <PuntAiLink className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold hover:text-primary" />
           </div>
 
           {columns.map((col) => (

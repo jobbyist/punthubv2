@@ -141,11 +141,6 @@ function Cookies() {
               on this device, so the sign-in form opens first.
             </li>
             <li>
-              Browser storage <code>puntr:punt-ai:history:…</code> and{" "}
-              <code>puntr:punt-ai:notch-dismissed</code>: your PUNT AI chat history on this device
-              (up to 60 messages, until you delete it) and that you hid the PUNT AI tab.
-            </li>
-            <li>
               Browser storage <code>puntr:search:recent</code>: your last six searches on this
               device, shown when you open search. Clear them from the search window.
             </li>

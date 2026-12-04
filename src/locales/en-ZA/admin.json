@@ -62,8 +62,7 @@
     "bookmakers": "Bookmakers",
     "apiUsage": "API Usage",
     "platformUpdates": "Platform Updates",
-    "emails": "Emails",
-    "puntAi": "PUNT AI"
+    "emails": "Emails"
   },
   "settle": {
     "title": "Settlement",

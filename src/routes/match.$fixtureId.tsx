@@ -1,4 +1,3 @@
-import { PuntAiLink } from "@/components/punt-ai";
 import { EmptyState } from "@/components/empty-state";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
@@ -72,7 +71,6 @@ function MatchNotFound() {
 }
 
 function Match() {
-  const { t: tAi } = useTranslation("punt-ai");
   const { t } = useTranslation("match");
   const { t: tc } = useTranslation("common");
   const { t: tm } = useTranslation("matchcard");
@@ -124,12 +122,6 @@ function Match() {
       <Link to="/discover" className="text-sm text-muted-foreground hover:text-foreground">
         ← {t("back")}
       </Link>
-      {fixture.sport === "soccer" && (
-        <PuntAiLink
-          question={tAi("aboutMatch", { home: fixture.home, away: fixture.away })}
-          className="float-right inline-flex items-center gap-1.5 border border-border px-3 py-1.5 text-xs font-bold hover:border-primary"
-        />
-      )}
 
       <header className="card-surface relative isolate mt-4 overflow-hidden p-5 sm:p-7">
         <div

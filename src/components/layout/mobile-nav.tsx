@@ -1,4 +1,3 @@
-import { PuntAiLink } from "@/components/punt-ai";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   BarChart3,
@@ -527,10 +526,6 @@ export function MobileNav() {
 
               {/* Content & support */}
               <div className="mt-2 space-y-0.5 border-t border-border pt-3">
-                <PuntAiLink
-                  onOpen={close}
-                  className="flex min-h-11 w-full items-center gap-3 px-3 text-sm font-medium hover:bg-muted"
-                />
                 <NavLink
                   path={path}
                   onNavigate={close}
