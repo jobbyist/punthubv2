@@ -55,6 +55,8 @@ Repo: jobbyist/punthubv2. TanStack Start + Vite (React 19, Tailwind v4, shadcn/u
 - Every new feature or platform update that matters to members ships with (1) a pop-up notification (`notifications.popup_until`, inserted by the release migration or sent from Admin > Notifications) and (2) an email update (Admin > Emails, service update unless it is promotion). Show the owner a screenshot of every email, and get it approved, before it is sent.
 - A new system email gets a key in `src/lib/email/registry.ts` and passes `emailKey` when it sends, so Admin > Emails can manage it.
 
+- Every release that sends members a service-update notification also gets a Newsroom article in the "Product development" category (`product`), with a cover image in `public/newsroom`, published with the release; the pop-up's "Take a look" button (`notifications.target_url`) links to it. Publishing creates its own bell notification: keep only the pop-up one (owner, 4 December 2026).
+
 ## Legal pages stay aligned
 - With every PR that changes what the platform collects, stores, shows, sends or promises, update the legal copy in the same PR: `/terms`, `/privacy`, `/cookies` (Privacy choices), `/affiliate-disclosure` and `/refunds`, plus the Supabase `notice_versions` rows (new version, new migration) and "Last updated". The attorney approves retroactively, so the PR must make the change easy to review.
 - Add an entry to `docs/legal-changelog.md` (what changed, which pages, what counsel should look at). Mark anything uncertain `[attorney review]`. Never state something the product doesn't do, and never leave a claim the product no longer matches.
