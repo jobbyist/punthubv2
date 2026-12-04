@@ -7,7 +7,7 @@
 ## 2026-12-05, major-match campaign drafts and onboarding emails (Privacy 2026-12-05-email-automations)
 
 - **What changed:** Puntr drafts campaigns for major matches (an admin sends each one; consented members only). Three onboarding emails exist, all switched off until an admin switches each on: one reminder to a confirmed address with no finished account (sent without marketing consent), and, with marketing consent, first-pick and follow-teams emails. All promotional campaigns now also require the 18+ attestation and exclude members on a break or self-excluded.
-- **Pages:** `/privacy` (English and Afrikaans); notice in `20261205010000_email_automations.sql`.
+- **Pages:** `/privacy` (English and Afrikaans); notice in `20261205020000_email_automations.sql`.
 - **Review `[attorney review]`:** (1) the single finish-sign-up reminder as a service message to someone who has not completed registration (age not yet attested); (2) unsubscribe by way of account settings; (3) naming clubs, competition and venue in promotional email with no club or sponsor affiliation.
 
 ## 2026-12-04, PUNT AI 1.3.0 (beta): thumbs-down reasons and admin review (Privacy 2026-12-04-punt-ai-130)

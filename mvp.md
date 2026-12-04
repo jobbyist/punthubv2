@@ -649,11 +649,11 @@ Prompt 1 of a 6-prompt pack. Read-only audit; no schema, tracking or analytics d
 Privacy and Terms notice versions applied after deploy. Merges use local checks, not GitHub Actions (owner, 4 December).
 Owner decision (4 December): payments stay on.
 
-### 4 December 2026: payments fix, local-checks merging (Platform Updates 940 to 942)
+### 4 December 2026: payments fix, local-checks merging (Platform Updates 941 to 943)
 
 | Task | Status | Notes |
 | --- | --- | --- |
-| 940 PayFast notifications for credits and Pro | Fixed in code; live test payment pending | Signature now includes empty fields; cancellations without an amount accepted; wallet shows a return message; Pricing buttons work. |
+| 943 PayFast notifications for credits and Pro | Fixed in code; live test payment pending | Signature now includes empty fields; cancellations without an amount accepted; wallet shows a return message; Pricing buttons work. |
 | 941 Annual Pass entitlement and copy | Done | 12 months counted from 14 December (entitlement ends 14 December 2027). Hosted-link payments are confirmed by an admin. |
 | 942 Remove GitHub Actions workflows | Done | Merges use local checks. |
 | 933 Major-match email campaigns and onboarding sequence | Deferred to the evening of 4 December | Larger system covering all major matches; needs the Brevo marketing integration. Copy approval before any send. |
@@ -709,3 +709,14 @@ Five partner documents (delivered privately, not in the repo) and the implementa
 - [x] Promotional email excludes under-attested, locked, on-break and self-excluded members.
 - [ ] Owner: add `BREVO_API_KEY` in Vercel, send a test, approve copy.
 - [x] 943: PayFast notification fix recorded (live R25 test still pending).
+
+## PUNT AI 1.3.1 plan (drafted 5 December 2026, awaiting approval)
+
+Mirrors Admin > Platform Updates. Match write-ups are paid with PAYG credits or within Puntr Pro fair use (owner, 4 December).
+
+- [ ] Owner approval of the plan
+- [ ] Match-aware chat, Ask PUNT AI bottom sheet, analytics drawer and notch
+- [ ] Contextual actions
+- [ ] Paid match write-ups
+- [ ] Sponsored units in chat (partner and legal decisions first) [attorney review]
+- [ ] Promo video reel

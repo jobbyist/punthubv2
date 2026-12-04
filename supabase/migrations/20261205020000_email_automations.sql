@@ -47,3 +47,13 @@ select cron.schedule('email-automations', '10 6 * * *', $$select public.invoke_c
 insert into public.notice_versions (kind, version, effective_at, url)
 values ('privacy', '2026-12-05-email-automations', now(), '/privacy')
 on conflict (kind, version) do nothing;
+
+-- Platform Updates.
+update public.platform_implementation_tasks
+set status = 'in_progress', progress = 80,
+    description = 'Built: daily major-match drafts, Pirates v Chiefs final draft and three onboarding emails, all unsent until approved. Left: BREVO_API_KEY, test send, owner approval of copy.'
+where sort_order = 933;
+insert into public.platform_implementation_tasks (title, description, category, status, priority, progress, sort_order)
+select 'PayFast notifications for credits and Pro: signature and cancellation fix',
+  'Fixed in code (PR #562). A live R25 test payment is still pending.', 'Bug Fixes & Updates', 'in_progress', 'critical', 90, 943
+where not exists (select 1 from public.platform_implementation_tasks where sort_order = 943);
