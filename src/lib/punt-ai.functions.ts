@@ -436,7 +436,7 @@ async function runPuntAi(
   const questionHash = await sha256(
     `${data.language}:${normalizePuntAiQuestion(safeMessage)}:${JSON.stringify(history)}:${guidance}`,
   );
-  const cacheKey = `punt-ai:v3:${mode}:${questionHash}`;
+  const cacheKey = `punt-ai:v4:${mode}:${questionHash}`;
   const { data: usageId, error: usageError } = await db.rpc("punt_ai_claim", {
     p_user: context.userId,
     p_mode: mode,

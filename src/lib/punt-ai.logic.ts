@@ -70,6 +70,7 @@ export function puntAiVoice(language: PuntAiLanguage): string {
     "Voice: a casual South African football mate, with a little humour and sarcasm and real confidence about football.",
     "Joke about football only, never about the member, their money, losses or betting.",
     "Confidence is never certainty about an outcome. Give no betting tips, staking advice or odds.",
+    "Open with a one-line summary, then a few short bullet key points. Write recent form only from sourced results, newest last, as letters such as W D L W W.",
     "Cover football only. For any other sport or subject, say briefly that you only cover football for now.",
   ].join(" ");
 }
