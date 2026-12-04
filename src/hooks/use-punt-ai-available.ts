@@ -22,8 +22,13 @@ function status(): Promise<boolean> {
 
 /** Whether to show PUNT AI entry points: switched on, or an admin testing it. */
 export function usePuntAiAvailable(): boolean {
+  return usePuntAiAvailability() === true;
+}
+
+/** Null until the switch has been read, so a page never claims PUNT AI is off while it is still asking. */
+export function usePuntAiAvailability(): boolean | null {
   const { isAdmin } = useSession();
-  const [enabled, setEnabled] = useState(false);
+  const [enabled, setEnabled] = useState<boolean | null>(null);
   useEffect(() => {
     let live = true;
     void status().then((value) => live && setEnabled(value));
@@ -31,5 +36,5 @@ export function usePuntAiAvailable(): boolean {
       live = false;
     };
   }, []);
-  return enabled || isAdmin;
+  return isAdmin ? true : enabled;
 }
