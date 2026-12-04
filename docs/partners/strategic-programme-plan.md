@@ -1,6 +1,6 @@
 # Strategic partner programme: implementation plan (prompt 6)
 
-Status: **awaiting owner review.** Nothing here has changed PFIE pipelines, database schemas or partner permissions.
+Status: **approved 4 December 2026; phases 1 to 3 built (PR #566). Phase 4 not built.** The sections below record the plan as proposed.
 
 ## What exists today (inspected 4 December 2026)
 
