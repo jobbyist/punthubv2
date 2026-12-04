@@ -25,6 +25,8 @@ import { MobileNav } from "@/components/layout/mobile-nav";
 import { PuntAI } from "@/components/punt-ai";
 import { SHOW_PUNT_AI_CHAT } from "@/lib/flags";
 import { ConsentBanner } from "@/components/consent-banner";
+import { CONSENT_CHANGED_EVENT } from "@/lib/consent";
+import { syncAttribution } from "@/lib/partners/attribution";
 import { captureUtm } from "@/lib/campaign";
 import { analytics } from "@/lib/analytics";
 import { Toaster } from "@/components/ui/sonner";
@@ -284,7 +286,12 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   // Remember which ad link brought this visit (UTM tags only; nothing is sent without Analytics consent).
-  useEffect(() => captureUtm(), []);
+  useEffect(() => {
+    captureUtm();
+    syncAttribution();
+    window.addEventListener(CONSENT_CHANGED_EVENT, syncAttribution);
+    return () => window.removeEventListener(CONSENT_CHANGED_EVENT, syncAttribution);
+  }, []);
   useEffect(() => {
     // Keep internal admin/developer navigation out of product analytics.
     if (pathname.startsWith("/admin") || pathname.startsWith("/dev")) return;

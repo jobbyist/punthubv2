@@ -12,7 +12,8 @@ import {
 import { motion, useReducedMotion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { AdSlot } from "@/components/ads/ad-units";
-import { useAds } from "@/components/ads/ads-provider";
+import { recordAdEvent, useAds } from "@/components/ads/ads-provider";
+import { useVisibleOnce } from "@/hooks/use-visible-once";
 import { AppShell } from "@/components/layout/app-shell";
 import { BookmakerDetail } from "@/components/bookmakers/bookmaker-detail";
 import { BookmakerLogo } from "@/components/bookmakers/bookmaker-logo";
@@ -88,6 +89,14 @@ export const Route = createFileRoute("/bookmakers")({
   }),
   component: BookmakersPage,
 });
+
+/** Counts a live partner's directory card once it is on screen. */
+function ListingImpression({ partnerId }: { partnerId: string | undefined }) {
+  const ref = useVisibleOnce<HTMLSpanElement>(partnerId ?? null, () => {
+    if (partnerId) recordAdEvent(partnerId, null, "directory-listing", "impression");
+  });
+  return <span ref={ref} className="pointer-events-none absolute inset-0" aria-hidden="true" />;
+}
 
 function BookmakersPage() {
   const { t } = useTranslation("bookmakers");
@@ -340,6 +349,13 @@ function BookmakersPage() {
                   key={item.slug}
                   className="card-surface group relative min-w-0 p-4 transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-glow"
                 >
+                  {ads.eligible && isPartner(item) && (
+                    <ListingImpression
+                      partnerId={
+                        ads.partners.find((p) => (p.slug ?? slugify(p.name)) === item.slug)?.id
+                      }
+                    />
+                  )}
                   <div className="flex items-center gap-3">
                     <BookmakerLogo item={item} />
                     <div className="min-w-0 flex-1">

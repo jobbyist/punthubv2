@@ -66,6 +66,12 @@ export function CookiesAf({
               oopgemaak het, gehou totdat jy klaar geregistreer het.
             </li>
             <li>
+              Blaaierberging <code>puntr:attribution</code> (slegs as jy Ontledings aanvaar): die
+              veldtogmerkers en tyd van die eerste en laaste veldtogskakel wat jy gevolg het, vir
+              hoogstens 90 dae. Word een keer gestuur as jy 'n rekening skep en dan verwyder, of
+              dadelik verwyder as jy toestemming terugtrek.
+            </li>
+            <li>
               Blaaierberging <code>puntr:security-prompt</code>: onthou dat jy die herinnering oor
               rekeningsekuriteit weggewys het (3 dae).
             </li>
@@ -131,8 +137,9 @@ export function CookiesAf({
               Geaffilieerde opsporing
             </Label>
             <p className="mt-1 text-sm text-muted-foreground">
-              Laat 'n vennoot weet dat 'n besoek van Puntr af gekom het as jy op 'n gemerkte
-              advertensie klik. Geen persoonlike inligting word in vennootskakels geplaas nie.
+              Tel watter gemerkte advertensies, boekmaker-gidskaarte en vennootprofiele gewys en
+              geklik word, met 'n sleutel wat daagliks verander, sodat vennote totale kan kry. Geen
+              persoonlike inligting word in vennootskakels geplaas nie.
             </p>
           </div>
           <Switch id="affiliate" checked={affiliate} onCheckedChange={setAffiliate} />

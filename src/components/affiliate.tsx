@@ -7,6 +7,7 @@ import { RgNotice } from "@/components/rg-notice";
 import { AdFreeLink, SponsoredLabel } from "@/components/ads/ad-units";
 import { recordAdEvent, useAds } from "@/components/ads/ads-provider";
 import { OffshoreNote } from "@/components/ads/offshore-note";
+import { useVisibleOnce } from "@/hooks/use-visible-once";
 import { platforms } from "@/lib/mock-data";
 import { trackEvent } from "@/lib/analytics";
 
@@ -20,6 +21,12 @@ export function AffiliateBanner({ label = "homepage" }: { label?: string }) {
   const ads = useAds();
   const data = ads.partners;
   const ageConfirmed = ads.ageConfirmed;
+
+  // Counted once the partner links are actually on screen.
+  const ref = useVisibleOnce<HTMLDivElement>(
+    ads.eligible && ageConfirmed ? `${label}:${data.length}` : null,
+    () => data.forEach((partner) => recordAdEvent(partner.id, null, label, "impression")),
+  );
 
   if (!ads.eligible) return null;
 
@@ -58,7 +65,7 @@ export function AffiliateBanner({ label = "homepage" }: { label?: string }) {
           </button>
         </div>
       ) : (
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <div ref={ref} className="mt-4 grid gap-3 sm:grid-cols-2">
           {data.map((partner) => {
             const logo = ads.logoFor(partner.name, partner.slug);
             return (

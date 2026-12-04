@@ -12,7 +12,8 @@ import {
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-import { useAds } from "@/components/ads/ads-provider";
+import { recordAdEvent, useAds } from "@/components/ads/ads-provider";
+import { useVisibleOnce } from "@/hooks/use-visible-once";
 import { BookmakerLogo } from "@/components/bookmakers/bookmaker-logo";
 import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
@@ -160,11 +161,15 @@ function RatingBar({ label, value }: { label: string; value: number }) {
 function AffiliateCta({ item, partner }: { item: BookmakerListing; partner: Partner }) {
   const { t } = useTranslation("bookmakers");
   const ads = useAds();
+  const ref = useVisibleOnce<HTMLElement>(
+    ads.eligible && ads.ageConfirmed ? partner.id : null,
+    () => recordAdEvent(partner.id, null, "bookmaker-profile", "impression"),
+  );
   // Same audience rules as every other unit: nothing for Puntr Pro members or members on a break.
   if (!ads.eligible) return null;
   const { ageConfirmed, confirmAge: confirm } = ads;
   return (
-    <aside className="rounded-lg border border-primary/30 bg-primary-soft/20 p-3">
+    <aside ref={ref} className="rounded-lg border border-primary/30 bg-primary-soft/20 p-3">
       <div className="flex items-center gap-2">
         <span className="rounded border border-border bg-background px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide">
           {t("detail.affiliate.ad")}
@@ -185,13 +190,14 @@ function AffiliateCta({ item, partner }: { item: BookmakerListing; partner: Part
           href={partner.tracking_link}
           target="_blank"
           rel="sponsored nofollow noopener noreferrer"
-          onClick={() =>
+          onClick={() => {
+            recordAdEvent(partner.id, null, "bookmaker-profile", "click");
             trackEvent("affiliate_partner_click", {
               partner_id: partner.id,
               partner_name: partner.name,
               placement: "bookmaker_profile",
-            })
-          }
+            });
+          }}
           className="mt-3 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-bold text-primary-foreground transition hover:bg-primary/90"
         >
           {t("detail.affiliate.cta", { name: item.name })}
@@ -362,6 +368,10 @@ export function BookmakerDetail({
   const { t, i18n } = useTranslation("bookmakers");
   const profile = bookmakerProfile(item.slug);
   const partner = useAffiliatePartner(item);
+  const partnerId = partner?.id;
+  useEffect(() => {
+    if (partnerId) recordAdEvent(partnerId, null, "profile-view", "impression");
+  }, [partnerId]);
   const [reload, setReload] = useState(0);
   const { data: reviews } = useAsync(() => fetchBookmakerReviews(item.slug), [item.slug, reload]);
   const offshore = item.licenceType === "offshore";

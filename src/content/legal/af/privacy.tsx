@@ -173,9 +173,15 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Geaffilieerde opsporing",
-    "Op watter advertensie jy geklik het",
-    "Jou toestemming",
-    "Tot 90 dae [attorney review]",
+    "Watter geborgde advertensie, boekmaker-gidskaart of vennootprofiel op Puntr gewys, geklik of toegemaak is. Om unieke en herhaalde klikke te tel, stoor ons 'n vervormde sleutel uit jou toestemmings-ID, die vennoot en die datum; dit verander daagliks en verskil per vennoot. Geen rekening, naam, IP-adres of toestel-ID word daarmee gestoor nie. Operateurs ontvang slegs totale",
+    "Jou toestemming (Geaffilieerde opsporing)",
+    "Gebeure tot 90 dae; daaglikse totale sonder sleutel word vir verslagdoening gehou [attorney review]",
+  ],
+  [
+    "Veldtogtoekenning vir nuwe rekeninge",
+    "Die veldtogmerkers en tyd van die eerste en laaste veldtogskakel wat jy gevolg het voordat jy jou rekening geskep het. Gebruik om registrasies per veldtog te tel; operateurs sien slegs totale, met klein getalle versteek",
+    "Jou toestemming (Ontledings)",
+    "Terwyl jou rekening oop is [attorney review]",
   ],
   [
     "Bemarking per e-pos, WhatsApp en SMS",
@@ -202,7 +208,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 4 Desember 2026 (weergawe 2026-12-04-slip-converter).
+          <strong>Laas bygewerk:</strong> 4 Desember 2026 (weergawe 2026-12-04-partner-attribution).
           Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 

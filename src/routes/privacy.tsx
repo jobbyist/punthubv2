@@ -195,9 +195,15 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Affiliate tracking",
-    "Which sponsored unit was shown, clicked or closed, and where on Puntr. Counted anonymously: no account, browser ID, IP address or device ID is stored with it",
+    "Which sponsored unit, bookmaker directory card or partner profile was shown, clicked or closed, and where on Puntr. To count unique and repeated clicks we store a scrambled key made from your consent ID, the partner and the date; it changes every day and differs per partner. No account, name, IP address or device ID is stored with it. Operators receive totals only",
     "Your consent (Affiliate tracking)",
-    "Up to 90 days [attorney review]",
+    "Events up to 90 days; daily totals with no key are kept for reporting [attorney review]",
+  ],
+  [
+    "Campaign attribution for new accounts",
+    "The campaign tags and time of the first and last campaign link you followed before creating your account. Used to count sign-ups per campaign; operators see totals only, with small numbers masked",
+    "Your consent (Analytics)",
+    "While your account is open [attorney review]",
   ],
   [
     "Marketing email, WhatsApp and SMS",
@@ -231,7 +237,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 4 December 2026 (version 2026-12-04-slip-converter). Draft
+          <strong>Last updated:</strong> 4 December 2026 (version 2026-12-04-partner-attribution). Draft
           pending attorney review.
         </p>
 

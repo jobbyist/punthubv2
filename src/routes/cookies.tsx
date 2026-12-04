@@ -121,6 +121,12 @@ function Cookies() {
               until you finish signing up.
             </li>
             <li>
+              Browser storage <code>puntr:attribution</code> (only if you accept Analytics): the
+              campaign tags and time of the first and last campaign link you followed, for up to 90
+              days. Sent once if you create an account, then removed. Removed at once if you
+              withdraw Analytics consent.
+            </li>
+            <li>
               Browser storage <code>puntr:security-prompt</code>: remembers that you dismissed the
               account security reminder (3 days).
             </li>
@@ -183,8 +189,9 @@ function Cookies() {
               Affiliate tracking
             </Label>
             <p className="mt-1 text-sm text-muted-foreground">
-              Lets a partner know a visit came from Puntr if you click a labelled ad. No personal
-              information is put in partner links.
+              Counts which labelled ads, bookmaker directory cards and partner profiles are shown
+              and clicked, using a key that changes every day, so partners can be given totals. No
+              personal information is put in partner links.
             </p>
           </div>
           <Switch id="affiliate" checked={affiliate} onCheckedChange={setAffiliate} />
