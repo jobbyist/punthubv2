@@ -55,3 +55,7 @@ not confirmed automatically: an admin records it in Admin > Annual Pass and link
 - **Current:** PayFast by Network. The platform receives order/subscription identifiers, payment references, amount, status and relevant dates. Full card and bank credentials are handled by PayFast's checkout and are not stored by Puntr.
 - **Planned:** Ozow. It is not integrated, is not available at checkout and does not currently receive Puntr payment or customer data. Update the Terms, Privacy Notice, Refunds page and this document before enabling it.
 - Legal pages: `/terms`, `/privacy`, `/refunds`. Notice versions r24/r22 are recorded in migration `20261123010000_terms_r24_privacy_r22_payment_processing.sql`.
+
+## Live verification still needed
+- [ ] Buy a R25 Starter pack on the live site and confirm the credits appear once.
+- [ ] Check the PayFast dashboard for any completed payment from before 4 December 2026 that has no matching grant.
