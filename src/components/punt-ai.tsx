@@ -29,7 +29,6 @@ import { MatchHero, QuickQuestions } from "@/components/punt-ai-quick";
 import { PuntAiSources } from "@/components/punt-ai-sources";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { puntAiPageMatch, type PuntAiMatch } from "@/lib/punt-ai-events";
-import { PUNT_AI_LIVE_CREDIT_COST } from "@/lib/punt-ai.logic";
 import { QUICK_QUESTIONS } from "@/lib/punt-ai-ui";
 import { Drawer } from "vaul";
 import { PuntAiText } from "@/components/punt-ai-text";
@@ -501,7 +500,7 @@ export function PuntAI() {
                 {t("match.quick")}
                 {home?.plan === "credits" && (
                   <span className="text-[11px] font-medium text-muted-foreground">
-                    {t("match.cost", { count: PUNT_AI_LIVE_CREDIT_COST })}
+                    {t("match.cost", { count: home.cost })}
                   </span>
                 )}
               </h3>
@@ -623,7 +622,7 @@ export function PuntAI() {
                   home.plan === "credits" &&
                   !home.quiet &&
                   !home.proCheaper &&
-                  home.balance >= PUNT_AI_LIVE_CREDIT_COST * 2 &&
+                  home.balance >= home.cost * 2 &&
                   !pending &&
                   !message.upgrade &&
                   !thread.some((m) => m.quiet) && <PuntAiSponsor turn={message.sponsorTurn} />}

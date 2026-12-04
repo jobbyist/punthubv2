@@ -13,7 +13,7 @@
     "spots": "100 plekke. Geen kaart nodig nie.",
     "f1": "'n Permanente stigterskenteken, genommer #1 tot #100",
     "f2": "Volle toegang tot plasings, jou rekord en die weeklikse ranglys vanaf die bekendstelling op 1 Desember 2026",
-    "f3": "30 gratis Betaal-soos-jy-gaan-krediete op die 1ste van elke maand, vanaf 1 Desember 2026",
+    "f3": "30 gratis Betaal-soos-jy-gaan-krediete op die 1ste van elke maand, vanaf 1 Desember 2026. PUNT AI gebruik 3 daarvan per antwoord of wedstrydopsomming.",
     "cta": "Eis 'n stigtersplek op"
   },
   "never": "Betaling koop nooit punte, 'n hoër posisie of kwalifikasie vir pryse nie. Kwalifiserende tipgewers kan vrywillige PuntPoints-fooitjies ontvang deur die afsonderlike tipgewer-ondersteuningsprogram.",
@@ -51,7 +51,8 @@
       "matchWriteup": "PUNT AI-wedstrydverslag (jy behou dit)"
     },
     "alwaysFree": "Plasings, stemme en die ranglys is altyd gratis.",
-    "cta": "Koop krediete"
+    "cta": "Koop krediete",
+    "foundingRate": "Uit gratis Stigterslid-krediete kos ’n PUNT AI-antwoord of wedstrydopsomming {{count}} krediete. Gratis krediete word eerste gebruik."
   },
   "pro": {
     "badge": "Nou te koop",

@@ -4,6 +4,12 @@
 - **Pages:** `/terms` (English and Afrikaans). `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure`: nothing needed.
 - **Review `[attorney review]`:** (1) whether "Confidence Score" and "Leans <team>" could be read as a tip; (2) Afrikaans.
 
+## 2026-12-05: Founding free-credit rate for PUNT AI
+
+- What changed: paid from free Founding Member monthly credits, a PUNT AI answer or match write-up costs 3 credits (standard stays 2). Free credits are used first.
+- Pages: Terms, Pricing, Founding; notice version `terms 2026-12-05-founding-credit-rate`.
+- [attorney review] This lowers what an already-promised free benefit buys (30 credits: 10 uses, not 15). Check notice to existing Founding Members under the Consumer Protection Act.
+
 ## 2026-12-05, PUNT AI 1.3.1 stage 4: sponsored cards in chat, switched off (Affiliate disclosure)
 
 - **What changed:** an admin-switched card can appear after the 3rd and 8th answer of a visit for 18+ attested members without Pro, not on a break, never after a gambling-harm message, not targeted on typed content, counted only with Affiliate tracking consent. Off, and no creative has the placement. 1xBet is excluded.

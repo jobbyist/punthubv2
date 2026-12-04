@@ -1,4 +1,4 @@
-import { PUNT_AI_LIVE_CREDIT_COST } from "@/lib/punt-ai.logic";
+import { PUNT_AI_FOUNDING_CREDIT_COST, PUNT_AI_LIVE_CREDIT_COST } from "@/lib/punt-ai.logic";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
@@ -156,6 +156,9 @@ function Pricing() {
                 </li>
               ))}
             </ul>
+            <p className="mt-2 text-xs text-muted-foreground">
+              {t("payg.foundingRate", { count: PUNT_AI_FOUNDING_CREDIT_COST })}
+            </p>
 
             <p className="mt-5 text-sm font-semibold">{t("payg.alwaysFree")}</p>
             <BuyLink off={off} label={t("payg.cta")} offLabel={t("pro.ctaOff")} />

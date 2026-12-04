@@ -29,6 +29,7 @@ import {
   isPuntAiOddsQuestion,
   normalizePuntAiQuestion,
   PUNT_AI_LIVE_CREDIT_COST,
+  quotedCost,
   PUNT_AI_MAX_MESSAGE_CHARS,
   scrubPuntAiMessage,
 } from "@/lib/punt-ai.logic";
@@ -403,18 +404,20 @@ async function runPuntAi(
   }));
   const oddsQuestion = isPuntAiOddsQuestion(data.message);
 
-  const [entitlement, balanceResult] = await Promise.all([
+  const [entitlement, balanceResult, quote] = await Promise.all([
     context.supabase.rpc("has_entitlement", { p_user: context.userId, p_entitlement: "pro" }),
     // credit_balance is service-role only; the member id comes from the verified session.
     db.rpc("credit_balance", { p_user: context.userId }),
+    db.rpc("credit_quote", { p_user: context.userId, p_feature: "punt_ai_live" }),
   ]);
+  const cost = quotedCost(quote.data);
   if (balanceResult.error) throw new Error("Could not read the credit balance");
   const balance: number = typeof balanceResult.data === "number" ? balanceResult.data : 0;
   const pro = entitlement.data === true || profile.account_type === "pro";
-  const access = puntAiAccess({ pro, balance, confirmed: data.confirmed });
+  const access = puntAiAccess({ pro, balance, confirmed: data.confirmed, cost });
   if (access.ok === false && access.code === "upgrade_required")
     await db.from("punt_ai_events").insert({ user_id: context.userId, kind: "upgrade_shown" });
-  if (!access.ok) return { ok: false, code: access.code, cost: PUNT_AI_LIVE_CREDIT_COST, balance };
+  if (!access.ok) return { ok: false, code: access.code, cost, balance };
 
   const mode: AiMode = isPuntrProductQuestion(safeMessage) ? "internal" : "live_web";
   const notice: string | undefined = oddsQuestion
@@ -633,6 +636,7 @@ export type MatchWriteupResult =
       unlocked: boolean;
       plan: "pro" | "credits";
       balance: number;
+      cost: number;
       writeup: MatchWriteup | null;
       charged: number;
     }
@@ -671,39 +675,50 @@ export const matchWriteup = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const db = supabaseAdmin as unknown as SupabaseClient;
     const now = new Date();
-    const [profile, setting, restrictions, fixture, unlock, stored, entitlement, balanceResult] =
-      await Promise.all([
-        db
-          .from("profiles")
-          .select("account_type, is_ai_participant, is_banned, role, posting_paused_until")
-          .eq("id", userId)
-          .maybeSingle(),
-        db.from("app_settings").select("value").eq("key", "punt_ai_enabled").maybeSingle(),
-        db
-          .from("responsible_play_restrictions")
-          .select("kind, ends_at")
-          .eq("user_id", userId)
-          .in("status", ["active", "reinstatement_requested"]),
-        db
-          .from("fixtures")
-          .select("sport, competition, home, away, kickoff_at, status")
-          .eq("id", data.fixtureId)
-          .maybeSingle(),
-        db
-          .from("punt_ai_writeup_unlocks")
-          .select("fixture_id")
-          .eq("user_id", userId)
-          .eq("fixture_id", data.fixtureId)
-          .maybeSingle(),
-        db
-          .from("punt_ai_writeups")
-          .select("answer, sources, researched_at")
-          .eq("fixture_id", data.fixtureId)
-          .eq("language", data.language)
-          .maybeSingle(),
-        supabase.rpc("has_entitlement", { p_user: userId, p_entitlement: "pro" }),
-        db.rpc("credit_balance", { p_user: userId }),
-      ]);
+    const [
+      profile,
+      setting,
+      restrictions,
+      fixture,
+      unlock,
+      stored,
+      entitlement,
+      balanceResult,
+      quote,
+    ] = await Promise.all([
+      db
+        .from("profiles")
+        .select("account_type, is_ai_participant, is_banned, role, posting_paused_until")
+        .eq("id", userId)
+        .maybeSingle(),
+      db.from("app_settings").select("value").eq("key", "punt_ai_enabled").maybeSingle(),
+      db
+        .from("responsible_play_restrictions")
+        .select("kind, ends_at")
+        .eq("user_id", userId)
+        .in("status", ["active", "reinstatement_requested"]),
+      db
+        .from("fixtures")
+        .select("sport, competition, home, away, kickoff_at, status")
+        .eq("id", data.fixtureId)
+        .maybeSingle(),
+      db
+        .from("punt_ai_writeup_unlocks")
+        .select("fixture_id")
+        .eq("user_id", userId)
+        .eq("fixture_id", data.fixtureId)
+        .maybeSingle(),
+      db
+        .from("punt_ai_writeups")
+        .select("answer, sources, researched_at")
+        .eq("fixture_id", data.fixtureId)
+        .eq("language", data.language)
+        .maybeSingle(),
+      supabase.rpc("has_entitlement", { p_user: userId, p_entitlement: "pro" }),
+      db.rpc("credit_balance", { p_user: userId }),
+      db.rpc("credit_quote", { p_user: userId, p_feature: "punt_ai_writeup" }),
+    ]);
+    const cost = quotedCost(quote.data);
     const member = profile.data;
     if (launched !== true || !member || member.is_banned || member.is_ai_participant)
       return { ok: false, code: "unavailable" };
@@ -734,6 +749,7 @@ export const matchWriteup = createServerFn({ method: "POST" })
       unlocked: open,
       plan: pro ? "pro" : "credits",
       balance: left,
+      cost,
       writeup: open ? writeup : null,
       charged,
     });
@@ -743,7 +759,7 @@ export const matchWriteup = createServerFn({ method: "POST" })
       (!writeup || now.getTime() - Date.parse(writeup.researchedAt) > 24 * 60 * 60 * 1000);
     if (!data.unlock) return state(0, unlocked);
     if (unlocked && !stale) return state(0, true);
-    if (!unlocked && !pro && member.role !== "admin" && balance < PUNT_AI_LIVE_CREDIT_COST)
+    if (!unlocked && !pro && member.role !== "admin" && balance < cost)
       return { ok: false, code: "insufficient_credits" };
 
     if (stale) {
