@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
 import { PuntAiPromo } from "@/components/punt-ai-promo";
 import { RgNotice } from "@/components/rg-notice";
-import { usePuntAiAvailable } from "@/hooks/use-punt-ai-available";
+import { usePuntAiAvailability } from "@/hooks/use-punt-ai-available";
 import { PUNT_AI_LIVE_CREDIT_COST } from "@/lib/punt-ai.logic";
 
 export const Route = createFileRoute("/punt-ai")({
@@ -34,16 +34,16 @@ const FEATURES = [
 
 function PuntAiPage() {
   const { t } = useTranslation("punt-ai");
-  const available = usePuntAiAvailable();
+  const available = usePuntAiAvailability();
   return (
     <AppShell>
       <PageHeading art="route" title="PUNT AI" subtitle={t("page.lead")} />
       <div className="mt-6">
-        {available ? (
-          <PuntAiPromo learnMore={false} />
-        ) : (
+        {available === false ? (
           <p className="border border-border bg-muted p-4 text-sm">{t("page.off")}</p>
-        )}
+        ) : available ? (
+          <PuntAiPromo learnMore={false} />
+        ) : null}
       </div>
       <ul className="mt-6 grid gap-3 sm:grid-cols-2">
         {FEATURES.map(({ key, Icon }) => (
