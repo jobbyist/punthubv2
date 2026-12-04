@@ -42,7 +42,10 @@ export function phaseAt(now: number): Phase {
  * and re-checked every 15 seconds, so an open tab flips at midnight without a reload.
  */
 export function usePhase(): Phase {
-  const [phase, setPhase] = useState<Phase>(() => ({ ...phaseAt(0), paidLive: true }));
+  const [phase, setPhase] = useState<Phase>(() => ({
+    ...phaseAt(0),
+    paidLive: phaseAt(Date.now()).paidLive,
+  }));
   useEffect(() => {
     const tick = () =>
       setPhase((p) => {

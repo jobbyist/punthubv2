@@ -17,6 +17,24 @@ interface CampaignRow {
   status: string;
 }
 
+/** A campaign is "sent" once none of its emails are waiting or being sent. */
+async function finishCampaign(db: import("@supabase/supabase-js").SupabaseClient, id: string) {
+  const count = (statuses: string[]) =>
+    db
+      .from("email_outbox")
+      .select("id", { count: "exact", head: true })
+      .eq("campaign_id", id)
+      .in("status", statuses);
+  const [open, sent] = await Promise.all([count(["queued", "sending"]), count(["sent"])]);
+  if (open.error || sent.error || open.count !== 0) return;
+  const { error } = await db
+    .from("marketing_email_campaigns")
+    .update({ status: "sent", sent_count: sent.count ?? 0 })
+    .eq("id", id)
+    .eq("status", "sending");
+  if (error) console.error("email-outbox: could not finish campaign", error.message);
+}
+
 /** Checked at send time, so a ban, a withdrawn consent or a cancelled campaign stops what is still queued. */
 async function campaignSkipReason(
   db: import("@supabase/supabase-js").SupabaseClient,
@@ -75,7 +93,7 @@ export const Route = createFileRoute("/api/cron/email-outbox")({
           event_key: string | null;
           campaign_id?: string | null;
         }[];
-        const campaigns = new Map<string, CampaignRow>();
+        const campaignIds = new Set<string>();
 
         let sent = 0;
         let failed = 0;
@@ -183,16 +201,14 @@ export const Route = createFileRoute("/api/cron/email-outbox")({
           }
           let campaign: CampaignRow | null = null;
           if (row.campaign_id) {
-            campaign = campaigns.get(row.campaign_id) ?? null;
-            if (!campaign) {
-              const { data: found } = await db
-                .from("marketing_email_campaigns")
-                .select("kind, provider, heading, cta_label, cta_url, status")
-                .eq("id", row.campaign_id)
-                .maybeSingle();
-              campaign = (found as CampaignRow | null) ?? null;
-              if (campaign) campaigns.set(row.campaign_id, campaign);
-            }
+            campaignIds.add(row.campaign_id);
+            // Read for every row, so a campaign cancelled during this batch stops at the next email.
+            const { data: found } = await db
+              .from("marketing_email_campaigns")
+              .select("kind, provider, heading, cta_label, cta_url, status")
+              .eq("id", row.campaign_id)
+              .maybeSingle();
+            campaign = (found as CampaignRow | null) ?? null;
             const skip = await campaignSkipReason(db, campaign, row.user_id);
             if (skip) {
               await db
@@ -256,6 +272,7 @@ export const Route = createFileRoute("/api/cron/email-outbox")({
                 .eq("channel", "email");
           }
         }
+        for (const id of campaignIds) await finishCampaign(db, id);
         console.info(
           "email-outbox",
           JSON.stringify({ claimed: rows.length, sent, failed, stopped }),
