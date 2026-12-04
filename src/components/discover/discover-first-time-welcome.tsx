@@ -11,7 +11,8 @@ import type { FinishedRow, TeamForm } from "@/lib/match/form";
 
 type WelcomeFixture = DrawerFixture;
 const db = supabase as unknown as SupabaseClient;
-const KICKOFF_CODES = [
+// First-visit welcome ends once the matchday actions are done; the profile quest stays on the account page too.
+const WELCOME_CODES = [
   "follow_team",
   "select_bookmaker",
   "first_prediction",
@@ -55,7 +56,7 @@ export function DiscoverFirstTimeWelcome({
         .from("quest_progress")
         .select("quest_code,status")
         .eq("user_id", userId)
-        .in("quest_code", KICKOFF_CODES)
+        .in("quest_code", WELCOME_CODES)
         .eq("status", "verified"),
       db
         .from("team_follows")
@@ -79,7 +80,7 @@ export function DiscoverFirstTimeWelcome({
           (prefs.data as { preferred_bookmaker?: string | null } | null)?.preferred_bookmaker ??
             null,
         );
-        setFirstTime(done.length < KICKOFF_CODES.length);
+        setFirstTime(done.length < WELCOME_CODES.length);
       })
       .catch(() => setFirstTime(true));
   }, [userId, createdAt]);
@@ -91,7 +92,9 @@ export function DiscoverFirstTimeWelcome({
       setCompleted(codes);
       const created = createdAt ? new Date(createdAt).getTime() : 0;
       const recent = !!userId && Date.now() - created < 48 * 60 * 60 * 1000;
-      setFirstTime(codes.length < KICKOFF_CODES.length);
+      setFirstTime(
+        codes.filter((code) => WELCOME_CODES.includes(code)).length < WELCOME_CODES.length,
+      );
     },
     [userId, createdAt],
   );

@@ -118,6 +118,13 @@ export const Route = createFileRoute("/api/push")({
               { onConflict: "endpoint" },
             );
             if (error) return json({ error: "Could not save this device subscription." }, 500);
+            // Every opt-in route (account, install prompt, quests) must also switch the preference on,
+            // otherwise personalised notifications are suppressed. Consent is still checked at send time.
+            const { error: preferenceError } = await db
+              .from("notification_preferences")
+              .upsert({ user_id: user.id, push_enabled: true }, { onConflict: "user_id" });
+            if (preferenceError)
+              return json({ error: "Could not turn on push notifications." }, 500);
             return json({ ok: true });
           }
 
@@ -136,12 +143,32 @@ export const Route = createFileRoute("/api/push")({
               .eq("user_id", user.id)
               .eq("endpoint", endpoint);
             if (error) return json({ error: "Could not remove this device subscription." }, 500);
+            const { count, error: countError } = await db
+              .from("push_subscriptions")
+              .select("id", { count: "exact", head: true })
+              .eq("user_id", user.id)
+              .eq("enabled", true);
+            if (countError) return json({ error: "Could not turn off push notifications." }, 500);
+            if ((count ?? 0) === 0) {
+              const { error: preferenceError } = await db
+                .from("notification_preferences")
+                .update({ push_enabled: false })
+                .eq("user_id", user.id);
+              if (preferenceError)
+                return json({ error: "Could not turn off push notifications." }, 500);
+            }
             return json({ ok: true });
           }
 
           if (action === "unsubscribe") {
             const { error } = await db.from("push_subscriptions").delete().eq("user_id", user.id);
             if (error) return json({ error: "Could not turn off push notifications." }, 500);
+            const { error: preferenceError } = await db
+              .from("notification_preferences")
+              .update({ push_enabled: false })
+              .eq("user_id", user.id);
+            if (preferenceError)
+              return json({ error: "Could not turn off push notifications." }, 500);
             return json({ ok: true });
           }
 

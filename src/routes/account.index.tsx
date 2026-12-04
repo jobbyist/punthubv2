@@ -9,6 +9,7 @@ import { AnnualPassClaim } from "@/components/annual-pass-claim";
 import { AvatarUploader } from "@/components/avatar-uploader";
 import { IdentityCard } from "@/components/identity-card";
 import { PushNotificationSettings } from "@/components/push-notification-settings";
+import { PlanLimits } from "@/components/plan-limits";
 import { NotificationPreferences } from "@/components/notification-preferences";
 import { MemberDetailsForm } from "@/components/member-details-form";
 import { ProfileCompletion } from "@/components/profile-completion";
@@ -62,9 +63,11 @@ function Account() {
 
           {user ? <MemberDetailsForm userId={user.id} /> : null}
 
+          {user ? <FollowedTeams /> : null}
+
           {user ? <FavouritesEditor userId={user.id} /> : null}
 
-          {user ? <FollowedTeams /> : null}
+          <PlanLimits usage className="mt-6" />
 
           <TipsterUnlockProgress compact className="mt-6" />
 
@@ -105,7 +108,15 @@ function Account() {
             <p className="mt-1 text-sm text-muted-foreground">{t("home.rewardsBody")}</p>
           </Link>
 
-          <Link to="/account/responsible-play" className="card-surface mt-4 block p-4 hover:bg-muted/40"><p className="font-semibold">Responsible Play controls</p><p className="mt-1 text-sm text-muted-foreground">Self-exclusion, Take A Break and confidential counselling referrals.</p></Link>
+          <Link
+            to="/account/responsible-play"
+            className="card-surface mt-4 block p-4 hover:bg-muted/40"
+          >
+            <p className="font-semibold">Responsible Play controls</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Self-exclusion, Take A Break and confidential counselling referrals.
+            </p>
+          </Link>
 
           <Link to="/account/security" className="card-surface mt-4 block p-4 hover:bg-muted/40">
             <p className="font-semibold">{t("home.securityLink")}</p>
@@ -117,9 +128,15 @@ function Account() {
             <p className="mt-1 text-sm text-muted-foreground">{t("home.privacyBody")}</p>
           </Link>
 
-          <Link to="/account/feedback" className="card-surface mt-4 block p-4 transition hover:border-primary/40 hover:bg-muted/40">
+          <Link
+            to="/account/feedback"
+            className="card-surface mt-4 block p-4 transition hover:border-primary/40 hover:bg-muted/40"
+          >
             <p className="font-semibold">My feedback & support requests</p>
-            <p className="mt-1 text-sm text-muted-foreground">Track your bug reports, complaints and suggestions, and read updates from the Puntr team.</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Track your bug reports, complaints and suggestions, and read updates from the Puntr
+              team.
+            </p>
           </Link>
         </AccountPage>
       )}

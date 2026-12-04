@@ -1,0 +1,37 @@
+{
+  "title": "Plans and limits",
+  "introLive": "The betslip converter's paste and photo reading needs Puntr Pro or Pay-As-You-Go credits. Typing a slip in stays free.",
+  "introSoon": "Until {{date}} every member can use the betslip converter, with up to {{count}} AI reads a day. The plans below apply from {{date}}.",
+  "col": {
+    "feature": "Feature",
+    "free": "Free",
+    "payg": "Pay-As-You-Go",
+    "pro": "Puntr Pro ({{price}}/month)"
+  },
+  "row": {
+    "manual": "Type a slip in",
+    "slip": "Paste or photo betslip read",
+    "puntAi": "PUNT AI live-web answer (planned)"
+  },
+  "cell": {
+    "included": "Included",
+    "none": "Not included",
+    "credits_one": "{{count}} credit",
+    "credits_other": "{{count}} credits",
+    "perDay": "{{count}} AI reads a day",
+    "fairUse": "Fair-use limit"
+  },
+  "pack": {
+    "starter": "Starter",
+    "matchday": "Match Day",
+    "season": "Season"
+  },
+  "fine": "Converter limits for everyone: {{minute}} a minute and {{day}} in 24 hours. Pay-As-You-Go credits are only used when AI is needed and the read succeeds. Credits have no cash value. Pro never buys a higher ranking. Prices are indicative until sales open. 18+. T&Cs apply.",
+  "usage": {
+    "open": "AI reads used in the last 24 hours: {{used}} of {{cap}}.",
+    "pro": "Puntr Pro: {{used}} of {{cap}} AI reads used in the last 24 hours.",
+    "payg": "Pay-As-You-Go: you have {{balance}} credits. An AI read uses {{cost}}.",
+    "free": "You need Puntr Pro or at least {{cost}} credits to paste or photograph a slip."
+  },
+  "seePricing": "See pricing"
+}

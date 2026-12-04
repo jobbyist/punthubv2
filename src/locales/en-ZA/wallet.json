@@ -28,12 +28,6 @@
     "pendingPlan": "Pending until {{date}}",
     "pendingNote": "These are your Founding Member credits. They show as pending because Pay-As-You-Go credits, Punt AI and Puntr Pro open on {{date}}. Nothing is lost: your credits stay on your account and can be used from then. Founding Members get 30 new credits on the 1st of every month. Credits cannot be sent to other members or refunded as cash."
   },
-  "prices": {
-    "title": "What credits unlock",
-    "credits_one": "{{count}} credit",
-    "credits_other": "{{count}} credits",
-    "note": "Puntr Pro members use these features without spending credits."
-  },
   "send": {
     "title": "Send PuntPoints",
     "to": "Username, e.g. @thandi",

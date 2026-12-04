@@ -354,7 +354,7 @@ export const Route = createFileRoute("/api/cron/ai-community-daily")({
             if (budgetReserved) {
               try {
                 const claim = await createQuotaClaim("ai-community:daily");
-                if (await claim("parallel-chat:low")) {
+                if ((await claim("parallel-chat:low")).granted) {
                   const provider = createParallelResponses(parallelKey, {}, { effort: "low" });
                   const generated = await provider.generate("parallel-low", {
                     system: [
@@ -530,7 +530,7 @@ export const Route = createFileRoute("/api/cron/ai-community-daily")({
                 0.001,
               );
               if (!budgetReserved) continue;
-              if (!(await claim("parallel"))) {
+              if (!(await claim("parallel")).granted) {
                 await settleSyntheticBudget(budgetRequestKey, 0, true);
                 break;
               }

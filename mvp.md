@@ -566,6 +566,24 @@ The PR #493 and #494 migrations were applied to production. The latest productio
 
 **Close-out decision:** Phase 6 implementation, release evidence, production migrations, learning ingestion and core launch-scope ledger checks are complete for live operation. The exceptions above remain visible and must be tracked as post-launch reliability work. No unverified score, missing CAF club, deferred competition, or unsupported settlement SLA is being declared complete.
 
+---
+
+## 4 December 2026: owner-approved fix batch (mirrors Admin > Platform Updates)
+
+| Task | Status | Due |
+| --- | --- | --- |
+| Push fix: enable push preference on device subscription | Built on `mvp/launch`, backfill applied; device test pending | 4 Dec |
+| Kickoff Quests: merge account quests with onboarding Kickoff Pass | Built on `mvp/launch` | 8 Dec |
+| Teams: remove favourite teams, surface follows only | Built on `mvp/launch`, carry-over applied | 8 Dec |
+| Soweto derby 12 Dec: fixture, onboarding email sequence and derby promo | Planned; no send before owner sees copy | 9 Dec |
+| Code quality: clear all typecheck and lint errors | Planned, after implementation | 14 Dec |
+| Quota guard: enforce Resend and Parallel claims | Resend price migration applied 4 Dec; code on `mvp/launch` awaiting merge | 5 Dec |
+| Quota guard: restore Firecrawl and Gemini (missing unit prices) | R0 prices applied 4 Dec | 7 Dec |
+| Betslip converter: server-side rate limits (3/min, 20/day, 5 AI reads/day) | Built on `mvp/launch` | 5 Dec |
+| Betslip converter: require PAYG credits or Puntr Pro from 14 Dec | Planned; owner to set credit cost and limits | 11 Dec |
+
+Excluded by owner: social login providers; leaked password protection stays off until implemented in the codebase.
+
 
 ## Bookmaker partnership audit: production analytics and audience intelligence (4 December 2026)
 
@@ -577,3 +595,13 @@ Prompt 1 of a 6-prompt pack. Read-only audit; no schema, tracking or analytics d
 - Proposed plan (awaiting approval): `docs/analytics/media-kit-instrumentation-plan.md`.
 - Platform Updates: audit task `93475077-64c4-4e60-b842-b58ce3e1cb9a`; instrumentation task `ff8637a0-0d9a-4609-bc6d-ffaf2bb92176` (planned).
 - Validation: documentation only; lint, typecheck and build not run. Not merged.
+
+### 4 December 2026: betslip converter paid access (Platform Updates 938 and 939)
+
+| Task | Status | Notes |
+| --- | --- | --- |
+| 938 Betslip converter: Pro or PAYG from 14 Dec | In review (PR #555) | Pro 10 AI reads a day; PAYG 3 credits per successful AI read; typing a slip stays free; 3 a minute for everyone. Database migration applied and tested. |
+| 939 Plans and limits table, PAYG copy alignment, Wallet analytics crash fix | In review (PR #555) | Shown on Pricing (with packs), Wallet (with packs and usage), Account and the converter. Terms r28 and Refunds updated. |
+
+After deploy: apply the privacy and terms notice-version migrations (20261204141000, 20261204151000).
+Owner check before 14 December: confirm PayFast checkout is switched on, so free members can buy credits.

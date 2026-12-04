@@ -73,10 +73,12 @@ export function NotificationPreferences({ userId }: { userId: string }) {
 
   async function save() {
     setSaving(true);
+    // push_enabled belongs to the device opt-in flow; saving this form must never overwrite it.
+    const { push_enabled: _pushEnabled, ...editable } = value;
     const { error } = await db.from("notification_preferences").upsert(
       {
         user_id: userId,
-        ...value,
+        ...editable,
         quiet_hours_start: value.quiet_hours_start || null,
         quiet_hours_end: value.quiet_hours_end || null,
         updated_at: new Date().toISOString(),

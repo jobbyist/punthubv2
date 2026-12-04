@@ -1,0 +1,37 @@
+{
+  "title": "Planne en limiete",
+  "introLive": "Die plak- en foto-lees van die strokie-omskakelaar benodig Puntr Pro of betaal-soos-jy-gaan-krediete. Om 'n strokie in te tik bly gratis.",
+  "introSoon": "Tot {{date}} kan elke lid die strokie-omskakelaar gebruik, met tot {{count}} KI-lesings per dag. Die planne hieronder geld vanaf {{date}}.",
+  "col": {
+    "feature": "Funksie",
+    "free": "Gratis",
+    "payg": "Betaal-soos-jy-gaan",
+    "pro": "Puntr Pro ({{price}}/maand)"
+  },
+  "row": {
+    "manual": "Tik 'n strokie in",
+    "slip": "Plak- of foto-strokielesing",
+    "puntAi": "PUNT AI regstreekse-web-antwoord (beplan)"
+  },
+  "cell": {
+    "included": "Ingesluit",
+    "none": "Nie ingesluit nie",
+    "credits_one": "{{count}} krediet",
+    "credits_other": "{{count}} krediete",
+    "perDay": "{{count}} KI-lesings per dag",
+    "fairUse": "Billike-gebruik-limiet"
+  },
+  "pack": {
+    "starter": "Starter",
+    "matchday": "Match Day",
+    "season": "Season"
+  },
+  "fine": "Omskakelaarlimiete vir almal: {{minute}} per minuut en {{day}} in 24 uur. Krediete word slegs gebruik wanneer KI nodig is en die lesing slaag. Krediete het geen kontantwaarde nie. Pro koop nooit 'n hoër rang nie. Pryse is aanduidend totdat verkope open. 18+. T's en V's geld.",
+  "usage": {
+    "open": "KI-lesings in die laaste 24 uur: {{used}} van {{cap}}.",
+    "pro": "Puntr Pro: {{used}} van {{cap}} KI-lesings in die laaste 24 uur gebruik.",
+    "payg": "Betaal-soos-jy-gaan: jy het {{balance}} krediete. 'n KI-lesing gebruik {{cost}}.",
+    "free": "Jy benodig Puntr Pro of minstens {{cost}} krediete om 'n strokie te plak of te fotografeer."
+  },
+  "seePricing": "Sien pryse"
+}

@@ -1,26 +1,21 @@
 {
   "editor": {
     "title": "Jou gunstelinge",
-    "body": "Kies die sportsoorte, kompetisies en spanne wat jy volg. Jou tuisblad se Wedstryddag-kaart wys hulle eerste. Net jy sien dit.",
+    "body": "Kies die sportsoorte en kompetisies waarvan jy hou. Spanne kom van die wat jy volg. Jou tuisblad se Wedstryddag-kaart wys hulle eerste. Net jy sien dit.",
     "sports": "Sportsoorte",
     "competitions": "Kompetisies",
-    "teams": "Spanne",
-    "teamsHint": "Soek spanne met komende wedstryde. Tot 10.",
-    "teamsPlaceholder": "Soek 'n span",
-    "noMatch": "Geen komende span pas by daardie soektog nie.",
     "soon": "binnekort",
     "save": "Stoor gunstelinge",
     "saving": "Stoor…",
     "saved": "Gestoor.",
     "error": "Kon nie stoor nie. Probeer weer.",
-    "limit": "Tot 10.",
-    "remove": "Verwyder {{name}}"
+    "limit": "Tot 10."
   },
   "matchday": {
     "title": "Jou wedstryddag",
     "titleNone": "Komende wedstryde",
     "body": "Volgende wedstryde van jou spanne en kompetisies.",
-    "bodyNone": "Kies jou gunstelingspanne en -kompetisies om dit joune te maak.",
+    "bodyNone": "Volg jou spanne en kies gunstelingkompetisies om dit joune te maak.",
     "pick": "Kies gunstelinge",
     "edit": "Wysig gunstelinge",
     "team": "Jou span",

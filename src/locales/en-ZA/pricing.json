@@ -44,9 +44,8 @@
       "credits": "{{count}} credits"
     },
     "use": {
-      "preview": "AI match preview",
-      "slip": "AI slip check",
-      "stats": "Deep tipster stats",
+      "slip": "AI betslip read (paste or photo)",
+      "puntAi": "PUNT AI live-web answer (planned)",
       "cost": "{{count}} credits"
     },
     "alwaysFree": "Posting, voting and the leaderboard are always free."
@@ -57,7 +56,7 @@
     "tagline": "For sports fans and Tipsters who want deeper analysis, stronger tools and recognition for a consistent track record.",
     "price": "{{price}} per month",
     "note": "Tipster Support is open to every verified member who wins 10 picks in a row; Pro adds capacity and removes the 10% platform fee. Support is paid in PuntPoints, not cash; points cannot be withdrawn and never affect rankings.",
-    "f1": "<1>Planned AI-powered insights</1>: match previews and slip checks",
+    "f1": "<1>10 AI betslip reads a day</1> included: paste or photograph a slip",
     "f2": "Advanced tipster analytics: units, ROI and form by market, sport and odds range",
     "f3": "Custom alerts for fixtures and settled picks you follow",
     "f4": "Early access to new tools",

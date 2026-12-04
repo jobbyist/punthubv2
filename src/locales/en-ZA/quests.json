@@ -1,6 +1,6 @@
 {
-  "eyebrow": "Get started",
-  "title": "Earn free PuntPoints",
+  "eyebrow": "Kickoff Quests",
+  "title": "KICKOFF QUESTS",
   "subtitle": "Finish these to collect up to {{available}} more PuntPoints. Every step is checked before points are added.",
   "progressLabel": "Quests completed",
   "progress": "{{done}}/{{total}} done",
@@ -63,5 +63,58 @@
     "open": "Open Puntr's page"
   },
   "stayConnected": "Stay connected (no points, just the latest from Puntr)",
-  "installPrompt": "Install Puntr, then open it from your home screen and tap Check to claim your points."
+  "installPrompt": "Install Puntr, then open it from your home screen and tap Check to claim your points.",
+  "more": "More ways to earn",
+  "kickoff": {
+    "intro": "Complete your kickoff quests to unlock up to {{total}} free PuntPoints",
+    "summary": "{{done}} of {{count}} done · {{percent}}%",
+    "completedEyebrow": "Kickoff Quests completed",
+    "completedTitle": "You earned {{earned}} PuntPoints.",
+    "completedBody": "Your feed is personalised. You're ready for matchday.",
+    "browse": "Browse matches",
+    "collapse": "Collapse Kickoff Quests",
+    "expand": "Expand Kickoff Quests",
+    "burst": "+{{points}} PuntPoints!",
+    "pointsBadge": "+{{points}} PTS",
+    "unlocked": "+{{points}} PuntPoints unlocked",
+    "footer": "{{earned}} PuntPoints earned · {{waiting}} waiting",
+    "hide": "Hide for today",
+    "dock": "Kickoff · {{waiting}} PTS waiting",
+    "install": "Install",
+    "bookmakerLabel": "Preferred bookmaker",
+    "bookmakerSaved": "Bookmaker preference saved.",
+    "bookmakerError": "Could not save your bookmaker preference.",
+    "quest": {
+      "complete_profile": {
+        "title": "Complete your profile",
+        "description": "Add a profile picture, your name, phone, date of birth and province.",
+        "action": "Complete"
+      },
+      "follow_team": {
+        "title": "Follow your team",
+        "description": "Get matchday updates for your PSL or international club.",
+        "action": "Follow"
+      },
+      "select_bookmaker": {
+        "title": "Set preferred bookmaker",
+        "description": "Tell us which bookmaker you already use. No account creation or registration needed.",
+        "action": "Choose"
+      },
+      "first_prediction": {
+        "title": "Lock your first pick",
+        "description": "Submit your first match prediction and start building your record.",
+        "action": "Predict"
+      },
+      "duel_vote": {
+        "title": "Cast a community duel vote",
+        "description": "Have your say in an active Head-to-Head Duel Showdown.",
+        "action": "Vote"
+      },
+      "install_pwa": {
+        "title": "Add Puntr to your home screen",
+        "description": "Install Puntr for quicker access to your matchday hub.",
+        "action": "Install"
+      }
+    }
+  }
 }

@@ -22,60 +22,43 @@ export interface Quest {
 export type QuestStatus = "todo" | "started" | "submitted" | "verified" | "rejected";
 
 export type KickoffQuestCode =
-  "follow_team" | "select_bookmaker" | "first_prediction" | "duel_vote" | "install_pwa";
+  | "complete_profile"
+  | "follow_team"
+  | "select_bookmaker"
+  | "first_prediction"
+  | "duel_vote"
+  | "install_pwa";
 
 export interface KickoffQuestDefinition {
   code: KickoffQuestCode;
-  title: string;
-  description: string;
   points: number;
   href: "/teams" | "/account" | "/fixtures" | "/duels" | "/discover";
-  action: string;
+  hash?: "details";
 }
 
+/** The one list of Kickoff Quests, shared by Discover and the account page. Copy lives in quests.kickoff.quest. */
 export const KICKOFF_QUESTS = [
-  {
-    code: "follow_team",
-    title: "Follow your team",
-    description: "Get matchday updates for your favourite PSL or international club.",
-    points: 100,
-    href: "/teams",
-    action: "Follow",
-  },
-  {
-    code: "select_bookmaker",
-    title: "Set preferred bookmaker",
-    description:
-      "Tailor odds comparisons to the bookmaker you already use. No account creation required.",
-    points: 50,
-    href: "/account",
-    action: "Choose",
-  },
-  {
-    code: "first_prediction",
-    title: "Lock your first pick",
-    description: "Submit your first match prediction and start building your record.",
-    points: 150,
-    href: "/fixtures",
-    action: "Predict",
-  },
-  {
-    code: "duel_vote",
-    title: "Cast a community duel vote",
-    description: "Have your say in today's active Head-to-Head Duel Showdown.",
-    points: 50,
-    href: "/duels",
-    action: "Vote",
-  },
-  {
-    code: "install_pwa",
-    title: "Add Puntr to your home screen",
-    description: "Install Puntr for quicker access to your matchday hub.",
-    points: 100,
-    href: "/discover",
-    action: "Install",
-  },
+  { code: "complete_profile", points: 150, href: "/account", hash: "details" },
+  { code: "follow_team", points: 100, href: "/teams" },
+  { code: "select_bookmaker", points: 50, href: "/account" },
+  { code: "first_prediction", points: 150, href: "/fixtures" },
+  { code: "duel_vote", points: 50, href: "/duels" },
+  { code: "install_pwa", points: 100, href: "/discover" },
 ] as const satisfies readonly KickoffQuestDefinition[];
+
+export const KICKOFF_CODES: readonly string[] = KICKOFF_QUESTS.map((quest) => quest.code);
+
+export function isKickoffQuest(code: string): code is KickoffQuestCode {
+  return KICKOFF_CODES.includes(code);
+}
+
+/** Splits quest rows into the Kickoff Quests (in their defined order) and everything else. */
+export function splitKickoff<T extends { code: string }>(rows: T[]): { kickoff: T[]; other: T[] } {
+  return {
+    kickoff: KICKOFF_CODES.flatMap((code) => rows.filter((row) => row.code === code)),
+    other: rows.filter((row) => !isKickoffQuest(row.code)),
+  };
+}
 
 export interface QuestRow extends Quest {
   status: QuestStatus;

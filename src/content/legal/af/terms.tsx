@@ -24,9 +24,8 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 30 November 2026 (weergawe
-            2026-11-30-r27-launch-day-draw-referral). Konsep wat op hersiening deur 'n prokureur
-            wag.
+            <strong>Laas bygewerk:</strong> 4 December 2026 (weergawe
+            2026-12-04-r28-betslip-paid-access). Konsep wat op hersiening deur 'n prokureur wag.
           </p>
 
           <Separator className="my-6" />
@@ -116,12 +115,13 @@ export function TermsAf() {
                 voltooi word, anders verval die bespreking en word die plek vrygestel. Die jaarpas
                 word eers bevestig nadat betaling ontvang is. Soos maandelikse Puntr Pro sluit die
                 jaarpas KI-aksies in tot 'n billike-gebruik-limiet van 40 per maand en 15 per dag;
-                ná die limiet gebruik 'n KI-aksie betaal-soos-jy-gaan-krediete. Alle ander
-                Pro-funksies is nie beperk nie [attorney review]. Terugbetalings word op die
-                Terugbetalings-bladsy gedek. Suksesvolle verwysings kan 10–30% herhalende kommissie
-                op kwalifiserende Puntr Pro-intekeninkomste verdien ingevolge die afsonderlike
-                verwysingsprogram se voorwaardes. Kommissie is nie gebaseer op boekmakerdeposito's,
-                insette, verliese of winste nie.
+                ná die limiet gebruik 'n KI-aksie betaal-soos-jy-gaan-krediete. KI-strokielesings
+                het hul eie daaglikse limiet (sien Wedstrokies). Alle ander Pro-funksies is nie
+                beperk nie [attorney review]. Terugbetalings word op die Terugbetalings-bladsy
+                gedek. Suksesvolle verwysings kan 10–30% herhalende kommissie op kwalifiserende
+                Puntr Pro-intekeninkomste verdien ingevolge die afsonderlike verwysingsprogram se
+                voorwaardes. Kommissie is nie gebaseer op boekmakerdeposito's, insette, verliese of
+                winste nie.
               </li>
               <li>
                 Puntr Pro, betaal-soos-jy-gaan-krediete (Beursie) en die KI-kenmerke gaan op 14
@@ -280,7 +280,14 @@ export function TermsAf() {
               nie; ander bene word op die strokie gewys maar tel nie op jou rekord nie. Puntr
               kontroleer nie dat 'n weddenskap geplaas is nie, neem nie weddenskappe nie en koppel
               nie strokies aan boekmakers nie. Jy kan tot 20 strokies per dag publiseer. Ons kan
-              strokies verwyder wat hierdie Bepalings oortree. [attorney review]
+              strokies verwyder wat hierdie Bepalings oortree. Die lees van 'n geplakte of
+              gefotografeerde strokie is beperk tot 3 omskakelings per minuut en 20 in 24 uur. Tot
+              14 Desember 2026 mag tot 5 daarvan per dag ons KI-assistent gebruik. Vanaf 14 Desember
+              2026 benodig geplakte en gefotografeerde strokies Puntr Pro (tot 10 KI-ondersteunde
+              lesings in 24 uur ingesluit, wat nie teen ander Pro-limiete tel nie) of
+              betaal-soos-jy-gaan-krediete (3 krediete vir elke suksesvolle KI-ondersteunde lesing;
+              geen krediete wanneer ons eie leser voldoende is of die lesing misluk nie). Om 'n
+              strokie in te tik bly gratis. [attorney review]
             </p>
             <p className={P}>
               PuntPoints het geen kontantwaarde nie. Dit kan nie gekoop, verkoop of vir geld

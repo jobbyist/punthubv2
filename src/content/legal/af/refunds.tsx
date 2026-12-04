@@ -53,7 +53,8 @@ export function RefundsAf() {
             hernuwing; jou Pro-toegang duur tot die einde van die betaalde tydperk. Kansellasie skep
             nie vanself 'n outomatiese terugbetaling vir 'n tydperk wat reeds betaal is nie. Enige
             terugbetalingsversoek word ingevolge die voorwaardes by betaalpunt en toepaslike
-            wetgewing beoordeel. Jou statutêre regte word nie geraak nie. [attorney review]
+            wetgewing beoordeel. Jou statutêre regte word nie geraak nie. 'n KI-strokielesing
+            gebruik 3 krediete slegs wanneer die lesing slaag. [attorney review]
           </p>
         </section>
 

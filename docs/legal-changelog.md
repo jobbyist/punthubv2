@@ -1,3 +1,21 @@
+## 2026-12-04, betslip converter paid access from 14 December (Terms 2026-12-04-r28-betslip-paid-access)
+
+- **What changed:** from 00:00 SAST on 14 December, pasted and photographed slips need Puntr Pro (10 AI reads in 24 hours) or Pay-As-You-Go credits (3 per successful AI read). Typing a slip in stays free. A plans-and-limits table now shows on Pricing, Wallet, Account and the converter. The unbuilt "AI match preview" and "deep statistics" credit prices were removed from the public price lists; PUNT AI is labelled planned.
+- **Pages:** `/terms` and `/refunds` (English and Afrikaans), `/pricing`, `/roadmap`, `/wallet`, `/account`, `/slips`. Terms notice in `20261204151000_terms_notice_betslip_paid_access.sql`, applied when the text deploys.
+- **Review `[attorney review]`:** (1) a feature free until 13 December becomes paid: confirm notice to members is sufficient; (2) Annual Pass buyers get the same 10 reads a day, outside the 40 a month fair-use cap; (3) a Pro member past 10 reads cannot buy more with credits that day; (4) confirm the refunds wording.
+
+## 2026-12-04, betslip converter rate limits and unpaid Gemini disclosure (Privacy 2026-12-04-slip-converter)
+
+- **What changed:** the converter now allows 3 conversions a minute, 20 in 24 hours and 5 AI-assisted reads in 24 hours per member. Every conversion is logged (time, source, text length, AI used; no slip text). Firecrawl and Gemini calls, refused since 28 November, are restored on free plans.
+- **Pages:** `/privacy` (English and Afrikaans): slip retention row and the Gemini paragraph. Notice version in `20261204141000_privacy_notice_slip_converter.sql`, applied when the text deploys.
+- **Review `[attorney review]`:** Google's terms for unpaid Gemini services allow use of content for product improvement and human review, and say not to submit personal information. Slip text is scrubbed but detection is not guaranteed, and the same paragraph says we never send personal data to AI services. Please decide whether the AI fallback needs explicit consent, a paid Gemini tier, or removal.
+
+## 2026-12-04, push preference fix, Kickoff Quests merge, followed teams only (no notice version change)
+
+- **What changed:** (1) Switching push on for a device now records the member's push preference on the server; a one-off migration switched it on for members who already had an enabled device and a granted push consent. Turning push off clears it. (2) The account "Get started" list is now "KICKOFF QUESTS" and includes the 150-point profile quest; the duplicate install quest was retired and "odds comparisons" wording removed from the bookmaker preference quest. (3) The separate favourite-teams list was removed. Followed teams are now the only team list; earlier favourites were carried over as follows, which can award the follow-team quest once.
+- **Pages:** no Terms, Privacy, Cookies, Refunds or Affiliate disclosure text changed.
+- **Review `[attorney review]`:** (1) carried-over follows are used for matchday notifications under the member's existing channel preferences and consents; confirm no further notice is needed; (2) the bookmaker preference quest still awards PuntPoints for naming a bookmaker already used (no link, no registration): confirm this is not read as incentivising sign-ups.
+
 ## 2026-11-30, go-live copy switch widened to the whole site (no notice version change)
 
 - **What changed:** at 00:00 SAST on 1 December every string that described Founding sign-ups or launch as still to come now switches to live wording (English and Afrikaans): home, about, community, fixtures, how it works, insights, leaderboards, rewards, Tipster Support blurbs, intel upsell, sports, roadmap, practice, predictions. The Founding spots counter is hidden after go-live. The pricing, sign-up and metadata strings that said Pro/Pay-As-You-Go "at launch" now say "14 December", and the FAQ no longer says Puntr is free "during the Founding 100 launch". An automated audit (`live-copy-audit.test.ts`) fails the build if a new pre-launch string is added without a live override.

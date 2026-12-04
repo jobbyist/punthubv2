@@ -7,6 +7,8 @@ import { toast } from "sonner";
 import { RequireMember } from "@/components/account-gate";
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
 import { LaunchGate } from "@/components/launch-gate";
+import { PlanLimits } from "@/components/plan-limits";
+import { analytics } from "@/lib/analytics";
 import { ProgressRing, Spotlight, TickNumber } from "@/components/motion/kit";
 import { RgNotice } from "@/components/rg-notice";
 import { Button } from "@/components/ui/button";
@@ -128,22 +130,7 @@ function WalletBody() {
 
       <SendForm wallet={w} onSent={refresh} />
 
-      {w.prices.length > 0 && (
-        <section className="card-surface p-5">
-          <h2 className="font-display text-lg font-bold">{t("prices.title")}</h2>
-          <ul className="mt-3 divide-y divide-border text-sm">
-            {w.prices.map((p) => (
-              <li key={p.feature} className="flex justify-between gap-3 py-2">
-                <span>{p.title}</span>
-                <span className="font-semibold tnum">
-                  {t("prices.credits", { count: p.credits })}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-2 text-xs text-muted-foreground">{t("prices.note")}</p>
-        </section>
-      )}
+      <PlanLimits full usage />
 
       <section className="card-surface p-5">
         <h2 className="font-display text-lg font-bold">{t("history.title")}</h2>
