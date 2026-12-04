@@ -600,8 +600,8 @@ Prompt 1 of a 6-prompt pack. Read-only audit; no schema, tracking or analytics d
 
 | Task | Status | Notes |
 | --- | --- | --- |
-| 938 Betslip converter: Pro or PAYG from 14 Dec | In review (PR #555) | Pro 10 AI reads a day; PAYG 3 credits per successful AI read; typing a slip stays free; 3 a minute for everyone. Database migration applied and tested. |
-| 939 Plans and limits table, PAYG copy alignment, Wallet analytics crash fix | In review (PR #555) | Shown on Pricing (with packs), Wallet (with packs and usage), Account and the converter. Terms r28 and Refunds updated. |
+| 938 Betslip converter: Pro or PAYG from 14 Dec | Done (PR #555, deployed 4 December) | Pro 10 AI reads a day; PAYG 3 credits per successful AI read; typing a slip stays free; 3 a minute for everyone. Database migration applied and tested. |
+| 939 Plans and limits table, PAYG copy alignment, Wallet analytics crash fix | Done (PR #555, deployed 4 December) | Shown on Pricing (with packs), Wallet (with packs and usage), Account and the converter. Terms r28 and Refunds updated. |
 
-After deploy: apply the privacy and terms notice-version migrations (20261204141000, 20261204151000).
+Privacy and Terms notice versions applied after deploy. Merges use local checks, not GitHub Actions (owner, 4 December).
 Owner check before 14 December: confirm PayFast checkout is switched on, so free members can buy credits.
