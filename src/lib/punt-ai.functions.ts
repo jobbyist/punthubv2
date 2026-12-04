@@ -21,6 +21,7 @@ import {
   hasActivePlayRestriction,
   PUNT_AI_HARM_ANSWER,
   puntAiAccess,
+  puntAiOverCeiling,
   puntAiVoice,
   showsPuntAiHarmSigns,
   type PuntAiLanguage,
@@ -44,6 +45,7 @@ type AskPuntAiResult =
       notice?: string;
       creditsCharged: number;
       balance: number | null;
+      usageId?: string;
     }
   | { ok: false; code: "confirm_required" | "upgrade_required"; cost: number; balance: number }
   | {
@@ -388,6 +390,7 @@ export const askPuntAi = createServerFn({ method: "POST" })
 
     // Harm signs come first: free, unmetered and shown even when PUNT AI is switched off.
     if (showsPuntAiHarmSigns(data.message)) {
+      await db.from("punt_ai_events").insert({ user_id: context.userId, kind: "harm_response" });
       return {
         ok: true,
         answer: PUNT_AI_HARM_ANSWER[data.language],
@@ -425,7 +428,9 @@ export const askPuntAi = createServerFn({ method: "POST" })
       return {
         ok: true,
         answer:
-          "I can't access or disclose personal account, contact, financial or health information. Please use your account settings or contact Puntr support for account-specific help.",
+          data.language === "af"
+            ? "Ek kan nie persoonlike rekening-, kontak-, finansiële of gesondheidsinligting sien of deel nie. Gebruik asseblief jou rekeninginstellings of kontak Puntr-ondersteuning."
+            : "I can't access or disclose personal account, contact, financial or health information. Please use your account settings or contact Puntr support for account-specific help.",
         sources: [],
         mode: "internal",
         model: "policy",
@@ -443,12 +448,16 @@ export const askPuntAi = createServerFn({ method: "POST" })
     const balance: number = typeof balanceResult.data === "number" ? balanceResult.data : 0;
     const pro = entitlement.data === true || profile.account_type === "pro";
     const access = puntAiAccess({ pro, balance, confirmed: data.confirmed });
+    if (access.ok === false && access.code === "upgrade_required")
+      await db.from("punt_ai_events").insert({ user_id: context.userId, kind: "upgrade_shown" });
     if (!access.ok)
       return { ok: false, code: access.code, cost: PUNT_AI_LIVE_CREDIT_COST, balance };
 
     let mode: AiMode = needsPuntAiLiveWeb(data.message) && !oddsQuestion ? "live_web" : "internal";
     let notice: string | undefined = oddsQuestion
-      ? "Automated bookmaker prices are not available in PUNT AI while data-use permissions are being finalised."
+      ? data.language === "af"
+        ? "Outomatiese beroepswedderpryse is nie in PUNT AI beskikbaar terwyl datagebruiktoestemmings gefinaliseer word nie."
+        : "Automated bookmaker prices are not available in PUNT AI while data-use permissions are being finalised."
       : undefined;
 
     const questionHash = await sha256(`${data.language}:${normalized}`);
@@ -497,6 +506,27 @@ export const askPuntAi = createServerFn({ method: "POST" })
       };
     };
 
+    /** Chat text is kept only with the member's current opt-in, and only the scrubbed copy. */
+    const remember = async (answer: string) => {
+      const { data: consent } = await db
+        .from("consent_records")
+        .select("granted")
+        .eq("user_id", context.userId)
+        .eq("purpose", "punt_ai_chat")
+        .order("seq", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (consent?.granted !== true) return;
+      const { error } = await db.from("punt_ai_messages").insert({
+        user_id: context.userId,
+        usage_id: usageId,
+        question: safeMessage,
+        answer: scrubPuntAiMessage(answer).slice(0, 6000),
+        language: data.language,
+      });
+      if (error) console.warn("PUNT AI history was not stored", error.message);
+    };
+
     const deliver = async (
       answer: { answer: string; sources: AiSource[]; model: string },
       answerMode: AiMode,
@@ -512,7 +542,11 @@ export const askPuntAi = createServerFn({ method: "POST" })
         status: "completed",
         cache_hit: cacheHit,
         credits_charged: paid.charged,
+        language: data.language,
+        model: answer.model,
+        latency_ms: Date.now() - now.getTime(),
       });
+      await remember(answer.answer);
       return {
         ok: true,
         ...answer,
@@ -520,6 +554,7 @@ export const askPuntAi = createServerFn({ method: "POST" })
         ...(notice ? { notice } : {}),
         creditsCharged: paid.charged,
         balance: paid.balance,
+        usageId,
       };
     };
 
@@ -531,6 +566,18 @@ export const askPuntAi = createServerFn({ method: "POST" })
     if (cached) return deliver(fromRow(cached), mode, true);
 
     try {
+      const monthStart = `${now.toISOString().slice(0, 7)}-01T00:00:00Z`;
+      const { data: spend, error: spendError } = await db
+        .from("api_call_events")
+        .select("estimated_cost_usd, claimed_at")
+        .like("feature", "punt-ai:%")
+        .gte("claimed_at", monthStart)
+        .limit(10000);
+      if (spendError || puntAiOverCeiling(spend ?? [], now)) {
+        console.warn("PUNT AI spend ceiling reached or unreadable", spendError?.message);
+        await markUsage({ status: "failed" });
+        return { ok: false, code: "unavailable" };
+      }
       const env = process.env;
       const contextBundle = await loadPuntrContext(db, now);
       if (mode === "live_web") {
@@ -547,7 +594,10 @@ export const askPuntAi = createServerFn({ method: "POST" })
           await writeCache(db, cacheKey, mode, live.answer, live.sources, live.model, now);
           return deliver(live, "live_web", false);
         }
-        notice = "Live sources are unavailable, so this answer uses Puntr's stored data only.";
+        notice =
+          data.language === "af"
+            ? "Regstreekse bronne is nie beskikbaar nie, daarom gebruik hierdie antwoord net Puntr se gestoorde data."
+            : "Live sources are unavailable, so this answer uses Puntr's stored data only.";
         mode = "internal";
       }
 

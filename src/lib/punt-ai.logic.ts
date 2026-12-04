@@ -98,3 +98,22 @@ export function hasActivePlayRestriction(
     (r) => r.kind === "self_exclusion" || !r.ends_at || Date.parse(r.ends_at) > now.getTime(),
   );
 }
+
+/** PUNT AI's own provider spend ceilings in US dollars (owner: US$50 a month on Parallel, reviewed weekly). */
+export const PUNT_AI_MONTHLY_CEILING_USD = 50;
+export const PUNT_AI_DAILY_CEILING_USD = 3;
+
+export function puntAiOverCeiling(
+  rows: { estimated_cost_usd: number | string | null; claimed_at: string }[],
+  now: Date,
+): boolean {
+  const day = now.toISOString().slice(0, 10);
+  let month = 0;
+  let today = 0;
+  for (const row of rows) {
+    const cost = Number(row.estimated_cost_usd ?? 0);
+    month += cost;
+    if (row.claimed_at.slice(0, 10) === day) today += cost;
+  }
+  return month >= PUNT_AI_MONTHLY_CEILING_USD || today >= PUNT_AI_DAILY_CEILING_USD;
+}

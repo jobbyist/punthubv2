@@ -397,6 +397,14 @@ export function TermsAf() {
               Betaling verdien nooit ekstra punte, 'n hoër voorspellingsranglys of kwalifikasie vir
               pryse nie.
             </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              PUNT AI, ons sokkerassistent, open wanneer ons dit aanskakel. Dit is by Puntr Pro
+              ingesluit binne billikegebruik-limiete (tans 40 vrae per dag en 600 per maand). Sonder
+              Pro kos elke antwoord 2 krediete, wat jy eers bevestig, en jy betaal net wanneer 'n
+              antwoord gelewer word. Daar is geen gratis antwoorde nie. Antwoorde word deur KI
+              geskep, kan verkeerd of verouderd wees, en is nie wedwenke, inset- of finansiële
+              advies nie. PUNT AI is tydens 'n breek of selfuitsluiting gesluit. [attorney review]
+            </p>
           </section>
 
           <section className="mb-8">

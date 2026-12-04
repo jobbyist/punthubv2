@@ -1,3 +1,9 @@
+## 2026-12-04, PUNT AI v1 built, switched off (Privacy and Terms 2026-12-04-punt-ai-v1)
+
+- **What changed:** PUNT AI v1 is deployed behind an off switch (admins can test). Scrubbed questions go to Parallel, with unpaid Gemini as backup. Pro included; otherwise 2 credits per delivered answer; no free answers. Analytics per question; optional consent (`punt_ai_chat`) stores scrubbed chat text up to 12 months; history in browser storage, deletable. Closed during a break or self-exclusion; gambling-harm wording gets the helpline.
+- **Pages:** `/privacy`, `/terms`, `/cookies` (English and Afrikaans). `/refunds` and `/affiliate-disclosure` unchanged.
+- **Review `[attorney review]`:** (1) sending member-typed text to Parallel and unpaid Gemini, including cross-border transfer; (2) chat-text consent, retention, and whether deletion covers derived PFIE data (no training pipeline reads it yet); (3) automated harm-word detection and the event recorded; (4) Terms wording on AI answers and fair-use limits; (5) Afrikaans safety wording needs a native-speaker check.
+
 ## 2026-12-04, PUNT AI v1 and OpenRouter planned (documentation only, no notice version change)
 
 - **What changed:** nothing in the product. PFIE documentation v3 records the owner's decision to capture PUNT AI chat history and analytics for admin and PFIE learning, and a planned OpenRouter answer path. Neither is built or enabled.
