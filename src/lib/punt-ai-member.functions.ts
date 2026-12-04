@@ -8,6 +8,9 @@ import {
   hasActivePlayRestriction,
   PUNT_AI_CHAT_NOTICE_VERSION,
   PUNT_AI_DAILY_CEILING_USD,
+  PUNT_AI_DOWN_REASONS,
+  PUNT_AI_GUIDANCE_KEY,
+  PUNT_AI_GUIDANCE_MAX,
   PUNT_AI_MONTHLY_CEILING_USD,
   scrubPuntAiMessage,
 } from "./punt-ai.logic";
@@ -201,7 +204,38 @@ export const ratePuntAi = createServerFn({ method: "POST" })
       await admin()
     )
       .from("punt_ai_usage")
-      .update({ rating: data.rating })
+      .update(
+        data.rating === 1
+          ? { rating: 1, rating_reason: null, rating_comment: null }
+          : { rating: -1 },
+      )
+      .eq("id", data.usageId)
+      .eq("user_id", userId);
+    return { ok: !error };
+  });
+
+export const submitPuntAiRatingDetail = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: unknown) =>
+    z
+      .object({
+        usageId: z.string().uuid(),
+        reason: z.enum(PUNT_AI_DOWN_REASONS),
+        comment: z.string().trim().max(500).default(""),
+      })
+      .parse(input),
+  )
+  .handler(async ({ data, context }) => {
+    const { userId } = context as unknown as Ctx;
+    const { error } = await (
+      await admin()
+    )
+      .from("punt_ai_usage")
+      .update({
+        rating: -1,
+        rating_reason: data.reason,
+        rating_comment: data.comment ? scrubPuntAiMessage(data.comment) : null,
+      })
       .eq("id", data.usageId)
       .eq("user_id", userId);
     return { ok: !error };
@@ -246,6 +280,8 @@ export const deletePuntAiHistory = createServerFn({ method: "POST" })
     const { error } = await db.from("punt_ai_messages").delete().eq("user_id", userId);
     // Written feedback goes with the chats; the score stays as an anonymous-in-use rating.
     if (!error) await db.from("punt_ai_events").update({ comment: null }).eq("user_id", userId);
+    if (!error)
+      await db.from("punt_ai_usage").update({ rating_comment: null }).eq("user_id", userId);
     if (!error)
       await db.from("punt_ai_events").insert({ user_id: userId, kind: "history_deleted" });
     return { ok: !error };
@@ -333,6 +369,122 @@ export const adminSetPuntAiEnabled = createServerFn({ method: "POST" })
     const { error } = await (await admin()).from("app_settings").upsert({
       key: "punt_ai_enabled",
       value: String(data.enabled),
+      updated_at: new Date().toISOString(),
+      updated_by: userId,
+    });
+    return { ok: !error };
+  });
+
+const TASK_CATEGORY = "PUNT AI updates";
+const TASK_CATEGORIES = [TASK_CATEGORY, "PFIE / PUNT AI"];
+const TASK_STATUSES = ["planned", "in_progress", "blocked", "completed", "cancelled"] as const;
+
+async function requireAdmin(context: unknown): Promise<{ db: SupabaseClient; userId: string }> {
+  const { supabase, userId } = context as Ctx;
+  const { data: allowed } = await supabase.rpc("is_admin");
+  if (allowed !== true) throw new Error("Admins only.");
+  return { db: await admin(), userId };
+}
+
+/** PUNT AI backlog (shared with Platform Updates), the answers members marked down, and the answer guidance. */
+export const adminPuntAiImprovements = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { db } = await requireAdmin(context);
+    const [tasks, down, guidance] = await Promise.all([
+      db
+        .from("platform_implementation_tasks")
+        .select("id, title, description, status, priority, created_at")
+        .in("category", TASK_CATEGORIES)
+        .order("created_at", { ascending: false })
+        .limit(100),
+      db
+        .from("punt_ai_usage")
+        .select("id, rating_reason, rating_comment, created_at")
+        .eq("rating", -1)
+        .order("created_at", { ascending: false })
+        .limit(20),
+      db.from("app_settings").select("value").eq("key", PUNT_AI_GUIDANCE_KEY).maybeSingle(),
+    ]);
+    const ids = (down.data ?? []).map((r) => String(r.id));
+    const chats = ids.length
+      ? await db.from("punt_ai_messages").select("usage_id, question, answer").in("usage_id", ids)
+      : { data: [] };
+    const byUsage = new Map((chats.data ?? []).map((m) => [String(m.usage_id), m]));
+    return {
+      guidance: String(guidance.data?.value ?? ""),
+      tasks: (tasks.data ?? []).map((t) => ({
+        id: String(t.id),
+        title: String(t.title),
+        description: String(t.description ?? ""),
+        status: String(t.status),
+        priority: String(t.priority),
+      })),
+      markedDown: (down.data ?? []).map((r) => ({
+        id: String(r.id),
+        reason: r.rating_reason ? String(r.rating_reason) : null,
+        comment: r.rating_comment ? String(r.rating_comment) : null,
+        question: String(byUsage.get(String(r.id))?.question ?? ""),
+        answer: String(byUsage.get(String(r.id))?.answer ?? "").slice(0, 600),
+      })),
+    };
+  });
+
+export const adminAddPuntAiTask = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: unknown) =>
+    z
+      .object({
+        title: z.string().trim().min(3).max(180),
+        description: z.string().trim().max(5000).default(""),
+        priority: z.enum(["low", "medium", "high", "critical"]).default("medium"),
+      })
+      .parse(input),
+  )
+  .handler(async ({ data, context }) => {
+    const { db, userId } = await requireAdmin(context);
+    const { error } = await db.from("platform_implementation_tasks").insert({
+      ...data,
+      category: TASK_CATEGORY,
+      status: "planned",
+      created_by: userId,
+      updated_by: userId,
+    });
+    return { ok: !error };
+  });
+
+export const adminSetPuntAiTaskStatus = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: unknown) =>
+    z.object({ id: z.string().uuid(), status: z.enum(TASK_STATUSES) }).parse(input),
+  )
+  .handler(async ({ data, context }) => {
+    const { db, userId } = await requireAdmin(context);
+    const done = data.status === "completed";
+    const { error } = await db
+      .from("platform_implementation_tasks")
+      .update({
+        status: data.status,
+        ...(done ? { progress: 100 } : {}),
+        completed_at: done ? new Date().toISOString() : null,
+        updated_by: userId,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", data.id)
+      .in("category", TASK_CATEGORIES);
+    return { ok: !error };
+  });
+
+export const adminSavePuntAiGuidance = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: unknown) =>
+    z.object({ guidance: z.string().trim().max(PUNT_AI_GUIDANCE_MAX) }).parse(input),
+  )
+  .handler(async ({ data, context }) => {
+    const { db, userId } = await requireAdmin(context);
+    const { error } = await db.from("app_settings").upsert({
+      key: PUNT_AI_GUIDANCE_KEY,
+      value: data.guidance,
       updated_at: new Date().toISOString(),
       updated_by: userId,
     });

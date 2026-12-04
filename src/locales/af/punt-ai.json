@@ -1,5 +1,4 @@
 {
-  "subtitle": "Net sokker · Intydse navorsing met bronne",
   "intro": "Hallo! ⚽ Vra my oor enige wedstryd, span of speler. Ek vors geverifieerde sokkerbronne na, wys waar ek dit gekry het, en hou dit eerlik: niemand weet die telling voor die eindfluitjie nie.",
   "placeholder": "Vra oor sokker…",
   "send": "Stuur",
@@ -31,7 +30,19 @@
   },
   "rate": {
     "up": "Goeie antwoord",
-    "down": "Swak antwoord"
+    "down": "Swak antwoord",
+    "thanksUp": "Lekker, bly dit het gehelp! 🙌",
+    "thanksDown": "Eish, jammer daaroor. 😅 Wat was fout?",
+    "reason": {
+      "wrong": "Verkeerde inligting",
+      "outdated": "Verouderd",
+      "missing": "Te min detail",
+      "sources": "Swak bronne",
+      "other": "Iets anders"
+    },
+    "placeholder": "Vertel ons meer (opsioneel)",
+    "send": "Stuur",
+    "sent": "Reg so, dankie. Ons gebruik dit om PUNT AI te verbeter. 🔧"
   },
   "history": {
     "delete": "Vee my PUNT AI-geskiedenis uit",
@@ -178,6 +189,41 @@
     "form": {
       "title": "📈 Onlangse vorm en onderlinge rekord",
       "question": "Vergelyk onlangse vorm en die onderlinge rekord van {{home}} vs {{away}}."
+    }
+  },
+  "version": "Vrystellingsweergawe {{version}}",
+  "improve": {
+    "tasks": "Toekomstige opdaterings",
+    "tasksHelp": "Take wat hier bygevoeg word, wys ook in Platform Updates.",
+    "title": "Taaktitel",
+    "description": "Besonderhede (opsioneel)",
+    "priority": "Prioriteit",
+    "status": "Status",
+    "add": "Voeg taak by",
+    "none": "Nog geen PUNT AI-take nie.",
+    "saved": "Gestoor.",
+    "guidance": "Antwoordriglyne",
+    "guidanceHelp": "Skryf wat jy uit terugvoer leer as kort instruksies. PUNT AI volg dit vanaf die volgende vraag. Die veiligheidsreëls geld altyd eerste. Moenie lede se inligting inplak nie.",
+    "saveGuidance": "Stoor riglyne",
+    "down": "Antwoorde wat afgemerk is",
+    "noDown": "Nog geen duim af nie.",
+    "noReason": "Geen rede gegee nie",
+    "deleted": "Gesprek deur die lid uitgevee",
+    "answer": "Wys antwoord",
+    "makeTask": "Maak 'n taak",
+    "fromDown": "Regmaak: {{reason}}",
+    "priorities": {
+      "low": "Laag",
+      "medium": "Medium",
+      "high": "Hoog",
+      "critical": "Kritiek"
+    },
+    "statuses": {
+      "planned": "Beplan",
+      "in_progress": "Besig",
+      "blocked": "Geblokkeer",
+      "completed": "Voltooi",
+      "cancelled": "Gekanselleer"
     }
   }
 }

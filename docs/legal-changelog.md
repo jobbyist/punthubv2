@@ -1,3 +1,9 @@
+## 2026-12-04, PUNT AI 1.3.0 (beta): thumbs-down reasons and admin review (Privacy 2026-12-04-punt-ai-130)
+
+- **What changed:** a thumbs down can carry a reason and a scrubbed comment (12 months, cleared on history deletion). Admins review marked-down answers with the question, without the member's name, and can write answer guidance and backlog tasks. Odds comparison wording now says it is in development from 11 December and not available.
+- **Pages:** `/privacy` (English and Afrikaans).
+- **Review `[attorney review]`:** (1) admin review of stored chats; (2) the 11 December development date shown to members; (3) Afrikaans.
+
 ## 2026-12-04, PUNT AI v3: external research, chat context and feedback (Privacy and Terms 2026-12-04-punt-ai-v3)
 
 - **What changed:** football questions are now researched through Parallel on external sources (filtered to a verified publisher list) with sources shown; Puntr data only personalises. Up to three earlier exchanges and, for "my team", the first followed team name are sent. Gemini remains the unpaid backup writer. Optional in-chat check-ins store a rating and a scrubbed comment (12 months, cleared on history deletion). Members re-accept the data notice. PUNT AI was switched off by the owner after testing v2.

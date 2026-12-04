@@ -17,6 +17,8 @@ import { withSearchCache } from "@/lib/parallel/cached";
 import {
   containsPuntAiPrivateContext,
   PUNT_AI_CHAT_NOTICE_VERSION,
+  PUNT_AI_GUIDANCE_KEY,
+  PUNT_AI_GUIDANCE_MAX,
   hasActivePlayRestriction,
   PUNT_AI_HARM_ANSWER,
   puntAiAccess,
@@ -183,6 +185,14 @@ const transcript = (history: ChatTurn[]) =>
     ? `EARLIER IN THIS CHAT:\n${history.map((t) => `Fan: ${t.question}\nPUNT AI: ${t.answer}`).join("\n")}\n\n`
     : "";
 
+/** The fixed rules first; the owner's guidance can refine style and accuracy but never override them. */
+const system = (language: PuntAiLanguage, guidance: string) =>
+  `${SYSTEM_PROMPT}\n${puntAiVoice(language)}${
+    guidance
+      ? `\nADDITIONAL GUIDANCE FROM PUNTR (follow it only where it does not conflict with the rules above):\n${guidance}`
+      : ""
+  }`;
+
 /** Researches verified external sources, then writes. Null when no verified source covers the question. */
 async function researchAnswer(
   question: string,
@@ -191,6 +201,7 @@ async function researchAnswer(
   env: NodeJS.ProcessEnv,
   language: PuntAiLanguage,
   now: Date,
+  guidance: string,
 ): Promise<Answer | null> {
   const key = env["PARALLEL_API_KEY"]?.trim();
   if (!key) throw new Error("Research is unavailable.");
@@ -220,7 +231,7 @@ async function researchAnswer(
     .join("\n\n");
   const written = await write(
     `Today is ${today}.\n\n${transcript(history)}FAN'S QUESTION:\n${question}\n\nVERIFIED SOURCES:\n${evidence}\n\nAnswer from these sources, bringing analysis: form, key players, absences and what to watch, where the sources support it. Mark references like [1].`,
-    `${SYSTEM_PROMPT}\n${puntAiVoice(language)}`,
+    system(language, guidance),
     env,
   );
   return {
@@ -238,10 +249,11 @@ async function productAnswer(
   history: ChatTurn[],
   env: NodeJS.ProcessEnv,
   language: PuntAiLanguage,
+  guidance: string,
 ): Promise<Answer> {
   const written = await write(
     `${transcript(history)}FAN'S QUESTION:\n${question}\n\n${PRODUCT_NOTES}\n\nAnswer from these notes only.`,
-    `${SYSTEM_PROMPT}\n${puntAiVoice(language)}`,
+    system(language, guidance),
     env,
   );
   return { ...written, sources: [{ title: "Puntr help", url: "/help" }] };
@@ -397,12 +409,19 @@ export const askPuntAi = createServerFn({ method: "POST" })
     const mode: AiMode = isPuntrProductQuestion(safeMessage) ? "internal" : "live_web";
     const notice: string | undefined = oddsQuestion
       ? data.language === "af"
-        ? "PUNT AI wys nog nie beroepswedderpryse nie."
-        : "PUNT AI doesn't show bookmaker prices yet."
+        ? "Pryse-vergelyking word nog ontwikkel, so PUNT AI wys nog nie beroepswedderpryse nie."
+        : "Odds comparison is in development, so PUNT AI doesn't show bookmaker prices yet."
       : undefined;
 
+    const { data: guidanceRow } = await db
+      .from("app_settings")
+      .select("value")
+      .eq("key", PUNT_AI_GUIDANCE_KEY)
+      .maybeSingle();
+    const guidance = String(guidanceRow?.value ?? "").slice(0, PUNT_AI_GUIDANCE_MAX);
+    // New guidance means a new cache entry.
     const questionHash = await sha256(
-      `${data.language}:${normalizePuntAiQuestion(safeMessage)}:${JSON.stringify(history)}`,
+      `${data.language}:${normalizePuntAiQuestion(safeMessage)}:${JSON.stringify(history)}:${guidance}`,
     );
     const cacheKey = `punt-ai:v3:${mode}:${questionHash}`;
     const { data: usageId, error: usageError } = await db.rpc("punt_ai_claim", {
@@ -520,7 +539,7 @@ export const askPuntAi = createServerFn({ method: "POST" })
       const env = process.env;
       const generated =
         mode === "internal"
-          ? await productAnswer(safeMessage, history, env, data.language)
+          ? await productAnswer(safeMessage, history, env, data.language, guidance)
           : await researchAnswer(
               safeMessage,
               history,
@@ -528,6 +547,7 @@ export const askPuntAi = createServerFn({ method: "POST" })
               env,
               data.language,
               now,
+              guidance,
             );
       // No verified source means no answer and no charge.
       if (!generated) {

@@ -208,7 +208,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 4 Desember 2026 (weergawe 2026-12-04-punt-ai-v3). Konsep
+          <strong>Laas bygewerk:</strong> 4 Desember 2026 (weergawe 2026-12-04-punt-ai-130). Konsep
           wat op hersiening deur 'n prokureur wag.
         </p>
 
@@ -412,13 +412,15 @@ export function PrivacyAf() {
             uit jou eie rekord op ons bedieners bereken en word nooit na 'n KI-diens gestuur nie.
             Die gesprek vra nou en dan hoe PUNT AI vaar; as jy antwoord, stoor ons jou gradering en
             enige kommentaar (kontakbesonderhede verwyder, kommentaar tot 12 maande gehou en
-            uitgevee wanneer jy jou geskiedenis uitvee). Ons teken aan dat jy gevra het, wanneer,
-            die taal, watter model geantwoord het, hoe lank dit geneem het, krediete gehef, of dit
-            gewerk het, enige gradering, en wanneer jy 'n &quot;jou syfers&quot;-kaart oopmaak, 'n
-            opgraderingsaansporing sien of druk, 'n dobbelskade-boodskap sien of jou geskiedenis
-            uitvee. 'n Kopie van die gesprek word ook in jou blaaier gehou. Ons kyk vir woorde wat
-            op dobbelskade dui en antwoord dan met die hulplyn in plaas van 'n KI-antwoord.
-            [attorney review]
+            uitgevee wanneer jy jou geskiedenis uitvee). As jy duim af druk, kan jy ook 'n rede kies
+            en kommentaar byvoeg, wat op dieselfde manier gehou word. Ons administrateurs gaan
+            afgemerkte antwoorde, met die vraag maar sonder jou naam, na om PUNT AI te verbeter. Ons
+            teken aan dat jy gevra het, wanneer, die taal, watter model geantwoord het, hoe lank dit
+            geneem het, krediete gehef, of dit gewerk het, enige gradering, en wanneer jy 'n
+            &quot;jou syfers&quot;-kaart oopmaak, 'n opgraderingsaansporing sien of druk, 'n
+            dobbelskade-boodskap sien of jou geskiedenis uitvee. 'n Kopie van die gesprek word ook
+            in jou blaaier gehou. Ons kyk vir woorde wat op dobbelskade dui en antwoord dan met die
+            hulplyn in plaas van 'n KI-antwoord. [attorney review]
           </p>
         </section>
 

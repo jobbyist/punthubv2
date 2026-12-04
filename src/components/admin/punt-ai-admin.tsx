@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
+import { PuntAiImprovements } from "@/components/admin/punt-ai-improvements";
 import { PuntAiLogo } from "@/components/punt-ai-logo";
 import { openPuntAi } from "@/lib/punt-ai-events";
 import { Button } from "@/components/ui/button";
@@ -96,6 +97,7 @@ export function PuntAiAdmin() {
           </dl>
         </section>
       ))}
+      <PuntAiImprovements />
       {data.comments.length > 0 && (
         <section>
           <h3 className="mb-2 text-sm font-extrabold uppercase tracking-wide">
