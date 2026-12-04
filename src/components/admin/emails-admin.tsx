@@ -8,11 +8,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { useAsync } from "@/hooks/use-async";
 import {
   adminCancelCampaign,
+  adminDraftMatchEmails,
   adminEmailOverview,
   adminPreviewCampaign,
   adminSaveCampaign,
   adminSaveEmailTemplate,
   adminSendCampaign,
+  adminSetAutomation,
   adminTestCampaign,
 } from "@/lib/email-admin.functions";
 import { EMAIL_PROVIDERS } from "@/lib/email/registry";
@@ -256,6 +258,18 @@ function CampaignForm({ campaign, reload }: { campaign: Campaign | null; reload:
             {t("emails.preview")}
           </Button>
         )}
+        {campaign?.automationKey && (
+          <Button
+            size="sm"
+            disabled={busy || (draft && dirty)}
+            onClick={() => {
+              if (!draft || window.confirm(t("emails.confirmOn")))
+                void run(() => adminSetAutomation({ data: { id: campaign.id, on: draft } }));
+            }}
+          >
+            {draft ? t("emails.switchOn") : t("emails.switchOff")}
+          </Button>
+        )}
         {campaign && draft && (
           <>
             <Button
@@ -266,16 +280,18 @@ function CampaignForm({ campaign, reload }: { campaign: Campaign | null; reload:
             >
               {t("emails.test")}
             </Button>
-            <Button
-              size="sm"
-              disabled={busy || dirty}
-              onClick={() => {
-                if (window.confirm(t("emails.confirmSend")))
-                  void run(() => adminSendCampaign({ data: { id: campaign.id } }));
-              }}
-            >
-              {t("emails.send")}
-            </Button>
+            {!campaign.automationKey && (
+              <Button
+                size="sm"
+                disabled={busy || dirty}
+                onClick={() => {
+                  if (window.confirm(t("emails.confirmSend")))
+                    void run(() => adminSendCampaign({ data: { id: campaign.id } }));
+                }}
+              >
+                {t("emails.send")}
+              </Button>
+            )}
           </>
         )}
         {campaign?.status === "sending" && campaign.queued > 0 && (
@@ -307,6 +323,7 @@ export function EmailsAdmin() {
   const [tick, setTick] = useState(0);
   const { data, failed } = useAsync(() => adminEmailOverview(), [tick]);
   const reload = () => setTick((n) => n + 1);
+  const { busy, run } = useRun(reload);
   if (failed) return <p className="text-sm text-muted-foreground">{t("emails.error")}</p>;
   if (!data) return <p className="text-sm text-muted-foreground">…</p>;
   return (
@@ -317,6 +334,15 @@ export function EmailsAdmin() {
         {!data.configured.brevo && (
           <p className="mt-1 text-sm text-destructive">{t("emails.brevoMissing")}</p>
         )}
+        <Button
+          className="mt-3"
+          size="sm"
+          variant="outline"
+          disabled={busy}
+          onClick={() => void run(() => adminDraftMatchEmails())}
+        >
+          {t("emails.draftMatches")}
+        </Button>
         <ul className="mt-3 divide-y divide-border">
           <li className="py-3">
             <details>

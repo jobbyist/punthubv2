@@ -208,7 +208,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 4 Desember 2026 (weergawe 2026-12-04-punt-ai-130). Konsep
+          <strong>Laas bygewerk:</strong> 5 Desember 2026 (weergawe 2026-12-05-email-automations). Konsep
           wat op hersiening deur 'n prokureur wag.
         </p>
 
@@ -331,6 +331,14 @@ export function PrivacyAf() {
             profielfoto byvoeg, stoor ons 'n saamgeperste afskrif en wys dit openbaar op jou profiel
             en langs jou gebruikersnaam; jy kan dit enige tyd op jou rekeningbladsy verwyder.
             [attorney review]
+          </p>
+          <p className="mt-3">
+            Ons kan ook outomatiese e-posse stuur. As jy jou e-posadres bevestig maar nie jou
+            rekening klaar skep nie, kan ons jou een herinnering stuur. As jy bemarking gemerk het,
+            kan ons een e-pos elk stuur oor jou eerste keuse en oor spanne om te volg, asook e-posse
+            oor groot wedstryde wat 'n persoon by Puntr eers goedkeur. Ons stuur nie bemarkingspos
+            aan lede wat 'n blaaskans neem of hulself uitgesluit het nie. Ons teken aan wat gestuur
+            is. [attorney review]
           </p>
         </section>
 

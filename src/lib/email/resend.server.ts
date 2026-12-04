@@ -74,6 +74,9 @@ async function postBrevo(payload: Record<string, unknown>) {
     headers: { "Content-Type": "application/json", accept: "application/json", "api-key": key },
     body: JSON.stringify(toBrevo(payload, process.env["BREVO_FROM"] || SENDER)),
   });
+  // Brevo's own limit: queued senders stop and retry later instead of marking the email failed.
+  if (response.status === 429 || response.status === 402)
+    return { ok: false as const, status: 429, body: EMAIL_QUOTA_REACHED };
   if (!response.ok)
     return { ok: false as const, status: response.status, body: await response.text() };
   return { ok: true as const, status: response.status, body: "" };
