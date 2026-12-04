@@ -26,7 +26,7 @@
     "matchday": "Match Day",
     "season": "Season"
   },
-  "fine": "Converter limits for everyone: {{minute}} a minute and {{day}} in 24 hours. Pay-As-You-Go credits are only used when AI is needed and the read succeeds. Credits have no cash value. Pro never buys a higher ranking. Prices are indicative until sales open. 18+. T&Cs apply.",
+  "fine": "Converter limits for everyone: {{minute}} a minute and {{day}} in 24 hours. Pay-As-You-Go credits are only used when AI is needed and the read succeeds. Credits have no cash value. Pro never buys a higher ranking. Packs and Pro are paid through PayFast. 18+. T&Cs apply.",
   "usage": {
     "open": "AI reads used in the last 24 hours: {{used}} of {{cap}}.",
     "pro": "Puntr Pro: {{used}} of {{cap}} AI reads used in the last 24 hours.",

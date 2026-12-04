@@ -19,15 +19,19 @@ export const Route = createFileRoute("/api/payfast/itn")({
         const ip =
           request.headers.get("x-real-ip") ??
           request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-        if (!pf.isPayfastIp(ip)) return new Response("forbidden", { status: 403 });
+        if (!(await pf.isPayfastSource(ip, cfg.sandbox))) {
+          console.error("payfast itn from unknown source", ip);
+          return new Response("forbidden", { status: 403 });
+        }
 
         const body = await request.text();
         const itn = pf.checkItn(body, cfg);
-        if (!itn.ok || !itn.orderId || !itn.pfPaymentId || itn.amountCents == null)
+        if (!itn.ok || !itn.orderId || itn.amountCents == null) {
+          console.error("payfast itn refused", itn.reason);
           return new Response("invalid", { status: 400 });
+        }
 
-        const fields = [...new URLSearchParams(body).entries()].filter(([k]) => k !== "signature");
-        const param = fields.map(([k, v]) => `${k}=${pf.pfEncode(v)}`).join("&");
+        const param = pf.pfItnParamString(body);
         let valid = false;
         try {
           const res = await fetch(pf.payfastValidateUrl(cfg.sandbox), {
@@ -54,7 +58,7 @@ export const Route = createFileRoute("/api/payfast/itn")({
             itn.status === "COMPLETE"
               ? await rpc("grant_pro_payment", {
                   p_sub: itn.orderId,
-                  p_pf_payment_id: itn.pfPaymentId,
+                  p_pf_payment_id: itn.pfPaymentId ?? "",
                   p_token: itn.token ?? "",
                   p_amount_cents: itn.amountCents,
                 })
@@ -79,7 +83,7 @@ export const Route = createFileRoute("/api/payfast/itn")({
             "grant_credit_purchase" as never,
             {
               p_order: itn.orderId,
-              p_pf_payment_id: itn.pfPaymentId,
+              p_pf_payment_id: itn.pfPaymentId ?? "",
               p_amount_cents: itn.amountCents,
             } as never,
           );

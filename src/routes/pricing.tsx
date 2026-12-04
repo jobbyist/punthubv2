@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 
@@ -13,9 +13,10 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { PAYMENTS_ENABLED } from "@/lib/flags";
 import { PUNT_AI_CREDITS, SLIP_AI_CREDITS } from "@/lib/slips/limits";
 import { money } from "@/lib/format";
+import { useAsync } from "@/hooks/use-async";
+import { getPaymentsStatus } from "@/lib/payments.functions";
 import { headT } from "@/lib/i18n/head";
 
 export const Route = createFileRoute("/pricing")({
@@ -50,11 +51,13 @@ const USES = [
 
 const FAQS = ["1", "2", "3", "4", "5"] as const;
 
-/** Puntr Pro is R99 per month. Shown as coming soon: nothing can be bought while PAYMENTS_ENABLED is false. */
+/** Puntr Pro is R99 per month. Checkout happens in the member's wallet; the server decides if it is on sale. */
 export const PRO_MONTHLY_RAND = 99;
 
 function Pricing() {
   const { t } = useTranslation("pricing");
+  const payments = useAsync(() => getPaymentsStatus(), []);
+  const off = payments.data?.enabled === false;
   return (
     <AppShell>
       <PageHeading art="coins" title={t("title")} subtitle={t("subtitle")} />
@@ -153,6 +156,7 @@ function Pricing() {
             </ul>
 
             <p className="mt-5 text-sm font-semibold">{t("payg.alwaysFree")}</p>
+            <BuyLink off={off} label={t("payg.cta")} offLabel={t("pro.ctaOff")} />
           </section>
         </StaggerItem>
 
@@ -183,10 +187,7 @@ function Pricing() {
               ))}
             </ul>
             <p className="mt-5 text-xs font-semibold">{t("pro.fine")}</p>
-            {/* No checkout exists yet: the button stays disabled until payments are switched on. */}
-            <Button className="mt-6 w-full sm:w-auto" disabled={!PAYMENTS_ENABLED}>
-              {t("pro.cta")}
-            </Button>
+            <BuyLink off={off} label={t("pro.cta")} offLabel={t("pro.ctaOff")} />
           </section>
         </StaggerItem>
       </Stagger>
@@ -228,5 +229,20 @@ function Pricing() {
         </Accordion>
       </section>
     </AppShell>
+  );
+}
+
+/** Both paid options are bought in the wallet, which asks signed-out visitors to sign in first. */
+function BuyLink({ off, label, offLabel }: { off: boolean; label: string; offLabel: string }) {
+  if (off)
+    return (
+      <Button className="mt-6 w-full sm:w-auto" disabled>
+        {offLabel}
+      </Button>
+    );
+  return (
+    <Button className="mt-6 w-full sm:w-auto" asChild>
+      <Link to="/wallet">{label}</Link>
+    </Button>
   );
 }

@@ -9,6 +9,12 @@
 - **Pages:** `/affiliate-disclosure` (English and Afrikaans).
 - **Review `[attorney review]`:** the owner states 1xBet is permitted to operate in South Africa; no South African provincial licence is recorded and the product does not claim one. Evidence of the authorisation is needed.
 
+## 2026-12-04, payments on sale and PayFast fix (Terms 2026-12-04-r29-payments-on-sale)
+
+- **What changed:** the owner decided to keep payments on. Copy that said Pay-As-You-Go and Puntr Pro open on 14 December now says they are on sale, with AI features that spend credits opening on 14 December. Annual Pass Pro entitlements now run to 14 December 2027 (they started 1 December 2026), matching "12 months counted from 14 December". Pro members get the 10-a-day betslip allowance immediately. The PayFast notification check was fixed.
+- **Pages:** `/terms`, `/refunds` (English and Afrikaans), `/pricing`, `/wallet`, onboarding plan step, founding and feedback copy. Notice in `20261204161000_terms_notice_payments_on_sale.sql`.
+- **Review `[attorney review]`:** (1) R99 monthly billing and credit sales before the AI features that use them open: confirm disclosure is sufficient and what refund applies; (2) Annual Pass wording; (3) any member charged before this fix without receiving credits or Pro.
+
 ## 2026-12-04, betslip converter paid access from 14 December (Terms 2026-12-04-r28-betslip-paid-access)
 
 - **What changed:** from 00:00 SAST on 14 December, pasted and photographed slips need Puntr Pro (10 AI reads in 24 hours) or Pay-As-You-Go credits (3 per successful AI read). Typing a slip in stays free. A plans-and-limits table now shows on Pricing, Wallet, Account and the converter. The unbuilt "AI match preview" and "deep statistics" credit prices were removed from the public price lists; PUNT AI is labelled planned.

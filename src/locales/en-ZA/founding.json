@@ -21,7 +21,7 @@
     "title": "Your Founding Member benefits",
     "f1": "A permanent Founding badge, numbered #1 to #100",
     "f2": "Full access to posting, your record and the weekly leaderboard from go-live on 1 December 2026",
-    "f3": "30 free Pay-As-You-Go credits on the 1st of every month, from 1 December 2026. Credits are used in your Wallet once Puntr Pro, Pay-As-You-Go and the AI features open on 14 December 2026"
+    "f3": "30 free Pay-As-You-Go credits on the 1st of every month, from 1 December 2026. Credits are used once the AI features open on 14 December 2026"
   },
   "steps": {
     "title": "How it works",
@@ -45,7 +45,7 @@
   },
   "pass": {
     "title": "Annual Pass",
-    "body": "12 months of Puntr Pro for a once-off R299 (standard Pro is R99 a month, R1,188 a year). Open to every Puntr member: the first {{spots}} to reserve before {{deadline}}. Puntr Pro opens on 14 December 2026.",
+    "body": "12 months of Puntr Pro for a once-off R299 (standard Pro is R99 a month, R1,188 a year). Open to every Puntr member: the first {{spots}} to reserve before {{deadline}}. The 12 months are counted from 14 December 2026.",
     "note": "Reserving is free on Puntr. We email you a secure PayFast payment link. Complete the R299 payment within 48 hours or your reservation expires and the place is released.",
     "left_one": "{{count}} place left",
     "left_other": "{{count}} places left",
@@ -58,7 +58,7 @@
     "emailSent": "Payment instructions sent. Pay by {{until}} (South African time).",
     "resendEmail": "Resend payment instructions",
     "pending": "Your place is reserved until {{until}}. Check your inbox for the secure PayFast payment link and pay within 48 hours.",
-    "paid": "Paid. Your Annual Pass starts when Puntr Pro opens on 14 December 2026.",
+    "paid": "Paid. Your Annual Pass starts when The 12 months are counted from 14 December 2026.",
     "full": "All {{spots}} places have been claimed.",
     "closed": "This offer closed on {{deadline}}.",
     "error": "We couldn't start your claim just now. Please try again.",
@@ -78,7 +78,7 @@
     "q2": "Is Puntr a bookmaker?",
     "a2": "No. Puntr is a prediction community. You post picks and build a public record. We don't take bets.",
     "q3": "When does Puntr launch?",
-    "a3": "Puntr goes live at midnight on 1 December 2026 (Tuesday, South African time). Founding Member sign-ups close at that moment. Puntr Pro, Pay-As-You-Go credits and the AI features open on 14 December 2026.",
+    "a3": "Puntr goes live at midnight on 1 December 2026 (Tuesday, South African time). Founding Member sign-ups close at that moment. Pay-As-You-Go credits and Puntr Pro are on sale now, and the AI features open on 14 December 2026.",
     "q4": "Who can join?",
     "a4": "Anyone in South Africa who is 18 or older. You confirm your email before you can sign in."
   },

@@ -26,7 +26,7 @@
     "matchday": "Match Day",
     "season": "Season"
   },
-  "fine": "Omskakelaarlimiete vir almal: {{minute}} per minuut en {{day}} in 24 uur. Krediete word slegs gebruik wanneer KI nodig is en die lesing slaag. Krediete het geen kontantwaarde nie. Pro koop nooit 'n hoër rang nie. Pryse is aanduidend totdat verkope open. 18+. T's en V's geld.",
+  "fine": "Omskakelaarlimiete vir almal: {{minute}} per minuut en {{day}} in 24 uur. Krediete word slegs gebruik wanneer KI nodig is en die lesing slaag. Krediete het geen kontantwaarde nie. Pro koop nooit 'n hoër rang nie. Pakke en Pro word deur PayFast betaal. 18+. T's en V's geld.",
   "usage": {
     "open": "KI-lesings in die laaste 24 uur: {{used}} van {{cap}}.",
     "pro": "Puntr Pro: {{used}} van {{cap}} KI-lesings in die laaste 24 uur gebruik.",

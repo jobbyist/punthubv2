@@ -25,7 +25,7 @@ export function TermsAf() {
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
             <strong>Laas bygewerk:</strong> 4 December 2026 (weergawe
-            2026-12-04-r28-betslip-paid-access). Konsep wat op hersiening deur 'n prokureur wag.
+            2026-12-04-r29-payments-on-sale). Konsep wat op hersiening deur 'n prokureur wag.
           </p>
 
           <Separator className="my-6" />
@@ -109,27 +109,31 @@ export function TermsAf() {
               <li>Gratis stigterslidmaatskap vir die eerste 100 lede</li>
               <li>
                 'n Beperkte aanbod vir die Jaarpas: die eerste 20 lede wat dit voor 31 Desember 2026
-                bespreek, kry 12 maande se Puntr Pro vir 'n eenmalige R299, vanaf die dag wat Puntr
-                Pro op 14 Desember 2026 oopgaan, sonder outomatiese hernuwing. Bespreking is gratis
-                op Puntr. Ons e-pos 'n veilige PayFast-betaalskakel; betaling moet binne 48 uur
-                voltooi word, anders verval die bespreking en word die plek vrygestel. Die jaarpas
-                word eers bevestig nadat betaling ontvang is. Soos maandelikse Puntr Pro sluit die
-                jaarpas KI-aksies in tot 'n billike-gebruik-limiet van 40 per maand en 15 per dag;
-                ná die limiet gebruik 'n KI-aksie betaal-soos-jy-gaan-krediete. KI-strokielesings
-                het hul eie daaglikse limiet (sien Wedstrokies). Alle ander Pro-funksies is nie
-                beperk nie [attorney review]. Terugbetalings word op die Terugbetalings-bladsy
-                gedek. Suksesvolle verwysings kan 10–30% herhalende kommissie op kwalifiserende
-                Puntr Pro-intekeninkomste verdien ingevolge die afsonderlike verwysingsprogram se
-                voorwaardes. Kommissie is nie gebaseer op boekmakerdeposito's, insette, verliese of
-                winste nie.
+                bespreek, kry 12 maande se Puntr Pro vir 'n eenmalige R299, getel vanaf 14 Desember
+                2026 (Pro word aangeskakel sodra betaling ontvang is, op sy vroegste vanaf 1
+                Desember 2026, sonder ekstra koste), sonder outomatiese hernuwing. Bespreking is
+                gratis op Puntr. Ons e-pos 'n veilige PayFast-betaalskakel; betaling moet binne 48
+                uur voltooi word, anders verval die bespreking en word die plek vrygestel. Die
+                jaarpas word eers bevestig nadat betaling ontvang is. Soos maandelikse Puntr Pro
+                sluit die jaarpas KI-aksies in tot 'n billike-gebruik-limiet van 40 per maand en 15
+                per dag; ná die limiet gebruik 'n KI-aksie betaal-soos-jy-gaan-krediete.
+                KI-strokielesings het hul eie daaglikse limiet (sien Wedstrokies). Alle ander
+                Pro-funksies is nie beperk nie [attorney review]. Terugbetalings word op die
+                Terugbetalings-bladsy gedek. Suksesvolle verwysings kan 10–30% herhalende kommissie
+                op kwalifiserende Puntr Pro-intekeninkomste verdien ingevolge die afsonderlike
+                verwysingsprogram se voorwaardes. Kommissie is nie gebaseer op boekmakerdeposito's,
+                insette, verliese of winste nie.
               </li>
               <li>
-                Puntr Pro, betaal-soos-jy-gaan-krediete (Beursie) en die KI-kenmerke gaan op 14
-                Desember 2026 oop. Stigterslede ontvang 30 betaal-soos-jy-gaan-krediete op die 1ste
-                van elke maand om 00:00 SAST, vanaf 1 Desember 2026. Toegekende krediete is nie
-                aankope nie, het geen kontantwaarde nie, kan nie na ander lede gestuur word nie en
-                word in die Beursie gebruik sodra dit oopgaan [attorney review: vervaldatum en
-                einddatum van die maandelikse toekenning is nie vasgestel nie].
+                Betaal-soos-jy-gaan-kredietpakke en maandelikse Puntr Pro is deur PayFast te koop.
+                Die KI-kenmerke wat krediete gebruik gaan op 14 Desember 2026 oop; tot dan bly
+                aangekoopte krediete in jou Beursie. Puntr Pro word gehef vanaf die dag wat jy
+                inteken en sy KI-strokietoelaag (10 lesings in 24 uur) geld van dan af [attorney
+                review]. Stigterslede ontvang 30 betaal-soos-jy-gaan-krediete op die 1ste van elke
+                maand om 00:00 SAST, vanaf 1 Desember 2026. Toegekende krediete is nie aankope nie,
+                het geen kontantwaarde nie, kan nie na ander lede gestuur word nie en word gebruik
+                sodra daardie KI-kenmerke oopgaan [attorney review: vervaldatum en einddatum van die
+                maandelikse toekenning is nie vasgestel nie].
               </li>
               <li>
                 'n R500 OTT-bewystrekking (drie wenners) wat om 23:59 SAST op 14 Desember 2026
@@ -173,8 +177,10 @@ export function TermsAf() {
               Puntr ontvang die bestelling- of intekeningverwysing, transaksieverwysing, bedrag,
               betalingstatus en toepaslike datums om die gekoopte diens te lewer, transaksies te
               rekonsilieer en ondersteuning te bied. Ons sien of stoor nie jou volle kaart- of
-              bankbesonderhede nie. Die Jaarpas is 'n eenmalige R299-betaling; om dit op Puntr te
-              bespreek is gratis en die veilige PayFast-skakel word per e-pos gestuur.
+              bankbesonderhede nie. Puntr Pro word maandeliks deur PayFast gehef totdat jy
+              kanselleer, wat jy in jou Beursie kan doen; kredietpakke is eenmalige betalings. Die
+              Jaarpas is 'n eenmalige R299-betaling; om dit op Puntr te bespreek is gratis en die
+              veilige PayFast-skakel word per e-pos gestuur.
             </p>
             <p className={P}>
               <strong>Betaalmetodes:</strong> PayFast by Network is die huidige betaalopsie. Ozow
@@ -282,12 +288,12 @@ export function TermsAf() {
               nie strokies aan boekmakers nie. Jy kan tot 20 strokies per dag publiseer. Ons kan
               strokies verwyder wat hierdie Bepalings oortree. Die lees van 'n geplakte of
               gefotografeerde strokie is beperk tot 3 omskakelings per minuut en 20 in 24 uur. Tot
-              14 Desember 2026 mag tot 5 daarvan per dag ons KI-assistent gebruik. Vanaf 14 Desember
-              2026 benodig geplakte en gefotografeerde strokies Puntr Pro (tot 10 KI-ondersteunde
-              lesings in 24 uur ingesluit, wat nie teen ander Pro-limiete tel nie) of
-              betaal-soos-jy-gaan-krediete (3 krediete vir elke suksesvolle KI-ondersteunde lesing;
-              geen krediete wanneer ons eie leser voldoende is of die lesing misluk nie). Om 'n
-              strokie in te tik bly gratis. [attorney review]
+              14 Desember 2026 mag tot 5 daarvan per dag (10 vir Puntr Pro) ons KI-assistent
+              gebruik. Vanaf 14 Desember 2026 benodig geplakte en gefotografeerde strokies Puntr Pro
+              (tot 10 KI-ondersteunde lesings in 24 uur ingesluit, wat nie teen ander Pro-limiete
+              tel nie) of betaal-soos-jy-gaan-krediete (3 krediete vir elke suksesvolle
+              KI-ondersteunde lesing; geen krediete wanneer ons eie leser voldoende is of die lesing
+              misluk nie). Om 'n strokie in te tik bly gratis. [attorney review]
             </p>
             <p className={P}>
               PuntPoints het geen kontantwaarde nie. Dit kan nie gekoop, verkoop of vir geld
