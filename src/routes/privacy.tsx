@@ -237,7 +237,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 4 December 2026 (version 2026-12-04-punt-ai-v1). Draft
+          <strong>Last updated:</strong> 4 December 2026 (version 2026-12-04-email-providers). Draft
           pending attorney review.
         </p>
 
@@ -394,9 +394,9 @@ function Privacy() {
             sponsors do not receive your personal information from us: vouchers come from bulk codes
             the sponsor supplies, and a sponsor&apos;s own site collects data when you use a code.
             Sending data outside South Africa is allowed under POPIA section 72 where the receiving
-            country or contract gives comparable protection. We never send your account details to
-            AI services. When you upload a slip photo, its text is read on your own device (the
-            photo is never sent to an AI service). Before slip text is used, we remove the personal
+            country or contract gives comparable protection. We never send personal data to AI
+            services. When you upload a slip photo, its text is read on your own device (the photo
+            is never sent to an AI service). Before slip text is used, we remove the personal
             details we can detect (email addresses, phone numbers, long account, ID or card numbers,
             and lines labelled with a name, username, balance, account or ID); if our own reader
             cannot find the bet, that cleaned text alone may be sent to Google Gemini to read the
@@ -409,23 +409,6 @@ function Privacy() {
             reading) and Google Gemini (summarising those pages): they receive only public web pages
             and Puntr&apos;s own approved project updates, never information about you. We do not
             sell your data.
-          </p>
-          <p className="mt-3">
-            <strong>PUNT AI</strong> (our football assistant, opening soon). When it is on and you
-            ask a question, we first remove the contact details, links and long numbers we can
-            detect, then send the question with public Puntr football data to Parallel, which writes
-            the answer and may search trusted public football sites. If Parallel fails, Google
-            Gemini (unpaid service, under which Google may use what is sent and people at Google may
-            review it) is used as a backup. Our removal cannot be guaranteed to catch everything, so
-            do not type personal details. Questions about your account or personal information are
-            not sent. We record that you asked, when, the language, which model answered, how long
-            it took, credits charged, whether it worked, any rating you give, and when you see or
-            press an upgrade prompt, see a gambling-harm message or delete your history. Your chat
-            history is kept in your browser. Only if you tick the optional box do we store the
-            cleaned text of your later questions and answers, for up to 12 months, to improve PUNT
-            AI and PFIE. Untick it at any time to stop, and use &quot;Delete my PUNT AI
-            history&quot; to remove stored chats. We check for words that suggest gambling harm and
-            reply with the helpline instead of an AI answer. [attorney review]
           </p>
         </section>
 

@@ -208,8 +208,8 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 4 Desember 2026 (weergawe 2026-12-04-punt-ai-v1). Konsep
-          wat op hersiening deur 'n prokureur wag.
+          <strong>Laas bygewerk:</strong> 4 Desember 2026 (weergawe 2026-12-04-email-providers).
+          Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 
         <section>
@@ -371,10 +371,10 @@ export function PrivacyAf() {
             nie: koopbewyse kom uit grootmaatkodes wat die borg verskaf, en 'n borg se eie webwerf
             samel data in wanneer jy 'n kode gebruik. Om data buite Suid-Afrika te stuur, word
             ingevolge artikel 72 van POPIA toegelaat waar die ontvangende land of kontrak
-            vergelykbare beskerming bied. Ons stuur nooit jou rekeningbesonderhede na KI-dienste
-            nie. Wanneer jy 'n strokiefoto oplaai, word die teks op jou eie toestel gelees (die foto
-            word nooit na 'n KI-diens gestuur nie). Voordat strokieteks gebruik word, verwyder ons
-            die persoonlike besonderhede wat ons kan opspoor (e-posadresse, telefoonnommers, lang
+            vergelykbare beskerming bied. Ons stuur nooit persoonlike data na KI-dienste nie.
+            Wanneer jy 'n strokiefoto oplaai, word die teks op jou eie toestel gelees (die foto word
+            nooit na 'n KI-diens gestuur nie). Voordat strokieteks gebruik word, verwyder ons die
+            persoonlike besonderhede wat ons kan opspoor (e-posadresse, telefoonnommers, lang
             rekening-, ID- of kaartnommers, en reëls met 'n naam, gebruikersnaam, saldo, rekening of
             ID); as ons eie leser nie die weddenskap kan vind nie, kan net daardie skoongemaakte
             teks na Google Gemini gestuur word om die wedstryde, markte en pryse te lees. Ons
@@ -387,24 +387,6 @@ export function PrivacyAf() {
             (soektogte op die web), Firecrawl (lees van bladsye) en Google Gemini (opsomming van
             daardie bladsye): hulle ontvang slegs openbare webblaaie en Puntr se eie goedgekeurde
             projekopdaterings, nooit inligting oor jou nie. Ons verkoop nie jou data nie.
-          </p>
-          <p className="mt-3">
-            <strong>PUNT AI</strong> (ons sokkerassistent, kom binnekort). Wanneer dit aan is en jy
-            'n vraag vra, verwyder ons eers die kontakbesonderhede, skakels en lang nommers wat ons
-            kan bespeur, en stuur dan die vraag met openbare Puntr-sokkerdata aan Parallel, wat die
-            antwoord skryf en vertroude openbare sokkerwebwerwe kan deursoek. As Parallel misluk,
-            word Google Gemini (onbetaalde diens, waaronder Google mag gebruik wat gestuur word en
-            mense by Google dit mag nagaan) as rugsteun gebruik. Ons kan nie waarborg dat alles
-            verwyder word nie, dus moenie persoonlike besonderhede tik nie. Vrae oor jou rekening of
-            persoonlike inligting word nie gestuur nie. Ons teken aan dat jy gevra het, wanneer, die
-            taal, watter model geantwoord het, hoe lank dit geneem het, krediete gehef, of dit
-            gewerk het, enige gradering, en wanneer jy 'n opgraderingsaansporing sien of druk, 'n
-            dobbelskade-boodskap sien of jou geskiedenis uitvee. Jou geskiedenis word in jou blaaier
-            gehou. Slegs as jy die opsionele blokkie merk, stoor ons die skoongemaakte teks van jou
-            latere vrae en antwoorde, tot 12 maande, om PUNT AI en PFIE te verbeter. Haal die merk
-            enige tyd af om te stop, en gebruik &quot;Vee my PUNT AI-geskiedenis uit&quot; om
-            gestoorde gesprekke te verwyder. Ons kyk vir woorde wat op dobbelskade dui en antwoord
-            dan met die hulplyn in plaas van 'n KI-antwoord. [attorney review]
           </p>
         </section>
 
