@@ -2,13 +2,6 @@
 
 Last updated: 4 December 2026
 
-## Bookmaker directory and advertising inventory audit, prompt 2 of 6 (4 December 2026)
-
-- Audit only: no listing, placement, schema or tracking change. Deliverables (directory audit, inventory catalogue, placement map, inventory JSON) were handed to the owner and are not stored in the repo.
-- 44 listings (A 26, B 0, C 2, D 3, E 13); 13 existing placements (P01 to P13).
-- Gaps from every prompt in the pack are kept in `docs/analytics/bookmaker-pack-gap-register.md` and will be addressed after prompt 6 (owner, 4 December 2026).
-- Platform Updates task: `c53e9c3e-d596-4bbe-b6c8-c05d26448425`.
-
 ## Pre-launch release priorities
 
 The MVP remains focused on stabilising the existing Puntr product and making PFIE dependable before the 1 December 2026 launch. PUNT AI feature implementation is deferred to the post-MVP phase.
@@ -93,6 +86,20 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - **PUNT AI:** recommend deferring new AI-facing product implementations until after MVP launch. Pre-launch engineering capacity is reserved for PFIE reliability, the ten priority competitions, existing product functionality, UX refinement and production readiness.
 
 - **PR #398 — bookmaker profiles, reviews and 1xBet:** every `/bookmakers` entry opens a profile (popup via `?bookmaker=<slug>`, full page `/bookmakers/<slug>`) with licence, payment methods, SA popularity (Semrush Oct 2026), member ratings/reviews, logo and dated sources (`src/lib/bookmaker-profiles.ts`). 1xBet added as an offshore Curaçao entry; affiliate "Visit" box only for live partners (Ad, 18+ gate, T&Cs, helpline). Migration `20261128310000_bookmaker_reviews.sql` is **not applied** yet (connector approval auto-cancelled); the review UI stays hidden until it is. Next: apply the migration and regenerate types; counsel to rule on promoting 1xBet without an SA provincial licence; refresh payment data from operator cashiers (several withdrawal lists unverified); check the Hollywoodbets brand_logos image (file name suggests it was swapped with Parallel.ai's); add Afrikaans `bookmakers.json`.
+
+## Bookmaker directory and advertising inventory audit, prompt 2 of 6 (4 December 2026)
+
+- Audit only: no listing, placement, schema or tracking change. Deliverables (directory audit, inventory catalogue, placement map, inventory JSON) were handed to the owner and are not stored in the repo.
+- 44 listings (A 26, B 0, C 2, D 3, E 13); 13 existing placements (P01 to P13).
+- Gaps from every prompt in the pack are kept in `docs/analytics/bookmaker-pack-gap-register.md` and will be addressed after prompt 6 (owner, 4 December 2026).
+- Platform Updates task: `c53e9c3e-d596-4bbe-b6c8-c05d26448425`.
+
+## Bookmaker partnership programme and rate card, prompt 3 of 6 (4 December 2026)
+
+- Delivered outside the repo: partnership programme, rate card, affiliate framework, advertising terms (draft), commercial overview (PDF) and a confidential internal pricing model (DOCX).
+- Three tiers: free Standard Directory; Featured Operator and Strategic Advertising Partner as fixed-fee pilots. No CPM or reach is sold.
+- Most paid products are not built yet and are marked "On build". Gaps G3-01 to G3-09 are in `docs/analytics/bookmaker-pack-gap-register.md`.
+- No product, database or public legal-page change. Nothing was sent to any operator.
 
 ## Outstanding pre-launch work
 
