@@ -21,9 +21,9 @@ Owner instruction (4 Dec 2026): record gaps after each prompt; address them all 
 
 | ID | Severity | Area | Gap | Status |
 |---|---|---|---|---|
-| G2-01 | High | Compliance | 1xBet is live with a Curacao licence and no South African provincial licence, against the rule that a bookmaker goes live only with a recorded provincial licence check. The offshore warning shows only on its profile, not on banners, cards, text links or the interstitial. [attorney review] | Open |
-| G2-02 | High | Compliance | Profile sign-up box (P13) checks only a session 18+ click. It does not check Puntr Pro, profile attestation or 'on a break', so a member on a break can see it. | Open |
-| G2-03 | High | Compliance | No partner-approved creative is active. Live units use Puntr-written copy, 'New customers' terms and Puntr-held logos. Confirm this is allowed, especially under Hollywoodbets' approved-creative terms. | Open |
+| G2-01 | High | Compliance | 1xBet is live with a Curacao licence and no South African provincial licence, against the rule that a bookmaker goes live only with a recorded provincial licence check. The offshore warning shows only on its profile, not on banners, cards, text links or the interstitial. [attorney review] | Open: owner keeps 1xBet live (4 Dec); licence note now on every unit; SA authorisation evidence not recorded |
+| G2-02 | High | Compliance | Profile sign-up box (P13) checks only a session 18+ click. It does not check Puntr Pro, profile attestation or 'on a break', so a member on a break can see it. | Fixed 4 Dec |
+| G2-03 | High | Compliance | No partner-approved creative is active. Live units use Puntr-written copy, 'New customers' terms and Puntr-held logos. Confirm this is allowed, especially under Hollywoodbets' approved-creative terms. | Open: owner to update partner creatives 4 Dec; disclosure wording corrected |
 | G2-04 | High | Tracking | The global banner records every page as 'homepage'. Placement reporting is unreliable, including the single click reported in the prompt 1 audit, which cannot be attributed to the home page. | Open |
 | G2-05 | High | Tracking | No impression tracking on the partner banner (P01 to P04). Profile box clicks are missing from the ad ledger. | Open |
 | G2-06 | High | Inventory | In-page slot selection is a fixed hash of placement and position, so a given slot keeps showing the same partner while the live list is unchanged (the interstitial does rotate). Share of voice cannot be sold or promised fairly. | Open |
@@ -44,14 +44,14 @@ Owner instruction (4 Dec 2026): record gaps after each prompt; address them all 
 | ID | Severity | Area | Gap | Status |
 |---|---|---|---|---|
 | G3-01 | High | Commercial | Featured, reserved, homepage, section, sponsored article, landing page, fair display rotation and partner report products are priced but not built. | Open |
-| G3-02 | High | Legal | Advertising Terms are a draft: attorney approval, registered entity details and VAT status needed. [attorney review] | Open |
-| G3-03 | High | Licensing | Confirm whether affiliate or revenue-share income needs provincial board registration or approval. [attorney review] | Open |
+| G3-02 | High | Legal | Advertising Terms are a draft: attorney approval, registered entity details and VAT status needed. [attorney review] | Closed 4 Dec: owner decided no attorney approval needed; company details added; not VAT registered |
+| G3-03 | High | Licensing | Confirm whether affiliate or revenue-share income needs provincial board registration or approval. [attorney review] | Closed 4 Dec: owner decision that no approval is needed |
 | G3-04 | Medium | Legal copy | Update /affiliate-disclosure and /terms when featured, sponsorship or sponsored content go live; publish the editorial independence policy. | Open |
 | G3-05 | Medium | Commercial | No insertion order or order template, booking record or invoice process. | Open |
 | G3-06 | Medium | Process | partners@puntr.co.za handling, quarterly listing checks and the proposed five-day correction response are not set up or verified. | Open |
 | G3-07 | Medium | Commercial | Existing accepted affiliate programme terms are not yet reconciled with the new framework. | Open |
 | G3-08 | Medium | Regulatory | Monitor DTIC advertising norms and draft Online Gambling Policy before terms longer than the pilot. [attorney review] | Open |
-| G3-09 | Low | Pricing | Labour cost, hours and list prices are assumptions awaiting owner confirmation. | Open |
+| G3-09 | Low | Pricing | Labour cost, hours and list prices are assumptions awaiting owner confirmation. | Labour cost confirmed 4 Dec |
 
 ## Correction to prompt 1
 

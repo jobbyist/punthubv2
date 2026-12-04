@@ -36,9 +36,9 @@ function AffiliateDisclosure() {
           Puntr may earn a commission if you click a partner link and sign up with that partner.
           Every partner banner, card, text link and full-screen advertisement is labelled
           &quot;Sponsored&quot; or &quot;Advertisement&quot;. A partner appears only after we have
-          checked it holds the licence it needs, and its copy and images are the ones the partner
-          approved. A full-screen advertisement appears rarely, can be closed at once and closes by
-          itself after a few seconds.
+          checked and recorded its licence. Where we do not yet hold creative supplied by the
+          partner, the unit uses Puntr&apos;s own standard wording. A full-screen advertisement
+          appears rarely, can be closed at once and closes by itself after a few seconds.
         </p>
         <p>
           Bookmaker profiles in the{" "}
@@ -50,7 +50,8 @@ function AffiliateDisclosure() {
           member ratings) is the same whether or not the bookmaker is a partner, and lists its
           sources. Where a partner holds only a foreign licence and is not on the National Gambling
           Board register (currently 1xBet, licensed in Curaçao), its profile says so and warns that
-          online betting with it may not be lawful in your province.
+          online betting with it may not be lawful in your province. Every advertising unit for such
+          a partner carries a short version of that note.
         </p>
         <p>
           Partner links never contain your name, email or any other personal information. Click

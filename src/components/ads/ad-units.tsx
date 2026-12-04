@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { recordAdEvent, useAds } from "@/components/ads/ads-provider";
+import { OffshoreNote } from "@/components/ads/offshore-note";
 import { RgNotice } from "@/components/rg-notice";
 import { useConsentBannerPending } from "@/hooks/use-overlay-slot";
 import {
@@ -202,6 +203,7 @@ export function AdSlot({
           {cta}
         </a>
         <span className="text-muted-foreground">· {terms}</span>
+        <OffshoreNote slug={unit.partnerSlug} className="w-full" />
       </div>,
     );
   }
@@ -240,6 +242,7 @@ export function AdSlot({
         </div>
         <div className="border-t border-border px-4 py-2 sm:px-5">
           <p className="text-[10px] font-semibold text-muted-foreground">{terms}</p>
+          <OffshoreNote slug={unit.partnerSlug} />
           <RgNotice variant="compact" className="text-[10px]" />
         </div>
       </aside>,
@@ -272,6 +275,7 @@ export function AdSlot({
         <ArrowUpRight className="size-3.5" aria-hidden="true" />
       </a>
       <p className="mt-2 text-[10px] font-semibold text-muted-foreground">{terms}</p>
+      <OffshoreNote slug={unit.partnerSlug} />
       <RgNotice variant="compact" className="text-[10px]" />
     </aside>,
   );
@@ -416,6 +420,7 @@ export function AdOverlay() {
           <Logo unit={unit} className="mx-auto h-16 w-28" />
           <p className="mt-4 font-display text-2xl font-extrabold leading-tight">{unit.headline}</p>
           <p className="mt-2 text-sm text-muted-foreground">{body}</p>
+          <OffshoreNote slug={unit.partnerSlug} className="mt-2" />
           <a
             href={unit.href}
             target="_blank"

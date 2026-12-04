@@ -1,3 +1,9 @@
+## 2026-12-04, ad audience gating and offshore licence note (no notice version change)
+
+- **What changed:** (1) The sign-up box on bookmaker profiles now follows the same rules as other units: hidden from Puntr Pro members and members on a break, with the shared 18+ confirmation. (2) Every 1xBet unit now says it holds a Curaçao licence only. (3) The disclosure no longer says all partner copy and images are partner-approved.
+- **Pages:** `/affiliate-disclosure` (English and Afrikaans).
+- **Review `[attorney review]`:** the owner states 1xBet is permitted to operate in South Africa; no South African provincial licence is recorded and the product does not claim one. Evidence of the authorisation is needed.
+
 ## 2026-12-04, betslip converter paid access from 14 December (Terms 2026-12-04-r28-betslip-paid-access)
 
 - **What changed:** from 00:00 SAST on 14 December, pasted and photographed slips need Puntr Pro (10 AI reads in 24 hours) or Pay-As-You-Go credits (3 per successful AI read). Typing a slip in stays free. A plans-and-limits table now shows on Pricing, Wallet, Account and the converter. The unbuilt "AI match preview" and "deep statistics" credit prices were removed from the public price lists; PUNT AI is labelled planned.

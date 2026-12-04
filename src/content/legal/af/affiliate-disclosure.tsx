@@ -22,7 +22,10 @@ export function AffiliateDisclosureAf() {
         <p>
           Puntr kan 'n kommissie verdien as jy op 'n vennootskakel klik en by daardie vennoot
           registreer. Elke sulke skakel is gemerk &quot;Advertensie&quot;. 'n Vennoot verskyn eers
-          nadat ons nagegaan het dat dit die lisensie het wat dit nodig het.
+          nadat ons sy lisensie nagegaan en aangeteken het. Waar ons nog nie advertensiemateriaal
+          van die vennoot het nie, gebruik die eenheid Puntr se eie standaardbewoording. Waar 'n
+          vennoot slegs 'n buitelandse lisensie het (tans 1xBet, Curaçao), sê elke
+          advertensie-eenheid dit en waarsku dat dit dalk nie wettig is waar jy woon nie.
         </p>
         <p>
           Vennootskakels bevat nooit jou naam, e-pos of enige ander persoonlike inligting nie.

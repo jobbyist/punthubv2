@@ -6,6 +6,7 @@ import { PartnerLogo } from "@/components/partner-logo";
 import { RgNotice } from "@/components/rg-notice";
 import { AdFreeLink, SponsoredLabel } from "@/components/ads/ad-units";
 import { recordAdEvent, useAds } from "@/components/ads/ads-provider";
+import { OffshoreNote } from "@/components/ads/offshore-note";
 import { platforms } from "@/lib/mock-data";
 import { trackEvent } from "@/lib/analytics";
 
@@ -99,6 +100,7 @@ export function AffiliateBanner({ label = "homepage" }: { label?: string }) {
                     <span className="block text-[10px] text-muted-foreground">
                       {t("placement.visit")}
                     </span>
+                    <OffshoreNote slug={partner.slug} />
                   </span>
                 </span>
                 <ExternalLink

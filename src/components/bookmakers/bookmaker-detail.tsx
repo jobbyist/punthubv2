@@ -12,6 +12,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
+import { useAds } from "@/components/ads/ads-provider";
 import { BookmakerLogo } from "@/components/bookmakers/bookmaker-logo";
 import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
@@ -29,8 +30,6 @@ import {
   type MyBookmakerReview,
 } from "@/lib/bookmakers/reviews";
 import { AFFILIATES_ENABLED } from "@/lib/flags";
-
-const AGE_KEY = "puntr:affiliate-age-confirmed";
 
 type Partner = { id: string; name: string; tracking_link: string; website_url: string | null };
 
@@ -160,22 +159,10 @@ function RatingBar({ label, value }: { label: string; value: number }) {
 
 function AffiliateCta({ item, partner }: { item: BookmakerListing; partner: Partner }) {
   const { t } = useTranslation("bookmakers");
-  const [ageConfirmed, setAgeConfirmed] = useState(false);
-  useEffect(() => {
-    try {
-      setAgeConfirmed(window.sessionStorage.getItem(AGE_KEY) === "yes");
-    } catch {
-      setAgeConfirmed(false);
-    }
-  }, []);
-  const confirm = () => {
-    try {
-      window.sessionStorage.setItem(AGE_KEY, "yes");
-    } catch {
-      // The confirmation still applies while this page is open.
-    }
-    setAgeConfirmed(true);
-  };
+  const ads = useAds();
+  // Same audience rules as every other unit: nothing for Puntr Pro members or members on a break.
+  if (!ads.eligible) return null;
+  const { ageConfirmed, confirmAge: confirm } = ads;
   return (
     <aside className="rounded-lg border border-primary/30 bg-primary-soft/20 p-3">
       <div className="flex items-center gap-2">
