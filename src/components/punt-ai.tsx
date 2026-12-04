@@ -37,7 +37,7 @@ import {
   trackPuntAiUpgradeClick,
 } from "@/lib/punt-ai-member.functions";
 import type { InsightPrompt, PuntAiPrompt } from "@/lib/punt-ai-prompts";
-import { askPuntAi } from "@/lib/punt-ai.functions";
+import { askPuntAi, type PuntAiStreamEvent } from "@/lib/punt-ai.functions";
 
 type Home = Awaited<ReturnType<typeof getPuntAiHome>>;
 type AiSource = { title: string; url: string; domain?: string };
@@ -129,7 +129,7 @@ function Reveal({ text, animate }: { text: string; animate: boolean }) {
       setLength(text.length);
       return;
     }
-    const timer = window.setTimeout(() => setLength((n) => n + 6), 16);
+    const timer = window.setTimeout(() => setLength((n) => n + 24), 16);
     return () => window.clearTimeout(timer);
   }, [length, text]);
   return (
@@ -148,6 +148,7 @@ export function PuntAI() {
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Msg[]>([]);
   const [typing, setTyping] = useState(false);
+  const [writingFrom, setWritingFrom] = useState<string[]>([]);
   const [home, setHome] = useState<Home | null>(null);
   const [homeFailed, setHomeFailed] = useState(false);
   const [accepting, setAccepting] = useState(false);
@@ -276,12 +277,20 @@ export function PuntAI() {
       setPending(null);
       setAskFeedback(false);
       setTyping(true);
+      setWritingFrom([]);
       const history = messages
         .filter((m) => m.role === "ai" && m.question)
         .slice(-3)
         .map((m) => ({ question: m.question as string, answer: m.text.slice(0, 8_000) }));
       try {
-        const result = await askPuntAi({ data: { message: text, language, confirmed, history } });
+        const stream = await askPuntAi({ data: { message: text, language, confirmed, history } });
+        let final: Extract<PuntAiStreamEvent, { type: "result" }>["result"] | undefined;
+        for await (const event of stream) {
+          if (event.type === "stage") setWritingFrom([...new Set(event.domains)]);
+          else final = event.result;
+        }
+        if (!final) throw new Error("PUNT AI stream ended without a result.");
+        const result = final;
         if (result.ok) {
           add({
             role: "ai",
@@ -634,7 +643,11 @@ export function PuntAI() {
                         />
                       ))}
                     </span>
-                    <span className="text-xs text-muted-foreground">{t("thinking")}</span>
+                    <span className="min-w-0 text-xs text-muted-foreground">
+                      {writingFrom.length > 0
+                        ? t("writing", { sources: writingFrom.join(", ") })
+                        : t("thinking")}
+                    </span>
                   </div>
                 )}
                 {pending && (

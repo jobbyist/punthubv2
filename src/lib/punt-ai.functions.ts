@@ -41,6 +41,11 @@ import {
   type ChatTurn,
 } from "@/lib/punt-ai-research";
 
+export type PuntAiStreamEvent =
+  | { type: "stage"; stage: "writing"; domains: string[] }
+  | { type: "result"; result: AskPuntAiResult };
+type Emit = (event: PuntAiStreamEvent) => void;
+
 type AiSource = { title: string; url: string; domain?: string };
 type AiMode = "internal" | "live_web";
 type AskPuntAiResult =
@@ -202,6 +207,7 @@ async function researchAnswer(
   language: PuntAiLanguage,
   now: Date,
   guidance: string,
+  emit: Emit,
 ): Promise<Answer | null> {
   const key = env["PARALLEL_API_KEY"]?.trim();
   if (!key) throw new Error("Research is unavailable.");
@@ -223,6 +229,8 @@ async function researchAnswer(
     sources = pickSources([...sources, ...wider]);
   }
   if (!sources.length) return null;
+  // The member sees where the answer is coming from while it is being written.
+  emit({ type: "stage", stage: "writing", domains: sources.map((s) => domainOf(s.url)) });
   const evidence = sources
     .map(
       (s, i) =>
@@ -281,6 +289,288 @@ async function writeCache(
   if (error) console.warn("PUNT AI cache write failed", error.message);
 }
 
+type AskInput = {
+  message: string;
+  language: PuntAiLanguage;
+  confirmed: boolean;
+  history: ChatTurn[];
+};
+type AskContext = { userId: string; supabase: SupabaseClient };
+
+/** One question from checks to charge. Credits are taken only once an answer exists. */
+async function runPuntAi(
+  data: AskInput,
+  context: AskContext,
+  emit: Emit,
+): Promise<AskPuntAiResult> {
+  const { data: launched, error: launchError } = await context.supabase.rpc("mvp_open");
+  if (launchError || launched !== true) return { ok: false, code: "not_launched" };
+
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const db = supabaseAdmin as unknown as SupabaseClient;
+  const { data: profile, error: profileError } = await db
+    .from("profiles")
+    .select("account_type, is_ai_participant, is_banned, role, posting_paused_until")
+    .eq("id", context.userId)
+    .maybeSingle();
+  if (profileError || !profile || profile.is_banned || profile.is_ai_participant) {
+    return { ok: false, code: "unavailable" };
+  }
+
+  // Harm signs come first: free, unmetered and shown even when PUNT AI is switched off.
+  if (showsPuntAiHarmSigns(data.message)) {
+    await db.from("punt_ai_events").insert({ user_id: context.userId, kind: "harm_response" });
+    return {
+      ok: true,
+      answer: PUNT_AI_HARM_ANSWER[data.language],
+      sources: [],
+      followups: [],
+      mode: "internal",
+      model: "policy",
+      creditsCharged: 0,
+      balance: null,
+    };
+  }
+
+  // Off until the owner switches it on in app_settings; admins can test it meanwhile.
+  const { data: setting } = await db
+    .from("app_settings")
+    .select("value")
+    .eq("key", "punt_ai_enabled")
+    .maybeSingle();
+  if (setting?.value !== "true" && profile.role !== "admin")
+    return { ok: false, code: "switched_off" };
+
+  const now = new Date();
+  const { data: restrictions, error: restrictionError } = await db
+    .from("responsible_play_restrictions")
+    .select("kind, ends_at")
+    .eq("user_id", context.userId)
+    .in("status", ["active", "reinstatement_requested"]);
+  const paused =
+    profile.posting_paused_until && Date.parse(profile.posting_paused_until) > now.getTime();
+  // Fail closed: an unanswered restriction check never opens PUNT AI.
+  if (restrictionError || paused || hasActivePlayRestriction(restrictions ?? [], now))
+    return { ok: false, code: "account_restricted" };
+
+  // Every PUNT AI question is stored, so nothing is processed until the member has accepted the notice.
+  const { data: notice_ } = await db
+    .from("consent_records")
+    .select("granted, notice_version")
+    .eq("user_id", context.userId)
+    .eq("purpose", "punt_ai_chat")
+    .order("seq", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (notice_?.granted !== true || notice_.notice_version !== PUNT_AI_CHAT_NOTICE_VERSION)
+    return { ok: false, code: "notice_required" };
+
+  const normalized = normalizePuntAiQuestion(data.message);
+  if (containsPuntAiPrivateContext(data.message)) {
+    return {
+      ok: true,
+      answer:
+        data.language === "af"
+          ? "Ek kan nie persoonlike rekening-, kontak-, finansiële of gesondheidsinligting sien of deel nie. Gebruik asseblief jou rekeninginstellings of kontak Puntr-ondersteuning."
+          : "I can't access or disclose personal account, contact, financial or health information. Please use your account settings or contact Puntr support for account-specific help.",
+      sources: [],
+      followups: [],
+      mode: "internal",
+      model: "policy",
+      creditsCharged: 0,
+      balance: null,
+    };
+  }
+  // "My team" becomes the first followed team, so the question can be researched.
+  const { data: follow } = await db
+    .from("team_follows")
+    .select("team_name")
+    .eq("user_id", context.userId)
+    .eq("sport", "soccer")
+    .order("created_at", { ascending: true })
+    .limit(1)
+    .maybeSingle();
+  const safeMessage = resolveMyTeam(
+    scrubPuntAiMessage(data.message),
+    follow?.team_name ? String(follow.team_name) : null,
+  );
+  const history: ChatTurn[] = data.history.map((turn) => ({
+    question: scrubPuntAiMessage(turn.question).slice(0, 300),
+    answer: scrubPuntAiMessage(turn.answer).slice(0, 700),
+  }));
+  const oddsQuestion = isPuntAiOddsQuestion(data.message);
+
+  const [entitlement, balanceResult] = await Promise.all([
+    context.supabase.rpc("has_entitlement", { p_user: context.userId, p_entitlement: "pro" }),
+    context.supabase.rpc("credit_balance", { p_user: context.userId }),
+  ]);
+  const balance: number = typeof balanceResult.data === "number" ? balanceResult.data : 0;
+  const pro = entitlement.data === true || profile.account_type === "pro";
+  const access = puntAiAccess({ pro, balance, confirmed: data.confirmed });
+  if (access.ok === false && access.code === "upgrade_required")
+    await db.from("punt_ai_events").insert({ user_id: context.userId, kind: "upgrade_shown" });
+  if (!access.ok) return { ok: false, code: access.code, cost: PUNT_AI_LIVE_CREDIT_COST, balance };
+
+  const mode: AiMode = isPuntrProductQuestion(safeMessage) ? "internal" : "live_web";
+  const notice: string | undefined = oddsQuestion
+    ? data.language === "af"
+      ? "Pryse-vergelyking word nog ontwikkel, so PUNT AI wys nog nie beroepswedderpryse nie."
+      : "Odds comparison is in development, so PUNT AI doesn't show bookmaker prices yet."
+    : undefined;
+
+  const { data: guidanceRow } = await db
+    .from("app_settings")
+    .select("value")
+    .eq("key", PUNT_AI_GUIDANCE_KEY)
+    .maybeSingle();
+  const guidance = String(guidanceRow?.value ?? "").slice(0, PUNT_AI_GUIDANCE_MAX);
+  // New guidance means a new cache entry.
+  const questionHash = await sha256(
+    `${data.language}:${normalizePuntAiQuestion(safeMessage)}:${JSON.stringify(history)}:${guidance}`,
+  );
+  const cacheKey = `punt-ai:v3:${mode}:${questionHash}`;
+  const { data: usageId, error: usageError } = await db.rpc("punt_ai_claim", {
+    p_user: context.userId,
+    p_mode: mode,
+    p_cache_key: cacheKey,
+  });
+  if (usageError) {
+    const message = usageError.message.toLowerCase();
+    if (message.includes("member_not_eligible")) return { ok: false, code: "account_restricted" };
+    console.warn("PUNT AI usage claim failed", usageError.message);
+    return { ok: false, code: "unavailable" };
+  }
+  if (!usageId) return { ok: false, code: "rate_limited" };
+
+  const { data: cached } = await db
+    .from("punt_ai_cache")
+    .select("answer, sources, model, mode, followups")
+    .eq("cache_key", cacheKey)
+    .gt("expires_at", now.toISOString())
+    .maybeSingle();
+
+  const markUsage = async (values: Record<string, unknown>) => {
+    const { error } = await db
+      .from("punt_ai_usage")
+      .update({ ...values, updated_at: new Date().toISOString() })
+      .eq("id", usageId);
+    if (error) console.warn("PUNT AI usage update failed", error.message);
+  };
+
+  /** Charges only after an answer exists. Pro is included. Null means the debit failed: serve nothing. */
+  const charge = async (): Promise<{ charged: number; balance: number | null } | null> => {
+    if (!access.charge) return { charged: 0, balance };
+    const ref = `punt-ai:${questionHash}:${Math.floor(now.getTime() / CACHE_TTL_MS)}`;
+    const { data, error } = await context.supabase.rpc("spend_credits", {
+      p_feature: "punt_ai_live",
+      p_ref: ref,
+    });
+    if (error || !data || typeof data !== "object") return null;
+    const value = data as Record<string, unknown>;
+    return {
+      charged: Number(value["charged"] ?? 0),
+      balance: typeof value["balance"] === "number" ? value["balance"] : null,
+    };
+  };
+
+  /** Every answered question is stored (the notice says so), as the scrubbed copy only. */
+  const remember = async (answer: string) => {
+    const { error } = await db.from("punt_ai_messages").insert({
+      user_id: context.userId,
+      usage_id: usageId,
+      question: safeMessage,
+      answer: scrubPuntAiMessage(answer).slice(0, 6000),
+      language: data.language,
+    });
+    if (error) console.warn("PUNT AI history was not stored", error.message);
+  };
+
+  const deliver = async (
+    answer: Answer,
+    answerMode: AiMode,
+    cacheHit: boolean,
+  ): Promise<AskPuntAiResult> => {
+    const paid = await charge();
+    if (!paid) {
+      await markUsage({ status: "failed" });
+      return { ok: false, code: "unavailable" };
+    }
+    await markUsage({
+      mode: answerMode,
+      status: "completed",
+      cache_hit: cacheHit,
+      credits_charged: paid.charged,
+      language: data.language,
+      model: answer.model,
+      latency_ms: Date.now() - now.getTime(),
+    });
+    await remember(answer.answer);
+    return {
+      ok: true,
+      ...answer,
+      mode: answerMode,
+      ...(notice ? { notice } : {}),
+      creditsCharged: paid.charged,
+      balance: paid.balance,
+      usageId,
+    };
+  };
+
+  if (cached)
+    return deliver(
+      {
+        answer: String(cached.answer),
+        sources: (cached.sources ?? []) as AiSource[],
+        followups: (cached.followups ?? []) as string[],
+        model: String(cached.model),
+      },
+      mode,
+      true,
+    );
+
+  try {
+    const monthStart = `${now.toISOString().slice(0, 7)}-01T00:00:00Z`;
+    const { data: spend, error: spendError } = await db
+      .from("api_call_events")
+      .select("estimated_cost_usd, claimed_at")
+      .like("feature", "punt-ai:%")
+      .gte("claimed_at", monthStart)
+      .limit(10000);
+    if (spendError || puntAiOverCeiling(spend ?? [], now)) {
+      console.warn("PUNT AI spend ceiling reached or unreadable", spendError?.message);
+      await markUsage({ status: "failed" });
+      return { ok: false, code: "unavailable" };
+    }
+    const env = process.env;
+    const generated =
+      mode === "internal"
+        ? await productAnswer(safeMessage, history, env, data.language, guidance)
+        : await researchAnswer(
+            safeMessage,
+            history,
+            await fixtureHints(db, safeMessage, now),
+            env,
+            data.language,
+            now,
+            guidance,
+            emit,
+          );
+    // No verified source means no answer and no charge.
+    if (!generated) {
+      await markUsage({ status: "failed" });
+      return { ok: false, code: "no_sources" };
+    }
+    await writeCache(db, cacheKey, mode, generated, now);
+    return deliver(generated, mode, false);
+  } catch (error) {
+    await markUsage({ status: "failed" });
+    if (error instanceof AllModelsFailed)
+      console.warn("PUNT AI Gemini models exhausted", error.attempts);
+    else console.error("PUNT AI request failed", error);
+    return { ok: false, code: "unavailable" };
+  }
+}
+
 export const askPuntAi = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((input: unknown) =>
@@ -296,271 +586,32 @@ export const askPuntAi = createServerFn({ method: "POST" })
       })
       .parse(input),
   )
-  .handler(async ({ data, context }): Promise<AskPuntAiResult> => {
-    const { data: launched, error: launchError } = await context.supabase.rpc("mvp_open");
-    if (launchError || launched !== true) return { ok: false, code: "not_launched" };
-
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const db = supabaseAdmin as unknown as SupabaseClient;
-    const { data: profile, error: profileError } = await db
-      .from("profiles")
-      .select("account_type, is_ai_participant, is_banned, role, posting_paused_until")
-      .eq("id", context.userId)
-      .maybeSingle();
-    if (profileError || !profile || profile.is_banned || profile.is_ai_participant) {
-      return { ok: false, code: "unavailable" };
-    }
-
-    // Harm signs come first: free, unmetered and shown even when PUNT AI is switched off.
-    if (showsPuntAiHarmSigns(data.message)) {
-      await db.from("punt_ai_events").insert({ user_id: context.userId, kind: "harm_response" });
-      return {
-        ok: true,
-        answer: PUNT_AI_HARM_ANSWER[data.language],
-        sources: [],
-        followups: [],
-        mode: "internal",
-        model: "policy",
-        creditsCharged: 0,
-        balance: null,
-      };
-    }
-
-    // Off until the owner switches it on in app_settings; admins can test it meanwhile.
-    const { data: setting } = await db
-      .from("app_settings")
-      .select("value")
-      .eq("key", "punt_ai_enabled")
-      .maybeSingle();
-    if (setting?.value !== "true" && profile.role !== "admin")
-      return { ok: false, code: "switched_off" };
-
-    const now = new Date();
-    const { data: restrictions, error: restrictionError } = await db
-      .from("responsible_play_restrictions")
-      .select("kind, ends_at")
-      .eq("user_id", context.userId)
-      .in("status", ["active", "reinstatement_requested"]);
-    const paused =
-      profile.posting_paused_until && Date.parse(profile.posting_paused_until) > now.getTime();
-    // Fail closed: an unanswered restriction check never opens PUNT AI.
-    if (restrictionError || paused || hasActivePlayRestriction(restrictions ?? [], now))
-      return { ok: false, code: "account_restricted" };
-
-    // Every PUNT AI question is stored, so nothing is processed until the member has accepted the notice.
-    const { data: notice_ } = await db
-      .from("consent_records")
-      .select("granted, notice_version")
-      .eq("user_id", context.userId)
-      .eq("purpose", "punt_ai_chat")
-      .order("seq", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-    if (notice_?.granted !== true || notice_.notice_version !== PUNT_AI_CHAT_NOTICE_VERSION)
-      return { ok: false, code: "notice_required" };
-
-    const normalized = normalizePuntAiQuestion(data.message);
-    if (containsPuntAiPrivateContext(data.message)) {
-      return {
-        ok: true,
-        answer:
-          data.language === "af"
-            ? "Ek kan nie persoonlike rekening-, kontak-, finansiële of gesondheidsinligting sien of deel nie. Gebruik asseblief jou rekeninginstellings of kontak Puntr-ondersteuning."
-            : "I can't access or disclose personal account, contact, financial or health information. Please use your account settings or contact Puntr support for account-specific help.",
-        sources: [],
-        followups: [],
-        mode: "internal",
-        model: "policy",
-        creditsCharged: 0,
-        balance: null,
-      };
-    }
-    // "My team" becomes the first followed team, so the question can be researched.
-    const { data: follow } = await db
-      .from("team_follows")
-      .select("team_name")
-      .eq("user_id", context.userId)
-      .eq("sport", "soccer")
-      .order("created_at", { ascending: true })
-      .limit(1)
-      .maybeSingle();
-    const safeMessage = resolveMyTeam(
-      scrubPuntAiMessage(data.message),
-      follow?.team_name ? String(follow.team_name) : null,
-    );
-    const history: ChatTurn[] = data.history.map((turn) => ({
-      question: scrubPuntAiMessage(turn.question).slice(0, 300),
-      answer: scrubPuntAiMessage(turn.answer).slice(0, 700),
-    }));
-    const oddsQuestion = isPuntAiOddsQuestion(data.message);
-
-    const [entitlement, balanceResult] = await Promise.all([
-      context.supabase.rpc("has_entitlement", { p_user: context.userId, p_entitlement: "pro" }),
-      context.supabase.rpc("credit_balance", { p_user: context.userId }),
-    ]);
-    const balance: number = typeof balanceResult.data === "number" ? balanceResult.data : 0;
-    const pro = entitlement.data === true || profile.account_type === "pro";
-    const access = puntAiAccess({ pro, balance, confirmed: data.confirmed });
-    if (access.ok === false && access.code === "upgrade_required")
-      await db.from("punt_ai_events").insert({ user_id: context.userId, kind: "upgrade_shown" });
-    if (!access.ok)
-      return { ok: false, code: access.code, cost: PUNT_AI_LIVE_CREDIT_COST, balance };
-
-    const mode: AiMode = isPuntrProductQuestion(safeMessage) ? "internal" : "live_web";
-    const notice: string | undefined = oddsQuestion
-      ? data.language === "af"
-        ? "Pryse-vergelyking word nog ontwikkel, so PUNT AI wys nog nie beroepswedderpryse nie."
-        : "Odds comparison is in development, so PUNT AI doesn't show bookmaker prices yet."
-      : undefined;
-
-    const { data: guidanceRow } = await db
-      .from("app_settings")
-      .select("value")
-      .eq("key", PUNT_AI_GUIDANCE_KEY)
-      .maybeSingle();
-    const guidance = String(guidanceRow?.value ?? "").slice(0, PUNT_AI_GUIDANCE_MAX);
-    // New guidance means a new cache entry.
-    const questionHash = await sha256(
-      `${data.language}:${normalizePuntAiQuestion(safeMessage)}:${JSON.stringify(history)}:${guidance}`,
-    );
-    const cacheKey = `punt-ai:v3:${mode}:${questionHash}`;
-    const { data: usageId, error: usageError } = await db.rpc("punt_ai_claim", {
-      p_user: context.userId,
-      p_mode: mode,
-      p_cache_key: cacheKey,
-    });
-    if (usageError) {
-      const message = usageError.message.toLowerCase();
-      if (message.includes("member_not_eligible")) return { ok: false, code: "account_restricted" };
-      console.warn("PUNT AI usage claim failed", usageError.message);
-      return { ok: false, code: "unavailable" };
-    }
-    if (!usageId) return { ok: false, code: "rate_limited" };
-
-    const { data: cached } = await db
-      .from("punt_ai_cache")
-      .select("answer, sources, model, mode, followups")
-      .eq("cache_key", cacheKey)
-      .gt("expires_at", now.toISOString())
-      .maybeSingle();
-
-    const markUsage = async (values: Record<string, unknown>) => {
-      const { error } = await db
-        .from("punt_ai_usage")
-        .update({ ...values, updated_at: new Date().toISOString() })
-        .eq("id", usageId);
-      if (error) console.warn("PUNT AI usage update failed", error.message);
+  .handler(async function* ({ data, context }) {
+    const queue: PuntAiStreamEvent[] = [];
+    let finished = false;
+    let wake: (() => void) | undefined;
+    const emit: Emit = (event) => {
+      queue.push(event);
+      wake?.();
     };
-
-    /** Charges only after an answer exists. Pro is included. Null means the debit failed: serve nothing. */
-    const charge = async (): Promise<{ charged: number; balance: number | null } | null> => {
-      if (!access.charge) return { charged: 0, balance };
-      const ref = `punt-ai:${questionHash}:${Math.floor(now.getTime() / CACHE_TTL_MS)}`;
-      const { data, error } = await context.supabase.rpc("spend_credits", {
-        p_feature: "punt_ai_live",
-        p_ref: ref,
-      });
-      if (error || !data || typeof data !== "object") return null;
-      const value = data as Record<string, unknown>;
-      return {
-        charged: Number(value["charged"] ?? 0),
-        balance: typeof value["balance"] === "number" ? value["balance"] : null,
-      };
-    };
-
-    /** Every answered question is stored (the notice says so), as the scrubbed copy only. */
-    const remember = async (answer: string) => {
-      const { error } = await db.from("punt_ai_messages").insert({
-        user_id: context.userId,
-        usage_id: usageId,
-        question: safeMessage,
-        answer: scrubPuntAiMessage(answer).slice(0, 6000),
-        language: data.language,
-      });
-      if (error) console.warn("PUNT AI history was not stored", error.message);
-    };
-
-    const deliver = async (
-      answer: Answer,
-      answerMode: AiMode,
-      cacheHit: boolean,
-    ): Promise<AskPuntAiResult> => {
-      const paid = await charge();
-      if (!paid) {
-        await markUsage({ status: "failed" });
+    void runPuntAi(data, context as unknown as AskContext, emit)
+      .catch((error: unknown): AskPuntAiResult => {
+        console.error("PUNT AI request failed", error);
         return { ok: false, code: "unavailable" };
-      }
-      await markUsage({
-        mode: answerMode,
-        status: "completed",
-        cache_hit: cacheHit,
-        credits_charged: paid.charged,
-        language: data.language,
-        model: answer.model,
-        latency_ms: Date.now() - now.getTime(),
+      })
+      .then((result) => {
+        finished = true;
+        emit({ type: "result", result });
       });
-      await remember(answer.answer);
-      return {
-        ok: true,
-        ...answer,
-        mode: answerMode,
-        ...(notice ? { notice } : {}),
-        creditsCharged: paid.charged,
-        balance: paid.balance,
-        usageId,
-      };
-    };
-
-    if (cached)
-      return deliver(
-        {
-          answer: String(cached.answer),
-          sources: (cached.sources ?? []) as AiSource[],
-          followups: (cached.followups ?? []) as string[],
-          model: String(cached.model),
-        },
-        mode,
-        true,
-      );
-
-    try {
-      const monthStart = `${now.toISOString().slice(0, 7)}-01T00:00:00Z`;
-      const { data: spend, error: spendError } = await db
-        .from("api_call_events")
-        .select("estimated_cost_usd, claimed_at")
-        .like("feature", "punt-ai:%")
-        .gte("claimed_at", monthStart)
-        .limit(10000);
-      if (spendError || puntAiOverCeiling(spend ?? [], now)) {
-        console.warn("PUNT AI spend ceiling reached or unreadable", spendError?.message);
-        await markUsage({ status: "failed" });
-        return { ok: false, code: "unavailable" };
+    for (;;) {
+      let next = queue.shift();
+      while (next) {
+        yield next;
+        next = queue.shift();
       }
-      const env = process.env;
-      const generated =
-        mode === "internal"
-          ? await productAnswer(safeMessage, history, env, data.language, guidance)
-          : await researchAnswer(
-              safeMessage,
-              history,
-              await fixtureHints(db, safeMessage, now),
-              env,
-              data.language,
-              now,
-              guidance,
-            );
-      // No verified source means no answer and no charge.
-      if (!generated) {
-        await markUsage({ status: "failed" });
-        return { ok: false, code: "no_sources" };
-      }
-      await writeCache(db, cacheKey, mode, generated, now);
-      return deliver(generated, mode, false);
-    } catch (error) {
-      await markUsage({ status: "failed" });
-      if (error instanceof AllModelsFailed)
-        console.warn("PUNT AI Gemini models exhausted", error.attempts);
-      else console.error("PUNT AI request failed", error);
-      return { ok: false, code: "unavailable" };
+      if (finished) return;
+      await new Promise<void>((resolve) => {
+        wake = resolve;
+      });
     }
   });

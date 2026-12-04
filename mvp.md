@@ -52,6 +52,12 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 4 December 2026 (PUNT AI streamed answers)
+- [x] Release pop-up and Newsroom article for 1.3.0 beta published.
+- [ ] Release email: draft, waiting for the owner's approval.
+- [x] PUNT AI streams progress: the sources show while the answer is written, and the answer reveals four times faster.
+- Note: the answer provider (Parallel Responses) returns the finished text in one piece, so token-by-token streaming is not claimed. Revisit with the OpenRouter work (11 to 14 December).
+
 ### 4 December 2026 (PUNT AI 1.3.0 beta)
 
 - Owner switched PUNT AI on. Chat shows "Release Version 1.3.0 (beta)"; thumbs up and down get a reply, with reasons and comments on a thumbs down.
