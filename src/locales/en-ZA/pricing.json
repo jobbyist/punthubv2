@@ -45,7 +45,7 @@
     },
     "use": {
       "slip": "AI betslip read (paste or photo)",
-      "puntAi": "PUNT AI live-web answer (planned)",
+      "puntAi": "PUNT AI answer",
       "cost": "{{count}} credits",
       "deepStats": "Advanced tipster analytics (one tipster, for the day)"
     },

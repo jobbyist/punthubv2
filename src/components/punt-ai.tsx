@@ -1,22 +1,40 @@
 import { AnimatePresence, motion } from "motion/react";
-import { ExternalLink, Send, Sparkles, ThumbsDown, ThumbsUp, Trash2, X } from "lucide-react";
+import {
+  ArrowUp,
+  BarChart3,
+  CalendarClock,
+  Database,
+  ExternalLink,
+  Newspaper,
+  ShieldCheck,
+  Table2,
+  ThumbsDown,
+  ThumbsUp,
+  Trash2,
+  X,
+} from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 
+import { PuntAiLogo, PuntAiMark } from "@/components/punt-ai-logo";
 import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
 import { openPuntAi, PUNT_AI_OPEN_EVENT } from "@/lib/punt-ai-events";
 import {
+  acceptPuntAiNotice,
   deletePuntAiHistory,
-  getPuntAiChatOptIn,
+  getPuntAiHome,
   getPuntAiStatus,
   ratePuntAi,
-  setPuntAiChatOptIn,
+  trackPuntAiInsight,
   trackPuntAiUpgradeClick,
 } from "@/lib/punt-ai-member.functions";
+import type { InsightPrompt, PuntAiPrompt } from "@/lib/punt-ai-prompts";
 import { askPuntAi } from "@/lib/punt-ai.functions";
 
+type Home = Awaited<ReturnType<typeof getPuntAiHome>>;
 type AiSource = { title: string; url: string; domain?: string };
 type Msg = {
   role: "user" | "ai";
@@ -28,6 +46,8 @@ type Msg = {
   usageId?: string | undefined;
   rating?: 1 | -1;
   upgrade?: boolean;
+  /** A "your numbers" card worked out by Puntr, not an AI answer. */
+  own?: boolean;
   fresh?: boolean;
 };
 
@@ -49,6 +69,43 @@ function writeStore(key: string, value: string | null) {
   } catch {
     // Storage can be blocked; the chat then lasts only for this page.
   }
+}
+
+const PROMPT_ICON = {
+  myPickMatch: CalendarClock,
+  teamMatch: CalendarClock,
+  teamNews: Newspaper,
+  teamTable: Table2,
+  popularMatch: CalendarClock,
+  nextMatch: CalendarClock,
+  howLock: ShieldCheck,
+  form: BarChart3,
+  markets: BarChart3,
+  openPicks: Database,
+} as const;
+
+/** A "your numbers" card as text. Worked out from the member's own record; no AI is involved. */
+function insightText(prompt: InsightPrompt, t: TFunction<"punt-ai">): string {
+  if (prompt.key === "form") return t("insight.form", { ...prompt.data });
+  if (prompt.key === "markets")
+    return [
+      t("insight.marketsTitle"),
+      ...prompt.data.map((row) =>
+        t("insight.marketRow", { ...row, market: t(`market.${row.market}`, row.market) }),
+      ),
+      t("insight.note"),
+    ].join("\n");
+  const day = new Intl.DateTimeFormat("en-ZA", {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Africa/Johannesburg",
+  });
+  return [
+    t("insight.openTitle"),
+    ...prompt.data.map((f) => `• ${f.home} vs ${f.away}, ${day.format(new Date(f.kickoffAt))}`),
+  ].join("\n");
 }
 
 /** Reveals a new answer progressively. The full text is already here, so nothing is lost if it is skipped. */
@@ -77,7 +134,9 @@ export function PuntAI() {
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Msg[]>([]);
   const [typing, setTyping] = useState(false);
-  const [optIn, setOptIn] = useState(false);
+  const [home, setHome] = useState<Home | null>(null);
+  const [homeFailed, setHomeFailed] = useState(false);
+  const [accepting, setAccepting] = useState(false);
   const [pending, setPending] = useState<{ text: string; cost: number; balance: number } | null>(
     null,
   );
@@ -117,12 +176,20 @@ export function PuntAI() {
     );
   }, [messages]);
 
+  const loadHome = useCallback(() => {
+    setHomeFailed(false);
+    void getPuntAiHome()
+      .then(setHome)
+      .catch(() => setHomeFailed(true));
+  }, []);
+
   useEffect(() => {
-    if (!open || !isSignedIn) return;
-    void getPuntAiChatOptIn()
-      .then((r) => setOptIn(r.granted))
-      .catch(() => setOptIn(false));
-  }, [open, isSignedIn]);
+    setHome(null);
+  }, [user?.id]);
+
+  useEffect(() => {
+    if (open && isSignedIn) loadHome();
+  }, [open, isSignedIn, user?.id, loadHome]);
 
   useEffect(() => {
     const onOpen = (event: Event) => {
@@ -167,6 +234,10 @@ export function PuntAI() {
             usageId: result.usageId,
             fresh: true,
           });
+          if (result.balance !== null) {
+            const balance = result.balance;
+            setHome((current) => (current ? { ...current, balance } : current));
+          }
         } else if (result.code === "confirm_required" && "cost" in result) {
           setPending({ text, cost: result.cost, balance: result.balance });
         } else if (result.code === "upgrade_required" && "cost" in result) {
@@ -176,6 +247,8 @@ export function PuntAI() {
             upgrade: true,
           });
         } else {
+          if (result.code === "notice_required")
+            setHome((current) => (current ? { ...current, noticeAccepted: false } : current));
           add({ role: "ai", text: t(`error.${result.code}`) });
         }
       } catch (error) {
@@ -204,20 +277,46 @@ export function PuntAI() {
     setMessages([]);
   };
 
-  const changeOptIn = async (granted: boolean) => {
-    setOptIn(granted);
-    const result = await setPuntAiChatOptIn({ data: { granted } }).catch(() => ({ ok: false }));
-    if (!result.ok) setOptIn(!granted);
+  const accept = async () => {
+    setAccepting(true);
+    const result = await acceptPuntAiNotice().catch(() => ({ ok: false }));
+    setAccepting(false);
+    if (result.ok) setHome((current) => (current ? { ...current, noticeAccepted: true } : current));
+    else setHomeFailed(true);
+  };
+
+  const choose = (prompt: PuntAiPrompt) => {
+    if (prompt.kind === "ask") {
+      void send(t(`prompt.${prompt.key}.question`, prompt.params));
+      return;
+    }
+    add({ role: "user", text: t(`prompt.${prompt.key}.title`) });
+    add({ role: "ai", text: insightText(prompt, t), own: true, fresh: true });
+    void trackPuntAiInsight();
   };
 
   if (!available) return null;
 
-  const suggestions = [t("suggestion.table"), t("suggestion.lock"), t("suggestion.units")];
+  const prompts = home?.prompts ?? [];
+  const needsNotice = isSignedIn && home !== null && !home.noticeAccepted;
+  const ready = !isSignedIn || home?.noticeAccepted === true;
+  const generic: PuntAiPrompt[] = [{ id: "how", kind: "ask", key: "howLock", params: {} }];
 
   return (
     <>
       {!notchHidden && !open && (
-        <div className="fixed right-0 top-1/2 z-45 flex -translate-y-1/2 flex-col border border-r-0 border-border bg-background shadow-lift">
+        <div className="fixed right-0 top-1/2 z-45 flex w-11 -translate-y-1/2 flex-col bg-ink text-ink-foreground shadow-lift">
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label={t("notch.open")}
+            className="group flex flex-col items-center gap-3 border-l-4 border-primary py-4 transition-colors hover:bg-ink/90"
+          >
+            <PuntAiMark className="size-7 transition-transform group-hover:scale-110 motion-reduce:transform-none" />
+            <span className="font-display text-xs font-extrabold uppercase tracking-[0.2em] [writing-mode:vertical-rl]">
+              Punt AI
+            </span>
+          </button>
           <button
             type="button"
             onClick={() => {
@@ -225,18 +324,9 @@ export function PuntAI() {
               setNotchHidden(true);
             }}
             aria-label={t("notch.dismiss")}
-            className="grid size-8 place-items-center border-b border-border hover:bg-muted"
+            className="grid h-8 place-items-center border-l-4 border-t border-primary border-t-ink-foreground/20 text-ink-foreground/70 hover:text-ink-foreground"
           >
             <X className="size-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-label={t("notch.open")}
-            className="flex w-8 items-center justify-center gap-1.5 py-3 text-[11px] font-extrabold uppercase tracking-wide text-ink [writing-mode:vertical-rl]"
-          >
-            <Sparkles className="size-3.5 text-primary" />
-            PUNT AI
           </button>
         </div>
       )}
@@ -249,7 +339,7 @@ export function PuntAI() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setOpen(false)}
-              className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm"
+              className="fixed inset-0 z-50 bg-ink/50 backdrop-blur-sm"
             />
             <motion.aside
               role="dialog"
@@ -260,153 +350,191 @@ export function PuntAI() {
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
               className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-border bg-background shadow-lift"
             >
-              <header className="flex items-center justify-between border-b border-border px-5 py-4">
-                <div className="flex items-center gap-2.5">
-                  <span className="grid size-9 place-items-center bg-ink text-ink-foreground">
-                    <Sparkles className="size-4 text-primary" />
-                  </span>
-                  <div>
-                    <p className="font-display text-sm font-extrabold uppercase tracking-wide">
-                      PUNT AI
-                    </p>
-                    <p className="text-xs text-muted-foreground">{t("subtitle")}</p>
-                  </div>
-                </div>
-                <div className="flex gap-1">
-                  {isSignedIn && (
+              <header className="border-b-4 border-primary bg-ink px-4 pb-3 pt-[max(1rem,env(safe-area-inset-top))] text-ink-foreground">
+                <div className="flex items-center justify-between gap-2">
+                  <PuntAiLogo onInk />
+                  <div className="flex">
+                    {isSignedIn && messages.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => void clearHistory()}
+                        aria-label={t("history.delete")}
+                        title={t("history.delete")}
+                        className="grid size-10 place-items-center text-ink-foreground/70 hover:text-ink-foreground"
+                      >
+                        <Trash2 className="size-4" />
+                      </button>
+                    )}
                     <button
                       type="button"
-                      onClick={() => void clearHistory()}
-                      aria-label={t("history.delete")}
-                      title={t("history.delete")}
-                      className="grid size-8 place-items-center hover:bg-muted"
+                      onClick={() => setOpen(false)}
+                      aria-label={t("close")}
+                      className="grid size-10 place-items-center text-ink-foreground/70 hover:text-ink-foreground"
                     >
-                      <Trash2 className="size-4" />
+                      <X className="size-5" />
                     </button>
+                  </div>
+                </div>
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="text-ink-foreground/70">{t("subtitle")}</span>
+                  {home && (
+                    <span className="tnum border border-ink-foreground/30 px-2 py-1 font-bold">
+                      {home.plan === "credits"
+                        ? t("plan.credits", { count: home.balance })
+                        : t(`plan.${home.plan}`)}
+                    </span>
                   )}
-                  <button
-                    type="button"
-                    onClick={() => setOpen(false)}
-                    aria-label={t("close")}
-                    className="grid size-8 place-items-center hover:bg-muted"
-                  >
-                    <X className="size-4" />
-                  </button>
                 </div>
               </header>
 
               <div
-                className="flex-1 space-y-4 overflow-y-auto px-5 py-5"
+                className="flex-1 space-y-4 overflow-y-auto bg-muted/40 px-4 py-4"
                 role="log"
                 aria-live="polite"
               >
-                <div className="max-w-[88%] bg-muted px-4 py-3 text-sm leading-relaxed">
-                  {t("intro")}
-                </div>
-                {messages.map((message, index) => (
-                  <div
-                    key={index}
-                    className={`max-w-[88%] px-4 py-3 text-sm leading-relaxed ${
-                      message.role === "user"
-                        ? "ml-auto whitespace-pre-wrap bg-primary text-primary-foreground"
-                        : "bg-muted text-foreground"
-                    }`}
-                  >
-                    {message.mode && (
-                      <p className="mb-2 text-[9px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                        {t(message.mode === "live_web" ? "mode.live" : "mode.internal")}
-                        {message.creditsCharged
-                          ? ` · ${t("charged", { count: message.creditsCharged })}`
-                          : ""}
-                      </p>
-                    )}
-                    {message.notice && (
-                      <p className="mb-2 border border-border bg-background/70 px-2.5 py-2 text-xs text-muted-foreground">
-                        {message.notice}
-                      </p>
-                    )}
-                    {message.role === "ai" ? (
-                      <Reveal text={message.text} animate={message.fresh === true} />
-                    ) : (
-                      message.text
-                    )}
-                    {message.upgrade && (
-                      <button
-                        type="button"
-                        className="mt-3 bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground"
-                        onClick={() => {
-                          void trackPuntAiUpgradeClick();
-                          setOpen(false);
-                          void navigate({ to: "/pricing" });
-                        }}
-                      >
-                        {t("upgrade.cta")}
-                      </button>
-                    )}
-                    {message.sources && message.sources.length > 0 && (
-                      <div className="mt-3 border-t border-border/70 pt-2">
-                        <p className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                          {t("sources")}
-                        </p>
-                        <div className="flex flex-wrap gap-2">
-                          {message.sources.map((source) => (
-                            <a
-                              key={source.url}
-                              href={source.url}
-                              target={source.url.startsWith("http") ? "_blank" : undefined}
-                              rel={
-                                source.url.startsWith("http") ? "noopener noreferrer" : undefined
-                              }
-                              className="inline-flex items-center gap-1 border border-border bg-background px-2 py-1 text-[11px] font-medium text-foreground hover:border-primary hover:text-primary"
-                            >
-                              {source.title}
-                              {source.url.startsWith("http") && <ExternalLink className="size-3" />}
-                            </a>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                    {message.usageId && (
-                      <div className="mt-2 flex gap-1">
-                        {([1, -1] as const).map((value) => (
-                          <button
-                            key={value}
-                            type="button"
-                            aria-label={t(value === 1 ? "rate.up" : "rate.down")}
-                            aria-pressed={message.rating === value}
-                            onClick={() => rate(index, message.usageId as string, value)}
-                            className={`grid size-7 place-items-center border ${
-                              message.rating === value
-                                ? "border-primary text-primary"
-                                : "border-border text-muted-foreground"
-                            }`}
-                          >
-                            {value === 1 ? (
-                              <ThumbsUp className="size-3.5" />
-                            ) : (
-                              <ThumbsDown className="size-3.5" />
-                            )}
-                          </button>
-                        ))}
-                      </div>
-                    )}
+                {messages.length === 0 && (
+                  <div>
+                    <h2 className="text-2xl leading-tight">{t("hero.title")}</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {t("intro")}
+                    </p>
                   </div>
-                ))}
-                {typing && <p className="text-xs text-muted-foreground">{t("thinking")}</p>}
+                )}
+
+                {messages.length === 0 && ready && (
+                  <PromptList
+                    prompts={isSignedIn ? prompts : generic}
+                    loading={isSignedIn && !home && !homeFailed}
+                    disabled={typing}
+                    onChoose={choose}
+                  />
+                )}
+
+                {messages.map((message, index) =>
+                  message.role === "user" ? (
+                    <div
+                      key={index}
+                      className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap bg-ink px-4 py-3 text-sm leading-relaxed text-ink-foreground"
+                    >
+                      {message.text}
+                    </div>
+                  ) : (
+                    <div key={index} className="flex items-start gap-2">
+                      <PuntAiMark className="mt-1 size-7 shrink-0" />
+                      <div className="min-w-0 flex-1 border border-border border-l-4 border-l-primary bg-background px-4 py-3 text-sm leading-relaxed">
+                        {(message.mode || message.own) && (
+                          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-primary">
+                            {message.own
+                              ? t("mode.own")
+                              : t(message.mode === "live_web" ? "mode.live" : "mode.internal")}
+                            {message.creditsCharged
+                              ? ` · ${t("charged", { count: message.creditsCharged })}`
+                              : ""}
+                          </p>
+                        )}
+                        {message.notice && (
+                          <p className="mb-2 border border-border bg-muted px-3 py-2 text-xs text-muted-foreground">
+                            {message.notice}
+                          </p>
+                        )}
+                        <Reveal text={message.text} animate={message.fresh === true} />
+                        {message.upgrade && (
+                          <button
+                            type="button"
+                            className="mt-3 bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90"
+                            onClick={() => {
+                              void trackPuntAiUpgradeClick();
+                              setOpen(false);
+                              void navigate({ to: "/pricing" });
+                            }}
+                          >
+                            {t("upgrade.cta")}
+                          </button>
+                        )}
+                        {message.sources && message.sources.length > 0 && (
+                          <div className="mt-3 border-t border-border pt-2">
+                            <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                              {t("sources")}
+                            </p>
+                            <div className="flex flex-wrap gap-2">
+                              {message.sources.map((source) => (
+                                <a
+                                  key={source.url}
+                                  href={source.url}
+                                  target={source.url.startsWith("http") ? "_blank" : undefined}
+                                  rel={
+                                    source.url.startsWith("http")
+                                      ? "noopener noreferrer"
+                                      : undefined
+                                  }
+                                  className="inline-flex items-center gap-1 border border-border px-2 py-1 text-[11px] font-medium hover:border-primary hover:text-primary"
+                                >
+                                  {source.title}
+                                  {source.url.startsWith("http") && (
+                                    <ExternalLink className="size-3" />
+                                  )}
+                                </a>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                        {message.usageId && (
+                          <div className="mt-3 flex justify-end gap-2">
+                            {([1, -1] as const).map((value) => (
+                              <button
+                                key={value}
+                                type="button"
+                                aria-label={t(value === 1 ? "rate.up" : "rate.down")}
+                                aria-pressed={message.rating === value}
+                                onClick={() => rate(index, message.usageId as string, value)}
+                                className={`grid size-8 place-items-center border ${
+                                  message.rating === value
+                                    ? "border-primary bg-primary text-primary-foreground"
+                                    : "border-border text-muted-foreground hover:text-foreground"
+                                }`}
+                              >
+                                {value === 1 ? (
+                                  <ThumbsUp className="size-3.5" />
+                                ) : (
+                                  <ThumbsDown className="size-3.5" />
+                                )}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ),
+                )}
+                {typing && (
+                  <div className="flex items-center gap-2">
+                    <PuntAiMark className="size-7 shrink-0" />
+                    <span className="flex gap-1" aria-hidden="true">
+                      {[0, 150, 300].map((delay) => (
+                        <span
+                          key={delay}
+                          style={{ animationDelay: `${delay}ms` }}
+                          className="size-2 animate-pulse bg-primary"
+                        />
+                      ))}
+                    </span>
+                    <span className="text-xs text-muted-foreground">{t("thinking")}</span>
+                  </div>
+                )}
                 {pending && (
-                  <div className="border border-primary p-3 text-sm">
+                  <div className="border-2 border-primary bg-background p-4 text-sm">
                     <p>{t("confirm.body", { cost: pending.cost, balance: pending.balance })}</p>
-                    <div className="mt-2 flex gap-2">
+                    <div className="mt-3 flex gap-2">
                       <button
                         type="button"
-                        className="bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground"
+                        className="bg-primary px-4 py-2 text-xs font-bold text-primary-foreground"
                         onClick={() => void send(pending.text, true)}
                       >
                         {t("confirm.yes")}
                       </button>
                       <button
                         type="button"
-                        className="border border-border px-3 py-1.5 text-xs font-bold"
+                        className="border border-border px-4 py-2 text-xs font-bold"
                         onClick={() => setPending(null)}
                       >
                         {t("confirm.no")}
@@ -414,21 +542,52 @@ export function PuntAI() {
                     </div>
                   </div>
                 )}
+                {needsNotice && (
+                  <div className="border-2 border-ink bg-background p-4 text-sm">
+                    <p className="flex items-center gap-2 font-display font-extrabold">
+                      <ShieldCheck className="size-4 text-primary" />
+                      {t("data.title")}
+                    </p>
+                    <p className="mt-2 leading-relaxed">{t("data.body")}</p>
+                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                      {t("data.detail")}{" "}
+                      <a href="/privacy" className="underline">
+                        {t("privacy")}
+                      </a>
+                    </p>
+                    <button
+                      type="button"
+                      disabled={accepting}
+                      onClick={() => void accept()}
+                      className="mt-3 w-full bg-primary px-4 py-3 text-sm font-bold text-primary-foreground disabled:opacity-50"
+                    >
+                      {t("data.accept")}
+                    </button>
+                  </div>
+                )}
+                {isSignedIn && homeFailed && (
+                  <button type="button" onClick={loadHome} className="text-xs underline">
+                    {t("retry")}
+                  </button>
+                )}
                 <div ref={endRef} />
               </div>
 
-              <div className="border-t border-border px-5 py-4">
-                {messages.length === 0 && (
-                  <div className="mb-3 flex flex-wrap gap-2">
-                    {suggestions.map((suggestion) => (
+              <div className="border-t border-border px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
+                {messages.length > 0 && ready && prompts.length > 0 && (
+                  <div className="mb-3 flex gap-2 overflow-x-auto pb-1">
+                    {prompts.map((prompt) => (
                       <button
-                        key={suggestion}
+                        key={prompt.id}
                         type="button"
-                        onClick={() => void send(suggestion)}
+                        onClick={() => choose(prompt)}
                         disabled={typing}
-                        className="border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground hover:border-primary hover:text-primary disabled:opacity-50"
+                        className="shrink-0 border border-border px-3 py-2 text-xs font-medium hover:border-primary hover:text-primary disabled:opacity-50"
                       >
-                        {suggestion}
+                        {t(
+                          `prompt.${prompt.key}.title`,
+                          prompt.kind === "ask" ? prompt.params : {},
+                        )}
                       </button>
                     ))}
                   </div>
@@ -438,7 +597,7 @@ export function PuntAI() {
                     event.preventDefault();
                     void send(input);
                   }}
-                  className="flex items-center gap-2 border border-border py-1.5 pl-4 pr-1.5"
+                  className="flex items-center gap-2 border-2 border-ink py-1 pl-3 pr-1 focus-within:border-primary"
                 >
                   <input
                     value={input}
@@ -446,35 +605,24 @@ export function PuntAI() {
                     placeholder={t("placeholder")}
                     aria-label={t("placeholder")}
                     maxLength={1_000}
-                    disabled={typing}
-                    className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+                    disabled={typing || !ready}
+                    className="min-w-0 flex-1 bg-transparent py-2 text-base outline-none placeholder:text-muted-foreground disabled:opacity-60 sm:text-sm"
                   />
                   <button
                     type="submit"
                     aria-label={t("send")}
-                    disabled={typing || !input.trim()}
-                    className="grid size-9 shrink-0 place-items-center bg-primary text-primary-foreground disabled:opacity-50"
+                    disabled={typing || !ready || !input.trim()}
+                    className="grid size-10 shrink-0 place-items-center bg-primary text-primary-foreground disabled:opacity-40"
                   >
-                    <Send className="size-4" />
+                    <ArrowUp className="size-5" />
                   </button>
                 </form>
-                {isSignedIn && (
-                  <label className="mt-3 flex items-start gap-2 text-[11px] leading-relaxed text-muted-foreground">
-                    <input
-                      type="checkbox"
-                      checked={optIn}
-                      onChange={(event) => void changeOptIn(event.target.checked)}
-                      className="mt-0.5"
-                    />
-                    <span>
-                      {t("optIn")}{" "}
-                      <a href="/privacy" className="underline">
-                        {t("privacy")}
-                      </a>
-                    </span>
-                  </label>
-                )}
-                <p className="mt-2 text-[11px] text-muted-foreground">{t("disclaimer")}</p>
+                <p className="mt-2 text-[11px] text-muted-foreground">
+                  {t("disclaimer")} {t("data.short")}{" "}
+                  <a href="/privacy" className="underline">
+                    {t("privacy")}
+                  </a>
+                </p>
                 <RgNotice variant="compact" className="mt-1" />
               </div>
             </motion.aside>
@@ -482,6 +630,64 @@ export function PuntAI() {
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+function PromptList({
+  prompts,
+  loading,
+  disabled,
+  onChoose,
+}: {
+  prompts: PuntAiPrompt[];
+  loading: boolean;
+  disabled: boolean;
+  onChoose: (prompt: PuntAiPrompt) => void;
+}) {
+  const { t } = useTranslation("punt-ai");
+  if (loading)
+    return (
+      <div className="space-y-2" aria-label={t("loadingPrompts")}>
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="h-14 animate-pulse bg-muted" />
+        ))}
+      </div>
+    );
+  return (
+    <div className="space-y-4">
+      {(["ask", "insight"] as const).map((kind) => {
+        const group = prompts.filter((p) => p.kind === kind);
+        if (!group.length) return null;
+        return (
+          <section key={kind}>
+            <h3 className="mb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">
+              {t(kind === "ask" ? "group.ask" : "group.insight")}
+            </h3>
+            <div className="space-y-2">
+              {group.map((prompt) => {
+                const Icon = PROMPT_ICON[prompt.key];
+                return (
+                  <button
+                    key={prompt.id}
+                    type="button"
+                    disabled={disabled}
+                    onClick={() => onChoose(prompt)}
+                    className="group flex w-full items-center gap-3 border border-border bg-background p-3 text-left transition-colors hover:border-primary disabled:opacity-50"
+                  >
+                    <span className="grid size-9 shrink-0 place-items-center bg-ink text-ink-foreground group-hover:bg-primary">
+                      <Icon className="size-4" />
+                    </span>
+                    <span className="min-w-0 text-sm font-semibold leading-snug">
+                      {t(`prompt.${prompt.key}.title`, prompt.kind === "ask" ? prompt.params : {})}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
+    </div>
   );
 }
 
@@ -513,7 +719,7 @@ export function PuntAiLink({
         openPuntAi(question);
       }}
     >
-      <Sparkles className="size-4 text-primary" />
+      <PuntAiMark className="size-4" />
       {t(question ? "ask" : "menu")}
     </button>
   );

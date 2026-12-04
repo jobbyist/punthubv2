@@ -45,7 +45,7 @@
     },
     "use": {
       "slip": "KI-strokielesing (plak of foto)",
-      "puntAi": "PUNT AI regstreekse-web-antwoord (beplan)",
+      "puntAi": "PUNT AI-antwoord",
       "cost": "{{count}} krediete",
       "deepStats": "Gevorderde tipster-ontledings (een tipster, vir die dag)"
     },

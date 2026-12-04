@@ -1,6 +1,6 @@
 {
   "subtitle": "Football only · Puntr data first",
-  "intro": "Howzit, I'm PUNT AI. Ask me about football fixtures, tables, news or how Puntr works. I talk a good game, but nobody knows the final score before the final whistle.",
+  "intro": "Howzit. I talk football: your teams, your fixtures, the tables and the news. Nobody knows the score before the final whistle, me included.",
   "placeholder": "Ask about football…",
   "send": "Send",
   "close": "Close PUNT AI",
@@ -15,7 +15,8 @@
   },
   "mode": {
     "live": "Live web research",
-    "internal": "Puntr verified data"
+    "internal": "Puntr verified data",
+    "own": "From your Puntr record"
   },
   "charged_one": "{{count}} credit",
   "charged_other": "{{count}} credits",
@@ -37,14 +38,8 @@
     "confirm": "Delete your PUNT AI history on this device and any chats stored on Puntr?",
     "failed": "Your history could not be deleted. Please try again."
   },
-  "optIn": "Optional: let Puntr store my chats, with contact details removed, for up to 12 months to improve PUNT AI and PFIE.",
   "privacy": "Privacy policy",
-  "disclaimer": "18+. PUNT AI can be wrong. No tips, no certain outcomes. Never chase losses.",
-  "suggestion": {
-    "table": "What is the Premier League table?",
-    "lock": "How does Puntr lock a pick?",
-    "units": "What do units and ROI mean?"
-  },
+  "disclaimer": "PUNT AI can be wrong: no tips, no certain outcomes.",
   "error": {
     "not_launched": "PUNT AI opens with your Puntr launch access.",
     "switched_off": "PUNT AI is not switched on at the moment.",
@@ -52,7 +47,8 @@
     "account_restricted": "PUNT AI is closed for this account. It needs an age-confirmed account in good standing, with no active break or self-exclusion.",
     "unavailable": "PUNT AI is temporarily unavailable. You have not been charged for this answer.",
     "confirm_required": "Please confirm the credit cost.",
-    "upgrade_required": "PUNT AI needs Puntr Pro or credits."
+    "upgrade_required": "PUNT AI needs Puntr Pro or credits.",
+    "notice_required": "Please read and accept the PUNT AI data notice first."
   },
   "admin": {
     "loading": "Loading PUNT AI figures…",
@@ -73,6 +69,83 @@
     "upgrades": "Upgrade clicks / prompts shown",
     "harm": "Harm-sign responses",
     "deletions": "History deletions",
-    "stored": "Chats stored with consent"
+    "stored": "Chats stored",
+    "insights": "“Your numbers” cards opened",
+    "usage": "Usage this month",
+    "quality": "Quality, money and safety"
+  },
+  "hero": {
+    "title": "What are we breaking down?"
+  },
+  "plan": {
+    "unlimited": "Unlimited",
+    "pro": "Puntr Pro",
+    "credits_one": "{{count}} credit",
+    "credits_other": "{{count}} credits"
+  },
+  "group": {
+    "ask": "Picked for you",
+    "insight": "Your numbers · free, no AI"
+  },
+  "loadingPrompts": "Loading your prompts",
+  "retry": "Something did not load. Try again.",
+  "data": {
+    "title": "Before you start",
+    "body": "Everything you ask PUNT AI, and its answers, is stored and used to improve Puntr's services, including PUNT AI and PFIE. This is part of using PUNT AI.",
+    "detail": "Contact details are removed before chats are stored, chats are kept for up to 12 months, and you can delete them. Don't type personal information.",
+    "accept": "I understand, start chatting",
+    "short": "Chats are stored and used to improve Puntr."
+  },
+  "prompt": {
+    "myPickMatch": {
+      "title": "The latest on {{home}} vs {{away}}",
+      "question": "What is the latest team news for {{home}} vs {{away}}?"
+    },
+    "teamMatch": {
+      "title": "Break down {{home}} vs {{away}}",
+      "question": "What should I know about {{home}} vs {{away}}?"
+    },
+    "teamNews": {
+      "title": "{{team}}: latest news",
+      "question": "What is the latest news on {{team}}?"
+    },
+    "teamTable": {
+      "title": "Where do {{team}} sit in the table?",
+      "question": "Where do {{team}} sit in the table?"
+    },
+    "popularMatch": {
+      "title": "Puntr is picking: {{home}} vs {{away}}",
+      "question": "What should I know about {{home}} vs {{away}}?"
+    },
+    "nextMatch": {
+      "title": "Coming up: {{home}} vs {{away}}",
+      "question": "What should I know about {{home}} vs {{away}}?"
+    },
+    "howLock": {
+      "title": "How does Puntr lock a pick?",
+      "question": "How does Puntr lock a pick?"
+    },
+    "form": {
+      "title": "How have my last 30 days gone?"
+    },
+    "markets": {
+      "title": "My record by market"
+    },
+    "openPicks": {
+      "title": "My picks still to kick off"
+    }
+  },
+  "insight": {
+    "form": "Last 30 days: {{wins}} won from {{settled}} settled picks ({{winRate}}% win rate), {{units}} units. Units are a stake measure, not money. Past results never predict future ones.",
+    "marketsTitle": "Your settled picks by market:",
+    "marketRow": "• {{market}}: {{wins}}/{{settled}} won, {{units}} units",
+    "note": "Units are a stake measure, not money. Past results never predict future ones.",
+    "openTitle": "Still to kick off:"
+  },
+  "market": {
+    "1X2": "Match result",
+    "BTTS": "Both teams to score",
+    "DC": "Double chance",
+    "OU25": "Over/under 2.5 goals"
   }
 }

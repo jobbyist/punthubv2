@@ -24,8 +24,8 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 4 December 2026 (weergawe
-            2026-12-04-r30-paid-features-live). Konsep wat op hersiening deur 'n prokureur wag.
+            <strong>Laas bygewerk:</strong> 4 December 2026 (weergawe 2026-12-04-punt-ai-v2). Konsep
+            wat op hersiening deur 'n prokureur wag.
           </p>
 
           <Separator className="my-6" />
@@ -398,12 +398,15 @@ export function TermsAf() {
               pryse nie.
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              PUNT AI, ons sokkerassistent, open wanneer ons dit aanskakel. Dit is by Puntr Pro
-              ingesluit binne billikegebruik-limiete (tans 40 vrae per dag en 600 per maand). Sonder
-              Pro kos elke antwoord 2 krediete, wat jy eers bevestig, en jy betaal net wanneer 'n
-              antwoord gelewer word. Daar is geen gratis antwoorde nie. Antwoorde word deur KI
-              geskep, kan verkeerd of verouderd wees, en is nie wedwenke, inset- of finansiële
-              advies nie. PUNT AI is tydens 'n breek of selfuitsluiting gesluit. [attorney review]
+              PUNT AI, ons sokkerassistent, kan enige tyd afgeskakel word. Om dit te gebruik, moet
+              jy aanvaar dat jou vrae en sy antwoorde gestoor en gebruik word om Puntr se dienste,
+              insluitend PUNT AI en PFIE, te verbeter (sien die Privaatheidsbeleid). Dit is by Puntr
+              Pro ingesluit binne billikegebruik-limiete (tans 40 vrae per dag en 600 per maand).
+              Sonder Pro kos elke antwoord 2 krediete, wat jy eers bevestig, en jy betaal net
+              wanneer 'n antwoord gelewer word. Daar is geen gratis antwoorde nie. Antwoorde word
+              deur KI geskep, kan verkeerd of verouderd wees, en is nie wedwenke, inset- of
+              finansiële advies nie. PUNT AI is tydens 'n breek of selfuitsluiting gesluit.
+              [attorney review]
             </p>
           </section>
 

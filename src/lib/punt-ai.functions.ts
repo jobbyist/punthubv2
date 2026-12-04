@@ -18,6 +18,7 @@ import { withExtractCache, withSearchCache } from "@/lib/parallel/cached";
 import { STANDINGS_LAUNCH_KEYS } from "@/lib/pfie/standings";
 import {
   containsPuntAiPrivateContext,
+  PUNT_AI_CHAT_NOTICE_VERSION,
   hasActivePlayRestriction,
   PUNT_AI_HARM_ANSWER,
   puntAiAccess,
@@ -32,6 +33,7 @@ import {
   PUNT_AI_MAX_MESSAGE_CHARS,
   scrubPuntAiMessage,
 } from "@/lib/punt-ai.logic";
+import { teamsNamedIn } from "@/lib/punt-ai-prompts";
 
 type AiSource = { title: string; url: string; domain?: string };
 type AiMode = "internal" | "live_web";
@@ -50,7 +52,13 @@ type AskPuntAiResult =
   | { ok: false; code: "confirm_required" | "upgrade_required"; cost: number; balance: number }
   | {
       ok: false;
-      code: "not_launched" | "switched_off" | "rate_limited" | "account_restricted" | "unavailable";
+      code:
+        | "not_launched"
+        | "switched_off"
+        | "rate_limited"
+        | "account_restricted"
+        | "notice_required"
+        | "unavailable";
     };
 
 type ContextBundle = { text: string; sources: AiSource[] };
@@ -129,7 +137,11 @@ function parseAnswer(text: string): string {
   return text.trim();
 }
 
-async function loadPuntrContext(db: SupabaseClient, now: Date): Promise<ContextBundle> {
+async function loadPuntrContext(
+  db: SupabaseClient,
+  now: Date,
+  message: string,
+): Promise<ContextBundle> {
   const from = now.toISOString();
   const to = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000).toISOString();
   const recentFrom = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString();
@@ -182,8 +194,46 @@ async function loadPuntrContext(db: SupabaseClient, now: Date): Promise<ContextB
   const standings = (standingsResult.data ?? []) as Record<string, unknown>[];
   const articles = (articlesResult.data ?? []) as Record<string, unknown>[];
 
+  // Rows for teams named in the question go first, so the length limit never cuts them off.
+  const [ahead, table] = await Promise.all([
+    db
+      .from("fixtures")
+      .select("competition, home, away, kickoff_at")
+      .eq("sport", "soccer")
+      .eq("status", "scheduled")
+      .gte("kickoff_at", from)
+      .lt("kickoff_at", new Date(now.getTime() + 21 * 86_400_000).toISOString())
+      .order("kickoff_at", { ascending: true })
+      .limit(600),
+    db
+      .from("league_standings")
+      .select("competition, team, position, played, points, goal_diff, synced_at")
+      .in("competition_key", [...STANDINGS_LAUNCH_KEYS])
+      .limit(600),
+  ]);
+  const named = new Set(
+    teamsNamedIn(message, [
+      ...(ahead.data ?? []).flatMap((f) => [String(f.home), String(f.away)]),
+      ...(table.data ?? []).map((r) => String(r.team)),
+    ]),
+  );
+  const focus = [
+    ...(ahead.data ?? [])
+      .filter((f) => named.has(String(f.home)) || named.has(String(f.away)))
+      .slice(0, 8)
+      .map((f) => `- Fixture: ${f.competition}: ${f.home} vs ${f.away}, kick-off ${f.kickoff_at}.`),
+    ...(table.data ?? [])
+      .filter((r) => named.has(String(r.team)))
+      .slice(0, 8)
+      .map(
+        (r) =>
+          `- Table: ${r.competition}: #${r.position} ${r.team}, played ${r.played}, points ${r.points}, goal difference ${r.goal_diff}, synced ${r.synced_at}.`,
+      ),
+  ];
+
   const sections = [
     `Context timestamp: ${now.toISOString()}.`,
+    ...(focus.length ? ["TEAMS NAMED IN THE QUESTION:", focus.join("\n")] : []),
     "UPCOMING VERIFIED FIXTURES (next seven days):",
     fixtures.length
       ? fixtures
@@ -423,6 +473,18 @@ export const askPuntAi = createServerFn({ method: "POST" })
     if (restrictionError || paused || hasActivePlayRestriction(restrictions ?? [], now))
       return { ok: false, code: "account_restricted" };
 
+    // Every PUNT AI question is stored, so nothing is processed until the member has accepted the notice.
+    const { data: notice_ } = await db
+      .from("consent_records")
+      .select("granted, notice_version")
+      .eq("user_id", context.userId)
+      .eq("purpose", "punt_ai_chat")
+      .order("seq", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (notice_?.granted !== true || notice_.notice_version !== PUNT_AI_CHAT_NOTICE_VERSION)
+      return { ok: false, code: "notice_required" };
+
     const normalized = normalizePuntAiQuestion(data.message);
     if (containsPuntAiPrivateContext(data.message)) {
       return {
@@ -506,17 +568,8 @@ export const askPuntAi = createServerFn({ method: "POST" })
       };
     };
 
-    /** Chat text is kept only with the member's current opt-in, and only the scrubbed copy. */
+    /** Every answered question is stored (the notice says so), as the scrubbed copy only. */
     const remember = async (answer: string) => {
-      const { data: consent } = await db
-        .from("consent_records")
-        .select("granted")
-        .eq("user_id", context.userId)
-        .eq("purpose", "punt_ai_chat")
-        .order("seq", { ascending: false })
-        .limit(1)
-        .maybeSingle();
-      if (consent?.granted !== true) return;
       const { error } = await db.from("punt_ai_messages").insert({
         user_id: context.userId,
         usage_id: usageId,
@@ -579,7 +632,7 @@ export const askPuntAi = createServerFn({ method: "POST" })
         return { ok: false, code: "unavailable" };
       }
       const env = process.env;
-      const contextBundle = await loadPuntrContext(db, now);
+      const contextBundle = await loadPuntrContext(db, now, safeMessage);
       if (mode === "live_web") {
         const key = env["PARALLEL_API_KEY"]?.trim();
         const live = key

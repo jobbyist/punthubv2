@@ -1,6 +1,6 @@
 {
   "subtitle": "Net sokker · Puntr-data eerste",
-  "intro": "Haai, ek is PUNT AI. Vra my oor sokkerwedstryde, lere, nuus of hoe Puntr werk. Ek praat groot, maar niemand ken die eindtelling voor die eindfluitjie nie.",
+  "intro": "Haai. Ek praat sokker: jou spanne, jou wedstryde, die lere en die nuus. Niemand ken die telling voor die eindfluitjie nie, ek ook nie.",
   "placeholder": "Vra oor sokker…",
   "send": "Stuur",
   "close": "Maak PUNT AI toe",
@@ -15,7 +15,8 @@
   },
   "mode": {
     "live": "Regstreekse webnavorsing",
-    "internal": "Puntr se geverifieerde data"
+    "internal": "Puntr se geverifieerde data",
+    "own": "Uit jou Puntr-rekord"
   },
   "charged_one": "{{count}} krediet",
   "charged_other": "{{count}} krediete",
@@ -37,14 +38,8 @@
     "confirm": "Vee jou PUNT AI-geskiedenis op hierdie toestel en enige gesprekke op Puntr uit?",
     "failed": "Jou geskiedenis kon nie uitgevee word nie. Probeer asseblief weer."
   },
-  "optIn": "Opsioneel: laat Puntr my gesprekke, sonder kontakbesonderhede, tot 12 maande stoor om PUNT AI en PFIE te verbeter.",
   "privacy": "Privaatheidsbeleid",
-  "disclaimer": "18+. PUNT AI kan verkeerd wees. Geen wenke, geen seker uitslae nie. Moenie verliese jaag nie.",
-  "suggestion": {
-    "table": "Hoe lyk die Premierliga-leer?",
-    "lock": "Hoe sluit Puntr 'n keuse?",
-    "units": "Wat beteken eenhede en ROI?"
-  },
+  "disclaimer": "PUNT AI kan verkeerd wees: geen wenke, geen seker uitslae nie.",
   "error": {
     "not_launched": "PUNT AI open saam met jou Puntr-toegang.",
     "switched_off": "PUNT AI is tans nie aangeskakel nie.",
@@ -52,7 +47,8 @@
     "account_restricted": "PUNT AI is vir hierdie rekening gesluit. Dit vereis 'n rekening met bevestigde ouderdom in goeie stand, sonder 'n aktiewe breek of selfuitsluiting.",
     "unavailable": "PUNT AI is tydelik nie beskikbaar nie. Jy is nie vir hierdie antwoord gehef nie.",
     "confirm_required": "Bevestig asseblief die kredietkoste.",
-    "upgrade_required": "PUNT AI vereis Puntr Pro of krediete."
+    "upgrade_required": "PUNT AI vereis Puntr Pro of krediete.",
+    "notice_required": "Lees en aanvaar asseblief eers die PUNT AI-datakennisgewing."
   },
   "admin": {
     "loading": "PUNT AI-syfers laai…",
@@ -73,6 +69,83 @@
     "upgrades": "Opgraderingsklikke / aansporings gewys",
     "harm": "Skade-teken-antwoorde",
     "deletions": "Geskiedenis uitgevee",
-    "stored": "Gesprekke met toestemming gestoor"
+    "stored": "Gesprekke gestoor",
+    "insights": "“Jou syfers”-kaarte oopgemaak",
+    "usage": "Gebruik hierdie maand",
+    "quality": "Gehalte, geld en veiligheid"
+  },
+  "hero": {
+    "title": "Wat gaan ons ontleed?"
+  },
+  "plan": {
+    "unlimited": "Onbeperk",
+    "pro": "Puntr Pro",
+    "credits_one": "{{count}} krediet",
+    "credits_other": "{{count}} krediete"
+  },
+  "group": {
+    "ask": "Vir jou gekies",
+    "insight": "Jou syfers · gratis, geen KI"
+  },
+  "loadingPrompts": "Jou voorstelle laai",
+  "retry": "Iets het nie gelaai nie. Probeer weer.",
+  "data": {
+    "title": "Voor jy begin",
+    "body": "Alles wat jy PUNT AI vra, en sy antwoorde, word gestoor en gebruik om Puntr se dienste te verbeter, insluitend PUNT AI en PFIE. Dit is deel van die gebruik van PUNT AI.",
+    "detail": "Kontakbesonderhede word verwyder voordat gesprekke gestoor word, gesprekke word tot 12 maande gehou, en jy kan hulle uitvee. Moenie persoonlike inligting tik nie.",
+    "accept": "Ek verstaan, begin gesels",
+    "short": "Gesprekke word gestoor en gebruik om Puntr te verbeter."
+  },
+  "prompt": {
+    "myPickMatch": {
+      "title": "Die nuutste oor {{home}} teen {{away}}",
+      "question": "Wat is die nuutste spannuus vir {{home}} teen {{away}}?"
+    },
+    "teamMatch": {
+      "title": "Ontleed {{home}} teen {{away}}",
+      "question": "Wat moet ek weet van {{home}} teen {{away}}?"
+    },
+    "teamNews": {
+      "title": "{{team}}: nuutste nuus",
+      "question": "Wat is die nuutste nuus oor {{team}}?"
+    },
+    "teamTable": {
+      "title": "Waar lê {{team}} op die leer?",
+      "question": "Waar lê {{team}} op die leer?"
+    },
+    "popularMatch": {
+      "title": "Puntr kies: {{home}} teen {{away}}",
+      "question": "Wat moet ek weet van {{home}} teen {{away}}?"
+    },
+    "nextMatch": {
+      "title": "Binnekort: {{home}} teen {{away}}",
+      "question": "Wat moet ek weet van {{home}} teen {{away}}?"
+    },
+    "howLock": {
+      "title": "Hoe sluit Puntr 'n keuse?",
+      "question": "Hoe sluit Puntr 'n keuse?"
+    },
+    "form": {
+      "title": "Hoe het my laaste 30 dae gegaan?"
+    },
+    "markets": {
+      "title": "My rekord per mark"
+    },
+    "openPicks": {
+      "title": "My keuses wat nog moet afskop"
+    }
+  },
+  "insight": {
+    "form": "Laaste 30 dae: {{wins}} gewen uit {{settled}} afgehandelde keuses ({{winRate}}% wenkoers), {{units}} eenhede. Eenhede is 'n inset-maatstaf, nie geld nie. Vorige uitslae voorspel nooit toekomstiges nie.",
+    "marketsTitle": "Jou afgehandelde keuses per mark:",
+    "marketRow": "• {{market}}: {{wins}}/{{settled}} gewen, {{units}} eenhede",
+    "note": "Eenhede is 'n inset-maatstaf, nie geld nie. Vorige uitslae voorspel nooit toekomstiges nie.",
+    "openTitle": "Moet nog afskop:"
+  },
+  "market": {
+    "1X2": "Wedstryduitslag",
+    "BTTS": "Albei spanne teken aan",
+    "DC": "Dubbele kans",
+    "OU25": "Meer/minder as 2.5 doele"
   }
 }

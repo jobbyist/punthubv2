@@ -38,6 +38,7 @@ import { TranslationsTab } from "@/components/admin/translations-admin";
 import { BookmakerComplianceTab } from "@/components/admin/bookmaker-compliance-admin";
 import { FeedbackOperationsTab } from "@/components/admin/feedback-operations-admin";
 import { PuntAiAdmin } from "@/components/admin/punt-ai-admin";
+import { PuntAiMark } from "@/components/punt-ai-logo";
 import { ServiceStatusAdmin } from "@/components/admin/service-status-admin";
 import { useSession } from "@/components/session";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -215,6 +216,7 @@ function Admin() {
                                     : key === "responsiblePlay"
                                       ? "Responsible Play"
                                       : t(`tabs.${key}`)}
+                                {key === "puntAi" && <PuntAiMark className="ml-auto size-4" />}
                               </TabsTrigger>
                             ))}
                           </div>
@@ -238,12 +240,12 @@ function Admin() {
                             : activeTab === "puntAi"
                               ? "PUNT AI"
                               : activeTab === "documents"
-                              ? "Internal documents"
-                              : activeTab === "responsiblePlay"
-                                ? "Responsible Play"
-                                : activeTab
-                                  ? t(`tabs.${activeTab}`)
-                                  : t("title")}
+                                ? "Internal documents"
+                                : activeTab === "responsiblePlay"
+                                  ? "Responsible Play"
+                                  : activeTab
+                                    ? t(`tabs.${activeTab}`)
+                                    : t("title")}
                       </h2>
                     </div>
                     <span className="hidden rounded-full border border-border bg-muted/40 px-3 py-1 text-[11px] font-medium text-muted-foreground sm:inline-flex">

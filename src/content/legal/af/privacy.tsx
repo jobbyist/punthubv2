@@ -208,7 +208,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 4 Desember 2026 (weergawe 2026-12-04-punt-ai-v1). Konsep
+          <strong>Laas bygewerk:</strong> 4 Desember 2026 (weergawe 2026-12-04-punt-ai-v2). Konsep
           wat op hersiening deur 'n prokureur wag.
         </p>
 
@@ -389,22 +389,29 @@ export function PrivacyAf() {
             projekopdaterings, nooit inligting oor jou nie. Ons verkoop nie jou data nie.
           </p>
           <p className="mt-3">
-            <strong>PUNT AI</strong> (ons sokkerassistent, kom binnekort). Wanneer dit aan is en jy
-            'n vraag vra, verwyder ons eers die kontakbesonderhede, skakels en lang nommers wat ons
-            kan bespeur, en stuur dan die vraag met openbare Puntr-sokkerdata aan Parallel, wat die
-            antwoord skryf en vertroude openbare sokkerwebwerwe kan deursoek. As Parallel misluk,
-            word Google Gemini (onbetaalde diens, waaronder Google mag gebruik wat gestuur word en
-            mense by Google dit mag nagaan) as rugsteun gebruik. Ons kan nie waarborg dat alles
-            verwyder word nie, dus moenie persoonlike besonderhede tik nie. Vrae oor jou rekening of
-            persoonlike inligting word nie gestuur nie. Ons teken aan dat jy gevra het, wanneer, die
-            taal, watter model geantwoord het, hoe lank dit geneem het, krediete gehef, of dit
-            gewerk het, enige gradering, en wanneer jy 'n opgraderingsaansporing sien of druk, 'n
-            dobbelskade-boodskap sien of jou geskiedenis uitvee. Jou geskiedenis word in jou blaaier
-            gehou. Slegs as jy die opsionele blokkie merk, stoor ons die skoongemaakte teks van jou
-            latere vrae en antwoorde, tot 12 maande, om PUNT AI en PFIE te verbeter. Haal die merk
-            enige tyd af om te stop, en gebruik &quot;Vee my PUNT AI-geskiedenis uit&quot; om
-            gestoorde gesprekke te verwyder. Ons kyk vir woorde wat op dobbelskade dui en antwoord
-            dan met die hulplyn in plaas van 'n KI-antwoord. [attorney review]
+            <strong>PUNT AI</strong> (ons sokkerassistent). Voor jou eerste vraag wys ons hoe PUNT
+            AI-data gebruik word en jy moet dit aanvaar om PUNT AI te gebruik: jou vrae en sy
+            antwoorde word gestoor en gebruik om Puntr se dienste te verbeter, insluitend PUNT AI en
+            PFIE (ons sportdata-enjin). Voordat ons 'n vraag stoor of stuur, verwyder ons die
+            kontakbesonderhede, skakels en lang nommers wat ons kan bespeur; ons kan nie waarborg
+            dat alles verwyder word nie, dus moenie persoonlike besonderhede tik nie. Ons hou die
+            skoongemaakte vrae en antwoorde tot 12 maande, en jy kan hulle uitvee met &quot;Vee my
+            PUNT AI-geskiedenis uit&quot;. As jy nie wil hê jou vrae moet so gestoor of gebruik word
+            nie, moenie PUNT AI gebruik nie; die res van Puntr werk daarsonder. Skoongemaakte vrae
+            gaan saam met openbare Puntr-sokkerdata na Parallel, wat die antwoord skryf en vertroude
+            openbare sokkerwebwerwe kan deursoek. As Parallel misluk, word Google Gemini (onbetaalde
+            diens, waaronder Google mag gebruik wat gestuur word en mense by Google dit mag nagaan)
+            as rugsteun gebruik. Vrae oor jou rekening of persoonlike inligting word nie gestuur
+            nie. Voorgestelde vrae word op ons bedieners gebou uit die spanne wat jy volg, jou
+            keuses en komende wedstryde; as jy 'n sokkervoorstel druk, word net daardie vraag, met
+            die span- of wedstrydname daarin, gestuur. &quot;Jou syfers&quot;-kaarte word uit jou
+            eie rekord op ons bedieners bereken en word nooit na 'n KI-diens gestuur nie. Ons teken
+            aan dat jy gevra het, wanneer, die taal, watter model geantwoord het, hoe lank dit
+            geneem het, krediete gehef, of dit gewerk het, enige gradering, en wanneer jy 'n
+            &quot;jou syfers&quot;-kaart oopmaak, 'n opgraderingsaansporing sien of druk, 'n
+            dobbelskade-boodskap sien of jou geskiedenis uitvee. 'n Kopie van die gesprek word ook
+            in jou blaaier gehou. Ons kyk vir woorde wat op dobbelskade dui en antwoord dan met die
+            hulplyn in plaas van 'n KI-antwoord. [attorney review]
           </p>
         </section>
 

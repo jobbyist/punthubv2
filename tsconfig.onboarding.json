@@ -2,10 +2,7 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "noEmit": true,
-    "types": [
-      "vite/client",
-      "node"
-    ]
+    "types": ["vite/client", "node"]
   },
   "include": [
     "src/components/onboarding/kickoff-pass.tsx",
@@ -20,6 +17,8 @@
     "src/lib/teams/follows.ts",
     "src/lib/push-notifications.ts",
     "src/components/punt-ai.tsx",
+    "src/components/punt-ai-logo.tsx",
+    "src/lib/punt-ai-prompts.ts",
     "src/components/admin/punt-ai-admin.tsx",
     "src/lib/punt-ai.functions.ts",
     "src/lib/punt-ai-member.functions.ts"
