@@ -650,3 +650,9 @@ Five partner documents (delivered privately, not in the repo) and the implementa
 - [x] Internal Docs ZIP import.
 - [ ] Counsel review of the draft data agreement and distribution rights.
 - [ ] Phase 4 (corroboration and learning permission): not built until a first signed authorisation.
+
+### Bookmaker gap remediation: compliance and privacy (4 December 2026)
+- [x] G2-08: no bookmaker banner on sign-up, payment, account, help or legal pages.
+- [x] G1-08: separate consent choices in the first-visit banner. Counsel to confirm.
+- [ ] G2-01: owner to supply evidence that 1xBet may operate in South Africa.
+- [ ] G2-03: owner to supply partner-approved creatives or written permission for Puntr wording.

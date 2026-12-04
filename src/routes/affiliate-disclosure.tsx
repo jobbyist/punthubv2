@@ -38,7 +38,9 @@ function AffiliateDisclosure() {
           &quot;Sponsored&quot; or &quot;Advertisement&quot;. A partner appears only after we have
           checked and recorded its licence. Where we do not yet hold creative supplied by the
           partner, the unit uses Puntr&apos;s own standard wording. A full-screen advertisement
-          appears rarely, can be closed at once and closes by itself after a few seconds.
+          appears rarely, can be closed at once and closes by itself after a few seconds. No partner
+          banner or full-screen advertisement is shown on sign-up, account, payment, help or legal
+          pages.
         </p>
         <p>
           Bookmaker profiles in the{" "}

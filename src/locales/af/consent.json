@@ -4,6 +4,12 @@
     "body": "Noodsaaklike koekies laat Puntr werk. Met jou toestemming gebruik ons ook ontledings, geaffilieerde opsporing en opsionele PFIE-leerdata. PFIE-leerdata gebruik gepseudonimiseerde aktiwiteit en keuse-seine om Puntr se sportintelligensie te verbeter; dit is nie nodig om die platform te gebruik nie en jy kan dit enige tyd onder Rekeningprivaatheid terugtrek. Ontledings en PFIE-leerdata bly af tensy jy dit aanvaar. Lees ons <2>privaatheidsbeleid</2> en <1>koekiekennisgewing</1>.",
     "reject": "Verwerp alles",
     "accept": "Aanvaar alles",
-    "choose": "Kies"
+    "choose": "Kies",
+    "save": "Stoor my keuses",
+    "purpose": {
+      "analytics": "Ontledings",
+      "affiliate_tracking": "Geaffilieerde opsporing",
+      "pfie_learning": "PFIE-leerdata"
+    }
   }
 }
