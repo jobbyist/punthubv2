@@ -636,3 +636,7 @@ Owner decision (4 December): payments stay on.
 - **Partnership management:** Dashboard, 10-stage Pipeline, versioned Documents (internal or external-facing), Campaigns, placement bookings and verified revenue records. Playbet recorded as Information requested.
 - **Migrations:** `20261204180000`, `20261204181000`, `20261204182000` (privacy notice; consent banner version bumped).
 - **Validation:** `supabase/tests/partnerships.sql` passed against the live database inside a rolled-back transaction; unit tests, lint, typecheck, build; desktop and 375 px layout check with stubbed data. Not verified: signed-in admin session on production, real operator traffic, operator postbacks (none exist).
+
+## 4 December 2026: strategic partner programme (prompt 6)
+
+Five partner documents (delivered privately, not in the repo) and the implementation plan in `docs/partners/strategic-programme-plan.md`. No PFIE, schema or permission change: the build waits for the owner's review of the plan.
