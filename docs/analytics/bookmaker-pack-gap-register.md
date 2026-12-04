@@ -56,3 +56,15 @@ Owner instruction (4 Dec 2026): record gaps after each prompt; address them all 
 ## Correction to prompt 1
 
 The one recorded 'homepage' banner click (1xBet) may have happened on any page: the global banner labels every page 'homepage' (G2-04).
+
+## Prompt 4: attribution and reporting (plan in `bookmaker-attribution-plan.md`, awaiting review)
+
+| ID | Gap | Status |
+|---|---|---|
+| G4-01 | No unique outbound visitor measure: ad ledger has no visitor key | Open |
+| G4-02 | No campaign or operator link between marketing campaigns and the ad ledger | Open |
+| G4-03 | No stored first/last touch or attribution window for registrations | Open |
+| G4-04 | No operator-confirmed conversion import; no operator data feed agreed | Open |
+| G4-05 | No per-operator PDF/CSV or monthly report | Open |
+| G4-06 | No admin audit log; no bot or duplicate-event filtering beyond flood caps | Open |
+| G4-07 | Marketing link click counts are not incremented by any code found; Measurement summary is capped at 5 000 events | Open |

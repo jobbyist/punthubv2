@@ -101,6 +101,13 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - Most paid products are not built yet and are marked "On build". Gaps G3-01 to G3-09 are in `docs/analytics/bookmaker-pack-gap-register.md`.
 - No product, database or public legal-page change. Nothing was sent to any operator.
 
+## Bookmaker pack: ad fixes and attribution plan (4 December 2026)
+
+- Done: profile sign-up box follows ad audience rules; offshore licence note on every 1xBet unit (PR #558).
+- Done: partnership documents updated with company details; not VAT registered; owner decided no attorney approval is needed.
+- Awaiting owner review: prompt 4 attribution and reporting plan (`docs/analytics/bookmaker-attribution-plan.md`).
+- Open: 1xBet South African authorisation evidence; owner to update partner creatives.
+
 ## Outstanding pre-launch work
 
 - Complete PFIE source, consensus, freshness and result-sync audits across all ten priority competitions.
