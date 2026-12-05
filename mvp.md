@@ -782,7 +782,10 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [x] Attribution and commission database: applied and rollback test passed, 5 December 2026
 - [x] Approved ambassador record created; trial 7 December 2026 to 5 January 2027
 - [x] Link capture and partner dashboard (/partners/dashboard), privacy and cookie copy: live 5 December 2026 (PR #616)
-- [ ] Dashboard shows the confirmed R250 payout minimum
-- [ ] 25% first-month discount code, documents, graphics, onboarding messages, admin controls, end-to-end tests
-- [ ] Partner dashboard, discount code, documents and graphics, onboarding emails, admin controls, end-to-end tests
+- [x] Dashboard shows the confirmed R250 payout minimum: live 5 December 2026 (PR #617)
+- [ ] 25% first-month discount code (BOOM25) and admin controls for it: built, awaiting merge
+- [ ] Admin dashboard preview and demo ambassador: built, awaiting merge
+- [ ] Ambassador documents, graphics and document library
+- [ ] Onboarding emails and notifications, remaining admin controls (approval statuses, payouts, audit log, flags, adjustments, export)
+- [ ] Signed-in end-to-end and security testing
 

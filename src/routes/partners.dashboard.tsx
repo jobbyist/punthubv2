@@ -12,6 +12,8 @@ import { money } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
 
 export const Route = createFileRoute("/partners/dashboard")({
+  validateSearch: (s: Record<string, unknown>): { preview?: string } =>
+    typeof s["preview"] === "string" ? { preview: s["preview"] } : {},
   head: ({ match }) => {
     const t = headT(match.context.locale, "ambassador");
     return {
@@ -33,6 +35,11 @@ type Dashboard = {
     trialEnd: string | null;
     referralCode: string | null;
     discountCode: string | null;
+    discountUsed: number;
+    discountMax: number;
+    discountActive: boolean;
+    demo: boolean;
+    payoutMinimum: number | null;
     proRate: number;
     paygRate: number;
   };
@@ -115,35 +122,41 @@ function AmbassadorDashboard() {
   const [failed, setFailed] = useState(false);
   const [campaign, setCampaign] = useState("");
   const [copied, setCopied] = useState("");
-  const [minimum, setMinimum] = useState<number | null>(null);
-
-  useEffect(() => {
-    void (supabase as unknown as SupabaseClient)
-      .rpc("my_ambassador_payout_minimum")
-      .then(({ data: value }) => setMinimum(value == null ? null : Number(value)));
-  }, []);
+  const { preview } = Route.useSearch();
 
   useEffect(() => {
     let live = true;
     setFailed(false);
-    void (supabase as unknown as SupabaseClient)
-      .rpc("my_ambassador_dashboard", { p_from: from, p_to: to })
-      .then(({ data: value, error }) => {
-        if (!live) return;
-        if (error) setFailed(true);
-        else setData(value as Dashboard | null);
-      });
+    const range = { p_from: from, p_to: to };
+    // The preview function refuses anyone who is not an administrator.
+    const db = supabase as unknown as SupabaseClient;
+    void (
+      preview
+        ? db.rpc("admin_ambassador_preview", {
+            p_ambassador: preview === "demo" ? null : preview,
+            ...range,
+          })
+        : db.rpc("my_ambassador_dashboard", range)
+    ).then(({ data: value, error }) => {
+      if (!live) return;
+      if (error) setFailed(true);
+      else setData(value as Dashboard | null);
+    });
     return () => {
       live = false;
     };
-  }, [from, to]);
+  }, [from, to, preview]);
 
   if (failed || !data) {
     return (
       <AccountPage>
         <h1 className="text-3xl font-bold">{t("title")}</h1>
         <p role="status" className="mt-4 border border-border p-4 text-sm">
-          {failed ? t("error") : data === null ? t("notAmbassador") : t("loading")}
+          {failed
+            ? t(preview ? "preview.denied" : "error")
+            : data === null
+              ? t("notAmbassador")
+              : t("loading")}
         </p>
         <RgNotice className="mt-6" />
       </AccountPage>
@@ -151,6 +164,7 @@ function AmbassadorDashboard() {
   }
 
   const { profile, totals, progress } = data;
+  const minimum = profile.payoutMinimum;
   const code = profile.referralCode;
   const slug = campaign
     .trim()
@@ -189,6 +203,12 @@ function AmbassadorDashboard() {
     <AccountPage>
       <h1 className="text-3xl font-bold">{t("title")}</h1>
       <p className="text-sm font-semibold text-primary">{t("tagline")}</p>
+      {preview && (
+        <p role="status" className="mt-3 border border-primary p-3 text-sm">
+          <strong>{t("preview.banner", { name: profile.name })}</strong>
+          {profile.demo && <span className="block">{t("preview.demo")}</span>}
+        </p>
+      )}
       <nav aria-label={t("nav.label")} className="mt-4 flex gap-4 overflow-x-auto text-sm">
         {SECTIONS.map((s) => (
           <a key={s} href={`#${s}`} className="whitespace-nowrap py-2 font-semibold">
@@ -248,7 +268,18 @@ function AmbassadorDashboard() {
                     ? `${profile.trialStart} – ${profile.trialEnd}`
                     : t("profile.notSet"),
                 ],
-                [t("profile.discount"), profile.discountCode ?? t("profile.discountNone")],
+                [
+                  t("profile.discount"),
+                  !profile.discountCode
+                    ? t("profile.discountNone")
+                    : profile.discountActive
+                      ? t("profile.discountUse", {
+                          code: profile.discountCode,
+                          used: profile.discountUsed,
+                          max: profile.discountMax,
+                        })
+                      : t("profile.discountOff", { code: profile.discountCode }),
+                ],
               ] as const
             ).map(([k, v]) => (
               <div
@@ -260,6 +291,9 @@ function AmbassadorDashboard() {
               </div>
             ))}
           </dl>
+          {profile.discountCode && (
+            <p className="text-xs text-muted-foreground">{t("discountNote")}</p>
+          )}
         </Section>
         <Section id="referrals" title={t("nav.referrals")}>
           {code && (

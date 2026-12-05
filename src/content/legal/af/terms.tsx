@@ -24,8 +24,8 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 5 December 2026 (weergawe 2026-12-05-ai-tipsters).
-            Konsep wat op hersiening deur 'n prokureur wag.
+            <strong>Laas bygewerk:</strong> 5 December 2026 (weergawe 2026-12-05-discount). Konsep
+            wat op hersiening deur 'n prokureur wag.
           </p>
 
           <Separator className="my-6" />
@@ -408,6 +408,15 @@ export function TermsAf() {
               promosies of toetsing toeken, is nie aankope nie en het geen kontantwaarde nie.
               Betaling verdien nooit ekstra punte, 'n hoër voorspellingsranglys of kwalifikasie vir
               pryse nie.
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              'n Gemagtigde Puntr-handelsmerkambassadeur kan 'n afslagkode deel wat 25% af op die
+              eerste maand van Puntr Pro gee. Dit geld slegs vir 'n lid se eerste betaalde
+              Pro-maand, een kode per lid, terwyl die kode aktief is en beskikbaar bly; hernuwings
+              word teen die volle prys by betaalpunt gehef. 'n Kode het geen kontantwaarde nie, jy
+              mag nie jou eie kode gebruik nie, en ons kan 'n kode afskakel of verander voordat dit
+              gebruik word. As jy nie reeds verwys is nie, koppel die gebruik van 'n kode jou
+              rekening aan daardie ambassadeur, wat kommissie kan verdien op wat jy betaal.
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               PUNT AI, ons sokkerassistent, kan enige tyd afgeskakel word. Om dit te gebruik, moet

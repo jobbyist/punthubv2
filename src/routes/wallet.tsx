@@ -1,3 +1,4 @@
+import { DiscountCodeField } from "@/components/discount-code-field";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { readReturn } from "@/lib/topup";
 import { DiscoverCta } from "@/components/growth/discover-cta";
@@ -307,13 +308,14 @@ function ProPanel() {
   const [nonce, setNonce] = useState(0);
   const pro = useAsync(() => getProStatus(), [nonce]);
   const [busy, setBusy] = useState(false);
+  const [code, setCode] = useState("");
   const p = pro.data;
   if (!p || (!p.available && !p.hasPro)) return null;
 
   async function subscribe() {
     setBusy(true);
     try {
-      const r = await startProSubscription();
+      const r = await startProSubscription({ data: { code } });
       if (!r.ok) {
         toast.error(
           t(
@@ -321,7 +323,9 @@ function ProPanel() {
               ? "pro.already"
               : r.error === "not_eligible"
                 ? "credits.notEligible"
-                : "pro.error",
+                : r.error.startsWith("code_")
+                  ? `pro.${r.error}`
+                  : "pro.error",
           ),
         );
         setBusy(false);
@@ -387,6 +391,7 @@ function ProPanel() {
           </Button>
         )}
       </div>
+      {!sub && !p.hasPro && p.available && <DiscountCodeField value={code} onChange={setCode} />}
       {p.hasPro && (
         <div className="mt-4 flex items-center gap-3">
           <ProgressRing

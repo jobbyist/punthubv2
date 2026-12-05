@@ -1,3 +1,9 @@
+## 2026-12-05: ambassador discount codes (Terms and Privacy 2026-12-05-discount)
+
+- **What changed:** 25% off the first monthly Puntr Pro payment with an ambassador code, one per member, limited redemptions (checked by the server). Using a code attributes an unreferred member to that ambassador once payment is verified. The code and discounted amount are recorded.
+- **Pages:** `/terms` and `/privacy` (English and Afrikaans). `/refunds`, `/cookies`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** (1) discount terms under the CPA; (2) disclosure by ambassadors that they earn commission; (3) Afrikaans.
+
 ## 2026-12-05: ambassador referral links (Privacy 2026-12-05-ambassadors; Cookies page text)
 
 - **What changed:** opening an authorised ambassador's link records a click (time, landing page, and a random browser ID only with Analytics consent) and keeps the click reference in browser storage for up to 30 days. A new account is linked to that ambassador; qualifying payments create commission records. Ambassadors see masked references, dates, statuses and amounts.

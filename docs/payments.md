@@ -59,3 +59,7 @@ not confirmed automatically: an admin records it in Admin > Annual Pass and link
 ## Live verification still needed
 - [ ] Buy a R25 Starter pack on the live site and confirm the credits appear once.
 - [ ] Check the PayFast dashboard for any completed payment from before 4 December 2026 that has no matching grant.
+
+## Ambassador discount codes
+
+The first month of a Pro subscription can be 25% lower with an ambassador code. `reserve_ambassador_discount` sets `pro_subscriptions.first_amount_cents`; `grant_pro_payment` requires that amount for the first payment and the full amount afterwards. An unpaid reservation holds a place for two hours.

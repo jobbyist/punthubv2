@@ -234,3 +234,22 @@ describe("payfast notifications", () => {
     expect(await isPayfastSource(null, false, resolve)).toBe(false);
   });
 });
+
+describe("discounted first Pro month", () => {
+  it("charges the first month at checkout and keeps renewals at full price", async () => {
+    const { buildSubscriptionCheckout } = await import("./payfast.server");
+    const { fields } = buildSubscriptionCheckout(
+      { merchantId: "1", merchantKey: "k", passphrase: "p", sandbox: true },
+      {
+        subscriptionId: "s",
+        amountCents: 9900,
+        firstAmountCents: 7425,
+        siteUrl: "https://puntr.co.za",
+        billingDate: "2026-12-07",
+      },
+    );
+    const f = Object.fromEntries(fields);
+    expect(f["amount"]).toBe("74.25");
+    expect(f["recurring_amount"]).toBe("99.00");
+  });
+});

@@ -35,7 +35,7 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 5 December 2026 (version 2026-12-05-ai-tipsters). Draft
+            <strong>Last Updated:</strong> 5 December 2026 (version 2026-12-05-discount). Draft
             pending attorney review.
           </p>
 
@@ -393,6 +393,15 @@ function Terms() {
               shown at checkout and applicable law. Credits we grant for promotions or testing are
               not purchases and have no cash value. Paying never earns extra points, a higher
               prediction ranking or prize eligibility.
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              An authorised Puntr brand ambassador may share a discount code worth 25% off the first
+              month of Puntr Pro. It applies only to a member&apos;s first paid Pro month, one code
+              per member, while the code is active and has redemptions left; renewals are charged at
+              the full price shown at checkout. A code has no cash value, you may not use your own,
+              and we may switch off or change a code before it is redeemed. If you have not already
+              been referred, using a code links your account to that ambassador, who may earn
+              commission on what you pay.
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               PUNT AI, our football-only assistant, may be switched off at any time. Using it

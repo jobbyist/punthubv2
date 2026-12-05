@@ -81,6 +81,8 @@ export function buildCheckout(cfg: PayfastConfig, input: CheckoutInput) {
 export interface SubscriptionCheckoutInput {
   subscriptionId: string;
   amountCents: number;
+  /** A discounted first month, charged at checkout. Renewals are always `amountCents`. */
+  firstAmountCents?: number;
   siteUrl: string;
   /** First billing date, YYYY-MM-DD (South African date). PayFast charges the first month at checkout. */
   billingDate: string;
@@ -100,7 +102,7 @@ export function buildSubscriptionCheckout(cfg: PayfastConfig, input: Subscriptio
     ["cancel_url", `${base}/wallet?pro=cancelled`],
     ["notify_url", `${base}/api/payfast/itn`],
     ["m_payment_id", input.subscriptionId],
-    ["amount", amount],
+    ["amount", centsToAmount(input.firstAmountCents ?? input.amountCents)],
     ["item_name", "Puntr Pro (monthly)"],
     ["custom_str1", "pro"],
     ["subscription_type", "1"],

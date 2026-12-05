@@ -181,11 +181,20 @@ export const getProStatus = createServerFn({ method: "GET" })
 
 export type StartProResult =
   | { ok: true; action: string; fields: [string, string][] }
-  | { ok: false; error: "disabled" | "not_member" | "not_eligible" | "already_pro" | "error" };
+  | {
+      ok: false;
+      error: "disabled" | "not_member" | "not_eligible" | "already_pro" | "error" | CodeError;
+    };
+
+export type CodeError = "code_invalid" | "code_self" | "code_not_first" | "code_used_up";
 
 export const startProSubscription = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }): Promise<StartProResult> => {
+  .validator((input: unknown) => {
+    const o = (typeof input === "object" && input !== null ? input : {}) as Record<string, unknown>;
+    return { code: typeof o["code"] === "string" ? o["code"].trim().slice(0, 40) : "" };
+  })
+  .handler(async ({ data, context }): Promise<StartProResult> => {
     const { payfastConfig, buildSubscriptionCheckout } = await import("@/lib/payfast.server");
     const { PRO_MONTHLY_PRICE } = await import("@/lib/economics");
     const cfg = payfastConfig();
@@ -208,12 +217,33 @@ export const startProSubscription = createServerFn({ method: "POST" })
       .single();
     if (error || !sub) return { ok: false, error: "error" };
     const siteUrl = process.env["SITE_URL"] ?? "https://puntr.co.za";
+    // The database checks the code and sets the first month's price; the browser only sends the code.
+    let firstAmountCents: number | undefined;
+    if (data.code) {
+      const { data: quote, error: quoteError } = await db.rpc("reserve_ambassador_discount", {
+        p_user: ctx.userId,
+        p_sub: sub.id,
+        p_code: data.code,
+      });
+      const q = quote as { status: string; firstCents?: number } | null;
+      if (quoteError || q?.status !== "ok") {
+        // This checkout was never sent to PayFast, so its subscription row can go.
+        await supabaseAdmin
+          .from("pro_subscriptions" as never)
+          .delete()
+          .eq("id", sub.id);
+        if (quoteError || !q) return { ok: false, error: "error" };
+        return { ok: false, error: `code_${q.status}` as CodeError };
+      }
+      firstAmountCents = q.firstCents;
+    }
     const billingDate = new Intl.DateTimeFormat("en-CA", {
       timeZone: "Africa/Johannesburg",
     }).format(new Date());
     const checkout = buildSubscriptionCheckout(cfg, {
       subscriptionId: sub.id,
       amountCents: PRO_MONTHLY_PRICE * 100,
+      ...(firstAmountCents ? { firstAmountCents } : {}),
       siteUrl,
       billingDate,
     });
