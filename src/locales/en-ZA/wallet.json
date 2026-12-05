@@ -108,5 +108,15 @@
     "download": "PDF",
     "downloadLabel": "Download receipt {{number}}",
     "downloadError": "We could not download that receipt. Please try again."
+  },
+  "topUp": {
+    "title": "Top up credits",
+    "body": "Choose a pack. Credits unlock premium actions one use at a time.",
+    "need": "You need {{count}} more credits for this.",
+    "pay": "Continue to PayFast",
+    "signIn": "Sign in to top up",
+    "unavailable": "Credit packs are not available right now.",
+    "open": "Top up credits",
+    "back": "Back to where you were"
   }
 }

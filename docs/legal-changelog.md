@@ -4,6 +4,12 @@
 - **Pages:** `/terms` (English and Afrikaans). `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure`: nothing needed.
 - **Review `[attorney review]`:** (1) whether "Confidence Score" and "Leans <team>" could be read as a tip; (2) Afrikaans.
 
+## 2026-12-05: analytics wording, quick top-up and daily member prompts (Privacy 2026-12-05-analytics)
+
+- **What changed:** the analytics row now says signed-in events carry the account ID (the product already stored it; the old text said it did not) and lists the product choices kept on events. Signed-in members get one dismissible prompt a day (first pick, low credits, last match, teams) chosen from their own account state; none during a break. Credit packs can be bought from a drawer with the same non-refundable notice.
+- **Pages:** `/privacy` (English and Afrikaans). `/terms`, `/cookies`, `/refunds`, `/affiliate-disclosure`: nothing needed.
+- **Review `[attorney review]`:** (1) the earlier "never with your account" statement was wrong: whether members need a specific notice; (2) the low-credit prompt against responsible-gambling duties; (3) the 14-month analytics retention; (4) Afrikaans.
+
 ## 2026-12-05, Founding credit rate notice and PUNT AI quality checklist (no policy change)
 
 - **What changed:** Founding Members get a pop-up and bell notice of the 3-credit free-credit rate (email drafted, not sent). Admins can check PUNT AI answers against a question list; a check links to the admin's own stored chat, so deletion and retention are unchanged.

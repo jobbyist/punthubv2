@@ -241,5 +241,29 @@
     "label": "Wat is nuut",
     "open": "Kyk gerus",
     "close": "Maak toe"
+  },
+  "matchday": {
+    "explore": "Verken wedstryddag",
+    "dismiss": "Versteek vir vandag",
+    "firstPick": {
+      "title": "Sluit jou eerste voorspelling",
+      "body": "Kies 'n komende wedstryd en voorspel voor afskop.",
+      "cta": "Sien wedstryde"
+    },
+    "lowBalance": {
+      "title": "Jou krediete raak min",
+      "body": "Krediete oor: {{count}}.",
+      "cta": "Vul aan"
+    },
+    "resumeMatch": {
+      "title": "Gaan voort waar jy opgehou het",
+      "body": "Gaan terug na die laaste wedstryd wat jy oopgemaak het.",
+      "cta": "Maak wedstryd oop"
+    },
+    "favourites": {
+      "title": "Volg jou spanne",
+      "body": "Jou spanne se wedstryde wys dan eerste.",
+      "cta": "Kies spanne"
+    }
   }
 }

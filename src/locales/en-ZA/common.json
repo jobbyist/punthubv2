@@ -241,5 +241,29 @@
     "label": "What's new",
     "open": "Take a look",
     "close": "Dismiss"
+  },
+  "matchday": {
+    "explore": "Explore Matchday",
+    "dismiss": "Hide for today",
+    "firstPick": {
+      "title": "Lock your first pick",
+      "body": "Choose an upcoming match and make your call before kick-off.",
+      "cta": "See fixtures"
+    },
+    "lowBalance": {
+      "title": "Your credits are running low",
+      "body": "Credits left: {{count}}.",
+      "cta": "Top up"
+    },
+    "resumeMatch": {
+      "title": "Pick up where you left off",
+      "body": "Return to the last match you opened.",
+      "cta": "Open match"
+    },
+    "favourites": {
+      "title": "Follow your teams",
+      "body": "Your teams' matches then show first.",
+      "cta": "Choose teams"
+    }
   }
 }

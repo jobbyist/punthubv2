@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { openTopUp } from "@/lib/topup";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -47,7 +48,19 @@ export function TipsterAnalytics({ tipsterId }: { tipsterId: string }) {
             </Button>
           )}
           <span className="text-sm tnum">{t("analytics.balance", { count: data.balance })}</span>
-          <Button asChild size="sm" variant="outline">
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() =>
+              openTopUp({
+                placement: "tipster_analytics",
+                need: Math.max(0, (data.price ?? 0) - data.balance),
+              })
+            }
+          >
+            {t("topUp.open", { ns: "wallet" })}
+          </Button>
+          <Button asChild size="sm" variant="ghost">
             <Link to="/pricing">{t("analytics.pricing")}</Link>
           </Button>
         </div>

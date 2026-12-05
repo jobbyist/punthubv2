@@ -201,7 +201,7 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Analytics",
-    "Page views and button use, with the campaign tags of the ad or link that brought you (for example utm_source=x). Stored on our own database with a random browser ID, never with your name, email or account",
+    "Page views and button use, with the campaign tags of the ad or link that brought you (for example utm_source=x) and product choices such as the page, match, credit pack, market or bookmaker profile involved. Stored on our own database with a random browser ID and, if you are signed in, your account ID. Never your name, email address or anything you type. We use totals to improve Puntr",
     "Your consent",
     "Up to 14 months [attorney review]",
   ],
@@ -249,8 +249,8 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 5 December 2026 (version 2026-12-05-receipts).
-          Draft pending attorney review.
+          <strong>Last updated:</strong> 5 December 2026 (version 2026-12-05-analytics). Draft
+          pending attorney review.
         </p>
 
         <section>

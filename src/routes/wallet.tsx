@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { readReturn } from "@/lib/topup";
+import { DiscoverCta } from "@/components/growth/discover-cta";
 import { Coins, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -134,6 +136,8 @@ function WalletBody() {
 
       <BillingHistory />
 
+      <DiscoverCta placement="wallet" />
+
       <PlanLimits full usage />
 
       <section className="card-surface p-5">
@@ -191,6 +195,11 @@ function PaymentReturn({ onRefresh }: { onRefresh: () => void }) {
   return (
     <p role="status" className="border border-primary/40 bg-primary-soft/50 p-4 text-sm">
       {t(`return.${state}`)}
+      {state === "success" && readReturn() ? (
+        <a href={readReturn()!} className="ml-2 font-semibold text-primary underline">
+          {t("topUp.back")}
+        </a>
+      ) : null}
     </p>
   );
 }

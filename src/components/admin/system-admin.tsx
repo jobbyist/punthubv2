@@ -9,6 +9,7 @@ import { useAsync } from "@/hooks/use-async";
 import {
   adminActionLog,
   adminAnalytics,
+  adminEventInventory,
   adminSystemHealth,
   adminUpdateQuota,
   adminUpdateScoring,
@@ -495,15 +496,59 @@ export function AnalyticsTab() {
               rows={list(a["sources"]).map((e) => [String(e["source"]), num(e["count"])])}
             />
           </div>
+          <EventInventory days={days} />
           <p className="text-xs text-muted-foreground">
-            Event pipeline: last event {eventHealth["last_event_at"] ? formatDateTime(String(eventHealth["last_event_at"])) : "not yet recorded"} ·
-            {num(eventHealth["events_without_session"] as Json)} events without a session ·
+            Event pipeline: last event{" "}
+            {eventHealth["last_event_at"]
+              ? formatDateTime(String(eventHealth["last_event_at"]))
+              : "not yet recorded"}{" "}
+            ·{num(eventHealth["events_without_session"] as Json)} events without a session ·
             {num(eventHealth["events_without_user"] as Json)} anonymous events
           </p>
           <p className="text-xs text-muted-foreground">{t("analytics.consent")}</p>
         </>
       )}
     </div>
+  );
+}
+
+function EventInventory({ days }: { days: number }) {
+  const { t } = useTranslation("admin");
+  const rows = useAsync(() => adminEventInventory({ data: { days } }), [days]);
+  return (
+    <section className={panel}>
+      <h3 className="text-sm font-semibold">{t("analytics.inventory.title")}</h3>
+      {rows.failed ? (
+        <p className="mt-2 text-sm text-destructive">{t("analytics.error")}</p>
+      ) : !rows.data?.length ? (
+        <p className="mt-2 text-sm text-muted-foreground">{t("analytics.none")}</p>
+      ) : (
+        <div className="mt-2 max-h-96 overflow-auto">
+          <table className="w-full text-left text-xs">
+            <thead>
+              <tr>
+                {(["event", "total", "members", "last", "properties"] as const).map((c) => (
+                  <th key={c} className="py-1.5 pr-3 font-semibold">
+                    {t(`analytics.inventory.${c}`)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border">
+              {rows.data.map((r) => (
+                <tr key={r.event}>
+                  <td className="py-1.5 pr-3 font-medium">{r.event}</td>
+                  <td className="py-1.5 pr-3 tnum">{r.total}</td>
+                  <td className="py-1.5 pr-3 tnum">{r.members}</td>
+                  <td className="py-1.5 pr-3">{formatDateTime(r.lastSeen)}</td>
+                  <td className="py-1.5 text-muted-foreground">{r.properties.join(", ")}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
   );
 }
 
