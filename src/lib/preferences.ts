@@ -20,6 +20,9 @@ export const FAVOURITE_SPORTS = [
 ] as const;
 export const MAX_FAVOURITES = 10;
 
+/** Translation key under `common:sport` for a favourite sport. */
+export const favouriteSportLabel = (sport: string) => (sport === "horse-racing" ? "racing" : sport);
+
 export async function fetchFavourites(userId: string): Promise<Favourites> {
   const [preferences, follows] = await Promise.all([
     supabase

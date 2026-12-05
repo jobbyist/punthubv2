@@ -815,3 +815,7 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [ ] Remaining admin controls (approval statuses, payouts, audit log, flags, adjustments, export): database live 5 December 2026 (PR #628), migrations applied; screens reachable since PR #630; signed-in owner check outstanding
 - [ ] End-to-end and security testing: local database, mocked browser and production permission checks passed; signed-in production and real payment tests outstanding
 
+### 5 December 2026: sign-up favourites redesign and bookmaker directory hero
+
+- [x] Sign-up step 4: sport emojis, team badges, competition logos, clear section headings and selected counts
+- [x] Bookmaker directory: logos removed from the hero
