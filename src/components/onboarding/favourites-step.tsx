@@ -41,8 +41,8 @@ function CompetitionIcon({ name }: { name: string }) {
   const { logo } = competitionMeta(name);
   if (!logo) return <CompetitionBadge name={name} showName={false} />;
   return (
-    <span className="grid size-8 place-items-center rounded-full bg-white p-1 ring-1 ring-border">
-      <img src={logo} alt="" loading="lazy" className="size-full object-contain" />
+    <span className="flex size-8 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-border">
+      <img src={logo} alt="" loading="lazy" className="size-6 object-contain" />
     </span>
   );
 }
@@ -52,11 +52,14 @@ function Tile({
   on,
   label,
   icon,
+  stacked,
   onClick,
 }: {
   on: boolean;
   label: string;
   icon: ReactNode;
+  /** Picture above the name, for long team and competition names on narrow screens. */
+  stacked?: boolean;
   onClick: () => void;
 }) {
   return (
@@ -65,15 +68,23 @@ function Tile({
       aria-pressed={on}
       onClick={onClick}
       className={cn(
-        "flex min-h-14 min-w-0 items-center gap-2.5 border-2 px-2.5 py-2 text-left text-sm font-semibold leading-snug text-foreground",
+        "relative flex min-h-14 min-w-0 items-center border-2 py-2 text-sm font-semibold leading-snug text-foreground",
+        stacked
+          ? "flex-col justify-center gap-1.5 px-1.5 py-3 text-center"
+          : "gap-2 px-2 text-left",
         on ? "border-primary bg-primary-soft" : "border-border bg-background hover:bg-muted",
       )}
     >
       <span className="grid size-8 shrink-0 place-items-center" aria-hidden>
         {icon}
       </span>
-      <span className="min-w-0 flex-1 break-words">{label}</span>
-      {on && <Check className="size-4 shrink-0 text-primary" aria-hidden />}
+      <span className={cn("min-w-0 break-words", !stacked && "flex-1")}>{label}</span>
+      {on && (
+        <Check
+          className={cn("size-4 shrink-0 text-primary", stacked && "absolute right-1.5 top-1.5")}
+          aria-hidden
+        />
+      )}
     </button>
   );
 }
@@ -202,6 +213,7 @@ export function FavouritesStep({ onNext }: { onNext: () => void }) {
           {shown.map((team) => (
             <Tile
               key={team.key}
+              stacked
               on={teams.includes(team.key)}
               label={team.name}
               icon={<TeamLogo team={team.name} size="sm" />}
@@ -217,6 +229,7 @@ export function FavouritesStep({ onNext }: { onNext: () => void }) {
             .map((c) => (
               <Tile
                 key={c.key}
+                stacked
                 on={competitions.includes(c.key)}
                 label={c.name}
                 icon={<CompetitionIcon name={c.name} />}
