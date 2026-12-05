@@ -149,5 +149,39 @@
     "slow_down": "Too many conversions at once. Wait a minute and try again.",
     "upgrade_required": "You need Puntr Pro or at least 3 Pay-As-You-Go credits on a confirmed 18+ account to read a pasted or photographed slip. You can still type it in for free."
   },
-  "creditsUsed": "{{count}} credits used for this AI read."
+  "creditsUsed": "{{count}} credits used for this AI read.",
+  "builder": {
+    "open": "Build a slip",
+    "title": "Betslip Builder",
+    "lead": "Pick up to 10 football matches and get a PUNT AI read of the whole slip and each pick. Puntr never places bets.",
+    "loading": "Loading fixtures…",
+    "noFixtures": "No upcoming fixtures right now.",
+    "slip": "Your slip: {{count}} of {{max}} picks",
+    "remove": "Remove {{match}}",
+    "analyse": "Analyse my slip",
+    "working": "Reading the sources…",
+    "signIn": "Sign in to analyse",
+    "cost": "An analysis uses {{cost}} Pay-As-You-Go credits (up to {{payg}} in 24 hours) or your Puntr Pro allowance ({{day}} in 24 hours, {{month}} in 30 days). Nothing is used if it fails. Only match names, dates and your picks are sent to the research provider. We keep analyses for 90 days.",
+    "result": "PUNT AI slip read",
+    "correlation": "How the picks connect",
+    "risks": "What could change",
+    "sources": "Sources",
+    "disclaimer": "AI-written from public sources and may be wrong. It is not betting advice and does not predict that a pick will come off. 18+.",
+    "confidence": {
+      "low": "Low evidence support",
+      "medium": "Medium evidence support",
+      "high": "High evidence support"
+    },
+    "errors": {
+      "not_released": "The Betslip Builder opens on 14 December.",
+      "invalid": "Check your slip: one pick per match, up to 10 matches.",
+      "account_restricted": "The Betslip Builder is closed while a break or restriction is active on your account.",
+      "upgrade_required": "You need Puntr Pro or {{cost}} credits to analyse a slip.",
+      "slow_down": "Please wait a minute before the next analysis.",
+      "daily_limit": "You have reached today's limit. Try again in 24 hours.",
+      "monthly_limit": "You have used this month's Puntr Pro analyses.",
+      "match_started": "A match on your slip has started or changed. Remove it and try again.",
+      "unavailable": "We couldn't complete the analysis. Nothing was used. Try again later."
+    }
+  }
 }

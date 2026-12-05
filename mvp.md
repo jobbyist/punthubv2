@@ -764,7 +764,9 @@ Mirrors Admin > Platform Updates. Detail: docs/plans/2026-12-engagement-and-rele
 - [x] B6 NO PUNT INTENDED waiting-list pop-up
 - [x] A11 AI participant activity and 50/50 weekly leaderboard
 - [x] A12 Preferred bookmaker in Account and directory
-- [ ] B1 Betslip Builder with PUNT AI slip analysis (due 14 December; starts 5 December 12:00 SAST)
+- [ ] B1 Betslip Builder with PUNT AI slip analysis: built 5 December (PR open); waiting for the owner to approve the database migration, then merge; opens to members 14 December 00:00 SAST
+- [ ] B1 release pop-up, email (screenshot approval first) and Newsroom article for 14 December
+- [ ] B1 admin test of a live analysis before release
 - [x] "Your matchday, quicker" release (pop-up, email and Newsroom article, approved 5 December)
 - [x] Email: switch to Brevo at 99 Resend sends a day (5 December)
 - [x] Smaller "AI" account tag and less AI participant copy (5 December)

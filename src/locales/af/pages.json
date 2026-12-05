@@ -72,7 +72,8 @@
   "tools": {
     "meta": {
       "title": "Sports Tools | Puntr",
-      "description": "Puntr se gereedskap: die wedstrokie-omskakelaar en die PUNT AI-assistent vir sokker, met die wedstrokiebouer wat 14 Desember kom."
+      "description": "Puntr se gereedskap: die wedstrokie-omskakelaar en die PUNT AI-assistent vir sokker, met die wedstrokiebouer wat 14 Desember kom.",
+      "descriptionLive": "Puntr se gereedskap: die Wedstrokie-omskakelaar, die PUNT AI-sokkerassistent en die Wedstrokie-bouer."
     },
     "eyebrow": "Puntr se gereedskapstel",
     "title1": "Praktiese gereedskap.",
@@ -101,7 +102,8 @@
       },
       "builder": {
         "name": "Wedstrokiebouer",
-        "description": "Bou 'n strokie en kry 'n PUNT AI-lesing van die hele strokie en elke keuse. Nog nie beskikbaar nie. Puntr plaas nooit weddenskappe nie."
+        "description": "Bou 'n strokie en kry 'n PUNT AI-lesing van die hele strokie en elke keuse. Nog nie beskikbaar nie. Puntr plaas nooit weddenskappe nie.",
+        "descriptionLive": "Bou 'n strokie uit komende sokkerwedstryde en kry 'n PUNT AI-lesing van die hele strokie en elke keuse: {{builderCost}} krediete of jou Pro-toelae. Puntr plaas nooit weddenskappe nie."
       }
     },
     "pro": {
