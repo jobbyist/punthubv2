@@ -224,6 +224,12 @@ const PURPOSES: [string, string, string, string][] = [
     "Until you withdraw",
   ],
   [
+    "NO PUNT INTENDED waiting list",
+    "Email address and the time you agreed",
+    "Your explicit request",
+    "Until the one Vol. 1 email is sent, then up to 30 days; never later than 31 March 2027 if it is not sent; deletion on request",
+  ],
+  [
     "Podcast episode notification",
     "Email address and consent timestamp for the one-off premiere alert",
     "Your explicit request",
@@ -249,8 +255,8 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 5 December 2026 (version 2026-12-05-analytics). Draft
-          pending attorney review.
+          <strong>Last updated:</strong> 5 December 2026 (version 2026-12-05-npi). Draft pending
+          attorney review.
         </p>
 
         <section>

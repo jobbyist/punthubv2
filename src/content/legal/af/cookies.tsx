@@ -82,6 +82,10 @@ export function CookiesAf({
               by jou pas. Dit verlaat nooit jou blaaier nie.
             </li>
             <li>
+              Blaaierberging <code>puntr:npi</code>: hoeveel keer die NO PUNT INTENDED-waglysvenster
+              gewys is, wanneer, en of jy aangesluit het.
+            </li>
+            <li>
               Blaaierberging <code>puntr:has-account</code>: onthou dat iemand al op hierdie toestel
               aangemeld het, sodat die aanmeldvorm eerste oopmaak.
             </li>

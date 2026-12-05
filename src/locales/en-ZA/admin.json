@@ -1071,5 +1071,9 @@
     "saved": "Saved",
     "error": "That did not work. Try again.",
     "brevoMissing": "Brevo is not set up (BREVO_API_KEY missing), so emails set to Brevo are sent with Resend."
+  },
+  "npiWaitlist": {
+    "title": "NO PUNT INTENDED waiting list: {{count}}",
+    "copy": "Copy emails"
   }
 }

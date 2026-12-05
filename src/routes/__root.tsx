@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { NpiPopup } from "@/components/growth/npi-popup";
 import {
   Outlet,
   Link,
@@ -336,6 +337,7 @@ function RootComponent() {
             <AdminNotch />
             {SHOW_PUNT_AI_CHAT && <PuntAI />}
             <TopUpDrawer />
+            <NpiPopup />
             <AdOverlay />
             <ConsentBanner />
             <Toaster />

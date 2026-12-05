@@ -178,6 +178,12 @@ const PURPOSES: [string, string, string, string][] = [
     "Terwyl jou rekening oop is",
   ],
   [
+    "NO PUNT INTENDED-waglys",
+    "E-posadres en die tyd waarop jy ingestem het",
+    "Jou uitdruklike versoek",
+    "Tot die een Vol. 1-e-pos gestuur is, dan tot 30 dae; nooit later as 31 Maart 2027 as dit nie gestuur word nie; skrapping op versoek",
+  ],
+  [
     "Ontledings",
     "Bladsybesoeke en knoppiegebruik, met die veldtogmerkers van die advertensie of skakel wat jou gebring het (byvoorbeeld utm_source=x). Ook produkkeuses soos die bladsy, wedstryd, kredietpak, mark of boekmakerprofiel. In ons eie databasis gestoor met 'n lukrake blaaier-ID en, as jy aangemeld is, jou rekening-ID. Nooit jou naam, e-posadres of enigiets wat jy tik nie. Ons gebruik totale om Puntr te verbeter",
     "Jou toestemming",
@@ -220,8 +226,8 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 5 Desember 2026 (weergawe 2026-12-05-analytics). Konsep
-          wat op hersiening deur 'n prokureur wag.
+          <strong>Laas bygewerk:</strong> 5 Desember 2026 (weergawe 2026-12-05-npi). Konsep wat op
+          hersiening deur 'n prokureur wag.
         </p>
 
         <section>
