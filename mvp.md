@@ -792,16 +792,16 @@ Mirrors Admin > Platform Updates. Detail: docs/plans/2026-12-engagement-and-rele
 
 Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin). Terms: 15% recurring Pro, 10% PAYG, 25% Pro discount code (100 redemptions). Ambassadors are separate from member referrals; one payment never earns two commissions.
 
-- [ ] Admin > Marketing tab showed nothing (panel never mounted, so no Marketing or ambassador admin screen could be opened in production before this fix): fixed with a regression test, mocked browser run passed; merge and signed-in owner check outstanding
+- [ ] Admin > Marketing tab showed nothing (panel never mounted, so no Marketing or ambassador admin screen could be opened in production before this fix): fixed with a regression test, mocked browser run passed; live 5 December 2026 (PR #630); signed-in owner check outstanding
 - [x] Marketing tab fixes: commission ledger only under Ambassadors, no writes from untouched code fields, attribution read in full, one trial length, a failed request no longer blanks the tab
 - [x] Attribution and commission database: applied and rollback test passed, 5 December 2026
 - [x] Approved ambassador record created; trial 7 December 2026 to 5 January 2027
 - [x] Link capture and partner dashboard (/partners/dashboard), privacy and cookie copy: live 5 December 2026 (PR #616)
 - [x] Dashboard shows the confirmed R250 payout minimum: live 5 December 2026 (PR #617)
 - [x] 25% first-month discount code (BOOM25) and admin controls for it: live 5 December 2026 (PR #619); no real PayFast payment run yet
-- [x] Admin dashboard preview and demo ambassador: live 5 December 2026 (PR #619); admin controls reachable only once the Marketing tab fix is live; signed-in owner check outstanding
+- [x] Admin dashboard preview and demo ambassador: live 5 December 2026 (PR #619); admin controls reachable since PR #630; signed-in owner check outstanding
 - [ ] Ambassador documents, graphics and document library: live 5 December 2026 (PR #628); signed-in download check outstanding
 - [ ] Onboarding emails and notifications: live and switched on 5 December 2026 (owner approved the screenshots); first welcome sent and notification created; other events not yet triggered in production
-- [ ] Remaining admin controls (approval statuses, payouts, audit log, flags, adjustments, export): database live 5 December 2026 (PR #628), migrations applied; screens reachable only once the Marketing tab fix is live; signed-in owner check outstanding
+- [ ] Remaining admin controls (approval statuses, payouts, audit log, flags, adjustments, export): database live 5 December 2026 (PR #628), migrations applied; screens reachable since PR #630; signed-in owner check outstanding
 - [ ] End-to-end and security testing: local database, mocked browser and production permission checks passed; signed-in production and real payment tests outstanding
 
