@@ -194,6 +194,12 @@ const PURPOSES: [string, string, string, string][] = [
     "While your account is open; commission records as needed for accounting [attorney review]",
   ],
   [
+    "Ambassador programme (approved ambassadors)",
+    "Your linked member account, name, email, codes, trial dates, targets, verified activity, commissions, payout amounts and payment references, a log of administrative changes, and onboarding messages with their delivery status. Programme emails go through Resend or Brevo. Your own name, codes and trial dates are written into your copy of programme documents",
+    "Steps taken for, and performance of, your ambassador arrangement; our interest in preventing fraud [attorney review]",
+    "While you take part, then as needed for accounting and disputes [attorney review]",
+  ],
+  [
     "Invites",
     "A referral code that links a new member to the member who invited them, and whether the new member has posted a first pick",
     "Your request (using an invite link)",
@@ -261,7 +267,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 5 December 2026 (version 2026-12-05-discount). Draft
+          <strong>Last updated:</strong> 5 December 2026 (version 2026-12-05-programme). Draft
           pending attorney review.
         </p>
 
