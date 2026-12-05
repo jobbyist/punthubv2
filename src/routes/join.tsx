@@ -30,6 +30,7 @@ import { mfaRequired } from "@/lib/mfa";
 import { validatePassword } from "@/lib/password";
 import { FoundingCounter } from "@/components/founding-counter";
 import { QuestsChecklist } from "@/components/quests-checklist";
+import { claimAmbassadorClick } from "@/lib/ambassadors/capture";
 import { forgetRef, rememberRef, storedRef } from "@/lib/ref-store";
 import { FOUNDING_CAP } from "@/lib/flags";
 import { safeNext } from "@/lib/email/auth-emails";
@@ -706,6 +707,7 @@ function OnboardingStep({
       }
       return setError(t("join.error.generic"));
     }
+    await claimAmbassadorClick().catch(() => {});
     forgetRef();
     analytics.profileCreated();
     analytics.signupCompleted(result.foundingNumber !== null);

@@ -1,3 +1,9 @@
+## 2026-12-05: ambassador referral links (Privacy 2026-12-05-ambassadors; Cookies page text)
+
+- **What changed:** opening an authorised ambassador's link records a click (time, landing page, and a random browser ID only with Analytics consent) and keeps the click reference in browser storage for up to 30 days. A new account is linked to that ambassador; qualifying payments create commission records. Ambassadors see masked references, dates, statuses and amounts.
+- **Pages:** `/privacy` (English and Afrikaans), `/cookies` (English and Afrikaans). `/terms`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** (1) storing the click reference without consent on legitimate interest; (2) retention of commission records; (3) whether ambassador programme terms and disclosure belong in `/terms` and `/affiliate-disclosure`; (4) Afrikaans.
+
 ## 2026-12-04, Deep Analytics: Confidence Score, Algorithmic Read, model analysis (Terms 2026-12-04-deep-analytics)
 
 - **What changed:** signed-in members see three figures for upcoming football matches, calculated in the browser from public match results with a fixed goals method. No AI, no personal data, no new processor, no extra charge.

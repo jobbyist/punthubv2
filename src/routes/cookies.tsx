@@ -121,6 +121,15 @@ function Cookies() {
               until you finish signing up.
             </li>
             <li>
+              Browser storage <code>puntr:ambassador</code>: if you open a Puntr ambassador&apos;s
+              link, the code and a reference for that visit, for up to 30 days or until you create
+              an account.
+            </li>
+            <li>
+              Browser storage <code>puntr:ambassador-visitor</code> (only if you accept Analytics):
+              a random browser ID so repeat visits through ambassador links are counted once.
+            </li>
+            <li>
               Browser storage <code>puntr:attribution</code> (only if you accept Analytics): the
               campaign tags and time of the first and last campaign link you followed, for up to 90
               days. Sent once if you create an account, then removed. Removed at once if you

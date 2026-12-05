@@ -777,6 +777,8 @@ Mirrors Admin > Platform Updates. Detail: docs/plans/2026-12-engagement-and-rele
 Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin). Terms: 15% recurring Pro, 10% PAYG, 25% Pro discount code (100 redemptions). Ambassadors are separate from member referrals; one payment never earns two commissions.
 
 - [x] Marketing tab fixes: commission ledger only under Ambassadors, no writes from untouched code fields, attribution read in full, one trial length, a failed request no longer blanks the tab
-- [ ] Attribution and commission engine: migration applied to production 5 December 2026; rollback test not yet completed; site does not capture ambassador links yet
+- [x] Attribution and commission database: applied and rollback test passed, 5 December 2026
+- [x] Approved ambassador record created; trial 7 December 2026 to 5 January 2027
+- [ ] Link capture and partner dashboard (/partners/dashboard), privacy and cookie copy: in preview, awaiting owner approval to merge
 - [ ] Partner dashboard, discount code, documents and graphics, onboarding emails, admin controls, end-to-end tests
 
