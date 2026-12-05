@@ -250,7 +250,7 @@ describe("syncResults lookback", () => {
     expect(RESULTS_LOOKBACK_DAYS).toBe(30);
     expect(captured[0]?.toISOString()).toBe("2026-10-29T06:00:00.000Z");
   });
-  it("does not request PFIE results for competitions outside the ten-key launch allowlist", async () => {
+  it("requests PFIE results for the wider ingestion list outside the main ten", async () => {
     const now = new Date("2026-11-28T06:00:00.000Z");
     const deferred = [
       { provider: "pfie", providerRef: "saudi-1", competition: "Saudi Pro League", home: "Al Hilal", away: "Al Nassr", kickoffAt: "2026-11-27T18:00:00.000Z" },
@@ -271,8 +271,8 @@ describe("syncResults lookback", () => {
 
     const report = await syncResults(provider, store, now);
 
-    expect(providerCalls).toBe(0);
-    expect(report.calls).toBe(0);
+    expect(providerCalls).toBe(3);
+    expect(report.calls).toBe(3);
     expect(report.upserted).toBe(0);
   });
 

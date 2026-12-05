@@ -200,12 +200,12 @@
       "lead": "Coverage is a registry, not a promise. A competition moves up only once its sources pass PFIE's checks.",
       "phase": {
         "launch": "At launch",
-        "post-launch": "Coming after launch",
+        "post-launch": "More competitions",
         "planned": "On the radar"
       },
       "phaseLead": {
         "launch": "The launch competitions: fixtures, verified results and, for league formats, a verified table.",
-        "post-launch": "PFIE already reads these. They join the launch set once their data holds up week after week.",
+        "post-launch": "PFIE reads fixtures and verified results for these. New fixtures appear as they are verified; league tables are not yet refreshed here.",
         "planned": "On our list, with no data sources switched on yet."
       },
       "fixtures_other": "{{count}} fixtures in 14 days",
