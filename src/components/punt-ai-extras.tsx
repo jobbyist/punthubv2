@@ -125,10 +125,17 @@ async function drawCard(answer: string, sources: string[], footer: string, headi
   wrapLines(sources.join(" · "), (line) => c.measureText(line).width <= 936, 3).forEach((line, i) =>
     c.fillText(line, 72, 1150 + i * 38),
   );
+  const logo = new Image();
+  logo.src = "/brand/puntr-wordmark-dark.png";
+  // The card is still shared if the logo cannot load.
+  await logo.decode().then(
+    () => c.drawImage(logo, 72, 1250, 220, 220 * (logo.height / logo.width)),
+    () => undefined,
+  );
   c.fillStyle = "#FFFFFF";
-  c.font = "400 24px Inter, sans-serif";
-  wrapLines(footer, (line) => c.measureText(line).width <= 936, 2).forEach((line, i) =>
-    c.fillText(line, 72, 1284 + i * 32),
+  c.font = "400 22px Inter, sans-serif";
+  wrapLines(footer, (line) => c.measureText(line).width <= 668, 3).forEach((line, i) =>
+    c.fillText(line, 340, 1264 + i * 30),
   );
   return new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
 }

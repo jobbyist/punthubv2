@@ -715,10 +715,15 @@ Five partner documents (delivered privately, not in the repo) and the implementa
 - [x] Fix: PUNT AI showed 0 credits (PR #599)
 - [x] Founding free-credit rate: 3 credits per PUNT AI use
 - [x] 1.3.1 extras: retry, structured answers and form chips, skeleton, share card, saved match chats, walkthrough, Afrikaans parity
-- [ ] Owner: run docs/punt-ai-quality-test.md; Confidence Score back-test
+- [x] Owner ran the 30-question quality test: passed (5 Dec)
+- [ ] Confidence Score back-test
+- [x] Share image carries the Puntr logo
+- [x] Quality checklist in Admin > PUNT AI, linked to stored answers
+- [x] Founding rate notice: pop-up and bell to Founding Members
+- [ ] Founding rate notice email: awaiting owner approval
 - [x] 1.3.1 promo reel (answer scene is a labelled example with made-up teams)
 - [x] 1.3.1 release scheduled for Fri 11 Dec 12:00 SAST: version number, Newsroom article, pop-up
-- [ ] 1.3.1 release email: draft awaiting owner approval, then queue for 12:00 SAST
+- [x] 1.3.1 release email approved and queued for Fri 11 Dec 12:00 SAST
 - [x] Review findings fix: atomic write-up payment and unlock, notch import, calendar download (PR #597)
 
 Mirrors Admin > Platform Updates. Match write-ups are paid with PAYG credits or within Puntr Pro fair use (owner, 4 December).
