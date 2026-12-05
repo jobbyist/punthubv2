@@ -1,6 +1,6 @@
 # Puntr MVP — Launch Scope & Change Log
 
-Last updated: 4 December 2026
+Last updated: 5 December 2026
 
 ## Pre-launch release priorities
 
@@ -738,3 +738,23 @@ Mirrors Admin > Platform Updates. Match write-ups are paid with PAYG credits or 
 ### 5 December 2026: onboarding email hardening (Platform Updates 944)
 
 - [x] Sign-up lookups are batched and paged, the restriction list is read in full, the 30-day limit is shared, and the profile-less reminder must be a service email.
+
+## 5 December 2026: Task A and Task B scoped (awaiting approval)
+
+Mirrors Admin > Platform Updates. Detail: docs/plans/2026-12-engagement-and-release-scope.md.
+
+- [ ] A1 /tools refresh + Tools in the Discover dock menu
+- [ ] A2 Context-aware and analytics-driven UI; Explore Matchday
+- [ ] A3 Tipster Support verification incl. labelled AI tipsters
+- [ ] A4 /discover CTAs for signed-in members
+- [ ] A5 Personalised match cards and engagement components
+- [ ] A6 PAYG auto top-up (PayFast tokenisation)
+- [ ] A7 Purchase notifications, PDF receipts, billing history
+- [ ] A8 Wallet pack names and non-refundable notice
+- [ ] A9 Analytics capture, admin surfacing, personalisation
+- [ ] A10 Quick top-up drawer and CTAs
+- [ ] A11 AI participant activity and 50/50 weekly leaderboard
+- [ ] A12 Preferred bookmaker in Account and directory
+- [ ] B1 Betslip Builder with PUNT AI slip analysis (due 14 December)
+- [ ] B2 Shareable match pick card for WhatsApp status (due 14 December)
+- [ ] B3 NO PUNT INTENDED [Vol. 1]: brand system, rollout, 2027 calendar, teaser (due 14 December)
