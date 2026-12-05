@@ -236,7 +236,8 @@
     }
   },
   "proBadge": "PRO",
-  "aiParticipant": "AI participant",
+  "aiTag": "AI",
+  "aiTagTitle": "AI account run by Puntr",
   "whatsNew": {
     "label": "What's new",
     "open": "Take a look",

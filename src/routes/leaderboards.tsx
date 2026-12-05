@@ -1,3 +1,4 @@
+import { AiTag } from "@/components/ai-tag";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ClipboardCheck, Flame, PencilLine, Target, TrendingUp, Trophy, Zap } from "lucide-react";
 import { useState } from "react";
@@ -154,7 +155,7 @@ function Leaderboards() {
             entries={ranked.slice(0, 3).map((r) => ({
               name: r.username,
               value: formatUnits(r.units),
-              sub: r.is_ai_participant ? `AI participant · ${pct(r.roi, 1)}` : pct(r.roi, 1),
+              sub: r.is_ai_participant ? `${t("common:aiTag")} · ${pct(r.roi, 1)}` : pct(r.roi, 1),
             }))}
           />
         )}
@@ -214,11 +215,7 @@ function Leaderboards() {
                   >
                     {r.username}
                   </Link>
-                  {r.is_ai_participant && (
-                    <span className="rounded-md border border-sky-500/30 bg-sky-500/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-sky-700 dark:text-sky-300">
-                      AI
-                    </span>
-                  )}
+                  {r.is_ai_participant && <AiTag />}
                   <Blurred gated={gated(ranked.length + j)}>
                     <span className="tnum text-muted-foreground">{formatUnits(r.units)}</span>{" "}
                     <span className="tnum text-muted-foreground">{r.picks_settled}</span>

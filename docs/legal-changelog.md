@@ -4,6 +4,10 @@
 - **Pages:** `/privacy` (English and Afrikaans), `/cookies` (English and Afrikaans). `/terms`, `/refunds`, `/affiliate-disclosure`: not changed.
 - **Review `[attorney review]`:** (1) storing the click reference without consent on legitimate interest; (2) retention of commission records; (3) whether ambassador programme terms and disclosure belong in `/terms` and `/affiliate-disclosure`; (4) Afrikaans.
 
+## 5 December 2026: smaller AI account tag
+
+The "AI participant" label is now a small "AI" tag (hover or screen reader: "AI account run by Puntr"), still shown beside every AI account. Support FAQs and some AI wording shortened. Terms unchanged and still accurate ("labelled as AI"). [attorney review]: confirm the shorter tag is a sufficient disclosure.
+
 ## 2026-12-04, Deep Analytics: Confidence Score, Algorithmic Read, model analysis (Terms 2026-12-04-deep-analytics)
 
 - **What changed:** signed-in members see three figures for upcoming football matches, calculated in the browser from public match results with a fixed goals method. No AI, no personal data, no new processor, no extra charge.
