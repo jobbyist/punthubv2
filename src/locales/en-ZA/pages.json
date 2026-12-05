@@ -72,7 +72,8 @@
   "tools": {
     "meta": {
       "title": "Sports Tools | Puntr",
-      "description": "Puntr's toolkit: the Betting Slip Converter and the PUNT AI assistant for football, with the Betslip Builder coming on 14 December."
+      "description": "Puntr's toolkit: the Betting Slip Converter and the PUNT AI assistant for football, with the Betslip Builder coming on 7 December.",
+      "descriptionLive": "Puntr's toolkit: the Betting Slip Converter, the PUNT AI assistant for football and the Betslip Builder."
     },
     "eyebrow": "Puntr toolkit",
     "title1": "Practical tools.",
@@ -86,7 +87,7 @@
     "status": {
       "live": "Live now",
       "off": "Temporarily unavailable",
-      "date": "Arrives 14 December"
+      "date": "Arrives 7 December"
     },
     "items": {
       "converter": {
@@ -101,7 +102,8 @@
       },
       "builder": {
         "name": "Betslip Builder",
-        "description": "Build a slip and get a PUNT AI read of the whole slip and each pick. Not available yet. Puntr never places bets."
+        "description": "Build a slip and get a PUNT AI read of the whole slip and each pick. Not available yet. Puntr never places bets.",
+        "descriptionLive": "Build a slip from upcoming football matches and get a PUNT AI read of the whole slip and each pick: {{builderCost}} credits or your Pro allowance. Puntr never places bets."
       }
     },
     "pro": {

@@ -8,7 +8,9 @@ export async function libraryBytes(file: string): Promise<Uint8Array> {
   const load = files[`./library-files/${file}`];
   if (!load) throw new Error("File missing.");
   const url = await load();
-  return new Uint8Array(Buffer.from(url.slice(url.indexOf(",") + 1), "base64"));
+  const comma = url.indexOf(",");
+  if (!url.startsWith("data:") || comma === -1) throw new Error("File missing.");
+  return new Uint8Array(Buffer.from(url.slice(comma + 1), "base64"));
 }
 
 export async function librarySizes(): Promise<Record<string, number>> {

@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { useSession } from "@/components/session";
+import { BuilderPrompt } from "@/components/slips/builder-prompt";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -230,6 +231,9 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
 
   return (
     <>
+      {shared && fixture.sport === "soccer" && (
+        <BuilderPrompt placement="after_pick" fixtureId={fixture.id} className="mb-6" />
+      )}
       {shared && (
         <section className="card-surface mb-6 border-primary p-5" aria-live="polite">
           <h2 className="text-lg">{t("share.title")}</h2>
@@ -272,6 +276,11 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
             </p>
           )}
         </div>
+        {fixture.pick_points ? (
+          <p className="text-xs text-muted-foreground tnum">
+            {t("pickPoints", { count: fixture.pick_points })}
+          </p>
+        ) : null}
 
         <div className="space-y-1.5">
           <Label>{t("form.market")}</Label>

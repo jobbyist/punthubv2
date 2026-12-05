@@ -24,19 +24,20 @@
   },
   "earn": {
     "title": "Hoe om te verdien",
-    "body": "Punte kom uit bedrywigheid, nooit uit wen nie en nooit uit spandeer nie.",
+    "body": "Punte kom van aktiwiteit, nooit van wen nie en nooit van spandeer nie. 'n Keuse is 5 tot 10 PuntPoints werd, na gelang van die wedstryd: 2 wanneer jy dit sluit en die res wanneer dit beslis word, op tot 10 keuses per dag.",
     "limit": {
       "day_one": "tot {{count}} per dag",
       "day_other": "tot {{count}} per dag",
       "month_one": "tot {{count}} per maand",
       "month_other": "tot {{count}} per maand"
-    }
+    },
+    "settledRange": "3 tot 8"
   },
   "rule": {
     "confirm_email": "Bevestig jou e-pos",
     "first_pick": "Plaas jou eerste keuse",
     "pick_locked": "Sluit 'n keuse",
-    "pick_settled": "'n Keuse wat jy geplaas het, word afgehandel",
+    "pick_settled": "'n Keuse wat jy geplaas het, word beslis (meer vir groter wedstryde)",
     "referral_referred": "Sluit aan deur 'n vriend se uitnodiging",
     "referral_referrer": "'n Vriend wat jy uitgenooi het, plaas 'n eerste keuse",
     "referral_milestone": "Bonus vir 'n uitnodigingsmylpaal",

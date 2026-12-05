@@ -13,6 +13,8 @@ export interface UpcomingFixture {
   status: FixtureStatus;
   home_score?: number | null;
   away_score?: number | null;
+  /** PuntPoints a pick on this match can earn (5 to 10), set by the database. */
+  pick_points?: number | null;
 }
 
 export interface FixtureDay {
@@ -45,7 +47,7 @@ export async function fetchUpcomingFixtures(opts: {
   const to = new Date(now.getTime() + (opts.days ?? 14) * 24 * 3600 * 1000).toISOString();
   let q = supabase
     .from("fixtures")
-    .select("id, sport, competition, home, away, kickoff_at, status, home_score, away_score")
+    .select("id, sport, competition, home, away, kickoff_at, status, home_score, away_score, pick_points")
     .in("status", ["scheduled", "live"])
     .gte("kickoff_at", from)
     .lte("kickoff_at", to)

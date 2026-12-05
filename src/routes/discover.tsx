@@ -1,3 +1,4 @@
+import { BuilderPrompt } from "@/components/slips/builder-prompt";
 import { TipsterUnlockProgress } from "@/components/tipster-support/unlock-progress";
 import { MatchdayPrompt } from "@/components/growth/matchday-prompt";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
@@ -162,6 +163,8 @@ function Predictions() {
           <TipsterUnlockProgress compact className="mb-8" />
         </>
       )}
+      <BuilderPrompt placement="discover" className="mb-8" />
+      <BuilderPrompt placement="discover" variant="floating" />
       <div className="mb-3 flex items-end justify-between gap-3">
         <h2 className="text-xl sm:text-2xl">{t("hub.next.title")}</h2>
         <Link

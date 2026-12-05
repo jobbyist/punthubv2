@@ -91,6 +91,12 @@ const PURPOSES: [string, string, string, string][] = [
     "Slip photos: deleted 30 days after upload, or when you delete the slip or your account. Slip details: while your account is open; on deletion drafts are deleted and the bookmaker, stake, return and note are cleared, while picks already published stay with the anonymous account like every other pick. A log of conversion attempts (time, whether it came from text or a photo, text length and whether AI was used; no slip text) is kept to apply rate limits and deleted with your account [attorney review]",
   ],
   [
+    "Betslip Builder (optional, from 7 December 2026)",
+    "The matches and picks you ask PUNT AI to analyse, the analysis, whether Pro or credits were used and when. Only match names, competitions, dates and your picks are sent to our research provider (Parallel); no name, account or contact detail",
+    "Contract (providing the analysis you ask for)",
+    "90 days, or until you delete your account [attorney review]",
+  ],
+  [
     "Community Duels (from launch)",
     "Your duel challenges, calls, stakes, results and votes. Your calls are shown publicly with your username from kick-off; votes are only counted, never shown by name",
     "Contract (providing the duel feature you choose to use)",

@@ -9,6 +9,7 @@ import { useAsync } from "@/hooks/use-async";
 import { analytics } from "@/lib/analytics";
 import { formatDate } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
+import { articleAdBreaks, coverSrc } from "@/lib/newsroom-layout";
 import { fetchArticle, fetchArticleSources, fetchPublished, shareImage } from "@/lib/newsroom";
 
 export const Route = createFileRoute("/newsroom/$slug")({
@@ -129,6 +130,7 @@ function Article() {
   }, [a.slug]);
 
   const blocks = parseBody(a.body);
+  const adBreaks = articleAdBreaks(blocks);
   const canNativeShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
   const enc = encodeURIComponent;
 
@@ -145,21 +147,24 @@ function Article() {
         <p className="mt-4 text-sm text-muted-foreground tnum">
           {formatDate(a.published_at)} · {t("by", { author: a.author_name })}
         </p>
-        {a.cover_image_url && (
-          <img
-            src={a.cover_image_url}
-            alt={a.title}
-            width={1200}
-            height={630}
-            className="mt-6 h-auto w-full border border-border"
-          />
-        )}
+        <img
+          src={coverSrc(a)}
+          alt={a.title}
+          width={1200}
+          height={630}
+          className="mt-6 h-auto w-full border border-border"
+        />
         <p className="mt-6 text-lg font-medium">{a.excerpt}</p>
         <div className="mt-6 space-y-4 leading-relaxed">
           {blocks.map((b, i) => (
             <Fragment key={i}>
-              {i === Math.min(3, blocks.length - 1) && i > 0 && (
-                <AdSlot placement="newsroom-article" format="banner" className="my-8" />
+              {adBreaks.includes(i) && (
+                <AdSlot
+                  placement="newsroom-article"
+                  format={adBreaks.indexOf(i) % 2 ? "card" : "banner"}
+                  seed={adBreaks.indexOf(i)}
+                  className="my-8"
+                />
               )}
               {b.type === "h2" ? (
                 <h2 key={i} className="pt-4 text-2xl">

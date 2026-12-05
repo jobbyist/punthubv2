@@ -38,16 +38,15 @@ export function RefundsAf() {
         <section className="card-surface p-6">
           <h2 className="text-xl">Betaal-soos-jy-gebruik-krediete en Puntr Pro</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Kredietpakpryse en die ingeslote krediete word voor betaling gewys. Kredietaankope is nie
-            terugbetaalbaar nie, behalwe waar die wet dit vereis of soos hieronder uiteengesit. Elke
-            betaalde aankoop kry 'n genommerde kwitansie in jou Beursie; dit is nie 'n
-            belastingfaktuur nie. Aangekoopte krediete
-            verskyn in jou Beursie, kan nie oorgedra of vir kontant omgeruil word nie. As 'n
-            betaling gedupliseer word, 'n voltooide betaling nie in jou Beursie verskyn nie, of die
-            bedrag verkeerd lyk, kontak support@puntr.co.za vanaf jou rekening-e-posadres en sluit
-            die PayFast-transaksieverwysing in. Ons ondersoek die betaling en korrigeer of betaal
-            dit terug waar toepaslik ingevolge die voorwaardes by betaalpunt en toepaslike
-            wetgewing.
+            Kredietpakpryse en die ingeslote krediete word voor betaling gewys. Kredietaankope is
+            nie terugbetaalbaar nie, behalwe waar die wet dit vereis of soos hieronder uiteengesit.
+            Elke betaalde aankoop kry 'n genommerde kwitansie in jou Beursie; dit is nie 'n
+            belastingfaktuur nie. Aangekoopte krediete verskyn in jou Beursie, kan nie oorgedra of
+            vir kontant omgeruil word nie. As 'n betaling gedupliseer word, 'n voltooide betaling
+            nie in jou Beursie verskyn nie, of die bedrag verkeerd lyk, kontak support@puntr.co.za
+            vanaf jou rekening-e-posadres en sluit die PayFast-transaksieverwysing in. Ons ondersoek
+            die betaling en korrigeer of betaal dit terug waar toepaslik ingevolge die voorwaardes
+            by betaalpunt en toepaslike wetgewing.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             Puntr Pro is 'n maandelikse intekening teen die prys wat by betaalpunt gewys word. Jy
@@ -56,7 +55,9 @@ export function RefundsAf() {
             nie vanself 'n outomatiese terugbetaling vir 'n tydperk wat reeds betaal is nie. Enige
             terugbetalingsversoek word ingevolge die voorwaardes by betaalpunt en toepaslike
             wetgewing beoordeel. Jou statutêre regte word nie geraak nie. 'n KI-strokielesing
-            gebruik 3 krediete slegs wanneer die lesing slaag. [attorney review]
+            gebruik 3 krediete slegs wanneer die lesing slaag. &apos;n Wedstrokie-bouer-ontleding
+            gebruik 4 krediete slegs wanneer &apos;n volledige ontleding gelewer word. [attorney
+            review]
           </p>
         </section>
 

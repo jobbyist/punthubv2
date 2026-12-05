@@ -107,6 +107,8 @@ begin
   if tg_op = 'UPDATE' and new.flagged and new.status in ('approved','paid') and new.status is distinct from old.status then
     raise exception 'Clear the flag before approving or paying this commission.';
   end if;
+  -- Flagging an approved commission withdraws the approval, so it is reviewed again.
+  if tg_op = 'UPDATE' and new.flagged and not old.flagged and new.status = 'approved' then new.status := 'pending'; end if;
   if tg_op = 'UPDATE' and old.status = 'paid' then
     if new.status not in ('paid','reversed') then raise exception 'A paid commission can only be reversed.'; end if;
     if (new.ambassador_id, new.qualifying_revenue, new.commission_rate, new.commission_amount)
@@ -166,6 +168,8 @@ begin
   select id into v_user from public.profiles where lower(username::text) = lower(trim(leading '@' from trim(p_username)));
   if v_user is null then return 'member_not_found'; end if;
   if exists (select 1 from public.marketing_ambassadors where user_id = v_user and id <> p_id) then return 'already_linked'; end if;
+  perform 1 from public.marketing_ambassadors where id = p_id for update;
+  if not found then return 'not_found'; end if;
   if exists (select 1 from public.marketing_ambassadors where id = p_id and (is_demo or user_id is not null)) then return 'not_applicable'; end if;
   update public.marketing_ambassadors set user_id = v_user where id = p_id;
   return case when found then 'ok' else 'not_found' end;
@@ -352,7 +356,7 @@ language plpgsql security definer set search_path = public, pg_temp as $$
 begin
   if coalesce((select value from public.app_settings where key = 'ambassador_emails_enabled'), 'false') <> 'true' then return; end if;
   update public.ambassador_messages m set email_status = 'skipped', last_error = 'too_old'
-  where m.email_status = 'pending' and m.event <> 'welcome' and m.created_at < now() - interval '7 days';
+  where m.email_status in ('pending','failed') and m.event <> 'welcome' and m.created_at < now() - interval '7 days';
   return query
   with due as (
     select m.id from public.ambassador_messages m join public.marketing_ambassadors a on a.id = m.ambassador_id

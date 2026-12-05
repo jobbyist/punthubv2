@@ -119,6 +119,7 @@
   "builder": {
     "title": "Betslip Builder",
     "body": "Build a slip and get a PUNT AI read of the whole slip and each pick. Puntr never places bets.",
-    "stage": "Arrives 14 December"
+    "stage": "Arrives 7 December",
+    "stageLive": "Live"
   }
 }

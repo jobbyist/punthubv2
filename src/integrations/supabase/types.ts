@@ -3248,6 +3248,7 @@ export type Database = {
           home_score: number | null
           id: string
           kickoff_at: string
+          pick_points: number
           provider: string
           provider_ref: string
           sport: string
@@ -3263,6 +3264,7 @@ export type Database = {
           home_score?: number | null
           id?: string
           kickoff_at: string
+          pick_points?: number
           provider: string
           provider_ref: string
           sport: string
@@ -3277,6 +3279,7 @@ export type Database = {
           home_score?: number | null
           id?: string
           kickoff_at?: string
+          pick_points?: number
           provider?: string
           provider_ref?: string
           sport?: string
@@ -7216,6 +7219,7 @@ export type Database = {
           category: string | null
           code: string
           created_at: string
+          credit_amount: number | null
           description: string | null
           face_value_cents: number | null
           fulfilment: string
@@ -7238,6 +7242,7 @@ export type Database = {
           category?: string | null
           code: string
           created_at?: string
+          credit_amount?: number | null
           description?: string | null
           face_value_cents?: number | null
           fulfilment?: string
@@ -7259,6 +7264,7 @@ export type Database = {
           category?: string | null
           code?: string
           created_at?: string
+          credit_amount?: number | null
           description?: string | null
           face_value_cents?: number | null
           fulfilment?: string

@@ -1,5 +1,17 @@
 /** Shared pieces of the Founding Member emails: the real Puntr logo in header and footer, and the Annual Pass offer terms. */
 import { SITE } from "../launch";
+import {
+  COMMUNITY_TEXT,
+  STEPS_TEXT,
+  communityBlock,
+  heroFor,
+  heroRow,
+  partnerBlock,
+  partnerText,
+  stepsStrip,
+  type EmailPartner,
+  type Hero,
+} from "./marketing-visuals";
 import { DARK_CSS, themedLogo } from "./theme";
 
 export { DARK_CSS };
@@ -73,6 +85,10 @@ export interface BuiltEmailInput {
   /** Marketing emails carry an unsubscribe link; transactional ones leave it out. */
   unsubscribeUrl?: string;
   reason: string;
+  /** Marketing only. Defaults to a banner chosen from the button link. */
+  hero?: Hero;
+  /** Marketing only, and only from partnerForEmail(). */
+  partner?: EmailPartner | null;
 }
 
 export function buildEmail(i: BuiltEmailInput): { subject: string; html: string; text: string } {
@@ -105,6 +121,9 @@ export function buildEmail(i: BuiltEmailInput): { subject: string; html: string;
   const sign = i.sign
     ? `<p class="dm-h" style="margin:0 0 24px;font-size:15px;line-height:1.5;color:#0d0d0d;"><strong>${esc(i.sign[0])}</strong><br /><span class="dm-sub" style="color:#4b5563;">${esc(i.sign[1])}</span></p>`
     : "";
+  // Graphics and partner units belong to marketing email, which is the mail that carries an unsubscribe link.
+  const hero = i.unsubscribeUrl ? (i.hero ?? heroFor(i.cta?.url)) : null;
+  const partner = i.unsubscribeUrl ? (i.partner ?? null) : null;
   const footer = i.unsubscribeUrl
     ? logoFooter(i.unsubscribeUrl, i.reason)
     : `<tr><td class="dm-sub dm-line" style="padding:20px 28px 28px;border-top:1px solid #e5e7eb;font-size:12px;line-height:1.7;color:#6b7280;">
@@ -121,6 +140,7 @@ export function buildEmail(i: BuiltEmailInput): { subject: string; html: string;
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center">
     <table role="presentation" class="dm-card" width="560" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;width:100%;background:#ffffff;border:1px solid #e5e7eb;">
       ${logoHeader()}
+      ${hero ? heroRow(hero) : ""}
       <tr><td style="padding:24px 28px 0;">
         <h1 class="dm-h" style="margin:0 0 14px;font-size:22px;line-height:1.3;">${esc(i.heading)}</h1>
         ${p(i.greeting, "margin-bottom:10px;")}
@@ -130,6 +150,9 @@ export function buildEmail(i: BuiltEmailInput): { subject: string; html: string;
         ${code}
         ${cta}
         ${(i.afterCta ?? []).map((t) => p(t, "font-size:13px;color:#4b5563;")).join("\n        ")}
+        ${hero ? stepsStrip() : ""}
+        ${i.unsubscribeUrl ? communityBlock() : ""}
+        ${partner ? partnerBlock(partner) : ""}
         ${sign}
       </td></tr>
       ${footer}
@@ -156,6 +179,9 @@ export function buildEmail(i: BuiltEmailInput): { subject: string; html: string;
     ...(i.code ? [`Your code: ${i.code}`, ""] : []),
     ...(i.cta ? [`${i.cta.label}: ${i.cta.url}`, ""] : []),
     ...(i.afterCta ?? []).flatMap((t) => [t, ""]),
+    ...(hero ? [...STEPS_TEXT, ""] : []),
+    ...(i.unsubscribeUrl ? [...COMMUNITY_TEXT, ""] : []),
+    ...(partner ? [partnerText(partner), ""] : []),
     ...(i.sign ? [i.sign.join(", "), ""] : []),
     i.reason,
     ...(i.unsubscribeUrl ? [`Unsubscribe: ${i.unsubscribeUrl}`] : []),

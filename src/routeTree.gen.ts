@@ -93,11 +93,8 @@ import { Route as ApiCronChainHeadRouteImport } from './routes/api.cron.chain-he
 import { Route as ApiCronContentDailyRouteImport } from './routes/api.cron.content-daily'
 import { Route as ApiCronEmailAutomationsRouteImport } from './routes/api.cron.email-automations'
 import { Route as ApiCronEmailOutboxRouteImport } from './routes/api.cron.email-outbox'
-import { Route as ApiCronFoundingCampaignRouteImport } from './routes/api.cron.founding-campaign'
-import { Route as ApiCronFoundingSequenceRouteImport } from './routes/api.cron.founding-sequence'
 import { Route as ApiCronFoundingWelcomeRouteImport } from './routes/api.cron.founding-welcome'
 import { Route as ApiCronIdentityRetentionRouteImport } from './routes/api.cron.identity-retention'
-import { Route as ApiCronLaunchNotifyRouteImport } from './routes/api.cron.launch-notify'
 import { Route as ApiCronPersonalizedPushRouteImport } from './routes/api.cron.personalized-push'
 import { Route as ApiCronPfieHistoryRecoveryRouteImport } from './routes/api.cron.pfie-history-recovery'
 import { Route as ApiCronPfieLearningIngestRouteImport } from './routes/api.cron.pfie-learning-ingest'
@@ -544,16 +541,6 @@ const ApiCronEmailOutboxRoute = ApiCronEmailOutboxRouteImport.update({
   path: '/api/cron/email-outbox',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiCronFoundingCampaignRoute = ApiCronFoundingCampaignRouteImport.update({
-  id: '/api/cron/founding-campaign',
-  path: '/api/cron/founding-campaign',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiCronFoundingSequenceRoute = ApiCronFoundingSequenceRouteImport.update({
-  id: '/api/cron/founding-sequence',
-  path: '/api/cron/founding-sequence',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiCronFoundingWelcomeRoute = ApiCronFoundingWelcomeRouteImport.update({
   id: '/api/cron/founding-welcome',
   path: '/api/cron/founding-welcome',
@@ -565,11 +552,6 @@ const ApiCronIdentityRetentionRoute =
     path: '/api/cron/identity-retention',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiCronLaunchNotifyRoute = ApiCronLaunchNotifyRouteImport.update({
-  id: '/api/cron/launch-notify',
-  path: '/api/cron/launch-notify',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiCronPersonalizedPushRoute = ApiCronPersonalizedPushRouteImport.update({
   id: '/api/cron/personalized-push',
   path: '/api/cron/personalized-push',
@@ -772,11 +754,8 @@ export interface FileRoutesByFullPath {
   '/api/cron/content-daily': typeof ApiCronContentDailyRoute
   '/api/cron/email-automations': typeof ApiCronEmailAutomationsRoute
   '/api/cron/email-outbox': typeof ApiCronEmailOutboxRoute
-  '/api/cron/founding-campaign': typeof ApiCronFoundingCampaignRoute
-  '/api/cron/founding-sequence': typeof ApiCronFoundingSequenceRoute
   '/api/cron/founding-welcome': typeof ApiCronFoundingWelcomeRoute
   '/api/cron/identity-retention': typeof ApiCronIdentityRetentionRoute
-  '/api/cron/launch-notify': typeof ApiCronLaunchNotifyRoute
   '/api/cron/personalized-push': typeof ApiCronPersonalizedPushRoute
   '/api/cron/pfie-history-recovery': typeof ApiCronPfieHistoryRecoveryRoute
   '/api/cron/pfie-learning-ingest': typeof ApiCronPfieLearningIngestRoute
@@ -885,11 +864,8 @@ export interface FileRoutesByTo {
   '/api/cron/content-daily': typeof ApiCronContentDailyRoute
   '/api/cron/email-automations': typeof ApiCronEmailAutomationsRoute
   '/api/cron/email-outbox': typeof ApiCronEmailOutboxRoute
-  '/api/cron/founding-campaign': typeof ApiCronFoundingCampaignRoute
-  '/api/cron/founding-sequence': typeof ApiCronFoundingSequenceRoute
   '/api/cron/founding-welcome': typeof ApiCronFoundingWelcomeRoute
   '/api/cron/identity-retention': typeof ApiCronIdentityRetentionRoute
-  '/api/cron/launch-notify': typeof ApiCronLaunchNotifyRoute
   '/api/cron/personalized-push': typeof ApiCronPersonalizedPushRoute
   '/api/cron/pfie-history-recovery': typeof ApiCronPfieHistoryRecoveryRoute
   '/api/cron/pfie-learning-ingest': typeof ApiCronPfieLearningIngestRoute
@@ -999,11 +975,8 @@ export interface FileRoutesById {
   '/api/cron/content-daily': typeof ApiCronContentDailyRoute
   '/api/cron/email-automations': typeof ApiCronEmailAutomationsRoute
   '/api/cron/email-outbox': typeof ApiCronEmailOutboxRoute
-  '/api/cron/founding-campaign': typeof ApiCronFoundingCampaignRoute
-  '/api/cron/founding-sequence': typeof ApiCronFoundingSequenceRoute
   '/api/cron/founding-welcome': typeof ApiCronFoundingWelcomeRoute
   '/api/cron/identity-retention': typeof ApiCronIdentityRetentionRoute
-  '/api/cron/launch-notify': typeof ApiCronLaunchNotifyRoute
   '/api/cron/personalized-push': typeof ApiCronPersonalizedPushRoute
   '/api/cron/pfie-history-recovery': typeof ApiCronPfieHistoryRecoveryRoute
   '/api/cron/pfie-learning-ingest': typeof ApiCronPfieLearningIngestRoute
@@ -1114,11 +1087,8 @@ export interface FileRouteTypes {
     | '/api/cron/content-daily'
     | '/api/cron/email-automations'
     | '/api/cron/email-outbox'
-    | '/api/cron/founding-campaign'
-    | '/api/cron/founding-sequence'
     | '/api/cron/founding-welcome'
     | '/api/cron/identity-retention'
-    | '/api/cron/launch-notify'
     | '/api/cron/personalized-push'
     | '/api/cron/pfie-history-recovery'
     | '/api/cron/pfie-learning-ingest'
@@ -1227,11 +1197,8 @@ export interface FileRouteTypes {
     | '/api/cron/content-daily'
     | '/api/cron/email-automations'
     | '/api/cron/email-outbox'
-    | '/api/cron/founding-campaign'
-    | '/api/cron/founding-sequence'
     | '/api/cron/founding-welcome'
     | '/api/cron/identity-retention'
-    | '/api/cron/launch-notify'
     | '/api/cron/personalized-push'
     | '/api/cron/pfie-history-recovery'
     | '/api/cron/pfie-learning-ingest'
@@ -1340,11 +1307,8 @@ export interface FileRouteTypes {
     | '/api/cron/content-daily'
     | '/api/cron/email-automations'
     | '/api/cron/email-outbox'
-    | '/api/cron/founding-campaign'
-    | '/api/cron/founding-sequence'
     | '/api/cron/founding-welcome'
     | '/api/cron/identity-retention'
-    | '/api/cron/launch-notify'
     | '/api/cron/personalized-push'
     | '/api/cron/pfie-history-recovery'
     | '/api/cron/pfie-learning-ingest'
@@ -1453,11 +1417,8 @@ export interface RootRouteChildren {
   ApiCronContentDailyRoute: typeof ApiCronContentDailyRoute
   ApiCronEmailAutomationsRoute: typeof ApiCronEmailAutomationsRoute
   ApiCronEmailOutboxRoute: typeof ApiCronEmailOutboxRoute
-  ApiCronFoundingCampaignRoute: typeof ApiCronFoundingCampaignRoute
-  ApiCronFoundingSequenceRoute: typeof ApiCronFoundingSequenceRoute
   ApiCronFoundingWelcomeRoute: typeof ApiCronFoundingWelcomeRoute
   ApiCronIdentityRetentionRoute: typeof ApiCronIdentityRetentionRoute
-  ApiCronLaunchNotifyRoute: typeof ApiCronLaunchNotifyRoute
   ApiCronPersonalizedPushRoute: typeof ApiCronPersonalizedPushRoute
   ApiCronPfieHistoryRecoveryRoute: typeof ApiCronPfieHistoryRecoveryRoute
   ApiCronPfieLearningIngestRoute: typeof ApiCronPfieLearningIngestRoute
@@ -2072,20 +2033,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCronEmailOutboxRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/cron/founding-campaign': {
-      id: '/api/cron/founding-campaign'
-      path: '/api/cron/founding-campaign'
-      fullPath: '/api/cron/founding-campaign'
-      preLoaderRoute: typeof ApiCronFoundingCampaignRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/cron/founding-sequence': {
-      id: '/api/cron/founding-sequence'
-      path: '/api/cron/founding-sequence'
-      fullPath: '/api/cron/founding-sequence'
-      preLoaderRoute: typeof ApiCronFoundingSequenceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/cron/founding-welcome': {
       id: '/api/cron/founding-welcome'
       path: '/api/cron/founding-welcome'
@@ -2098,13 +2045,6 @@ declare module '@tanstack/react-router' {
       path: '/api/cron/identity-retention'
       fullPath: '/api/cron/identity-retention'
       preLoaderRoute: typeof ApiCronIdentityRetentionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/cron/launch-notify': {
-      id: '/api/cron/launch-notify'
-      path: '/api/cron/launch-notify'
-      fullPath: '/api/cron/launch-notify'
-      preLoaderRoute: typeof ApiCronLaunchNotifyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/cron/personalized-push': {
@@ -2360,11 +2300,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCronContentDailyRoute: ApiCronContentDailyRoute,
   ApiCronEmailAutomationsRoute: ApiCronEmailAutomationsRoute,
   ApiCronEmailOutboxRoute: ApiCronEmailOutboxRoute,
-  ApiCronFoundingCampaignRoute: ApiCronFoundingCampaignRoute,
-  ApiCronFoundingSequenceRoute: ApiCronFoundingSequenceRoute,
   ApiCronFoundingWelcomeRoute: ApiCronFoundingWelcomeRoute,
   ApiCronIdentityRetentionRoute: ApiCronIdentityRetentionRoute,
-  ApiCronLaunchNotifyRoute: ApiCronLaunchNotifyRoute,
   ApiCronPersonalizedPushRoute: ApiCronPersonalizedPushRoute,
   ApiCronPfieHistoryRecoveryRoute: ApiCronPfieHistoryRecoveryRoute,
   ApiCronPfieLearningIngestRoute: ApiCronPfieLearningIngestRoute,

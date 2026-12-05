@@ -20,6 +20,10 @@ begin
   begin update public.marketing_ambassador_commissions set status = 'approved' where id = v_c; raise exception 'approved flagged';
   exception when others then assert sqlerrm like 'Clear the flag%', sqlerrm; end;
   update public.marketing_ambassador_commissions set flagged = false where id = v_c;
+  update public.marketing_ambassador_commissions set status = 'approved' where id = v_c;
+  update public.marketing_ambassador_commissions set flagged = true, flag_reason = 'recheck' where id = v_c;
+  assert (select status from public.marketing_ambassador_commissions where id = v_c) = 'pending', 'flag must withdraw approval';
+  update public.marketing_ambassador_commissions set flagged = false where id = v_c;
   assert public.admin_record_ambassador_payout(v_a, 'REF1') = 'nothing_to_pay';
   update public.marketing_ambassador_commissions set status = 'approved' where id = v_c;
   assert public.admin_record_ambassador_payout(v_a, 'REF1') = 'below_minimum';

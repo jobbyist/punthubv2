@@ -75,6 +75,12 @@ const PURPOSES: [string, string, string, string][] = [
     "Strokiefoto's: 30 dae ná oplaai geskrap, of wanneer jy die strokie of jou rekening skrap. Strokiebesonderhede: solank jou rekening oop is; met skrapping word konsepte geskrap en die boekmaker, inset, opbrengs en nota uitgevee, terwyl voorspellings wat reeds gepubliseer is by die anonieme rekening bly soos elke ander voorspelling. 'n Logboek van omskakelpogings (tyd, of dit van teks of 'n foto kom, tekslengte en of KI gebruik is; geen strokieteks nie) word gehou om tempolimiete toe te pas en saam met jou rekening geskrap [attorney review]",
   ],
   [
+    "Wedstrokie-bouer (opsioneel, vanaf 14 Desember 2026)",
+    "Die wedstryde en keuses wat jy PUNT AI vra om te ontleed, die ontleding, of Pro of krediete gebruik is en wanneer. Slegs wedstrydname, kompetisies, datums en jou keuses word na ons navorsingsverskaffer (Parallel) gestuur; geen naam, rekening- of kontakbesonderhede nie",
+    "Kontrak (lewering van die ontleding wat jy vra)",
+    "90 dae, of totdat jy jou rekening skrap [attorney review]",
+  ],
+  [
     "Gemeenskapsduelle (vanaf bekendstelling)",
     "Jou duel-uitdagings, voorspellings, insette, uitslae en stemme. Jou voorspellings word vanaf afskop openbaar saam met jou gebruikersnaam gewys; stemme word slegs getel en nooit by naam gewys nie",
     "Kontrak (om die duelfunksie te verskaf wat jy kies om te gebruik)",

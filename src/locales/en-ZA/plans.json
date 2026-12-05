@@ -12,7 +12,9 @@
     "manual": "Type a slip in",
     "slip": "Paste or photo betslip read",
     "puntAi": "PUNT AI answer",
-    "deepStats": "Advanced tipster analytics"
+    "deepStats": "Advanced tipster analytics",
+    "builder": "PUNT AI slip analysis (from 7 December)",
+    "builderLive": "PUNT AI slip analysis"
   },
   "cell": {
     "included": "Included",
@@ -21,7 +23,8 @@
     "credits_other": "{{count}} credits",
     "perDay": "{{count}} AI reads a day",
     "fairUse": "Fair-use limit",
-    "perDayUnlock": "{{count}} credits per tipster per day"
+    "perDayUnlock": "{{count}} credits per tipster per day",
+    "perDayMonth": "{{day}} a day, {{month}} a month"
   },
   "pack": {
     "starter": "Starter",

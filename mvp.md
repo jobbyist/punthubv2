@@ -720,7 +720,8 @@ Five partner documents (delivered privately, not in the repo) and the implementa
 - [x] Share image carries the Puntr logo
 - [x] Quality checklist in Admin > PUNT AI, linked to stored answers
 - [x] Founding rate notice: pop-up and bell to Founding Members
-- [ ] Founding rate notice email: awaiting owner approval
+- [x] Founding rate notice email sent to 17 Founding Members (5 Dec)
+- [x] 1.3.0 (beta) release email sent to 29 members (5 Dec)
 - [x] 1.3.1 promo reel (answer scene is a labelled example with made-up teams)
 - [x] 1.3.1 release scheduled for Fri 11 Dec 12:00 SAST: version number, Newsroom article, pop-up
 - [x] 1.3.1 release email approved and queued for Fri 11 Dec 12:00 SAST
@@ -764,7 +765,13 @@ Mirrors Admin > Platform Updates. Detail: docs/plans/2026-12-engagement-and-rele
 - [x] B6 NO PUNT INTENDED waiting-list pop-up
 - [x] A11 AI participant activity and 50/50 weekly leaderboard
 - [x] A12 Preferred bookmaker in Account and directory
-- [ ] B1 Betslip Builder with PUNT AI slip analysis (due 14 December; starts 5 December 12:00 SAST)
+- [x] B1 Betslip Builder with PUNT AI slip analysis: built and deployed 5 December; opens to members 7 December 00:00 SAST (moved from 14, owner 5 December)
+- [x] B1 release pop-up, in-app and push notification, email and Newsroom article scheduled for Monday 7 December 08:00 SAST (email approval waived by owner)
+- [ ] B1 admin test of a live analysis before release
+- [x] Newsroom cover cards and in-article partner slots (5 December; slots stay empty until a partner is live)
+- [x] Marketing email graphics, partner slot and onboarding emails 4 to 6: approved and merged 5 December (emails 4 to 6 stay drafts until switched on in Admin > Emails; the partner slot is not wired to sending because no partner qualifies)
+- [x] Pre-launch emails retired and their schedules removed; Betslip Builder 30-day limit wording and uncharged-attempt fix
+- [ ] New welcome email and rewards onboarding email: awaiting owner approval of screenshots (welcome sending paused until then)
 - [x] "Your matchday, quicker" release (pop-up, email and Newsroom article, approved 5 December)
 - [x] Email: switch to Brevo at 99 Resend sends a day (5 December)
 - [x] Smaller "AI" account tag and less AI participant copy (5 December)
@@ -773,6 +780,13 @@ Mirrors Admin > Platform Updates. Detail: docs/plans/2026-12-engagement-and-rele
 - [x] B3 NO PUNT INTENDED (weekly evergreen series): brand system, rollout and 2027 calendar PDF approved; Vol. 1 on 18 December
 - [ ] B4 NO PUNT INTENDED teaser video (11 December, 11:15 SAST; owner, 5 December)
 - [ ] B5 NO PUNT INTENDED landing page (11 December, 11:15 SAST)
+
+### 5 December 2026: community in emails, pick points, rewards, builder prompts
+
+- [x] Community features (forum, head-to-head duels, Tipster Support) in the welcome and every marketing email
+- [x] 5 to 10 PuntPoints per pick by fixture; OTT R10 (3,000) and 5 credits (1,500) rewards; credit rewards add credits when fulfilled
+- [x] Betslip Builder prompts (match, after pick, Discover, Fixtures, Slips) opening a bottom sheet; toolkit link removed from the Discover tab
+- [ ] Check after 7 December 08:00 SAST that the announcement sent
 
 ## Brand ambassador activation (brief received 5 December 2026)
 

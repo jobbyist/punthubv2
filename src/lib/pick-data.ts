@@ -30,7 +30,7 @@ export interface PickRow {
 }
 
 const FIXTURE_COLUMNS =
-  "id, sport, competition, home, away, kickoff_at, status, home_score, away_score";
+  "id, sport, competition, home, away, kickoff_at, status, home_score, away_score, pick_points";
 const PICK_COLUMNS =
   "id, user_id, fixture_id, market, selection, line, odds, reference_odds, odds_unverified, confidence, reasoning, created_at, hash";
 
