@@ -312,7 +312,8 @@
         "title": "Your pick stays yours",
         "body": "No tips and no certain outcomes. PUNT AI can be wrong."
       }
-    }
+    },
+    "privacy": "Read the Privacy Policy"
   },
   "action": {
     "makePick": "Make your pick",

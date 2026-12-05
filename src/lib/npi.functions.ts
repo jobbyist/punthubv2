@@ -21,11 +21,20 @@ export const joinNpiWaitlist = createServerFn({ method: "POST" })
     if (Date.now() >= NPI_VOL1_AT) return { ok: false };
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     // A repeat sign-up is ignored, so the answer never reveals whether an address is already listed.
-    const { error } = await (supabaseAdmin as unknown as SupabaseClient)
+    const { data: added, error } = await (supabaseAdmin as unknown as SupabaseClient)
       .from("npi_waitlist")
-      .upsert({ email: data.email }, { onConflict: "email", ignoreDuplicates: true });
-    if (error) console.error("npi waitlist failed", error.message);
-    return { ok: !error };
+      .upsert({ email: data.email }, { onConflict: "email", ignoreDuplicates: true })
+      .select("id");
+    if (error) {
+      console.error("npi waitlist failed", error.message);
+      return { ok: false };
+    }
+    // Only a new address alerts the admin inbox; the sign-up is already stored if the email fails.
+    if ((added ?? []).length > 0) {
+      const { sendNpiAdminAlert } = await import("@/lib/npi-alert.server");
+      await sendNpiAdminAlert(data.email);
+    }
+    return { ok: true };
   });
 
 export const adminNpiWaitlist = createServerFn({ method: "GET" })

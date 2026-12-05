@@ -38,5 +38,52 @@
     "payg": "Betaal-soos-jy-gaan: jy het {{balance}} krediete. 'n KI-lesing gebruik {{cost}}.",
     "free": "Jy benodig Puntr Pro of minstens {{cost}} krediete om 'n strokie te plak of te fotografeer."
   },
-  "seePricing": "Sien pryse"
+  "seePricing": "Sien pryse",
+  "catalog": {
+    "puntAi": {
+      "name": "PUNT AI-antwoorde",
+      "payg": "{{cost}} krediete per antwoord ({{founding}} uit gratis Stigterskrediete). Billike gebruik: {{paygDay}} per dag, {{paygMonth}} per maand.",
+      "pro": "Ingesluit. Billike gebruik: {{proDay}} per dag, {{proMonth}} per maand, gedeel met wedstrydbesprekings."
+    },
+    "writeup": {
+      "name": "PUNT AI-wedstrydbesprekings",
+      "payg": "{{cost}} krediete per wedstryd ({{founding}} uit gratis Stigterskrediete), behou vir daardie wedstryd. Tel by die PUNT AI-limiet vir billike gebruik.",
+      "pro": "Ingesluit. Tel by jou PUNT AI-limiet vir billike gebruik van {{proDay}} per dag, {{proMonth}} per maand."
+    },
+    "slipRead": {
+      "name": "KI-wedstrokielesings (plak of foto)",
+      "payg": "{{cost}} krediete per suksesvolle lesing. Billike gebruik: {{paygDay}} in 24 uur.",
+      "pro": "Ingesluit. Billike gebruik: {{proDay}} in 24 uur."
+    },
+    "builder": {
+      "name": "Wedstrokiebouer-ontleding",
+      "payg": "{{cost}} krediete per suksesvolle ontleding. Billike gebruik: {{paygDay}} in 24 uur.",
+      "pro": "Ingesluit. Billike gebruik: {{proDay}} in 24 uur, {{proMonth}} in 30 dae."
+    },
+    "analytics": {
+      "name": "Gevorderde tipsterontledings: eenhede, ROI en wenkoers volgens mark, sport en kansreeks",
+      "payg": "{{cost}} krediete maak een tipster vir die dag oop.",
+      "pro": "Ingesluit vir elke tipster."
+    },
+    "adFree": {
+      "name": "Advertensievrye blaai",
+      "payg": "Nie met krediete beskikbaar nie.",
+      "pro": "Geen geborgde baniere, vennootskakels of tussenskerms nie."
+    },
+    "badge": {
+      "name": "Pro-kenteken",
+      "payg": "Nie met krediete beskikbaar nie.",
+      "pro": "Op jou profiel gewys."
+    },
+    "support": {
+      "name": "Tipster-ondersteuningsekstras",
+      "payg": "Nie met krediete beskikbaar nie.",
+      "pro": "Ondersteun tot 10 tipsters gelyktydig en hou 100% van die PuntPoints wat ondersteuners stuur (10% platformfooi op die gratis plan). Punte, nie kontant nie."
+    },
+    "whatsapp": {
+      "name": "WhatsApp-kennisgewings",
+      "payg": "Nie met krediete beskikbaar nie.",
+      "pro": "Kom binnekort: waarskuwings wat jy kies."
+    }
+  }
 }

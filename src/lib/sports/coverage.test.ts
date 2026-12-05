@@ -13,7 +13,15 @@ describe("football coverage registry", () => {
   });
 
   it("keeps the launch set equal to the launch standings set, in order", () => {
-    expect(competitionsIn("launch")).toEqual([...STANDINGS_LAUNCH_KEYS]);
+    expect(competitionsIn("launch", Date.parse("2026-12-10T12:00:00+02:00"))).toEqual([
+      ...STANDINGS_LAUNCH_KEYS,
+    ]);
+  });
+
+  it("adds the Carling Knockout on 11 December", () => {
+    expect(competitionsIn("launch", Date.parse("2026-12-11T00:00:00+02:00"))).toContain(
+      "carling-ko",
+    );
   });
 
   it("marks a competition as read by PFIE exactly when it has PFIE sources", () => {

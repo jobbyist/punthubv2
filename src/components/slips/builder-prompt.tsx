@@ -2,7 +2,6 @@ import { Sparkles, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { useSession } from "@/components/session";
 import { BuilderDrawer } from "@/components/slips/betslip-builder";
 import { Button } from "@/components/ui/button";
 import { useUserContext } from "@/components/user-context";
@@ -19,7 +18,7 @@ const SCROLL_AFTER = 900;
 
 /**
  * Opens the Betslip Builder from where members are choosing matches. The wording follows what we know about the
- * member (the match on screen, Puntr Pro, credit balance). Nothing shows before release (admins excepted), during
+ * member (the match on screen, Puntr Pro, credit balance). Nothing shows before release, during
  * a break, or for the rest of a day on which it was closed. Events are sent only with analytics consent.
  */
 export function BuilderPrompt({
@@ -34,7 +33,6 @@ export function BuilderPrompt({
   className?: string;
 }) {
   const { t } = useTranslation("slips");
-  const { isAdmin } = useSession();
   const ctx = useUserContext();
   const [released, setReleased] = useState(false);
   const [signals, setSignals] = useState<MemberSignals | null>(null);
@@ -69,7 +67,7 @@ export function BuilderPrompt({
   // A signed-in member sees nothing until we know they are not on a break.
   const allowed =
     ctx.ready &&
-    (released || isAdmin) &&
+    released &&
     (!ctx.isSignedIn || (signals !== null && !signals.onBreak));
   const visible = allowed && !ctx.isDismissed(dismissId) && (variant === "card" || scrolled);
   const key = builderPromptKey(placement, signals);

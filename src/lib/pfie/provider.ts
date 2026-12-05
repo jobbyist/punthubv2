@@ -50,6 +50,7 @@ interface CompetitionSources {
  */
 export const HOME_ZONES: Partial<Record<CompetitionKey, string>> = {
   psl: "Africa/Johannesburg",
+  "carling-ko": "Africa/Johannesburg",
   nedbank: "Africa/Johannesburg",
   "sa-championship": "Africa/Johannesburg",
   epl: "Europe/London",
@@ -98,6 +99,18 @@ export const PFIE_SOURCES: Partial<Record<CompetitionKey, CompetitionSources>> =
     queries: {
       fixtures: ["Betway Premiership fixtures this week", "PSL fixtures kick-off times"],
       results: ["Betway Premiership results", "PSL results full time scores"],
+    },
+  },
+  "carling-ko": {
+    official: ["psl.co.za"],
+    // Search only: a knockout cup with few matches.
+    pages: { fixtures: [], results: [] },
+    queries: {
+      fixtures: [
+        "Carling Knockout final Orlando Pirates v Kaizer Chiefs kick-off time SAST",
+        "Carling Knockout Cup fixtures kick-off times",
+      ],
+      results: ["Carling Knockout results", "Carling Knockout final full time score"],
     },
   },
   epl: {
@@ -793,7 +806,8 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
     return activeCompetitions().filter(
       (c) =>
         c.sport === "soccer" &&
-        isPfieLaunchCompetition(c.key) &&
+        // Settlement checks cover every competition that has open picks or duels, listed for launch or not.
+        (opts?.priority || isPfieLaunchCompetition(c.key)) &&
         PFIE_SOURCES[c.key] &&
         (!opts?.only || opts.only.includes(c.key)),
     );

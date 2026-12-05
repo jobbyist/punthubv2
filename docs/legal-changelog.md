@@ -4,6 +4,12 @@
 - **Pages:** `/privacy` (English and Afrikaans). `/terms`, `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
 - **Review `[attorney review]`:** (1) the Programme Terms PDF (`src/lib/ambassadors/library-files/Puntr_Ambassador_Programme_Terms.pdf`); (2) retention of payout and audit records; (3) Afrikaans.
 
+## 5 December 2026: NO PUNT INTENDED timing and admin email (Cookies page text)
+
+- **What changed:** the pop-up now opens only for signed-in members who finished sign-up, followed a team, made a pick and have visited at least five separate times. `puntr:npi` also counts those visits. Each new waiting-list address is emailed to admin@puntr.co.za through Resend (existing processor).
+- **Pages:** `/cookies`.
+- **Review `[attorney review]`:** whether `/privacy` should mention the internal email copy of a waiting-list address and its retention in that mailbox.
+
 ## 2026-12-05: ambassador discount codes (Terms and Privacy 2026-12-05-discount)
 
 - **What changed:** 25% off the first monthly Puntr Pro payment with an ambassador code, one per member, limited redemptions (checked by the server). Using a code attributes an unreferred member to that ambassador once payment is verified. The code and discounted amount are recorded.

@@ -9,7 +9,6 @@ import { headT } from "@/lib/i18n/head";
 import { getPuntAiStatus } from "@/lib/punt-ai-member.functions";
 import { SLIP_AI_CREDITS } from "@/lib/slips/limits";
 import { BetslipBuilder } from "@/components/slips/betslip-builder";
-import { useSession } from "@/components/session";
 import { BUILDER, builderReleased } from "@/lib/slips/builder";
 import { useEffect, useState } from "react";
 
@@ -71,12 +70,10 @@ function ToolsPage() {
   const { t } = useTranslation("pages");
   const ai = useAsync(() => getPuntAiStatus(), []);
   const chatOn = ai.data?.enabled !== false;
-  const { isAdmin } = useSession();
   // Set after mount so the server and first client render match.
   const [released, setReleased] = useState(false);
   useEffect(() => setReleased(builderReleased(Date.now())), []);
-  // Admins can test the builder before release; the server applies the same rule.
-  const builderOn = released || isAdmin;
+  const builderOn = released;
   return (
     <AppShell>
       <div className="mx-auto max-w-[1100px] py-4 sm:py-8">
@@ -94,8 +91,8 @@ function ToolsPage() {
           </div>
           <PageArt kind="radar" className="hidden h-44 w-72 shrink-0 md:block" />
         </div>
-        <div className="mt-9 grid gap-4 md:grid-cols-3">
-          {TOOLS.map((tool) => (
+        <div className="mt-9 grid gap-4 md:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))]">
+          {TOOLS.filter((tool) => tool.key !== "builder" || released).map((tool) => (
             <article
               key={tool.key}
               className="card-surface card-interactive flex h-full flex-col p-5 sm:p-6"

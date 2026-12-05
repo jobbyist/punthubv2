@@ -26,6 +26,7 @@ const SHORT: Record<string, string> = {
   "saudi-pro": "SPL",
   nedbank: "NED",
   mtn8: "MTN8",
+  "carling-ko": "CKO",
   "sa-championship": "MFC",
   "caf-cl": "CAF",
   "caf-cc": "CAFCC",
@@ -40,6 +41,7 @@ const TONE: Record<string, CompetitionTone> = {
   psl: "primary",
   nedbank: "primary",
   mtn8: "primary",
+  "carling-ko": "primary",
   "sa-championship": "primary",
   "bafana-friendlies": "primary",
   afcon: "primary",
@@ -79,6 +81,7 @@ const REGION: Record<string, CompetitionRegion> = {
   psl: "sa",
   nedbank: "sa",
   mtn8: "sa",
+  "carling-ko": "sa",
   "sa-championship": "sa",
   "bafana-friendlies": "sa",
   epl: "england",
@@ -138,6 +141,7 @@ function initials(name: string): string {
 /** Competitions PFIE fetches (kept equal to the keys of PFIE_SOURCES by a test), in display order. */
 export const TRACKED_COMPETITIONS = [
   "psl",
+  "carling-ko",
   "nedbank",
   "sa-championship",
   "bafana-friendlies",

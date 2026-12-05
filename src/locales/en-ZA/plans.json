@@ -38,5 +38,52 @@
     "payg": "Pay-As-You-Go: you have {{balance}} credits. An AI read uses {{cost}}.",
     "free": "You need Puntr Pro or at least {{cost}} credits to paste or photograph a slip."
   },
-  "seePricing": "See pricing"
+  "seePricing": "See pricing",
+  "catalog": {
+    "puntAi": {
+      "name": "PUNT AI answers",
+      "payg": "{{cost}} credits an answer ({{founding}} from free Founding credits). Fair use: {{paygDay}} a day, {{paygMonth}} a month.",
+      "pro": "Included. Fair use: {{proDay}} a day, {{proMonth}} a month, shared with match write-ups."
+    },
+    "writeup": {
+      "name": "PUNT AI match write-ups",
+      "payg": "{{cost}} credits per match ({{founding}} from free Founding credits), kept for that match. Counts towards the PUNT AI fair-use limit.",
+      "pro": "Included. Counts towards your PUNT AI fair-use limit of {{proDay}} a day, {{proMonth}} a month."
+    },
+    "slipRead": {
+      "name": "AI betslip reads (paste or photo)",
+      "payg": "{{cost}} credits a successful read. Fair use: {{paygDay}} in 24 hours.",
+      "pro": "Included. Fair use: {{proDay}} in 24 hours."
+    },
+    "builder": {
+      "name": "Betslip Builder analysis",
+      "payg": "{{cost}} credits a successful analysis. Fair use: {{paygDay}} in 24 hours.",
+      "pro": "Included. Fair use: {{proDay}} in 24 hours, {{proMonth}} in 30 days."
+    },
+    "analytics": {
+      "name": "Advanced tipster analytics: units, ROI and win rate by market, sport and odds range",
+      "payg": "{{cost}} credits opens one tipster for the day.",
+      "pro": "Included for every tipster."
+    },
+    "adFree": {
+      "name": "Ad-free browsing",
+      "payg": "Not available with credits.",
+      "pro": "No sponsored banners, partner links or interstitials."
+    },
+    "badge": {
+      "name": "Pro badge",
+      "payg": "Not available with credits.",
+      "pro": "Shown on your profile."
+    },
+    "support": {
+      "name": "Tipster Support extras",
+      "payg": "Not available with credits.",
+      "pro": "Back up to 10 tipsters at once and keep 100% of the PuntPoints supporters send you (10% platform fee on the free plan). Points, not cash."
+    },
+    "whatsapp": {
+      "name": "WhatsApp notifications",
+      "payg": "Not available with credits.",
+      "pro": "Coming soon: alerts you choose."
+    }
+  }
 }

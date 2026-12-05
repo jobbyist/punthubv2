@@ -9,6 +9,7 @@
  *  - post-launch: PFIE already reads them, but they are not part of the launch promise yet.
  *  - planned: in the registry only; no PFIE sources yet, so nothing is fetched.
  */
+import { isPfieLaunchCompetition, PFIE_ADDITIONS } from "@/lib/pfie/launch-scope";
 import { competitionMeta, type CompetitionRegion } from "@/lib/match/competition-meta";
 import { STANDINGS_COMPETITIONS, STANDINGS_LAUNCH_KEYS } from "@/lib/pfie/standings";
 import { MARKETS_BY_SPORT, type Market } from "@/lib/picks";
@@ -22,6 +23,8 @@ export const COVERAGE_PHASES: readonly CoveragePhase[] = ["launch", "post-launch
 export const SOCCER_PHASE: Readonly<Partial<Record<CompetitionKey, CoveragePhase>>> = {
   // Launch 10, in the agreed priority order (same order as STANDINGS_LAUNCH_KEYS).
   psl: "launch",
+  // Cup added on 11 December 2026 (owner, 5 Dec); hidden until then.
+  "carling-ko": "launch",
   epl: "launch",
   championship: "launch",
   laliga: "launch",
@@ -64,11 +67,16 @@ export interface CoverageCompetition {
 }
 
 /** The football coverage list, phase by phase, built from the registries above. */
-export function soccerCoverage(): CoverageCompetition[] {
+export function soccerCoverage(now = Date.now()): CoverageCompetition[] {
   const order = new Map(COVERAGE_PHASES.map((p, i) => [p, i]));
   const keys = Object.keys(SOCCER_PHASE) as CompetitionKey[];
   return competitions
-    .filter((c) => c.sport === "soccer" && SOCCER_PHASE[c.key])
+    .filter(
+      (c) =>
+        c.sport === "soccer" &&
+        SOCCER_PHASE[c.key] &&
+        (!PFIE_ADDITIONS[c.key] || isPfieLaunchCompetition(c.key, now)),
+    )
     .map((c) => {
       const meta = competitionMeta(c.name);
       const standings = STANDINGS_COMPETITIONS[c.key];
@@ -93,8 +101,8 @@ export function soccerCoverage(): CoverageCompetition[] {
 export const LAUNCH_COMPETITION_KEYS: readonly CompetitionKey[] = STANDINGS_LAUNCH_KEYS;
 
 /** Competition keys in a phase. */
-export function competitionsIn(phase: CoveragePhase): CompetitionKey[] {
-  return soccerCoverage()
+export function competitionsIn(phase: CoveragePhase, now = Date.now()): CompetitionKey[] {
+  return soccerCoverage(now)
     .filter((c) => c.phase === phase)
     .map((c) => c.key);
 }

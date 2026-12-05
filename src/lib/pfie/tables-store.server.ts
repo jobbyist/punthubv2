@@ -61,7 +61,11 @@ export function createTablesStore(): TablesStore {
       if (error) throw new Error(`fixtures: ${error.message}`);
       const out = new Map<string, number>();
       for (const r of (data ?? []) as { competition: string; kickoff_at: string }[])
-        out.set(r.competition, Math.max(out.get(r.competition) ?? 0, Date.parse(r.kickoff_at)));
+        // Full time is about 110 minutes after kick-off; a table read before then cannot include the result.
+        out.set(
+          r.competition,
+          Math.max(out.get(r.competition) ?? 0, Date.parse(r.kickoff_at) + 110 * 60_000),
+        );
       return out;
     },
     async finishedFixtureCount(competition, from, to) {
