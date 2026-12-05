@@ -15,6 +15,7 @@ import {
   NEWSROOM_CATEGORIES,
   type NewsroomCategory,
 } from "@/lib/newsroom";
+import { coverSrc } from "@/lib/newsroom-layout";
 
 /** Articles revealed per step (owner: five at a time). */
 const STEP = 5;
@@ -61,6 +62,34 @@ export const Route = createFileRoute("/newsroom/")({
   },
   component: Newsroom,
 });
+
+/** Card cover. Hidden from assistive technology: the headline beside it carries the same link. */
+function Cover({
+  article,
+  eager = false,
+}: {
+  article: { slug: string; cover_image_url: string | null };
+  eager?: boolean;
+}) {
+  return (
+    <Link
+      to="/newsroom/$slug"
+      params={{ slug: article.slug }}
+      tabIndex={-1}
+      aria-hidden="true"
+      className="group block aspect-[1200/630] overflow-hidden border-b border-border bg-muted"
+    >
+      <img
+        src={coverSrc(article)}
+        alt=""
+        width={1200}
+        height={630}
+        loading={eager ? "eager" : "lazy"}
+        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none"
+      />
+    </Link>
+  );
+}
 
 function Newsroom() {
   const { t } = useTranslation("newsroom");
@@ -129,30 +158,33 @@ function Newsroom() {
         )}
 
         {featured && (
-          <article className="mt-10 border border-border p-6 sm:p-8">
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-              {t("featured")} · {t(`cat.${featured.category}`)}
-            </p>
-            <h2 className="mt-3 text-2xl sm:text-3xl">
+          <article className="mt-10 border border-border">
+            <Cover article={featured} eager />
+            <div className="p-6 sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+                {t("featured")} · {t(`cat.${featured.category}`)}
+              </p>
+              <h2 className="mt-3 text-2xl sm:text-3xl">
+                <Link
+                  to="/newsroom/$slug"
+                  params={{ slug: featured.slug }}
+                  className="hover:underline"
+                >
+                  {featured.title}
+                </Link>
+              </h2>
+              <p className="mt-3 max-w-[680px] text-muted-foreground">{featured.excerpt}</p>
+              <p className="mt-4 text-xs text-muted-foreground tnum">
+                {formatDate(featured.published_at)} · {t("by", { author: featured.author_name })}
+              </p>
               <Link
                 to="/newsroom/$slug"
                 params={{ slug: featured.slug }}
-                className="hover:underline"
+                className="mt-3 inline-block text-sm font-semibold text-primary hover:underline"
               >
-                {featured.title}
+                {t("readMore")}
               </Link>
-            </h2>
-            <p className="mt-3 max-w-[680px] text-muted-foreground">{featured.excerpt}</p>
-            <p className="mt-4 text-xs text-muted-foreground tnum">
-              {formatDate(featured.published_at)} · {t("by", { author: featured.author_name })}
-            </p>
-            <Link
-              to="/newsroom/$slug"
-              params={{ slug: featured.slug }}
-              className="mt-3 inline-block text-sm font-semibold text-primary hover:underline"
-            >
-              {t("readMore")}
-            </Link>
+            </div>
           </article>
         )}
 
@@ -173,23 +205,26 @@ function Newsroom() {
               }
               const a = entry.item;
               return (
-                <article key={a.id} className="flex flex-col border border-border p-5">
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-primary">
-                    {t(`cat.${a.category}`)}
-                  </p>
-                  <h3 className="mt-2 text-lg leading-snug">
-                    <Link
-                      to="/newsroom/$slug"
-                      params={{ slug: a.slug }}
-                      className="hover:underline"
-                    >
-                      {a.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-2 flex-1 text-sm text-muted-foreground">{a.excerpt}</p>
-                  <p className="mt-3 text-xs text-muted-foreground tnum">
-                    {formatDate(a.published_at)}
-                  </p>
+                <article key={a.id} className="flex flex-col border border-border">
+                  <Cover article={a} />
+                  <div className="flex flex-1 flex-col p-5">
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-primary">
+                      {t(`cat.${a.category}`)}
+                    </p>
+                    <h3 className="mt-2 text-lg leading-snug">
+                      <Link
+                        to="/newsroom/$slug"
+                        params={{ slug: a.slug }}
+                        className="hover:underline"
+                      >
+                        {a.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-2 flex-1 text-sm text-muted-foreground">{a.excerpt}</p>
+                    <p className="mt-3 text-xs text-muted-foreground tnum">
+                      {formatDate(a.published_at)}
+                    </p>
+                  </div>
                 </article>
               );
             })}
