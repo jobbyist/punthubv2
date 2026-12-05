@@ -25,6 +25,8 @@
     "src/components/punt-ai-feedback.tsx",
     "src/components/punt-ai-rating-reply.tsx",
     "src/components/admin/punt-ai-improvements.tsx",
+    "src/components/admin/ambassador-admin.tsx",
+    "src/components/ambassador/library.tsx",
     "src/components/match/ask-punt-ai.tsx",
     "src/components/admin/punt-ai-admin.tsx",
     "src/lib/punt-ai.functions.ts",

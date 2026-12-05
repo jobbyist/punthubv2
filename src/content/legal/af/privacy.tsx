@@ -184,6 +184,12 @@ const PURPOSES: [string, string, string, string][] = [
     "Terwyl jou rekening oop is; kommissierekords soos nodig vir rekeningkunde [attorney review]",
   ],
   [
+    "Ambassadeurprogram (goedgekeurde ambassadeurs)",
+    "Jou gekoppelde lidrekening, naam, e-pos, kodes, proeftydperk, teikens, geverifieerde aktiwiteit, kommissies, uitbetalingsbedrae en betalingsverwysings, 'n log van administratiewe veranderinge, en aanboordboodskappe met hul afleweringstatus. Programe-posse gaan deur Resend of Brevo. Jou eie naam, kodes en proefdatums word in jou kopie van programdokumente geskryf",
+    "Stappe vir, en uitvoering van, jou ambassadeurreëling; ons belang om bedrog te voorkom [attorney review]",
+    "Terwyl jy deelneem, en daarna soos nodig vir rekeningkunde en geskille [attorney review]",
+  ],
+  [
     "Uitnodigings",
     "'n Verwysingskode wat 'n nuwe lid koppel aan die lid wat hulle uitgenooi het, en of die nuwe lid 'n eerste keuse geplaas het",
     "Jou versoek (deur 'n uitnodigingskakel te gebruik)",
@@ -238,8 +244,8 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 5 Desember 2026 (weergawe 2026-12-05-betslip-builder).
-          Konsep wat op hersiening deur 'n prokureur wag.
+          <strong>Laas bygewerk:</strong> 5 Desember 2026 (weergawe 2026-12-05-programme). Konsep wat
+          op hersiening deur 'n prokureur wag.
         </p>
 
         <section>

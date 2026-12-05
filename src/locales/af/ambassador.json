@@ -7,7 +7,7 @@
   "tagline": "Predict smarter. Prove it.",
   "loading": "Jou paneelbord laai…",
   "error": "Die paneelbord kon nie laai nie. Probeer asseblief weer.",
-  "notAmbassador": "Hierdie rekening is nie aan 'n goedgekeurde ambassadeur gekoppel nie. Kontak support@puntr.co.za.",
+  "notAmbassador": "Hierdie rekening is nie aan 'n goedgekeurde ambassadeur gekoppel nie. Kontak partners@puntr.co.za.",
   "nav": {
     "label": "Paneelbord-afdelings",
     "overview": "Oorsig",
@@ -73,7 +73,11 @@
       "rejected": "Afgekeur"
     },
     "line": "{{rate}}% van {{revenue}}",
-    "payoutMinimum": "Die minimum uitbetaling is {{amount}}. 'n Uitbetalingskedule is nog nie bevestig nie."
+    "payoutMinimum": "Die minimum uitbetaling is {{amount}}. 'n Uitbetalingskedule is nog nie bevestig nie.",
+    "payouts": "Uitbetalingsgeskiedenis",
+    "noPayouts": "Nog geen uitbetalings aangeteken nie.",
+    "schedule": "Uitbetalingskedule: {{schedule}}",
+    "minimumOnly": "Die minimum uitbetaling is {{amount}}."
   },
   "performance": {
     "note": "Dit is teikens en aktiwiteitsmates, getel uit geverifieerde aktiwiteit. Om een te mis, skors jou nie outomaties nie.",
@@ -87,14 +91,10 @@
     "pro": "Pro-omskakelings",
     "progress": "{{actual}} van {{target}} ({{percent}}%)"
   },
-  "toolkit": {
-    "soon": "Handelsmerkgrafika en onderskrifte word nog voorberei. Gebruik intussen jou verwysingskakel hierbo."
-  },
-  "docs": {
-    "soon": "Jou programdokumente word nog voorberei en sal hier verskyn."
-  },
   "support": {
-    "body": "Vrae oor jou verwysings of kommissie: support@puntr.co.za."
+    "body": "Programvrae: partners@puntr.co.za of WhatsApp +27 68 020 0749.",
+    "email": "E-pos vennote",
+    "whatsapp": "WhatsApp vennote"
   },
   "profile": {
     "title": "Jou profiel",
@@ -117,5 +117,148 @@
     "demo": "Demo-ambassadeur. Hierdie syfers kom slegs van toetsaktiwiteit en word nooit uitbetaal nie.",
     "denied": "Hierdie voorskou is slegs vir administrateurs."
   },
-  "discountNote": "25% af op die eerste Puntr Pro-maand. Kommissie word bereken op die bedrag wat werklik betaal is."
+  "discountNote": "25% af op die eerste Puntr Pro-maand. Kommissie word bereken op die bedrag wat werklik betaal is.",
+  "library": {
+    "preview": "Bekyk",
+    "download": "Laai af",
+    "share": "Deel",
+    "working": "Besig…",
+    "failed": "Die lêer kon nie oopmaak nie. Probeer weer.",
+    "size": "{{kb}} KB",
+    "updated": "Bygewerk {{date}}",
+    "personal": "Vir jou verpersoonlik",
+    "assigned": "Veldtogmateriaal van Puntr",
+    "note": "Dokumente en grafika is in Engels.",
+    "category": {
+      "start": "Aan die begin",
+      "programme": "Programdokumente",
+      "commission": "Kommissie en verdienste",
+      "referral": "Oor verwysings",
+      "brand": "Handelsmerkriglyne",
+      "materials": "Bemarkingsmateriaal",
+      "campaign": "Veldtoghulpbronne"
+    },
+    "item": {
+      "handbook": {
+        "name": "Ambassadeurshandleiding",
+        "about": "Jou verwelkoming en die hele program op een plek."
+      },
+      "faq": {
+        "name": "Vrae en ondersteuning",
+        "about": "Vinnige antwoorde en waar om te vra."
+      },
+      "productOverview": {
+        "name": "Produkoorsig",
+        "about": "Wat lede vandag kan gebruik."
+      },
+      "terms": {
+        "name": "Programbepalings (konsep)",
+        "about": "Konsep wat op regshersiening wag."
+      },
+      "commission": {
+        "name": "Kommissie en verdienste",
+        "about": "Hoe kommissie bereken en goedgekeur word."
+      },
+      "referralGuide": {
+        "name": "Verwysing en opsporing",
+        "about": "Jou skakel, jou kode en hoe toeskrywing werk."
+      },
+      "brand": {
+        "name": "Handelsmerkriglyne",
+        "about": "Logo, kleure, lettertipe, stem en vereiste bewoording."
+      },
+      "promoKit": {
+        "name": "Promosiepakket",
+        "about": "Verkoopspunte, jou aanbod en gereed teks."
+      },
+      "playbook": {
+        "name": "Sosialemedia-speelboek",
+        "about": "Byskrifte, boodskappe, video-idees en gemeenskapsvrae."
+      },
+      "instagramSquare": {
+        "name": "Instagram-vierkant",
+        "about": "1080 × 1080-plasing."
+      },
+      "instagramStory": {
+        "name": "Instagram Story",
+        "about": "1080 × 1920-storie."
+      },
+      "whatsapp": {
+        "name": "WhatsApp-grafika",
+        "about": "1080 × 1080 vir geselsies en status."
+      },
+      "x": {
+        "name": "X-grafika",
+        "about": "1600 × 900 vir plasings."
+      },
+      "campaignBrief": {
+        "name": "Veldtogopdrag",
+        "about": "Die stigtersgemeenskap-veldtog."
+      },
+      "community": {
+        "name": "Gemeenskapsaankondiging",
+        "about": "Stel jouself en die gemeenskap voor."
+      },
+      "pro": {
+        "name": "Puntr Pro-grafika",
+        "about": "Wat Puntr Pro insluit."
+      },
+      "referralCampaign": {
+        "name": "Verwysingsveldtog-grafika",
+        "about": "Jou verwysingskode word bygevoeg wanneer jy dit aflaai."
+      }
+    }
+  },
+  "copy": {
+    "title": {
+      "captions": "Sosiale byskrifte",
+      "whatsapp": "WhatsApp-boodskappe",
+      "video": "Video-idees",
+      "community": "Gemeenskapsvrae",
+      "conversion": "Opvolgboodskappe"
+    },
+    "copy": "Kopieer teks",
+    "noLink": "[jou skakel]",
+    "noCode": "[jou kode]",
+    "captions": [
+      "Predict smarter. Prove it. Plaas jou sokkervoorspelling voor die afskop en laat jou rekord praat. Ek is 'n Puntr-ambassadeur en verdien kommissie. {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
+      "Elke keuse sluit voor die afskop en word ná 'n geverifieerde uitslag gegradeer. Sien jou eie rekord op Puntr. {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
+      "Menings is maklik. 'n Openbare rekord is moeiliker. Bou joune op Puntr. {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
+      "'n Nuwe weeklikse ranglys begin elke Maandag op Puntr. 10 afgehandelde keuses om te kwalifiseer. {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
+      "Daag 'n ander voorspeller uit tot 'n Duel oor 'n komende wedstryd. {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
+      "Eenhede, ROI en steekproefgrootte, alles openbaar. So werk Puntr-rekords. {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
+      "Gesels sokker met mense wat hul keuses op rekord plaas. {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
+      "PUNT AI is Puntr se sokkernavorsingsassistent en wys sy bronne. {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
+      "Sluit met my skakel by die gemeenskap aan en plaas jou eerste keuse op rekord. {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
+      "Sluit met my skakel aan en plaas jou eerste keuse voor die afskop. {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008."
+    ],
+    "whatsapp": [
+      "Hallo! Ek is 'n Puntr-ambassadeur. Puntr hou 'n openbare rekord van sokkerkeuses. Kyk gerus: {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
+      "Kies jy 'n uitslag dié naweek? Plaas dit op Puntr voor die afskop en sien hoe dit gegradeer word. {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
+      "Puntr is nie 'n beroepswedder nie. Dit neem geen weddenskappe nie. Dit volg sokkervoorspellings openlik. {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
+      "Oorweeg jy Puntr Pro? Kode {{code}} gee 'n nuwe intekenaar 25% af op die eerste maand. {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
+      "Ons groep kan rekords op Puntr se weeklikse ranglys vergelyk. Sluit hier aan: {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008."
+    ],
+    "video": [
+      "Skermopname: plaas 'n keuse en wys hoe dit voor die afskop sluit. Eindig met {{link}}.",
+      "30 sekondes: hoe om 'n openbare rekord te lees (eenhede, ROI, steekproefgrootte).",
+      "Wedstryddag: een wedstryd, jou siening, en hoekom 'n klein steekproef min bewys.",
+      "Wys hoe 'n Duel werk, van uitdaging tot gegradeerde uitslag.",
+      "Vra PUNT AI 'n sokkervraag en wys waar sy bronne verskyn."
+    ],
+    "community": [
+      "Oor watter wedstryd dié naweek is jy die onsekerste, en hoekom?",
+      "Waarna kyk jy eerste: vorm, beserings of onderlinge uitslae?",
+      "Hoeveel afgehandelde keuses voordat jy iemand se rekord vertrou?",
+      "Wie sou jy dié week tot 'n Duel uitdaag?",
+      "Wat het jou laaste verkeerde keuse jou geleer?"
+    ],
+    "conversion": [
+      "As jy jou keuses op rekord wil hê, kan jy hier aansluit: {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
+      "Gratis om aan te sluit. Plaas 'n keuse wanneer jy gereed is: {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
+      "Puntr Pro is opsioneel. Nuwe intekenare kry 25% af op die eerste maand met {{code}}, daarna R99 per maand. Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
+      "Ek wys jou graag hoe keuses en rekords werk. Begin hier: {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
+      "Geen druk nie. As dit nie vir jou is nie, is dit reg. Die skakel as jy dit wil hê: {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008."
+    ]
+  }
 }

@@ -4,10 +4,12 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AccountPage, RequireMember } from "@/components/account-gate";
+import { AmbassadorLibrary } from "@/components/ambassador/library";
 import { RgNotice } from "@/components/rg-notice";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
+import { PARTNERS_EMAIL, PARTNERS_WHATSAPP } from "@/lib/ambassadors/library";
 import { money } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
 
@@ -67,6 +69,8 @@ type Dashboard = {
     status: string;
     referral: string | null;
   }[];
+  payoutSchedule?: string | null;
+  payouts?: { amount: number; reference: string; createdAt: string }[];
   progress: {
     goals: Record<string, number>;
     contributions: number;
@@ -376,9 +380,11 @@ function AmbassadorDashboard() {
             })}
           </p>
           <p className="text-xs text-muted-foreground">
-            {minimum
-              ? t("earnings.payoutMinimum", { amount: money(minimum) })
-              : t("earnings.payout")}
+            {data.payoutSchedule
+              ? `${minimum ? `${t("earnings.minimumOnly", { amount: money(minimum) })} ` : ""}${t("earnings.schedule", { schedule: data.payoutSchedule })}`
+              : minimum
+                ? t("earnings.payoutMinimum", { amount: money(minimum) })
+                : t("earnings.payout")}
           </p>
           <ul className="divide-y divide-border text-sm">
             {data.commissions.map((c, i) => (
@@ -404,6 +410,18 @@ function AmbassadorDashboard() {
             ))}
             {!data.commissions.length && <li className="py-2">{t("none")}</li>}
           </ul>
+          <h3 className="font-bold">{t("earnings.payouts")}</h3>
+          <ul className="divide-y divide-border text-sm">
+            {(data.payouts ?? []).map((p) => (
+              <li key={p.reference} className="flex flex-wrap justify-between gap-2 py-2">
+                <span>
+                  {day(p.createdAt)} · {p.reference}
+                </span>
+                <strong className="tabular-nums">{money(Number(p.amount))}</strong>
+              </li>
+            ))}
+            {!data.payouts?.length && <li className="py-2">{t("earnings.noPayouts")}</li>}
+          </ul>
         </Section>
         <Section id="performance" title={t("nav.performance")}>
           <p className="text-xs text-muted-foreground">{t("performance.note")}</p>
@@ -425,13 +443,40 @@ function AmbassadorDashboard() {
           </ul>
         </Section>
         <Section id="toolkit" title={t("nav.toolkit")}>
-          <p className="text-sm">{t("toolkit.soon")}</p>
+          <p className="text-xs text-muted-foreground">{t("library.note")}</p>
+          <AmbassadorLibrary
+            section="toolkit"
+            preview={preview}
+            code={code}
+            discount={profile.discountCode}
+            link={link}
+          />
         </Section>
         <Section id="documentation" title={t("nav.documentation")}>
-          <p className="text-sm">{t("docs.soon")}</p>
+          <AmbassadorLibrary
+            section="documentation"
+            preview={preview}
+            code={code}
+            discount={profile.discountCode}
+            link={link}
+          />
         </Section>
         <Section id="support" title={t("nav.support")}>
           <p className="text-sm">{t("support.body")}</p>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild variant="outline">
+              <a href={`mailto:${PARTNERS_EMAIL}`}>{t("support.email")}</a>
+            </Button>
+            <Button asChild variant="outline">
+              <a
+                href={`https://wa.me/${PARTNERS_WHATSAPP.replace(/\D/g, "")}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t("support.whatsapp")}
+              </a>
+            </Button>
+          </div>
         </Section>
         <RgNotice />
       </div>

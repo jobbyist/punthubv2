@@ -7,6 +7,7 @@ export const EMAILS = [
   { key: "purchase_receipt", group: "account", name: "Purchase receipt with PDF" },
   { key: "outbox_message", group: "account", name: "Admin messages and account notices (queue)" },
   { key: "feedback_update", group: "account", name: "Feedback status update" },
+  { key: "ambassador_update", group: "account", name: "Brand ambassador onboarding and updates" },
   { key: "annual_pass_confirmation", group: "annualPass", name: "Annual Pass payment link" },
   { key: "annual_pass_reminder", group: "annualPass", name: "Annual Pass reminder" },
   { key: "annual_pass_expired", group: "annualPass", name: "Annual Pass reservation expired" },

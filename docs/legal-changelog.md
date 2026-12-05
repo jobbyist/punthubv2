@@ -1,3 +1,9 @@
+## 2026-12-05: ambassador programme administration, documents and messages (Privacy 2026-12-05-programme)
+
+- **What changed:** approved ambassadors get a private document library (their name, codes and trial dates written into their copy), campaign materials, payout history, in-app notifications and, once the owner switches them on, programme emails (Resend or Brevo). Administrators get approval, suspension, review, adjustments, payout records, exports and an audit log. The Ambassador Programme Terms PDF is a draft marked as not yet reviewed.
+- **Pages:** `/privacy` (English and Afrikaans). `/terms`, `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** (1) the Programme Terms PDF (`src/lib/ambassadors/library-files/Puntr_Ambassador_Programme_Terms.pdf`); (2) retention of payout and audit records; (3) Afrikaans.
+
 ## 2026-12-05: ambassador discount codes (Terms and Privacy 2026-12-05-discount)
 
 - **What changed:** 25% off the first monthly Puntr Pro payment with an ambassador code, one per member, limited redemptions (checked by the server). Using a code attributes an unreferred member to that ambassador once payment is verified. The code and discounted amount are recorded.

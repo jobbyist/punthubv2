@@ -7,7 +7,7 @@
   "tagline": "Predict smarter. Prove it.",
   "loading": "Loading your dashboard…",
   "error": "The dashboard could not be loaded. Please try again.",
-  "notAmbassador": "This account is not linked to an approved ambassador. Contact support@puntr.co.za.",
+  "notAmbassador": "This account is not linked to an approved ambassador. Contact partners@puntr.co.za.",
   "nav": {
     "label": "Dashboard sections",
     "overview": "Overview",
@@ -73,7 +73,11 @@
       "rejected": "Rejected"
     },
     "line": "{{rate}}% of {{revenue}}",
-    "payoutMinimum": "The minimum payout is {{amount}}. A payout schedule has not been confirmed yet."
+    "payoutMinimum": "The minimum payout is {{amount}}. A payout schedule has not been confirmed yet.",
+    "payouts": "Payout history",
+    "noPayouts": "No payouts recorded yet.",
+    "schedule": "Payout schedule: {{schedule}}",
+    "minimumOnly": "The minimum payout is {{amount}}."
   },
   "performance": {
     "note": "These are targets and activity measures, counted from verified activity. Missing one does not suspend you automatically.",
@@ -87,14 +91,10 @@
     "pro": "Pro conversions",
     "progress": "{{actual}} of {{target}} ({{percent}}%)"
   },
-  "toolkit": {
-    "soon": "Branded graphics and captions are still being prepared. Use your referral link above in the meantime."
-  },
-  "docs": {
-    "soon": "Your programme documents are still being prepared and will appear here."
-  },
   "support": {
-    "body": "Questions about your referrals or commission: support@puntr.co.za."
+    "body": "Programme questions: partners@puntr.co.za or WhatsApp +27 68 020 0749.",
+    "email": "Email partners",
+    "whatsapp": "WhatsApp partners"
   },
   "profile": {
     "title": "Your profile",
@@ -117,5 +117,148 @@
     "demo": "Demo ambassador. These figures come from test activity only and are never paid out.",
     "denied": "This preview is for administrators only."
   },
-  "discountNote": "25% off the first Puntr Pro month. Commission is calculated on the amount actually paid."
+  "discountNote": "25% off the first Puntr Pro month. Commission is calculated on the amount actually paid.",
+  "library": {
+    "preview": "Preview",
+    "download": "Download",
+    "share": "Share",
+    "working": "Working…",
+    "failed": "That file could not be opened. Please try again.",
+    "size": "{{kb}} KB",
+    "updated": "Updated {{date}}",
+    "personal": "Personalised for you",
+    "assigned": "Campaign materials from Puntr",
+    "note": "Documents and graphics are in English.",
+    "category": {
+      "start": "Getting Started",
+      "programme": "Programme Documentation",
+      "commission": "Commission and Earnings",
+      "referral": "Referral Education",
+      "brand": "Brand Guidelines",
+      "materials": "Marketing Materials",
+      "campaign": "Campaign Resources"
+    },
+    "item": {
+      "handbook": {
+        "name": "Ambassador Handbook",
+        "about": "Your welcome and the whole programme in one place."
+      },
+      "faq": {
+        "name": "FAQ and Support Guide",
+        "about": "Quick answers and where to ask."
+      },
+      "productOverview": {
+        "name": "Product Overview",
+        "about": "What members can use today."
+      },
+      "terms": {
+        "name": "Programme Terms (draft)",
+        "about": "Draft awaiting legal review."
+      },
+      "commission": {
+        "name": "Commission and Earnings Guide",
+        "about": "How commission is worked out and approved."
+      },
+      "referralGuide": {
+        "name": "Referral and Tracking Guide",
+        "about": "Your link, your code and how attribution works."
+      },
+      "brand": {
+        "name": "Brand Guidelines",
+        "about": "Logo, colours, type, voice and required wording."
+      },
+      "promoKit": {
+        "name": "Promotional Kit",
+        "about": "Selling points, your offer and ready-to-use copy."
+      },
+      "playbook": {
+        "name": "Social Media Playbook",
+        "about": "Captions, messages, video ideas and community prompts."
+      },
+      "instagramSquare": {
+        "name": "Instagram square",
+        "about": "1080 × 1080 post."
+      },
+      "instagramStory": {
+        "name": "Instagram Story",
+        "about": "1080 × 1920 story."
+      },
+      "whatsapp": {
+        "name": "WhatsApp graphic",
+        "about": "1080 × 1080 for chats and status."
+      },
+      "x": {
+        "name": "X graphic",
+        "about": "1600 × 900 for posts."
+      },
+      "campaignBrief": {
+        "name": "Campaign Brief",
+        "about": "The founding community campaign."
+      },
+      "community": {
+        "name": "Community announcement",
+        "about": "Introduce yourself and the community."
+      },
+      "pro": {
+        "name": "Puntr Pro graphic",
+        "about": "What Puntr Pro includes."
+      },
+      "referralCampaign": {
+        "name": "Referral campaign graphic",
+        "about": "Your referral code is added when you download it."
+      }
+    }
+  },
+  "copy": {
+    "title": {
+      "captions": "Social captions",
+      "whatsapp": "WhatsApp messages",
+      "video": "Video concepts",
+      "community": "Community prompts",
+      "conversion": "Follow-up messages"
+    },
+    "copy": "Copy text",
+    "noLink": "[your link]",
+    "noCode": "[your code]",
+    "captions": [
+      "Predict smarter. Prove it. Post your football pick before kick-off and let your record speak. I'm a Puntr ambassador and earn commission. {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
+      "Every pick locks before kick-off and is graded after a verified result. See your own record on Puntr. {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
+      "Opinions are easy. A public record is harder. Build yours on Puntr. {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
+      "A new weekly leaderboard starts every Monday on Puntr. 10 settled picks to qualify. {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
+      "Challenge another tipster to a Duel on an upcoming match. {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
+      "Units, ROI and sample size, all public. That's how Puntr records work. {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
+      "Talk football with people who put their picks on record. {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
+      "PUNT AI is Puntr's football research assistant and shows its sources. {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
+      "Join the community with my link and put your first pick on record. {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
+      "Join with my link and post your first pick before kick-off. {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008."
+    ],
+    "whatsapp": [
+      "Hi! I'm a Puntr ambassador. Puntr keeps a public record of football picks. Have a look: {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
+      "Picking a result this weekend? Post it on Puntr before kick-off and see it graded. {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
+      "Puntr is not a bookmaker. It takes no bets. It tracks football predictions publicly. {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
+      "Thinking about Puntr Pro? Code {{code}} gives a new subscriber 25% off the first month. {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
+      "Our group can compare records on Puntr's weekly leaderboard. Join here: {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008."
+    ],
+    "video": [
+      "Screen recording: post a pick, show it locking before kick-off. End card with {{link}}.",
+      "30 seconds: how to read a public record (units, ROI, sample size).",
+      "Matchday talk: one match, your view, why a small sample proves little.",
+      "Show how a Duel works from challenge to graded result.",
+      "Ask PUNT AI a football question and show where its sources appear."
+    ],
+    "community": [
+      "Which match this weekend are you most unsure about, and why?",
+      "What do you look at first: form, injuries or head-to-head?",
+      "How many settled picks before you trust someone's record?",
+      "Who would you challenge to a Duel this week?",
+      "What did your last wrong pick teach you?"
+    ],
+    "conversion": [
+      "If you want your picks on record, you can join here: {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
+      "Free to join. Post a pick when you're ready: {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
+      "Puntr Pro is optional. New subscribers get 25% off the first month with {{code}}, then R99 a month. Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
+      "Happy to show you how picks and records work. Start here: {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
+      "No pressure. If it isn't for you, that's fine. The link if you want it: {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008."
+    ]
+  }
 }
