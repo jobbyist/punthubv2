@@ -720,7 +720,8 @@ Five partner documents (delivered privately, not in the repo) and the implementa
 - [x] Share image carries the Puntr logo
 - [x] Quality checklist in Admin > PUNT AI, linked to stored answers
 - [x] Founding rate notice: pop-up and bell to Founding Members
-- [ ] Founding rate notice email: awaiting owner approval
+- [x] Founding rate notice email sent to 17 Founding Members (5 Dec)
+- [x] 1.3.0 (beta) release email sent to 29 members (5 Dec)
 - [x] 1.3.1 promo reel (answer scene is a labelled example with made-up teams)
 - [x] 1.3.1 release scheduled for Fri 11 Dec 12:00 SAST: version number, Newsroom article, pop-up
 - [x] 1.3.1 release email approved and queued for Fri 11 Dec 12:00 SAST
