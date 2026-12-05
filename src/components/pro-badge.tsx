@@ -1,5 +1,7 @@
 import { useTranslation } from "react-i18next";
 
+import { AiTag } from "@/components/ai-tag";
+
 export function ProBadge({ aiParticipant = false }: { aiParticipant?: boolean }) {
   const { t } = useTranslation("common");
   return (
@@ -10,9 +12,7 @@ export function ProBadge({ aiParticipant = false }: { aiParticipant?: boolean })
       >
         {t("proBadge")}
       </span>
-      {aiParticipant ? (
-        <span className="text-[10px] font-medium text-muted-foreground">{t("aiParticipant")}</span>
-      ) : null}
+      {aiParticipant ? <AiTag /> : null}
     </span>
   );
 }

@@ -767,6 +767,7 @@ Mirrors Admin > Platform Updates. Detail: docs/plans/2026-12-engagement-and-rele
 - [ ] B1 Betslip Builder with PUNT AI slip analysis (due 14 December; starts 5 December 12:00 SAST)
 - [x] "Your matchday, quicker" release (pop-up, email and Newsroom article, approved 5 December)
 - [x] Email: switch to Brevo at 99 Resend sends a day (5 December)
+- [x] Smaller "AI" account tag and less AI participant copy (5 December)
 - [ ] A6 switch-on check: 18 December, 11:00 SAST
 - [x] B2 WhatsApp share card: skipped by the owner
 - [x] B3 NO PUNT INTENDED (weekly evergreen series): brand system, rollout and 2027 calendar PDF approved; Vol. 1 on 18 December

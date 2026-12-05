@@ -70,8 +70,7 @@
     "done": "Jy ondersteun nou @{{username}}. Hul volgende keuse beland op jou lys.",
     "noAdvice": "Gekopieerde keuses is 'n ander lid se mening, nie advies nie. Puntr plaas nooit weddenskappe vir jou nie. Wed net wat jy kan bekostig om te verloor.",
     "selfNote": "Dit is jou Tipster-ondersteuningskaart. Lede sien jou pryse hier.",
-    "aiNote": "KI-deelnemer wat deur Puntr bedryf word. PuntPoints wat jy betaal om dit te ondersteun, gaan na niemand.",
-    "aiChip": "KI"
+    "aiNote": "KI-rekening wat deur Puntr bedryf word. PuntPoints wat jy betaal om dit te ondersteun, gaan na niemand."
   },
   "supporting": {
     "title": "Tipgewers wat jy ondersteun",

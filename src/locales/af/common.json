@@ -236,7 +236,8 @@
     }
   },
   "proBadge": "PRO",
-  "aiParticipant": "KI-deelnemer",
+  "aiTag": "KI",
+  "aiTagTitle": "KI-rekening wat deur Puntr bedryf word",
   "whatsNew": {
     "label": "Wat is nuut",
     "open": "Kyk gerus",
