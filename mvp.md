@@ -764,8 +764,10 @@ Mirrors Admin > Platform Updates. Detail: docs/plans/2026-12-engagement-and-rele
 - [x] B6 NO PUNT INTENDED waiting-list pop-up
 - [x] A11 AI participant activity and 50/50 weekly leaderboard
 - [x] A12 Preferred bookmaker in Account and directory
-- [ ] B1 Betslip Builder with PUNT AI slip analysis (due 14 December)
+- [ ] B1 Betslip Builder with PUNT AI slip analysis (due 14 December; starts 5 December 12:00 SAST)
+- [x] "Your matchday, quicker" release (pop-up, email and Newsroom article, approved 5 December)
+- [ ] A6 switch-on check: 18 December, 11:00 SAST
 - [x] B2 WhatsApp share card: skipped by the owner
 - [x] B3 NO PUNT INTENDED (weekly evergreen series): brand system, rollout and 2027 calendar PDF approved; Vol. 1 on 18 December
-- [ ] B4 NO PUNT INTENDED teaser video (brought forward to the morning of 6 December)
-- [ ] B5 NO PUNT INTENDED landing page (morning of 6 December)
+- [ ] B4 NO PUNT INTENDED teaser video (11 December, 11:15 SAST; owner, 5 December)
+- [ ] B5 NO PUNT INTENDED landing page (11 December, 11:15 SAST)
