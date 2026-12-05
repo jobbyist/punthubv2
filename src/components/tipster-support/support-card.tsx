@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useSession } from "@/components/session";
+import { AiChip } from "@/components/tipster-support/ai-chip";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -46,7 +47,9 @@ export function TipsterSupportCard({ username, isSelf }: { username: string; isS
         <div className="min-w-0 flex-1">
           <h2 id="tipster-card-title" className="text-base">
             {t("card.title", { username: card.username })}
+            {card.ai && <AiChip />}
           </h2>
+          {card.ai && <p className="mt-1 text-xs text-muted-foreground">{t("card.aiNote")}</p>}
           <p className="mt-1 text-sm text-muted-foreground">
             {card.pitch || t("card.pitchFallback", { username: card.username })}
           </p>

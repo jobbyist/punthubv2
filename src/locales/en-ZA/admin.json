@@ -629,7 +629,11 @@
       "duel_stake_max": "Largest duel stake",
       "duel_daily_stake_cap": "Duel stakes per member per day",
       "duel_open_limit": "Open challenges per member",
-      "duel_pair_weekly_limit": "Duels between the same two members per week"
+      "duel_pair_weekly_limit": "Duels between the same two members per week",
+      "ai_community_enabled": "AI community posts and challenges",
+      "ai_picks_enabled": "AI match picks (labelled)",
+      "tipster_ai_enabled": "AI accounts can unlock Tipster Support (labelled)",
+      "ai_pick_daily_cap": "AI picks a day, at most"
     },
     "scoring": "Competition points",
     "scoringBody": "Points for a correct pick. A change applies only to picks settled afterwards and is recorded.",

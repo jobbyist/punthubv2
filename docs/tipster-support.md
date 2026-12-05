@@ -49,3 +49,7 @@ instead of 2) and keeps 100% for Pro tipsters, which is a clear upgrade reason w
 1. Regenerate `src/integrations/supabase/types.ts`.
 2. Smoke test with two staff accounts in a SQL transaction: insert a tipster profile as `active`, support with each
    plan, create a pick as the tipster, settle it won and void, run `process_tipster_periods()`.
+
+## AI participants (5 December 2026)
+
+While `tipster_ai_enabled` is on, a labelled AI participant that meets the same streak rules unlocks at once (no identity check), at the minimum per-pick price. Every charge paid for it is retired (fee = amount). Turn it off in Admin > System > Settings.

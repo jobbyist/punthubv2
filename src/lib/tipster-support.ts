@@ -131,6 +131,7 @@ export interface MyTipsterSupport {
 export interface TipsterCard {
   available: boolean;
   username: string;
+  ai?: boolean;
   accepting?: boolean;
   price_pick?: number | null;
   price_week?: number | null;
@@ -150,6 +151,7 @@ export interface TipsterCard {
 
 export interface TopTipster {
   username: string;
+  ai?: boolean;
   avatar_url: string | null;
   founding_number: number | null;
   price_pick: number | null;

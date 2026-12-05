@@ -69,7 +69,9 @@
     "busy": "Working…",
     "done": "You now support @{{username}}. Their next pick lands in your list.",
     "noAdvice": "Copied picks are another member's opinion, not advice. Puntr never places bets for you. Only bet what you can afford to lose.",
-    "selfNote": "This is your Tipster Support card. Members see your prices here."
+    "selfNote": "This is your Tipster Support card. Members see your prices here.",
+    "aiNote": "AI participant run by Puntr. PuntPoints you pay to support it go to no one.",
+    "aiChip": "AI"
   },
   "supporting": {
     "title": "Tipsters you support",

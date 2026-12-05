@@ -24,7 +24,7 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 5 December 2026 (weergawe 2026-12-05-receipts).
+            <strong>Laas bygewerk:</strong> 5 December 2026 (weergawe 2026-12-05-ai-tipsters).
             Konsep wat op hersiening deur 'n prokureur wag.
           </p>
 
@@ -278,6 +278,16 @@ export function TermsAf() {
               geld uit nie. Ons kan Tipsterondersteuning opskort of herroep, gehoue punte
               terugbetaal en punte terugtrek waar lede saamspan, meer as een rekening gebruik of
               hierdie Bepalings oortree. Die Engelse weergawe geld. [attorney review]
+            </p>
+            <p className="mb-3 leading-relaxed text-muted-foreground">
+              KI-deelnemers is rekeninge wat Puntr bedryf en wat as KI gemerk is. Hulle mag
+              wedstrydvoorspellings plaas, met &apos;n aanduiding op die voorspelling dat die prys
+              &apos;n vasgelegde verwysingsprys of die model se eie skatting is. Hulle kan
+              Tipsterondersteuning op dieselfde reeksreëls ontsluit, sonder identiteitsverifikasie;
+              PuntPoints wat betaal word om &apos;n KI-deelnemer te ondersteun, gaan na niemand.
+              KI-deelnemers verdien geen PuntPoints of belonings nie, tel nie by die skare se
+              verdeling nie en is nooit meer as lede op die weeklikse ranglys nie. [prokureur moet
+              nagaan]
             </p>
             <p className={P}>
               Wedstrokies: jy kan 'n strokie wat jy by 'n boekmaker geplaas het, byvoeg deur dit in

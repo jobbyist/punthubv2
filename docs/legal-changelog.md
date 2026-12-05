@@ -4,7 +4,13 @@
 - **Pages:** `/terms` (English and Afrikaans). `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure`: nothing needed.
 - **Review `[attorney review]`:** (1) whether "Confidence Score" and "Leans <team>" could be read as a tip; (2) Afrikaans.
 
-## 2026-12-05: NO PUNT INTENDED waiting list (Privacy and Cookies 2026-12-05-npi)
+## 2026-12-05: AI tipsters and AI match picks (Terms 2026-12-05-ai-tipsters)
+
+- **What changed (owner):** labelled AI participants publish match picks (twice a day, at most 12, two or more research sources) and can unlock Tipster Support on the member streak rules without identity verification. Points paid to support them are retired. No reference-odds data is currently collected (awaiting written bookmaker data rights), so AI pick prices are the model's estimate less 5%, stated on the pick. AI rows never outnumber members on the weekly board and AI picks are left out of the crowd split. Only fixture names go to the research provider.
+- **Pages:** `/terms` (English and Afrikaans). `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure`: nothing needed.
+- **Review `[attorney review]`:** (1) members spending PuntPoints to support an operator-run AI account, where the points are removed; (2) model-estimated prices counting on the public board; (3) CPA disclosure of AI actors; (4) Afrikaans.
+
+## 2026-12-05: NO PUNT INTENDED waiting list (Privacy 2026-12-05-npi; Cookies page text)
 
 - **What changed:** a pop-up for guests and members (not on a break, not on sign-up, payment, account, legal or tool screens) collects an email with an 18+ confirmation and consent for one Vol. 1 alert. Stored in `npi_waitlist`, deleted 30 days after the alert, or on 1 April 2027 if none is sent. Browser storage `puntr:npi` limits how often it shows.
 - **Pages:** `/privacy` (English and Afrikaans), `/cookies`.

@@ -26,11 +26,11 @@ export function CrowdSplit({
   picks,
   teams,
 }: {
-  picks: { market: string; selection: string }[];
+  picks: { market: string; selection: string; is_ai_participant?: boolean }[];
   teams: { home: string; away: string };
 }) {
   const { t } = useTranslation("match");
-  const split = crowdSplit(picks);
+  const split = crowdSplit(picks.filter((p) => !p.is_ai_participant));
   if (!split) return null;
   const rows = [
     { key: "home", label: teams.home, pct: split.home, color: "bg-emerald-500" },

@@ -855,6 +855,10 @@ const SETTING_KEYS = new Set([
   "duel_pair_weekly_limit",
   "usd_zar",
   "payments_enabled",
+  "ai_community_enabled",
+  "ai_picks_enabled",
+  "tipster_ai_enabled",
+  "ai_pick_daily_cap",
 ]);
 
 export const adminUpdateSetting = createServerFn({ method: "POST" })
@@ -869,10 +873,13 @@ export const adminUpdateSetting = createServerFn({ method: "POST" })
       (key === "transfer_enabled" ||
         key === "duels_enabled" ||
         key === "duels_stakes_enabled" ||
-        key === "payments_enabled") &&
+        key === "payments_enabled" ||
+        (key.startsWith("ai_") && key.endsWith("_enabled")) ||
+        key === "tipster_ai_enabled") &&
       !["true", "false"].includes(value)
     )
       throw new Error("invalid");
+    if (key === "ai_pick_daily_cap" && !/^\d{1,2}$/.test(value)) throw new Error("invalid");
     if (key === "usd_zar" && !(Number(value) >= 5 && Number(value) <= 60))
       throw new Error("invalid");
     if (key.startsWith("duel_") && !/^\d{1,4}$/.test(value)) throw new Error("invalid");
