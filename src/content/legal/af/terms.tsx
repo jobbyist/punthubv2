@@ -24,7 +24,7 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 5 December 2026 (weergawe 2026-12-05-betslip-builder).
+            <strong>Laas bygewerk:</strong> 5 December 2026 (weergawe 2026-12-05-r30-draw-all-members).
             Konsep wat op hersiening deur 'n prokureur wag.
           </p>
 
@@ -142,11 +142,7 @@ export function TermsAf() {
               </li>
               <li>
                 'n R500 OTT-bewystrekking (drie wenners) wat om 23:59 SAST op 14 Desember 2026
-                sluit, met wenners wat op 15 Desember 2026 aangekondig word. Stigterslede neem deel
-                deur Oefenmodus en die terugvoervraelys; ander lede neem deel deur hul
-                verwysingskakel op 'n Instagram- en/of TikTok-storie te deel. Drie wenners word
-                gekies: een Stigterslid wat ewekansig getrek word en die twee lede met die meeste
-                gekwalifiseerde verwysings. Die volledige trekkingsreëls is op die Terugvoer-bladsy
+                sluit, met wenners wat op 15 Desember 2026 aangekondig word. Dit is oop vir alle lede, stigterslede ingesluit, wat hul verwysingskakel op 'n Instagram- en/of TikTok-storie deel en die inskrywing registreer. Drie wenners word gekies: die twee lede met die meeste gekwalifiseerde verwysings en een wat ewekansig uit die ander geldige inskrywings getrek word. Die volledige trekkingsreëls is op die Terugvoer-bladsy
                 [attorney review].
               </li>
               <li>Opvoedkundige inhoud en hulpbronne oor wed</li>
