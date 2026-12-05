@@ -707,7 +707,7 @@ function OnboardingStep({
       }
       return setError(t("join.error.generic"));
     }
-    void claimAmbassadorClick();
+    await claimAmbassadorClick().catch(() => {});
     forgetRef();
     analytics.profileCreated();
     analytics.signupCompleted(result.foundingNumber !== null);

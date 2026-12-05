@@ -20,10 +20,23 @@ export function refFrom(search: string): string | null {
   return /^[A-Z0-9_-]{3,32}$/.test(ref) ? ref : null;
 }
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Browser storage can be edited, so the shape is checked before use. */
+export function isClick(c: unknown): c is StoredClick {
+  const v = c as Partial<StoredClick> | null;
+  return (
+    typeof v?.id === "string" &&
+    UUID.test(v.id) &&
+    typeof v.code === "string" &&
+    typeof v.at === "number"
+  );
+}
+
 export function readClick(now = Date.now()): StoredClick | null {
   try {
     const c = JSON.parse(window.localStorage.getItem(CLICK_KEY) ?? "null") as StoredClick | null;
-    if (c?.id && now - c.at <= KEEP_MS) return c;
+    if (isClick(c) && now - c.at <= KEEP_MS) return c;
     if (c) window.localStorage.removeItem(CLICK_KEY);
   } catch {
     /* storage can be blocked */
