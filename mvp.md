@@ -799,8 +799,8 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [x] Dashboard shows the confirmed R250 payout minimum: live 5 December 2026 (PR #617)
 - [x] 25% first-month discount code (BOOM25) and admin controls for it: live 5 December 2026 (PR #619); no real PayFast payment run yet
 - [x] Admin dashboard preview and demo ambassador: live 5 December 2026 (PR #619); signed-in owner check outstanding
-- [ ] Ambassador documents, graphics and document library: built (10 PDFs, 7 graphics), awaiting merge
-- [ ] Onboarding emails and notifications: built, awaiting merge; emails stay off until the owner approves the screenshots
-- [ ] Remaining admin controls (approval statuses, payouts, audit log, flags, adjustments, export): built, awaiting merge
-- [ ] End-to-end and security testing: local database and mocked browser tests passed; signed-in production and real payment tests outstanding
+- [ ] Ambassador documents, graphics and document library: live 5 December 2026 (PR #628); signed-in download check outstanding
+- [ ] Onboarding emails and notifications: live and switched on 5 December 2026 (owner approved the screenshots); first welcome sent and notification created; other events not yet triggered in production
+- [ ] Remaining admin controls (approval statuses, payouts, audit log, flags, adjustments, export): live 5 December 2026 (PR #628), migrations applied; signed-in owner check outstanding
+- [ ] End-to-end and security testing: local database, mocked browser and production permission checks passed; signed-in production and real payment tests outstanding
 
