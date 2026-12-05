@@ -8,6 +8,10 @@ import { useAsync } from "@/hooks/use-async";
 import { headT } from "@/lib/i18n/head";
 import { getPuntAiStatus } from "@/lib/punt-ai-member.functions";
 import { SLIP_AI_CREDITS } from "@/lib/slips/limits";
+import { BetslipBuilder } from "@/components/slips/betslip-builder";
+import { useSession } from "@/components/session";
+import { BUILDER, builderReleased } from "@/lib/slips/builder";
+import { useEffect, useState } from "react";
 
 export const Route = createFileRoute("/tools")({
   head: ({ match }) => {
@@ -16,7 +20,12 @@ export const Route = createFileRoute("/tools")({
       links: [{ rel: "canonical", href: "https://puntr.co.za/tools" }],
       meta: [
         { title: t("tools.meta.title") },
-        { name: "description", content: t("tools.meta.description") },
+        {
+          name: "description",
+          content: t(
+            builderReleased(Date.now()) ? "tools.meta.descriptionLive" : "tools.meta.description",
+          ),
+        },
       ],
     };
   },
@@ -31,9 +40,17 @@ const TOOLS = [
 
 type ToolKey = (typeof TOOLS)[number]["key"];
 
-function ToolAction({ tool, chatOn }: { tool: ToolKey; chatOn: boolean }) {
+function ToolAction({
+  tool,
+  chatOn,
+  builderOn,
+}: {
+  tool: ToolKey;
+  chatOn: boolean;
+  builderOn: boolean;
+}) {
   const { t } = useTranslation("pages");
-  if (tool === "builder") return null;
+  if (tool === "builder") return builderOn ? <BetslipBuilder /> : null;
   if (tool === "chat" && !chatOn) return null;
   return (
     <Button asChild size="sm">
@@ -54,6 +71,12 @@ function ToolsPage() {
   const { t } = useTranslation("pages");
   const ai = useAsync(() => getPuntAiStatus(), []);
   const chatOn = ai.data?.enabled !== false;
+  const { isAdmin } = useSession();
+  // Set after mount so the server and first client render match.
+  const [released, setReleased] = useState(false);
+  useEffect(() => setReleased(builderReleased(Date.now())), []);
+  // Admins can test the builder before release; the server applies the same rule.
+  const builderOn = released || isAdmin;
   return (
     <AppShell>
       <div className="mx-auto max-w-[1100px] py-4 sm:py-8">
@@ -82,22 +105,25 @@ function ToolsPage() {
                   <tool.icon className="size-5" />
                 </span>
                 <span className="border border-primary/30 bg-primary-soft px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-primary">
-                  {t(`tools.access.${tool.access}`)}
+                  {t(`tools.access.${tool.key === "builder" && released ? "paid" : tool.access}`)}
                 </span>
               </div>
               <h2 className="mt-5 text-lg font-bold leading-snug">
                 {t(`tools.items.${tool.key}.name`)}
               </h2>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                {t(`tools.items.${tool.key}.description`, { cost: SLIP_AI_CREDITS })}
+                {t(
+                  `tools.items.${tool.key}.${tool.key === "builder" && released ? "descriptionLive" : "description"}`,
+                  { cost: SLIP_AI_CREDITS, builderCost: BUILDER.credits },
+                )}
               </p>
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
                 <span className="text-xs font-semibold text-muted-foreground">
                   {t(
-                    `tools.status.${tool.key === "builder" ? "date" : tool.key === "chat" && !chatOn ? "off" : "live"}`,
+                    `tools.status.${tool.key === "builder" ? (released ? "live" : "date") : tool.key === "chat" && !chatOn ? "off" : "live"}`,
                   )}
                 </span>
-                <ToolAction tool={tool.key} chatOn={chatOn} />
+                <ToolAction tool={tool.key} chatOn={chatOn} builderOn={builderOn} />
               </div>
             </article>
           ))}

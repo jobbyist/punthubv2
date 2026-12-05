@@ -12,7 +12,9 @@
     "manual": "Tik 'n strokie in",
     "slip": "Plak- of foto-strokielesing",
     "puntAi": "PUNT AI-antwoord",
-    "deepStats": "Gevorderde tipster-ontledings"
+    "deepStats": "Gevorderde tipster-ontledings",
+    "builder": "PUNT AI-strokie-ontleding (vanaf 14 Desember)",
+    "builderLive": "PUNT AI-strokie-ontleding"
   },
   "cell": {
     "included": "Ingesluit",
@@ -21,7 +23,8 @@
     "credits_other": "{{count}} krediete",
     "perDay": "{{count}} KI-lesings per dag",
     "fairUse": "Billike-gebruik-limiet",
-    "perDayUnlock": "{{count}} krediete per tipster per dag"
+    "perDayUnlock": "{{count}} krediete per tipster per dag",
+    "perDayMonth": "{{day}} per dag, {{month}} per maand"
   },
   "pack": {
     "starter": "Starter",

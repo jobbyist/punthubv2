@@ -66,7 +66,8 @@ function Refunds() {
             amount appears incorrect, contact support@puntr.co.za from your account email and
             include the PayFast transaction reference. We will investigate the payment and correct
             or refund it where appropriate under the terms shown at checkout and applicable law. An
-            AI betslip read uses 3 credits only when the read succeeds. Opening one tipster&apos;s
+            AI betslip read uses 3 credits only when the read succeeds. A Betslip Builder analysis
+            uses 4 credits only when a complete analysis is delivered. Opening one tipster&apos;s
             advanced analytics uses 2 credits and lasts until midnight (South African time).
             [attorney review]
           </p>

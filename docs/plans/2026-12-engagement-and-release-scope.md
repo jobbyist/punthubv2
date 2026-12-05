@@ -50,6 +50,8 @@ Reuse user_preferences.preferred_bookmaker. Account selector, Set as preferred o
 ## Task B (due 14 December 2026, high priority)
 
 ### B1 Betslip Builder with PUNT AI slip analysis
+
+> Built 5 December 2026. Opens 14 December 00:00 SAST. 4 PAYG credits (10 a day) or Pro (2 a day, 30 a month), 2 a minute, 20 attempts a day, 30 minute cache, charged only on success, analyses kept 90 days.
 Vaul drawer builder; one-tap analysis (4 credits or Pro fair use): slip summary, per-pick confidence, correlation and risk notes, sources; labelled Ad units. Proposed limits: max 10 legs, 2 a minute, PAYG 10 a day, Pro 2 a day and 30 a month, charge only on success, cache 30 min. Puntr never places bets.
 
 ### B2 Shareable match pick card for WhatsApp status

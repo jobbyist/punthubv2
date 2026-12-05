@@ -35,8 +35,8 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 5 December 2026 (version 2026-12-05-discount). Draft
-            pending attorney review.
+            <strong>Last Updated:</strong> 5 December 2026 (version 2026-12-05-betslip-builder).
+            Draft pending attorney review.
           </p>
 
           <Separator className="my-6" />
@@ -297,6 +297,16 @@ function Terms() {
               not counted towards other Pro limits) or Pay-As-You-Go credits (3 credits for each
               successful AI-assisted read; no credits when our own reader is enough or the read
               fails). Typing a slip in stays free. [attorney review]
+            </p>
+            <p className="mb-3 leading-relaxed text-muted-foreground">
+              Betslip Builder (from 14 December 2026): pick up to 10 football matches and PUNT AI
+              writes a read of the slip and each pick from public sources. It may be wrong, is not
+              betting advice or a prediction that a pick will come off, and Puntr never places bets.
+              An analysis uses 4 Pay-As-You-Go credits (up to 10 analyses in 24 hours) or your Puntr
+              Pro allowance (2 in 24 hours and 30 in 30 days). Nothing is used if an analysis fails.
+              Running the same slip again within 30 minutes shows your earlier analysis at no cost.
+              Everyone is limited to 2 attempts a minute and 20 in 24 hours. It is closed during a
+              break or self-exclusion. [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               PuntPoints have no cash value. They cannot be bought, sold or exchanged for money, and
