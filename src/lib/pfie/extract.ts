@@ -318,6 +318,12 @@ export function validateObservations(
         kickoffCandidates = candidateInstants(o.date, o.time, window.homeZone);
     }
 
+    // The model often fills 0-0 into the score fields of a match that has not been played. That placeholder is
+    // dropped and the fixture kept; any other score on an unfinished match is still rejected.
+    const placeholderScore =
+      o.status !== "finished" && (o.homeScore ?? 0) === 0 && (o.awayScore ?? 0) === 0;
+    const scores = placeholderScore ? { homeScore: null, awayScore: null } : {};
+
     if (o.status === "finished") {
       const { homeScore: h, awayScore: a } = o;
       if (h === null || a === null || h < 0 || a < 0 || h > 20 || a > 20) {
@@ -337,7 +343,7 @@ export function validateObservations(
         reject("finished_in_the_future");
         continue;
       }
-    } else if (o.homeScore !== null || o.awayScore !== null) {
+    } else if (!placeholderScore && (o.homeScore !== null || o.awayScore !== null)) {
       reject("score_on_unfinished_match");
       continue;
     }
@@ -347,6 +353,7 @@ export function validateObservations(
     seen.add(key);
     accepted.push({
       ...o,
+      ...scores,
       domain: source.domain,
       tier: source.tier,
       kickoffUtc,

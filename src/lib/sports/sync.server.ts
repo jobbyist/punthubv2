@@ -122,6 +122,10 @@ export async function syncResults(
     /** Stop starting new competitions after this long; the next run picks them up. */
     budgetMs?: number;
     clock?: () => number;
+    /** Competitions read at the same time. Above 1 needs `createWorker`. */
+    concurrency?: number;
+    /** A separate provider for each extra worker, so API usage stays attributed to the right competition. */
+    createWorker?: () => Promise<SportsProvider>;
   } = {},
 ): Promise<SyncReport> {
   const since = new Date(
@@ -164,10 +168,15 @@ export async function syncResults(
   const justFinished = (key: CompetitionKey) => now.getTime() - latest(key) < 4 * 60 * 60 * 1000;
   let ordered = only;
   if (options.priority) {
-    const fresh = only.filter(justFinished).sort((a, b) => latest(b) - latest(a));
-    const rest = only.filter((k) => !justFinished(k));
-    const turn = rest.length ? slot % rest.length : 0;
-    ordered = [...fresh, ...rest.slice(turn), ...rest.slice(0, turn)];
+    // Both groups rotate every five minutes: a fixed order let the same few competitions take every run.
+    const rotate = (keys: CompetitionKey[]) => {
+      const turn = keys.length ? slot % keys.length : 0;
+      return [...keys.slice(turn), ...keys.slice(0, turn)];
+    };
+    ordered = [
+      ...rotate(only.filter(justFinished).sort((a, b) => latest(b) - latest(a))),
+      ...rotate(only.filter((k) => !justFinished(k))),
+    ];
   }
 
   const providerOpen = open.filter((o) => o.provider === provider.name);
@@ -187,7 +196,8 @@ export async function syncResults(
   let upserted = 0;
   const clock = options.clock ?? (() => Date.now());
   const started = clock();
-  for (const key of ordered) {
+  let saving: Promise<void> = Promise.resolve();
+  const syncOne = async (worker: SportsProvider, key: CompetitionKey) => {
     const name = nameOf(key);
     const mine = open
       .filter((o) => o.competition === name && o.provider === provider.name)
@@ -196,11 +206,7 @@ export async function syncResults(
           ? a.kickoffAt.localeCompare(b.kickoffAt)
           : b.kickoffAt.localeCompare(a.kickoffAt),
       );
-    if (mine.length === 0) continue;
-    if (options.budgetMs !== undefined && clock() - started > options.budgetMs) {
-      skipped.push({ key, reason: "out of time; next run" });
-      continue;
-    }
+    if (mine.length === 0) return;
     const batchCount = Math.ceil(mine.length / RESULTS_TARGET_FIXTURE_LIMIT);
     const cronSlot = Math.floor(now.getTime() / ((options.priority ? 5 : 30) * 60 * 1000));
     // A match that has just finished is always in this run's batch; older ones take turns.
@@ -212,7 +218,7 @@ export async function syncResults(
       (batchIndex + 1) * RESULTS_TARGET_FIXTURE_LIMIT,
     );
     const earliest = new Date(Math.min(...batch.map((fixture) => Date.parse(fixture.kickoffAt))));
-    const r = await provider.listResults(earliest, now, {
+    const r = await worker.listResults(earliest, now, {
       only: [key],
       fixtures: batch.map((fixture) => ({
         home: fixture.home,
@@ -275,8 +281,31 @@ export async function syncResults(
     if (rows.length) {
       await store.upsert(rows);
       upserted += rows.length;
-      await options.afterUpsert?.();
+      // One settlement pass at a time.
+      saving = saving.then(() => options.afterUpsert?.());
+      await saving;
     }
-  }
+  };
+
+  const width = options.createWorker ? Math.max(1, options.concurrency ?? 1) : 1;
+  const queue = [...ordered];
+  await Promise.all(
+    Array.from({ length: Math.min(width, queue.length) }, async (_, index) => {
+      const worker = index === 0 ? provider : await options.createWorker!();
+      for (let key = queue.shift(); key; key = queue.shift()) {
+        if (options.budgetMs !== undefined && clock() - started > options.budgetMs) {
+          skipped.push({ key, reason: "out of time; next run" });
+          continue;
+        }
+        try {
+          await syncOne(worker, key);
+        } catch (error) {
+          // One competition's failure must not stop the others.
+          console.error("sync-results competition failed", key, error);
+          skipped.push({ key, reason: "failed; next run" });
+        }
+      }
+    }),
+  );
   return { ok: true, calls, upserted, skipped, competitionKeys: done };
 }

@@ -44,7 +44,11 @@ export const Route = createFileRoute("/api/cron/sync-results")({
           const report = await syncResults(provider, createFixtureStore(), new Date(), {
             ...(only?.length ? { only } : {}),
             ...(force ? { force: true } : {}),
-            ...(priority ? { priority: true, budgetMs: 70_000, afterUpsert: settleNow } : {}),
+            concurrency: 4,
+            createWorker: async () => (await createSportsProvider())!,
+            ...(priority
+              ? { priority: true, budgetMs: 70_000, afterUpsert: settleNow }
+              : { budgetMs: 200_000 }),
           });
 
           // Result observations are persisted by PFIE before this point. Immediately reconcile only the
