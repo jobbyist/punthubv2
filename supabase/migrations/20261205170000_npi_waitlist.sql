@@ -31,8 +31,7 @@ select cron.schedule('npi-waitlist-retention', '20 2 * * *', $$
 $$);
 
 insert into public.notice_versions (kind, version, effective_at, url) values
-  ('privacy', '2026-12-05-npi', now(), '/privacy'),
-  ('cookies', '2026-12-05-npi', now(), '/cookies')
+  ('privacy', '2026-12-05-npi', now(), '/privacy')
 on conflict (kind, version) do nothing;
 
 insert into public.platform_implementation_tasks (title, description, category, status, priority, progress, due_date, sort_order)

@@ -254,6 +254,10 @@ const SETTINGS = [
   "duel_pair_weekly_limit",
   "usd_zar",
   "payments_enabled",
+  "ai_community_enabled",
+  "ai_picks_enabled",
+  "tipster_ai_enabled",
+  "ai_pick_daily_cap",
 ] as const;
 
 function Settings({

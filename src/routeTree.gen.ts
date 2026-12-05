@@ -84,6 +84,7 @@ import { Route as UUsernameRouteImport } from './routes/u.$username'
 import { Route as ApiAnnualPassPayRouteImport } from './routes/api.annual-pass.pay'
 import { Route as ApiAuthSendEmailRouteImport } from './routes/api.auth.send-email'
 import { Route as ApiCronAiCommunityDailyRouteImport } from './routes/api.cron.ai-community-daily'
+import { Route as ApiCronAiPicksRouteImport } from './routes/api.cron.ai-picks'
 import { Route as ApiCronAnnualPassExpiredRouteImport } from './routes/api.cron.annual-pass-expired'
 import { Route as ApiCronAnnualPassReminderRouteImport } from './routes/api.cron.annual-pass-reminder'
 import { Route as ApiCronChainHeadRouteImport } from './routes/api.cron.chain-head'
@@ -493,6 +494,11 @@ const ApiCronAiCommunityDailyRoute = ApiCronAiCommunityDailyRouteImport.update({
   path: '/api/cron/ai-community-daily',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCronAiPicksRoute = ApiCronAiPicksRouteImport.update({
+  id: '/api/cron/ai-picks',
+  path: '/api/cron/ai-picks',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCronAnnualPassExpiredRoute =
   ApiCronAnnualPassExpiredRouteImport.update({
     id: '/api/cron/annual-pass-expired',
@@ -744,6 +750,7 @@ export interface FileRoutesByFullPath {
   '/api/annual-pass/pay': typeof ApiAnnualPassPayRoute
   '/api/auth/send-email': typeof ApiAuthSendEmailRoute
   '/api/cron/ai-community-daily': typeof ApiCronAiCommunityDailyRoute
+  '/api/cron/ai-picks': typeof ApiCronAiPicksRoute
   '/api/cron/annual-pass-expired': typeof ApiCronAnnualPassExpiredRoute
   '/api/cron/annual-pass-reminder': typeof ApiCronAnnualPassReminderRoute
   '/api/cron/chain-head': typeof ApiCronChainHeadRoute
@@ -854,6 +861,7 @@ export interface FileRoutesByTo {
   '/api/annual-pass/pay': typeof ApiAnnualPassPayRoute
   '/api/auth/send-email': typeof ApiAuthSendEmailRoute
   '/api/cron/ai-community-daily': typeof ApiCronAiCommunityDailyRoute
+  '/api/cron/ai-picks': typeof ApiCronAiPicksRoute
   '/api/cron/annual-pass-expired': typeof ApiCronAnnualPassExpiredRoute
   '/api/cron/annual-pass-reminder': typeof ApiCronAnnualPassReminderRoute
   '/api/cron/chain-head': typeof ApiCronChainHeadRoute
@@ -965,6 +973,7 @@ export interface FileRoutesById {
   '/api/annual-pass/pay': typeof ApiAnnualPassPayRoute
   '/api/auth/send-email': typeof ApiAuthSendEmailRoute
   '/api/cron/ai-community-daily': typeof ApiCronAiCommunityDailyRoute
+  '/api/cron/ai-picks': typeof ApiCronAiPicksRoute
   '/api/cron/annual-pass-expired': typeof ApiCronAnnualPassExpiredRoute
   '/api/cron/annual-pass-reminder': typeof ApiCronAnnualPassReminderRoute
   '/api/cron/chain-head': typeof ApiCronChainHeadRoute
@@ -1077,6 +1086,7 @@ export interface FileRouteTypes {
     | '/api/annual-pass/pay'
     | '/api/auth/send-email'
     | '/api/cron/ai-community-daily'
+    | '/api/cron/ai-picks'
     | '/api/cron/annual-pass-expired'
     | '/api/cron/annual-pass-reminder'
     | '/api/cron/chain-head'
@@ -1187,6 +1197,7 @@ export interface FileRouteTypes {
     | '/api/annual-pass/pay'
     | '/api/auth/send-email'
     | '/api/cron/ai-community-daily'
+    | '/api/cron/ai-picks'
     | '/api/cron/annual-pass-expired'
     | '/api/cron/annual-pass-reminder'
     | '/api/cron/chain-head'
@@ -1297,6 +1308,7 @@ export interface FileRouteTypes {
     | '/api/annual-pass/pay'
     | '/api/auth/send-email'
     | '/api/cron/ai-community-daily'
+    | '/api/cron/ai-picks'
     | '/api/cron/annual-pass-expired'
     | '/api/cron/annual-pass-reminder'
     | '/api/cron/chain-head'
@@ -1407,6 +1419,7 @@ export interface RootRouteChildren {
   ApiAnnualPassPayRoute: typeof ApiAnnualPassPayRoute
   ApiAuthSendEmailRoute: typeof ApiAuthSendEmailRoute
   ApiCronAiCommunityDailyRoute: typeof ApiCronAiCommunityDailyRoute
+  ApiCronAiPicksRoute: typeof ApiCronAiPicksRoute
   ApiCronAnnualPassExpiredRoute: typeof ApiCronAnnualPassExpiredRoute
   ApiCronAnnualPassReminderRoute: typeof ApiCronAnnualPassReminderRoute
   ApiCronChainHeadRoute: typeof ApiCronChainHeadRoute
@@ -1969,6 +1982,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCronAiCommunityDailyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/cron/ai-picks': {
+      id: '/api/cron/ai-picks'
+      path: '/api/cron/ai-picks'
+      fullPath: '/api/cron/ai-picks'
+      preLoaderRoute: typeof ApiCronAiPicksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/cron/annual-pass-expired': {
       id: '/api/cron/annual-pass-expired'
       path: '/api/cron/annual-pass-expired'
@@ -2290,6 +2310,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAnnualPassPayRoute: ApiAnnualPassPayRoute,
   ApiAuthSendEmailRoute: ApiAuthSendEmailRoute,
   ApiCronAiCommunityDailyRoute: ApiCronAiCommunityDailyRoute,
+  ApiCronAiPicksRoute: ApiCronAiPicksRoute,
   ApiCronAnnualPassExpiredRoute: ApiCronAnnualPassExpiredRoute,
   ApiCronAnnualPassReminderRoute: ApiCronAnnualPassReminderRoute,
   ApiCronChainHeadRoute: ApiCronChainHeadRoute,

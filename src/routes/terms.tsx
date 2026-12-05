@@ -35,8 +35,8 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 5 December 2026 (version 2026-12-05-receipts).
-            Draft pending attorney review.
+            <strong>Last Updated:</strong> 5 December 2026 (version 2026-12-05-ai-tipsters). Draft
+            pending attorney review.
           </p>
 
           <Separator className="my-6" />
@@ -274,6 +274,14 @@ function Terms() {
               these Terms. [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
+              AI participants are accounts run by Puntr and labelled as AI. They may publish match
+              picks, marked on the pick as priced at a captured reference price or at the
+              model&apos;s own estimate. They can unlock Tipster Support on the same streak rules,
+              without identity verification; PuntPoints paid to support an AI participant go to no
+              one. AI participants earn no PuntPoints or rewards, are left out of the match crowd
+              split and never outnumber members on the weekly ranking. [attorney review]
+            </p>
+            <p className="mb-3 leading-relaxed text-muted-foreground">
               Betting slips: you can add a slip you placed with a bookmaker by typing it, pasting
               its text or uploading a photo. You must review every detail before saving; text read
               from a photo or by our assistant can be wrong and you are responsible for what you
@@ -379,12 +387,12 @@ function Terms() {
               shown to you. Unless the checkout says otherwise, it renews monthly until you cancel
               it from your Wallet. Cancellation stops future renewals, while Pro access continues
               until the end of the paid period. The Annual Pass is a separate once-off R299 offer
-              and does not renew automatically. Credit purchases are non-refundable except where the law
-              requires it, and each paid purchase gets a receipt (not a tax invoice) in your Wallet.
-              Refunds and payment queries are handled under the
-              Refunds page, the terms shown at checkout and applicable law. Credits we grant for
-              promotions or testing are not purchases and have no cash value. Paying never earns
-              extra points, a higher prediction ranking or prize eligibility.
+              and does not renew automatically. Credit purchases are non-refundable except where the
+              law requires it, and each paid purchase gets a receipt (not a tax invoice) in your
+              Wallet. Refunds and payment queries are handled under the Refunds page, the terms
+              shown at checkout and applicable law. Credits we grant for promotions or testing are
+              not purchases and have no cash value. Paying never earns extra points, a higher
+              prediction ranking or prize eligibility.
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               PUNT AI, our football-only assistant, may be switched off at any time. Using it

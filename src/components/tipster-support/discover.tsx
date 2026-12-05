@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
+import { AiChip } from "@/components/tipster-support/ai-chip";
 import { UserAvatar } from "@/components/user-avatar";
 import { useAsync } from "@/hooks/use-async";
 import { pct, points } from "@/lib/format";
@@ -48,7 +49,10 @@ export function TipsterDiscover() {
                   className="size-11 text-sm"
                 />
                 <div className="min-w-0">
-                  <p className="truncate font-semibold">@{tip.username}</p>
+                  <p className="truncate font-semibold">
+                    @{tip.username}
+                    {tip.ai && <AiChip />}
+                  </p>
                   <p className="text-xs text-muted-foreground">
                     {t("card.supporters", { count: tip.supporters })}
                   </p>

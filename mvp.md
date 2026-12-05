@@ -753,16 +753,16 @@ Mirrors Admin > Platform Updates. Detail: docs/plans/2026-12-engagement-and-rele
 
 - [x] A1 /tools refresh + Tools in the Discover dock menu
 - [x] A2 Context-aware and analytics-driven UI; Explore Matchday
-- [ ] A3 Tipster Support verification incl. labelled AI tipsters
+- [x] A3 Tipster Support verification incl. labelled AI tipsters
 - [x] A4 /discover CTAs for signed-in members
 - [x] A5 Personalised match cards and engagement components
-- [ ] A6 PAYG auto top-up (deferred to 18 December, 11:00 SAST)
-- [ ] A7 Purchase notifications, PDF receipts, billing history (built and live; receipt email waits for the owner to approve a screenshot)
+- [ ] A6 PAYG auto top-up (wave 4, starts 11 December 17:00 SAST; switch-on after the PayFast sandbox test)
+- [x] A7 Purchase notifications, PDF receipts, billing history (receipt emails on since 5 December)
 - [x] A8 Wallet pack names and non-refundable notice
 - [x] A9 Analytics capture, admin surfacing, personalisation
 - [x] A10 Quick top-up drawer and CTAs
 - [x] B6 NO PUNT INTENDED waiting-list pop-up
-- [ ] A11 AI participant activity and 50/50 weekly leaderboard
+- [x] A11 AI participant activity and 50/50 weekly leaderboard
 - [x] A12 Preferred bookmaker in Account and directory
 - [ ] B1 Betslip Builder with PUNT AI slip analysis (due 14 December)
 - [x] B2 WhatsApp share card: skipped by the owner
