@@ -188,6 +188,12 @@ const PURPOSES: [string, string, string, string][] = [
     "While your account is open; kept without your name after you delete it [attorney review]",
   ],
   [
+    "Ambassador referrals",
+    "When you open an ambassador's link: the time, landing page and, only if you accept Analytics, a random browser ID. If you then create an account: which ambassador referred you, whether you have posted a pick, and your qualifying payment amounts used to calculate commission. The ambassador sees a reference, dates, statuses and amounts, never your name, email or payment details",
+    "Legitimate interest: crediting the ambassador whose link you used [attorney review]",
+    "While your account is open; commission records as needed for accounting [attorney review]",
+  ],
+  [
     "Invites",
     "A referral code that links a new member to the member who invited them, and whether the new member has posted a first pick",
     "Your request (using an invite link)",
@@ -255,8 +261,8 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 5 December 2026 (version 2026-12-05-npi). Draft pending
-          attorney review.
+          <strong>Last updated:</strong> 5 December 2026 (version 2026-12-05-ambassadors). Draft
+          pending attorney review.
         </p>
 
         <section>

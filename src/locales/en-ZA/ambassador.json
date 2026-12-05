@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "title": "Ambassador dashboard | Puntr",
+    "description": "Private workspace for authorised Puntr Brand Ambassadors."
+  },
+  "title": "Ambassador dashboard",
+  "tagline": "Predict smarter. Prove it.",
+  "loading": "Loading your dashboard…",
+  "error": "The dashboard could not be loaded. Please try again.",
+  "notAmbassador": "This account is not linked to an approved ambassador. Contact support@puntr.co.za.",
+  "nav": {
+    "label": "Dashboard sections",
+    "overview": "Overview",
+    "referrals": "Referrals",
+    "earnings": "Earnings",
+    "performance": "Performance",
+    "toolkit": "Marketing Toolkit",
+    "documentation": "Documentation",
+    "support": "Support"
+  },
+  "from": "From",
+  "to": "To",
+  "none": "Nothing to show for this period.",
+  "metric": {
+    "clicks": "Clicks",
+    "uniqueClicks": "Unique clicks",
+    "registrations": "Registrations",
+    "qualified": "Qualified registrations",
+    "proMembers": "Paying Pro members",
+    "proPayments": "Pro payments",
+    "paygPayments": "Pay-As-You-Go purchases",
+    "conversion": "Registration to Pro",
+    "pending": "Pending commission",
+    "approved": "Approved, not yet paid",
+    "earned": "Approved and paid",
+    "paid": "Paid",
+    "reversed": "Reversed or rejected"
+  },
+  "clicksNote": "Unique clicks count a browser once only where the visitor accepts Analytics.",
+  "link": {
+    "title": "Your referral link",
+    "code": "Referral code",
+    "campaign": "Campaign name (optional)",
+    "copy": "Copy link",
+    "copyCode": "Copy code",
+    "copied": "Copied",
+    "whatsapp": "Share on WhatsApp",
+    "share": "Share",
+    "shareText": "Join me on Puntr for football predictions and a public record of every pick. 18+. Gambling help: 0800 006 008."
+  },
+  "referrals": {
+    "note": "Members are shown by a reference only. A qualified registration is a referred member who has posted at least one pick.",
+    "ref": "Reference",
+    "date": "Registered",
+    "status": "Status",
+    "registered": "Registered",
+    "qualified": "Qualified",
+    "converted": "Pro"
+  },
+  "earnings": {
+    "explain": "Commission is {{pro}}% of qualifying Puntr Pro payments, including renewals, and {{payg}}% of Pay-As-You-Go purchases. Free registrations earn no commission. Each amount starts as pending and is reviewed by Puntr. Refunded or reversed payments do not count.",
+    "payout": "A payout schedule and minimum amount have not been confirmed yet.",
+    "type": {
+      "pro_recurring": "Puntr Pro",
+      "payg_credit": "Pay-As-You-Go",
+      "other": "Adjustment"
+    },
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "paid": "Paid",
+      "reversed": "Reversed",
+      "rejected": "Rejected"
+    },
+    "line": "{{rate}}% of {{revenue}}"
+  },
+  "performance": {
+    "note": "These are targets and activity measures, counted from verified activity. Missing one does not suspend you automatically.",
+    "weekly": "This week",
+    "monthly": "This month",
+    "contributions": "Useful community contributions",
+    "replies": "Helpful replies",
+    "days": "Active days",
+    "posts": "Posts",
+    "qualified": "Qualified registrations",
+    "pro": "Pro conversions",
+    "progress": "{{actual}} of {{target}} ({{percent}}%)"
+  },
+  "toolkit": {
+    "soon": "Branded graphics and captions are still being prepared. Use your referral link above in the meantime."
+  },
+  "docs": {
+    "soon": "Your programme documents are still being prepared and will appear here."
+  },
+  "support": {
+    "body": "Questions about your referrals or commission: support@puntr.co.za."
+  },
+  "profile": {
+    "title": "Your profile",
+    "status": "Status",
+    "statusValue": {
+      "invited": "Approved, awaiting onboarding",
+      "trial": "Trial",
+      "active": "Active",
+      "completed": "Completed"
+    },
+    "trial": "Trial period",
+    "discount": "Discount code",
+    "discountNone": "Not issued yet",
+    "notSet": "Not set"
+  }
+}

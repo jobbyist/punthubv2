@@ -62,6 +62,7 @@ export const locales: readonly LocaleConfig[] = [
 export const NAMESPACES = [
   "punt-ai",
   "partner",
+  "ambassador",
   "common",
   "sports",
   "intel",

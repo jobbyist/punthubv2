@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "title": "Ambassadeur-paneelbord | Puntr",
+    "description": "Privaat werkruimte vir gemagtigde Puntr-handelsmerkambassadeurs."
+  },
+  "title": "Ambassadeur-paneelbord",
+  "tagline": "Predict smarter. Prove it.",
+  "loading": "Jou paneelbord laai…",
+  "error": "Die paneelbord kon nie laai nie. Probeer asseblief weer.",
+  "notAmbassador": "Hierdie rekening is nie aan 'n goedgekeurde ambassadeur gekoppel nie. Kontak support@puntr.co.za.",
+  "nav": {
+    "label": "Paneelbord-afdelings",
+    "overview": "Oorsig",
+    "referrals": "Verwysings",
+    "earnings": "Verdienste",
+    "performance": "Prestasie",
+    "toolkit": "Bemarkingstel",
+    "documentation": "Dokumentasie",
+    "support": "Ondersteuning"
+  },
+  "from": "Van",
+  "to": "Tot",
+  "none": "Niks om vir hierdie tydperk te wys nie.",
+  "metric": {
+    "clicks": "Klikke",
+    "uniqueClicks": "Unieke klikke",
+    "registrations": "Registrasies",
+    "qualified": "Gekwalifiseerde registrasies",
+    "proMembers": "Betalende Pro-lede",
+    "proPayments": "Pro-betalings",
+    "paygPayments": "Betaal-soos-jy-gaan-aankope",
+    "conversion": "Registrasie na Pro",
+    "pending": "Hangende kommissie",
+    "approved": "Goedgekeur, nog nie betaal nie",
+    "earned": "Goedgekeur en betaal",
+    "paid": "Betaal",
+    "reversed": "Teruggedraai of afgekeur"
+  },
+  "clicksNote": "Unieke klikke tel 'n blaaier net een keer waar die besoeker Ontledings aanvaar.",
+  "link": {
+    "title": "Jou verwysingskakel",
+    "code": "Verwysingskode",
+    "campaign": "Veldtognaam (opsioneel)",
+    "copy": "Kopieer skakel",
+    "copyCode": "Kopieer kode",
+    "copied": "Gekopieer",
+    "whatsapp": "Deel op WhatsApp",
+    "share": "Deel",
+    "shareText": "Sluit by my aan op Puntr vir sokkervoorspellings en 'n openbare rekord van elke keuse. 18+. Dobbelhulp: 0800 006 008."
+  },
+  "referrals": {
+    "note": "Lede word net met 'n verwysing gewys. 'n Gekwalifiseerde registrasie is 'n verwyste lid wat minstens een keuse geplaas het.",
+    "ref": "Verwysing",
+    "date": "Geregistreer",
+    "status": "Status",
+    "registered": "Geregistreer",
+    "qualified": "Gekwalifiseer",
+    "converted": "Pro"
+  },
+  "earnings": {
+    "explain": "Kommissie is {{pro}}% van kwalifiserende Puntr Pro-betalings, hernuwings ingesluit, en {{payg}}% van Betaal-soos-jy-gaan-aankope. Gratis registrasies verdien geen kommissie nie. Elke bedrag begin as hangend en word deur Puntr nagegaan. Terugbetaalde of teruggedraaide betalings tel nie.",
+    "payout": "'n Uitbetalingskedule en minimum bedrag is nog nie bevestig nie.",
+    "type": {
+      "pro_recurring": "Puntr Pro",
+      "payg_credit": "Betaal-soos-jy-gaan",
+      "other": "Aanpassing"
+    },
+    "status": {
+      "pending": "Hangend",
+      "approved": "Goedgekeur",
+      "paid": "Betaal",
+      "reversed": "Teruggedraai",
+      "rejected": "Afgekeur"
+    },
+    "line": "{{rate}}% van {{revenue}}"
+  },
+  "performance": {
+    "note": "Dit is teikens en aktiwiteitsmates, getel uit geverifieerde aktiwiteit. Om een te mis, skors jou nie outomaties nie.",
+    "weekly": "Hierdie week",
+    "monthly": "Hierdie maand",
+    "contributions": "Nuttige gemeenskapsbydraes",
+    "replies": "Nuttige antwoorde",
+    "days": "Aktiewe dae",
+    "posts": "Plasings",
+    "qualified": "Gekwalifiseerde registrasies",
+    "pro": "Pro-omskakelings",
+    "progress": "{{actual}} van {{target}} ({{percent}}%)"
+  },
+  "toolkit": {
+    "soon": "Handelsmerkgrafika en onderskrifte word nog voorberei. Gebruik intussen jou verwysingskakel hierbo."
+  },
+  "docs": {
+    "soon": "Jou programdokumente word nog voorberei en sal hier verskyn."
+  },
+  "support": {
+    "body": "Vrae oor jou verwysings of kommissie: support@puntr.co.za."
+  },
+  "profile": {
+    "title": "Jou profiel",
+    "status": "Status",
+    "statusValue": {
+      "invited": "Goedgekeur, wag op aanboording",
+      "trial": "Proeftydperk",
+      "active": "Aktief",
+      "completed": "Voltooi"
+    },
+    "trial": "Proeftydperk",
+    "discount": "Afslagkode",
+    "discountNone": "Nog nie uitgereik nie",
+    "notSet": "Nie vasgestel nie"
+  }
+}

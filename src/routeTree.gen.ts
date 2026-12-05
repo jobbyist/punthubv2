@@ -75,6 +75,7 @@ import { Route as DuelsDuelIdRouteImport } from './routes/duels.$duelId'
 import { Route as MatchFixtureIdRouteImport } from './routes/match.$fixtureId'
 import { Route as NewsroomIndexRouteImport } from './routes/newsroom.index'
 import { Route as NewsroomSlugRouteImport } from './routes/newsroom.$slug'
+import { Route as PartnersDashboardRouteImport } from './routes/partners.dashboard'
 import { Route as PrivacyRequestRouteImport } from './routes/privacy_.request'
 import { Route as SportsSportRouteImport } from './routes/sports.$sport'
 import { Route as TeamsIndexRouteImport } from './routes/teams.index'
@@ -449,6 +450,11 @@ const NewsroomSlugRoute = NewsroomSlugRouteImport.update({
   path: '/newsroom/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PartnersDashboardRoute = PartnersDashboardRouteImport.update({
+  id: '/partners/dashboard',
+  path: '/partners/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRequestRoute = PrivacyRequestRouteImport.update({
   id: '/privacy_/request',
   path: '/privacy/request',
@@ -737,6 +743,7 @@ export interface FileRoutesByFullPath {
   '/duels/$duelId': typeof DuelsDuelIdRoute
   '/match/$fixtureId': typeof MatchFixtureIdRoute
   '/newsroom/$slug': typeof NewsroomSlugRoute
+  '/partners/dashboard': typeof PartnersDashboardRoute
   '/privacy/request': typeof PrivacyRequestRoute
   '/sports/$sport': typeof SportsSportRoute
   '/teams/$slug': typeof TeamsSlugRoute
@@ -848,6 +855,7 @@ export interface FileRoutesByTo {
   '/duels/$duelId': typeof DuelsDuelIdRoute
   '/match/$fixtureId': typeof MatchFixtureIdRoute
   '/newsroom/$slug': typeof NewsroomSlugRoute
+  '/partners/dashboard': typeof PartnersDashboardRoute
   '/privacy/request': typeof PrivacyRequestRoute
   '/sports/$sport': typeof SportsSportRoute
   '/teams/$slug': typeof TeamsSlugRoute
@@ -960,6 +968,7 @@ export interface FileRoutesById {
   '/duels/$duelId': typeof DuelsDuelIdRoute
   '/match/$fixtureId': typeof MatchFixtureIdRoute
   '/newsroom/$slug': typeof NewsroomSlugRoute
+  '/partners/dashboard': typeof PartnersDashboardRoute
   '/privacy_/request': typeof PrivacyRequestRoute
   '/sports/$sport': typeof SportsSportRoute
   '/teams/$slug': typeof TeamsSlugRoute
@@ -1073,6 +1082,7 @@ export interface FileRouteTypes {
     | '/duels/$duelId'
     | '/match/$fixtureId'
     | '/newsroom/$slug'
+    | '/partners/dashboard'
     | '/privacy/request'
     | '/sports/$sport'
     | '/teams/$slug'
@@ -1184,6 +1194,7 @@ export interface FileRouteTypes {
     | '/duels/$duelId'
     | '/match/$fixtureId'
     | '/newsroom/$slug'
+    | '/partners/dashboard'
     | '/privacy/request'
     | '/sports/$sport'
     | '/teams/$slug'
@@ -1295,6 +1306,7 @@ export interface FileRouteTypes {
     | '/duels/$duelId'
     | '/match/$fixtureId'
     | '/newsroom/$slug'
+    | '/partners/dashboard'
     | '/privacy_/request'
     | '/sports/$sport'
     | '/teams/$slug'
@@ -1407,6 +1419,7 @@ export interface RootRouteChildren {
   DuelsDuelIdRoute: typeof DuelsDuelIdRoute
   MatchFixtureIdRoute: typeof MatchFixtureIdRoute
   NewsroomSlugRoute: typeof NewsroomSlugRoute
+  PartnersDashboardRoute: typeof PartnersDashboardRoute
   PrivacyRequestRoute: typeof PrivacyRequestRoute
   SportsSportRoute: typeof SportsSportRoute
   TeamsSlugRoute: typeof TeamsSlugRoute
@@ -1919,6 +1932,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsroomSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/partners/dashboard': {
+      id: '/partners/dashboard'
+      path: '/partners/dashboard'
+      fullPath: '/partners/dashboard'
+      preLoaderRoute: typeof PartnersDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy_/request': {
       id: '/privacy_/request'
       path: '/privacy/request'
@@ -2298,6 +2318,7 @@ const rootRouteChildren: RootRouteChildren = {
   DuelsDuelIdRoute: DuelsDuelIdRoute,
   MatchFixtureIdRoute: MatchFixtureIdRoute,
   NewsroomSlugRoute: NewsroomSlugRoute,
+  PartnersDashboardRoute: PartnersDashboardRoute,
   PrivacyRequestRoute: PrivacyRequestRoute,
   SportsSportRoute: SportsSportRoute,
   TeamsSlugRoute: TeamsSlugRoute,

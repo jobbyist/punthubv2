@@ -172,6 +172,12 @@ const PURPOSES: [string, string, string, string][] = [
     "Terwyl jou rekening oop is; sonder jou naam gehou nadat jy dit geskrap het [attorney review]",
   ],
   [
+    "Ambassadeurverwysings",
+    "Wanneer jy 'n ambassadeur se skakel oopmaak: die tyd, landingsbladsy en, slegs as jy Ontledings aanvaar, 'n ewekansige blaaier-ID. As jy daarna 'n rekening skep: watter ambassadeur jou verwys het, of jy 'n keuse geplaas het, en jou kwalifiserende betalingsbedrae wat gebruik word om kommissie te bereken. Die ambassadeur sien 'n verwysing, datums, statusse en bedrae, nooit jou naam, e-pos of betaalbesonderhede nie",
+    "Regmatige belang: krediet aan die ambassadeur wie se skakel jy gebruik het [attorney review]",
+    "Terwyl jou rekening oop is; kommissierekords soos nodig vir rekeningkunde [attorney review]",
+  ],
+  [
     "Uitnodigings",
     "'n Verwysingskode wat 'n nuwe lid koppel aan die lid wat hulle uitgenooi het, en of die nuwe lid 'n eerste keuse geplaas het",
     "Jou versoek (deur 'n uitnodigingskakel te gebruik)",
@@ -226,8 +232,8 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 5 Desember 2026 (weergawe 2026-12-05-npi). Konsep wat op
-          hersiening deur 'n prokureur wag.
+          <strong>Laas bygewerk:</strong> 5 Desember 2026 (weergawe 2026-12-05-ambassadors). Konsep
+          wat op hersiening deur 'n prokureur wag.
         </p>
 
         <section>

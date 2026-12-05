@@ -66,6 +66,16 @@ export function CookiesAf({
               oopgemaak het, gehou totdat jy klaar geregistreer het.
             </li>
             <li>
+              Blaaierberging <code>puntr:ambassador</code>: as jy 'n Puntr-ambassadeur se skakel
+              oopmaak, die kode en 'n verwysing vir daardie besoek, vir hoogstens 30 dae of totdat
+              jy 'n rekening skep.
+            </li>
+            <li>
+              Blaaierberging <code>puntr:ambassador-visitor</code> (slegs as jy Ontledings aanvaar):
+              'n ewekansige blaaier-ID sodat herhaalde besoeke deur ambassadeurskakels een keer
+              getel word.
+            </li>
+            <li>
               Blaaierberging <code>puntr:attribution</code> (slegs as jy Ontledings aanvaar): die
               veldtogmerkers en tyd van die eerste en laaste veldtogskakel wat jy gevolg het, vir
               hoogstens 90 dae. Word een keer gestuur as jy 'n rekening skep en dan verwyder, of
