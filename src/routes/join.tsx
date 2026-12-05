@@ -1,5 +1,5 @@
 import { PageArt } from "@/components/motion/page-art";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Trans, useTranslation } from "react-i18next";
 
@@ -16,6 +16,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { Label } from "@/components/ui/label";
+import { PasswordInput } from "@/components/ui/password-input";
 import { supabase } from "@/integrations/supabase/client";
 import {
   completeSignup,
@@ -34,7 +35,8 @@ import { isAdultOn, validDob } from "@/lib/dob";
 import { safeNext } from "@/lib/email/auth-emails";
 import { headT } from "@/lib/i18n/head";
 import { useLocale } from "@/lib/i18n/provider";
-import { enabledLocales, locales, type LocaleCode } from "@/locales/config";
+import { needsOnboardingFavourites } from "@/lib/onboarding";
+import { isValidPhone } from "@/lib/phone";
 
 export const Route = createFileRoute("/join")({
   validateSearch: (
@@ -83,6 +85,11 @@ function Join() {
   // A brand-new member sees the welcome screen with their first moves; a returning member goes straight back.
   const [justJoined, setJustJoined] = useState(false);
   useEffect(() => rememberRef(ref), [ref]);
+  // Have the personalised feed ready before the last step is finished.
+  const router = useRouter();
+  useEffect(() => {
+    if (step === "plan") void router.preloadRoute({ to: "/discover" }).catch(() => {});
+  }, [step, router]);
 
   // Follow the session: a member with two-factor on must pass it first; then a profile means done, and no
   // profile means onboarding.
@@ -97,6 +104,14 @@ function Join() {
       if (!active) return;
       if (profile) {
         setFoundingNumber((n) => n ?? profile.founding_number);
+        // Favourites are a required step: a new member who left before saving them is brought back to it.
+        if (!justJoined && user && (await needsOnboardingFavourites(user.id, user.created_at))) {
+          if (!active) return;
+          setStep((s) => (s === "plan" ? s : "favourites"));
+          setJustJoined(true);
+          return;
+        }
+        if (!active) return;
         // A member who has just created their profile carries on through the favourites and plan steps.
         setStep((s) => (s === "favourites" || s === "plan" ? s : "done"));
         rememberAccount();
@@ -452,6 +467,8 @@ function AuthStep({
         </Label>
         <Input
           id="j-email"
+          name={!create && usesPassword ? "username" : "email"}
+          className="h-11"
           type={!create && usesPassword ? "text" : "email"}
           autoComplete={!create && usesPassword ? "username" : "email"}
           inputMode="email"
@@ -469,9 +486,10 @@ function AuthStep({
       {usesPassword ? (
         <div className="space-y-1.5">
           <Label htmlFor="j-password">{t("join.passwordStep.label")}</Label>
-          <Input
+          <PasswordInput
             id="j-password"
-            type="password"
+            name="password"
+            className="h-11"
             autoComplete={create ? "new-password" : "current-password"}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -600,6 +618,7 @@ function CodeStep({
         maxLength={6}
         value={code}
         inputMode="numeric"
+        autoComplete="one-time-code"
         autoFocus
         onChange={setCode}
         onComplete={(v) => {
@@ -650,10 +669,11 @@ function OnboardingStep({
 }) {
   const { t } = useTranslation("auth");
   const navigate = useNavigate();
-  const { locale, setLocale } = useLocale();
-  const languages = enabledLocales();
+  const { locale } = useLocale();
 
-  const [language, setLanguage] = useState<LocaleCode>(locale);
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [phone, setPhone] = useState("");
   const [dob, setDob] = useState("");
   const [adult, setAdult] = useState(false);
   const [accepted, setAccepted] = useState(false);
@@ -665,6 +685,8 @@ function OnboardingStep({
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
+    if (!firstName.trim() || !lastName.trim()) return setError(t("join.error.nameRequired"));
+    if (phone.trim() && !isValidPhone(phone)) return setError(t("join.error.phone"));
     if (!validDob(dob)) return setError(t("join.error.dobInvalid"));
     if (!isAdultOn(dob)) {
       // Blocked in the browser. The only call made marks the account as under 18; the date is not sent.
@@ -682,7 +704,10 @@ function OnboardingStep({
       data: {
         username: "",
         dateOfBirth: dob,
-        language: locales.some((l) => l.code === language) ? language : "en-ZA",
+        language: locale,
+        firstName,
+        lastName,
+        phone,
         marketingEmail,
         marketingWhatsapp,
         ref: storedRef(),
@@ -724,27 +749,53 @@ function OnboardingStep({
         <p className="mt-1 text-sm text-muted-foreground">{t("join.onboarding.subtitle")}</p>
       </div>
 
-      {languages.length > 1 && (
+      <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <Label htmlFor="o-lang">{t("join.onboarding.language")}</Label>
-          <select
-            id="o-lang"
-            value={language}
-            onChange={(e) => {
-              const code = e.target.value as LocaleCode;
-              setLanguage(code);
-              setLocale(code);
-            }}
-            className="h-10 w-full border border-input bg-background px-3 text-sm"
-          >
-            {languages.map((l) => (
-              <option key={l.code} value={l.code} lang={l.code}>
-                {l.nativeName}
-              </option>
-            ))}
-          </select>
+          <Label htmlFor="o-first">{t("join.onboarding.firstName")}</Label>
+          <Input
+            id="o-first"
+            name="given-name"
+            autoComplete="given-name"
+            autoCapitalize="words"
+            maxLength={80}
+            required
+            className="h-11"
+            value={firstName}
+            onChange={(e) => setFirstName(e.target.value)}
+          />
         </div>
-      )}
+        <div className="space-y-1.5">
+          <Label htmlFor="o-last">{t("join.onboarding.lastName")}</Label>
+          <Input
+            id="o-last"
+            name="family-name"
+            autoComplete="family-name"
+            autoCapitalize="words"
+            maxLength={80}
+            required
+            className="h-11"
+            value={lastName}
+            onChange={(e) => setLastName(e.target.value)}
+          />
+        </div>
+      </div>
+
+      <div className="space-y-1.5">
+        <Label htmlFor="o-phone">{t("join.onboarding.phone")}</Label>
+        <Input
+          id="o-phone"
+          name="tel"
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          maxLength={20}
+          placeholder={t("join.onboarding.phonePlaceholder")}
+          className="h-11"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+        />
+        <p className="text-xs text-muted-foreground">{t("join.onboarding.phoneHint")}</p>
+      </div>
 
       <div className="rounded-xl border border-primary/20 bg-primary/5 p-4">
         <p className="text-sm font-semibold">{t("join.onboarding.usernameAutoTitle")}</p>
@@ -757,6 +808,7 @@ function OnboardingStep({
         <Label htmlFor="o-dob">{t("join.onboarding.dob")}</Label>
         <Input
           id="o-dob"
+          name="bday"
           type="date"
           autoComplete="bday"
           min="1900-01-01"

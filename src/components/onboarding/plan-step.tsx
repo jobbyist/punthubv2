@@ -5,7 +5,8 @@ import { useTranslation } from "react-i18next";
 
 import { AnnualPassClaim } from "@/components/annual-pass-claim";
 import { PlanFeatures } from "@/components/plan-features";
-import { OptionalStepHeader } from "@/components/onboarding/join-progress";
+import { ActionDock } from "@/components/onboarding/action-dock";
+import { StepHeader } from "@/components/onboarding/join-progress";
 import { useSession } from "@/components/session";
 import { Button } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
@@ -19,9 +20,9 @@ const FREE = ["f1", "f2", "f3"] as const;
 type PackName = (typeof PACKS)[number]["name"];
 
 /**
- * Sign-up step 5 (optional): the free plan, the Founding Annual Pass (while places last), Puntr Pro and
+ * Sign-up step 5: the free plan, the Founding Annual Pass (while places last), Puntr Pro and
  * Pay-As-You-Go credits. Checkout goes straight to PayFast when payments are switched on; until then the offers are
- * shown with their launch status and nothing can be bought. Skipping keeps the member on the free plan.
+ * shown with their launch status and nothing can be bought. Every member picks a way to continue; free is one tap.
  */
 export function PlanStep({ onNext }: { onNext: () => void }) {
   const { t } = useTranslation("auth");
@@ -36,8 +37,8 @@ export function PlanStep({ onNext }: { onNext: () => void }) {
   const [code, setCode] = useState("");
   const { t: tw } = useTranslation("wallet");
 
-  const skip = (action: "skipped" | "free") => {
-    trackEvent("onboarding_plan", { action });
+  const chooseFree = () => {
+    trackEvent("onboarding_plan", { action: "free" });
     onNext();
   };
 
@@ -84,13 +85,7 @@ export function PlanStep({ onNext }: { onNext: () => void }) {
 
   return (
     <div className="space-y-5">
-      <OptionalStepHeader
-        step={5}
-        title={t("join.plan.title")}
-        subtitle={t("join.plan.subtitle")}
-        onSkip={() => skip("skipped")}
-        skipDisabled={busy !== null}
-      />
+      <StepHeader step={5} title={t("join.plan.title")} subtitle={t("join.plan.subtitle")} />
 
       {/* Free: what every member already has. */}
       <section className="rounded-xl border border-border p-4" aria-labelledby="plan-free">
@@ -224,18 +219,17 @@ export function PlanStep({ onNext }: { onNext: () => void }) {
         </p>
       )}
 
-      <div className="space-y-2">
+      <p className="text-center text-xs text-muted-foreground">{t("join.plan.later")}</p>
+      <ActionDock>
         <Button
           type="button"
-          variant="secondary"
-          className="h-11 w-full"
+          className="h-12 w-full text-base"
           disabled={busy !== null}
-          onClick={() => skip("free")}
+          onClick={chooseFree}
         >
           {t("join.plan.continueFree")}
         </Button>
-        <p className="text-center text-xs text-muted-foreground">{t("join.plan.later")}</p>
-      </div>
+      </ActionDock>
     </div>
   );
 }

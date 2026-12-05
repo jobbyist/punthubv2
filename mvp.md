@@ -819,3 +819,11 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 
 - [x] Sign-up step 4: sport emojis, team badges, competition logos, clear section headings and selected counts
 - [x] Bookmaker directory: logos removed from the hero
+
+## 5 December 2026: required sign-up, faster favourites and Discover greetings
+
+- Every sign-up step is required (bookmaker preference stays optional). New accounts that leave before saving favourites are returned to that step.
+- Step 3 asks for first name, last name and an optional phone number instead of a language. Autofill hints and show/hide password added.
+- Step 4: swipeable rails for teams, leagues and sports, bookmaker name buttons, spring and haptic feedback, and a pinned Continue dock.
+- Discover: "You're all set" on the first visit, then "Welcome back" with a South African time-of-day line. Kickoff Quests redesigned for phones.
+- Follow-up: text and WhatsApp notifications are not built.

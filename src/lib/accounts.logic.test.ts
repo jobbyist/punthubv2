@@ -7,6 +7,9 @@ const base = {
   username: "tip_one",
   dateOfBirth: "1990-04-12",
   language: "en-ZA" as const,
+  firstName: "Thandi",
+  lastName: "Nkosi",
+  phone: "",
   marketingEmail: false,
   marketingWhatsapp: false,
   ref: null,
@@ -19,7 +22,7 @@ function deps(
     now: NOW,
     rpc: vi.fn().mockResolvedValue({ data: 23, error: null }),
     flagUnderage: vi.fn().mockResolvedValue(undefined),
-    saveDateOfBirth: vi.fn().mockResolvedValue(undefined),
+    saveDetails: vi.fn().mockResolvedValue(undefined),
     ...overrides,
   } as never;
 }
@@ -50,7 +53,7 @@ describe("runCompleteSignup", () => {
     const out = await runCompleteSignup({ ...base, dateOfBirth: "2012-01-01" }, d);
     expect(out).toEqual({ ok: false, code: "under_18" });
     expect(d.rpc).not.toHaveBeenCalled();
-    expect(d.saveDateOfBirth).not.toHaveBeenCalled();
+    expect(d.saveDetails).not.toHaveBeenCalled();
     expect(d.flagUnderage).toHaveBeenCalledTimes(1);
   });
 
@@ -58,7 +61,12 @@ describe("runCompleteSignup", () => {
     const d = deps();
     expect((await runCompleteSignup({ ...base, dateOfBirth: "2008-10-30" }, d)).ok).toBe(true);
     expect((await runCompleteSignup({ ...base, dateOfBirth: "2008-10-31" }, d)).ok).toBe(false);
-    expect(d.saveDateOfBirth).toHaveBeenCalledWith("2008-10-30");
+    expect(d.saveDetails).toHaveBeenCalledWith({
+      date_of_birth: "2008-10-30",
+      first_name: "Thandi",
+      last_name: "Nkosi",
+      phone: null,
+    });
   });
 
   it("also flags when the database reports under_18", async () => {

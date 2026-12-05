@@ -7,6 +7,7 @@ import { AccountPage } from "@/components/account-gate";
 import { useSession } from "@/components/session";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { supabase } from "@/integrations/supabase/client";
 import { validatePassword } from "@/lib/password";
 import { safeNext } from "@/lib/email/auth-emails";
@@ -97,8 +98,8 @@ function ResetPassword() {
           <p className="text-sm text-muted-foreground">
             {t("reset.choose", { email: user.email })}
           </p>
-          <Input
-            type="password"
+          <PasswordInput
+            name="new-password"
             autoComplete="new-password"
             placeholder={t("reset.newPassword")}
             value={password}

@@ -211,8 +211,8 @@ export function KickoffPass({
         </div>
       ) : (
         <>
-          <div className="flex items-center gap-3 p-4 sm:p-5">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary shadow-sm">
+          <div className="flex items-start gap-3 p-4 sm:items-center sm:p-5">
+            <span className="hidden size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary shadow-sm sm:grid">
               <Compass className="size-5 animate-pulse" />
             </span>
             <div className="min-w-0 flex-1">
@@ -231,7 +231,7 @@ export function KickoffPass({
               </p>
             </div>
             <div
-              className="grid size-12 shrink-0 place-items-center rounded-full border-2 border-primary/30 text-xs font-bold tabular-nums"
+              className="hidden size-12 shrink-0 place-items-center rounded-full border-2 border-primary/30 text-xs font-bold tabular-nums sm:grid"
               style={{
                 background: `conic-gradient(var(--primary) ${completionPercent}%, transparent 0)`,
               }}
@@ -249,66 +249,93 @@ export function KickoffPass({
               {expanded ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}
             </Button>
           </div>
+          <div
+            aria-hidden
+            className="mx-4 mb-4 h-1.5 overflow-hidden rounded-full bg-muted sm:hidden"
+          >
+            <motion.div
+              className="h-full rounded-full bg-primary"
+              animate={{ width: `${completionPercent}%` }}
+              transition={{ type: "spring", stiffness: 160, damping: 22 }}
+            />
+          </div>
           {expanded && (
-            <ul className="divide-y divide-border border-t border-border">
+            <ul className="grid gap-px border-t border-border bg-border sm:grid-cols-2">
               {visibleQuests.map((quest, index) => {
                 const done = completed.has(quest.code);
                 return (
-                  <li
-                    key={quest.code}
-                    className={`relative flex flex-wrap items-center gap-3 p-3.5 transition-colors sm:p-4 ${done ? "bg-primary/10" : quest.code === nextCode ? "bg-primary/[0.04]" : ""}`}
-                  >
-                    <span
-                      className={`grid size-8 shrink-0 place-items-center rounded-full border text-xs font-mono font-bold ${done ? "border-primary bg-primary text-primary-foreground" : quest.code === nextCode ? "animate-pulse border-primary text-primary" : "border-dashed border-border text-muted-foreground"}`}
+                  <li key={quest.code} className="relative bg-card sm:last:odd:col-span-2">
+                    <div
+                      className={`flex h-full items-start gap-3 p-4 transition-colors ${done ? "bg-primary/10" : quest.code === nextCode ? "bg-primary/[0.04]" : ""}`}
                     >
-                      {done ? (
-                        <motion.span
-                          initial={{ scale: 0.8 }}
-                          animate={{ scale: [0.8, 1.25, 1] }}
-                          transition={{ type: "spring", stiffness: 420, damping: 16 }}
-                        >
-                          <Check className="size-4" />
-                        </motion.span>
-                      ) : (
-                        String(index + 1).padStart(2, "0")
-                      )}
-                    </span>
-                    <AnimatePresence>
-                      {rewardBurst?.code === quest.code && (
-                        <motion.span
-                          initial={{ opacity: 0, y: 8, scale: 0.85 }}
-                          animate={{ opacity: 1, y: -18, scale: 1 }}
-                          exit={{ opacity: 0, y: -30 }}
-                          transition={{ duration: 1.2 }}
-                          className="absolute right-4 top-1 z-10 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[11px] font-bold text-primary"
-                        >
-                          {t("kickoff.burst", { points: rewardBurst.points })}
-                        </motion.span>
-                      )}
-                    </AnimatePresence>
-                    <div className="min-w-0 flex-1">
-                      <p
-                        className={`font-display text-sm font-semibold ${done ? "text-muted-foreground line-through" : ""}`}
+                      <span
+                        className={`grid size-8 shrink-0 place-items-center rounded-full border text-xs font-mono font-bold ${done ? "border-primary bg-primary text-primary-foreground" : quest.code === nextCode ? "animate-pulse border-primary text-primary" : "border-dashed border-border text-muted-foreground"}`}
                       >
-                        {t(`kickoff.quest.${quest.code}.title`)}
-                      </p>
-                      <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                        {t(`kickoff.quest.${quest.code}.description`)}
-                      </p>
+                        {done ? (
+                          <motion.span
+                            initial={{ scale: 0.8 }}
+                            animate={{ scale: [0.8, 1.25, 1] }}
+                            transition={{ duration: 0.35, ease: "easeOut" }}
+                          >
+                            <Check className="size-4" />
+                          </motion.span>
+                        ) : (
+                          String(index + 1).padStart(2, "0")
+                        )}
+                      </span>
+                      <AnimatePresence>
+                        {rewardBurst?.code === quest.code && (
+                          <motion.span
+                            initial={{ opacity: 0, y: 8, scale: 0.85 }}
+                            animate={{ opacity: 1, y: -18, scale: 1 }}
+                            exit={{ opacity: 0, y: -30 }}
+                            transition={{ duration: 1.2 }}
+                            className="absolute right-4 top-1 z-10 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[11px] font-bold text-primary"
+                          >
+                            {t("kickoff.burst", { points: rewardBurst.points })}
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
+                      <div className="flex min-w-0 flex-1 flex-col">
+                        <p
+                          className={`font-display text-sm font-bold leading-snug ${done ? "text-muted-foreground line-through" : ""}`}
+                        >
+                          {t(`kickoff.quest.${quest.code}.title`)}
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                          {t(`kickoff.quest.${quest.code}.description`)}
+                        </p>
+                        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3">
+                          <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-primary/20 bg-primary/10 px-2 py-1 text-[11px] font-bold text-primary">
+                            <Coins className="size-3" />
+                            {t("kickoff.pointsBadge", { points: quest.points })}
+                          </span>
+                          {done ? (
+                            <span className="inline-flex min-h-10 items-center gap-1 text-xs font-bold text-primary">
+                              <Check className="size-4" aria-hidden /> {t("kickoff.done")}
+                            </span>
+                          ) : quest.code === "install_pwa" ? (
+                            <Button
+                              size="sm"
+                              variant={quest.code === nextCode ? "default" : "outline"}
+                              className="min-h-10 min-w-24"
+                              onClick={install}
+                            >
+                              <Download className="mr-1 size-3.5" /> {t("kickoff.install")}
+                            </Button>
+                          ) : (
+                            <Button
+                              size="sm"
+                              variant={quest.code === nextCode ? "default" : "outline"}
+                              className="min-h-10 min-w-24"
+                              asChild
+                            >
+                              <Link to={quest.href}>{t(`kickoff.quest.${quest.code}.action`)}</Link>
+                            </Button>
+                          )}
+                        </div>
+                      </div>
                     </div>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-primary/20 bg-primary/10 px-2 py-1 text-[10px] font-bold text-primary">
-                      <Coins className="size-3" />{" "}
-                      {t("kickoff.pointsBadge", { points: quest.points })}
-                    </span>
-                    {quest.code === "install_pwa" ? (
-                      <Button size="sm" variant="outline" onClick={install} disabled={done}>
-                        <Download className="mr-1 size-3.5" /> {t("kickoff.install")}
-                      </Button>
-                    ) : (
-                      <Button size="sm" variant="outline" asChild disabled={done}>
-                        <Link to={quest.href}>{t(`kickoff.quest.${quest.code}.action`)}</Link>
-                      </Button>
-                    )}
                   </li>
                 );
               })}

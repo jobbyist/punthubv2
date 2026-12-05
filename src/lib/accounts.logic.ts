@@ -5,6 +5,7 @@
 import { z } from "zod";
 
 import { isAdultOn, validDob } from "@/lib/dob";
+import { isValidPhone } from "@/lib/phone";
 
 export const usernameSchema = z
   .string()
@@ -23,6 +24,14 @@ export const signupSchema = z.object({
     .default(""),
   dateOfBirth: z.string().refine((value) => validDob(value), "invalid_date"),
   language: z.enum(["en-ZA", "af", "zu"]),
+  firstName: z.string().trim().min(1).max(80),
+  lastName: z.string().trim().min(1).max(80),
+  // Optional. Blank is stored as no number.
+  phone: z
+    .string()
+    .trim()
+    .refine((value) => value === "" || isValidPhone(value), "invalid_phone")
+    .default(""),
   marketingEmail: z.boolean(),
   marketingWhatsapp: z.boolean(),
   ref: z.string().trim().max(32).nullable(),
@@ -51,8 +60,13 @@ export interface SignupDeps {
   ) => PromiseLike<{ data: number | null; error: { message: string } | null }>;
   /** Marks the bare auth user as under 18, so it can never get a profile. */
   flagUnderage: () => Promise<void>;
-  /** Keeps the date of birth on the member's private details. */
-  saveDateOfBirth: (dob: string) => Promise<void>;
+  /** Keeps the date of birth, name and any phone number on the member's private details. */
+  saveDetails: (details: {
+    date_of_birth: string;
+    first_name: string;
+    last_name: string;
+    phone: string | null;
+  }) => Promise<void>;
 }
 
 export async function runCompleteSignup(
@@ -88,6 +102,11 @@ export async function runCompleteSignup(
     }
     return { ok: false, code: "error" };
   }
-  await deps.saveDateOfBirth(data.dateOfBirth);
+  await deps.saveDetails({
+    date_of_birth: data.dateOfBirth,
+    first_name: data.firstName,
+    last_name: data.lastName,
+    phone: data.phone || null,
+  });
   return { ok: true, foundingNumber: founding };
 }

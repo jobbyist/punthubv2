@@ -1,3 +1,9 @@
+## 5 December 2026: required sign-up details (Privacy 2026-12-05-signup)
+
+- **What changed:** sign-up now requires first and last name and at least one followed team; the language question is gone. An optional phone number can be added (no text or WhatsApp notifications are sent yet). The bookmaker preference stays optional. Whether a member has had their first Discover welcome is noted on their sign-in account.
+- **Pages:** `/privacy` (English and Afrikaans). `/terms`, `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** (1) lawful basis and minimality of requiring a name and a followed team; (2) consent wording needed before any text or WhatsApp notification; (3) showing five bookmaker names as preference buttons at sign-up; (4) Afrikaans.
+
 ## 5 December 2026: sign-up, notify-me and pop-ups (Privacy 2026-12-05-onboarding; Cookies page text)
 
 - **What changed:** sign-up collects a full date of birth (kept in private account details). An under-18 sign-up creates no profile; the account ID and time are kept up to 12 months and shown as "Underage" to admins (previously the sign-in was deleted at once). New favourites step. "Notify me when it's ready" for Fantasy Arena. Exit pop-ups (draw, feedback, join) with browser storage `puntr:promo`. The draw rules are shown again on `/feedback`.

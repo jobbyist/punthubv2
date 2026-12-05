@@ -4,6 +4,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { useTranslation } from "react-i18next";
 
 import { useSession } from "@/components/session";
+import type { useMemberWelcome } from "@/hooks/use-member-welcome";
+import { memberGreeting } from "@/lib/member-greeting";
 import { KickoffPass } from "@/components/onboarding/kickoff-pass";
 import type { QuestCode } from "@/components/onboarding/kickoff-pass";
 import { LiveMatchCard } from "@/components/match/live-match-card";
@@ -19,11 +21,15 @@ const WELCOME_CODES: readonly string[] = KICKOFF_CODES;
 
 export function DiscoverFirstTimeWelcome({
   onStateChange,
+  welcome,
+  now,
   fixtures,
   forms,
   rows,
 }: {
   onStateChange?: (state: { firstTime: boolean; activationComplete: boolean }) => void;
+  welcome: ReturnType<typeof useMemberWelcome>;
+  now: Date | null;
   fixtures: WelcomeFixture[];
   forms: Record<string, TeamForm>;
   rows: FinishedRow[];
@@ -35,7 +41,6 @@ export function DiscoverFirstTimeWelcome({
   const [completed, setCompleted] = useState<QuestCode[]>([]);
   const [followedTeam, setFollowedTeam] = useState<string | null>(null);
   const [preferredBookmaker, setPreferredBookmaker] = useState<string | null>(null);
-  const [firstName, setFirstName] = useState<string | null>(null);
   const { t } = useTranslation("quests");
 
   useEffect(() => {
@@ -64,12 +69,8 @@ export function DiscoverFirstTimeWelcome({
         .select("preferred_bookmaker")
         .eq("user_id", userId)
         .maybeSingle(),
-      db.from("member_details").select("first_name").eq("user_id", userId).maybeSingle(),
     ])
-      .then(([quests, follows, prefs, details]) => {
-        setFirstName(
-          (details.data as { first_name?: string | null } | null)?.first_name?.trim() || null,
-        );
+      .then(([quests, follows, prefs]) => {
         const done = (quests.data ?? []).map((row) => row.quest_code as QuestCode);
         setCompleted(done);
         setFollowedTeam(
@@ -97,7 +98,8 @@ export function DiscoverFirstTimeWelcome({
     onStateChange?.({ firstTime, activationComplete });
   }, [firstTime, activationComplete, onStateChange]);
 
-  if (!ready || !user || !profile || !firstTime) return null;
+  if (!ready || !user || !profile || !firstTime || !welcome.ready || !now) return null;
+  const greeting = memberGreeting(welcome.firstVisit, now);
 
   const nextClubFixture = followedTeam
     ? fixtures.find(
@@ -108,12 +110,12 @@ export function DiscoverFirstTimeWelcome({
     : undefined;
 
   return (
-    <section className="mb-7 rounded-2xl border border-border bg-card p-5 sm:p-6">
+    <section className="mb-7 rounded-2xl border border-border bg-card p-4 sm:p-6">
       <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
-        {t("welcome.eyebrow")}
+        {t(greeting.eyebrow)}
       </p>
       <h1 className="mt-2 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
-        {t("welcome.title", { name: firstName || profile.username })}
+        {t(greeting.title, { name: welcome.name })}
       </h1>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
         {t("welcome.body")}

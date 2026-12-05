@@ -4,6 +4,8 @@ import { ArrowRight, CalendarDays, History, Radio, Trophy } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { useSession } from "@/components/session";
+import type { useMemberWelcome } from "@/hooks/use-member-welcome";
+import { memberGreeting } from "@/lib/member-greeting";
 import { PingRing } from "@/components/motion/kit";
 import { useUserContext } from "@/components/user-context";
 import { useGuestApp } from "@/components/discover/guest-start";
@@ -18,7 +20,16 @@ import { partOfDay, type NextAction } from "@/lib/user-context";
  * Top of Discover (the PWA start page). Greets the person, says in one line what Puntr is, and offers the
  * single most useful next step for them (see nextBestAction), plus a live snapshot of what's on.
  */
-export function DiscoverHero({ fixtures, now }: { fixtures: UpcomingFixture[]; now: Date | null }) {
+export function DiscoverHero({
+  fixtures,
+  now,
+  welcome,
+}: {
+  fixtures: UpcomingFixture[];
+  now: Date | null;
+  welcome: ReturnType<typeof useMemberWelcome>;
+}) {
+  const { t: tq } = useTranslation("quests");
   const { t } = useTranslation("predictions");
   const { t: tt } = useTranslation("tour");
   const { profile } = useSession();
@@ -33,13 +44,12 @@ export function DiscoverHero({ fixtures, now }: { fixtures: UpcomingFixture[]; n
   // Signed out in the installed app: they chose to install, so lead with joining (or signing back in).
   const guestApp = useGuestApp();
   const copyKey = guestApp ? "guest-app" : segment;
-  const greeting =
-    ctx.ready && now
-      ? profile
-        ? t(`discover.hero.greeting.${partOfDay(now)}`, {
-            name: profile.display_name || profile.username,
-          })
-        : t(`discover.hero.greeting.${partOfDay(now)}Guest`)
+  // A signed-in member is greeted by name; the time of day moves to the line above.
+  const member = profile && welcome.ready && now ? memberGreeting(welcome.firstVisit, now) : null;
+  const greeting = member
+    ? tq(member.eyebrow)
+    : ctx.ready && now && !profile
+      ? t(`discover.hero.greeting.${partOfDay(now)}Guest`)
       : t("discover.hero.eyebrow");
   const next: NextAction = guestApp
     ? ctx.hasAccount
@@ -74,7 +84,7 @@ export function DiscoverHero({ fixtures, now }: { fixtures: UpcomingFixture[]; n
       />
       <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">{greeting}</p>
       <h1 id="discover-title" className="mt-2 max-w-2xl text-[28px] leading-tight sm:text-[36px]">
-        {t(`discover.hero.title.${copyKey}`)}
+        {member ? tq(member.title, { name: welcome.name }) : t(`discover.hero.title.${copyKey}`)}
       </h1>
       <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
         {t(`discover.hero.body.${copyKey}`)}
