@@ -9,7 +9,6 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { AdSlot } from "@/components/ads/ad-units";
 import { recordAdEvent, useAds } from "@/components/ads/ads-provider";
@@ -101,7 +100,6 @@ function ListingImpression({ partnerId }: { partnerId: string | undefined }) {
 
 function BookmakersPage() {
   const { t } = useTranslation("bookmakers");
-  const reduce = useReducedMotion();
   const ads = useAds();
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/bookmakers" });
@@ -196,14 +194,6 @@ function BookmakersPage() {
     }),
     [],
   );
-  const logoStack = useMemo(
-    () =>
-      [...bookmakerDirectory]
-        .filter((b) => b.domain)
-        .sort((a, b) => popularityRank(a) - popularityRank(b))
-        .slice(0, 6),
-    [],
-  );
   const first = filtered.length ? (current - 1) * PER_PAGE + 1 : 0;
   const last = Math.min(current * PER_PAGE, filtered.length);
 
@@ -224,21 +214,6 @@ function BookmakersPage() {
         </p>
         <h1 className="mt-4 text-[clamp(2.2rem,5.5vw,3.4rem)] leading-[1.02]">{t("list.title")}</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">{t("list.lead")}</p>
-        <ul className="mt-5 flex overflow-hidden" aria-hidden="true">
-          {logoStack.map((b, i) => (
-            <motion.li
-              key={b.slug}
-              className="-ml-2 first:ml-0"
-              initial={reduce ? false : { opacity: 0, x: -24, rotate: -12 }}
-              animate={{ opacity: 1, x: 0, rotate: 0 }}
-              transition={{ type: "spring", stiffness: 240, damping: 20, delay: 0.1 + i * 0.05 }}
-            >
-              <span className="block bg-background shadow-sm ring-2 ring-background">
-                <BookmakerLogo item={b} />
-              </span>
-            </motion.li>
-          ))}
-        </ul>
         <dl className="mt-6 grid grid-cols-2 gap-4 text-sm sm:flex sm:flex-wrap sm:gap-8">
           <div>
             <dt className="text-xs text-muted-foreground">{t("list.stats.listed")}</dt>

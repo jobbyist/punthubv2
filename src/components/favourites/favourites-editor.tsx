@@ -7,6 +7,7 @@ import { TRACKED_COMPETITIONS } from "@/lib/match/competition-meta";
 import {
   EMPTY_FAVOURITES,
   FAVOURITE_SPORTS,
+  favouriteSportLabel,
   MAX_FAVOURITES,
   fetchFavourites,
   saveFavourites,
@@ -15,7 +16,6 @@ import {
 import { competitions } from "@/lib/sports/competitions";
 import { cn } from "@/lib/utils";
 
-const SPORT_LABEL: Record<string, string> = { "horse-racing": "racing" };
 const LIVE_SPORTS = new Set(["soccer"]);
 
 /** Account section: favourite sports and competitions (private). Teams are followed, not favourited. */
@@ -69,7 +69,7 @@ export function FavouritesEditor({ userId }: { userId: string }) {
               onClick={() => toggle("sports", s)}
               className={chip(fav.sports.includes(s))}
             >
-              {tc(`sport.${SPORT_LABEL[s] ?? s}`)}
+              {tc(`sport.${favouriteSportLabel(s)}`)}
               {!LIVE_SPORTS.has(s) && (
                 <span className="ml-1.5 text-[10px] uppercase opacity-60">{t("editor.soon")}</span>
               )}

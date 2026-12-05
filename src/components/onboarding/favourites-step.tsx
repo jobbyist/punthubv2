@@ -1,15 +1,22 @@
 import { Check } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
+import { CompetitionBadge } from "@/components/match/competition-badge";
+import { TeamLogo } from "@/components/team-logo";
 import { OptionalStepHeader } from "@/components/onboarding/join-progress";
 import { useSession } from "@/components/session";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { trackEvent } from "@/lib/analytics";
 import { bookmakerDirectory } from "@/lib/bookmaker-directory";
-import { FAVOURITE_SPORTS, MAX_FAVOURITES, saveFavourites } from "@/lib/preferences";
+import { competitionMeta } from "@/lib/match/competition-meta";
+import {
+  FAVOURITE_SPORTS,
+  favouriteSportLabel,
+  MAX_FAVOURITES,
+  saveFavourites,
+} from "@/lib/preferences";
 import { savePreferredBookmaker } from "@/lib/preferred-bookmaker";
 import { soccerCoverage } from "@/lib/sports/coverage";
 import { fetchDirectory, type DirectoryTeam } from "@/lib/teams/directory";
@@ -18,20 +25,85 @@ import { cn } from "@/lib/utils";
 
 const TEAM_LIMIT = 12;
 
-function Chip({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) {
+const SPORT_EMOJI: Record<(typeof FAVOURITE_SPORTS)[number], string> = {
+  soccer: "⚽",
+  rugby: "🏉",
+  basketball: "🏀",
+  tennis: "🎾",
+  cricket: "🏏",
+  combat: "🥊",
+  athletics: "🏃",
+  "horse-racing": "🏇",
+};
+
+/** The whole league logo on a white circle (never cropped), or the monogram when there is no logo. */
+function CompetitionIcon({ name }: { name: string }) {
+  const { logo } = competitionMeta(name);
+  if (!logo) return <CompetitionBadge name={name} showName={false} />;
+  return (
+    <span className="grid size-8 place-items-center rounded-full bg-white p-1 ring-1 ring-border">
+      <img src={logo} alt="" loading="lazy" className="size-full object-contain" />
+    </span>
+  );
+}
+
+/** A selectable tile: picture (emoji, badge or logo), name and a tick when chosen. */
+function Tile({
+  on,
+  label,
+  icon,
+  onClick,
+}: {
+  on: boolean;
+  label: string;
+  icon: ReactNode;
+  onClick: () => void;
+}) {
   return (
     <button
       type="button"
       aria-pressed={on}
       onClick={onClick}
       className={cn(
-        "inline-flex min-h-10 items-center gap-1.5 border px-3 text-sm font-semibold",
-        on ? "border-primary bg-primary-soft text-primary" : "border-border hover:bg-muted",
+        "flex min-h-14 min-w-0 items-center gap-2.5 border-2 px-2.5 py-2 text-left text-sm font-semibold leading-snug text-foreground",
+        on ? "border-primary bg-primary-soft" : "border-border bg-background hover:bg-muted",
       )}
     >
-      {on && <Check className="size-3.5" aria-hidden />}
-      {label}
+      <span className="grid size-8 shrink-0 place-items-center" aria-hidden>
+        {icon}
+      </span>
+      <span className="min-w-0 flex-1 break-words">{label}</span>
+      {on && <Check className="size-4 shrink-0 text-primary" aria-hidden />}
     </button>
+  );
+}
+
+/** One favourites section with its own large heading, so the four choices are easy to tell apart. */
+function Section({
+  title,
+  count,
+  children,
+}: {
+  title: string;
+  count?: number;
+  children: ReactNode;
+}) {
+  const { t } = useTranslation("auth");
+  const id = useId();
+  return (
+    <section aria-labelledby={id} className="space-y-3 border-t-2 border-foreground pt-4">
+      <div className="flex items-baseline justify-between gap-3">
+        <h3 id={id} className="font-display text-lg font-extrabold leading-tight">
+          {title}
+        </h3>
+        {!!count && (
+          <span className="shrink-0 bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">
+            {t("join.favourites.selected", { count })}
+          </span>
+        )}
+      </div>
+      {children}
+    </section>
   );
 }
 
@@ -95,7 +167,7 @@ export function FavouritesStep({ onNext }: { onNext: () => void }) {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <OptionalStepHeader
         step={4}
         title={t("join.favourites.title")}
@@ -103,62 +175,63 @@ export function FavouritesStep({ onNext }: { onNext: () => void }) {
         onSkip={skip}
         skipDisabled={busy}
       />
-      <fieldset className="space-y-2">
-        <legend className="text-sm font-semibold">{t("join.favourites.sports")}</legend>
-        <div className="flex flex-wrap gap-2">
+      <Section title={t("join.favourites.sports")} count={sports.length}>
+        <div className="grid grid-cols-2 gap-2">
           {FAVOURITE_SPORTS.map((s) => (
-            <Chip
+            <Tile
               key={s}
               on={sports.includes(s)}
-              label={tc(`sport.${s}`)}
+              label={tc(`sport.${favouriteSportLabel(s)}`)}
+              icon={<span className="text-2xl leading-none">{SPORT_EMOJI[s]}</span>}
               onClick={() => setSports((v) => toggle(v, s))}
             />
           ))}
         </div>
-        <p className="text-xs text-muted-foreground">{t("join.favourites.sportsNote")}</p>
-      </fieldset>
-      <fieldset className="space-y-2">
-        <legend className="text-sm font-semibold">{t("join.favourites.teams")}</legend>
+        <p className="text-sm text-muted-foreground">{t("join.favourites.sportsNote")}</p>
+      </Section>
+      <Section title={t("join.favourites.teams")} count={teams.length}>
         <Input
           type="search"
           aria-label={t("join.favourites.search")}
           placeholder={t("join.favourites.search")}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
+          className="h-11 text-base"
         />
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-2 gap-2">
           {shown.map((team) => (
-            <Chip
+            <Tile
               key={team.key}
               on={teams.includes(team.key)}
               label={team.name}
+              icon={<TeamLogo team={team.name} size="sm" />}
               onClick={() => setTeams((v) => toggle(v, team.key))}
             />
           ))}
         </div>
-      </fieldset>
-      <fieldset className="space-y-2">
-        <legend className="text-sm font-semibold">{t("join.favourites.competitions")}</legend>
-        <div className="flex flex-wrap gap-2">
+      </Section>
+      <Section title={t("join.favourites.competitions")} count={competitions.length}>
+        <div className="grid grid-cols-2 gap-2">
           {soccerCoverage()
             .filter((c) => c.phase === "launch")
             .map((c) => (
-              <Chip
+              <Tile
                 key={c.key}
                 on={competitions.includes(c.key)}
                 label={c.name}
+                icon={<CompetitionIcon name={c.name} />}
                 onClick={() => setCompetitions((v) => toggle(v, c.key))}
               />
             ))}
         </div>
-      </fieldset>
-      <div className="space-y-1.5">
-        <Label htmlFor="o-bookmaker">{t("join.favourites.bookmaker")}</Label>
+      </Section>
+      <Section title={t("join.favourites.bookmaker")}>
         <select
           id="o-bookmaker"
+          aria-label={t("join.favourites.bookmaker")}
           value={bookmaker}
           onChange={(e) => setBookmaker(e.target.value)}
-          className="h-10 w-full border border-input bg-background px-3 text-sm"
+          className="h-11 w-full border border-input bg-background px-3 text-base"
         >
           <option value="">{t("join.favourites.noBookmaker")}</option>
           {bookmakerDirectory
@@ -169,8 +242,8 @@ export function FavouritesStep({ onNext }: { onNext: () => void }) {
               </option>
             ))}
         </select>
-        <p className="text-xs text-muted-foreground">{t("join.favourites.bookmakerNote")}</p>
-      </div>
+        <p className="text-sm text-muted-foreground">{t("join.favourites.bookmakerNote")}</p>
+      </Section>
       {error && (
         <p role="alert" className="text-sm text-destructive">
           {t("join.error.generic")}
