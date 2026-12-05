@@ -21,6 +21,9 @@ export const AI_PICKS_PER_FIXTURE = 2;
 export const AI_MIN_PROBABILITY = 0.55;
 export const AI_MIN_SOURCES = 2;
 
+/** Above this probability the estimated price (0.95 / p) falls under the board's 1.50 minimum. */
+const AI_COUNTS_UP_TO = 0.95 / 1.5;
+
 export interface AiChoice {
   market: string;
   selection: string;
@@ -46,7 +49,7 @@ export function sourceDomains(citations: unknown): string[] {
   ];
 }
 
-/** Usable picks from one shared research answer: two or more sources, strongest first. */
+/** Usable picks from one shared research answer (two or more sources): those that can count first, strongest first. */
 export function usableChoices(result: Record<string, unknown>): AiChoice[] {
   if (sourceDomains(result["citations"]).length < AI_MIN_SOURCES) return [];
   const answers = isRecord(result["answers"]) ? result["answers"] : {};
@@ -61,7 +64,11 @@ export function usableChoices(result: Record<string, unknown>): AiChoice[] {
       if (probability < AI_MIN_PROBABILITY) return [];
       return [{ market, selection, probability: Math.min(0.9, probability) }];
     })
-    .sort((a, b) => b.probability - a.probability)
+    .sort(
+      (a, b) =>
+        Number(b.probability <= AI_COUNTS_UP_TO) - Number(a.probability <= AI_COUNTS_UP_TO) ||
+        b.probability - a.probability,
+    )
     .slice(0, AI_PICKS_PER_FIXTURE);
 }
 

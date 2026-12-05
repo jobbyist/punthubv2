@@ -21,8 +21,8 @@ describe("AI picks", () => {
       },
     });
     expect(out.map((c) => [c.market, c.probability])).toEqual([
+      ["1X2", 0.6],
       ["OU25", 0.9],
-      ["BTTS", 0.7],
     ]);
     expect(
       usableChoices({
@@ -30,6 +30,13 @@ describe("AI picks", () => {
         answers: { "1X2": answer("home", 0.5), OU25: answer("no_pick", 0.9) },
       }),
     ).toEqual([]);
+  });
+  it("puts picks priced high enough to count on the board first", () => {
+    const out = usableChoices({
+      citations: cites,
+      answers: { "1X2": answer("home", 0.8), BTTS: answer("yes", 0.6) },
+    });
+    expect(out[0]?.market).toBe("BTTS");
   });
   it("rotates the core personas", () => {
     expect(personasFor([1, 2, 3, 4], 0)).toEqual([1, 2]);
