@@ -179,7 +179,7 @@
       "upgrade_required": "You need Puntr Pro or {{cost}} credits to analyse a slip.",
       "slow_down": "Please wait a minute before the next analysis.",
       "daily_limit": "You have reached today's limit. Try again in 24 hours.",
-      "monthly_limit": "You have used this month's Puntr Pro analyses.",
+      "monthly_limit": "You have used your 30 Puntr Pro analyses for the last 30 days.",
       "match_started": "A match on your slip has started or changed. Remove it and try again.",
       "unavailable": "We couldn't complete the analysis. Nothing was used. Try again later."
     }

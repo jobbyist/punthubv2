@@ -14,7 +14,6 @@
     "test": "vitest run",
     "i18n:check": "bun scripts/i18n-check.ts",
     "sports:ids": "bun scripts/print-league-ids.ts",
-    "waitlist:invite": "bun scripts/invite-waitlist.ts",
     "dev:blueprint": "bun scripts/dev-blueprint.ts",
     "lint:fix": "eslint . --fix",
     "a11y:contrast": "node scripts/check-color-contrast.mjs",

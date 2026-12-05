@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import { renderWaitlistInvite } from "./email/waitlist-invite";
 import { planInvites, unsubscribeToken, unsubscribeUrl, verifyUnsubscribeToken } from "./waitlist";
 
 describe("planInvites", () => {
@@ -51,39 +50,6 @@ describe("unsubscribe tokens", () => {
     expect(url.searchParams.get("e")).toBe("a+x@example.com");
     expect(verifyUnsubscribeToken("a+x@example.com", url.searchParams.get("t")!, secret)).toBe(
       true,
-    );
-  });
-});
-
-describe("renderWaitlistInvite", () => {
-  const mail = renderWaitlistInvite({
-    spotsLeft: 63,
-    cap: 100,
-    unsubscribeUrl: "https://puntr.co.za/unsubscribe?e=a&t=b",
-  });
-  it("has the agreed subject and the required elements", () => {
-    expect(mail.subject).toBe("Your Puntr early-access spot is open");
-    for (const body of [mail.html, mail.text]) {
-      expect(body).toContain("https://puntr.co.za/join");
-      expect(body).toContain("63 of 100 Founding spots are left.");
-      expect(body).toContain("You are getting this one email because you asked for early access");
-      expect(body).toContain("https://puntr.co.za/unsubscribe?e=a");
-      expect(body).toContain("https://puntr.co.za/privacy");
-      expect(body).toContain("18+");
-      expect(body).toContain("0800 006 008");
-    }
-  });
-  it("says when the Founding spots are full, and omits the line if the count is unknown", () => {
-    expect(renderWaitlistInvite({ spotsLeft: 0, cap: 100, unsubscribeUrl: "u" }).text).toContain(
-      "now full",
-    );
-    expect(
-      renderWaitlistInvite({ spotsLeft: null, cap: 100, unsubscribeUrl: "u" }).text,
-    ).not.toMatch(/Founding spots/);
-  });
-  it("contains no promotion, partner or giveaway wording", () => {
-    expect(mail.html + mail.text).not.toMatch(
-      /bonus|free bet|giveaway|win |prize|offer|discount|supabets|playbet|mr price|earn/i,
     );
   });
 });
