@@ -108,6 +108,14 @@
     "trial": "Trial period",
     "discount": "Discount code",
     "discountNone": "Not issued yet",
-    "notSet": "Not set"
-  }
+    "notSet": "Not set",
+    "discountUse": "{{code}} · {{used}} of {{max}} used",
+    "discountOff": "{{code}} · switched off"
+  },
+  "preview": {
+    "banner": "Administrator preview, read only: {{name}}",
+    "demo": "Demo ambassador. These figures come from test activity only and are never paid out.",
+    "denied": "This preview is for administrators only."
+  },
+  "discountNote": "25% off the first Puntr Pro month. Commission is calculated on the amount actually paid."
 }

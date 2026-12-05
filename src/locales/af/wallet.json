@@ -88,7 +88,13 @@
     "error": "Pro-betaling kon nie begin nie. Probeer asseblief weer.",
     "already": "Jy het reeds Puntr Pro.",
     "terms": "Maandeliks deur PayFast gehef vanaf die dag wat jy inteken, totdat jy kanselleer. Sluit 10 KI-strokielesings per dag, gevorderde tipster-ontledings, advertensievrye blaai, 'n Pro-kenteken en Tipster Support-ekstras in. Pro koop nooit 'n hoër rang of prysgeskiktheid nie. Sien Bepalings en Terugbetalings.",
-    "adFree": "Blaai sonder advertensies is aan: jy sien geen geborgde plasings terwyl Pro aktief is nie."
+    "adFree": "Blaai sonder advertensies is aan: jy sien geen geborgde plasings terwyl Pro aktief is nie.",
+    "codeLabel": "Ambassadeur-afslagkode (opsioneel)",
+    "codeHelp": "25% af op jou eerste maand: {{first}}, daarna {{price}} per maand. Een per lid, beperkte aantal.",
+    "code_invalid": "Daardie kode is nie geldig nie.",
+    "code_self": "Jy kan nie jou eie kode gebruik nie.",
+    "code_not_first": "Kodes geld slegs vir ’n eerste Pro-maand.",
+    "code_used_up": "Daardie kode is opgebruik."
   },
   "return": {
     "success": "Dankie. PayFast bevestig tans jou betaling; hierdie bladsy werk by wanneer dit aankom. As niks na 10 minute wys nie, e-pos support@puntr.co.za met jou PayFast-verwysing.",

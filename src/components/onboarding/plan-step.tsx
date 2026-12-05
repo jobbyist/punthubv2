@@ -1,3 +1,4 @@
+import { DiscountCodeField } from "@/components/discount-code-field";
 import { Check, Coins, Crown, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
@@ -39,6 +40,8 @@ export function PlanStep({ onNext }: { onNext: () => void }) {
   const [pack, setPack] = useState<PackName>("matchday");
   const [busy, setBusy] = useState<"pro" | "pack" | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [code, setCode] = useState("");
+  const { t: tw } = useTranslation("wallet");
 
   const skip = (action: "skipped" | "free") => {
     trackEvent("onboarding_plan", { action });
@@ -50,10 +53,10 @@ export function PlanStep({ onNext }: { onNext: () => void }) {
     setError(null);
     trackEvent("onboarding_plan", { action: "pro_checkout" });
     try {
-      const r = await startProSubscription();
+      const r = await startProSubscription({ data: { code } });
       if (!r.ok) {
         if (r.error === "already_pro") return onNext();
-        setError(t("join.plan.error"));
+        setError(r.error.startsWith("code_") ? tw(`pro.${r.error}`) : t("join.plan.error"));
         setBusy(null);
         return;
       }
@@ -152,6 +155,7 @@ export function PlanStep({ onNext }: { onNext: () => void }) {
               </li>
             ))}
           </ul>
+          {available && <DiscountCodeField value={code} onChange={setCode} />}
           <Button
             type="button"
             className="mt-4 h-11 w-full"

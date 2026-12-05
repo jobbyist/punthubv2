@@ -108,6 +108,14 @@
     "trial": "Proeftydperk",
     "discount": "Afslagkode",
     "discountNone": "Nog nie uitgereik nie",
-    "notSet": "Nie vasgestel nie"
-  }
+    "notSet": "Nie vasgestel nie",
+    "discountUse": "{{code}} · {{used}} van {{max}} gebruik",
+    "discountOff": "{{code}} · afgeskakel"
+  },
+  "preview": {
+    "banner": "Administrateurvoorskou, slegs lees: {{name}}",
+    "demo": "Demo-ambassadeur. Hierdie syfers kom slegs van toetsaktiwiteit en word nooit uitbetaal nie.",
+    "denied": "Hierdie voorskou is slegs vir administrateurs."
+  },
+  "discountNote": "25% af op die eerste Puntr Pro-maand. Kommissie word bereken op die bedrag wat werklik betaal is."
 }

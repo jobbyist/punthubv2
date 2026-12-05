@@ -189,7 +189,7 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Ambassador referrals",
-    "When you open an ambassador's link: the time, landing page and, only if you accept Analytics, a random browser ID. If you then create an account: which ambassador referred you, whether you have posted a pick, and your qualifying payment amounts used to calculate commission. The ambassador sees a reference, dates, statuses and amounts, never your name, email or payment details",
+    "When you open an ambassador's link: the time, landing page and, only if you accept Analytics, a random browser ID. If you then create an account: which ambassador referred you (through their link or a discount code you enter at Pro checkout), the code, the discounted amount, whether you have posted a pick, and your qualifying payment amounts used to calculate commission. The ambassador sees a reference, dates, statuses and amounts, never your name, email or payment details",
     "Legitimate interest: crediting the ambassador whose link you used [attorney review]",
     "While your account is open; commission records as needed for accounting [attorney review]",
   ],
@@ -261,7 +261,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 5 December 2026 (version 2026-12-05-ambassadors). Draft
+          <strong>Last updated:</strong> 5 December 2026 (version 2026-12-05-discount). Draft
           pending attorney review.
         </p>
 
