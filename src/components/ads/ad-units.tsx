@@ -1,6 +1,6 @@
 import { useOnboardingQuiet } from "@/hooks/use-onboarding-quiet";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowUpRight, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, X, Megaphone } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -50,7 +50,7 @@ export function AdFreeLink({ className = "" }: { className?: string }) {
       to="/pricing"
       className={`inline-flex items-center gap-1 text-[10px] font-semibold text-muted-foreground underline-offset-2 hover:text-primary hover:underline ${className}`}
     >
-      <Sparkles className="size-3" aria-hidden="true" />
+      <Megaphone className="size-3" aria-hidden="true" />
       {t("ads.goAdFree")}
     </Link>
   );

@@ -277,5 +277,43 @@
     "join": "Sluit by die waglys aan",
     "done": "Jy is op die lys.",
     "error": "Dit het nie gewerk nie. Probeer weer."
+  },
+  "notifyMe": {
+    "join": "Sluit aan by Puntr",
+    "cta": "Laat weet my wanneer dit gereed is",
+    "done": "Ons sal jou laat weet",
+    "saved": "Klaar. Ons sal jou e-pos en hier laat weet wanneer dit vrygestel word.",
+    "error": "Ons kon dit nie stoor nie. Probeer weer."
+  },
+  "promo": {
+    "unit": {
+      "days": "Dae",
+      "hours": "Ure",
+      "minutes": "Min",
+      "seconds": "Sek"
+    },
+    "draw": {
+      "eyebrow": "Gelukstrekking · 18+",
+      "title": "Drie R500 OTT-geskenkbewyse. Inskrywings sluit 14 Desember.",
+      "body": "Deel jou verwysingskakel op jou Instagram- of TikTok-storie en registreer dan jou inskrywing op die verwysingsblad. Stigterslede neem deel deur Oefenmodus en die terugvoeropname.",
+      "fine": "Geen kontantalternatief nie. Bepalings en voorwaardes geld.",
+      "rules": "Lees die trekkingsreëls",
+      "cta": "Neem deel aan die trekking"
+    },
+    "survey": {
+      "eyebrow": "Voordat jy gaan",
+      "title": "Wat moet Puntr beter doen?",
+      "body": "Een of twee sinne is genoeg. Die span lees elke antwoord.",
+      "label": "Jou terugvoer",
+      "cta": "Stuur terugvoer",
+      "done": "Dankie. Jou terugvoer is by die span.",
+      "error": "Ons kon dit nie stuur nie. Probeer weer."
+    },
+    "join": {
+      "eyebrow": "Gratis om aan te sluit · 18+",
+      "title": "Plaas jou voorspellings op rekord",
+      "body": "Sluit keuses in voor afskop, bou ’n openbare rekord en verdien PuntPoints wat jy vir belonings kan inruil. Geen kontantwaarde nie. Bepalings en voorwaardes geld.",
+      "cta": "Sluit gratis by Puntr aan"
+    }
   }
 }

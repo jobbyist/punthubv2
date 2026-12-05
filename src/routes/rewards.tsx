@@ -1,5 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Coins, Crown, Lock, Shirt, Ticket, Trophy, type LucideIcon } from "lucide-react";
+import {
+  Coins,
+  Crown,
+  HandHeart,
+  Lock,
+  Shirt,
+  Ticket,
+  Trophy,
+  type LucideIcon,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -9,7 +18,6 @@ import { RgNotice } from "@/components/rg-notice";
 import { ReferralCard } from "@/components/referral-card";
 import { useSession } from "@/components/session";
 import { Button } from "@/components/ui/button";
-import { AccountPage } from "@/components/account-gate";
 import { useAsync } from "@/hooks/use-async";
 import { supabase } from "@/integrations/supabase/client";
 import { formatDate, money, points } from "@/lib/format";
@@ -56,7 +64,7 @@ function Earn() {
   const { data } = useAsync(fetchRules, []);
   if (!data || data.length === 0) return null;
   return (
-    <section className="card-surface mt-5 p-5">
+    <section className="card-surface p-5">
       <h2 className="text-lg">{t("earn.title")}</h2>
       <p className="mt-1 text-sm text-muted-foreground">{t("earn.body")}</p>
       <ul className="mt-3 divide-y divide-border text-sm">
@@ -188,7 +196,7 @@ function Catalogue({
   };
 
   return (
-    <section className="mt-6" aria-labelledby="catalogue-title">
+    <section className="mt-8" aria-labelledby="catalogue-title">
       <h2 id="catalogue-title" className="text-xl">
         {t("catalogue.title")}
       </h2>
@@ -228,7 +236,7 @@ function Catalogue({
                       height={1200}
                       loading="lazy"
                       decoding="async"
-                      className="-mx-4 -mt-4 mb-1 aspect-square w-[calc(100%+2rem)] max-w-none object-cover"
+                      className="-mx-4 -mt-4 mb-1 aspect-[4/3] w-[calc(100%+2rem)] max-w-none object-cover"
                     />
                   )}
                   <div className="flex items-start justify-between gap-2">
@@ -317,7 +325,7 @@ function Redemptions({ tick }: { tick: number }) {
   const { data } = useAsync(fetchRedemptions, [tick]);
   if (!data || data.length === 0) return null;
   return (
-    <section className="card-surface mt-5 p-5">
+    <section className="card-surface p-5">
       <h2 className="text-lg">{t("redemptions.title")}</h2>
       <ul className="mt-3 divide-y divide-border text-sm">
         {data.map((r) => (
@@ -363,7 +371,7 @@ function History({ tick }: { tick: number }) {
   const { data } = useAsync(() => fetchHistory(20), [tick]);
   if (!data || data.length === 0) return null;
   return (
-    <section className="card-surface mt-5 p-5">
+    <section className="card-surface p-5">
       <h2 className="text-lg">{t("history.title")}</h2>
       <ul className="mt-3 divide-y divide-border text-sm">
         {data.map((h) => (
@@ -397,7 +405,7 @@ function BalanceCard({ value }: { value: number }) {
     last.current = value;
   }, [value]);
   return (
-    <Spotlight className="card-surface mt-6 p-5">
+    <Spotlight className="card-surface p-5">
       <div aria-live="polite" className="relative">
         <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
           <span className="grid size-6 place-items-center rounded-md bg-primary-soft text-primary">
@@ -415,83 +423,108 @@ function BalanceCard({ value }: { value: number }) {
   );
 }
 
+const USES = [
+  { key: "vouchers", icon: Ticket },
+  { key: "credits", icon: Coins },
+  { key: "pro", icon: Crown },
+  { key: "tickets", icon: Trophy },
+  { key: "support", icon: HandHeart },
+] as const;
+
+function Uses() {
+  const { t } = useTranslation("rewards");
+  return (
+    <section className="mt-8" aria-labelledby="uses-title">
+      <h2 id="uses-title" className="text-xl">
+        {t("uses.title")}
+      </h2>
+      <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {USES.map(({ key, icon: Icon }) => (
+          <li key={key} className="card-surface flex gap-3 p-4 lg:flex-col">
+            <Icon className="size-5 shrink-0 text-primary" aria-hidden="true" />
+            <div>
+              <h3 className="text-sm font-bold">{t(`uses.${key}.title`)}</h3>
+              <p className="mt-1 text-xs text-muted-foreground">{t(`uses.${key}.body`)}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function Rewards() {
   const { t } = useTranslation("rewards");
   const { loading, user, profile, emailConfirmed } = useSession();
   const [tick, setTick] = useState(0);
   const status = useAsync(fetchRewardsStatus, [tick]);
   const bal = useAsync(() => (profile ? fetchBalance() : Promise.resolve(0)), [profile?.id, tick]);
-
-  const header = (
-    <>
-      <h1 className="text-3xl">{t("title")}</h1>
-      <p className="mt-1 text-sm text-muted-foreground">{t("subtitle")}</p>
-    </>
-  );
-
-  if (loading || !status.data) return <AccountPage art="gift">{header}</AccountPage>;
-  const on = status.data.points;
+  const on = status.data?.points ?? false;
 
   return (
-    <AccountPage art="gift">
-      {header}
-      {!on && (
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+      <header className="grid items-end gap-6 lg:grid-cols-[1fr_320px]">
+        <div>
+          <h1 className="text-3xl sm:text-[40px] sm:leading-[1.1]">{t("title")}</h1>
+          <p className="mt-3 max-w-xl text-sm text-muted-foreground">{t("value.body")}</p>
+          {!loading && !user && (
+            <Button asChild className="mt-4">
+              <Link to="/join">{t("signIn.cta")}</Link>
+            </Button>
+          )}
+        </div>
+        {on && profile && <BalanceCard value={bal.data ?? 0} />}
+      </header>
+
+      {status.data && !on && (
         <section className="card-surface mt-6 p-5">
           <h2 className="text-lg">{t("soon.title")}</h2>
           <p className="mt-1 text-sm text-muted-foreground">{t("soon.body")}</p>
         </section>
       )}
 
-      {on && !user && (
-        <section className="card-surface mt-6 p-5">
-          <p className="text-sm">{t("signIn.body")}</p>
-          <Button asChild className="mt-3">
-            <Link to="/join">{t("signIn.cta")}</Link>
-          </Button>
-        </section>
-      )}
-
       {on && user && profile && !emailConfirmed && (
-        <section className="card-surface mt-6 p-5">
-          <p className="text-sm font-semibold">{t("confirm.title")}</p>
-          <p className="mt-1 text-xs text-muted-foreground">{t("confirm.body")}</p>
-          <Button asChild className="mt-3">
+        <section className="card-surface mt-6 flex flex-wrap items-center justify-between gap-3 p-5">
+          <div>
+            <p className="text-sm font-semibold">{t("confirm.title")}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{t("confirm.body")}</p>
+          </div>
+          <Button asChild>
             <Link to="/account/security">{t("confirm.cta")}</Link>
           </Button>
         </section>
       )}
 
-      {on && profile && <BalanceCard value={bal.data ?? 0} />}
+      <Uses />
 
-      {on && <Earn />}
-      {on && (
-        <section className="card-surface mt-5 p-5" aria-labelledby="tipster-support-rewards">
-          <h2 id="tipster-support-rewards" className="text-lg">
-            {t("tipSupport.title")}
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            {t("tipSupport.body")}
-          </p>
-        </section>
-      )}
-      {on && profile && <ReferralCard />}
-      {status.data.rewards ? (
+      {status.data?.rewards ? (
         <Catalogue
           balance={bal.data ?? 0}
           signedIn={Boolean(profile)}
           onChange={() => setTick((n) => n + 1)}
         />
       ) : (
-        <section className="card-surface mt-5 p-5">
-          <h2 className="text-lg">{t("catalogue.title")}</h2>
-          <p className="mt-1 text-sm text-muted-foreground">{t("catalogue.soon")}</p>
-        </section>
+        status.data && (
+          <section className="card-surface mt-8 p-5">
+            <h2 className="text-lg">{t("catalogue.title")}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">{t("catalogue.soon")}</p>
+          </section>
+        )
       )}
-      {on && profile && <Redemptions tick={tick} />}
-      {on && profile && <History tick={tick} />}
 
-      <p className="mt-6 text-xs text-muted-foreground">{t("rules.note")}</p>
+      {on && (
+        <div className="mt-8 grid items-start gap-5 lg:grid-cols-2">
+          <Earn />
+          <div className="space-y-5">
+            {profile && <ReferralCard />}
+            {profile && <Redemptions tick={tick} />}
+            {profile && <History tick={tick} />}
+          </div>
+        </div>
+      )}
+
+      <p className="mt-8 text-xs text-muted-foreground">{t("rules.note")}</p>
       <RgNotice variant="compact" className="mt-4" />
-    </AccountPage>
+    </div>
   );
 }

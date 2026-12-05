@@ -1,7 +1,7 @@
 import { PageArt } from "@/components/motion/page-art";
 import { useTranslation } from "react-i18next";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Bot, FileText, Sparkles, Wrench } from "lucide-react";
+import { ArrowRight, Bot, FileText, Wrench, ListChecks } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/tools")({
 const TOOLS = [
   { key: "converter", icon: FileText, access: "freeAndPaid" },
   { key: "chat", icon: Bot, access: "paid" },
-  { key: "builder", icon: Sparkles, access: "soon" },
+  { key: "builder", icon: ListChecks, access: "soon" },
 ] as const;
 
 type ToolKey = (typeof TOOLS)[number]["key"];

@@ -1,3 +1,4 @@
+import { markPromoDone } from "@/lib/exit-promo";
 import { Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -57,6 +58,7 @@ export function GiveawayReferralEntry() {
       );
       return;
     }
+    markPromoDone("draw");
     await load();
   };
 

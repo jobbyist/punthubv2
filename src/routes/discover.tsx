@@ -8,6 +8,7 @@ import { Fragment, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AppShell } from "@/components/layout/app-shell";
+import { PointsValue } from "@/components/rewards/points-value";
 import { WelcomeCelebration } from "@/components/onboarding/welcome-celebration";
 import { DiscoverFirstTimeWelcome } from "@/components/discover/discover-first-time-welcome";
 import { DiscoverHero } from "@/components/discover/discover-hero";
@@ -167,6 +168,7 @@ function Predictions() {
       )}
       <BuilderPrompt placement="discover" className="mb-8" />
       <BuilderPrompt placement="discover" variant="floating" />
+      {(!firstTimeWelcome || activationComplete) && <PointsValue className="mb-8" />}
       <div className="mb-3 flex items-end justify-between gap-3">
         <h2 className="text-xl sm:text-2xl">{t("hub.next.title")}</h2>
         <Link

@@ -25,6 +25,7 @@ import { SecurityPrompt } from "@/components/security-prompt";
 import { MfaGate } from "@/components/mfa-gate";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { MobileNav } from "@/components/layout/mobile-nav";
+import { ExitPromos } from "@/components/growth/exit-promos";
 import { PuntAI } from "@/components/punt-ai";
 import { WhatsNewPopup } from "@/components/whats-new-popup";
 import { SHOW_PUNT_AI_CHAT } from "@/lib/flags";
@@ -340,6 +341,7 @@ function RootComponent() {
             {SHOW_PUNT_AI_CHAT && <PuntAI />}
             <TopUpDrawer />
             <NpiPopup />
+            <ExitPromos />
             <AdOverlay />
             <ConsentBanner />
             <Toaster />

@@ -1,7 +1,7 @@
 import { BuilderPrompt } from "@/components/slips/builder-prompt";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "motion/react";
-import { ArrowRight, LayoutGrid, List, Search, Sparkles, X } from "lucide-react";
+import { ArrowRight, LayoutGrid, List, Search, X, Radar } from "lucide-react";
 import { useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -672,7 +672,7 @@ function ListRow({
           aria-haspopup="dialog"
           className="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-[11px] font-semibold hover:border-primary hover:text-primary"
         >
-          <Sparkles className="size-3.5 text-primary" aria-hidden="true" />
+          <Radar className="size-3.5 text-primary" aria-hidden="true" />
           {t("list.analytics")}
         </button>
       </div>

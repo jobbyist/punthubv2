@@ -1,4 +1,4 @@
-import { Sparkles, X } from "lucide-react";
+import { X, ListChecks } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -66,9 +66,7 @@ export function BuilderPrompt({
 
   // A signed-in member sees nothing until we know they are not on a break.
   const allowed =
-    ctx.ready &&
-    released &&
-    (!ctx.isSignedIn || (signals !== null && !signals.onBreak));
+    ctx.ready && released && (!ctx.isSignedIn || (signals !== null && !signals.onBreak));
   const visible = allowed && !ctx.isDismissed(dismissId) && (variant === "card" || scrolled);
   const key = builderPromptKey(placement, signals);
 
@@ -113,7 +111,7 @@ export function BuilderPrompt({
           className="fixed bottom-24 left-3 z-30 flex items-center border border-primary bg-background shadow-lg lg:bottom-6 lg:left-6"
         >
           <Button size="sm" onClick={launch}>
-            <Sparkles className="size-4" aria-hidden /> {t("builder.open")}
+            <ListChecks className="size-4" aria-hidden /> {t("builder.open")}
           </Button>
           {close}
         </aside>
@@ -124,7 +122,7 @@ export function BuilderPrompt({
           className={cn("card-surface flex items-start gap-3 border-primary/40 p-4", className)}
         >
           <span className="grid size-10 shrink-0 place-items-center bg-primary text-primary-foreground">
-            <Sparkles className="size-5" aria-hidden />
+            <ListChecks className="size-5" aria-hidden />
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-bold">{t(`prompt.${placement}.title`)}</p>

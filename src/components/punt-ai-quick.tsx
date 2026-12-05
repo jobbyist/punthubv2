@@ -8,9 +8,9 @@ import {
   Eye,
   Search,
   Shirt,
-  Sparkles,
   TrendingUp,
   Users,
+  BrainCircuit,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -95,7 +95,7 @@ export function MatchHero({ match }: { match: PuntAiMatch }) {
       </svg>
       <div className="relative">
         <h2 className="flex gap-2 text-2xl leading-tight">
-          <Sparkles className="mt-1 size-5 shrink-0 text-primary" aria-hidden="true" />
+          <BrainCircuit className="mt-1 size-5 shrink-0 text-primary" aria-hidden="true" />
           {t("hero.match", { home: match.home, away: match.away })}
         </h2>
         <p className="mt-2 text-sm text-ink-foreground/80">{t("hero.matchLead")}</p>

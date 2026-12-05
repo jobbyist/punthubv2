@@ -9,7 +9,7 @@ import {
   useMotionValue,
   useReducedMotion,
 } from "motion/react";
-import { ArrowRight, Check, Lock, MapPin, Pause, Play, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Lock, MapPin, Pause, Play, BrainCircuit } from "lucide-react";
 import { TeamLogo } from "@/components/team-logo";
 import { useSession } from "@/components/session";
 import {
@@ -154,7 +154,7 @@ export function MatchPreview() {
         {/* Header */}
         <div className="flex items-center justify-between gap-3 px-5 pb-3 pt-4 sm:px-6">
           <p className="flex items-center gap-1.5 whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
-            <Sparkles className="size-3.5" aria-hidden />
+            <BrainCircuit className="size-3.5" aria-hidden />
             {t("matchups.eyebrow")}
           </p>
           <div className="flex items-center gap-2">
@@ -285,7 +285,7 @@ export function MatchPreview() {
                 />
                 <div className="min-w-0 flex-1">
                   <span className="inline-flex items-center gap-1 bg-primary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary-foreground">
-                    <Sparkles className="size-3" aria-hidden />
+                    <BrainCircuit className="size-3" aria-hidden />
                     {t("matchups.ai.pick")} · <span className="tnum">{m.confidence}%</span>
                   </span>
                   <p className="mt-1.5 text-sm font-semibold leading-snug">
@@ -353,7 +353,7 @@ export function MatchPreview() {
                               {outcomeLabel(m, k) ?? t("matchups.draw")}
                             </span>
                             {isLean ? (
-                              <Sparkles
+                              <BrainCircuit
                                 className="size-3.5 shrink-0 text-primary"
                                 aria-label={t("matchups.ai.pick")}
                               />

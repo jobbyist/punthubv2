@@ -1,5 +1,5 @@
 import { DiscountCodeField } from "@/components/discount-code-field";
-import { Check, Coins, Crown, Sparkles } from "lucide-react";
+import { Check, Coins, Crown, Gift } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -96,7 +96,7 @@ export function PlanStep({ onNext }: { onNext: () => void }) {
       <section className="rounded-xl border border-border p-4" aria-labelledby="plan-free">
         <div className="flex items-center justify-between gap-3">
           <h3 id="plan-free" className="flex items-center gap-2 text-base font-bold">
-            <Sparkles className="size-4 text-primary" aria-hidden />
+            <Gift className="size-4 text-primary" aria-hidden />
             {t("join.plan.free.title")}
           </h3>
           <span className="bg-primary-soft px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-primary">
