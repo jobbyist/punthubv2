@@ -738,3 +738,9 @@ Mirrors Admin > Platform Updates. Match write-ups are paid with PAYG credits or 
 ### 5 December 2026: onboarding email hardening (Platform Updates 944)
 
 - [x] Sign-up lookups are batched and paged, the restriction list is read in full, the 30-day limit is shared, and the profile-less reminder must be a service email.
+
+### 5 December 2026: Parallel budget (Platform Updates 945)
+
+- [x] Scheduled 7 December cut removed (20261204175000).
+- [x] Standings refresh slowed to 24 hours (priority leagues) and 48 hours (others).
+- [ ] Owner: top up the Parallel account and decide the December core ceiling.

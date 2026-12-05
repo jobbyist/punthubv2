@@ -53,7 +53,7 @@ export const STANDINGS_COMPETITIONS: Partial<
 > = {
   psl: {
     teams: 16,
-    refreshHours: 12,
+    refreshHours: 24,
     queries: [
       "Betway Premiership 2026/27 full 16-team table played won drawn lost goals for goals against points updated 27 November 2026",
       "site:nasiscore.co.za/south-africa/psl/table Betway Premiership 2026/27 full standings",
@@ -69,7 +69,7 @@ export const STANDINGS_COMPETITIONS: Partial<
   },
   epl: {
     teams: 20,
-    refreshHours: 12,
+    refreshHours: 24,
     sourceLimit: 4,
     queries: [
       "Premier League 2026/27 full overall table standings played won drawn lost goals for goals against points",
@@ -87,7 +87,7 @@ export const STANDINGS_COMPETITIONS: Partial<
   },
   laliga: {
     teams: 20,
-    refreshHours: 12,
+    refreshHours: 24,
     queries: [
       "LaLiga EA Sports standings 2026/27",
       "site:skysports.com/football/competitions/la-liga/table La Liga 2026/27 table",
@@ -105,7 +105,7 @@ export const STANDINGS_COMPETITIONS: Partial<
   },
   seriea: {
     teams: 20,
-    refreshHours: 12,
+    refreshHours: 24,
     sourceLimit: 4,
     queries: [
       "Serie A 2026/27 full 20-team standings played wins draws losses goals for goals against points",
@@ -125,7 +125,7 @@ export const STANDINGS_COMPETITIONS: Partial<
   },
   bundesliga: {
     teams: 18,
-    refreshHours: 12,
+    refreshHours: 24,
     sourceLimit: 5,
     queries: [
       "Bundesliga 2026/27 full table standings played wins draws losses goals for goals against points",
@@ -145,7 +145,7 @@ export const STANDINGS_COMPETITIONS: Partial<
   },
   ligue1: {
     teams: 18,
-    refreshHours: 24,
+    refreshHours: 48,
     sourceLimit: 4,
     queries: [
       "Ligue 1 2026/27 full overall standings table played wins draws losses goals for goals against points",
@@ -163,7 +163,7 @@ export const STANDINGS_COMPETITIONS: Partial<
   },
   eredivisie: {
     teams: 18,
-    refreshHours: 24,
+    refreshHours: 48,
     queries: [
       "Eredivisie 2026/27 current standings full table",
       "Eredivisie stand played wins draws losses goals for goals against points",
@@ -181,7 +181,7 @@ export const STANDINGS_COMPETITIONS: Partial<
   },
   primeira: {
     teams: 18,
-    refreshHours: 24,
+    refreshHours: 48,
     queries: [
       "Liga Portugal Betclic 2026/27 current full standings",
       "Primeira Liga 2026/27 table W D L GF GA points",
@@ -198,7 +198,7 @@ export const STANDINGS_COMPETITIONS: Partial<
     teams: 16,
     groups: ["A", "B", "C", "D"],
     teamsPerGroup: 4,
-    refreshHours: 24,
+    refreshHours: 48,
     queries: [
       "CAF Confederation Cup 2026/27 Group A standings P W D L GF GA points",
       "CAF Confederation Cup 2026/27 Group B standings P W D L GF GA points",
@@ -217,7 +217,7 @@ export const STANDINGS_COMPETITIONS: Partial<
   },
   championship: {
     teams: 24,
-    refreshHours: 12,
+    refreshHours: 24,
     // Use the full independent-source fallback set for the launch-critical Championship table.
     sourceLimit: 5,
     queries: [
@@ -240,12 +240,12 @@ export const STANDINGS_COMPETITIONS: Partial<
   },
   "saudi-pro": {
     teams: 18,
-    refreshHours: 24,
+    refreshHours: 48,
     queries: ["Saudi Pro League table standings", "Saudi Pro League table"],
   },
   "sa-championship": {
     teams: 16,
-    refreshHours: 24,
+    refreshHours: 48,
     queries: [
       "Motsepe Foundation Championship 2026/27 full log W D L GF GA points",
       "Motsepe Foundation Championship 2026/27 standings full table",
@@ -263,7 +263,7 @@ export const STANDINGS_COMPETITIONS: Partial<
   },
   ucl: {
     teams: 36,
-    refreshHours: 24,
+    refreshHours: 48,
     sourceLimit: 4,
     queries: [
       "UEFA Champions League 2026/27 full 36-team league phase standings played wins draws losses goals for goals against points",
@@ -282,7 +282,7 @@ export const STANDINGS_COMPETITIONS: Partial<
   },
   uecl: {
     teams: 36,
-    refreshHours: 24,
+    refreshHours: 48,
     sourceLimit: 4,
     queries: [
       "UEFA Conference League 2026/27 full 36-team league phase standings played wins draws losses goals for goals against points",
