@@ -146,6 +146,27 @@ export type Database = {
         }
         Relationships: []
       }
+      feature_interest: {
+        Row: {
+          created_at: string
+          feature: string
+          notified_at: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          feature: string
+          notified_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          feature?: string
+          notified_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       partner_conversions: {
         Row: {
           campaign_id: string | null
@@ -8580,6 +8601,21 @@ export type Database = {
           signed_at?: string
           signed_by?: string | null
           total_count?: number
+        }
+        Relationships: []
+      }
+      underage_signups: {
+        Row: {
+          flagged_at: string
+          user_id: string
+        }
+        Insert: {
+          flagged_at?: string
+          user_id: string
+        }
+        Update: {
+          flagged_at?: string
+          user_id?: string
         }
         Relationships: []
       }

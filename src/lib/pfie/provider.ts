@@ -512,10 +512,15 @@ export function selectTargetedResultBatch<T>(
 export function resultsPollingGapMs(
   priority: boolean,
   lookbackAgeMs: number,
-  _targetKickoffTimes: number[] = [],
-  _nowMs = Date.now(),
+  targetKickoffTimes: number[] = [],
+  nowMs = Date.now(),
 ): number {
-  return priority ? 5 * 60_000 : resultsGapMs(lookbackAgeMs);
+  if (!priority) return resultsGapMs(lookbackAgeMs);
+  // Matches more than a day old are checked hourly, so a stuck result cannot use up the search budget.
+  const stale =
+    targetKickoffTimes.length > 0 &&
+    targetKickoffTimes.every((kickoff) => nowMs - kickoff > 24 * 60 * 60_000);
+  return stale ? 60 * 60_000 : 5 * 60_000;
 }
 
 export interface PfieDeps {
@@ -601,9 +606,13 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
       // 1. Discovery.
       const today = sastDate(now());
       calls++;
-      const targetedMatches = targetFixtures
-        .slice(0, 12)
-        .map((fixture) => {
+      const justFinished = (kickoffAt: string) =>
+        now().getTime() - Date.parse(kickoffAt) < 4 * 60 * 60_000;
+      const ordered = [...targetFixtures].sort(
+        (a, b) => Number(justFinished(b.kickoffAt)) - Number(justFinished(a.kickoffAt)),
+      );
+      const freshCount = ordered.filter((f) => justFinished(f.kickoffAt)).length;
+      const targetedMatches = ordered.slice(0, 12).map((fixture) => {
           const expectedScore =
             Number.isInteger(fixture.homeScore) && Number.isInteger(fixture.awayScore)
               ? ` ${fixture.homeScore}-${fixture.awayScore}`
@@ -612,7 +621,16 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
         });
       // Search each outstanding fixture separately. Bundling several matches into one
       // query often returns evidence for only one fixture and leaves the others single-source.
-      const targetedResultQueries = selectTargetedResultBatch(targetedMatches, now().getTime())
+      const fresh = targetedMatches.slice(0, Math.min(freshCount, PRIORITY_RESULT_SEARCH_BATCH_SIZE));
+      const targetedResultQueries = [
+        ...fresh,
+        ...selectTargetedResultBatch(
+          targetedMatches.slice(fresh.length),
+          now().getTime(),
+          PRIORITY_RESULT_SEARCH_BATCH_SIZE - fresh.length || 1,
+        ),
+      ]
+        .slice(0, PRIORITY_RESULT_SEARCH_BATCH_SIZE)
         .map((match) => `${competition.name} match report and final score: ${match}`);
       const resultQueries = targetedResultQueries.length
         ? [...targetedResultQueries, ...config.queries.results.slice(0, 1)].slice(0, 5)

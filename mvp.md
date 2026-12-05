@@ -788,6 +788,16 @@ Mirrors Admin > Platform Updates. Detail: docs/plans/2026-12-engagement-and-rele
 - [x] Betslip Builder prompts (match, after pick, Discover, Fixtures, Slips) opening a bottom sheet; toolkit link removed from the Discover tab
 - [ ] Check after 7 December 08:00 SAST that the announcement sent
 
+### 5 December 2026: onboarding, fixes and follow-ups (PR #631)
+
+- [x] Date of birth at sign-up with under-18 block, first-matchday onboarding, notify-me for Fantasy Arena, exit promos, NPI waiting-list fix, raw plan keys fixed
+- [x] R500 OTT voucher draw open to all members through one referral entry route (owner)
+- [x] Settlement: all competitions with open picks are checked every 5 minutes; just-finished matches first; unresolved picks up to 7 days old retried hourly
+- [x] Tipster analytics copy: Puntr Pro, or 2 credits for one tipster until midnight
+- [ ] Confirm in production that stranded picks settle; review Parallel spend at the 11 December budget review
+- [ ] Announcement migration and release email after the release is live
+- [ ] Owner: add Hollywoodbets and 1ForYou reward inventory
+
 ## Brand ambassador activation (brief received 5 December 2026)
 
 Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin). Terms: 15% recurring Pro, 10% PAYG, 25% Pro discount code (100 redemptions). Ambassadors are separate from member referrals; one payment never earns two commissions.

@@ -203,8 +203,11 @@ export async function syncResults(
     }
     const batchCount = Math.ceil(mine.length / RESULTS_TARGET_FIXTURE_LIMIT);
     const cronSlot = Math.floor(now.getTime() / ((options.priority ? 5 : 30) * 60 * 1000));
-    const batchIndex = cronSlot % batchCount;
-    const batch = mine.slice(
+    // A match that has just finished is always in this run's batch; older ones take turns.
+    const hasFresh = options.priority && justFinished(key);
+    const queue = hasFresh ? [...mine].reverse() : mine;
+    const batchIndex = hasFresh ? 0 : cronSlot % batchCount;
+    const batch = queue.slice(
       batchIndex * RESULTS_TARGET_FIXTURE_LIMIT,
       (batchIndex + 1) * RESULTS_TARGET_FIXTURE_LIMIT,
     );

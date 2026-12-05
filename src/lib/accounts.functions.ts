@@ -77,7 +77,7 @@ export const completeSignup = createServerFn({ method: "POST" })
       now: new Date(),
       rpc: (fn, args) => supabase.rpc(fn, args),
       flagUnderage: async () => {
-        await flagUnderage(userId);
+        if (!(await flagUnderage(userId))) console.error("under-18 account not flagged or removed");
       },
       saveDateOfBirth: async (dob) => {
         const { error } = await (supabase as unknown as SupabaseClient)

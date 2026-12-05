@@ -15,7 +15,7 @@ import {
 
 const panel = "card-surface p-5";
 
-/** Three R500 OTT vouchers. Only opted-in, eligible Puntr Pro members appear in the draw pool. */
+/** Three R500 OTT vouchers, drawn from valid referral entries (open to all members). */
 export function PracticeDrawTab() {
   const { t } = useTranslation("admin");
   const [tick, setTick] = useState(0);
@@ -132,7 +132,7 @@ export function PracticeDrawTab() {
               {result.winners.map((winner) => (
                 <li key={winner.user_id} className="border-t border-border pt-3">
                   <p className="text-lg font-bold">
-                    #{winner.rank} · @{winner.username} · #{winner.founding_number}
+                    #{winner.rank} · @{winner.username}
                   </p>
                   <p className="mt-1 text-muted-foreground">
                     {winner.email}
@@ -154,7 +154,6 @@ export function PracticeDrawTab() {
           <table className="mt-3 w-full text-left text-sm">
             <thead className="text-xs uppercase text-muted-foreground">
               <tr>
-                <th className="py-1">#</th>
                 <th>{t("draw.col.member")}</th>
                 <th className="text-right">{t("draw.col.picks")}</th>
                 <th className="text-right">{t("draw.col.entered")}</th>
@@ -163,9 +162,8 @@ export function PracticeDrawTab() {
             <tbody className="divide-y divide-border">
               {data.entries.map((e) => (
                 <tr key={e.user_id}>
-                  <td className="py-2 tnum">{e.founding_number}</td>
-                  <td>@{e.username}</td>
-                  <td className="text-right tnum">{e.practice_picks}</td>
+                  <td className="py-2">@{e.username}</td>
+                  <td className="text-right tnum">{e.referrals}</td>
                   <td className="text-right">{formatDateTime(e.entered_at)}</td>
                 </tr>
               ))}
@@ -183,8 +181,7 @@ export function PracticeDrawTab() {
             {data.log.map((l) => (
               <li key={l.id} className="py-2">
                 <span className="font-semibold">
-                  #{l.winner_rank} · @{l.winner_username ?? "?"} · #
-                  {l.winner_founding_number ?? "?"}
+                  #{l.winner_rank} · @{l.winner_username ?? "?"}
                 </span>{" "}
                 <span className="text-muted-foreground">
                   {formatDateTime(l.drawn_at)} ·{" "}
