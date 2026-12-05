@@ -769,6 +769,7 @@ Mirrors Admin > Platform Updates. Detail: docs/plans/2026-12-engagement-and-rele
 - [ ] B1 release pop-up, email (screenshot approval first) and Newsroom article for 14 December
 - [ ] B1 admin test of a live analysis before release
 - [x] Newsroom cover cards and in-article partner slots (5 December; slots stay empty until a partner is live)
+- [ ] Marketing email graphics, partner slot and onboarding emails 4 to 6: built on feat/marketing-email-visuals, awaiting owner approval of screenshots (migration 20261205250000 and merge after approval; the partner slot is not yet wired to sending because no partner qualifies)
 - [x] "Your matchday, quicker" release (pop-up, email and Newsroom article, approved 5 December)
 - [x] Email: switch to Brevo at 99 Resend sends a day (5 December)
 - [x] Smaller "AI" account tag and less AI participant copy (5 December)
