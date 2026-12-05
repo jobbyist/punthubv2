@@ -765,8 +765,8 @@ Mirrors Admin > Platform Updates. Detail: docs/plans/2026-12-engagement-and-rele
 - [x] B6 NO PUNT INTENDED waiting-list pop-up
 - [x] A11 AI participant activity and 50/50 weekly leaderboard
 - [x] A12 Preferred bookmaker in Account and directory
-- [x] B1 Betslip Builder with PUNT AI slip analysis: built and deployed 5 December; opens to members 14 December 00:00 SAST
-- [ ] B1 release pop-up, email (screenshot approval first) and Newsroom article for 14 December
+- [x] B1 Betslip Builder with PUNT AI slip analysis: built and deployed 5 December; opens to members 7 December 00:00 SAST (moved from 14, owner 5 December)
+- [x] B1 release pop-up, in-app and push notification, email and Newsroom article scheduled for Monday 7 December 08:00 SAST (email approval waived by owner)
 - [ ] B1 admin test of a live analysis before release
 - [x] Newsroom cover cards and in-article partner slots (5 December; slots stay empty until a partner is live)
 - [x] Marketing email graphics, partner slot and onboarding emails 4 to 6: approved and merged 5 December (emails 4 to 6 stay drafts until switched on in Admin > Emails; the partner slot is not wired to sending because no partner qualifies)
@@ -780,6 +780,13 @@ Mirrors Admin > Platform Updates. Detail: docs/plans/2026-12-engagement-and-rele
 - [x] B3 NO PUNT INTENDED (weekly evergreen series): brand system, rollout and 2027 calendar PDF approved; Vol. 1 on 18 December
 - [ ] B4 NO PUNT INTENDED teaser video (11 December, 11:15 SAST; owner, 5 December)
 - [ ] B5 NO PUNT INTENDED landing page (11 December, 11:15 SAST)
+
+### 5 December 2026: community in emails, pick points, rewards, builder prompts
+
+- [x] Community features (forum, head-to-head duels, Tipster Support) in the welcome and every marketing email
+- [x] 5 to 10 PuntPoints per pick by fixture; OTT R10 (3,000) and 5 credits (1,500) rewards; credit rewards add credits when fulfilled
+- [x] Betslip Builder prompts (match, after pick, Discover, Fixtures, Slips) opening a bottom sheet; toolkit link removed from the Discover tab
+- [ ] Check after 7 December 08:00 SAST that the announcement sent
 
 ## Brand ambassador activation (brief received 5 December 2026)
 

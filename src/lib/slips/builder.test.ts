@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { BUILDER, builderReleased, readAnalysis, readLegs, slipKey } from "./builder";
+import {
+  BUILDER,
+  builderReleased,
+  readAnalysis,
+  readLegs,
+  slipKey,
+  builderPromptKey,
+} from "./builder";
 
 const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 const leg = (n: number) => ({ fixtureId: id(n), market: "1X2" as const, selection: "home" });
@@ -28,8 +35,17 @@ describe("betslip builder", () => {
     expect(readAnalysis(reply("Good form."), [leg(1), leg(2)])).toBeNull();
     expect(readAnalysis("not json", [leg(1)])).toBeNull();
   });
-  it("opens on 14 December SAST", () => {
-    expect(builderReleased(Date.parse("2026-12-13T21:59:00Z"))).toBe(false);
-    expect(builderReleased(Date.parse("2026-12-13T22:00:00Z"))).toBe(true);
+  it("opens on 7 December SAST", () => {
+    expect(builderReleased(Date.parse("2026-12-06T21:59:00Z"))).toBe(false);
+    expect(builderReleased(Date.parse("2026-12-06T22:00:00Z"))).toBe(true);
+  });
+});
+
+describe("builderPromptKey", () => {
+  it("follows the member's plan and balance", () => {
+    expect(builderPromptKey("match", { pro: true, balance: 0 })).toBe("pro");
+    expect(builderPromptKey("match", { pro: false, balance: 4 })).toBe("credits");
+    expect(builderPromptKey("match", { pro: false, balance: 3 })).toBe("general");
+    expect(builderPromptKey("discover", null)).toBe("general");
   });
 });

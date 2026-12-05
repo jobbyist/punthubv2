@@ -166,5 +166,6 @@
     "title": "Het jy 'n slip vir hierdie wedstryd?",
     "body": "Neem 'n foto, plak dit of tik dit in. Puntr skakel elke been om in 'n opgespoorde keuse, sodat jou keuses op jou rekord beland.",
     "cta": "Skakel my slip om"
-  }
+  },
+  "pickPoints": "'n Keuse op hierdie wedstryd verdien tot {{count}} PuntPoints: 2 wanneer jy dit sluit, die res wanneer dit beslis word, wen of verloor. Tot 10 keuses per dag."
 }

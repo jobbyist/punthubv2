@@ -872,3 +872,15 @@ Brought the pages in line with the platform as built through PRs #18 to #27.
 ## 5 December 2026: pre-launch emails retired
 
 The pre-launch email sequence, launch-day waves, waitlist invite and early-access welcome were removed and their schedules cancelled. Send and unsubscribe records are kept. No public legal page changed: nothing new is collected, sent or promised. [attorney review] whether any retention wording for the old send records should be shortened.
+
+## 5 December 2026: Variable pick points and two new rewards (migration 20261205280000)
+
+- What changed (owner): a pick is worth 5 to 10 PuntPoints by fixture (competition and team size as rated by Puntr): 2 on lock, 3 to 8 on settlement, won or lost, up to 10 picks a day. New rewards: OTT voucher R10 (3,000 points) and 5 Pay-As-You-Go credits (1,500 points). Credit rewards now add the credits when fulfilled.
+- Pages: `/terms` section 6, version `2026-12-05-pick-points`; Rewards page; pick form. `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure` unchanged.
+- `[attorney review]`: (1) Puntr, not a sponsor, funds both new rewards; (2) a points value set by Puntr's rating of a fixture, not by odds or result, in a loyalty scheme; (3) the new R10 voucher is priced at 300 points per rand against 450 for R20.
+
+## 5 December 2026: Betslip Builder moves to 7 December, in-app prompts
+
+- What changed (owner): the Betslip Builder opens 7 December 2026 (was 14). Prompts on the match room, after a locked pick, Discover, Fixtures and Slips open it in a bottom sheet; wording depends on the member's Pro status and credit balance, they are hidden during a break, and prompt events are recorded only with analytics consent. The Discover tab no longer links the Betting toolkit.
+- Pages: `/terms` and `/privacy` builder date, version `2026-12-05-pick-points`.
+- `[attorney review]`: promoting a paid AI slip read next to the pick form, and the credit-balance wording in the prompt.

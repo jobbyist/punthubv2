@@ -13,9 +13,9 @@ import {
   DrawerDescription,
   DrawerHeader,
   DrawerTitle,
-  DrawerTrigger,
 } from "@/components/ui/drawer";
 import { useAsync } from "@/hooks/use-async";
+import { trackEvent } from "@/lib/analytics";
 import { fetchUpcomingFixtures, type UpcomingFixture } from "@/lib/fixtures";
 import { formatDate, formatTime } from "@/lib/format";
 import { BUILDER, type BuilderLeg, type SlipAnalysis } from "@/lib/slips/builder";
@@ -28,27 +28,44 @@ const MARKETS: SlipMarket[] = ["1X2", "OU25", "BTTS", "DC"];
 
 export function BetslipBuilder() {
   const { t } = useTranslation("slips");
+  const [open, setOpen] = useState(false);
   return (
-    <Drawer>
-      <DrawerTrigger asChild>
-        <Button size="sm">
-          <Sparkles className="size-4" aria-hidden="true" /> {t("builder.open")}
-        </Button>
-      </DrawerTrigger>
-      <DrawerContent className="max-h-[92dvh]">
+    <>
+      <Button size="sm" onClick={() => setOpen(true)}>
+        <Sparkles className="size-4" aria-hidden="true" /> {t("builder.open")}
+      </Button>
+      <BuilderDrawer open={open} onOpenChange={setOpen} />
+    </>
+  );
+}
+
+/** The builder in a bottom sheet. `fixtureId` puts that match first, already expanded. */
+export function BuilderDrawer({
+  open,
+  onOpenChange,
+  fixtureId,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  fixtureId?: string | undefined;
+}) {
+  const { t } = useTranslation("slips");
+  return (
+    <Drawer open={open} onOpenChange={onOpenChange}>
+      <DrawerContent className="mx-auto max-h-[92dvh] w-full max-w-3xl">
         <div className="mx-auto w-full max-w-2xl overflow-y-auto px-4 pb-8">
           <DrawerHeader className="px-0">
             <DrawerTitle>{t("builder.title")}</DrawerTitle>
             <DrawerDescription>{t("builder.lead")}</DrawerDescription>
           </DrawerHeader>
-          <Builder />
+          <Builder fixtureId={fixtureId} />
         </div>
       </DrawerContent>
     </Drawer>
   );
 }
 
-function Builder() {
+function Builder({ fixtureId }: { fixtureId?: string | undefined }) {
   const { t } = useTranslation("slips");
   const { user } = useSession();
   const list = useAsync(() => fetchUpcomingFixtures({ sport: "soccer", days: 10, limit: 80 }), []);
@@ -56,9 +73,9 @@ function Builder() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [analysis, setAnalysis] = useState<SlipAnalysis | null>(null);
-  const fixtures = (list.data ?? []).filter(
-    (f) => f.status === "scheduled" && Date.parse(f.kickoff_at) > Date.now(),
-  );
+  const fixtures = (list.data ?? [])
+    .filter((f) => f.status === "scheduled" && Date.parse(f.kickoff_at) > Date.now())
+    .sort((a, b) => Number(b.id === fixtureId) - Number(a.id === fixtureId));
   const name = (id: string) => {
     const f = fixtures.find((x) => x.id === id);
     return f ? `${f.home} v ${f.away}` : "";
@@ -84,6 +101,7 @@ function Builder() {
     setError(null);
     try {
       const r = await analyseSlip({ data: { legs } });
+      trackEvent("builder_analysis", { outcome: r.ok ? "ok" : r.error, legs: legs.length });
       if (r.ok) setAnalysis(r.analysis);
       else {
         setError(r.error);
@@ -107,7 +125,7 @@ function Builder() {
       <ul className="max-h-72 divide-y divide-border overflow-y-auto border border-border">
         {fixtures.map((f) => (
           <li key={f.id}>
-            <details>
+            <details open={f.id === fixtureId}>
               <summary className="cursor-pointer p-3 text-sm">
                 <span className="font-semibold">
                   {f.home} v {f.away}

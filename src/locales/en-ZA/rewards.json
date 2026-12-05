@@ -24,19 +24,20 @@
   },
   "earn": {
     "title": "How to earn",
-    "body": "Points come from activity, never from winning, and never from spending.",
+    "body": "Points come from activity, never from winning, and never from spending. A pick is worth 5 to 10 PuntPoints depending on the fixture: 2 when you lock it and the rest when it settles, on up to 10 picks a day.",
     "limit": {
       "day_one": "up to {{count}} a day",
       "day_other": "up to {{count}} a day",
       "month_one": "up to {{count}} a month",
       "month_other": "up to {{count}} a month"
-    }
+    },
+    "settledRange": "3 to 8"
   },
   "rule": {
     "confirm_email": "Confirm your email",
     "first_pick": "Post your first pick",
     "pick_locked": "Lock a pick",
-    "pick_settled": "A pick you posted settles",
+    "pick_settled": "A pick you posted settles (more for bigger fixtures)",
     "referral_referred": "Join through a friend's invite",
     "referral_referrer": "A friend you invited posts a first pick",
     "referral_milestone": "Invite milestone bonus",

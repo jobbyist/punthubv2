@@ -166,5 +166,6 @@
     "title": "Got a slip for this match?",
     "body": "Snap a photo, paste it or type it in. Puntr turns each leg into a tracked pick, so your calls end up on your record.",
     "cta": "Convert my slip"
-  }
+  },
+  "pickPoints": "A pick on this match earns up to {{count}} PuntPoints: 2 when you lock it, the rest when it settles, won or lost. Up to 10 picks a day."
 }

@@ -1,3 +1,4 @@
+import { BuilderPrompt } from "@/components/slips/builder-prompt";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -107,6 +108,7 @@ function SlipsPage() {
           <BettingSlipGraphic compact />
         </div>
       </section>
+      <BuilderPrompt placement="slips" className="mb-5" />
       <FilterChips
         id="slip-tabs"
         className="mb-5"

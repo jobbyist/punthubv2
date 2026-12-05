@@ -1,7 +1,9 @@
 /** Shared pieces of the Founding Member emails: the real Puntr logo in header and footer, and the Annual Pass offer terms. */
 import { SITE } from "../launch";
 import {
+  COMMUNITY_TEXT,
   STEPS_TEXT,
+  communityBlock,
   heroFor,
   heroRow,
   partnerBlock,
@@ -149,6 +151,7 @@ export function buildEmail(i: BuiltEmailInput): { subject: string; html: string;
         ${cta}
         ${(i.afterCta ?? []).map((t) => p(t, "font-size:13px;color:#4b5563;")).join("\n        ")}
         ${hero ? stepsStrip() : ""}
+        ${i.unsubscribeUrl ? communityBlock() : ""}
         ${partner ? partnerBlock(partner) : ""}
         ${sign}
       </td></tr>
@@ -177,6 +180,7 @@ export function buildEmail(i: BuiltEmailInput): { subject: string; html: string;
     ...(i.cta ? [`${i.cta.label}: ${i.cta.url}`, ""] : []),
     ...(i.afterCta ?? []).flatMap((t) => [t, ""]),
     ...(hero ? [...STEPS_TEXT, ""] : []),
+    ...(i.unsubscribeUrl ? [...COMMUNITY_TEXT, ""] : []),
     ...(partner ? [partnerText(partner), ""] : []),
     ...(i.sign ? [i.sign.join(", "), ""] : []),
     i.reason,
