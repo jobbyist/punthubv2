@@ -21,19 +21,16 @@ export interface Quest {
 
 export type QuestStatus = "todo" | "started" | "submitted" | "verified" | "rejected";
 
-export type KickoffQuestCode =
-  "complete_profile" | "follow_team" | "first_prediction" | "duel_vote" | "install_pwa";
+export type KickoffQuestCode = "follow_team" | "first_prediction" | "duel_vote" | "install_pwa";
 
 export interface KickoffQuestDefinition {
   code: KickoffQuestCode;
   points: number;
-  href: "/teams" | "/account" | "/fixtures" | "/duels" | "/discover";
-  hash?: "details";
+  href: "/teams" | "/fixtures" | "/duels" | "/discover";
 }
 
-/** The one list of Kickoff Quests, shared by Discover and the account page. Copy lives in quests.kickoff.quest. */
+/** The one list of Kickoff Quests, shown on Discover only. Account chores live on /account. Copy: quests.kickoff.quest. */
 export const KICKOFF_QUESTS = [
-  { code: "complete_profile", points: 150, href: "/account", hash: "details" },
   { code: "follow_team", points: 100, href: "/teams" },
   { code: "first_prediction", points: 150, href: "/fixtures" },
   { code: "duel_vote", points: 50, href: "/duels" },

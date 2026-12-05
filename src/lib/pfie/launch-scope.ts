@@ -19,6 +19,12 @@ export const PFIE_LAUNCH_KEYS = [
 
 const PFIE_LAUNCH_KEY_SET: ReadonlySet<CompetitionKey> = new Set(PFIE_LAUNCH_KEYS);
 
-export function isPfieLaunchCompetition(key: CompetitionKey): boolean {
-  return PFIE_LAUNCH_KEY_SET.has(key);
+/** Competitions added after launch, each read from its start time. Cups: no league table. */
+export const PFIE_ADDITIONS: Partial<Record<CompetitionKey, string>> = {
+  "carling-ko": "2026-12-11T00:00:00+02:00",
+};
+
+export function isPfieLaunchCompetition(key: CompetitionKey, now = Date.now()): boolean {
+  const from = PFIE_ADDITIONS[key];
+  return PFIE_LAUNCH_KEY_SET.has(key) || (from !== undefined && now >= Date.parse(from));
 }

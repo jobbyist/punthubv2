@@ -113,15 +113,35 @@ export async function syncResults(
   provider: SportsProvider,
   store: FixtureStore,
   now = new Date(),
-  options: { force?: boolean; only?: CompetitionKey[]; priority?: boolean } = {},
+  options: {
+    force?: boolean;
+    only?: CompetitionKey[];
+    priority?: boolean;
+    /** Called after each competition's results are saved, so settlement does not wait for the whole run. */
+    afterUpsert?: () => Promise<void>;
+    /** Stop starting new competitions after this long; the next run picks them up. */
+    budgetMs?: number;
+    clock?: () => number;
+  } = {},
 ): Promise<SyncReport> {
-  const since = new Date(now.getTime() - (options.priority ? PRIORITY_RESULTS_LOOKBACK_HOURS * 60 * 60 * 1000 : RESULTS_LOOKBACK_DAYS * DAY));
+  const since = new Date(
+    now.getTime() -
+      (options.priority
+        ? PRIORITY_RESULTS_LOOKBACK_HOURS * 60 * 60 * 1000
+        : RESULTS_LOOKBACK_DAYS * DAY),
+  );
   const open = await store.openSince(since, now, options.priority ?? false);
-  if (open.length === 0) return { ok: true, calls: 0, upserted: 0, skipped: [], competitionKeys: [] };
+  if (open.length === 0)
+    return { ok: true, calls: 0, upserted: 0, skipped: [], competitionKeys: [] };
 
   const names = new Set(open.filter((o) => o.provider === provider.name).map((o) => o.competition));
   const only = activeCompetitions()
-    .filter((c) => names.has(c.name) && (provider.name !== "pfie" || isPfieLaunchCompetition(c.key)) && (!options.only || options.only.includes(c.key)))
+    .filter(
+      (c) =>
+        names.has(c.name) &&
+        (provider.name !== "pfie" || options.priority || isPfieLaunchCompetition(c.key)) &&
+        (!options.only || options.only.includes(c.key)),
+    )
     .map((c) => c.key) as CompetitionKey[];
   if (only.length === 0)
     return {
@@ -132,14 +152,43 @@ export async function syncResults(
       competitionKeys: [],
     };
 
-  // One provider call per competition. Rotate standard batches every 30-minute cron slot and priority
-  // settlement batches every five-minute slot so a backlog cannot permanently starve older candidates.
-  // Keep provider ownership isolated.
-  const fixtures: NormalisedFixture[] = [];
+  // One provider call per competition, each saved as soon as it returns: a slow run that is cut off keeps what
+  // it verified. Priority runs take the competitions that have just finished first (they can still settle within
+  // 15 minutes), then rotate through the older backlog.
+  const nameOf = (key: CompetitionKey) => activeCompetitions().find((c) => c.key === key)?.name;
+  const slot = Math.floor(now.getTime() / (5 * 60 * 1000));
+  const latest = (key: CompetitionKey) =>
+    Math.max(
+      ...open.filter((o) => o.competition === nameOf(key)).map((o) => Date.parse(o.kickoffAt)),
+    );
+  const justFinished = (key: CompetitionKey) => now.getTime() - latest(key) < 4 * 60 * 60 * 1000;
+  let ordered = only;
+  if (options.priority) {
+    const fresh = only.filter(justFinished).sort((a, b) => latest(b) - latest(a));
+    const rest = only.filter((k) => !justFinished(k));
+    const turn = rest.length ? slot % rest.length : 0;
+    ordered = [...fresh, ...rest.slice(turn), ...rest.slice(0, turn)];
+  }
+
+  const providerOpen = open.filter((o) => o.provider === provider.name);
+  const openByTeams = new Map<string, typeof providerOpen>();
+  const teamKey = (competition: string, home: string, away: string) =>
+    `${competition.trim().toLowerCase()}|${normaliseTeam(home)}|${normaliseTeam(away)}`;
+  for (const fixture of providerOpen) {
+    const key = teamKey(fixture.competition, fixture.home, fixture.away);
+    const bucket = openByTeams.get(key) ?? [];
+    bucket.push(fixture);
+    openByTeams.set(key, bucket);
+  }
+
   const skipped: { key: string; reason: string }[] = [];
+  const done: CompetitionKey[] = [];
   let calls = 0;
-  for (const key of only) {
-    const name = activeCompetitions().find((c) => c.key === key)?.name;
+  let upserted = 0;
+  const clock = options.clock ?? (() => Date.now());
+  const started = clock();
+  for (const key of ordered) {
+    const name = nameOf(key);
     const mine = open
       .filter((o) => o.competition === name && o.provider === provider.name)
       .sort((a, b) =>
@@ -148,10 +197,17 @@ export async function syncResults(
           : b.kickoffAt.localeCompare(a.kickoffAt),
       );
     if (mine.length === 0) continue;
+    if (options.budgetMs !== undefined && clock() - started > options.budgetMs) {
+      skipped.push({ key, reason: "out of time; next run" });
+      continue;
+    }
     const batchCount = Math.ceil(mine.length / RESULTS_TARGET_FIXTURE_LIMIT);
     const cronSlot = Math.floor(now.getTime() / ((options.priority ? 5 : 30) * 60 * 1000));
-    const batchIndex = cronSlot % batchCount;
-    const batch = mine.slice(
+    // A match that has just finished is always in this run's batch; older ones take turns.
+    const hasFresh = options.priority && justFinished(key);
+    const queue = hasFresh ? [...mine].reverse() : mine;
+    const batchIndex = hasFresh ? 0 : cronSlot % batchCount;
+    const batch = queue.slice(
       batchIndex * RESULTS_TARGET_FIXTURE_LIMIT,
       (batchIndex + 1) * RESULTS_TARGET_FIXTURE_LIMIT,
     );
@@ -168,63 +224,59 @@ export async function syncResults(
     });
     // Do not filter returned results by the requested provider_ref: PFIE may legitimately return a verified
     // terminal result for a fixture absent from or mislabelled in the current schedule.
-    fixtures.push(...r.fixtures);
+    const found = r.fixtures;
     skipped.push(...r.skipped);
     calls += r.calls;
-  }
-  const providerOpen = open.filter((o) => o.provider === provider.name);
-  const openByTeams = new Map<string, typeof providerOpen>();
-  const teamKey = (competition: string, home: string, away: string) =>
-    `${competition.trim().toLowerCase()}|${normaliseTeam(home)}|${normaliseTeam(away)}`;
-  for (const fixture of providerOpen) {
-    const key = teamKey(fixture.competition, fixture.home, fixture.away);
-    const bucket = openByTeams.get(key) ?? [];
-    bucket.push(fixture);
-    openByTeams.set(key, bucket);
-  }
 
-  // Provider result pages often use official short names (AGF/Aarhus, FC Iberia/Iberia Tbilisi)
-  // that differ from the original fixture label. Match only the same competition, canonical home/away
-  // pairing and a kick-off within 15 minutes. If duplicate aliases represent the same fixture, update
-  // each stored provider_ref so no duplicate row remains indefinitely scheduled.
-  const rowsByRef = new Map<string, NormalisedFixture>();
-  for (const result of fixtures) {
-    const candidates = openByTeams.get(teamKey(result.competition, result.home, result.away)) ?? [];
-    const resultKickoff = Date.parse(result.kickoffAt);
-    let matchedExisting = false;
-    for (const candidate of candidates) {
-      const candidateKickoff = Date.parse(candidate.kickoffAt);
+    // Provider result pages often use official short names (AGF/Aarhus, FC Iberia/Iberia Tbilisi)
+    // that differ from the original fixture label. Match only the same competition, canonical home/away
+    // pairing and a kick-off within 15 minutes. If duplicate aliases represent the same fixture, update
+    // each stored provider_ref so no duplicate row remains indefinitely scheduled.
+    const rowsByRef = new Map<string, NormalisedFixture>();
+    for (const result of found) {
+      const candidates =
+        openByTeams.get(teamKey(result.competition, result.home, result.away)) ?? [];
+      const resultKickoff = Date.parse(result.kickoffAt);
+      let matchedExisting = false;
+      for (const candidate of candidates) {
+        const candidateKickoff = Date.parse(candidate.kickoffAt);
+        if (
+          !Number.isFinite(resultKickoff) ||
+          !Number.isFinite(candidateKickoff) ||
+          Math.abs(resultKickoff - candidateKickoff) > 15 * 60 * 1000
+        )
+          continue;
+        matchedExisting = true;
+        rowsByRef.set(candidate.providerRef, {
+          ...result,
+          provider: candidate.provider,
+          providerRef: candidate.providerRef,
+          competition: candidate.competition,
+          home: candidate.home,
+          away: candidate.away,
+          kickoffAt: candidate.kickoffAt,
+        });
+      }
+
+      // PFIE can verify a result for a match missing from (or mislabelled in) the fixture schedule. The provider
+      // only returns publishable decisions; persist a verified terminal result under its own canonical provider_ref
+      // instead of silently dropping it because no unresolved row has the same teams and kick-off.
       if (
-        !Number.isFinite(resultKickoff) ||
-        !Number.isFinite(candidateKickoff) ||
-        Math.abs(resultKickoff - candidateKickoff) > 15 * 60 * 1000
-      )
-        continue;
-      matchedExisting = true;
-      rowsByRef.set(candidate.providerRef, {
-        ...result,
-        provider: candidate.provider,
-        providerRef: candidate.providerRef,
-        competition: candidate.competition,
-        home: candidate.home,
-        away: candidate.away,
-        kickoffAt: candidate.kickoffAt,
-      });
+        !matchedExisting &&
+        result.provider === provider.name &&
+        result.status !== "scheduled" &&
+        result.status !== "live"
+      ) {
+        rowsByRef.set(result.providerRef, result);
+      }
     }
-
-    // PFIE can verify a result for a match missing from (or mislabelled in) the fixture schedule. The provider
-    // only returns publishable decisions; persist a verified terminal result under its own canonical provider_ref
-    // instead of silently dropping it because no unresolved row has the same teams and kick-off.
-    if (
-      !matchedExisting &&
-      result.provider === provider.name &&
-      result.status !== "scheduled" &&
-      result.status !== "live"
-    ) {
-      rowsByRef.set(result.providerRef, result);
+    const rows = [...rowsByRef.values()];
+    done.push(key);
+    if (rows.length) {
+      await store.upsert(rows);
+      upserted += rows.length;
+      await options.afterUpsert?.();
     }
   }
-  const rows = [...rowsByRef.values()];
-  if (rows.length) await store.upsert(rows);
-  return { ok: true, calls, upserted: rows.length, skipped, competitionKeys: only };
+  return { ok: true, calls, upserted, skipped, competitionKeys: done };
 }

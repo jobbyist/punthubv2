@@ -17,6 +17,13 @@ describe("PFIE result polling cadence", () => {
     expect(resultsPollingGapMs(true, 20 * 60 * 60_000, [kickoff], now)).toBe(5 * 60_000);
   });
 
+  it("checks matches more than a day old hourly", () => {
+    const now = Date.parse("2026-12-05T12:00:00.000Z");
+    expect(resultsPollingGapMs(true, 48 * 60 * 60_000, [now - 48 * 60 * 60_000], now)).toBe(
+      60 * 60_000,
+    );
+  });
+
   it("retains the lower-cost age-based cadence for non-priority results", () => {
     expect(resultsPollingGapMs(false, 5 * 60 * 60_000)).toBe(15 * 60_000);
     expect(resultsPollingGapMs(false, 13 * 60 * 60_000)).toBe(60 * 60_000);

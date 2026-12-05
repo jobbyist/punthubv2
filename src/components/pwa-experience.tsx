@@ -1,4 +1,5 @@
 /* eslint-disable prettier/prettier */
+import { useOnboardingQuiet } from "@/hooks/use-onboarding-quiet";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSession } from "@/components/session";
@@ -60,9 +61,10 @@ export function PwaExperience() {
   const installRef = useRef<InstallPromptEvent | null>(null);
   installRef.current = installEvent;
   const consentPending = useConsentBannerPending();
+  const onboarding = useOnboardingQuiet();
   const { bottom, blocked } = useOverlaySlot(showPrompt || showNotch);
   // Vaul itself locks body scrolling while open; ignore that self-lock, but still respect other overlays before opening.
-  const quiet = consentPending || (blocked && !showPrompt);
+  const quiet = onboarding || consentPending || (blocked && !showPrompt);
 
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;

@@ -1,3 +1,4 @@
+import { useOnboardingQuiet } from "@/hooks/use-onboarding-quiet";
 import { PuntAiLink } from "@/components/punt-ai";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
@@ -280,6 +281,7 @@ export function MobileNav() {
   const { t } = useTranslation("nav");
   const { t: tc } = useTranslation("common");
   const { isSignedIn, loading: sessionLoading, signOut } = useSession();
+  const onboarding = useOnboardingQuiet();
   const navigate = useNavigate();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -351,13 +353,17 @@ export function MobileNav() {
   };
 
   const guestStripVisible =
+    !onboarding &&
     !sessionLoading &&
     !isSignedIn &&
     !path.startsWith("/admin") &&
     path !== "/join" &&
     path !== "/founding";
   // Guests on the sign-up and admin screens get no dock, so nothing competes with the form.
-  const dockVisible = isSignedIn || (path !== "/join" && !path.startsWith("/admin"));
+  // No dock during sign-up. A new member gets it on Discover and keeps it from there.
+  const dockVisible =
+    path !== "/join" &&
+    (isSignedIn ? !onboarding || path === "/discover" : !path.startsWith("/admin"));
   const hideDock = dockHidden && !flyout;
   const activeGroup = FLYOUT_KEYS.find((k) => pathMatches(path, flyoutGroups[k].match)) ?? null;
   const sheetGroup = flyoutGroups[lastFlyout];

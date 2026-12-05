@@ -24,7 +24,7 @@
     "q2": "Kan ek nou Betaal-soos-jy-gaan-krediete of Puntr Pro koop?",
     "a2": "Ja, albei is deur PayFast te koop en werk sodra PayFast jou betaling bevestig. KI-strokielesings gebruik krediete of jou Pro-toelaag. Jy benodig 'n bevestigde 18+-rekening in goeie stand.",
     "q3": "Wat is die verskil tussen betaal-soos-jy-gebruik en Puntr Pro?",
-    "a3": "Betaal-soos-jy-gaan is eenmalige kredietpakke: 3 krediete vir 'n KI-strokielesing, 2 krediete om 'n tipster se gevorderde ontledings vir die dag oop te maak. Puntr Pro is maandeliks en sluit 10 KI-strokielesings per dag, gevorderde ontledings, advertensievrye blaai, 'n Pro-kenteken en Tipster Support-ekstras in.",
+    "a3": "Pay-As-You-Go is eenmalige kredietpakke vir PUNT AI-antwoorde en wedstrydbesprekings (2 krediete), KI-wedstrokielesings (3 krediete) en 'n tipster se gevorderde ontledings vir die dag (2 krediete). Puntr Pro is maandeliks en sluit tot 40 PUNT AI-antwoorde per dag (600 per maand), 10 KI-wedstrokielesings per dag, gevorderde ontledings, advertensievrye blaai, 'n Pro-kenteken en Tipster-ondersteuningsekstras in.",
     "q4": "Kan betaling my posisie verbeter?",
     "a4": "Nee. Betaling koop nie punte nie, verbeter nie jou posisie op die ranglys nie en verander nie jou kwalifikasie vir pryse nie. Posisies is gebaseer op aangetekende prestasie.",
     "q5": "Is Puntr 'n boekmaker?",
@@ -36,7 +36,7 @@
     "tagline": "Koop krediete net wanneer jy dit nodig het. Geen intekening nie.",
     "note": "Een keer deur PayFast betaal. Krediete is gereed sodra die betaling bevestig is.",
     "packs": "Kredietpakke",
-    "uses": "Wat krediete koop",
+    "uses": "Alles wat krediete oopsluit",
     "pack": {
       "starter": "Begin",
       "matchday": "Standaard",
@@ -44,11 +44,7 @@
       "credits": "{{count}} krediete"
     },
     "use": {
-      "slip": "KI-strokielesing (plak of foto)",
-      "puntAi": "PUNT AI-antwoord",
-      "cost": "{{count}} krediete",
-      "deepStats": "Gevorderde tipster-ontledings (een tipster, vir die dag)",
-      "matchWriteup": "PUNT AI-wedstrydverslag (jy behou dit)"
+      "cost": "{{count}} krediete"
     },
     "alwaysFree": "Plasings, stemme en die ranglys is altyd gratis.",
     "cta": "Koop krediete",
@@ -60,14 +56,8 @@
     "tagline": "Vir sportaanhangers en tipgewers wat dieper ontleding, sterker gereedskap en erkenning vir 'n konsekwente rekord wil hê.",
     "price": "{{price}} per maand",
     "note": "Tipgewer-ondersteuning word bekendgestel onderhewig aan verifikasie, kwalifikasiedrempels en gepubliseerde programreëls. Fooitjies verdien PuntPoints, nie kontant nie; punte kan nie onttrek word nie en beïnvloed nooit posisies nie.",
-    "f1": "<1>10 KI-strokielesings per dag</1> ingesluit: plak of fotografeer 'n strokie",
-    "f2": "Gevorderde tipster-ontledings: eenhede, ROI en wenkoers volgens mark, sport en kansreeks",
-    "f5": "'n Pro-kenteken op jou profiel",
     "cta": "Kry Puntr Pro",
     "fine": "Puntr Pro koop nie 'n hoër posisie of kwalifikasie vir pryse nie. Tipgewer-ondersteuning is gebaseer op geverifieerde prestasie en vrywillige fooitjies van die gemeenskap, nie op betaling nie.",
-    "f6": "Beplande tipgewer-ondersteuning: spelers sal geverifieerde tipgewers met 'n konsekwente rekord kan erken deur vir hulle PuntPoints te stuur. Punte, nie kontant nie.",
-    "f7": "<1>Blaai sonder advertensies</1>: geen geborgde baniere, vennootskakels of tussenblaaie oral op Puntr nie",
-    "f8": "<1>WhatsApp-kennisgewings</1> vir waarskuwings wat jy kies (kom binnekort)",
     "ctaOff": "Tans nie beskikbaar nie"
   },
   "annualPass": {

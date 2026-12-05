@@ -4,6 +4,8 @@
  */
 import { z } from "zod";
 
+import { isAdultOn, validDob } from "@/lib/dob";
+
 export const usernameSchema = z
   .string()
   .trim()
@@ -19,7 +21,7 @@ export const signupSchema = z.object({
     .max(20)
     .refine((value) => value === "" || /^[a-z0-9_]{3,20}$/.test(value), "invalid_username")
     .default(""),
-  birthYear: z.number().int().min(1900).max(3000),
+  dateOfBirth: z.string().refine((value) => validDob(value), "invalid_date"),
   language: z.enum(["en-ZA", "af", "zu"]),
   marketingEmail: z.boolean(),
   marketingWhatsapp: z.boolean(),
@@ -47,23 +49,25 @@ export interface SignupDeps {
       p_ref: string;
     },
   ) => PromiseLike<{ data: number | null; error: { message: string } | null }>;
-  /** Removes the bare auth user (and with it the email) when no profile exists. */
-  discardAuthUser: () => Promise<void>;
+  /** Marks the bare auth user as under 18, so it can never get a profile. */
+  flagUnderage: () => Promise<void>;
+  /** Keeps the date of birth on the member's private details. */
+  saveDateOfBirth: (dob: string) => Promise<void>;
 }
 
 export async function runCompleteSignup(
   data: SignupInput,
   deps: SignupDeps,
 ): Promise<SignupResult> {
-  // Age is checked first and on the server. Nothing is written for an under-18 attempt.
-  if (data.birthYear > deps.now.getUTCFullYear() - 18) {
-    await deps.discardAuthUser();
+  // Age is checked first and on the server. No profile or date of birth is written for an under-18 attempt.
+  if (!isAdultOn(data.dateOfBirth, deps.now)) {
+    await deps.flagUnderage();
     return { ok: false, code: "under_18" };
   }
 
   const { data: founding, error } = await deps.rpc("complete_signup", {
     p_username: data.username,
-    p_birth_year: data.birthYear,
+    p_birth_year: Number(data.dateOfBirth.slice(0, 4)),
     p_language: data.language,
     p_marketing_email: data.marketingEmail,
     p_marketing_whatsapp: data.marketingWhatsapp,
@@ -72,7 +76,7 @@ export async function runCompleteSignup(
 
   if (error) {
     if (error.message === "under_18") {
-      await deps.discardAuthUser();
+      await deps.flagUnderage();
       return { ok: false, code: "under_18" };
     }
     if (
@@ -84,5 +88,6 @@ export async function runCompleteSignup(
     }
     return { ok: false, code: "error" };
   }
+  await deps.saveDateOfBirth(data.dateOfBirth);
   return { ok: true, foundingNumber: founding };
 }

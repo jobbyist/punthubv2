@@ -5,7 +5,7 @@ import { runCompleteSignup, signupSchema, type SignupDeps } from "./accounts.log
 const NOW = new Date("2026-10-30T10:00:00Z");
 const base = {
   username: "tip_one",
-  birthYear: 1990,
+  dateOfBirth: "1990-04-12",
   language: "en-ZA" as const,
   marketingEmail: false,
   marketingWhatsapp: false,
@@ -14,11 +14,12 @@ const base = {
 
 function deps(
   overrides: Partial<SignupDeps> = {},
-): SignupDeps & { rpc: ReturnType<typeof vi.fn>; discardAuthUser: ReturnType<typeof vi.fn> } {
+): SignupDeps & { rpc: ReturnType<typeof vi.fn>; flagUnderage: ReturnType<typeof vi.fn> } {
   return {
     now: NOW,
     rpc: vi.fn().mockResolvedValue({ data: 23, error: null }),
-    discardAuthUser: vi.fn().mockResolvedValue(undefined),
+    flagUnderage: vi.fn().mockResolvedValue(undefined),
+    saveDateOfBirth: vi.fn().mockResolvedValue(undefined),
     ...overrides,
   } as never;
 }
@@ -36,7 +37,7 @@ describe("runCompleteSignup", () => {
       p_marketing_whatsapp: false,
       p_ref: "abc123",
     });
-    expect(d.discardAuthUser).not.toHaveBeenCalled();
+    expect(d.flagUnderage).not.toHaveBeenCalled();
   });
 
   it("returns a null founding number once spots are full", async () => {
@@ -44,26 +45,28 @@ describe("runCompleteSignup", () => {
     expect(await runCompleteSignup(base, d)).toEqual({ ok: true, foundingNumber: null });
   });
 
-  it("blocks under 18 before any write and discards the bare sign-in", async () => {
+  it("blocks under 18 before any write and flags the sign-in", async () => {
     const d = deps();
-    const out = await runCompleteSignup({ ...base, birthYear: 2012 }, d);
+    const out = await runCompleteSignup({ ...base, dateOfBirth: "2012-01-01" }, d);
     expect(out).toEqual({ ok: false, code: "under_18" });
     expect(d.rpc).not.toHaveBeenCalled();
-    expect(d.discardAuthUser).toHaveBeenCalledTimes(1);
+    expect(d.saveDateOfBirth).not.toHaveBeenCalled();
+    expect(d.flagUnderage).toHaveBeenCalledTimes(1);
   });
 
-  it("allows someone who turns 18 this calendar year only by the birth-year rule", async () => {
+  it("judges age on the full date of birth", async () => {
     const d = deps();
-    expect((await runCompleteSignup({ ...base, birthYear: 2008 }, d)).ok).toBe(true);
-    expect((await runCompleteSignup({ ...base, birthYear: 2009 }, d)).ok).toBe(false);
+    expect((await runCompleteSignup({ ...base, dateOfBirth: "2008-10-30" }, d)).ok).toBe(true);
+    expect((await runCompleteSignup({ ...base, dateOfBirth: "2008-10-31" }, d)).ok).toBe(false);
+    expect(d.saveDateOfBirth).toHaveBeenCalledWith("2008-10-30");
   });
 
-  it("also discards when the database reports under_18", async () => {
+  it("also flags when the database reports under_18", async () => {
     const d = deps({
       rpc: vi.fn().mockResolvedValue({ data: null, error: { message: "under_18" } }),
     } as never);
     expect(await runCompleteSignup(base, d)).toEqual({ ok: false, code: "under_18" });
-    expect(d.discardAuthUser).toHaveBeenCalledTimes(1);
+    expect(d.flagUnderage).toHaveBeenCalledTimes(1);
   });
 
   it.each(["username_taken", "invalid_username", "already_has_profile"] as const)(
@@ -73,7 +76,7 @@ describe("runCompleteSignup", () => {
         rpc: vi.fn().mockResolvedValue({ data: null, error: { message: code } }),
       } as never);
       expect(await runCompleteSignup(base, d)).toEqual({ ok: false, code });
-      expect(d.discardAuthUser).not.toHaveBeenCalled();
+      expect(d.flagUnderage).not.toHaveBeenCalled();
     },
   );
 
@@ -94,10 +97,10 @@ describe("signupSchema", () => {
     const { username: _username, ...withoutUsername } = base;
     expect(signupSchema.parse(withoutUsername).username).toBe("");
   });
-  it("rejects bad usernames, years and languages", () => {
+  it("rejects bad usernames, dates and languages", () => {
     expect(() => signupSchema.parse({ ...base, username: "a b" })).toThrow();
     expect(() => signupSchema.parse({ ...base, username: "ab" })).toThrow();
-    expect(() => signupSchema.parse({ ...base, birthYear: 1800 })).toThrow();
+    expect(() => signupSchema.parse({ ...base, dateOfBirth: "1990-02-30" })).toThrow();
     expect(() => signupSchema.parse({ ...base, language: "fr" })).toThrow();
   });
 });

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "PuntPoints en belonings | Puntr",
-    "description": "PuntPoints beloon kwalifiserende bedrywigheid en uitnodigings, en kan ingeruil word vir koopbewyse, geborgde belonings en voordele sodra belonings oopmaak. Geen kontant nie.",
+    "description": "Verdien PuntPoints vir keuses, tweegevegte en take en ruil dit vir OTT-geskenkbewyse, krediete, Puntr Pro-passe en wedstrydkaartjies. Geen kontantwaarde nie. 18+.",
     "ogDescription": "PuntPoints beloon bedrywigheid, nooit uitslae nie. Geen kontantwaarde nie."
   },
   "title": "PuntPoints en belonings",
@@ -78,7 +78,7 @@
       "out_of_stock": "Daardie beloning het pas opgeraak.",
       "generic": "Ons kon dit nie inruil nie. Probeer asseblief weer.",
       "identity_not_verified": "Verifieer asseblief jou identiteit op jou rekeningbladsy voordat jy belonings inruil.",
-      "not_yet_available": "Belonings open met die bekendstelling op 1 Desember 2026.",
+      "not_yet_available": "Daardie beloning is nog nie oop nie.",
       "mfa_required": "Vul eers jou tweestap-verifikasiekode in (teken uit en weer aan as jy nie gevra is nie)."
     },
     "verifyCta": "Verifieer my identiteit"
@@ -110,7 +110,7 @@
   },
   "tipSupport": {
     "title": "Ondersteun uitstaande tipgewers",
-    "body": "Puntr Pro sal tipgewer-ondersteuning bekendstel: spelers sal geverifieerde tipgewers met 'n konsekwente rekord kan erken deur vir hulle PuntPoints te stuur. Punte het geen kontantwaarde nie en kan nie onttrek word nie, en ondersteuning beïnvloed nooit posisies nie. Hierdie funksie is beplan en is nog nie beskikbaar nie."
+    "body": "Tipster Support is oop: ondersteun geverifieerde wenkgewers wat 10 na mekaar gewen het met PuntPoints en kry hul keuses gekopieer soos hulle plaas. Punte word gehou totdat dit verdien is en terugbetaal vir ongeldige keuses of leë tydperke. Punte het geen kontantwaarde nie en kan nie onttrek word nie, en ondersteuning raak nooit ranglyste nie."
   },
   "category": {
     "ott_voucher": "OTT-koopbewyse",
@@ -119,5 +119,33 @@
     "puntr_merch": "Good Sport-handelsware",
     "sports_merch": "Sporthandelsware en -bykomstighede",
     "match_tickets": "Wedstrydkaartjies"
+  },
+  "value": {
+    "title": "Jou keuses verdien PuntPoints",
+    "body": "Verdien PuntPoints vir wedstrydkeuses, tweegevegte, take en uitnodigings. Ruil dit vir OTT-geskenkbewyse, Pay-As-You-Go-krediete, Puntr Pro-passe en PSL-wedstrydkaartjies, of ondersteun ’n wenkgewer met Tipster Support.",
+    "fine": "Punte het geen kontantwaarde nie. Belonings hang af van voorraad en geskiktheid. 18+. Bepalings en voorwaardes geld."
+  },
+  "uses": {
+    "title": "Wat jou punte jou gee",
+    "vouchers": {
+      "title": "OTT-geskenkbewyse",
+      "body": "Vir geskikte, geverifieerde lede."
+    },
+    "credits": {
+      "title": "Pay-As-You-Go-krediete",
+      "body": "Gebruik dit vir PUNT AI en wedstrydinligting."
+    },
+    "pro": {
+      "title": "Puntr Pro-passe",
+      "body": "7 of 30 dae Pro."
+    },
+    "tickets": {
+      "title": "Wedstrydkaartjies en meer",
+      "body": "PSL-kaartjies solank voorraad hou. Meer voordele word bygevoeg soos borge dit bevestig."
+    },
+    "support": {
+      "title": "Tipster Support",
+      "body": "Ondersteun ’n geverifieerde wenkgewer en kry hul keuses gekopieer soos hulle plaas."
+    }
   }
 }

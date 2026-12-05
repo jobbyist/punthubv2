@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import {
   requireResponsiblePlayIdentity,
   requireSupabaseAuth,
@@ -45,10 +46,23 @@ export const updateMyUsername = createServerFn({ method: "POST" })
     return { ok: true, username: String(username ?? data.username) };
   });
 
+/** Records an under-18 sign-up (account id and time only). If that cannot be stored, the bare sign-in is removed. */
+async function flagUnderage(userId: string): Promise<boolean> {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const db = supabaseAdmin as unknown as SupabaseClient;
+  const { data: existing } = await db.from("profiles").select("id").eq("id", userId).maybeSingle();
+  if (existing) return false;
+  const { error } = await db
+    .from("underage_signups")
+    .upsert({ user_id: userId }, { onConflict: "user_id", ignoreDuplicates: true });
+  if (!error) return true;
+  console.error("underage flag failed", error.message);
+  return !(await supabaseAdmin.auth.admin.deleteUser(userId)).error;
+}
+
 /**
  * Creates the signed-in user's profile and consent rows in one transaction (complete_signup).
- * Age is checked first, on the server. An under-18 attempt stores nothing: no profile, no birth year,
- * no consent row, and the bare auth user (the only place the email lives) is deleted.
+ * Age is checked first, on the server. An under-18 attempt creates no profile and keeps no date of birth.
  */
 export const completeSignup = createServerFn({ method: "POST" })
   // Profileless users must be allowed to create their first profile. The standard access middleware
@@ -62,35 +76,37 @@ export const completeSignup = createServerFn({ method: "POST" })
     return runCompleteSignup(data, {
       now: new Date(),
       rpc: (fn, args) => supabase.rpc(fn, args),
-      discardAuthUser: async () => {
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const { data: existing } = await supabaseAdmin
-          .from("profiles")
-          .select("id")
-          .eq("id", userId)
-          .maybeSingle();
-        if (!existing) await supabaseAdmin.auth.admin.deleteUser(userId);
+      flagUnderage: async () => {
+        if (!(await flagUnderage(userId))) console.error("under-18 account not flagged or removed");
+      },
+      saveDateOfBirth: async (dob) => {
+        const { error } = await (supabase as unknown as SupabaseClient)
+          .from("member_details")
+          .upsert({ user_id: userId, date_of_birth: dob }, { onConflict: "user_id" });
+        if (error) console.error("signup date of birth not saved", error.message);
       },
     });
   });
 
-/**
- * Called when the browser has already blocked an under-18 year of birth. Sends no personal data: it only
- * removes the bare auth user (and with it the email) if no profile exists yet.
- */
-export const discardUnderageSignup = createServerFn({ method: "POST" })
+/** Called when the browser has already blocked an under-18 date of birth. The date itself is not sent. */
+export const flagUnderageSignup = createServerFn({ method: "POST" })
   // The account has no profile yet, so use identity validation rather than the profile-based access gate.
   .middleware([requireResponsiblePlayIdentity])
-  .handler(async ({ context }): Promise<{ ok: boolean }> => {
+  .handler(async ({ context }): Promise<{ ok: boolean }> => ({
+    ok: await flagUnderage(context.userId),
+  }));
+
+/** Whether this signed-in account was already blocked as under 18. */
+export const isUnderageSignup = createServerFn({ method: "GET" })
+  .middleware([requireResponsiblePlayIdentity])
+  .handler(async ({ context }): Promise<boolean> => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: existing } = await supabaseAdmin
-      .from("profiles")
-      .select("id")
-      .eq("id", context.userId)
+    const { data } = await (supabaseAdmin as unknown as SupabaseClient)
+      .from("underage_signups")
+      .select("user_id")
+      .eq("user_id", context.userId)
       .maybeSingle();
-    if (existing) return { ok: false };
-    const { error } = await supabaseAdmin.auth.admin.deleteUser(context.userId);
-    return { ok: !error };
+    return Boolean(data);
   });
 
 /**

@@ -1,3 +1,4 @@
+import { useOnboardingQuiet } from "@/hooks/use-onboarding-quiet";
 import { useEffect, useState } from "react";
 import { Bell, X } from "lucide-react";
 import { useSession } from "@/components/session";
@@ -14,16 +15,11 @@ export function PushNotificationPrompt() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const consentPending = useConsentBannerPending();
+  const onboarding = useOnboardingQuiet();
   const { bottom, blocked } = useOverlaySlot(show);
 
   useEffect(() => {
-    if (
-      loading ||
-      !profile ||
-      !supportsWebPush() ||
-      Notification.permission !== "default"
-    )
-      return;
+    if (loading || !profile || !supportsWebPush() || Notification.permission !== "default") return;
     let active = true;
     try {
       if (Number(localStorage.getItem(DISMISS_KEY) || 0) > Date.now()) return;
@@ -65,7 +61,7 @@ export function PushNotificationPrompt() {
     setShow(false);
   }
 
-  if (!show || consentPending || blocked) return null;
+  if (!show || onboarding || consentPending || blocked) return null;
   return (
     <aside
       className="fixed inset-x-3 z-[60] mx-auto max-w-md rounded-2xl border border-white/10 bg-[#0D0D0D] p-4 text-white shadow-2xl transition-[bottom] duration-300 ease-out motion-reduce:transition-none lg:left-6 lg:right-auto lg:mx-0 lg:w-[380px]"

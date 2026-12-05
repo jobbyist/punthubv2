@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useSearch, useNavigate } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { Activity, ArrowRight, BarChart3, Brain, Sparkles, TrendingUp } from "lucide-react";
+import { Activity, ArrowRight, BarChart3, Brain, TrendingUp, Clock } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 
 import { AppShell } from "@/components/layout/app-shell";
@@ -98,7 +98,7 @@ function ComingSoon() {
               animate={{ opacity: 1, y: 0 }}
               className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary-soft px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary"
             >
-              <Sparkles className="size-3.5" /> {t("badge")}
+              <Clock className="size-3.5" /> {t("badge")}
             </motion.span>
 
             <motion.h1

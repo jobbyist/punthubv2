@@ -277,5 +277,43 @@
     "join": "Join the waiting list",
     "done": "You're on the list.",
     "error": "That didn't work. Please try again."
+  },
+  "notifyMe": {
+    "join": "Join Puntr",
+    "cta": "Notify me when it's ready",
+    "done": "We'll let you know",
+    "saved": "Done. We'll email you and notify you here when it's released.",
+    "error": "We couldn't save that. Try again."
+  },
+  "promo": {
+    "unit": {
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Mins",
+      "seconds": "Secs"
+    },
+    "draw": {
+      "eyebrow": "Prize draw · 18+",
+      "title": "Three R500 OTT vouchers. Entries close 14 December.",
+      "body": "Share your referral link on your Instagram or TikTok story, then register your entry on the Referrals page. Founding Members enter through Practice Mode and the feedback survey.",
+      "fine": "No cash alternative. T&Cs apply.",
+      "rules": "Read the draw rules",
+      "cta": "Enter the draw"
+    },
+    "survey": {
+      "eyebrow": "Before you go",
+      "title": "What should Puntr do better?",
+      "body": "One or two sentences is plenty. The team reads every reply.",
+      "label": "Your feedback",
+      "cta": "Send feedback",
+      "done": "Thank you. Your feedback is with the team.",
+      "error": "We couldn't send that. Try again."
+    },
+    "join": {
+      "eyebrow": "Free to join · 18+",
+      "title": "Put your predictions on the record",
+      "body": "Lock picks before kick-off, build a public record and earn PuntPoints you can redeem for rewards. No cash value. T&Cs apply.",
+      "cta": "Join Puntr free"
+    }
   }
 }

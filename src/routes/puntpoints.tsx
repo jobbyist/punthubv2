@@ -1,3 +1,4 @@
+import { PointsValue } from "@/components/rewards/points-value";
 import { useTranslation } from "react-i18next";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Gift, Star } from "lucide-react";
@@ -24,6 +25,7 @@ function PuntPointsPage() {
   return (
     <AppShell>
       <PageHeading art="coins" title={t("puntpoints.title")} subtitle={t("puntpoints.subtitle")} />
+      <PointsValue className="mb-6" />
       <section className="card-surface p-5 sm:p-7">
         <div className="grid size-12 place-items-center rounded-xl bg-primary-soft text-primary">
           <Star className="size-6" />

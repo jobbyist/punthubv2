@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Sparkles } from "lucide-react";
+import { BrainCircuit } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { PuntAiLogo } from "@/components/punt-ai-logo";
@@ -40,7 +40,7 @@ export function PuntAiPromo({ learnMore = true }: { learnMore?: boolean }) {
             className="inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90"
           >
             {t("promo.try")}
-            <Sparkles className="size-4" aria-hidden="true" />
+            <BrainCircuit className="size-4" aria-hidden="true" />
           </button>
           {learnMore && (
             <Link

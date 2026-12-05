@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Loader2, Sparkles, X } from "lucide-react";
+import { Loader2, X, ListChecks } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -32,7 +32,7 @@ export function BetslipBuilder() {
   return (
     <>
       <Button size="sm" onClick={() => setOpen(true)}>
-        <Sparkles className="size-4" aria-hidden="true" /> {t("builder.open")}
+        <ListChecks className="size-4" aria-hidden="true" /> {t("builder.open")}
       </Button>
       <BuilderDrawer open={open} onOpenChange={setOpen} />
     </>

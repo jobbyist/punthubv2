@@ -12,7 +12,7 @@ import {
   Trash2,
   Users,
   X,
-  Sparkles,
+  Bot,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -396,7 +396,7 @@ export function FoundingHqPage() {
             onClick={() => void provisionAiMembers()}
             disabled={provisioningAi || overview.aiMembers >= 50}
           >
-            <Sparkles className={`mr-2 size-4 ${provisioningAi ? "animate-pulse" : ""}`} />
+            <Bot className={`mr-2 size-4 ${provisioningAi ? "animate-pulse" : ""}`} />
             {provisioningAi ? "Provisioning…" : `Provision AI members (${overview.aiMembers}/50)`}
           </Button>
           <Button onClick={openNew}>
@@ -423,7 +423,7 @@ export function FoundingHqPage() {
           label="AI participants"
           value={`${overview.aiMembers} / 50`}
           detail="Public profiles labelled as AI"
-          icon={Sparkles}
+          icon={Bot}
         />
         <StatCard
           label="Prospects tracked"

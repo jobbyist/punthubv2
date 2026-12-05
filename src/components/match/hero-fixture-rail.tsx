@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "motion/react";
-import { ChevronLeft, ChevronRight, Lock, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight, Lock, BrainCircuit } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Dialog,
@@ -114,7 +114,7 @@ export function HeroFixtureRail() {
       <div className="mb-2 flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
           <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary">
-            <Sparkles className="size-4" />
+            <BrainCircuit className="size-4" />
           </span>
           <div className="min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary">

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, BrainCircuit } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -82,7 +82,7 @@ export function LiveMatchCard({
                 className="inline-flex items-center gap-1.5 rounded-md font-semibold text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 aria-haspopup="dialog"
               >
-                <Sparkles className="size-3.5 text-primary" aria-hidden="true" />
+                <BrainCircuit className="size-3.5 text-primary" aria-hidden="true" />
                 {t("actions.analytics")}
               </button>
               {puntAi && (

@@ -85,11 +85,6 @@
     "bookmakerSaved": "Beroepswedder-voorkeur gestoor.",
     "bookmakerError": "Kon nie jou beroepswedder-voorkeur stoor nie.",
     "quest": {
-      "complete_profile": {
-        "title": "Voltooi jou profiel",
-        "description": "Voeg 'n profielfoto, jou naam, foon, geboortedatum en provinsie by.",
-        "action": "Voltooi"
-      },
       "follow_team": {
         "title": "Volg jou span",
         "description": "Kry wedstryddag-opdaterings vir jou PSL- of internasionale klub.",
@@ -111,5 +106,13 @@
         "action": "Installeer"
       }
     }
-  }
+  },
+  "welcome": {
+    "eyebrow": "Jou wedstryddag begin hier",
+    "title": "Haai {{name}}, so lyk vandag se wedstryddag 🇿🇦",
+    "body": "Volg jou klub en sluit jou eerste voorspelling in om die puntelys te begin klim.",
+    "nextClash": "Jou klub se volgende wedstryd",
+    "bookmaker": "Jou boekmakervoorkeur: {{name}}"
+  },
+  "kickoffOnDiscover": "Jou afskoptake is op Discover"
 }

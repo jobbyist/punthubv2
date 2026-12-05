@@ -1,3 +1,4 @@
+import { DrawRules } from "@/components/draw-rules";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Bug, Lightbulb, MessageSquare, ShieldAlert, Send, CheckCircle2 } from "lucide-react";
@@ -190,6 +191,7 @@ function Feedback() {
         <Button asChild variant="outline" className="mt-3"><Link to="/support">Visit Help Centre</Link></Button>
       </div>
       <RgNotice variant="compact" className="mt-10" />
+      <DrawRules />
     </main>
   );
 }

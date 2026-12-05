@@ -2,6 +2,7 @@ import type { Sport } from "./types";
 
 export type CompetitionKey =
   | "psl"
+  | "carling-ko"
   | "epl"
   | "ucl"
   | "uel"
@@ -55,6 +56,13 @@ export const competitions: readonly Competition[] = [
     name: "Betway Premiership",
     seasonRule: "july",
     searches: ["Premier Soccer League", "Betway Premiership"],
+  },
+  {
+    key: "carling-ko",
+    sport: "soccer",
+    name: "Carling Knockout",
+    seasonRule: "july",
+    searches: ["Carling Knockout"],
   },
   {
     key: "epl",

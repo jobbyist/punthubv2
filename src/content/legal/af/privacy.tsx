@@ -22,7 +22,7 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Bestuur van jou rekening",
-    "E-pos (van jou e-pos- of Google-aantekening), 'n eenrigting-hash van jou wagwoord as jy een stel, gebruikersnaam, vertoonnaam, profielfoto (opsioneel), bevestiging van 18+, geboortejaar, taal, stigtersnommer, verwysingskode",
+    "E-pos (van jou e-pos- of Google-aantekening), 'n eenrigting-hash van jou wagwoord as jy een stel, gebruikersnaam, vertoonnaam, profielfoto (opsioneel), bevestiging van 18+, geboortedatum (saam met jou private rekeningbesonderhede), geboortejaar, taal, stigtersnommer, verwysingskode",
     "Kontrak (om Puntr aan jou te verskaf)",
     "Terwyl jou rekening oop is; e-pos- en profielbesonderhede word verwyder wanneer jy dit skrap",
   ],
@@ -226,6 +226,18 @@ const PURPOSES: [string, string, string, string][] = [
     "Totdat jy dit terugtrek",
   ],
   [
+    "Aanmeldpogings onder 18",
+    "As die geboortedatum by aanmelding wys dat die persoon onder 18 is: slegs die rekening-ID en tyd (die datum word nie gehou nie), saam met die aanmeld-e-pos wat gehou word om die rekening te blokkeer",
+    "Wetlike plig en ons regmatige belang om minderjariges uit te hou",
+    "Tot 12 maande, dan word die aanmelding geskrap; vroeër op versoek",
+  ],
+  [
+    "Laat weet my wanneer dit gereed is",
+    "Jou rekening-ID, die funksie waaroor jy gevra het en wanneer; by vrystelling jou voornaam of gebruikersnaam in die boodskap",
+    "Jou versoek",
+    "Totdat jy ingelig is, of jy jou rekening skrap",
+  ],
+  [
     "Privaatheidsversoeke",
     "E-pos, waarvoor jy gevra het",
     "Regsverpligting",
@@ -244,7 +256,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 5 Desember 2026 (weergawe 2026-12-05-programme). Konsep wat
+          <strong>Laas bygewerk:</strong> 5 Desember 2026 (weergawe 2026-12-05-onboarding). Konsep wat
           op hersiening deur 'n prokureur wag.
         </p>
 
@@ -477,7 +489,7 @@ export function PrivacyAf() {
         <section>
           <h2 className="mb-2 text-xl font-semibold text-foreground">7. Kinders</h2>
           <p>
-            Puntr is vir mense van 18 jaar en ouer. As ons uitvind dat iemand onder 18 'n rekening
+            Puntr is vir mense van 18 jaar en ouer. Ons vra jou geboortedatum by aanmelding. 'n Aanmelding onder 18 word geblokkeer en geen profiel word geskep nie. As ons uitvind dat iemand onder 18 'n rekening
             het, sal ons dit verwyder.
           </p>
         </section>

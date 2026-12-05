@@ -8,7 +8,7 @@ import {
   Clock,
   RotateCcw,
   ShieldCheck,
-  Sparkles,
+  Medal,
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -217,7 +217,7 @@ export function EarlyAccessModal() {
           <>
             <div className="bg-primary-soft px-6 pb-6 pt-8 text-center">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-background px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-primary">
-                <Sparkles className="size-3.5" /> Founding 100
+                <Medal className="size-3.5" /> Founding 100
               </span>
               <h2 className="mt-4 text-2xl leading-tight">
                 Claim your <span className="text-primary">Founding spot</span>

@@ -38,7 +38,7 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Running your account",
-    "Email (from your email or Google sign-in), a one-way hash of your password if you set one, username, display name, profile picture (optional), 18+ confirmation, birth year, language, Founding number, referral code",
+    "Email (from your email or Google sign-in), a one-way hash of your password if you set one, username, display name, profile picture (optional), 18+ confirmation, date of birth (kept with your private account details), birth year, language, Founding number, referral code",
     "Contract (providing Puntr to you)",
     "While your account is open; email and profile details are removed when you delete it",
   ],
@@ -243,7 +243,7 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "NO PUNT INTENDED waiting list",
-    "Email address and the time you agreed",
+    "Email address and the time you agreed; a copy of each new address is emailed to Puntr's own inbox",
     "Your explicit request",
     "Until the one Vol. 1 email is sent, then up to 30 days; never later than 31 March 2027 if it is not sent; deletion on request",
   ],
@@ -252,6 +252,18 @@ const PURPOSES: [string, string, string, string][] = [
     "Email address and consent timestamp for the one-off premiere alert",
     "Your explicit request",
     "Until the alert is sent, then up to 30 days; deletion on request",
+  ],
+  [
+    "Under-18 sign-up attempts",
+    "If the date of birth entered at sign-up shows the person is under 18: the account ID and the time only (the date is not kept), beside the sign-in email held to block the account",
+    "Legal obligation and our legitimate interest in keeping minors out",
+    "Up to 12 months, then the sign-in is deleted; earlier on request",
+  ],
+  [
+    "Notify me when it is ready",
+    "Your account ID, the feature you asked about and when; at release, your first name or username in the message",
+    "Your request",
+    "Until you are told, or you delete your account",
   ],
   [
     "Privacy requests",
@@ -273,7 +285,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 5 December 2026 (version 2026-12-05-programme). Draft
+          <strong>Last updated:</strong> 5 December 2026 (version 2026-12-05-onboarding). Draft
           pending attorney review.
         </p>
 
@@ -497,8 +509,9 @@ function Privacy() {
         <section>
           <h2 className="mb-2 text-xl font-semibold text-foreground">7. Children</h2>
           <p>
-            Puntr is for people aged 18 and over. If we learn someone under 18 has an account we
-            will remove it.
+            Puntr is for people aged 18 and over. We ask for your date of birth at sign-up. An
+            under-18 sign-up is blocked and no profile is created. If we learn someone under 18 has
+            an account we will remove it.
           </p>
         </section>
 

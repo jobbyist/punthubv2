@@ -25,7 +25,7 @@
   "puntpoints": {
     "meta": {
       "title": "PuntPoints | Puntr",
-      "description": "Discover PuntPoints, Puntr's activity-based loyalty points and member rewards programme."
+      "description": "Earn PuntPoints for match picks, duels and quests, and redeem them for vouchers, credits, Puntr Pro and match tickets. No cash value. 18+."
     },
     "title": "PuntPoints",
     "subtitle": "A little recognition for being part of the Puntr community.",
@@ -72,7 +72,7 @@
   "tools": {
     "meta": {
       "title": "Sports Tools | Puntr",
-      "description": "Puntr's toolkit: the Betting Slip Converter and the PUNT AI assistant for football, with the Betslip Builder coming on 7 December.",
+      "description": "Puntr's toolkit: the Betting Slip Converter and the PUNT AI assistant for football.",
       "descriptionLive": "Puntr's toolkit: the Betting Slip Converter, the PUNT AI assistant for football and the Betslip Builder."
     },
     "eyebrow": "Puntr toolkit",

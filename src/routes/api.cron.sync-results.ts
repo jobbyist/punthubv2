@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
+import { PFIE_LAUNCH_KEYS } from "@/lib/pfie/launch-scope";
+
 export const Route = createFileRoute("/api/cron/sync-results")({
   server: {
     handlers: {
@@ -18,14 +20,31 @@ export const Route = createFileRoute("/api/cron/sync-results")({
           const { createSportsProvider } = await import("@/lib/sports/select.server");
           const provider = await createSportsProvider();
           if (!provider)
-            return Response.json({ ok: false, error: "sports_api_not_configured" }, { status: 503 });
+            return Response.json(
+              { ok: false, error: "sports_api_not_configured" },
+              { status: 503 },
+            );
 
           const { syncResults } = await import("@/lib/sports/sync.server");
           const { createFixtureStore } = await import("@/lib/sports/store.server");
+          // Settle as soon as a competition's results are saved; the two-minute settle job remains the backstop.
+          const settleNow = async () => {
+            try {
+              const { runSettlement } = await import("@/lib/settle.server");
+              const { createSettlementStore } = await import("@/lib/settlement-store.server");
+              await runSettlement(createSettlementStore());
+              const { runDuelSettlement } = await import("@/lib/duels");
+              const { createDuelSettleStore } = await import("@/lib/duels-store.server");
+              await runDuelSettlement(createDuelSettleStore());
+            } catch (error) {
+              console.error("settlement after results failed", error);
+            }
+          };
+
           const report = await syncResults(provider, createFixtureStore(), new Date(), {
             ...(only?.length ? { only } : {}),
             ...(force ? { force: true } : {}),
-            ...(priority ? { priority: true } : {}),
+            ...(priority ? { priority: true, budgetMs: 70_000, afterUpsert: settleNow } : {}),
           });
 
           // Result observations are persisted by PFIE before this point. Immediately reconcile only the
@@ -36,7 +55,9 @@ export const Route = createFileRoute("/api/cron/sync-results")({
           const standingsCorrections: Record<string, number | string> = {};
           if (provider.name === "pfie" && report.competitionKeys?.length) {
             const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-            for (const key of report.competitionKeys) {
+            for (const key of report.competitionKeys.filter((k) =>
+              (PFIE_LAUNCH_KEYS as readonly string[]).includes(k),
+            )) {
               const { data, error } = await supabaseAdmin.rpc(
                 "ingest_verified_pfie_observations_to_team_results",
                 { p_competition_key: key },

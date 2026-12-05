@@ -6,7 +6,7 @@ import { EmptyState } from "@/components/empty-state";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Sparkles } from "lucide-react";
+import { BrainCircuit } from "lucide-react";
 
 import { CrowdSplit } from "@/components/crowd-split";
 import { AffiliateBanner } from "@/components/affiliate";
@@ -221,7 +221,7 @@ function Match() {
             aria-haspopup="dialog"
             className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-semibold transition-colors hover:border-primary hover:text-primary"
           >
-            <Sparkles className="size-4 text-primary" aria-hidden="true" />
+            <BrainCircuit className="size-4 text-primary" aria-hidden="true" />
             {tm("actions.analytics")}
           </button>
         </div>

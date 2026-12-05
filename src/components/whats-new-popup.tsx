@@ -1,5 +1,6 @@
+import { useOnboardingQuiet } from "@/hooks/use-onboarding-quiet";
 import { useRouter } from "@tanstack/react-router";
-import { Sparkles, X } from "lucide-react";
+import { X, Megaphone } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -18,10 +19,11 @@ export function WhatsNewPopup() {
   const [queue, setQueue] = useState<{ user: string; items: Popup[] } | null>(null);
   const [paused, setPaused] = useState(false);
   const consentPending = useConsentBannerPending();
+  const onboarding = useOnboardingQuiet();
   const userId = profile?.id;
   const current = queue && queue.user === userId ? queue.items[0] : undefined;
   const { bottom, blocked } = useOverlaySlot(Boolean(current));
-  const visible = Boolean(current) && !consentPending && !blocked;
+  const visible = Boolean(current) && !onboarding && !consentPending && !blocked;
 
   useEffect(() => {
     if (!userId) return;
@@ -62,7 +64,7 @@ export function WhatsNewPopup() {
       className="fixed inset-x-4 z-50 border border-primary bg-card p-4 shadow-lg sm:left-auto sm:right-4 sm:w-[360px]"
     >
       <div className="flex items-start gap-3">
-        <Sparkles className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+        <Megaphone className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
         <div className="min-w-0 flex-1">
           <p className="text-[10px] font-bold uppercase tracking-wide text-primary">
             {t("whatsNew.label")}

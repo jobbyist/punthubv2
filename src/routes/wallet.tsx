@@ -2,7 +2,7 @@ import { DiscountCodeField } from "@/components/discount-code-field";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { readReturn } from "@/lib/topup";
 import { DiscoverCta } from "@/components/growth/discover-cta";
-import { Coins, Sparkles } from "lucide-react";
+import { Coins, Crown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -85,7 +85,7 @@ function WalletBody() {
         <Spotlight className="card-surface p-5">
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             <span className="grid size-6 place-items-center rounded-md bg-primary-soft text-primary">
-              <Sparkles className="size-3.5" aria-hidden />
+              <Crown className="size-3.5" aria-hidden />
             </span>
             {t("points.label")}
           </p>

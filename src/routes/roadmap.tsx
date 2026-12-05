@@ -9,9 +9,10 @@ import {
   Languages,
   Share2,
   Smartphone,
-  Sparkles,
   Swords,
   Handshake,
+  BrainCircuit,
+  Flag,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { HeroBackdrop } from "@/components/motion/hero-backdrop";
@@ -141,7 +142,7 @@ function SportRow({ item, launch, last }: { item: RoadmapItem; launch: string; l
   );
 }
 
-const RELEASE_ICON = { wallet: Coins, ai: Sparkles, pro: Check } as const;
+const RELEASE_ICON = { wallet: Coins, ai: BrainCircuit, pro: Check } as const;
 
 /** Live only when the feature is switched on in code; the date alone never claims a feature is live. */
 function releaseLive(key: PlatformRelease): boolean {
@@ -238,7 +239,7 @@ function Roadmap() {
           <div className="card-surface flex flex-col gap-2 p-4">
             <div className="flex items-center gap-2">
               <span className="grid size-9 shrink-0 place-items-center bg-primary-soft text-primary">
-                <Sparkles className="size-[18px]" aria-hidden />
+                <Flag className="size-[18px]" aria-hidden />
               </span>
               <h3 className="text-base">{t("builder.title")}</h3>
             </div>

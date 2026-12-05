@@ -38,7 +38,16 @@ export function createFixtureStore(): FixtureStore {
       if (priority) {
         const { data, error } = await supabaseAdmin.rpc("pending_settlement_result_fixtures");
         if (error) throw error;
-        return (data ?? []).map((r) => ({
+        // The database function covers 24 hours. Picks still open after that (up to 7 days) stay on the list.
+        const { data: older, error: olderError } = await supabaseAdmin
+          .from("fixtures")
+          .select("provider, provider_ref, competition, home, away, kickoff_at, predictions!inner(id)")
+          .in("status", ["scheduled", "live"])
+          .gte("kickoff_at", new Date(now.getTime() - 7 * 86_400_000).toISOString())
+          .lt("kickoff_at", new Date(now.getTime() - 86_400_000).toISOString())
+          .limit(100);
+        if (olderError) console.error("older open picks lookup failed", olderError.message);
+        return [...(data ?? []), ...(older ?? [])].map((r) => ({
           provider: r.provider,
           providerRef: r.provider_ref,
           competition: r.competition,

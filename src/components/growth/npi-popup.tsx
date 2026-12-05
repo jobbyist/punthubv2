@@ -1,3 +1,5 @@
+import { useOnboardingQuiet } from "@/hooks/use-onboarding-quiet";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -9,19 +11,38 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { Input } from "@/components/ui/input";
 import { useConsentBannerPending, useOverlaySlot } from "@/hooks/use-overlay-slot";
 import { adsAllowedOn } from "@/lib/ads";
+import { supabase } from "@/integrations/supabase/client";
 import { trackEvent } from "@/lib/analytics";
 import { getMemberSignals } from "@/lib/member-signals.functions";
-import { NPI_DELAY_MS, npiDue, parseNpiState, type NpiState } from "@/lib/npi";
+import {
+  countVisit,
+  EMPTY_NPI_STATE,
+  NPI_DELAY_MS,
+  npiDue,
+  parseNpiState,
+  type NpiState,
+} from "@/lib/npi";
 import { joinNpiWaitlist } from "@/lib/npi.functions";
 
 const KEY = "puntr:npi";
+
+/** True once the member has followed a team and made a pick. */
+async function usedCoreFeatures(userId: string): Promise<boolean> {
+  const db = supabase as unknown as SupabaseClient;
+  const [follows, picks] = await Promise.all(
+    ["team_follows", "predictions"].map((table) =>
+      db.from(table).select("user_id").eq("user_id", userId).limit(1),
+    ),
+  );
+  return Boolean(follows?.data?.length && picks?.data?.length);
+}
 
 function read(): NpiState {
   try {
     return parseNpiState(window.localStorage.getItem(KEY));
   } catch {
     // Without storage the pop-up could not remember a dismissal, so it never opens.
-    return { shows: 0, lastAt: 0, joined: true };
+    return { ...EMPTY_NPI_STATE, joined: true };
   }
 }
 
@@ -35,7 +56,7 @@ function write(state: NpiState) {
 
 export function NpiPopup() {
   const { t } = useTranslation("common");
-  const { user, loading } = useSession();
+  const { user, profile, loading } = useSession();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const consentPending = useConsentBannerPending();
   const pages = useRef(0);
@@ -45,26 +66,30 @@ export function NpiPopup() {
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<"idle" | "busy" | "done" | "error">("idle");
-  const { blocked } = useOverlaySlot(ready && !open);
+  const onboarding = useOnboardingQuiet();
+  const { blocked } = useOverlaySlot(ready && !open && !onboarding);
 
   useEffect(() => {
     pages.current += 1;
     setReady(false);
-    if (loading || !npiDue(read(), Date.now(), path, !adsAllowedOn(path))) return;
+    // Signed-in members who finished sign-up only.
+    if (loading || !user || !profile) return;
+    const state = countVisit(read(), Date.now());
+    write(state);
+    if (!npiDue(state, Date.now(), path, !adsAllowedOn(path))) return;
     const delay = pages.current > 1 ? NPI_DELAY_MS.later : NPI_DELAY_MS.first;
     let live = true;
     const timer = window.setTimeout(() => {
-      if (!user) return setReady(true);
       // Members on a break see no promotion; if that cannot be checked, none is shown.
-      void getMemberSignals()
-        .then((s) => live && !s.onBreak && setReady(true))
+      void Promise.all([getMemberSignals(), usedCoreFeatures(user.id)])
+        .then(([signals, used]) => live && !signals.onBreak && used && setReady(true))
         .catch(() => undefined);
     }, delay);
     return () => {
       live = false;
       window.clearTimeout(timer);
     };
-  }, [path, loading, user]);
+  }, [path, loading, user, profile]);
 
   useEffect(() => {
     if (!ready || open || consentPending || blocked) return;

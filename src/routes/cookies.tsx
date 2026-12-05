@@ -147,7 +147,13 @@ function Cookies() {
             </li>
             <li>
               Browser storage <code>puntr:npi</code>: how many times the NO PUNT INTENDED
-              waiting-list pop-up has shown, when, and whether you joined.
+              waiting-list pop-up has shown, when, whether you joined, and a count of your signed-in
+              visits (it opens only for returning members).
+            </li>
+            <li>
+              Browser storage <code>puntr:promo</code>: which pop-up offers you have seen or
+              completed, and when, so they are not repeated. Session storage{" "}
+              <code>puntr:welcome</code> shows the welcome message once after sign-up.
             </li>
             <li>
               Browser storage <code>puntr:has-account</code>: remembers that someone has signed in

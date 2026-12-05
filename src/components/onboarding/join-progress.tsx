@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-export const JOIN_STEPS = ["account", "confirm", "profile", "avatar", "plan"] as const;
+export const JOIN_STEPS = ["account", "confirm", "profile", "favourites", "plan"] as const;
 export type JoinStepKey = (typeof JOIN_STEPS)[number];
 
 /** Five short steps, so new members always know how far along they are. The last two can be skipped. */

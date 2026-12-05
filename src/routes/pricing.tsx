@@ -1,9 +1,8 @@
-import { PUNT_AI_FOUNDING_CREDIT_COST, PUNT_AI_LIVE_CREDIT_COST } from "@/lib/punt-ai.logic";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 
-import { Em } from "@/components/em";
+import { PlanFeatures } from "@/components/plan-features";
 import { PlanLimits } from "@/components/plan-limits";
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
 import { Stagger, StaggerItem } from "@/components/motion/kit";
@@ -14,7 +13,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { DEEP_STATS_CREDITS, SLIP_AI_CREDITS } from "@/lib/slips/limits";
 import { money } from "@/lib/format";
 import { useAsync } from "@/hooks/use-async";
 import { getPaymentsStatus } from "@/lib/payments.functions";
@@ -37,18 +35,11 @@ export const Route = createFileRoute("/pricing")({
 });
 
 const FOUNDING = ["f1", "f2", "f3"] as const;
-const PRO = ["f1", "f7", "f2", "f8", "f5", "f6"] as const;
 
 const PACKS = [
   ["starter", 25, 25],
   ["matchday", 60, 65],
   ["season", 120, 140],
-] as const;
-
-const USES = [
-  ["matchWriteup", PUNT_AI_LIVE_CREDIT_COST],
-  ["slip", SLIP_AI_CREDITS],
-  ["deepStats", DEEP_STATS_CREDITS],
 ] as const;
 
 const FAQS = ["1", "2", "3", "4", "5"] as const;
@@ -148,18 +139,7 @@ function Pricing() {
             <p className="mt-5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
               {t("payg.uses")}
             </p>
-            <ul className="mt-2 divide-y divide-border border border-border">
-              {USES.map(([name, cost]) => (
-                <li key={name} className="flex items-center justify-between px-3 py-2 text-sm">
-                  <span>{t(`payg.use.${name}`)}</span>
-                  <span className="tnum">{t("payg.use.cost", { count: cost })}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-2 text-xs text-muted-foreground">
-              {t("payg.foundingRate", { count: PUNT_AI_FOUNDING_CREDIT_COST })}
-            </p>
-
+            <PlanFeatures plan="payg" />
             <p className="mt-5 text-sm font-semibold">{t("payg.alwaysFree")}</p>
             <BuyLink off={off} label={t("payg.cta")} offLabel={t("pro.ctaOff")} />
           </section>
@@ -181,16 +161,7 @@ function Pricing() {
               {t("pro.price", { price: money(PRO_MONTHLY_RAND) })}
             </p>
             <p className="mt-1 text-xs text-muted-foreground">{t("pro.note")}</p>
-            <ul className="mt-5 space-y-3">
-              {PRO.map((f) => (
-                <li key={f} className="flex items-start gap-2 text-sm">
-                  <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-                  <span>
-                    <Trans t={t} i18nKey={`pro.${f}`} components={{ 1: <Em /> }} />
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <PlanFeatures plan="pro" />
             <p className="mt-5 text-xs font-semibold">{t("pro.fine")}</p>
             <BuyLink off={off} label={t("pro.cta")} offLabel={t("pro.ctaOff")} />
           </section>

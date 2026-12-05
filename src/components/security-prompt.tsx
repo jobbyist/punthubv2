@@ -1,3 +1,4 @@
+import { useOnboardingQuiet } from "@/hooks/use-onboarding-quiet";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -13,6 +14,7 @@ export function SecurityPrompt() {
   const { profile, emailConfirmed, hasMfa } = useSession();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const [snoozed, setSnoozed] = useState(true);
+  const onboarding = useOnboardingQuiet();
 
   useEffect(() => {
     try {
@@ -23,7 +25,13 @@ export function SecurityPrompt() {
     }
   }, []);
 
-  if (!profile || snoozed || path.startsWith("/join") || path.startsWith("/account/security")) {
+  if (
+    !profile ||
+    onboarding ||
+    snoozed ||
+    path.startsWith("/join") ||
+    path.startsWith("/account/security")
+  ) {
     return null;
   }
   const message = !emailConfirmed ? t("prompt.confirm") : hasMfa === false ? t("prompt.mfa") : null;

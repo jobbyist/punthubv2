@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
 import { PACKS, PRO_MONTHLY_PRICE } from "@/lib/economics";
 import { formatDate, money } from "@/lib/format";
+import { PUNT_AI_CAPS } from "@/lib/plan-catalog";
+import { PUNT_AI_LIVE_CREDIT_COST } from "@/lib/punt-ai.logic";
 import { PAID_FEATURES_AT, usePhase } from "@/lib/phase";
 import { BUILDER, builderReleased } from "@/lib/slips/builder";
 import { DEEP_STATS_CREDITS, SLIP_AI_CREDITS, SLIP_LIMITS } from "@/lib/slips/limits";
@@ -56,11 +58,21 @@ export function PlanLimits({
       payg: t("cell.credits", { count: SLIP_AI_CREDITS }),
       pro: t("cell.perDay", { count: SLIP_LIMITS.proAiPerDay }),
     },
+    ...(builderReleased(Date.now())
+      ? [
+          {
+            key: "builderLive" as const,
+            free: t("cell.none"),
+            payg: t("cell.credits", { count: BUILDER.credits }),
+            pro: t("cell.perDayMonth", { day: BUILDER.proPerDay, month: BUILDER.proPerMonth }),
+          },
+        ]
+      : []),
     {
-      key: builderReleased(Date.now()) ? "builderLive" : "builder",
+      key: "puntAi" as const,
       free: t("cell.none"),
-      payg: t("cell.credits", { count: BUILDER.credits }),
-      pro: t("cell.perDayMonth", { day: BUILDER.proPerDay, month: BUILDER.proPerMonth }),
+      payg: t("cell.credits", { count: PUNT_AI_LIVE_CREDIT_COST }),
+      pro: t("cell.perDayMonth", { day: PUNT_AI_CAPS.pro.day, month: PUNT_AI_CAPS.pro.month }),
     },
     {
       key: "deepStats",
@@ -68,7 +80,7 @@ export function PlanLimits({
       payg: t("cell.perDayUnlock", { count: DEEP_STATS_CREDITS }),
       pro: t("cell.included"),
     },
-  ] as const;
+  ];
 
   return (
     <section className={`card-surface p-5 ${className}`} aria-labelledby="plan-limits">

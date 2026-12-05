@@ -1,10 +1,10 @@
 import { DiscountCodeField } from "@/components/discount-code-field";
-import { Check, Coins, Crown, Sparkles } from "lucide-react";
+import { Check, Coins, Crown, Gift } from "lucide-react";
 import { useState } from "react";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 
 import { AnnualPassClaim } from "@/components/annual-pass-claim";
-import { Em } from "@/components/em";
+import { PlanFeatures } from "@/components/plan-features";
 import { OptionalStepHeader } from "@/components/onboarding/join-progress";
 import { useSession } from "@/components/session";
 import { Button } from "@/components/ui/button";
@@ -16,13 +16,6 @@ import { postToPayfast } from "@/lib/payfast-form";
 import { getProStatus, startCreditPurchase, startProSubscription } from "@/lib/payments.functions";
 
 const FREE = ["f1", "f2", "f3"] as const;
-const PRO = ["f1", "f7", "f2", "f3", "f4", "f5"] as const;
-const USES = [
-  ["preview", 5],
-  ["slip", 3],
-  ["stats", 2],
-] as const;
-
 type PackName = (typeof PACKS)[number]["name"];
 
 /**
@@ -103,7 +96,7 @@ export function PlanStep({ onNext }: { onNext: () => void }) {
       <section className="rounded-xl border border-border p-4" aria-labelledby="plan-free">
         <div className="flex items-center justify-between gap-3">
           <h3 id="plan-free" className="flex items-center gap-2 text-base font-bold">
-            <Sparkles className="size-4 text-primary" aria-hidden />
+            <Gift className="size-4 text-primary" aria-hidden />
             {t("join.plan.free.title")}
           </h3>
           <span className="bg-primary-soft px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-primary">
@@ -145,16 +138,7 @@ export function PlanStep({ onNext }: { onNext: () => void }) {
             </p>
           </div>
           <p className="mt-1 text-xs text-muted-foreground">{t("join.plan.pro.tagline")}</p>
-          <ul className="mt-3 space-y-2">
-            {PRO.map((f) => (
-              <li key={f} className="flex items-start gap-2 text-sm">
-                <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-                <span>
-                  <Trans t={tp} i18nKey={`pro.${f}`} components={{ 1: <Em /> }} />
-                </span>
-              </li>
-            ))}
-          </ul>
+          <PlanFeatures plan="pro" />
           {available && <DiscountCodeField value={code} onChange={setCode} />}
           <Button
             type="button"
@@ -215,14 +199,7 @@ export function PlanStep({ onNext }: { onNext: () => void }) {
             );
           })}
         </div>
-        <p className="mt-3 text-[11px] text-muted-foreground">
-          {USES.map(([use, cost], i) => (
-            <span key={use}>
-              {i > 0 && " · "}
-              {tp(`payg.use.${use}`)} {tp("payg.use.cost", { count: cost })}
-            </span>
-          ))}
-        </p>
+        <PlanFeatures plan="payg" />
         <Button
           type="button"
           variant="outline"

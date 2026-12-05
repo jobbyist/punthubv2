@@ -51,6 +51,11 @@ export function createI18n(lng: LocaleCode): I18n {
     resources: buildResources(),
     interpolation: { escapeValue: false },
     returnNull: false,
+    // Last line of defence: a missing key renders as nothing (and is logged), never as "pro.f3".
+    parseMissingKeyHandler: (key: string, fallback?: string) => {
+      console.error("i18n: missing key", key);
+      return fallback ?? "";
+    },
     initAsync: false,
     react: { useSuspense: false },
   });

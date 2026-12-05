@@ -1,3 +1,4 @@
+import { OnboardingInsights } from "@/components/admin/onboarding-insights";
 import { DataSyncPanel } from "@/components/admin/data-sync-panel";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -447,6 +448,7 @@ export function AnalyticsTab() {
               </div>
             ))}
           </section>
+          <OnboardingInsights days={days} />
           <section className={`${panel} grid gap-4 sm:grid-cols-4`}>
             {[
               ["Tracked events", tracking["events"]],

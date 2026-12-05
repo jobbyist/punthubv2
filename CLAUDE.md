@@ -48,6 +48,7 @@ Repo: jobbyist/punthubv2. TanStack Start + Vite (React 19, Tailwind v4, shadcn/u
 
 ## Language
 - Every user-facing string goes through the i18n keys from P5. SA English spelling.
+- STRICT: a member must never see a raw translation key (owner, 5 December 2026; it has happened repeatedly). (1) Add the key to `en-ZA` and `af` in the same commit as the code that uses it. (2) When you rename or remove a key, search every use of it, including keys built from templates (`t(`x.${name}`)`). (3) A list of keys used through a template lives in one exported constant with a test that checks every entry has copy (see `src/lib/plan-catalog.test.ts`); never copy the list into a second component. (4) Plan features and prices render only from `src/lib/plan-catalog.ts`. (5) `src/lib/translation-keys.test.ts` must pass; never weaken it.
 - Rand amounts through `money()` and odds through `odds()` from `src/lib/format.ts`.
 - The responsible-gambling message only through `<RgNotice />`.
 

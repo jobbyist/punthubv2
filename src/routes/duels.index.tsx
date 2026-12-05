@@ -1,3 +1,4 @@
+import { PointsValue } from "@/components/rewards/points-value";
 import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "motion/react";
 import { useEffect, useState } from "react";
@@ -71,6 +72,7 @@ function DuelsHub() {
   return (
     <AppShell>
       <PageHeading art="podium" title={t("title")} subtitle={t("subtitle")} />
+      <PointsValue className="mb-6" />
 
       <div className="mb-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <section className="card-surface p-5 sm:p-6" aria-labelledby="how-title">

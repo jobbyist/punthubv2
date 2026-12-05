@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Crown, Flame, Swords, Trophy, Users } from "lucide-react";
+import { Crown, Flame, Swords, Trophy, Users } from "lucide-react";
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
+import { NotifyMeButton } from "@/components/notify-me-button";
 import { RgNotice } from "@/components/rg-notice";
 
 export const Route = createFileRoute("/fantasy-arena")({
@@ -43,11 +44,7 @@ function FantasyArenaPage() {
             participation.
           </p>
           <div className="relative mt-6 flex flex-wrap gap-3">
-            <Button asChild size="lg">
-              <Link to="/join">
-                Join Puntr <ArrowRight className="ml-2 size-4" />
-              </Link>
-            </Button>
+            <NotifyMeButton feature="fantasy_arena" />
             <Button asChild size="lg" variant="outline">
               <Link to="/roadmap">Explore the roadmap</Link>
             </Button>
