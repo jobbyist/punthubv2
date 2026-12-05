@@ -95,11 +95,6 @@
         "description": "Get matchday updates for your PSL or international club.",
         "action": "Follow"
       },
-      "select_bookmaker": {
-        "title": "Set preferred bookmaker",
-        "description": "Tell us which bookmaker you already use. No account creation or registration needed.",
-        "action": "Choose"
-      },
       "first_prediction": {
         "title": "Lock your first pick",
         "description": "Submit your first match prediction and start building your record.",

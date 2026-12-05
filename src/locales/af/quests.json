@@ -95,11 +95,6 @@
         "description": "Kry wedstryddag-opdaterings vir jou PSL- of internasionale klub.",
         "action": "Volg"
       },
-      "select_bookmaker": {
-        "title": "Stel voorkeur-beroepswedder",
-        "description": "Sê vir ons watter beroepswedder jy reeds gebruik. Geen registrasie nodig nie.",
-        "action": "Kies"
-      },
       "first_prediction": {
         "title": "Sluit jou eerste keuse",
         "description": "Dien jou eerste wedstrydvoorspelling in en begin jou rekord bou.",

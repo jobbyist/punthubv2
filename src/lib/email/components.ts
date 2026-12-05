@@ -38,7 +38,6 @@ export function logoHeader(): string {
   return `<tr>
     <td align="center" class="dm-card" style="padding:28px 24px 8px;background-color:${brand.white};">
       ${themedLogo(104, 56)}
-      <div style="font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:${brand.green};margin-top:6px;font-weight:700;" class="dm-green">Early Access</div>
     </td>
   </tr>`;
 }

@@ -7,7 +7,6 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { useSession } from "@/components/session";
-import { BookmakerPicker } from "@/components/onboarding/bookmaker-picker";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { points } from "@/lib/format";
@@ -118,10 +117,7 @@ export function KickoffPass({
   }, [user?.id]);
 
   const visibleQuests = useMemo(
-    () =>
-      variant === "variant_a"
-        ? QUESTS.filter((q) => q.code !== "select_bookmaker" && q.code !== "duel_vote")
-        : QUESTS,
+    () => (variant === "variant_a" ? QUESTS.filter((q) => q.code !== "duel_vote") : QUESTS),
     [variant],
   );
   const completed = useMemo(
@@ -305,9 +301,7 @@ export function KickoffPass({
                       <Coins className="size-3" />{" "}
                       {t("kickoff.pointsBadge", { points: quest.points })}
                     </span>
-                    {quest.code === "select_bookmaker" ? (
-                      <BookmakerPicker done={done} onSaved={() => void refresh()} />
-                    ) : quest.code === "install_pwa" ? (
+                    {quest.code === "install_pwa" ? (
                       <Button size="sm" variant="outline" onClick={install} disabled={done}>
                         <Download className="mr-1 size-3.5" /> {t("kickoff.install")}
                       </Button>
