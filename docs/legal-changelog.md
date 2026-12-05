@@ -1,3 +1,9 @@
+## 5 December 2026: sign-up, notify-me and pop-ups (Privacy 2026-12-05-onboarding; Cookies page text)
+
+- **What changed:** sign-up collects a full date of birth (kept in private account details). An under-18 sign-up creates no profile; the account ID and time are kept up to 12 months and shown as "Underage" to admins (previously the sign-in was deleted at once). New favourites step. "Notify me when it's ready" for Fantasy Arena. Exit pop-ups (draw, feedback, join) with browser storage `puntr:promo`. The draw rules are shown again on `/feedback`.
+- **Pages:** `/privacy` and `/cookies` (English and Afrikaans). `/terms`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** (1) keeping an under-18 sign-in and flag for 12 months; (2) whether the release notice is a service message; (3) the exit pop-up storage without consent; (4) the draw rules mention a Founding Member survey that is not currently on the site; (5) Afrikaans.
+
 ## 2026-12-05: ambassador programme administration, documents and messages (Privacy 2026-12-05-programme)
 
 - **What changed:** approved ambassadors get a private document library (their name, codes and trial dates written into their copy), campaign materials, payout history, in-app notifications and, once the owner switches them on, programme emails (Resend or Brevo). Administrators get approval, suspension, review, adjustments, payout records, exports and an audit log. The Ambassador Programme Terms PDF is a draft marked as not yet reviewed.

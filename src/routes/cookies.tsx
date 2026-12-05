@@ -151,6 +151,11 @@ function Cookies() {
               visits (it opens only for returning members).
             </li>
             <li>
+              Browser storage <code>puntr:promo</code>: which pop-up offers you have seen or
+              completed, and when, so they are not repeated. Session storage{" "}
+              <code>puntr:welcome</code> shows the welcome message once after sign-up.
+            </li>
+            <li>
               Browser storage <code>puntr:has-account</code>: remembers that someone has signed in
               on this device, so the sign-in form opens first.
             </li>

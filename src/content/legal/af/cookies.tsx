@@ -96,6 +96,11 @@ export function CookiesAf({
               gewys is, wanneer, en of jy aangesluit het.
             </li>
             <li>
+              Blaaierberging <code>puntr:promo</code>: watter aanbodvensters jy gesien of voltooi
+              het, en wanneer, sodat dit nie herhaal word nie. Sessieberging{" "}
+              <code>puntr:welcome</code> wys die welkomboodskap een keer ná aanmelding.
+            </li>
+            <li>
               Blaaierberging <code>puntr:has-account</code>: onthou dat iemand al op hierdie toestel
               aangemeld het, sodat die aanmeldvorm eerste oopmaak.
             </li>
