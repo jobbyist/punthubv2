@@ -4,6 +4,12 @@
 - **Pages:** `/terms` (English and Afrikaans). `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure`: nothing needed.
 - **Review `[attorney review]`:** (1) whether "Confidence Score" and "Leans <team>" could be read as a tip; (2) Afrikaans.
 
+## 2026-12-05, Founding credit rate notice and PUNT AI quality checklist (no policy change)
+
+- **What changed:** Founding Members get a pop-up and bell notice of the 3-credit free-credit rate (email drafted, not sent). Admins can check PUNT AI answers against a question list; a check links to the admin's own stored chat, so deletion and retention are unchanged.
+- **Pages:** none.
+- **Review `[attorney review]`:** notice of a price that already applies to free Founding credits.
+
 ## 2026-12-05, PUNT AI 1.3.1 (beta) release notice, scheduled for 11 December (no policy change)
 
 - **What changed:** a Newsroom article, pop-up and draft service email restate features and prices already covered by the Terms (including the Founding free-credit rate).

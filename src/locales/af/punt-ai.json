@@ -367,5 +367,19 @@
     "share": "Deel hierdie antwoord as 'n prent",
     "footer": "Deur KI geskep, kan verkeerd wees. Nie 'n wedwenk nie. 18+. Bepalings en voorwaardes geld. Hulplyn 0800 006 008. puntr.co.za"
   },
-  "again": "Probeer weer"
+  "again": "Probeer weer",
+  "checklist": {
+    "title": "Gehaltekontrolelys, weergawe {{release}}",
+    "help": "Tik twee spanne met 'n komende wedstryd in. Vra elke vraag, lees die antwoord en bronne, en merk dit as dit slaag. Die merk koppel jou jongste gestoorde antwoord, om latere weergawes te verbeter.",
+    "progress": "{{done}} van {{total}} nagegaan, {{failed}} het misluk",
+    "home": "Tuisspan",
+    "away": "Besoekerspan",
+    "passed": "Geslaag",
+    "failed": "Misluk",
+    "fail": "Merk as misluk",
+    "ask": "Vra PUNT AI",
+    "notes": "Notas: wat moet beter wees",
+    "answer": "Gekoppelde antwoord",
+    "noAnswer": "Geen gestoorde antwoord op hierdie vraag is gevind nie."
+  }
 }

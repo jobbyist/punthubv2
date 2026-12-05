@@ -367,5 +367,19 @@
     "share": "Share this answer as an image",
     "footer": "AI-generated, can be wrong. Not a betting tip. 18+. T&Cs apply. Helpline 0800 006 008. puntr.co.za"
   },
-  "again": "Try again"
+  "again": "Try again",
+  "checklist": {
+    "title": "Quality checklist, release {{release}}",
+    "help": "Type two teams with an upcoming match. Ask each question, read the answer and its sources, then tick it if it passes. Ticking links your latest stored answer, for improving later releases.",
+    "progress": "{{done}} of {{total}} checked, {{failed}} failed",
+    "home": "Home team",
+    "away": "Away team",
+    "passed": "Passed",
+    "failed": "Failed",
+    "fail": "Mark as failed",
+    "ask": "Ask PUNT AI",
+    "notes": "Notes: what should be better",
+    "answer": "Linked answer",
+    "noAnswer": "No stored answer to this question was found."
+  }
 }

@@ -57,6 +57,8 @@ Repo: jobbyist/punthubv2. TanStack Start + Vite (React 19, Tailwind v4, shadcn/u
 
 - Every release that sends members a service-update notification also gets a Newsroom article in the "Product development" category (`product`), with a cover image in `public/newsroom`, published with the release; the pop-up's "Take a look" button (`notifications.target_url`) links to it. Publishing creates its own bell notification: keep only the pop-up one (owner, 4 December 2026).
 
+- After each major PUNT AI release, add a refreshed quality question set (new `release` value in `punt_ai_quality_checks`, by migration; owner, 5 December 2026). Before planning the next release, review the checked answers and notes from Admin > PUNT AI.
+
 ## Legal pages stay aligned
 - With every PR that changes what the platform collects, stores, shows, sends or promises, update the legal copy in the same PR: `/terms`, `/privacy`, `/cookies` (Privacy choices), `/affiliate-disclosure` and `/refunds`, plus the Supabase `notice_versions` rows (new version, new migration) and "Last updated". The attorney approves retroactively, so the PR must make the change easy to review.
 - Add an entry to `docs/legal-changelog.md` (what changed, which pages, what counsel should look at). Mark anything uncertain `[attorney review]`. Never state something the product doesn't do, and never leave a claim the product no longer matches.

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { PuntAiImprovements } from "@/components/admin/punt-ai-improvements";
+import { PuntAiQuality } from "@/components/admin/punt-ai-quality";
 import { PuntAiLogo } from "@/components/punt-ai-logo";
 import { openPuntAi } from "@/lib/punt-ai-events";
 import { Button } from "@/components/ui/button";
@@ -138,6 +139,7 @@ export function PuntAiAdmin() {
           {t(data.sponsors ? "admin.sponsorsOff" : "admin.sponsorsOn")}
         </Button>
       </section>
+      <PuntAiQuality />
       <PuntAiImprovements />
       {data.comments.length > 0 && (
         <section>
