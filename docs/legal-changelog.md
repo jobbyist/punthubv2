@@ -4,12 +4,6 @@
 - **Pages:** `/privacy` and `/cookies` (English and Afrikaans). `/terms`, `/refunds`, `/affiliate-disclosure`: not changed.
 - **Review `[attorney review]`:** (1) keeping an under-18 sign-in and flag for 12 months; (2) whether the release notice is a service message; (3) the exit pop-up storage without consent; (4) the draw rules mention a Founding Member survey that is not currently on the site; (5) Afrikaans.
 
-## 5 December 2026: R500 voucher draw open to all members (terms r30)
-
-- Changed (owner decision): one entry route for every member, Founding Members included (share the referral link and register). Winners: the two with the most qualified referrals and one random pick from the other valid entries. The Practice Mode and survey route is removed. No entries existed on either route at the change.
-- Pages: `/terms` (en, af), draw rules on `/feedback`, `/founding`, `/referrals`, `/practice`.
-- [attorney review] mid-promotion change to draw rules; validity needs at least one qualified referral; at least three valid entries are needed.
-
 ## 2026-12-05: ambassador programme administration, documents and messages (Privacy 2026-12-05-programme)
 
 - **What changed:** approved ambassadors get a private document library (their name, codes and trial dates written into their copy), campaign materials, payout history, in-app notifications and, once the owner switches them on, programme emails (Resend or Brevo). Administrators get approval, suspension, review, adjustments, payout records, exports and an audit log. The Ambassador Programme Terms PDF is a draft marked as not yet reviewed.

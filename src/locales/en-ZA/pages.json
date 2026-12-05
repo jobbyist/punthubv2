@@ -137,7 +137,8 @@
   "giveawayReferral": {
     "eyebrow": "Prize draw: referral entry",
     "title": "Enter the R500 OTT voucher draw",
-    "body": "Share your referral link on your Instagram and/or TikTok story, then register your entry here. The two members with the most qualified new sign-ups win, and a third winner is picked at random from the other entries with at least one. A qualified sign-up is a new member who joins with your link between go-live and 23:59 SAST on 14 December 2026 and confirms their email. Winners are announced on 15 December 2026.",
+    "body": "Not a Founding Member? Share your referral link on your Instagram and/or TikTok story, then register your entry here. The two members with the most qualified new sign-ups through their links win places. A qualified sign-up is a new member who joins with your link between go-live and 23:59 SAST on 14 December 2026 and confirms their email. Entries close at 23:59 SAST on 14 December 2026 and winners are announced on 15 December 2026.",
+    "founding": "You hold a Founding number, so you enter the draw through Practice Mode and the feedback survey.",
     "rulesLink": "Read the draw rules",
     "platform": "Where did you share your link?",
     "proof": "Your Instagram or TikTok handle, or a link to your story or post",
@@ -152,7 +153,8 @@
       "failed": "We could not register your entry. Please try again.",
       "invalid": "Add your handle or a link, between 3 and 300 characters.",
       "closed": "Entries for this draw have closed.",
-      "not_eligible": "This account is not eligible for the draw."
+      "not_eligible": "This account is not eligible for the draw.",
+      "founding_member": "Founding Members enter through Practice Mode and the feedback survey."
     }
   }
 }

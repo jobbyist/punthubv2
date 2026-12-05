@@ -10,9 +10,10 @@ export const DRAW_WINNER_COUNT = 3;
 export type DrawEntry = {
   user_id: string;
   username: string;
+  founding_number: number;
   email: string;
   phone: string | null;
-  referrals: number;
+  practice_picks: number;
   entered_at: string;
 };
 
@@ -43,13 +44,13 @@ async function requireAdmin(context: {
   if (!isAdmin) throw new Error("Admins only");
 }
 
-/** Admin: valid referral entries (open to all members), plus past draw results. */
+/** Admin: opted-in Founding Members with an active Pro entitlement and at least one practice pick, plus past draw results. */
 export const getDrawOverview = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<DrawOverview> => {
     await requireAdmin(context);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: entries, error } = await supabaseAdmin.rpc("admin_referral_draw_entries");
+    const { data: entries, error } = await supabaseAdmin.rpc("admin_practice_draw_entries");
     if (error) throw new Error(error.message);
     const { data: logData, error: logError } = await supabaseAdmin
       .from("practice_draw_log")
@@ -100,7 +101,7 @@ export type DrawWinner = {
   rank: number;
   user_id: string;
   username: string;
-  founding_number: number | null;
+  founding_number: number;
   email: string;
   phone: string | null;
 };
@@ -124,7 +125,7 @@ export type DrawResult =
         | "failed";
     };
 
-/** Admin: draw three distinct winners from the valid entries and record the draw as one group. */
+/** Admin: select three distinct eligible Pro members at random and record the draw as one group. */
 export const runPracticeDraw = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((input: unknown) =>
@@ -158,7 +159,7 @@ export const runPracticeDraw = createServerFn({ method: "POST" })
       winner_rank: number;
       winner_user_id: string;
       winner_username: string;
-      winner_founding_number: number | null;
+      winner_founding_number: number;
       winner_email: string;
       winner_phone: string | null;
       entries: number;

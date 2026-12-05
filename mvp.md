@@ -791,7 +791,7 @@ Mirrors Admin > Platform Updates. Detail: docs/plans/2026-12-engagement-and-rele
 ### 5 December 2026: onboarding, fixes and follow-ups (PR #631)
 
 - [x] Date of birth at sign-up with under-18 block, first-matchday onboarding, notify-me for Fantasy Arena, exit promos, NPI waiting-list fix, raw plan keys fixed
-- [x] R500 OTT voucher draw open to all members through one referral entry route (owner)
+- [ ] R500 OTT voucher draw open to all members (owner): built, held until the owner approves its database migration
 - [x] Settlement: all competitions with open picks are checked every 5 minutes; just-finished matches first; unresolved picks up to 7 days old retried hourly
 - [x] Tipster analytics copy: Puntr Pro, or 2 credits for one tipster until midnight
 - [ ] Confirm in production that stranded picks settle; review Parallel spend at the 11 December budget review

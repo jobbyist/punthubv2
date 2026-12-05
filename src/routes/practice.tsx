@@ -157,7 +157,7 @@ function Arena() {
         <h2 className="text-lg">{t("draw.title")}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{t("draw.body")}</p>
         <Button asChild className="mt-3">
-          <Link to="/referrals">{t("draw.cta")}</Link>
+          <Link to="/feedback">{t("draw.cta")}</Link>
         </Button>
       </section>
 

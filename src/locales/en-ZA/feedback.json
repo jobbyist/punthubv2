@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Founding Member survey | Three R500 OTT voucher winners | Puntr",
-    "description": "Tell us what you want from Puntr, and read the rules of the draw for one of three R500 OTT vouchers.",
+    "description": "Founding Members with active Puntr Pro: tell us what you want from Puntr and enter the draw for one of three R500 OTT vouchers.",
     "ogTitle": "Founding Member survey: help shape Puntr"
   },
   "eyebrow": "Founding Member survey",
@@ -34,9 +34,9 @@
     "good_value": "Good value",
     "unsure": "Not sure yet"
   },
-  "draw": "Enter me into the draw for one of three R500 OTT vouchers",
+  "draw": "Enter me into the draw for one of three R500 OTT vouchers (Founding Members with active Puntr Pro who have tried Practice Mode)",
   "contact": "You may contact me about my feedback (optional)",
-  "rules": "One entry per member. 18+ only. Entry is through your referral link on the Referrals page. T&Cs apply. Full draw rules are below.",
+  "rules": "One entry per member. 18+ only. An active Puntr Pro entitlement is required. Entry is optional and does not change your Puntr account. T&Cs apply. Full draw rules are below.",
   "privacy": "We use your answers to improve Puntr. Read how we handle your data in our Privacy Policy.",
   "submit": "Submit feedback",
   "sending": "Sending",
@@ -152,11 +152,12 @@
   "drawRules": {
     "title": "Three R500 OTT voucher draw: rules",
     "items": [
-      "Open to anyone aged 18 or older with a Puntr account, Founding Members included. Each member has one entry.",
-      "To enter, share your referral link on your Instagram and/or TikTok story and register your entry on the Referrals page. Do not share on a Facebook timeline or tag people in order to enter.",
+      "Open to anyone aged 18 or older with a Puntr account. There are two ways to enter, and each member has one entry.",
+      "Founding Members: make at least one Practice Mode pick and submit this survey with the draw box ticked. Both steps are needed.",
+      "Other members: share your referral link on your Instagram and/or TikTok story and register your entry on the Referrals page. Do not share on a Facebook timeline or tag people in order to enter.",
       "A qualified referral is a new member who joins with your link between go-live and 23:59 SAST on 14 December 2026, confirms their email and is not a duplicate, banned or synthetic account. Referring yourself does not count.",
-      "An entry is valid when it has at least one qualified referral. Entries close at 23:59 SAST on 14 December 2026.",
-      "Three different winners are chosen: the two members with the most qualified referrals (a tie is settled at random), and one picked at random by computer from all other valid entries. At least three valid entries are needed for the draw to run. The draw is recorded with a witness.",
+      "Entries close at 23:59 SAST on 14 December 2026.",
+      "Three distinct winners are chosen. Two come from the referral track: the two members with the most qualified referrals (a tie is settled at random). One is picked at random by computer from all valid Founding Member entries. If a track has too few valid entries, its places go to the other track. The draw is recorded with a witness.",
       "Entries that look fake, bought or automated can be disqualified.",
       "Each winner receives one R500 OTT voucher. There is no cash alternative and prizes cannot be transferred.",
       "Winners are announced on puntr.co.za and our social channels on 15 December 2026, by username only.",
