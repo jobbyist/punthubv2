@@ -771,3 +771,12 @@ Mirrors Admin > Platform Updates. Detail: docs/plans/2026-12-engagement-and-rele
 - [x] B3 NO PUNT INTENDED (weekly evergreen series): brand system, rollout and 2027 calendar PDF approved; Vol. 1 on 18 December
 - [ ] B4 NO PUNT INTENDED teaser video (11 December, 11:15 SAST; owner, 5 December)
 - [ ] B5 NO PUNT INTENDED landing page (11 December, 11:15 SAST)
+
+## Brand ambassador activation (brief received 5 December 2026)
+
+Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin). Terms: 15% recurring Pro, 10% PAYG, 25% Pro discount code (100 redemptions). Ambassadors are separate from member referrals; one payment never earns two commissions.
+
+- [x] Marketing tab fixes: commission ledger only under Ambassadors, no writes from untouched code fields, attribution read in full, one trial length, a failed request no longer blanks the tab
+- [ ] Attribution and commission engine: migration applied to production 5 December 2026; rollback test not yet completed; site does not capture ambassador links yet
+- [ ] Partner dashboard, discount code, documents and graphics, onboarding emails, admin controls, end-to-end tests
+
