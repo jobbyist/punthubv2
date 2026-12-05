@@ -38,7 +38,10 @@ export function RefundsAf() {
         <section className="card-surface p-6">
           <h2 className="text-xl">Betaal-soos-jy-gebruik-krediete en Puntr Pro</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Kredietpakpryse en die ingeslote krediete word voor betaling gewys. Aangekoopte krediete
+            Kredietpakpryse en die ingeslote krediete word voor betaling gewys. Kredietaankope is nie
+            terugbetaalbaar nie, behalwe waar die wet dit vereis of soos hieronder uiteengesit. Elke
+            betaalde aankoop kry 'n genommerde kwitansie in jou Beursie; dit is nie 'n
+            belastingfaktuur nie. Aangekoopte krediete
             verskyn in jou Beursie, kan nie oorgedra of vir kontant omgeruil word nie. As 'n
             betaling gedupliseer word, 'n voltooide betaling nie in jou Beursie verskyn nie, of die
             bedrag verkeerd lyk, kontak support@puntr.co.za vanaf jou rekening-e-posadres en sluit

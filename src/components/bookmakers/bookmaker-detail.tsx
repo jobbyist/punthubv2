@@ -14,6 +14,7 @@ import { toast } from "sonner";
 
 import { recordAdEvent, useAds } from "@/components/ads/ads-provider";
 import { useVisibleOnce } from "@/hooks/use-visible-once";
+import { SetPreferredBookmaker } from "@/components/bookmakers/preferred-bookmaker";
 import { BookmakerLogo } from "@/components/bookmakers/bookmaker-logo";
 import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
@@ -425,6 +426,8 @@ export function BookmakerDetail({
           </p>
         </div>
       </header>
+
+      <SetPreferredBookmaker slug={item.slug} surface="profile" />
 
       {partner && <AffiliateCta item={item} partner={partner} />}
 

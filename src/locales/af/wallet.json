@@ -27,7 +27,9 @@
     "pendingBadge": "Hangend",
     "pendingPlan": "Hangend tot {{date}}",
     "pendingNote": "Dit is jou Stigterslid-krediete. Dit wys as hangend omdat die KI-kenmerke wat krediete gebruik op {{date}} oopgaan. Niks gaan verlore nie: jou krediete bly op jou rekening. Stigterslede kry 30 nuwe krediete op die 1ste van elke maand. Jy kan nou ekstra pakke koop; krediete kan nie aan ander lede gestuur of as kontant terugbetaal word nie.",
-    "notEligible": "Bevestig dat jy 18+ is en dat jou rekening geen aktiewe breek of beperking het nie voordat jy koop."
+    "notEligible": "Bevestig dat jy 18+ is en dat jou rekening geen aktiewe breek of beperking het nie voordat jy koop.",
+    "refundNotice": "Kredietaankope is nie terugbetaalbaar nie, behalwe waar die wet dit vereis.",
+    "refundLink": "Terugbetalingsbeleid"
   },
   "send": {
     "title": "Stuur PuntPoints",
@@ -92,5 +94,19 @@
     "success": "Dankie. PayFast bevestig tans jou betaling; hierdie bladsy werk by wanneer dit aankom. As niks na 10 minute wys nie, e-pos support@puntr.co.za met jou PayFast-verwysing.",
     "pro": "Dankie. PayFast bevestig tans jou intekening; Pro skakel aan wanneer die bevestiging aankom. As niks na 10 minute verander nie, e-pos support@puntr.co.za.",
     "cancelled": "Betaling gekanselleer. Niks is gehef nie."
+  },
+  "packs": {
+    "starter": "Beginpak ({{count}} krediete)",
+    "matchday": "Standaardpak ({{count}} krediete)",
+    "season": "Seisoenpak ({{count}} krediete)"
+  },
+  "billing": {
+    "title": "Betaalgeskiedenis",
+    "note": "Jou aankope en kwitansies. Kwitansies is nie belastingfakture nie: geen BTW word gehef nie.",
+    "empty": "Nog geen aankope nie.",
+    "error": "Ons kon nie jou betaalgeskiedenis laai nie.",
+    "download": "PDF",
+    "downloadLabel": "Laai kwitansie {{number}} af",
+    "downloadError": "Ons kon nie daardie kwitansie aflaai nie. Probeer weer."
   }
 }

@@ -6,6 +6,8 @@ import { useTranslation } from "react-i18next";
 import { AccountPage, RequireMember } from "@/components/account-gate";
 import { UsernameEditor } from "@/components/username-editor";
 import { AnnualPassClaim } from "@/components/annual-pass-claim";
+import { BillingHistory } from "@/components/billing-history";
+import { PreferredBookmakerSelect } from "@/components/bookmakers/preferred-bookmaker";
 import { AvatarUploader } from "@/components/avatar-uploader";
 import { IdentityCard } from "@/components/identity-card";
 import { PushNotificationSettings } from "@/components/push-notification-settings";
@@ -66,6 +68,10 @@ function Account() {
           {user ? <FollowedTeams /> : null}
 
           {user ? <FavouritesEditor userId={user.id} /> : null}
+
+          {user ? <PreferredBookmakerSelect userId={user.id} /> : null}
+
+          <BillingHistory className="mt-6" />
 
           <PlanLimits usage className="mt-6" />
 

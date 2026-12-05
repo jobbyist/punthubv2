@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Coins, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import { RequireMember } from "@/components/account-gate";
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
+import { BillingHistory } from "@/components/billing-history";
 import { LaunchGate } from "@/components/launch-gate";
 import { PlanLimits } from "@/components/plan-limits";
 import { analytics } from "@/lib/analytics";
@@ -130,6 +131,8 @@ function WalletBody() {
       <ProPanel />
 
       <SendForm wallet={w} onSent={refresh} />
+
+      <BillingHistory />
 
       <PlanLimits full usage />
 
@@ -433,7 +436,7 @@ function BuyCredits() {
         {PACKS.map((p) => (
           <li key={p.name} className="flex items-center justify-between gap-3 text-sm">
             <span className="tnum">
-              {t("prices.credits", { count: p.credits })} · {money(p.price)}
+              {t(`packs.${p.name}`, { count: p.credits })} · {money(p.price)}
             </span>
             <Button size="sm" disabled={busy !== null} onClick={() => void buy(p.name)}>
               {t("credits.buyPack")}
@@ -442,6 +445,12 @@ function BuyCredits() {
         ))}
       </ul>
       <p className="text-xs text-muted-foreground">{t("credits.payfastNote")}</p>
+      <p className="text-xs text-muted-foreground">
+        {t("credits.refundNotice")}{" "}
+        <Link to="/refunds" className="text-primary underline">
+          {t("credits.refundLink")}
+        </Link>
+      </p>
     </div>
   );
 }

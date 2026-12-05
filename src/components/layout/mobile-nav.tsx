@@ -85,6 +85,7 @@ const flyoutGroups: Record<
       { key: "fixtures", to: "/fixtures", icon: CalendarDays },
       { key: "results", to: "/results", icon: CheckCircle2 },
       { key: "tables", to: "/tables", icon: BarChart3 },
+      { key: "tools", to: "/tools", icon: Wrench },
     ],
     match: ["/discover", "/fixtures", "/results", "/tables", "/match"],
   },

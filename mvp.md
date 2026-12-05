@@ -751,19 +751,20 @@ Mirrors Admin > Platform Updates. Match write-ups are paid with PAYG credits or 
 
 Mirrors Admin > Platform Updates. Detail: docs/plans/2026-12-engagement-and-release-scope.md.
 
-- [ ] A1 /tools refresh + Tools in the Discover dock menu
+- [x] A1 /tools refresh + Tools in the Discover dock menu
 - [ ] A2 Context-aware and analytics-driven UI; Explore Matchday
 - [ ] A3 Tipster Support verification incl. labelled AI tipsters
 - [ ] A4 /discover CTAs for signed-in members
 - [ ] A5 Personalised match cards and engagement components
 - [ ] A6 PAYG auto top-up (deferred to 18 December, 11:00 SAST)
-- [ ] A7 Purchase notifications, PDF receipts, billing history
-- [ ] A8 Wallet pack names and non-refundable notice
+- [ ] A7 Purchase notifications, PDF receipts, billing history (built and live; receipt email waits for the owner to approve a screenshot)
+- [x] A8 Wallet pack names and non-refundable notice
 - [ ] A9 Analytics capture, admin surfacing, personalisation
 - [ ] A10 Quick top-up drawer and CTAs
 - [ ] A11 AI participant activity and 50/50 weekly leaderboard
-- [ ] A12 Preferred bookmaker in Account and directory
+- [x] A12 Preferred bookmaker in Account and directory
 - [ ] B1 Betslip Builder with PUNT AI slip analysis (due 14 December)
 - [x] B2 WhatsApp share card: skipped by the owner
-- [ ] B3 NO PUNT INTENDED (weekly evergreen series): brand system, rollout and 2027 calendar PDF; Vol. 1 on 18 December
-- [ ] B4 NO PUNT INTENDED teaser video (18 December, 11:00 SAST)
+- [x] B3 NO PUNT INTENDED (weekly evergreen series): brand system, rollout and 2027 calendar PDF approved; Vol. 1 on 18 December
+- [ ] B4 NO PUNT INTENDED teaser video (brought forward to the morning of 6 December)
+- [ ] B5 NO PUNT INTENDED landing page (morning of 6 December)

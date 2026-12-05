@@ -87,6 +87,18 @@ const PURPOSES: [string, string, string, string][] = [
     "Terwyl jou rekening oop is. Puntinskrywings bly in die PuntPoints-grootboek, waarin niks verander of geskrap word nie [attorney review]",
   ],
   [
+    "Aankoopkwitansies",
+    "Kwitansienommer, wat jy gekoop het, krediete, bedrag, datum betaal, PayFast-verwysing en of die kwitansie-e-pos gestuur is. Die PDF wys jou gebruikersnaam",
+    "Kontrak (om jou aankoop te bevestig) en regsverpligting (finansiële rekords)",
+    "Word in jou Beursie en rekening gewys; jy kry ook 'n kennisgewing in die toep, 'n stootkennisgewing as jy dit aangeskakel het, en die kwitansie per e-pos. Gehou as 'n finansiële rekord, gekoppel aan die anonieme rekening ná skrapping [attorney review]",
+  ],
+  [
+    "Voorkeurboekmaker (opsioneel)",
+    "Die boekmaker wat jy sê jy reeds gebruik",
+    "Jou toestemming (jy kies dit en kan dit enige tyd verander of skrap)",
+    "Terwyl jou rekening oop is. Gebruik om wat jy op Puntr sien te personaliseer. Nooit aan 'n boekmaker gestuur nie [attorney review]",
+  ],
+  [
     "Beursie (vanaf bekendstelling)",
     "Jou PuntPoints- en betaal-soos-jy-gebruik-kredietsaldo's en -geskiedenis; PuntPoints wat jy stuur of ontvang (die ander lid se gebruikersnaam, die bedrag, 'n opsionele nota en die tyd)",
     "Kontrak (om die lojaliteitskema en die betaalde funksies aan jou te verskaf)",
@@ -208,7 +220,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 5 Desember 2026 (weergawe 2026-12-05-punt-ai-writeups).
+          <strong>Laas bygewerk:</strong> 5 Desember 2026 (weergawe 2026-12-05-receipts).
           Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 

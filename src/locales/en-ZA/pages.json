@@ -72,37 +72,41 @@
   "tools": {
     "meta": {
       "title": "Sports Tools | Puntr",
-      "description": "Explore upcoming Puntr tools: a free Betting Slip Converter, AI Edge Finder summary cards and Punt AI v1.0."
+      "description": "Puntr's toolkit: the Betting Slip Converter and the PUNT AI assistant for football, with the Betslip Builder coming on 14 December."
     },
     "eyebrow": "Puntr toolkit",
     "title1": "Practical tools.",
     "title2": "Sharper insight.",
-    "lead": "A growing toolkit for South African sports fans who want clearer context and better ways to understand the game. The features below are in development and are not yet available.",
+    "lead": "Tools for South African football fans who want clearer context before and after a match.",
     "access": {
-      "free": "Free",
-      "planned": "Planned"
+      "paid": "Credits or Pro",
+      "freeAndPaid": "Free to use, AI reads paid",
+      "soon": "Coming soon"
     },
     "status": {
-      "soon": "Coming soon",
-      "planned": "Not on sale yet"
+      "live": "Live now",
+      "off": "Temporarily unavailable",
+      "date": "Arrives 14 December"
     },
     "items": {
       "converter": {
         "name": "Betting Slip Converter",
-        "description": "Planned: import or upload a bookmaker slip to convert selections into trackable Puntr picks. Any AI analysis, community context and fixture checks will be shown only when the relevant integrations are available and verified."
-      },
-      "edge": {
-        "name": "AI \"Edge Finder\" Summary Cards",
-        "description": "Concise, data-led match summary cards that surface relevant form, context and statistical signals. They are decision-support summaries, not guarantees or instructions to wager."
+        "description": "Build or paste a slip and turn it into trackable Puntr picks. An AI read of a pasted or photographed slip uses {{cost}} credits or your Pro allowance.",
+        "cta": "Open the converter"
       },
       "chat": {
-        "name": "Punt AI v1.0 Chatbot",
-        "description": "An AI sports assistant for exploring match context, asking questions about available data and understanding the numbers behind a fixture."
+        "name": "PUNT AI",
+        "description": "Ask about football fixtures, form and the numbers behind a match. Answers use credits or your Pro allowance, and can be wrong.",
+        "cta": "Ask PUNT AI"
+      },
+      "builder": {
+        "name": "Betslip Builder",
+        "description": "Build a slip and get a PUNT AI read of the whole slip and each pick. Not available yet. Puntr never places bets."
       }
     },
     "pro": {
       "title": "Go deeper with Puntr Pro",
-      "body": "Puntr Pro (R99 a month) includes the AI betslip reads and advanced tipster analytics available today. The tools marked planned are not on sale yet. Core community features remain free.",
+      "body": "Puntr Pro (R99 a month) includes daily AI betslip reads, PUNT AI answers within fair use, advanced tipster analytics and ad-free browsing. Core community features remain free.",
       "cta": "Explore Pro"
     },
     "fine": "Tools provide information and context for general use. AI-generated content may be incomplete or inaccurate; check important details independently. Nothing on Puntr guarantees an outcome or constitutes financial advice. 18+ only. Gamble responsibly."

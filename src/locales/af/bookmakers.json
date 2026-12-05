@@ -139,5 +139,15 @@
     "checkTitle": "Kontroleer die lisensie. Neem jou eie besluit.",
     "openRegister": "Maak die Nasionale Dobbelraad se register oop",
     "source": "Bron: Nasionale Dobbelraad se register van Geverifieerde Operateurs, geraadpleeg op 22 November 2026; gewildheid van Semrush (Oktober 2026). Registerinskrywings en lisensievoorwaardes kan verander. Hierdie saamgestelde gids is nie 'n regstreekse lisensievalideringsdiens nie en bewys nie dat 'n spesifieke operateur se webwerf of produk aanlyn wedkundegoedkeuring het nie. Vennootskakels en plasings word as \"Vennoot\", \"Geborg\" of \"Advertensie\" gemerk. Slegs 18+. Dobbel verantwoordelik."
+  },
+  "preferred": {
+    "title": "Voorkeurboekmaker",
+    "body": "Watter boekmaker gebruik jy reeds? Dit is net 'n voorkeur op jou rekening. Dit maak nie 'n rekening oop nie, en Puntr bied geen aansporing vir enige keuse nie. Buitelandse operateurs is nie in Suid-Afrika gelisensieer nie.",
+    "none": "Geen",
+    "set": "Stel as voorkeur",
+    "current": "Jou voorkeurboekmaker",
+    "saved": "Jou voorkeurboekmaker is gestoor.",
+    "error": "Ons kon dit nie stoor nie. Probeer weer.",
+    "offshore": "slegs buitelandse lisensie"
   }
 }

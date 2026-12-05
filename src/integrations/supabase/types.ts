@@ -4849,6 +4849,60 @@ export type Database = {
         }
         Relationships: []
       }
+      payment_receipts: {
+        Row: {
+          amount_cents: number
+          created_at: string
+          credits: number | null
+          email_attempts: number
+          email_claimed_at: string | null
+          email_status: string
+          emailed_at: string | null
+          id: string
+          item: string
+          paid_at: string
+          provider_ref: string | null
+          receipt_no: string
+          source: string
+          source_ref: string
+          user_id: string
+        }
+        Insert: {
+          amount_cents: number
+          created_at?: string
+          credits?: number | null
+          email_attempts?: number
+          email_claimed_at?: string | null
+          email_status?: string
+          emailed_at?: string | null
+          id?: string
+          item: string
+          paid_at: string
+          provider_ref?: string | null
+          receipt_no?: string
+          source: string
+          source_ref: string
+          user_id: string
+        }
+        Update: {
+          amount_cents?: number
+          created_at?: string
+          credits?: number | null
+          email_attempts?: number
+          email_claimed_at?: string | null
+          email_status?: string
+          emailed_at?: string | null
+          id?: string
+          item?: string
+          paid_at?: string
+          provider_ref?: string | null
+          receipt_no?: string
+          source?: string
+          source_ref?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       payment_orders: {
         Row: {
           amount_cents: number

@@ -4,7 +4,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Bot, FileText, Sparkles, Wrench } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
+import { useAsync } from "@/hooks/use-async";
 import { headT } from "@/lib/i18n/head";
+import { getPuntAiStatus } from "@/lib/punt-ai-member.functions";
+import { SLIP_AI_CREDITS } from "@/lib/slips/limits";
 
 export const Route = createFileRoute("/tools")({
   head: ({ match }) => {
@@ -21,13 +24,36 @@ export const Route = createFileRoute("/tools")({
 });
 
 const TOOLS = [
-  { key: "converter", icon: FileText, paid: false },
-  { key: "edge", icon: Sparkles, paid: true },
-  { key: "chat", icon: Bot, paid: true },
+  { key: "converter", icon: FileText, access: "freeAndPaid" },
+  { key: "chat", icon: Bot, access: "paid" },
+  { key: "builder", icon: Sparkles, access: "soon" },
 ] as const;
+
+type ToolKey = (typeof TOOLS)[number]["key"];
+
+function ToolAction({ tool, chatOn }: { tool: ToolKey; chatOn: boolean }) {
+  const { t } = useTranslation("pages");
+  if (tool === "builder") return null;
+  if (tool === "chat" && !chatOn) return null;
+  return (
+    <Button asChild size="sm">
+      {tool === "converter" ? (
+        <Link to="/slips" search={{ tab: "new" }}>
+          {t("tools.items.converter.cta")} <ArrowRight className="size-4" />
+        </Link>
+      ) : (
+        <Link to="/punt-ai">
+          {t("tools.items.chat.cta")} <ArrowRight className="size-4" />
+        </Link>
+      )}
+    </Button>
+  );
+}
 
 function ToolsPage() {
   const { t } = useTranslation("pages");
+  const ai = useAsync(() => getPuntAiStatus(), []);
+  const chatOn = ai.data?.enabled !== false;
   return (
     <AppShell>
       <div className="mx-auto max-w-[1100px] py-4 sm:py-8">
@@ -52,29 +78,26 @@ function ToolsPage() {
               className="card-surface card-interactive flex h-full flex-col p-5 sm:p-6"
             >
               <div className="flex items-start justify-between gap-3">
-                <span className="grid size-11 place-items-center rounded-xl bg-primary-soft text-primary">
+                <span className="grid size-11 place-items-center bg-primary-soft text-primary">
                   <tool.icon className="size-5" />
                 </span>
-                <span
-                  className={
-                    tool.paid
-                      ? "border border-primary/30 bg-primary-soft px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-primary"
-                      : "border border-border px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground"
-                  }
-                >
-                  {t(tool.paid ? "tools.access.planned" : "tools.access.free")}
+                <span className="border border-primary/30 bg-primary-soft px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-primary">
+                  {t(`tools.access.${tool.access}`)}
                 </span>
               </div>
               <h2 className="mt-5 text-lg font-bold leading-snug">
                 {t(`tools.items.${tool.key}.name`)}
               </h2>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                {t(`tools.items.${tool.key}.description`)}
+                {t(`tools.items.${tool.key}.description`, { cost: SLIP_AI_CREDITS })}
               </p>
-              <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
                 <span className="text-xs font-semibold text-muted-foreground">
-                  {t(tool.paid ? "tools.status.planned" : "tools.status.soon")}
+                  {t(
+                    `tools.status.${tool.key === "builder" ? "date" : tool.key === "chat" && !chatOn ? "off" : "live"}`,
+                  )}
                 </span>
+                <ToolAction tool={tool.key} chatOn={chatOn} />
               </div>
             </article>
           ))}

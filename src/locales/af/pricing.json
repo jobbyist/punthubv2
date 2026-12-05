@@ -39,7 +39,7 @@
     "uses": "Wat krediete koop",
     "pack": {
       "starter": "Begin",
-      "matchday": "Wedstryddag",
+      "matchday": "Standaard",
       "season": "Seisoen",
       "credits": "{{count}} krediete"
     },

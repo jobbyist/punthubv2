@@ -71,38 +71,42 @@
   },
   "tools": {
     "meta": {
-      "title": "Sportgereedskap | Puntr",
-      "description": "Verken Puntr se komende gereedskap: 'n gratis omskakelaar vir wedstrokies, KI-\"Edge Finder\"-opsommingskaarte en Punt AI v1.0."
+      "title": "Sports Tools | Puntr",
+      "description": "Puntr se gereedskap: die wedstrokie-omskakelaar en die PUNT AI-assistent vir sokker, met die wedstrokiebouer wat 14 Desember kom."
     },
     "eyebrow": "Puntr se gereedskapstel",
     "title1": "Praktiese gereedskap.",
     "title2": "Skerper insig.",
-    "lead": "'n Groeiende gereedskapstel vir Suid-Afrikaanse sportaanhangers wat duideliker konteks en beter maniere wil hê om die spel te verstaan. Die funksies hieronder is in ontwikkeling en nog nie beskikbaar nie.",
+    "lead": "Gereedskap vir Suid-Afrikaanse sokkerondersteuners wat duideliker konteks wil hê, voor en ná 'n wedstryd.",
     "access": {
-      "free": "Gratis",
-      "planned": "Beplan"
+      "paid": "Krediete of Pro",
+      "freeAndPaid": "Gratis, KI-lesings betaal",
+      "soon": "Kom binnekort"
     },
     "status": {
-      "soon": "Kom binnekort",
-      "planned": "Nog nie te koop nie"
+      "live": "Nou beskikbaar",
+      "off": "Tydelik nie beskikbaar nie",
+      "date": "Kom 14 Desember"
     },
     "items": {
       "converter": {
-        "name": "Omskakelaar vir wedstrokies",
-        "description": "Beplan: voer 'n boekmakerstrokie in of laai dit op om keuses na naspeurbare Puntr-keuses om te skakel. KI-ontleding, gemeenskapskonteks en wedstrydkontroles sal slegs vertoon word wanneer die toepaslike integrasies beskikbaar en geverifieer is."
-      },
-      "edge": {
-        "name": "KI-\"Edge Finder\"-opsommingskaarte",
-        "description": "Bondige, data-gedrewe wedstrydopsommings wat tersaaklike vorm, konteks en statistiese aanwysers uitlig. Dit is opsommings om besluite te ondersteun, nie waarborge of opdragte om te wed nie."
+        "name": "Wedstrokie-omskakelaar",
+        "description": "Bou of plak 'n strokie en maak dit opspoorbare Puntr-keuses. 'n KI-lesing van 'n geplakte of gefotografeerde strokie gebruik {{cost}} krediete of jou Pro-toelae.",
+        "cta": "Maak die omskakelaar oop"
       },
       "chat": {
-        "name": "Punt AI v1.0-kletsbot",
-        "description": "'n KI-sportassistent om wedstrydkonteks te verken, vrae oor beskikbare data te vra en die syfers agter 'n wedstryd te verstaan."
+        "name": "PUNT AI",
+        "description": "Vra oor sokkerwedstryde, vorm en die syfers agter 'n wedstryd. Antwoorde gebruik krediete of jou Pro-toelae, en kan verkeerd wees.",
+        "cta": "Vra PUNT AI"
+      },
+      "builder": {
+        "name": "Wedstrokiebouer",
+        "description": "Bou 'n strokie en kry 'n PUNT AI-lesing van die hele strokie en elke keuse. Nog nie beskikbaar nie. Puntr plaas nooit weddenskappe nie."
       }
     },
     "pro": {
       "title": "Gaan dieper met Puntr Pro",
-      "body": "Puntr Pro (R99 per maand) sluit die KI-strokielesings en gevorderde tipster-ontledings in wat vandag beskikbaar is. Die beplande gereedskap is nog nie te koop nie. Kernfunksies bly gratis.",
+      "body": "Puntr Pro (R99 per maand) sluit daaglikse KI-strokielesings, PUNT AI-antwoorde binne billike gebruik, gevorderde wenkgewerontledings en advertensievrye blaai in. Kerngemeenskapskenmerke bly gratis.",
       "cta": "Verken Pro"
     },
     "fine": "Gereedskap verskaf inligting en konteks vir algemene gebruik. KI-gegenereerde inhoud kan onvolledig of onakkuraat wees; kontroleer belangrike besonderhede self. Niks op Puntr waarborg 'n uitkoms of is finansiële advies nie. Slegs 18+. Dobbel verantwoordelik."
