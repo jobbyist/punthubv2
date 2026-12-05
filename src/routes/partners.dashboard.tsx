@@ -115,6 +115,13 @@ function AmbassadorDashboard() {
   const [failed, setFailed] = useState(false);
   const [campaign, setCampaign] = useState("");
   const [copied, setCopied] = useState("");
+  const [minimum, setMinimum] = useState<number | null>(null);
+
+  useEffect(() => {
+    void (supabase as unknown as SupabaseClient)
+      .rpc("my_ambassador_payout_minimum")
+      .then(({ data: value }) => setMinimum(value == null ? null : Number(value)));
+  }, []);
 
   useEffect(() => {
     let live = true;
@@ -334,7 +341,11 @@ function AmbassadorDashboard() {
               payg: Number(profile.paygRate),
             })}
           </p>
-          <p className="text-xs text-muted-foreground">{t("earnings.payout")}</p>
+          <p className="text-xs text-muted-foreground">
+            {minimum
+              ? t("earnings.payoutMinimum", { amount: money(minimum) })
+              : t("earnings.payout")}
+          </p>
           <ul className="divide-y divide-border text-sm">
             {data.commissions.map((c, i) => (
               <li key={i} className="flex flex-wrap justify-between gap-2 py-2">
