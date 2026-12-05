@@ -827,3 +827,11 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - Step 4: swipeable rails for teams, leagues and sports, bookmaker name buttons, spring and haptic feedback, and a pinned Continue dock.
 - Discover: "You're all set" on the first visit, then "Welcome back" with a South African time-of-day line. Kickoff Quests redesigned for phones.
 - Follow-up: text and WhatsApp notifications are not built.
+
+## 5 December 2026: Fantasy Arena 3.0 identity and feature guide (design only)
+
+- [x] Fantasy Arena wordmark, mark and visual system
+- [x] Concept UI mockups (soccer, rugby, basketball, Yahoo consent, desktop) and marketing assets
+- [x] Feature guide PDF, draft v1 (delivered to the owner; nothing is built)
+- [ ] Phase 0 clearances: free-to-play legal opinion, data and name rights, Yahoo written permission, trade mark search [attorney review]
+- [ ] Owner decision: the roadmap date (weeks 2–3) does not fit this scope
