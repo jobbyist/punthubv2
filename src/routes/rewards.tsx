@@ -73,7 +73,7 @@ function Earn() {
                 )}
               </span>
               <span className="font-semibold text-primary tnum">
-                +{points(r.points)} {t("unit")}
+                +{r.code === "pick_settled" ? t("earn.settledRange") : points(r.points)} {t("unit")}
               </span>
             </li>
           );

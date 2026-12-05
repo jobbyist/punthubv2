@@ -1,7 +1,7 @@
 /** Betslip Builder: limits, input rules and checking of PUNT AI's slip analysis. Pure and tested. */
 import { SELECTIONS, type SlipMarket } from "./parse";
 
-export const BUILDER_RELEASE_AT = "2026-12-14T00:00:00+02:00";
+export const BUILDER_RELEASE_AT = "2026-12-07T00:00:00+02:00";
 
 export const BUILDER = {
   maxLegs: 10,
@@ -18,6 +18,16 @@ export const BUILDER = {
 } as const;
 
 export const builderReleased = (now: number) => now >= Date.parse(BUILDER_RELEASE_AT);
+
+/** Which cost line a Betslip Builder prompt shows, from the member's own plan and balance. */
+export const builderPromptKey = (
+  placement: string,
+  signals: { pro: boolean; balance: number } | null,
+): "pro" | "credits" | "general" => {
+  if (signals?.pro) return "pro";
+  if (signals && signals.balance >= BUILDER.credits && placement !== "slips") return "credits";
+  return "general";
+};
 
 export type BuilderLeg = { fixtureId: string; market: SlipMarket; selection: string };
 

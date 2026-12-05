@@ -13,6 +13,7 @@ import { AffiliateBanner } from "@/components/affiliate";
 import { AppShell } from "@/components/layout/app-shell";
 import { PickCard } from "@/components/pick-card";
 import { PickForm } from "@/components/pick-form";
+import { BuilderPrompt } from "@/components/slips/builder-prompt";
 import { FirstPickCoach } from "@/components/first-pick-coach";
 import { MatchDuels } from "@/components/duels/match-duels";
 import { AnalyticsDrawer, puntAiMatchOf } from "@/components/match/analytics-drawer";
@@ -263,6 +264,11 @@ function Match() {
         />
         {fixture.sport === "soccer" && <MatchWriteupCard fixtureId={fixture.id} />}
         <PickForm fixture={fixture} onPosted={() => void load()} />
+        {fixture.sport === "soccer" &&
+          fixture.status === "scheduled" &&
+          Date.parse(fixture.kickoff_at) > Date.now() && (
+            <BuilderPrompt placement="match" fixtureId={fixture.id} />
+          )}
         <SlipConverterNudge source="match_room" />
         <DiscoverCta placement="match_room" />
 

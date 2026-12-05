@@ -35,7 +35,7 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 5 December 2026 (version 2026-12-05-betslip-builder).
+            <strong>Last Updated:</strong> 5 December 2026 (version 2026-12-05-pick-points).
             Draft pending attorney review.
           </p>
 
@@ -211,8 +211,10 @@ function Terms() {
               PuntPoints are a loyalty scheme for active members. You earn them for activity, such
               as confirming your email, posting predictions, having a prediction settle and inviting
               friends, never for winning and never for spending money. What earns points, how many
-              and any daily or monthly limits are shown on the Rewards page and may change.
-              [attorney review]
+              and any daily or monthly limits are shown on the Rewards page and may change. A pick
+              is worth 5 to 10 PuntPoints, set by Puntr from the competition and teams in the
+              fixture: 2 when you lock it and 3 to 8 when it settles, won or lost, on up to 10
+              picks a day. [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Get-started quests on your account page give one-off PuntPoints for steps such as
@@ -299,7 +301,7 @@ function Terms() {
               fails). Typing a slip in stays free. [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
-              Betslip Builder (from 14 December 2026): pick up to 10 football matches and PUNT AI
+              Betslip Builder (from 7 December 2026): pick up to 10 football matches and PUNT AI
               writes a read of the slip and each pick from public sources. It may be wrong, is not
               betting advice or a prediction that a pick will come off, and Puntr never places bets.
               An analysis uses 4 Pay-As-You-Go credits (up to 10 analyses in 24 hours) or your Puntr

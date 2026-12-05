@@ -173,7 +173,7 @@
       "high": "Sterk bewyssteun"
     },
     "errors": {
-      "not_released": "Die Wedstrokie-bouer open op 14 Desember.",
+      "not_released": "Die Wedstrokie-bouer open op 7 Desember.",
       "invalid": "Kontroleer jou strokie: een keuse per wedstryd, tot 10 wedstryde.",
       "account_restricted": "Die bouer is toe terwyl 'n blaaskans of beperking op jou rekening aktief is.",
       "upgrade_required": "Jy benodig Puntr Pro of {{cost}} krediete om 'n strokie te ontleed.",
@@ -182,6 +182,35 @@
       "monthly_limit": "Jy het jou 30 Puntr Pro-ontledings vir die afgelope 30 dae gebruik.",
       "match_started": "'n Wedstryd op jou strokie het begin of verander. Verwyder dit en probeer weer.",
       "unavailable": "Ons kon nie die ontleding voltooi nie. Niks is gebruik nie. Probeer later weer."
+    }
+  },
+  "prompt": {
+    "dismiss": "Versteek vir vandag",
+    "match": {
+      "title": "Voeg hierdie wedstryd by 'n strokie",
+      "body": "Kombineer dit in 'n strokie van tot {{max}} keuses en lees wat PUNT AI in openbare bronne vind."
+    },
+    "after_pick": {
+      "title": "Keuse gesluit. Bou jy ook 'n strokie?",
+      "body": "Sien hoe tot {{max}} keuses verband hou voordat jy besluit."
+    },
+    "discover": {
+      "title": "Oorweeg jy meer as een wedstryd?",
+      "body": "Kies tot {{max}} wedstryde en kry een PUNT AI-lesing van die hele strokie."
+    },
+    "fixtures": {
+      "title": "Bou 'n strokie uit hierdie wedstryde",
+      "body": "Kies tot {{max}} wedstryde en sien wat elke keuse kan verander."
+    },
+    "slips": {
+      "title": "Begin hier 'n strokie",
+      "body": "Kies tot {{max}} wedstryde en kry 'n PUNT AI-lesing."
+    },
+    "cost": {
+      "pro": "Dit is deel van jou Puntr Pro-toelaag.",
+      "credits_one": "Jy het {{count}} krediet. 'n Ontleding gebruik {{cost}}.",
+      "credits_other": "Jy het {{count}} krediete. 'n Ontleding gebruik {{cost}}.",
+      "general": "'n Ontleding gebruik {{cost}} krediete of jou Puntr Pro-toelaag. 18+."
     }
   }
 }

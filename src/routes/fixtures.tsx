@@ -1,3 +1,4 @@
+import { BuilderPrompt } from "@/components/slips/builder-prompt";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "motion/react";
 import { ArrowRight, LayoutGrid, List, Search, Sparkles, X } from "lucide-react";
@@ -536,6 +537,9 @@ function Fixtures() {
           total={shown.length}
         />
       )}
+
+      <BuilderPrompt placement="fixtures" className="mt-8" />
+      <BuilderPrompt placement="fixtures" variant="floating" />
 
       <section className="card-surface mt-12 p-5 sm:p-6" aria-labelledby="coverage-title">
         <h2 id="coverage-title" className="text-lg">

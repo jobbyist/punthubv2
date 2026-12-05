@@ -14,7 +14,7 @@ export function heroFor(url: string | undefined): Hero {
   if (!url) return "brand";
   if (/\/(match|predictions)\b|major_match/.test(url)) return "matchday";
   if (/\/(tools|punt-ai|slips)\b/.test(url)) return "tools";
-  if (/\/(leaderboards|profile|u)\b/.test(url)) return "record";
+  if (/\/(leaderboards|rewards|profile|u)\b/.test(url)) return "record";
   return "brand";
 }
 
@@ -40,6 +40,29 @@ export function stepsStrip(): string {
       `<td width="33%" valign="top" class="dm-box" style="padding:12px 10px;border:1px solid #e5e7eb;background:#f8fafc;"><div style="display:inline-block;width:24px;line-height:24px;text-align:center;background:#16a34a;color:#ffffff;font-weight:700;font-size:13px;">${n}</div><div class="dm-h" style="margin-top:8px;font-size:14px;font-weight:700;color:#0d0d0d;">${t}</div><div class="dm-sub" style="margin-top:2px;font-size:12px;line-height:1.5;color:#4b5563;">${d}</div></td>`,
   ).join("");
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 20px;table-layout:fixed;"><tr>${cells}</tr></table>`;
+}
+
+const COMMUNITY = [
+  ["forum", "Sports discussions", "Talk football with the community in the forum."],
+  ["duels", "Head-to-head duels", "Challenge another member on a match and let the result settle it."],
+  ["tipster-support", "Tipster Support", "Win 10 in a row and verify your ID to unlock it, or back a proven tipster with PuntPoints. Points, not cash."],
+] as const;
+
+const communityUrl = (path: string) =>
+  `${SITE}/${path}?utm_source=email&utm_medium=lifecycle&utm_campaign=community`;
+
+export const COMMUNITY_TEXT = [
+  "More from the community:",
+  ...COMMUNITY.map(([path, t, d]) => `- ${t}: ${d} ${communityUrl(path)}`),
+];
+
+/** Community features, shown in every marketing email. */
+export function communityBlock(): string {
+  const rows = COMMUNITY.map(
+    ([path, t, d]) =>
+      `<tr><td class="dm-line" style="padding:10px 0;border-top:1px solid #e5e7eb;"><a class="dm-green" href="${communityUrl(path)}" style="font-size:14px;font-weight:700;color:#16a34a;text-decoration:none;">${t} &rarr;</a><div class="dm-sub" style="margin-top:2px;font-size:13px;line-height:1.5;color:#4b5563;">${d}</div></td></tr>`,
+  ).join("");
+  return `<div class="dm-h" style="margin:4px 0 6px;font-size:16px;font-weight:700;color:#0d0d0d;">More from the community</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px;">${rows}</table>`;
 }
 
 /** Partners whose written consent for Puntr marketing email is on file. None yet: add a slug only with that consent. */

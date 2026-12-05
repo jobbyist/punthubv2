@@ -72,7 +72,7 @@
   "tools": {
     "meta": {
       "title": "Sports Tools | Puntr",
-      "description": "Puntr's toolkit: the Betting Slip Converter and the PUNT AI assistant for football, with the Betslip Builder coming on 14 December.",
+      "description": "Puntr's toolkit: the Betting Slip Converter and the PUNT AI assistant for football, with the Betslip Builder coming on 7 December.",
       "descriptionLive": "Puntr's toolkit: the Betting Slip Converter, the PUNT AI assistant for football and the Betslip Builder."
     },
     "eyebrow": "Puntr toolkit",
@@ -87,7 +87,7 @@
     "status": {
       "live": "Live now",
       "off": "Temporarily unavailable",
-      "date": "Arrives 14 December"
+      "date": "Arrives 7 December"
     },
     "items": {
       "converter": {
