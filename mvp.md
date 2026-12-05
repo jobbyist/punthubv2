@@ -58,7 +58,10 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [x] Fixtures and results for 12 more competitions, including Europa League, FA Cup, EFL Cup, Carling Knockout (from now), Saudi Pro League, Liga Portugal and CAF Champions League
 - [x] More vetted results publishers; two different publishers must still agree
 - [x] Fixture sync has ten overnight slots; general Responses Low call cap raised to 1,000/day and 15,000/month
-- [ ] Owner: set the Parallel US dollar ceiling. At the new volume the US$75 monthly core ceiling is likely to be reached mid-December
+- [x] PR #638 merged and migration applied
+- [x] Core Parallel ceiling set to US$100 a month (owner); daily usage monitoring to the 11 December review
+- [x] Fixtures and results (`parallel-aux`) ceiling raised from US$35 to US$100 a month (owner)
+- [ ] 11 December review: the US$200 cumulative Parallel cap to 31 March 2027 is unchanged
 - [ ] Production verification of settlement times
 
 ### 5 December 2026: PFIE recovery (fixtures, results, standings)
