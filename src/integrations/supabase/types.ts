@@ -41,6 +41,111 @@ export type Database = {
         }
         Relationships: []
       }
+      ambassador_audit_log: {
+        Row: {
+          action: string
+          actor: string | null
+          ambassador_id: string | null
+          created_at: string
+          detail: Json
+          id: number
+        }
+        Insert: {
+          action: string
+          actor?: string | null
+          ambassador_id?: string | null
+          created_at?: string
+          detail?: Json
+          id?: number
+        }
+        Update: {
+          action?: string
+          actor?: string | null
+          ambassador_id?: string | null
+          created_at?: string
+          detail?: Json
+          id?: number
+        }
+        Relationships: []
+      }
+      ambassador_messages: {
+        Row: {
+          ambassador_id: string
+          attempts: number
+          claimed_at: string | null
+          created_at: string
+          data: Json
+          dedupe_key: string
+          email_status: string
+          event: string
+          id: string
+          last_error: string | null
+          next_attempt_at: string
+          sent_at: string | null
+        }
+        Insert: {
+          ambassador_id: string
+          attempts?: number
+          claimed_at?: string | null
+          created_at?: string
+          data?: Json
+          dedupe_key: string
+          email_status?: string
+          event: string
+          id?: string
+          last_error?: string | null
+          next_attempt_at?: string
+          sent_at?: string | null
+        }
+        Update: {
+          ambassador_id?: string
+          attempts?: number
+          claimed_at?: string | null
+          created_at?: string
+          data?: Json
+          dedupe_key?: string
+          email_status?: string
+          event?: string
+          id?: string
+          last_error?: string | null
+          next_attempt_at?: string
+          sent_at?: string | null
+        }
+        Relationships: []
+      }
+      ambassador_payouts: {
+        Row: {
+          ambassador_id: string
+          amount: number
+          below_minimum: boolean
+          commission_count: number
+          created_at: string
+          created_by: string | null
+          id: string
+          reference: string
+        }
+        Insert: {
+          ambassador_id: string
+          amount: number
+          below_minimum?: boolean
+          commission_count: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          reference: string
+        }
+        Update: {
+          ambassador_id?: string
+          amount?: number
+          below_minimum?: boolean
+          commission_count?: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          reference?: string
+        }
+        Relationships: []
+      }
       partner_conversions: {
         Row: {
           campaign_id: string | null
@@ -3797,6 +3902,8 @@ export type Database = {
           created_at: string
           created_by: string | null
           currency: string
+          flag_reason: string | null
+          flagged: boolean
           id: string
           notes: string
           period_end: string
@@ -3814,6 +3921,8 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           currency?: string
+          flag_reason?: string | null
+          flagged?: boolean
           id?: string
           notes?: string
           period_end: string
@@ -3830,6 +3939,8 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           currency?: string
+          flag_reason?: string | null
+          flagged?: boolean
           id?: string
           notes?: string
           period_end?: string
@@ -3862,14 +3973,18 @@ export type Database = {
           goals: NonNullable<Json>
           id: string
           notes: string
+          onboarding_completed_at: string | null
+          paused_from: string | null
           payg_commission: number
           payout_threshold_zar: number
           recurring_pro_commission: number
           referral_code: string | null
           source: string
           status: string
+          status_reason: string | null
           trial_ends_at: string | null
           trial_started_at: string | null
+          under_review: boolean
           updated_at: string
           updated_by: string | null
           user_id: string | null
@@ -3889,14 +4004,18 @@ export type Database = {
           goals?: NonNullable<Json>
           id?: string
           notes?: string
+          onboarding_completed_at?: string | null
+          paused_from?: string | null
           payg_commission?: number
           payout_threshold_zar?: number
           recurring_pro_commission?: number
           referral_code?: string | null
           source?: string
           status?: string
+          status_reason?: string | null
           trial_ends_at?: string | null
           trial_started_at?: string | null
+          under_review?: boolean
           updated_at?: string
           updated_by?: string | null
           user_id?: string | null
@@ -3915,14 +4034,18 @@ export type Database = {
           goals?: NonNullable<Json>
           id?: string
           notes?: string
+          onboarding_completed_at?: string | null
+          paused_from?: string | null
           payg_commission?: number
           payout_threshold_zar?: number
           recurring_pro_commission?: number
           referral_code?: string | null
           source?: string
           status?: string
+          status_reason?: string | null
           trial_ends_at?: string | null
           trial_started_at?: string | null
+          under_review?: boolean
           updated_at?: string
           updated_by?: string | null
           user_id?: string | null
@@ -3932,6 +4055,7 @@ export type Database = {
       }
       marketing_assets: {
         Row: {
+          ambassador_visible: boolean
           asset_type: string
           attribution: string
           campaign_id: string | null
@@ -3949,6 +4073,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          ambassador_visible?: boolean
           asset_type?: string
           attribution?: string
           campaign_id?: string | null
@@ -3965,6 +4090,7 @@ export type Database = {
           usage_instructions?: string
         }
         Update: {
+          ambassador_visible?: boolean
           asset_type?: string
           attribution?: string
           campaign_id?: string | null
