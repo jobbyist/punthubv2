@@ -58,7 +58,9 @@ function Refunds() {
         <section className="card-surface p-6">
           <h2 className="text-xl">Pay-As-You-Go credits and Puntr Pro</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Credit-pack prices and included credits are shown before you pay. Purchased credits
+            Credit-pack prices and included credits are shown before you pay. Credit purchases are
+            non-refundable, except where the law requires it or as set out below. Each paid purchase
+            gets a numbered receipt in your Wallet; it is not a tax invoice. Purchased credits
             appear in your Wallet, are not transferable and cannot be exchanged for cash. If a
             payment is duplicated, a completed payment is not reflected in your Wallet, or the
             amount appears incorrect, contact support@puntr.co.za from your account email and

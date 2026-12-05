@@ -27,7 +27,9 @@
     "pendingBadge": "Pending",
     "pendingPlan": "Pending until {{date}}",
     "pendingNote": "These are your Founding Member credits. They show as pending because the AI features that use credits open on {{date}}. Nothing is lost: your credits stay on your account. Founding Members get 30 new credits on the 1st of every month. You can buy extra packs now; credits cannot be sent to other members or refunded as cash.",
-    "notEligible": "Confirm that you are 18+ and that your account has no active break or restriction before buying."
+    "notEligible": "Confirm that you are 18+ and that your account has no active break or restriction before buying.",
+    "refundNotice": "Credit purchases are non-refundable, except where the law requires it.",
+    "refundLink": "Refund Policy"
   },
   "send": {
     "title": "Send PuntPoints",
@@ -92,5 +94,19 @@
     "success": "Thanks. PayFast is confirming your payment; this page updates when it arrives. If nothing shows after 10 minutes, email support@puntr.co.za with your PayFast reference.",
     "pro": "Thanks. PayFast is confirming your subscription; Pro switches on when the confirmation arrives. If nothing changes after 10 minutes, email support@puntr.co.za.",
     "cancelled": "Checkout cancelled. Nothing was charged."
+  },
+  "packs": {
+    "starter": "Starter Pack ({{count}} credits)",
+    "matchday": "Standard Pack ({{count}} credits)",
+    "season": "Season Pack ({{count}} credits)"
+  },
+  "billing": {
+    "title": "Billing history",
+    "note": "Your purchases and receipts. Receipts are not tax invoices: no VAT is charged.",
+    "empty": "No purchases yet.",
+    "error": "We could not load your billing history.",
+    "download": "PDF",
+    "downloadLabel": "Download receipt {{number}}",
+    "downloadError": "We could not download that receipt. Please try again."
   }
 }

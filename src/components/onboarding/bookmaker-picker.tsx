@@ -12,11 +12,11 @@ const BOOKMAKERS = [
   ["betway", "Betway"],
   ["hollywoodbets", "Hollywoodbets"],
   ["supabets", "Supabets"],
-  ["sportingbet", "Sportingbet"],
+  ["sportingbet-sa", "Sportingbet"],
   ["playabets", "Playabets"],
   ["betfair", "Betfair"],
   ["10bet", "10bet"],
-  ["worldsportsbetting", "World Sports Betting"],
+  ["world-sports-betting", "World Sports Betting"],
 ] as const;
 
 /** Records which bookmaker a member already uses. A preference only: no links, registration or odds. */

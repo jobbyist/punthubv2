@@ -16,6 +16,7 @@ import { recordAdEvent, useAds } from "@/components/ads/ads-provider";
 import { useVisibleOnce } from "@/hooks/use-visible-once";
 import { AppShell } from "@/components/layout/app-shell";
 import { BookmakerDetail } from "@/components/bookmakers/bookmaker-detail";
+import { SetPreferredBookmaker } from "@/components/bookmakers/preferred-bookmaker";
 import { BookmakerLogo } from "@/components/bookmakers/bookmaker-logo";
 import { FilterChips, type FilterChip } from "@/components/match/filter-chips";
 import { HeroBackdrop } from "@/components/motion/hero-backdrop";
@@ -416,6 +417,7 @@ function BookmakersPage() {
                   <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-primary">
                     {t("card.viewProfile")} <ChevronRight className="size-3" aria-hidden="true" />
                   </span>
+                  <SetPreferredBookmaker slug={item.slug} surface="directory" className="mt-3" />
                 </li>
               );
             })}

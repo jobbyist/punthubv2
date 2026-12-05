@@ -25,7 +25,7 @@
   },
   "pack": {
     "starter": "Starter",
-    "matchday": "Match Day",
+    "matchday": "Standard",
     "season": "Season"
   },
   "fine": "Converter limits for everyone: {{minute}} a minute and {{day}} in 24 hours. Pay-As-You-Go credits are only used when AI is needed and the read succeeds. Credits have no cash value. Pro never buys a higher ranking. Packs and Pro are paid through PayFast. 18+. T&Cs apply.",

@@ -5,6 +5,16 @@ import type {} from "@tanstack/react-start";
  * PayFast Instant Transaction Notification. Credits are granted only after all four PayFast checks pass:
  * source address, signature, the server-to-server postback and an exact amount match. A repeat ITN grants nothing.
  */
+/** Best effort: the payment is already recorded, and the receipt-emails job retries anything left. */
+async function sendReceiptsNow() {
+  try {
+    const { sendReceiptEmails } = await import("@/lib/receipts/send.server");
+    await sendReceiptEmails(3);
+  } catch (err) {
+    console.error("receipt email after itn failed", err);
+  }
+}
+
 export const Route = createFileRoute("/api/payfast/itn")({
   server: {
     handlers: {
@@ -76,6 +86,7 @@ export const Route = createFileRoute("/api/payfast/itn")({
             console.error("pro itn rejected", String(data), itn.orderId);
             return new Response("rejected", { status: 500 });
           }
+          if (itn.status === "COMPLETE") await sendReceiptsNow();
           return new Response("ok", { status: 200 });
         }
         if (itn.status === "COMPLETE") {
@@ -120,6 +131,7 @@ export const Route = createFileRoute("/api/payfast/itn")({
             return new Response("retry", { status: 500 });
           }
         }
+        if (itn.status === "COMPLETE") await sendReceiptsNow();
         return new Response("ok", { status: 200 });
       },
     },

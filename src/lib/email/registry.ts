@@ -4,6 +4,7 @@ export type EmailProvider = (typeof EMAIL_PROVIDERS)[number];
 
 export const EMAILS = [
   { key: "auth", group: "account", name: "Sign-in, confirmation and password emails" },
+  { key: "purchase_receipt", group: "account", name: "Purchase receipt with PDF" },
   { key: "outbox_message", group: "account", name: "Admin messages and account notices (queue)" },
   { key: "feedback_update", group: "account", name: "Feedback status update" },
   { key: "annual_pass_confirmation", group: "annualPass", name: "Annual Pass payment link" },

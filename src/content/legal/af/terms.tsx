@@ -24,7 +24,7 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 5 December 2026 (weergawe 2026-12-05-punt-ai-writeups).
+            <strong>Laas bygewerk:</strong> 5 December 2026 (weergawe 2026-12-05-receipts).
             Konsep wat op hersiening deur 'n prokureur wag.
           </p>
 
@@ -391,6 +391,8 @@ export function TermsAf() {
               dit maandeliks totdat jy dit in jou Beursie kanselleer. Kansellasie stop toekomstige
               hernuwings, terwyl Pro-toegang tot die einde van die betaalde tydperk voortduur. Die
               Jaarpas is 'n afsonderlike eenmalige R299-aanbod en hernu nie outomaties nie.
+              Kredietaankope is nie terugbetaalbaar nie, behalwe waar die wet dit vereis, en elke
+              betaalde aankoop kry 'n kwitansie (nie 'n belastingfaktuur nie) in jou Beursie.
               Terugbetalings en betalingsnavrae word volgens die Terugbetalings-bladsy, die
               voorwaardes by betaalpunt en toepaslike wetgewing hanteer. Krediete wat ons vir
               promosies of toetsing toeken, is nie aankope nie en het geen kontantwaarde nie.

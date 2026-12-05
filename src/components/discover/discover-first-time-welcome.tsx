@@ -1,3 +1,4 @@
+import { bookmakerBySlug } from "@/lib/bookmaker-directory";
 import { useCallback, useEffect, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
@@ -137,7 +138,8 @@ export function DiscoverFirstTimeWelcome({
 
       {preferredBookmaker && (
         <p className="mt-3 inline-flex rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-          Your bookmaker preference: {preferredBookmaker}
+          Your bookmaker preference:{" "}
+          {bookmakerBySlug(preferredBookmaker)?.name ?? preferredBookmaker}
         </p>
       )}
 

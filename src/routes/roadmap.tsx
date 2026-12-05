@@ -209,7 +209,7 @@ function Roadmap() {
         <p className="mt-1 text-sm text-muted-foreground">
           {t("releasesIntro", { date: releaseDate })}
         </p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-3">
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PLATFORM_RELEASES.map((key) => {
             const Icon = RELEASE_ICON[key];
             const isLive = releaseLive(key);
@@ -234,6 +234,20 @@ function Roadmap() {
               </div>
             );
           })}
+          <div className="card-surface flex flex-col gap-2 p-4">
+            <div className="flex items-center gap-2">
+              <span className="grid size-9 shrink-0 place-items-center bg-primary-soft text-primary">
+                <Sparkles className="size-[18px]" aria-hidden />
+              </span>
+              <h3 className="text-base">{t("builder.title")}</h3>
+            </div>
+            <span
+              className={`w-fit px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${STAGE_STYLE.next}`}
+            >
+              {t("builder.stage")}
+            </span>
+            <p className="text-sm text-muted-foreground">{t("builder.body")}</p>
+          </div>
         </div>
       </section>
 

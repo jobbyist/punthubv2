@@ -101,6 +101,7 @@ import { Route as ApiCronPfieLearningIngestRouteImport } from './routes/api.cron
 import { Route as ApiCronPfieSyntheticSettlementSlaRouteImport } from './routes/api.cron.pfie-synthetic-settlement-sla'
 import { Route as ApiCronPodcastPremiereRouteImport } from './routes/api.cron.podcast-premiere'
 import { Route as ApiCronPracticeTickRouteImport } from './routes/api.cron.practice-tick'
+import { Route as ApiCronReceiptEmailsRouteImport } from './routes/api.cron.receipt-emails'
 import { Route as ApiCronServiceStatusRouteImport } from './routes/api.cron.service-status'
 import { Route as ApiCronSettleRouteImport } from './routes/api.cron.settle'
 import { Route as ApiCronSlipImagesRouteImport } from './routes/api.cron.slip-images'
@@ -583,6 +584,11 @@ const ApiCronPracticeTickRoute = ApiCronPracticeTickRouteImport.update({
   path: '/api/cron/practice-tick',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCronReceiptEmailsRoute = ApiCronReceiptEmailsRouteImport.update({
+  id: '/api/cron/receipt-emails',
+  path: '/api/cron/receipt-emails',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCronServiceStatusRoute = ApiCronServiceStatusRouteImport.update({
   id: '/api/cron/service-status',
   path: '/api/cron/service-status',
@@ -755,6 +761,7 @@ export interface FileRoutesByFullPath {
   '/api/cron/pfie-synthetic-settlement-sla': typeof ApiCronPfieSyntheticSettlementSlaRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
+  '/api/cron/receipt-emails': typeof ApiCronReceiptEmailsRoute
   '/api/cron/service-status': typeof ApiCronServiceStatusRoute
   '/api/cron/settle': typeof ApiCronSettleRoute
   '/api/cron/slip-images': typeof ApiCronSlipImagesRoute
@@ -864,6 +871,7 @@ export interface FileRoutesByTo {
   '/api/cron/pfie-synthetic-settlement-sla': typeof ApiCronPfieSyntheticSettlementSlaRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
+  '/api/cron/receipt-emails': typeof ApiCronReceiptEmailsRoute
   '/api/cron/service-status': typeof ApiCronServiceStatusRoute
   '/api/cron/settle': typeof ApiCronSettleRoute
   '/api/cron/slip-images': typeof ApiCronSlipImagesRoute
@@ -974,6 +982,7 @@ export interface FileRoutesById {
   '/api/cron/pfie-synthetic-settlement-sla': typeof ApiCronPfieSyntheticSettlementSlaRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
+  '/api/cron/receipt-emails': typeof ApiCronReceiptEmailsRoute
   '/api/cron/service-status': typeof ApiCronServiceStatusRoute
   '/api/cron/settle': typeof ApiCronSettleRoute
   '/api/cron/slip-images': typeof ApiCronSlipImagesRoute
@@ -1085,6 +1094,7 @@ export interface FileRouteTypes {
     | '/api/cron/pfie-synthetic-settlement-sla'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
+    | '/api/cron/receipt-emails'
     | '/api/cron/service-status'
     | '/api/cron/settle'
     | '/api/cron/slip-images'
@@ -1194,6 +1204,7 @@ export interface FileRouteTypes {
     | '/api/cron/pfie-synthetic-settlement-sla'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
+    | '/api/cron/receipt-emails'
     | '/api/cron/service-status'
     | '/api/cron/settle'
     | '/api/cron/slip-images'
@@ -1303,6 +1314,7 @@ export interface FileRouteTypes {
     | '/api/cron/pfie-synthetic-settlement-sla'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
+    | '/api/cron/receipt-emails'
     | '/api/cron/service-status'
     | '/api/cron/settle'
     | '/api/cron/slip-images'
@@ -1412,6 +1424,7 @@ export interface RootRouteChildren {
   ApiCronPfieSyntheticSettlementSlaRoute: typeof ApiCronPfieSyntheticSettlementSlaRoute
   ApiCronPodcastPremiereRoute: typeof ApiCronPodcastPremiereRoute
   ApiCronPracticeTickRoute: typeof ApiCronPracticeTickRoute
+  ApiCronReceiptEmailsRoute: typeof ApiCronReceiptEmailsRoute
   ApiCronServiceStatusRoute: typeof ApiCronServiceStatusRoute
   ApiCronSettleRoute: typeof ApiCronSettleRoute
   ApiCronSlipImagesRoute: typeof ApiCronSlipImagesRoute
@@ -2075,6 +2088,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCronPracticeTickRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/cron/receipt-emails': {
+      id: '/api/cron/receipt-emails'
+      path: '/api/cron/receipt-emails'
+      fullPath: '/api/cron/receipt-emails'
+      preLoaderRoute: typeof ApiCronReceiptEmailsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/cron/service-status': {
       id: '/api/cron/service-status'
       path: '/api/cron/service-status'
@@ -2288,6 +2308,7 @@ const rootRouteChildren: RootRouteChildren = {
     ApiCronPfieSyntheticSettlementSlaRoute,
   ApiCronPodcastPremiereRoute: ApiCronPodcastPremiereRoute,
   ApiCronPracticeTickRoute: ApiCronPracticeTickRoute,
+  ApiCronReceiptEmailsRoute: ApiCronReceiptEmailsRoute,
   ApiCronServiceStatusRoute: ApiCronServiceStatusRoute,
   ApiCronSettleRoute: ApiCronSettleRoute,
   ApiCronSlipImagesRoute: ApiCronSlipImagesRoute,

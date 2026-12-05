@@ -103,6 +103,18 @@ const PURPOSES: [string, string, string, string][] = [
     "While your account is open. Points entries stay in the append-only PuntPoints ledger [attorney review]",
   ],
   [
+    "Purchase receipts",
+    "Receipt number, what you bought, credits, amount, date paid, PayFast reference and whether the receipt email was sent. The PDF shows your username",
+    "Contract (confirming your purchase) and legal obligation (financial records)",
+    "Shown in your Wallet and account; you also get an in-app notification, a push notification if you switched push on, and the receipt by email. Kept as a financial record, linked to the anonymised account after deletion [attorney review]",
+  ],
+  [
+    "Preferred bookmaker (optional)",
+    "The bookmaker you say you already use",
+    "Your consent (you choose it and can change or clear it at any time)",
+    "While your account is open. Used to personalise what you see on Puntr. Never sent to a bookmaker [attorney review]",
+  ],
+  [
     "Wallet (from launch)",
     "Your PuntPoints and Pay-As-You-Go credit balances and history; PuntPoints you send or receive (the other member's username, the amount, an optional note and the time)",
     "Contract (providing the loyalty scheme and the paid features to you)",
@@ -237,7 +249,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 5 December 2026 (version 2026-12-05-punt-ai-writeups).
+          <strong>Last updated:</strong> 5 December 2026 (version 2026-12-05-receipts).
           Draft pending attorney review.
         </p>
 

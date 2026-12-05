@@ -35,7 +35,7 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 5 December 2026 (version 2026-12-05-punt-ai-writeups).
+            <strong>Last Updated:</strong> 5 December 2026 (version 2026-12-05-receipts).
             Draft pending attorney review.
           </p>
 
@@ -379,7 +379,9 @@ function Terms() {
               shown to you. Unless the checkout says otherwise, it renews monthly until you cancel
               it from your Wallet. Cancellation stops future renewals, while Pro access continues
               until the end of the paid period. The Annual Pass is a separate once-off R299 offer
-              and does not renew automatically. Refunds and payment queries are handled under the
+              and does not renew automatically. Credit purchases are non-refundable except where the law
+              requires it, and each paid purchase gets a receipt (not a tax invoice) in your Wallet.
+              Refunds and payment queries are handled under the
               Refunds page, the terms shown at checkout and applicable law. Credits we grant for
               promotions or testing are not purchases and have no cash value. Paying never earns
               extra points, a higher prediction ranking or prize eligibility.

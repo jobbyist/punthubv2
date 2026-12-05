@@ -139,5 +139,15 @@
     "checkTitle": "Check the licence. Make your own decision.",
     "openRegister": "Open the National Gambling Board register",
     "source": "Source: National Gambling Board Verified Operators register, accessed 22 November 2026; popularity from Semrush (October 2026). Register entries and licence conditions can change. This curated directory is not a real-time licence validation service and does not establish that a specific operator website or product has online betting approval. Partner links and placements are labelled \"Partner\", \"Sponsored\" or \"Ad\". 18+ only. Gamble responsibly."
+  },
+  "preferred": {
+    "title": "Preferred bookmaker",
+    "body": "Which bookmaker do you already use? This is only a preference on your account. It does not open an account, and Puntr gives no incentive for any choice. Offshore operators are not licensed in South Africa.",
+    "none": "None",
+    "set": "Set as preferred",
+    "current": "Your preferred bookmaker",
+    "saved": "Saved your preferred bookmaker.",
+    "error": "We could not save that. Please try again.",
+    "offshore": "offshore licence only"
   }
 }

@@ -39,7 +39,7 @@
     "uses": "What credits buy",
     "pack": {
       "starter": "Starter",
-      "matchday": "Match Day",
+      "matchday": "Standard",
       "season": "Season",
       "credits": "{{count}} credits"
     },
