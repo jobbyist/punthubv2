@@ -743,4 +743,6 @@ Mirrors Admin > Platform Updates. Match write-ups are paid with PAYG credits or 
 
 - [x] Scheduled 7 December cut removed (20261204175000).
 - [x] Standings refresh slowed to 24 hours (priority leagues) and 48 hours (others).
-- [ ] Owner: top up the Parallel account and decide the December core ceiling.
+- [x] Owner approved a US$75 core monthly ceiling (20261205120000).
+- [ ] Owner: top up the Parallel account before 7 December.
+- [ ] 11 December, 11:00 SAST: final Parallel allocation review as part of Unit Economics configuration (cumulative allowance about US$250+ to March 2027 per owner; live hard stop still US$200).
