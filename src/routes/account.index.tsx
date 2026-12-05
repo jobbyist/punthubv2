@@ -1,4 +1,5 @@
 import { FavouritesEditor } from "@/components/favourites/favourites-editor";
+import { DiscoverCta } from "@/components/growth/discover-cta";
 import { FollowedTeams } from "@/components/teams/followed-teams";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
@@ -72,6 +73,8 @@ function Account() {
           {user ? <PreferredBookmakerSelect userId={user.id} /> : null}
 
           <BillingHistory className="mt-6" />
+
+          <DiscoverCta placement="account" className="mt-6" />
 
           <PlanLimits usage className="mt-6" />
 

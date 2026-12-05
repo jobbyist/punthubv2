@@ -655,6 +655,37 @@ export const adminAnalytics = createServerFn({ method: "POST" })
     return result as JsonObject;
   });
 
+export interface EventInventoryRow {
+  event: string;
+  total: number;
+  members: number;
+  lastSeen: string;
+  properties: string[];
+}
+
+export const adminEventInventory = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: unknown) => {
+    const d = Number(obj(input)["days"]);
+    return { days: [7, 30, 90].includes(d) ? d : 30 };
+  })
+  .handler(async ({ data, context }): Promise<EventInventoryRow[]> => {
+    const ctx = context as Ctx;
+    // The function checks is_admin() itself, so it runs with the admin's own session.
+    const { data: rows, error } = await (ctx.supabase as unknown as SupabaseClient).rpc(
+      "admin_event_inventory",
+      { p_days: data.days },
+    );
+    if (error) throw new Error(error.message);
+    return ((rows ?? []) as Record<string, unknown>[]).map((r) => ({
+      event: String(r["event"]),
+      total: Number(r["total"]),
+      members: Number(r["members"]),
+      lastSeen: String(r["last_seen"]),
+      properties: Array.isArray(r["properties"]) ? r["properties"].map(String) : [],
+    }));
+  });
+
 export interface QuotaRow {
   provider: string;
   dailyCap: number;

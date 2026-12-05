@@ -1,4 +1,5 @@
 import { Camera, ClipboardPaste, Keyboard, Loader2, Plus, ShieldCheck, Trash2 } from "lucide-react";
+import { openTopUp } from "@/lib/topup";
 import { analytics } from "@/lib/analytics";
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -93,7 +94,17 @@ export function SlipEditor({
     const local = scrubSlipText(text);
     const r = await parseSlip({ data: { text: local.text, source: from } });
     if (!r.ok) {
-      toast.error(t(`errors.${r.error}`));
+      toast.error(
+        t(`errors.${r.error}`),
+        r.error === "upgrade_required"
+          ? {
+              action: {
+                label: t("topUp.open", { ns: "wallet" }),
+                onClick: () => openTopUp({ placement: "slip_converter" }),
+              },
+            }
+          : undefined,
+      );
       return false;
     }
     const removed = local.removed + r.removed;

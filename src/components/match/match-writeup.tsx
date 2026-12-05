@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { openTopUp } from "@/lib/topup";
 import { FileText, Lock } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -91,8 +91,11 @@ export function MatchWriteupCard({ fixtureId }: { fixtureId: string }) {
                 : t("writeup.cost", { cost: data.cost, balance: data.balance })}
             </p>
             {short ? (
-              <Button asChild className="w-full">
-                <Link to="/pricing">{t("action.topUp")}</Link>
+              <Button
+                className="w-full"
+                onClick={() => openTopUp({ placement: "writeup", need: data.cost - data.balance })}
+              >
+                {t("action.topUp")}
               </Button>
             ) : (
               <Button className="w-full" disabled={busy} onClick={() => void unlockNow()}>

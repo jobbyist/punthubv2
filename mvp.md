@@ -752,15 +752,15 @@ Mirrors Admin > Platform Updates. Match write-ups are paid with PAYG credits or 
 Mirrors Admin > Platform Updates. Detail: docs/plans/2026-12-engagement-and-release-scope.md.
 
 - [x] A1 /tools refresh + Tools in the Discover dock menu
-- [ ] A2 Context-aware and analytics-driven UI; Explore Matchday
+- [x] A2 Context-aware and analytics-driven UI; Explore Matchday
 - [ ] A3 Tipster Support verification incl. labelled AI tipsters
-- [ ] A4 /discover CTAs for signed-in members
-- [ ] A5 Personalised match cards and engagement components
+- [x] A4 /discover CTAs for signed-in members
+- [x] A5 Personalised match cards and engagement components
 - [ ] A6 PAYG auto top-up (deferred to 18 December, 11:00 SAST)
 - [ ] A7 Purchase notifications, PDF receipts, billing history (built and live; receipt email waits for the owner to approve a screenshot)
 - [x] A8 Wallet pack names and non-refundable notice
-- [ ] A9 Analytics capture, admin surfacing, personalisation
-- [ ] A10 Quick top-up drawer and CTAs
+- [x] A9 Analytics capture, admin surfacing, personalisation
+- [x] A10 Quick top-up drawer and CTAs
 - [ ] A11 AI participant activity and 50/50 weekly leaderboard
 - [x] A12 Preferred bookmaker in Account and directory
 - [ ] B1 Betslip Builder with PUNT AI slip analysis (due 14 December)

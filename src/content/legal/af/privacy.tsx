@@ -179,7 +179,7 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Ontledings",
-    "Bladsybesoeke en knoppiegebruik, met die veldtogmerkers van die advertensie of skakel wat jou gebring het (byvoorbeeld utm_source=x). In ons eie databasis gestoor met 'n lukrake blaaier-ID, nooit met jou naam, e-pos of rekening nie",
+    "Bladsybesoeke en knoppiegebruik, met die veldtogmerkers van die advertensie of skakel wat jou gebring het (byvoorbeeld utm_source=x). Ook produkkeuses soos die bladsy, wedstryd, kredietpak, mark of boekmakerprofiel. In ons eie databasis gestoor met 'n lukrake blaaier-ID en, as jy aangemeld is, jou rekening-ID. Nooit jou naam, e-posadres of enigiets wat jy tik nie. Ons gebruik totale om Puntr te verbeter",
     "Jou toestemming",
     "Tot 14 maande [attorney review]",
   ],
@@ -220,8 +220,8 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 5 Desember 2026 (weergawe 2026-12-05-receipts).
-          Konsep wat op hersiening deur 'n prokureur wag.
+          <strong>Laas bygewerk:</strong> 5 Desember 2026 (weergawe 2026-12-05-analytics). Konsep
+          wat op hersiening deur 'n prokureur wag.
         </p>
 
         <section>

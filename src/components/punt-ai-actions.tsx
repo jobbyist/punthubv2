@@ -1,4 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
+import { openTopUp } from "@/lib/topup";
 import {
   CalendarPlus,
   CircleDollarSign,
@@ -89,7 +90,10 @@ export function PuntAiActions({
     if ((action === "makePick" || action === "openMatch") && match) {
       onLeave();
       void navigate({ to: "/match/$fixtureId", params: { fixtureId: match.id } });
-    } else if (action === "topUp" || action === "comparePro") {
+    } else if (action === "topUp") {
+      onLeave();
+      openTopUp({ placement: "punt_ai_actions" });
+    } else if (action === "comparePro") {
       onLeave();
       void navigate({ to: "/pricing" });
     } else if (action === "invite") {

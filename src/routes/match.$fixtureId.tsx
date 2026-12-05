@@ -1,4 +1,5 @@
 import { PuntAiLink } from "@/components/punt-ai";
+import { DiscoverCta } from "@/components/growth/discover-cta";
 import { MatchWriteupCard } from "@/components/match/match-writeup";
 import { setPuntAiPageMatch } from "@/lib/punt-ai-events";
 import { EmptyState } from "@/components/empty-state";
@@ -263,6 +264,7 @@ function Match() {
         {fixture.sport === "soccer" && <MatchWriteupCard fixtureId={fixture.id} />}
         <PickForm fixture={fixture} onPosted={() => void load()} />
         <SlipConverterNudge source="match_room" />
+        <DiscoverCta placement="match_room" />
 
         {picks && <CrowdSplit picks={picks} teams={teams} />}
 

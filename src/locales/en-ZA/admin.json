@@ -673,7 +673,15 @@
     "paths": "Top pages",
     "sources": "Traffic sources",
     "none": "No data yet.",
-    "consent": "Visitor and event figures count only visitors who accepted analytics cookies, so they undercount real traffic."
+    "consent": "Visitor and event figures count only visitors who accepted analytics cookies, so they undercount real traffic.",
+    "inventory": {
+      "title": "Event inventory",
+      "event": "Event",
+      "total": "Total",
+      "members": "Members",
+      "last": "Last seen",
+      "properties": "Stored properties"
+    }
   },
   "desk": {
     "error": "Couldn't load the newsroom.",

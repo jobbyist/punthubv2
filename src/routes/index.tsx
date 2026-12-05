@@ -1,4 +1,5 @@
 import { LatestFromPuntr } from "@/components/latest-from-puntr";
+import { MatchdayPrompt } from "@/components/growth/matchday-prompt";
 import { TheGoodSportPromo } from "@/components/podcast/the-good-sport";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { motion } from "motion/react";
@@ -280,6 +281,7 @@ function Landing() {
       )}
 
       <div className="pt-8 sm:pt-10">
+        <MatchdayPrompt placement="home" className="mb-4" />
         <HomePreview />
       </div>
       <div className="mt-10 empty:hidden">

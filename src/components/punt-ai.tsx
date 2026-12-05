@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
+import { openTopUp } from "@/lib/topup";
 import {
   ArrowUp,
   BarChart3,
@@ -577,6 +578,18 @@ export function PuntAI() {
                   </p>
                 )}
                 <Reveal text={message.text} animate={message.fresh === true} />
+                {message.upgrade && (
+                  <button
+                    type="button"
+                    className="mr-2 mt-3 border border-primary px-4 py-2 text-xs font-bold text-primary hover:bg-primary-soft"
+                    onClick={() => {
+                      setOpen(false);
+                      openTopUp({ placement: "punt_ai", need: home?.cost });
+                    }}
+                  >
+                    {t("topUp.open", { ns: "wallet" })}
+                  </button>
+                )}
                 {message.upgrade && (
                   <button
                     type="button"

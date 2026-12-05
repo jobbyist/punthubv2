@@ -108,5 +108,15 @@
     "download": "PDF",
     "downloadLabel": "Laai kwitansie {{number}} af",
     "downloadError": "Ons kon nie daardie kwitansie aflaai nie. Probeer weer."
+  },
+  "topUp": {
+    "title": "Vul krediete aan",
+    "body": "Kies 'n pak. Krediete ontsluit premiumaksies een gebruik op 'n slag.",
+    "need": "Jy het nog {{count}} krediete hiervoor nodig.",
+    "pay": "Gaan voort na PayFast",
+    "signIn": "Meld aan om aan te vul",
+    "unavailable": "Kredietpakke is nie nou beskikbaar nie.",
+    "open": "Vul krediete aan",
+    "back": "Terug na waar jy was"
   }
 }

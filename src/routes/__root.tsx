@@ -12,6 +12,7 @@ import { type ReactNode, useEffect } from "react";
 
 import appCss from "../styles.css?url";
 import { SessionProvider } from "@/components/session";
+import { TopUpDrawer } from "@/components/growth/top-up-drawer";
 import { UserContextProvider } from "@/components/user-context";
 import { AdOverlay } from "@/components/ads/ad-units";
 import { AdsProvider } from "@/components/ads/ads-provider";
@@ -334,6 +335,7 @@ function RootComponent() {
             <MobileNav />
             <AdminNotch />
             {SHOW_PUNT_AI_CHAT && <PuntAI />}
+            <TopUpDrawer />
             <AdOverlay />
             <ConsentBanner />
             <Toaster />
