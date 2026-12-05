@@ -1026,8 +1026,16 @@ export function validateTables(
         .replace(/\s+/g, " ")
         .trim();
     const hasTeamNameOnLine = (line: string, names: readonly string[]) => {
-      const normalizedLine = normaliseTeam(cleanTeamLabel(line));
-      return !!normalizedLine && names.some((name) => normaliseTeam(name) === normalizedLine);
+      // Pipe tables (most publishers and the ESPN feed) hold the name in its own cell. Compare each cell on its
+      // own: a leading pipe or position cell must not hide the name, and "RB Leipzig" or "AS Roma" must be
+      // normalised the same way on both sides.
+      const labels = line.includes("|")
+        ? [line, ...line.split("|").map((cell) => cell.replace(/\bTeam Badge\b/gi, " ").replace(/[~*\\]/g, " ").trim())]
+        : [line];
+      return labels.some((label) => {
+        const normalizedLine = normaliseTeam(cleanTeamLabel(label));
+        return !!normalizedLine && names.some((name) => normaliseTeam(name) === normalizedLine);
+      });
     };
     const hasCanonicalTeamOnPage = (names: readonly string[]) =>
       sourceLines.some((line) => hasTeamNameOnLine(line, names));

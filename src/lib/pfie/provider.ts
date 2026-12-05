@@ -389,6 +389,7 @@ const TRUSTED = [
   "bbc.co.uk",
   "skysports.com",
   "espn.com",
+  "espn.co.uk",
   "theguardian.com",
   "reuters.com",
   "sueddeutsche.de",

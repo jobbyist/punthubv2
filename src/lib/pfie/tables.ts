@@ -210,6 +210,9 @@ const MAX_SEASON_SOURCES = 3;
 const THREE_SEASON_HISTORY_KEYS = new Set<CompetitionKey>(["ucl", "uecl", "caf-cc"]);
 // Parallel Responses has a 20,000-character combined input/instructions ceiling. Keep three extracted sources below it.
 const MAX_CHARS = 4_500;
+// Standings send one page per model request, so a page can be longer: 4,500 characters cut 18 and 20 team tables
+// short on pages with menus above them.
+const STANDINGS_MAX_CHARS = 12_000;
 const HISTORY_DAYS = 42;
 /** Season backfill reads results in windows this long (about one matchday), so a search lands on the right dates. */
 const SEASON_WINDOW_DAYS = 7;
@@ -854,7 +857,7 @@ async function gatherSources(
     }
     const clean = preferSearchResults
       ? cleanHistoryText(page.markdown, MAX_CHARS)
-      : cleanStandingsMarkdown(page.markdown, MAX_CHARS);
+      : cleanStandingsMarkdown(page.markdown, STANDINGS_MAX_CHARS);
     if (clean.length < 300) {
       rejected.push({ domain, url: hit.url, reason: "extracted_text_too_short", textLength: clean.length });
       continue;

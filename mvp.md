@@ -52,6 +52,15 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 5 December 2026: PFIE recovery (fixtures, results, standings)
+
+- [x] Fixtures: a 0-0 placeholder on an unplayed match no longer rejects the fixture (the main cause of near-zero fixture ingestion)
+- [x] Results: four competitions read at once, fair rotation, one failure no longer stops the run
+- [x] Results: publisher spellings for Sporting CP, Al Qadsiah and Al Hazem match stored fixtures
+- [x] Standings: team names found inside pipe-table cells (ESPN and most publishers); longer table pages read
+- [ ] Production verification: settlement within 30 minutes and refreshed tables
+- [ ] Owner decision: results reported by only one trusted publisher are still held (verification rules unchanged)
+
 ### 4 December 2026 (Deep Analytics)
 - [x] Confidence Score, Algorithmic Read and model analysis live in the match drawer for signed-in members (upcoming football, 5+ recorded results a side). Method: `src/lib/match/model.ts`, tested.
 - [x] Terms updated (English and Afrikaans).

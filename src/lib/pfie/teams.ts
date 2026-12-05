@@ -116,6 +116,14 @@ const ALIASES: Record<string, string> = {
   "1 de agosto": "primeiro de agosto",
   "black bulls maputo": "black bulls",
   "associacao black bulls": "black bulls",
+  // "Sporting" alone is a generic word: without this the stored fixture label could never be corroborated.
+  sporting: "sporting cp",
+  "sporting clube de portugal": "sporting cp",
+  "sporting lisboa": "sporting cp",
+  "sporting lisbon": "sporting cp",
+  "al qadisiyah": "al qadsiah",
+  "al qadisiya": "al qadsiah",
+  "al hazm": "al hazem",
   "sportif sfaxien": "cs sfaxien",
 };
 
