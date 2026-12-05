@@ -868,3 +868,7 @@ Brought the pages in line with the platform as built through PRs #18 to #27.
 
 - What changed (owner): the shared email footer and partner sign-offs now name Gravitas Industries (Pty) Ltd as operator instead of "Puntr (Pty) Ltd", and the "Early Access" label is gone from the email header. Receipt emails are switched on after release. The 50 PuntPoints quest for setting a preferred bookmaker is retired; points already awarded stay.
 - Pages: none. The legal pages already name Gravitas Industries and do not list this quest.
+
+## 5 December 2026: pre-launch emails retired
+
+The pre-launch email sequence, launch-day waves, waitlist invite and early-access welcome were removed and their schedules cancelled. Send and unsubscribe records are kept. No public legal page changed: nothing new is collected, sent or promised. [attorney review] whether any retention wording for the old send records should be shortened.

@@ -11,15 +11,10 @@ export const EMAILS = [
   { key: "annual_pass_reminder", group: "annualPass", name: "Annual Pass reminder" },
   { key: "annual_pass_expired", group: "annualPass", name: "Annual Pass reservation expired" },
   { key: "founding_welcome", group: "founding", name: "Founding Member welcome" },
-  { key: "founding_sequence", group: "founding", name: "Founding Member sequence" },
-  { key: "founding_campaign", group: "founding", name: "Founding campaign" },
-  { key: "waitlist_invite", group: "growth", name: "Waitlist invite" },
-  { key: "early_access_welcome", group: "growth", name: "Early access welcome" },
   { key: "podcast_premiere", group: "growth", name: "Podcast premiere" },
   { key: "endorsement_outreach", group: "growth", name: "Endorsement outreach" },
   { key: "support_alert", group: "internal", name: "Support alerts to the team" },
   { key: "form_submission", group: "internal", name: "Form submissions to the team" },
-  { key: "early_access_alert", group: "internal", name: "Early access signup alert" },
   { key: "newsroom_alert", group: "internal", name: "Newsroom alert" },
 ] as const;
 
