@@ -24,8 +24,8 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 5 December 2026 (weergawe 2026-12-05-discount). Konsep
-            wat op hersiening deur 'n prokureur wag.
+            <strong>Laas bygewerk:</strong> 5 December 2026 (weergawe 2026-12-05-betslip-builder).
+            Konsep wat op hersiening deur 'n prokureur wag.
           </p>
 
           <Separator className="my-6" />
@@ -308,6 +308,17 @@ export function TermsAf() {
               of betaal-soos-jy-gaan-krediete (3 krediete vir elke suksesvolle KI-ondersteunde
               lesing; geen krediete wanneer ons eie leser voldoende is of die lesing misluk nie). Om
               'n strokie in te tik bly gratis. [attorney review]
+            </p>
+            <p className="mb-3 leading-relaxed text-muted-foreground">
+              Wedstrokie-bouer (vanaf 14 Desember 2026): kies tot 10 sokkerwedstryde en PUNT AI
+              skryf &apos;n lesing van die strokie en elke keuse uit openbare bronne. Dit kan
+              verkeerd wees, is nie weddenskapadvies of &apos;n voorspelling dat &apos;n keuse sal
+              slaag nie, en Puntr plaas nooit weddenskappe nie. &apos;n Ontleding gebruik 4
+              Betaal-Soos-Jy-Gaan-krediete (tot 10 ontledings in 24 uur) of jou Puntr Pro-toelae (2
+              in 24 uur en 30 in 30 dae). Niks word gebruik as &apos;n ontleding misluk nie.
+              Dieselfde strokie binne 30 minute wys jou vroeëre ontleding gratis. Almal is beperk
+              tot 2 pogings per minuut en 20 in 24 uur. Dit is toe tydens &apos;n blaaskans of
+              selfuitsluiting. [attorney review]
             </p>
             <p className={P}>
               PuntPoints het geen kontantwaarde nie. Dit kan nie gekoop, verkoop of vir geld

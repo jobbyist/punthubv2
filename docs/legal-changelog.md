@@ -4,6 +4,10 @@
 - **Pages:** `/terms` and `/privacy` (English and Afrikaans). `/refunds`, `/cookies`, `/affiliate-disclosure`: not changed.
 - **Review `[attorney review]`:** (1) discount terms under the CPA; (2) disclosure by ambassadors that they earn commission; (3) Afrikaans.
 
+## 5 December 2026: Betslip Builder (release 14 December)
+
+Terms (new paragraph), Privacy (new data row: match picks and analyses, Parallel, 90 days) and Refunds (4 credits only on success), English and Afrikaans; notice versions 2026-12-05-betslip-builder. [attorney review]: gambling-adjacent analysis wording, 90-day retention, credit terms under CPA section 63.
+
 ## 2026-12-05: ambassador referral links (Privacy 2026-12-05-ambassadors; Cookies page text)
 
 - **What changed:** opening an authorised ambassador's link records a click (time, landing page, and a random browser ID only with Analytics consent) and keeps the click reference in browser storage for up to 30 days. A new account is linked to that ambassador; qualifying payments create commission records. Ambassadors see masked references, dates, statuses and amounts.

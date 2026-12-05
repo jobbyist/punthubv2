@@ -1,3 +1,4 @@
+import { builderReleased } from "@/lib/slips/builder";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Check,
@@ -244,7 +245,7 @@ function Roadmap() {
             <span
               className={`w-fit px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${STAGE_STYLE.next}`}
             >
-              {t("builder.stage")}
+              {t(builderReleased(Date.now()) ? "builder.stageLive" : "builder.stage")}
             </span>
             <p className="text-sm text-muted-foreground">{t("builder.body")}</p>
           </div>

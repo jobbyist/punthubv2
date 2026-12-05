@@ -6,6 +6,7 @@ import { useAsync } from "@/hooks/use-async";
 import { PACKS, PRO_MONTHLY_PRICE } from "@/lib/economics";
 import { formatDate, money } from "@/lib/format";
 import { PAID_FEATURES_AT, usePhase } from "@/lib/phase";
+import { BUILDER, builderReleased } from "@/lib/slips/builder";
 import { DEEP_STATS_CREDITS, SLIP_AI_CREDITS, SLIP_LIMITS } from "@/lib/slips/limits";
 import { getSlipAccess } from "@/lib/slips/slips.functions";
 
@@ -54,6 +55,12 @@ export function PlanLimits({
       free: t("cell.none"),
       payg: t("cell.credits", { count: SLIP_AI_CREDITS }),
       pro: t("cell.perDay", { count: SLIP_LIMITS.proAiPerDay }),
+    },
+    {
+      key: builderReleased(Date.now()) ? "builderLive" : "builder",
+      free: t("cell.none"),
+      payg: t("cell.credits", { count: BUILDER.credits }),
+      pro: t("cell.perDayMonth", { day: BUILDER.proPerDay, month: BUILDER.proPerMonth }),
     },
     {
       key: "deepStats",
