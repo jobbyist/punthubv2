@@ -60,7 +60,8 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [x] Fixture sync has ten overnight slots; general Responses Low call cap raised to 1,000/day and 15,000/month
 - [x] PR #638 merged and migration applied
 - [x] Core Parallel ceiling set to US$100 a month (owner); daily usage monitoring to the 11 December review
-- [ ] Owner: Responses Low (fixtures and results) is charged to the separate US$35 `parallel-aux` family; decide its ceiling before it is reached
+- [x] Fixtures and results (`parallel-aux`) ceiling raised from US$35 to US$100 a month (owner)
+- [ ] 11 December review: the US$200 cumulative Parallel cap to 31 March 2027 is unchanged
 - [ ] Production verification of settlement times
 
 ### 5 December 2026: PFIE recovery (fixtures, results, standings)
