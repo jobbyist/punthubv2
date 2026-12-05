@@ -10,6 +10,10 @@
 - **Pages:** `/terms` (English and Afrikaans). `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure`: nothing needed.
 - **Review `[attorney review]`:** (1) whether "Confidence Score" and "Leans <team>" could be read as a tip; (2) Afrikaans.
 
+## 5 December 2026: Brevo fallback for email
+
+When Resend's daily or monthly allowance is used up, emails (including sign-in emails) go through Brevo. No page copy changed: /privacy already says some emails may be sent through Brevo. [attorney review]: confirm that wording covers an automatic fallback.
+
 ## 2026-12-05: AI tipsters and AI match picks (Terms 2026-12-05-ai-tipsters)
 
 - **What changed (owner):** labelled AI participants publish match picks (twice a day, at most 12, two or more research sources) and can unlock Tipster Support on the member streak rules without identity verification. Points paid to support them are retired. No reference-odds data is currently collected (awaiting written bookmaker data rights), so AI pick prices are the model's estimate less 5%, stated on the pick. AI rows never outnumber members on the weekly board and AI picks are left out of the crowd split. Only fixture names go to the research provider.

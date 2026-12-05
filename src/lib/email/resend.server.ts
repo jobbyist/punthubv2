@@ -85,13 +85,30 @@ async function postBrevo(payload: Record<string, unknown>) {
 /** Body returned when Puntr's own email cap is reached. Batch senders stop their run when they see it. */
 export const EMAIL_QUOTA_REACHED = "EMAIL_QUOTA_REACHED";
 
+/** Resend's own refusal once the account's daily or monthly allowance is used up (not its per-second limit). */
+function resendQuotaExceeded(res: { status: number; body: string }): boolean {
+  return res.status === 429 && /daily_quota_exceeded|monthly_quota_exceeded/.test(res.body);
+}
+
+/**
+ * Brevo takes over while Resend's quota is used up. Anything but a delivery comes back as a quota stop, so a
+ * queued email waits for the next window instead of being marked failed.
+ */
+async function overflowToBrevo(payload: Record<string, unknown>) {
+  const sent = await postBrevo(payload).catch(() => null);
+  if (sent?.ok) return sent;
+  if (sent) console.error("email: Brevo fallback refused", sent.status, sent.body.slice(0, 200));
+  return { ok: false as const, status: 429, body: EMAIL_QUOTA_REACHED };
+}
+
 export function isEmailQuotaStop(res: { status: number; body: string }): boolean {
   return res.status === 429 && res.body === EMAIL_QUOTA_REACHED;
 }
 
 /**
  * Every email the app sends claims one unit of the `resend` quota first (Resend's free plan: 100 a day, 3,000 a
- * month; Puntr caps itself lower to leave room for sign-in emails). A refused claim sends nothing.
+ * month; Puntr's daily cap is 99). When the claim is refused, or Resend reports its quota is used up, the email
+ * goes through Brevo until the allowance resets; without Brevo nothing is sent.
  */
 export async function sendViaResend(input: Record<string, unknown>, options?: SendOptions) {
   const { payload, provider } = await prepare(input, options);
@@ -103,11 +120,12 @@ export async function sendViaResend(input: Record<string, unknown>, options?: Se
     return { ok: false as const, status: 0, body: "EMAIL_NOT_CONFIGURED" };
   const { createQuotaClaim } = await import("@/lib/quota.server");
   if (!(await (await createQuotaClaim("email:resend-send"))("resend")).granted) {
-    console.warn("resend: Puntr's daily or monthly email cap is reached; nothing sent");
-    return { ok: false as const, status: 429, body: EMAIL_QUOTA_REACHED };
+    console.warn("resend: Puntr's daily or monthly email cap is reached; trying Brevo");
+    return overflowToBrevo(payload);
   }
   const from = process.env["RESEND_FROM"] || SENDER;
   const first = await post({ from, ...payload }, options?.idempotencyKey);
+  if (!first.ok && resendQuotaExceeded(first)) return overflowToBrevo(payload);
   const domainProblem =
     !first.ok && (first.status === 403 || first.status === 422) && /verif|domain/i.test(first.body);
   // A caller that names its own sender ("Michael from Puntr") is never silently switched to another identity.
@@ -137,14 +155,20 @@ export async function sendAuthViaResend(input: Record<string, unknown>) {
     return { ok: false as const, status: 0, body: "EMAIL_NOT_CONFIGURED" };
   try {
     const { createQuotaClaim } = await import("@/lib/quota.server");
-    await (
-      await createQuotaClaim("email:resend-send")
-    )("resend");
+    const claim = await (await createQuotaClaim("email:resend-send"))("resend");
+    if (!claim.granted && provider !== "brevo") {
+      const sent = await postBrevo(payload).catch(() => null);
+      if (sent?.ok) return sent;
+    }
   } catch (error) {
     console.warn("resend: quota claim for an auth email failed; sending anyway", error);
   }
   const from = process.env["RESEND_FROM"] || SENDER;
   const first = await post({ from, ...payload });
+  if (!first.ok && resendQuotaExceeded(first) && provider !== "brevo") {
+    const sent = await postBrevo(payload).catch(() => null);
+    if (sent?.ok) return sent;
+  }
   const domainProblem =
     !first.ok && (first.status === 403 || first.status === 422) && /verif|domain/i.test(first.body);
   if (domainProblem && from !== FALLBACK_SENDER) {
