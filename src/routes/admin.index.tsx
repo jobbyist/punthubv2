@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { NpiWaitlistCard } from "@/components/admin/npi-waitlist-card";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -344,6 +345,7 @@ function Admin() {
                     <QuestsTab />
                   </TabsContent>
                   <TabsContent value="waitlist" className="mt-0">
+                    <NpiWaitlistCard />
                     <WaitlistTab />
                   </TabsContent>
                   <TabsContent value="campaigns" className="mt-0">

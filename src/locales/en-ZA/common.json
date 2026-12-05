@@ -265,5 +265,16 @@
       "body": "Your teams' matches then show first.",
       "cta": "Choose teams"
     }
+  },
+  "npi": {
+    "eyebrow": "A Puntr weekly · Vol. 1 · 18 December",
+    "headline": "Understand the game before you call it.",
+    "body": "Vol. 1, Odds Decoded: How Betting Odds Really Work. Join the waiting list and we'll email you when it's out. The article is free to read.",
+    "email": "Email address",
+    "consent": "I'm 18 or older. Email me once when Vol. 1 is out.",
+    "privacy": "Privacy notice",
+    "join": "Join the waiting list",
+    "done": "You're on the list.",
+    "error": "That didn't work. Please try again."
   }
 }

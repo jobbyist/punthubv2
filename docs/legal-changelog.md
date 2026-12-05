@@ -4,6 +4,12 @@
 - **Pages:** `/terms` (English and Afrikaans). `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure`: nothing needed.
 - **Review `[attorney review]`:** (1) whether "Confidence Score" and "Leans <team>" could be read as a tip; (2) Afrikaans.
 
+## 2026-12-05: NO PUNT INTENDED waiting list (Privacy and Cookies 2026-12-05-npi)
+
+- **What changed:** a pop-up for guests and members (not on a break, not on sign-up, payment, account, legal or tool screens) collects an email with an 18+ confirmation and consent for one Vol. 1 alert. Stored in `npi_waitlist`, deleted 30 days after the alert, or on 1 April 2027 if none is sent. Browser storage `puntr:npi` limits how often it shows.
+- **Pages:** `/privacy` (English and Afrikaans), `/cookies`.
+- **Review `[attorney review]`:** (1) single opt-in for an unverified address; (2) the date-of-consent record without a double opt-in; (3) Afrikaans; (4) the Cookies Afrikaans page.
+
 ## 2026-12-05: analytics wording, quick top-up and daily member prompts (Privacy 2026-12-05-analytics)
 
 - **What changed:** the analytics row now says signed-in events carry the account ID (the product already stored it; the old text said it did not) and lists the product choices kept on events. Signed-in members get one dismissible prompt a day (first pick, low credits, last match, teams) chosen from their own account state; none during a break. Credit packs can be bought from a drawer with the same non-refundable notice.

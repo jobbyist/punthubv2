@@ -137,6 +137,10 @@ function Cookies() {
               browser.
             </li>
             <li>
+              Browser storage <code>puntr:npi</code>: how many times the NO PUNT INTENDED
+              waiting-list pop-up has shown, when, and whether you joined.
+            </li>
+            <li>
               Browser storage <code>puntr:has-account</code>: remembers that someone has signed in
               on this device, so the sign-in form opens first.
             </li>

@@ -265,5 +265,16 @@
       "body": "Jou spanne se wedstryde wys dan eerste.",
       "cta": "Kies spanne"
     }
+  },
+  "npi": {
+    "eyebrow": "'n Puntr-weekblad · Vol. 1 · 18 Desember",
+    "headline": "Verstaan die spel voor jy voorspel.",
+    "body": "Vol. 1, Odds Decoded: How Betting Odds Really Work (in Engels). Sluit by die waglys aan en ons e-pos jou wanneer dit uit is. Die artikel is gratis.",
+    "email": "E-posadres",
+    "consent": "Ek is 18 of ouer. E-pos my een keer wanneer Vol. 1 uit is.",
+    "privacy": "Privaatheidskennisgewing",
+    "join": "Sluit by die waglys aan",
+    "done": "Jy is op die lys.",
+    "error": "Dit het nie gewerk nie. Probeer weer."
   }
 }
