@@ -10,7 +10,7 @@ export const EMAILS = [
   { key: "annual_pass_confirmation", group: "annualPass", name: "Annual Pass payment link" },
   { key: "annual_pass_reminder", group: "annualPass", name: "Annual Pass reminder" },
   { key: "annual_pass_expired", group: "annualPass", name: "Annual Pass reservation expired" },
-  { key: "founding_welcome", group: "founding", name: "Founding Member welcome" },
+  { key: "founding_welcome", group: "founding", name: "Welcome email" },
   { key: "podcast_premiere", group: "growth", name: "Podcast premiere" },
   { key: "endorsement_outreach", group: "growth", name: "Endorsement outreach" },
   { key: "support_alert", group: "internal", name: "Support alerts to the team" },

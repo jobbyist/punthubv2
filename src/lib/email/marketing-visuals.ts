@@ -14,7 +14,7 @@ export function heroFor(url: string | undefined): Hero {
   if (!url) return "brand";
   if (/\/(match|predictions)\b|major_match/.test(url)) return "matchday";
   if (/\/(tools|punt-ai|slips)\b/.test(url)) return "tools";
-  if (/\/(leaderboards|profile|u)\b/.test(url)) return "record";
+  if (/\/(leaderboards|rewards|profile|u)\b/.test(url)) return "record";
   return "brand";
 }
 

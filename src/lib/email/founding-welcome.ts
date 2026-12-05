@@ -1,19 +1,12 @@
 /**
- * Founding Member welcome email (email 1 of the sequence): a personal note from the Founder, what Puntr is, and a
- * quiet Annual Pass offer for the first 20 founding members. Marketing email (opted-in members only). Nothing here
- * implies profit or a guaranteed result. English only, relative imports only.
+ * Welcome email, sent once to each new member who opted in to updates (founding_welcome_sends keeps the record; the
+ * file and table keep their original names). Marketing email. Nothing here implies profit or a guaranteed result.
+ * English only, relative imports only.
  */
 import { firstName } from "../launch";
-import {
-  buildEmail,
-  LAUNCH_TEXT,
-  PASS_DEADLINE_TEXT,
-  PASS_PAYMENT_TEXT,
-  PASS_SPOTS,
-  tracked,
-} from "./founding-shared";
+import { buildEmail, tracked } from "./founding-shared";
 
-export const FOUNDING_WELCOME_SUBJECT = "Welcome to Puntr, Founding Member";
+export const FOUNDING_WELCOME_SUBJECT = "Welcome to Puntr";
 
 export interface FoundingWelcomeInput {
   name: string;
@@ -24,54 +17,41 @@ export function renderFoundingWelcomeEmail({ name, unsubscribeUrl }: FoundingWel
   const first = firstName(name);
   return buildEmail({
     subject: FOUNDING_WELCOME_SUBJECT,
-    preheader: `Predict what's next. Prove your worth. Puntr launches on ${LAUNCH_TEXT}.`,
-    heading: "Welcome to Puntr, Founding Member",
+    preheader: "Predict smarter. Prove it. Your record starts with your first pick.",
+    heading: "Welcome to Puntr",
     greeting: first ? `Hi ${first},` : "Hi,",
     paragraphs: [
-      "Thank you for getting in early. You confirmed your email and your place is saved, which means you are one of the first people on Puntr.",
-      "I started Puntr because South African tipsters deserve a place where a good record speaks for itself: every pick locked before kick-off, graded the same way for everyone, and visible to the whole community. No hype. Just proof.",
-      `We launch officially on ${LAUNCH_TEXT}, starting with football. Here is what you are part of:`,
+      "Your account is ready. Puntr is a free football prediction community where your record speaks for itself: every pick is locked before kick-off, graded after the final whistle and kept on your public profile, hits and misses alike.",
     ],
     bullets: [
       {
-        title: "Predictions you can prove",
-        body: "Post your pick before kick-off. It is locked, time-stamped and graded fairly, so your record is real.",
+        title: "Make your call",
+        body: "Pick a match and post your prediction before kick-off. Picks are free.",
       },
       {
-        title: "Leaderboards",
-        body: "Weekly and all-time rankings built on settled picks. Climb on the strength of your record.",
+        title: "Climb the leaderboards",
+        body: "Weekly and all-time rankings are built only on settled picks.",
       },
       {
-        title: "PuntPoints and Rewards",
-        body: "Earn PuntPoints for taking part and redeem them for vouchers, sponsored rewards and perks. Never cash.",
+        title: "Earn PuntPoints",
+        body: "Collect points for taking part and redeem them for vouchers and perks. PuntPoints have no cash value.",
       },
       {
-        title: "Insights and tools",
-        body: "Form, head-to-head and context in plain language. Insights inform your thinking. They do not predict outcomes for you.",
+        title: "Invite a friend",
+        body: "When a friend joins through your invite and posts a first pick, you both earn PuntPoints after 7 days.",
       },
       {
-        title: "Refer and earn bonus PuntPoints, coming soon",
-        body: "Soon you will be able to share your referral link and earn up to 30% in bonus PuntPoints on qualifying purchases made by the people you invite. Details to follow.",
+        title: "Use the toolkit",
+        body: "PUNT AI and our football tools help you think a match through. Some features use Puntr Pro or credits.",
       },
     ],
-    cta: { label: "Set up my profile", url: tracked("/account", "founding-welcome") },
+    cta: { label: "Make your first pick", url: tracked("/predictions", "welcome") },
     afterCta: [
-      "Reply to this email any time with ideas, questions or anything that does not feel right. It comes straight to me and the team.",
+      "Past results never predict future ones. Reply to this email with ideas, questions or anything that does not feel right.",
     ],
     sign: ["Michael", "Founder, Puntr"],
-    panel: {
-      title: "A quiet offer for our first 20",
-      lines: [
-        `Reserve 12 months of Puntr Pro for a once-off R299 (standard Pro is R99 a month). Open to the first ${PASS_SPOTS} founding members who reserve before ${PASS_DEADLINE_TEXT}. Your 12 months start on launch day and do not renew automatically.`,
-        PASS_PAYMENT_TEXT,
-      ],
-      link: {
-        label: "Reserve my Annual Pass",
-        url: tracked("/founding#annual-pass", "founding-welcome"),
-      },
-    },
+    hero: "brand",
     unsubscribeUrl,
-    reason:
-      "You are getting this because you joined Puntr as a Founding Member and opted in to updates.",
+    reason: "You are getting this because you joined Puntr and opted in to updates.",
   });
 }
