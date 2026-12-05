@@ -27,12 +27,14 @@ export const SENDERS: Record<SenderKey, { from: string; address: string; signoff
   michael: {
     from: "Michael from Puntr <michael@puntr.co.za>",
     address: "michael@puntr.co.za",
-    signoff: "Michael Chigbu\nFounder, Puntr (Pty) Ltd\npuntr.co.za",
+    signoff:
+      "Michael Chigbu\nFounder, Puntr South Africa (Gravitas Industries (Pty) Ltd)\npuntr.co.za",
   },
   partners: {
     from: "Puntr Partners <partners@puntr.co.za>",
     address: "partners@puntr.co.za",
-    signoff: "The Puntr Partnerships team\nPuntr (Pty) Ltd\npuntr.co.za",
+    signoff:
+      "The Puntr Partnerships team\nPuntr South Africa, operated by Gravitas Industries (Pty) Ltd\npuntr.co.za",
   },
 };
 

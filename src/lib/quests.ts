@@ -22,12 +22,7 @@ export interface Quest {
 export type QuestStatus = "todo" | "started" | "submitted" | "verified" | "rejected";
 
 export type KickoffQuestCode =
-  | "complete_profile"
-  | "follow_team"
-  | "select_bookmaker"
-  | "first_prediction"
-  | "duel_vote"
-  | "install_pwa";
+  "complete_profile" | "follow_team" | "first_prediction" | "duel_vote" | "install_pwa";
 
 export interface KickoffQuestDefinition {
   code: KickoffQuestCode;
@@ -40,7 +35,6 @@ export interface KickoffQuestDefinition {
 export const KICKOFF_QUESTS = [
   { code: "complete_profile", points: 150, href: "/account", hash: "details" },
   { code: "follow_team", points: 100, href: "/teams" },
-  { code: "select_bookmaker", points: 50, href: "/account" },
   { code: "first_prediction", points: 150, href: "/fixtures" },
   { code: "duel_vote", points: 50, href: "/duels" },
   { code: "install_pwa", points: 100, href: "/discover" },

@@ -13,13 +13,7 @@ import type { FinishedRow, TeamForm } from "@/lib/match/form";
 type WelcomeFixture = DrawerFixture;
 const db = supabase as unknown as SupabaseClient;
 // First-visit welcome ends once the matchday actions are done; the profile quest stays on the account page too.
-const WELCOME_CODES = [
-  "follow_team",
-  "select_bookmaker",
-  "first_prediction",
-  "duel_vote",
-  "install_pwa",
-];
+const WELCOME_CODES = ["follow_team", "first_prediction", "duel_vote", "install_pwa"];
 
 export function DiscoverFirstTimeWelcome({
   onStateChange,

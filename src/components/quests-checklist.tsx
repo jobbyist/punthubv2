@@ -11,7 +11,6 @@ import {
   ShieldCheck,
   Smartphone,
   Star,
-  Store,
   Swords,
   Target,
   UserRoundCheck,
@@ -23,7 +22,6 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { useSession } from "@/components/session";
-import { BookmakerPicker } from "@/components/onboarding/bookmaker-picker";
 import { SocialIcon } from "@/components/social-links";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -63,7 +61,6 @@ const ICON: Record<string, LucideIcon> = {
   install_app: Smartphone,
   install_pwa: Smartphone,
   follow_team: Star,
-  select_bookmaker: Store,
   first_prediction: Target,
   duel_vote: Swords,
   refer_friend: Users,
@@ -364,7 +361,7 @@ function QuestItem({ row, onChange }: { row: QuestRow; onChange: () => void }) {
               {t(`cta.${row.code}`, { defaultValue: t("cta.open") })}
             </Button>
           )
-        ) : row.code === "select_bookmaker" ? null : row.verification === "device" ? (
+        ) : row.verification === "device" ? (
           <Button size="sm" disabled={busy} onClick={() => void claimDevice()}>
             {row.code === "push_notifications"
               ? t("cta.enablePush", { defaultValue: "Enable notifications" })
@@ -380,11 +377,6 @@ function QuestItem({ row, onChange }: { row: QuestRow; onChange: () => void }) {
           </Button>
         ) : null}
       </div>
-      {row.code === "select_bookmaker" && !done && (
-        <div className="w-full">
-          <BookmakerPicker done={done} onSaved={onChange} />
-        </div>
-      )}
     </li>
   );
 }
