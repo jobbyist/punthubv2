@@ -97,10 +97,3 @@ insert into public.notice_versions (kind, version, effective_at, url) values
   ('terms', '2026-12-05-betslip-builder', now(), '/terms'),
   ('privacy', '2026-12-05-betslip-builder', now(), '/privacy')
 on conflict (kind, version) do nothing;
-
-insert into public.platform_implementation_tasks (title, status, category, priority, progress, sort_order, description, completed_at)
-select v.title, 'completed', 'Task A: December engagement', 'high', 100, v.sort_order, v.description, now()
-from (values
-  ('B1 Betslip Builder with PUNT AI slip analysis (built)', -683, 'Drawer builder on /tools; 4 PAYG credits or Pro (2 a day, 30 a month); charged only on success; opens to members 14 December 00:00 SAST (admins can test now). Release pop-up, email and Newsroom article still to be approved.')
-) as v(title, sort_order, description)
-where not exists (select 1 from public.platform_implementation_tasks t where t.title = v.title);
