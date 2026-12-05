@@ -59,7 +59,7 @@
   },
   "earnings": {
     "explain": "Kommissie is {{pro}}% van kwalifiserende Puntr Pro-betalings, hernuwings ingesluit, en {{payg}}% van Betaal-soos-jy-gaan-aankope. Gratis registrasies verdien geen kommissie nie. Elke bedrag begin as hangend en word deur Puntr nagegaan. Terugbetaalde of teruggedraaide betalings tel nie.",
-    "payout": "'n Uitbetalingskedule en minimum bedrag is nog nie bevestig nie.",
+    "payout": "'n Uitbetalingskedule is nog nie bevestig nie.",
     "type": {
       "pro_recurring": "Puntr Pro",
       "payg_credit": "Betaal-soos-jy-gaan",
@@ -72,7 +72,8 @@
       "reversed": "Teruggedraai",
       "rejected": "Afgekeur"
     },
-    "line": "{{rate}}% van {{revenue}}"
+    "line": "{{rate}}% van {{revenue}}",
+    "payoutMinimum": "Die minimum uitbetaling is {{amount}}. 'n Uitbetalingskedule is nog nie bevestig nie."
   },
   "performance": {
     "note": "Dit is teikens en aktiwiteitsmates, getel uit geverifieerde aktiwiteit. Om een te mis, skors jou nie outomaties nie.",

@@ -779,6 +779,8 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [x] Marketing tab fixes: commission ledger only under Ambassadors, no writes from untouched code fields, attribution read in full, one trial length, a failed request no longer blanks the tab
 - [x] Attribution and commission database: applied and rollback test passed, 5 December 2026
 - [x] Approved ambassador record created; trial 7 December 2026 to 5 January 2027
-- [ ] Link capture and partner dashboard (/partners/dashboard), privacy and cookie copy: in preview, awaiting owner approval to merge
+- [x] Link capture and partner dashboard (/partners/dashboard), privacy and cookie copy: live 5 December 2026 (PR #616)
+- [ ] Dashboard shows the confirmed R250 payout minimum
+- [ ] 25% first-month discount code, documents, graphics, onboarding messages, admin controls, end-to-end tests
 - [ ] Partner dashboard, discount code, documents and graphics, onboarding emails, admin controls, end-to-end tests
 
