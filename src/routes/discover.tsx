@@ -4,7 +4,7 @@ import { MatchdayPrompt } from "@/components/growth/matchday-prompt";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "motion/react";
-import { Fragment, useCallback, useState } from "react";
+import { Fragment, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AppShell } from "@/components/layout/app-shell";
@@ -32,7 +32,10 @@ import {
 } from "@/components/predictions/slip-converter-promo";
 import { FilterChips, type FilterChip } from "@/components/match/filter-chips";
 import { LiveMatchCard } from "@/components/match/live-match-card";
+import { useMemberWelcome } from "@/hooks/use-member-welcome";
 import { useNow } from "@/hooks/use-now";
+import { useSession } from "@/components/session";
+import { needsOnboardingFavourites } from "@/lib/onboarding";
 import { useTeamForms } from "@/hooks/use-team-forms";
 import { fetchUpcomingFixtures, groupFixturesByDay } from "@/lib/fixtures";
 import { saDayKey } from "@/lib/format";
@@ -98,6 +101,15 @@ function Predictions() {
   const { fixtures } = Route.useLoaderData();
   const [firstTimeWelcome, setFirstTimeWelcome] = useState(false);
   const [activationComplete, setActivationComplete] = useState(false);
+  const welcome = useMemberWelcome();
+  // A new member who arrives here before saving favourites (for example by closing the app) goes back to that step.
+  const { user, profile } = useSession();
+  useEffect(() => {
+    if (!user || !profile) return;
+    void needsOnboardingFavourites(user.id, user.created_at).then((needed) => {
+      if (needed) void navigate({ to: "/join" as never, replace: true });
+    });
+  }, [user, profile, navigate]);
   const handleWelcomeState = useCallback(
     (state: { firstTime: boolean; activationComplete: boolean }) => {
       setFirstTimeWelcome(state.firstTime);
@@ -152,11 +164,13 @@ function Predictions() {
       {/* PWA start page: greeting, one clear next step and a live snapshot, then every destination one tap away. */}
       <DiscoverFirstTimeWelcome
         onStateChange={handleWelcomeState}
+        welcome={welcome}
+        now={now}
         fixtures={fixtures}
         forms={forms}
         rows={rows}
       />
-      {!firstTimeWelcome && <DiscoverHero fixtures={fixtures} now={now} />}
+      {!firstTimeWelcome && <DiscoverHero fixtures={fixtures} now={now} welcome={welcome} />}
       {(!firstTimeWelcome || activationComplete) && (
         <>
           <GuestStart />
@@ -166,6 +180,8 @@ function Predictions() {
           <TipsterUnlockProgress compact className="mb-8" />
         </>
       )}
+      {/* A new member's feed is personalised from the favourites they have just chosen. */}
+      {firstTimeWelcome && !activationComplete && <ForYou fixtures={fixtures} />}
       <BuilderPrompt placement="discover" className="mb-8" />
       <BuilderPrompt placement="discover" variant="floating" />
       {(!firstTimeWelcome || activationComplete) && <PointsValue className="mb-8" />}

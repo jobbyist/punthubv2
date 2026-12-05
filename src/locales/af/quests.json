@@ -105,14 +105,21 @@
         "description": "Installeer Puntr vir vinniger toegang tot jou wedstryddag.",
         "action": "Installeer"
       }
-    }
+    },
+    "done": "Klaar"
   },
   "welcome": {
     "eyebrow": "Jou wedstryddag begin hier",
-    "title": "Haai {{name}}, so lyk vandag se wedstryddag 🇿🇦",
-    "body": "Volg jou klub en sluit jou eerste voorspelling in om die puntelys te begin klim.",
+    "title": "Jy is gereed, {{name}} 🟢",
+    "body": "Sluit jou eerste keuse om op die puntelys te begin klim.",
     "nextClash": "Jou klub se volgende wedstryd",
-    "bookmaker": "Jou boekmakervoorkeur: {{name}}"
+    "bookmaker": "Jou boekmakervoorkeur: {{name}}",
+    "back": "Welkom terug, {{name}} 👋",
+    "partOfDay": {
+      "morning": "Goeiemôre",
+      "afternoon": "Goeiemiddag",
+      "evening": "Goeienaand"
+    }
   },
   "kickoffOnDiscover": "Jou afskoptake is op Discover"
 }

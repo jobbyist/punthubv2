@@ -79,11 +79,11 @@ export const completeSignup = createServerFn({ method: "POST" })
       flagUnderage: async () => {
         if (!(await flagUnderage(userId))) console.error("under-18 account not flagged or removed");
       },
-      saveDateOfBirth: async (dob) => {
+      saveDetails: async (details) => {
         const { error } = await (supabase as unknown as SupabaseClient)
           .from("member_details")
-          .upsert({ user_id: userId, date_of_birth: dob }, { onConflict: "user_id" });
-        if (error) console.error("signup date of birth not saved", error.message);
+          .upsert({ user_id: userId, ...details }, { onConflict: "user_id" });
+        if (error) console.error("signup private details not saved", error.message);
       },
     });
   });

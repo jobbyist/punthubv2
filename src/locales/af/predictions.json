@@ -117,9 +117,6 @@
     "hero": {
       "eyebrow": "Ontdek",
       "greeting": {
-        "morning": "Môre, {{name}}",
-        "afternoon": "Middag, {{name}}",
-        "evening": "Naand, {{name}}",
         "morningGuest": "Goeiemôre",
         "afternoonGuest": "Goeiemiddag",
         "eveningGuest": "Goeienaand"

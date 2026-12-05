@@ -38,7 +38,7 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Running your account",
-    "Email (from your email or Google sign-in), a one-way hash of your password if you set one, username, display name, profile picture (optional), 18+ confirmation, date of birth (kept with your private account details), birth year, language, Founding number, referral code",
+    "Email (from your email or Google sign-in), a one-way hash of your password if you set one, first name and last name (asked at sign-up), username, display name, profile picture (optional), 18+ confirmation, date of birth (kept with your private account details), birth year, language, Founding number, referral code",
     "Contract (providing Puntr to you)",
     "While your account is open; email and profile details are removed when you delete it",
   ],
@@ -50,7 +50,7 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Your details (optional)",
-    "First name, last name, phone number, date of birth and province, only if you choose to save them in your account. Only you and Puntr admins can see them; they are never public",
+    "Phone number (optional at sign-up, or added later in your account) and province. A phone number is kept so that text or WhatsApp notifications can be offered; we do not send them yet and will ask before we start. You can also edit your name and date of birth here. Only you and Puntr admins can see these details; they are never public",
     "Your consent (you choose to add them)",
     "While your account is open; deleted when you delete your account",
   ],
@@ -73,9 +73,9 @@ const PURPOSES: [string, string, string, string][] = [
     "While your account is open; deleted when you delete your account [attorney review]",
   ],
   [
-    "Favourites and followed teams (optional)",
+    "Favourites and followed teams",
     "The sports, competitions and teams you choose to follow, including teams you follow in the team directory, and a log of when you followed or unfollowed a team",
-    "Your consent (you choose to set them; clear them or unfollow at any time in your account or the team directory)",
+    "Contract (sign-up asks new members for at least one team to personalise Puntr) and your consent for further choices, including an optional bookmaker preference; change or clear them at any time in your account or the team directory [attorney review]",
     "While your account is open; deleted when you clear them or delete your account. Used to order your own Matchday card and shortcuts and to show which teams you follow on your account page. Others see only an anonymous follower count per team; admins see follow totals and the most-followed teams, never a list of who follows whom. Never shared [attorney review]",
   ],
   [
@@ -285,8 +285,8 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 5 December 2026 (version 2026-12-05-onboarding). Draft
-          pending attorney review.
+          <strong>Last updated:</strong> 5 December 2026 (version 2026-12-05-signup). Draft pending
+          attorney review.
         </p>
 
         <section>

@@ -22,7 +22,7 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Bestuur van jou rekening",
-    "E-pos (van jou e-pos- of Google-aantekening), 'n eenrigting-hash van jou wagwoord as jy een stel, gebruikersnaam, vertoonnaam, profielfoto (opsioneel), bevestiging van 18+, geboortedatum (saam met jou private rekeningbesonderhede), geboortejaar, taal, stigtersnommer, verwysingskode",
+    "E-pos (van jou e-pos- of Google-aantekening), 'n eenrigting-hash van jou wagwoord as jy een stel, voornaam en van (by aanmelding gevra), gebruikersnaam, vertoonnaam, profielfoto (opsioneel), bevestiging van 18+, geboortedatum (saam met jou private rekeningbesonderhede), geboortejaar, taal, stigtersnommer, verwysingskode",
     "Kontrak (om Puntr aan jou te verskaf)",
     "Terwyl jou rekening oop is; e-pos- en profielbesonderhede word verwyder wanneer jy dit skrap",
   ],
@@ -34,7 +34,7 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Jou besonderhede (opsioneel)",
-    "Voornaam, van, telefoonnommer, geboortedatum en provinsie, slegs as jy kies om dit in jou rekening te stoor. Net jy en Puntr se admins kan dit sien; dit is nooit openbaar nie",
+    "Telefoonnommer (opsioneel by aanmelding, of later in jou rekening bygevoeg) en provinsie. 'n Telefoonnommer word gehou sodat SMS- of WhatsApp-kennisgewings aangebied kan word; ons stuur dit nog nie en sal vra voordat ons begin. Jy kan ook jou naam en geboortedatum hier wysig. Net jy en Puntr se admins kan hierdie besonderhede sien; dit is nooit openbaar nie",
     "Jou toestemming (jy kies om dit by te voeg)",
     "Terwyl jou rekening oop is; geskrap wanneer jy jou rekening skrap",
   ],
@@ -57,9 +57,9 @@ const PURPOSES: [string, string, string, string][] = [
     "Terwyl jou rekening oop is; geskrap wanneer jy jou rekening skrap [attorney review]",
   ],
   [
-    "Gunstelinge en spanne wat jy volg (opsioneel)",
+    "Gunstelinge en spanne wat jy volg",
     "Die sportsoorte, kompetisies en spanne wat jy kies om te volg, insluitend spanne wat jy in die spangids volg, en 'n log van wanneer jy 'n span begin of opgehou volg het",
-    "Jou toestemming (jy kies om dit te stel; vee dit uit of hou op volg enige tyd in jou rekening of die spangids)",
+    "Kontrak (aanmelding vra nuwe lede vir minstens een span om Puntr te verpersoonlik) en jou toestemming vir verdere keuses, insluitend 'n opsionele boekmakervoorkeur; verander of verwyder dit enige tyd in jou rekening of die spangids [attorney review]",
     "Terwyl jou rekening oop is; geskrap wanneer jy dit uitvee of jou rekening skrap. Word gebruik om jou eie Wedstryddag-kaart en kortpaaie te orden en om op jou rekeningblad te wys watter spanne jy volg. Ander sien slegs 'n anonieme aantal volgers per span; admins sien totale en die mees gevolgde spanne, nooit wie wie volg nie. Nooit gedeel nie [attorney review]",
   ],
   [
@@ -256,7 +256,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 5 Desember 2026 (weergawe 2026-12-05-onboarding). Konsep wat
+          <strong>Laas bygewerk:</strong> 5 Desember 2026 (weergawe 2026-12-05-signup). Konsep wat
           op hersiening deur 'n prokureur wag.
         </p>
 
@@ -489,8 +489,9 @@ export function PrivacyAf() {
         <section>
           <h2 className="mb-2 text-xl font-semibold text-foreground">7. Kinders</h2>
           <p>
-            Puntr is vir mense van 18 jaar en ouer. Ons vra jou geboortedatum by aanmelding. 'n Aanmelding onder 18 word geblokkeer en geen profiel word geskep nie. As ons uitvind dat iemand onder 18 'n rekening
-            het, sal ons dit verwyder.
+            Puntr is vir mense van 18 jaar en ouer. Ons vra jou geboortedatum by aanmelding. 'n
+            Aanmelding onder 18 word geblokkeer en geen profiel word geskep nie. As ons uitvind dat
+            iemand onder 18 'n rekening het, sal ons dit verwyder.
           </p>
         </section>
 

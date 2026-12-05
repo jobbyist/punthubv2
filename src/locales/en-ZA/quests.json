@@ -105,14 +105,21 @@
         "description": "Install Puntr for quicker access to your matchday hub.",
         "action": "Install"
       }
-    }
+    },
+    "done": "Done"
   },
   "welcome": {
     "eyebrow": "Your matchday starts here",
-    "title": "Hey {{name}}, here's what today's matchday looks like 🇿🇦",
-    "body": "Follow your club and lock your first prediction to start climbing the leaderboard.",
+    "title": "You're all set, {{name}} 🟢",
+    "body": "Lock your first pick to start climbing the leaderboard.",
     "nextClash": "Your club's next match",
-    "bookmaker": "Your bookmaker preference: {{name}}"
+    "bookmaker": "Your bookmaker preference: {{name}}",
+    "back": "Welcome back, {{name}} 👋",
+    "partOfDay": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    }
   },
   "kickoffOnDiscover": "Your Kickoff Quests are on Discover"
 }

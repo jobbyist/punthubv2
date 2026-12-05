@@ -117,9 +117,6 @@
     "hero": {
       "eyebrow": "Discover",
       "greeting": {
-        "morning": "Morning, {{name}}",
-        "afternoon": "Afternoon, {{name}}",
-        "evening": "Evening, {{name}}",
         "morningGuest": "Good morning",
         "afternoonGuest": "Good afternoon",
         "eveningGuest": "Good evening"
