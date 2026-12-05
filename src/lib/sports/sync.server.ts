@@ -1,6 +1,6 @@
 import { activeCompetitions, type CompetitionKey } from "./competitions";
 import { normaliseTeam } from "../pfie/teams";
-import { isPfieLaunchCompetition } from "../pfie/launch-scope";
+import { isPfieIngestCompetition } from "../pfie/launch-scope";
 import type { SportsProvider } from "./provider";
 import type { NormalisedFixture } from "./types";
 
@@ -143,7 +143,7 @@ export async function syncResults(
     .filter(
       (c) =>
         names.has(c.name) &&
-        (provider.name !== "pfie" || options.priority || isPfieLaunchCompetition(c.key)) &&
+        (provider.name !== "pfie" || options.priority || isPfieIngestCompetition(c.key)) &&
         (!options.only || options.only.includes(c.key)),
     )
     .map((c) => c.key) as CompetitionKey[];

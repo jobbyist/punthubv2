@@ -1,8 +1,8 @@
 import type { CompetitionKey } from "@/lib/sports/competitions";
 
 /**
- * The complete PFIE pre-launch allowlist. Keep every ingestion path (fixtures, results,
- * standings, history, season backfill and archive) on this single source of truth.
+ * The ten launch competitions. Standings, history, season backfill and archive run for these only; fixtures and
+ * results run for the wider ingestion list below.
  */
 export const PFIE_LAUNCH_KEYS = [
   "psl",
@@ -27,4 +27,29 @@ export const PFIE_ADDITIONS: Partial<Record<CompetitionKey, string>> = {
 export function isPfieLaunchCompetition(key: CompetitionKey, now = Date.now()): boolean {
   const from = PFIE_ADDITIONS[key];
   return PFIE_LAUNCH_KEY_SET.has(key) || (from !== undefined && now >= Date.parse(from));
+}
+
+/**
+ * Fixtures and results beyond the launch ten (owner, 5 December 2026: members should be able to pick across as
+ * many fixtures as possible). No league tables or history jobs are added for these.
+ */
+export const PFIE_EXTRA_INGEST_KEYS = [
+  "carling-ko",
+  "uel",
+  "facup",
+  "eflcup",
+  "eredivisie",
+  "primeira",
+  "saudi-pro",
+  "nedbank",
+  "sa-championship",
+  "caf-cl",
+  "afcon",
+  "bafana-friendlies",
+] as const satisfies readonly CompetitionKey[];
+
+export function isPfieIngestCompetition(key: CompetitionKey): boolean {
+  return (
+    PFIE_LAUNCH_KEY_SET.has(key) || (PFIE_EXTRA_INGEST_KEYS as readonly CompetitionKey[]).includes(key)
+  );
 }

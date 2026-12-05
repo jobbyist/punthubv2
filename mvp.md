@@ -52,6 +52,15 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 5 December 2026: wider PFIE coverage and faster verification (owner)
+
+- [x] PR #637 (PFIE recovery) merged and deployed
+- [x] Fixtures and results for 12 more competitions, including Europa League, FA Cup, EFL Cup, Carling Knockout (from now), Saudi Pro League, Liga Portugal and CAF Champions League
+- [x] More vetted results publishers; two different publishers must still agree
+- [x] Fixture sync has ten overnight slots; general Responses Low call cap raised to 1,000/day and 15,000/month
+- [ ] Owner: set the Parallel US dollar ceiling. At the new volume the US$75 monthly core ceiling is likely to be reached mid-December
+- [ ] Production verification of settlement times
+
 ### 5 December 2026: PFIE recovery (fixtures, results, standings)
 
 - [x] Fixtures: a 0-0 placeholder on an unplayed match no longer rejects the fixture (the main cause of near-zero fixture ingestion)

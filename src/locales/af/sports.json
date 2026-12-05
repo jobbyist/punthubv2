@@ -200,12 +200,12 @@
       "lead": "Dekking is 'n register, nie 'n belofte nie. 'n Kompetisie skuif eers op nadat sy bronne PFIE se kontroles slaag.",
       "phase": {
         "launch": "By die bekendstelling",
-        "post-launch": "Kom ná die bekendstelling",
+        "post-launch": "Nog kompetisies",
         "planned": "Op die radar"
       },
       "phaseLead": {
         "launch": "Die bekendstellingskompetisies: wedstryde, geverifieerde uitslae en, vir ligaformate, 'n geverifieerde tabel.",
-        "post-launch": "PFIE lees hierdie reeds. Hulle sluit by die bekendstellingstel aan sodra hul data week ná week standhou.",
+        "post-launch": "PFIE lees wedstryde en geverifieerde uitslae vir hierdie kompetisies. Nuwe wedstryde verskyn soos hulle geverifieer word; ligatabelle word nog nie hier verfris nie.",
         "planned": "Op ons lys, maar nog sonder enige dataprobronne aangeskakel."
       },
       "fixtures_other": "{{count}} wedstryde in 14 dae",

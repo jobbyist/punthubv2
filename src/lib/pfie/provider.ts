@@ -33,7 +33,7 @@ import {
   validateObservations,
 } from "./extract";
 import type { Decision, PfieSource, PfieStore, SourceTier } from "./types";
-import { isPfieLaunchCompetition } from "./launch-scope";
+import { isPfieIngestCompetition } from "./launch-scope";
 
 interface CompetitionSources {
   /** The competition's own site: authoritative. */
@@ -458,6 +458,19 @@ const TRUSTED = [
   "english.ahram.org.eg",
   "psg.fr",
   "footmercato.net",
+  // Vetted results services and national sports press (owner, 5 December 2026). Two different publishers must
+  // still agree before a result is published.
+  "livescore.com",
+  "fotmob.com",
+  "sofascore.com",
+  "futbol24.com",
+  "besoccer.com",
+  "record.pt",
+  "abola.pt",
+  "ojogo.pt",
+  "spa.gov.sa",
+  "iol.co.za",
+  "timeslive.co.za",
 ];
 
 export function tierOf(domain: string, official: string[]): SourceTier {
@@ -826,7 +839,7 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
       (c) =>
         c.sport === "soccer" &&
         // Settlement checks cover every competition that has open picks or duels, listed for launch or not.
-        (opts?.priority || isPfieLaunchCompetition(c.key)) &&
+        (opts?.priority || isPfieIngestCompetition(c.key)) &&
         PFIE_SOURCES[c.key] &&
         (!opts?.only || opts.only.includes(c.key)),
     );

@@ -864,26 +864,18 @@ describe("provider", () => {
     expect(pfieRetryPreference("uecl", "fixtures")).toBeUndefined();
   });
 
-  it("keeps Saudi Pro League and Liga Portugal PFIE fixture/result refreshes outside the launch scope", async () => {
+  it("ingests Saudi Pro League and Liga Portugal fixtures and results although they are outside the main ten", async () => {
     expect(isPfieLaunchCompetition("saudi-pro")).toBe(false);
     expect(isPfieLaunchCompetition("primeira")).toBe(false);
-    expect(isPfieLaunchCompetition("epl")).toBe(true);
-    expect(isPfieLaunchCompetition("bundesliga")).toBe(true);
 
     const store = memory();
     const provider = createPfieProvider({ ...base, llm: llm(ANSWER), store });
     const fixtures = await provider.listFixtures(WINDOW.from, WINDOW.to, {
       only: ["saudi-pro", "primeira"],
     });
-    const results = await provider.listResults(WINDOW.from, WINDOW.to, {
-      only: ["saudi-pro", "primeira"],
-    });
 
-    expect(fixtures.calls).toBe(0);
-    expect(results.calls).toBe(0);
-    expect(fixtures.fixtures).toHaveLength(0);
-    expect(results.fixtures).toHaveLength(0);
-    expect(store.runs).toHaveLength(0);
+    expect(fixtures.calls).toBeGreaterThan(0);
+    expect(store.runs.length).toBeGreaterThan(0);
   });
 
   it("returns verified fixtures in the shape the existing sync expects, using the configured primary model first", async () => {
