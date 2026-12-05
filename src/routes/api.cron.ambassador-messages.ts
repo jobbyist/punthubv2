@@ -20,7 +20,7 @@ export const Route = createFileRoute("/api/cron/ambassador-messages")({
         if (scheduled.error)
           console.error("ambassador-messages: scheduling failed", scheduled.error.message);
         if (process.env["EMAIL_DAILY_CAP"] === "0")
-          return Response.json({ ok: true, paused: true, sent: 0 });
+          return Response.json({ ok: !scheduled.error, paused: true, sent: 0 });
 
         const { data, error } = await db.rpc("ambassador_claim_messages", { p_limit: 10 });
         if (error) {
@@ -107,7 +107,7 @@ export const Route = createFileRoute("/api/cron/ambassador-messages")({
             });
           }
         }
-        return Response.json({ ok: true, sent, failed });
+        return Response.json({ ok: !scheduled.error, sent, failed });
       },
     },
   },
