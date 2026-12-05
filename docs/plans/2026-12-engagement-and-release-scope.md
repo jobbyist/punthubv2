@@ -7,6 +7,8 @@ Scoped 5 December 2026. Status: awaiting owner approval. Mirrors Admin > Platfor
 
 Waves and Pro limits approved; pack names Starter, Standard, Season; receipts to be backfilled for past paid orders. WhatsApp share card skipped. Auto top-up and the teaser video deferred to 18 December 2026, 11:00 SAST. NO PUNT INTENDED is the weekly evergreen series, Vol. 1 on 18 December 2026; this replaces the monthly plan below.
 
+Update, 5 December (later): Betslip Builder starts 5 December 12:00 SAST; NO PUNT INTENDED teaser and landing page on 11 December 11:15 SAST; auto top-up switch-on check on 18 December 11:00 SAST.
+
 ## Task A
 
 ### A1 /tools refresh + Tools in the Discover dock menu
