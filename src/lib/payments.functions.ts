@@ -226,8 +226,15 @@ export const startProSubscription = createServerFn({ method: "POST" })
         p_code: data.code,
       });
       const q = quote as { status: string; firstCents?: number } | null;
-      if (quoteError || !q) return { ok: false, error: "error" };
-      if (q.status !== "ok") return { ok: false, error: `code_${q.status}` as CodeError };
+      if (quoteError || q?.status !== "ok") {
+        // This checkout was never sent to PayFast, so its subscription row can go.
+        await supabaseAdmin
+          .from("pro_subscriptions" as never)
+          .delete()
+          .eq("id", sub.id);
+        if (quoteError || !q) return { ok: false, error: "error" };
+        return { ok: false, error: `code_${q.status}` as CodeError };
+      }
       firstAmountCents = q.firstCents;
     }
     const billingDate = new Intl.DateTimeFormat("en-CA", {

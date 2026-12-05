@@ -29,7 +29,17 @@ begin
   assert amt = 11.14 + 14.85, format('commission on paid amounts %s', amt);
   insert into public.pro_subscriptions(user_id, amount_cents) values (m[2], 9900) returning id into sub;
   assert public.reserve_ambassador_discount(m[2], sub, '__td25')->>'status' = 'not_first', 'returning member';
-  update public.marketing_ambassadors set discount_max_redemptions = 5, discount_active = false where id = amb;
+  update public.marketing_ambassadors set discount_max_redemptions = 5 where id = amb;
+  -- Two checkouts, the earlier one paid: still counted.
+  insert into public.pro_subscriptions(user_id, amount_cents) values (m[3], 9900) returning id into sub;
+  assert public.reserve_ambassador_discount(m[3], sub, '__td25')->>'status' = 'ok', 'first checkout';
+  assert public.reserve_ambassador_discount(m[3], sub2, '__td25')->>'status' = 'ok', 'second checkout';
+  assert public.grant_pro_payment(sub, '__e1', 't', 7425) = 'granted', 'earlier paid';
+  assert (select discount_redemptions from public.marketing_ambassadors where id = amb) = 2, 'earlier counted';
+  -- A redeemed member without a payment row is still refused.
+  delete from public.pro_payments where pf_payment_id = '__e1';
+  assert public.reserve_ambassador_discount(m[3], sub2, '__td25')->>'status' = 'not_first', 'redeemed row';
+  update public.marketing_ambassadors set discount_active = false where id = amb;
   assert public.reserve_ambassador_discount(m[3], sub2, '__td25')->>'status' = 'invalid', 'disabled';
   update public.marketing_ambassadors set discount_active = true, discount_expires_at = current_date - 1 where id = amb;
   assert public.reserve_ambassador_discount(m[3], sub2, '__td25')->>'status' = 'invalid', 'expired';
@@ -44,7 +54,7 @@ begin
   exception when raise_exception then null; end;
   perform set_config('request.jwt.claims', json_build_object('sub', m[1])::text, true);
   d := public.my_ambassador_dashboard();
-  assert (d->'totals'->>'registrations')::int = 1 and (d->'profile'->>'payoutMinimum')::numeric = 250, d::text;
+  assert (d->'totals'->>'registrations')::int = 2 and (d->'profile'->>'payoutMinimum')::numeric = 250, d::text;
   perform set_config('test.admin', 'on', true);
   assert public.admin_ambassador_preview()->'profile'->>'referralCode' = 'PUNTRDEMO', 'demo preview';
   raise exception 'AMBASSADOR_DISCOUNT_TESTS_PASSED';

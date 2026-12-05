@@ -59,6 +59,7 @@ begin
   on conflict (user_id) do update set ambassador_id = excluded.ambassador_id, subscription_id = excluded.subscription_id,
     code = excluded.code, full_cents = excluded.full_cents, paid_cents = excluded.paid_cents, reserved_at = now()
   where ambassador_discount_redemptions.redeemed_at is null;
+  if not found then return jsonb_build_object('status', 'not_first'); end if;
   update public.pro_subscriptions set first_amount_cents = v_first, discount_ambassador_id = v_a.id where id = p_sub;
   return jsonb_build_object('status', 'ok', 'firstCents', v_first);
 end $$;
@@ -84,8 +85,10 @@ begin
   end if;
 
   if v_first then
-    update public.ambassador_discount_redemptions set redeemed_at = now()
-    where user_id = v_s.user_id and subscription_id = p_sub and redeemed_at is null;
+    -- By member, not subscription: an earlier checkout may be the one paid.
+    update public.ambassador_discount_redemptions set redeemed_at = now(), subscription_id = p_sub,
+      ambassador_id = coalesce(v_s.discount_ambassador_id, ambassador_id), paid_cents = p_amount_cents
+    where user_id = v_s.user_id and redeemed_at is null;
     if found then
       update public.marketing_ambassadors set discount_redemptions = discount_redemptions + 1
       where id = v_s.discount_ambassador_id;
