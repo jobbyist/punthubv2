@@ -85,11 +85,6 @@
     "bookmakerSaved": "Bookmaker preference saved.",
     "bookmakerError": "Could not save your bookmaker preference.",
     "quest": {
-      "complete_profile": {
-        "title": "Complete your profile",
-        "description": "Add a profile picture, your name, phone, date of birth and province.",
-        "action": "Complete"
-      },
       "follow_team": {
         "title": "Follow your team",
         "description": "Get matchday updates for your PSL or international club.",
@@ -111,5 +106,13 @@
         "action": "Install"
       }
     }
-  }
+  },
+  "welcome": {
+    "eyebrow": "Your matchday starts here",
+    "title": "Hey {{name}}, here's what today's matchday looks like 🇿🇦",
+    "body": "Follow your club and lock your first prediction to start climbing the leaderboard.",
+    "nextClash": "Your club's next match",
+    "bookmaker": "Your bookmaker preference: {{name}}"
+  },
+  "kickoffOnDiscover": "Your Kickoff Quests are on Discover"
 }

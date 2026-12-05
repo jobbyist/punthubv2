@@ -8,6 +8,7 @@ import { Fragment, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AppShell } from "@/components/layout/app-shell";
+import { WelcomeCelebration } from "@/components/onboarding/welcome-celebration";
 import { DiscoverFirstTimeWelcome } from "@/components/discover/discover-first-time-welcome";
 import { DiscoverHero } from "@/components/discover/discover-hero";
 import { ForYou } from "@/components/discover/for-you";
@@ -146,6 +147,7 @@ function Predictions() {
 
   return (
     <AppShell>
+      <WelcomeCelebration />
       {/* PWA start page: greeting, one clear next step and a live snapshot, then every destination one tap away. */}
       <DiscoverFirstTimeWelcome
         onStateChange={handleWelcomeState}

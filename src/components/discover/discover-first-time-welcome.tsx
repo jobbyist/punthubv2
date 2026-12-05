@@ -1,6 +1,7 @@
 import { bookmakerBySlug } from "@/lib/bookmaker-directory";
 import { useCallback, useEffect, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { useTranslation } from "react-i18next";
 
 import { useSession } from "@/components/session";
 import { KickoffPass } from "@/components/onboarding/kickoff-pass";
@@ -9,11 +10,12 @@ import { LiveMatchCard } from "@/components/match/live-match-card";
 import type { DrawerFixture } from "@/components/match/analytics-drawer";
 import { supabase } from "@/integrations/supabase/client";
 import type { FinishedRow, TeamForm } from "@/lib/match/form";
+import { KICKOFF_CODES } from "@/lib/quests";
 
 type WelcomeFixture = DrawerFixture;
 const db = supabase as unknown as SupabaseClient;
-// First-visit welcome ends once the matchday actions are done; the profile quest stays on the account page too.
-const WELCOME_CODES = ["follow_team", "first_prediction", "duel_vote", "install_pwa"];
+// The first-visit welcome ends once the Kickoff Quests are done.
+const WELCOME_CODES: readonly string[] = KICKOFF_CODES;
 
 export function DiscoverFirstTimeWelcome({
   onStateChange,
@@ -28,12 +30,13 @@ export function DiscoverFirstTimeWelcome({
 }) {
   const { user, profile } = useSession();
   const userId = user?.id;
-  const createdAt = user?.created_at;
   const [ready, setReady] = useState(false);
   const [firstTime, setFirstTime] = useState(false);
   const [completed, setCompleted] = useState<QuestCode[]>([]);
   const [followedTeam, setFollowedTeam] = useState<string | null>(null);
   const [preferredBookmaker, setPreferredBookmaker] = useState<string | null>(null);
+  const [firstName, setFirstName] = useState<string | null>(null);
+  const { t } = useTranslation("quests");
 
   useEffect(() => {
     setReady(true);
@@ -42,9 +45,6 @@ export function DiscoverFirstTimeWelcome({
       setCompleted([]);
       return;
     }
-
-    const created = createdAt ? new Date(createdAt).getTime() : 0;
-    const recent = Date.now() - created < 48 * 60 * 60 * 1000;
 
     void Promise.all([
       db
@@ -64,8 +64,12 @@ export function DiscoverFirstTimeWelcome({
         .select("preferred_bookmaker")
         .eq("user_id", userId)
         .maybeSingle(),
+      db.from("member_details").select("first_name").eq("user_id", userId).maybeSingle(),
     ])
-      .then(([quests, follows, prefs]) => {
+      .then(([quests, follows, prefs, details]) => {
+        setFirstName(
+          (details.data as { first_name?: string | null } | null)?.first_name?.trim() || null,
+        );
         const done = (quests.data ?? []).map((row) => row.quest_code as QuestCode);
         setCompleted(done);
         setFollowedTeam(
@@ -78,21 +82,16 @@ export function DiscoverFirstTimeWelcome({
         setFirstTime(done.length < WELCOME_CODES.length);
       })
       .catch(() => setFirstTime(true));
-  }, [userId, createdAt]);
+  }, [userId]);
 
   const activationComplete =
     completed.includes("follow_team") && completed.includes("first_prediction");
-  const handleProgressChange = useCallback(
-    (codes: QuestCode[]) => {
-      setCompleted(codes);
-      const created = createdAt ? new Date(createdAt).getTime() : 0;
-      const recent = !!userId && Date.now() - created < 48 * 60 * 60 * 1000;
-      setFirstTime(
-        codes.filter((code) => WELCOME_CODES.includes(code)).length < WELCOME_CODES.length,
-      );
-    },
-    [userId, createdAt],
-  );
+  const handleProgressChange = useCallback((codes: QuestCode[]) => {
+    setCompleted(codes);
+    setFirstTime(
+      codes.filter((code) => WELCOME_CODES.includes(code)).length < WELCOME_CODES.length,
+    );
+  }, []);
 
   useEffect(() => {
     onStateChange?.({ firstTime, activationComplete });
@@ -111,20 +110,19 @@ export function DiscoverFirstTimeWelcome({
   return (
     <section className="mb-7 rounded-2xl border border-border bg-card p-5 sm:p-6">
       <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
-        Your matchday starts here
+        {t("welcome.eyebrow")}
       </p>
       <h1 className="mt-2 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
-        Welcome to Puntr, {profile.display_name || "Punter"} 🇿🇦.
+        {t("welcome.title", { name: firstName || profile.username })}
       </h1>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-        Your sports intelligence hub is ready. Follow your club and lock your first prediction to
-        start climbing the leaderboard.
+        {t("welcome.body")}
       </p>
 
       {nextClubFixture && (
         <div className="mt-5 space-y-3">
           <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
-            Your club&apos;s next clash
+            {t("welcome.nextClash")}
           </p>
           <LiveMatchCard fixture={nextClubFixture} forms={forms} rows={rows} />
         </div>
@@ -132,8 +130,9 @@ export function DiscoverFirstTimeWelcome({
 
       {preferredBookmaker && (
         <p className="mt-3 inline-flex rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-          Your bookmaker preference:{" "}
-          {bookmakerBySlug(preferredBookmaker)?.name ?? preferredBookmaker}
+          {t("welcome.bookmaker", {
+            name: bookmakerBySlug(preferredBookmaker)?.name ?? preferredBookmaker,
+          })}
         </p>
       )}
 

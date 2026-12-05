@@ -1,3 +1,4 @@
+import { useOnboardingQuiet } from "@/hooks/use-onboarding-quiet";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -65,7 +66,8 @@ export function NpiPopup() {
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<"idle" | "busy" | "done" | "error">("idle");
-  const { blocked } = useOverlaySlot(ready && !open);
+  const onboarding = useOnboardingQuiet();
+  const { blocked } = useOverlaySlot(ready && !open && !onboarding);
 
   useEffect(() => {
     pages.current += 1;

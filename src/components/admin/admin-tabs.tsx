@@ -481,10 +481,16 @@ export function UsersTab() {
       <section className={panel}>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <p className="text-sm text-muted-foreground">
-            All Supabase Auth signups appear here, including accounts that have not completed onboarding.
-            New registrations are checked automatically every 30 seconds.
+            All Supabase Auth signups appear here, including accounts that have not completed
+            onboarding. New registrations are checked automatically every 30 seconds.
           </p>
-          <Button type="button" variant="outline" size="sm" onClick={() => void refreshUsers()} disabled={loading}>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => void refreshUsers()}
+            disabled={loading}
+          >
             {loading ? "Refreshing…" : "Refresh users"}
           </Button>
         </div>
@@ -498,12 +504,15 @@ export function UsersTab() {
           <Button type="submit">{t("users.go")}</Button>
         </form>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-          <span>{rows ? `${visibleRows.length} of ${rows.length} accounts` : "Loading accounts…"}</span>
+          <span>
+            {rows ? `${visibleRows.length} of ${rows.length} accounts` : "Loading accounts…"}
+          </span>
           <span>{lastUpdated ? `Updated ${formatDateTime(lastUpdated.toISOString())}` : ""}</span>
         </div>
         {loadError && (
           <p role="alert" className="mt-3 text-sm text-destructive">
-            Account refresh failed. The last successfully loaded list is still shown; try Refresh users again.
+            Account refresh failed. The last successfully loaded list is still shown; try Refresh
+            users again.
           </p>
         )}
         {rows && visibleRows.length === 0 && (
@@ -519,7 +528,11 @@ export function UsersTab() {
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-semibold">{u.username ?? "Profile pending"}</span>
                     <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
-                      {u.accountStatus === "onboarding" ? "Onboarding incomplete" : "Member"}
+                      {u.accountStatus === "underage"
+                        ? "Underage"
+                        : u.accountStatus === "onboarding"
+                          ? "Onboarding incomplete"
+                          : "Member"}
                     </span>
                     {u.foundingNumber !== null && (
                       <span className="text-xs text-muted-foreground">
@@ -534,7 +547,8 @@ export function UsersTab() {
                   </div>
                   <p className="mt-0.5 truncate text-xs text-muted-foreground">{u.email ?? u.id}</p>
                   <p className="text-[10px] text-muted-foreground">
-                    Registered {formatDateTime(u.createdAt)} · {u.emailConfirmedAt ? "Email confirmed" : "Email not confirmed"}
+                    Registered {formatDateTime(u.createdAt)} ·{" "}
+                    {u.emailConfirmedAt ? "Email confirmed" : "Email not confirmed"}
                   </p>
                 </div>
                 {u.role !== "admin" && (

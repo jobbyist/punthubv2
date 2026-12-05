@@ -1,3 +1,4 @@
+import { useOnboardingQuiet } from "@/hooks/use-onboarding-quiet";
 import { useRouterState } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -28,6 +29,7 @@ function write(key: string, value: string) {
 
 /** The PUNT AI tab on the screen edge. Collapses to a handle, tucks away while scrolling and can be dragged. */
 export function PuntAiNotch({ onOpen }: { onOpen: () => void }) {
+  const onboarding = useOnboardingQuiet();
   const { t } = useTranslation("punt-ai");
   const path = useRouterState({ select: (s) => s.location.pathname });
   const { user } = useSession();
@@ -57,7 +59,7 @@ export function PuntAiNotch({ onOpen }: { onOpen: () => void }) {
     };
   }, []);
 
-  if (!ready || !user || puntAiTabHiddenOn(path)) return null;
+  if (!ready || !user || onboarding || puntAiTabHiddenOn(path)) return null;
 
   const toggle = (next: boolean) => {
     write(COLLAPSED_KEY, next ? "yes" : "no");

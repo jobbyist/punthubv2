@@ -70,7 +70,7 @@ const ICON: Record<string, LucideIcon> = {
  * "Get started, earn PuntPoints": every quest is checked before points are given (automatic checks in the database,
  * device checks in the app, or an admin review for social follows).
  */
-export function QuestsChecklist({ compact = false }: { compact?: boolean }) {
+export function QuestsChecklist() {
   const { t } = useTranslation("quests");
   const { profile } = useSession();
   const [summary, setSummary] = useState<QuestSummary | null>(null);
@@ -104,12 +104,15 @@ export function QuestsChecklist({ compact = false }: { compact?: boolean }) {
   if (!summary)
     return <section className="card-surface mt-6 h-40 animate-pulse" aria-busy="true" />;
 
-  const pct = summary.total ? Math.round((summary.done / summary.total) * 100) : 0;
-  const quests = summary.rows.filter((r) => r.rewarded !== false);
+  // Kickoff Quests live on Discover only; this list holds the account tasks.
+  const rewarded = summary.rows.filter((r) => r.rewarded !== false);
+  const other = splitKickoff(rewarded).other;
   const visits = summary.rows.filter((r) => r.rewarded === false && r.action_url);
-  const groups = splitKickoff(quests);
-  const kickoff = compact ? groups.kickoff.filter((r) => r.status !== "verified") : groups.kickoff;
-  const other = compact ? [] : groups.other;
+  const live = other.filter((r) => !r.coming_soon);
+  const done = live.filter((r) => r.status === "verified").length;
+  const pct = live.length ? Math.round((done / live.length) * 100) : 0;
+  const earned = other.reduce((n, r) => n + r.pointsAwarded, 0);
+  const available = live.filter((r) => r.status !== "verified").reduce((n, r) => n + r.points, 0);
 
   return (
     <section className="card-surface mt-6 overflow-hidden" aria-labelledby="quests-title">
@@ -121,7 +124,7 @@ export function QuestsChecklist({ compact = false }: { compact?: boolean }) {
           {t("title")}
         </h2>
         <p className="mt-1 text-sm text-background/70">
-          {t("subtitle", { available: points(summary.available) })}
+          {t("subtitle", { available: points(available) })}
         </p>
         <div className="mt-4 flex items-center gap-3">
           <div
@@ -138,30 +141,16 @@ export function QuestsChecklist({ compact = false }: { compact?: boolean }) {
             />
           </div>
           <span className="text-xs font-bold tnum">
-            {t("progress", { done: summary.done, total: summary.total })}
+            {t("progress", { done, total: live.length })}
           </span>
         </div>
-        <p className="mt-2 text-xs text-background/70">
-          {t("earned", { earned: points(summary.earned) })}
-        </p>
+        <p className="mt-2 text-xs text-background/70">{t("earned", { earned: points(earned) })}</p>
       </div>
       <ul className="divide-y divide-border">
-        {kickoff.map((r) => (
+        {other.map((r) => (
           <QuestItem key={r.code} row={r} onChange={() => void reload()} />
         ))}
       </ul>
-      {other.length > 0 && (
-        <>
-          <h3 className="border-y border-border bg-muted px-4 py-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-            {t("more")}
-          </h3>
-          <ul className="divide-y divide-border">
-            {other.map((r) => (
-              <QuestItem key={r.code} row={r} onChange={() => void reload()} />
-            ))}
-          </ul>
-        </>
-      )}
       {visits.length > 0 && (
         <div className="border-t border-border p-4">
           <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
@@ -187,20 +176,11 @@ export function QuestsChecklist({ compact = false }: { compact?: boolean }) {
           </ul>
         </div>
       )}
-      {compact && (
-        <div className="border-t border-border p-4 text-sm">
-          <Link
-            to="/account"
-            hash="get-started"
-            className="font-semibold text-primary hover:underline"
-          >
-            {t("seeAll")}
-          </Link>
-        </div>
-      )}
-      <p className="border-t border-border px-5 py-3 text-[11px] text-muted-foreground">
-        {t("fineprint")}
-      </p>
+      <div className="border-t border-border p-4 text-sm">
+        <Link to="/discover" className="font-semibold text-primary hover:underline">
+          {t("kickoffOnDiscover")}
+        </Link>
+      </div>
     </section>
   );
 }

@@ -43,8 +43,10 @@ const STEPS: Step[] = [
 const TOUR_TIP_ID = "product-tour-v1";
 /** Members who joined within this window see the tour once by themselves. */
 const NEW_MEMBER_DAYS = 14;
-/** Pages where an automatic tour may open: the places a new member lands first. */
-const AUTO_PATHS = new Set(["/", "/discover", "/fixtures"]);
+/** The tour opens by itself on Discover only. */
+const AUTO_PATHS = new Set(["/discover"]);
+/** A new member gets at least a minute with the Kickoff Quests before the tour offers itself. */
+const AUTO_DELAY_MS = 60_000;
 export const TOUR_EVENT = "puntr:start-tour";
 
 /** Opens the tour on request (the "Take a tour" button). */
@@ -55,7 +57,7 @@ export function startProductTour() {
 /**
  * Skippable product tour for new members, built for a phone first: a bottom sheet with one idea per step, big tap
  * targets, swipe left or right to move, progress dots and a Skip button that is always on screen. It opens once, a
- * moment after a new member (joined in the last 14 days) reaches Discover or Fixtures and the cookie banner is out
+ * minute after a new member (joined in the last 14 days) reaches Discover and the cookie banner is out
  * of the way. Finishing or skipping is remembered on this device in the existing on-device tips list; no new data is stored or sent.
  */
 export function ProductTour() {
@@ -81,7 +83,7 @@ export function ProductTour() {
       setIndex(0);
       setOpen(true);
       trackEvent("tour_started", { trigger: "auto" });
-    }, 1400);
+    }, AUTO_DELAY_MS);
     return () => window.clearTimeout(timer);
   }, [loading, profile, userId, user?.created_at, path, open, consentPending, ctx]);
 

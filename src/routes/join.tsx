@@ -1,4 +1,3 @@
-import { ArrowRight, Sparkles, Star, Target } from "lucide-react";
 import { PageArt } from "@/components/motion/page-art";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -7,10 +6,10 @@ import { Trans, useTranslation } from "react-i18next";
 import { MfaChallenge } from "@/components/mfa-challenge";
 import { recordSignupAttribution } from "@/lib/partners/attribution";
 import { RgNotice } from "@/components/rg-notice";
-import { AvatarStep } from "@/components/onboarding/avatar-step";
+import { FavouritesStep } from "@/components/onboarding/favourites-step";
 import { JoinProgress } from "@/components/onboarding/join-progress";
 import { PlanStep } from "@/components/onboarding/plan-step";
-import { UserAvatar } from "@/components/user-avatar";
+import { WELCOME_FLAG } from "@/components/onboarding/welcome-celebration";
 import { useSession } from "@/components/session";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -20,19 +19,18 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import {
   completeSignup,
-  discardUnderageSignup,
+  flagUnderageSignup,
+  isUnderageSignup,
   signInWithUsername,
 } from "@/lib/accounts.functions";
 import { analytics, trackEvent } from "@/lib/analytics";
-import { usePhase } from "@/lib/phase";
 import { parseIdentifier } from "@/lib/identifier";
 import { mfaRequired } from "@/lib/mfa";
 import { validatePassword } from "@/lib/password";
 import { FoundingCounter } from "@/components/founding-counter";
-import { QuestsChecklist } from "@/components/quests-checklist";
 import { claimAmbassadorClick } from "@/lib/ambassadors/capture";
 import { forgetRef, rememberRef, storedRef } from "@/lib/ref-store";
-import { FOUNDING_CAP } from "@/lib/flags";
+import { isAdultOn, validDob } from "@/lib/dob";
 import { safeNext } from "@/lib/email/auth-emails";
 import { headT } from "@/lib/i18n/head";
 import { useLocale } from "@/lib/i18n/provider";
@@ -63,7 +61,7 @@ export const Route = createFileRoute("/join")({
   component: Join,
 });
 
-type Step = "email" | "code" | "mfa" | "onboarding" | "avatar" | "plan" | "done" | "blocked";
+type Step = "email" | "code" | "mfa" | "onboarding" | "favourites" | "plan" | "done" | "blocked";
 type CodeKind = "email" | "signup";
 
 const RESEND_SECONDS = 30;
@@ -99,19 +97,33 @@ function Join() {
       if (!active) return;
       if (profile) {
         setFoundingNumber((n) => n ?? profile.founding_number);
-        // A member who has just created their profile carries on through the optional avatar and plan steps.
-        setStep((s) => (s === "avatar" || s === "plan" ? s : "done"));
+        // A member who has just created their profile carries on through the favourites and plan steps.
+        setStep((s) => (s === "favourites" || s === "plan" ? s : "done"));
         rememberAccount();
         if (!justJoined) void navigate({ to: returnTo as never });
       } else if (user) {
         setEmail((e) => e || user.email || "");
-        setStep((s) => (s === "email" || s === "code" || s === "mfa" ? "onboarding" : s));
+        const underage = await isUnderageSignup().catch(() => false);
+        if (!active) return;
+        setStep((s) =>
+          underage ? "blocked" : s === "email" || s === "code" || s === "mfa" ? "onboarding" : s,
+        );
       }
     })();
     return () => {
       active = false;
     };
   }, [loading, profile, user, mfaTick, navigate, returnTo, justJoined]);
+
+  const finish = () => {
+    trackEvent("onboarding_step", { step: "complete", action: "completed" });
+    try {
+      window.sessionStorage.setItem(WELCOME_FLAG, String(foundingNumber ?? 0));
+    } catch {
+      /* the celebration is optional */
+    }
+    void navigate({ to: "/discover", replace: true });
+  };
 
   const stepIndex =
     step === "email"
@@ -120,7 +132,7 @@ function Join() {
         ? 1
         : step === "onboarding"
           ? 2
-          : step === "avatar"
+          : step === "favourites"
             ? 3
             : step === "plan"
               ? 4
@@ -128,7 +140,7 @@ function Join() {
   const showProgress =
     step === "code" ||
     step === "onboarding" ||
-    step === "avatar" ||
+    step === "favourites" ||
     step === "plan" ||
     (step === "email" && mode !== "signin");
 
@@ -138,12 +150,8 @@ function Join() {
         kind="podium"
         className="absolute right-4 top-6 hidden h-20 w-32 opacity-80 sm:right-6 sm:block"
       />
-      <h1 className="puntr-rise text-3xl">
-        {step === "done" && justJoined ? t("join.done.title") : t("join.title")}
-      </h1>
-      <p className="puntr-rise mt-1 text-sm text-muted-foreground">
-        {step === "done" && justJoined ? t("join.done.subtitle") : t("join.subtitle")}
-      </p>
+      <h1 className="puntr-rise text-3xl">{t("join.title")}</h1>
+      <p className="puntr-rise mt-1 text-sm text-muted-foreground">{t("join.subtitle")}</p>
       {step === "email" && <FoundingCounter className="mt-3" />}
 
       {showProgress && <JoinProgress current={stepIndex} />}
@@ -195,14 +203,13 @@ function Join() {
               setJustJoined(true);
               setFoundingNumber(n);
               // Set before the profile arrives, so the session effect keeps the member on the next step.
-              setStep("avatar");
+              setStep("favourites");
               await refreshProfile();
             }}
           />
         )}
-        {step === "avatar" && <AvatarStep onNext={() => setStep("plan")} />}
-        {step === "plan" && <PlanStep onNext={() => setStep("done")} />}
-        {step === "done" && <DoneStep foundingNumber={foundingNumber} returnTo={returnTo} />}
+        {step === "favourites" && <FavouritesStep onNext={() => setStep("plan")} />}
+        {step === "plan" && <PlanStep onNext={finish} />}
       </div>
 
       <RgNotice variant="compact" className="mt-6" />
@@ -647,7 +654,7 @@ function OnboardingStep({
   const languages = enabledLocales();
 
   const [language, setLanguage] = useState<LocaleCode>(locale);
-  const [birthYear, setBirthYear] = useState("");
+  const [dob, setDob] = useState("");
   const [adult, setAdult] = useState(false);
   const [accepted, setAccepted] = useState(false);
   const [marketingEmail, setMarketingEmail] = useState(false);
@@ -655,19 +662,14 @@ function OnboardingStep({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const year = Number(birthYear);
-  const thisYear = new Date().getFullYear();
-
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (!Number.isInteger(year) || year < 1900 || year > thisYear) {
-      return setError(t("join.error.yearInvalid"));
-    }
-    if (year > thisYear - 18) {
-      // Blocked in the browser. The only call made removes the bare sign-in (and the email); no details are sent.
+    if (!validDob(dob)) return setError(t("join.error.dobInvalid"));
+    if (!isAdultOn(dob)) {
+      // Blocked in the browser. The only call made marks the account as under 18; the date is not sent.
       setBusy(true);
-      await discardUnderageSignup().catch(() => null);
+      await flagUnderageSignup().catch(() => null);
       await supabase.auth.signOut({ scope: "local" });
       setBusy(false);
       onBlocked();
@@ -679,7 +681,7 @@ function OnboardingStep({
     const result = await completeSignup({
       data: {
         username: "",
-        birthYear: year,
+        dateOfBirth: dob,
         language: locales.some((l) => l.code === language) ? language : "en-ZA",
         marketingEmail,
         marketingWhatsapp,
@@ -752,17 +754,17 @@ function OnboardingStep({
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="o-year">{t("join.onboarding.birthYear")}</Label>
+        <Label htmlFor="o-dob">{t("join.onboarding.dob")}</Label>
         <Input
-          id="o-year"
-          inputMode="numeric"
-          autoComplete="bday-year"
-          maxLength={4}
-          placeholder="1990"
-          value={birthYear}
-          onChange={(e) => setBirthYear(e.target.value.replace(/\D/g, ""))}
+          id="o-dob"
+          type="date"
+          autoComplete="bday"
+          min="1900-01-01"
+          max={new Date().toISOString().slice(0, 10)}
+          value={dob}
+          onChange={(e) => setDob(e.target.value)}
         />
-        <p className="text-xs text-muted-foreground">{t("join.onboarding.birthYearHint")}</p>
+        <p className="text-xs text-muted-foreground">{t("join.onboarding.dobHint")}</p>
       </div>
 
       <div className="space-y-3">
@@ -821,91 +823,5 @@ function OnboardingStep({
         {busy ? t("join.onboarding.submitting") : t("join.onboarding.submit")}
       </Button>
     </form>
-  );
-}
-
-function DoneStep({
-  foundingNumber,
-  returnTo,
-}: {
-  foundingNumber: number | null;
-  returnTo: string;
-}) {
-  const { t } = useTranslation("auth");
-  const { profile, emailConfirmed } = useSession();
-  const { launched } = usePhase();
-  const number = foundingNumber ?? profile?.founding_number ?? null;
-  // Three clear first moves instead of a wall of options. Each is one tap from here.
-  const moves = [
-    { key: "predict", to: "/discover", icon: Target },
-    { key: "teams", to: "/teams", icon: Star },
-    { key: "practice", to: "/practice", icon: Sparkles },
-  ] as const;
-  return (
-    <div className="space-y-5">
-      <div className="puntr-pop flex items-start gap-4 rounded-xl border border-primary/40 bg-primary-soft/50 p-4">
-        {profile && (
-          <UserAvatar
-            username={profile.username}
-            url={profile.avatar_url}
-            className="size-14 shrink-0 text-lg"
-          />
-        )}
-        <div className="min-w-0">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">
-            {number ? t("join.done.celebrationEyebrow") : t("join.done.welcomeEyebrow")}
-          </p>
-          <h2 className="mt-2 text-2xl">
-            {number
-              ? t("join.done.founding", { number, cap: FOUNDING_CAP })
-              : emailConfirmed
-                ? t("join.done.full")
-                : t("join.done.unconfirmed")}
-          </h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {launched ? t("join.done.bodyLive") : t("join.done.body")}
-          </p>
-        </div>
-      </div>
-      {!emailConfirmed && (
-        <p className="border border-border bg-muted/40 p-3 text-sm">
-          {t("join.done.confirmPrompt")}{" "}
-          <Link to="/account/security" className="font-semibold underline">
-            {t("join.done.confirmCta")}
-          </Link>
-        </p>
-      )}
-      <div>
-        <h3 className="text-sm font-bold">{t("join.done.movesTitle")}</h3>
-        <ul className="mt-3 grid gap-2">
-          {moves.map(({ key, to, icon: Icon, ...rest }, i) => (
-            <li key={key} className="puntr-rise" style={{ ["--i" as string]: i + 1 }}>
-              <Link
-                to={to}
-                onClick={() => trackEvent("onboarding_move_clicked", { move: key })}
-                className="group flex items-center gap-3 rounded-xl border border-border p-3 transition-colors hover:border-primary/50 hover:bg-muted/40"
-              >
-                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary transition-transform group-hover:scale-105">
-                  <Icon className="size-5" aria-hidden />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold">
-                    {t(`join.done.moves.${key}.title`)}
-                  </span>
-                  <span className="block text-xs text-muted-foreground">
-                    {t(`join.done.moves.${key}.body`)}
-                  </span>
-                </span>
-                <ArrowRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <QuestsChecklist compact />
-      <Button asChild className="h-11 w-full">
-        <Link to={returnTo as never}>{t("join.done.continue")}</Link>
-      </Button>
-    </div>
   );
 }

@@ -1,3 +1,4 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServerFn } from "@tanstack/react-start";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
@@ -262,7 +263,7 @@ export interface AdminUserRow {
   email: string | null;
   role: string;
   isBanned: boolean;
-  accountStatus: "member" | "onboarding";
+  accountStatus: "member" | "onboarding" | "underage";
   emailConfirmedAt: string | null;
   foundingNumber: number | null;
   createdAt: string;
@@ -279,7 +280,11 @@ export const adminFindUsers = createServerFn({ method: "POST" })
     return {
       query:
         typeof q === "string"
-          ? q.trim().slice(0, 80).replace(/[%_,()]/g, "").toLowerCase()
+          ? q
+              .trim()
+              .slice(0, 80)
+              .replace(/[%_,()]/g, "")
+              .toLowerCase()
           : "",
     };
   })
@@ -289,7 +294,9 @@ export const adminFindUsers = createServerFn({ method: "POST" })
     // Supabase Auth's admin list is paginated. Read every page so accounts never disappear
     // merely because the project grows beyond the first 1,000 users.
     const perPage = 1000;
-    const authUsers: Awaited<ReturnType<typeof supabaseAdmin.auth.admin.listUsers>>["data"]["users"] = [];
+    const authUsers: Awaited<
+      ReturnType<typeof supabaseAdmin.auth.admin.listUsers>
+    >["data"]["users"] = [];
     for (let page = 1; ; page += 1) {
       const { data: authResult, error: authError } = await supabaseAdmin.auth.admin.listUsers({
         page,
@@ -320,10 +327,17 @@ export const adminFindUsers = createServerFn({ method: "POST" })
       profiles.push(...(batch ?? []));
     }
 
+    // Empty until the underage_signups migration is applied.
+    const { data: flagged } = await (supabaseAdmin as unknown as SupabaseClient)
+      .from("underage_signups")
+      .select("user_id")
+      .limit(5000);
+    const underage = new Set((flagged ?? []).map((row) => row.user_id as string));
     const profileById = new Map(profiles.map((profile) => [profile.id, profile] as const));
     const rows = authUsers.map((authUser): AdminUserRow => {
       const profile = profileById.get(authUser.id);
-      const bannedUntil = (authUser as typeof authUser & { banned_until?: string | null }).banned_until;
+      const bannedUntil = (authUser as typeof authUser & { banned_until?: string | null })
+        .banned_until;
       const authBanned = !!bannedUntil && new Date(bannedUntil).getTime() > Date.now();
       return {
         id: authUser.id,
@@ -331,7 +345,7 @@ export const adminFindUsers = createServerFn({ method: "POST" })
         email: authUser.email ?? null,
         role: profile?.role ?? "user",
         isBanned: profile?.is_banned ?? authBanned,
-        accountStatus: profile ? "member" : "onboarding",
+        accountStatus: profile ? "member" : underage.has(authUser.id) ? "underage" : "onboarding",
         emailConfirmedAt: authUser.email_confirmed_at ?? null,
         foundingNumber: profile?.founding_number ?? null,
         createdAt: authUser.created_at,

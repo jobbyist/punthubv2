@@ -73,14 +73,14 @@ describe("profileCompletion", () => {
 });
 
 describe("splitKickoff", () => {
-  it("keeps the 150-point profile quest in the Kickoff Quests, in the defined order", () => {
+  it("keeps account chores out of the Kickoff Quests", () => {
     const { kickoff, other } = splitKickoff([
       { code: "follow_x" },
       { code: "follow_team" },
       { code: "complete_profile" },
     ]);
-    expect(kickoff.map((row) => row.code)).toEqual(["complete_profile", "follow_team"]);
-    expect(other.map((row) => row.code)).toEqual(["follow_x"]);
-    expect(KICKOFF_QUESTS.find((quest) => quest.code === "complete_profile")?.points).toBe(150);
+    expect(kickoff.map((row) => row.code)).toEqual(["follow_team"]);
+    expect(other.map((row) => row.code)).toEqual(["follow_x", "complete_profile"]);
+    expect(KICKOFF_QUESTS.map((quest) => quest.code)).not.toContain("complete_profile");
   });
 });

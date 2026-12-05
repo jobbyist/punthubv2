@@ -44,8 +44,7 @@ export function KickoffPass({
 
   const refresh = useCallback(async () => {
     if (!user) return;
-    // quests_sync covers the profile quest; kickoff_quests_sync covers the matchday ones.
-    await Promise.all([db.rpc("quests_sync"), db.rpc("kickoff_quests_sync")]);
+    await db.rpc("kickoff_quests_sync");
     const { data } = await db
       .from("quest_progress")
       .select("quest_code,status,points_awarded")
@@ -307,9 +306,7 @@ export function KickoffPass({
                       </Button>
                     ) : (
                       <Button size="sm" variant="outline" asChild disabled={done}>
-                        <Link to={quest.href} {...("hash" in quest ? { hash: quest.hash } : {})}>
-                          {t(`kickoff.quest.${quest.code}.action`)}
-                        </Link>
+                        <Link to={quest.href}>{t(`kickoff.quest.${quest.code}.action`)}</Link>
                       </Button>
                     )}
                   </li>

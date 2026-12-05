@@ -1,3 +1,4 @@
+import { useOnboardingQuiet } from "@/hooks/use-onboarding-quiet";
 import { useRouter } from "@tanstack/react-router";
 import { Sparkles, X } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -18,10 +19,11 @@ export function WhatsNewPopup() {
   const [queue, setQueue] = useState<{ user: string; items: Popup[] } | null>(null);
   const [paused, setPaused] = useState(false);
   const consentPending = useConsentBannerPending();
+  const onboarding = useOnboardingQuiet();
   const userId = profile?.id;
   const current = queue && queue.user === userId ? queue.items[0] : undefined;
   const { bottom, blocked } = useOverlaySlot(Boolean(current));
-  const visible = Boolean(current) && !consentPending && !blocked;
+  const visible = Boolean(current) && !onboarding && !consentPending && !blocked;
 
   useEffect(() => {
     if (!userId) return;

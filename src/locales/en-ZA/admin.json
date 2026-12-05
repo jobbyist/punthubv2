@@ -685,6 +685,11 @@
       "members": "Members",
       "last": "Last seen",
       "properties": "Stored properties"
+    },
+    "onboarding": {
+      "title": "Onboarding",
+      "body": "People per sign-up step and favourite, from consented first-party events.",
+      "none": "No onboarding events in this period yet."
     }
   },
   "desk": {

@@ -997,3 +997,17 @@ html.theme-vt .puntr-dock {
     transform: none;
   }
 }
+
+@keyframes puntr-confetti-fall {
+  from {
+    transform: translateY(-5vh) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(105vh) rotate(620deg);
+    opacity: 0.4;
+  }
+}
+.puntr-confetti {
+  animation: puntr-confetti-fall 2.4s ease-in both;
+}
