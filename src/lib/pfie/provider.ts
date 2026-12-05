@@ -481,6 +481,21 @@ export function tierOf(domain: string, official: string[]): SourceTier {
 
 const MAX_SOURCES = 6;
 const MAX_CHARS = 9_000;
+/** Results runs keep room for other publishers when the official site is slow to post a score. */
+const MAX_OFFICIAL_RESULT_SOURCES = 3;
+
+/** `sources` arrives sorted official, trusted, other. */
+export function selectSources<T extends { tier: SourceTier }>(sources: T[], kind: string): T[] {
+  if (kind !== "results") return sources.slice(0, MAX_SOURCES);
+  const official = sources.filter((s) => s.tier === "official");
+  const rest = sources.filter((s) => s.tier !== "official");
+  const head = official.slice(0, MAX_OFFICIAL_RESULT_SOURCES);
+  const others = rest.slice(0, MAX_SOURCES - head.length);
+  // Spare places go back to the official site.
+  const spare = official.slice(head.length, head.length + MAX_SOURCES - head.length - others.length);
+  return [...head, ...spare, ...others];
+}
+
 /** A match that kicked off less than this long ago cannot have a final score yet. */
 const RESULTS_EARLIEST_MS = 105 * 60_000;
 
@@ -703,7 +718,9 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
       for (const hit of hits) add(hit.url, hit.excerpt);
       const order = { official: 0, trusted: 1, other: 2 } as const;
       sources.sort((a, b) => order[a.tier] - order[b.tier]);
-      sources.splice(MAX_SOURCES);
+      const chosen = selectSources(sources, kind);
+      sources.length = 0;
+      sources.push(...chosen);
       sources.forEach((s, i) => (s.index = i + 1));
       if (sources.length === 0) throw new Error("no usable source");
 
