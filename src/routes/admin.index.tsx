@@ -351,6 +351,9 @@ function Admin() {
                   <TabsContent value="campaigns" className="mt-0">
                     <CampaignsTab />
                   </TabsContent>
+                  <TabsContent value="marketing" className="mt-0">
+                    <MarketingCommandCentreTab />
+                  </TabsContent>
                   <TabsContent value="annualPass" className="mt-0">
                     <AnnualPassTab />
                   </TabsContent>
