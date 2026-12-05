@@ -557,7 +557,7 @@ export function retryDue(s: SyncStatusRow | undefined, now: Date): boolean {
 }
 
 /**
- * Standings refresh on a 12-hour cadence for priority leagues and 24-hour cadence for other configured leagues.
+ * Standings refresh on a 24-hour cadence for priority leagues and 48-hour cadence for other configured leagues.
  * A newly confirmed match result can trigger an earlier refresh; the matchday trigger applies that result immediately.
  */
 export function standingsDue(
