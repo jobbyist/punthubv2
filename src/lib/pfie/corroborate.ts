@@ -221,6 +221,10 @@ export function corroborate(input: {
       publish = false;
       reason = "nothing new verified";
     }
+    // "Finished" carried over from the stored row, with no score verified in this run, must never be written
+    // back: it would blank the stored score.
+    if (status === "finished" && homeScore === null) publish = false;
+    if (status === "finished" && homeScore === null && reason === "ok") reason = "nothing new verified";
 
     decisions.push({
       home: c.home,

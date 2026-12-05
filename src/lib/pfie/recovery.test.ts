@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import type { SportsProvider } from "../sports/provider";
 import { syncResults, type FixtureStore } from "../sports/sync.server";
+import { corroborate } from "./corroborate";
 import { validateObservations } from "./extract";
+import { selectSources } from "./provider";
 import { validateTables } from "./standings";
 import { normaliseTeam } from "./teams";
 import type { PfieSource, RawObservation } from "./types";
@@ -122,5 +124,47 @@ describe("settlement result polling", () => {
     expect(peak).toBe(3);
     expect(report.skipped).toHaveLength(1);
     expect(report.skipped).toEqual([{ key: "laliga", reason: "failed; next run" }]);
+  });
+});
+
+describe("stored final scores", () => {
+  it("is never blanked by a later run that verifies no score", () => {
+    const accepted = validateObservations(
+      [observation({ date: "2026-12-04", time: "18:00", tz: "SAST", homeScore: null, awayScore: null })],
+      [source("Golden Arrows v Kruger United 4 December 18:00 SAST")],
+      { ...window, from: new Date("2026-12-01T00:00:00Z") },
+    ).accepted;
+    expect(accepted).toHaveLength(1);
+    const { decisions } = corroborate({
+      competitionKey: "psl",
+      season: 2026,
+      observations: accepted,
+      known: [
+        {
+          providerRef: "x",
+          home: "Golden Arrows",
+          away: "Kruger United",
+          kickoffAt: "2026-12-04T16:00:00.000Z",
+          status: "finished",
+        },
+      ],
+    });
+    expect(decisions[0]).toMatchObject({ status: "finished", publish: false });
+  });
+});
+
+describe("result sources", () => {
+  const list = (tiers: Array<"official" | "trusted" | "other">) => tiers.map((tier, i) => ({ tier, i }));
+
+  it("leaves room for other publishers beside the official site", () => {
+    const picked = selectSources(
+      list(["official", "official", "official", "official", "official", "official", "trusted", "trusted"]),
+      "results",
+    );
+    expect(picked.map((s) => s.i)).toEqual([0, 1, 2, 3, 6, 7]);
+  });
+
+  it("uses official pages when nothing else was found", () => {
+    expect(selectSources(list(Array(8).fill("official")), "results")).toHaveLength(6);
   });
 });

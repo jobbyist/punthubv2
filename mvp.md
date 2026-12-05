@@ -52,6 +52,12 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 5 December 2026: final scores protected, wider result sources
+
+- [x] A run that verifies no score can no longer blank a finished fixture (code and database trigger)
+- [x] Results runs take at most three official pages when other publishers are available
+- [ ] Owner merge, deploy and production verification
+
 ### 5 December 2026: wider PFIE coverage and faster verification (owner)
 
 - [x] PR #637 (PFIE recovery) merged and deployed
