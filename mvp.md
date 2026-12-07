@@ -813,7 +813,7 @@ Mirrors Admin > Platform Updates. Detail: docs/plans/2026-12-engagement-and-rele
 - [x] Community features (forum, head-to-head duels, Tipster Support) in the welcome and every marketing email
 - [x] 5 to 10 PuntPoints per pick by fixture; OTT R10 (3,000) and 5 credits (1,500) rewards; credit rewards add credits when fulfilled
 - [x] Betslip Builder prompts (match, after pick, Discover, Fixtures, Slips) opening a bottom sheet; toolkit link removed from the Discover tab
-- [ ] Check after 7 December 08:00 SAST that the announcement sent
+- [x] Check after 7 December 08:00 SAST that the announcement sent Sent 08:15 SAST after a one-line fix (migration 20261207080000).
 
 ### 5 December 2026: onboarding, fixes and follow-ups (PR #631)
 
