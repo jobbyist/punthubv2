@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 
 import { NpiForm } from "@/components/growth/npi-form";
 import { AppShell } from "@/components/layout/app-shell";
-import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
 import { Button } from "@/components/ui/button";
 import { headT } from "@/lib/i18n/head";
@@ -122,7 +121,6 @@ function NoPuntIntendedPage() {
         </section>
 
         <p className="mt-6 text-xs leading-relaxed text-muted-foreground">{t("npi.page.fine")}</p>
-        <RgNotice className="mt-4" />
       </div>
     </AppShell>
   );
