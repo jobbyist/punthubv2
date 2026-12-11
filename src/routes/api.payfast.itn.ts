@@ -131,6 +131,17 @@ export const Route = createFileRoute("/api/payfast/itn")({
             return new Response("retry", { status: 500 });
           }
         }
+        if (itn.status === "COMPLETE" && itn.kind === "topup" && itn.token) {
+          // Auto top-up set-up: keep the card token so later top-ups can be charged (see docs/payments.md).
+          const { error } = await db.rpc(
+            "auto_topup_store_token" as never,
+            { p_order: itn.orderId, p_token: itn.token } as never,
+          );
+          if (error) {
+            console.error("auto_topup_store_token failed", error.message);
+            return new Response("retry", { status: 500 });
+          }
+        }
         if (itn.status === "COMPLETE") await sendReceiptsNow();
         return new Response("ok", { status: 200 });
       },

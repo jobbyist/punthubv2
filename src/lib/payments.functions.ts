@@ -4,6 +4,12 @@
 import { createServerFn } from "@tanstack/react-start";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import {
+  AUTO_TOPUP_CAPS_RAND,
+  AUTO_TOPUP_PACKS,
+  AUTO_TOPUP_THRESHOLDS,
+  type AutoTopupPack,
+} from "@/lib/auto-topup";
 
 export interface PaymentsStatus {
   enabled: boolean;
@@ -274,3 +280,248 @@ export const cancelProSubscription = createServerFn({ method: "POST" })
       return { ok: true };
     },
   );
+
+/* ───────────── Auto top-up (A6): opt-in, card only, capped, cancellable. Off until the owner switches it on. ───────────── */
+
+
+export interface AutoTopupStatus {
+  /** True only when payments and auto top-up are both switched on. The panel is hidden otherwise. */
+  available: boolean;
+  setting: {
+    status: "pending" | "active" | "paused" | "cancelled";
+    pack: AutoTopupPack;
+    thresholdCredits: number;
+    monthlyCapRand: number;
+    pauseReason: string | null;
+    lastChargeAt: string | null;
+  } | null;
+  /** Rand charged automatically so far this month (SAST). */
+  spentThisMonthRand: number;
+}
+
+async function autoTopupOn(): Promise<boolean> {
+  const { payfastConfig } = await import("@/lib/payfast.server");
+  if (!payfastConfig()) return false;
+  const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
+  const { data } = await db.rpc("auto_topup_available" as never);
+  return data === true;
+}
+
+type AdminLoose = {
+  from: (t: string) => {
+    select: (c: string) => {
+      eq: (c: string, v: unknown) => {
+        maybeSingle: () => Promise<{ data: Record<string, unknown> | null }>;
+        eq: (
+          c: string,
+          v: unknown,
+        ) => {
+          in: (c: string, v: string[]) => {
+            gte: (c: string, v: string) => Promise<{ data: { amount_cents: number }[] | null }>;
+          };
+        };
+      };
+    };
+    upsert: (v: object, o?: object) => Promise<{ error: unknown }>;
+    update: (v: object) => { eq: (c: string, v: string) => Promise<{ error: unknown }> };
+  };
+};
+
+function monthStartSast(): string {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Johannesburg",
+    year: "numeric",
+    month: "2-digit",
+  }).format(new Date());
+  return new Date(`${parts}-01T00:00:00+02:00`).toISOString();
+}
+
+export const getAutoTopupStatus = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }): Promise<AutoTopupStatus> => {
+    const ctx = context as { userId: string };
+    const available = await autoTopupOn();
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const db = supabaseAdmin as never as AdminLoose;
+    const { data: row } = await db
+      .from("auto_topup_settings")
+      .select(
+        "status, pack, threshold_credits, monthly_cap_cents, pause_reason, last_charge_at",
+      )
+      .eq("user_id", ctx.userId)
+      .maybeSingle();
+    if (!row || row["status"] === "cancelled") {
+      return { available, setting: null, spentThisMonthRand: 0 };
+    }
+    const { data: spent } = await db
+      .from("payment_orders")
+      .select("amount_cents")
+      .eq("user_id", ctx.userId)
+      .eq("auto_topup", true)
+      .in("status", ["paid"])
+      .gte("created_at", monthStartSast());
+    const cents = (spent ?? []).reduce((n, r) => n + r.amount_cents, 0);
+    return {
+      available,
+      setting: {
+        status: row["status"] as NonNullable<AutoTopupStatus["setting"]>["status"],
+        pack: row["pack"] as AutoTopupPack,
+        thresholdCredits: Number(row["threshold_credits"]),
+        monthlyCapRand: Number(row["monthly_cap_cents"]) / 100,
+        pauseReason: (row["pause_reason"] as string | null) ?? null,
+        lastChargeAt: (row["last_charge_at"] as string | null) ?? null,
+      },
+      spentThisMonthRand: cents / 100,
+    };
+  });
+
+function autoTopupInput(input: unknown) {
+  const o = (typeof input === "object" && input !== null ? input : {}) as Record<string, unknown>;
+  const pack = AUTO_TOPUP_PACKS.find((p) => p === o["pack"]);
+  const threshold = AUTO_TOPUP_THRESHOLDS.find((n) => n === o["thresholdCredits"]);
+  const cap = AUTO_TOPUP_CAPS_RAND.find((n) => n === o["monthlyCapRand"]);
+  return { pack, threshold, cap, agreed: o["agreed"] === true };
+}
+
+export type StartAutoTopupResult =
+  | { ok: true; action: string; fields: [string, string][] }
+  | { ok: false; error: "disabled" | "invalid" | "not_member" | "not_eligible" | "cap_too_low" | "error" };
+
+/** Saves the member's choices and sends them to PayFast to save a card; the first pack is bought in the same step. */
+export const startAutoTopup = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator(autoTopupInput)
+  .handler(async ({ data, context }): Promise<StartAutoTopupResult> => {
+    const { findPack, payfastConfig, buildTopupSetupCheckout } = await import("@/lib/payfast.server");
+    const cfg = payfastConfig();
+    if (!cfg || !(await autoTopupOn())) return { ok: false, error: "disabled" };
+    if (!data.pack || !data.threshold || !data.cap || !data.agreed) return { ok: false, error: "invalid" };
+    const pack = findPack(data.pack);
+    if (!pack) return { ok: false, error: "invalid" };
+    if (data.cap < pack.price) return { ok: false, error: "cap_too_low" };
+    const ctx = context as { userId: string };
+    const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
+    const { data: profile } = await db
+      .from("profiles")
+      .select("id, role")
+      .eq("id", ctx.userId)
+      .maybeSingle();
+    if (!profile || profile.role === "admin") return { ok: false, error: "not_member" };
+    if (!(await canBuy(ctx.userId))) return { ok: false, error: "not_eligible" };
+    const { data: block } = await db.rpc("auto_topup_block_reason" as never, { p_user: ctx.userId } as never);
+    if (block) return { ok: false, error: "not_eligible" };
+    const loose = db as never as AdminLoose;
+    const { error: saveError } = await loose.from("auto_topup_settings").upsert(
+      {
+        user_id: ctx.userId,
+        status: "pending",
+        pack: data.pack,
+        threshold_credits: data.threshold,
+        monthly_cap_cents: data.cap * 100,
+        failures: 0,
+        pause_reason: null,
+        consented_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: "user_id" },
+    );
+    if (saveError) return { ok: false, error: "error" };
+    const { data: order, error } = await (
+      db as never as {
+        from: (t: string) => {
+          insert: (v: object) => {
+            select: (c: string) => {
+              single: () => Promise<{ data: { id: string } | null; error: unknown }>;
+            };
+          };
+        };
+      }
+    )
+      .from("payment_orders")
+      .insert({
+        user_id: ctx.userId,
+        pack: pack.name,
+        credits: pack.credits,
+        amount_cents: Math.round(pack.price * 100),
+        topup_setup: true,
+      })
+      .select("id")
+      .single();
+    if (error || !order) return { ok: false, error: "error" };
+    const siteUrl = process.env["SITE_URL"] ?? "https://puntr.co.za";
+    const checkout = buildTopupSetupCheckout(cfg, { orderId: order.id, pack, siteUrl });
+    return { ok: true, action: checkout.action, fields: checkout.fields };
+  });
+
+/** Pause or resume. Resuming is refused while a break, exclusion or restriction applies. */
+export const setAutoTopupPaused = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: unknown) => {
+    const o = (typeof input === "object" && input !== null ? input : {}) as Record<string, unknown>;
+    return { paused: o["paused"] === true };
+  })
+  .handler(async ({ data, context }): Promise<{ ok: boolean; error?: "not_eligible" | "none" }> => {
+    const ctx = context as { userId: string };
+    const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
+    const loose = db as never as AdminLoose;
+    const { data: row } = await loose
+      .from("auto_topup_settings")
+      .select("status, pf_token")
+      .eq("user_id", ctx.userId)
+      .maybeSingle();
+    if (!row || !row["pf_token"] || row["status"] === "cancelled" || row["status"] === "pending")
+      return { ok: false, error: "none" };
+    if (!data.paused) {
+      const { data: block } = await db.rpc("auto_topup_block_reason" as never, { p_user: ctx.userId } as never);
+      if (block) return { ok: false, error: "not_eligible" };
+    }
+    await (
+      db as never as {
+        from: (t: string) => {
+          update: (v: object) => { eq: (c: string, v: string) => Promise<{ error: unknown }> };
+        };
+      }
+    )
+      .from("auto_topup_settings")
+      .update({
+        status: data.paused ? "paused" : "active",
+        pause_reason: data.paused ? "member" : null,
+        failures: 0,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("user_id", ctx.userId);
+    return { ok: true };
+  });
+
+/** Cancels auto top-up and the saved card token at PayFast. Credits already bought stay. */
+export const cancelAutoTopup = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }): Promise<{ ok: boolean; error?: "none" | "payfast" }> => {
+    const ctx = context as { userId: string };
+    const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
+    const loose = db as never as AdminLoose;
+    const { data: row } = await loose
+      .from("auto_topup_settings")
+      .select("status, pf_token")
+      .eq("user_id", ctx.userId)
+      .maybeSingle();
+    if (!row || row["status"] === "cancelled") return { ok: false, error: "none" };
+    const token = row["pf_token"] as string | null;
+    if (token) {
+      const { payfastConfig, cancelPayfastSubscription } = await import("@/lib/payfast.server");
+      const cfg = payfastConfig();
+      const ok = cfg ? await cancelPayfastSubscription(cfg, token).catch(() => false) : false;
+      if (!ok) return { ok: false, error: "payfast" };
+    }
+    await (
+      db as never as {
+        from: (t: string) => {
+          update: (v: object) => { eq: (c: string, v: string) => Promise<{ error: unknown }> };
+        };
+      }
+    )
+      .from("auto_topup_settings")
+      .update({ status: "cancelled", pf_token: null, pause_reason: "member", updated_at: new Date().toISOString() })
+      .eq("user_id", ctx.userId);
+    return { ok: true };
+  });
