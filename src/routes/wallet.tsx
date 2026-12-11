@@ -9,6 +9,7 @@ import { toast } from "sonner";
 
 import { RequireMember } from "@/components/account-gate";
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
+import { AutoTopupPanel } from "@/components/auto-topup-panel";
 import { BillingHistory } from "@/components/billing-history";
 import { LaunchGate } from "@/components/launch-gate";
 import { PlanLimits } from "@/components/plan-limits";
@@ -132,6 +133,8 @@ function WalletBody() {
       </div>
 
       <ProPanel />
+
+      <AutoTopupPanel onChanged={refresh} />
 
       <SendForm wallet={w} onSent={refresh} />
 

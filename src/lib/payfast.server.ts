@@ -118,6 +118,68 @@ export function buildSubscriptionCheckout(cfg: PayfastConfig, input: Subscriptio
   };
 }
 
+export interface TopupSetupInput {
+  orderId: string;
+  pack: { name: string; price: number; credits: number };
+  siteUrl: string;
+}
+
+/**
+ * Auto top-up set-up: a normal pack purchase that also tokenises the card (subscription_type 2). PayFast returns the
+ * token in the notification; later top-ups are ad hoc charges against it (see chargeAdhoc). No personal information is sent.
+ */
+export function buildTopupSetupCheckout(cfg: PayfastConfig, input: TopupSetupInput) {
+  const base = input.siteUrl.replace(/\/$/, "");
+  const fields: [string, string][] = [
+    ["merchant_id", cfg.merchantId],
+    ["merchant_key", cfg.merchantKey],
+    ["return_url", `${base}/wallet?topup=success`],
+    ["cancel_url", `${base}/wallet?topup=cancelled`],
+    ["notify_url", `${base}/api/payfast/itn`],
+    ["m_payment_id", input.orderId],
+    ["amount", centsToAmount(Math.round(input.pack.price * 100))],
+    ["item_name", `Puntr credits: ${input.pack.credits}`],
+    ["custom_str1", "topup"],
+    ["subscription_type", "2"],
+  ];
+  const signature = pfSignature(fields, cfg.passphrase);
+  return {
+    action: `https://${payfastHost(cfg.sandbox)}/eng/process`,
+    fields: [...fields, ["signature", signature]] as [string, string][],
+  };
+}
+
+/**
+ * One ad hoc charge against a saved token (PayFast tokenisation). The amount is in cents. PayFast confirms the payment
+ * with a normal notification carrying `m_payment_id`, so crediting stays in the ITN route and is idempotent there.
+ * Returns true when PayFast accepted the request. Endpoint and signing follow PayFast's REST API; confirm in the sandbox.
+ */
+export async function chargeAdhoc(
+  cfg: PayfastConfig,
+  input: { token: string; amountCents: number; orderId: string; itemName: string },
+  fetcher: typeof fetch = fetch,
+  now: Date = new Date(),
+): Promise<boolean> {
+  const timestamp = now.toISOString().slice(0, 19);
+  const headers = { "merchant-id": cfg.merchantId, version: "v1", timestamp };
+  const body = {
+    amount: String(input.amountCents),
+    item_name: input.itemName,
+    m_payment_id: input.orderId,
+    custom_str1: "topup",
+  };
+  const signature = pfApiSignature({ ...headers, ...body }, cfg.passphrase);
+  const url =
+    `https://api.payfast.co.za/subscriptions/${encodeURIComponent(input.token)}/adhoc` +
+    (cfg.sandbox ? "?testing=true" : "");
+  const res = await fetcher(url, {
+    method: "POST",
+    headers: { ...headers, signature, "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  return res.ok;
+}
+
 /**
  * Signature for PayFast's REST API (subscriptions): all header and body values, keys sorted alphabetically,
  * urlencoded, with the passphrase included as a key, md5.

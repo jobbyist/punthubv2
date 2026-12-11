@@ -784,7 +784,7 @@ Mirrors Admin > Platform Updates. Detail: docs/plans/2026-12-engagement-and-rele
 - [x] A3 Tipster Support verification incl. labelled AI tipsters
 - [x] A4 /discover CTAs for signed-in members
 - [x] A5 Personalised match cards and engagement components
-- [ ] A6 PAYG auto top-up (wave 4, starts 11 December 17:00 SAST; switch-on after the PayFast sandbox test)
+- [x] A6 PAYG auto top-up built 11 December (off; switch-on after the PayFast ad hoc enablement and sandbox test)
 - [x] A7 Purchase notifications, PDF receipts, billing history (receipt emails on since 5 December)
 - [x] A8 Wallet pack names and non-refundable notice
 - [x] A9 Analytics capture, admin surfacing, personalisation
