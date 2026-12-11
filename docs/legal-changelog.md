@@ -70,6 +70,12 @@ When Resend's daily or monthly allowance is used up, emails (including sign-in e
 - **Pages:** `/privacy` (English and Afrikaans), `/cookies`.
 - **Review `[attorney review]`:** (1) single opt-in for an unverified address; (2) the date-of-consent record without a double opt-in; (3) Afrikaans; (4) the Cookies Afrikaans page.
 
+## 2026-12-11: NO PUNT INTENDED landing page (no legal copy change)
+
+- **What changed:** a dedicated page `/no-punt-intended` with the 12-second teaser video and the same waiting-list form as the pop-up (18+ confirmation, consent for one Vol. 1 email). The address is stored in `npi_waitlist` with `source = 'landing'` instead of `'popup'`. Same data, same purpose, same retention. The video is a static file, autoplay is off and nothing is tracked beyond the existing consent-gated `npi_waitlist_joined` event (now with a `source` property). After 18 December the form is replaced by a link to the Newsroom.
+- **Pages:** nothing needed: `/privacy` already lists the NO PUNT INTENDED waiting list, and `/cookies` needs no new entry (no new storage).
+- **Review `[attorney review]`:** none beyond the earlier waiting-list items.
+
 ## 2026-12-05: analytics wording, quick top-up and daily member prompts (Privacy 2026-12-05-analytics)
 
 - **What changed:** the analytics row now says signed-in events carry the account ID (the product already stored it; the old text said it did not) and lists the product choices kept on events. Signed-in members get one dismissible prompt a day (first pick, low credits, last match, teams) chosen from their own account state; none during a break. Credit packs can be bought from a drawer with the same non-refundable notice.

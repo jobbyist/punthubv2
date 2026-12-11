@@ -1,9 +1,11 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import {
   countVisit,
   EMPTY_NPI_STATE,
   NPI_MIN_VISITS,
+  NPI_PILLARS,
   NPI_QUIET_MS,
   NPI_VISIT_GAP_MS,
   NPI_VOL1_AT,
@@ -44,5 +46,19 @@ describe("NPI pop-up", () => {
 
   it("reads damaged storage as empty", () => {
     expect(parseNpiState("nope")).toEqual(EMPTY_NPI_STATE);
+  });
+});
+
+describe("landing page pillars", () => {
+  it("has copy in both languages for every pillar", () => {
+    for (const loc of ["en-ZA", "af"]) {
+      const d = JSON.parse(
+        readFileSync(`${import.meta.dirname}/../locales/${loc}/common.json`, "utf8"),
+      ) as { npi: { page: { pillars: Record<string, { title: string; body: string }> } } };
+      for (const key of NPI_PILLARS) {
+        expect(d.npi.page.pillars[key]?.title).toBeTruthy();
+        expect(d.npi.page.pillars[key]?.body).toBeTruthy();
+      }
+    }
   });
 });

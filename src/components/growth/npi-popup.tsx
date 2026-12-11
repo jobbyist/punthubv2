@@ -1,14 +1,13 @@
 import { useOnboardingQuiet } from "@/hooks/use-onboarding-quiet";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { Link, useRouterState } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRouterState } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { NpiForm } from "@/components/growth/npi-form";
 import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
-import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
 import { useConsentBannerPending, useOverlaySlot } from "@/hooks/use-overlay-slot";
 import { adsAllowedOn } from "@/lib/ads";
 import { supabase } from "@/integrations/supabase/client";
@@ -22,7 +21,6 @@ import {
   parseNpiState,
   type NpiState,
 } from "@/lib/npi";
-import { joinNpiWaitlist } from "@/lib/npi.functions";
 
 const KEY = "puntr:npi";
 
@@ -62,10 +60,6 @@ export function NpiPopup() {
   const pages = useRef(0);
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
-  const [email, setEmail] = useState("");
-  const [consent, setConsent] = useState(false);
-  const [website, setWebsite] = useState("");
-  const [status, setStatus] = useState<"idle" | "busy" | "done" | "error">("idle");
   const onboarding = useOnboardingQuiet();
   const { blocked } = useOverlaySlot(ready && !open && !onboarding);
 
@@ -98,27 +92,12 @@ export function NpiPopup() {
       if (document.body.hasAttribute("data-scroll-locked")) return;
       const s = read();
       write({ ...s, shows: s.shows + 1, lastAt: Date.now() });
-      setEmail(user?.email ?? "");
       setOpen(true);
       setReady(false);
       trackEvent("npi_popup_shown", { authenticated: Boolean(user) });
     }, 400);
     return () => window.clearTimeout(timer);
   }, [ready, open, consentPending, blocked, user]);
-
-  async function submit(event: FormEvent) {
-    event.preventDefault();
-    setStatus("busy");
-    try {
-      const r = await joinNpiWaitlist({ data: { email, consent, website } });
-      if (!r.ok) return setStatus("error");
-      write({ ...read(), joined: true });
-      setStatus("done");
-      trackEvent("npi_waitlist_joined", { authenticated: Boolean(user) });
-    } catch {
-      setStatus("error");
-    }
-  }
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -139,59 +118,13 @@ export function NpiPopup() {
         <div className="space-y-3 p-6">
           <p className="text-base font-bold">{t("npi.headline")}</p>
           <DialogDescription>{t("npi.body")}</DialogDescription>
-          {status === "done" ? (
-            <p role="status" className="bg-primary-soft p-3 text-sm font-semibold">
-              {t("npi.done")}
-            </p>
-          ) : (
-            <form onSubmit={(e) => void submit(e)} className="space-y-3">
-              <Input
-                type="email"
-                required
-                autoComplete="email"
-                aria-label={t("npi.email")}
-                placeholder={t("npi.email")}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="rounded-none"
-              />
-              <input
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden
-                className="hidden"
-                value={website}
-                onChange={(e) => setWebsite(e.target.value)}
-              />
-              <label className="flex items-start gap-2 text-xs">
-                <input
-                  type="checkbox"
-                  required
-                  checked={consent}
-                  onChange={(e) => setConsent(e.target.checked)}
-                  className="mt-0.5 accent-primary"
-                />
-                <span>
-                  {t("npi.consent")}{" "}
-                  <Link
-                    to="/privacy"
-                    className="text-primary underline"
-                    onClick={() => setOpen(false)}
-                  >
-                    {t("npi.privacy")}
-                  </Link>
-                </span>
-              </label>
-              {status === "error" && (
-                <p role="alert" className="text-xs text-destructive">
-                  {t("npi.error")}
-                </p>
-              )}
-              <Button type="submit" className="w-full rounded-none" disabled={status === "busy"}>
-                {t("npi.join")}
-              </Button>
-            </form>
-          )}
+          <NpiForm
+            source="popup"
+            initialEmail={user?.email ?? ""}
+            authenticated={Boolean(user)}
+            onJoined={() => write({ ...read(), joined: true })}
+            onNavigate={() => setOpen(false)}
+          />
           <RgNotice variant="compact" />
         </div>
       </DialogContent>

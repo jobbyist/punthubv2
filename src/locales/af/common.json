@@ -276,7 +276,53 @@
     "privacy": "Privaatheidskennisgewing",
     "join": "Sluit by die waglys aan",
     "done": "Jy is op die lys.",
-    "error": "Dit het nie gewerk nie. Probeer weer."
+    "error": "Dit het nie gewerk nie. Probeer weer.",
+    "page": {
+      "meta": {
+        "title": "NO PUNT INTENDED | Puntr",
+        "description": "NO PUNT INTENDED is Puntr se weeklikse gids oor wedkunde-geletterdheid, voorspellingsvaardigheid, data en sportkultuur. Vol. 1 verskyn Vrydag 18 Desember 2026."
+      },
+      "lead": "'n Weeklikse gids vir Suid-Afrikaanse sokkeraanhangers: hoe kanse werk, hoe om 'n voorspelling te beoordeel en hoe om sport pret te hou. Elke week 'n nuwe uitgawe.",
+      "videoLabel": "NO PUNT INTENDED-teaservideo, 12 sekondes, sonder klank. 'n Wedkansprys van 2,10 word as 'n 47,6%-kans gewys, dan word Vol. 1 vir 18 Desember aangekondig.",
+      "videoCaption": "12-sekonde-teaser. Geen klank.",
+      "vol1": {
+        "label": "Vol. 1 · Vrydag 18 Desember",
+        "title": "Odds Decoded: How Betting Odds Really Work",
+        "body": "Wat 'n prys regtig sê, hoe dit in 'n waarskynlikheid verander en wat 'n kansmaker se marge is. In gewone taal geskryf (in Engels) vir mense wat die spel wil verstaan voor hulle voorspel."
+      },
+      "form": {
+        "title": "Kry een e-pos wanneer Vol. 1 uit is"
+      },
+      "out": {
+        "title": "Vol. 1 is uit",
+        "body": "Die waglys is gesluit. Vol. 1 is gratis om in die Nuuskamer te lees.",
+        "cta": "Maak die Nuuskamer oop"
+      },
+      "pillarsTitle": "Wat elke uitgawe dek",
+      "pillars": {
+        "bettingLiteracy": {
+          "title": "Wedkunde-geletterdheid",
+          "body": "Kanse, marges en opeenhopingswedders sonder jargon verduidelik."
+        },
+        "predictionCraft": {
+          "title": "Voorspellingsvaardigheid",
+          "body": "Hoe om 'n wedstryd, 'n span en 'n reeks vorm te lees."
+        },
+        "moneyMind": {
+          "title": "Geld en gemoed",
+          "body": "Perke, gewoontes en om sport pret te hou."
+        },
+        "dataIntegrity": {
+          "title": "Data en integriteit",
+          "body": "Wat syfers wel en nie kan sê nie, en hoe om 'n bron te beoordeel."
+        },
+        "sportsCulture": {
+          "title": "Sportkultuur",
+          "body": "Die stories, wedywering en tradisies agter die uitslae."
+        }
+      },
+      "fine": "Slegs vir inligting. Niks hier is wedderadvies nie, en vorige uitslae voorspel nooit toekomstige een nie. Puntr plaas nooit wedderye nie. 18+."
+    }
   },
   "notifyMe": {
     "join": "Sluit aan by Puntr",
