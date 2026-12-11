@@ -13,6 +13,7 @@ import {
   Handshake,
   BrainCircuit,
   Flag,
+  Newspaper,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { HeroBackdrop } from "@/components/motion/hero-backdrop";
@@ -155,6 +156,7 @@ const ALSO = [
   ["referrals", Share2],
   ["fantasyArena", Swords],
   ["ambassadors", Handshake],
+  ["npi", Newspaper],
   ["apps", Smartphone],
 ] as const;
 
@@ -276,6 +278,12 @@ function Roadmap() {
             if (key === "fantasyArena")
               return (
                 <Link key={key} to="/fantasy-arena" className={className}>
+                  {content}
+                </Link>
+              );
+            if (key === "npi")
+              return (
+                <Link key={key} to="/no-punt-intended" className={className}>
                   {content}
                 </Link>
               );

@@ -276,7 +276,53 @@
     "privacy": "Privacy notice",
     "join": "Join the waiting list",
     "done": "You're on the list.",
-    "error": "That didn't work. Please try again."
+    "error": "That didn't work. Please try again.",
+    "page": {
+      "meta": {
+        "title": "NO PUNT INTENDED | Puntr",
+        "description": "NO PUNT INTENDED is Puntr's weekly guide to betting literacy, prediction craft, data and sport culture. Vol. 1 arrives on Friday 18 December 2026."
+      },
+      "lead": "A weekly guide for South African football fans: how odds work, how to judge a prediction, and how to keep sport fun. A new volume every week.",
+      "videoLabel": "NO PUNT INTENDED teaser video, 12 seconds, no sound. A betting price of 2.10 is shown as a 47.6% chance, then Vol. 1 is announced for 18 December.",
+      "videoCaption": "12-second teaser. No sound.",
+      "vol1": {
+        "label": "Vol. 1 · Friday 18 December",
+        "title": "Odds Decoded: How Betting Odds Really Work",
+        "body": "What a price really says, how it turns into a probability, and what a bookmaker's margin is. Written in plain language for people who want to understand the game before they call it."
+      },
+      "form": {
+        "title": "Get one email when Vol. 1 is out"
+      },
+      "out": {
+        "title": "Vol. 1 is out",
+        "body": "The waiting list is closed. Vol. 1 is free to read in the Newsroom.",
+        "cta": "Open the Newsroom"
+      },
+      "pillarsTitle": "What every volume covers",
+      "pillars": {
+        "bettingLiteracy": {
+          "title": "Betting literacy",
+          "body": "Odds, margins and accumulators explained without jargon."
+        },
+        "predictionCraft": {
+          "title": "Prediction craft",
+          "body": "How to read a fixture, a squad and a run of form."
+        },
+        "moneyMind": {
+          "title": "Money and mind",
+          "body": "Limits, habits and keeping sport fun."
+        },
+        "dataIntegrity": {
+          "title": "Data and integrity",
+          "body": "What the numbers can and can't tell you, and how to judge a source."
+        },
+        "sportsCulture": {
+          "title": "Sports culture",
+          "body": "The stories, rivalries and traditions behind the results."
+        }
+      },
+      "fine": "For information only. Nothing here is betting advice, and past results never predict future ones. Puntr never places bets. 18+."
+    }
   },
   "notifyMe": {
     "join": "Join Puntr",

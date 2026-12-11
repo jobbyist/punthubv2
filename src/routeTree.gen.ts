@@ -30,6 +30,7 @@ import { Route as JoinRouteImport } from './routes/join'
 import { Route as LeaderboardRouteImport } from './routes/leaderboard'
 import { Route as LeaderboardsRouteImport } from './routes/leaderboards'
 import { Route as LiveScoresRouteImport } from './routes/live-scores'
+import { Route as NoPuntIntendedRouteImport } from './routes/no-punt-intended'
 import { Route as PartnerRouteImport } from './routes/partner'
 import { Route as PracticeRouteImport } from './routes/practice'
 import { Route as PredictionsRouteImport } from './routes/predictions'
@@ -221,6 +222,11 @@ const LeaderboardsRoute = LeaderboardsRouteImport.update({
 const LiveScoresRoute = LiveScoresRouteImport.update({
   id: '/live-scores',
   path: '/live-scores',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NoPuntIntendedRoute = NoPuntIntendedRouteImport.update({
+  id: '/no-punt-intended',
+  path: '/no-punt-intended',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PartnerRoute = PartnerRouteImport.update({
@@ -691,6 +697,7 @@ export interface FileRoutesByFullPath {
   '/leaderboard': typeof LeaderboardRoute
   '/leaderboards': typeof LeaderboardsRoute
   '/live-scores': typeof LiveScoresRoute
+  '/no-punt-intended': typeof NoPuntIntendedRoute
   '/partner': typeof PartnerRoute
   '/practice': typeof PracticeRoute
   '/predictions': typeof PredictionsRoute
@@ -801,6 +808,7 @@ export interface FileRoutesByTo {
   '/leaderboard': typeof LeaderboardRoute
   '/leaderboards': typeof LeaderboardsRoute
   '/live-scores': typeof LiveScoresRoute
+  '/no-punt-intended': typeof NoPuntIntendedRoute
   '/partner': typeof PartnerRoute
   '/practice': typeof PracticeRoute
   '/predictions': typeof PredictionsRoute
@@ -912,6 +920,7 @@ export interface FileRoutesById {
   '/leaderboard': typeof LeaderboardRoute
   '/leaderboards': typeof LeaderboardsRoute
   '/live-scores': typeof LiveScoresRoute
+  '/no-punt-intended': typeof NoPuntIntendedRoute
   '/partner': typeof PartnerRoute
   '/practice': typeof PracticeRoute
   '/predictions': typeof PredictionsRoute
@@ -1024,6 +1033,7 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/leaderboards'
     | '/live-scores'
+    | '/no-punt-intended'
     | '/partner'
     | '/practice'
     | '/predictions'
@@ -1134,6 +1144,7 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/leaderboards'
     | '/live-scores'
+    | '/no-punt-intended'
     | '/partner'
     | '/practice'
     | '/predictions'
@@ -1244,6 +1255,7 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/leaderboards'
     | '/live-scores'
+    | '/no-punt-intended'
     | '/partner'
     | '/practice'
     | '/predictions'
@@ -1355,6 +1367,7 @@ export interface RootRouteChildren {
   LeaderboardRoute: typeof LeaderboardRoute
   LeaderboardsRoute: typeof LeaderboardsRoute
   LiveScoresRoute: typeof LiveScoresRoute
+  NoPuntIntendedRoute: typeof NoPuntIntendedRoute
   PartnerRoute: typeof PartnerRoute
   PracticeRoute: typeof PracticeRoute
   PredictionsRoute: typeof PredictionsRoute
@@ -1590,6 +1603,13 @@ declare module '@tanstack/react-router' {
       path: '/live-scores'
       fullPath: '/live-scores'
       preLoaderRoute: typeof LiveScoresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/no-punt-intended': {
+      id: '/no-punt-intended'
+      path: '/no-punt-intended'
+      fullPath: '/no-punt-intended'
+      preLoaderRoute: typeof NoPuntIntendedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/partner': {
@@ -2238,6 +2258,7 @@ const rootRouteChildren: RootRouteChildren = {
   LeaderboardRoute: LeaderboardRoute,
   LeaderboardsRoute: LeaderboardsRoute,
   LiveScoresRoute: LiveScoresRoute,
+  NoPuntIntendedRoute: NoPuntIntendedRoute,
   PartnerRoute: PartnerRoute,
   PracticeRoute: PracticeRoute,
   PredictionsRoute: PredictionsRoute,

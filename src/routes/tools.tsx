@@ -1,7 +1,7 @@
 import { PageArt } from "@/components/motion/page-art";
 import { useTranslation } from "react-i18next";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Bot, FileText, Wrench, ListChecks } from "lucide-react";
+import { ArrowRight, Bot, FileText, Newspaper, Wrench, ListChecks } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
@@ -126,6 +126,22 @@ function ToolsPage() {
           ))}
         </div>
         <section className="mt-7 flex flex-col gap-4 border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="flex items-start gap-3">
+            <span className="grid size-10 shrink-0 place-items-center bg-primary-soft text-primary">
+              <Newspaper className="size-5" aria-hidden />
+            </span>
+            <div>
+              <h2 className="font-bold">{t("tools.npi.title")}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">{t("tools.npi.body")}</p>
+            </div>
+          </div>
+          <Button asChild variant="outline" className="shrink-0">
+            <Link to="/no-punt-intended">
+              {t("tools.npi.cta")} <ArrowRight className="size-4" />
+            </Link>
+          </Button>
+        </section>
+        <section className="mt-4 flex flex-col gap-4 border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div>
             <h2 className="font-bold">{t("tools.pro.title")}</h2>
             <p className="mt-1 text-sm text-muted-foreground">{t("tools.pro.body")}</p>

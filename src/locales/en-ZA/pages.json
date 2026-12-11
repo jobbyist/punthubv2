@@ -111,7 +111,12 @@
       "body": "Puntr Pro (R99 a month) includes daily AI betslip reads, PUNT AI answers within fair use, advanced tipster analytics and ad-free browsing. Core community features remain free.",
       "cta": "Explore Pro"
     },
-    "fine": "Tools provide information and context for general use. AI-generated content may be incomplete or inaccurate; check important details independently. Nothing on Puntr guarantees an outcome or constitutes financial advice. 18+ only. Gamble responsibly."
+    "fine": "Tools provide information and context for general use. AI-generated content may be incomplete or inaccurate; check important details independently. Nothing on Puntr guarantees an outcome or constitutes financial advice. 18+ only. Gamble responsibly.",
+    "npi": {
+      "title": "NO PUNT INTENDED",
+      "body": "Puntr's weekly guide to odds, predictions and sport. Vol. 1 arrives on Friday 18 December.",
+      "cta": "See the series"
+    }
   },
   "bookmakers": {
     "meta": {

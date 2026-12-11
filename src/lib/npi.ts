@@ -48,3 +48,12 @@ export function npiDue(state: NpiState, now: number, path: string, adFreeRoute: 
   if (adFreeRoute || QUIET_ROUTES.test(path)) return false;
   return now - state.lastAt >= NPI_QUIET_MS;
 }
+
+/** The five editorial pillars of the series; copy lives under `npi.page.pillars.<key>` in `common`. */
+export const NPI_PILLARS = [
+  "bettingLiteracy",
+  "predictionCraft",
+  "moneyMind",
+  "dataIntegrity",
+  "sportsCulture",
+] as const;
