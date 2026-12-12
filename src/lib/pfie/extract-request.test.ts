@@ -23,3 +23,14 @@ describe("quoteScoreContradicts", () => {
     expect(quoteScoreContradicts("won 1 to 0 on 2026-12-01 at 19:00", 1, 0)).toBe(false);
   });
 });
+
+import { normalise } from "@/lib/content/validate";
+
+describe("quoteScoreContradicts on normalised quotes", () => {
+  it("still catches the en-dash case after normalise() turns dashes into hyphens", () => {
+    const q = normalise("Banyana Banyana® Ecuador Banyana Banyana® 1 – 0 FT Ecuador");
+    expect(q).toContain("1 - 0");
+    expect(quoteScoreContradicts(q, 1, 1)).toBe(true);
+    expect(quoteScoreContradicts(q, 1, 0)).toBe(false);
+  });
+});
