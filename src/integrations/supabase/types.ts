@@ -802,7 +802,9 @@ export type Database = {
           done_by: string | null
           id: string
           kind: string
+          severity: string
           sms_body: string | null
+          target_tab: string | null
           title: string
         }
         ComputedFields: never
@@ -814,7 +816,9 @@ export type Database = {
           done_by?: string | null
           id?: string
           kind: string
+          severity?: string
           sms_body?: string | null
+          target_tab?: string | null
           title: string
         }
         Update: {
@@ -825,7 +829,9 @@ export type Database = {
           done_by?: string | null
           id?: string
           kind?: string
+          severity?: string
           sms_body?: string | null
+          target_tab?: string | null
           title?: string
         }
         Relationships: [

@@ -149,6 +149,12 @@
     "empty": "The waitlist is empty. The earlier sign-ups still need importing into this project.",
     "note": "Invites are sent by the script (bun run waitlist:invite), not from here. Do not send until the attorney has agreed the approach."
   },
+  "alerts": {
+    "title_one": "{{count}} alert needs a look",
+    "title_other": "{{count}} alerts need a look",
+    "open": "Open",
+    "dismiss": "Dismiss"
+  },
   "launch": {
     "whatsapp": "WhatsApp message",
     "sms": "SMS",

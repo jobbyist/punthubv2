@@ -83,8 +83,15 @@ export const Route = createFileRoute("/api/cron/sync-results")({
             }
           }
 
+          // Priority runs also look for matches with picks still open 30 minutes after full time (alert is off
+          // until switched on in Admin > PFIE; one email per match).
+          const overdueAlerts = priority
+            ? await (await import("@/lib/pfie/settlement-alerts.server")).alertOverdueSettlements()
+            : 0;
+
           const response = {
             mode: priority ? "settlement-priority" : "standard",
+            overdueAlerts,
             ...report,
             historyIngest,
             standingsCorrections,

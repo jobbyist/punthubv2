@@ -243,3 +243,45 @@ export const adminPfieManualRecovery = createServerFn({ method: "POST" })
     if (auditError) throw new Error("Recovery dispatched but audit logging failed: " + auditError.message);
     return { ok: true };
   });
+
+/** Settlement time for the last N days (default 7) and whether the overdue alert email is on. */
+export const adminSettlementSla = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: { days?: number } | undefined) => ({
+    days: Math.min(30, Math.max(1, Math.round(Number(input?.days ?? 7)) || 7)),
+  }))
+  .handler(async ({ context, data }) => {
+    const db = await requireAdmin(context as { supabase: SupabaseClient; userId: string });
+    if (!db) return null;
+    const [{ data: rows, error }, { data: setting }] = await Promise.all([
+      db.rpc("settlement_sla", { p_days: data.days }),
+      db.from("ops_settings").select("enabled").eq("key", "settlement_overdue_alerts").maybeSingle(),
+    ]);
+    if (error) throw new Error("Could not load settlement times: " + error.message);
+    const { summariseSettlement } = await import("@/lib/pfie/settlement-sla");
+    return {
+      days: data.days,
+      alertsEnabled: Boolean((setting as { enabled?: boolean } | null)?.enabled),
+      ...summariseSettlement((rows ?? []) as import("@/lib/pfie/settlement-sla").SlaRow[], new Date()),
+    };
+  });
+
+/** Switches the overdue-settlement email to the support inbox on or off. Audited. */
+export const adminSetSettlementAlerts = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: { enabled: boolean }) => ({ enabled: input.enabled === true }))
+  .handler(async ({ context, data }) => {
+    const ctx = context as { supabase: SupabaseClient; userId: string };
+    const db = await requireAdmin(ctx);
+    if (!db) throw new Error("Admin access required.");
+    const { error } = await db
+      .from("ops_settings")
+      .update({ enabled: data.enabled, updated_at: new Date().toISOString() })
+      .eq("key", "settlement_overdue_alerts");
+    if (error) throw new Error("Could not change the alert setting: " + error.message);
+    await db.from("admin_actions").insert({
+      admin_id: ctx.userId, action: "settlement_alerts_toggle", target: "settlement_overdue_alerts",
+      detail: { enabled: data.enabled },
+    });
+    return { ok: true, enabled: data.enabled };
+  });

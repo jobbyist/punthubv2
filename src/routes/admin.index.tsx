@@ -147,7 +147,7 @@ function Admin() {
             <p className="mt-4 text-sm text-muted-foreground">{t("forbidden")}</p>
           ) : (
             <>
-              <NotificationBanner onOpenAudience={() => setTab("waitlist")} />
+              <NotificationBanner onOpenAudience={() => setTab("waitlist")} onOpenTab={setTab} />
               <Tabs
                 orientation="vertical"
                 value={tab}
