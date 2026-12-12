@@ -869,4 +869,4 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [x] Redeeming never fulfils on its own; all rewards set to require approval, admin checkbox removed.
 - [x] Emails: alert to support, "received", "approved" (with code) and "declined" (points refunded) to the member; email key `reward_redemption`.
 - [x] Terms (English and Afrikaans, 2026-12-12-reward-approval) and Rewards copy updated; legal changelog entry [attorney review].
-- [ ] Owner: approve the four email texts (screenshots), then switch on by merging.
+- [x] Owner approved the four email texts (12 Dec); migration applied and merged.
