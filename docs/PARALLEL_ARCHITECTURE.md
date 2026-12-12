@@ -208,3 +208,19 @@ PR #195's reference-price foundation stores source IDs and publisher domains sep
 
 
 **Test baseline note (22 Nov 2026):** current main reports 13 failures across four test files. PR #185 reduces this to four failures across three files; the same four failures reproduce on main. PR #195 retains the 13-failure baseline. Do not treat the full repository suite as green.
+
+## Core spend savings (12–13 Dec 2026, Job 2c)
+
+Measured over 7 days to 12 Dec (core, US$): settlement-priority Responses Low 20.40 + Search 1.64 + Extract 1.38; standard results 6.21 + 0.63; standings 3.52 + 0.59 + 0.35 (Medium); team badges 0.11. About US$5.3 a day.
+
+Implemented (settlement path and verification untouched):
+- **Stale no-pick results:** the hourly standard run re-checks a match more than 72 hours past kick-off only every 6 hours (`dueStandardResultFixtures`). Matches with open picks or duels stay on the five-minute watchdog. Estimated saving about US$0.30 a day (Ligue 1, CAF Confederation Cup, Saudi Pro League and Bafana friendlies were polled hourly because of one stale fixture each).
+- **Standings after the matchday:** a confirmed result no longer refreshes a table while other matches of that matchday are open (kicked off in the last 4 hours, or kicking off in the next 3); the table refreshes once the matchday is over, at most 6 hours after the first new result. The 12-hour refresh and forced runs are unchanged. Estimated saving about US$0.15 a day.
+
+Estimate: core from about US$5.3 a day to about US$4.6 a day (the Banyana fix of 12 Dec also ends about US$0.25 a day of hourly re-checks).
+
+Evaluated and not done:
+- Skipping Search/Extract when the ESPN feed already has a final: the feed settles on its own only when no official or trusted page states a different score; dropping those pages would remove the contradiction check, which loosens verification.
+- Re-checking finalised matches: already not done; only `scheduled`/`live` fixtures are targets.
+- Reusing search results across competitions: queries are competition-specific; identical requests are already served from `parallelCache`.
+- Routing PFIE calls to the aux family: an accounting move with no saving.

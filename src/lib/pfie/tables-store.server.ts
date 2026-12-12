@@ -4,7 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
 import { completedMatchCounts, dedupeCompletedMatches, type CompletedMatchEvidence } from "./history";
-import type { SyncStatusRow, TablesStore } from "./tables";
+import { MATCHDAY_OPEN_AHEAD_MS, MATCHDAY_OPEN_BEHIND_MS, type SyncStatusRow, type TablesStore } from "./tables";
 import type { StandingRow } from "./standings";
 
 import { displayTeamName } from "./teams";
@@ -69,6 +69,17 @@ export function createTablesStore(): TablesStore {
           Math.max(out.get(r.competition) ?? 0, Date.parse(r.kickoff_at) + 110 * 60_000),
         );
       return out;
+    },
+    async matchdayInProgress(now) {
+      const { data, error } = await db
+        .from("fixtures")
+        .select("competition")
+        .in("status", ["scheduled", "live"])
+        .gte("kickoff_at", new Date(now.getTime() - MATCHDAY_OPEN_BEHIND_MS).toISOString())
+        .lte("kickoff_at", new Date(now.getTime() + MATCHDAY_OPEN_AHEAD_MS).toISOString())
+        .limit(500);
+      if (error) throw new Error(`fixtures: ${error.message}`);
+      return new Set(((data ?? []) as { competition: string }[]).map((r) => r.competition));
     },
     async finishedFixtureCount(competition, from, to) {
       const { count, error } = await db

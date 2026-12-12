@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import type { SportsProvider } from "./provider";
 import {
+  dueStandardResultFixtures,
   RESULTS_LOOKBACK_DAYS,
   PRIORITY_RESULTS_LOOKBACK_HOURS,
   RESULTS_TARGET_FIXTURE_LIMIT,
@@ -313,4 +314,20 @@ describe("syncResults lookback", () => {
     expect(received?.force).toBeUndefined();
   });
 
+});
+
+describe("dueStandardResultFixtures", () => {
+  const fx = (kickoffAt: string) => ({ kickoffAt });
+  const fresh = fx("2026-12-12T15:00:00Z");
+  const stale = fx("2026-12-08T15:00:00Z");
+  it("skips matches more than 72 hours old outside the six-hourly slot", () => {
+    expect(dueStandardResultFixtures([fresh, stale], new Date("2026-12-12T19:37:00Z"))).toEqual([fresh]);
+  });
+  it("includes them every six hours", () => {
+    expect(dueStandardResultFixtures([fresh, stale], new Date("2026-12-12T18:37:00Z"))).toEqual([fresh, stale]);
+  });
+  it("keeps a match exactly 72 hours old", () => {
+    const edge = fx("2026-12-09T19:37:00Z");
+    expect(dueStandardResultFixtures([edge], new Date("2026-12-12T19:37:00Z"))).toEqual([edge]);
+  });
 });

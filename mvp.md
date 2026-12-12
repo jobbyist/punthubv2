@@ -921,8 +921,9 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 
 ### 12–13 December 2026: Parallel budget, backoff alerts and spend savings (Platform Updates 1107–1110)
 
+- [ ] Owner: apply migration 20261212230000 (PR #655 merged; the database tool asked for an approval nobody could give overnight). Until then the general core lane stays blocked to 1 January.
 - [x] Monthly ceilings by measured use: core US$150, aux US$10, newsroom US$12, synthetic US$28 (sum US$200; owner 12 Dec). US$200 hard stop unchanged. The month-long block on the general core lane (hit 12 Dec 19:37 UTC at US$50) lifted and archived (`api_provider_backoff_archive`).
 - [ ] Owner: decide before early January whether US$200 is monthly or cumulative to 31 Mar 2027 (at about US$5 a day the cumulative cap is reached around 5 January; general traffic stops at US$175).
-- [ ] Budget backoffs visible in Admin > PFIE, `pfie_budget_backoff` admin alert (80% of a ceiling or a backoff)
-- [ ] Core spend savings (stale no-pick results, standings mid-matchday), with before/after estimates
+- [x] Budget backoffs visible in Admin > PFIE (family vs ceiling, reason, family/provider, lane, ends at); `pfie_budget_backoff` admin alert at 80% of a ceiling or when a backoff starts, cleared when it ends (five-minute watchdog, no provider call)
+- [x] Core spend savings: stale no-pick results every 6 h after 72 h; standings wait for the matchday to finish (max 6 h). Estimate about US$5.3 a day down to about US$4.6 (see docs/PARALLEL_ARCHITECTURE.md)
 - [ ] PFIE leftovers: Chinese Taipei v Banyana, phantom/duplicate fixtures, late-graded picks note (draft), overdue email wording (draft, setting off)

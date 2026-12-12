@@ -1318,6 +1318,24 @@ describe("scheduling", () => {
     expect(standingsDue(backoff, undefined, now, 12)).toBe(false);
     expect(standingsDue(backoff, undefined, now, 12, true)).toBe(true);
   });
+  it("waits for the rest of the matchday before a result-triggered refresh, for at most six hours", () => {
+    const fresh = s({
+      lastSuccessAt: "2026-11-14T20:10:00Z",
+      lastAttemptAt: "2026-11-14T20:10:00Z",
+    });
+    const justFinished = Date.parse("2026-11-15T01:00:00Z");
+    // Other matches of the matchday still open: wait.
+    expect(standingsDue(fresh, justFinished, now, 12, false, true)).toBe(false);
+    // Matchday over: refresh once.
+    expect(standingsDue(fresh, justFinished, now, 12, false, false)).toBe(true);
+    // A result waiting six hours or more refreshes even mid-matchday.
+    const old = s({ lastSuccessAt: "2026-11-14T16:00:00Z", lastAttemptAt: "2026-11-14T16:00:00Z" });
+    expect(standingsDue(old, Date.parse("2026-11-14T19:00:00Z"), now, 12, false, true)).toBe(true);
+    // The 12-hour refresh and forced runs are unaffected.
+    const due12h = s({ lastSuccessAt: "2026-11-14T14:10:00Z", lastAttemptAt: "2026-11-14T14:10:00Z" });
+    expect(standingsDue(due12h, undefined, now, 12, false, true)).toBe(true);
+    expect(standingsDue(fresh, justFinished, now, 12, true, true)).toBe(true);
+  });
 });
 
 describe("seasonWindows", () => {

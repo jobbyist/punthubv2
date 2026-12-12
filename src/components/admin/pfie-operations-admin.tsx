@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
 import { adminPfieOperations, adminPfieRunNow } from "@/lib/admin-pfie-operations.functions";
 import { formatDateTime } from "@/lib/format";
+import { PfieBudgetPanel } from "./pfie-budget-panel";
 import { SettlementTimePanel } from "./settlement-time-panel";
 
 const panel = "card-surface p-5";
@@ -37,6 +38,7 @@ export function PfieOperationsTab() {
   return (
     <div className="space-y-5">
       <SettlementTimePanel />
+      <PfieBudgetPanel />
       <section className={panel}>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>

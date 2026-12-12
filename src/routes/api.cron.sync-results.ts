@@ -88,10 +88,15 @@ export const Route = createFileRoute("/api/cron/sync-results")({
           const overdueAlerts = priority
             ? await (await import("@/lib/pfie/settlement-alerts.server")).alertOverdueSettlements()
             : 0;
+          // Budget visibility (owner, 12 Dec 2026): database reads only, no provider call.
+          const budgetAlerts = priority
+            ? await (await import("@/lib/pfie/budget-alerts.server")).alertBudgetBackoffs()
+            : 0;
 
           const response = {
             mode: priority ? "settlement-priority" : "standard",
             overdueAlerts,
+            budgetAlerts,
             ...report,
             historyIngest,
             standingsCorrections,
