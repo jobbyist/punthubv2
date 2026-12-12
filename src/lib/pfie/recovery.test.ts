@@ -237,7 +237,7 @@ describe("fast settlement from a scoreboard feed (owner, 12 Dec 2026)", () => {
       [raw({}), raw({ source: 2, status: "postponed", homeScore: null, awayScore: null, quote: "Lecce v Sassuolo postponed" })],
       [feed, sky],
     );
-    expect(d.status).not.toBe("finished");
+    expect(d).toMatchObject({ statusVerdict: "disputed", status: "scheduled", homeScore: null });
   });
 
   it("matches the feed's club names to stored ones (Neom SC / NEOM)", () => {

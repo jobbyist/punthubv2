@@ -360,8 +360,8 @@ export function validateObservations(
       kickoffUtc,
       ...(kickoffCandidates?.length ? { kickoffCandidates } : {}),
       ...(kickoffInferred ? { kickoffInferred: true as const } : {}),
+      // Any structured feed (via "api"), whatever its domain: the line-by-line check is what makes it a feed final.
       ...(source.via === "api" &&
-      source.domain === "espn.com" &&
       o.status === "finished" &&
       !placeholderScore &&
       o.homeScore !== null &&

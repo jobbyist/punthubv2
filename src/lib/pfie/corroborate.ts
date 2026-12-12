@@ -68,6 +68,9 @@ function decide<T>(
   const trusted = agree(eligible.filter((v) => v.tier === "trusted"));
   // Fast settlement (owner, 12 Dec 2026): a final printed by a structured scoreboard feed, checked in code, settles
   // on its own when no official or trusted source states a different score. Any disagreement is still a dispute.
+  // Publisher identity (publisherKey in agree) only decides whether sources agree. The feed check below matches on
+  // the observation's own feedFinal flag and value, never on its domain, so a feed served from another host still
+  // settles, and a feed final that differs from what trusted sources agree on never does.
   if (
     options.feedSettles &&
     trusted?.verdict === "single_source" &&
