@@ -135,6 +135,14 @@ const ALIASES: Record<string, string> = {
   "al qadisiya": "al qadsiah",
   "al hazm": "al hazem",
   "sportif sfaxien": "cs sfaxien",
+  // Duplicate fixtures found on 12 Dec 2026 under spellings not yet listed above (owner-approved fix).
+  // "AS FAR" loses its "AS" prefix as a publisher code, leaving "far".
+  far: "royal armed forces",
+  "ahli tripoli": "al ahli tripoli",
+  "stade brestois 29": "brest",
+  "stade brestois": "brest",
+  "hapoel be er sheva": "hapoel beer sheva",
+  "bafana bafana": "south africa",
 };
 
 export function normaliseTeam(name: string): string {
