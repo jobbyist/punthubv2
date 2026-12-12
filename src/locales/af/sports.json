@@ -28,7 +28,7 @@
       "metaDescription": "Sokker is Puntr se bekendstellingsport: Betway Premiership, EPL, Champions League en meer. Sluit keuses voor die afskop, word outomaties gegradeer en bou 'n geverifieerde rekord.",
       "intro": "Sokker is Suid-Afrika se sport waarna die meeste gekyk word en Puntr se bekendstellingsport. Elke keuse word met die afskop gesluit, outomaties volgens die eindtelling gegradeer en by 'n openbare rekord gevoeg.",
       "sa": "Van Soweto-derby's tussen Kaizer Chiefs en Orlando Pirates tot Mamelodi Sundowns se oorheersing in die Betway Premiership en Bafana Bafana se kwalifiserende wedstryde: sokker vul naweke regoor die land. Suid-Afrikaanse aanhangers volg die Premier League en die Champions League net so noukeurig soos die plaaslike spel.",
-      "engine": "Puntr haal wedstryde en uitslae by 'n gelisensieerde sportdataverskaffer, sodat elke wedstryd eg is en elke keuse op dieselfde manier gegradeer word. Bo en behalwe gemeenskapskeuses sal Puntr se sportintelligensie-enjin 'n algoritmiese lesing vir elke wedstryd byvoeg: vorm, kop-aan-kop-rekords en 'n vertrouetelling, in eenvoudige taal verduidelik.",
+      "engine": "Wedstryde, uitslae en puntelyste kom van PFIE, Puntr se eie sokker-enjin. Dit lees amptelike kompetisiewerwe en betroubare uitgewers, en gewone kode publiseer 'n feit slegs wanneer 'n amptelike bron of twee onafhanklike bronne saamstem, of, vir 'n eindtelling, wanneer 'n sportdatavoer dit toon en geen ander bron dit weerspreek nie. KI besluit nooit 'n telling nie.",
       "competitions": [
         "Betway Premiership (PSL)",
         "English Premier League",
@@ -279,7 +279,7 @@
         },
         {
           "title": "Valideer",
-          "body": "Gewone kode kontroleer spanne, datums, afskoptye en tellings. 'n Feit word slegs gepubliseer wanneer 'n amptelike bron of twee onafhanklike bronne saamstem."
+          "body": "Gewone kode kontroleer spanne, datums, afskoptye en tellings. 'n Feit word slegs gepubliseer wanneer 'n amptelike bron of twee onafhanklike bronne saamstem, of, vir 'n eindtelling, wanneer 'n sportdatavoer dit toon en geen ander bron dit weerspreek nie."
         },
         {
           "title": "Gradeer",
@@ -297,7 +297,7 @@
         },
         {
           "q": "Waar kom Puntr se wedstryde en uitslae vandaan?",
-          "a": "Van PFIE, Puntr se eie enjin. Dit lees amptelike kompetisiewerwe en betroubare uitgewers en publiseer 'n feit slegs wanneer 'n amptelike bron of twee onafhanklike bronne saamstem."
+          "a": "Van PFIE, Puntr se eie enjin. Dit lees amptelike kompetisiewerwe en betroubare uitgewers en publiseer 'n feit slegs wanneer 'n amptelike bron of twee onafhanklike bronne saamstem, of, vir 'n eindtelling, wanneer 'n sportdatavoer dit toon en geen ander bron dit weerspreek nie."
         },
         {
           "q": "Wys Puntr regstreekse tellings of kansvergelyking?",

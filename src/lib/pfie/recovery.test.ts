@@ -177,3 +177,75 @@ describe("national team names", () => {
     expect(normaliseTeam("South Africa")).not.toBe(normaliseTeam("Banyana Banyana"));
   });
 });
+
+describe("fast settlement from a scoreboard feed (owner, 12 Dec 2026)", () => {
+  const now = new Date("2026-12-12T19:30:00Z");
+  const win = { from: new Date("2026-12-12T00:00:00Z"), to: now, now };
+  const feedText = [
+    "# ESPN scoreboard. Kick-off times are UTC.",
+    "Kick-off | Match | Status",
+    "2026-12-12 12:40 UTC | Neom SC 0-0 Al Taawoun | Full time (FT)",
+    "2026-12-12 17:00 UTC | Lecce 0-1 Sassuolo | Full time (FT)",
+  ].join("\n");
+  const feed: PfieSource = { index: 1, url: "https://site.api.espn.com/x", domain: "espn.com", tier: "trusted", text: feedText, via: "api" };
+  const page = (index: number, domain: string, tier: PfieSource["tier"], text: string): PfieSource => ({
+    index, url: `https://${domain}/r`, domain, tier, text,
+  });
+  const raw = (o: Partial<RawObservation>): RawObservation => ({
+    source: 1, home: "Lecce", away: "Sassuolo", date: "2026-12-12", time: "17:00", tz: "UTC",
+    status: "finished", homeScore: 0, awayScore: 1, quote: "2026-12-12 17:00 UTC | Lecce 0-1 Sassuolo | Full time (FT)", ...o,
+  });
+  const known = [{ providerRef: "seriea:2026:lecce:sassuolo", home: "Lecce", away: "Sassuolo", kickoffAt: "2026-12-12T17:00:00.000Z", status: "scheduled" as const }];
+  const decideWith = (rawObs: RawObservation[], sources: PfieSource[]) =>
+    corroborate({
+      competitionKey: "seriea",
+      season: 2026,
+      observations: validateObservations(rawObs, sources, win).accepted,
+      known,
+    }).decisions[0]!;
+
+  it("settles a final the feed prints, with no second source", () => {
+    expect(decideWith([raw({})], [feed])).toMatchObject({ status: "finished", homeScore: 0, awayScore: 1, statusVerdict: "verified", publish: true });
+  });
+
+  it("does not trust the model's reading of the feed: a swapped score is not a feed final", () => {
+    const accepted = validateObservations([raw({ homeScore: 1, awayScore: 0, quote: "Lecce 0-1 Sassuolo" })], [feed], win).accepted;
+    expect(accepted.every((o) => !o.feedFinal)).toBe(true);
+  });
+
+  it("is a dispute when a trusted publisher prints a different score", () => {
+    const bbc = page(2, "bbc.com", "trusted", "Lecce 1-1 Sassuolo full time Serie A 12 December 2026 17:00 UTC");
+    const d = decideWith([raw({}), raw({ source: 2, homeScore: 1, awayScore: 1, quote: "Lecce 1-1 Sassuolo full time" })], [feed, bbc]);
+    expect(d).toMatchObject({ status: "scheduled", statusVerdict: "disputed", homeScore: null });
+  });
+
+  it("gives way to the official site", () => {
+    const official = page(2, "legaseriea.it", "official", "Lecce 1-1 Sassuolo full time Serie A 12 December 2026 17:00 UTC");
+    const d = decideWith([raw({}), raw({ source: 2, homeScore: 1, awayScore: 1, quote: "Lecce 1-1 Sassuolo full time" })], [feed, official]);
+    expect(d).toMatchObject({ status: "finished", homeScore: 1, awayScore: 1 });
+  });
+
+  it("does not let an ordinary single trusted page settle", () => {
+    const sky = page(1, "skysports.com", "trusted", "Lecce 0-1 Sassuolo full time Serie A 12 December 2026 17:00 UTC");
+    const d = decideWith([raw({ quote: "Lecce 0-1 Sassuolo full time" })], [sky]);
+    expect(d).toMatchObject({ statusVerdict: "single_source", status: "scheduled" });
+  });
+
+  it("is a dispute when another source reports the match postponed", () => {
+    const sky = page(2, "skysports.com", "trusted", "Lecce v Sassuolo postponed Serie A 12 December 2026 17:00 UTC");
+    const d = decideWith(
+      [raw({}), raw({ source: 2, status: "postponed", homeScore: null, awayScore: null, quote: "Lecce v Sassuolo postponed" })],
+      [feed, sky],
+    );
+    expect(d).toMatchObject({ statusVerdict: "disputed", status: "scheduled", homeScore: null });
+  });
+
+  it("matches the feed's club names to stored ones (Neom SC / NEOM)", () => {
+    const accepted = validateObservations(
+      [raw({ home: "NEOM", away: "Al Taawoun", homeScore: 0, awayScore: 0, time: "12:40", quote: "2026-12-12 12:40 UTC | Neom SC 0-0 Al Taawoun | Full time (FT)" })],
+      [feed],
+      win,
+    ).accepted;
+    expect(accepted[0]?.feedFinal).toBe(true);
+  });
+});

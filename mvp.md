@@ -52,6 +52,12 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 12 December 2026: fast settlement from the scoreboard feed (Platform Updates 1030)
+
+- [x] Owner decision: a final score printed by ESPN's scoreboard feed (checked line by line in code) settles on its own unless an official or trusted source gives a different score or the match is reported postponed. Kick-offs and tables keep the two-source rule.
+- [x] Member copy (How it works, Results, Predictions, Sports; en-ZA and af) and legal changelog updated [attorney review]
+- [ ] Owner merge, deploy; confirm NEOM v Al Taawoun and Lecce v Sassuolo settle
+
 ### 12 December 2026: scoreboard source and club-name fixes (Platform Updates 1020)
 
 - [x] Root cause of slow results: after full time, search still returned previews, fixture-list PDFs and betting previews, so no final could verify. Results and fixtures runs now also read ESPN's scoreboard (one trusted publisher; the official site or a second trusted publisher must still agree). In-play matches are left out.

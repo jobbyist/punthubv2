@@ -13,6 +13,10 @@
  *   in the league's home zone) never decides on its own, not even for the official site: it is verified only when a
  *   second, different site gives the same instant (inferred or as a zone-less candidate), or it confirms a time
  *   another site printed with a zone.
+ * - Exception for speed (owner, 12 Dec 2026): a FINAL SCORE printed by a structured scoreboard feed (ESPN's API,
+ *   matched line by line in code, see espn.ts) is verified on its own when no official or trusted source states a
+ *   different score and nobody reports the match postponed, abandoned or cancelled. Kick-off times and
+ *   postponements still need the usual rule.
  * - Sites that disagree (and no official statement) make the fact disputed. Disputed and single-source facts are
  *   kept in the audit tables and never reach public.fixtures.
  */
@@ -41,10 +45,13 @@ function agree<T>(values: { value: T; domain: string }[]): { value: T; verdict: 
 function decide<T>(
   observations: Observation[],
   pick: (o: Observation) => T | null,
+  options: { feedSettles?: boolean } = {},
 ): { value: T; verdict: Verdict } | null {
   const stated = observations
-    .map((o) => ({ value: pick(o), domain: o.domain, tier: o.tier }))
-    .filter((v): v is { value: T; domain: string; tier: Observation["tier"] } => v.value !== null);
+    .map((o) => ({ value: pick(o), domain: o.domain, tier: o.tier, feed: o.feedFinal === true }))
+    .filter(
+      (v): v is { value: T; domain: string; tier: Observation["tier"]; feed: boolean } => v.value !== null,
+    );
   // "Other" sources are useful for discovery and audit, but never count as verification.
   const eligible = stated.filter((v) => v.tier !== "other");
   const official = eligible.filter((v) => v.tier === "official");
@@ -58,7 +65,20 @@ function decide<T>(
       }
     );
   }
-  return agree(eligible.filter((v) => v.tier === "trusted"));
+  const trusted = agree(eligible.filter((v) => v.tier === "trusted"));
+  // Fast settlement (owner, 12 Dec 2026): a final printed by a structured scoreboard feed, checked in code, settles
+  // on its own when no official or trusted source states a different score. Any disagreement is still a dispute.
+  // Publisher identity (publisherKey in agree) only decides whether sources agree. The feed check below matches on
+  // the observation's own feedFinal flag and value, never on its domain, so a feed served from another host still
+  // settles, and a feed final that differs from what trusted sources agree on never does.
+  if (
+    options.feedSettles &&
+    trusted?.verdict === "single_source" &&
+    eligible.some((v) => v.feed && JSON.stringify(v.value) === JSON.stringify(trusted.value))
+  ) {
+    return { value: trusted.value, verdict: "verified" };
+  }
+  return trusted;
 }
 
 export function corroborate(input: {
@@ -178,6 +198,7 @@ export function corroborate(input: {
     const final = decide(
       c.observations.filter((o) => o.status === "finished"),
       (o) => (o.homeScore !== null && o.awayScore !== null ? [o.homeScore, o.awayScore] : null),
+      { feedSettles: true },
     );
     const off = decide(
       c.observations.filter((o) => ["postponed", "abandoned", "cancelled"].includes(o.status)),

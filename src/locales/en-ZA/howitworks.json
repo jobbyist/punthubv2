@@ -64,7 +64,7 @@
       "r2": "Won: you gain (odds - 1) units. Example: 2.10 gives +1.10 units.",
       "r3": "Lost: you lose 1 unit.",
       "r4": "Void: 0 units. This covers a match that is postponed, abandoned or cancelled.",
-      "r5": "Picks are graded from a verified full-time result, confirmed by the competition's official site or two independent sports sources.",
+      "r5": "Picks are graded from a verified full-time result, confirmed by the competition's official site, two independent sports sources, or a sports data feed that no other source contradicts.",
       "r6": "If a result is corrected, the correction is logged as a new entry. The earlier entry is never overwritten."
     }
   },
