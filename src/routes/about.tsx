@@ -770,7 +770,7 @@ function About() {
         </motion.section>
       </div>
 
-      {/* Launch and Founding Member offer */}
+      {/* Launch and the Annual Pass */}
       <section className="puntr-reveal border-t border-border bg-background">
         <div className="mx-auto max-w-[900px] px-4 py-16 text-center sm:px-6">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">

@@ -1,21 +1,12 @@
 {
   "meta": {
-    "title": "Pricing | Free for Founding Members, Pay-As-You-Go and Puntr Pro",
+    "title": "Pricing | Free to join, Pay-As-You-Go and Puntr Pro",
     "description": "Puntr is free to join. Optional Pay-As-You-Go credits and Puntr Pro add deeper sports analysis, advanced Tipster tools and Tipster Support extras.",
-    "ogTitle": "Puntr pricing: free for Founding Members",
+    "ogTitle": "Puntr pricing: free to join",
     "ogDescription": "Posting, voting and the leaderboard are always free."
   },
   "title": "Pricing",
   "subtitle": "Start free. Add Pay-As-You-Go credits or Puntr Pro when you want more.",
-  "founding": {
-    "badge": "Open now",
-    "title": "Your place in the founding community",
-    "spots": "100 spots. No card needed.",
-    "f1": "A permanent Founding badge, numbered #1 to #100",
-    "f2": "Full access to posting, your record and the weekly leaderboard from go-live on 1 December 2026",
-    "f3": "30 free Pay-As-You-Go credits on the 1st of every month, from 1 December 2026. PUNT AI uses 3 of them per answer or match write-up.",
-    "cta": "Claim a Founding spot"
-  },
   "never": "Paying never buys points, a higher ranking or prize eligibility. Verified Tipsters who unlock Tipster Support may receive PuntPoints from members who back them.",
   "faq": {
     "title": "Pricing questions",
@@ -68,7 +59,7 @@
     "was": "R1,188 at R99/month",
     "saving": "Save R889 · 75% less",
     "fine": "Reserving is free on Puntr. We then email you a secure PayFast link: pay the R299 within 48 hours to confirm your place, or the reservation lapses and the place is released.",
-    "cta": "Create an account & reserve"
+    "cta": "Reserve your Annual Pass"
   },
   "referral": {
     "eyebrow": "Refer & earn",

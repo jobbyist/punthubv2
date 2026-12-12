@@ -285,7 +285,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 5 December 2026 (version 2026-12-05-signup). Draft pending
+          <strong>Last updated:</strong> 13 December 2026 (version 2026-12-13-founding-closed). Draft pending
           attorney review.
         </p>
 
@@ -373,7 +373,9 @@ function Privacy() {
             4. Early access, launch messages and marketing
           </h2>
           <p>
-            If you asked for early access, we hold your name, email, optional phone number and
+            Founding Member sign-ups and the early-access list closed on 1 December 2026, and we no
+            longer take new early-access requests. If you asked for early access before then, we
+            hold your name, email, optional phone number and
             whether you ticked marketing. We send a short series of emails around the launch: one
             when Founding Member sign-ups open (2 November 2026) and, if you have not yet signed up,
             up to two reminders. Every email has an unsubscribe link. The reminders go only to
@@ -394,8 +396,8 @@ function Privacy() {
             review]
           </p>
           <p className="mt-3">
-            If you join as a Founding Member and ticked marketing, we also send you one welcome
-            email from the Founder shortly after you sign up, and we record that it was sent. For
+            If you joined as a Founding Member and ticked marketing, we also sent you one welcome
+            email from the Founder shortly after you signed up, and we recorded that it was sent. For
             any paid feature, we store the account and order or subscription identifiers, payment
             reference, amount, status and relevant purchase or renewal dates. PayFast by Network
             receives your payment details directly; we do not see or store your full card or bank

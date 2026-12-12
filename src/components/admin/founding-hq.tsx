@@ -721,11 +721,11 @@ export function FoundingHqPage() {
         <span>Private workspace · Puntr administrators only · Data saved to Supabase</span>
         <a
           className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
-          href="https://puntr.co.za/founding"
+          href="https://puntr.co.za/pricing"
           target="_blank"
           rel="noreferrer"
         >
-          Open public Founding page <ArrowUpRight className="size-3.5" />
+          Open public Pricing page <ArrowUpRight className="size-3.5" />
         </a>
       </div>
 

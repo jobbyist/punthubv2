@@ -7,7 +7,7 @@ const base = { title: "Hello members", message: "Practice Mode season 2 starts t
 
 describe("cleanTargetUrl", () => {
   it("keeps in-app paths and turns puntr.co.za links into paths", () => {
-    expect(cleanTargetUrl("/founding#annual-pass")).toBe("/founding#annual-pass");
+    expect(cleanTargetUrl("/pricing#annual-pass")).toBe("/pricing#annual-pass");
     expect(cleanTargetUrl("https://puntr.co.za/practice?x=1")).toBe("/practice?x=1");
     expect(cleanTargetUrl("https://www.instagram.com/puntr")).toBe(
       "https://www.instagram.com/puntr",

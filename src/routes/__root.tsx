@@ -42,7 +42,6 @@ import { ProductTour } from "@/components/onboarding/product-tour";
 import { RouteProgress } from "@/components/motion/route-progress";
 import { RoutePrefetcher } from "@/components/motion/route-prefetcher";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
-import { LiveCopy } from "@/components/live-copy";
 import { LocaleProvider } from "@/lib/i18n/provider";
 import { detectLocale, detectLocaleOnClient } from "@/lib/i18n/locale";
 import { DEFAULT_LOCALE, type LocaleCode } from "@/locales/config";
@@ -254,7 +253,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                   "@type": "Offer",
                   price: "0",
                   priceCurrency: "ZAR",
-                  description: "Free during the Founding 100 launch",
+                  description: "Free to join",
                 },
               },
             ],
@@ -326,7 +325,6 @@ function RootComponent() {
             <RoutePrefetcher />
             <MfaGate />
             <div className="puntr-app-frame flex min-h-dvh flex-col">
-              <LiveCopy />
               <ContextAwareTopStrip />
               <SiteHeader />
               <SecurityPrompt />

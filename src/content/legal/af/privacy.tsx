@@ -256,7 +256,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 5 Desember 2026 (weergawe 2026-12-05-signup). Konsep wat
+          <strong>Laas bygewerk:</strong> 13 Desember 2026 (weergawe 2026-12-13-founding-closed). Konsep wat
           op hersiening deur 'n prokureur wag.
         </p>
 
@@ -345,7 +345,9 @@ export function PrivacyAf() {
             4. Vroeë toegang, bekendstellingsboodskappe en bemarking
           </h2>
           <p>
-            As jy vir vroeë toegang gevra het, hou ons jou naam, e-pos, opsionele telefoonnommer en
+            Registrasie vir stigterslede en die vroeë-toegangslys het op 1 Desember 2026 gesluit,
+            en ons neem nie meer nuwe versoeke vir vroeë toegang nie. As jy voor daardie datum vir
+            vroeë toegang gevra het, hou ons jou naam, e-pos, opsionele telefoonnommer en
             of jy bemarking gemerk het. Ons stuur 'n kort reeks e-posse rondom die bekendstelling:
             een wanneer registrasie vir stigterslede oopmaak (2 November 2026) en, as jy nog nie
             geregistreer het nie, tot twee herinneringe. Elke e-pos het 'n uitteken-skakel. Die
@@ -367,9 +369,9 @@ export function PrivacyAf() {
             herhaal nie. [attorney review]
           </p>
           <p className="mt-3">
-            As jy as stigterslid aansluit en bemarking gemerk het, stuur ons jou ook kort nadat jy
-            geregistreer het een verwelkomings-e-pos van die stigter, en ons teken aan dat dit
-            gestuur is. As jy die beperkte Stigters-jaarpas opeis, stoor ons jou rekening-ID,
+            As jy as stigterslid aangesluit en bemarking gemerk het, het ons jou ook kort nadat jy
+            geregistreer het een verwelkomings-e-pos van die stigter gestuur, en ons het aangeteken
+            dat dit gestuur is. As jy die beperkte Jaarpas opeis, stoor ons jou rekening-ID,
             wanneer jy dit opgeëis het, hoe lank jou plek gehou word, en sodra jy betaal, die
             betaalverwysing, bedrag, status en datum. PayFast by Network ontvang jou
             betaalbesonderhede direk; ons sien of stoor nie jou volle kaart- of bankbesonderhede

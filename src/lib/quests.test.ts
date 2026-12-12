@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 
 import {
   KICKOFF_QUESTS,
+  KICKOFF_REFRESH_EVENT,
   profileCompletion,
   splitKickoff,
+  subscribeKickoffRefresh,
   summariseQuests,
   type Quest,
 } from "./quests";
@@ -82,5 +84,35 @@ describe("splitKickoff", () => {
     expect(kickoff.map((row) => row.code)).toEqual(["follow_team"]);
     expect(other.map((row) => row.code)).toEqual(["follow_x", "complete_profile"]);
     expect(KICKOFF_QUESTS.map((quest) => quest.code)).not.toContain("complete_profile");
+  });
+});
+
+describe("Kickoff Quest: cast a duel vote", () => {
+  it("sends members to the Live duels, the only tab where votes are taken", () => {
+    const vote = KICKOFF_QUESTS.find((quest) => quest.code === "duel_vote");
+    expect(vote).toMatchObject({ href: "/duels", search: { scope: "live" } });
+  });
+
+  it("re-checks progress on the refresh event, on focus and when the page becomes visible", () => {
+    const win = new EventTarget();
+    const doc = Object.assign(new EventTarget(), { visibilityState: "hidden" });
+    let calls = 0;
+    const unsubscribe = subscribeKickoffRefresh(win, doc, () => calls++);
+
+    win.dispatchEvent(new Event(KICKOFF_REFRESH_EVENT));
+    win.dispatchEvent(new Event("focus"));
+    win.dispatchEvent(new Event("pageshow"));
+    doc.dispatchEvent(new Event("visibilitychange")); // still hidden: no check
+    expect(calls).toBe(3);
+
+    doc.visibilityState = "visible";
+    doc.dispatchEvent(new Event("visibilitychange"));
+    expect(calls).toBe(4);
+
+    unsubscribe();
+    win.dispatchEvent(new Event(KICKOFF_REFRESH_EVENT));
+    win.dispatchEvent(new Event("focus"));
+    doc.dispatchEvent(new Event("visibilitychange"));
+    expect(calls).toBe(4);
   });
 });

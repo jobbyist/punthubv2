@@ -1,5 +1,5 @@
 /**
- * Admin > Annual Pass: Founding Annual Pass claims and bank-transfer (EFT) payments recorded by hand.
+ * Admin > Annual Pass: Annual Pass claims and bank-transfer (EFT) payments recorded by hand.
  * Every function re-checks is_admin() on the server and logs to admin_actions.
  */
 import { createServerFn } from "@tanstack/react-start";

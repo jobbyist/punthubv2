@@ -63,7 +63,7 @@ const NICKNAMES: Record<string, string[]> = {
 };
 
 /** Pages members look for most. Titles come from nav.search.pages.<key>; keywords stay English synonyms. */
-const PAGES: {
+export const SEARCH_PAGES: {
   key: string;
   to: string;
   keywords: string[];
@@ -108,9 +108,9 @@ const PAGES: {
     keywords: ["coming soon", "rugby", "basketball", "tennis", "cricket"],
   },
   {
-    key: "founding",
-    to: "/founding",
-    keywords: ["founding member", "early access", "annual pass"],
+    key: "pricing",
+    to: "/pricing",
+    keywords: ["pricing", "annual pass", "puntr pro", "credits", "pay as you go"],
     guest: true,
   },
   {
@@ -223,7 +223,7 @@ export function SiteSearch() {
   }, [open]);
 
   const items = useMemo<SearchItem[]>(() => {
-    const pages: SearchItem[] = PAGES.filter((p) =>
+    const pages: SearchItem[] = SEARCH_PAGES.filter((p) =>
       p.signedIn ? isSignedIn : p.guest ? !isSignedIn : true,
     ).map((p) => ({
       id: p.key,

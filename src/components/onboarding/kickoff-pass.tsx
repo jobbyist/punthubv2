@@ -13,7 +13,7 @@ import { points } from "@/lib/format";
 import { notifyPointsChanged } from "@/lib/rewards-data";
 import { assignOnboardingVariant, type OnboardingVariant } from "@/lib/ab-testing";
 import { trackEvent } from "@/lib/analytics";
-import { KICKOFF_QUESTS, type KickoffQuestCode } from "@/lib/quests";
+import { KICKOFF_QUESTS, subscribeKickoffRefresh, type KickoffQuestCode } from "@/lib/quests";
 
 export type QuestCode = KickoffQuestCode;
 const QUESTS = KICKOFF_QUESTS;
@@ -83,7 +83,7 @@ export function KickoffPass({
     }
     void refresh();
     const onRefresh = () => void refresh();
-    window.addEventListener("puntr:kickoff:refresh", onRefresh);
+    const unsubscribe = subscribeKickoffRefresh(window, document, onRefresh);
     const channel = user
       ? supabase
           .channel(`kickoff-progress-${user.id}`)
@@ -100,7 +100,7 @@ export function KickoffPass({
           .subscribe()
       : null;
     return () => {
-      window.removeEventListener("puntr:kickoff:refresh", onRefresh);
+      unsubscribe();
       if (channel) void supabase.removeChannel(channel);
     };
   }, [refresh, user]);
@@ -330,7 +330,12 @@ export function KickoffPass({
                               className="min-h-10 min-w-24"
                               asChild
                             >
-                              <Link to={quest.href}>{t(`kickoff.quest.${quest.code}.action`)}</Link>
+                              <Link
+                                to={quest.href}
+                                {...("search" in quest ? { search: quest.search } : {})}
+                              >
+                                {t(`kickoff.quest.${quest.code}.action`)}
+                              </Link>
                             </Button>
                           )}
                         </div>

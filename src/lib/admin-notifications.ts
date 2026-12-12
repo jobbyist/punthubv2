@@ -26,7 +26,7 @@ export interface NotificationInput {
 
 const MAX_SCHEDULE_DAYS = 60;
 
-/** A link is an in-app path ("/founding") or an https URL. Protocol-relative and javascript: links are refused. */
+/** A link is an in-app path ("/pricing") or an https URL. Protocol-relative and javascript: links are refused. */
 export function cleanTargetUrl(value: unknown): string | null {
   if (typeof value !== "string") return null;
   const v = value.trim();

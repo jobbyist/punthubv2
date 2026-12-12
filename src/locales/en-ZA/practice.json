@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "Practice Mode | Puntr",
-    "description": "Founding Members: try Puntr with a fictional league, practice points and demo rewards in Practice Mode."
+    "description": "Practice Mode: a fictional league, practice points and demo rewards for Founding Members."
   },
   "badge": "Practice",
   "eyebrow": "Practice Mode",
-  "title": "Try Puntr before launch.",
+  "title": "Try Puntr in Practice Mode.",
   "lead": "A fictional league plays out in minutes, not weeks. Post picks, watch results arrive and see how points and rewards will work. Nothing here is real: the teams, results and prices are invented, and practice points have no value.",
   "simulated": "Simulated",
   "closed": {
@@ -14,8 +14,8 @@
   },
   "foundingOnly": {
     "title": "Practice Mode is for Founding Members",
-    "body": "Claim your Founding spot to try Puntr before launch.",
-    "cta": "Claim your Founding spot"
+    "body": "Practice Mode is a Founding Member feature. Every member can post real picks on live matches and build a public record.",
+    "cta": "See today's predictions"
   },
   "draw": {
     "title": "Three winners. Three R500 OTT vouchers.",

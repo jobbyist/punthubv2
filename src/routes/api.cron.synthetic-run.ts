@@ -10,7 +10,6 @@ import {
 const EXPERIMENT_SLUG = "puntr-30-day-synthetic-2026-11-27";
 const ALLOWED_PATHS = new Set([
   "/",
-  "/founding",
   "/predictions",
   "/fixtures",
   "/results",

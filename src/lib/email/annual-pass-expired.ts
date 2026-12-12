@@ -1,5 +1,5 @@
 /**
- * Transactional email sent once, after an unpaid Founding Annual Pass reservation has expired and the place has
+ * Transactional email sent once, after an unpaid Annual Pass reservation has expired and the place has
  * been released. A service email about a reservation the member made themselves, so it carries no marketing
  * unsubscribe link. English only, relative imports only. No urgency tricks beyond the real deadline, no profit claims.
  */
@@ -45,12 +45,12 @@ export function renderAnnualPassExpiredEmail({
   if (offerOpen) {
     return buildEmail({
       subject: "Your Puntr Annual Pass reservation has expired: you can reserve again",
-      preheader: `The Founding Annual Pass offer is open until ${PASS_DEADLINE_TEXT}.`,
+      preheader: `The Annual Pass offer is open until ${PASS_DEADLINE_TEXT}.`,
       heading: "Your Annual Pass reservation has expired",
       greeting,
       paragraphs: [
-        `Your reservation for a Founding Annual Pass expired on ${when} (South African time) because the R299 payment was not completed within the 48-hour window. No payment was taken and nothing is owing. The place went back to the other Founding Members.`,
-        `If you still want one, you can reserve again. The offer is open until ${PASS_DEADLINE_TEXT}, while places last, with ${PASS_SPOTS} Founding Annual Passes in total.`,
+        `Your reservation for an Annual Pass expired on ${when} (South African time) because the R299 payment was not completed within the 48-hour window. No payment was taken and nothing is owing. The place was released to other members.`,
+        `If you still want one, you can reserve again. The offer is open until ${PASS_DEADLINE_TEXT}, while places last, with ${PASS_SPOTS} Annual Passes in total.`,
       ],
       panel: {
         title: "If you reserve again",
@@ -62,7 +62,7 @@ export function renderAnnualPassExpiredEmail({
       },
       cta: { label: "Reserve my Annual Pass again", url: PASS_CLAIM_URL },
       afterCta: [
-        "Not for you? No action needed. Your Founding Member place and number are not affected.",
+        "Not for you? No action needed. Your Puntr account is not affected.",
         "Questions, or a payment problem on your side? Reply to this email or write to support@puntr.co.za and we will help.",
       ],
       sign: ["Michael", "Founder, Puntr"],
@@ -73,12 +73,12 @@ export function renderAnnualPassExpiredEmail({
   return buildEmail({
     subject: "Your Puntr Annual Pass reservation has expired",
     preheader:
-      "The Founding Annual Pass offer has now closed. Your Founding Member place is unaffected.",
+      "The Annual Pass offer has now closed. Your Puntr account is not affected.",
     heading: "Your Annual Pass reservation has expired",
     greeting,
     paragraphs: [
-      `Your reservation for a Founding Annual Pass expired on ${when} (South African time) because the R299 payment was not completed within the 48-hour window. No payment was taken and nothing is owing.`,
-      `The Founding Annual Pass offer closed on ${PASS_DEADLINE_TEXT}, so it can no longer be reserved. Your Founding Member place and number are not affected.`,
+      `Your reservation for an Annual Pass expired on ${when} (South African time) because the R299 payment was not completed within the 48-hour window. No payment was taken and nothing is owing.`,
+      `The Annual Pass offer closed on ${PASS_DEADLINE_TEXT}, so it can no longer be reserved. Your Puntr account is not affected.`,
       "Puntr Pro and Pay-As-You-Go credits are planned for the official launch on 1 December 2026. We will tell you here and on puntr.co.za when they are available.",
     ],
     cta: { label: "See what opens at launch", url: "https://puntr.co.za/roadmap" },

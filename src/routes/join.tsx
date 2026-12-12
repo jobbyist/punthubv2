@@ -28,7 +28,6 @@ import { analytics, trackEvent } from "@/lib/analytics";
 import { parseIdentifier } from "@/lib/identifier";
 import { mfaRequired } from "@/lib/mfa";
 import { validatePassword } from "@/lib/password";
-import { FoundingCounter } from "@/components/founding-counter";
 import { claimAmbassadorClick } from "@/lib/ambassadors/capture";
 import { forgetRef, rememberRef, storedRef } from "@/lib/ref-store";
 import { isAdultOn, validDob } from "@/lib/dob";
@@ -167,7 +166,6 @@ function Join() {
       />
       <h1 className="puntr-rise text-3xl">{t("join.title")}</h1>
       <p className="puntr-rise mt-1 text-sm text-muted-foreground">{t("join.subtitle")}</p>
-      {step === "email" && <FoundingCounter className="mt-3" />}
 
       {showProgress && <JoinProgress current={stepIndex} />}
 

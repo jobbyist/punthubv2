@@ -20,7 +20,7 @@ const FREE = ["f1", "f2", "f3"] as const;
 type PackName = (typeof PACKS)[number]["name"];
 
 /**
- * Sign-up step 5: the free plan, the Founding Annual Pass (while places last), Puntr Pro and
+ * Sign-up step 5: the free plan, the Annual Pass (while places last), Puntr Pro and
  * Pay-As-You-Go credits. Checkout goes straight to PayFast when payments are switched on; until then the offers are
  * shown with their launch status and nothing can be bought. Every member picks a way to continue; free is one tap.
  */

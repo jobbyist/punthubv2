@@ -18,7 +18,7 @@ export type ReserveAnnualPassResult =
     };
 
 /**
- * Reserve one of the 20 Founding Annual Passes without collecting payment on Puntr.
+ * Reserve one of the 20 Annual Passes without collecting payment on Puntr.
  * The existing claim_annual_pass RPC atomically creates/returns a 48-hour hold. Resend then
  * emails a signed, expiring Puntr redirect which forwards to the configured PayFast hosted link.
  */

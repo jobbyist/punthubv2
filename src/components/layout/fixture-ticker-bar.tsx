@@ -127,7 +127,7 @@ export function FixtureTickerBar() {
   }, []);
 
   const items = useMemo(() => [...fixtures, ...fixtures], [fixtures]);
-  if (path === "/join" || path === "/founding" || path.startsWith("/admin")) return null;
+  if (path === "/join" || path.startsWith("/admin")) return null;
 
   return (
     <div className="relative z-30 block h-12 overflow-hidden border-b border-border/70 bg-background lg:hidden sm:h-[52px]">

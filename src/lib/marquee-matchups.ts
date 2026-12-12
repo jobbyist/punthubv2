@@ -162,11 +162,3 @@ export function outcomeLabel(m: MarqueeMatchup, k: OutcomeKey): string | null {
   return null;
 }
 
-/** A guest's sample pick, carried to /founding in router history state (never in a cookie or browser storage). */
-export type MarqueePickState = { matchup: string; team: string | null };
-
-declare module "@tanstack/react-router" {
-  interface HistoryState {
-    marqueePick?: MarqueePickState;
-  }
-}
