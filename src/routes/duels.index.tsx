@@ -50,6 +50,10 @@ function DuelsHub() {
   const { fixtures } = Route.useLoaderData();
   const { scope: initialScope } = Route.useSearch();
   const [scope, setScope] = useState<DuelScope>(initialScope ?? "open");
+  // The router can keep this page mounted while only the search changes (e.g. the Kickoff Quest's Vote button).
+  useEffect(() => {
+    if (initialScope) setScope(initialScope);
+  }, [initialScope]);
   const [duels, setDuels] = useState<DuelSummary[] | null>(null);
   const [failed, setFailed] = useState(false);
 
