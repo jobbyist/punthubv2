@@ -23,10 +23,6 @@ export async function alertOverdueSettlements(now = new Date()): Promise<number>
     for (const f of overdue) {
       await raiseAdminAlert(adminOverdueAlert(f));
     }
-    await clearResolvedAlerts(
-      OVERDUE_ALERT_KIND,
-      overdue.map((f) => `settlement-overdue:${f.fixtureId}`),
-    );
     const { data: setting } = await db
       .from("ops_settings")
       .select("enabled")
@@ -36,6 +32,15 @@ export async function alertOverdueSettlements(now = new Date()): Promise<number>
       for (const f of overdue) {
         await notifySupportOnce(overdueAlert(f));
       }
+    }
+    // Clearing graded matches is housekeeping: its failure must not stop the alerts or emails above.
+    try {
+      await clearResolvedAlerts(
+        OVERDUE_ALERT_KIND,
+        overdue.map((f) => `settlement-overdue:${f.fixtureId}`),
+      );
+    } catch (error) {
+      console.error("clearing resolved alerts failed", error instanceof Error ? error.message : String(error));
     }
     return overdue.length;
   } catch (error) {

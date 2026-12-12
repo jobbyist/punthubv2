@@ -22,7 +22,7 @@ async function db(): Promise<SupabaseClient> {
   return supabaseAdmin as unknown as SupabaseClient;
 }
 
-/** Inserts the alert unless one with the same key was already raised. Returns true when it is new. */
+/** Inserts the alert; a repeat of an open or hand-dismissed alert does nothing. Returns true when it is shown (new or re-opened). */
 export async function raiseAdminAlert(a: AdminAlert): Promise<boolean> {
   const { error } = await (await db()).from("admin_notifications").insert({
     kind: a.kind,
@@ -32,7 +32,18 @@ export async function raiseAdminAlert(a: AdminAlert): Promise<boolean> {
     severity: a.severity ?? "warning",
     target_tab: a.tab ?? null,
   });
-  if (error?.code === "23505") return false;
+  if (error?.code === "23505") {
+    // Same key raised before. If the system cleared it (nobody dismissed it) and the problem is back, re-open it;
+    // an alert an admin dismissed by hand stays dismissed.
+    const { data } = await (await db())
+      .from("admin_notifications")
+      .update({ done_at: null, title: a.title, body: a.body, severity: a.severity ?? "warning" })
+      .eq("dedupe_key", a.key)
+      .not("done_at", "is", null)
+      .is("done_by", null)
+      .select("id");
+    return (data ?? []).length > 0;
+  }
   if (error) throw error;
   return true;
 }
