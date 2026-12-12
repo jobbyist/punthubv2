@@ -52,6 +52,14 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 12 December 2026: settlement time tracking and admin alerts (Platform Updates 1050)
+
+- [x] Admin > PFIE shows "Settlement time": share of matches graded within 30 minutes of full time, median, slowest 10%, matches overdue now, and a table of recent graded matches (`settlement_sla()` read only, admin only).
+- [x] Alert banner at the top of every admin tab: any match whose picks are still open 30 minutes after full time is flagged with its open-pick count and an "Open" button to the PFIE tab. It raises on the 5-minute results check, appears live (Realtime), clears itself once the picks are graded, and can be dismissed. Match details only, no member data. Uses `admin_notifications` (new `severity` and `target_tab` columns).
+- [x] Optional support-inbox email for the same alert stays off until switched on in Admin > PFIE; the email wording is to be shown to the owner before it is enabled.
+- [x] Legal copy: nothing changed (internal admin tool, no member data collected).
+- [ ] Owner merge; apply migration `20261212235500_settlement_sla.sql`
+
 ### 12 December 2026: Banyana results from ESPN's women's feeds (Platform Updates 1040)
 
 - [x] "Bafana Bafana friendlies" (which also lists Banyana fixtures) reads ESPN's men's and women's friendly feeds and the Women's World Cup qualifying play-off feed, keeping only South Africa's matches; the women's team is named Banyana Banyana.

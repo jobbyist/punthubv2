@@ -8,6 +8,8 @@ export interface AdminNotification {
   title: string;
   body: string;
   sms_body: string | null;
+  severity: string;
+  target_tab: string | null;
   created_at: string;
 }
 
@@ -21,7 +23,7 @@ export function useAdminNotifications(enabled: boolean, onNew?: (n: AdminNotific
   const load = useCallback(async () => {
     const { data } = await supabase
       .from("admin_notifications")
-      .select("id, kind, title, body, sms_body, created_at")
+      .select("id, kind, title, body, sms_body, severity, target_tab, created_at")
       .is("done_at", null)
       .order("created_at", { ascending: false });
     setItems((data ?? []) as AdminNotification[]);

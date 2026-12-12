@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
 import { adminPfieManualRecovery, adminPfieOperations } from "@/lib/admin-pfie-operations.functions";
 import { formatDateTime } from "@/lib/format";
+import { SettlementTimePanel } from "./settlement-time-panel";
 
 const panel = "card-surface p-5";
 const label = (value: string) => value.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
@@ -35,6 +36,7 @@ export function PfieOperationsTab() {
   const rejected = data.provenance.filter((row) => !row.accepted).length;
   return (
     <div className="space-y-5">
+      <SettlementTimePanel />
       <section className={panel}>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>

@@ -22,11 +22,26 @@ async function copy(text: string, ok: string, fail: string) {
   }
 }
 
+/** Operational alerts (PFIE and similar) are shown as a compact list; launch messages keep their own cards. */
+function isOperationalAlert(n: { kind: string; severity: string }) {
+  return n.kind.startsWith("pfie_") || n.severity !== "info";
+}
+
 /** Live banner at the top of /admin: new notifications appear here the moment the server writes them. */
-export function NotificationBanner({ onOpenAudience }: { onOpenAudience: () => void }) {
+export function NotificationBanner({
+  onOpenAudience,
+  onOpenTab,
+}: {
+  onOpenAudience: () => void;
+  onOpenTab: (tab: string) => void;
+}) {
   const { t } = useTranslation("admin");
-  const { items, markDone } = useAdminNotifications(true, (n) => toast.info(n.title));
+  const { items, markDone } = useAdminNotifications(true, (n) =>
+    isOperationalAlert(n) ? toast.warning(n.title) : toast.info(n.title),
+  );
   if (items.length === 0) return null;
+  const alerts = items.filter(isOperationalAlert);
+  const launch = items.filter((n) => !isOperationalAlert(n));
   return (
     <div
       className="mt-6 space-y-4"
@@ -34,7 +49,34 @@ export function NotificationBanner({ onOpenAudience }: { onOpenAudience: () => v
       aria-live="polite"
       aria-label={t("launch.notice.region")}
     >
-      {items.map((n) => (
+      {alerts.length > 0 && (
+        <section
+          className={`border-2 p-5 ${alerts.some((n) => n.severity === "critical") ? "border-destructive" : "border-primary"} bg-background`}
+        >
+          <h2 className="text-lg">{t("alerts.title", { count: alerts.length })}</h2>
+          <ul className="mt-3 divide-y divide-border">
+            {alerts.map((n) => (
+              <li key={n.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold">{n.title}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{n.body}</p>
+                </div>
+                <div className="flex shrink-0 gap-2">
+                  {n.target_tab && (
+                    <Button size="sm" onClick={() => onOpenTab(n.target_tab as string)}>
+                      {t("alerts.open")}
+                    </Button>
+                  )}
+                  <Button size="sm" variant="outline" onClick={() => void markDone(n.id)}>
+                    {t("alerts.dismiss")}
+                  </Button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {launch.map((n) => (
         <section key={n.id} className="border-2 border-primary bg-primary-soft p-5">
           <h2 className="text-lg">{n.title}</h2>
           <p className="mt-1 text-sm text-muted-foreground">{t("launch.notice.body")}</p>
