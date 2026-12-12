@@ -58,6 +58,7 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [x] Tables: club names with numbers (Bayer 04 Leverkusen, 1. FSV Mainz 05, SC Paderborn 07) failed the on-page check and pushed tables to the model; fixed. ESPN's "Deportivo" now matches "Dépor".
 - [x] La Liga crest codes ("ATM Atlético de Madrid") removed from the stored and displayed table.
 - [x] Position errors now say which ranks repeat or are missing; CAF accent regex corrected.
+- [x] Unsettled picks stay on the 5-minute priority list for 30 days after kick-off (was 7; Banyana v Uzbekistan fell off)
 - [ ] Owner merge, deploy; confirm today's unsettled picks settle
 
 ### 12 December 2026: league tables read again, fresher result pages, Banyana coverage (Platform Updates 1010)

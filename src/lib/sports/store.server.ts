@@ -3,6 +3,9 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import type { FixtureStore } from "./sync.server";
 
 /** Fixture store backed by the service-role client. Server only. */
+/** Unsettled picks keep their fixture on the priority list this long after kick-off. */
+export const OPEN_PICKS_LOOKBACK_DAYS = 30;
+
 export function createFixtureStore(): FixtureStore {
   return {
     async finishedRefs(provider, refs) {
@@ -38,12 +41,14 @@ export function createFixtureStore(): FixtureStore {
       if (priority) {
         const { data, error } = await supabaseAdmin.rpc("pending_settlement_result_fixtures");
         if (error) throw error;
-        // The database function covers 24 hours. Picks still open after that (up to 7 days) stay on the list.
+        // The database function covers 24 hours. Picks still open after that stay on the list for 30 days (the
+        // results lookback): at 7 days a match whose result came late (Banyana v Uzbekistan, 5 Dec) fell off it
+        // with picks still waiting. Few fixtures qualify, so the cost is small.
         const { data: older, error: olderError } = await supabaseAdmin
           .from("fixtures")
           .select("provider, provider_ref, competition, home, away, kickoff_at, predictions!inner(id)")
           .in("status", ["scheduled", "live"])
-          .gte("kickoff_at", new Date(now.getTime() - 7 * 86_400_000).toISOString())
+          .gte("kickoff_at", new Date(now.getTime() - OPEN_PICKS_LOOKBACK_DAYS * 86_400_000).toISOString())
           .lt("kickoff_at", new Date(now.getTime() - 86_400_000).toISOString())
           .limit(100);
         if (olderError) console.error("older open picks lookup failed", olderError.message);
