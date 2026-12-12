@@ -43,6 +43,12 @@ const ALIASES: Record<string, string> = {
   "bayern munchen": "bayern munich",
   "1o de agosto": "primeiro de agosto",
   sfaxien: "cs sfaxien",
+  // The women's national team is listed as "Banyana Banyana"; international sites print "South Africa Women" or
+  // "South Africa W". Plain "South Africa" stays the men's team.
+  "south africa women": "banyana banyana",
+  "south africa w": "banyana banyana",
+  "south african women": "banyana banyana",
+  "sasol banyana banyana": "banyana banyana",
   "bayer 04 leverkusen": "bayer leverkusen",
   "stade rennais": "rennes",
   lille: "lille osc",

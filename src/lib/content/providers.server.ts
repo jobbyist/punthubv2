@@ -259,6 +259,18 @@ export function createParallelExtract(
 }
 
 /**
+ * Page reader for result checks. Parallel's default copy of a page can be hours old, so an official site kept
+ * showing a finished match as "scheduled". This asks for a copy at most ten minutes old, and only if that live
+ * read fails or returns nothing does it use the default copy. A stale page can only fail to confirm a result, never
+ * invent one, so the fallback is safe.
+ */
+export function createFreshParallelExtract(apiKey: string, overrides: Overrides = {}): ExtractProvider {
+  const fresh = createParallelExtract(apiKey, overrides, { maxAgeSeconds: 600 });
+  const standard = createParallelExtract(apiKey, overrides);
+  return withExtractFallback([fresh, standard]) ?? standard;
+}
+
+/**
  * Tries each page reader in order. A reader that errors (quota, auth, timeout, outage) or returns nothing hands
  * over to the next one. `name` reports the reader that actually answered last, for the usage counters.
  */

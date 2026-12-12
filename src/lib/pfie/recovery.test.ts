@@ -168,3 +168,12 @@ describe("result sources", () => {
     expect(selectSources(list(Array(8).fill("official")), "results")).toHaveLength(6);
   });
 });
+
+describe("national team names", () => {
+  it("matches the women's team under the names sites print, and keeps the men's team apart", () => {
+    expect(normaliseTeam("Banyana Banyana®")).toBe(normaliseTeam("Banyana Banyana"));
+    expect(normaliseTeam("South Africa Women")).toBe(normaliseTeam("Banyana Banyana"));
+    expect(normaliseTeam("South Africa W")).toBe(normaliseTeam("Banyana Banyana"));
+    expect(normaliseTeam("South Africa")).not.toBe(normaliseTeam("Banyana Banyana"));
+  });
+});

@@ -377,8 +377,8 @@ export const PFIE_SOURCES: Partial<Record<CompetitionKey, CompetitionSources>> =
       ],
     },
     queries: {
-      fixtures: ["Bafana Bafana next match kick-off time SAST", "Bafana Bafana friendly fixture"],
-      results: ["Bafana Bafana result", "Bafana Bafana full time score"],
+      fixtures: ["Bafana Bafana next match kick-off time SAST", "Bafana Bafana friendly fixture", "Banyana Banyana next match kick-off time SAST"],
+      results: ["Bafana Bafana result", "Bafana Bafana full time score", "Banyana Banyana result", "Banyana Banyana full time score"],
     },
   },
 };

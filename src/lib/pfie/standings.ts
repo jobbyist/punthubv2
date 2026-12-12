@@ -362,9 +362,9 @@ const SCHEMA = {
           goalsAgainst: { type: "INTEGER" },
           points: { type: "INTEGER" },
           quote: { type: "STRING" },
-          group: { type: "STRING" },
-          tableDate: { type: "STRING" },
-          tableDateQuote: { type: "STRING" },
+          group: { type: "STRING", nullable: true },
+          tableDate: { type: "STRING", nullable: true },
+          tableDateQuote: { type: "STRING", nullable: true },
         },
         required: [
           "source",
@@ -406,7 +406,7 @@ export function standingsRequest(input: {
       "exactly as the page shows them. Points may be below 3 × wins + draws when an official disciplinary deduction applies; never calculate or normalize the printed points value. Skip a source whose table lacks any of these columns.\n" +
       "3. `quote` is 5 to 160 characters copied word for word from that source's row for the team.\n" +
       "4. If a page offers Total/Overall, Home and Away views, extract only the Total/Overall league table; never substitute home-only or away-only standings. Ignore projected, predicted, simulated, modelled, season-simulator, forecast or expected-points tables; use only current standings based on completed matches. Ignore tables of other competitions, seasons or form-only tables.\n" +
-      "5. If the page explicitly states when the table was last updated or the latest matchday date, copy that ISO date into tableDate and quote it in tableDateQuote. If no date is printed, omit both fields.\n" +
+      "5. If the page explicitly states when the table was last updated or the latest matchday date, copy that ISO date into tableDate and quote it in tableDateQuote. If no date is printed, set both to null.\n" +
       "6. Extract each source independently. Never use Wikipedia or historical season pages as a current standings source.\n" +
       "7. If a page repeats the same table in desktop/mobile layouts, or shows a summary card as well as the full table, use only the full overall table and return each club exactly once. Never merge rows from the summary, home, away, form or another competition table." +
       (input.groups?.length
@@ -463,11 +463,47 @@ const rawSchema = z.object({
   ),
 });
 
+const TABLE_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * The model must return every schema field, so a page that prints no group or date gets "" for them. An empty
+ * optional field means "not stated", not a broken table: map it to null. A date without a valid ISO form or a
+ * quote is dropped (the rows stay), because an unquoted date is never trusted downstream anyway. Numbers, team
+ * names and quotes are untouched and still validated strictly.
+ */
+function cleanOptionalFields(json: unknown): unknown {
+  if (typeof json !== "object" || json === null || !Array.isArray((json as { rows?: unknown }).rows)) return json;
+  const blank = (v: unknown) => v === undefined || v === null || (typeof v === "string" && v.trim() === "");
+  const rows = (json as { rows: unknown[] }).rows.map((row) => {
+    if (typeof row !== "object" || row === null) return row;
+    const r = { ...(row as Record<string, unknown>) };
+    if (blank(r["group"])) r["group"] = null;
+    const date = typeof r["tableDate"] === "string" ? r["tableDate"].trim() : null;
+    if (!date || !TABLE_DATE.test(date) || blank(r["tableDateQuote"])) {
+      r["tableDate"] = null;
+      r["tableDateQuote"] = null;
+    }
+    return r;
+  });
+  return { ...(json as object), rows };
+}
+
 export function parseStandings(text: string): RawStandingRow[] | null {
   const json = parseJsonObject(text);
   if (!json) return null;
-  const parsed = rawSchema.safeParse(json);
+  const parsed = rawSchema.safeParse(cleanOptionalFields(json));
   return parsed.success ? parsed.data.rows : null;
+}
+
+/** Why a model answer was refused, without quoting its content: `empty`, `not_json` or `schema_<path>`. */
+export function describeStandingsParseFailure(text: string): string {
+  if (!text.trim()) return "empty";
+  const json = parseJsonObject(text);
+  if (!json) return "not_json";
+  const parsed = rawSchema.safeParse(cleanOptionalFields(json));
+  if (parsed.success) return "ok";
+  const path = parsed.error.issues[0]?.path.join(".") ?? "unknown";
+  return `schema_${path}`.slice(0, 60);
 }
 
 /**
