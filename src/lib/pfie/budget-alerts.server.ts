@@ -19,12 +19,13 @@ export async function readBudgetState(db: SupabaseClient): Promise<{ budgets: Fa
   ]);
   if (budgetError) throw budgetError;
   if (backoffError) throw backoffError;
-  const budgets: FamilyBudget[] = [];
-  for (const row of (budgetRows ?? []) as { family: string; monthly_usd: number | string }[]) {
-    const { data: spent, error } = await db.rpc("api_family_spend_usd", { p_family: row.family });
-    if (error) throw error;
-    budgets.push({ family: row.family, monthlyUsd: Number(row.monthly_usd), spentUsd: Number(spent ?? 0) });
-  }
+  const budgets: FamilyBudget[] = await Promise.all(
+    ((budgetRows ?? []) as { family: string; monthly_usd: number | string }[]).map(async (row) => {
+      const { data: spent, error } = await db.rpc("api_family_spend_usd", { p_family: row.family });
+      if (error) throw error;
+      return { family: row.family, monthlyUsd: Number(row.monthly_usd), spentUsd: Number(spent ?? 0) };
+    }),
+  );
   const backoffs = ((backoffRows ?? []) as {
     scope: string;
     scope_key: string;
