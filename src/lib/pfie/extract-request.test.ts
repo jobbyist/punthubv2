@@ -9,3 +9,17 @@ describe("extraction prompt for structured feeds", () => {
     expect(r.system).toContain("every line of it belongs to the named competition");
   });
 });
+
+import { quoteScoreContradicts } from "./extract";
+
+describe("quoteScoreContradicts", () => {
+  it("flags a reported score the quote does not print", () => {
+    expect(quoteScoreContradicts("Banyana Banyana® Ecuador Banyana Banyana® 1 – 0 FT Ecuador", 1, 1)).toBe(true);
+  });
+  it("accepts the printed score, dates, times and quotes with no score pattern", () => {
+    expect(quoteScoreContradicts("Banyana Banyana® 1 – 0 FT Ecuador", 1, 0)).toBe(false);
+    expect(quoteScoreContradicts("2026-12-01 19:00 UTC | Banyana Banyana 1-0 Ecuador | Full time (FT)", 1, 0)).toBe(false);
+    expect(quoteScoreContradicts("2026-12-01 19:00 UTC | Banyana Banyana 1-0 Ecuador", 2, 1)).toBe(true);
+    expect(quoteScoreContradicts("won 1 to 0 on 2026-12-01 at 19:00", 1, 0)).toBe(false);
+  });
+});

@@ -58,6 +58,7 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [x] Admin > PFIE job table: "Run now" for every run type (results, fixtures, standings, history). Admin-only, audited, cool-down per job (5 min results, 30 min others), 20 runs per admin per hour, blocked when the Parallel spend period is used up.
 - [x] Team names ignore ®, ™, ℠ and © (™ used to become "TM"). Tests added.
 - [x] Banyana root cause: the extraction prompt (rule 8, "only matches of the named competition") dropped ESPN's women's World Cup qualifier lines under "Bafana Bafana friendlies", so no observation was ever made. Feed lines now count as the named competition; code validation unchanged.
+- [x] Banyana v Uzbekistan settled (3-0) after the deploy. Banyana v Ecuador stayed "result disputed": the model read "1 – 0" as 1-1 on one SAFA row and the old quote check (both digits appear somewhere) let it through. Stricter now: if a quote prints an n-n score (dates and times ignored), the reported score must be one of them. Only ever rejects.
 - [x] Standings (EPL, UCL, UECL, Bundesliga, La Liga, Championship): main reasons are `invalid_json_on_retry`, `positions_not_1_to_n`, `played_regressed` (a safeguard, left alone) and quota backoff. The parse-failure detail added earlier today was not yet in these runs, so no change until new runs show it.
 - [x] Legal copy: nothing changed (internal admin tool, no member data).
 - [ ] Owner merge; check Banyana v Uzbekistan (3-0) and v Ecuador (1-0) settle
