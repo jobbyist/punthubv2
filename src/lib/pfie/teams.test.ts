@@ -72,3 +72,29 @@ describe("trade-mark and similar symbols", () => {
     expect(normaliseTeam("Uzbekistan™")).toBe("uzbekistan");
   });
 });
+
+describe("duplicate spellings seen on 12 Dec 2026", () => {
+  const same: [string, string][] = [
+    ["AS FAR", "FAR Rabat"],
+    ["Ahli Tripoli", "Al Ahli Tripoli"],
+    ["Brest", "Stade Brestois 29"],
+    ["Rennes", "Stade Rennais FC"],
+    ["LOSC Lille", "Lille OSC"],
+    ["Olympique Lyonnais", "Olympique Lyon"],
+    ["Hearts", "Heart of Midlothian"],
+    ["Aarhus", "AGF"],
+    ["Hapoel Be'er Sheva", "Hapoel Beer-Sheva"],
+    ["Iberia Tbilisi", "FC Iberia 1999"],
+    ["Primeiro de Agosto", "1º de Agosto"],
+    ["South Africa", "Bafana Bafana"],
+    ["Queens Park Rangers", "QPR"],
+    ["Sheffield United", "Sheffield Utd"],
+  ];
+  it.each(same)("%s and %s are one club", (a, b) => {
+    expect(normaliseTeam(a)).toBe(normaliseTeam(b));
+  });
+  it("keeps Banyana Banyana, Paris FC and PSG apart", () => {
+    expect(normaliseTeam("Banyana Banyana")).not.toBe(normaliseTeam("Bafana Bafana"));
+    expect(normaliseTeam("Paris FC")).not.toBe(normaliseTeam("Paris Saint-Germain"));
+  });
+});
