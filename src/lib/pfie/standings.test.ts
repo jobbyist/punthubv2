@@ -12,6 +12,7 @@ import {
   chooseTables,
   independentSourceKey,
   parseStandings,
+  describeStandingsParseFailure,
   parseStandingsMarkdown,
   extractStandingsTableDate,
   normaliseStandingsGroup,
@@ -2258,5 +2259,60 @@ describe("standings table-date evidence", () => {
     expect(validation.rejected).toEqual([]);
     expect(validation.tables).toHaveLength(1);
     expect(validation.tables[0]?.tableDate).toBe("2026-11-29");
+  });
+});
+
+describe("parseStandings optional fields", () => {
+  const row = (over: Record<string, unknown> = {}) => ({
+    source: 1,
+    position: 1,
+    team: "Arsenal",
+    played: 10,
+    won: 8,
+    drawn: 1,
+    lost: 1,
+    goalsFor: 22,
+    goalsAgainst: 6,
+    points: 25,
+    quote: "1 Arsenal 10 8 1 1 22 6 25",
+    group: "",
+    tableDate: "",
+    tableDateQuote: "",
+    ...over,
+  });
+  const answer = (rows: unknown[]) => JSON.stringify({ rows });
+
+  it("keeps the table when the model fills unprinted optional fields with empty strings", () => {
+    const rows = parseStandings(answer([row(), row({ position: 2, team: "Chelsea" })]));
+    expect(rows).toHaveLength(2);
+    expect(rows?.[0]).toMatchObject({ group: null, tableDate: null, tableDateQuote: null });
+  });
+
+  it("drops a date that is malformed or has no quote, and keeps the rows", () => {
+    expect(parseStandings(answer([row({ tableDate: "12 Dec", tableDateQuote: "12 Dec" })]))?.[0]).toMatchObject({
+      tableDate: null,
+      tableDateQuote: null,
+    });
+    expect(parseStandings(answer([row({ tableDate: "2026-12-12", tableDateQuote: "" })]))?.[0]).toMatchObject({
+      tableDate: null,
+      tableDateQuote: null,
+    });
+  });
+
+  it("keeps a valid quoted date", () => {
+    expect(
+      parseStandings(answer([row({ tableDate: "2026-12-12", tableDateQuote: "Updated 12 Dec 2026" })]))?.[0],
+    ).toMatchObject({ tableDate: "2026-12-12", tableDateQuote: "Updated 12 Dec 2026" });
+  });
+
+  it("still rejects a payload whose numbers are invalid", () => {
+    expect(parseStandings(answer([row({ played: "ten" })]))).toBeNull();
+    expect(parseStandings("not json")).toBeNull();
+  });
+
+  it("explains why a payload was refused", () => {
+    expect(describeStandingsParseFailure("not json")).toBe("not_json");
+    expect(describeStandingsParseFailure(answer([row({ played: "ten" })]))).toBe("schema_rows.0.played");
+    expect(describeStandingsParseFailure("")).toBe("empty");
   });
 });

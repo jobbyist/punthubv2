@@ -8,7 +8,7 @@ export async function createSportsProvider(
   const wanted = env["SPORTS_PROVIDER"]?.trim().toLowerCase();
   const parallelKey = env["PARALLEL_API_KEY"]?.trim();
   if (wanted === "pfie" && parallelKey) {
-    const { createParallelExtract, createParallelResponses, createParallelSearch } =
+    const { createFreshParallelExtract, createParallelResponses, createParallelSearch } =
       await import("@/lib/content/providers.server");
     const { createPfieProvider } = await import("@/lib/pfie/provider");
     const { createPfieStore } = await import("@/lib/pfie/store.server");
@@ -33,7 +33,7 @@ export async function createSportsProvider(
     );
     return createPfieProvider({
       search: guardSearch(createParallelSearch(parallelKey), claim),
-      extract: guardExtract(createParallelExtract(parallelKey), claim),
+      extract: guardExtract(createFreshParallelExtract(parallelKey), claim),
       llm: cachedLlm,
       store: createPfieStore(),
       cache,

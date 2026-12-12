@@ -1,6 +1,6 @@
 # Puntr MVP — Launch Scope & Change Log
 
-Last updated: 5 December 2026
+Last updated: 12 December 2026
 
 ## Pre-launch release priorities
 
@@ -51,6 +51,14 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - Do not increase provider budgets or daily quotas without a separate, evidence-based approval.
 
 ## Change log
+
+### 12 December 2026: league tables read again, fresher result pages, Banyana coverage (Platform Updates 1010)
+
+- [x] Tables: a model answer with empty optional fields (group, table date) voided the whole table ("invalid_json_on_retry"); empty fields now mean "not stated". Numbers, names and quotes are still validated strictly. Failure reasons now say why.
+- [x] Results: page reads ask Parallel for a copy at most ten minutes old (default copies were hours old), falling back to the default copy only if the live read fails.
+- [x] Banyana Banyana: result and fixture queries added, and "South Africa Women" resolves to Banyana Banyana (the 5 Dec Uzbekistan match was never searched for).
+- [x] Corroboration rule unchanged; no legal copy change needed
+- [ ] Owner merge, deploy; check tables and settlement times after the next matchday
 
 ### 5 December 2026: final scores protected, wider result sources
 

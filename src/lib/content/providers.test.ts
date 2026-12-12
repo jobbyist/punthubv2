@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { createParallelResponses, parallelJsonSchema } from "./providers.server";
+import { createFreshParallelExtract, createParallelResponses, parallelJsonSchema } from "./providers.server";
 
 describe("parallelJsonSchema", () => {
   it("converts nullable PFIE fields into JSON Schema type unions while preserving required keys", () => {
@@ -63,5 +63,39 @@ describe("createParallelResponses", () => {
       type: "object",
       additionalProperties: false,
     });
+  });
+});
+
+describe("createFreshParallelExtract", () => {
+  const page = (text: string) =>
+    new Response(JSON.stringify({ results: [{ full_content: text, excerpts: [] }] }), { status: 200 });
+
+  it("asks for a copy at most ten minutes old and refuses cached fallbacks", async () => {
+    const bodies: Array<Record<string, unknown>> = [];
+    const fetchImpl: typeof fetch = async (_input, init) => {
+      bodies.push(JSON.parse(String(init?.body ?? "{}")) as Record<string, unknown>);
+      return page("# Results\nFC Köln 1-2 RB Leipzig");
+    };
+    const reader = createFreshParallelExtract("test-key", { fetchImpl, attempts: 1 });
+    const result = await reader.extract("https://www.bundesliga.com/en/bundesliga/matchday");
+    expect(result?.markdown).toContain("RB Leipzig");
+    expect(bodies).toHaveLength(1);
+    expect(bodies[0]?.["advanced_settings"]).toMatchObject({
+      fetch_policy: { max_age_seconds: 600, disable_cache_fallback: true },
+    });
+  });
+
+  it("falls back to the default copy when the live read fails", async () => {
+    const bodies: Array<Record<string, unknown>> = [];
+    const fetchImpl: typeof fetch = async (_input, init) => {
+      const body = JSON.parse(String(init?.body ?? "{}")) as Record<string, unknown>;
+      bodies.push(body);
+      const live = Boolean((body["advanced_settings"] as Record<string, unknown>)["fetch_policy"]);
+      return live ? new Response("{}", { status: 400 }) : page("# Cached copy of the results page");
+    };
+    const reader = createFreshParallelExtract("test-key", { fetchImpl, attempts: 1 });
+    const result = await reader.extract("https://example.com/results");
+    expect(result?.markdown).toContain("Cached copy");
+    expect(bodies).toHaveLength(2);
   });
 });

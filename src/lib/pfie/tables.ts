@@ -25,6 +25,7 @@ import {
   STANDINGS_LAUNCH_KEYS,
   chooseTables,
   independentSourceKey,
+  describeStandingsParseFailure,
   parseStandings,
   parseStandingsMarkdown,
   extractStandingsTableDate,
@@ -1150,7 +1151,7 @@ async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => D
                 cfg.teamsPerGroup ?? cfg.teams,
                 cfg.groupTeamRanges,
               ),
-              rejected: [{ source: source.index, reason: "invalid_json" }],
+              rejected: [{ source: source.index, reason: `invalid_json:${describeStandingsParseFailure(answer.text)}` }],
             };
         return { source, parsed, validation };
       }),
@@ -1216,7 +1217,9 @@ async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => D
                 cfg.teamsPerGroup ?? cfg.teams,
                 cfg.groupTeamRanges,
               ),
-              rejected: [{ source: result.source.index, reason: "invalid_json_on_retry" }],
+              rejected: [
+                { source: result.source.index, reason: `invalid_json_on_retry:${describeStandingsParseFailure(answer.text)}` },
+              ],
             };
         return { source: result.source, parsed, validation };
       }),
