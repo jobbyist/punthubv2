@@ -52,6 +52,15 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 12 December 2026: scoreboard source and club-name fixes (Platform Updates 1020)
+
+- [x] Root cause of slow results: after full time, search still returned previews, fixture-list PDFs and betting previews, so no final could verify. Results and fixtures runs now also read ESPN's scoreboard (one trusted publisher; the official site or a second trusted publisher must still agree). In-play matches are left out.
+- [x] Tables: club names with numbers (Bayer 04 Leverkusen, 1. FSV Mainz 05, SC Paderborn 07) failed the on-page check and pushed tables to the model; fixed. ESPN's "Deportivo" now matches "Dépor".
+- [x] La Liga crest codes ("ATM Atlético de Madrid") removed from the stored and displayed table.
+- [x] Position errors now say which ranks repeat or are missing; CAF accent regex corrected.
+- [x] Unsettled picks stay on the 5-minute priority list for 30 days after kick-off (was 7; Banyana v Uzbekistan fell off)
+- [ ] Owner merge, deploy; confirm today's unsettled picks settle
+
 ### 12 December 2026: league tables read again, fresher result pages, Banyana coverage (Platform Updates 1010)
 
 - [x] Tables: a model answer with empty optional fields (group, table date) voided the whole table ("invalid_json_on_retry"); empty fields now mean "not stated". Numbers, names and quotes are still validated strictly. Failure reasons now say why.

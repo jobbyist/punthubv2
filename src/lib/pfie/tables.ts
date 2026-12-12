@@ -119,7 +119,7 @@ export function buildCafGroupStandings(results: CafGroupStageResult[]): Standing
   const key = (name: string) =>
     name
       .normalize("NFKD")
-      .replace(/[\\u0300-\\u036f]/g, "")
+      .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase()
       .replace(/[^a-z0-9]/g, "");
   const teams = new Map<string, { group: string; row: Omit<StandingRow, "position"> }>();
