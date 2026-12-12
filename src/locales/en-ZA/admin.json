@@ -235,7 +235,7 @@
       "stockHint": "Stock (blank = unlimited)",
       "sponsor": "Sponsor",
       "description": "Short description",
-      "approval": "An admin approves each redemption",
+      "approval": "An admin approves every redemption. Support gets an email when one comes in.",
       "create": "Add reward",
       "unlimited": "unlimited",
       "stock": "stock {{count}}",

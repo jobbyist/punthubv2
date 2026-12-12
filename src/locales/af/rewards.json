@@ -65,7 +65,7 @@
     "confirm": "Spandeer {{cost}} om in te ruil",
     "cancel": "Kanselleer",
     "working": "Ruil tans in…",
-    "done": "Ingeruil. Ons stuur jou beloning binnekort as dit nog nie gereed is nie.",
+    "done": "Versoek ontvang. Ons gaan elke beloning na voordat ons dit stuur en sal jou per e-pos laat weet wanneer dit goedgekeur is.",
     "outOfStock": "Uitverkoop",
     "short": "Nog {{short}} punte nodig",
     "error": {
@@ -90,9 +90,9 @@
     "copied": "Kode gekopieer",
     "copyFailed": "Kon nie kopieer nie. Kies die kode en kopieer dit.",
     "status": {
-      "requested": "Wag vir ons om dit te stuur",
+      "requested": "Wag vir goedkeuring",
       "fulfilled": "Gestuur",
-      "cancelled": "Gekanselleer en terugbetaal"
+      "cancelled": "Nie goedgekeur nie, punte terugbetaal"
     }
   },
   "history": {

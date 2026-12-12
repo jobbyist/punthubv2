@@ -226,7 +226,7 @@ function Catalogue() {
       points_cost: cost,
       stock: stock ? num(stock) : null,
       sponsor: String(f.get("sponsor") ?? "").trim() || null,
-      requires_approval: f.get("approval") === "on",
+      requires_approval: true,
       active: false,
     });
     if (error) return void toast.error(t("rewards.error"));
@@ -414,9 +414,9 @@ function Catalogue() {
           className="sm:col-span-2"
           rows={2}
         />
-        <label className="flex items-center gap-2 text-xs sm:col-span-2">
-          <input type="checkbox" name="approval" defaultChecked /> {t("rewards.catalogue.approval")}
-        </label>
+        <p className="text-xs text-muted-foreground sm:col-span-2">
+          {t("rewards.catalogue.approval")}
+        </p>
         <Button type="submit" className="sm:col-span-2">
           {t("rewards.catalogue.create")}
         </Button>

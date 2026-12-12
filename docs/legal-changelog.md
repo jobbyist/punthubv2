@@ -1,3 +1,9 @@
+## 12 December 2026: every reward redemption needs approval (Terms 2026-12-12-reward-approval)
+
+- **What changed (owner decision):** redeeming PuntPoints no longer fulfils anything automatically. Each redemption waits for an admin. Support (support@puntr.co.za) gets an alert, the member gets a "received" email, then an "approved" email (with the voucher code, as the Terms already said) or a "declined" email with the reason and the points returned. These are service emails sent through the existing email providers; no new data is collected or shared.
+- **Pages:** `/terms` (English and Afrikaans, rewards clause). `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** (1) the approval and decline wording and the return of points; (2) the admin's decline reason is shown to the member by email; (3) the betting-voucher email carries "Ad", 18+, T&Cs and the helpline, though none is in the catalogue yet; (4) Afrikaans.
+
 ## 5 December 2026: required sign-up details (Privacy 2026-12-05-signup)
 
 - **What changed:** sign-up now requires first and last name and at least one followed team; the language question is gone. An optional phone number can be added (no text or WhatsApp notifications are sent yet). The bookmaker preference stays optional. Whether a member has had their first Discover welcome is noted on their sign-in account.

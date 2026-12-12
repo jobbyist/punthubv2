@@ -65,7 +65,7 @@
     "confirm": "Spend {{cost}} to redeem",
     "cancel": "Cancel",
     "working": "Redeeming…",
-    "done": "Redeemed. We will send your reward shortly if it is not ready yet.",
+    "done": "Request received. We check every reward before sending it and will email you when it is approved.",
     "outOfStock": "Out of stock",
     "short": "{{short}} more points needed",
     "error": {
@@ -90,7 +90,7 @@
     "copied": "Code copied",
     "copyFailed": "Couldn't copy. Select the code and copy it.",
     "status": {
-      "requested": "Waiting for us to send it",
+      "requested": "Waiting for approval",
       "fulfilled": "Sent",
       "cancelled": "Cancelled and refunded"
     }
