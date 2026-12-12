@@ -773,7 +773,8 @@ Mirrors Admin > Platform Updates. Match write-ups are paid with PAYG credits or 
 - [x] Standings refresh slowed to 24 hours (priority leagues) and 48 hours (others).
 - [x] Owner approved a US$75 core monthly ceiling (20261205120000).
 - [ ] Owner: top up the Parallel account before 7 December.
-- [ ] 11 December, 11:00 SAST: final Parallel allocation review as part of Unit Economics configuration (cumulative allowance about US$250+ to March 2027 per owner; live hard stop still US$200).
+- [x] 12 December: owner approved the split (core $60, aux $60, newsroom $30, synthetic $20) and slower checks for results more than four hours old (Platform Updates 946, 20261212200000). Hard stop stays $200 until the owner confirms the exact allowance.
+- [x] 11 December, 11:00 SAST: final Parallel allocation review as part of Unit Economics configuration (cumulative allowance about US$250+ to March 2027 per owner; live hard stop still US$200).
 
 ## 5 December 2026: Task A and Task B (approved 5 December)
 

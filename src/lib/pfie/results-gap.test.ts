@@ -3,11 +3,11 @@ import { describe, expect, it } from "vitest";
 import { resultsGapMs, resultsPollingGapMs, selectTargetedResultBatch } from "./provider";
 
 describe("settlement-aware result polling", () => {
-  it("keeps priority results on a five-minute cadence regardless of broad lookback age", () => {
+  it("keeps fresh priority results on a five-minute cadence, then backs off after four hours", () => {
     const now = 1_000_000_000;
     expect(resultsPollingGapMs(true, 12 * 60 * 60_000, [now - 105 * 60_000], now)).toBe(5 * 60_000);
-    expect(resultsPollingGapMs(true, 12 * 60 * 60_000, [now - 300 * 60_000], now)).toBe(5 * 60_000);
-    expect(resultsPollingGapMs(true, 12 * 60 * 60_000, [now - 12 * 60 * 60_000], now)).toBe(5 * 60_000);
+    expect(resultsPollingGapMs(true, 12 * 60 * 60_000, [now - 300 * 60_000], now)).toBe(15 * 60_000);
+    expect(resultsPollingGapMs(true, 12 * 60 * 60_000, [now - 12 * 60 * 60_000], now)).toBe(15 * 60_000);
   });
 
   it("retains the slower lookback-based backoff for non-priority reconciliation", () => {

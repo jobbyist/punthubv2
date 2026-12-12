@@ -545,11 +545,14 @@ export function resultsPollingGapMs(
   nowMs = Date.now(),
 ): number {
   if (!priority) return resultsGapMs(lookbackAgeMs);
-  // Matches more than a day old are checked hourly, so a stuck result cannot use up the search budget.
-  const stale =
-    targetKickoffTimes.length > 0 &&
-    targetKickoffTimes.every((kickoff) => nowMs - kickoff > 24 * 60 * 60_000);
-  return stale ? 60 * 60_000 : 5 * 60_000;
+  // Matches more than a day old are checked hourly, and those more than four hours old every 15 minutes
+  // (owner-approved budget change, 12 December 2026), so a late or stuck result cannot use up the search
+  // budget. Any fixture inside its first four hours keeps the whole batch on the five-minute cadence.
+  const allOlderThan = (ms: number) =>
+    targetKickoffTimes.length > 0 && targetKickoffTimes.every((kickoff) => nowMs - kickoff > ms);
+  if (allOlderThan(24 * 60 * 60_000)) return 60 * 60_000;
+  if (allOlderThan(4 * 60 * 60_000)) return 15 * 60_000;
+  return 5 * 60_000;
 }
 
 export interface PfieDeps {
