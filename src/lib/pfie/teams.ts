@@ -108,6 +108,10 @@ const ALIASES: Record<string, string> = {
   "ca osasuna": "osasuna",
   "levante ud": "levante",
   depor: "deportivo la coruna",
+  // ESPN and others print plain "Deportivo"; Alavés is never called that (its alias is "deportivo alaves").
+  deportivo: "deportivo la coruna",
+  "fsv mainz 05": "mainz 05",
+  mainz: "mainz 05",
   "deportivo a coruna": "deportivo la coruna",
   sundowns: "mamelodi sundowns",
   pirates: "orlando pirates",
@@ -140,7 +144,8 @@ export function normaliseTeam(name: string): string {
   // RC is part of the official club name in "RC Deportivo", not a publisher table code.
   const isFarRabat = /^(?:AS\s+)?FAR\s+RABAT$/i.test(trimmed);
   const withoutCode = trimmed === "RC Deportivo" || isFarRabat ? trimmed : trimmed.replace(/^[A-Z]{2,4}\s+/, "");
-  const withoutNumberedFcPrefix = withoutCode.replace(/^1\.\s*FC\s+/i, "");
+  // German clubs carry a numbered prefix ("1. FC Köln", "1. FSV Mainz 05") that most publishers drop.
+  const withoutNumberedFcPrefix = withoutCode.replace(/^1\.\s*FC\s+/i, "").replace(/^1\.\s*(?=[A-Za-z])/, "");
   const rawBase = withoutNumberedFcPrefix
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "")
@@ -159,6 +164,16 @@ export function normaliseTeam(name: string): string {
     .filter((t) => t && !DROP_TOKENS.has(t))
     .join(" ");
   return ALIASES[base] ?? base;
+}
+
+/**
+ * The official LaLiga table prints a three-letter crest code before each club ("ATM Atlético de Madrid",
+ * "RAC R. Racing Club"). Matching already ignores it; this keeps it out of what members see. Only La Liga:
+ * elsewhere three capitals are part of the name (AEK Athens, PSV Eindhoven, KAA Gent).
+ */
+export function displayTeamName(competition: string, team: string): string {
+  if (competition !== "La Liga") return team;
+  return team.replace(/^[A-Z]{3}\s+(?=\S)/, "").trim() || team;
 }
 
 export function teamSlug(name: string): string {

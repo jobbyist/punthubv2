@@ -894,6 +894,33 @@ describe("provider", () => {
       ),
     ).toBe(true);
   });
+  it("reads the scoreboard source in results runs, as a trusted (not official) source", async () => {
+    const seen: string[] = [];
+    const model: LlmProvider = {
+      name: "parallel-responses",
+      async generate(name, ...rest: unknown[]) {
+        seen.push(JSON.stringify(rest));
+        return { model: name, text: ANSWER };
+      },
+    };
+    const store = memory();
+    const provider = createPfieProvider({
+      ...base,
+      llm: model,
+      store,
+      scoreboard: async () => ({
+        index: 0,
+        url: "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/scoreboard?dates=20261124-20261124",
+        domain: "espn.com",
+        tier: "trusted",
+        via: "api",
+        text: "# ESPN scoreboard. Kick-off times are UTC.\nKick-off | Match | Status\n2026-11-24 17:30 UTC | Durban City 2-1 Polokwane City | Full time (FT)",
+      }),
+    });
+    await provider.listResults(WINDOW.from, WINDOW.to, { only: ["psl"] });
+    expect(seen.join("\n")).toContain("Durban City 2-1 Polokwane City");
+  });
+
   it("a results run only returns results, never new fixtures", async () => {
     const known: KnownFixture[] = [
       {

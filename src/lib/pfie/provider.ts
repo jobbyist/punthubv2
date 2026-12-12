@@ -573,6 +573,8 @@ export interface PfieDeps {
   dailyCap?: Record<string, number>;
   now?: () => Date;
   sleep?: (ms: number) => Promise<void>;
+  /** Structured scoreboard (ESPN) read alongside the pages; counts as one trusted publisher. */
+  scoreboard?: (key: CompetitionKey, from: Date, to: Date, kind: "fixtures" | "results") => Promise<PfieSource | null>;
 }
 
 export const PFIE_PROVIDER = "pfie";
@@ -717,6 +719,12 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
             });
           }
         }
+      }
+      // The scoreboard goes in before search hits so it keeps its place among the trusted sources.
+      const board = deps.scoreboard ? await deps.scoreboard(competition.key, from, to, kind).catch(() => null) : null;
+      if (board && !seen.has(canonicalUrl(board.url))) {
+        seen.add(canonicalUrl(board.url));
+        sources.push({ ...board, text: board.text.slice(0, MAX_CHARS) });
       }
       for (const hit of hits) add(hit.url, hit.excerpt);
       const order = { official: 0, trusted: 1, other: 2 } as const;

@@ -7,6 +7,8 @@ import { completedMatchCounts, dedupeCompletedMatches, type CompletedMatchEviden
 import type { SyncStatusRow, TablesStore } from "./tables";
 import type { StandingRow } from "./standings";
 
+import { displayTeamName } from "./teams";
+
 const db = supabaseAdmin as unknown as SupabaseClient;
 
 async function canonicalCompetitionTeams(competition: string): Promise<string[]> {
@@ -80,7 +82,8 @@ export function createTablesStore(): TablesStore {
       return count ?? 0;
     },
     async knownTeams(competition) {
-      return canonicalCompetitionTeams(competition);
+      const names = await canonicalCompetitionTeams(competition);
+      return [...new Set(names.map((name) => displayTeamName(competition, name)))];
     },
     async completedCounts(competition) {
       const [fixtures, history] = await Promise.all([
@@ -216,7 +219,7 @@ export function createTablesStore(): TablesStore {
         p_key: input.key,
         p_competition: input.competition,
         p_season: input.season,
-        p_rows: input.rows,
+        p_rows: input.rows.map((row) => ({ ...row, team: displayTeamName(input.competition, row.team) })),
         p_source_domain: input.domain,
         p_source_url: input.url,
       });

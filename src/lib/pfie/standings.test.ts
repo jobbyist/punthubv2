@@ -1,9 +1,10 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { needsBackfill, verifyHistory } from "./history";
 import { validateObservations } from "./extract";
 import { tierOf } from "./provider";
-import { normaliseTeam, resolveTeam } from "./teams";
+import { displayTeamName, normaliseTeam, resolveTeam } from "./teams";
 import {
   STANDINGS_COMPETITIONS,
   STANDINGS_LAUNCH_KEYS,
@@ -33,6 +34,7 @@ import {
   buildCafGroupStandings,
   preferAuthoritativeSources,
   type CafGroupStageResult,
+  cleanStandingsMarkdown,
   type SyncStatusRow,
 } from "./tables";
 import type { Observation, PfieSource, RawObservation } from "./types";
@@ -633,7 +635,7 @@ describe("validateTables", () => {
   });
   it("accepts official competition ranking ties when explicitly enabled", () => {
     const tied = raw(1, (r) => (r.team === "Charlie City" ? { ...r, position: 2 } : r));
-    expect(validateTables(tied, [official], 4).rejected[0]!.reason).toBe("positions_not_1_to_n");
+    expect(validateTables(tied, [official], 4).rejected[0]!.reason).toMatch(/^positions_not_1_to_n/);
     expect(validateTables(tied, [official], 4, teams, new Date(), true).tables).toHaveLength(1);
   });
   it("rejects duplicate positions", () => {
@@ -643,7 +645,7 @@ describe("validateTables", () => {
         [official],
         4,
       ).rejected[0]!.reason,
-    ).toBe("positions_not_1_to_n");
+    ).toBe("positions_not_1_to_n:dup_1:missing_2");
   });
 });
 
@@ -2314,5 +2316,79 @@ describe("parseStandings optional fields", () => {
     expect(describeStandingsParseFailure("not json")).toBe("not_json");
     expect(describeStandingsParseFailure(answer([row({ played: "ten" })]))).toBe("schema_rows.0.played");
     expect(describeStandingsParseFailure("")).toBe("empty");
+  });
+});
+
+describe("12 Dec 2026 table faults", () => {
+  const read = (name: string) =>
+    cleanStandingsMarkdown(readFileSync(new URL(`./__fixtures__/${name}`, import.meta.url), "utf8"));
+  const at = new Date("2026-12-12T19:00:00Z");
+  const source = (domain: string, text: string) =>
+    ({ index: 1, domain, url: `https://${domain}`, tier: "official", text }) as PfieSource;
+
+  it("validates the official Bundesliga page, whose clubs carry numbers (Bayer 04, Mainz 05, Paderborn 07)", () => {
+    const known = [
+      "1. FC Köln", "1. FC Union Berlin", "1. FSV Mainz 05", "Bayer 04 Leverkusen", "Bayern Munich",
+      "Borussia Dortmund", "Borussia Mönchengladbach", "Eintracht Frankfurt", "FC Augsburg", "FC Schalke 04",
+      "Hamburger SV", "RB Leipzig", "SC Paderborn 07", "Sport-Club Freiburg", "SV Elversberg",
+      "SV Werder Bremen", "TSG Hoffenheim", "VfB Stuttgart",
+    ];
+    const text = read("bundesliga-official-table.md");
+    const rows = parseStandingsMarkdown(text, 1, known)!;
+    expect(rows).toHaveLength(18);
+    expect(rows.find((r) => r.position === 12)!.team).toBe("1. FSV Mainz 05");
+    expect(rows.find((r) => r.position === 11)!.team).toBe("1. FC Köln");
+    const result = validateTables(rows, [source("bundesliga.com", text)], 18, known, at);
+    expect(result.rejected).toEqual([]);
+    expect(result.tables).toHaveLength(1);
+  });
+
+  it("matches ESPN's plain \"Deportivo\" to the stored \"Dépor\"", () => {
+    const known = ["Dépor", "Alavés", "Real Madrid"];
+    const text = read("laliga-espn-table.md");
+    const rows = parseStandingsMarkdown(text, 1, known)!;
+    const result = validateTables(rows, [source("espn.com", text)], 20, known, at);
+    expect(result.rejected.map((r) => r.reason)).not.toContain("team_not_on_page_Dépor");
+    expect(normaliseTeam("Deportivo")).toBe(normaliseTeam("Dépor"));
+    expect(normaliseTeam("Deportivo Alavés")).not.toBe(normaliseTeam("Deportivo"));
+  });
+
+  it("treats numbered German prefixes and short forms as one club", () => {
+    expect(normaliseTeam("1. FSV Mainz 05")).toBe(normaliseTeam("Mainz"));
+    expect(normaliseTeam("FSV Mainz 05")).toBe(normaliseTeam("Mainz 05"));
+    expect(normaliseTeam("1. FC Union Berlin")).toBe(normaliseTeam("Union Berlin"));
+  });
+
+  it("keeps LaLiga crest codes out of stored names, and only for La Liga", () => {
+    const rows = parseStandingsMarkdown(
+      [
+        "| Pos | Team | P | W | D | L | GF | GA | GD | Pts |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| 1 | RMA | Real Madrid | 15 | 12 | 2 | 1 | 35 | 10 | 25 | 38 |",
+        "| 2 | BAR | Barcelona | 15 | 11 | 3 | 1 | 33 | 12 | 21 | 36 |",
+        "| 3 | ATM | Atletico Madrid | 15 | 10 | 3 | 2 | 28 | 11 | 17 | 33 |",
+        "| 4 | GIR | Girona | 15 | 9 | 4 | 2 | 30 | 15 | 15 | 31 |",
+      ].join("\n"),
+      1,
+    );
+    expect(rows?.[2]?.team).toBe("Atletico Madrid");
+    expect(displayTeamName("La Liga", "ATM Atlético de Madrid")).toBe("Atlético de Madrid");
+    expect(displayTeamName("La Liga", "RAC R. Racing Club")).toBe("R. Racing Club");
+    expect(displayTeamName("La Liga", "CA Osasuna")).toBe("CA Osasuna");
+    expect(displayTeamName("UEFA Champions League", "AEK Athens")).toBe("AEK Athens");
+  });
+
+  it("strips accents when deriving CAF group keys", () => {
+    const rows = buildCafGroupStandings([
+      { home: "Réal Bamako", away: "USM Alger", kickoffAt: "2026-11-28T15:00:00Z", homeScore: 1, awayScore: 0 },
+    ]);
+    expect(rows.find((r) => r.team === "Real Bamako")).toMatchObject({ played: 1, won: 1, points: 3 });
+  });
+
+  it("names the wrong ranks when positions are not 1..n", () => {
+    const text = read("bundesliga-official-table.md");
+    const rows = parseStandingsMarkdown(text, 1)!.map((r) => (r.position === 9 ? { ...r, position: 8 } : r));
+    const reasons = validateTables(rows, [source("bundesliga.com", text)], 18, [], at).rejected.map((r) => r.reason);
+    expect(reasons).toContain("positions_not_1_to_n:dup_8:missing_9");
   });
 });

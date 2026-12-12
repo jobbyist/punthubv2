@@ -600,8 +600,9 @@ export function parseStandingsMarkdown(text: string, source: number, knownTeams:
           : undefined;
       const position = integer(positionCell) ?? integer(blankRankCell ?? "");
       const teamColumn = columns.team + offset;
+      // The split cell before the name is a crest code ("ATM", "RAC"); keep only the club name.
       const teamCell = splitTeamLabel
-        ? [cells[teamColumn], cells[teamColumn + 1]].filter(Boolean).join(" ")
+        ? (cells[teamColumn + 1] ?? "")
         : (cells[teamColumn] ?? "").trim() ||
           (!/^\d+$/.test((cells[teamColumn + 1] ?? "").trim()) ? cells[teamColumn + 1] ?? "" : "");
       const rawTeam = teamCell
@@ -615,10 +616,11 @@ export function parseStandingsMarkdown(text: string, source: number, knownTeams:
           .toLowerCase()
           .replace(/\bmunich\b/g, "munchen")
           .replace(/[^a-z0-9]/g, "");
-      const compactCell = compactTeamKey(rawTeam);
+      // Match before and after the rank strip: "1. FC Köln" must not lose its "1." and miss the known name.
+      const compactCells = [compactTeamKey(rawTeam), compactTeamKey(teamCell)];
       const matchedTeam = knownTeams
         .map((name) => ({ name, key: compactTeamKey(name) }))
-        .filter(({ key }) => key.length >= 4 && compactCell.includes(key))
+        .filter(({ key }) => key.length >= 4 && compactCells.some((cell) => cell.includes(key)))
         .sort((a, b) => b.key.length - a.key.length)[0]?.name;
       const team = matchedTeam ?? rawTeam;
       const played = integer(cellAt(columns.played));
@@ -1047,7 +1049,12 @@ export function validateTables(
       );
     })();
     if (!validUniquePositions && !validTiedPositions) {
-      fail("positions_not_1_to_n");
+      // Say which ranks are wrong so the next fix rests on evidence, not guesses.
+      const seen = new Map<number, number>();
+      for (const position of orderedPositions) seen.set(position, (seen.get(position) ?? 0) + 1);
+      const repeated = [...seen].filter(([, count]) => count > 1).map(([position]) => position);
+      const missing = Array.from({ length: expectedForTable }, (_, i) => i + 1).filter((p) => !seen.has(p));
+      fail(`positions_not_1_to_n:dup_${repeated.slice(0, 4).join("_") || "none"}:missing_${missing.slice(0, 4).join("_") || "none"}`);
       continue;
     }
     const fold = (value: string) =>
@@ -1068,8 +1075,13 @@ export function validateTables(
       const labels = line.includes("|")
         ? [line, ...line.split("|").map((cell) => cell.replace(/\bTeam Badge\b/gi, " ").replace(/[~*\\]/g, " ").trim())]
         : [line];
-      return labels.some((label) => {
-        const normalizedLine = normaliseTeam(cleanTeamLabel(label));
+      // A cell is compared whole as well as trimmed: trimming at the first number would cut "Bayer 04 Leverkusen"
+      // or "SC Paderborn 07" down to "Bayer" / "SC Paderborn", and those clubs would never be found.
+      const candidates = labels.flatMap((label, i) =>
+        line.includes("|") && i > 0 ? [cleanTeamLabel(label), label] : [cleanTeamLabel(label)],
+      );
+      return candidates.some((label) => {
+        const normalizedLine = normaliseTeam(label);
         return !!normalizedLine && names.some((name) => normaliseTeam(name) === normalizedLine);
       });
     };

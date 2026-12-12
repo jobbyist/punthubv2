@@ -41,6 +41,10 @@ export async function createSportsProvider(
         usageContext = context;
       },
       models: ["parallel-low"],
+      scoreboard: async (key, from, to, kind) => {
+        const { fetchEspnScoreboardSource } = await import("@/lib/pfie/espn");
+        return fetchEspnScoreboardSource(key, from, to, { kind });
+      },
     });
   }
   if (wanted === "pfie") return null;
