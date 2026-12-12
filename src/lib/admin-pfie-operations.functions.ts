@@ -324,7 +324,7 @@ async function dispatchPfieRun(
   const mine = (recent ?? []).filter((r) => r.admin_id === ctx.userId);
   if (mine.length >= RUN_NOW_HOURLY_LIMIT) throw new Error("Too many manual runs this hour. Try again later.");
   const last = (recent ?? []).find((r) => r.target === target);
-  const wait = cooldownRemainingMs(job as "results", last?.created_at ?? null, Date.now());
+  const wait = cooldownRemainingMs(job as import("@/lib/pfie/run-now").RunNowJob, last?.created_at ?? null, Date.now());
   if (wait > 0) throw new Error("This was run a moment ago. Try again in " + Math.ceil(wait / 60_000) + " min.");
 
   // Audit first: a run that cannot be recorded must not start.

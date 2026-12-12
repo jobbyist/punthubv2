@@ -52,3 +52,12 @@ describe("fixtureIdFromOverdueKey", () => {
     expect(fixtureIdFromOverdueKey("settlement-overdue:abc")).toBeNull();
   });
 });
+
+describe("cooldown per job", () => {
+  it("uses each job's own cool-down, not the results one", () => {
+    const now = Date.parse("2026-12-12T22:00:00Z");
+    const ten = "2026-12-12T21:50:00Z";
+    expect(cooldownRemainingMs("results", ten, now)).toBe(0);
+    expect(cooldownRemainingMs("standings", ten, now)).toBe(20 * 60_000);
+  });
+});
