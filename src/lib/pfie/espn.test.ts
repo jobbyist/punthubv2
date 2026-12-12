@@ -46,7 +46,7 @@ describe("ESPN scoreboard source", () => {
     );
     expect(source).toMatchObject({ domain: "espn.com", tier: "trusted", via: "api" });
     expect(tierOf("espn.com", ["bundesliga.com"])).toBe("trusted");
-    expect(source!.url).toContain("ger.1/scoreboard?dates=20261212");
+    expect(source!.url).toContain("ger.1/scoreboard?dates=20261212#days=20261212");
   });
 
   it("asks one day at a time, at most four days", async () => {
@@ -58,6 +58,10 @@ describe("ESPN scoreboard source", () => {
       },
     });
     expect(asked).toEqual(["20261209", "20261210", "20261211", "20261212"]);
+    const covered = await fetchEspnScoreboardSource("epl", new Date("2026-12-09T00:00:00Z"), new Date("2026-12-12T20:00:00Z"), {
+      fetch: async () => ({ ok: true, json: async () => payload }),
+    });
+    expect(covered!.url).toMatch(/#days=20261209,20261210,20261211,20261212$/);
     const ahead: string[] = [];
     await fetchEspnScoreboardSource("epl", new Date("2026-12-13T00:00:00Z"), new Date("2026-12-27T00:00:00Z"), {
       kind: "fixtures",

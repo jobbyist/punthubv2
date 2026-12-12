@@ -122,7 +122,8 @@ export async function fetchEspnScoreboardSource(
   if (lines.length === 0) return null;
   return {
     index: 0,
-    url: `${base}?dates=${days[0]}`,
+    // The text covers every day read; the URL says so (ESPN serves one day per request).
+    url: `${base}?dates=${days[days.length - 1]}#days=${days.join(",")}`,
     domain: "espn.com",
     tier: "trusted",
     text: ["# ESPN scoreboard. Kick-off times are UTC.", "Kick-off | Match | Status", ...lines].join("\n"),
