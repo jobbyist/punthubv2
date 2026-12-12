@@ -109,6 +109,20 @@ export const RESULTS_LOOKBACK_DAYS = 30;
 export const PRIORITY_RESULTS_LOOKBACK_HOURS = 24;
 /** Pass a wider batch of unresolved fixtures into one PFIE result lookup without adding provider calls. */
 export const RESULTS_TARGET_FIXTURE_LIMIT = 12;
+/**
+ * Spend saving (owner, 12 Dec 2026): in the hourly standard run, a match more than STALE_RESULT_AFTER_HOURS past
+ * kick-off is only re-checked every STALE_RESULT_EVERY_HOURS hours. Matches with open picks or duels are not
+ * affected: the five-minute settlement watchdog (priority runs) keeps checking those on its own cadence.
+ */
+export const STALE_RESULT_AFTER_HOURS = 72;
+export const STALE_RESULT_EVERY_HOURS = 6;
+export function dueStandardResultFixtures<T extends { kickoffAt: string }>(open: readonly T[], now: Date): T[] {
+  const staleSlot = Math.floor(now.getTime() / (60 * 60 * 1000)) % STALE_RESULT_EVERY_HOURS === 0;
+  if (staleSlot) return [...open];
+  const cutoff = now.getTime() - STALE_RESULT_AFTER_HOURS * 60 * 60 * 1000;
+  return open.filter((o) => Date.parse(o.kickoffAt) >= cutoff);
+}
+
 export async function syncResults(
   provider: SportsProvider,
   store: FixtureStore,
@@ -134,7 +148,9 @@ export async function syncResults(
         ? PRIORITY_RESULTS_LOOKBACK_HOURS * 60 * 60 * 1000
         : RESULTS_LOOKBACK_DAYS * DAY),
   );
-  const open = await store.openSince(since, now, options.priority ?? false);
+  const openAll = await store.openSince(since, now, options.priority ?? false);
+  const open =
+    options.priority || options.force ? openAll : dueStandardResultFixtures(openAll, now);
   if (open.length === 0)
     return { ok: true, calls: 0, upserted: 0, skipped: [], competitionKeys: [] };
 

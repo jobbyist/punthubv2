@@ -376,3 +376,27 @@ export const adminRecheckOverdueSettlement = createServerFn({ method: "POST" })
     if (!comp) throw new Error("This match's competition is not read by PFIE.");
     return dispatchPfieRun(ctx, db, "results", comp.key, "overdue_recheck", { fixture_id: fixtureId });
   });
+
+/** Parallel families against their monthly ceilings, and guard backoffs from the last seven days (owner, 12 Dec 2026). */
+export const adminPfieBudget = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const db = await requireAdmin(context as { supabase: SupabaseClient; userId: string });
+    if (!db) return null;
+    const { readBudgetState } = await import("@/lib/pfie/budget-alerts.server");
+    const { BUDGET_ALERT_SHARE, backoffLane, backoffReason } = await import("@/lib/pfie/budget-alerts");
+    const { budgets, backoffs } = await readBudgetState(db);
+    const now = Date.now();
+    return {
+      alertShare: BUDGET_ALERT_SHARE,
+      budgets,
+      backoffs: backoffs
+        .sort((a, b) => b.blockedUntil.localeCompare(a.blockedUntil))
+        .map((b) => ({
+          ...b,
+          ...backoffLane(b.scopeKey),
+          reason: backoffReason(b.reasonCode),
+          active: Date.parse(b.blockedUntil) > now,
+        })),
+    };
+  });

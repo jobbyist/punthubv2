@@ -63,6 +63,11 @@ export interface TablesStore {
   statuses(): Promise<SyncStatusRow[]>;
   /** Latest kick-off (ms) of a finished match per competition name, for matches since `since`. */
   latestFinished(since: Date): Promise<Map<string, number>>;
+  /**
+   * Competition names with a match still open that kicked off in the last MATCHDAY_OPEN_BEHIND_MS or kicks off in
+   * the next MATCHDAY_OPEN_AHEAD_MS: the matchday is not over yet.
+   */
+  matchdayInProgress?(now: Date): Promise<Set<string>>;
   /** Count finished fixtures in a local competition date window; used to avoid empty season extraction jobs. */
   finishedFixtureCount?(competition: string, from: Date, to: Date): Promise<number>;
   knownTeams(competition: string): Promise<string[]>;
@@ -570,14 +575,27 @@ export function standingsDue(
   now: Date,
   refreshHours = 12,
   force = false,
+  matchdayInProgress = false,
 ): boolean {
   if (force) return true;
   if (!retryDue(s, now)) return false;
   if (!s?.lastSuccessAt) return true;
   const last = Date.parse(s.lastSuccessAt);
-  if (latestFinishedMs !== undefined && latestFinishedMs > last) return true;
-  return now.getTime() - last >= refreshHours * HOUR;
+  if (now.getTime() - last >= refreshHours * HOUR) return true;
+  if (latestFinishedMs === undefined || latestFinishedMs <= last) return false;
+  // Spend saving (owner, 12 Dec 2026): while other matches of the same matchday are still open, wait for the
+  // matchday to finish and refresh once, instead of after every result. Never wait more than
+  // MATCHDAY_MAX_DEFER_MS after the first unapplied result.
+  if (matchdayInProgress && now.getTime() - latestFinishedMs < MATCHDAY_MAX_DEFER_MS) return false;
+  return true;
 }
+
+/** A matchday is still in progress while a match that kicked off up to 4 hours ago is open... */
+export const MATCHDAY_OPEN_BEHIND_MS = 4 * HOUR;
+/** ...or another match of the competition kicks off within the next 3 hours. */
+export const MATCHDAY_OPEN_AHEAD_MS = 3 * HOUR;
+/** Upper bound on how long a confirmed result can wait for the rest of its matchday before the table refreshes. */
+export const MATCHDAY_MAX_DEFER_MS = 6 * HOUR;
 
 /** History gets a rolling refresh every 72 hours; failures retain the existing back-off. */
 export function historyRefreshDue(
@@ -652,6 +670,9 @@ export async function runTablesSync(
     (k) => STANDINGS_COMPETITIONS[k] && PFIE_SOURCES[k] && (!opts.only || opts.only.includes(k)),
   ) as CompetitionKey[];
   const finished = await deps.store.latestFinished(new Date(now().getTime() - 8 * DAY));
+  const inProgress = deps.store.matchdayInProgress
+    ? await deps.store.matchdayInProgress(now()).catch(() => new Set<string>())
+    : new Set<string>();
 
   const due: { job: TableJob; key: CompetitionKey }[] = [];
   for (const key of keys) {
@@ -664,6 +685,7 @@ export async function runTablesSync(
         now(),
         STANDINGS_COMPETITIONS[key]!.refreshHours,
         opts.force,
+        inProgress.has(c.name),
       )
     )
       due.push({ job: "standings", key });
