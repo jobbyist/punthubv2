@@ -52,6 +52,12 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 12 December 2026: Banyana results from ESPN's women's feeds (Platform Updates 1040)
+
+- [x] "Bafana Bafana friendlies" (which also lists Banyana fixtures) reads ESPN's men's and women's friendly feeds and the Women's World Cup qualifying play-off feed, keeping only South Africa's matches; the women's team is named Banyana Banyana.
+- [x] Results runs also read the days of older matches that still have open picks (up to four), not just the last four days.
+- [ ] Owner merge, deploy; confirm Banyana v Ecuador (1 Dec) and v Uzbekistan (5 Dec) settle
+
 ### 12 December 2026: fast settlement from the scoreboard feed (Platform Updates 1030)
 
 - [x] Owner decision: a final score printed by ESPN's scoreboard feed (checked line by line in code) settles on its own unless an official or trusted source gives a different score or the match is reported postponed. Kick-offs and tables keep the two-source rule.
