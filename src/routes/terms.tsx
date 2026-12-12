@@ -35,7 +35,7 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 5 December 2026 (version 2026-12-05-r30-draw-all-members).
+            <strong>Last Updated:</strong> 12 December 2026 (version 2026-12-12-reward-approval).
             Draft pending attorney review.
           </p>
 
@@ -143,8 +143,11 @@ function Terms() {
               </li>
               <li>
                 A R500 OTT voucher prize draw (three winners) closing at 23:59 SAST on 14 December
-                2026, with winners announced on 15 December 2026. It is open to all members, Founding Members included, who share their referral link on an Instagram and/or TikTok story and register the entry. Three winners are chosen: the two members with the most qualified referrals and one picked at random from the other valid entries. The
-                full draw rules are on the Feedback page [attorney review].
+                2026, with winners announced on 15 December 2026. It is open to all members,
+                Founding Members included, who share their referral link on an Instagram and/or
+                TikTok story and register the entry. Three winners are chosen: the two members with
+                the most qualified referrals and one picked at random from the other valid entries.
+                The full draw rules are on the Feedback page [attorney review].
               </li>
               <li>Educational content and betting resources</li>
               <li>Links to licensed partners, marked &quot;Ad&quot;</li>
@@ -210,8 +213,8 @@ function Terms() {
               friends, never for winning and never for spending money. What earns points, how many
               and any daily or monthly limits are shown on the Rewards page and may change. A pick
               is worth 5 to 10 PuntPoints, set by Puntr from the competition and teams in the
-              fixture: 2 when you lock it and 3 to 8 when it settles, won or lost, on up to 10
-              picks a day. [attorney review]
+              fixture: 2 when you lock it and 3 to 8 when it settles, won or lost, on up to 10 picks
+              a day. [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Get-started quests on your account page give one-off PuntPoints for steps such as
@@ -322,20 +325,22 @@ function Terms() {
               Rewards page, while they last. The catalogue can include OTT vouchers, Pay-As-You-Go
               credit packs, free Puntr Pro passes, Puntr and sports merchandise and match tickets.
               Rewards can be redeemed from the launch on 1 December 2026; before then the Rewards
-              page shows a preview. Points costs, stock and availability may change. Vouchers are
-              emailed as codes; credits and Pro time are added to your account; Pro passes do not
-              renew and are never billed; physical rewards and tickets are delivered to South
-              African addresses only, and we ask for your delivery details by email when you redeem.
-              Match tickets depend on availability for the match you choose and do not include
-              travel. You must verify your identity on your account page before you redeem any
-              reward. Rewards are provided by Puntr or our partners and are subject to their terms.
-              Not every reward is open to every member: a reward may need a confirmed email, and
-              betting vouchers, if we offer them, are only for members aged 18 or older who are not
-              on a break. We may refuse, or reverse, points and redemptions obtained through fraud,
-              abuse, multiple accounts or error, and points earned through an invite can be reversed
-              if either account is removed shortly afterwards. We will give 30 days notice before
-              ending the scheme. What is available at any time is shown on the Rewards page.
-              [attorney review]
+              page shows a preview. Points costs, stock and availability may change. Every
+              redemption is checked and approved by us before it is sent: we email you when it is
+              approved, and if we cannot approve it your points are returned to your balance and we
+              tell you why. Approved vouchers are emailed as codes; credits and Pro time are added
+              to your account; Pro passes do not renew and are never billed; physical rewards and
+              tickets are delivered to South African addresses only, and we ask for your delivery
+              details by email when you redeem. Match tickets depend on availability for the match
+              you choose and do not include travel. You must verify your identity on your account
+              page before you redeem any reward. Rewards are provided by Puntr or our partners and
+              are subject to their terms. Not every reward is open to every member: a reward may
+              need a confirmed email, and betting vouchers, if we offer them, are only for members
+              aged 18 or older who are not on a break. We may refuse, or reverse, points and
+              redemptions obtained through fraud, abuse, multiple accounts or error, and points
+              earned through an invite can be reversed if either account is removed shortly
+              afterwards. We will give 30 days notice before ending the scheme. What is available at
+              any time is shown on the Rewards page. [attorney review]
             </p>
           </section>
 

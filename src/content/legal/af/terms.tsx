@@ -24,7 +24,7 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 5 December 2026 (weergawe 2026-12-05-r30-draw-all-members).
+            <strong>Laas bygewerk:</strong> 12 Desember 2026 (weergawe 2026-12-12-reward-approval).
             Konsep wat op hersiening deur 'n prokureur wag.
           </p>
 
@@ -142,8 +142,12 @@ export function TermsAf() {
               </li>
               <li>
                 'n R500 OTT-bewystrekking (drie wenners) wat om 23:59 SAST op 14 Desember 2026
-                sluit, met wenners wat op 15 Desember 2026 aangekondig word. Dit is oop vir alle lede, stigterslede ingesluit, wat hul verwysingskakel op 'n Instagram- en/of TikTok-storie deel en die inskrywing registreer. Drie wenners word gekies: die twee lede met die meeste gekwalifiseerde verwysings en een wat ewekansig uit die ander geldige inskrywings getrek word. Die volledige trekkingsreëls is op die Terugvoer-bladsy
-                [attorney review].
+                sluit, met wenners wat op 15 Desember 2026 aangekondig word. Dit is oop vir alle
+                lede, stigterslede ingesluit, wat hul verwysingskakel op 'n Instagram- en/of
+                TikTok-storie deel en die inskrywing registreer. Drie wenners word gekies: die twee
+                lede met die meeste gekwalifiseerde verwysings en een wat ewekansig uit die ander
+                geldige inskrywings getrek word. Die volledige trekkingsreëls is op die
+                Terugvoer-bladsy [attorney review].
               </li>
               <li>Opvoedkundige inhoud en hulpbronne oor wed</li>
               <li>Skakels na gelisensieerde vennote, gemerk &quot;Advertensie&quot;</li>
@@ -333,21 +337,24 @@ export function TermsAf() {
               OTT-koopbewyse, kredietpakke vir betaal soos jy gebruik, gratis Puntr Pro-passe,
               Puntr- en sporthandelsware en wedstrydkaartjies insluit. Belonings kan vanaf die
               bekendstelling op 1 Desember 2026 ingeruil word; tot dan wys die Belonings-bladsy 'n
-              voorskou. Puntekoste, voorraad en beskikbaarheid kan verander. Koopbewyse word as
-              kodes ge-e-pos; krediete en Pro-tyd word by jou rekening gevoeg; Pro-passe hernu nie
-              en word nooit gefaktureer nie; fisiese belonings en kaartjies word slegs na
-              Suid-Afrikaanse adresse afgelewer, en ons vra per e-pos vir jou
-              afleweringsbesonderhede wanneer jy inruil. Wedstrydkaartjies hang af van
-              beskikbaarheid vir die wedstryd wat jy kies en sluit nie reis in nie. Jy moet jou
-              identiteit op jou rekeningbladsy verifieer voordat jy enige beloning inruil. Belonings
-              word deur Puntr of ons vennote verskaf en is onderhewig aan hul voorwaardes. Nie elke
-              beloning is vir elke lid beskikbaar nie: 'n beloning kan 'n bevestigde e-pos vereis,
-              en wedkoopbewyse, as ons dit aanbied, is slegs vir lede wat 18 of ouer is en nie op 'n
-              blaaskans is nie. Ons kan punte en inruilings wat deur bedrog, misbruik, meer as een
-              rekening of 'n fout verkry is, weier of terugtrek, en punte wat deur 'n uitnodiging
-              verdien is, kan teruggetrek word as enige van die twee rekeninge kort daarna verwyder
-              word. Ons gee 30 dae kennis voordat ons die skema beëindig. Wat op enige tyd
-              beskikbaar is, word op die Belonings-bladsy gewys. [attorney review]
+              voorskou. Puntekoste, voorraad en beskikbaarheid kan verander. Elke inruiling word
+              deur ons nagegaan en goedgekeur voordat dit gestuur word: ons e-pos jou wanneer dit
+              goedgekeur is, en as ons dit nie kan goedkeur nie, word jou punte na jou saldo
+              teruggestuur en sê ons waarom. Goedgekeurde koopbewyse word as kodes ge-e-pos;
+              krediete en Pro-tyd word by jou rekening gevoeg; Pro-passe hernu nie en word nooit
+              gefaktureer nie; fisiese belonings en kaartjies word slegs na Suid-Afrikaanse adresse
+              afgelewer, en ons vra per e-pos vir jou afleweringsbesonderhede wanneer jy inruil.
+              Wedstrydkaartjies hang af van beskikbaarheid vir die wedstryd wat jy kies en sluit nie
+              reis in nie. Jy moet jou identiteit op jou rekeningbladsy verifieer voordat jy enige
+              beloning inruil. Belonings word deur Puntr of ons vennote verskaf en is onderhewig aan
+              hul voorwaardes. Nie elke beloning is vir elke lid beskikbaar nie: 'n beloning kan 'n
+              bevestigde e-pos vereis, en wedkoopbewyse, as ons dit aanbied, is slegs vir lede wat
+              18 of ouer is en nie op 'n blaaskans is nie. Ons kan punte en inruilings wat deur
+              bedrog, misbruik, meer as een rekening of 'n fout verkry is, weier of terugtrek, en
+              punte wat deur 'n uitnodiging verdien is, kan teruggetrek word as enige van die twee
+              rekeninge kort daarna verwyder word. Ons gee 30 dae kennis voordat ons die skema
+              beëindig. Wat op enige tyd beskikbaar is, word op die Belonings-bladsy gewys.
+              [attorney review]
             </p>
           </section>
 

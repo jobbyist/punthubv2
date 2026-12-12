@@ -261,7 +261,13 @@ export const Route = createFileRoute("/api/cron/email-outbox")({
           });
           const res = await sendViaResend(
             { to, subject: row.subject, html, text, reply_to: REPLY_TO },
-            campaign ? { provider: campaign.provider } : { emailKey: "outbox_message" },
+            campaign
+              ? { provider: campaign.provider }
+              : {
+                  emailKey: row.event_key?.startsWith("redemption-")
+                    ? "reward_redemption"
+                    : "outbox_message",
+                },
           );
           if (isEmailQuotaStop(res)) {
             // Put this one and the rest of the batch back for the next run.
