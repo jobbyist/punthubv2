@@ -61,7 +61,7 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [x] Banyana v Uzbekistan settled (3-0) after the deploy. Banyana v Ecuador stayed "result disputed": the model read "1 – 0" as 1-1 on one SAFA row and the old quote check (both digits appear somewhere) let it through. Stricter now: if a quote prints an n-n score (dates and times ignored), the reported score must be one of them. Only ever rejects.
 - [x] Standings (EPL, UCL, UECL, Bundesliga, La Liga, Championship): main reasons are `invalid_json_on_retry`, `positions_not_1_to_n`, `played_regressed` (a safeguard, left alone) and quota backoff. The parse-failure detail added earlier today was not yet in these runs, so no change until new runs show it.
 - [x] Legal copy: nothing changed (internal admin tool, no member data).
-- [ ] Owner merge; check Banyana v Uzbekistan (3-0) and v Ecuador (1-0) settle
+- [x] Merged (PRs 652, 653) and verified on production: Banyana v Uzbekistan (4 picks, 3-0) and v Ecuador (1 pick, 1-0) settled through the normal pipeline.
 
 ### 12 December 2026: settlement time tracking and admin alerts (Platform Updates 1050)
 
