@@ -30,6 +30,28 @@ export const ESPN_SOCCER_LEAGUES: Partial<Record<CompetitionKey, string>> = {
   "caf-cc": "caf.confed",
 };
 
+interface Feed {
+  league: string;
+  /** Keep only matches with this team (national-team feeds list every country). */
+  team?: string;
+  /** Women's feeds print the women's team under the country's name; Puntr calls it this. */
+  rename?: Record<string, string>;
+}
+
+/** Competitions read from several ESPN feeds. Bafana and Banyana fixtures share the "Bafana Bafana friendlies" list. */
+export const ESPN_SOCCER_FEEDS: Partial<Record<CompetitionKey, Feed[]>> = {
+  "bafana-friendlies": [
+    { league: "fifa.friendly", team: "South Africa" },
+    { league: "fifa.friendly.w", team: "South Africa", rename: { "South Africa": "Banyana Banyana" } },
+    { league: "fifa.wwcq.ply", team: "South Africa", rename: { "South Africa": "Banyana Banyana" } },
+  ],
+};
+
+const feedsFor = (key: CompetitionKey): Feed[] => {
+  const league = ESPN_SOCCER_LEAGUES[key];
+  return ESPN_SOCCER_FEEDS[key] ?? (league ? [{ league }] : []);
+};
+
 type FetchLike = (input: string, init?: { headers?: Record<string, string>; signal?: AbortSignal }) => Promise<{
   ok: boolean;
   json(): Promise<unknown>;
@@ -52,7 +74,7 @@ const STATUS_LABEL: Record<string, string> = {
 };
 
 /** One line per match; in-play matches are left out so a live score can never be read as final. */
-export function espnScoreboardLines(payload: unknown): string[] {
+export function espnScoreboardLines(payload: unknown, feed: Omit<Feed, "league"> = {}): string[] {
   if (!isObject(payload) || !Array.isArray(payload["events"])) return [];
   const lines: string[] = [];
   for (const event of payload["events"]) {
@@ -68,9 +90,11 @@ export function espnScoreboardLines(payload: unknown): string[] {
         | undefined;
     const home = side("home");
     const away = side("away");
-    const name = (c?: Record<string, unknown>) =>
+    const printed = (c?: Record<string, unknown>) =>
       c && isObject(c["team"]) && typeof c["team"]["displayName"] === "string" ? c["team"]["displayName"] : "";
-    if (!name(home) || !name(away)) continue;
+    if (!printed(home) || !printed(away)) continue;
+    if (feed.team && printed(home) !== feed.team && printed(away) !== feed.team) continue;
+    const name = (c?: Record<string, unknown>) => feed.rename?.[printed(c)] ?? printed(c);
     const kickoff = new Date(event["date"]);
     if (Number.isNaN(kickoff.getTime())) continue;
     const when = `${kickoff.toISOString().slice(0, 10)} ${kickoff.toISOString().slice(11, 16)} UTC`;
@@ -87,44 +111,62 @@ export function espnScoreboardLines(payload: unknown): string[] {
 
 /** ESPN answers one day per call (a date range is refused), so a run reads at most four days. */
 export const ESPN_MAX_DAYS = 4;
+/** Extra days read for older matches that still have open picks. */
+export const ESPN_MAX_TARGET_DAYS = 4;
 
 export async function fetchEspnScoreboardSource(
   key: CompetitionKey,
   from: Date,
   to: Date,
-  opts: { fetch?: FetchLike; now?: () => Date; kind?: "fixtures" | "results" } = {},
+  opts: {
+    fetch?: FetchLike;
+    now?: () => Date;
+    kind?: "fixtures" | "results";
+    /** Kick-off dates (YYYY-MM-DD) of the matches still waiting for a result; read as well as the recent days. */
+    targetDates?: string[];
+  } = {},
 ): Promise<PfieSource | null> {
-  const league = ESPN_SOCCER_LEAGUES[key];
-  if (!league) return null;
+  const feeds = feedsFor(key);
+  if (feeds.length === 0) return null;
   const doFetch = opts.fetch ?? (globalThis.fetch as unknown as FetchLike);
   const DAY = 86_400_000;
   // Results look back from the end of the window; fixtures look forward from its start.
   const start =
     opts.kind === "fixtures" ? from.getTime() : Math.max(from.getTime(), to.getTime() - (ESPN_MAX_DAYS - 1) * DAY);
   const end = opts.kind === "fixtures" ? Math.min(to.getTime(), from.getTime() + (ESPN_MAX_DAYS - 1) * DAY) : to.getTime();
-  const days: string[] = [];
-  for (let t = Date.parse(new Date(start).toISOString().slice(0, 10)); t <= end && days.length < ESPN_MAX_DAYS; t += DAY) {
-    days.push(ymd(new Date(t)));
+  const window: string[] = [];
+  for (let t = Date.parse(new Date(start).toISOString().slice(0, 10)); t <= end && window.length < ESPN_MAX_DAYS; t += DAY) {
+    window.push(ymd(new Date(t)));
   }
-  const base = `https://site.api.espn.com/apis/site/v2/sports/soccer/${league}/scoreboard`;
-  const read = async (day: string): Promise<string[]> => {
+  // An older match with picks still open is read on its own day, or it could never settle from the feed.
+  const targets = (opts.targetDates ?? [])
+    .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))
+    .map((d) => d.replace(/-/g, ""))
+    .filter((d) => !window.includes(d))
+    .sort()
+    .reverse()
+    .slice(0, ESPN_MAX_TARGET_DAYS);
+  const days = [...targets.reverse(), ...window];
+  const urlFor = (league: string, day: string) =>
+    `https://site.api.espn.com/apis/site/v2/sports/soccer/${league}/scoreboard?dates=${day}`;
+  const read = async (feed: Feed, day: string): Promise<string[]> => {
     try {
-      const response = await doFetch(`${base}?dates=${day}`, {
+      const response = await doFetch(urlFor(feed.league, day), {
         headers: { accept: "application/json" },
         signal: AbortSignal.timeout(10_000),
       });
-      return response.ok ? espnScoreboardLines(await response.json()) : [];
+      return response.ok ? espnScoreboardLines(await response.json(), feed) : [];
     } catch (error) {
-      console.warn("pfie-espn-scoreboard-failed", JSON.stringify({ key, day, error: error instanceof Error ? error.message : String(error) }));
+      console.warn("pfie-espn-scoreboard-failed", JSON.stringify({ key, day, league: feed.league, error: error instanceof Error ? error.message : String(error) }));
       return [];
     }
   };
-  const lines = [...new Set((await Promise.all(days.map(read))).flat())];
+  const lines = [...new Set((await Promise.all(feeds.flatMap((feed) => days.map((day) => read(feed, day))))).flat())];
   if (lines.length === 0) return null;
   return {
     index: 0,
     // The text covers every day read; the URL says so (ESPN serves one day per request).
-    url: `${base}?dates=${days[days.length - 1]}#days=${days.join(",")}`,
+    url: `${urlFor(feeds[0]!.league, days[days.length - 1]!)}#days=${days.join(",")}${feeds.length > 1 ? `&leagues=${feeds.map((f) => f.league).join(",")}` : ""}`,
     domain: "espn.com",
     tier: "trusted",
     text: ["# ESPN scoreboard. Kick-off times are UTC.", "Kick-off | Match | Status", ...lines].join("\n"),

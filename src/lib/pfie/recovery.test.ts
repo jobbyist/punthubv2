@@ -249,3 +249,25 @@ describe("fast settlement from a scoreboard feed (owner, 12 Dec 2026)", () => {
     expect(accepted[0]?.feedFinal).toBe(true);
   });
 });
+
+describe("Banyana v Uzbekistan from the women's feed", () => {
+  it("settles the stored fixture (Banyana Banyana®) from the feed final alone", () => {
+    const now = new Date("2026-12-12T19:30:00Z");
+    const feed: PfieSource = {
+      index: 1, url: "https://site.api.espn.com/x", domain: "espn.com", tier: "trusted", via: "api",
+      text: "# ESPN scoreboard. Kick-off times are UTC.\nKick-off | Match | Status\n2026-12-05 17:00 UTC | Banyana Banyana 3-0 Uzbekistan | Full time (FT)",
+    };
+    const accepted = validateObservations(
+      [{ source: 1, home: "Banyana Banyana", away: "Uzbekistan", date: "2026-12-05", time: "17:00", tz: "UTC", status: "finished", homeScore: 3, awayScore: 0, quote: "2026-12-05 17:00 UTC | Banyana Banyana 3-0 Uzbekistan | Full time (FT)" }],
+      [feed],
+      { from: new Date("2026-12-01T00:00:00Z"), to: now, now },
+    ).accepted;
+    const d = corroborate({
+      competitionKey: "bafana-friendlies",
+      season: 2026,
+      observations: accepted,
+      known: [{ providerRef: "bafana-friendlies:2026:banyana-banyana:uzbekistan", home: "Banyana Banyana®", away: "Uzbekistan", kickoffAt: "2026-12-05T17:00:00.000Z", status: "scheduled" }],
+    }).decisions[0]!;
+    expect(d).toMatchObject({ providerRef: "bafana-friendlies:2026:banyana-banyana:uzbekistan", status: "finished", homeScore: 3, awayScore: 0, publish: true });
+  });
+});
