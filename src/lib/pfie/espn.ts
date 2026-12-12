@@ -6,6 +6,7 @@
  */
 import type { CompetitionKey } from "@/lib/sports/competitions";
 
+import { normaliseTeam } from "./teams";
 import type { PfieSource } from "./types";
 
 export const ESPN_SOCCER_LEAGUES: Partial<Record<CompetitionKey, string>> = {
@@ -130,4 +131,22 @@ export async function fetchEspnScoreboardSource(
     retrievedAt: (opts.now ?? (() => new Date()))().toISOString(),
     via: "api",
   };
+}
+
+/**
+ * Code-level check that the feed itself prints this final: a full-time line with both clubs (same normalised
+ * identity) and the exact score in home-away order. The model's reading of the feed is not trusted on its own.
+ */
+export function scoreboardPrintsFinal(text: string, home: string, away: string, homeScore: number, awayScore: number): boolean {
+  const line = /\|\s*(.+?)\s+(\d+)-(\d+)\s+(.+?)\s*\|\s*Full time/;
+  return text.split("\n").some((row) => {
+    const m = line.exec(row);
+    return (
+      !!m &&
+      Number(m[2]) === homeScore &&
+      Number(m[3]) === awayScore &&
+      normaliseTeam(m[1]!) === normaliseTeam(home) &&
+      normaliseTeam(m[4]!) === normaliseTeam(away)
+    );
+  });
 }

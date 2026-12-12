@@ -78,7 +78,7 @@
     "results": {
       "title": "Latest results",
       "cta": "All results",
-      "empty": "No verified results yet. They appear here as soon as two sources confirm a score.",
+      "empty": "No verified results yet. They appear here as soon as a score is confirmed.",
       "fullTime": "FT"
     },
     "tables": {

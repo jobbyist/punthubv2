@@ -55,7 +55,7 @@
   },
   "season": {
     "title": "Season results",
-    "description": "Final scores from this season and last, gathered by our fixtures engine. Each score is confirmed by the competition's own website or by two different sports sites, and we name them.",
+    "description": "Final scores from this season and last, gathered by our fixtures engine. Each score is confirmed by the competition's own website, by two different sports sites, or by a sports data feed that no other source contradicts, and we name them.",
     "all": "All competitions",
     "sources": "Confirmed by {{sources}}",
     "empty": "Season results are being gathered. They appear here as each competition is checked.",
@@ -87,6 +87,6 @@
       "away": "Away win",
       "gpg": "Goals/game"
     },
-    "note": "Past results do not predict future results. Every score here was confirmed by the competition's own site or by two independent sources. 18+."
+    "note": "Past results do not predict future results. Every score here was confirmed by the competition's own site, by two independent sources, or by a sports data feed that no other source contradicts. 18+."
   }
 }

@@ -1,3 +1,9 @@
+## 12 December 2026: a sports data feed can confirm a final score (How it works, Results, Sports pages)
+
+- **What changed (owner decision, fast settlement):** a final score may now be confirmed by a structured sports data feed (ESPN's public scoreboard) on its own, when no official or trusted source states a different score and nobody reports the match postponed, abandoned or cancelled. The competition's official site still overrides it; any disagreement still leaves the result pending. Kick-off times and tables keep the official-or-two-sources rule. No personal data is sent to the feed.
+- **Pages:** member copy on How it works (grading rule r5), Results (season description, board note), Predictions hub (empty results), Sports (PFIE engine text and FAQ), English and Afrikaans. The Afrikaans soccer engine text also stopped saying results come from a "licensed sports data provider", which was no longer true. `/terms`, `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed (they do not describe the verification rule).
+- **Review `[attorney review]`:** (1) whether grading picks from one data feed, without a second source, needs wording in the Terms (no clause on result verification today); (2) how a later correction from the official site is handled (today: admin correction, recorded as a new settlement event); (3) ESPN's terms for use of its public scoreboard; (4) Afrikaans.
+
 ## 12 December 2026: every reward redemption needs approval (Terms 2026-12-12-reward-approval)
 
 - **What changed (owner decision):** redeeming PuntPoints no longer fulfils anything automatically. Each redemption waits for an admin. Support (support@puntr.co.za) gets an alert, the member gets a "received" email, then an "approved" email (with the voucher code, as the Terms already said) or a "declined" email with the reason and the points returned. These are service emails sent through the existing email providers; no new data is collected or shared.

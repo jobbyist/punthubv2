@@ -28,7 +28,7 @@
       "metaDescription": "Every league Puntr covers, live: fixtures, verified results and tables for the Betway Premiership, EPL, Champions League and more. Predict, duel and practise on real football.",
       "intro": "Football is Puntr's launch sport. Here is exactly what we cover today, what comes next, and how every fixture, result and table is checked before you see it.",
       "sa": "From Soweto derbies between Kaizer Chiefs and Orlando Pirates to Mamelodi Sundowns' dominance in the Betway Premiership and Bafana Bafana's qualifiers, football fills weekends across the country. South African fans follow the Premier League and the Champions League just as closely as the local game.",
-      "engine": "Fixtures, results and tables come from PFIE, Puntr's own football engine. It reads official competition sites and reputable publishers, and plain code publishes a fact only when an official source or two independent sources agree. AI never decides a score.",
+      "engine": "Fixtures, results and tables come from PFIE, Puntr's own football engine. It reads official competition sites and reputable publishers, and plain code publishes a fact only when an official source or two independent sources agree, or, for a final score, when a sports data feed prints it and no other source contradicts it. AI never decides a score.",
       "competitions": [
         "Betway Premiership (PSL)",
         "English Premier League",
@@ -279,7 +279,7 @@
         },
         {
           "title": "Validate",
-          "body": "Plain code checks teams, dates, kick-off times and scores. A fact is published only when an official source or two independent sources agree."
+          "body": "Plain code checks teams, dates, kick-off times and scores. A fact is published only when an official source or two independent sources agree, or, for a final score, when a sports data feed prints it and no other source contradicts it."
         },
         {
           "title": "Grade",
@@ -297,7 +297,7 @@
         },
         {
           "q": "Where do Puntr's fixtures and results come from?",
-          "a": "From PFIE, Puntr's own engine. It reads official competition sites and reputable publishers and publishes a fact only when an official source or two independent sources agree."
+          "a": "From PFIE, Puntr's own engine. It reads official competition sites and reputable publishers and publishes a fact only when an official source or two independent sources agree, or, for a final score, when a sports data feed prints it and no other source contradicts it."
         },
         {
           "q": "Does Puntr show live scores or odds comparison?",

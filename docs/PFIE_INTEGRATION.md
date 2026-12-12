@@ -9,8 +9,9 @@ Switch on with `SPORTS_PROVIDER=pfie` and `PARALLEL_API_KEY` set in Vercel. PFIE
   Premiership, the Premier League and the Champions League.
 - After a match (existing `sync-results` job, every 30 minutes, but at most one look per competition per 50 minutes
   and never sooner than 105 minutes after kick-off) it looks for the final score.
-- **It is not a live-score feed.** A result appears when the official site shows it or two independent sites agree,
-  typically one to two hours after full time. Settlement then runs as it always has.
+- **It is not a live-score feed.** A result appears when the official site shows it, two independent sites agree, or
+  (since 12 Dec 2026) ESPN's scoreboard feed prints the final and no official or trusted source contradicts it.
+  Settlement then runs as it always has.
 
 ## How a fact becomes a fixture
 
@@ -21,7 +22,9 @@ Switch on with `SPORTS_PROVIDER=pfie` and `PARALLEL_API_KEY` set in Vercel. PFIE
    range, a final score must be inside the quote, a match cannot be finished before it could have ended. Anything
    else is rejected and logged with the reason.
 4. **Corroboration (code)**: the competition's official site is authoritative. Without it, two different sites must
-   state exactly the same kick-off (compared in UTC) or score. Disagreement = disputed. Single-source and disputed
+   state exactly the same kick-off (compared in UTC) or score. Exception (owner, 12 Dec 2026): a final score that
+   ESPN's scoreboard feed prints, matched line by line in code (`espn.ts`, `feedFinal`), is verified alone when no
+   official or trusted source gives a different score and nobody reports a postponement. Disagreement = disputed. Single-source and disputed
    facts stay in the audit tables and never reach `public.fixtures`.
 5. **Publishing**: verified fixtures go to `public.fixtures` with `provider = 'pfie'` through the existing sync, which
    never overwrites a finished fixture.

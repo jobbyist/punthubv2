@@ -46,6 +46,11 @@ export interface Observation extends RawObservation {
    * home zone) rather than printed. Needs a second independent site to agree; see corroborate.ts.
    */
   kickoffInferred?: true;
+  /**
+   * Set only when a structured scoreboard feed (not a page read by the model) prints this exact final, checked in
+   * code line by line. Such a final may settle on its own when no official or trusted source contradicts it.
+   */
+  feedFinal?: true;
 }
 
 export interface Rejected {

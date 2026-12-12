@@ -8,6 +8,7 @@ import type { LlmRequest } from "@/lib/content/types";
 import { normalise } from "@/lib/content/validate";
 import { parseJsonObject } from "@/lib/content/json";
 
+import { scoreboardPrintsFinal } from "./espn";
 import { normaliseTeam, resolveTeam } from "./teams";
 import { candidateInstants, inferredZoneFor, zonedToUtc, zoneFor } from "./time";
 import type { Observation, PfieSource, RawObservation, Rejected } from "./types";
@@ -359,6 +360,15 @@ export function validateObservations(
       kickoffUtc,
       ...(kickoffCandidates?.length ? { kickoffCandidates } : {}),
       ...(kickoffInferred ? { kickoffInferred: true as const } : {}),
+      ...(source.via === "api" &&
+      source.domain === "espn.com" &&
+      o.status === "finished" &&
+      !placeholderScore &&
+      o.homeScore !== null &&
+      o.awayScore !== null &&
+      scoreboardPrintsFinal(source.text, o.home, o.away, o.homeScore, o.awayScore)
+        ? { feedFinal: true as const }
+        : {}),
     });
   }
   return { accepted, rejected };

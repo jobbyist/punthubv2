@@ -55,7 +55,7 @@
   },
   "season": {
     "title": "Seisoenuitslae",
-    "description": "Eindtellings van hierdie seisoen en verlede seisoen, ingesamel deur ons wedstryd-enjin. Elke telling word bevestig deur die kompetisie se eie webwerf of deur twee verskillende sportwebwerwe, en ons noem hulle.",
+    "description": "Eindtellings van hierdie seisoen en verlede seisoen, ingesamel deur ons wedstryd-enjin. Elke telling word bevestig deur die kompetisie se eie webwerf, deur twee verskillende sportwebwerwe, of deur 'n sportdatavoer wat geen ander bron weerspreek nie, en ons noem hulle.",
     "all": "Alle kompetisies",
     "sources": "Bevestig deur {{sources}}",
     "empty": "Seisoenuitslae word ingesamel. Hulle verskyn hier soos elke kompetisie nagegaan word.",
@@ -87,6 +87,6 @@
       "away": "Wegoorwinning",
       "gpg": "Doele/wedstryd"
     },
-    "note": "Vorige uitslae voorspel nie toekomstige uitslae nie. Elke telling hier is deur die kompetisie se eie webwerf of deur twee onafhanklike bronne bevestig. 18+."
+    "note": "Vorige uitslae voorspel nie toekomstige uitslae nie. Elke telling hier is deur die kompetisie se eie webwerf, deur twee onafhanklike bronne, of deur 'n sportdatavoer wat geen ander bron weerspreek nie, bevestig. 18+."
   }
 }
