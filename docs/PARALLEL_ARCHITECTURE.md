@@ -48,7 +48,7 @@ Responses Medium is the largest cost driver. It is isolated in its own Newsroom 
 Controls:
 - Enforce separate core (US$150), Newsroom (US$12), auxiliary (US$10) and synthetic (US$28) monthly family caps (12 Dec 2026), with one global US$200 cumulative cap from 28 Nov 2026 through 31 Mar 2027.
 - Keep Responses Medium at **12 calls/day and 360/month** (maximum $18/month at the current $0.05 unit price).
-- Raise Search and Extract daily caps to **500 and 400**, respectively, for the bounded historical backfill; retain their existing monthly call caps and $50 core family guard.
+- Raise Search and Extract daily caps to **500 and 400**, respectively, for the bounded historical backfill; retain their existing monthly call caps and the core family guard (US$150 a month since 12 Dec 2026).
 - PFIE uses Parallel Responses low only and fails closed when its Parallel quota is exhausted; it never falls back to Gemini or Firecrawl. Newsroom remains on Parallel Medium.
 - Review the provider wallet and `api_spend_period_status()` at least weekly. Do not treat the internal caps as a substitute for reconciling the Parallel dashboard.
 
