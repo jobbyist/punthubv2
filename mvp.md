@@ -52,6 +52,16 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 12 December 2026: PFIE operator tools and Banyana fix (Platform Updates 1060)
+
+- [x] Admin alerts for overdue settlement have a "Re-check now" button: runs the results check for that match's competition (watchdog pass, skips only the "checked minutes ago" wait). Admin-only, audited in `admin_actions` (`pfie_run_now`), never grades a pick.
+- [x] Admin > PFIE job table: "Run now" for every run type (results, fixtures, standings, history). Admin-only, audited, cool-down per job (5 min results, 30 min others), 20 runs per admin per hour, blocked when the Parallel spend period is used up.
+- [x] Team names ignore ®, ™, ℠ and © (™ used to become "TM"). Tests added.
+- [x] Banyana root cause: the extraction prompt (rule 8, "only matches of the named competition") dropped ESPN's women's World Cup qualifier lines under "Bafana Bafana friendlies", so no observation was ever made. Feed lines now count as the named competition; code validation unchanged.
+- [x] Standings (EPL, UCL, UECL, Bundesliga, La Liga, Championship): main reasons are `invalid_json_on_retry`, `positions_not_1_to_n`, `played_regressed` (a safeguard, left alone) and quota backoff. The parse-failure detail added earlier today was not yet in these runs, so no change until new runs show it.
+- [x] Legal copy: nothing changed (internal admin tool, no member data).
+- [ ] Owner merge; check Banyana v Uzbekistan (3-0) and v Ecuador (1-0) settle
+
 ### 12 December 2026: settlement time tracking and admin alerts (Platform Updates 1050)
 
 - [x] Admin > PFIE shows "Settlement time": share of matches graded within 30 minutes of full time, median, slowest 10%, matches overdue now, and a table of recent graded matches (`settlement_sla()` read only, admin only).

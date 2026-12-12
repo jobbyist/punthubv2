@@ -138,7 +138,10 @@ export function extractionRequest(input: {
       "minutes, not after extra time or penalties.\n" +
       "7. `quote` is 10 to 200 characters copied word for word from that source showing the match and score. " +
       "Prefer the exact single match row; never paraphrase a score.\n" +
-      "8. Only matches of the named competition, with a date inside the given range.\n" +
+      "8. Only matches of the named competition, with a date inside the given range. A source that starts with " +
+      "\"# ESPN scoreboard\" is a structured feed already limited to this competition's own feeds (for " +
+      "\"Bafana Bafana friendlies\" that includes the women's team's qualifiers): every line of it belongs to the named " +
+      "competition, so extract each line with a date in range.\n" +
       "9. If a page separates Fixtures from Results, extract completed matches only from Results. Ignore fixture-only " +
       "rows even when their dates are in the past; omit any match without an explicit final score.\n" +
       "10. Do not treat a match as finished merely because its date has passed.\n" +

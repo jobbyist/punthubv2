@@ -146,7 +146,10 @@ export function normaliseTeam(name: string): string {
   const withoutCode = trimmed === "RC Deportivo" || isFarRabat ? trimmed : trimmed.replace(/^[A-Z]{2,4}\s+/, "");
   // German clubs carry a numbered prefix ("1. FC Köln", "1. FSV Mainz 05") that most publishers drop.
   const withoutNumberedFcPrefix = withoutCode.replace(/^1\.\s*FC\s+/i, "").replace(/^1\.\s*(?=[A-Za-z])/, "");
+  // Trade-mark and similar symbols ("Banyana Banyana®") are not part of a name. Remove them before NFKD, which
+  // would otherwise turn ™ into the letters "TM" and ℠ into "SM".
   const rawBase = withoutNumberedFcPrefix
+    .replace(/[\u00AE\u2122\u00A9\u2120\u2117\u2020\u2021\u00B0*]/gu, "")
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
