@@ -48,6 +48,18 @@ export interface PfieExtractionSourceBatch {
 }
 
 /**
+ * True when the quote prints a clear "n-n" score (hyphen or en dash; dates and clock times are ignored) and none of
+ * those scores is the one the model reported. It only ever rejects: a model that turns "1 – 0" into 1-1 passed the
+ * old "both digits appear somewhere in the quote" check (Banyana v Ecuador, 12 Dec 2026).
+ */
+export function quoteScoreContradicts(quote: string, home: number, away: number): boolean {
+  const text = quote.replace(/\d{4}-\d{2}-\d{2}/g, " ").replace(/\d{1,2}[:.]\d{2}/g, " ");
+  const printed = [...text.matchAll(/(?<![\d.])(\d{1,2})\s*[-–—]\s*(\d{1,2})(?![\d.])/g)];
+  if (printed.length === 0) return false;
+  return !printed.some((m) => Number(m[1]) === home && Number(m[2]) === away);
+}
+
+/**
  * Parallel Responses limits the combined instructions and input to 20,000 characters.
  * Keep page text to 12,000 characters per request, splitting on line boundaries so historical match rows are not
  * discarded just because a source page is long.
@@ -336,7 +348,7 @@ export function validateObservations(
       }
       if (
         !independentlyVisibleMatch &&
-        (!quote.includes(String(h)) || !quote.includes(String(a)))
+        (!quote.includes(String(h)) || !quote.includes(String(a)) || quoteScoreContradicts(quote, h, a))
       ) {
         reject("score_not_in_quote");
         continue;
