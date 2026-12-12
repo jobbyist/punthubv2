@@ -2,7 +2,8 @@
  * ESPN's public scoreboard as a structured PFIE source. It prints every match with a UTC kick-off and a status
  * the API sets itself, so it carries no stale "preview" text. It is one trusted publisher (espn.com): the
  * corroboration rule is unchanged, so a score still needs the official site or a second trusted publisher.
- * Read-only, no key, no personal data. One call per day; a date range is refused with HTTP 400.
+ * Read-only, no key, no personal data. One call per feed per day (a date range is refused with HTTP 400), at most
+ * four in flight at once.
  */
 import type { CompetitionKey } from "@/lib/sports/competitions";
 
@@ -113,6 +114,8 @@ export function espnScoreboardLines(payload: unknown, feed: Omit<Feed, "league">
 export const ESPN_MAX_DAYS = 4;
 /** Extra days read for older matches that still have open picks. */
 export const ESPN_MAX_TARGET_DAYS = 4;
+/** Requests in flight to ESPN at once. */
+export const ESPN_CONCURRENCY = 4;
 
 export async function fetchEspnScoreboardSource(
   key: CompetitionKey,
@@ -161,7 +164,19 @@ export async function fetchEspnScoreboardSource(
       return [];
     }
   };
-  const lines = [...new Set((await Promise.all(feeds.flatMap((feed) => days.map((day) => read(feed, day))))).flat())];
+  // At most ESPN_CONCURRENCY requests at once: a burst could be rate-limited, and a refused day looks like an empty one.
+  const jobs = feeds.flatMap((feed) => days.map((day) => () => read(feed, day)));
+  const results: string[][] = new Array(jobs.length);
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(ESPN_CONCURRENCY, jobs.length) }, async () => {
+      while (next < jobs.length) {
+        const i = next++;
+        results[i] = await jobs[i]!();
+      }
+    }),
+  );
+  const lines = [...new Set(results.flat())];
   if (lines.length === 0) return null;
   return {
     index: 0,

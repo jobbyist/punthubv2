@@ -134,3 +134,24 @@ describe("Banyana Banyana in the women's feeds", () => {
     expect(source!.text).not.toContain("Ghana");
   });
 });
+
+describe("ESPN request pacing", () => {
+  it("never has more than four requests in flight", async () => {
+    let inFlight = 0;
+    let peak = 0;
+    let calls = 0;
+    await fetchEspnScoreboardSource("bafana-friendlies", new Date("2026-11-01T00:00:00Z"), new Date("2026-12-12T19:30:00Z"), {
+      targetDates: ["2026-11-28", "2026-12-01", "2026-12-05", "2026-11-20"],
+      fetch: async () => {
+        calls++;
+        inFlight++;
+        peak = Math.max(peak, inFlight);
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        inFlight--;
+        return { ok: true, json: async () => ({ events: [] }) };
+      },
+    });
+    expect(calls).toBe(24);
+    expect(peak).toBeLessThanOrEqual(4);
+  });
+});
