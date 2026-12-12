@@ -918,3 +918,11 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [x] Emails: alert to support, "received", "approved" (with code) and "declined" (points refunded) to the member; email key `reward_redemption`.
 - [x] Terms (English and Afrikaans, 2026-12-12-reward-approval) and Rewards copy updated; legal changelog entry [attorney review].
 - [x] Owner approved the four email texts (12 Dec); migration applied and merged.
+
+### 12–13 December 2026: Parallel budget, backoff alerts and spend savings (Platform Updates 1107–1110)
+
+- [x] Monthly ceilings by measured use: core US$150, aux US$10, newsroom US$12, synthetic US$28 (sum US$200; owner 12 Dec). US$200 hard stop unchanged. The month-long block on the general core lane (hit 12 Dec 19:37 UTC at US$50) lifted and archived (`api_provider_backoff_archive`).
+- [ ] Owner: decide before early January whether US$200 is monthly or cumulative to 31 Mar 2027 (at about US$5 a day the cumulative cap is reached around 5 January; general traffic stops at US$175).
+- [ ] Budget backoffs visible in Admin > PFIE, `pfie_budget_backoff` admin alert (80% of a ceiling or a backoff)
+- [ ] Core spend savings (stale no-pick results, standings mid-matchday), with before/after estimates
+- [ ] PFIE leftovers: Chinese Taipei v Banyana, phantom/duplicate fixtures, late-graded picks note (draft), overdue email wording (draft, setting off)

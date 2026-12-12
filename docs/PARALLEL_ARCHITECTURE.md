@@ -4,7 +4,7 @@ Owner direction (15 Nov 2026): Parallel's APIs power fixtures, results, tables, 
 analysis, Confidence Scores, Deep Analysis, the Punt AI chatbot, Newsroom research and **pre-match odds** (no
 in-play). "Manually added odds" means the odds members enter when they submit a pick or a slip (owner, 15 Nov). Credits are spent as sparingly as possible without hurting quality.
 
-Budget (owner update, 28 Nov 2026): the cumulative internal allowance is **$280 from 28 Nov 2026 through 31 Mar 2027**: the prior $230 allowance plus an additional $50 reserved for synthetic QA. Monthly spend is split into separate families: **$50 core Search/Extract**, **$50 Newsroom Responses Medium**, **$35 shared PUNT AI/Monitor lite/Task lite**, and **$50 synthetic QA**. Synthetic activity is also capped by the experiment ledger. These are internal spend guards, not a statement of the provider wallet balance. Reconcile the provider dashboard monthly.
+Budget (owner decision, 12 Dec 2026): the hard stop is **US$200 cumulative from 28 Nov 2026 through 31 Mar 2027** (`api_spend_period_limits`; general traffic stops at US$175 so settlement keeps US$25). Monthly ceilings (`api_budgets`, sum US$200) follow measured use: **core US$150** (every PFIE Search, Extract and Responses call: fixtures, results, settlement, standings; plus team badges; the general lane stops US$10 below the ceiling so settlement keeps headroom), **aux US$10** (PUNT AI live-web, slip analysis, Monitor lite, Task lite), **newsroom US$12** (Responses Medium) and **synthetic US$28** (synthetic QA and AI community, also capped by the experiment ledger). Measured on 12 Dec: core US$53.49 month to date at about US$4-7 a day; aux US$0.39; newsroom US$3.95; synthetic US$0.21. Admin > PFIE shows each family against its ceiling and any active guard backoff; an admin alert (`pfie_budget_backoff`) is raised at 80% of a ceiling or when a backoff starts, and clears itself. These are internal spend guards, not the provider wallet balance. Reconcile the provider dashboard monthly. At about US$5 a day the cumulative US$200 is reached in early January 2027: the owner decides before then whether US$200 is a monthly or a cumulative cap.
 
 ## Ground rules
 
@@ -43,12 +43,12 @@ Production usage review (28 Nov 2026): November's provider ledger shows **$34.39
 - Extract: 1,910 calls, approximately $1.910.
 - Responses Low: 1 call, approximately $0.01.
 
-Responses Medium is the largest cost driver. It is now isolated in its own $50 monthly Newsroom family rather than consuming the PUNT AI reserve. Search and Extract share a separate $50 core family. PUNT AI live-web, Monitor lite and Task lite share the $35 auxiliary family. Synthetic QA has its own $50 family and experiment ledger.
+Responses Medium is the largest cost driver. It is isolated in its own Newsroom family (US$12 a month since 12 Dec 2026). All PFIE calls share the core family (US$150). PUNT AI live-web, Monitor lite and Task lite share the auxiliary family (US$10). Synthetic QA has its own family (US$28) and experiment ledger.
 
 Controls:
-- Enforce separate $50 core, $50 Newsroom, $35 auxiliary and $50 synthetic monthly family caps, with one global $280 cumulative cap from 28 Nov 2026 through 31 Mar 2027.
+- Enforce separate core (US$150), Newsroom (US$12), auxiliary (US$10) and synthetic (US$28) monthly family caps (12 Dec 2026), with one global US$200 cumulative cap from 28 Nov 2026 through 31 Mar 2027.
 - Keep Responses Medium at **12 calls/day and 360/month** (maximum $18/month at the current $0.05 unit price).
-- Raise Search and Extract daily caps to **500 and 400**, respectively, for the bounded historical backfill; retain their existing monthly call caps and $50 core family guard.
+- Raise Search and Extract daily caps to **500 and 400**, respectively, for the bounded historical backfill; retain their existing monthly call caps and the core family guard (US$150 a month since 12 Dec 2026).
 - PFIE uses Parallel Responses low only and fails closed when its Parallel quota is exhausted; it never falls back to Gemini or Firecrawl. Newsroom remains on Parallel Medium.
 - Review the provider wallet and `api_spend_period_status()` at least weekly. Do not treat the internal caps as a substitute for reconciling the Parallel dashboard.
 
@@ -72,7 +72,7 @@ Controls:
 | Internal synthetic QA | Decisions fast; up to 100 persona-market questions per shared fixture request; cached through `parallelCache` and guarded by `api_budget_claim` | owner-controlled batch; paused by default | 24 h | ~$0.001 per uncached fixture batch |
 | Team badges | Parallel Search fast + Parallel Extract for official team/league pages; SofaScore and Wikipedia image verification; mirrored to Supabase Storage | one-off per fixture team and curated hero marquee team; admin can force retry | permanent | ~0 |
 
-**Synthetic QA note:** The 30-day experiment groups up to two preferred market questions for each of 50 synthetic personas into one Decisions request per fixture. It does not create 50–100 individual API requests. The $50 experiment ledger now covers fixture research, AI community post/reply generation and AI H2H decisions. These calls also pass through the separate synthetic monthly family and the global $280 cumulative guard, with caching before provider calls.
+**Synthetic QA note:** The 30-day experiment groups up to two preferred market questions for each of 50 synthetic personas into one Decisions request per fixture. It does not create 50–100 individual API requests. The $50 experiment ledger now covers fixture research, AI community post/reply generation and AI H2H decisions. These calls also pass through the separate synthetic monthly family and the global US$200 cumulative guard, with caching before provider calls.
 
 **Cost note:** The earlier steady-state estimate is not a current forecast: it assumed automated odds and Monitor-based team news that are not launch-enabled. Use api_spend_status() and the live quota/budget tables before increasing any provider cadence. At MVP, automated bookmaker odds and team-news Monitor jobs remain disabled.
 
