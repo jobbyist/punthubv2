@@ -285,3 +285,94 @@ export const adminSetSettlementAlerts = createServerFn({ method: "POST" })
     });
     return { ok: true, enabled: data.enabled };
   });
+
+/** Shared by "Run now" and the overdue-alert "Re-check now": admin-only, budget-guarded, rate-limited, audited. */
+async function dispatchPfieRun(
+  ctx: { supabase: SupabaseClient; userId: string },
+  db: SupabaseClient,
+  job: string,
+  key: string,
+  source: "run_now" | "overdue_recheck",
+  extra: Record<string, unknown> = {},
+) {
+  const { activeCompetitions } = await import("@/lib/sports/competitions");
+  const {
+    budgetAllowsRun, cooldownRemainingMs, runNowPath, RUN_NOW_ACTION, RUN_NOW_HOURLY_LIMIT,
+  } = await import("@/lib/pfie/run-now");
+  const path = runNowPath(job, key, activeCompetitions().filter((c) => c.sport === "soccer").map((c) => c.key));
+  if (!path) throw new Error("That job or competition cannot be run by hand.");
+  const target = job + ":" + key;
+
+  // Budget guard: stop when the Parallel spend period is used up. Provider quotas still apply inside the run.
+  const { data: spend } = await db.rpc("api_spend_period_status");
+  const rows = (Array.isArray(spend) ? spend : spend ? [spend] : []) as Record<string, unknown>[];
+  const parallel = rows.find((r) => r["family"] === "parallel");
+  if (!budgetAllowsRun(parallel ? { spentUsd: Number(parallel["spent_usd"] ?? 0), limitUsd: Number(parallel["limit_usd"] ?? 0) } : null)) {
+    throw new Error("The Parallel budget for this period is used up, so no run was started.");
+  }
+
+  // Rate limit: one run of the same job per cool-down, and a cap per admin per hour.
+  const hourAgo = new Date(Date.now() - 3_600_000).toISOString();
+  const { data: recent, error: recentError } = await db
+    .from("admin_actions")
+    .select("admin_id, target, created_at")
+    .eq("action", RUN_NOW_ACTION)
+    .gte("created_at", hourAgo)
+    .order("created_at", { ascending: false })
+    .limit(200);
+  if (recentError) throw new Error("Could not check recent runs: " + recentError.message);
+  const mine = (recent ?? []).filter((r) => r.admin_id === ctx.userId);
+  if (mine.length >= RUN_NOW_HOURLY_LIMIT) throw new Error("Too many manual runs this hour. Try again later.");
+  const last = (recent ?? []).find((r) => r.target === target);
+  const wait = cooldownRemainingMs(job as "results", last?.created_at ?? null, Date.now());
+  if (wait > 0) throw new Error("This was run a moment ago. Try again in " + Math.ceil(wait / 60_000) + " min.");
+
+  // Audit first: a run that cannot be recorded must not start.
+  const { error: auditError } = await db.from("admin_actions").insert({
+    admin_id: ctx.userId, action: RUN_NOW_ACTION, target,
+    detail: { job, competition: key, path, source, requested_at: new Date().toISOString(), ...extra },
+  });
+  if (auditError) throw new Error("Could not record the run, so it was not started: " + auditError.message);
+  const { error } = await db.rpc("invoke_cron", { p_path: path, p_timeout_ms: 120000 });
+  if (error) throw new Error("Could not start the run: " + error.message);
+  return { ok: true as const, job, competition: key };
+}
+
+/** Starts one PFIE job for one competition now. Results, fixtures, standings or history. */
+export const adminPfieRunNow = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: { job: string; competition: string }) => ({
+    job: String(input?.job ?? ""), competition: String(input?.competition ?? ""),
+  }))
+  .handler(async ({ context, data }) => {
+    const ctx = context as { supabase: SupabaseClient; userId: string };
+    const db = await requireAdmin(ctx);
+    if (!db) throw new Error("Admin access required.");
+    return dispatchPfieRun(ctx, db, data.job, data.competition, "run_now");
+  });
+
+/**
+ * "Re-check now" on an overdue-settlement alert: runs the results check for that match's competition with the same
+ * pass as the settlement watchdog. It never grades a pick; settlement stays with the normal pipeline.
+ */
+export const adminRecheckOverdueSettlement = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: { alertId: string }) => ({ alertId: String(input?.alertId ?? "") }))
+  .handler(async ({ context, data }) => {
+    const ctx = context as { supabase: SupabaseClient; userId: string };
+    const db = await requireAdmin(ctx);
+    if (!db) throw new Error("Admin access required.");
+    const { OVERDUE_ALERT_KIND } = await import("@/lib/pfie/settlement-alerts.server");
+    const { fixtureIdFromOverdueKey } = await import("@/lib/pfie/run-now");
+    const { activeCompetitions } = await import("@/lib/sports/competitions");
+    const { data: alert } = await db
+      .from("admin_notifications").select("kind, dedupe_key, done_at").eq("id", data.alertId).maybeSingle();
+    const fixtureId = alert && (alert as { kind: string }).kind === OVERDUE_ALERT_KIND
+      ? fixtureIdFromOverdueKey(String((alert as { dedupe_key: string }).dedupe_key))
+      : null;
+    if (!fixtureId) throw new Error("That alert is not an overdue-settlement alert.");
+    const { data: fixture } = await db.from("fixtures").select("competition, home, away").eq("id", fixtureId).maybeSingle();
+    const comp = fixture ? activeCompetitions().find((c) => c.name === (fixture as { competition: string }).competition) : undefined;
+    if (!comp) throw new Error("This match's competition is not read by PFIE.");
+    return dispatchPfieRun(ctx, db, "results", comp.key, "overdue_recheck", { fixture_id: fixtureId });
+  });

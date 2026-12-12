@@ -25,7 +25,10 @@ export const Route = createFileRoute("/api/cron/sync-fixtures")({
             const { orderForFixtureSync } = await import("@/lib/sports/fixture-order.server");
             const url = new URL(request.url);
             const force = url.searchParams.get("force") === "1";
-            const keys = await orderForFixtureSync({ staleHours: force ? 0 : 12 });
+            // `only` (a comma list of competition keys) scopes a manual run from Admin > PFIE to those competitions.
+            const only = url.searchParams.get("only")?.split(",").filter(Boolean);
+            const ordered = await orderForFixtureSync({ staleHours: force ? 0 : 12 });
+            const keys = only?.length ? ordered.filter((k) => only.includes(k)) : ordered;
             const report = await syncFixturesByCompetition(provider, createFixtureStore(), keys);
             console.info("sync-fixtures", JSON.stringify(report));
             return Response.json(report);

@@ -62,3 +62,13 @@ describe("Bundesliga publisher aliases", () => {
     expect(normaliseTeam("1. FC Köln")).toBe("koln");
   });
 });
+
+describe("trade-mark and similar symbols", () => {
+  it("ignores ®, ™, ℠ and © in team names", () => {
+    const plain = normaliseTeam("Banyana Banyana");
+    for (const name of ["Banyana Banyana®", "Banyana Banyana™", "Banyana Banyana℠", "Banyana® Banyana", "Banyana Banyana ©", " Banyana Banyana ® "]) {
+      expect(normaliseTeam(name)).toBe(plain);
+    }
+    expect(normaliseTeam("Uzbekistan™")).toBe("uzbekistan");
+  });
+});

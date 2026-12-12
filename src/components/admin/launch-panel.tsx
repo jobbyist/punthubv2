@@ -8,6 +8,7 @@ import { useAdminNotifications } from "@/hooks/use-admin-notifications";
 import { useAsync } from "@/hooks/use-async";
 import { supabase } from "@/integrations/supabase/client";
 import { adminLaunchStatus } from "@/lib/admin.functions";
+import { adminRecheckOverdueSettlement } from "@/lib/admin-pfie-operations.functions";
 import { formatDate } from "@/lib/format";
 import { launchMessages, smsLink, toE164ZA, whatsappLink } from "@/lib/launch";
 
@@ -39,6 +40,18 @@ export function NotificationBanner({
   const { items, markDone } = useAdminNotifications(true, (n) =>
     isOperationalAlert(n) ? toast.warning(n.title) : toast.info(n.title),
   );
+  const [rechecking, setRechecking] = useState<string | null>(null);
+  const recheck = async (alertId: string) => {
+    setRechecking(alertId);
+    try {
+      await adminRecheckOverdueSettlement({ data: { alertId } });
+      toast.success(t("alerts.recheckStarted"));
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : t("alerts.recheckFailed"));
+    } finally {
+      setRechecking(null);
+    }
+  };
   if (items.length === 0) return null;
   const alerts = items.filter(isOperationalAlert);
   const launch = items.filter((n) => !isOperationalAlert(n));
@@ -62,6 +75,11 @@ export function NotificationBanner({
                   <p className="mt-1 text-sm text-muted-foreground">{n.body}</p>
                 </div>
                 <div className="flex shrink-0 gap-2">
+                  {n.kind === "pfie_settlement_overdue" && (
+                    <Button size="sm" variant="outline" disabled={rechecking !== null} onClick={() => void recheck(n.id)}>
+                      {rechecking === n.id ? t("alerts.rechecking") : t("alerts.recheck")}
+                    </Button>
+                  )}
                   {n.target_tab && (
                     <Button size="sm" onClick={() => onOpenTab(n.target_tab as string)}>
                       {t("alerts.open")}

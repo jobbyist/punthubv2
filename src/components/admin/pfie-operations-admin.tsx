@@ -2,7 +2,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
-import { adminPfieManualRecovery, adminPfieOperations } from "@/lib/admin-pfie-operations.functions";
+import { adminPfieOperations, adminPfieRunNow } from "@/lib/admin-pfie-operations.functions";
 import { formatDateTime } from "@/lib/format";
 import { SettlementTimePanel } from "./settlement-time-panel";
 
@@ -15,15 +15,15 @@ export function PfieOperationsTab() {
   const [busy, setBusy] = useState<string | null>(null);
   const query = useAsync(() => adminPfieOperations(), [tick]);
   const data = query.data;
-  const recover = async (competition: string, job: "standings" | "history") => {
+  const runNow = async (competition: string, job: string) => {
     const key = job + ":" + competition;
     setBusy(key);
     try {
-      await adminPfieManualRecovery({ data: { competition, job } });
-      toast.success("Scoped PFIE recovery request dispatched. Refresh shortly to inspect its run record.");
+      await adminPfieRunNow({ data: { competition, job } });
+      toast.success("Run started. Refresh in a minute or two to see its run record; the usual checks and budget limits apply.");
       setTick((n) => n + 1);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Could not dispatch recovery.");
+      toast.error(error instanceof Error ? error.message : "Could not start the run.");
     } finally {
       setBusy(null);
     }
@@ -57,8 +57,8 @@ export function PfieOperationsTab() {
       <section className={panel}>
         <h3 className="font-display text-lg font-bold">Job health by competition</h3>
         <p className="mt-1 text-xs text-muted-foreground">Last seven days. Consecutive failures are calculated from the newest run records returned for each job/competition pair.</p>
-        <div className="mt-3 overflow-x-auto"><table className="w-full min-w-[58rem] text-sm"><thead className="text-left text-xs uppercase text-muted-foreground"><tr><th className="py-2">Job</th><th>Competition</th><th>Runs</th><th>Success</th><th>Failures</th><th>Consecutive</th><th>Last attempt</th><th>Last success / snapshot</th><th>Standings snapshot</th><th>Latest failure</th><th>Recovery</th></tr></thead><tbody className="divide-y divide-border">
-          {data.runs.map((row) => <tr key={row.kind + row.competition}><td className="py-2">{label(row.kind)}</td><td>{label(row.competition)}</td><td className="tnum">{row.total}</td><td className="tnum">{row.successes}</td><td className={row.failures ? "font-semibold text-destructive tnum" : "tnum"}>{row.failures}</td><td className="tnum">{row.consecutiveFailures}</td><td className="text-xs">{row.lastAttempt ? formatDateTime(row.lastAttempt) : "—"}</td><td className="text-xs">{row.lastSuccess ? formatDateTime(row.lastSuccess) : "—"}</td><td className={row.kind === "standings" && (row.pendingRefreshes > 0 || row.snapshotAgeHours === null || row.snapshotAgeHours > 36) ? "text-xs font-semibold text-destructive" : "text-xs"}>{row.kind === "standings" ? (row.snapshotTeams ?? 0) + " teams · " + (row.snapshotSeason ?? "no season") + " · " + (row.snapshotAgeHours === null ? "no snapshot" : row.snapshotAgeHours + "h") + " · " + row.pendingRefreshes + " pending" : "—"}</td><td className="max-w-64 truncate text-xs text-destructive" title={row.lastError ?? ""}>{row.lastError ?? "—"}</td><td>{(row.kind === "standings" || row.kind === "history") && ["psl","epl","championship","laliga","ucl","uecl","bundesliga","seriea","ligue1","caf-cc"].includes(row.competition) ? <div className="flex gap-1"><Button size="sm" variant="outline" disabled={busy !== null} onClick={() => void recover(row.competition, row.kind as "standings" | "history")}>{busy === row.kind + ":" + row.competition ? "Dispatching…" : "Retry"}</Button></div> : "—"}</td></tr>)}
+        <div className="mt-3 overflow-x-auto"><table className="w-full min-w-[58rem] text-sm"><thead className="text-left text-xs uppercase text-muted-foreground"><tr><th className="py-2">Job</th><th>Competition</th><th>Runs</th><th>Success</th><th>Failures</th><th>Consecutive</th><th>Last attempt</th><th>Last success / snapshot</th><th>Standings snapshot</th><th>Latest failure</th><th>Run now</th></tr></thead><tbody className="divide-y divide-border">
+          {data.runs.map((row) => <tr key={row.kind + row.competition}><td className="py-2">{label(row.kind)}</td><td>{label(row.competition)}</td><td className="tnum">{row.total}</td><td className="tnum">{row.successes}</td><td className={row.failures ? "font-semibold text-destructive tnum" : "tnum"}>{row.failures}</td><td className="tnum">{row.consecutiveFailures}</td><td className="text-xs">{row.lastAttempt ? formatDateTime(row.lastAttempt) : "—"}</td><td className="text-xs">{row.lastSuccess ? formatDateTime(row.lastSuccess) : "—"}</td><td className={row.kind === "standings" && (row.pendingRefreshes > 0 || row.snapshotAgeHours === null || row.snapshotAgeHours > 36) ? "text-xs font-semibold text-destructive" : "text-xs"}>{row.kind === "standings" ? (row.snapshotTeams ?? 0) + " teams · " + (row.snapshotSeason ?? "no season") + " · " + (row.snapshotAgeHours === null ? "no snapshot" : row.snapshotAgeHours + "h") + " · " + row.pendingRefreshes + " pending" : "—"}</td><td className="max-w-64 truncate text-xs text-destructive" title={row.lastError ?? ""}>{row.lastError ?? "—"}</td><td>{["results", "fixtures", "standings", "history"].includes(row.kind) ? <Button size="sm" variant="outline" disabled={busy !== null} onClick={() => void runNow(row.competition, row.kind)}>{busy === row.kind + ":" + row.competition ? "Starting…" : "Run now"}</Button> : "—"}</td></tr>)}
         </tbody></table></div>
       </section>
       <section className={panel}>
@@ -96,7 +96,7 @@ export function PfieOperationsTab() {
           {data.quotas.filter((q) => q.provider.startsWith("parallel")).map((q) => { const reserve = data.reserves.find((r) => r.provider === q.provider); return <tr key={q.provider}><td className="py-2">{q.provider}</td><td className="tnum">{q.dailyCap}</td><td className="tnum">{q.monthlyCap}</td><td className="tnum">{reserve ? reserve.daily + "/day · " + reserve.monthly + "/month" : "—"}</td></tr>; })}
         </tbody></table></div>
       </section>
-      <p className="text-xs text-muted-foreground">Recovery dispatches are allowlisted to the ten launch competitions and a single standings/history job. They respect the PFIE scheduler, quota backoff and deterministic validation; a dispatch is not reported as a successful data refresh until a new successful run appears above.</p>
+      <p className="text-xs text-muted-foreground">Run now starts one job for one competition through the same endpoint as the schedule. It is admin-only, recorded in the audit log, rate-limited (a cool-down per job and a cap per hour) and stopped when the Parallel budget is used up. Standings and history run for the ten launch competitions only. A start is not a successful refresh until a new successful run appears above. Picks are never graded by hand: they settle only through the normal pipeline.</p>
     </div>
   );
 }

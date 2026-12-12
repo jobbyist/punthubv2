@@ -153,7 +153,11 @@
     "title_one": "{{count}} alert needs a look",
     "title_other": "{{count}} alerts need a look",
     "open": "Open",
-    "dismiss": "Dismiss"
+    "dismiss": "Dismiss",
+    "recheck": "Re-check now",
+    "rechecking": "Starting…",
+    "recheckStarted": "Results check started for this match's competition. Picks settle on their own once the result is verified; refresh in a minute or two.",
+    "recheckFailed": "Could not start the results check."
   },
   "launch": {
     "whatsapp": "WhatsApp message",
