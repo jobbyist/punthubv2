@@ -119,8 +119,6 @@ export async function runLiveScorePoll(deps: PollDeps): Promise<PollReport> {
   const jobs = plan.espn.flatMap((e) =>
     deps.espnFeedsFor(e.key).flatMap((feed) => e.days.map((day) => ({ e, feed, day }))),
   );
-  let espnOk = 0;
-  let espnError: string | null = null;
   const results = await inBatches(jobs, async ({ e, feed, day }) => {
     try {
       const res = await doFetch(
@@ -128,11 +126,17 @@ export async function runLiveScorePoll(deps: PollDeps): Promise<PollReport> {
         { headers: { accept: "application/json" }, signal: AbortSignal.timeout(8_000) },
       );
       if (!res.ok) throw new Error(`ESPN ${res.status ?? "error"} for ${feed.league}`);
-      espnOk += 1;
-      return { key: e.key, matches: espnLiveMatches(await res.json(), feed) };
+      return {
+        key: e.key,
+        error: null as string | null,
+        matches: espnLiveMatches(await res.json(), feed),
+      };
     } catch (error) {
-      espnError = error instanceof Error ? error.message : String(error);
-      return { key: e.key, matches: [] as FeedMatch[] };
+      return {
+        key: e.key,
+        error: error instanceof Error ? error.message : String(error),
+        matches: [] as FeedMatch[],
+      };
     }
   });
   const fetchedAt = now.toISOString();
@@ -142,7 +146,9 @@ export async function runLiveScorePoll(deps: PollDeps): Promise<PollReport> {
     rows.push(...matchFeedToFixtures(e.fixtures, feed, fetchedAt));
   }
   const espnAttempted = jobs.length > 0;
-  const espnHealthy = !espnAttempted || espnOk > 0;
+  // Healthy when at least one request answered; every failure is kept so Admin shows which feed failed.
+  const espnErrors = [...new Set(results.map((r) => r.error).filter((x): x is string => !!x))];
+  const espnHealthy = !espnAttempted || espnErrors.length < results.length;
 
   // Secondary: only for matches ESPN does not cover, only when display is allowed, and not more than every 2 minutes.
   let apiCalls = 0;
@@ -196,7 +202,7 @@ export async function runLiveScorePoll(deps: PollDeps): Promise<PollReport> {
     now,
     ok: espnHealthy && espnAttempted,
     attempted: espnAttempted,
-    error: espnHealthy ? null : espnError,
+    error: espnErrors.length ? espnErrors.join("; ").slice(0, 300) : null,
     polledFixtures: plan.espn.reduce((n, e) => n + e.fixtures.length, 0),
     calls: jobs.length,
   });

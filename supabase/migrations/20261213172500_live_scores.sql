@@ -47,6 +47,7 @@ create table if not exists public.live_scores (
   fetched_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+alter table public.live_scores replica identity full; -- so Realtime DELETE events carry the fixture id
 create index if not exists live_scores_fetched_idx on public.live_scores (fetched_at desc);
 alter table public.live_scores enable row level security;
 drop policy if exists live_scores_read on public.live_scores;
