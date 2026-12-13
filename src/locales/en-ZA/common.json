@@ -360,7 +360,10 @@
       "emptyBody": "When a match we cover is in play, its score appears here and updates by itself.",
       "seeFixtures": "See upcoming fixtures",
       "switchedOff": "Live scores are paused for now. Fixtures and verified results are unaffected.",
-      "noneCovered": "No feed covers this match, so there is no live score."
+      "noneCovered": "No feed covers this match, so there is no live score.",
+      "myPicks": "My live picks",
+      "myPicksBody": "Matches in play where you have a pick that is not graded yet. The score is live and unofficial. Your pick is graded only after the verified final result.",
+      "otherMatches": "Other matches in play"
     }
   }
 }

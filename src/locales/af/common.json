@@ -360,7 +360,10 @@
       "emptyBody": "Wanneer 'n wedstryd wat ons dek aan die gang is, verskyn die telling hier en dateer dit self op.",
       "seeFixtures": "Sien komende wedstryde",
       "switchedOff": "Regstreekse tellings is tans gepouseer. Wedstryde en geverifieerde uitslae is nie geraak nie.",
-      "noneCovered": "Geen voer dek hierdie wedstryd nie, dus is daar geen regstreekse telling nie."
+      "noneCovered": "Geen voer dek hierdie wedstryd nie, dus is daar geen regstreekse telling nie.",
+      "myPicks": "My regstreekse voorspellings",
+      "myPicksBody": "Wedstryde aan die gang waar jy 'n voorspelling het wat nog nie gegradeer is nie. Die telling is regstreeks en nie-amptelik. Jou voorspelling word eers gegradeer ná die geverifieerde einduitslag.",
+      "otherMatches": "Ander wedstryde aan die gang"
     }
   }
 }

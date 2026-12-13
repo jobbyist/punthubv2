@@ -14,7 +14,14 @@ import {
   type LiveScoreRow,
   type LiveState,
 } from "@/lib/live-scores/core";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
+
+/** A coarse screen name (first path segment) for analytics: never a fixture id or a member's details. */
+function screenName(): string {
+  if (typeof location === "undefined") return "unknown";
+  return location.pathname.split("/")[1] || "home";
+}
 
 /**
  * The one disclaimer. Every surface that shows a live score uses this tip, so the wording lives in one place
@@ -24,7 +31,11 @@ import { cn } from "@/lib/utils";
 export function LiveScoreInfoTip({ className }: { className?: string }) {
   const { t } = useTranslation("common");
   return (
-    <Popover>
+    <Popover
+      onOpenChange={(open) => {
+        if (open) trackEvent("live_score_info_opened", { screen: screenName() });
+      }}
+    >
       <PopoverTrigger asChild>
         <button
           type="button"
@@ -245,6 +256,14 @@ export function LiveNowStrip({ className }: { className?: string }) {
   const { t } = useTranslation("common");
   const stateText = useStateText();
   const items = useLiveNowFixtures();
+  const shown = items.length > 0;
+  const [viewed, setViewed] = useState(false);
+  useEffect(() => {
+    if (shown && !viewed) {
+      setViewed(true);
+      trackEvent("live_score_strip_viewed", { surface: "home_strip", count: items.length });
+    }
+  }, [shown, viewed, items.length]);
   if (items.length === 0) return null;
   return (
     <section aria-label={t("liveScore.strip.title")} className={cn("card-surface p-4", className)}>
@@ -254,7 +273,13 @@ export function LiveNowStrip({ className }: { className?: string }) {
           {t("liveScore.strip.title")}
           <LiveScoreLabel />
         </h2>
-        <Link to="/live-scores" className="text-xs font-medium text-primary">
+        <Link
+          to="/live-scores"
+          className="text-xs font-medium text-primary"
+          onClick={() =>
+            trackEvent("live_score_strip_clicked", { surface: "home_strip", cta: "all" })
+          }
+        >
           {t("liveScore.strip.all")}
         </Link>
       </div>
@@ -265,6 +290,9 @@ export function LiveNowStrip({ className }: { className?: string }) {
               to="/match/$fixtureId"
               params={{ fixtureId: fixture.id }}
               className="block min-w-48 border border-border p-3 hover:border-primary focus-visible:outline-offset-2"
+              onClick={() =>
+                trackEvent("live_score_strip_clicked", { surface: "home_strip", cta: "match" })
+              }
             >
               <span className="block text-[10px] uppercase tracking-wide text-muted-foreground">
                 {fixture.competition}

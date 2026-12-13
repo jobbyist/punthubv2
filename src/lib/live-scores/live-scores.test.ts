@@ -369,4 +369,10 @@ describe("one shared disclaimer on every surface", () => {
     expect(code).not.toMatch(/\b(won|lost)\b/i);
     expect(code).not.toMatch(/predictions|settle/i);
   });
+  it("the only pick read is the member's own ungraded fixture ids, kept out of the display code", () => {
+    const code = src("lib/live-scores/my-picks.ts").replace(/\/\*[\s\S]*?\*\//g, "");
+    expect(code).toContain('.select("fixture_id")');
+    expect(code).toContain('.is("result", null)');
+    expect(code).not.toMatch(/\.(insert|update|upsert|delete)\(/);
+  });
 });
