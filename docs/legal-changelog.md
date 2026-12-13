@@ -965,3 +965,8 @@ The pre-launch email sequence, launch-day waves, waitlist invite and early-acces
 - About page: partner logo strip limited to technology Puntr uses today and never a bookmaker; "Coming next" now reads from the roadmap; the page lists PUNT AI, tools, credits and (once switched on) PuntPicks as live layers. No new collection, storage or promise; nothing about data handling changed.
 - Pages: `/terms` (section 4, EN and AF). `/privacy`, `/cookies`, `/affiliate-disclosure` and `/refunds` needed no change.
 - `[attorney review]`: nothing new; confirm the shorter sports list in Terms section 4.
+
+## 13 December 2026: athletics back in the sports list (migration 20261213190000)
+
+- What changed (owner): the roadmap in `src/lib/roadmap.ts` is the updated rollout plan, so the 20261213171500 change is undone. `/terms` section 4 (EN and AF) lists athletics again; new terms notice version `2026-12-13-sports-list-restored`. The About partner logos are back as they were.
+- Pages: `/terms` section 4. Nothing else needed.
