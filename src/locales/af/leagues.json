@@ -54,7 +54,9 @@
     "rules": "3 punte per korrekte voorspelling, +1 vir 'n verrassing teen 2.50 of hoër. Rangskik vanaf 3 afgehandelde voorspellings. Voorspellings bly tot afskop van jou liga versteek.",
     "leave": "Verlaat hierdie liga",
     "missing": "Ons kon nie daardie liga vind nie",
-    "missingBody": "Dit is dalk geargiveer, of jy is nie 'n lid nie."
+    "missingBody": "Dit is dalk geargiveer, of jy is nie 'n lid nie.",
+    "bonusOn": "Weeklikse PuntPoints-bonusse is aan vir hierdie liga: +5 vir lede wat 3 of meer keuses maak, +25 vir die week se wenner. Dubbel vir die fees-weke, 14 tot 28 Desember.",
+    "bonusInvite": "Weeklikse PuntPoints-bonusse ontsluit by 4 lede. Nooi nog {{count}}."
   },
   "table": {
     "rank": "#",

@@ -1049,3 +1049,9 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [ ] Mini-Leagues 4 (nudges, weekly recap, captain tools, by 12 Jan) and 5 (admin Leagues tab, analytics events, 23 Dec).
 - [ ] Owner: choose the Good Sport premiere day; confirm a public Festive League (opt-in, no prize until CPA s36 rules exist).
 
+## 14 December 2026: Mini-League weekly bonuses (Platform Updates 1278)
+- [x] Owner decision: incentive for joining Mini-Leagues = PuntPoints bonus (not blanket double points) plus a Puntr-funded monthly OTT voucher giveaway (up to R250), giveaway pending attorney sign-off and not announced.
+- [x] Migration `20261213230000_mini_leagues_weekly_bonuses.sql` (applied): rules `league_active` (+5) and `league_week_win` (+25), double for weeks starting 14, 21 and 28 Dec; leagues qualify at 4 or more ranked members; `award_league_weekly_bonuses()` runs Tuesday 06:00 SAST (pg_cron `league-weekly-bonuses`); idempotent per league and week (`league_bonus_runs`).
+- [x] League page shows "Invite N more" until 4 members, then the bonus line; en-ZA and af copy and rule titles.
+- [ ] Monthly OTT voucher giveaway: rules and attorney brief drafted; build (eligibility table, admin draw, winner notice) only after sign-off.
+

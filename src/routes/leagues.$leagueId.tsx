@@ -19,6 +19,7 @@ import {
   leagueShareText,
   leaveLeague,
   regenerateInvite,
+  LEAGUE_BONUS_MIN_MEMBERS,
   MIN_PICKS_TO_RANK,
   type LeagueRow,
   type LeagueSummary,
@@ -147,6 +148,11 @@ function LeaguePage() {
         <h1 className="text-2xl sm:text-3xl">{league.name}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           {t("page.sub", { count: league.members, max: league.max_members })}
+        </p>
+        <p className="mt-2 text-sm">
+          {league.members >= LEAGUE_BONUS_MIN_MEMBERS
+            ? t("page.bonusOn")
+            : t("page.bonusInvite", { count: LEAGUE_BONUS_MIN_MEMBERS - league.members })}
         </p>
       </header>
 

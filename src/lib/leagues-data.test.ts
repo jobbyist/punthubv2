@@ -2,7 +2,13 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { currentWeekStart, LEAGUE_CODE, LEAGUE_ERROR_KEYS, leagueErrorKey } from "./leagues-data";
+import {
+  currentWeekStart,
+  LEAGUE_BONUS_MIN_MEMBERS,
+  LEAGUE_CODE,
+  LEAGUE_ERROR_KEYS,
+  leagueErrorKey,
+} from "./leagues-data";
 import { flattenStrings } from "./translations";
 
 const load = (code: string) =>
@@ -18,6 +24,16 @@ describe("mini-leagues", () => {
     for (const k of LEAGUE_ERROR_KEYS) expect(copy[`errors.${k}`], k).toBeTruthy();
     for (const k of ["ongoing", "festive", "ongoingLong", "festiveLong"])
       expect(copy[`season.${k}`], k).toBeTruthy();
+  });
+
+  it.each(["en-ZA", "af"])("has %s copy for the league bonus nudge", (code) => {
+    const copy = load(code);
+    expect(copy["page.bonusOn"]).toBeTruthy();
+    expect(copy["page.bonusInvite"]).toContain("{{count}}");
+  });
+
+  it("unlocks bonuses at 4 members", () => {
+    expect(LEAGUE_BONUS_MIN_MEMBERS).toBe(4);
   });
 
   it("maps database errors to copy keys", () => {

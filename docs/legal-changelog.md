@@ -1001,3 +1001,9 @@ The pre-launch email sequence, launch-day waves, waitlist invite and early-acces
 - Pages: `/terms` (new Mini-Leagues paragraph; PuntPoints wording unchanged because Terms already describes points as non-cash loyalty points), `/privacy` (new Mini-Leagues row), EN and AF; new notice versions `2026-12-14-mini-leagues`. `/cookies`, `/affiliate-disclosure` and `/refunds` needed no change.
 - `[attorney review]`: (1) showing league mates a member's username, avatar and results (contract basis); (2) whether a league with no entry fee and no prize is outside the competition rules in CPA s36; (3) the change to how PuntPoints are earned, made without a notice period (existing balances kept).
 
+## 14 December 2026: Mini-League weekly PuntPoints bonuses (migration 20261213230000)
+
+- What changed (owner, 13 Dec 2026): members of a Mini-League with 4 or more ranked members get +5 PuntPoints for a week with 3 or more settled picks, and the week's winner (ties share) gets +25. Double for weeks starting 14, 21 and 28 December 2026. PuntPoints only: never cash, never a prize. A new table `league_bonus_runs` records league, week and counts only (no personal data).
+- Pages: no copy change needed. `/terms` already describes PuntPoints as non-cash loyalty points and the rewards page lists the rules from the live rule table. `/privacy` unchanged: no new personal data.
+- `[attorney review]`: (1) whether the weekly league bonus is a "promotional competition" under CPA s36 (we think not: no prize beyond loyalty points); (2) the planned monthly OTT voucher giveaway (up to R250, funded by Puntr) is NOT live and needs your sign-off first; see `claude/mini-leagues-monthly-giveaway-brief-2026-12-14.md` in the project.
+

@@ -36,6 +36,8 @@ export const POINTS_PER_CORRECT = 3;
 export const UPSET_BONUS = 1;
 export const UPSET_ODDS = 2.5;
 export const MIN_PICKS_TO_RANK = 3;
+/** A league unlocks weekly PuntPoints bonuses once this many members rank in a week. */
+export const LEAGUE_BONUS_MIN_MEMBERS = 4;
 
 /** Seasons a captain can pick. `ongoing` has no end date. */
 export const LEAGUE_SEASONS = ["ongoing", "festive-2026"] as const;

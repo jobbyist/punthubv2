@@ -54,7 +54,9 @@
     "rules": "3 points per correct pick, +1 for an upset at odds of 2.50 or more. Rank from 3 settled picks. Picks stay hidden from your league until kick-off.",
     "leave": "Leave this league",
     "missing": "We couldn't find that league",
-    "missingBody": "It may have been archived, or you are not a member of it."
+    "missingBody": "It may have been archived, or you are not a member of it.",
+    "bonusOn": "Weekly PuntPoints bonuses are on for this league: +5 for members who make 3 or more picks, +25 for the week's winner. Double for the festive weeks, 14 to 28 December.",
+    "bonusInvite": "Weekly PuntPoints bonuses unlock at 4 members. Invite {{count}} more."
   },
   "table": {
     "rank": "#",
