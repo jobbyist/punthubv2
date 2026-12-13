@@ -15,6 +15,7 @@ type Preferences = {
   quiet_hours_start: string | null;
   quiet_hours_end: string | null;
   timezone: string;
+  live_score_alerts: boolean;
 };
 
 const defaults: Preferences = {
@@ -26,6 +27,7 @@ const defaults: Preferences = {
   quiet_hours_start: null,
   quiet_hours_end: null,
   timezone: "Africa/Johannesburg",
+  live_score_alerts: false,
 };
 const categoryOptions = [
   ["account", "Account and security"],
@@ -90,6 +92,23 @@ export function NotificationPreferences({ userId }: { userId: string }) {
     else toast.success("Notification preferences saved.");
   }
 
+  /** Live alerts are opt-in: the consent is recorded first, and the preference only turns on if that worked. */
+  async function setLiveAlerts(on: boolean) {
+    const { error: consentError } = await supabase.rpc("record_consent", {
+      p_purpose: "live_score_alerts",
+      p_granted: on,
+      p_notice_version: "live-alerts-v1",
+      p_source: "account",
+    });
+    if (consentError) return void toast.error(t("liveAlerts.error"));
+    const { error } = await db
+      .from("notification_preferences")
+      .upsert({ user_id: userId, live_score_alerts: on, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
+    if (error) return void toast.error(t("liveAlerts.error"));
+    setValue((v) => ({ ...v, live_score_alerts: on }));
+    toast.success(t("liveAlerts.saved"));
+  }
+
   function toggleCategory(category: string, checked: boolean) {
     setValue((current) => ({
       ...current,
@@ -135,6 +154,23 @@ export function NotificationPreferences({ userId }: { userId: string }) {
             {t("notifications.whatsappPro")}
           </span>
         </div>
+      </div>
+      <div className="mt-5 border border-border p-3">
+        <h3 className="text-sm font-semibold">{t("liveAlerts.title")}</h3>
+        <p className="mt-1 text-xs text-muted-foreground">{t("liveAlerts.body")}</p>
+        <label className="mt-3 flex items-center gap-3 text-sm">
+          <input
+            type="checkbox"
+            checked={value.live_score_alerts}
+            disabled={loading}
+            onChange={(e) => void setLiveAlerts(e.target.checked)}
+          />
+          {t("liveAlerts.toggle")}
+        </label>
+        <p className="mt-2 text-xs text-muted-foreground">{t("liveAlerts.consentNote")}</p>
+        {!value.push_enabled && (
+          <p className="mt-1 text-xs text-muted-foreground">{t("liveAlerts.needPush")}</p>
+        )}
       </div>
       <div className="mt-5">
         <h3 className="text-sm font-semibold">Notification categories</h3>

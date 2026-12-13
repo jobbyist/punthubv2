@@ -1038,3 +1038,6 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [x] Migration `20261213210000_analytics_flow_events.sql`: categories `live_scores`, `puntpicks`, `punt_ai`; flow funnels in `admin_analytics_enhanced`; shown in Admin > Analytics.
 - [x] Test `analytics-events.test.ts`: names, allow-list keys, category rules, every event fired in `src`.
 - [x] Legal: no page changes; changelog entry `[attorney review]`. No member email or notification.
+
+## Job 9 (13 Dec 2026): engagement notifications (Platform Updates 1190)
+Optional live goal and full-time alerts (opt-in, off by default, consent `live_score_alerts`, 6 a day, "live, unofficial", Admin switch OFF); email send budget with an Admin alert at 80 percent and priority deferral; three email drafts awaiting owner approval; Newsroom draft; privacy row. Details: `docs/ENGAGEMENT_NOTIFICATIONS.md`.
