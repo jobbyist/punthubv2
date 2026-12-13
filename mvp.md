@@ -942,6 +942,10 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [ ] Phase 0 clearances: free-to-play legal opinion, data and name rights, Yahoo written permission, trade mark search [attorney review]
 - [ ] Owner decision: the roadmap date (weeks 2–3) does not fit this scope
 
+### 13 December 2026: About page, roadmap and logos kept as they were (Platform Updates 1120)
+
+- Owner: the roadmap in `src/lib/roadmap.ts` (including athletics, later windows) is the updated rollout plan, and the About logos are fine and will be integrated soon. The roadmap, sport pages, sitemap, sidebar, mobile list, Terms section 4 and the About logo placements are restored (migration 20261213190000). The About page's "Coming next" still reads from the roadmap file.
+
 ### 13 December 2026: About page fixes (Platform Updates 1120)
 
 - Partner strip: logo images were checked one by one and the labels match the pictures (only the stored file names looked swapped). The strip now shows only technology Puntr uses today (Supabase, Vercel, Parallel, Gemini), never a bookmaker, and no "Logo n" placeholders. Anthropic, OpenAI, OpenRouter, Cloudflare and ElevenLabs are off the About placement until the owner confirms they are live; the footer placement is untouched. Heading shortened to "Built on a world-class foundation".

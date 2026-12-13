@@ -123,6 +123,25 @@
         "Gaan die volle afstand (ja of nee)"
       ]
     },
+    "athletics": {
+      "name": "Atletiek",
+      "metaTitle": "Atletiekvoorspellings Suid-Afrika: baan, veld, Comrades | Puntr",
+      "metaDescription": "Atletiek word vir weke 6 tot 8 ná die bekendstelling op Puntr beplan: baan-en-veld-byeenkomste en groot wedlope, gegradeer volgens amptelike uitslae.",
+      "intro": "Atletiek word saam met gevegsport vir weke 6 tot 8 ná die bekendstelling beplan.",
+      "sa": "Suid-Afrika lewer wêreldklas-naellopers en langafstandatlete, en padwedlope soos die Comrades-marathon en die Two Oceans-marathon is nasionale geleenthede. Aanhangers volg ook die Diamond League en die Wêreldatletiekkampioenskappe.",
+      "engine": "Atletiek gaan oor individuele prestasies, daarom sal Puntr se enjin na seisoensbeste tye, onlangse uitslae en kampioenskapsvorm kyk. Keuses sluit voor die wegspring en word volgens amptelike uitslae gegradeer.",
+      "competitions": [
+        "Diamond League-byeenkomste",
+        "Wêreldatletiekkampioenskappe",
+        "Comrades-marathon",
+        "Two Oceans-marathon"
+      ],
+      "markets": [
+        "Wenner van die nommer",
+        "Podiumplek",
+        "Kop-aan-kop tussen atlete"
+      ]
+    },
     "cricket": {
       "name": "Krieket",
       "metaTitle": "Krieketvoorspellings Suid-Afrika: Proteas, SA20 | Puntr",

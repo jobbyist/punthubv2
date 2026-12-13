@@ -3,6 +3,7 @@ import {
   Activity,
   BarChart3,
   CalendarClock,
+  Dumbbell,
   Flag,
   Goal,
   Swords,
@@ -61,6 +62,7 @@ const SPORT_ICON: Record<string, LucideIcon> = {
   combat: Swords,
   cricket: Activity,
   tennis: Activity,
+  athletics: Dumbbell,
 };
 const isSport = (v: string): v is RoadmapSport => (SPORTS as readonly string[]).includes(v);
 

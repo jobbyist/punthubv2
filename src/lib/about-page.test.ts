@@ -12,14 +12,11 @@ const load = (code: string, file: string) =>
   );
 
 describe("About page", () => {
-  it("lists the roadmap sports in roadmap order, with no football and no athletics", () => {
+  it("lists the roadmap sports in roadmap order, with no football", () => {
     const next = comingNext("2026-12-01");
     expect(next.flatMap((n) => n.sports)).toEqual(
       SPORT_ROADMAP.map((s) => s.sport).filter((s) => s !== "soccer"),
     );
-    expect(next.flatMap((n) => n.sports)).not.toContain("athletics" as never);
-    expect(next[0]).toMatchObject({ sports: ["basketball", "rugby"], weeks: [2, 2] });
-    expect(next[0]!.from).toBe("2026-12-08");
   });
 
   it.each(["en-ZA", "af"])("has %s copy for every layer and roadmap sport", (code) => {
