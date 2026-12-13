@@ -1048,6 +1048,7 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [ ] Release comms migration `20261213220200_mini_leagues_release_comms.sql` (Newsroom article, pop-up, draft email): apply after deploy; owner approves the email screenshot before any send.
 - [x] Mini-Leagues 5 (admin part): Admin > Growth & partnerships > Mini-Leagues & Growth (overview, leagues, 180-day plan, attorney reviews, monthly giveaway with weighted entries 1/2/3 at 4/8/15 qualifying members, witnessed once-only draw, gated on counsel approval). Migration `20261214000000_admin_growth_hub.sql`, applied. Analytics events for leagues still to do.
 - [x] Owner (13 Dec): public Festive League approved (26 Dec to 7 Jan, no prize); giveaway entries require verified identity; weighting is the owner's call in admin. Migration `20261214010000_giveaway_verified_and_festive_league.sql`, applied. Create the league in Admin > Mini-Leagues & Growth > Leagues.
+- [x] Festive League live (created 13 Dec, invite `ZN4R6ZF`, 26 Dec to 7 Jan, no prize); card on /leagues via `festive_league_public()` (migration `20261214020000`). Giveaway announcement article and email are DRAFTS (migration `20261214030000`), held for counsel approval and email screenshot approval. Marketing assets in the project docs.
 - [ ] Mini-Leagues 4 (nudges, weekly recap, captain tools, by 12 Jan).
 - [ ] Owner: choose the Good Sport premiere day; confirm a public Festive League (opt-in, no prize until CPA s36 rules exist).
 

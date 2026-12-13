@@ -1,3 +1,7 @@
+## 14 December 2026 — Festive League card; giveaway announcement drafts
+
+- /leagues shows a Festive League card with a join button (English and Afrikaans) while the public league runs. Newsroom article and email for the Festive League and January giveaway are saved as drafts, not published or sent.
+
 ## 14 December 2026 — Giveaway needs verified identity; public leagues
 
 - Giveaway entries require an approved identity check (switchable per giveaway in admin); admin can edit the minimum picks and entry tiers. Admin can create public leagues (up to 2,000 members) for the Festive League. Migration `20261214010000_giveaway_verified_and_festive_league.sql`.
