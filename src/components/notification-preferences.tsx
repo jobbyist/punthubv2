@@ -76,7 +76,7 @@ export function NotificationPreferences({ userId }: { userId: string }) {
   async function save() {
     setSaving(true);
     // push_enabled belongs to the device opt-in flow; saving this form must never overwrite it.
-    const { push_enabled: _pushEnabled, ...editable } = value;
+    const { push_enabled: _pushEnabled, live_score_alerts: _liveAlerts, ...editable } = value;
     const { error } = await db.from("notification_preferences").upsert(
       {
         user_id: userId,
@@ -97,7 +97,7 @@ export function NotificationPreferences({ userId }: { userId: string }) {
     const { error: consentError } = await supabase.rpc("record_consent", {
       p_purpose: "live_score_alerts",
       p_granted: on,
-      p_notice_version: "live-alerts-v1",
+      p_notice_version: "2026-12-13-live-alerts",
       p_source: "account",
     });
     if (consentError) return void toast.error(t("liveAlerts.error"));

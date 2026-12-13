@@ -180,6 +180,7 @@ export async function runLiveAlerts(
     sent.set(s.user_id, (sent.get(s.user_id) ?? 0) + 1);
 
   let notified = 0;
+  const quietCache = new Map<string, boolean>();
   for (const e of events) {
     const f = fixtures.get(e.fixtureId);
     if (!f) continue;
@@ -189,11 +190,17 @@ export async function runLiveAlerts(
         followed.get(userId)?.has(f.home) ||
         followed.get(userId)?.has(f.away);
       if (!interested || capRemaining(sent.get(userId) ?? 0) === 0) continue;
-      const { data: next } = await client.rpc("notification_next_delivery_at", {
-        p_user_id: userId,
-        p_requested_at: now.toISOString(),
-      });
-      if (next && new Date(String(next)).getTime() > now.getTime() + 60_000) continue; // quiet hours: skip, do not queue
+      // Quiet hours are checked once per member per run, not once per event.
+      let quiet = quietCache.get(userId);
+      if (quiet === undefined) {
+        const { data: next } = await client.rpc("notification_next_delivery_at", {
+          p_user_id: userId,
+          p_requested_at: now.toISOString(),
+        });
+        quiet = Boolean(next && new Date(String(next)).getTime() > now.getTime() + 60_000);
+        quietCache.set(userId, quiet);
+      }
+      if (quiet) continue; // quiet hours: skip, do not queue
       const t = headT(emailLocale(profile.language), "account");
       const values = {
         home: f.home,
