@@ -1046,7 +1046,8 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [x] PuntPoints v2 (migration `20261213220100_puntpoints_v2_accuracy_not_volume.sql`, applied): lock +1 (10 a week); settled pays only correct picks at odds 1.50+ (15 a week); upset +50% at odds 2.50+; streaks 3/5/10 correct = +10/+25/+60. Rewards page and pick form copy updated.
 - [x] Good Sport premiere moved to March 2027: `src/lib/good-sport-premiere.ts` is the single source; countdown, notify-me cut-off and premiere email cron stay off until a day is set.
 - [ ] Release comms migration `20261213220200_mini_leagues_release_comms.sql` (Newsroom article, pop-up, draft email): apply after deploy; owner approves the email screenshot before any send.
-- [ ] Mini-Leagues 4 (nudges, weekly recap, captain tools, by 12 Jan) and 5 (admin Leagues tab, analytics events, 23 Dec).
+- [x] Mini-Leagues 5 (admin part): Admin > Growth & partnerships > Mini-Leagues & Growth (overview, leagues, 180-day plan, attorney reviews, monthly giveaway with weighted entries 1/2/3 at 4/8/15 qualifying members, witnessed once-only draw, gated on counsel approval). Migration `20261214000000_admin_growth_hub.sql`, applied. Analytics events for leagues still to do.
+- [ ] Mini-Leagues 4 (nudges, weekly recap, captain tools, by 12 Jan).
 - [ ] Owner: choose the Good Sport premiere day; confirm a public Festive League (opt-in, no prize until CPA s36 rules exist).
 
 ## 14 December 2026: Mini-League weekly bonuses (Platform Updates 1278)

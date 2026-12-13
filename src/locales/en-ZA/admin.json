@@ -63,7 +63,8 @@
     "apiUsage": "API Usage",
     "platformUpdates": "Platform Updates",
     "emails": "Emails",
-    "puntAi": "PUNT AI"
+    "puntAi": "PUNT AI",
+    "growth": "Mini-Leagues & Growth"
   },
   "settle": {
     "title": "Settlement",
@@ -1134,5 +1135,136 @@
     "never": "never",
     "saved": "Saved",
     "saveFailed": "Could not save"
+  },
+  "growth": {
+    "title": "Mini-Leagues & Growth",
+    "intro": "Run the Mini-Leagues acquisition push in one place: league health, the 180-day milestones, attorney reviews and the monthly giveaway.",
+    "loading": "Loading…",
+    "loadError": "Could not load this section.",
+    "saveError": "Could not save. Try again.",
+    "saved": "Saved",
+    "section": {
+      "overview": "Overview",
+      "leagues": "Leagues",
+      "milestones": "180-day plan",
+      "legal": "Attorney reviews",
+      "giveaway": "Monthly giveaway"
+    },
+    "planDay": "Day {{day}} of 180 (day 0 was 14 Dec 2026; day 180 is 12 Jun 2027)",
+    "kpi": {
+      "members": "Registered humans",
+      "wap": "Weekly Active Predictors (last week)",
+      "wapNow": "WAP so far this week",
+      "leaguesActive": "Active leagues",
+      "qualified": "Leagues with 4+ members",
+      "leagueMembers": "Members in leagues",
+      "joins7": "League joins (7 days)",
+      "joins30": "League joins (30 days)",
+      "inviteJoins": "Via invite link (30 days)",
+      "bonusAwards": "Leagues paid bonus last week"
+    },
+    "sizes": "League sizes: 1-3 members {{a}} · 4-7 {{b}} · 8-14 {{c}} · 15+ {{d}}",
+    "leaguesCol": {
+      "name": "League",
+      "captain": "Captain",
+      "members": "Members",
+      "created": "Created",
+      "actions": "Actions"
+    },
+    "noLeagues": "No leagues yet.",
+    "archive": "Archive",
+    "unarchive": "Restore",
+    "archived": "Archived",
+    "newInvite": "New invite link",
+    "viewMembers": "Members",
+    "hideMembers": "Hide",
+    "removeMember": "Remove",
+    "milestoneStatus": {
+      "planned": "Planned",
+      "on_track": "On track",
+      "at_risk": "At risk",
+      "done": "Done",
+      "missed": "Missed"
+    },
+    "legalStatus": {
+      "open": "Open",
+      "sent_to_counsel": "Sent to counsel",
+      "in_review": "In review",
+      "approved": "Approved",
+      "changes_required": "Changes required",
+      "not_needed": "Not needed"
+    },
+    "giveawayStatus": {
+      "draft": "Draft",
+      "awaiting_legal": "Awaiting legal",
+      "approved": "Approved",
+      "open": "Open to members",
+      "closed": "Closed",
+      "drawn": "Drawn"
+    },
+    "priority": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "ms": {
+      "target": "Target",
+      "live": "Live",
+      "due": "Due",
+      "owner": "Owner decision",
+      "proposed": "Proposed",
+      "note": "Note",
+      "manual": "Update manually"
+    },
+    "legal": {
+      "notes": "Counsel notes",
+      "due": "Due",
+      "linked": "Linked to the giveaway",
+      "helper": "The giveaway cannot open or be drawn until its linked item is Approved."
+    },
+    "gv": {
+      "intro": "Puntr-funded OTT voucher (up to R250 a month). Free entry for human members aged 18+. Bigger leagues earn more entries into the draw. Nothing is shown to members until the giveaway is Open, and it can only open once counsel has approved it.",
+      "month": "Month",
+      "prize": "Prize",
+      "status": "Status",
+      "legalItem": "Legal review",
+      "minPicks": "Minimum settled picks in the month",
+      "tiers": "Entries by qualifying league size: 4+ members = 1 entry, {{t2}}+ = 2, {{t3}}+ = 3 (best league counts, maximum 3 per member)",
+      "setStatus": "Set status",
+      "blocked": "Counsel has not approved this yet, so it cannot be approved or opened.",
+      "entries": "Entries so far",
+      "entriesTotal": "{{people}} members, {{entries}} entries",
+      "noEntries": "No qualifying members yet.",
+      "col": {
+        "member": "Member",
+        "picks": "Settled picks",
+        "league": "League size",
+        "entries": "Entries",
+        "excluded": "Excluded"
+      },
+      "exclude": "Exclude",
+      "include": "Include",
+      "excludeReason": "Reason for excluding (kept on record)",
+      "drawTitle": "Run the draw",
+      "drawBody": "Weighted random draw from the entries above (excluded members are skipped). It can run once, only after the month has ended and counsel has approved. A witness is required and the entry snapshot is stored.",
+      "witness": "Witness name",
+      "note": "Note (optional)",
+      "confirm": "Type DRAW to confirm",
+      "run": "Run the draw",
+      "running": "Drawing…",
+      "winner": "Winner",
+      "winnerLine": "@{{username}} · {{email}} · {{entries}} entries in total",
+      "alreadyDrawn": "Drawn on {{date}} by witness {{witness}}. Winner: @{{username}}.",
+      "afterDraw": "Next: contact the winner, record that the voucher was delivered, then publish the winner announcement (username only, with their consent).",
+      "error": {
+        "legal_not_approved": "Counsel has not approved this giveaway yet.",
+        "month_not_over": "The month has not ended yet.",
+        "not_open": "Set the giveaway to Open or Closed first.",
+        "already_drawn": "This giveaway has already been drawn.",
+        "witness_required": "Enter the witness name.",
+        "no_entries": "There are no eligible entries.",
+        "failed": "The draw failed. Nothing was recorded."
+      }
+    }
   }
 }
