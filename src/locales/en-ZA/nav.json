@@ -81,7 +81,8 @@
       "newsroom": "Newsroom",
       "pricing": "Pricing & Credits",
       "feedback": "Feedback",
-      "puntPicks": "PuntPicks"
+      "puntPicks": "PuntPicks",
+      "leagues": "Mini-Leagues"
     },
     "direct": {
       "home": "Home",
@@ -142,7 +143,8 @@
         "puntpoints": "PuntPoints & rewards",
         "credits": "Pay-as-you-go credits",
         "roadmap": "Product roadmap",
-        "feedback": "Share feedback"
+        "feedback": "Share feedback",
+        "leagues": "Mini-Leagues"
       }
     },
     "responsiblePlay": "Responsible Play"
@@ -178,7 +180,8 @@
     "slips": "Slips",
     "puntPicks": "PuntPicks",
     "new": "New",
-    "puntPoints": "PuntPoints"
+    "puntPoints": "PuntPoints",
+    "leagues": "Mini-Leagues"
   },
   "footer": {
     "platform": "Platform",

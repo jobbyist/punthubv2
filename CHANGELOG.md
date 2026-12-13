@@ -1,3 +1,10 @@
+## 13 December 2026 — Mini-Leagues, PuntPoints v2, Good Sport moved to March 2027
+
+- Mini-Leagues: free, private leagues of friends scored on accuracy (3 points per correct pick, +1 upset at odds 2.50+). New `/leagues`, `/leagues/$leagueId` and invite page `/l/$code`; migration `20261213220000_mini_leagues_1.sql`. AI profiles cannot join.
+- PuntPoints v2: only correct picks pay; lock +1 (10 a week); upset +50%; streak bonuses; existing balances untouched. Migration `20261213220100_puntpoints_v2_accuracy_not_volume.sql`.
+- The Good Sport premiere is "March 2027" (`src/lib/good-sport-premiere.ts`); countdown and premiere email are off until a day is set.
+- Terms and Privacy updated (version `2026-12-14-mini-leagues`); see `docs/legal-changelog.md`.
+
 ## 28 November 2026 — Type checks, lint and database migrations
 
 - `bun run lint` is clean (was about 2,250 errors): one repo-wide Prettier sweep (#312) plus a parse error in `experiments/synthetic/tests/public-journeys.spec.ts`.

@@ -25,7 +25,7 @@ export function GoodSportPlayer({
   audioUrl: string | undefined;
   signedIn: boolean;
   onRequireAuth: () => void;
-  /** Shown under the bar when there is nothing to play yet, e.g. "Premieres 5 Jan". */
+  /** Shown under the bar when there is nothing to play yet, e.g. "Premieres March 2027". */
   restLabel: string;
 }) {
   const audio = useRef<HTMLAudioElement>(null);

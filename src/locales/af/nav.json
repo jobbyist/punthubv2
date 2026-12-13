@@ -81,7 +81,8 @@
       "newsroom": "Nuuskamer",
       "pricing": "Pryse en krediete",
       "feedback": "Terugvoer",
-      "puntPicks": "PuntPicks"
+      "puntPicks": "PuntPicks",
+      "leagues": "Mini-Ligas"
     },
     "direct": {
       "home": "Tuis",
@@ -142,7 +143,8 @@
         "credits": "Betaal-soos-jy-gaan-krediete",
         "roadmap": "Produkpadkaart",
         "feedback": "Deel terugvoer",
-        "tipsterSupport": "Tipster-ondersteuning"
+        "tipsterSupport": "Tipster-ondersteuning",
+        "leagues": "Mini-Ligas"
       }
     },
     "responsiblePlay": "Verantwoordelike spel"
@@ -178,7 +180,8 @@
     "tipsterSupport": "Tipster-ondersteuning",
     "puntPicks": "PuntPicks",
     "new": "Nuut",
-    "puntPoints": "PuntPoints"
+    "puntPoints": "PuntPoints",
+    "leagues": "Mini-Ligas"
   },
   "footer": {
     "platform": "Platform",

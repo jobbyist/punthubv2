@@ -1,3 +1,8 @@
+import {
+  GOOD_SPORT_PREMIERE_AT,
+  GOOD_SPORT_PREMIERE_LABEL,
+  goodSportPremiereUpcoming,
+} from "@/lib/good-sport-premiere";
 import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
@@ -25,7 +30,7 @@ export const GOOD_SPORT_EPISODES = [
     title: "The game before the game",
     description:
       "A season opener on the culture, the numbers and the decisions that shape how we watch sport.",
-    date: "5 January 2027",
+    date: GOOD_SPORT_PREMIERE_LABEL,
     status: "Premiere",
   },
   {
@@ -62,8 +67,8 @@ const YOUTUBE_URL =
   "https://youtube.com/@puntrza";
 const AUDIO_URL = import.meta.env["VITE_GOOD_SPORT_EPISODE_01_AUDIO_URL"] as string | undefined;
 const COVER_URL = import.meta.env["VITE_GOOD_SPORT_COVER_ART_URL"] as string | undefined;
-const PREMIERE_AT = Date.parse("2027-01-05T07:00:00Z");
-const premiereUpcoming = () => Date.now() < PREMIERE_AT;
+const PREMIERE_AT = GOOD_SPORT_PREMIERE_AT;
+const premiereUpcoming = () => goodSportPremiereUpcoming();
 
 function CoverArt({ compact = false }: { compact?: boolean }) {
   return (
@@ -404,7 +409,7 @@ export function TheGoodSportPromo({ compact = false }: { compact?: boolean }) {
             )}
           </div>
           <p className="mt-4 text-[10px] font-semibold uppercase tracking-[.16em] text-white/35">
-            Season one · Episode one · 5 January 2027
+            Season one · Episode one · {GOOD_SPORT_PREMIERE_LABEL}
           </p>
         </div>
         <div className="mx-auto w-full max-w-[340px]">
@@ -423,7 +428,9 @@ export function TheGoodSportPromo({ compact = false }: { compact?: boolean }) {
               audioUrl={AUDIO_URL}
               signedIn={isSignedIn}
               onRequireAuth={() => setAuthOpen(true)}
-              restLabel={isSignedIn ? "Premieres 5 Jan" : "Sign in to listen"}
+              restLabel={
+                isSignedIn ? `Premieres ${GOOD_SPORT_PREMIERE_LABEL}` : "Sign in to listen"
+              }
             />
             <button
               type="button"
@@ -468,7 +475,7 @@ function PremiereCountdown() {
     const id = window.setInterval(() => setNow(Date.now()), 30_000);
     return () => window.clearInterval(id);
   }, []);
-  if (now === null || now >= PREMIERE_AT) return null;
+  if (now === null || PREMIERE_AT === null || now >= PREMIERE_AT) return null;
   const left = PREMIERE_AT - now;
   const parts = [
     { label: "Days", value: Math.floor(left / 86_400_000) },
@@ -553,7 +560,7 @@ export function TheGoodSportPage() {
             )}
           </div>
           <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Episode 01 premieres Tuesday, 5 January 2027
+            Episode 01 premieres {GOOD_SPORT_PREMIERE_LABEL}
           </p>
           <PremiereCountdown />
         </div>
@@ -647,7 +654,7 @@ export function TheGoodSportPage() {
             <h2 className="mt-2 font-display text-3xl font-black">Episode 01</h2>
           </div>
           <span className="rounded-full bg-primary-soft px-3 py-1 text-xs font-bold text-primary">
-            5 January 2027
+            {GOOD_SPORT_PREMIERE_LABEL}
           </span>
         </div>
         <div className="card-surface mt-5 flex flex-col gap-5 p-6 sm:flex-row sm:items-center">
@@ -702,7 +709,7 @@ export function TheGoodSportEpisodePage() {
             conversation about what happens before the whistle — and why the game is always bigger
             than the score.
           </p>
-          <p className="mt-5 text-sm font-semibold">Premieres 5 January 2027</p>
+          <p className="mt-5 text-sm font-semibold">Premieres {GOOD_SPORT_PREMIERE_LABEL}</p>
           {premiereUpcoming() ? (
             <button
               type="button"

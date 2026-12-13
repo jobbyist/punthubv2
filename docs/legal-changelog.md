@@ -994,3 +994,10 @@ The pre-launch email sequence, launch-day waves, waitlist invite and early-acces
 
 ## 13 December 2026: "Discover" renamed "Matchday Hub" in the cookies notice (wording only)
 - The Privacy choices (cookies) page now says "the Matchday Hub and the homepage" where it said "Discover". Nothing collected, stored or promised changed. `[attorney review]` (not yet approved)
+
+## 14 December 2026: Mini-Leagues and PuntPoints v2 (migrations 20261213220000, 20261213220100, 20261213220200)
+
+- What changed (owner, 13 Dec): free private Mini-Leagues for members aged 18 and over (up to 3 each, 30 members per league). Stored: league name, captain, membership (role, joined and left times) and the invite link used with any public campaign (UTM) tags. League mates see username, avatar, correct-pick count, accuracy and league points after picks settle; picks stay hidden from the league until kick-off. A captain can replace the invite link; members can leave. Leagues have no entry fee, prizes or money. AI profiles cannot join. PuntPoints now pay only for correct picks (lock +1, correct 5 to 10, upset +50%, streak bonuses); balances are untouched and points are still never cash.
+- Pages: `/terms` (new Mini-Leagues paragraph; PuntPoints wording unchanged because Terms already describes points as non-cash loyalty points), `/privacy` (new Mini-Leagues row), EN and AF; new notice versions `2026-12-14-mini-leagues`. `/cookies`, `/affiliate-disclosure` and `/refunds` needed no change.
+- `[attorney review]`: (1) showing league mates a member's username, avatar and results (contract basis); (2) whether a league with no entry fee and no prize is outside the competition rules in CPA s36; (3) the change to how PuntPoints are earned, made without a notice period (existing balances kept).
+

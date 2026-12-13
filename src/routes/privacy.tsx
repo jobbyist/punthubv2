@@ -103,6 +103,12 @@ const PURPOSES: [string, string, string, string][] = [
     "While your account is open. On deletion, open challenges are cancelled, active duels are voided with stakes returned and your votes are deleted; settled duels stay with the anonymous account so the other member's record stays correct [attorney review]",
   ],
   [
+    "Mini-Leagues (from 14 December 2026)",
+    "The leagues you start or join, your role (captain or member), when you joined or left, and the invite link you joined through, with any public campaign tags (UTM) on that link. League mates see your username, avatar, correct-pick count, accuracy and league points once picks are settled; your picks stay hidden from your league until kick-off",
+    "Contract (providing the league you choose to join or start)",
+    "While your account is open and the league exists. You can leave a league at any time, and a captain can replace the invite link; on deletion your memberships are removed [attorney review]",
+  ],
+  [
     "Tipster Support (from launch)",
     "Whether you have unlocked Tipster Support and your streak at unlock; your prices and pitch; who you support or who supports you, the plan, price and dates; the picks copied to you; PuntPoints held, paid and refunded; supporters-only notes you write. Your supporter count and prices are public; who supports whom is visible only to the two members and to Puntr admins",
     "Contract (providing the Tipster Support feature you choose to use)",
@@ -285,7 +291,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 13 December 2026 (version 2026-12-13-puntpicks). Draft pending
+          <strong>Last updated:</strong> 14 December 2026 (version 2026-12-14-mini-leagues). Draft pending
           attorney review.
         </p>
 
