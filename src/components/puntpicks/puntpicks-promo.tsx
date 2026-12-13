@@ -1,10 +1,13 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowRight, Layers, Lock, Search } from "lucide-react";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
 import { PuntPicksLogo } from "@/components/puntpicks/puntpicks-logo";
 import { usePuntPicksPublic } from "@/hooks/use-puntpicks-public";
 import { usePuntPicksStatus } from "@/hooks/use-puntpicks-status";
+import { trackEvent } from "@/lib/analytics";
+import { routeSurface } from "@/lib/analytics-events";
 import { puntPicksIsNew } from "@/lib/puntpicks";
 import { cn } from "@/lib/utils";
 
@@ -17,7 +20,12 @@ export function PuntPicksPromo({ className }: { className?: string }) {
   const { t } = useTranslation("puntpicks");
   const on = usePuntPicksPublic();
   const status = usePuntPicksStatus();
-  if (!on || status?.state === "blocked") return null;
+  const surface = routeSurface(useLocation().pathname);
+  const shown = on && status?.state !== "blocked";
+  useEffect(() => {
+    if (shown) trackEvent("puntpicks_promo_viewed", { surface });
+  }, [shown, surface]);
+  if (!shown) return null;
   const steps = [
     { key: "choose", Icon: Layers },
     { key: "research", Icon: Search },
@@ -64,6 +72,7 @@ export function PuntPicksPromo({ className }: { className?: string }) {
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <Link
             to="/puntpicks"
+            onClick={() => trackEvent("puntpicks_promo_clicked", { surface })}
             className="inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90"
           >
             {t("promo.cta")}

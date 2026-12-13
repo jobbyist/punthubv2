@@ -13,6 +13,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { trackEvent } from "@/lib/analytics";
 import { money } from "@/lib/format";
 import { PuntPicksPromo } from "@/components/puntpicks/puntpicks-promo";
 import { useAsync } from "@/hooks/use-async";
@@ -79,7 +80,9 @@ function Pricing() {
           <p className="mt-2 text-xs text-muted-foreground">{t("annualPass.fine")}</p>
         </div>
         <Button asChild size="lg" className="w-full md:w-auto">
-          <a href="#annual-pass">{t("annualPass.cta")}</a>
+          <a href="#annual-pass" onClick={() => trackEvent("annual_pass_cta_clicked", { surface: "pricing" })}>
+            {t("annualPass.cta")}
+          </a>
         </Button>
       </section>
       <Stagger className="grid gap-5 md:grid-cols-2">

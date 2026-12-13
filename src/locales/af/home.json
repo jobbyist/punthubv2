@@ -257,5 +257,14 @@
       }
     },
     "fine": "Puntr se rekords word in 'n databasis bewaar en kan openbaar geoudit word. Ons maak geen aanspraak op blokketting-verifikasie nie."
+  },
+  "goodSport": {
+    "compact": {
+      "label": "The Good Sport-potgooi",
+      "title": "The Good Sport",
+      "body": "Episode een verskyn op 5 Januarie 2027.",
+      "remind": "Herinner my",
+      "more": "Oor die reeks"
+    }
   }
 }

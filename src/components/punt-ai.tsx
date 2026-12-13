@@ -36,6 +36,7 @@ import { Drawer } from "vaul";
 import { PuntAiText } from "@/components/punt-ai-text";
 import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
+import { trackEvent } from "@/lib/analytics";
 import { openPuntAi, PUNT_AI_OPEN_EVENT, type PuntAiOpenDetail } from "@/lib/punt-ai-events";
 import { puntAiVersion } from "@/lib/punt-ai.logic";
 import {
@@ -297,6 +298,11 @@ export function PuntAI() {
   }, [messages, typing, pending, open]);
 
   const matchId = match?.id;
+  useEffect(() => {
+    // Opening counts once per open; the question text is never sent.
+    if (open) trackEvent("punt_ai_opened", { kind: matchId ? "match" : "general" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
   const add = (message: Msg) =>
     setMessages((current) => [...current, { ...message, matchId, match: match ?? undefined }]);
   const thread = matchId ? messages.filter((m) => m.matchId === matchId) : messages;
@@ -312,6 +318,9 @@ export function PuntAI() {
         return;
       }
       if (!confirmed) say({ role: "user", text });
+      const kind = matchId ? "match" : "general";
+      const startedAt = Date.now();
+      if (!confirmed) trackEvent("punt_ai_question_sent", { kind });
       setInput("");
       setPending(null);
       setAskFeedback(false);
@@ -330,6 +339,11 @@ export function PuntAI() {
         }
         if (!final) throw new Error("PUNT AI stream ended without a result.");
         const result = final;
+        trackEvent("punt_ai_answer_received", {
+          result: result.ok ? "ok" : String(result.code),
+          kind,
+          duration_ms: Date.now() - startedAt,
+        });
         if (result.ok) {
           say({
             role: "ai",
@@ -375,6 +389,11 @@ export function PuntAI() {
         }
       } catch (error) {
         console.error("PUNT AI request failed", error);
+        trackEvent("punt_ai_answer_received", {
+          result: "unavailable",
+          kind,
+          duration_ms: Date.now() - startedAt,
+        });
         say({ role: "ai", text: t("error.unavailable"), retry: text });
       } finally {
         setTyping(false);
@@ -394,6 +413,7 @@ export function PuntAI() {
 
   const rate = (usageId: string, rating: 1 | -1) => {
     setMessages((current) => current.map((m) => (m.usageId === usageId ? { ...m, rating } : m)));
+    trackEvent("punt_ai_answer_rated", { result: rating === 1 ? "helpful" : "unhelpful" });
     void ratePuntAi({ data: { usageId, rating } });
   };
 

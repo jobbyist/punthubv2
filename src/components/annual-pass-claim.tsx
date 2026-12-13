@@ -1,13 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useSession } from "@/components/session";
 import { Button } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
 import { supabase } from "@/integrations/supabase/client";
-import { analytics } from "@/lib/analytics";
+import { analytics, trackEvent } from "@/lib/analytics";
 import { reserveAnnualPass, type ReserveAnnualPassResult } from "@/lib/annual-pass.functions";
 
 const SPOTS = 20;
@@ -54,13 +54,20 @@ export function AnnualPassClaim({
     return (data as MyClaim) ?? null;
   }, [profile?.id, tick]);
 
+  const surface = onboarding ? "onboarding" : compact ? "account" : "pricing";
   const submitReservation = async () => {
     setBusy(true);
+    trackEvent("annual_pass_reserve_clicked", { surface });
     try {
       const response = await reserve();
+      trackEvent("annual_pass_reserve_result", {
+        surface,
+        result: response.ok ? "ok" : String(response.reason),
+      });
       setResult(response);
       setTick((n) => n + 1);
     } catch {
+      trackEvent("annual_pass_reserve_result", { surface, result: "error" });
       setResult({ ok: false, reason: "error" });
     } finally {
       setBusy(false);
@@ -72,6 +79,21 @@ export function AnnualPassClaim({
     mine?.status === "pending" &&
     !!mine.hold_expires_at &&
     new Date(mine.hold_expires_at).getTime() > Date.now();
+  const offerState = !offer
+    ? null
+    : mine?.status === "paid"
+      ? "paid"
+      : holdValid
+        ? "pending"
+        : offer.open
+          ? "open"
+          : offer.remaining === 0
+            ? "full"
+            : "closed";
+  useEffect(() => {
+    // Once per visit, when the offer state is known.
+    if (offerState) trackEvent("annual_pass_viewed", { surface, status: offerState });
+  }, [offerState, surface]);
   const until = mine?.hold_expires_at
     ? new Date(mine.hold_expires_at).toLocaleString(i18n.language, {
         day: "numeric",
