@@ -954,7 +954,7 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [x] Pricing: PuntPicks row in the Pay-As-You-Go and Pro plan lists, from `plan-catalog.ts` (`PUNTPICKS_CREDITS` mirrors `credit_prices`: Quick 1, Deep 3 a fixture; fair use 10 fixtures a day).
 - [x] Branding: `PuntPicksLogo` wordmark and `PuntPicksPromo` banner on the homepage, /pricing and /tools; member prompts carry the wordmark and tag.
 - Legal: nothing new collected or promised; Terms, Privacy and Refunds already cover PuntPicks (`[attorney review]` pending).
-- [ ] Release comms (pop-up, Newsroom article, email draft for screenshot approval) still to do.
+- [x] Release comms: Newsroom article `puntpicks-is-here` (Product development, cover `public/newsroom/puntpicks.png`), 14-day pop-up linking to it (no second bell notification), service-update email saved as a DRAFT 'Release: PuntPicks is here', not sent, awaiting the owner's screenshot approval. Migration `20261213170000_puntpicks_release_comms.sql`.
 
 ### 13 December 2026: PuntPicks, Job 5 (Platform Updates 1160)
 
