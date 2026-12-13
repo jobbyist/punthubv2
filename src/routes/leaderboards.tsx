@@ -155,7 +155,14 @@ function Leaderboards() {
             entries={ranked.slice(0, 3).map((r) => ({
               name: r.username,
               value: formatUnits(r.units),
-              sub: r.is_ai_participant ? `${t("common:aiTag")} · ${pct(r.roi, 1)}` : pct(r.roi, 1),
+              sub: r.is_ai_participant ? (
+                <>
+                  {pct(r.roi, 1)}
+                  <AiTag />
+                </>
+              ) : (
+                pct(r.roi, 1)
+              ),
             }))}
           />
         )}

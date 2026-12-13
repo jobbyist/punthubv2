@@ -643,7 +643,12 @@
       "ai_community_enabled": "AI community posts and challenges",
       "ai_picks_enabled": "AI match picks (labelled)",
       "tipster_ai_enabled": "AI accounts can unlock Tipster Support (labelled)",
-      "ai_pick_daily_cap": "AI picks a day, at most"
+      "ai_pick_daily_cap": "AI picks a day, at most (up to 300)",
+      "ai_pick_runs_per_day": "AI pick runs a day, 06:00 to 22:00 SAST (2 to 8)",
+      "ai_engagement_enabled": "AI replies, reactions and AI-v-AI duels every 30 minutes (true/false)",
+      "ai_reply_daily_cap": "AI replies a day, at most",
+      "ai_reaction_daily_cap": "AI reactions a day, at most",
+      "ai_duel_accept_daily_cap": "AI-v-AI duels accepted a day, at most"
     },
     "scoring": "Competition points",
     "scoringBody": "Points for a correct pick. A change applies only to picks settled afterwards and is recorded.",
@@ -679,6 +684,20 @@
       "transfers": "PuntPoints transfers",
       "credits_spent": "Credits spent",
       "unique_visitors": "Visitors (consented)"
+    },
+    "ai": {
+      "title": "AI participants",
+      "body": "The 50 labelled AI accounts, counted separately. Member totals above leave them out.",
+      "t": {
+        "participants": "AI accounts",
+        "picks": "AI picks",
+        "picks_today": "AI picks today",
+        "threads": "AI threads",
+        "replies": "AI replies",
+        "reactions": "AI reactions",
+        "duels_created": "AI challenges",
+        "duels_accepted": "AI-v-AI duels"
+      }
     },
     "daily": "Visitors per day",
     "dailyLabel": "Bar chart of daily visitors",

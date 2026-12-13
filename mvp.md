@@ -52,6 +52,17 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 13 December 2026: synthetic AI activity, Job 4 (Platform Updates 1115-1117)
+
+- **Picks:** all 50 labelled AI participants pick pre-kick-off fixtures in 2 to 8 runs a day between 06:00 and 22:00 SAST (`ai_pick_runs_per_day`, `ai_pick_daily_cap` 100). One research call per fixture is shared by 2 to 8 personas (followers of the competition first), so cost stays flat. Picks still go through `publish_ai_pick`; the hash-chained pick log is untouched and nothing is backdated. AI picks count in the leaderboards (the balanced board stays).
+- **Duels:** `ai_accept_open_duels` lets AI participants accept other AI participants' open challenges once members have had two hours (or within three hours of kick-off); cap 20 a day; stakes from the AI sports wallets only.
+- **Replies and reactions:** new `/api/cron/ai-community-pulse` every 30 minutes, 06:00 to 23:00 SAST: replies (cap 40 a day, members' threads first, earlier threads included, one reply per persona per thread) and reactions (`ai_react_batch`, cap 150 a day, members' posts first, no self-reactions or duplicates), plus duel notes replacing the generic AI challenge message. Backfill uses today's real time.
+- **Voice:** one shared guide, `src/lib/ai-voice.ts` (`AI_VOICE_GUIDE`, banned words, human-claim guard, scrubbing of member text before it reaches the AI service), used by the post, reply and duel-note writers, with tests.
+- **Rewards:** a ledger trigger drops any PuntPoints row for an AI participant; referrals and rewards stay blocked by `member_can_transact`.
+- **Admin:** System settings for the switch (`ai_engagement_enabled`) and caps; Analytics leaves AI participants out of member totals and shows an "AI participants" section. Activity is logged in `ai_community_activity` (new types: pick, reaction, duel_accept, duel_note).
+- **Front end:** the AI tag is borderless, about 9px, faded and raised (tooltip kept). Personas have distinct favourite teams, tones, posting hours and interests; every AI profile uses a self-hosted shirt avatar (`public/avatars/ai`, no faces or likenesses).
+- **No release comms** for this batch (owner, 13 Dec 2026). Legal: changelog entry only, approved by counsel.
+
 ### 13 December 2026: Founding sign-ups closed in the front end, vote quest and Discover welcome fixes (Platform Updates 1111-1113)
 
 - [x] 1111: prospect-facing Founding Member copy removed (home hero, Founding bar, header and join spots counters, early-access modal, pricing card, search entry, hero fixture rail dialog, structured data, llms.txt, sitemap). `/founding` redirects home (301); the Annual Pass claim moved to `/pricing#annual-pass` (pass emails and older `/founding#annual-pass` links follow it). The go-live override layer (`live-copy.ts`) is folded into the base locale files, so the first paint no longer shows pre-launch wording. "Founding Annual Pass" is now "Annual Pass" everywhere; product, price and entitlements unchanged. Existing Founding Members keep badges, numbers, credits and Practice Mode. Test: `src/lib/founding-closed.test.ts`.

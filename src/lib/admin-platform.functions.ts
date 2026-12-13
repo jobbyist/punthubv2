@@ -6,6 +6,7 @@
  * client is used only after that check.
  */
 import { createServerFn } from "@tanstack/react-start";
+import { AI_ACTIVITY_SETTINGS } from "@/lib/admin-ai-metrics";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
@@ -859,6 +860,7 @@ const SETTING_KEYS = new Set([
   "ai_picks_enabled",
   "tipster_ai_enabled",
   "ai_pick_daily_cap",
+  ...AI_ACTIVITY_SETTINGS,
 ]);
 
 export const adminUpdateSetting = createServerFn({ method: "POST" })
@@ -879,7 +881,19 @@ export const adminUpdateSetting = createServerFn({ method: "POST" })
       !["true", "false"].includes(value)
     )
       throw new Error("invalid");
-    if (key === "ai_pick_daily_cap" && !/^\d{1,2}$/.test(value)) throw new Error("invalid");
+    if (
+      (key === "ai_pick_daily_cap" ||
+        key === "ai_reply_daily_cap" ||
+        key === "ai_reaction_daily_cap" ||
+        key === "ai_duel_accept_daily_cap") &&
+      !(/^\d{1,3}$/.test(value) && Number(value) <= 300)
+    )
+      throw new Error("invalid");
+    if (
+      key === "ai_pick_runs_per_day" &&
+      !(/^\d$/.test(value) && Number(value) >= 2 && Number(value) <= 8)
+    )
+      throw new Error("invalid");
     if (key === "usd_zar" && !(Number(value) >= 5 && Number(value) <= 60))
       throw new Error("invalid");
     if (key.startsWith("duel_") && !/^\d{1,4}$/.test(value)) throw new Error("invalid");
