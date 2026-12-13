@@ -22,7 +22,7 @@ Goal: raise engagement with the features Puntr already has. No feature is sold t
 High-frequency nudges use in-app and push; email only for weekly or milestone moments.
 
 ## Live goal and full-time alerts
-- Opt-in: Account > Notifications, default off. Consent purpose `live_score_alerts` (`consent_records`, source `account`, notice `live-alerts-v1`) is recorded first; then `notification_preferences.live_score_alerts` turns on. Needs push on.
+- Opt-in: Account > Notifications, default off. Consent purpose `live_score_alerts` (`consent_records`, source `account`, notice `2026-12-13-live-alerts`) is recorded first; then `notification_preferences.live_score_alerts` turns on. Needs push on.
 - Admin switch `live_score_settings.alerts_enabled` (Admin > System), starts OFF, needs live scores on.
 - Job `runLiveAlerts` (`src/lib/live-scores/alerts.server.ts`) runs after each poll. First sight of a fixture only records state. One alert per goal (`live:goal:<fixture>:<score>`) and per full time. Cap 6 a day per member (SAST day). Members in quiet hours are skipped, not delayed. Only 18+ attested members not on a break. Matching: ungraded pick on the fixture, or followed team name equal to the fixture's home or away name.
 - Wording (EN and AF, `account.liveAlerts.*`): "Goal (live, unofficial): ...", "Full time (live, unofficial)", with 18+ and 0800 006 008. Never says a pick won or lost; a test checks this. Grading, PFIE settlement and the pick log are untouched.
