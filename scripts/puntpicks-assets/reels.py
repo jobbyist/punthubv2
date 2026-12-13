@@ -33,7 +33,7 @@ REEL1 = page(f"""
 <div class="sc" id="s4"><div class="d g" style="font-size:60px">3 &middot; Lock</div><h1 style="font-size:96px;margin:20px 0 50px">You decide.</h1>
 <div class="card"><div class="d" style="font-size:52px">Home FC v Away United</div><div class="d" style="font-size:44px;margin:16px 0 40px">Draft: Home win</div><div style="display:flex;gap:20px;align-items:center"><span class="btn lock" id="lk">Lock</span><span id="done" class="d g" style="font-size:44px;opacity:0;transition:opacity .3s">Locked &#10003;</span></div></div>
 <p class="sub">Nothing is placed without your tap.</p></div>
-<div class="sc" id="s5"><div style="margin-bottom:40px">{logo(88)}</div><h1 class="big" style="font-size:104px">Predict smarter.<br><span class="g">Prove it.</span></h1><p class="sub">Find PuntPicks in the Tools menu, on Discover and on every match page.</p></div>
+<div class="sc" id="s5"><div style="margin-bottom:40px">{logo(88)}</div><h1 class="big" style="font-size:104px">Predict smarter.<br><span class="g">Prove it.</span></h1><p class="sub">Find PuntPicks in the Tools menu, the Matchday Hub and on every match page.</p></div>
 ""","""
 on('s1',300,2800);on('s2',3100,6300);at(3500,()=>c1.classList.add('on'));at(4000,()=>c2.classList.add('on'));at(4500,()=>{c3.classList.add('on');c2.classList.add('sel')});
 on('s3',6600,10100);at(7400,()=>bar.style.width='62%');
