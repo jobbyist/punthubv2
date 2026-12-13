@@ -14,9 +14,15 @@ export const AI_PICK_MARKETS: Record<string, Record<string, string>> = {
     no: "At least one team does not score.",
   },
 };
-/** A small core group posts, so some can reach the 10 settled picks a week the board needs. */
-export const AI_CORE_PERSONAS = 6;
-export const AI_FIXTURES_PER_RUN = 3;
+/** All 50 AI participants pick (Job 4, owner 12 Dec 2026): about 100 picks a day in 2 to 8 runs. */
+export const AI_CORE_PERSONAS = 50;
+export const AI_FIXTURES_PER_RUN = 12;
+/** Personas that share one fixture's research. More takers when there are few fixtures, so cost stays flat. */
+export const AI_MIN_TAKERS = 2;
+export const AI_MAX_TAKERS = 8;
+/** Runs fall between 06:00 and 22:00 SAST (the last run finishes before 23:00). */
+export const AI_FIRST_RUN_HOUR = 6;
+export const AI_LAST_RUN_HOUR = 22;
 export const AI_PICKS_PER_FIXTURE = 2;
 export const AI_MIN_PROBABILITY = 0.55;
 export const AI_MIN_SOURCES = 2;
@@ -73,8 +79,59 @@ export function usableChoices(result: Record<string, unknown>): AiChoice[] {
 }
 
 /** Which core personas take a fixture. `slot` counts fixtures across the day, so work rotates. */
-export function personasFor<T>(core: T[], slot: number): T[] {
+export function personasFor<T>(core: T[], slot: number, takers = AI_PICKS_PER_FIXTURE): T[] {
   if (core.length === 0) return [];
-  const n = Math.min(AI_PICKS_PER_FIXTURE, core.length);
+  const n = Math.min(takers, core.length);
   return Array.from({ length: n }, (_, i) => core[(slot * n + i) % core.length] as T);
+}
+
+/** SAST hours of the day's pick runs, spread evenly from 06:00 to 22:00. `runs` is clamped to 2..8. */
+export function pickRunHours(runs: number): number[] {
+  const n = Math.max(2, Math.min(8, Math.round(Number.isFinite(runs) ? runs : 8)));
+  const span = AI_LAST_RUN_HOUR - AI_FIRST_RUN_HOUR;
+  return [
+    ...new Set(
+      Array.from({ length: n }, (_, k) => AI_FIRST_RUN_HOUR + Math.round((k * span) / (n - 1))),
+    ),
+  ];
+}
+
+/** Picks to aim for in this run: what is left of the daily cap, shared over this and the remaining runs. */
+export function picksThisRun(
+  cap: number,
+  doneToday: number,
+  hourSast: number,
+  runs: number,
+): number {
+  const hours = pickRunHours(runs);
+  if (!hours.includes(hourSast)) return 0;
+  const left = Math.max(0, cap - doneToday);
+  const remainingRuns = hours.filter((h) => h >= hourSast).length;
+  return remainingRuns > 0 ? Math.ceil(left / remainingRuns) : 0;
+}
+
+/** How many personas share each researched fixture so the run reaches its target. */
+export function takersPerFixture(target: number, fixtures: number): number {
+  if (target <= 0 || fixtures <= 0) return 0;
+  return Math.max(AI_MIN_TAKERS, Math.min(AI_MAX_TAKERS, Math.ceil(target / fixtures)));
+}
+
+/**
+ * Personas for one fixture: those who follow its competition first, then the daily rotation,
+ * never anyone who already has a pick on it.
+ */
+export function chooseTakers<T extends { key: string; competitions: string[] }>(
+  personas: T[],
+  competition: string,
+  alreadyPicked: Set<string>,
+  n: number,
+  slot: number,
+): T[] {
+  const free = personas.filter((p) => !alreadyPicked.has(p.key));
+  if (free.length === 0 || n <= 0) return [];
+  const offset = (slot * n) % free.length;
+  const rotated = [...free.slice(offset), ...free.slice(0, offset)];
+  const fans = rotated.filter((p) => p.competitions.includes(competition));
+  const rest = rotated.filter((p) => !p.competitions.includes(competition));
+  return [...fans, ...rest].slice(0, n);
 }

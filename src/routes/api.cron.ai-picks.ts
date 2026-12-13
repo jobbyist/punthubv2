@@ -3,9 +3,11 @@ import type {} from "@tanstack/react-start";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /**
- * Labelled AI participants' match picks. Scheduled twice a day (pg_cron `ai-picks`). One research call per
- * fixture is shared by the personas that pick it, needs two or more source domains, and claims the quota and
- * the synthetic test budget first. The database enforces the switch (ai_picks_enabled) and the daily cap.
+ * Labelled AI participants' match picks. pg_cron `ai-picks` calls this hourly from 06:20 to 22:20 SAST; only the
+ * `ai_pick_runs_per_day` run hours (2 to 8, Admin > System) do work, each aiming at its share of what is left of
+ * `ai_pick_daily_cap`. One research call per fixture is shared by the personas that pick it, needs two or more
+ * source domains, and claims the quota and the synthetic test budget first. The database enforces the switch
+ * (ai_picks_enabled), pre-kick-off only and the daily cap. Picks are logged to ai_community_activity.
  */
 export const Route = createFileRoute("/api/cron/ai-picks")({
   server: {
@@ -33,15 +35,31 @@ export const Route = createFileRoute("/api/cron/ai-picks")({
           AI_CORE_PERSONAS,
           AI_FIXTURES_PER_RUN,
           AI_PICK_MARKETS,
-          personasFor,
+          chooseTakers,
+          picksThisRun,
+          takersPerFixture,
           usableChoices,
         } = await import("@/lib/ai-picks");
         const now = Date.now();
         const iso = (ms: number) => new Date(ms).toISOString();
-        const [personas, fixtures, experiment] = await Promise.all([
+        const sast = new Date(now + 2 * 3_600_000);
+        const hourSast = sast.getUTCHours();
+        const today = sast.toISOString().slice(0, 10);
+        const dayStart = new Date(`${today}T00:00:00+02:00`).toISOString();
+        const { data: settingRows } = await db
+          .from("app_settings")
+          .select("key,value")
+          .in("key", ["ai_pick_daily_cap", "ai_pick_runs_per_day"]);
+        const settingMap = new Map(
+          (settingRows ?? []).map((r) => [String(r.key), String(r.value)]),
+        );
+        const cap = Number(settingMap.get("ai_pick_daily_cap") ?? 100) || 0;
+        const runs = Number(settingMap.get("ai_pick_runs_per_day") ?? 8) || 8;
+
+        const [personas, fixtures, experiment, aiProfiles] = await Promise.all([
           db
             .from("synthetic_personas")
-            .select("persona_key,profile_id")
+            .select("persona_key,profile_id,persona")
             .eq("active", true)
             .not("profile_id", "is", null)
             .order("persona_key")
@@ -51,38 +69,82 @@ export const Route = createFileRoute("/api/cron/ai-picks")({
             .select("id,competition,home,away,kickoff_at")
             .eq("sport", "soccer")
             .eq("status", "scheduled")
-            .gte("kickoff_at", iso(now + 3 * 3_600_000))
+            .gte("kickoff_at", iso(now + 2 * 3_600_000))
             .lt("kickoff_at", iso(now + 48 * 3_600_000))
             .order("kickoff_at")
-            .limit(30),
+            .limit(40),
           db
             .from("synthetic_experiments")
             .select("id,status,starts_at,ends_at")
             .eq("slug", "puntr-30-day-synthetic-2026-11-27")
             .maybeSingle(),
+          db.from("profiles").select("id").eq("is_ai_participant", true),
         ]);
-        if (personas.error || fixtures.error || experiment.error) {
+        if (personas.error || fixtures.error || experiment.error || aiProfiles.error) {
           return Response.json({ ok: false, error: "could_not_load" }, { status: 500 });
         }
-        const core = personas.data ?? [];
+        const core = (personas.data ?? []).map((p) => {
+          const persona = (p["persona"] ?? {}) as Record<string, unknown>;
+          return {
+            key: String(p["persona_key"]),
+            profileId: String(p["profile_id"]),
+            competitions: Array.isArray(persona["competitions"])
+              ? persona["competitions"].filter((v): v is string => typeof v === "string")
+              : [],
+          };
+        });
         if (core.length === 0) {
           return Response.json({ ok: true, skipped: true, reason: "ai_members_not_provisioned" });
         }
-        const ids = (fixtures.data ?? []).map((f) => String(f["id"]));
-        const taken = await db
+        const aiIds = (aiProfiles.data ?? []).map((r) => String(r["id"]));
+        const doneToday = await db
           .from("predictions")
-          .select("fixture_id")
-          .in("fixture_id", ids)
-          .in(
-            "user_id",
-            core.map((p) => String(p["profile_id"])),
-          );
+          .select("id", { count: "exact", head: true })
+          .in("user_id", aiIds)
+          .gte("created_at", dayStart);
+        if (doneToday.error)
+          return Response.json({ ok: false, error: "could_not_load" }, { status: 500 });
+        const target = picksThisRun(cap, doneToday.count ?? 0, hourSast, runs);
+        if (target <= 0) {
+          return Response.json({
+            ok: true,
+            skipped: true,
+            reason: "not_a_run_hour_or_cap_reached",
+            hourSast,
+          });
+        }
+
+        const ids = (fixtures.data ?? []).map((f) => String(f["id"]));
+        const taken = ids.length
+          ? await db
+              .from("predictions")
+              .select("fixture_id,user_id")
+              .in("fixture_id", ids)
+              .in("user_id", aiIds)
+          : { data: [] as { fixture_id: string; user_id: string }[], error: null };
         if (taken.error)
           return Response.json({ ok: false, error: "could_not_load" }, { status: 500 });
-        const done = new Set((taken.data ?? []).map((r) => String(r["fixture_id"])));
-        const todo = (fixtures.data ?? [])
-          .filter((f) => !done.has(String(f["id"])))
-          .slice(0, AI_FIXTURES_PER_RUN);
+        const keyByProfile = new Map(core.map((p) => [p.profileId, p.key]));
+        const pickedBy = new Map<string, Set<string>>();
+        for (const row of taken.data ?? []) {
+          const set = pickedBy.get(String(row["fixture_id"])) ?? new Set<string>();
+          const key = keyByProfile.get(String(row["user_id"]));
+          if (key) set.add(key);
+          pickedBy.set(String(row["fixture_id"]), set);
+        }
+        // Fixtures with the fewest AI picks first, so activity spreads across matches.
+        const candidates = (fixtures.data ?? [])
+          .filter((f) => (pickedBy.get(String(f["id"]))?.size ?? 0) < core.length)
+          .sort(
+            (a, b) =>
+              (pickedBy.get(String(a["id"]))?.size ?? 0) -
+              (pickedBy.get(String(b["id"]))?.size ?? 0),
+          );
+        const takers = takersPerFixture(target, Math.min(candidates.length, AI_FIXTURES_PER_RUN));
+        const todo = candidates.slice(
+          0,
+          Math.min(AI_FIXTURES_PER_RUN, Math.ceil(target / Math.max(1, takers))),
+        );
 
         const exp = experiment.data;
         const budgeted = Boolean(
@@ -97,9 +159,10 @@ export const Route = createFileRoute("/api/cron/ai-picks")({
         const decisions = createParallelDecisions(key);
         let researched = 0;
         let published = 0;
-        let slot = done.size;
+        let slot = hourSast;
         for (const fixture of todo) {
-          const requestKey = `ai-picks:${String(fixture["id"])}`;
+          if (published >= target) break;
+          const requestKey = `ai-picks:${String(fixture["id"])}:${today}:${hourSast}`;
           if (budgeted && exp) {
             const { data: reserved, error } = await db.rpc("reserve_synthetic_budget", {
               p_experiment_id: exp.id,
@@ -157,23 +220,39 @@ export const Route = createFileRoute("/api/cron/ai-picks")({
             continue;
           }
           researched += 1;
-          const takers = personasFor(core, slot);
+          const choices = usableChoices(result);
+          if (choices.length === 0) continue;
+          const pickers = chooseTakers(
+            core,
+            String(fixture["competition"]),
+            pickedBy.get(String(fixture["id"])) ?? new Set<string>(),
+            Math.min(takers, target - published),
+            slot,
+          );
           slot += 1;
-          for (const [i, choice] of usableChoices(result).entries()) {
-            const persona = takers[i];
-            if (!persona) continue;
+          for (const [i, persona] of pickers.entries()) {
+            const choice = choices[i % choices.length];
+            if (!choice) continue;
             const { data, error } = await db.rpc("publish_ai_pick", {
-              p_persona_key: persona["persona_key"],
+              p_persona_key: persona.key,
               p_fixture_id: fixture["id"],
               p_market: choice.market,
               p_selection: choice.selection,
               p_probability: choice.probability,
             });
             if (error) console.error("ai pick not published", error.message);
-            else if (data) published += 1;
+            else if (data) {
+              published += 1;
+              await db.from("ai_community_activity").insert({
+                persona_key: persona.key,
+                activity_date: today,
+                activity_type: "pick",
+                detail: { prediction_id: data, fixture_id: fixture["id"], market: choice.market },
+              });
+            }
           }
         }
-        return Response.json({ ok: true, researched, published });
+        return Response.json({ ok: true, hourSast, target, researched, published });
       },
     },
   },

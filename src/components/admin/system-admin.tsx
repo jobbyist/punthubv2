@@ -2,11 +2,13 @@ import { OnboardingInsights } from "@/components/admin/onboarding-insights";
 import { DataSyncPanel } from "@/components/admin/data-sync-panel";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAsync } from "@/hooks/use-async";
+import { AI_ACTIVITY_SETTINGS, AI_METRICS } from "@/lib/admin-ai-metrics";
 import {
   adminActionLog,
   adminAnalytics,
@@ -259,6 +261,7 @@ const SETTINGS = [
   "ai_picks_enabled",
   "tipster_ai_enabled",
   "ai_pick_daily_cap",
+  ...AI_ACTIVITY_SETTINGS,
 ] as const;
 
 function Settings({
@@ -447,6 +450,22 @@ export function AnalyticsTab() {
                 <p className="mt-1 font-display text-2xl font-bold tnum">{num(v)}</p>
               </div>
             ))}
+          </section>
+          <section className={panel}>
+            <h2 className="font-display text-lg font-bold">{t("analytics.ai.title")}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">{t("analytics.ai.body")}</p>
+            <div className="mt-3 grid gap-4 sm:grid-cols-4">
+              {AI_METRICS.map((k) => (
+                <div key={k}>
+                  <p className="text-xs uppercase tracking-wide text-muted-foreground">
+                    {t(`analytics.ai.t.${k}`)}
+                  </p>
+                  <p className="mt-1 font-display text-2xl font-bold tnum">
+                    {num(((a["ai"] as JsonObject | undefined) ?? {})[k] ?? 0)}
+                  </p>
+                </div>
+              ))}
+            </div>
           </section>
           <OnboardingInsights days={days} />
           <section className={`${panel} grid gap-4 sm:grid-cols-4`}>
