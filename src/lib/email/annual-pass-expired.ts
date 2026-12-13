@@ -79,7 +79,7 @@ export function renderAnnualPassExpiredEmail({
     paragraphs: [
       `Your reservation for an Annual Pass expired on ${when} (South African time) because the R299 payment was not completed within the 48-hour window. No payment was taken and nothing is owing.`,
       `The Annual Pass offer closed on ${PASS_DEADLINE_TEXT}, so it can no longer be reserved. Your Puntr account is not affected.`,
-      "Puntr Pro and Pay-As-You-Go credits are planned for the official launch on 1 December 2026. We will tell you here and on puntr.co.za when they are available.",
+      "You can still buy monthly Puntr Pro or Pay-As-You-Go credits in your wallet on puntr.co.za.",
     ],
     cta: { label: "See what opens at launch", url: "https://puntr.co.za/roadmap" },
     afterCta: [
