@@ -18,6 +18,7 @@ import { BookmakerIndependenceNotice } from "@/components/bookmaker-independence
 import { YouTubeShort } from "@/components/youtube-short";
 import { Button } from "@/components/ui/button";
 import { PuntAiPromo } from "@/components/punt-ai-promo";
+import { PuntPointsPromo } from "@/components/rewards/puntpoints-promo";
 import { PuntPicksPromo } from "@/components/puntpicks/puntpicks-promo";
 import { RgNotice } from "@/components/rg-notice";
 import { SHOW_BOOKMAKER_WALL } from "@/lib/flags";
@@ -293,6 +294,9 @@ function Landing() {
       </div>
       <div className="mt-6 empty:hidden">
         <PuntPicksPromo />
+      </div>
+      <div className="mt-6">
+        <PuntPointsPromo />
       </div>
       {/* Next fixtures: real data from the daily sync. Hidden when there are none. */}
       {next.length > 0 && (

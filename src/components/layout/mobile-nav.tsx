@@ -31,7 +31,7 @@ import {
   Map,
   Wrench,
   HeartHandshake,
-  Sparkles,
+  PenLine,
 } from "lucide-react";
 import {
   useCallback,
@@ -488,7 +488,7 @@ export function MobileNav() {
                     path={path}
                     onNavigate={close}
                     to="/puntpicks"
-                    icon={Sparkles}
+                    icon={PenLine}
                     label={t("mobile.tools.puntPicks")}
                     {...(puntPicksIsNew()
                       ? { badge: tc("badge.new"), badgeColor: "bg-primary text-primary-foreground" }

@@ -12,6 +12,10 @@ HTML = f"""<style>{CSS}body{{width:1200px;height:630px;position:relative}}</styl
 <p style="margin-top:20px;font-size:22px;max-width:700px;color:rgba(255,255,255,.82)">Draft football picks from recorded results and cited research. Review each one. Lock only what you want.</p></div>
 <div class="rg" style="left:72px;right:72px;bottom:34px">{RG}</div>"""
 with sync_playwright() as p:
-    b = p.chromium.launch(); pg = b.new_page(viewport={"width":1200,"height":630})
-    pg.set_content(HTML); pg.wait_for_timeout(400)
-    pg.screenshot(path=str(ROOT/"public/newsroom/puntpicks.png")); b.close()
+    b = p.chromium.launch()
+    try:
+        pg = b.new_page(viewport={"width":1200,"height":630})
+        pg.set_content(HTML); pg.wait_for_timeout(400)
+        pg.screenshot(path=str(ROOT/"public/newsroom/puntpicks.png"))
+    finally:
+        b.close()

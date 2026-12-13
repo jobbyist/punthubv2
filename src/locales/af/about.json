@@ -46,7 +46,7 @@
     "title2": "werk",
     "body": "Vier stappe, van die eerste wedstryd wat jy nagaan tot 'n rekord waaragter jy kan staan.",
     "discover": {
-      "title": "Ontdek",
+      "title": "Matchday Hub",
       "body": "Jou tuisbasis: komende wedstryde, die spanne wat jy volg en jou volgende beste skuif, op een plek."
     },
     "analyse": {
@@ -103,7 +103,7 @@
     "open": "Maak oop",
     "badgePro": "Puntr Pro",
     "discover": {
-      "title": "Ontdek",
+      "title": "Matchday Hub",
       "body": "'n Persoonlike tuisbasis met wedstryde, spanne wat jy volg en 'n ligastrook."
     },
     "teams": {
@@ -261,7 +261,7 @@
     "title2": "sport",
     "body": "Jou volgende voorspelling is 'n kans om 'n rekord te bou. Laat dit tel.",
     "join": "Sluit by Puntr aan",
-    "explore": "Verken voorspellings"
+    "explore": "Verken die Matchday Hub"
   },
   "video": {
     "title": "Kyk na die Puntr-verduidelikingsvideo",

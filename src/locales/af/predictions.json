@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Ontdek sportvoorspellings | Puntr",
+    "title": "Matchday Hub: sportvoorspellings | Puntr",
     "description": "Verken komende sokkerwedstryde, geverifieerde uitslae, ligapuntelyste, kop-aan-kop-duelle en weeklikse ranglyste. 18+.",
-    "ogTitle": "Ontdek sportvoorspellings | Puntr",
+    "ogTitle": "Matchday Hub: sportvoorspellings | Puntr",
     "ogDescription": "Wedstryde, uitslae, ligapuntelyste, tweestryde en weeklikse leiers."
   },
-  "title": "Ontdek",
+  "title": "Matchday Hub",
   "subtitle": "Jou sportspilpunt: komende wedstryde, geverifieerde uitslae, ligapuntelyste, kop-aan-kop-duelle en weeklikse leiers, alles in Suid-Afrikaanse tyd.",
   "filter": {
     "all": "Alle ligas",
@@ -45,7 +45,7 @@
     "privacy": "Foto's word op jou toestel gelees en persoonlike besonderhede word verwyder voordat iets gestoor word."
   },
   "hub": {
-    "navLabel": "Ontdek-spilpunt",
+    "navLabel": "Matchday Hub",
     "tiles": {
       "fixtures": {
         "title": "Wedstryde",
@@ -115,7 +115,7 @@
   },
   "discover": {
     "hero": {
-      "eyebrow": "Ontdek",
+      "eyebrow": "Matchday Hub",
       "greeting": {
         "morningGuest": "Goeiemôre",
         "afternoonGuest": "Goeiemiddag",
@@ -199,7 +199,7 @@
       "title": "Vir jou",
       "edit": "Wysig gunstelinge",
       "open": "Maak wedstryd oop",
-      "nudgeTitle": "Maak Ontdek joune",
+      "nudgeTitle": "Maak die Matchday Hub joune",
       "nudgeBody": "Kies jou spanne en ligas en hul wedstryde verskyn eerste hier.",
       "nudgeCta": "Kies spanne",
       "dismiss": "Versteek hierdie wenk"

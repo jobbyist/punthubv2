@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { PuntPointsLogo } from "@/components/rewards/puntpoints-logo";
 import {
   Coins,
   Crown,
@@ -465,6 +466,7 @@ function Rewards() {
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
       <header className="grid items-end gap-6 lg:grid-cols-[1fr_320px]">
         <div>
+          <PuntPointsLogo className="mb-3 text-2xl" />
           <h1 className="text-3xl sm:text-[40px] sm:leading-[1.1]">{t("title")}</h1>
           <p className="mt-3 max-w-xl text-sm text-muted-foreground">{t("value.body")}</p>
           {!loading && !user && (

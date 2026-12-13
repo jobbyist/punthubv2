@@ -961,6 +961,15 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - Fix: `runPuntPicks` now only queues the run. `/api/cron/puntpicks-worker` (nudged at once, plus pg_cron every minute) claims it atomically, drafts fixtures in parallel, and `puntpicks_deliver_as` takes the credits on delivery. The member sees "drafting in the background" with progress and can leave; a bell notification says when the drafts are ready or that nothing was charged. One open run at a time. Migration `20261213130000_puntpicks_background.sql`.
 - Legal: no new collection beyond the existing run and draft records plus one bell notification per run; Terms already cover PuntPicks.
 
+### 13 December 2026: Owner rules, PuntPoints branding, Matchday Hub wording (Platform Updates, new row)
+
+- [x] "Discover" is now "Matchday Hub" in member-facing copy (English and Afrikaans, cookies notice); routes unchanged (`/discover`). "Predictions" no longer names the hub ("Explore the Matchday Hub").
+- [x] PuntPoints branding like PuntPicks: `PuntPointsLogo`, `PuntPointsPromo` (homepage), logo on `/puntpoints` and `/rewards`, side-navigation entry.
+- [x] Sparkles icon retired platform-wide; PuntPicks uses the pen-line icon (menus, Tools, About, Roadmap, wordmark, assets, cover).
+- [x] Entry-point clean-up: duplicate PuntPicks banner removed from Tools (the Tools card stays); /punt-ai shows the full PuntPicks banner instead of the small prompt.
+- [x] Email draft and Newsroom article reworded (Matchday Hub, PUNT AI, PuntPoints look); email stays a draft awaiting approval. Migration `20261213200000_puntpicks_comms_wording.sql`.
+- Legal: wording of the cookies notice only (Discover to Matchday Hub); no change to what is collected.
+
 ### 13 December 2026: PuntPicks switched on, nav, pricing and banner (Platform Updates, new row)
 
 - [x] Owner approved switching PuntPicks on (13 Dec 2026). Production check: two Deep runs (2 and 5 fixtures) delivered and charged on delivery after the background fix. Migration `20261213150000_puntpicks_on.sql` sets `puntpicks_enabled` true.
@@ -1012,3 +1021,9 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [x] Legal: `docs/legal-changelog.md` and `docs/legal-alignment.md` entries `[attorney review]`; no page changes needed (no personal data). Football on Puntr copy updated (EN, AF).
 - [ ] Owner: decide display rights for ESPN's public scoreboard and API-Football (see changelog); goal and full-time alerts are a separate task (notification preferences, consent, legal copy).
 - [ ] Owner: apply migration 20261213172500_live_scores.sql if the database connector refuses it, then switch live scores on in Admin > System.
+
+## 13 December 2026: live-score picks view, analytics events and two follow-up jobs (Platform Updates 1130, 1180, 1190)
+- Live Scores page now groups matches where the member has an ungraded pick ("My live picks"); display only, never won or lost.
+- Consent-gated analytics events: `live_score_page_viewed`, `live_score_my_picks_viewed`, `live_score_card_clicked`, `live_score_strip_viewed`, `live_score_strip_clicked`, `live_score_info_opened`.
+- Job 8 (1180): analytics events audit for 12 to 13 Dec work and under-tracked features. Scheduled 13 Dec 19:00 UTC, new session.
+- Job 9 (1190): engagement email, in-app and push notifications, including goal and full-time alerts; Resend and Brevo free-tier limits apply; owner approves email screenshots before any send. Scheduled 13 Dec 21:00 UTC, new session.

@@ -1,7 +1,8 @@
+import { PuntPointsLogo } from "@/components/rewards/puntpoints-logo";
 import { PointsValue } from "@/components/rewards/points-value";
 import { useTranslation } from "react-i18next";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Gift, Star } from "lucide-react";
+import { ArrowRight, Gift } from "lucide-react";
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
 import { headT } from "@/lib/i18n/head";
@@ -27,9 +28,7 @@ function PuntPointsPage() {
       <PageHeading art="coins" title={t("puntpoints.title")} subtitle={t("puntpoints.subtitle")} />
       <PointsValue className="mb-6" />
       <section className="card-surface p-5 sm:p-7">
-        <div className="grid size-12 place-items-center rounded-xl bg-primary-soft text-primary">
-          <Star className="size-6" />
-        </div>
+        <PuntPointsLogo className="text-2xl" />
         <h2 className="mt-4 text-2xl font-bold">{t("puntpoints.heading")}</h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           {t("puntpoints.body")}

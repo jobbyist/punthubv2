@@ -1,9 +1,13 @@
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Activity, CalendarClock } from "lucide-react";
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
 import { LiveScoreLabel, useLiveNowFixtures, useStateText } from "@/components/live-score";
+import { useMyOpenPickFixtureIds } from "@/lib/live-scores/my-picks";
+import { useSession } from "@/components/session";
+import { trackEvent } from "@/lib/analytics";
 import { TeamLogo } from "@/components/team-logo";
 import { useLiveScores, useLiveScoresRefresh } from "@/lib/live-scores/client";
 import { scoreText } from "@/lib/live-scores/core";
@@ -29,7 +33,58 @@ function LiveScoresPage() {
   const stateText = useStateText();
   useLiveScoresRefresh();
   const { enabled } = useLiveScores();
-  const items = useLiveNowFixtures();
+  const all = useLiveNowFixtures();
+  const { user } = useSession();
+  const mine = useMyOpenPickFixtureIds(user?.id);
+  const myItems = all.filter((i) => mine.has(i.fixture.id));
+  const otherItems = all.filter((i) => !mine.has(i.fixture.id));
+  const items = all;
+  const loaded = enabled !== null;
+  useEffect(() => {
+    if (loaded) {
+      trackEvent("live_score_page_viewed", {
+        count: all.length,
+        authenticated: Boolean(user),
+        status: enabled === false ? "switched_off" : "on",
+      });
+    }
+    // Once per visit, when the switch state is known.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loaded]);
+  const myCount = myItems.length;
+  useEffect(() => {
+    if (myCount > 0) trackEvent("live_score_my_picks_viewed", { count: myCount });
+  }, [myCount > 0]); // eslint-disable-line react-hooks/exhaustive-deps
+  const card = ({ fixture, row }: (typeof all)[number], kind: "my_pick" | "all") => (
+    <li key={fixture.id}>
+      <Link
+        to="/match/$fixtureId"
+        params={{ fixtureId: fixture.id }}
+        onClick={() => trackEvent("live_score_card_clicked", { surface: "live_page", kind })}
+        className="block border border-border p-4 hover:border-primary"
+      >
+        <span className="block text-[10px] uppercase tracking-wide text-muted-foreground">
+          {fixture.competition}
+        </span>
+        <span className="mt-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-sm font-semibold">
+          <span className="flex min-w-0 items-center gap-2">
+            <TeamLogo team={fixture.home} sport="soccer" size="sm" className="size-6" />
+            <span className="truncate">{fixture.home}</span>
+          </span>
+          <span className="font-display text-lg font-extrabold tnum text-primary">
+            {scoreText(row)}
+          </span>
+          <span className="flex min-w-0 items-center justify-end gap-2">
+            <span className="truncate">{fixture.away}</span>
+            <TeamLogo team={fixture.away} sport="soccer" size="sm" className="size-6" />
+          </span>
+        </span>
+        <span className="mt-2 block text-xs text-muted-foreground">
+          {stateText(row.state, row.minute)}
+        </span>
+      </Link>
+    </li>
+  );
   return (
     <AppShell>
       <PageHeading art="radar" title={t("liveScores.title")} subtitle={t("liveScores.subtitle")} />
@@ -58,37 +113,29 @@ function LiveScoresPage() {
               </Button>
             </div>
           ) : (
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {items.map(({ fixture, row }) => (
-                <li key={fixture.id}>
-                  <Link
-                    to="/match/$fixtureId"
-                    params={{ fixtureId: fixture.id }}
-                    className="block border border-border p-4 hover:border-primary"
-                  >
-                    <span className="block text-[10px] uppercase tracking-wide text-muted-foreground">
-                      {fixture.competition}
-                    </span>
-                    <span className="mt-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-sm font-semibold">
-                      <span className="flex min-w-0 items-center gap-2">
-                        <TeamLogo team={fixture.home} sport="soccer" size="sm" className="size-6" />
-                        <span className="truncate">{fixture.home}</span>
-                      </span>
-                      <span className="font-display text-lg font-extrabold tnum text-primary">
-                        {scoreText(row)}
-                      </span>
-                      <span className="flex min-w-0 items-center justify-end gap-2">
-                        <span className="truncate">{fixture.away}</span>
-                        <TeamLogo team={fixture.away} sport="soccer" size="sm" className="size-6" />
-                      </span>
-                    </span>
-                    <span className="mt-2 block text-xs text-muted-foreground">
-                      {stateText(row.state, row.minute)}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="space-y-6">
+              {myItems.length > 0 && (
+                <div>
+                  <h3 className="mb-1 text-sm font-bold">{tc("liveScore.page.myPicks")}</h3>
+                  <p className="mb-3 text-xs text-muted-foreground">
+                    {tc("liveScore.page.myPicksBody")}
+                  </p>
+                  <ul className="grid gap-3 sm:grid-cols-2">
+                    {myItems.map((i) => card(i, "my_pick"))}
+                  </ul>
+                </div>
+              )}
+              {otherItems.length > 0 && (
+                <div>
+                  {myItems.length > 0 && (
+                    <h3 className="mb-3 text-sm font-bold">{tc("liveScore.page.otherMatches")}</h3>
+                  )}
+                  <ul className="grid gap-3 sm:grid-cols-2">
+                    {otherItems.map((i) => card(i, "all"))}
+                  </ul>
+                </div>
+              )}
+            </div>
           )}
         </div>
         <div className="grid gap-4 border-t border-border p-5 sm:grid-cols-2 sm:p-6">

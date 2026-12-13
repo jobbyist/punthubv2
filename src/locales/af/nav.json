@@ -1,6 +1,6 @@
 {
   "primary": {
-    "predictions": "Ontdek",
+    "predictions": "Matchday Hub",
     "leaderboards": "Ranglyste",
     "results": "Uitslae",
     "community": "Gemeenskap",
@@ -85,7 +85,7 @@
     },
     "direct": {
       "home": "Tuis",
-      "fixtures": "Ontdek",
+      "fixtures": "Matchday Hub",
       "community": "Gemeenskap"
     },
     "comingSoon": "Kom binnekort",
@@ -121,7 +121,7 @@
     "signIn": "Teken aan",
     "roadmap": "Padkaart",
     "dock": {
-      "predictions": "Ontdek",
+      "predictions": "Matchday Hub",
       "puntPoints": "PuntPoints",
       "foundingTitle": "Puntr is aan die gang 🇿🇦",
       "foundingMessage": "Sluit gratis aan · Jaarpas oop tot 31 Des",
@@ -177,7 +177,8 @@
     "slips": "Strokies",
     "tipsterSupport": "Tipster-ondersteuning",
     "puntPicks": "PuntPicks",
-    "new": "Nuut"
+    "new": "Nuut",
+    "puntPoints": "PuntPoints"
   },
   "footer": {
     "platform": "Platform",
@@ -185,7 +186,7 @@
     "company": "Maatskappy",
     "followUs": "Volg ons",
     "link": {
-      "predictions": "Ontdek",
+      "predictions": "Matchday Hub",
       "leaderboards": "Ranglyste",
       "results": "Uitslae",
       "pricing": "Pryse",
@@ -278,7 +279,7 @@
     },
     "pages": {
       "discover": {
-        "title": "Ontdek",
+        "title": "Matchday Hub",
         "sub": "Jou beginpunt: wedstryde, uitslae en die gemeenskap"
       },
       "fixtures": {

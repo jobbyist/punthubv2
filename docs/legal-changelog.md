@@ -6,6 +6,12 @@
 - **Pages:** `/terms`, `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed (nothing collected or stored about members, nothing promised beyond the on-screen disclaimer). Product copy aligned: Live Scores page, Football on Puntr (cadence line and FAQ "Does Puntr show live scores or odds comparison?", EN and AF).
 - **Review `[attorney review]`:** (1) whether the on-screen disclaimer is enough or Terms should also say live scores are not a result or an offer to bet; (2) ESPN's public scoreboard has no published commercial licence: confirm Puntr may display its scores, or switch to a licensed feed; (3) API-Football's terms say it grants no licence to publish the data and that betting-related use may need rights-holder licences, so its display stays off until counsel or the owner confirms; (4) goal and full-time alerts are not built and need notification preferences, consent and legal copy first.
 
+
+### 13 December 2026 (addendum): "My live picks" and live-score analytics
+- The Live Scores page groups matches where the signed-in member has an ungraded pick. It reads only the member's own fixture ids in the browser; nothing is stored, shown as won or lost, or sent anywhere.
+- Owner confirmed (13 Dec 2026) that Puntr may display scores from ESPN. API-Football display stays off pending its terms. `[attorney review]`
+- Live-score analytics events (`live_score_*`) go through `trackEvent`: consent-gated (Analytics purpose), no fixture id, no member details. Covered by the existing Privacy and Cookies copy on analytics. No new tracker or processor.
+
 ## 13 December 2026: PuntPicks, PUNT AI drafts picks you review and lock (Terms and Privacy 2026-12-13-puntpicks) `[attorney review]` (not yet approved)
 
 - **What changed (owner brief, 13 Dec 2026; ships switched off):** a paid PUNT AI feature drafts a football pick for fixtures the member chooses, "Today's top 5" or random upcoming fixtures. Quick drafts use Puntr's recorded-results method plus research already cached; Deep drafts use one fresh Parallel Task run per fixture, stored once and shared between members. Credits are taken only when drafts are delivered (one database transaction, idempotent per draft; a failed run costs nothing). Members review each draft, enter their own odds and lock it through the normal pick path (same checks, kick-off cut-off and hash-chained pick log); nothing is placed without their tap. Locked picks carry a small "PuntPicks" tag and count on the leaderboards like other picks. 18+ attested only; hidden on a break or restriction; no bookmaker links or sponsored units. Records kept: runs, drafts, and the link from a locked draft to its pick. Parallel receives only teams, competition and date.
@@ -978,3 +984,6 @@ The pre-launch email sequence, launch-day waves, waitlist invite and early-acces
 
 - What changed (owner): the roadmap in `src/lib/roadmap.ts` is the updated rollout plan, so the 20261213171500 change is undone. `/terms` section 4 (EN and AF) lists athletics again; new terms notice version `2026-12-13-sports-list-restored`. The About partner logos are back as they were.
 - Pages: `/terms` section 4. Nothing else needed.
+
+## 13 December 2026: "Discover" renamed "Matchday Hub" in the cookies notice (wording only)
+- The Privacy choices (cookies) page now says "the Matchday Hub and the homepage" where it said "Discover". Nothing collected, stored or promised changed. `[attorney review]` (not yet approved)

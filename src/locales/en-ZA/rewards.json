@@ -147,5 +147,26 @@
       "title": "Tipster Support",
       "body": "Back a verified tipster and get their picks copied as they post."
     }
+  },
+  "promo": {
+    "aria": "PuntPoints",
+    "title": "Your activity, rewarded with PuntPoints.",
+    "body": "Collect PuntPoints for picks, duels and quests, then redeem them for vouchers, sponsored rewards and perks. Points reward activity, never results.",
+    "cta": "See my rewards",
+    "note": "18+. T&Cs apply. PuntPoints have no cash value.",
+    "steps": {
+      "earn": {
+        "title": "Collect",
+        "body": "Points for picks, duels and quests."
+      },
+      "redeem": {
+        "title": "Redeem",
+        "body": "Vouchers, sponsored rewards and perks."
+      },
+      "fair": {
+        "title": "Fair play",
+        "body": "Activity counts. Results never do."
+      }
+    }
   }
 }

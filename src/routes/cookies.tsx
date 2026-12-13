@@ -142,7 +142,7 @@ function Cookies() {
             <li>
               Browser storage <code>puntr:context:v1</code>: remembers on this device how many times
               you have visited, the last few Puntr pages and match you opened, and tips you hid, so
-              Discover and the homepage can show the next step that fits you. It never leaves your
+              the Matchday Hub and the homepage can show the next step that fits you. It never leaves your
               browser.
             </li>
             <li>
