@@ -1,3 +1,7 @@
+## 14 December 2026 — Admin: Mini-Leagues & Growth hub
+
+- New admin tab (Growth & partnerships > Mini-Leagues & Growth): league health KPIs and size buckets, league actions (archive, new invite link, remove member), 180-day milestones with live numbers, attorney review tracker, and the monthly OTT voucher giveaway with entries, exclusions and a witnessed, once-only weighted draw. The giveaway cannot open or be drawn until counsel approves it. Migration `20261214000000_admin_growth_hub.sql`.
+
 ## 14 December 2026 — Mini-League weekly PuntPoints bonuses
 
 - Leagues with 4 or more ranked members: +5 PuntPoints for a week with 3 or more settled picks, +25 for the week's winner, double for the festive weeks (14 to 28 Dec). Paid Tuesday 06:00 SAST. Migration `20261213230000_mini_leagues_weekly_bonuses.sql`.
