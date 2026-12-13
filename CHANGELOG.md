@@ -1,3 +1,8 @@
+## 14 December 2026 — Mini-League weekly PuntPoints bonuses
+
+- Leagues with 4 or more ranked members: +5 PuntPoints for a week with 3 or more settled picks, +25 for the week's winner, double for the festive weeks (14 to 28 Dec). Paid Tuesday 06:00 SAST. Migration `20261213230000_mini_leagues_weekly_bonuses.sql`.
+- League page nudges captains to reach 4 members. No prize or cash; monthly giveaway awaits legal sign-off.
+
 ## 13 December 2026 — Mini-Leagues, PuntPoints v2, Good Sport moved to March 2027
 
 - Mini-Leagues: free, private leagues of friends scored on accuracy (3 points per correct pick, +1 upset at odds 2.50+). New `/leagues`, `/leagues/$leagueId` and invite page `/l/$code`; migration `20261213220000_mini_leagues_1.sql`. AI profiles cannot join.
