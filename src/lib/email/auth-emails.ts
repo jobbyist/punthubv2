@@ -119,7 +119,7 @@ export function buildAuthEmail(i: AuthEmailInput): AuthEmail {
         heading: "Confirm your email",
         greeting: "Welcome to Puntr,",
         paragraphs: [
-          "Confirm this email address to finish creating your account and keep your Founding Member place.",
+          "Confirm this email address to finish creating your account.",
           ...(code ? ["Enter the code on the sign-up screen, or tap the button."] : []),
         ],
         ...(code ? { code } : {}),

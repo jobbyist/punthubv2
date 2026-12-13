@@ -7,7 +7,7 @@
     "titlePage": "Wedstryde, bladsy {{page}} van {{pages}} | Puntr"
   },
   "title": "Wedstryde",
-  "subtitle": "Elke komende wedstryd in die ligas, bekers en toernooie wat Suid-Afrikaners volg, in Suid-Afrikaanse tyd.",
+  "subtitle": "Komende wedstryde uit die ligas en bekers wat Suid-Afrikaners volg. Alle tye is Suid-Afrikaanse tyd.",
   "stats": {
     "fixtures": "{{count}} wedstryde",
     "competitions": "{{count}} kompetisies",
@@ -65,8 +65,8 @@
     "open": "Maak wedstrydkamer oop"
   },
   "cta": {
-    "title": "Maak jou voorspellings by bekendstelling",
-    "body": "Keuses open op 1 Desember 2026 en sluit by afskop. Elke keuse kry ’n tydstempel op jou openbare rekord.",
+    "title": "Maak jou voorspellings",
+    "body": "Keuses sluit by afskop. Elke keuse kry 'n tydstempel op jou openbare rekord.",
     "button": "Sien voorspellings"
   },
   "pager": {

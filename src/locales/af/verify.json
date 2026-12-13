@@ -5,7 +5,7 @@
     "ogTitle": "Verifieer die rekord | Puntr"
   },
   "title": "Verifieer die rekord",
-  "subtitle": "Elke keuse het 'n vingerafdruk ('n hash) wat van die keuse en van die keuse daarvoor afhang. As enigiets verander word, sal die vingerafdrukke nie meer ooreenstem nie. Kontroleer self een: jou blaaier doen die berekening, nie Puntr nie.",
+  "subtitle": "Elke keuse het 'n digitale vingerafdruk wat aan die keuse daarvoor gekoppel is. As enigiets verander, sal die vingerafdrukke nie ooreenstem nie. Kontroleer self een: jou blaaier doen die berekening, nie Puntr nie.",
   "how": {
     "title": "Hoe die vingerafdruk gemaak word",
     "p1": "Wanneer 'n keuse gesluit word, voeg Puntr hierdie feite sonder skeiding in een reël teks saam: die vingerafdruk van die vorige keuse, die lid se ID, die wedstryd-ID, die mark, die keuse, die voorgeelyn (leeg tensy dit 'n voorgee is), die prys met twee desimale, en die presiese tyd waarop dit gesluit is, tot op die mikrosekonde, in UTC.",

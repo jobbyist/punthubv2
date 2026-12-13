@@ -167,5 +167,13 @@
     "body": "Neem 'n foto, plak dit of tik dit in. Puntr skakel elke been om in 'n opgespoorde keuse, sodat jou keuses op jou rekord beland.",
     "cta": "Skakel my slip om"
   },
-  "pickPoints": "'n Keuse op hierdie wedstryd verdien tot {{count}} PuntPoints: 2 wanneer jy dit sluit, die res wanneer dit beslis word, wen of verloor. Tot 10 keuses per dag."
+  "pickPoints": "'n Keuse op hierdie wedstryd verdien tot {{count}} PuntPoints: 2 wanneer jy dit sluit, die res wanneer dit beslis word, wen of verloor. Tot 10 keuses per dag.",
+  "heroRail": {
+    "join": {
+      "title": "Kom nader aan die aksie",
+      "body": "Sluit gratis by Puntr aan om jou eie keuse vir hierdie wedstryd te maak, 'n openbare rekord van jou keuses te hou en meer PUNT AI-wedstrydinsig te sien.",
+      "note": "Gratis om aan te sluit. Geen kaart nodig nie. Slegs 18+.",
+      "cta": "Sluit gratis by Puntr aan"
+    }
+  }
 }

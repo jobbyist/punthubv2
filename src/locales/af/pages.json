@@ -51,10 +51,10 @@
   "liveScores": {
     "meta": {
       "title": "Regstreekse tellings | Puntr",
-      "description": "Puntr se tuiste vir regstreekse tellings. Volg geverifieerde wedstryd- en uitslagopdaterings soos regstreekse dekking bygevoeg word."
+      "description": "Regstreekse tellings op Puntr is op pad."
     },
     "title": "Regstreekse tellings",
-    "subtitle": "'n Toegewyde wedstryddag-bestemming word vir Puntr gebou.",
+    "subtitle": "'n Regstreekse wedstryddagbladsy is op pad.",
     "eyebrow": "Wedstrydsentrum",
     "heading": "Regstreekse telling-dekking kom",
     "body": "Hierdie bladsy is die tuiste vir toekomstige regstreekse wedstrydopdaterings. Regstreekse tellings is tans nie hier beskikbaar nie, en ons sal nie voorbeeldtellings wys asof dit nou gebeur nie.",
@@ -78,7 +78,7 @@
     "eyebrow": "Puntr se gereedskapstel",
     "title1": "Praktiese gereedskap.",
     "title2": "Skerper insig.",
-    "lead": "Gereedskap vir Suid-Afrikaanse sokkerondersteuners wat duideliker konteks wil hê, voor en ná 'n wedstryd.",
+    "lead": "Gereedskap wat jou help om 'n wedstryd te verstaan, voor en ná die afskop.",
     "access": {
       "paid": "Krediete of Pro",
       "freeAndPaid": "Gratis, KI-lesings betaal",
@@ -121,10 +121,10 @@
   "bookmakers": {
     "meta": {
       "title": "Suid-Afrikaanse boekmakergids | Puntr",
-      "description": "Blaai deur boekmakerlisensiehouer-rekords wat deur die Nasionale Dobbelraad van Suid-Afrika gepubliseer is. Kontroleer die reguleerder, provinsie en lisensieverwysing voordat jy 'n operateur gebruik."
+      "description": "Deursoek Suid-Afrika se gelisensieerde boekmakers met die Nasionale Dobbelraad se rekords. Kontroleer die lisensie voordat jy 'n boekmaker gebruik."
     },
     "title": "Suid-Afrikaanse boekmakergids",
-    "subtitle": "'n Soekbare verwysing na boekmakerlisensiehouer-rekords wat deur die Nasionale Dobbelraad gepubliseer is.",
+    "subtitle": "Deursoek die Nasionale Dobbelraad se lisensierekords vir boekmakers.",
     "independent": {
       "title": "Kontroleer die lisensie. Besluit self.",
       "body": "Puntr is 'n onafhanklike sportvoorspellings- en gemeenskapsplatform, nie 'n boekmaker nie. Hierdie gids is slegs vir inligting. 'n Boekmakerinskrywing beteken nie dat Puntr die operateur onderskryf of dat sy webwerf in elke provinsie vir aanlynweddenskappe gemagtig is nie. Bevestig die huidige lisensie en goedgekeurde aanlynweddenskapstatus direk by die toepaslike reguleerder en operateur."

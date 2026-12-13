@@ -8,7 +8,7 @@
   "title1": "Help om Puntr te vorm.",
   "title2": "Drie wenners. Drie R500 OTT-bewyse.",
   "lead": "'n Paar vinnige vrae, een op 'n slag. Jou antwoorde bepaal wat ons volgende bou.",
-  "signIn": "Teken aan of sluit gratis aan om die stigterslid-opname te voltooi.",
+  "signIn": "Teken aan om die stigterslid-opname te voltooi.",
   "signInCta": "Sluit gratis aan",
   "done": "Dankie. Jou terugvoer is ontvang.",
   "doneDraw": "Jy neem deel aan die trekking vir een van drie R500 OTT-bewyse.",
@@ -42,8 +42,8 @@
   "sending": "Stuur tans",
   "error": "Ons kon nie jou terugvoer stoor nie. Probeer asseblief weer.",
   "pickRating": "Kies asseblief 'n gradering.",
-  "membersOnly": "Hierdie opname is slegs vir stigterslede. Eis jou stigtersplek op om deel te neem.",
-  "membersOnlyCta": "Word 'n stigterslid",
+  "membersOnly": "Hierdie vraelys is vir Stigterslede. Jy kan steeds aan die prystrekking deelneem deur jou verwysingskakel te deel.",
+  "membersOnlyCta": "Sien hoe om deel te neem",
   "start": "Kom ons begin",
   "next": "Volgende",
   "back": "Terug",
@@ -147,7 +147,7 @@
     "title": "Die Jaarpas",
     "body": "12 maande se Puntr Pro vir 'n eenmalige R299, in plaas van R1,188 teen R99 per maand. Jy spaar R889. Jou 12 maande word vanaf 14 Desember 2026 getel, en Pro is reeds aan sodra jy betaal het, en dit hernu nie outomaties nie.",
     "note": "'n Voorafbetaalde lidmaatskap, nie 'n belegging nie. Oop vir elke lid: bespreek een van 20 plekke en voltooi die R299 PayFast-betaling binne 48 uur. Besprekings sluit op 31 Desember 2026.",
-    "cta": "Sien die stigtersaanbod"
+    "cta": "Sien die Jaarpas"
   },
   "drawRules": {
     "title": "Trekking vir drie R500 OTT-bewyse: reëls",

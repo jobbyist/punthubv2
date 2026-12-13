@@ -1,6 +1,6 @@
 # Puntr: rules for every task
 
-Repo: jobbyist/punthubv2. TanStack Start + Vite (React 19, Tailwind v4, shadcn/ui), built in Lovable, deployed to Vercel (project "punthubv2", domain puntr.co.za). Backend: Supabase. Goal: Founding Member sign-ups (first 100) open Monday 2 November 2026; official platform launch Tuesday 1 December 2026 (owner decision, 5 Nov). `LAUNCH_DATE` (default 2026-12-01) drives `/roadmap`; `FOUNDING_OPEN_DATE` (default 2026-11-02) drives the early-access email waves.
+Repo: jobbyist/punthubv2. TanStack Start + Vite (React 19, Tailwind v4, shadcn/ui), built in Lovable, deployed to Vercel (project "punthubv2", domain puntr.co.za). Backend: Supabase. Puntr launched on Tuesday 1 December 2026. Founding Member sign-ups (first 100) ran from 2 November and are closed (owner decision, 13 Dec 2026): never invite visitors to become a Founding Member, claim a spot or join early access, and `/founding` redirects home. Existing Founding Members keep their numbered badges, credits and benefits. The paid pass is called "Annual Pass" (claim on `/pricing#annual-pass`). `LAUNCH_DATE` (default 2026-12-01) drives `/roadmap`; `FOUNDING_OPEN_DATE` (default 2026-11-02) drives the early-access email waves.
 
 ## Stack
 - File routes live in `src/routes`. `src/routeTree.gen.ts` is generated: never edit it by hand.
@@ -22,7 +22,7 @@ Repo: jobbyist/punthubv2. TanStack Start + Vite (React 19, Tailwind v4, shadcn/u
 
 ## Copy
 - Never imply profit: no "earn more", "win money", "sure", "guaranteed", "value bet", "#1".
-- Brand line: "Predict smarter. Prove it." Early-access campaign positioning (owner, 5 Nov 2026): "Predict what's next. Prove your worth." and "Get in early. Become a founding member. Be part of what's next." (home hero, `/founding`, the Founding bar, social assets).
+- Brand line: "Predict smarter. Prove it." Campaign line: "Predict what's next. Prove your worth." (the early-access line "Get in early. Become a founding member." is retired, 13 Dec 2026).
 - Keep 18+ and the 0800 006 008 helpline on every page.
 
 ## Launch scope

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import { AnnualPassClaim } from "@/components/annual-pass-claim";
 import { PlanFeatures } from "@/components/plan-features";
 import { PlanLimits } from "@/components/plan-limits";
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
@@ -33,8 +33,6 @@ export const Route = createFileRoute("/pricing")({
   },
   component: Pricing,
 });
-
-const FOUNDING = ["f1", "f2", "f3"] as const;
 
 const PACKS = [
   ["starter", 25, 25],
@@ -79,35 +77,10 @@ function Pricing() {
           <p className="mt-2 text-xs text-muted-foreground">{t("annualPass.fine")}</p>
         </div>
         <Button asChild size="lg" className="w-full md:w-auto">
-          <a href="/join">{t("annualPass.cta")}</a>
+          <a href="#annual-pass">{t("annualPass.cta")}</a>
         </Button>
       </section>
-      <Stagger className="grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
-        <StaggerItem className="h-full">
-          <section
-            className="card-surface card-interactive flex h-full flex-col p-6"
-            aria-labelledby="founding-title"
-          >
-            <span className="w-fit bg-primary-soft px-2 py-1 text-[11px] font-bold uppercase tracking-wide text-primary">
-              {t("founding.badge")}
-            </span>
-            <h2 id="founding-title" className="mt-3 text-2xl">
-              {t("founding.title")}
-            </h2>
-            <p className="mt-1 text-sm text-muted-foreground">{t("founding.spots")}</p>
-            <ul className="mt-5 space-y-3">
-              {FOUNDING.map((f) => (
-                <li key={f} className="flex items-start gap-2 text-sm">
-                  <Check className="mt-0.5 size-4 shrink-0 text-primary" /> {t(`founding.${f}`)}
-                </li>
-              ))}
-            </ul>
-            <Button className="mt-auto w-full sm:w-auto" asChild>
-              <a href="/join">{t("founding.cta")}</a>
-            </Button>
-          </section>
-        </StaggerItem>
-
+      <Stagger className="grid gap-5 md:grid-cols-2">
         <StaggerItem className="h-full">
           <section
             className="card-surface card-interactive flex h-full flex-col p-6"
@@ -145,7 +118,7 @@ function Pricing() {
           </section>
         </StaggerItem>
 
-        <StaggerItem className="h-full md:col-span-2 2xl:col-span-1">
+        <StaggerItem className="h-full">
           <section
             className="card-surface card-interactive flex h-full flex-col border-primary p-6"
             aria-labelledby="pro-title"
@@ -169,6 +142,8 @@ function Pricing() {
       </Stagger>
 
       <PlanLimits full className="mt-6" />
+
+      <AnnualPassClaim />
 
       <p className="mt-6 border border-border bg-primary-soft/50 p-4 text-sm font-semibold">
         {t("never")}

@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "Community Duels: head-to-head calls | Puntr",
-    "description": "Challenge another tipster on an upcoming match. Calls lock at kick-off, the community votes, and Puntr settles it after a verified full-time result is available.",
+    "description": "Challenge another tipster on an upcoming match. Calls lock at kick-off, the community votes, and we settle it once the final score is confirmed.",
     "roomTitle": "@{{a}} vs @{{b}}: {{home}} vs {{away}} duel | Puntr"
   },
   "title": "Community Duels",
-  "subtitle": "Challenge a tipster on an upcoming match. Calls stay hidden until kick-off, the community votes, and Puntr settles the duel after a verified full-time result is available.",
+  "subtitle": "Challenge another tipster on an upcoming match. Both calls stay hidden until kick-off, the community votes, and we settle the duel once the final score is confirmed.",
   "feature": "Community Duels",
   "how": {
     "title": "How duels work",

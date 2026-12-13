@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Oor Puntr | Sportintelligensie, op rekord",
-    "description": "Puntr is 'n Suid-Afrikaanse sportintelligensieplatform waar die gemeenskap eerste kom: ontdek wedstryde, ontleed bevestigde data, publiseer geslote voorspellings, vergelyk met die gemeenskap en versamel PuntPoints. 18+.",
+    "description": "Puntr is 'n Suid-Afrikaanse sportgemeenskap. Volg wedstryde, maak jou keuses voor die afskop, sien hoe jy vergelyk en verdien PuntPoints. 18+.",
     "ogTitle": "Oor Puntr | Sportkennis, op rekord"
   },
   "hero": {
@@ -237,7 +237,7 @@
     },
     "tipsters": {
       "title": "Tipgewer-ondersteuning",
-      "body": "Beplan vir Puntr Pro: Punters sal geverifieerde Tipsters kan erken deur vir hulle PuntPoints te stuur. Nog nie beskikbaar nie."
+      "body": "Geverifieerde lede wat 10 keuses op 'n ry wen, ontsluit tipgewer-ondersteuning, en ander lede kan hulle met PuntPoints ondersteun om hul keuses te kopieer sodra hulle dit plaas. Oop vir almal; Puntr Pro voeg meer by. Punte, nie kontant nie."
     }
   },
   "refer": {
@@ -260,10 +260,10 @@
     "iframeTitle": "Puntr se verduidelikingsvideo"
   },
   "launch": {
-    "eyebrow": "Sluit aan by die stigtersgemeenskap",
+    "eyebrow": "Puntr is regstreeks",
     "title": "Amptelike bekendstelling: 1 Desember 2026",
-    "body": "Registrasie as stigterslid sluit by die begin op 1 Desember 2026; aansluiting by Puntr bly gratis. Die Jaarpas, oop vir elke lid tot 31 Desember 2026, is eenmalig {{pass}} vir 12 maande se Puntr Pro, vergeleke met {{annual}} teen die standaardtarief van {{monthly}} per maand. Die 12 maande word vanaf 14 Desember 2026 getel en dit hernu nie outomaties nie.",
-    "note": "Insigte op Puntr is vir inligting en waarborg nie uitkomste nie. Die Stigters-jaarpas is 'n voorafbetaalde lidmaatskap, nie 'n belegging of skenking nie.",
+    "body": "Puntr is op 1 Desember 2026 bekendgestel en aansluiting bly gratis. Die Jaarpas, oop vir elke lid tot 31 Desember 2026, is eenmalig {{pass}} vir 12 maande se Puntr Pro, vergeleke met {{annual}} teen die standaardtarief van {{monthly}} per maand. Die 12 maande word vanaf 14 Desember 2026 getel en dit hernu nie outomaties nie.",
+    "note": "Insigte op Puntr is vir inligting en waarborg nie uitkomste nie. Die Jaarpas is 'n voorafbetaalde lidmaatskap, nie 'n belegging of skenking nie.",
     "free": "Sluit gratis aan",
     "pricing": "Sien pryse",
     "newsroom": "Lees die Nuuskamer"

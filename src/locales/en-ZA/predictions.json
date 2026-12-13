@@ -6,7 +6,7 @@
     "ogDescription": "Fixtures, results, league tables, duels and weekly leaders."
   },
   "title": "Discover",
-  "subtitle": "Your sports hub: upcoming fixtures, verified results, league tables, head-to-head duels and weekly leaders, all in South African time.",
+  "subtitle": "Fixtures, results, league tables, duels and this week's top tipsters. All times are South African time.",
   "filter": {
     "all": "All leagues",
     "soccer": "Soccer",
@@ -26,8 +26,8 @@
     "all": "All fixtures"
   },
   "gate": {
-    "label": "Create a free account to be ready when predictions open on 1 December 2026.",
-    "values": "Create a free account to see odds and confidence at launch.",
+    "label": "Create a free account to post picks and build your public record.",
+    "values": "Create a free account to see odds and confidence.",
     "valuesAria": "Locked. Create a free account to view."
   },
   "pick": "Make a pick",

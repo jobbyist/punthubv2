@@ -7,7 +7,7 @@
     "titlePage": "Fixtures, page {{page}} of {{pages}} | Puntr"
   },
   "title": "Fixtures",
-  "subtitle": "Every upcoming match across the leagues, cups and tournaments South Africans follow, in South African time.",
+  "subtitle": "Upcoming matches from the leagues and cups South Africans follow. All times are South African time.",
   "stats": {
     "fixtures": "{{count}} fixtures",
     "competitions": "{{count}} competitions",
@@ -65,8 +65,8 @@
     "open": "Open match room"
   },
   "cta": {
-    "title": "Make your calls at launch",
-    "body": "Picks open on 1 December 2026 and lock at kick-off. Every pick is time-stamped on your public record.",
+    "title": "Make your calls",
+    "body": "Picks lock at kick-off. Every pick is time-stamped on your public record.",
     "button": "See predictions"
   },
   "pager": {

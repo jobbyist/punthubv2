@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "About Puntr | Sports intelligence, on the record",
-    "description": "Puntr is a South African, community-first sports intelligence platform: discover fixtures, analyse verified data, publish locked predictions, compare with the community and collect PuntPoints. 18+.",
+    "description": "Puntr is a South African sports community. Follow fixtures, make your calls before kick-off, see how you compare and earn PuntPoints. 18+.",
     "ogTitle": "About Puntr | Sports knowledge, on the record"
   },
   "hero": {
@@ -260,10 +260,10 @@
     "iframeTitle": "Puntr explainer video"
   },
   "launch": {
-    "eyebrow": "Join the founding community",
+    "eyebrow": "Puntr is live",
     "title": "Official launch: 1 December 2026",
-    "body": "Founding Member registration closes at go-live on 1 December 2026; joining Puntr stays free. The Annual Pass, open to every member until 31 December 2026, is {{pass}} once-off for 12 months of Puntr Pro, compared with {{annual}} at the standard rate of {{monthly}} per month. Its 12 months are counted from 14 December 2026 and it does not renew automatically.",
-    "note": "Insights on Puntr are informational and do not guarantee outcomes. The Founding Member Annual Pass is a prepaid membership, not an investment or donation.",
+    "body": "Puntr launched on 1 December 2026 and joining stays free. The Annual Pass, open to every member until 31 December 2026, is {{pass}} once-off for 12 months of Puntr Pro, compared with {{annual}} at the standard rate of {{monthly}} per month. Its 12 months are counted from 14 December 2026 and it does not renew automatically.",
+    "note": "Insights on Puntr are informational and do not guarantee outcomes. The Annual Pass is a prepaid membership, not an investment or donation.",
     "free": "Join free",
     "pricing": "See pricing",
     "newsroom": "Read the Newsroom"

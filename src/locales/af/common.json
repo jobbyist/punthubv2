@@ -12,14 +12,7 @@
     "createAccount": "Skep jou gratis rekening",
     "createFreeAccount": "Skep gratis rekening",
     "joinEarlyAccess": "Begin",
-    "becomeFounding": "Word 'n stigterslid"
-  },
-  "foundingBar": {
-    "text": "Registrasie vir stigterslede is oop: die eerste 100 kry gratis 'n genommerde kenteken. Puntr word {{launch}} bekendgestel.",
-    "cta": "Eis jou plek op",
-    "giveaway": "3 × R500 OTT-bewyse · 3 wenners · sluit 14 Des 2026",
-    "closed": "Stigterslid-registrasie is gesluit. Sluit gratis by Puntr aan: voorspellings, rekord en ranglyste is oop vir almal.",
-    "ctaClosed": "Sluit gratis aan"
+    "becomeFounding": "Sluit gratis by Puntr aan"
   },
   "badge": {
     "example": "Voorbeeld",
@@ -38,7 +31,7 @@
   },
   "meta": {
     "title": "Puntr | Voorspel slimmer. Bewys dit.",
-    "description": "'n Platform vir Suid-Afrikaanse sportaanhangers waar die gemeenskap eerste kom. Keuses gesluit met die afskop, outomaties gegradeer en vir altyd bewaar. 18+.",
+    "description": "'n Sportgemeenskap vir Suid-Afrikaanse aanhangers. Keuses sluit met die afskop, word outomaties gegradeer en bly op jou rekord. 18+.",
     "ogDescription": "Elke keuse word met die afskop gesluit, outomaties gegradeer en vir altyd bewaar. Bou 'n rekord wat mense kan vertrou. 18+.",
     "ogImageAlt": "Puntr: geslote, openbare tipgewersrekords",
     "orgDescription": "'n Platform vir Suid-Afrikaanse sportaanhangers waar die gemeenskap eerste kom: geslote, outomaties gegradeerde, openbare tipgewersrekords. 18+."
@@ -53,10 +46,6 @@
     "combat": "Gevegsport",
     "athletics": "Atletiek",
     "racing": "Perdewedrenne"
-  },
-  "founding": {
-    "left": "{{left}} van {{cap}} stigtersplekke oor",
-    "full": "Stigtersplekke is vol"
   },
   "illustrative": {
     "badge": "Illustratiewe voorbeeld",
@@ -155,16 +144,6 @@
     "slogan": "Voorspel slimmer. Bewys dit.",
     "tag": "Suid-Afrika se sportintelligensie-gemeenskap"
   },
-  "foundingCounter": {
-    "compact": "{{left}} van {{cap}} stigtersplekke oor",
-    "left": "{{left}} / {{cap}} oor",
-    "full": "Toekenning vol",
-    "claimed": "{{claimed}} van {{cap}} plekke opgeneem",
-    "remaining": "oor",
-    "progressLabel": "Stigtersplekke opgeëis",
-    "availability": "Beskikbaarheid van stigtersplekke",
-    "claimedLabel": "Stigtersplekke opgeëis"
-  },
   "independence": {
     "title": "Verhoudings met boekmakers en redaksionele onafhanklikheid",
     "p1": "Puntr aanvaar nie weddenskappe nie, stel nie beroepswedders se kansnotas vas nie en bedryf nie as 'n beroepswedder nie. Sommige skakels na derdeparty-beroepswedders is geaffilieerde skakels, en Puntr kan 'n kommissie verdien as jy daardeur registreer. Kansnotas en aanbiedinge bly die verantwoordelikheid van die operateurs.",
@@ -208,7 +187,7 @@
       "matchStatus": "UITGELIGTE WEDSTRYD",
       "matchTime": "WEDSTRYDSENTRUM",
       "title": "Ontsluit die volle Puntr-ervaring",
-      "subtitle": "Onmiddellike afskopwaarskuwings, peutervaste voorspellings, regstreekse kansverskuiwings en geen blaaierrommel nie.",
+      "subtitle": "Afskopwaarskuwings, keuses wat sluit sodra 'n wedstryd begin, en geen blaaierrommel nie.",
       "featuresLabel": "Ontdek die app-ervaring",
       "alertsTitle": "Onmiddellike waarskuwings en keuses",
       "alertsBody": "Aftelkennisgewings vir afskop, eindsfluitjie-waarskuwings en outomatiese graderingsuitslae.",

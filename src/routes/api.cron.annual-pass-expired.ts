@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
 /**
- * Sends one notice, per hold, to members whose unpaid Founding Annual Pass reservation has expired.
+ * Sends one notice, per hold, to members whose unpaid Annual Pass reservation has expired.
  * Transactional (a service email about a reservation the member made), one send per hold (founding_campaign_sends).
  * Safe to call repeatedly. Scheduled by pg_cron at :15 and :45 between 07:00 and 19:59 SAST.
  *

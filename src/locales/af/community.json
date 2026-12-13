@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Gemeenskapsforum | Puntr",
-    "description": "Deel jou keuses, gesels oor die wedstryde en leer by ander Suid-Afrikaanse sportaanhangers op 'n platform waar die gemeenskap eerste kom.",
+    "description": "Deel jou keuses, gesels oor die wedstryde en leer by ander Suid-Afrikaanse sportaanhangers.",
     "ogDescription": "Deel keuses, bespreek wedstryde en leer by mekaar."
   },
   "ld": {
@@ -11,8 +11,8 @@
   "title": "Gemeenskapsforum",
   "subtitle": "Die jongste geslote keuses van oral op Puntr. Elke keuse bly op rekord, wen of verloor.",
   "composer": {
-    "prompt": "Keuses open op 1 Desember 2026",
-    "locked": "Skep nou 'n gratis rekening om gereed te wees vir bekendstellingsdag.",
+    "prompt": "Plaas 'n keuse op 'n komende wedstryd",
+    "locked": "Skep 'n gratis rekening om jou eerste keuse te plaas.",
     "soccer": "Sokker",
     "rugby": "Rugby",
     "fixtures": "Alle wedstryde",
@@ -37,7 +37,7 @@
   },
   "feed": {
     "empty": {
-      "new": "Nog geen keuses nie. Plasings open wanneer Puntr op 1 Desember 2026 bekendgestel word.",
+      "new": "Nog geen keuses nie. Wees die eerste om een te plaas.",
       "top": "Top-tipgewers verskyn sodra hierdie week se eerste keuses afgehandel is.",
       "mine": "Jy het nog nie 'n keuse geplaas nie."
     },
@@ -57,6 +57,6 @@
   },
   "tipSupport": {
     "title": "Erken uitstaande tipgewers",
-    "body": "Puntr Pro sal tipgewer-ondersteuning bekendstel: spelers sal geverifieerde tipgewers met 'n konsekwente rekord kan erken deur vir hulle PuntPoints te stuur. Punte, nie kontant nie; ondersteuning verander nooit ranglyste of die gradering van keuses nie. Nog nie beskikbaar nie."
+    "body": "Tipgewer-ondersteuning is oop: wen 10 keuses op 'n ry en verifieer jou ID om dit te ontsluit, of ondersteun 'n tipgewer met PuntPoints en kry hul keuses gekopieer soos hulle plaas. Punte, nie kontant nie; ondersteuning verander nooit ranglyste of die gradering van keuses nie."
   }
 }

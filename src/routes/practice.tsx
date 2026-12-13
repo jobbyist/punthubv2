@@ -78,7 +78,7 @@ function PracticePage() {
               <h1 className="text-2xl">{t("foundingOnly.title")}</h1>
               <p className="mt-2 text-sm text-muted-foreground">{t("foundingOnly.body")}</p>
               <Button asChild className="mt-4">
-                <Link to="/founding">{t("foundingOnly.cta")}</Link>
+                <Link to="/predictions">{t("foundingOnly.cta")}</Link>
               </Button>
               <RgNotice variant="compact" className="mt-8" />
             </Shell>

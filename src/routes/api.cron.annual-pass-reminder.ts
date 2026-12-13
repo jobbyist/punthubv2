@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
 /**
- * Sends one reminder, per hold, to members whose unpaid Founding Annual Pass reservation lapses within 24 hours.
+ * Sends one reminder, per hold, to members whose unpaid Annual Pass reservation lapses within 24 hours.
  * Transactional (a service email about a reservation the member made), one send per hold (founding_campaign_sends).
  * Safe to call repeatedly. Scheduled by pg_cron every 30 minutes between 07:00 and 19:59 SAST.
  *

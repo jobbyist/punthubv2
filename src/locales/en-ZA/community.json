@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Community Forum | Puntr",
-    "description": "Share your picks, talk through the games and learn from fellow South African sports fans on a Community-First Platform.",
+    "description": "Share your picks, talk about the games and learn from other South African sports fans.",
     "ogDescription": "Share picks, discuss matches and learn from each other."
   },
   "ld": {
@@ -11,8 +11,8 @@
   "title": "Community Forum",
   "subtitle": "The latest locked picks from across Puntr. Every pick stays on the record, win or lose.",
   "composer": {
-    "prompt": "Picks open on 1 December 2026",
-    "locked": "Create a free account now to be ready for launch day.",
+    "prompt": "Post a pick on an upcoming match",
+    "locked": "Create a free account to post your first pick.",
     "soccer": "Soccer",
     "rugby": "Rugby",
     "fixtures": "All fixtures",
@@ -37,7 +37,7 @@
   },
   "feed": {
     "empty": {
-      "new": "No picks yet. Posting opens when Puntr launches on 1 December 2026.",
+      "new": "No picks yet. Be the first to post one.",
       "top": "Top tipsters appear once this week's first picks are settled.",
       "mine": "You haven't posted a pick yet."
     },

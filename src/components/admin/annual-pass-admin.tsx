@@ -17,7 +17,7 @@ import { formatDate, formatDateTime, money } from "@/lib/format";
 const panel = "card-surface p-5";
 const CAP = 20;
 
-/** Founding Annual Pass: counter, PayFast holds/payments and bank transfers recorded by hand. */
+/** Annual Pass: counter, PayFast holds/payments and bank transfers recorded by hand. */
 export function AnnualPassTab() {
   const { t } = useTranslation("admin");
   const [tick, setTick] = useState(0);

@@ -79,7 +79,7 @@
     "renewsOn": "Active. Renews on {{date}}.",
     "endsOn": "Cancelled. Pro stays on until {{date}}; you will not be charged again.",
     "pastDue": "Your last renewal did not go through. PayFast will try again; Pro stays on until the paid period and a 3-day grace run out.",
-    "included": "Pro is included with your account (for example the Founding Annual Pass).",
+    "included": "Pro is included with your account (for example the Annual Pass).",
     "usage": "Fair-use AI actions in the last 30 days: {{used}} of {{cap}}. Betslip reads have their own daily limit.",
     "cancel": "Cancel Pro",
     "cancelConfirm": "Cancel Puntr Pro? You keep Pro until the end of the month you paid for and will not be charged again.",

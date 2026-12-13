@@ -12,14 +12,7 @@
     "createAccount": "Create your free account",
     "createFreeAccount": "Create free account",
     "joinEarlyAccess": "Get started",
-    "becomeFounding": "Become a Founding Member"
-  },
-  "foundingBar": {
-    "text": "Founding Member sign-ups are open: the first 100 get a numbered badge, free. Puntr launches {{launch}}.",
-    "cta": "Claim your spot",
-    "giveaway": "3 × R500 OTT vouchers · 3 winners · closes 14 Dec 2026",
-    "closed": "Founding Member sign-ups are closed. Join Puntr free: picks, record and leaderboards are open to everyone.",
-    "ctaClosed": "Join free"
+    "becomeFounding": "Join Puntr free"
   },
   "badge": {
     "example": "Example",
@@ -38,7 +31,7 @@
   },
   "meta": {
     "title": "Puntr | Predict smarter. Prove it.",
-    "description": "A Community-First Platform for South African sports fans. Picks locked at kick-off, graded automatically and kept forever. 18+.",
+    "description": "A sports community for South African fans. Picks lock at kick-off, are graded automatically and stay on your record. 18+.",
     "ogDescription": "Every pick is locked at kick-off, graded automatically and kept forever. Build a record people can trust. 18+.",
     "ogImageAlt": "Puntr: locked, public tipster records",
     "orgDescription": "A Community-First Platform for South African sports fans: locked, auto-graded, public tipster records. 18+."
@@ -53,10 +46,6 @@
     "combat": "Combat sports",
     "athletics": "Athletics",
     "racing": "Horse racing"
-  },
-  "founding": {
-    "left": "{{left}} of {{cap}} Founding spots left",
-    "full": "Founding spots are full"
   },
   "illustrative": {
     "badge": "Illustrative example",
@@ -155,16 +144,6 @@
     "slogan": "Predict smarter. Prove it.",
     "tag": "South Africa's sports intelligence community"
   },
-  "foundingCounter": {
-    "compact": "{{left}} of {{cap}} founding places left",
-    "left": "{{left}} / {{cap}} left",
-    "full": "Allocation full",
-    "claimed": "{{claimed}} of {{cap}} spots taken",
-    "remaining": "left",
-    "progressLabel": "Founding Member spots claimed",
-    "availability": "Founding Member availability",
-    "claimedLabel": "Founding places claimed"
-  },
   "independence": {
     "title": "Bookmaker relationships & editorial independence",
     "p1": "Puntr does not accept bets, set bookmaker odds or operate as a bookmaker. Some links to third-party bookmakers are affiliate links, and Puntr may earn a commission if you register through them. Bookmaker odds and offers remain the responsibility of the operators.",
@@ -208,7 +187,7 @@
       "matchStatus": "FEATURED FIXTURE",
       "matchTime": "MATCH CENTRE",
       "title": "Unlock the full Puntr experience",
-      "subtitle": "Instant kickoff alerts, tamper-proof prediction locks, live odds shifts, and zero browser clutter.",
+      "subtitle": "Kick-off alerts, picks that lock the moment a match starts, and no browser clutter.",
       "featuresLabel": "Explore the app experience",
       "alertsTitle": "Instant Alerts & Locks",
       "alertsBody": "Kickoff countdown notifications, final-whistle alerts, and automated grading results.",

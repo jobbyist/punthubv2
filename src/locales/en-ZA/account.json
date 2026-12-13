@@ -211,7 +211,7 @@
   },
   "analytics": {
     "title": "Advanced analytics",
-    "intro": "Units, ROI and win rate by market, sport and odds range, from settled picks on this record. Past results do not predict future ones.",
+    "intro": "How your settled picks have done by market, sport and odds range: units, ROI and win rate. Past results don't predict future ones.",
     "signIn": "Sign in to open advanced analytics.",
     "unlock": "Unlock for today ({{count}} credits)",
     "balance": "You have {{count}} credits.",

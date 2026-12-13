@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "Ligatabelle: PSL, Premier League, La Liga en meer | Puntr",
-    "description": "Ligatabelle met punte, doelverskil en die laaste vyf wedstryde se vorm vir die ligas wat Suid-Afrikaners volg."
+    "description": "Ligapuntelyste met punte, doelverskil en elke span se laaste vyf uitslae, vir die ligas wat Suid-Afrikaners volg."
   },
   "title": "Ligatabelle",
-  "subtitle": "Puntelyste en vorm oor die laaste vyf wedstryde vir die ligas wat Suid-Afrikaners volg. Vorm kom uit voltooide wedstryde.",
+  "subtitle": "Ligapuntelyste en elke span se laaste vyf uitslae.",
   "filter": "Kies 'n liga",
   "cols": {
     "pos": "Plek",

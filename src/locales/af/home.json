@@ -1,20 +1,20 @@
 {
   "meta": {
     "title": "Puntr | Sportvoorspellings met 'n rekord wat vir homself praat",
-    "description": "'n Suid-Afrikaanse sportvoorspellingsgemeenskap gebou op deursigtigheid. Publiseer keuses voor die afskop, laat hulle outomaties gradeer en bou 'n openbare rekord waaragter jy kan staan. Sluit gratis aan. 18+.",
+    "description": "Maak jou sportkeuses voor die afskop. Puntr gradeer dit outomaties en hou dit op 'n openbare rekord waaragter jy kan staan. Gratis om aan te sluit. 18+.",
     "ogDescription": "Geen geredigeerde geskiedenis nie. Geen verliese wat verdwyn nie. Net sportvoorspellings met tydstempels, deursigtige gradering en 'n openbare rekord."
   },
   "hero": {
     "badge": "Suid-Afrika se tuiste vir aanspreeklike sportvoorspellings",
     "title1": "Voorspel wat volgende kom.",
     "title2": "Bewys jou waarde.",
-    "tagline": "Kom vroeg in. Word 'n stigterslid. Wees deel van wat volgende kom.",
-    "body": "Puntr is 'n sportvoorspellingsgemeenskap vir Suid-Afrikaanse aanhangers. Keuses open wanneer ons op Dinsdag 1 Desember 2026 aan die gang kom, met sokker eerste. Registrasie vir stigterslede is nou oop: sluit gratis aan en eis 'n genommerde kenteken op. Elke keuse sal 'n <1>tydstempel kry en gesluit word</1>, outomaties gegradeer word en in jou <1>openbare rekord</1> bewaar word — oorwinnings en verliese ingesluit.",
+    "tagline": "Voorspel wat volgende kom. Bewys jou waarde.",
+    "body": "Puntr is 'n sportvoorspellingsgemeenskap vir Suid-Afrikaanse aanhangers, nou regstreeks en met sokker eerste. Sluit gratis aan en staan voor die afskop by jou voorspelling. Elke keuse kry 'n <1>tydstempel en word gesluit</1>, word outomaties gegradeer en in jou <1>openbare rekord</1> bewaar — oorwinnings en verliese ingesluit.",
     "watch": "Kyk na die video",
     "eyebrow": "Suid-Afrika se tuiste vir aanspreeklike sportvoorspellings",
     "headlineA1": "Voorspel slimmer.",
     "headlineA2": "Bewys dit.",
-    "free": "Gratis om aan te sluit. Geen kaart nodig nie. Registrasie vir stigterslede is oop.",
+    "free": "Gratis om aan te sluit. Geen kaart nodig nie.",
     "lede": "Puntr is ’n gratis sportvoorspellingsgemeenskap vir Suid-Afrikaanse aanhangers. Maak jou keuse voor die afskop, sien hoe dit outomaties gegradeer word en bou ’n openbare rekord wat nie verander kan word nie. Klim die ranglys op en versamel PuntPoints, ons nie-kontant-lojaliteitspunte.",
     "notBookie": "Nie ’n boekmaker nie. Geen weddenskappe met regte geld nie. Net geslote keuses, regverdige gradering en ’n rekord wat vir homself praat.",
     "member": {
@@ -22,7 +22,7 @@
       "active": "Welkom terug. Jou rekord groei. Vind jou volgende wedstryd, kyk waar jy staan of beslis ’n tweestryd."
     },
     "cta": {
-      "join": "Word ’n stigterslid",
+      "join": "Sluit gratis by Puntr aan",
       "signIn": "Teken aan",
       "learn": "Sien hoe dit werk",
       "firstPick": "Maak my eerste voorspelling",
@@ -30,13 +30,11 @@
       "practice": "Probeer Oefenmodus",
       "continueMatch": "Terug na my laaste wedstryd",
       "leaderboard": "Sien waar ek staan",
-      "discover": "Maak Discover oop",
-      "joinLive": "Sluit gratis by Puntr aan"
+      "discover": "Maak Discover oop"
     },
     "secondary": {
       "discover": "Verken wedstryddag"
-    },
-    "freeLive": "Gratis om aan te sluit. Geen kaart nodig nie. Registrasie vir stigterslede is nou gesluit."
+    }
   },
   "pillars": {
     "locked": {
@@ -75,7 +73,7 @@
     },
     "s2": {
       "title": "Plaas jou keuses",
-      "body": "Vanaf die bekendstelling op 1 Desember staan jy voor die afskop by jou voorspelling op komende wedstryde."
+      "body": "Staan voor die afskop by jou voorspelling op komende wedstryde."
     },
     "s3": {
       "title": "Word gegradeer",
@@ -88,7 +86,7 @@
   },
   "board": {
     "title": "Weeklikse ranglys",
-    "empty": "Die weeklikse ranglys begin wanneer Puntr op 1 Desember 2026 bekendgestel word.",
+    "empty": "Die weeklikse ranglys vul aan namate keuses gegradeer word.",
     "view": "Bekyk ranglys",
     "units": "{{units}} eenhede"
   },
@@ -99,7 +97,7 @@
     "f3": "'n Openbare rekord wat jy kan deel",
     "f4": "'n <1>Platform waar die gemeenskap eerste kom</1> om by te leer",
     "f5": "<1>KI-aangedrewe insigte</1>, kom binnekort",
-    "f6": "Gratis vir stigterslede",
+    "f6": "Gratis om aan te sluit",
     "f7": "Beplande tipgewer-ondersteuning: spelers sal geverifieerde tipgewers met 'n konsekwente rekord kan erken deur vir hulle PuntPoints te stuur. Punte, nie kontant nie.",
     "steps": {
       "one": {
@@ -215,9 +213,9 @@
     "fine": "Voorbeeldsyfers ter illustrasie, nie 'n werklike voorspelling of peiling nie. Niks wat jy hier tik, word gestoor nie.",
     "dialog": {
       "title": "Goeie keuse vir die {{matchup}}! 🏆",
-      "body": "Jy het {{team}} gesteun. Sluit aan as stigterslid om van die bekendstellingsdag af sulke keuses op jou geverifieerde openbare rekord te maak.",
-      "bodyDraw": "Jy het gelykop gekies. Sluit aan as stigterslid om van die bekendstellingsdag af sulke keuses op jou geverifieerde openbare rekord te maak.",
-      "cta": "Word 'n stigterslid"
+      "body": "Jy het {{team}} gekies. Sluit gratis by Puntr aan om keuses soos hierdie op jou geverifieerde openbare rekord te maak.",
+      "bodyDraw": "Jy het 'n gelykopuitslag gekies. Sluit gratis by Puntr aan om keuses soos hierdie op jou geverifieerde openbare rekord te maak.",
+      "cta": "Sluit gratis by Puntr aan"
     }
   },
   "marquee": "Klubs op Puntr",

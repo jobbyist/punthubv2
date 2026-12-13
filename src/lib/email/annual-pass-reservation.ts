@@ -1,5 +1,5 @@
 /**
- * Transactional email sent after a member reserves a Founding Annual Pass.
+ * Transactional email sent after a member reserves an Annual Pass.
  * This is operational email, not a marketing campaign; it has no marketing unsubscribe footer.
  */
 import { firstName } from "../launch";
@@ -31,7 +31,7 @@ export function renderAnnualPassReservationEmail({
     heading: "Your Annual Pass is reserved",
     greeting: first ? `Hi ${first},` : "Hi,",
     paragraphs: [
-      "We have reserved one of the 20 Founding Annual Passes for you. No payment was taken on Puntr.",
+      "We have reserved one of the 20 Annual Passes for you. No payment was taken on Puntr.",
       "To keep it, pay R299 once-off through the secure PayFast link below within 48 hours.",
       `Payment deadline: ${deadline} (South African time). If payment is not completed by then, the reservation expires and the place is released.`,
     ],

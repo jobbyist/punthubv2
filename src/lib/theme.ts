@@ -41,7 +41,6 @@ export const SPLASH_KEY = "puntr-splash";
 export const MARKETING_PATHS = [
   "/",
   "/about",
-  "/founding",
   "/how-it-works",
   "/pricing",
   "/roadmap",

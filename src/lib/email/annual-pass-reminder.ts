@@ -1,5 +1,5 @@
 /**
- * Transactional reminder sent once, before an unpaid Founding Annual Pass reservation lapses.
+ * Transactional reminder sent once, before an unpaid Annual Pass reservation lapses.
  * Operational email about a reservation the member made themselves, so it carries no marketing unsubscribe link.
  * English only, relative imports only. No urgency tricks beyond the real deadline, no profit claims.
  */
@@ -45,8 +45,8 @@ export function renderAnnualPassReminderEmail({
     heading: "Your Annual Pass place is still held",
     greeting: first ? `Hi ${first},` : "Hi,",
     paragraphs: [
-      `You reserved one of the 20 Founding Annual Passes and the payment window closes in ${left}.`,
-      "To keep your place, pay R299 once-off through the secure PayFast link below. If it is not paid by the deadline, the reservation expires and the place goes back to the other Founding Members.",
+      `You reserved one of the 20 Annual Passes and the payment window closes in ${left}.`,
+      "To keep your place, pay R299 once-off through the secure PayFast link below. If it is not paid by the deadline, the reservation expires and the place is released to other members.",
     ],
     panel: {
       title: "Your reservation",

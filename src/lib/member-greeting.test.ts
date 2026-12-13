@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { memberGreeting } from "@/lib/member-greeting";
+import { memberGreeting, welcomeBody } from "@/lib/member-greeting";
 import af from "@/locales/af/quests.json";
 import en from "@/locales/en-ZA/quests.json";
 
@@ -21,5 +21,29 @@ describe("memberGreeting", () => {
       keys.push(memberGreeting(false, new Date(`2026-12-06T${hour}:00:00Z`)));
     for (const k of keys.flatMap((x) => [x.eyebrow, x.title]))
       for (const copy of [en, af]) expect(has(copy, k), k).toBe(true);
+  });
+});
+
+describe("welcomeBody", () => {
+  const locales = [
+    ["en-ZA", en],
+    ["af", af],
+  ] as const;
+
+  it("asks for a first pick only when the member has none", () => {
+    expect(welcomeBody(0)).toEqual({ key: "welcome.body", count: 0 });
+    expect(welcomeBody(3)).toEqual({ key: "welcome.bodyPicks", count: 3 });
+    expect(welcomeBody(null)).toBeNull();
+  });
+
+  it("has copy for every line in en-ZA and af, and never says first pick once picks exist", () => {
+    for (const [locale, q] of locales) {
+      expect(has(q, "welcome.body"), locale).toBe(true);
+      for (const form of ["one", "other"]) {
+        const line = (q.welcome as Record<string, string>)[`bodyPicks_${form}`] ?? "";
+        expect(line, `${locale} ${form}`).toContain("{{count}}");
+        expect(line).not.toMatch(/first pick|eerste keuse/i);
+      }
+    }
   });
 });

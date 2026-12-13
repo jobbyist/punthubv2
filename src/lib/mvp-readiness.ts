@@ -488,7 +488,7 @@ export const WORKSTREAMS: Workstream[] = [
       },
       {
         id: "passes-20",
-        title: "Founding Annual Passes taken",
+        title: "Annual Passes taken",
         weight: 2,
         metric: { key: "annualPasses", target: 20, unit: "passes" },
       },

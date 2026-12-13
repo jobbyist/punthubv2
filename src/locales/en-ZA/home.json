@@ -1,20 +1,20 @@
 {
   "meta": {
     "title": "Puntr | Sports predictions with a record that speaks for itself",
-    "description": "A South African sports prediction community built on transparency. Publish picks before kick-off, get them automatically graded and build a public record you can stand behind. Join free. 18+.",
+    "description": "Make your sports calls before kick-off. Puntr grades them automatically and keeps them on a public record you can stand behind. Free to join. 18+.",
     "ogDescription": "No edited history. No disappearing losses. Just timestamped sports predictions, transparent grading and a public record."
   },
   "hero": {
     "badge": "South Africa’s home for accountable sports predictions",
     "title1": "Know your sport?",
     "title2": "Back your call.",
-    "tagline": "Get in early. Become a founding member. Be part of what's next.",
-    "body": "Puntr is a sports prediction community for South African fans. Picks open when we go live on Tuesday 1 December 2026, starting with football. Founding Member sign-ups are open now: join free and claim a numbered badge. Every pick will be <1>timestamped and locked</1>, graded automatically and kept in your <1>public record</1> — wins and losses included.",
+    "tagline": "Predict what's next. Prove your worth.",
+    "body": "Puntr is a sports prediction community for South African fans, live now and starting with football. Join free and back your call before kick-off. Every pick is <1>timestamped and locked</1>, graded automatically and kept in your <1>public record</1> — wins and losses included.",
     "watch": "Watch the video",
     "eyebrow": "South Africa’s home for accountable sports predictions",
     "headlineA1": "Predict smarter.",
     "headlineA2": "Prove it.",
-    "free": "Free to join. No card needed. Founding Member sign-ups are open.",
+    "free": "Free to join. No card needed.",
     "lede": "Puntr is a free sports prediction community for South African fans. Make your call before kick-off, see it graded automatically and build a public record that can’t be edited. Climb the leaderboards and collect PuntPoints, our non-cash loyalty points.",
     "notBookie": "Not a bookmaker. No real-money betting. Just locked picks, fair grading and a record that speaks for itself.",
     "member": {
@@ -22,7 +22,7 @@
       "active": "Welcome back. Your record is growing. Find your next match, check where you rank or settle a duel."
     },
     "cta": {
-      "join": "Become a Founding Member",
+      "join": "Join Puntr free",
       "signIn": "Sign in",
       "learn": "See how it works",
       "firstPick": "Make my first prediction",
@@ -30,13 +30,11 @@
       "practice": "Try Practice Mode",
       "continueMatch": "Back to my last match",
       "leaderboard": "See where I rank",
-      "discover": "Open Discover",
-      "joinLive": "Join Puntr free"
+      "discover": "Open Discover"
     },
     "secondary": {
       "discover": "Explore Matchday"
-    },
-    "freeLive": "Free to join. No card needed. Founding Member sign-ups are now closed."
+    }
   },
   "pillars": {
     "locked": {
@@ -75,7 +73,7 @@
     },
     "s2": {
       "title": "Post your picks",
-      "body": "From launch on 1 December, back your call on upcoming matches before kick-off."
+      "body": "Back your call on upcoming matches before kick-off."
     },
     "s3": {
       "title": "Get graded",
@@ -88,7 +86,7 @@
   },
   "board": {
     "title": "Weekly leaderboard",
-    "empty": "The weekly leaderboard starts when Puntr launches on 1 December 2026.",
+    "empty": "The weekly leaderboard fills up as picks are graded.",
     "view": "View leaderboard",
     "units": "{{units}} units"
   },
@@ -99,7 +97,7 @@
     "f3": "A public record you can share",
     "f4": "A <1>community-first platform</1> to learn from",
     "f5": "<1>AI-powered insights</1>, coming soon",
-    "f6": "Free for Founding Members",
+    "f6": "Free to join",
     "f7": "Tipster Support: win 10 in a row to unlock it, or back proven tipsters with PuntPoints. Points, not cash.",
     "steps": {
       "one": {
@@ -215,9 +213,9 @@
     "fine": "Sample numbers for illustration, not a real prediction or poll. Nothing you tap here is saved.",
     "dialog": {
       "title": "Great call on the {{matchup}}! 🏆",
-      "body": "You backed {{team}}. Join as a Founding Member to make calls like this on your verified public record from launch day.",
-      "bodyDraw": "You backed a draw. Join as a Founding Member to make calls like this on your verified public record from launch day.",
-      "cta": "Become a Founding Member"
+      "body": "You backed {{team}}. Join Puntr free to make calls like this on your verified public record.",
+      "bodyDraw": "You backed a draw. Join Puntr free to make calls like this on your verified public record.",
+      "cta": "Join Puntr free"
     }
   },
   "marquee": "Clubs on Puntr",

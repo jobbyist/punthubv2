@@ -22,10 +22,10 @@ export const esc = (v: string) =>
 /** Limited offer terms. Keep in step with claim_annual_pass() in the database. */
 export const PASS_SPOTS = 20;
 export const PASS_DEADLINE_TEXT = "31 December 2026";
-/** Claiming includes payment. Keep in step with /founding and the Terms. */
+/** Claiming includes payment. Keep in step with /pricing#annual-pass and the Terms. */
 export const PASS_PAYMENT_TEXT =
   "Reserving is free on Puntr. We email you a secure PayFast payment link; complete the R299 payment within 48 hours or the reservation expires and the place is released.";
-export const PASS_CLAIM_URL = `${SITE}/founding#annual-pass`;
+export const PASS_CLAIM_URL = `${SITE}/pricing#annual-pass`;
 
 export const RG_LINE =
   "18+ only. T&Cs apply. National Responsible Gambling Programme helpline: 0800 006 008.";

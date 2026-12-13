@@ -18,7 +18,7 @@ describe("annual pass expired email", () => {
     expect(m.subject).toContain("you can reserve again");
     expect(m.html).toContain("Hi Thandi,");
     expect(m.html).toContain("Reserve my Annual Pass again");
-    expect(m.html).toContain("/founding#annual-pass");
+    expect(m.html).toContain("/pricing#annual-pass");
     expect(m.text).toContain("31 December 2026");
     expect(m.text).toContain("No payment was taken");
   });
@@ -36,7 +36,7 @@ describe("annual pass expired email", () => {
       offerOpen: false,
     });
     expect(m.html).not.toContain("Reserve my Annual Pass again");
-    expect(m.html).not.toContain("/founding#annual-pass");
+    expect(m.html).not.toContain("/pricing#annual-pass");
     expect(m.text).toContain("closed on 31 December 2026");
   });
 

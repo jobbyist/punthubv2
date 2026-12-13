@@ -51,10 +51,10 @@
   "liveScores": {
     "meta": {
       "title": "Live Scores | Puntr",
-      "description": "The Puntr live scores destination. Follow verified fixture and result updates as live score coverage is introduced."
+      "description": "Live scores on Puntr are on their way."
     },
     "title": "Live Scores",
-    "subtitle": "A dedicated matchday destination is being built for Puntr.",
+    "subtitle": "A live matchday page is on its way.",
     "eyebrow": "Match centre",
     "heading": "Live score coverage is coming",
     "body": "This page is the home for future live match updates. Live scores are not currently available here, and we will not display sample scores as if they were happening now.",
@@ -78,7 +78,7 @@
     "eyebrow": "Puntr toolkit",
     "title1": "Practical tools.",
     "title2": "Sharper insight.",
-    "lead": "Tools for South African football fans who want clearer context before and after a match.",
+    "lead": "Tools to help you understand a match, before and after kick-off.",
     "access": {
       "paid": "Credits or Pro",
       "freeAndPaid": "Free to use, AI reads paid",
@@ -121,10 +121,10 @@
   "bookmakers": {
     "meta": {
       "title": "South African Bookmaker Directory | Puntr",
-      "description": "Browse bookmaker licence-holder records published by South Africa's National Gambling Board. Check the regulator, province and licence reference before using any operator."
+      "description": "Search South Africa's licensed bookmakers using the National Gambling Board's records. Check the licence before you use any bookmaker."
     },
     "title": "South African Bookmaker Directory",
-    "subtitle": "A searchable reference to bookmaker licence-holder records published by the National Gambling Board.",
+    "subtitle": "Search the National Gambling Board's licence records for bookmakers.",
     "independent": {
       "title": "Check the licence. Make your own decision.",
       "body": "Puntr is an independent sports prediction and community platform, not a bookmaker. This directory is informational only. A bookmaker entry does not mean Puntr endorses the operator or that its website is authorised for online betting in every province. Confirm the current licence and approved online betting status directly with the relevant regulator and operator."

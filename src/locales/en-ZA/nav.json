@@ -19,7 +19,6 @@
     "menu": "Menu",
     "version": "Version 2.0 - © 2026 Puntr",
     "getEarlyAccess": "Join free",
-    "claimFoundingAccess": "Claim Founding Access",
     "desktopNavigation": "Desktop navigation",
     "accountMenu": "Account menu for {{username}}",
     "home": "Puntr home",
@@ -121,9 +120,9 @@
     "dock": {
       "predictions": "Discover",
       "puntPoints": "PuntPoints",
-      "foundingTitle": "Become a Founding Member 👀🇿🇦",
-      "foundingMessage": "First 100 spots · Free to reserve",
-      "claimSpot": "Claim Spot",
+      "foundingTitle": "Puntr is live 🇿🇦",
+      "foundingMessage": "Join free · Annual Pass open to 31 Dec",
+      "claimSpot": "Join free",
       "community": "Community",
       "platform": "Platform",
       "flyout": {
@@ -341,10 +340,6 @@
         "title": "Roadmap",
         "sub": "Which sports and features are coming next"
       },
-      "founding": {
-        "title": "Become a Founding Member",
-        "sub": "Free early access for the first members"
-      },
       "join": {
         "title": "Join or sign in",
         "sub": "Free account, no card needed"
@@ -376,6 +371,10 @@
       "about": {
         "title": "About Puntr",
         "sub": "Who we are and why we built it"
+      },
+      "pricing": {
+        "title": "Pricing and the Annual Pass",
+        "sub": "Free to join, Pay-As-You-Go credits and Puntr Pro"
       }
     }
   }
