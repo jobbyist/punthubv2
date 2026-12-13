@@ -1,3 +1,4 @@
+import { PuntPicksPrompt } from "@/components/puntpicks/puntpicks-prompt";
 import { BuilderPrompt } from "@/components/slips/builder-prompt";
 import { TipsterUnlockProgress } from "@/components/tipster-support/unlock-progress";
 import { MatchdayPrompt } from "@/components/growth/matchday-prompt";
@@ -182,6 +183,7 @@ function Predictions() {
       )}
       {/* A new member's feed is personalised from the favourites they have just chosen. */}
       {firstTimeWelcome && !activationComplete && <ForYou fixtures={fixtures} />}
+      <PuntPicksPrompt placement="discover" className="mb-8" />
       <BuilderPrompt placement="discover" className="mb-8" />
       <BuilderPrompt placement="discover" variant="floating" />
       {(!firstTimeWelcome || activationComplete) && <PointsValue className="mb-8" />}

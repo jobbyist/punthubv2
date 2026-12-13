@@ -37,6 +37,7 @@ import { Route as PredictionsRouteImport } from './routes/predictions'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PuntAiRouteImport } from './routes/punt-ai'
+import { Route as PuntpicksRouteImport } from './routes/puntpicks'
 import { Route as PuntpointsRouteImport } from './routes/puntpoints'
 import { Route as ReferralsRouteImport } from './routes/referrals'
 import { Route as RefundsRouteImport } from './routes/refunds'
@@ -259,6 +260,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const PuntAiRoute = PuntAiRouteImport.update({
   id: '/punt-ai',
   path: '/punt-ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PuntpicksRoute = PuntpicksRouteImport.update({
+  id: '/puntpicks',
+  path: '/puntpicks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PuntpointsRoute = PuntpointsRouteImport.update({
@@ -716,6 +722,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/punt-ai': typeof PuntAiRoute
+  '/puntpicks': typeof PuntpicksRoute
   '/puntpoints': typeof PuntpointsRoute
   '/referrals': typeof ReferralsRoute
   '/refunds': typeof RefundsRoute
@@ -829,6 +836,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/punt-ai': typeof PuntAiRoute
+  '/puntpicks': typeof PuntpicksRoute
   '/puntpoints': typeof PuntpointsRoute
   '/referrals': typeof ReferralsRoute
   '/refunds': typeof RefundsRoute
@@ -943,6 +951,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/punt-ai': typeof PuntAiRoute
+  '/puntpicks': typeof PuntpicksRoute
   '/puntpoints': typeof PuntpointsRoute
   '/referrals': typeof ReferralsRoute
   '/refunds': typeof RefundsRoute
@@ -1058,6 +1067,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/punt-ai'
+    | '/puntpicks'
     | '/puntpoints'
     | '/referrals'
     | '/refunds'
@@ -1171,6 +1181,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/punt-ai'
+    | '/puntpicks'
     | '/puntpoints'
     | '/referrals'
     | '/refunds'
@@ -1284,6 +1295,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/punt-ai'
+    | '/puntpicks'
     | '/puntpoints'
     | '/referrals'
     | '/refunds'
@@ -1398,6 +1410,7 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   PuntAiRoute: typeof PuntAiRoute
+  PuntpicksRoute: typeof PuntpicksRoute
   PuntpointsRoute: typeof PuntpointsRoute
   ReferralsRoute: typeof ReferralsRoute
   RefundsRoute: typeof RefundsRoute
@@ -1678,6 +1691,13 @@ declare module '@tanstack/react-router' {
       path: '/punt-ai'
       fullPath: '/punt-ai'
       preLoaderRoute: typeof PuntAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/puntpicks': {
+      id: '/puntpicks'
+      path: '/puntpicks'
+      fullPath: '/puntpicks'
+      preLoaderRoute: typeof PuntpicksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/puntpoints': {
@@ -2305,6 +2325,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   PuntAiRoute: PuntAiRoute,
+  PuntpicksRoute: PuntpicksRoute,
   PuntpointsRoute: PuntpointsRoute,
   ReferralsRoute: ReferralsRoute,
   RefundsRoute: RefundsRoute,

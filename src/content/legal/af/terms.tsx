@@ -24,7 +24,7 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 13 Desember 2026 (weergawe 2026-12-13-founding-closed).
+            <strong>Laas bygewerk:</strong> 13 Desember 2026 (weergawe 2026-12-13-puntpicks).
             Konsep wat op hersiening deur 'n prokureur wag.
           </p>
 
@@ -454,7 +454,18 @@ export function TermsAf() {
               kort modelontleding vir komende sokkerwedstryde. Puntr bereken dit uit aangetekende
               uitslae met &apos;n vaste metode, nie KI nie. Die telling wys hoe sterk die uitslae in
               een rigting wys, nie die kans om reg te wees nie. Dit is nie weddenskapwenke of advies
-              nie. [attorney review] [attorney review]
+              nie. [attorney review] [attorney review] PuntPicks is &apos;n PUNT AI-kenmerk wat
+              &apos;n sokkerkeuse opstel vir wedstryde wat jy kies (of Vandag se top 5, of lukrake
+              komende wedstryde) uit aangetekende uitslae en, vir Diep-konsepte, aangehaalde
+              navorsing. Die prys per wedstryd word gewys voordat jy dit laat loop, en jy betaal net
+              wanneer jou konsepte afgelewer is, nooit vir &apos;n mislukte lopie nie.
+              &apos;n Konsep is nie &apos;n keuse nie: niks word geplaas tensy jy dit hersien, jou eie
+              kanse invoer en dit sluit nie, en &apos;n gesluite keuse volg dieselfde reëls,
+              afskopafsnypunt en permanente keuselogboek as enige ander keuse. Gesluite keuses dra
+              &apos;n klein &quot;PuntPicks&quot;-etiket, tel op die ranglyste soos ander keuses, en is
+              nie wedwenke of advies nie. Puntr plaas nooit weddenskappe nie. PuntPicks is tydens
+              &apos;n breek of selfuitsluiting gesluit en is vir lede wat bevestig het hulle is 18 of
+              ouer. [attorney review]
             </p>
           </section>
 

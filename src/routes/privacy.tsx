@@ -285,7 +285,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 13 December 2026 (version 2026-12-13-founding-closed). Draft pending
+          <strong>Last updated:</strong> 13 December 2026 (version 2026-12-13-puntpicks). Draft pending
           attorney review.
         </p>
 
@@ -502,7 +502,12 @@ function Privacy() {
             appear is set by fixed rules on your plan, balance, picks, followed teams and our record
             of credits used, not by an AI. If you unlock a match write-up we record which match you
             unlocked and when; to write it we send only the teams, competition and date to Parallel
-            (or the backup writer), nothing about you. A copy of the chat is also kept in your
+            (or the backup writer), nothing about you. If you use PuntPicks we record each run
+            (which fixtures, Quick or Deep, and the credits used), each draft and whether you
+            locked or skipped it; a locked draft is linked to the pick you made, which is how the
+            small PuntPicks tag is shown. Deep drafts send only the teams, competition and date to
+            Parallel, and the research for a fixture is stored once and shared between members.
+            [attorney review] A copy of the chat is also kept in your
             browser. We check for words that suggest gambling harm and reply with the helpline
             instead of an AI answer. [attorney review]
           </p>

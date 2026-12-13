@@ -107,6 +107,7 @@ export const NAMESPACES = [
   "favourites",
   "standings",
   "slips",
+  "puntpicks",
   "teams",
   "tipster",
   "bookmakers",

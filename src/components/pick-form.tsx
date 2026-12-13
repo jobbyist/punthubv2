@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { useSession } from "@/components/session";
+import { PuntPicksPrompt } from "@/components/puntpicks/puntpicks-prompt";
 import { BuilderPrompt } from "@/components/slips/builder-prompt";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -231,6 +232,9 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
 
   return (
     <>
+      {shared && fixture.sport === "soccer" && (
+        <PuntPicksPrompt placement="after_pick" className="mb-6" />
+      )}
       {shared && fixture.sport === "soccer" && (
         <BuilderPrompt placement="after_pick" fixtureId={fixture.id} className="mb-6" />
       )}

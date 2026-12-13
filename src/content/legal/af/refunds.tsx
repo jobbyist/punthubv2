@@ -56,7 +56,10 @@ export function RefundsAf() {
             terugbetalingsversoek word ingevolge die voorwaardes by betaalpunt en toepaslike
             wetgewing beoordeel. Jou statutêre regte word nie geraak nie. 'n KI-strokielesing
             gebruik 3 krediete slegs wanneer die lesing slaag. &apos;n Wedstrokie-bouer-ontleding
-            gebruik 4 krediete slegs wanneer &apos;n volledige ontleding gelewer word. [attorney
+            gebruik 4 krediete slegs wanneer &apos;n volledige ontleding gelewer word.
+            PuntPicks-krediete word eers afgetrek wanneer jou konsepte afgelewer is; &apos;n
+            lopie wat misluk kos niks. Krediete wat op afgelewerde konsepte bestee is, word nie
+            terugbetaal nie omdat jy hulle nie gesluit het nie. [attorney
             review]
           </p>
         </section>

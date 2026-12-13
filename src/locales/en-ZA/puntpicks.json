@@ -1,0 +1,168 @@
+{
+  "meta": {
+    "title": "PuntPicks | Puntr",
+    "description": "PUNT AI drafts football picks from recorded results and cited research. You review every draft and lock only the ones you want. 18+."
+  },
+  "title": "PuntPicks",
+  "lead": "PUNT AI drafts football picks. You review each one and lock only the ones you want.",
+  "loading": "Loading…",
+  "signIn": "Sign in to draft picks with PUNT AI.",
+  "signInCta": "Sign in",
+  "off": "PuntPicks is not switched on yet.",
+  "blocked": "PuntPicks is not available on your account right now.",
+  "how": {
+    "title": "How PuntPicks works",
+    "lock": "Nothing is placed for you. A draft becomes a pick only when you tap Lock, and a locked pick is final.",
+    "data": "PUNT AI reads recorded results and, for Deep drafts, cited research on the fixture. Only team, competition and date details are used. Nothing about you is sent.",
+    "cost": "Credits are taken only when your drafts are delivered. If a run fails, you pay nothing. Locked picks carry a small PuntPicks tag. Puntr never places bets and gives no staking advice."
+  },
+  "start": {
+    "title": "Choose your drafts",
+    "modeLabel": "Which fixtures",
+    "tierLabel": "How deep",
+    "pick": "Choose up to {{max}} fixtures",
+    "noFixtures": "No upcoming fixtures to draft for right now.",
+    "howMany": "How many fixtures",
+    "working": "Drafting…",
+    "run": "Draft my picks"
+  },
+  "mode": {
+    "selected": {
+      "title": "Pick fixtures",
+      "body": "Choose the fixtures yourself."
+    },
+    "top5": {
+      "title": "Today's top 5",
+      "body": "The five coming fixtures where recorded results point most strongly one way."
+    },
+    "surprise": {
+      "title": "Surprise me",
+      "body": "Random upcoming fixtures.",
+      "note": "Surprise me uses recorded results only (the Quick draft), with no web research."
+    }
+  },
+  "tier": {
+    "quick": {
+      "title": "Quick",
+      "body": "Recorded results, plus research already gathered for the fixture."
+    },
+    "deep": {
+      "title": "Deep",
+      "body": "Fresh cited research on the fixture, shared with other members and reused until kick-off."
+    }
+  },
+  "price": {
+    "each_one": "{{count}} credit a fixture",
+    "each_other": "{{count}} credits a fixture",
+    "pro": "Included in your Puntr Pro fair use for {{count}} fixtures.",
+    "total_one": "{{count}} credit for {{fixtures}} fixtures",
+    "total_other": "{{count}} credits for {{fixtures}} fixtures",
+    "balance_one": "You have {{count}} credit",
+    "balance_other": "You have {{count}} credits",
+    "left_one": "{{count}} fixture left today",
+    "left_other": "{{count}} fixtures left today",
+    "onDelivery": "You are charged only when the drafts are delivered.",
+    "topUp": "Top up credits"
+  },
+  "review": {
+    "title": "Your drafts",
+    "another": "New run",
+    "charged_one": "{{count}} credit used.",
+    "charged_other": "{{count}} credits used.",
+    "downgraded_one": "{{count}} fixture had no fresh research, so it was drafted as Quick and charged at the Quick price.",
+    "downgraded_other": "{{count}} fixtures had no fresh research, so they were drafted as Quick and charged at the Quick price.",
+    "note": "These are drafts from recorded results and cited research, not tips. Enter the odds you see (your own entry, shown as user-submitted) and lock only the ones you want.",
+    "draft": "Draft",
+    "result": "{{team}} to win in 90 minutes",
+    "draw": "A draw",
+    "confidence_one": "Confidence {{count}} of 5",
+    "confidence_other": "Confidence {{count}} of 5",
+    "sources": "Sources",
+    "locked": "Locked as your pick.",
+    "skipped": "Skipped.",
+    "closed": "Kick-off has passed, so this draft can no longer be locked.",
+    "oddsLabel": "Your odds (decimal)",
+    "lock": "Lock this pick",
+    "skip": "Skip",
+    "lockedOne": "Pick locked.",
+    "lockedMany_one": "{{count}} pick locked.",
+    "lockedMany_other": "{{count}} picks locked.",
+    "lockAll_one": "Lock {{count}} pick",
+    "lockAll_other": "Lock all {{count}} picks",
+    "lockAllHint": "Enter your odds on every draft to lock them together."
+  },
+  "reasoning": {
+    "model": "Recent recorded results point this way: {{home}} average {{homeScored}} scored and {{homeConceded}} conceded over {{homePlayed}} games, {{away}} {{awayScored}} and {{awayConceded}} over {{awayPlayed}}.",
+    "research": "Cited research on this fixture points this way.",
+    "agree": "Recorded results and cited research point the same way.",
+    "disagree": "Recorded results and cited research point different ways, so confidence is lower."
+  },
+  "confirm": {
+    "title_one": "Lock {{count}} pick?",
+    "title_other": "Lock {{count}} picks?",
+    "body": "Each pick is posted under your name with the odds you entered. Locked picks are final and cannot be edited or deleted.",
+    "cancel": "Not yet",
+    "go": "Lock them"
+  },
+  "error": {
+    "switched_off": "PuntPicks is not switched on yet.",
+    "unavailable": "Something went wrong. You were not charged.",
+    "age_not_attested": "PuntPicks is for members who have confirmed they are 18 or older.",
+    "account_restricted": "PuntPicks is paused while your account is on a break or restricted.",
+    "no_fixtures": "No upcoming fixtures are open for drafts, or you already have a pick on them.",
+    "no_drafts": "There was not enough data to draft a pick. You were not charged.",
+    "daily_limit": "You have reached today's PuntPicks limit.",
+    "insufficient_credits": "You do not have enough credits for this run.",
+    "fair_use_reached": "You have reached your fair-use limit. Credits can be used instead.",
+    "bad_odds": "Enter your odds as a decimal, for example 2.10.",
+    "kickoff_passed": "Kick-off has passed, so this pick can no longer be locked.",
+    "duplicate": "You already have a pick on this match result.",
+    "not_available": "This draft is no longer available.",
+    "not_signed_in": "Sign in to use PuntPicks."
+  },
+  "prompt": {
+    "aria": "PuntPicks",
+    "match": {
+      "title": "Draft my pick",
+      "body": "PUNT AI drafts a pick for this match. You review it and decide whether to lock it.",
+      "cta": "Draft my pick"
+    },
+    "discover": {
+      "title": "Fill my slate",
+      "body": "Let PUNT AI draft picks for today's top fixtures. You review every draft and lock only the ones you want.",
+      "cta": "Fill my slate"
+    },
+    "after_pick": {
+      "title": "Draft picks for other matches",
+      "body": "Want a starting point for another fixture? PUNT AI drafts it and you decide.",
+      "cta": "Draft more picks"
+    },
+    "punt_ai": {
+      "title": "PuntPicks",
+      "body": "Draft football picks from recorded results and cited research, then lock only the ones you want.",
+      "cta": "Open PuntPicks"
+    }
+  },
+  "admin": {
+    "title": "PuntPicks",
+    "on": "Switched on for eligible members (18+ attested, not on a break).",
+    "off": "Switched off. Members cannot see or use it.",
+    "switchOn": "Switch PuntPicks on",
+    "switchOff": "Switch PuntPicks off",
+    "confirmOn": "Switch PuntPicks on for members? Only do this after the end-to-end check on production passed.",
+    "saved": "Saved.",
+    "saveFailed": "Could not save.",
+    "saveCaps": "Save limits",
+    "maxPerRun": "Fixtures per run",
+    "dailyCap": "Fixtures per member a day",
+    "dailyDeep": "Fresh Deep researches a day (all members)",
+    "stat": {
+      "runs": "Runs this month",
+      "drafts": "Drafts delivered",
+      "locked": "Drafts locked",
+      "researches": "Deep researches",
+      "spend": "Parallel spend / ceiling"
+    },
+    "help": "Deep research uses the parallel-picks budget family (US$10 a month, carved from core). An alert is raised at 80%. PuntPicks closes when PUNT AI is switched off."
+  }
+}

@@ -35,7 +35,7 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 13 December 2026 (version 2026-12-13-founding-closed).
+            <strong>Last Updated:</strong> 13 December 2026 (version 2026-12-13-puntpicks).
             Draft pending attorney review.
           </p>
 
@@ -441,7 +441,17 @@ function Terms() {
               Algorithmic Read and a short model analysis for upcoming football matches. Puntr
               calculates them from recorded results with a fixed method, not AI. The score shows how
               strongly those results point one way, not the chance of being right. They are not
-              betting tips or advice. [attorney review]
+              betting tips or advice. [attorney review] PuntPicks is a PUNT AI feature that drafts a
+              football pick for fixtures you choose (or Today&apos;s top 5, or random upcoming
+              fixtures) from recorded results and, for Deep drafts, cited research. Its price per
+              fixture is shown before you run it, and you are charged only when your drafts are
+              delivered, never for a failed run. A draft is not a pick: nothing is placed unless
+              you review it, enter your own odds and lock it, and a locked pick follows the same
+              rules, kick-off cut-off and permanent pick log as any other pick. Locked picks carry a
+              small &quot;PuntPicks&quot; tag, count on the leaderboards like other picks, and are
+              not betting tips or advice. Puntr never places bets. PuntPicks is closed during a
+              break or self-exclusion and is for members who have confirmed they are 18 or older.
+              [attorney review]
             </p>
           </section>
 

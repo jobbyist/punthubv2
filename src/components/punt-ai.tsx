@@ -27,6 +27,7 @@ import { sponsorFollows } from "@/lib/punt-ai-actions";
 import { PuntAiActions } from "@/components/punt-ai-actions";
 import { PuntAiNotch } from "@/components/punt-ai-notch";
 import { MatchHero, QuickQuestions } from "@/components/punt-ai-quick";
+import { PuntPicksPrompt } from "@/components/puntpicks/puntpicks-prompt";
 import { PuntAiSources } from "@/components/punt-ai-sources";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { puntAiPageMatch, type PuntAiMatch } from "@/lib/punt-ai-events";
@@ -536,6 +537,12 @@ export function PuntAI() {
             <h2 className="text-2xl leading-tight">{t("hero.title")}</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("intro")}</p>
           </div>
+        )}
+        {thread.length === 0 && isSignedIn && ready && (
+          <PuntPicksPrompt
+            placement={match ? "match" : "punt_ai"}
+            fixtureId={match?.id}
+          />
         )}
 
         {!match && ready && <MatchThreads matches={matchThreads(messages)} onOpen={setMatch} />}

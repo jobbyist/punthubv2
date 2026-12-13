@@ -1,10 +1,11 @@
 import { PageArt } from "@/components/motion/page-art";
 import { useTranslation } from "react-i18next";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Bot, FileText, Newspaper, Wrench, ListChecks } from "lucide-react";
+import { ArrowRight, Bot, FileText, Newspaper, Sparkles, Wrench, ListChecks } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
+import { usePuntPicksPublic } from "@/hooks/use-puntpicks-public";
 import { headT } from "@/lib/i18n/head";
 import { getPuntAiStatus } from "@/lib/punt-ai-member.functions";
 import { SLIP_AI_CREDITS } from "@/lib/slips/limits";
@@ -34,6 +35,7 @@ export const Route = createFileRoute("/tools")({
 const TOOLS = [
   { key: "converter", icon: FileText, access: "freeAndPaid" },
   { key: "chat", icon: Bot, access: "paid" },
+  { key: "puntpicks", icon: Sparkles, access: "paid" },
   { key: "builder", icon: ListChecks, access: "soon" },
 ] as const;
 
@@ -50,6 +52,14 @@ function ToolAction({
 }) {
   const { t } = useTranslation("pages");
   if (tool === "builder") return builderOn ? <BetslipBuilder /> : null;
+  if (tool === "puntpicks")
+    return (
+      <Button asChild size="sm">
+        <Link to="/puntpicks">
+          {t("tools.items.puntpicks.cta")} <ArrowRight className="size-4" />
+        </Link>
+      </Button>
+    );
   if (tool === "chat" && !chatOn) return null;
   return (
     <Button asChild size="sm">
@@ -74,6 +84,7 @@ function ToolsPage() {
   const [released, setReleased] = useState(false);
   useEffect(() => setReleased(builderReleased(Date.now())), []);
   const builderOn = released;
+  const puntPicksOn = usePuntPicksPublic();
   return (
     <AppShell>
       <div className="mx-auto max-w-[1100px] py-4 sm:py-8">
@@ -92,7 +103,10 @@ function ToolsPage() {
           <PageArt kind="radar" className="hidden h-44 w-72 shrink-0 md:block" />
         </div>
         <div className="mt-9 grid gap-4 md:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))]">
-          {TOOLS.filter((tool) => tool.key !== "builder" || released).map((tool) => (
+          {TOOLS.filter(
+            (tool) =>
+              (tool.key !== "builder" || released) && (tool.key !== "puntpicks" || puntPicksOn),
+          ).map((tool) => (
             <article
               key={tool.key}
               className="card-surface card-interactive flex h-full flex-col p-5 sm:p-6"
