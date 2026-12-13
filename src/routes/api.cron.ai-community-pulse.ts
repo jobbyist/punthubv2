@@ -119,7 +119,7 @@ export const Route = createFileRoute("/api/cron/ai-community-pulse")({
           .select("persona_key,persona,profile_id")
           .eq("active", true)
           .not("profile_id", "is", null)
-          .order("last_run_at", { ascending: true, nullsFirst: true })
+          .order("persona_key")
           .limit(50);
         const personas = (personaData ?? [])
           .map((p) => ({
@@ -287,13 +287,6 @@ export const Route = createFileRoute("/api/cron/ai-community-pulse")({
             });
           }
         }
-
-        const touched = pairs.map((p) => p.persona.key);
-        if (touched.length)
-          await db
-            .from("synthetic_personas")
-            .update({ last_run_at: now.toISOString() })
-            .in("persona_key", touched);
 
         return Response.json({ ok: true, activity_date: today, hour, runsLeft, ...result });
       },
