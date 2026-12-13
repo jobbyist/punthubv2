@@ -127,7 +127,7 @@ export function AnalyticsDrawer({
         <SheetHeader className="border-b border-border p-5 text-left">
           <div className="flex items-center justify-between gap-2 pr-8">
             <CompetitionBadge name={fixture.competition} />
-            <KickoffPill kickoff={fixture.kickoff_at} status={fixture.status} />
+            <KickoffPill kickoff={fixture.kickoff_at} status={fixture.status} fixtureId={fixture.id} home={fixture.home} away={fixture.away} />
           </div>
           <SheetTitle className="mt-4 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-sm">
             <span className="flex min-w-0 flex-col items-center gap-1.5 text-center">

@@ -1,5 +1,6 @@
 import { OnboardingInsights } from "@/components/admin/onboarding-insights";
 import { DataSyncPanel } from "@/components/admin/data-sync-panel";
+import { LiveScoresPanel } from "@/components/admin/live-scores-panel";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -47,6 +48,7 @@ export function SystemTab() {
 
   return (
     <div className="space-y-5">
+      <LiveScoresPanel />
       <section className={panel}>
         <h2 className="font-display text-lg font-bold">{t("system.status")}</h2>
         <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">

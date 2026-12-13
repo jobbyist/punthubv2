@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 
+import { LiveScoreBadge, useLiveDisplay } from "@/components/live-score";
 import { useNow } from "@/hooks/use-now";
 import { formatShortDay, formatTime, saDayKey } from "@/lib/format";
 import { countdownTo, formatSpan } from "@/lib/picks";
@@ -15,13 +16,30 @@ export function KickoffPill({
   kickoff,
   status,
   className,
+  fixtureId,
+  home,
+  away,
 }: {
   kickoff: string;
   status?: string | undefined;
   className?: string;
+  /** When given, an in-play match shows its live score here, labelled "live, unofficial". */
+  fixtureId?: string | undefined;
+  home?: string | undefined;
+  away?: string | undefined;
 }) {
   const { t } = useTranslation("matchcard");
   const now = useNow();
+  const liveDisplay = useLiveDisplay(fixtureId, status, kickoff);
+
+  if (liveDisplay) {
+    return (
+      <LiveScoreBadge
+        display={liveDisplay}
+        {...(home && away ? { homeName: home, awayName: away } : {})}
+      />
+    );
+  }
 
   if (status === "live") {
     return (
