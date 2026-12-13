@@ -170,5 +170,27 @@
       "spend": "Parallel spend / ceiling"
     },
     "help": "Deep research uses the parallel-picks budget family (US$10 a month, carved from core). An alert is raised at 80%. PuntPicks closes when PUNT AI is switched off."
+  },
+  "new": "New",
+  "promo": {
+    "aria": "PuntPicks",
+    "title": "PUNT AI drafts your picks. You decide which to lock.",
+    "body": "Choose your football fixtures, or take today's top five. PUNT AI drafts a pick for each from recorded results and cited research. You review every draft and lock only the ones you want.",
+    "cta": "Try PuntPicks",
+    "note": "18+. Nothing is placed for you, and Puntr never places bets.",
+    "steps": {
+      "choose": {
+        "title": "Choose fixtures",
+        "body": "Pick them yourself, take today's top five or let us surprise you."
+      },
+      "research": {
+        "title": "PUNT AI drafts",
+        "body": "A draft with confidence, short reasoning and cited sources."
+      },
+      "lock": {
+        "title": "You lock",
+        "body": "A draft becomes a pick only when you tap Lock."
+      }
+    }
   }
 }

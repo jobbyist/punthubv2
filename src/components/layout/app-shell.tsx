@@ -11,6 +11,7 @@ import {
   Swords,
   ReceiptText,
   HeartHandshake,
+  Sparkles,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -24,6 +25,8 @@ import { LiveBadge } from "@/components/live-badge";
 import { Button } from "@/components/ui/button";
 import { sports } from "@/lib/mock-data";
 import { useAsync } from "@/hooks/use-async";
+import { usePuntPicksPublic } from "@/hooks/use-puntpicks-public";
+import { puntPicksIsNew } from "@/lib/puntpicks";
 import { formatUnits } from "@/lib/format";
 import { fetchLiveFixtures } from "@/lib/fixtures";
 import { fetchThisWeeksLeaders } from "@/lib/records";
@@ -53,6 +56,7 @@ const SPORT_KEYS: Record<string, string> = {
 function LeftRail() {
   const { t } = useTranslation("nav");
   const { t: tc } = useTranslation("common");
+  const puntPicksOn = usePuntPicksPublic();
   const [collapsed, setCollapsed] = useState(false);
   const sportName = (name: string) => t(`sport.${SPORT_KEYS[name] ?? "soccer"}`);
   return (
@@ -71,7 +75,7 @@ function LeftRail() {
         </button>
       </div>
       <nav className="space-y-1" aria-label={t("side.navigation")}>
-        {sideNav.map(({ key, to, icon: Icon }) => (
+        {(puntPicksOn ? [{ key: "puntPicks", to: "/puntpicks", icon: Sparkles }, ...sideNav] : sideNav).map(({ key, to, icon: Icon }) => (
           <Link
             key={key}
             to={to}
@@ -82,6 +86,11 @@ function LeftRail() {
           >
             <Icon className="size-[18px] shrink-0 text-muted-foreground transition-transform group-hover:scale-110 group-hover:text-primary" />
             {!collapsed && <span className="flex-1">{t(`side.${key}`)}</span>}
+            {!collapsed && key === "puntPicks" && puntPicksIsNew() && (
+              <span className="bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
+                {t("side.new")}
+              </span>
+            )}
           </Link>
         ))}
       </nav>

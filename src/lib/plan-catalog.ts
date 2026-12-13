@@ -3,6 +3,7 @@
  * here, and plan-catalog.test.ts fails if any entry lacks English or Afrikaans copy, so a raw key such as
  * "pro.f3" can never reach a member again. Copy lives in plans.catalog.
  */
+import { PUNTPICKS_DEFAULTS } from "@/lib/puntpicks";
 import { PUNT_AI_FOUNDING_CREDIT_COST, PUNT_AI_LIVE_CREDIT_COST } from "@/lib/punt-ai.logic";
 import { BUILDER, builderReleased } from "@/lib/slips/builder";
 import { DEEP_STATS_CREDITS, SLIP_AI_CREDITS, SLIP_LIMITS } from "@/lib/slips/limits";
@@ -13,8 +14,16 @@ export const PUNT_AI_CAPS = {
   other: { day: 20, month: 300 },
 } as const;
 
+/**
+ * What a PuntPicks draft costs per fixture. These mirror the `puntpicks_quick` and `puntpicks_deep` rows of
+ * credit_prices, which the database charges from. The PuntPicks screen itself shows the live rows before a run;
+ * if Admin changes a price, change it here in the same release so the Pricing page stays true.
+ */
+export const PUNTPICKS_CREDITS = { quick: 1, deep: 3 } as const;
+
 export const PLAN_FEATURES = [
   "puntAi",
+  "puntPicks",
   "writeup",
   "slipRead",
   "builder",
@@ -46,6 +55,14 @@ const ai = {
 const ENTRIES: Record<PlanFeature, Omit<PlanEntry, "key">> = {
   puntAi: { credits: ai.cost, values: ai },
   writeup: { credits: ai.cost, values: ai },
+  puntPicks: {
+    credits: PUNTPICKS_CREDITS.quick,
+    values: {
+      quick: PUNTPICKS_CREDITS.quick,
+      deep: PUNTPICKS_CREDITS.deep,
+      day: PUNTPICKS_DEFAULTS.dailyFixturesPerMember,
+    },
+  },
   slipRead: {
     credits: SLIP_AI_CREDITS,
     values: { cost: SLIP_AI_CREDITS, paygDay: SLIP_LIMITS.perDay, proDay: SLIP_LIMITS.proAiPerDay },

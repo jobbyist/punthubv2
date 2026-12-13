@@ -947,6 +947,15 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - Fix: `runPuntPicks` now only queues the run. `/api/cron/puntpicks-worker` (nudged at once, plus pg_cron every minute) claims it atomically, drafts fixtures in parallel, and `puntpicks_deliver_as` takes the credits on delivery. The member sees "drafting in the background" with progress and can leave; a bell notification says when the drafts are ready or that nothing was charged. One open run at a time. Migration `20261213130000_puntpicks_background.sql`.
 - Legal: no new collection beyond the existing run and draft records plus one bell notification per run; Terms already cover PuntPicks.
 
+### 13 December 2026: PuntPicks switched on, nav, pricing and banner (Platform Updates, new row)
+
+- [x] Owner approved switching PuntPicks on (13 Dec 2026). Production check: two Deep runs (2 and 5 fixtures) delivered and charged on delivery after the background fix. Migration `20261213150000_puntpicks_on.sql` sets `puntpicks_enabled` true.
+- [x] "New" tag (until 1 Feb 2027, `PUNTPICKS_NEW_UNTIL`) in the desktop Tools menu, mobile menu and side navigation; items show only while PuntPicks is on.
+- [x] Pricing: PuntPicks row in the Pay-As-You-Go and Pro plan lists, from `plan-catalog.ts` (`PUNTPICKS_CREDITS` mirrors `credit_prices`: Quick 1, Deep 3 a fixture; fair use 10 fixtures a day).
+- [x] Branding: `PuntPicksLogo` wordmark and `PuntPicksPromo` banner on the homepage, /pricing and /tools; member prompts carry the wordmark and tag.
+- Legal: nothing new collected or promised; Terms, Privacy and Refunds already cover PuntPicks (`[attorney review]` pending).
+- [ ] Release comms (pop-up, Newsroom article, email draft for screenshot approval) still to do.
+
 ### 13 December 2026: PuntPicks, Job 5 (Platform Updates 1160)
 
 - [x] PuntPicks built (switched off): PUNT AI drafts football picks for chosen fixtures, "Today's top 5" or "Surprise me"; Quick (1 credit a fixture, recorded results plus cached research) and Deep (3 credits a fixture, one shared Parallel Task core run per fixture). Review screen with sources, Lock one, Lock all (with confirm) or skip; locking uses `create_prediction` as the member (odds are the member's own entry). Locked picks carry a small "PuntPicks" tag and count on leaderboards.

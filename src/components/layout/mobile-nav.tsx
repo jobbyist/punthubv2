@@ -31,6 +31,7 @@ import {
   Map,
   Wrench,
   HeartHandshake,
+  Sparkles,
 } from "lucide-react";
 import {
   useCallback,
@@ -45,6 +46,8 @@ import { useTranslation } from "react-i18next";
 
 import { Logo } from "@/components/brand";
 import { LiveBadge } from "@/components/live-badge";
+import { usePuntPicksPublic } from "@/hooks/use-puntpicks-public";
+import { puntPicksIsNew } from "@/lib/puntpicks";
 import { useSession } from "@/components/session";
 import { HELPLINE_DISPLAY } from "@/components/rg-notice";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -280,6 +283,7 @@ function NavLink({
 export function MobileNav() {
   const { t } = useTranslation("nav");
   const { t: tc } = useTranslation("common");
+  const puntPicksOn = usePuntPicksPublic();
   const { isSignedIn, loading: sessionLoading, signOut } = useSession();
   const onboarding = useOnboardingQuiet();
   const navigate = useNavigate();
@@ -479,6 +483,18 @@ export function MobileNav() {
 
               {/* Tools & services */}
               <div className="mt-2 space-y-0.5 border-t border-border pt-3">
+                {puntPicksOn && (
+                  <NavLink
+                    path={path}
+                    onNavigate={close}
+                    to="/puntpicks"
+                    icon={Sparkles}
+                    label={t("mobile.tools.puntPicks")}
+                    {...(puntPicksIsNew()
+                      ? { badge: tc("badge.new"), badgeColor: "bg-primary text-primary-foreground" }
+                      : {})}
+                  />
+                )}
                 <NavLink
                   path={path}
                   onNavigate={close}

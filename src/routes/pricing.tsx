@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { money } from "@/lib/format";
+import { PuntPicksPromo } from "@/components/puntpicks/puntpicks-promo";
 import { useAsync } from "@/hooks/use-async";
 import { getPaymentsStatus } from "@/lib/payments.functions";
 import { headT } from "@/lib/i18n/head";
@@ -52,6 +53,7 @@ function Pricing() {
   return (
     <AppShell>
       <PageHeading art="coins" title={t("title")} subtitle={t("subtitle")} />
+      <PuntPicksPromo className="mb-6" />
 
       <section
         className="puntr-reveal card-surface mb-6 grid gap-5 border-primary/50 p-6 md:grid-cols-[1fr_auto] md:items-center"

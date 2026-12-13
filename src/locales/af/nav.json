@@ -80,7 +80,8 @@
       "tipsterSupport": "Tipster-ondersteuning",
       "newsroom": "Nuuskamer",
       "pricing": "Pryse en krediete",
-      "feedback": "Terugvoer"
+      "feedback": "Terugvoer",
+      "puntPicks": "PuntPicks"
     },
     "direct": {
       "home": "Tuis",
@@ -89,7 +90,8 @@
     },
     "comingSoon": "Kom binnekort",
     "liveMatches": "Regstreekse wedstryde beskikbaar",
-    "inDevelopment": "In ontwikkeling"
+    "inDevelopment": "In ontwikkeling",
+    "new": "Nuut"
   },
   "mobile": {
     "primary": "Hoof",
@@ -113,7 +115,8 @@
       "puntPoints": "PuntPoints",
       "referrals": "Verwysings",
       "fantasyArena": "Fantasie-arena",
-      "brandAmbassadors": "Handelsmerkambassadeurs"
+      "brandAmbassadors": "Handelsmerkambassadeurs",
+      "puntPicks": "PuntPicks"
     },
     "signIn": "Teken aan",
     "roadmap": "Padkaart",
@@ -172,7 +175,9 @@
     "duels": "Duelle",
     "standings": "Tabelle",
     "slips": "Strokies",
-    "tipsterSupport": "Tipster-ondersteuning"
+    "tipsterSupport": "Tipster-ondersteuning",
+    "puntPicks": "PuntPicks",
+    "new": "Nuut"
   },
   "footer": {
     "platform": "Platform",

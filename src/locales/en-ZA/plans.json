@@ -84,6 +84,12 @@
       "name": "WhatsApp notifications",
       "payg": "Not available with credits.",
       "pro": "Coming soon: alerts you choose."
+    },
+    "newTag": "New",
+    "puntPicks": {
+      "name": "PuntPicks drafts (football)",
+      "payg": "{{quick}} credit a fixture for a Quick draft, {{deep}} credits for a Deep draft. Charged only when drafts are delivered. Fair use: {{day}} fixtures a day.",
+      "pro": "Included. Fair use: {{day}} fixtures a day."
     }
   }
 }

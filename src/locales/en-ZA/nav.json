@@ -80,7 +80,8 @@
       "tipsterSupport": "Tipster Support",
       "newsroom": "Newsroom",
       "pricing": "Pricing & Credits",
-      "feedback": "Feedback"
+      "feedback": "Feedback",
+      "puntPicks": "PuntPicks"
     },
     "direct": {
       "home": "Home",
@@ -89,7 +90,8 @@
     },
     "comingSoon": "Coming Soon",
     "liveMatches": "Live matches available",
-    "inDevelopment": "In development"
+    "inDevelopment": "In development",
+    "new": "New"
   },
   "mobile": {
     "primary": "Primary",
@@ -113,7 +115,8 @@
       "fantasyArena": "Fantasy Arena",
       "puntPoints": "PuntPoints",
       "referrals": "Referrals",
-      "brandAmbassadors": "Brand ambassadors"
+      "brandAmbassadors": "Brand ambassadors",
+      "puntPicks": "PuntPicks"
     },
     "signIn": "Sign in",
     "roadmap": "Roadmap",
@@ -172,7 +175,9 @@
     "duels": "Duels",
     "tipsterSupport": "Tipster Support",
     "standings": "Tables",
-    "slips": "Slips"
+    "slips": "Slips",
+    "puntPicks": "PuntPicks",
+    "new": "New"
   },
   "footer": {
     "platform": "Platform",

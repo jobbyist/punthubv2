@@ -33,6 +33,7 @@ import {
   Bug,
   HeartHandshake,
   MessageSquare,
+  Sparkles,
   Star,
   type LucideIcon,
 } from "lucide-react";
@@ -45,6 +46,8 @@ import { useSession } from "@/components/session";
 import { useUserContext } from "@/components/user-context";
 import { UserAvatar } from "@/components/user-avatar";
 import { usePoints } from "@/hooks/use-points";
+import { usePuntPicksPublic } from "@/hooks/use-puntpicks-public";
+import { puntPicksIsNew } from "@/lib/puntpicks";
 import { useAsync } from "@/hooks/use-async";
 import { points as formatPoints } from "@/lib/format";
 import { fetchLiveFixtures } from "@/lib/fixtures";
@@ -104,7 +107,7 @@ function isActive(path: string, to: string) {
   return path === to || (to !== "/" && path.startsWith(to + "/"));
 }
 
-type NavItem = { key: string; to: string; icon: LucideIcon; badge?: boolean };
+type NavItem = { key: string; to: string; icon: LucideIcon; badge?: boolean; puntPicks?: boolean };
 type NavGroup = { key: string; icon: LucideIcon; items: readonly NavItem[]; sports?: boolean };
 
 /** Desktop groups mirror the mobile menu: same destinations, grouped so nothing needs a long "More" list. */
@@ -135,6 +138,7 @@ const NAV_GROUPS: readonly NavGroup[] = [
     key: "tools",
     icon: Wrench,
     items: [
+      { key: "puntPicks", to: "/puntpicks", icon: Sparkles, puntPicks: true },
       { key: "bettingTools", to: "/tools", icon: Wrench },
       { key: "bookmakers", to: "/bookmakers", icon: Building2 },
       { key: "fantasyArena", to: "/fantasy-arena", icon: Target, badge: true },
@@ -172,7 +176,9 @@ function GroupMenu({
   path: string;
   t: (key: string) => string;
 }) {
-  const open = group.items.some((i) => isActive(path, i.to));
+  const puntPicksOn = usePuntPicksPublic();
+  const items = group.items.filter((i) => !i.puntPicks || puntPicksOn);
+  const open = items.some((i) => isActive(path, i.to));
   const itemClass = "cursor-pointer rounded-lg px-3 py-2.5";
   return (
     <DropdownMenu>
@@ -189,7 +195,7 @@ function GroupMenu({
       <DropdownMenuContent align="start" sideOffset={10} className="w-72 rounded-xl p-2 shadow-xl">
         <DropdownMenuLabel>{t(`desktop.groups.${group.key}`)}</DropdownMenuLabel>
         <DropdownMenuSeparator />
-        {group.items.map(({ key, to, icon: Icon, badge }) => (
+        {items.map(({ key, to, icon: Icon, badge, puntPicks }) => (
           <DropdownMenuItem key={key} asChild className={itemClass}>
             <Link to={to} className={isActive(path, to) ? "text-primary" : ""}>
               <Icon className="size-4 text-muted-foreground" />
@@ -197,6 +203,11 @@ function GroupMenu({
               {badge && (
                 <span className="text-[10px] font-bold uppercase tracking-wide text-primary">
                   {t("desktop.inDevelopment")}
+                </span>
+              )}
+              {puntPicks && puntPicksIsNew() && (
+                <span className="bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
+                  {t("desktop.new")}
                 </span>
               )}
               {isActive(path, to) && <span className="size-1.5 rounded-full bg-primary" />}
