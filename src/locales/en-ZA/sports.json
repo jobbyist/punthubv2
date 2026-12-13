@@ -12,12 +12,12 @@
     "competitions": "Competitions we're looking at",
     "markets": "What you'll be able to predict"
   },
-  "whenBody": "{{name}} is planned for week {{weeks}} after launch (Puntr launches on {{launch}}). A sport only switches on once its fixture data and automatic grading are working, so the date can move. The roadmap always shows the current status.",
+  "whenBody": "{{name}} is planned for week {{weeks}} after launch (Puntr launched on {{launch}}). A sport only switches on once its fixture data and automatic grading are working, so the date can move. The roadmap always shows the current status.",
   "whenBodyLive": "{{name}} is live on Puntr now.",
   "cta": {
     "predictions": "See football predictions",
     "roadmap": "See the full roadmap",
-    "join": "Join free as a Founding Member"
+    "join": "Join Puntr free"
   },
   "disclaimer": "Puntr is a prediction and analysis community. Insights are informational and never guarantee an outcome. 18+ only.",
   "others": "Other sports on Puntr",

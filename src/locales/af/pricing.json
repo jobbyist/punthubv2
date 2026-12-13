@@ -1,21 +1,12 @@
 {
   "meta": {
-    "title": "Pryse | Gratis vir stigterslede, betaal soos jy gebruik en Puntr Pro",
+    "title": "Pryse | Gratis om aan te sluit, betaal soos jy gebruik en Puntr Pro",
     "description": "Dit is gratis om by Puntr aan te sluit. Opsionele Betaal-soos-jy-gaan-krediete en Puntr Pro voeg dieper sportontleding, gevorderde tipgewersgereedskap en tipgewer-ondersteuningsekstras by.",
-    "ogTitle": "Puntr se pryse: gratis vir stigterslede",
+    "ogTitle": "Puntr se pryse: gratis om aan te sluit",
     "ogDescription": "Plasings, stemme en die ranglys is altyd gratis."
   },
   "title": "Pryse",
   "subtitle": "Begin gratis. Voeg Betaal-soos-jy-gaan-krediete of Puntr Pro by wanneer jy meer wil hê.",
-  "founding": {
-    "badge": "Nou oop",
-    "title": "Jou plek in die stigtersgemeenskap",
-    "spots": "100 plekke. Geen kaart nodig nie.",
-    "f1": "'n Permanente stigterskenteken, genommer #1 tot #100",
-    "f2": "Volle toegang tot plasings, jou rekord en die weeklikse ranglys vanaf die bekendstelling op 1 Desember 2026",
-    "f3": "30 gratis Betaal-soos-jy-gaan-krediete op die 1ste van elke maand, vanaf 1 Desember 2026. PUNT AI gebruik 3 daarvan per antwoord of wedstrydopsomming.",
-    "cta": "Eis 'n stigtersplek op"
-  },
   "never": "Betaling koop nooit punte, 'n hoër posisie of kwalifikasie vir pryse nie. Kwalifiserende tipgewers kan vrywillige PuntPoints-fooitjies ontvang deur die afsonderlike tipgewer-ondersteuningsprogram.",
   "faq": {
     "title": "Vrae oor pryse",
@@ -68,7 +59,7 @@
     "was": "R1,188 teen R99/maand",
     "saving": "Spaar R889 · 75% minder",
     "fine": "Bespreking is gratis op Puntr. Ons e-pos dan vir jou 'n veilige PayFast-skakel: betaal die R299 binne 48 uur om jou plek te bevestig, anders verval die bespreking en word die plek vrygestel.",
-    "cta": "Skep 'n rekening en bespreek"
+    "cta": "Bespreek jou Jaarpas"
   },
   "referral": {
     "eyebrow": "Verwys en verdien",

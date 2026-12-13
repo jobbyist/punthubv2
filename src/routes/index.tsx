@@ -8,7 +8,6 @@ import { Check, Clock, Lock, Play, ShieldCheck, X as CloseIcon } from "lucide-re
 import { AffiliateBanner, PlatformRail } from "@/components/affiliate";
 import { BadgeMarquee } from "@/components/motion/badge-marquee";
 import { HeroBackdrop } from "@/components/motion/hero-backdrop";
-import { FoundingCounter } from "@/components/founding-counter";
 import { MatchPreview } from "@/components/match-preview";
 import { MatchdayWidget } from "@/components/favourites/matchday-widget";
 import { IllustrativeFixtures } from "@/components/illustrative-panels";
@@ -23,7 +22,6 @@ import { RgNotice } from "@/components/rg-notice";
 import { SHOW_BOOKMAKER_WALL } from "@/lib/flags";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { usePhase } from "@/lib/phase";
 
 import { headT } from "@/lib/i18n/head";
 import { fetchUpcomingFixtures } from "@/lib/fixtures";
@@ -68,13 +66,18 @@ const fade = {
 function Landing() {
   const { t } = useTranslation("home");
   const { t: tc } = useTranslation("common");
-  const { launched } = usePhase();
   const navigate = useNavigate();
   const { next } = Route.useLoaderData();
   const { loading: sessionLoading, isSignedIn } = useSession();
   const [headlineVariant, setHeadlineVariant] = useState<"A" | "B">("A");
   const headlineAssigned = useRef(false);
   const ctx = useUserContext();
+  // Older emails link to /founding#annual-pass; /founding now redirects home, so send that hash on to the pass.
+  useEffect(() => {
+    if (window.location.hash === "#annual-pass") {
+      void navigate({ to: "/pricing", hash: "annual-pass", replace: true });
+    }
+  }, [navigate]);
   useEffect(() => {
     if (sessionLoading || headlineAssigned.current) return;
     headlineAssigned.current = true;
@@ -136,7 +139,7 @@ function Landing() {
           ) : (
             <>
               <p className="mt-4 text-base font-semibold sm:text-lg">
-                {launched ? t("hero.freeLive") : t("hero.free")}
+                {t("hero.free")}
               </p>
               <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-muted-foreground sm:text-base">
                 {t("hero.lede")}
@@ -160,9 +163,7 @@ function Landing() {
                   })
                 }
               >
-                {primary.key === "join" && launched
-                  ? t("hero.cta.joinLive")
-                  : t(`hero.cta.${primary.key}`)}
+                {t(`hero.cta.${primary.key}`)}
               </Link>
             </Button>
             <Button
@@ -191,7 +192,6 @@ function Landing() {
               )}
             </Button>
           </div>
-          {!isSignedIn && <FoundingCounter className="mt-4" />}
           <ul className="mt-9 grid gap-5 sm:grid-cols-3">
             {(
               [

@@ -1,48 +1,4 @@
 {
-  "meta": {
-    "title": "Stigterslede | Puntr",
-    "description": "Sluit aan by Puntr se stigtersgemeenskap. Die eerste 100 lede kry 'n permanente genommerde kenteken en gratis toegang. Bou van dag een af 'n deursigtige sportvoorspellingsrekord. 18+.",
-    "ogTitle": "Puntr: Voorspel wat volgende kom. Bewys jou waarde."
-  },
-  "eyebrow": "Registrasie vir stigterslede is oop",
-  "title1": "Voorspel wat volgende kom.",
-  "title2": "Bewys jou waarde.",
-  "lead": "'n Nuwe standaard vir sportvoorspellings begin by die gemeenskap.",
-  "body": "Wees een van die eerste 100 lede wat Puntr help vorm. Eis jou permanente genommerde stigterskenteken op en kry gratis toegang. Geen kaart nodig nie. Puntr word op {{launch}} bekendgestel.",
-  "cta": "Eis jou stigtersplek op",
-  "how": "Sien hoe dit werk",
-  "dates": {
-    "open": "Stigtersregistrasie",
-    "openValue": "Nou oop",
-    "launch": "Puntr word bekendgestel",
-    "launchValue": "{{date}}"
-  },
-  "perks": {
-    "title": "Jou voordele as stigterslid",
-    "f1": "'n Permanente stigterskenteken, genommer #1 tot #100",
-    "f2": "Volle toegang tot voorspellings, jou rekord en die weeklikse ranglys vanaf die begin op 1 Desember 2026",
-    "f3": "30 gratis Betaal-soos-jy-gaan-krediete op die 1ste van elke maand, vanaf 1 Desember 2026. PUNT AI gebruik 3 daarvan per antwoord of wedstrydopsomming."
-  },
-  "steps": {
-    "title": "Hoe dit werk",
-    "s1": {
-      "title": "Sluit gratis aan",
-      "body": "Skep jou rekening met jou e-pos en bevestig dit met die kode wat ons vir jou stuur. Jy moet 18 of ouer wees."
-    },
-    "s2": {
-      "title": "Staan by jou voorspelling",
-      "body": "Vanaf die bekendstelling op 1 Desember 2026 plaas jy keuses op komende sokkerwedstryde voor die afskop. Elke keuse word gesluit en kan nie gewysig of geskrap word nie."
-    },
-    "s3": {
-      "title": "Bou 'n openbare rekord",
-      "body": "Keuses word outomaties gegradeer, sodat jou rekord vir jou praat."
-    }
-  },
-  "fine": "Puntr is 'n sportvoorspellingsgemeenskap, nie 'n boekmaker nie. Stigterslidmaatskap is gratis en beperk tot die eerste 100 lede.",
-  "last": {
-    "title": "Wees deel van wat volgende kom",
-    "body": "Die eerste 100 plekke is die enigste geleentheid om 'n permanente genommerde stigterskenteken te kry."
-  },
   "pass": {
     "title": "Jaarpas",
     "body": "12 maande Puntr Pro vir 'n eenmalige R299 (standaard Pro is R99 per maand, R1 188 per jaar). Oop vir elke Puntr-lid: die eerste {{spots}} wat voor {{deadline}} bespreek. Die 12 maande word vanaf 14 Desember 2026 getel.",
@@ -65,38 +21,5 @@
     "onboardingTitle": "Nog een ding: die Jaarpas",
     "leftOf": "{{count}}/{{total}} jaarpasse oor",
     "teaser": "Enige Puntr-lid kan een van slegs 20 Jaarlikse Passe bespreek: 12 maande Puntr Pro vir 'n eenmalige R299 in plaas van R1 188 teen die standaard maandelikse tarief. Bespreek gratis op Puntr, tot 31 Desember 2026."
-  },
-  "trust": {
-    "t1": "Gratis om aan te sluit. Geen kaart nodig nie.",
-    "t2": "Elke keuse gesluit en met 'n tydstempel",
-    "t3": "In Suid-Afrika gebou vir sokkeraanhangers"
-  },
-  "faq": {
-    "title": "Vinnige antwoorde",
-    "q1": "Is dit regtig gratis?",
-    "a1": "Ja. Om aan te sluit is gratis en jy het nie 'n kaart nodig nie. Die eerste 100 lede kry die genommerde stigterskenteken.",
-    "q2": "Is Puntr 'n boekmaker?",
-    "a2": "Nee. Puntr is 'n voorspellingsgemeenskap. Jy plaas keuses en bou 'n openbare rekord. Ons neem nie weddenskappe nie.",
-    "q3": "Wanneer word Puntr bekendgestel?",
-    "a3": "Puntr gaan om middernag op 1 Desember 2026 (Dinsdag, Suid-Afrikaanse tyd) aan die gang. Stigterslid-registrasie sluit op daardie oomblik. Betaal-soos-jy-gaan-krediete en Puntr Pro is nou te koop.",
-    "q4": "Wie kan aansluit?",
-    "a4": "Enigiemand in Suid-Afrika wat 18 of ouer is. Jy bevestig jou e-pos voordat jy kan aanteken."
-  },
-  "marqueePick": "Jy het {{team}} in die {{matchup}} gesteun. Sluit hieronder aan om vanaf {{launch}} sulke keuses op jou openbare rekord te maak.",
-  "marqueePickDraw": "Jy het gelykop in die {{matchup}} gekies. Sluit hieronder aan om vanaf {{launch}} sulke keuses op jou openbare rekord te maak.",
-  "giveaway": {
-    "eyebrow": "Prystrekking",
-    "title": "Drie wenners. Drie R500 OTT-bewyse.",
-    "body": "Drie lede ontvang elk 'n R500 OTT-bewys: die twee met die meeste gekwalifiseerde verwysings en een wat lukraak uit die ander geldige inskrywings gekies word. Elke lid kan inskryf, stigterslede ingesluit, deur hul verwysingskakel op 'n Instagram- en/of TikTok-storie te deel.",
-    "eligibility": "Deel jou verwysingskakel op jou storie en registreer jou inskrywing op die Verwysingsblad. Jou inskrywing is geldig sodra ten minste een nuwe lid deur jou skakel aansluit. 18+, een inskrywing per lid. KI-rekeninge en die Puntr-span kan nie inskryf nie.",
-    "closing": "Inskrywings sluit om 23:59 SAST op 14 Desember 2026. Wenners word op 15 Desember 2026 aangekondig.",
-    "cta": "Lees die trekkingsreëls"
-  },
-  "closed": {
-    "eyebrow": "Stigterslid-registrasie is nou gesluit",
-    "body": "Puntr is aan die gang. Die eerste 100 Stigterslede hou die permanente genommerde kentekens. Jy kan steeds gratis aansluit: plaas voorspellings, bou jou openbare rekord en klim die ranglyste. Jaarlikse Pas-besprekings bly oop tot 31 Desember 2026.",
-    "cta": "Sluit gratis by Puntr aan",
-    "openValue": "Gesluit",
-    "launchValue": "Nou aan die gang"
   }
 }

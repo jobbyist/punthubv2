@@ -5,14 +5,14 @@ import { useTranslation } from "react-i18next";
 
 import { useSession } from "@/components/session";
 import type { useMemberWelcome } from "@/hooks/use-member-welcome";
-import { memberGreeting } from "@/lib/member-greeting";
+import { memberGreeting, welcomeBody } from "@/lib/member-greeting";
 import { KickoffPass } from "@/components/onboarding/kickoff-pass";
 import type { QuestCode } from "@/components/onboarding/kickoff-pass";
 import { LiveMatchCard } from "@/components/match/live-match-card";
 import type { DrawerFixture } from "@/components/match/analytics-drawer";
 import { supabase } from "@/integrations/supabase/client";
 import type { FinishedRow, TeamForm } from "@/lib/match/form";
-import { KICKOFF_CODES } from "@/lib/quests";
+import { KICKOFF_CODES, KICKOFF_REFRESH_EVENT } from "@/lib/quests";
 
 type WelcomeFixture = DrawerFixture;
 const db = supabase as unknown as SupabaseClient;
@@ -41,6 +41,7 @@ export function DiscoverFirstTimeWelcome({
   const [completed, setCompleted] = useState<QuestCode[]>([]);
   const [followedTeam, setFollowedTeam] = useState<string | null>(null);
   const [preferredBookmaker, setPreferredBookmaker] = useState<string | null>(null);
+  const [pickCount, setPickCount] = useState<number | null>(null);
   const { t } = useTranslation("quests");
 
   useEffect(() => {
@@ -48,8 +49,22 @@ export function DiscoverFirstTimeWelcome({
     if (!userId) {
       setFirstTime(false);
       setCompleted([]);
+      setPickCount(null);
       return;
     }
+
+    let live = true;
+    const countPicks = () =>
+      void db
+        .from("predictions")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", userId)
+        .then(({ count, error }) => {
+          if (live) setPickCount(error ? null : (count ?? 0));
+        });
+    countPicks();
+    // A pick locked elsewhere in the app fires the Kickoff refresh event: recount so the line stays true.
+    window.addEventListener(KICKOFF_REFRESH_EVENT, countPicks);
 
     void Promise.all([
       db
@@ -83,6 +98,10 @@ export function DiscoverFirstTimeWelcome({
         setFirstTime(done.length < WELCOME_CODES.length);
       })
       .catch(() => setFirstTime(true));
+    return () => {
+      live = false;
+      window.removeEventListener(KICKOFF_REFRESH_EVENT, countPicks);
+    };
   }, [userId]);
 
   const activationComplete =
@@ -100,6 +119,7 @@ export function DiscoverFirstTimeWelcome({
 
   if (!ready || !user || !profile || !firstTime || !welcome.ready || !now) return null;
   const greeting = memberGreeting(welcome.firstVisit, now);
+  const body = welcomeBody(pickCount);
 
   const nextClubFixture = followedTeam
     ? fixtures.find(
@@ -117,9 +137,11 @@ export function DiscoverFirstTimeWelcome({
       <h1 className="mt-2 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
         {t(greeting.title, { name: welcome.name })}
       </h1>
-      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-        {t("welcome.body")}
-      </p>
+      {body && (
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          {t(body.key, { count: body.count })}
+        </p>
+      )}
 
       {nextClubFixture && (
         <div className="mt-5 space-y-3">

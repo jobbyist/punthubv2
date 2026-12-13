@@ -26,8 +26,8 @@
     "all": "All fixtures"
   },
   "gate": {
-    "label": "Create a free account to be ready when predictions open on 1 December 2026.",
-    "values": "Create a free account to see odds and confidence at launch.",
+    "label": "Create a free account to post picks and build your public record.",
+    "values": "Create a free account to see odds and confidence.",
     "valuesAria": "Locked. Create a free account to view."
   },
   "pick": "Make a pick",

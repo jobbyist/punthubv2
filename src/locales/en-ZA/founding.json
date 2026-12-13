@@ -1,48 +1,4 @@
 {
-  "meta": {
-    "title": "Founding Members | Puntr",
-    "description": "Join Puntr’s founding community. The first 100 members receive a permanent numbered badge and free access. Build a transparent sports prediction record from day one. 18+.",
-    "ogTitle": "Puntr: Predict what's next. Prove your worth."
-  },
-  "eyebrow": "Founding Member sign-ups are open",
-  "title1": "Predict what's next.",
-  "title2": "Prove your worth.",
-  "lead": "A new standard for sports predictions starts with the community.",
-  "body": "Be among the first 100 members to help shape Puntr. Claim your permanent numbered Founding badge and get access at no cost. No card needed. Puntr launches on {{launch}}.",
-  "cta": "Claim your Founding spot",
-  "how": "See how it works",
-  "dates": {
-    "open": "Founding sign-ups",
-    "openValue": "Open now",
-    "launch": "Puntr launches",
-    "launchValue": "{{date}}"
-  },
-  "perks": {
-    "title": "Your Founding Member benefits",
-    "f1": "A permanent Founding badge, numbered #1 to #100",
-    "f2": "Full access to posting, your record and the weekly leaderboard from go-live on 1 December 2026",
-    "f3": "30 free Pay-As-You-Go credits on the 1st of every month, from 1 December 2026. PUNT AI uses 3 of them per answer or match write-up."
-  },
-  "steps": {
-    "title": "How it works",
-    "s1": {
-      "title": "Join free",
-      "body": "Create your account with your email and confirm it with the code we send you. You must be 18 or older."
-    },
-    "s2": {
-      "title": "Back your call",
-      "body": "From launch on 1 December 2026, post picks on upcoming football matches before kick-off. Each pick is locked and cannot be edited or deleted."
-    },
-    "s3": {
-      "title": "Build a public record",
-      "body": "Picks will be graded automatically, so your record speaks for you."
-    }
-  },
-  "fine": "Puntr is a sports prediction community, not a bookmaker. Founding Membership is free and limited to the first 100 members.",
-  "last": {
-    "title": "Be part of what's next",
-    "body": "The first 100 places are the only opportunity to receive a permanent numbered Founding badge."
-  },
   "pass": {
     "title": "Annual Pass",
     "body": "12 months of Puntr Pro for a once-off R299 (standard Pro is R99 a month, R1,188 a year). Open to every Puntr member: the first {{spots}} to reserve before {{deadline}}. The 12 months are counted from 14 December 2026.",
@@ -58,45 +14,12 @@
     "emailSent": "Payment instructions sent. Pay by {{until}} (South African time).",
     "resendEmail": "Resend payment instructions",
     "pending": "Your place is reserved until {{until}}. Check your inbox for the secure PayFast payment link and pay within 48 hours.",
-    "paid": "Paid. Your Annual Pass starts when The 12 months are counted from 14 December 2026.",
+    "paid": "Paid. Pro is on now and your 12 months are counted from 14 December 2026.",
     "full": "All {{spots}} places have been claimed.",
     "closed": "This offer closed on {{deadline}}.",
     "error": "We couldn't start your claim just now. Please try again.",
     "onboardingTitle": "One more thing: the Annual Pass",
     "leftOf": "{{count}}/{{total}} Annual Passes remaining",
     "teaser": "Any Puntr member can reserve one of just 20 Annual Passes: 12 months of Puntr Pro for R299 once-off instead of R1,188 at the standard monthly rate. Reserve free on Puntr, until 31 December 2026."
-  },
-  "trust": {
-    "t1": "Free to join. No card needed.",
-    "t2": "Every pick locked and timestamped",
-    "t3": "Built in South Africa for football fans"
-  },
-  "faq": {
-    "title": "Quick answers",
-    "q1": "Is it really free?",
-    "a1": "Yes. Joining is free and you don't need a card. The first 100 members get the numbered Founding badge.",
-    "q2": "Is Puntr a bookmaker?",
-    "a2": "No. Puntr is a prediction community. You post picks and build a public record. We don't take bets.",
-    "q3": "When does Puntr launch?",
-    "a3": "Puntr goes live at midnight on 1 December 2026 (Tuesday, South African time). Founding Member sign-ups close at that moment. Pay-As-You-Go credits and Puntr Pro are on sale now.",
-    "q4": "Who can join?",
-    "a4": "Anyone in South Africa who is 18 or older. You confirm your email before you can sign in."
-  },
-  "marqueePick": "You backed {{team}} in the {{matchup}}. Join below to make calls like this on your public record from {{launch}}.",
-  "marqueePickDraw": "You backed a draw in the {{matchup}}. Join below to make calls like this on your public record from {{launch}}.",
-  "giveaway": {
-    "eyebrow": "Prize draw",
-    "title": "Three winners. Three R500 OTT vouchers.",
-    "body": "Three members will each receive a R500 OTT voucher: the two with the most qualified referrals and one picked at random from the other valid entries. Every member can enter, Founding Members included, by sharing their referral link on an Instagram and/or TikTok story.",
-    "eligibility": "Share your referral link on your story and register your entry on the Referrals page. Your entry is valid once at least one new member joins through your link. 18+, one entry per member. AI accounts and Puntr team members cannot enter.",
-    "closing": "Entries close at 23:59 SAST on 14 December 2026. Winners are announced on 15 December 2026.",
-    "cta": "Read the draw rules"
-  },
-  "closed": {
-    "eyebrow": "Founding Member sign-ups are now closed",
-    "body": "Puntr is live. The first 100 Founding Members hold the permanent numbered badge. You can still join free: post picks, build your public record and climb the leaderboards. Annual Pass reservations stay open until 31 December 2026.",
-    "cta": "Join Puntr free",
-    "openValue": "Closed",
-    "launchValue": "Live now"
   }
 }

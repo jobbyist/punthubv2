@@ -19,7 +19,6 @@
     "menu": "Kieslys",
     "version": "Weergawe 2.0 - © 2026 Puntr",
     "getEarlyAccess": "Sluit gratis aan",
-    "claimFoundingAccess": "Eis stigterstoegang op",
     "desktopNavigation": "Navigasie vir rekenaars",
     "accountMenu": "Rekeningkieslys vir {{username}}",
     "home": "Puntr-tuisblad",
@@ -121,9 +120,9 @@
     "dock": {
       "predictions": "Ontdek",
       "puntPoints": "PuntPoints",
-      "foundingTitle": "Word 'n stigterslid 👀🇿🇦",
-      "foundingMessage": "Eerste 100 plekke · Gratis om te bespreek",
-      "claimSpot": "Eis plek op",
+      "foundingTitle": "Puntr is aan die gang 🇿🇦",
+      "foundingMessage": "Sluit gratis aan · Jaarpas oop tot 31 Des",
+      "claimSpot": "Sluit gratis aan",
       "community": "Gemeenskap",
       "platform": "Platform",
       "flyout": {
@@ -341,10 +340,6 @@
         "title": "Padkaart",
         "sub": "Watter sportsoorte en funksies volgende kom"
       },
-      "founding": {
-        "title": "Word 'n Stigterslid",
-        "sub": "Gratis vroeë toegang vir die eerste lede"
-      },
       "join": {
         "title": "Sluit aan of meld aan",
         "sub": "Gratis rekening, geen kaart nodig nie"
@@ -376,6 +371,10 @@
       "about": {
         "title": "Oor Puntr",
         "sub": "Wie ons is en hoekom ons dit gebou het"
+      },
+      "pricing": {
+        "title": "Pryse en die Jaarpas",
+        "sub": "Gratis om aan te sluit, betaal-soos-jy-gaan-krediete en Puntr Pro"
       }
     }
   }

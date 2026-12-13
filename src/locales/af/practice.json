@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "Oefenmodus | Puntr",
-    "description": "Stigterslede: probeer Puntr met 'n fiktiewe liga, oefenpunte en demo-belonings in Oefenmodus."
+    "description": "Oefenmodus: 'n fiktiewe liga, oefenpunte en demo-belonings vir Stigterslede."
   },
   "badge": "Oefening",
   "eyebrow": "Oefenmodus",
-  "title": "Probeer Puntr voor die bekendstelling.",
+  "title": "Probeer Puntr in Oefenmodus.",
   "lead": "'n Fiktiewe liga speel in minute af, nie weke nie. Plaas keuses, kyk hoe uitslae inkom en sien hoe punte en belonings sal werk. Niks hier is eg nie: die spanne, uitslae en pryse is versin, en oefenpunte het geen waarde nie.",
   "simulated": "Gesimuleer",
   "closed": {
@@ -14,8 +14,8 @@
   },
   "foundingOnly": {
     "title": "Oefenmodus is vir stigterslede",
-    "body": "Eis jou stigtersplek op om Puntr voor die bekendstelling te probeer.",
-    "cta": "Eis jou stigtersplek op"
+    "body": "Oefenmodus is 'n kenmerk vir Stigterslede. Elke lid kan regte keuses op regstreekse wedstryde plaas en 'n openbare rekord bou.",
+    "cta": "Sien vandag se voorspellings"
   },
   "draw": {
     "title": "Drie wenners. Drie R500 OTT-bewyse.",

@@ -14,7 +14,6 @@ function staticEntries(today: string): SitemapEntry[] {
   return [
     // Real public routes only. Add new routes here when they ship.
     { path: "/", changefreq: "daily", priority: "1.0", lastmod: today },
-    { path: "/founding", changefreq: "weekly", priority: "0.9", lastmod: today },
     { path: "/join", changefreq: "monthly", priority: "0.8", lastmod: today },
     { path: "/discover", changefreq: "hourly", priority: "0.9", lastmod: today },
     { path: "/fixtures", changefreq: "hourly", priority: "0.9", lastmod: today },

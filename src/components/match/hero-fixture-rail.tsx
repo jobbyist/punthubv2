@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight, Lock, BrainCircuit } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   Dialog,
   DialogContent,
@@ -69,6 +70,7 @@ export function HeroFixtureRail() {
   const [isFallback, setIsFallback] = useState(true);
   const [paused, setPaused] = useState(false);
   const [index, setIndex] = useState(0);
+  const { t } = useTranslation("match");
   const [reservationOpen, setReservationOpen] = useState(false);
 
   useEffect(() => {
@@ -241,21 +243,17 @@ export function HeroFixtureRail() {
       <Dialog open={reservationOpen} onOpenChange={setReservationOpen}>
         <DialogContent className="max-w-sm rounded-2xl">
           <DialogHeader>
-            <DialogTitle>Get closer to the action</DialogTitle>
-            <DialogDescription>
-              Unlock the full PUNT AI match intelligence experience as a Puntr Founding Member. Join
-              the first 100 members before the platform launch.
-            </DialogDescription>
+            <DialogTitle>{t("heroRail.join.title")}</DialogTitle>
+            <DialogDescription>{t("heroRail.join.body")}</DialogDescription>
           </DialogHeader>
           <div className="rounded-xl border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
-            Founding access is free. No payment is required to reserve your place. 18+ only. Gamble
-            responsibly.
+            {t("heroRail.join.note")}
           </div>
           <Link
             to="/join"
             className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-bold text-primary-foreground hover:bg-primary/90"
           >
-            Reserve my Founding spot
+            {t("heroRail.join.cta")}
           </Link>
         </DialogContent>
       </Dialog>

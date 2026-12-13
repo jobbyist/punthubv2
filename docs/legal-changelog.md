@@ -4,6 +4,12 @@
 - **Pages:** none. `/terms`, `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed (owner instruction: no Terms or Privacy changes for this batch).
 - **Review:** approved by counsel (owner, 13 Dec 2026).
 
+## 13 December 2026: Founding Member sign-ups closed in the product; "Annual Pass" naming (Terms and Privacy 2026-12-13-founding-closed)
+
+- **What changed (owner decision, 13 Dec 2026):** every page, banner and email that invited visitors to become a Founding Member, claim a spot or join the early-access list is removed or reworded. `/founding` redirects home; the Annual Pass reservation is on `/pricing#annual-pass`. The paid "Founding Annual Pass" is called "Annual Pass" everywhere; product, price, dates and entitlements are unchanged. Existing Founding Members keep their numbered badges, monthly credits, Practice Mode and other benefits. The early-access sign-up form is gone, so no new early-access data is collected.
+- **Pages:** `/terms` (EN, AF): the features list says Founding sign-ups closed on 1 December 2026 and existing Founding Members keep their badge and benefits. `/privacy` (EN, AF): the early-access section says the list and Founding sign-ups closed on 1 December 2026 and no new requests are taken; the Founder welcome email is described in the past tense; Afrikaans "Stigters-jaarpas" is now "Jaarpas". `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed (the Founding-spot check in session storage still runs for members with a reserved number; refunds already said "Annual Pass").
+- **Status:** approved by counsel (owner, 13 Dec 2026).
+
 ## 12 December 2026: a sports data feed can confirm a final score (How it works, Results, Sports pages)
 
 - **What changed (owner decision, fast settlement):** a final score may now be confirmed by a structured sports data feed (ESPN's public scoreboard) on its own, when no official or trusted source states a different score and nobody reports the match postponed, abandoned or cancelled. The competition's official site still overrides it; any disagreement still leaves the result pending. Kick-off times and tables keep the official-or-two-sources rule. No personal data is sent to the feed.

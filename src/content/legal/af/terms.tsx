@@ -24,7 +24,7 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 12 Desember 2026 (weergawe 2026-12-12-reward-approval).
+            <strong>Laas bygewerk:</strong> 13 Desember 2026 (weergawe 2026-12-13-founding-closed).
             Konsep wat op hersiening deur 'n prokureur wag.
           </p>
 
@@ -106,7 +106,11 @@ export function TermsAf() {
               </li>
               <li>Outomatiese gradering van afgehandelde voorspellings en 'n weeklikse ranglys</li>
               <li>'n Bladsy om na te gaan dat 'n voorspelling nie verander is nie (/verify)</li>
-              <li>Gratis stigterslidmaatskap vir die eerste 100 lede</li>
+              <li>
+                Stigterslidmaatskap: registrasie het op 1 Desember 2026 gesluit. Lede wat as
+                stigterslede aangesluit het, behou hul genommerde stigterskenteken en die
+                stigterslidvoordele in hierdie Bepalings
+              </li>
               <li>
                 'n Beperkte aanbod vir die Jaarpas: die eerste 20 lede wat dit voor 31 Desember 2026
                 bespreek, kry 12 maande se Puntr Pro vir 'n eenmalige R299, getel vanaf 14 Desember

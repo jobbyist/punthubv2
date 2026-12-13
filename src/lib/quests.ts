@@ -27,17 +27,51 @@ export interface KickoffQuestDefinition {
   code: KickoffQuestCode;
   points: number;
   href: "/teams" | "/fixtures" | "/duels" | "/discover";
+  /** Search params for the action link. The vote quest opens the Live duels: votes are only taken there. */
+  search?: { scope: "live" };
 }
 
 /** The one list of Kickoff Quests, shown on Discover only. Account chores live on /account. Copy: quests.kickoff.quest. */
 export const KICKOFF_QUESTS = [
   { code: "follow_team", points: 100, href: "/teams" },
   { code: "first_prediction", points: 150, href: "/fixtures" },
-  { code: "duel_vote", points: 50, href: "/duels" },
+  // Votes are accepted only on Live duels (accepted, after kick-off); the default Open tab has nothing to vote on.
+  { code: "duel_vote", points: 50, href: "/duels", search: { scope: "live" } },
   { code: "install_pwa", points: 100, href: "/discover" },
 ] as const satisfies readonly KickoffQuestDefinition[];
 
 export const KICKOFF_CODES: readonly string[] = KICKOFF_QUESTS.map((quest) => quest.code);
+
+/** The event that asks the Kickoff Quests to re-check progress (fired after a pick, follow or duel vote). */
+export const KICKOFF_REFRESH_EVENT = "puntr:kickoff:refresh";
+
+type Listenable = Pick<EventTarget, "addEventListener" | "removeEventListener">;
+
+/**
+ * Re-checks Kickoff Quest progress whenever it may have changed: the in-app refresh event, the window regaining
+ * focus, or the page becoming visible again. quest_progress is not on the realtime publication, so an action taken
+ * in another tab, the installed app or before a back-navigation restored the page would otherwise never show.
+ * Returns the unsubscribe function.
+ */
+export function subscribeKickoffRefresh(
+  win: Listenable,
+  doc: Listenable & { visibilityState?: string },
+  onRefresh: () => void,
+): () => void {
+  const onVisible = () => {
+    if (doc.visibilityState === undefined || doc.visibilityState === "visible") onRefresh();
+  };
+  win.addEventListener(KICKOFF_REFRESH_EVENT, onRefresh);
+  win.addEventListener("focus", onRefresh);
+  win.addEventListener("pageshow", onRefresh);
+  doc.addEventListener("visibilitychange", onVisible);
+  return () => {
+    win.removeEventListener(KICKOFF_REFRESH_EVENT, onRefresh);
+    win.removeEventListener("focus", onRefresh);
+    win.removeEventListener("pageshow", onRefresh);
+    doc.removeEventListener("visibilitychange", onVisible);
+  };
+}
 
 export function isKickoffQuest(code: string): code is KickoffQuestCode {
   return KICKOFF_CODES.includes(code);

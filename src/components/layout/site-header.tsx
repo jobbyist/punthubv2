@@ -65,7 +65,6 @@ import { NotificationBell } from "@/components/notification-bell";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SearchTrigger } from "@/components/search/search-trigger";
 import { SiteSearch } from "@/components/search/site-search";
-import { FoundingCounter } from "@/components/founding-counter";
 import { copyInviteLink } from "@/lib/invite";
 import { toast } from "sonner";
 import { analytics } from "@/lib/analytics";
@@ -482,9 +481,6 @@ export function SiteHeader() {
             </DropdownMenu>
           ) : (
             <>
-              <div className="hidden xl:block">
-                <FoundingCounter compact />
-              </div>
               {ctxReady && hasAccount ? (
                 // Someone has signed in on this device before: lead with Sign in, keep Join as the quiet link.
                 <>

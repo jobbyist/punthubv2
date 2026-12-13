@@ -357,8 +357,7 @@ export function MobileNav() {
     !sessionLoading &&
     !isSignedIn &&
     !path.startsWith("/admin") &&
-    path !== "/join" &&
-    path !== "/founding";
+    path !== "/join";
   // Guests on the sign-up and admin screens get no dock, so nothing competes with the form.
   // No dock during sign-up. A new member gets it on Discover and keeps it from there.
   const dockVisible =

@@ -35,7 +35,7 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 12 December 2026 (version 2026-12-12-reward-approval).
+            <strong>Last Updated:</strong> 13 December 2026 (version 2026-12-13-founding-closed).
             Draft pending attorney review.
           </p>
 
@@ -110,7 +110,11 @@ function Terms() {
               </li>
               <li>Automatic grading of settled predictions and a weekly leaderboard</li>
               <li>A page to check that a prediction has not been changed (/verify)</li>
-              <li>Founding Membership for the first 100 members, free</li>
+              <li>
+                Founding Membership: sign-ups closed on 1 December 2026. Members who joined as
+                Founding Members keep their numbered Founding badge and the Founding Member
+                benefits in these Terms
+              </li>
               <li>
                 A limited Annual Pass offer: the first 20 members to reserve it before 31 December
                 2026 get 12 months of Puntr Pro for a once-off R299, counted from 14 December 2026

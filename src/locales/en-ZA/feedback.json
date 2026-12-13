@@ -8,7 +8,7 @@
   "title1": "Help shape Puntr.",
   "title2": "Three winners. Three R500 OTT vouchers.",
   "lead": "A few quick questions, one at a time. Your answers decide what we build next.",
-  "signIn": "Sign in or join free to take the Founding Member survey.",
+  "signIn": "Sign in to take the Founding Member survey.",
   "signInCta": "Join free",
   "done": "Thank you. Your feedback has been received.",
   "doneDraw": "You are entered into the draw for one of three R500 OTT vouchers.",
@@ -42,8 +42,8 @@
   "sending": "Sending",
   "error": "We could not save your feedback. Please try again.",
   "pickRating": "Please choose a rating.",
-  "membersOnly": "This survey is for Founding Members only. Claim your Founding spot to take part.",
-  "membersOnlyCta": "Become a Founding Member",
+  "membersOnly": "This survey is for Founding Members. You can still enter the prize draw by sharing your referral link.",
+  "membersOnlyCta": "See how to enter",
   "start": "Let's go",
   "next": "Next",
   "back": "Back",
@@ -147,7 +147,7 @@
     "title": "The Annual Pass",
     "body": "12 months of Puntr Pro for a once-off R299, instead of R1,188 on R99 a month. You save R889. Your 12 months are counted from 14 December 2026, with Pro already on once you have paid, and it does not renew automatically.",
     "note": "A prepaid membership, not an investment. Open to every member: reserve one of 20 places and complete the R299 PayFast payment within 48 hours. Reservations close 31 December 2026.",
-    "cta": "See the Founding offer"
+    "cta": "See the Annual Pass"
   },
   "drawRules": {
     "title": "Three R500 OTT voucher draw: rules",

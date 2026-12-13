@@ -14,7 +14,7 @@
   "email": {
     "title": "E-pos",
     "confirmed": "E-pos bevestig",
-    "why": "Bevestiging bewys dat hierdie adres aan jou behoort. Jy het dit nodig om keuses op die voer en die ranglys te plaas, en om jou rekening herwinbaar te hou. Lede met vroeë toegang het dit ook nodig om 'n stigtersplek op te eis.",
+    "why": "Bevestiging bewys dat hierdie adres aan jou behoort. Jy het dit nodig om keuses op die voer en die ranglys te plaas, en om jou rekening herwinbaar te hou.",
     "send": "Stuur vir my 'n bevestigingskode",
     "sent": "Ons het 'n 6-syferkode gestuur. Dit kan 'n minuut neem.",
     "resend": "Stuur 'n nuwe kode",

@@ -12,12 +12,12 @@
     "competitions": "Kompetisies waarna ons kyk",
     "markets": "Wat jy sal kan voorspel"
   },
-  "whenBody": "{{name}} word vir week {{weeks}} ná die bekendstelling beplan (Puntr word op {{launch}} bekendgestel). 'n Sport word eers aangeskakel sodra sy wedstryddata en outomatiese gradering werk, dus kan die datum skuif. Die padkaart wys altyd die huidige status.",
+  "whenBody": "{{name}} word vir week {{weeks}} ná die bekendstelling beplan (Puntr is op {{launch}} bekendgestel). 'n Sport word eers aangeskakel sodra sy wedstryddata en outomatiese gradering werk, dus kan die datum skuif. Die padkaart wys altyd die huidige status.",
   "whenBodyLive": "{{name}} is nou regstreeks op Puntr.",
   "cta": {
     "predictions": "Sien sokkervoorspellings",
     "roadmap": "Sien die volledige padkaart",
-    "join": "Sluit gratis aan as stigterslid"
+    "join": "Sluit gratis by Puntr aan"
   },
   "disclaimer": "Puntr is 'n voorspellings- en ontledingsgemeenskap. Insigte is vir inligting en waarborg nooit 'n uitkoms nie. Slegs 18+.",
   "others": "Ander sportsoorte op Puntr",

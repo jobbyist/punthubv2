@@ -119,7 +119,9 @@
       "morning": "Good morning",
       "afternoon": "Good afternoon",
       "evening": "Good evening"
-    }
+    },
+    "bodyPicks_one": "You have locked {{count}} pick. Keep going to climb the leaderboard.",
+    "bodyPicks_other": "You have locked {{count}} picks. Keep going to climb the leaderboard."
   },
   "kickoffOnDiscover": "Your Kickoff Quests are on Discover"
 }

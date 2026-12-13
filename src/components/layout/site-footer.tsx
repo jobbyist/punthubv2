@@ -92,10 +92,10 @@ export function SiteFooter() {
     return () => clearInterval(interval);
   }, []);
 
-  // Mirrors MobileNav: the dock shows for everyone except guests on /join and /admin; guests also get the founding row.
+  // Mirrors MobileNav: the dock shows for everyone except guests on /join and /admin; guests also get the join row.
   const dockVisible = isSignedIn || (path !== "/join" && !path.startsWith("/admin"));
   const guestBarVisible =
-    !isSignedIn && !path.startsWith("/admin") && path !== "/join" && path !== "/founding";
+    !isSignedIn && !path.startsWith("/admin") && path !== "/join";
 
   return (
     <footer

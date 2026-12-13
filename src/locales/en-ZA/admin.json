@@ -804,7 +804,7 @@
     "body": "Appears in the bell for signed-in members, live for anyone online. Use it for updates, reminders and announcements. For email, use Users > Message members.",
     "titleField": "Title (max 140 characters)",
     "messageField": "Message (max 400 characters)",
-    "linkField": "Link (optional): /founding, /practice or a full https:// address",
+    "linkField": "Link (optional): /pricing, /practice or a full https:// address",
     "category": "Category",
     "audience": "Who gets it",
     "aud": {
@@ -841,7 +841,7 @@
     "popupHint": "0 shows it in the bell only. Otherwise each member also sees it once as a short pop-up. Use it for new features and relevant platform updates, and send the matching email from Emails."
   },
   "pass": {
-    "title": "Founding Annual Pass",
+    "title": "Annual Pass",
     "body": "20 passes in total. PayFast holds, paid passes and bank transfers all count toward the cap. The public counter updates within a minute.",
     "remaining": "{{remaining}}/{{cap}} passes available",
     "open": "Offer open until 30 November 2026, 23:59 SAST.",

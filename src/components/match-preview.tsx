@@ -42,8 +42,8 @@ const BAR_SPRING = { type: "spring", stiffness: 120, damping: 14 } as const;
 
 /**
  * Marquee Matchup card on the home page. ILLUSTRATIVE ONLY: every number is a sample (lib/marquee-matchups.ts) and
- * nothing tapped here is stored. Guests who tap an outcome get the Founding Member prompt; the CTA carries the pick to
- * /founding in router history state (no cookie or browser storage).
+ * nothing tapped here is stored. Guests who tap an outcome get a prompt to join Puntr free; the pick is not carried
+ * anywhere (no cookie, browser storage or router state).
  *
  * Hydration: server and first client render always show the Soweto Derby; auto-rotation starts only after mount, never
  * with prefers-reduced-motion, and stops for good once the visitor picks a rivalry or an outcome.
@@ -396,11 +396,7 @@ export function MatchPreview() {
           <DialogFooter className="mt-2 sm:flex-col">
             <Button asChild className="h-12 w-full text-sm font-bold">
               <Link
-                to="/founding"
-                state={(prev) => ({
-                  ...prev,
-                  marqueePick: { matchup: dialogMatchupName, team: dialogTeam },
-                })}
+                to="/join"
                 onClick={() => setDialogPick(null)}
               >
                 {t("matchups.dialog.cta")} <ArrowRight className="ml-2 size-4" />

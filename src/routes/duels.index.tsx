@@ -15,7 +15,12 @@ import { fetchUpcomingFixtures, type UpcomingFixture } from "@/lib/fixtures";
 import { headT } from "@/lib/i18n/head";
 import { fetchDuels, type DuelScope, type DuelSummary } from "@/lib/duels-data";
 
+const SCOPES: readonly DuelScope[] = ["open", "live", "settled", "mine"];
+
 export const Route = createFileRoute("/duels/")({
+  // ?scope=live opens a tab directly (the Kickoff Quest "Vote" button lands on Live duels, where votes are taken).
+  validateSearch: (search: Record<string, unknown>): { scope?: DuelScope } =>
+    SCOPES.includes(search["scope"] as DuelScope) ? { scope: search["scope"] as DuelScope } : {},
   loader: async () => {
     try {
       return { fixtures: await fetchUpcomingFixtures({ days: 14, limit: 200 }) };
@@ -43,7 +48,12 @@ function DuelsHub() {
   const { t } = useTranslation("duels");
   const { user } = useSession();
   const { fixtures } = Route.useLoaderData();
-  const [scope, setScope] = useState<DuelScope>("open");
+  const { scope: initialScope } = Route.useSearch();
+  const [scope, setScope] = useState<DuelScope>(initialScope ?? "open");
+  // The router can keep this page mounted while only the search changes (e.g. the Kickoff Quest's Vote button).
+  useEffect(() => {
+    if (initialScope) setScope(initialScope);
+  }, [initialScope]);
   const [duels, setDuels] = useState<DuelSummary[] | null>(null);
   const [failed, setFailed] = useState(false);
 
