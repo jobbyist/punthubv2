@@ -1039,6 +1039,8 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [x] Test `analytics-events.test.ts`: names, allow-list keys, category rules, every event fired in `src`.
 - [x] Legal: no page changes; changelog entry `[attorney review]`. No member email or notification.
 
+## Job 9 (13 Dec 2026): engagement notifications (Platform Updates 1190)
+Optional live goal and full-time alerts (opt-in, off by default, consent `live_score_alerts`, 6 a day, "live, unofficial", Admin switch OFF); email send budget with an Admin alert at 80 percent and priority deferral; three email drafts awaiting owner approval; Newsroom draft; privacy row. Details: `docs/ENGAGEMENT_NOTIFICATIONS.md`.
 ## 13 December 2026: Mini-Leagues, PuntPoints v2 and Good Sport moved to March (Platform Updates 1210 to 1277)
 - [x] Owner approvals (13 Dec): Mini-Leagues scoring (3 points per correct pick, +1 upset at odds 2.50+), name "Mini-Leagues", 30-member cap; PuntPoints v2 numbers, existing balances untouched; Good Sport premiere "March 2027" (no day yet); NO PUNT INTENDED Vol. 1 publishes Fri 18 Dec; the 50 AI profiles stay as they are.
 - [x] Mini-Leagues 1 (migration `20261213220000_mini_leagues_1.sql`, applied): `leagues`, `league_members`, `league_join_events`, RPCs `create_league`, `join_league`, `leave_league`, `league_preview`, `regenerate_invite`, `league_standings`; RLS on all three tables; AI profiles blocked from leagues by trigger; 18+ attested, not on a break, 3 leagues per member, 30 members per league.

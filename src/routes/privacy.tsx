@@ -182,6 +182,13 @@ const PURPOSES: [string, string, string, string][] = [
   ],
 
   [
+    "Live goal and full-time alerts (optional, off by default)",
+    "Your choice to receive them, the consent record for it, and which of your ungraded picks or followed teams a live match relates to (read only to decide whether to alert you). An alert carries the match, a live score and minute: no private account or betting data. A push service delivers it, as with other push notifications. At most 6 a day, and your quiet hours apply.",
+    "Your explicit consent, recorded when you switch it on in Account settings. You can withdraw it there at any time.",
+    "The consent record is kept as proof of your choice. The alert is kept in your notifications like other service notices [attorney review]. Live scores are third-party, unofficial and never decide a result.",
+  ],
+
+  [
     "Public pick record",
     "Your picks, odds, results, a hash of each pick, any correction made to a result with the reason, and, where one existed, the market reference price when you posted and whether your odds were marked unverified (shown with the pick)",
     "Legitimate interest: a verifiable, permanent track record",
@@ -291,7 +298,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 14 December 2026 (version 2026-12-14-mini-leagues). Draft pending
+          <strong>Last updated:</strong> 14 December 2026 (version 2026-12-14-mini-leagues; live alerts row version 2026-12-13-live-alerts). Draft pending
           attorney review.
         </p>
 

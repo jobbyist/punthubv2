@@ -12,6 +12,7 @@ legal pages in the same PR. The owner and counsel approve afterwards, so each ch
 | Two-factor, email confirmation | §3 | §3, data table (security) | | |
 | Betting slips (upload, OCR, AI reading, slip images) | §6 Betting slips | Data table "Betting slips", §6 processors (Gemini fallback) | | `docs/BETTING_SLIPS.md` |
 | Live scores (display-only scores for matches in play; ESPN primary, API-Sports secondary and off) | None (on-screen "live, unofficial" disclaimer only) | None (no personal data; feed requests carry a league and a date) | None | `docs/legal-changelog.md` (13 Dec 2026) `[attorney review]` |
+| Optional live goal and full-time alerts (opt-in push, off by default, 6 a day) | None | `/privacy` (Live goal and full-time alerts row) | None | `docs/legal-changelog.md` (13 Dec 2026) `[attorney review]` |
 | PuntPicks (PUNT AI drafts picks; runs, drafts, assisted tag; Parallel research for Deep) | PUNT AI clause (PuntPicks paragraph) | PUNT AI data section (runs, drafts, shared research) | None (no new cookie or tracker) | `/refunds` (credits on delivery); `docs/PARALLEL_ARCHITECTURE.md` (parallel-picks family) |
 | New data field on a profile or table | | Data table in §2 | | `docs/privacy/README.md` data map |
 | New processor or third-party service | §5 payment processing | §6 processors and payment data table | Cookies if it sets any | PayFast by Network current; Ozow planned, not integrated |

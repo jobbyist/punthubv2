@@ -236,5 +236,18 @@
       "units": "Eenhede",
       "roi": "ROI"
     }
+  },
+  "liveAlerts": {
+    "title": "Lewendige doel- en eindfluitjie-waarskuwings",
+    "body": "Kry ’n stootkennisgewing wanneer ’n doel getel word of ’n wedstryd eindig, net vir wedstryde waar jy ’n ongegradeerde voorspelling het of ’n span volg. Tellings is lewendig en nie amptelik nie, kan vertraag of reggestel word, en is nie die amptelike uitslag nie. Voorspellings word net vanaf die geverifieerde uitslag gegradeer. Standaard af, hoogstens 6 waarskuwings per dag.",
+    "toggle": "Stuur my lewendige doel- en eindfluitjie-waarskuwings",
+    "consentNote": "Deur dit aan te skakel stem jy in tot lewendige telling-stootwaarskuwings. Jy kan dit enige tyd hier afskakel.",
+    "needPush": "Skakel eers stootkennisgewings hierbo aan.",
+    "saved": "Lewendige waarskuwing-instelling gestoor.",
+    "error": "Kon nie die lewendige waarskuwing-instelling stoor nie.",
+    "goalTitle": "Doel (lewendig, nie amptelik): {{home}} {{homeScore}}–{{awayScore}} {{away}}",
+    "goalBody": "{{minute}} · Lewendige telling, nie amptelik nie. Nie die amptelike uitslag nie. 18+ · 0800 006 008",
+    "fullTimeTitle": "Eindfluitjie (lewendig, nie amptelik): {{home}} {{homeScore}}–{{awayScore}} {{away}}",
+    "fullTimeBody": "Lewendige telling, nie amptelik nie. Voorspellings word eers gegradeer sodra die finale uitslag geverifieer is. 18+ · 0800 006 008"
   }
 }

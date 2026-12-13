@@ -25,6 +25,7 @@ export function LiveScoresPanel() {
   const [settings, setSettings] = useState<{
     enabled: boolean;
     apisports_display_enabled: boolean;
+    alerts_enabled: boolean;
   } | null>(null);
   const [health, setHealth] = useState<Health[]>([]);
   const [rows, setRows] = useState<number | null>(null);
@@ -34,7 +35,7 @@ export function LiveScoresPanel() {
     const [s, h, r] = await Promise.all([
       supabase
         .from("live_score_settings" as never)
-        .select("enabled, apisports_display_enabled")
+        .select("enabled, apisports_display_enabled, alerts_enabled")
         .eq("id", true)
         .maybeSingle(),
       supabase
@@ -44,7 +45,7 @@ export function LiveScoresPanel() {
       supabase.from("live_scores" as never).select("fixture_id", { count: "exact", head: true }),
     ]);
     setSettings(
-      (s.data as typeof settings) ?? { enabled: false, apisports_display_enabled: false },
+      (s.data as typeof settings) ?? { enabled: false, apisports_display_enabled: false, alerts_enabled: false },
     );
     setHealth((h.data ?? []) as unknown as Health[]);
     setRows(r.count ?? 0);
@@ -109,6 +110,20 @@ export function LiveScoresPanel() {
             disabled={saving}
             onCheckedChange={(v) => void save({ apisports_display_enabled: v })}
             aria-label={t("liveScores.secondary")}
+          />
+        </label>
+        <label className="flex items-center justify-between gap-3 border border-border p-3 text-sm">
+          <span>
+            <span className="font-semibold">{t("liveScores.alerts")}</span>
+            <span className="block text-xs text-muted-foreground">
+              {t("liveScores.alertsHint")}
+            </span>
+          </span>
+          <Switch
+            checked={settings.alerts_enabled}
+            disabled={saving || !settings.enabled}
+            onCheckedChange={(v) => void save({ alerts_enabled: v })}
+            aria-label={t("liveScores.alerts")}
           />
         </label>
       </div>

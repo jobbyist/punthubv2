@@ -1134,7 +1134,9 @@
     "polled": "Fixtures polled last run: {{count}}",
     "never": "never",
     "saved": "Saved",
-    "saveFailed": "Could not save"
+    "saveFailed": "Could not save",
+    "alerts": "Goal and full-time alerts",
+    "alertsHint": "Off by default. Lets members who opted in get a live, unofficial push alert. Needs live scores on."
   },
   "growth": {
     "title": "Mini-Leagues & Growth",
