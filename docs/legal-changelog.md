@@ -1,3 +1,9 @@
+## 14 December 2026 (addendum): giveaway entries need a verified identity; public Festive League (no page changes) `[attorney review]`
+
+- **What changed (owner, 13 Dec 2026):** monthly giveaway entries (and the league-size count behind the weighted entries) only count members whose identity check is Approved (the existing manual ID check, document deleted after review). Admin can switch this off per giveaway. A public Festive League (26 Dec 2026 to 7 Jan 2027, no prize) can be created in admin and shared by link; members see each other's username and results, including strangers.
+- **Pages:** no page changes yet. `/privacy` and `/terms` should say public leagues show username and results to other members, and the giveaway rules must mention the identity check before the giveaway opens `[attorney review]`.
+- **Review `[attorney review]`:** identity check as a condition of a free giveaway (POPIA minimisation: we keep only the approved flag and over-18 result, not the document); public-league visibility wording.
+
 ## 14 December 2026: Admin "Mini-Leagues & Growth" hub and weighted-entry monthly giveaway design (no page changes, giveaway NOT live) `[attorney review]`
 
 - **What changed:** an admin-only tab tracks league health, the 180-day plan, attorney review items and a monthly OTT voucher giveaway (Puntr-funded, up to R250). Nothing about the giveaway is shown to members: it cannot be approved, opened or drawn until its linked attorney review item is set to Approved (enforced in the database). No new member data is collected; entries are computed from existing picks and league membership.

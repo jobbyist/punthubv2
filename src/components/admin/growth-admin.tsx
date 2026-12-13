@@ -56,6 +56,7 @@ type Giveaway = {
   tier2_members: number;
   tier3_members: number;
   legal_item_id: string | null;
+  require_verified: boolean;
   note: string | null;
 };
 type LeagueRow = {
@@ -196,79 +197,156 @@ function Leagues() {
 
   if (!data) return <Loading failed={failed} />;
   return (
+    <>
+      <PublicLeagueForm onCreated={() => setTick((n) => n + 1)} />
+      <section className={panel}>
+        {data.length === 0 ? (
+          <p className="text-sm text-muted-foreground">{t("growth.noLeagues")}</p>
+        ) : (
+          <ul className="divide-y divide-border text-sm">
+            {data.map((l) => (
+              <li key={l.id} className="py-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="font-semibold">
+                      {l.name}
+                      {l.archived_at ? ` · ${t("growth.archived")}` : ""}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      @{l.captain ?? "?"} · {t("growth.leaguesCol.members")}: {l.members} ·{" "}
+                      {formatDateTime(l.created_at)} · /l/{l.invite_code}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => setOpen(open === l.id ? null : l.id)}
+                    >
+                      {open === l.id ? t("growth.hideMembers") : t("growth.viewMembers")}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => act("admin_league_regenerate_invite", { p_league: l.id })}
+                    >
+                      {t("growth.newInvite")}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() =>
+                        act("admin_league_set_archived", {
+                          p_league: l.id,
+                          p_archived: !l.archived_at,
+                        })
+                      }
+                    >
+                      {l.archived_at ? t("growth.unarchive") : t("growth.archive")}
+                    </Button>
+                  </div>
+                </div>
+                {open === l.id && (
+                  <ul className="mt-2 space-y-1 border-l border-border pl-3">
+                    {(members.data ?? []).map((m) => (
+                      <li key={m.user_id} className="flex items-center justify-between gap-2">
+                        <span>
+                          @{m.username}{" "}
+                          <span className="text-xs text-muted-foreground">{m.role}</span>
+                        </span>
+                        {m.role !== "captain" && (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() =>
+                              act("admin_league_remove_member", {
+                                p_league: l.id,
+                                p_user: m.user_id,
+                              })
+                            }
+                          >
+                            {t("growth.removeMember")}
+                          </Button>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </>
+  );
+}
+
+function PublicLeagueForm({ onCreated }: { onCreated: () => void }) {
+  const { t } = useTranslation("admin");
+  const [name, setName] = useState("Puntr Festive League");
+  const [start, setStart] = useState("2026-12-26");
+  const [end, setEnd] = useState("2027-01-07");
+  const [max, setMax] = useState("2000");
+  const [code, setCode] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function create() {
+    setBusy(true);
+    try {
+      const c = await rpc<string>("admin_create_public_league", {
+        p_name: name,
+        p_season: "festive-2026",
+        p_starts: `${start}T00:00:00+02:00`,
+        p_ends: `${end}T23:59:59+02:00`,
+        p_max: Number(max) || 2000,
+      });
+      setCode(c);
+      onCreated();
+    } catch (e) {
+      console.error("public league", e);
+      toast.error(t("growth.pub.error"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
     <section className={panel}>
-      {data.length === 0 ? (
-        <p className="text-sm text-muted-foreground">{t("growth.noLeagues")}</p>
-      ) : (
-        <ul className="divide-y divide-border text-sm">
-          {data.map((l) => (
-            <li key={l.id} className="py-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <p className="font-semibold">
-                    {l.name}
-                    {l.archived_at ? ` · ${t("growth.archived")}` : ""}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    @{l.captain ?? "?"} · {t("growth.leaguesCol.members")}: {l.members} ·{" "}
-                    {formatDateTime(l.created_at)} · /l/{l.invite_code}
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => setOpen(open === l.id ? null : l.id)}
-                  >
-                    {open === l.id ? t("growth.hideMembers") : t("growth.viewMembers")}
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => act("admin_league_regenerate_invite", { p_league: l.id })}
-                  >
-                    {t("growth.newInvite")}
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() =>
-                      act("admin_league_set_archived", {
-                        p_league: l.id,
-                        p_archived: !l.archived_at,
-                      })
-                    }
-                  >
-                    {l.archived_at ? t("growth.unarchive") : t("growth.archive")}
-                  </Button>
-                </div>
-              </div>
-              {open === l.id && (
-                <ul className="mt-2 space-y-1 border-l border-border pl-3">
-                  {(members.data ?? []).map((m) => (
-                    <li key={m.user_id} className="flex items-center justify-between gap-2">
-                      <span>
-                        @{m.username}{" "}
-                        <span className="text-xs text-muted-foreground">{m.role}</span>
-                      </span>
-                      {m.role !== "captain" && (
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          onClick={() =>
-                            act("admin_league_remove_member", { p_league: l.id, p_user: m.user_id })
-                          }
-                        >
-                          {t("growth.removeMember")}
-                        </Button>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ul>
+      <h3 className="text-base">{t("growth.pub.title")}</h3>
+      <p className="mt-1 text-sm text-muted-foreground">{t("growth.pub.body")}</p>
+      <div className="mt-3 grid gap-2 sm:grid-cols-4">
+        <Input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          maxLength={30}
+          aria-label={t("growth.pub.name")}
+        />
+        <Input
+          type="date"
+          value={start}
+          onChange={(e) => setStart(e.target.value)}
+          aria-label={t("growth.pub.start")}
+        />
+        <Input
+          type="date"
+          value={end}
+          onChange={(e) => setEnd(e.target.value)}
+          aria-label={t("growth.pub.end")}
+        />
+        <Input
+          type="number"
+          value={max}
+          onChange={(e) => setMax(e.target.value)}
+          aria-label={t("growth.pub.max")}
+        />
+      </div>
+      <Button className="mt-3" disabled={busy || name.trim().length < 3} onClick={create}>
+        {t("growth.pub.create")}
+      </Button>
+      {code && (
+        <p className="mt-3 text-sm font-semibold" role="status">
+          {t("growth.pub.created")} https://puntr.co.za/l/{code}
+        </p>
       )}
     </section>
   );
@@ -524,8 +602,75 @@ function Giveaways() {
           </div>
         )}
       </section>
+      {gv.status !== "drawn" && <GiveawaySettings gv={gv} onSaved={() => setTick((n) => n + 1)} />}
       <GiveawayEntries gv={gv} approved={approved} onChange={() => setTick((n) => n + 1)} />
     </div>
+  );
+}
+
+function GiveawaySettings({ gv, onSaved }: { gv: Giveaway; onSaved: () => void }) {
+  const { t } = useTranslation("admin");
+  const [minPicks, setMinPicks] = useState(String(gv.min_picks));
+  const [t2, setT2] = useState(String(gv.tier2_members));
+  const [t3, setT3] = useState(String(gv.tier3_members));
+  const [verified, setVerified] = useState(gv.require_verified);
+
+  async function save() {
+    const { error } = await db
+      .from("giveaways")
+      .update({
+        min_picks: Math.min(200, Math.max(3, Number(minPicks) || 15)),
+        tier2_members: Math.max(4, Number(t2) || 8),
+        tier3_members: Math.max(4, Number(t3) || 15),
+        require_verified: verified,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", gv.id);
+    if (error) {
+      console.error("giveaway rules", error);
+      toast.error(t("growth.saveError"));
+    } else {
+      toast.success(t("growth.saved"));
+      onSaved();
+    }
+  }
+
+  return (
+    <section className={panel}>
+      <h3 className="text-base">{t("growth.gv.settings.title")}</h3>
+      <div className="mt-3 grid gap-2 sm:grid-cols-3">
+        <label className="text-sm">
+          <span className={label}>{t("growth.gv.minPicks")}</span>
+          <Input type="number" value={minPicks} onChange={(e) => setMinPicks(e.target.value)} />
+        </label>
+        <label className="text-sm">
+          <span className={label}>{t("growth.gv.settings.tier2")}</span>
+          <Input type="number" value={t2} onChange={(e) => setT2(e.target.value)} />
+        </label>
+        <label className="text-sm">
+          <span className={label}>{t("growth.gv.settings.tier3")}</span>
+          <Input type="number" value={t3} onChange={(e) => setT3(e.target.value)} />
+        </label>
+      </div>
+      <p className="mt-2 text-xs text-muted-foreground">{t("growth.gv.settings.flat")}</p>
+      <label className="mt-3 flex items-start gap-2 text-sm">
+        <input
+          type="checkbox"
+          className="mt-1"
+          checked={verified}
+          onChange={(e) => setVerified(e.target.checked)}
+        />
+        <span>
+          <span className="font-semibold">{t("growth.gv.settings.verified")}</span>
+          <span className="block text-xs text-muted-foreground">
+            {t("growth.gv.settings.verifiedHelp")}
+          </span>
+        </span>
+      </label>
+      <Button className="mt-3" size="sm" onClick={save}>
+        {t("growth.gv.settings.save")}
+      </Button>
+    </section>
   );
 }
 

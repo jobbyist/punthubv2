@@ -1,3 +1,7 @@
+## 14 December 2026 — Giveaway needs verified identity; public leagues
+
+- Giveaway entries require an approved identity check (switchable per giveaway in admin); admin can edit the minimum picks and entry tiers. Admin can create public leagues (up to 2,000 members) for the Festive League. Migration `20261214010000_giveaway_verified_and_festive_league.sql`.
+
 ## 14 December 2026 — Admin: Mini-Leagues & Growth hub
 
 - New admin tab (Growth & partnerships > Mini-Leagues & Growth): league health KPIs and size buckets, league actions (archive, new invite link, remove member), 180-day milestones with live numbers, attorney review tracker, and the monthly OTT voucher giveaway with entries, exclusions and a witnessed, once-only weighted draw. The giveaway cannot open or be drawn until counsel approves it. Migration `20261214000000_admin_growth_hub.sql`.
