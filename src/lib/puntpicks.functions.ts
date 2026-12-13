@@ -252,6 +252,8 @@ async function freshResearch(
   if (!key) return null;
   if (state.used >= dailyDeepCap) return null;
   state.claim ??= await makeClaim();
+  // The daily and monthly caps and the family ceiling are enforced atomically in the database by the claim
+  // (api_quota_limits + api_budget_claim_context); state.used is only an early, per-request stop.
   const granted = await state.claim(PROVIDER);
   if (!granted.granted) return null;
   state.used += 1;
@@ -492,6 +494,8 @@ export const getPuntPicksRun = createServerFn({ method: "POST" })
   .handler(async ({ data, context }): Promise<{ drafts: PuntPicksDraft[] }> => {
     const { userId } = context as unknown as Ctx;
     const db = await admin();
+    const { data: ownRun } = await db.from("puntpicks_runs").select("id").eq("id", data.runId).eq("user_id", userId).maybeSingle();
+    if (!ownRun) return { drafts: [] };
     const { data: rows } = await db
       .from("puntpicks_drafts")
       .select("id, tier, selection, confidence, reasoning_code, facts, summary, sources, status, fixture_id, created_at")
@@ -592,6 +596,8 @@ export const skipPuntPick = createServerFn({ method: "POST" })
   });
 
 /** Which of these picks began as a PuntPicks draft (for the small "PuntPicks" tag). Ids only. */
+// Intentionally public (no auth): pick cards are public, and this returns only which of the given prediction ids are
+// PuntPicks-assisted (a tag). It exposes no member, draft or reasoning data.
 export const getPuntPicksAssisted = createServerFn({ method: "POST" })
   .validator((input: unknown) => z.object({ predictionIds: z.array(z.string().uuid()).max(200) }).parse(input))
   .handler(async ({ data }): Promise<string[]> => {

@@ -249,7 +249,8 @@ export function buildDraft(input: {
   if (modelSide) {
     return { selection: modelSide, confidence: confidenceStars(model!.confidence), reasoningCode: "model", ...common };
   }
-  // Quick with research only (no algorithmic read): the cached research stands on its own.
+  // Quick follows the algorithmic read: with no model signal it drafts nothing (research alone is Deep's job).
+  if (input.tier !== "deep") return null;
   return { selection: researchSide!, confidence: confidenceStars(research!.strength), reasoningCode: "research", ...common };
 }
 

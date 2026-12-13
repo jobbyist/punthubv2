@@ -107,7 +107,7 @@ begin
   select * into v_run from public.puntpicks_runs where id = p_run and user_id = v_uid;
   if not found then raise exception 'not_available' using errcode = 'P0001'; end if;
   if v_run.status = 'delivered' then
-    return jsonb_build_object('charged', v_run.credits_charged, 'drafts', (select count(*) from public.puntpicks_drafts where run_id = p_run), 'balance', public.credit_balance(v_uid));
+    return jsonb_build_object('charged', v_run.credits_charged, 'drafts', (select count(*) from public.puntpicks_drafts where run_id = p_run and status <> 'pending'), 'balance', public.credit_balance(v_uid));
   end if;
   if v_run.status <> 'drafting' then raise exception 'not_available' using errcode = 'P0001'; end if;
   for v_draft in select id, tier, fixture_id from public.puntpicks_drafts where run_id = p_run and status = 'pending' order by created_at loop
@@ -132,6 +132,7 @@ returns text language sql immutable set search_path to 'public', 'pg_temp' as $f
   select case
     when p_provider = 'parallel-chat:medium' then 'parallel-newsroom'
     when p_provider = 'parallel-task:core:picks' then 'parallel-picks'
+    when p_provider = 'parallel-task:core' then 'parallel'
     when p_provider in ('parallel-chat:low', 'parallel-monitor:lite', 'parallel-task:lite', 'parallel-chat:low:settlement')
       then 'parallel-aux'
     else split_part(split_part(p_provider, ':', 1), '-', 1)
