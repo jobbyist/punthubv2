@@ -22,12 +22,15 @@ export function PickCard({
   fixture,
   teams,
   kickoff,
+  assisted = false,
 }: {
   pick: PickRow;
   /** Present in the feed, where the card also shows which match it is on. */
   fixture?: FeedPick["fixture"];
   teams: { home: string; away: string };
   kickoff: string;
+  /** The pick began as a PuntPicks draft. The member still locked it themselves. */
+  assisted?: boolean;
 }) {
   const { t } = useTranslation("match");
   const label = selectionLabel(t, pick, teams);
@@ -55,6 +58,11 @@ export function PickCard({
               </span>
             )}
             {pick.is_ai_participant && <AiTag />}
+            {assisted && (
+              <span className="bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
+                {t("picks.puntpicks")}
+              </span>
+            )}
           </p>
           <p className="text-xs text-muted-foreground">
             {t("picks.submittedAt", {

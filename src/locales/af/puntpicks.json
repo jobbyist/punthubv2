@@ -1,0 +1,168 @@
+{
+  "meta": {
+    "title": "PuntPicks | Puntr",
+    "description": "PUNT AI stel sokkerkeuses op uit aangetekende uitslae en aangehaalde navorsing. Jy hersien elke konsep en sluit net die wat jy wil hê. 18+."
+  },
+  "title": "PuntPicks",
+  "lead": "PUNT AI stel sokkerkeuses op. Jy hersien elkeen en sluit net die wat jy wil hê.",
+  "loading": "Laai…",
+  "signIn": "Teken in om keuses met PUNT AI op te stel.",
+  "signInCta": "Teken in",
+  "off": "PuntPicks is nog nie aangeskakel nie.",
+  "blocked": "PuntPicks is tans nie op jou rekening beskikbaar nie.",
+  "how": {
+    "title": "Hoe PuntPicks werk",
+    "lock": "Niks word vir jou geplaas nie. 'n Konsep word eers 'n keuse as jy Sluit tik, en 'n gesluite keuse is finaal.",
+    "data": "PUNT AI lees aangetekende uitslae en, vir Diep-konsepte, aangehaalde navorsing oor die wedstryd. Slegs span-, kompetisie- en datumbesonderhede word gebruik. Niks oor jou word gestuur nie.",
+    "cost": "Krediete word eers afgetrek wanneer jou konsepte afgelewer is. As 'n lopie misluk, betaal jy niks. Gesluite keuses dra 'n klein PuntPicks-etiket. Puntr plaas nooit weddenskappe nie en gee geen inset-advies nie."
+  },
+  "start": {
+    "title": "Kies jou konsepte",
+    "modeLabel": "Watter wedstryde",
+    "tierLabel": "Hoe diep",
+    "pick": "Kies tot {{max}} wedstryde",
+    "noFixtures": "Daar is nou geen komende wedstryde om vir te stel nie.",
+    "howMany": "Hoeveel wedstryde",
+    "working": "Stel op…",
+    "run": "Stel my keuses op"
+  },
+  "mode": {
+    "selected": {
+      "title": "Kies wedstryde",
+      "body": "Kies self die wedstryde."
+    },
+    "top5": {
+      "title": "Vandag se top 5",
+      "body": "Die vyf komende wedstryde waar aangetekende uitslae die sterkste een kant toe wys."
+    },
+    "surprise": {
+      "title": "Verras my",
+      "body": "Lukrake komende wedstryde.",
+      "note": "Verras my gebruik net aangetekende uitslae (die Vinnige konsep), sonder webnavorsing."
+    }
+  },
+  "tier": {
+    "quick": {
+      "title": "Vinnig",
+      "body": "Aangetekende uitslae, plus navorsing wat reeds vir die wedstryd versamel is."
+    },
+    "deep": {
+      "title": "Diep",
+      "body": "Nuwe aangehaalde navorsing oor die wedstryd, gedeel met ander lede en hergebruik tot afskop."
+    }
+  },
+  "price": {
+    "each_one": "{{count}} krediet per wedstryd",
+    "each_other": "{{count}} krediete per wedstryd",
+    "pro": "Ingesluit in jou Puntr Pro billike gebruik vir {{count}} wedstryde.",
+    "total_one": "{{count}} krediet vir {{fixtures}} wedstryde",
+    "total_other": "{{count}} krediete vir {{fixtures}} wedstryde",
+    "balance_one": "Jy het {{count}} krediet",
+    "balance_other": "Jy het {{count}} krediete",
+    "left_one": "{{count}} wedstryd oor vandag",
+    "left_other": "{{count}} wedstryde oor vandag",
+    "onDelivery": "Jy word eers gehef wanneer die konsepte afgelewer is.",
+    "topUp": "Laai krediete aan"
+  },
+  "review": {
+    "title": "Jou konsepte",
+    "another": "Nuwe lopie",
+    "charged_one": "{{count}} krediet gebruik.",
+    "charged_other": "{{count}} krediete gebruik.",
+    "downgraded_one": "{{count}} wedstryd het geen nuwe navorsing gehad nie en is as Vinnig opgestel en teen die Vinnige prys gehef.",
+    "downgraded_other": "{{count}} wedstryde het geen nuwe navorsing gehad nie en is as Vinnig opgestel en teen die Vinnige prys gehef.",
+    "note": "Dit is konsepte uit aangetekende uitslae en aangehaalde navorsing, nie wenke nie. Voer die kanse in wat jy sien (jou eie invoer, gewys as deur lid ingedien) en sluit net die wat jy wil hê.",
+    "draft": "Konsep",
+    "result": "{{team}} om in 90 minute te wen",
+    "draw": "'n Gelykopuitslag",
+    "confidence_one": "Vertroue {{count}} uit 5",
+    "confidence_other": "Vertroue {{count}} uit 5",
+    "sources": "Bronne",
+    "locked": "As jou keuse gesluit.",
+    "skipped": "Oorgeslaan.",
+    "closed": "Afskop het verby gegaan, so hierdie konsep kan nie meer gesluit word nie.",
+    "oddsLabel": "Jou kanse (desimaal)",
+    "lock": "Sluit hierdie keuse",
+    "skip": "Slaan oor",
+    "lockedOne": "Keuse gesluit.",
+    "lockedMany_one": "{{count}} keuse gesluit.",
+    "lockedMany_other": "{{count}} keuses gesluit.",
+    "lockAll_one": "Sluit {{count}} keuse",
+    "lockAll_other": "Sluit al {{count}} keuses",
+    "lockAllHint": "Voer jou kanse op elke konsep in om hulle saam te sluit."
+  },
+  "reasoning": {
+    "model": "Onlangse aangetekende uitslae wys so: {{home}} se gemiddeld {{homeScored}} gescoor en {{homeConceded}} afgestaan oor {{homePlayed}} wedstryde, {{away}} {{awayScored}} en {{awayConceded}} oor {{awayPlayed}}.",
+    "research": "Aangehaalde navorsing oor hierdie wedstryd wys so.",
+    "agree": "Aangetekende uitslae en aangehaalde navorsing wys dieselfde kant toe.",
+    "disagree": "Aangetekende uitslae en aangehaalde navorsing wys verskillende kante toe, so vertroue is laer."
+  },
+  "confirm": {
+    "title_one": "Sluit {{count}} keuse?",
+    "title_other": "Sluit {{count}} keuses?",
+    "body": "Elke keuse word onder jou naam geplaas met die kanse wat jy ingevoer het. Gesluite keuses is finaal en kan nie gewysig of uitgevee word nie.",
+    "cancel": "Nog nie",
+    "go": "Sluit hulle"
+  },
+  "error": {
+    "switched_off": "PuntPicks is nog nie aangeskakel nie.",
+    "unavailable": "Iets het skeefgeloop. Jy is nie gehef nie.",
+    "age_not_attested": "PuntPicks is vir lede wat bevestig het hulle is 18 of ouer.",
+    "account_restricted": "PuntPicks is gestaak terwyl jou rekening op 'n breek of beperk is.",
+    "no_fixtures": "Geen komende wedstryde is oop vir konsepte nie, of jy het reeds 'n keuse daarop.",
+    "no_drafts": "Daar was nie genoeg data om 'n keuse op te stel nie. Jy is nie gehef nie.",
+    "daily_limit": "Jy het vandag se PuntPicks-limiet bereik.",
+    "insufficient_credits": "Jy het nie genoeg krediete vir hierdie lopie nie.",
+    "fair_use_reached": "Jy het jou billike-gebruik-limiet bereik. Krediete kan eerder gebruik word.",
+    "bad_odds": "Voer jou kanse as 'n desimaal in, byvoorbeeld 2.10.",
+    "kickoff_passed": "Afskop het verby gegaan, so hierdie keuse kan nie meer gesluit word nie.",
+    "duplicate": "Jy het reeds 'n keuse op hierdie wedstryduitslag.",
+    "not_available": "Hierdie konsep is nie meer beskikbaar nie.",
+    "not_signed_in": "Teken in om PuntPicks te gebruik."
+  },
+  "prompt": {
+    "aria": "PuntPicks",
+    "match": {
+      "title": "Stel my keuse op",
+      "body": "PUNT AI stel 'n keuse vir hierdie wedstryd op. Jy hersien dit en besluit of jy dit sluit.",
+      "cta": "Stel my keuse op"
+    },
+    "discover": {
+      "title": "Vul my lys",
+      "body": "Laat PUNT AI keuses vir vandag se top-wedstryde opstel. Jy hersien elke konsep en sluit net die wat jy wil hê.",
+      "cta": "Vul my lys"
+    },
+    "after_pick": {
+      "title": "Stel keuses vir ander wedstryde op",
+      "body": "Wil jy 'n beginpunt vir nog 'n wedstryd hê? PUNT AI stel dit op en jy besluit.",
+      "cta": "Stel meer keuses op"
+    },
+    "punt_ai": {
+      "title": "PuntPicks",
+      "body": "Stel sokkerkeuses op uit aangetekende uitslae en aangehaalde navorsing, en sluit net die wat jy wil hê.",
+      "cta": "Maak PuntPicks oop"
+    }
+  },
+  "admin": {
+    "title": "PuntPicks",
+    "on": "Aangeskakel vir geskikte lede (18+ bevestig, nie op 'n breek nie).",
+    "off": "Afgeskakel. Lede kan dit nie sien of gebruik nie.",
+    "switchOn": "Skakel PuntPicks aan",
+    "switchOff": "Skakel PuntPicks af",
+    "confirmOn": "Skakel PuntPicks vir lede aan? Doen dit net nadat die end-tot-end-toets op produksie geslaag het.",
+    "saved": "Gestoor.",
+    "saveFailed": "Kon nie stoor nie.",
+    "saveCaps": "Stoor limiete",
+    "maxPerRun": "Wedstryde per lopie",
+    "dailyCap": "Wedstryde per lid per dag",
+    "dailyDeep": "Nuwe Diep-navorsings per dag (alle lede)",
+    "stat": {
+      "runs": "Lopies hierdie maand",
+      "drafts": "Konsepte afgelewer",
+      "locked": "Konsepte gesluit",
+      "researches": "Diep-navorsings",
+      "spend": "Parallel-uitgawe / perk"
+    },
+    "help": "Diep-navorsing gebruik die parallel-picks-begrotingsgesin (US$10 per maand, uit die kern geneem). 'n Waarskuwing word by 80% gestuur. PuntPicks sluit wanneer PUNT AI afgeskakel word."
+  }
+}

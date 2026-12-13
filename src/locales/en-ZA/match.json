@@ -124,7 +124,8 @@
     "units": "{{units}} units",
     "loadError": "We couldn't load the picks. Please refresh the page.",
     "submittedAt": "Submitted {{date}} at {{time}}",
-    "userSubmitted": "User-submitted"
+    "userSubmitted": "User-submitted",
+    "puntpicks": "PuntPicks"
   },
   "crowd": {
     "title": "Crowd split (Match result)",

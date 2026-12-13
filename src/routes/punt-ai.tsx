@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
 import { PuntAiPromo } from "@/components/punt-ai-promo";
+import { PuntPicksPrompt } from "@/components/puntpicks/puntpicks-prompt";
 import { RgNotice } from "@/components/rg-notice";
 import { usePuntAiAvailability } from "@/hooks/use-punt-ai-available";
 import { PUNT_AI_LIVE_CREDIT_COST } from "@/lib/punt-ai.logic";
@@ -45,6 +46,7 @@ function PuntAiPage() {
           <PuntAiPromo learnMore={false} />
         ) : null}
       </div>
+      <PuntPicksPrompt placement="punt_ai" className="mt-6" />
       <ul className="mt-6 grid gap-3 sm:grid-cols-2">
         {FEATURES.map(({ key, Icon }) => (
           <li key={key} className="border border-border p-4">

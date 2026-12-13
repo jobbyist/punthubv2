@@ -125,5 +125,9 @@
     "body": "Build a slip and get a PUNT AI read of the whole slip and each pick. Puntr never places bets.",
     "stage": "Arrives 7 December",
     "stageLive": "Live"
+  },
+  "puntpicks": {
+    "title": "PuntPicks",
+    "body": "PUNT AI drafts football picks from recorded results and cited research. You review each draft and lock only the ones you want. Credits are taken only when drafts are delivered. Puntr never places bets."
   }
 }

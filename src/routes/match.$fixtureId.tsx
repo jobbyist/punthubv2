@@ -13,6 +13,8 @@ import { AffiliateBanner } from "@/components/affiliate";
 import { AppShell } from "@/components/layout/app-shell";
 import { PickCard } from "@/components/pick-card";
 import { PickForm } from "@/components/pick-form";
+import { PuntPicksPrompt } from "@/components/puntpicks/puntpicks-prompt";
+import { getPuntPicksAssisted } from "@/lib/puntpicks.functions";
 import { BuilderPrompt } from "@/components/slips/builder-prompt";
 import { FirstPickCoach } from "@/components/first-pick-coach";
 import { MatchDuels } from "@/components/duels/match-duels";
@@ -103,6 +105,18 @@ function Match() {
   }, [fixture]);
 
   const [picks, setPicks] = useState<PickRow[] | null>(null);
+  const [assisted, setAssisted] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    const ids = (picks ?? []).map((p) => p.id).slice(0, 200);
+    if (ids.length === 0) return;
+    let live = true;
+    void getPuntPicksAssisted({ data: { predictionIds: ids } })
+      .then((found) => live && setAssisted(new Set(found)))
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [picks]);
 
   const load = useCallback(async () => {
     try {
@@ -263,6 +277,11 @@ function Match() {
           open={fixture.status === "scheduled" && Date.parse(fixture.kickoff_at) > Date.now()}
         />
         {fixture.sport === "soccer" && <MatchWriteupCard fixtureId={fixture.id} />}
+        {fixture.sport === "soccer" &&
+          fixture.status === "scheduled" &&
+          Date.parse(fixture.kickoff_at) > Date.now() && (
+            <PuntPicksPrompt placement="match" fixtureId={fixture.id} />
+          )}
         <PickForm fixture={fixture} onPosted={() => void load()} />
         {fixture.sport === "soccer" &&
           fixture.status === "scheduled" &&
@@ -284,7 +303,13 @@ function Match() {
           )}
           <div className="space-y-4">
             {[...(picks ?? [])].reverse().map((p) => (
-              <PickCard key={p.id} pick={p} teams={teams} kickoff={fixture.kickoff_at} />
+              <PickCard
+                key={p.id}
+                pick={p}
+                teams={teams}
+                kickoff={fixture.kickoff_at}
+                assisted={assisted.has(p.id)}
+              />
             ))}
           </div>
         </section>

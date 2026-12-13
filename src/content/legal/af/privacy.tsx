@@ -256,7 +256,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 13 Desember 2026 (weergawe 2026-12-13-founding-closed). Konsep wat
+          <strong>Laas bygewerk:</strong> 13 Desember 2026 (weergawe 2026-12-13-puntpicks). Konsep wat
           op hersiening deur 'n prokureur wag.
         </p>
 
@@ -482,7 +482,7 @@ export function PrivacyAf() {
             reëls op jou plan, balans, keuses, gevolgde spanne en ons rekord van gebruikte krediete
             bepaal, nie deur 'n KI nie. As jy 'n wedstrydverslag ontsluit, teken ons aan watter
             wedstryd en wanneer; om dit te skryf stuur ons net die spanne, kompetisie en datum aan
-            Parallel (of die rugsteunskrywer), niks oor jou nie. 'n Kopie van die gesprek word ook
+            Parallel (of die rugsteunskrywer), niks oor jou nie. As jy PuntPicks gebruik, teken ons elke lopie aan (watter wedstryde, Vinnig of Diep, en die krediete gebruik), elke konsep en of jy dit gesluit of oorgeslaan het; 'n gesluite konsep word aan die keuse gekoppel wat jy gemaak het, en so word die klein PuntPicks-etiket gewys. Diep-konsepte stuur net die spanne, kompetisie en datum aan Parallel, en die navorsing vir 'n wedstryd word een keer gestoor en tussen lede gedeel. [attorney review] 'n Kopie van die gesprek word ook
             in jou blaaier gehou. Ons kyk vir woorde wat op dobbelskade dui en antwoord dan met die
             hulplyn in plaas van 'n KI-antwoord. [attorney review]
           </p>

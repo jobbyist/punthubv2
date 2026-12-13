@@ -1,3 +1,4 @@
+import { usePuntPicksPublic } from "@/hooks/use-puntpicks-public";
 import { builderReleased } from "@/lib/slips/builder";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
@@ -14,6 +15,7 @@ import {
   BrainCircuit,
   Flag,
   Newspaper,
+  Sparkles,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { HeroBackdrop } from "@/components/motion/hero-backdrop";
@@ -162,6 +164,7 @@ const ALSO = [
 
 function Roadmap() {
   const { t } = useTranslation("roadmap");
+  const puntPicksLive = usePuntPicksPublic();
   const status = Route.useLoaderData();
   const items = buildRoadmap(status);
   const live = countLive(items);
@@ -238,6 +241,22 @@ function Roadmap() {
               </div>
             );
           })}
+          {puntPicksLive && (
+            <div className="card-surface flex flex-col gap-2 p-4">
+              <div className="flex items-center gap-2">
+                <span className="grid size-9 shrink-0 place-items-center bg-primary-soft text-primary">
+                  <Sparkles className="size-[18px]" aria-hidden />
+                </span>
+                <h3 className="text-base">{t("puntpicks.title")}</h3>
+              </div>
+              <span
+                className={`w-fit px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${STAGE_STYLE.live}`}
+              >
+                {t("releaseStage.live")}
+              </span>
+              <p className="text-sm text-muted-foreground">{t("puntpicks.body")}</p>
+            </div>
+          )}
           <div className="card-surface flex flex-col gap-2 p-4">
             <div className="flex items-center gap-2">
               <span className="grid size-9 shrink-0 place-items-center bg-primary-soft text-primary">

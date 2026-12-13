@@ -942,6 +942,17 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [ ] Phase 0 clearances: free-to-play legal opinion, data and name rights, Yahoo written permission, trade mark search [attorney review]
 - [ ] Owner decision: the roadmap date (weeks 2–3) does not fit this scope
 
+### 13 December 2026: PuntPicks, Job 5 (Platform Updates 1160)
+
+- [x] PuntPicks built (switched off): PUNT AI drafts football picks for chosen fixtures, "Today's top 5" or "Surprise me"; Quick (1 credit a fixture, recorded results plus cached research) and Deep (3 credits a fixture, one shared Parallel Task core run per fixture). Review screen with sources, Lock one, Lock all (with confirm) or skip; locking uses `create_prediction` as the member (odds are the member's own entry). Locked picks carry a small "PuntPicks" tag and count on leaderboards.
+- [x] Credits are taken only on delivery (`puntpicks_deliver`, one transaction, idempotent per draft); a failed run costs nothing. Prices are read from `credit_prices` (`puntpicks_quick`, `puntpicks_deep`).
+- [x] New budget family `parallel-picks` US$10 a month, carved from core (now US$140): 140 + 10 + 10 + 12 + 28 = US$200; US$200 hard stop unchanged. Admin > PUNT AI: on/off switch, per-run and daily caps, spend; the 80% alert covers the family.
+- [x] Entry points: match page, Discover "Fill my slate", post-pick next step, PUNT AI sheet and /punt-ai, quick top-up drawer when credits are short; /tools and /roadmap list it only when it is switched on.
+- [x] Terms, Privacy and Refunds (EN, AF) and `docs/legal-changelog.md` [attorney review]; notice versions in the migration.
+- [ ] Owner: apply migration 20261213090000_puntpicks.sql (the database connector refused it in auto mode). Until it is applied the feature cannot run; it stays switched off.
+- [ ] Owner: approve the PUNT AI scope update (PuntPicks is a new PUNT AI feature, football only) and decide leaderboard treatment of assisted picks (included and tagged by default).
+- [ ] After applying: run one real draft with an admin test account on production, then switch PuntPicks on in Admin > PUNT AI. Release comms (pop-up, Newsroom article, email draft) follow only after that check.
+
 ### 12 December 2026: reward redemptions need approval (Platform Updates 947)
 
 - [x] Redeeming never fulfils on its own; all rewards set to require approval, admin checkbox removed.

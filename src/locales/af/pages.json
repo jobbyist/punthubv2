@@ -104,6 +104,11 @@
         "name": "Wedstrokiebouer",
         "description": "Bou 'n strokie en kry 'n PUNT AI-lesing van die hele strokie en elke keuse. Nog nie beskikbaar nie. Puntr plaas nooit weddenskappe nie.",
         "descriptionLive": "Bou 'n strokie uit komende sokkerwedstryde en kry 'n PUNT AI-lesing van die hele strokie en elke keuse: {{builderCost}} krediete of jou Pro-toelae. Puntr plaas nooit weddenskappe nie."
+      },
+      "puntpicks": {
+        "name": "PuntPicks",
+        "description": "PUNT AI stel sokkerkeuses op uit aangetekende uitslae en aangehaalde navorsing. Jy hersien elkeen en sluit net die wat jy wil hê. Krediete word eers afgetrek wanneer konsepte afgelewer is.",
+        "cta": "Stel keuses op"
       }
     },
     "pro": {
