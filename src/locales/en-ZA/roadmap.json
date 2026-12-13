@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Product roadmap | Puntr",
-    "description": "What's live on Puntr and what's coming next: football at launch, then basketball, rugby, horse racing, combat sports, cricket and tennis.",
+    "description": "What's live on Puntr and what's coming next: football at launch, then basketball, rugby, horse racing, combat sports, athletics, cricket and tennis.",
     "ogTitle": "Puntr product roadmap"
   },
   "eyebrow": "Product roadmap",
@@ -48,6 +48,10 @@
     "combat": {
       "name": "Combat sports",
       "body": "Boxing and MMA fight cards."
+    },
+    "athletics": {
+      "name": "Athletics",
+      "body": "Track and field meetings. Competitions confirmed closer to the time."
     },
     "cricket": {
       "name": "Cricket",

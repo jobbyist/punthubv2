@@ -942,6 +942,10 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [ ] Phase 0 clearances: free-to-play legal opinion, data and name rights, Yahoo written permission, trade mark search [attorney review]
 - [ ] Owner decision: the roadmap date (weeks 2–3) does not fit this scope
 
+### 13 December 2026: About page, roadmap and logos kept as they were (Platform Updates 1120)
+
+- Owner: the roadmap in `src/lib/roadmap.ts` (including athletics, later windows) is the updated rollout plan, and the About logos are fine and will be integrated soon. The roadmap, sport pages, sitemap, sidebar, mobile list, Terms section 4 and the About logo placements are restored (migration 20261213190000). The About page's "Coming next" still reads from the roadmap file.
+
 ### 13 December 2026: About page fixes (Platform Updates 1120)
 
 - Partner strip: logo images were checked one by one and the labels match the pictures (only the stored file names looked swapped). The strip now shows only technology Puntr uses today (Supabase, Vercel, Parallel, Gemini), never a bookmaker, and no "Logo n" placeholders. Anthropic, OpenAI, OpenRouter, Cloudflare and ElevenLabs are off the About placement until the owner confirms they are live; the footer placement is untouched. Heading shortened to "Built on a world-class foundation".
@@ -998,3 +1002,13 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [ ] Phantom PSG v Angers SCO and duplicate Ahli Tripoli v AS FAR: archive-and-remove migration 20261212233000 (zero picks, nothing referring to them, audited). Needs applying. Finished duplicate pairs (zero picks) listed for the owner; not touched.
 - [ ] Late-graded picks, last 7 days: 119 of 136 picks (10 of 10 members) graded more than 30 minutes after full time. In-app note and email drafted for owner approval; nothing sent.
 - [ ] Overdue support-email alert: wording drafted; `ops_settings.settlement_overdue_alerts` stays off until the owner approves.
+
+### 13 December 2026: live scores for every fixture we cover (Platform Updates 1130)
+
+- [x] Display-only live scores in their own table (`live_scores`, RLS on, public read only while the admin kill switch is on); never written into `fixtures`; PFIE settlement, the 30-minute SLA, the pick log and grading are untouched. A live score never shows a pick as won or lost.
+- [x] Poller `/api/cron/live-scores` (pg_cron, every minute; returns at once when the switch is off or nothing is in play): fixtures from kick-off minus 15 minutes to plus 3 hours, one ESPN scoreboard call per competition feed per kick-off day. API-Sports is a secondary source for matches ESPN does not cover, asked at most every 2 minutes, and its display is OFF until the owner confirms its terms (they grant no licence to publish the data).
+- [x] Every score is labelled "live, unofficial" with one shared info tip (`LiveScoreInfoTip`, EN and AF); "no live score" when no fresh source has the match. Surfaces: Live Scores page, match page and drawer header, fixture rows, Discover and league cards, favourites, My Picks / pick cards line, home "Live now" strip.
+- [x] Realtime on `live_scores` with 30-second polling fallback. Admin > System: kill switch, API-Sports display switch, feed health, call counts; `live_scores_stale` admin alert when the feed has not answered for over 5 minutes while fixtures are in play.
+- [x] Legal: `docs/legal-changelog.md` and `docs/legal-alignment.md` entries `[attorney review]`; no page changes needed (no personal data). Football on Puntr copy updated (EN, AF).
+- [ ] Owner: decide display rights for ESPN's public scoreboard and API-Football (see changelog); goal and full-time alerts are a separate task (notification preferences, consent, legal copy).
+- [ ] Owner: apply migration 20261213172500_live_scores.sql if the database connector refuses it, then switch live scores on in Admin > System.

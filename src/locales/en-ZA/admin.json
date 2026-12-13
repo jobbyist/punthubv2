@@ -1113,5 +1113,26 @@
   "npiWaitlist": {
     "title": "NO PUNT INTENDED waiting list: {{count}}",
     "copy": "Copy emails"
+  },
+  "liveScores": {
+    "title": "Live scores",
+    "intro": "Display-only scores for matches in play. Picks are still graded only from the verified result. Feeds are polled once a minute, only while fixtures are in play.",
+    "killSwitch": "Live scores on",
+    "killSwitchHint": "Off hides every live score at once.",
+    "secondary": "Show API-Sports scores",
+    "secondaryHint": "Off until the plan's display rights are confirmed.",
+    "rows": "Scores held now: {{count}}",
+    "source": {
+      "espn": "ESPN scoreboard (primary)",
+      "apisports": "API-Sports (secondary)"
+    },
+    "stale": "No good answer for over 5 minutes",
+    "lastOk": "Last good answer: {{at}}",
+    "lastAttempt": "Last attempt: {{at}}",
+    "calls": "Calls: {{last}} last run, {{today}} today, {{total}} in total",
+    "polled": "Fixtures polled last run: {{count}}",
+    "never": "never",
+    "saved": "Saved",
+    "saveFailed": "Could not save"
   }
 }

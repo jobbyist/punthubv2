@@ -94,7 +94,7 @@ export function TermsAf() {
             <h2 className={H}>4. Platformdienste</h2>
             <p className={P}>
               Puntr is 'n gemeenskapsplatform waar lede voorspellings oor sokkerwedstryde plaas.
-              Basketbal, rugby, perdewedrenne, gevegsport (boks en MMA), krieket en tennis
+              Basketbal, rugby, perdewedrenne, gevegsport (boks en MMA), atletiek, krieket en tennis
               word vir ná die bekendstelling beplan en is nie beskikbaar totdat dit op die webwerf
               verskyn nie. Die teikendatums op ons padkaart (/roadmap) is planne, nie verbintenisse
               nie, en kan verander. Dit bied:

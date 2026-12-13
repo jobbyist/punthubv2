@@ -171,7 +171,7 @@ function Match() {
               {tc(`sport.${fixture.sport}`)}
             </span>
           </span>
-          <KickoffPill kickoff={fixture.kickoff_at} status={fixture.status} />
+          <KickoffPill kickoff={fixture.kickoff_at} status={fixture.status} fixtureId={fixture.id} home={fixture.home} away={fixture.away} />
         </div>
         {/* One heading for the page; the two team names are parts of it. */}
         <h1 className="mt-5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 text-base leading-tight sm:text-2xl">

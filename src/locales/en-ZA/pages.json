@@ -49,23 +49,23 @@
     "cta": "Open rewards"
   },
   "liveScores": {
+    "title": "Live Scores",
+    "subtitle": "Scores for matches in play, updated as they happen.",
     "meta": {
       "title": "Live Scores | Puntr",
-      "description": "The Puntr live scores destination. Follow verified fixture and result updates as live score coverage is introduced."
+      "description": "Scores for football matches in play on Puntr, labelled live and unofficial. Picks are graded only after the final result is verified."
     },
-    "title": "Live Scores",
-    "subtitle": "A dedicated matchday destination is being built for Puntr.",
     "eyebrow": "Match centre",
-    "heading": "Live score coverage is coming",
-    "body": "This page is the home for future live match updates. Live scores are not currently available here, and we will not display sample scores as if they were happening now.",
+    "heading": "Matches in play",
+    "body": "Scores come from third-party feeds and are shown as live and unofficial. The final result is verified before any pick is graded.",
     "fixtures": {
       "title": "Fixtures and results",
-      "body": "Check the Results area for available fixture and completed-result information.",
+      "body": "Check the Results area for completed matches and verified results.",
       "cta": "View results"
     },
     "data": {
       "title": "Built around reliable data",
-      "body": "Live status and score updates will only appear once a verified data source is connected and operational.",
+      "body": "If a feed has no score for a match, we show \"no live score\" rather than guess. Tell us what you would like to see here.",
       "cta": "Suggest a feature"
     }
   },

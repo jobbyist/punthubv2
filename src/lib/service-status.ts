@@ -16,6 +16,6 @@ export const SERVICE_STATUS_CATALOGUE = [
 {key:"odds-in-play",name:"In-play odds",category:"Data & intelligence",table:null,comingSoon:true},
 {key:"odds-comparison",name:"Odds comparison",category:"Data & intelligence",table:null,comingSoon:true},
 {key:"match-stats",name:"Match statistics",category:"Data & intelligence",table:null,comingSoon:true},
-{key:"live-scores",name:"Live scores",category:"Data & intelligence",table:null,comingSoon:true},
+{key:"live-scores",name:"Live scores",category:"Data & intelligence",table:"live_scores"},
 {key:"newsroom",name:"Newsroom",category:"Content",table:"newsroom_articles"}
 ] as const;
