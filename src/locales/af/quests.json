@@ -1,7 +1,7 @@
 {
   "eyebrow": "Afskoptake",
   "title": "AFSKOPTAKE",
-  "subtitle": "Voltooi hierdie stappe om tot {{available}} ekstra PuntPoints in te samel. Elke stap word nagegaan voordat punte bygevoeg word.",
+  "subtitle": "Voltooi hierdie stappe om tot {{available}} ekstra PuntPoints te verdien. Ons gaan elke stap na voordat ons punte byvoeg.",
   "progressLabel": "Take voltooi",
   "progress": "{{done}}/{{total}} klaar",
   "earned": "Tot dusver verdien: {{earned}} PuntPoints",
@@ -66,7 +66,7 @@
   "installPrompt": "Installeer Puntr en maak dit dan vanaf jou tuisskerm oop. Tik Kontroleer om jou punte op te eis.",
   "more": "Nog maniere om te verdien",
   "kickoff": {
-    "intro": "Voltooi jou afskoptake om tot {{total}} gratis PuntPoints te ontsluit",
+    "intro": "Voltooi jou afskoptake om tot {{total}} gratis PuntPoints te verdien",
     "summary": "{{done}} van {{count}} klaar · {{percent}}%",
     "completedEyebrow": "Afskoptake voltooi",
     "completedTitle": "Jy het {{earned}} PuntPoints verdien.",

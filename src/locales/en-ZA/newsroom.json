@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Newsroom | Latest updates from Puntr",
-    "description": "Official company and product updates from the Puntr team: development progress, features, community news and launch announcements.",
+    "description": "News and updates from the Puntr team: new features, community news and announcements.",
     "ogTitle": "Puntr Newsroom"
   },
   "eyebrow": "Newsroom",
   "title": "The latest from Puntr",
-  "lead": "Official updates, developments and announcements from the Puntr team.",
+  "lead": "News and updates from the Puntr team.",
   "all": "All",
   "cat": {
     "company": "Company Updates",
@@ -42,7 +42,7 @@
   "home": {
     "eyebrow": "From The Newsroom",
     "title": "IN CASE YOU MISSED IT",
-    "lead": "The latest updates, developments and announcements from the Puntr team.",
+    "lead": "The latest news and updates from the Puntr team.",
     "cta": "Visit the Newsroom"
   },
   "ai": {

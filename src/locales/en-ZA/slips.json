@@ -4,7 +4,7 @@
     "description": "Add a betting slip by typing it, pasting it or uploading a photo. Review it, then publish its legs as time-stamped Puntr picks."
   },
   "title": "Betting slips",
-  "subtitle": "Record a slip you placed with a bookmaker. Review every detail, then publish its legs as time-stamped picks that count on your record.",
+  "subtitle": "Add a slip you placed with a bookmaker. Check the details, then publish each leg as a time-stamped pick on your record.",
   "tabs": {
     "label": "Slips",
     "community": "Community",
@@ -78,6 +78,7 @@
     "DC": "Double chance"
   },
   "selections": {
+    "12": "Home or away",
     "home": "Home",
     "draw": "Draw",
     "away": "Away",
@@ -86,8 +87,7 @@
     "yes": "Yes",
     "no": "No",
     "1X": "Home or draw",
-    "X2": "Draw or away",
-    "12": "Home or away"
+    "X2": "Draw or away"
   },
   "issues": {
     "no_legs": "Add at least one leg.",

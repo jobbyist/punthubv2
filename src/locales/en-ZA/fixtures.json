@@ -7,7 +7,7 @@
     "titlePage": "Fixtures, page {{page}} of {{pages}} | Puntr"
   },
   "title": "Fixtures",
-  "subtitle": "Every upcoming match across the leagues, cups and tournaments South Africans follow, in South African time.",
+  "subtitle": "Upcoming matches from the leagues and cups South Africans follow. All times are South African time.",
   "stats": {
     "fixtures": "{{count}} fixtures",
     "competitions": "{{count}} competitions",

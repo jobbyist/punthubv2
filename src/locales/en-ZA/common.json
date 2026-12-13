@@ -31,7 +31,7 @@
   },
   "meta": {
     "title": "Puntr | Predict smarter. Prove it.",
-    "description": "A Community-First Platform for South African sports fans. Picks locked at kick-off, graded automatically and kept forever. 18+.",
+    "description": "A sports community for South African fans. Picks lock at kick-off, are graded automatically and stay on your record. 18+.",
     "ogDescription": "Every pick is locked at kick-off, graded automatically and kept forever. Build a record people can trust. 18+.",
     "ogImageAlt": "Puntr: locked, public tipster records",
     "orgDescription": "A Community-First Platform for South African sports fans: locked, auto-graded, public tipster records. 18+."
@@ -187,7 +187,7 @@
       "matchStatus": "FEATURED FIXTURE",
       "matchTime": "MATCH CENTRE",
       "title": "Unlock the full Puntr experience",
-      "subtitle": "Instant kickoff alerts, tamper-proof prediction locks, live odds shifts, and zero browser clutter.",
+      "subtitle": "Kick-off alerts, picks that lock the moment a match starts, and no browser clutter.",
       "featuresLabel": "Explore the app experience",
       "alertsTitle": "Instant Alerts & Locks",
       "alertsBody": "Kickoff countdown notifications, final-whistle alerts, and automated grading results.",

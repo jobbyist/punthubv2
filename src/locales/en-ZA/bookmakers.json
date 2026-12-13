@@ -96,7 +96,7 @@
   "list": {
     "eyebrow": "Bookmaker directory",
     "title": "South African bookmakers, checked.",
-    "lead": "Licence records from the National Gambling Board, with payment methods, popularity in South Africa and member ratings where we could verify them. Search, filter by province or licence, and open any bookmaker for its full profile.",
+    "lead": "Licence details for every bookmaker from the National Gambling Board, plus payment methods and member ratings where we could check them. Search, filter by province or licence, and tap a bookmaker to see more.",
     "stats": {
       "listed": "Bookmakers listed",
       "sa": "SA provincial licences",

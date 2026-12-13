@@ -52,6 +52,13 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 13 December 2026: plain-language copy pass, phase 1 (Platform Updates 1114)
+
+- [x] Owner request: simpler, more natural copy. Rewrote 31 page subtitles and intros and 10 search descriptions in en-ZA and af (Standings, Fixtures, Predictions, Results, Leaderboards, Duels, Teams, Verify, Practice, Roadmap, Support, Newsroom, sign-up steps and more). Example: Standings now reads "League tables and each team's last five results."
+- [x] Removed stale lines: How it works no longer says "Puntr is open for picks" or "Picks open at launch"; the app drawer no longer mentions live odds shifts.
+- [ ] Phase 2: empty states, buttons and error messages; phase 3: long-form pages (About, How it works, FAQ).
+- [x] Legal copy: not changed (wording only; nothing new is collected, shown or promised).
+
 ### 13 December 2026: Founding sign-ups closed in the front end, vote quest and Discover welcome fixes (Platform Updates 1111-1113)
 
 - [x] 1111: prospect-facing Founding Member copy removed (home hero, Founding bar, header and join spots counters, early-access modal, pricing card, search entry, hero fixture rail dialog, structured data, llms.txt, sitemap). `/founding` redirects home (301); the Annual Pass claim moved to `/pricing#annual-pass` (pass emails and older `/founding#annual-pass` links follow it). The go-live override layer (`live-copy.ts`) is folded into the base locale files, so the first paint no longer shows pre-launch wording. "Founding Annual Pass" is now "Annual Pass" everywhere; product, price and entitlements unchanged. Existing Founding Members keep badges, numbers, credits and Practice Mode. Test: `src/lib/founding-closed.test.ts`.

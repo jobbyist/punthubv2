@@ -5,7 +5,7 @@
     "ogTitle": "Verify the record | Puntr"
   },
   "title": "Verify the record",
-  "subtitle": "Every pick has a fingerprint (a hash) that depends on the pick and on the pick before it. If anything were changed, the fingerprints would stop matching. Check one yourself: your browser does the sums, not Puntr.",
+  "subtitle": "Every pick has a digital fingerprint linked to the pick before it. If anything changed, the fingerprints wouldn't match. Check one yourself: your browser does the maths, not Puntr.",
   "how": {
     "title": "How the fingerprint is made",
     "p1": "When a pick is locked, Puntr joins these facts into one line of text, with nothing between them: the fingerprint of the previous pick, the member's ID, the match ID, the market, the selection, the handicap line (blank unless it's a handicap), the odds with two decimals, and the exact time it was locked, to the microsecond, in UTC.",

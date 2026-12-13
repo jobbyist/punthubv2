@@ -4,7 +4,7 @@
     "description": "Voeg 'n wedstrokie by deur dit in te tik, te plak of 'n foto op te laai. Gaan dit na en publiseer dan die bene as Puntr-voorspellings met 'n tydstempel."
   },
   "title": "Wedstrokies",
-  "subtitle": "Teken 'n strokie aan wat jy by 'n boekmaker geplaas het. Gaan elke besonderheid na en publiseer dan die bene as voorspellings met 'n tydstempel wat op jou rekord tel.",
+  "subtitle": "Voeg 'n strokie by wat jy by 'n boekmaker geplaas het. Gaan die besonderhede na en publiseer dan elke been as 'n keuse met 'n tydstempel op jou rekord.",
   "tabs": {
     "label": "Strokies",
     "community": "Gemeenskap",
@@ -78,6 +78,7 @@
     "DC": "Dubbele kans"
   },
   "selections": {
+    "12": "Tuis of weg",
     "home": "Tuis",
     "draw": "Gelykop",
     "away": "Weg",
@@ -86,8 +87,7 @@
     "yes": "Ja",
     "no": "Nee",
     "1X": "Tuis of gelykop",
-    "X2": "Gelykop of weg",
-    "12": "Tuis of weg"
+    "X2": "Gelykop of weg"
   },
   "issues": {
     "no_legs": "Voeg ten minste een been by.",

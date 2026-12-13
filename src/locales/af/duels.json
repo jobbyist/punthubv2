@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "Gemeenskapsduelle: kop-teen-kop-voorspellings | Puntr",
-    "description": "Daag 'n ander voorspeller uit op 'n komende wedstryd. Voorspellings sluit by afskop, die gemeenskap stem, en Puntr handel dit af nadat 'n geverifieerde voltyd-uitslag beskikbaar is.",
+    "description": "Daag 'n ander voorspeller uit op 'n komende wedstryd. Keuses sluit met die afskop, die gemeenskap stem, en ons besleg dit sodra die eindtelling bevestig is.",
     "roomTitle": "@{{a}} teen @{{b}}: {{home}} teen {{away}}-duel | Puntr"
   },
   "title": "Gemeenskapsduelle",
-  "subtitle": "Daag 'n voorspeller uit op 'n komende wedstryd. Voorspellings bly versteek tot afskop, die gemeenskap stem, en Puntr handel die tweestryd af nadat 'n geverifieerde voltyd-uitslag beskikbaar is.",
+  "subtitle": "Daag 'n ander voorspeller uit op 'n komende wedstryd. Albei keuses bly versteek tot afskop, die gemeenskap stem, en ons besleg die tweestryd sodra die eindtelling bevestig is.",
   "feature": "Gemeenskapsduelle",
   "how": {
     "title": "Hoe duelle werk",
