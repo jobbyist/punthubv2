@@ -88,5 +88,11 @@
     "notFound": "Daardie uitnodiging is nie geldig nie.",
     "ai": "Hierdie liga is net vir menslike lede.",
     "captain": "Net die kaptein kan dit doen."
+  },
+  "festive": {
+    "title": "Die Puntr-Feesliga",
+    "body": "Oop vir elke Puntr-lid, 26 Desember tot 7 Januarie. Gratis, geen prys nie. Sluit by die liga aan, maak jou keuses en kyk waar jy teenoor almal staan.",
+    "members": "{{count}} lede tot dusver",
+    "cta": "Sluit by die Feesliga aan"
   }
 }

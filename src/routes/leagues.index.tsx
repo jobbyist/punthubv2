@@ -1,8 +1,11 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { Users } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+
+import { supabase } from "@/integrations/supabase/client";
 
 import { EmptyState } from "@/components/empty-state";
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
@@ -48,6 +51,18 @@ function LeaguesHub() {
   const [season, setSeason] = useState<LeagueSeason>("ongoing");
   const [busy, setBusy] = useState(false);
 
+  const [festive, setFestive] = useState<{ invite_code: string; members: number } | null>(null);
+  useEffect(() => {
+    let live = true;
+    void (supabase as unknown as SupabaseClient).rpc("festive_league_public").then(({ data }) => {
+      const row = Array.isArray(data) ? data[0] : null;
+      if (live && row) setFestive(row as { invite_code: string; members: number });
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+
   useEffect(() => {
     if (!user) {
       setLeagues(null);
@@ -84,6 +99,26 @@ function LeaguesHub() {
   return (
     <AppShell>
       <PageHeading art="podium" title={t("title")} subtitle={t("subtitle")} />
+
+      {festive && (
+        <section
+          className="card-surface mb-8 border-primary p-5 sm:p-6"
+          aria-labelledby="festive-title"
+        >
+          <h2 id="festive-title" className="text-lg">
+            {t("festive.title")}
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">{t("festive.body")}</p>
+          <p className="mt-2 text-xs text-muted-foreground tnum">
+            {t("festive.members", { count: festive.members })}
+          </p>
+          <Button asChild className="mt-3">
+            <Link to="/l/$code" params={{ code: festive.invite_code }}>
+              {t("festive.cta")}
+            </Link>
+          </Button>
+        </section>
+      )}
 
       <section className="card-surface mb-8 p-5 sm:p-6" aria-labelledby="league-how">
         <h2 id="league-how" className="text-lg">

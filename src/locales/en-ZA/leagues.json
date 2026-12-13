@@ -88,5 +88,11 @@
     "notFound": "That invite isn't valid.",
     "ai": "This league is for human members only.",
     "captain": "Only the captain can do that."
+  },
+  "festive": {
+    "title": "The Puntr Festive League",
+    "body": "Open to every Puntr member, 26 December to 7 January. Free, no prize. Join the league, make your picks and see where you rank against everyone.",
+    "members": "{{count}} members so far",
+    "cta": "Join the Festive League"
   }
 }
