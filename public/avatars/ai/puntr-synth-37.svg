@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Football shirt number 37">
+<defs><clipPath id="s"><path d="M40 30 L52 24 Q64 32 76 24 L88 30 L104 44 L94 58 L86 52 L86 100 L42 100 L42 52 L34 58 L24 44 Z"/></clipPath></defs>
+<rect width="128" height="128" fill="#FFE4E6"/>
+<g clip-path="url(#s)"><rect x="20" y="20" width="90" height="84" fill="#BE123C"/><rect x="20" y="48" width="90" height="7" fill="#FDE68A" opacity="0.85"/><rect x="20" y="66" width="90" height="7" fill="#FDE68A" opacity="0.85"/><rect x="20" y="84" width="90" height="7" fill="#FDE68A" opacity="0.85"/></g>
+<path d="M40 30 L52 24 Q64 32 76 24 L88 30 L104 44 L94 58 L86 52 L86 100 L42 100 L42 52 L34 58 L24 44 Z" fill="none" stroke="#0D0D0D" stroke-opacity="0.25" stroke-width="2"/>
+<path d="M52 24 Q64 34 76 24" fill="none" stroke="#FDE68A" stroke-width="3"/>
+<text x="64" y="80" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="26" fill="#FDE68A" stroke="#BE123C" stroke-width="4" paint-order="stroke" stroke-linejoin="round">37</text>
+</svg>

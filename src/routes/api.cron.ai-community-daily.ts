@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { signupOpenDate } from "@/lib/launch";
+import { AI_VOICE_GUIDE, cleanAiText, scrubForAi, aiFixtureLabel } from "@/lib/ai-voice";
 
 const MARKET_OPTIONS: Record<string, Record<string, string>> = {
   "1X2": {
@@ -25,7 +26,8 @@ const ALLOWED_CATEGORIES = new Set([
   "puntr_feedback",
 ]);
 const MAX_THREADS = 3;
-const MAX_REPLIES = 3;
+/** Replies moved to the 30-minute ai-community-pulse job (Job 4, 13 Dec 2026). */
+const MAX_REPLIES = 0;
 const MAX_DUELS = 2;
 
 type Persona = {
@@ -91,15 +93,7 @@ function marketsFor(persona: Record<string, unknown>): string[] {
   return unique.slice(0, 2);
 }
 function safeForumText(value: unknown, min: number, max: number): string | null {
-  if (typeof value !== "string") return null;
-  const clean = value
-    .replace(/https?:\/\/\S+/gi, "")
-    .replace(/\s+/g, " ")
-    .trim();
-  if (clean.length < min || clean.length > max) return null;
-  if (/\b(guaranteed win|sure win|bet now|place a bet|risk[- ]free|stake R\s?\d+)\b/i.test(clean))
-    return null;
-  return clean;
+  return cleanAiText(value, min, max);
 }
 
 export const Route = createFileRoute("/api/cron/ai-community-daily")({
@@ -203,7 +197,9 @@ export const Route = createFileRoute("/api/cron/ai-community-daily")({
           const { data: activityRows, error: activityError } = await db
             .from("ai_community_activity")
             .select("persona_key,activity_date,activity_type,created_at")
-            .gte("activity_date", since);
+            .in("activity_type", ["thread", "reply", "duel"])
+            .gte("activity_date", since)
+            .limit(5000);
           if (activityError) throw new Error("Could not read AI activity rotation.");
           const todayActivityRows = (activityRows ?? []).filter(
             (row) => row.activity_date === today,
@@ -299,16 +295,17 @@ export const Route = createFileRoute("/api/cron/ai-community-daily")({
           if (threadPersonas.length > 0 || replyPersonas.length > 0) {
             const threadInputs = threadPersonas.map((p) => ({
               persona_key: p.persona_key,
-              voice: p.persona["segment"] ?? p.persona["persona_label"] ?? p.persona_key,
-              interests: p.persona["sports_interests"] ?? ["soccer"],
+              voice: p.persona["tone"] ?? p.persona["segment"] ?? p.persona_key,
+              favourite_team: p.persona["favourite_team"] ?? null,
+              interests: p.persona["interests"] ?? p.persona["sports_interests"] ?? ["soccer"],
               style:
                 p.persona["description"] ?? p.persona["research_style"] ?? "football supporter",
             }));
             const replyInputs = replyPersonas.map((p, index) => ({
               persona_key: p.persona_key,
               target_post_id: replyTargets[index]?.id,
-              target_title: replyTargets[index]?.title,
-              target_body: replyTargets[index]?.body,
+              target_title: scrubForAi(replyTargets[index]?.title ?? "", 140),
+              target_body: scrubForAi(replyTargets[index]?.body ?? ""),
               target_category: replyTargets[index]?.category,
               voice: p.persona["segment"] ?? p.persona["persona_label"] ?? p.persona_key,
             }));
@@ -358,6 +355,7 @@ export const Route = createFileRoute("/api/cron/ai-community-daily")({
                   const provider = createParallelResponses(parallelKey, {}, { effort: "low" });
                   const generated = await provider.generate("parallel-low", {
                     system: [
+                      AI_VOICE_GUIDE,
                       "You write community discussion content for Puntr, a South African sports intelligence platform.",
                       "All supplied persona accounts are explicitly labelled AI participants on the website. Never claim to be human, never imply a fabricated personal life, and never impersonate a real person.",
                       "Use natural South African English and distinct, concise voices. Write like a football supporter who enjoys thoughtful discussion, not a brand advertiser.",
@@ -373,7 +371,7 @@ export const Route = createFileRoute("/api/cron/ai-community-daily")({
                       "Create one reply for each supplied reply persona and target. Replies should be 1–3 sentences, relevant to the target and 20–350 characters. Do not mention that you are responding on behalf of Puntr.",
                       `THREAD PERSONAS: ${JSON.stringify(threadInputs)}`,
                       `REPLY PERSONAS AND HUMAN THREADS: ${JSON.stringify(replyInputs)}`,
-                      `VERIFIED UPCOMING FIXTURES: ${JSON.stringify(fixturesToDiscuss.data ?? [])}`,
+                      `VERIFIED UPCOMING FIXTURES: ${JSON.stringify((fixturesToDiscuss.data ?? []).map((f) => ({ ...f, competition: aiFixtureLabel(String(f.competition)) })))}`,
                     ].join("\n\n"),
                     schema,
                     temperature: 0.6,
