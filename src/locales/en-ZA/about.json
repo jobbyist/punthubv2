@@ -2,7 +2,7 @@
   "meta": {
     "title": "About Puntr | Sports intelligence, on the record",
     "description": "Puntr is a South African, community-first sports intelligence platform: discover fixtures, analyse verified data, publish locked predictions, compare with the community and collect PuntPoints. 18+.",
-    "ogTitle": "About Puntr | Sports knowledge, on the record"
+    "ogTitle": "About Puntr | Sports intelligence, on the record"
   },
   "hero": {
     "eyebrow": "About Puntr",
@@ -101,7 +101,6 @@
     "title2": "Insight",
     "body": "Everything connects: the fixtures you discover feed the analysis, your picks feed your record, and your record feeds the community.",
     "open": "Open",
-    "badgeFounding": "Founding Members",
     "badgePro": "Puntr Pro",
     "discover": {
       "title": "Discover",
@@ -131,13 +130,25 @@
       "title": "Leaderboards",
       "body": "Ranked on results and sample size. PuntPoints never affect rank."
     },
-    "practice": {
-      "title": "Practice Mode",
-      "body": "A fictional league that plays out in minutes, to learn the ropes risk-free."
-    },
     "points": {
       "title": "PuntPoints",
       "body": "Collected for activity, redeemed for vouchers, sponsored rewards and perks. No cash value."
+    },
+    "ai": {
+      "title": "PUNT AI",
+      "body": "Ask about football fixtures, form and the numbers behind a match. Football only. Included with Puntr Pro or paid for with credits, and it can be wrong."
+    },
+    "credits": {
+      "title": "Credits",
+      "body": "Pay-As-You-Go credits for premium tools, one use at a time. No cash value."
+    },
+    "tools": {
+      "title": "Betting Slip Converter",
+      "body": "Turn a betting slip into trackable Puntr picks. Puntr never places bets."
+    },
+    "puntpicks": {
+      "title": "PuntPicks",
+      "body": "PUNT AI drafts football picks from recorded results. You review each one and lock only the ones you want."
     },
     "pro": {
       "title": "Puntr Pro",
@@ -179,10 +190,9 @@
   "tech": {
     "title1": "Built On A",
     "title2": "World-Class",
-    "title3": "Foundation, Strategic Partnership Network And Next-Generation Technology…",
-    "body": "A dependable platform, sports data and carefully selected services support the experience. We will be clear about what is live, what is in development and what is planned.",
-    "logosLabel": "Puntr partners and technology",
-    "logoPlaceholder": "Logo {{n}}"
+    "title3": "Foundation",
+    "body": "A dependable platform, sports data and carefully selected technology services support the experience. These are the technology services Puntr uses today; we will be clear about what is live, what is in development and what is planned.",
+    "logosLabel": "Puntr partners and technology"
   },
   "fits": {
     "title1": "How Puntr",

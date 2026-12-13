@@ -98,7 +98,7 @@ function Terms() {
             <h2 className="mb-3 text-xl font-semibold">4. Platform Services</h2>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Puntr is a community platform where members post predictions on football (soccer)
-              matches. Basketball, rugby, horse racing, combat sports (boxing and MMA), athletics,
+              matches. Basketball, rugby, horse racing, combat sports (boxing and MMA),
               cricket and tennis are planned for after launch and are not available until they
               appear on the site. The target dates on our roadmap (/roadmap) are plans, not
               commitments, and may change. It provides:

@@ -11,8 +11,9 @@ export const QUICK_QUESTIONS = [
 ] as const;
 export type QuickQuestion = (typeof QUICK_QUESTIONS)[number];
 
-/** Sign-up, payment, account-safety, legal and help pages keep a clear screen: no floating tab. */
+/** Sign-up, payment, account-safety, legal, help and About pages keep a clear screen: no floating tab (it would sit over text and buttons on a phone). */
 const QUIET_PATHS = [
+  "/about",
   "/join",
   "/reset-password",
   "/auth",

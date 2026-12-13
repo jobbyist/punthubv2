@@ -942,6 +942,16 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [ ] Phase 0 clearances: free-to-play legal opinion, data and name rights, Yahoo written permission, trade mark search [attorney review]
 - [ ] Owner decision: the roadmap date (weeks 2–3) does not fit this scope
 
+### 13 December 2026: About page fixes (Platform Updates 1120)
+
+- Partner strip: logo images were checked one by one and the labels match the pictures (only the stored file names looked swapped). The strip now shows only technology Puntr uses today (Supabase, Vercel, Parallel, Gemini), never a bookmaker, and no "Logo n" placeholders. Anthropic, OpenAI, OpenRouter, Cloudflare and ElevenLabs are off the About placement until the owner confirms they are live; the footer placement is untouched. Heading shortened to "Built on a world-class foundation".
+- "Coming next" reads from `src/lib/roadmap.ts` (`src/lib/about-page.ts`). The roadmap now follows the owner schedule: basketball and rugby week 2, horse racing week 4, combat sports weeks 6 to 8, cricket week 10, tennis week 12; athletics removed (sports pages, sitemap, sidebar, mobile list, Terms section 4).
+- Founding wording: Practice Mode card and its "Founding Members" tag removed from the About list; no prospect-facing Founding copy remains on the page (test added).
+- Layers list now includes PUNT AI, tools (Betting Slip Converter), credits and, only once switched on, PuntPicks.
+- Duplicate badge text ("Puntr ProPuntr Pro") fixed, hero heading reads with a space, page and share titles aligned ("Sports intelligence, on the record").
+- Faded "Puntr is live" section: `overflow-hidden` on the page root made it the scroll container for the scroll-reveal timeline, so the reveal never completed. Now `overflow-x-clip`. The PUNT AI tab no longer shows on `/about`.
+- Legal: Terms section 4 sports list (EN and AF), terms notice version `2026-12-13-sports-list`, `docs/legal-changelog.md`. No release comms (owner decision).
+
 ### 13 December 2026: PuntPicks background drafting, owner test fix (Platform Updates 1160)
 - Owner test: Today's top 5 on Deep timed out. Measured Parallel Task (core) at 64 to 100 seconds a fixture, run one after another inside the member's web request; three of five finished, the request died, nothing was charged (as designed).
 - Fix: `runPuntPicks` now only queues the run. `/api/cron/puntpicks-worker` (nudged at once, plus pg_cron every minute) claims it atomically, drafts fixtures in parallel, and `puntpicks_deliver_as` takes the credits on delivery. The member sees "drafting in the background" with progress and can leave; a bell notification says when the drafts are ready or that nothing was charged. One open run at a time. Migration `20261213130000_puntpicks_background.sql`.
