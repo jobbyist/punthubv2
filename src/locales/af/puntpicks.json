@@ -24,7 +24,8 @@
     "noFixtures": "Daar is nou geen komende wedstryde om vir te stel nie.",
     "howMany": "Hoeveel wedstryde",
     "working": "Stel op…",
-    "run": "Stel my keuses op"
+    "run": "Stel my keuses op",
+    "background": "Die opstel loop op die agtergrond en kan 'n paar minute neem. Jy kan die bladsy verlaat. Ons stuur jou 'n kennisgewing wanneer jou konsepte gereed is."
   },
   "mode": {
     "selected": {
@@ -89,7 +90,12 @@
     "lockedMany_other": "{{count}} keuses gesluit.",
     "lockAll_one": "Sluit {{count}} keuse",
     "lockAll_other": "Sluit al {{count}} keuses",
-    "lockAllHint": "Voer jou kanse op elke konsep in om hulle saam te sluit."
+    "lockAllHint": "Voer jou kanse op elke konsep in om hulle saam te sluit.",
+    "working": {
+      "title": "Jou keuses word opgestel",
+      "body": "Die opstel loop op die agtergrond en Diep-konsepte kan 'n paar minute neem. Jy kan hierdie bladsy verlaat en iets anders doen. Ons stuur jou 'n kennisgewing wanneer jou konsepte gereed is. Jy betaal eers wanneer dit afgelewer is.",
+      "progress": "{{done}} van {{total}} wedstryde opgestel"
+    }
   },
   "reasoning": {
     "model": "Onlangse aangetekende uitslae wys so: {{home}} se gemiddeld {{homeScored}} gescoor en {{homeConceded}} afgestaan oor {{homePlayed}} wedstryde, {{away}} {{awayScored}} en {{awayConceded}} oor {{awayPlayed}}.",

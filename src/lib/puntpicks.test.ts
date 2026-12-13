@@ -160,6 +160,21 @@ describe("drafting", () => {
 describe("charge on delivery, idempotency and safety (source guards)", () => {
   const sql = read("supabase", "migrations", "20261213090000_puntpicks.sql");
   const fns = read("src", "lib", "puntpicks.functions.ts");
+  const worker = read("src", "lib", "puntpicks.worker.server.ts");
+  const serverLib = read("src", "lib", "puntpicks.server.ts");
+  const bg = read("supabase", "migrations", "20261213130000_puntpicks_background.sql");
+  it("drafting runs in the background: queued, claimed atomically, delivered on the member's behalf, nothing charged on failure", () => {
+    expect(fns).toContain('status: "queued"');
+    expect(fns).not.toContain("freshResearch");
+    expect(worker).toMatch(/status\.eq\.queued/);
+    expect(worker).toContain('status: "drafting"');
+    expect(worker).toContain("Promise.all");
+    expect(worker).toMatch(/fail\("no_drafts"\)/);
+    expect(bg).toContain("puntpicks_deliver_as");
+    expect(bg).toMatch(/grant execute on function public\.puntpicks_deliver_as\(uuid, uuid\) to service_role/);
+    expect(bg).toMatch(/revoke all on function public\.puntpicks_deliver_as\(uuid, uuid\) from public, anon, authenticated/);
+    expect(bg).toContain("'/api/cron/puntpicks-worker'");
+  });
   it("credits are taken in one function, per draft, through spend_credits (idempotent per ref)", () => {
     expect(sql).toContain("create or replace function public.puntpicks_deliver");
     expect(sql).toMatch(/spend_credits\('puntpicks_' \|\| v_draft\.tier, 'puntpicks:' \|\| v_draft\.id::text\)/);
@@ -173,13 +188,14 @@ describe("charge on delivery, idempotency and safety (source guards)", () => {
   it("the server never charges directly, and locking uses create_prediction as the member", () => {
     expect(fns).not.toMatch(/credit_ledger/);
     expect(fns).not.toMatch(/spend_credits/);
-    expect(fns).toContain('supabase.rpc("puntpicks_deliver"');
     expect(fns).toContain('supabase.rpc("create_prediction"');
+    expect(worker).toContain('rpc("puntpicks_deliver_as"');
+    expect(worker).not.toMatch(/spend_credits|credit_ledger/);
     expect(fns).not.toMatch(/from\("predictions"\)\s*\.insert/);
   });
   it("Deep research is claimed against the parallel-picks family before any call and sends no member data", () => {
-    expect(fns).toContain('const PROVIDER = "parallel-task:core:picks"');
-    expect(fns).toMatch(/claim\(PROVIDER\)[\s\S]*createParallelTask/);
+    expect(serverLib).toContain('export const PROVIDER = "parallel-task:core:picks"');
+    expect(serverLib).toMatch(/claim\(PROVIDER\)[\s\S]*createParallelTask/);
     expect(sql).toContain("'parallel-task:core:picks' then 'parallel-picks'");
     expect(fns).not.toMatch(/userId[^;\n]*researchInput|researchInput\([^)]*userId/);
   });

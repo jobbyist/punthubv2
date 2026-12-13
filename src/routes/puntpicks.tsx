@@ -35,6 +35,7 @@ import {
   runPuntPicks,
   skipPuntPick,
   type PuntPicksDraft,
+  type PuntPicksRunView,
   type SlateFixture,
 } from "@/lib/puntpicks.functions";
 import { openTopUp } from "@/lib/topup";
@@ -64,9 +65,11 @@ export const Route = createFileRoute("/puntpicks")({
 function PuntPicksPage() {
   const { t } = useTranslation("puntpicks");
   const status = usePuntPicksStatus();
+  const [dismissed, setDismissed] = useState(false);
   const search = Route.useSearch();
   const [runId, setRunId] = useState<string | null>(null);
-  const [notes, setNotes] = useState<{ downgraded: number; charged: number } | null>(null);
+  const resumed = status?.state === "ready" ? status.latestRunId : null;
+  const activeRunId = runId ?? (dismissed ? null : resumed);
 
   return (
     <AppShell>
@@ -87,15 +90,21 @@ function PuntPicksPage() {
           </p>
         )}
         {status?.state === "ready" &&
-          (runId ? (
-            <Review runId={runId} notes={notes} onDone={() => setRunId(null)} />
+          (activeRunId ? (
+            <Review
+              runId={activeRunId}
+              onDone={() => {
+                setRunId(null);
+                setDismissed(true);
+              }}
+            />
           ) : (
             <Start
               status={status}
               initialFixture={search.fixture}
               initialMode={search.mode}
-              onRun={(id, n) => {
-                setNotes(n);
+              onRun={(id) => {
+                setDismissed(false);
                 setRunId(id);
               }}
             />
@@ -123,7 +132,7 @@ function Start({
   status: Extract<NonNullable<ReturnType<typeof usePuntPicksStatus>>, { state: "ready" }>;
   initialFixture: string | undefined;
   initialMode: PuntPicksMode | undefined;
-  onRun: (runId: string, notes: { downgraded: number; charged: number }) => void;
+  onRun: (runId: string) => void;
 }) {
   const { t } = useTranslation("puntpicks");
   const [mode, setMode] = useState<PuntPicksMode>(initialFixture ? "selected" : (initialMode ?? "top5"));
@@ -165,7 +174,7 @@ function Start({
         if (res.code === "insufficient_credits") openTopUp({ placement: "puntpicks", need: Math.max(1, total - status.balance) });
         return;
       }
-      onRun(res.runId, { downgraded: res.downgraded, charged: res.charged });
+      onRun(res.runId);
     } catch {
       setError("unavailable");
     } finally {
@@ -288,22 +297,23 @@ function Start({
         <Button type="button" className="mt-3" disabled={busy || n2 === 0 || short} onClick={run}>
           {busy ? t("start.working") : t("start.run")}
         </Button>
+        <p className="mt-2 text-xs text-muted-foreground">{t("start.background")}</p>
       </div>
     </section>
   );
 }
 
-function Review({
-  runId,
-  notes,
-  onDone,
-}: {
-  runId: string;
-  notes: { downgraded: number; charged: number } | null;
-  onDone: () => void;
-}) {
+function Review({ runId, onDone }: { runId: string; onDone: () => void }) {
   const { t } = useTranslation("puntpicks");
   const [drafts, setDrafts] = useState<PuntPicksDraft[] | null>(null);
+  const [run, setRun] = useState<{
+    status: PuntPicksRunView["status"];
+    total: number;
+    done: number;
+    errorCode: PuntPicksError | null;
+    charged: number;
+    downgraded: number;
+  } | null>(null);
   const [odds, setOdds] = useState<Record<string, string>>({});
   const [errors, setErrors] = useState<Record<string, PuntPicksError>>({});
   const [busy, setBusy] = useState<string | null>(null);
@@ -312,10 +322,25 @@ function Review({
   const load = useCallback(async () => {
     const res = await getPuntPicksRun({ data: { runId } });
     setDrafts(res.drafts);
+    setRun({
+      status: res.status,
+      total: res.total,
+      done: res.done,
+      errorCode: res.errorCode,
+      charged: res.charged,
+      downgraded: res.downgraded,
+    });
   }, [runId]);
   useEffect(() => {
     void load().catch(() => setDrafts([]));
   }, [load]);
+  // Drafting happens in the background: check in every few seconds while it runs, and stop once it is done.
+  const working = run?.status === "queued" || run?.status === "drafting";
+  useEffect(() => {
+    if (!working) return;
+    const timer = window.setInterval(() => void load().catch(() => undefined), 5_000);
+    return () => window.clearInterval(timer);
+  }, [working, load]);
 
   const lockOne = async (d: PuntPicksDraft): Promise<boolean> => {
     if (parseOdds(odds[d.id] ?? "") === null) {
@@ -364,10 +389,24 @@ function Review({
           {t("review.another")}
         </Button>
       </div>
-      {notes && (
+      {working && (
+        <div className="card-surface space-y-2 p-4" role="status" aria-live="polite">
+          <p className="text-sm font-bold">{t("review.working.title")}</p>
+          <p className="text-sm text-muted-foreground">{t("review.working.body")}</p>
+          <p className="text-xs text-muted-foreground">
+            {t("review.working.progress", { done: run?.done ?? 0, total: run?.total ?? 0 })}
+          </p>
+        </div>
+      )}
+      {run?.status === "failed" && (
+        <p className="border border-destructive p-3 text-sm" role="alert">
+          {t(`error.${run.errorCode ?? "unavailable"}`)}
+        </p>
+      )}
+      {run?.status === "delivered" && (
         <p className="border border-border bg-muted p-3 text-sm">
-          {t("review.charged", { count: notes.charged })}
-          {notes.downgraded > 0 && ` ${t("review.downgraded", { count: notes.downgraded })}`}
+          {t("review.charged", { count: run.charged })}
+          {run.downgraded > 0 && ` ${t("review.downgraded", { count: run.downgraded })}`}
         </p>
       )}
       <p className="text-xs text-muted-foreground">{t("review.note")}</p>

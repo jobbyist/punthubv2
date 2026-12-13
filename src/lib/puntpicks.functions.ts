@@ -15,28 +15,20 @@ import {
   PUNTPICKS_DEFAULTS,
   PUNTPICKS_FEATURE,
   PUNTPICKS_MODES,
-  PUNTPICKS_RESEARCH_SCHEMA,
-  PUNTPICKS_RESEARCH_TTL_MS,
   PUNTPICKS_SETTING_KEYS,
   PUNTPICKS_TIERS,
   allowedFixtureCount,
-  buildDraft,
   draftableFixture,
   effectiveTier,
-  parseResearch,
   puntPicksEligibility,
   puntPicksErrorKey,
-  researchInput,
   seededShuffle,
   settingNumber,
-  sourceDomainCount,
   type PuntPicksError,
   type PuntPicksTier,
-  type ResearchSignal,
 } from "@/lib/puntpicks";
 
 type Ctx = { userId: string; supabase: SupabaseClient };
-const PROVIDER = "parallel-task:core:picks";
 
 async function admin(): Promise<SupabaseClient> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -118,6 +110,8 @@ export type PuntPicksStatus =
       prices: Record<PuntPicksTier, number>;
       maxPerRun: number;
       leftToday: number;
+      /** The member's newest run from the last day that is still drafting or has drafts to review, if any. */
+      latestRunId: string | null;
     };
 
 /** What the entry points need: whether to show at all, the price per fixture and what is left today. */
@@ -139,8 +133,18 @@ export const getPuntPicksStatus = createServerFn({ method: "POST" })
         .eq("user_id", userId)
         .gte("created_at", sastDayStart(now))
         .neq("status", "pending");
+      const latest = await db
+        .from("puntpicks_runs")
+        .select("id, status")
+        .eq("user_id", userId)
+        .in("status", ["queued", "drafting", "delivered"])
+        .gte("created_at", new Date(now.getTime() - 24 * 3_600_000).toISOString())
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
       return {
         state: "ready",
+        latestRunId: latest.data ? String(latest.data.id) : null,
         balance: m.balance,
         pro: m.pro,
         prices: { quick: m.prices.quick, deep: m.prices.deep },
@@ -205,112 +209,8 @@ export const listPuntPicksFixtures = createServerFn({ method: "POST" })
       }));
   });
 
-async function modelFor(db: SupabaseClient, f: { home: string; away: string; kickoffAt: string }) {
-  const { quotedList } = await import("@/lib/match/form");
-  const { matchModel } = await import("@/lib/match/model");
-  const list = quotedList([f.home, f.away]);
-  const { data } = await db
-    .from("completed_matches")
-    .select("id, competition, home, away, kickoff_at, home_score, away_score")
-    .or(`home.in.(${list}),away.in.(${list})`)
-    .order("kickoff_at", { ascending: false })
-    .limit(60);
-  return matchModel(
-    (data ?? []) as Parameters<typeof matchModel>[0],
-    f.home,
-    f.away,
-    f.kickoffAt,
-  );
-}
-
-async function cachedResearch(db: SupabaseClient, fixtureId: string, kickoffAt: string, now: Date): Promise<ResearchSignal | null> {
-  const { data } = await db
-    .from("puntpicks_research")
-    .select("lean, strength, summary, sources, researched_at")
-    .eq("fixture_id", fixtureId)
-    .maybeSingle();
-  if (!data) return null;
-  const fresh =
-    now.getTime() - Date.parse(String(data.researched_at)) < PUNTPICKS_RESEARCH_TTL_MS &&
-    now.getTime() < Date.parse(kickoffAt);
-  if (!fresh) return null;
-  return parseResearch(
-    { lean: data.lean, strength: data.strength, summary: data.summary },
-    (data.sources ?? []) as ResearchSignal["sources"],
-  );
-}
-
-/** One fresh Task (core) run for a fixture, claimed against the parallel-picks family first. Null when unavailable. */
-async function freshResearch(
-  db: SupabaseClient,
-  f: { id: string; home: string; away: string; competition: string; kickoffAt: string },
-  dailyDeepCap: number,
-  now: Date,
-  state: { used: number; claim: Awaited<ReturnType<typeof makeClaim>> | null },
-): Promise<ResearchSignal | null> {
-  const key = process.env["PARALLEL_API_KEY"]?.trim();
-  if (!key) return null;
-  if (state.used >= dailyDeepCap) return null;
-  state.claim ??= await makeClaim();
-  // The daily and monthly caps and the family ceiling are enforced atomically in the database by the claim
-  // (api_quota_limits + api_budget_claim_context); state.used is only an early, per-request stop.
-  const granted = await state.claim(PROVIDER);
-  if (!granted.granted) return null;
-  state.used += 1;
-  try {
-    const { createParallelTask } = await import("@/lib/parallel/task");
-    const result = await createParallelTask(key).run<Record<string, unknown>>({
-      input: researchInput({ home: f.home, away: f.away, competition: f.competition, kickoff_at: f.kickoffAt }),
-      processor: "core",
-      outputSchema: PUNTPICKS_RESEARCH_SCHEMA as unknown as Record<string, unknown>,
-      waitSeconds: 120,
-      metadata: { feature: "puntpicks" },
-    });
-    const sources: ResearchSignal["sources"] = [];
-    const seen = new Set<string>();
-    for (const b of result.basis)
-      for (const c of b.citations) {
-        if (!c.url || seen.has(c.url)) continue;
-        seen.add(c.url);
-        let domain = "";
-        try {
-          domain = new URL(c.url).hostname.replace(/^www\./, "");
-        } catch {
-          continue;
-        }
-        sources.push({ title: c.title ?? domain, url: c.url, domain });
-      }
-    const signal = parseResearch(result.content, sources);
-    await state.claim.recordResult(granted.attemptId, "succeeded");
-    // Only research with a summary and two or more source domains is kept and shared.
-    if (!signal.summary || sourceDomainCount(signal.sources) < 2) return null;
-    await db.from("puntpicks_research").upsert(
-      {
-        fixture_id: f.id,
-        lean: signal.lean,
-        strength: signal.strength,
-        summary: signal.summary,
-        sources: signal.sources,
-        model: "parallel-task-core",
-        researched_at: now.toISOString(),
-      },
-      { onConflict: "fixture_id" },
-    );
-    return signal;
-  } catch (error) {
-    console.error("PuntPicks research failed", error);
-    await state.claim.recordResult(granted.attemptId, "failed", "provider_error");
-    return null;
-  }
-}
-
-async function makeClaim() {
-  const { createQuotaClaim } = await import("@/lib/quota.server");
-  return createQuotaClaim("puntpicks:deep");
-}
-
 export type PuntPicksRunResult =
-  | { ok: true; runId: string; drafted: number; downgraded: number; charged: number; balance: number }
+  | { ok: true; runId: string; queued: number }
   | { ok: false; code: PuntPicksError };
 
 /**
@@ -346,6 +246,16 @@ export const runPuntPicks = createServerFn({ method: "POST" })
       .gte("created_at", sastDayStart(now))
       .neq("status", "pending");
     if (used.error) return { ok: false, code: "unavailable" };
+    // One run at a time: a run still drafting is shown again rather than starting a second one.
+    const openRun = await db
+      .from("puntpicks_runs")
+      .select("id, fixtures_requested")
+      .eq("user_id", userId)
+      .in("status", ["queued", "drafting"])
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (openRun.data) return { ok: true, runId: String(openRun.data.id), queued: Number(openRun.data.fixtures_requested) };
     const requested = data.mode === "selected" ? data.fixtureIds.length : data.mode === "top5" ? 5 : data.count;
     const allowed = allowedFixtureCount({
       requested,
@@ -391,6 +301,7 @@ export const runPuntPicks = createServerFn({ method: "POST" })
     if (candidates.length === 0) return { ok: false, code: "no_fixtures" };
 
     // Scoring each candidate costs database reads only. Top 5 ranks by how strongly recorded results point one way.
+    const { modelFor } = await import("@/lib/puntpicks.server");
     const scored = await Promise.all(
       candidates.map(async (f) => ({ f, model: await modelFor(db, f) })),
     );
@@ -408,70 +319,23 @@ export const runPuntPicks = createServerFn({ method: "POST" })
 
     const { data: run, error: runError } = await db
       .from("puntpicks_runs")
-      .insert({ user_id: userId, mode: data.mode, tier, fixtures_requested: chosen.length })
+      .insert({
+        user_id: userId,
+        mode: data.mode,
+        tier,
+        status: "queued",
+        fixtures_requested: chosen.length,
+        fixture_ids: chosen.map(({ f }) => f.id),
+      })
       .select("id")
       .single();
     if (runError || !run) return { ok: false, code: "unavailable" };
     const runId = String(run.id);
-
-    const dayDeep = await db
-      .from("puntpicks_research")
-      .select("fixture_id", { count: "exact", head: true })
-      .gte("researched_at", sastDayStart(now));
-    const deepState = { used: dayDeep.count ?? 0, claim: null as Awaited<ReturnType<typeof makeClaim>> | null };
-    let downgraded = 0;
-    const draftRows: Record<string, unknown>[] = [];
-    for (const { f, model } of chosen) {
-      let research = await cachedResearch(db, f.id, f.kickoffAt, now);
-      let draftTier: PuntPicksTier = tier;
-      if (tier === "deep" && !research) {
-        research = await freshResearch(db, f, m.settings.dailyDeep, now, deepState);
-        // No fresh research (budget, cap or provider): charged at the Quick price, and the member is told.
-        if (!research) {
-          draftTier = "quick";
-          downgraded += 1;
-        }
-      }
-      const draft = buildDraft({ tier: draftTier, model, research });
-      if (!draft) continue;
-      draftRows.push({
-        run_id: runId,
-        user_id: userId,
-        fixture_id: f.id,
-        tier: draftTier,
-        selection: draft.selection,
-        confidence: draft.confidence,
-        reasoning_code: draft.reasoningCode,
-        facts: draft.facts,
-        summary: draft.summary,
-        sources: draft.sources,
-        status: "pending",
-      });
-    }
-    if (draftRows.length === 0) {
-      await db.from("puntpicks_runs").update({ status: "failed" }).eq("id", runId);
-      return { ok: false, code: "no_drafts" };
-    }
-    const inserted = await db.from("puntpicks_drafts").insert(draftRows);
-    if (inserted.error) {
-      await db.from("puntpicks_runs").update({ status: "failed" }).eq("id", runId);
-      return { ok: false, code: "unavailable" };
-    }
-    // Charge on delivery, as the member: the wallet check runs in the database and is idempotent per draft.
-    const { data: paid, error: payError } = await supabase.rpc("puntpicks_deliver", { p_run: runId });
-    if (payError || !paid) {
-      await db.from("puntpicks_runs").update({ status: "failed" }).eq("id", runId);
-      return { ok: false, code: puntPicksErrorKey(payError?.message) };
-    }
-    const receipt = paid as { charged?: number; balance?: number; drafts?: number };
-    return {
-      ok: true,
-      runId,
-      drafted: Number(receipt.drafts ?? draftRows.length),
-      downgraded,
-      charged: Number(receipt.charged ?? 0),
-      balance: Number(receipt.balance ?? m.balance),
-    };
+    // Drafting runs in the background (Deep research takes a minute or more a fixture), so the member can leave this
+    // page. The worker starts now; the minute-by-minute cron picks the run up if this nudge never lands.
+    const { nudgePuntPicksWorker } = await import("@/lib/puntpicks.worker.server");
+    await nudgePuntPicksWorker(runId);
+    return { ok: true, runId, queued: chosen.length };
   });
 
 export type PuntPicksDraft = {
@@ -487,15 +351,49 @@ export type PuntPicksDraft = {
   fixture: { id: string; competition: string; home: string; away: string; kickoffAt: string; open: boolean };
 };
 
-/** The drafts of one run, for the review screen. */
+export type PuntPicksRunView = {
+  status: "queued" | "drafting" | "delivered" | "failed";
+  total: number;
+  done: number;
+  errorCode: PuntPicksError | null;
+  charged: number;
+  downgraded: number;
+  drafts: PuntPicksDraft[];
+};
+
+/** The drafts of one run, for the review screen. While drafting it reports progress only. */
 export const getPuntPicksRun = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((input: unknown) => z.object({ runId: z.string().uuid() }).parse(input))
-  .handler(async ({ data, context }): Promise<{ drafts: PuntPicksDraft[] }> => {
+  .handler(async ({ data, context }): Promise<PuntPicksRunView> => {
     const { userId } = context as unknown as Ctx;
     const db = await admin();
-    const { data: ownRun } = await db.from("puntpicks_runs").select("id").eq("id", data.runId).eq("user_id", userId).maybeSingle();
-    if (!ownRun) return { drafts: [] };
+    const { data: ownRun } = await db
+      .from("puntpicks_runs")
+      .select("id, status, tier, fixtures_requested, done, error_code, updated_at, credits_charged")
+      .eq("id", data.runId)
+      .eq("user_id", userId)
+      .maybeSingle();
+    const empty: PuntPicksRunView = { drafts: [], status: "failed", total: 0, done: 0, errorCode: "unavailable", charged: 0, downgraded: 0 };
+    if (!ownRun) return empty;
+    const status = String(ownRun.status) as PuntPicksRunView["status"];
+    const head = {
+      status,
+      total: Number(ownRun.fixtures_requested),
+      done: Number(ownRun.done ?? 0),
+      errorCode: (ownRun.error_code ?? null) as PuntPicksError | null,
+      charged: Number(ownRun.credits_charged ?? 0),
+      downgraded: 0,
+    };
+    if (status === "queued" || status === "drafting") {
+      // Safety net: a run nobody has touched for a minute is nudged again (idempotent, the worker claims it).
+      if (Date.now() - Date.parse(String(ownRun.updated_at)) > 60_000) {
+        const { nudgePuntPicksWorker } = await import("@/lib/puntpicks.worker.server");
+        await nudgePuntPicksWorker(data.runId);
+      }
+      return { ...head, drafts: [] };
+    }
+    if (status === "failed") return { ...head, drafts: [] };
     const { data: rows } = await db
       .from("puntpicks_drafts")
       .select("id, tier, selection, confidence, reasoning_code, facts, summary, sources, status, fixture_id, created_at")
@@ -510,7 +408,10 @@ export const getPuntPicksRun = createServerFn({ method: "POST" })
       .in("id", ids);
     const byId = new Map((fixtures ?? []).map((f) => [String(f.id), f]));
     const now = Date.now();
+    const downgraded = String(ownRun.tier) === "deep" ? (rows ?? []).filter((r) => r.tier === "quick").length : 0;
     return {
+      ...head,
+      downgraded,
       drafts: (rows ?? []).flatMap((r) => {
         const f = byId.get(String(r.fixture_id));
         if (!f) return [];

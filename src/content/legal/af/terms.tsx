@@ -458,7 +458,7 @@ export function TermsAf() {
               &apos;n sokkerkeuse opstel vir wedstryde wat jy kies (of Vandag se top 5, of lukrake
               komende wedstryde) uit aangetekende uitslae en, vir Diep-konsepte, aangehaalde
               navorsing. Die prys per wedstryd word gewys voordat jy dit laat loop, en jy betaal net
-              wanneer jou konsepte afgelewer is, nooit vir &apos;n mislukte lopie nie.
+              wanneer jou konsepte afgelewer is, nooit vir &apos;n mislukte lopie nie. Vir Puntr Pro-lede tel elke wedstryd wat opgestel word teen die billike-gebruik-limiet vir KI-aksies (40 per maand en 15 per dag); daarna word krediete gebruik.
               &apos;n Konsep is nie &apos;n keuse nie: niks word geplaas tensy jy dit hersien, jou eie
               kanse invoer en dit sluit nie, en &apos;n gesluite keuse volg dieselfde reëls,
               afskopafsnypunt en permanente keuselogboek as enige ander keuse. Gesluite keuses dra

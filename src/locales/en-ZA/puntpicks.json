@@ -24,7 +24,8 @@
     "noFixtures": "No upcoming fixtures to draft for right now.",
     "howMany": "How many fixtures",
     "working": "Drafting…",
-    "run": "Draft my picks"
+    "run": "Draft my picks",
+    "background": "Drafting runs in the background and can take a few minutes. You can leave the page. We will send you a notification when your drafts are ready."
   },
   "mode": {
     "selected": {
@@ -89,7 +90,12 @@
     "lockedMany_other": "{{count}} picks locked.",
     "lockAll_one": "Lock {{count}} pick",
     "lockAll_other": "Lock all {{count}} picks",
-    "lockAllHint": "Enter your odds on every draft to lock them together."
+    "lockAllHint": "Enter your odds on every draft to lock them together.",
+    "working": {
+      "title": "Your picks are being drafted",
+      "body": "Drafting runs in the background and Deep drafts can take a few minutes. You can leave this page and do something else. We will send you a notification when your drafts are ready. You are only charged once they are delivered.",
+      "progress": "{{done}} of {{total}} fixtures drafted"
+    }
   },
   "reasoning": {
     "model": "Recent recorded results point this way: {{home}} average {{homeScored}} scored and {{homeConceded}} conceded over {{homePlayed}} games, {{away}} {{awayScored}} and {{awayConceded}} over {{awayPlayed}}.",
