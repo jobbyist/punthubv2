@@ -28,10 +28,15 @@ export const Route = createFileRoute("/api/cron/live-scores")({
             alert: liveStaleAlert,
           });
           // Optional goal and full-time alerts: off unless the admin switch and a member's opt-in are both on.
-          const alerts = await (await import("@/lib/live-scores/alerts.server"))
+          const alerts = await (
+            await import("@/lib/live-scores/alerts.server")
+          )
             .runLiveAlerts()
             .catch((error: unknown) => {
-              console.error("live-alerts failed", error instanceof Error ? error.message : String(error));
+              console.error(
+                "live-alerts failed",
+                error instanceof Error ? error.message : String(error),
+              );
               return { events: 0, notified: 0, error: true };
             });
           return Response.json({ ...report, alerts });

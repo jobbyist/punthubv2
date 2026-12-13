@@ -49,7 +49,8 @@ export async function runLiveAlerts(
     .select("enabled, alerts_enabled")
     .eq("id", true)
     .maybeSingle();
-  if (!settings?.enabled || !settings.alerts_enabled) return { skipped: "switch_off", events: 0, notified: 0 };
+  if (!settings?.enabled || !settings.alerts_enabled)
+    return { skipped: "switch_off", events: 0, notified: 0 };
 
   const fresh = new Date(now.getTime() - 5 * 60_000).toISOString();
   const { data: scores, error } = await client
@@ -63,14 +64,23 @@ export async function runLiveAlerts(
   const { data: stateRows } = await client
     .from("live_score_alert_state")
     .select("fixture_id, home_score, away_score, state")
-    .in("fixture_id", rows.map((r) => r.fixture_id));
+    .in(
+      "fixture_id",
+      rows.map((r) => r.fixture_id),
+    );
   const prev = new Map<string, ScoreSnapshot>(
-    ((stateRows ?? []) as { fixture_id: string; home_score: number; away_score: number; state: string }[]).map((s) => [
-      s.fixture_id,
-      { home: s.home_score, away: s.away_score, state: s.state },
-    ]),
+    (
+      (stateRows ?? []) as {
+        fixture_id: string;
+        home_score: number;
+        away_score: number;
+        state: string;
+      }[]
+    ).map((s) => [s.fixture_id, { home: s.home_score, away: s.away_score, state: s.state }]),
   );
-  const events: LiveAlertEvent[] = rows.flatMap((r) => detectAlerts(prev.get(r.fixture_id) ?? null, r));
+  const events: LiveAlertEvent[] = rows.flatMap((r) =>
+    detectAlerts(prev.get(r.fixture_id) ?? null, r),
+  );
   // Record first, so a failure while notifying can never double-alert on the next poll.
   const saved = await client.from("live_score_alert_state").upsert(
     rows.map((r) => ({
@@ -87,7 +97,9 @@ export async function runLiveAlerts(
 
   const fixtureIds = [...new Set(events.map((e) => e.fixtureId))];
   const { data: fx } = await client.from("fixtures").select("id, home, away").in("id", fixtureIds);
-  const fixtures = new Map(((fx ?? []) as { id: string; home: string; away: string }[]).map((f) => [f.id, f]));
+  const fixtures = new Map(
+    ((fx ?? []) as { id: string; home: string; away: string }[]).map((f) => [f.id, f]),
+  );
 
   const { data: optedIn } = await client
     .from("notification_preferences")
@@ -117,7 +129,15 @@ export async function runLiveAlerts(
     .select("id, language, is_18_attested, is_banned, responsible_play_locked")
     .in("id", [...consented]);
   const members = new Map(
-    ((profiles ?? []) as { id: string; language: string; is_18_attested: boolean; is_banned: boolean; responsible_play_locked: boolean | null }[])
+    (
+      (profiles ?? []) as {
+        id: string;
+        language: string;
+        is_18_attested: boolean;
+        is_banned: boolean;
+        responsible_play_locked: boolean | null;
+      }[]
+    )
       .filter((p) => p.is_18_attested && !p.is_banned && !p.responsible_play_locked)
       .map((p) => [p.id, p]),
   );
@@ -125,13 +145,21 @@ export async function runLiveAlerts(
   const ids = [...members.keys()];
 
   const [{ data: picks }, { data: follows }, { data: sentToday }] = await Promise.all([
-    client.from("predictions").select("user_id, fixture_id").in("fixture_id", fixtureIds).in("user_id", ids).is("result", null),
+    client
+      .from("predictions")
+      .select("user_id, fixture_id")
+      .in("fixture_id", fixtureIds)
+      .in("user_id", ids)
+      .is("result", null),
     client
       .from("team_follows")
       .select("user_id, team_name")
       .eq("sport", "soccer")
       .in("user_id", ids)
-      .in("team_name", [...fixtures.values()].flatMap((f) => [f.home, f.away])),
+      .in(
+        "team_name",
+        [...fixtures.values()].flatMap((f) => [f.home, f.away]),
+      ),
     client
       .from("personalized_notification_events")
       .select("user_id")
@@ -139,12 +167,17 @@ export async function runLiveAlerts(
       .in("user_id", ids)
       .gte("created_at", sastDayStart(now)),
   ]);
-  const hasPick = new Set(((picks ?? []) as { user_id: string; fixture_id: string }[]).map((p) => `${p.user_id}:${p.fixture_id}`));
+  const hasPick = new Set(
+    ((picks ?? []) as { user_id: string; fixture_id: string }[]).map(
+      (p) => `${p.user_id}:${p.fixture_id}`,
+    ),
+  );
   const followed = new Map<string, Set<string>>();
   for (const f of (follows ?? []) as { user_id: string; team_name: string }[])
     followed.set(f.user_id, (followed.get(f.user_id) ?? new Set()).add(f.team_name));
   const sent = new Map<string, number>();
-  for (const s of (sentToday ?? []) as { user_id: string }[]) sent.set(s.user_id, (sent.get(s.user_id) ?? 0) + 1);
+  for (const s of (sentToday ?? []) as { user_id: string }[])
+    sent.set(s.user_id, (sent.get(s.user_id) ?? 0) + 1);
 
   let notified = 0;
   for (const e of events) {
@@ -162,15 +195,27 @@ export async function runLiveAlerts(
       });
       if (next && new Date(String(next)).getTime() > now.getTime() + 60_000) continue; // quiet hours: skip, do not queue
       const t = headT(emailLocale(profile.language), "account");
-      const values = { home: f.home, away: f.away, homeScore: e.home, awayScore: e.away, minute: e.minute ?? "" };
+      const values = {
+        home: f.home,
+        away: f.away,
+        homeScore: e.home,
+        awayScore: e.away,
+        minute: e.minute ?? "",
+      };
       const goal = e.kind === "goal";
       const { error: enqueueError } = await client.rpc("enqueue_personalized_notification", {
         p_user_id: userId,
         p_event_key: e.key,
         p_event_type: goal ? "live_goal" : "live_full_time",
         p_category: "matchday",
-        p_title: t(goal ? "liveAlerts.goalTitle" : "liveAlerts.fullTimeTitle", values).slice(0, 140),
-        p_message: t(goal ? "liveAlerts.goalBody" : "liveAlerts.fullTimeBody", values).slice(0, 400),
+        p_title: t(goal ? "liveAlerts.goalTitle" : "liveAlerts.fullTimeTitle", values).slice(
+          0,
+          140,
+        ),
+        p_message: t(goal ? "liveAlerts.goalBody" : "liveAlerts.fullTimeBody", values).slice(
+          0,
+          400,
+        ),
         p_target_url: "/live-scores",
       });
       if (enqueueError) {

@@ -39,7 +39,12 @@ export interface LiveAlertEvent {
 export function detectAlerts(prev: ScoreSnapshot | null, next: LiveScoreInput): LiveAlertEvent[] {
   if (!prev) return [];
   const out: LiveAlertEvent[] = [];
-  const base = { fixtureId: next.fixture_id, home: next.home_score, away: next.away_score, minute: next.minute };
+  const base = {
+    fixtureId: next.fixture_id,
+    home: next.home_score,
+    away: next.away_score,
+    minute: next.minute,
+  };
   if (next.home_score + next.away_score > prev.home + prev.away && prev.state !== "finished")
     out.push({
       ...base,

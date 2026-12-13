@@ -41,6 +41,11 @@ export function shouldAlert(used: number, cap = RESEND_DAILY_CAP): boolean {
  */
 export function mayDeliver(klass: EmailClass, used: number, cap = RESEND_DAILY_CAP): boolean {
   if (klass === "auth" || klass === "transactional") return used < cap;
-  const ceiling = klass === "service" ? cap : klass === "digest" ? Math.floor(cap * 0.8) : Math.floor(cap * RESERVED_FOR_SERVICE);
+  const ceiling =
+    klass === "service"
+      ? cap
+      : klass === "digest"
+        ? Math.floor(cap * 0.8)
+        : Math.floor(cap * RESERVED_FOR_SERVICE);
   return used < ceiling;
 }

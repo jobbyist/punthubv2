@@ -123,10 +123,13 @@ export const Route = createFileRoute("/api/cron/email-outbox")({
         rows.sort((a, b) => a.priority - b.priority); // the claim returns a set; send the most important first
         const campaignIds = new Set<string>();
         // Send budget: alert Admin at 80 percent and keep room for service email (see src/lib/engagement/budget.ts).
-        const { resendUsedToday, checkEmailBudget } = await import("@/lib/engagement/budget.server");
+        const { resendUsedToday, checkEmailBudget } =
+          await import("@/lib/engagement/budget.server");
         const { mayDeliver, EMAIL_PRIORITY } = await import("@/lib/engagement/budget");
         let usedToday = await resendUsedToday(db).catch(() => 0);
-        await checkEmailBudget(db, usedToday).catch((e) => console.error("email-budget check failed", e));
+        await checkEmailBudget(db, usedToday).catch((e) =>
+          console.error("email-budget check failed", e),
+        );
 
         let sent = 0;
         let failed = 0;
@@ -210,14 +213,20 @@ export const Route = createFileRoute("/api/cron/email-outbox")({
               break;
             }
           }
+          // Only marketing email is held back by the budget; admin messages, receipts and notices are service.
           const klass =
-            row.priority >= EMAIL_PRIORITY.marketing ? "marketing" : row.priority >= EMAIL_PRIORITY.digest ? "digest" : "service";
+            row.kind !== "marketing"
+              ? "service"
+              : row.priority >= EMAIL_PRIORITY.marketing
+                ? "marketing"
+                : "digest";
           if (!mayDeliver(klass, usedToday)) {
             // Over this class's share of today's budget: wait for tomorrow, never drop. Rows are claimed by priority,
             // so everything left in the batch is the same class or lower.
             const left = rows.slice(rows.indexOf(row)).map((item) => item.id);
             const { error: releaseError } = await db.rpc("email_outbox_release", { p_ids: left });
-            if (releaseError) console.error("email-outbox budget release failed", releaseError.message);
+            if (releaseError)
+              console.error("email-outbox budget release failed", releaseError.message);
             stopped = true;
             break;
           }

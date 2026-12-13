@@ -5,10 +5,20 @@ import { describe, expect, it } from "vitest";
 import { BUDGET_ALERT_AT, mayDeliver, shouldAlert } from "@/lib/engagement/budget";
 import { flattenStrings } from "@/lib/translations";
 
-import { capRemaining, detectAlerts, LIVE_ALERT_DAILY_CAP, LIVE_ALERT_KEYS, sastDayStart } from "./alerts";
+import {
+  capRemaining,
+  detectAlerts,
+  LIVE_ALERT_DAILY_CAP,
+  LIVE_ALERT_KEYS,
+  sastDayStart,
+} from "./alerts";
 
 const row = (h: number, a: number, state = "in_play") => ({
-  fixture_id: "f1", home_score: h, away_score: a, state, minute: "34'",
+  fixture_id: "f1",
+  home_score: h,
+  away_score: a,
+  state,
+  minute: "34'",
 });
 
 describe("live alerts", () => {
@@ -27,7 +37,9 @@ describe("live alerts", () => {
   it("alerts at full time once", () => {
     const e = detectAlerts({ home: 1, away: 0, state: "in_play" }, row(1, 0, "finished"));
     expect(e.map((x) => x.kind)).toEqual(["full_time"]);
-    expect(detectAlerts({ home: 1, away: 0, state: "finished" }, row(1, 0, "finished"))).toEqual([]);
+    expect(detectAlerts({ home: 1, away: 0, state: "finished" }, row(1, 0, "finished"))).toEqual(
+      [],
+    );
   });
   it("caps alerts per member per day", () => {
     expect(capRemaining(LIVE_ALERT_DAILY_CAP)).toBe(0);
@@ -37,15 +49,25 @@ describe("live alerts", () => {
     expect(sastDayStart(new Date("2026-12-13T23:30:00Z"))).toBe("2026-12-13T22:00:00.000Z");
     expect(sastDayStart(new Date("2026-12-13T21:30:00Z"))).toBe("2026-12-12T22:00:00.000Z");
   });
-  it.each(["en-ZA", "af"])("has %s copy for every alert key, saying live and unofficial", (code) => {
-    const copy = flattenStrings(
-      JSON.parse(readFileSync(join(import.meta.dirname, "..", "..", "locales", code, "account.json"), "utf8")),
-    );
-    for (const k of LIVE_ALERT_KEYS) expect(copy[k], k).toBeTruthy();
-    const text = [copy["liveAlerts.goalBody"], copy["liveAlerts.fullTimeBody"]].join(" ").toLowerCase();
-    expect(text).not.toMatch(/\b(won|lost|win|lose|wen|verloor)\b/);
-    expect(copy["liveAlerts.goalTitle"]!.length).toBeGreaterThan(0);
-  });
+  it.each(["en-ZA", "af"])(
+    "has %s copy for every alert key, saying live and unofficial",
+    (code) => {
+      const copy = flattenStrings(
+        JSON.parse(
+          readFileSync(
+            join(import.meta.dirname, "..", "..", "locales", code, "account.json"),
+            "utf8",
+          ),
+        ),
+      );
+      for (const k of LIVE_ALERT_KEYS) expect(copy[k], k).toBeTruthy();
+      const text = [copy["liveAlerts.goalBody"], copy["liveAlerts.fullTimeBody"]]
+        .join(" ")
+        .toLowerCase();
+      expect(text).not.toMatch(/\b(won|lost|win|lose|wen|verloor)\b/);
+      expect(copy["liveAlerts.goalTitle"]!.length).toBeGreaterThan(0);
+    },
+  );
 });
 
 describe("email budget", () => {

@@ -41,7 +41,7 @@ Usage now: Resend 85 on 12 Dec and 76 so far on 13 Dec against Puntr's cap of 99
 ## Send budget design (`src/lib/engagement/budget.ts`, cron `email-outbox`)
 - Design for Resend's 100 a day. Puntr cap 99. Counter: `content_api_usage` (provider `resend`).
 - Admin alert at 80 percent (`email_budget`, deduped per day), cleared when usage falls.
-- Priority: auth 0, transactional 1, service 3, digest 5, marketing 7. The cron sorts by priority. Marketing may use up to 49 of 99, digest 79, service and transactional the rest; auth is never held back by Puntr.
+- Priority: auth 0, transactional 1, service 3, digest 5, marketing 7. The cron sorts by priority and classes only `kind = marketing` rows as digest (priority below 7) or marketing; every other row is service. Marketing may use up to 49 of 99, digest 79, service and transactional the rest; auth is never held back by Puntr.
 - Deferral: an email over its class share is released without using an attempt and sent the next day. Nothing is dropped. Brevo (300 a day) takes overflow as before.
 - Rules: service emails only to members whose email notifications are on; digests and win-back are marketing (consent-gated, 18+, not on a break); no marketing email about bookmaker partners.
 - Batching a weekly digest of ~100 members takes the whole Resend day, so send it in waves (about 40 a day) or route it to Brevo; decide when the audience grows.

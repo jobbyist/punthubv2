@@ -20,7 +20,11 @@ export async function resendUsedToday(db: SupabaseClient, now = new Date()): Pro
   return Number((data as { calls?: number } | null)?.calls ?? 0);
 }
 
-export async function checkEmailBudget(db: SupabaseClient, used: number, now = new Date()): Promise<void> {
+export async function checkEmailBudget(
+  db: SupabaseClient,
+  used: number,
+  now = new Date(),
+): Promise<void> {
   const day = now.toISOString().slice(0, 10);
   if (!shouldAlert(used)) {
     await clearResolvedAlerts(EMAIL_BUDGET_ALERT_KIND, []);

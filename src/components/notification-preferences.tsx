@@ -103,7 +103,10 @@ export function NotificationPreferences({ userId }: { userId: string }) {
     if (consentError) return void toast.error(t("liveAlerts.error"));
     const { error } = await db
       .from("notification_preferences")
-      .upsert({ user_id: userId, live_score_alerts: on, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
+      .upsert(
+        { user_id: userId, live_score_alerts: on, updated_at: new Date().toISOString() },
+        { onConflict: "user_id" },
+      );
     if (error) return void toast.error(t("liveAlerts.error"));
     setValue((v) => ({ ...v, live_score_alerts: on }));
     toast.success(t("liveAlerts.saved"));
