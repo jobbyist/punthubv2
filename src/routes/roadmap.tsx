@@ -17,10 +17,12 @@ import {
   Newspaper,
   PenLine,
 } from "lucide-react";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { HeroBackdrop } from "@/components/motion/hero-backdrop";
 
 import { Button } from "@/components/ui/button";
+import { trackEvent } from "@/lib/analytics";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
 import { PAYMENTS_ENABLED } from "@/lib/flags";
@@ -170,6 +172,11 @@ function Roadmap() {
   const live = countLive(items);
   const onTheWay = items.length - live;
   const releaseDate = formatDate(PAID_FEATURES_AT);
+  useEffect(() => {
+    trackEvent("roadmap_viewed", { count: live });
+    // Once per visit.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="relative isolate mx-auto max-w-[920px] px-4 py-10 sm:px-6 sm:py-14">
@@ -296,19 +303,19 @@ function Roadmap() {
               "card-surface flex gap-3 p-4 text-left transition-colors hover:border-primary/50";
             if (key === "fantasyArena")
               return (
-                <Link key={key} to="/fantasy-arena" className={className}>
+                <Link key={key} to="/fantasy-arena" className={className} onClick={() => trackEvent("roadmap_link_clicked", { destination: "fantasy_arena" })}>
                   {content}
                 </Link>
               );
             if (key === "npi")
               return (
-                <Link key={key} to="/no-punt-intended" className={className}>
+                <Link key={key} to="/no-punt-intended" className={className} onClick={() => trackEvent("roadmap_link_clicked", { destination: "no_punt_intended" })}>
                   {content}
                 </Link>
               );
             if (key === "ambassadors")
               return (
-                <Link key={key} to="/brand-ambassadors" className={className}>
+                <Link key={key} to="/brand-ambassadors" className={className} onClick={() => trackEvent("roadmap_link_clicked", { destination: "brand_ambassadors" })}>
                   {content}
                 </Link>
               );

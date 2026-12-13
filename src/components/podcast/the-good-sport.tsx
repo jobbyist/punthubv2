@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import { GoodSportPlayer } from "@/components/podcast/good-sport-player";
 import { Equalizer, Spotlight, Stagger, StaggerItem, TickNumber } from "@/components/motion/kit";
+import { trackEvent } from "@/lib/analytics";
+import { routeSurface } from "@/lib/analytics-events";
 import { subscribeToPodcastPremiere } from "@/lib/podcast-notifications.functions";
 import { useSession } from "@/components/session";
 
@@ -166,15 +168,20 @@ function NotifyForm({ close }: { close: () => void }) {
   const [busy, setBusy] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState(false);
+  useEffect(() => {
+    trackEvent("good_sport_notify_opened", { surface: routeSurface(window.location.pathname) });
+  }, []);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
     setError(false);
     try {
       const result = await subscribeToPodcastPremiere({ data: { email, consent, website } });
+      trackEvent("good_sport_notify_submitted", { result: result.ok ? "ok" : "failed" });
       if (result.ok) setSuccess(true);
       else setError(true);
     } catch {
+      trackEvent("good_sport_notify_submitted", { result: "error" });
       setError(true);
     } finally {
       setBusy(false);

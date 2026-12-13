@@ -1,4 +1,5 @@
 import { GiveawayReferralEntry } from "@/components/giveaway-referral-entry";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Share2, Users } from "lucide-react";
@@ -6,6 +7,7 @@ import { AppShell, PageHeading } from "@/components/layout/app-shell";
 import { ReferralCard } from "@/components/referral-card";
 import { useSession } from "@/components/session";
 import { Button } from "@/components/ui/button";
+import { trackEvent } from "@/lib/analytics";
 import { headT } from "@/lib/i18n/head";
 
 export const Route = createFileRoute("/referrals")({
@@ -25,6 +27,9 @@ export const Route = createFileRoute("/referrals")({
 function ReferralsPage() {
   const { isSignedIn, profile } = useSession();
   const { t } = useTranslation("pages");
+  useEffect(() => {
+    trackEvent("referrals_page_viewed", { authenticated: isSignedIn });
+  }, [isSignedIn]);
   return (
     <AppShell>
       <PageHeading art="gift" title={t("referrals.title")} subtitle={t("referrals.subtitle")} />
@@ -96,6 +101,7 @@ function ReferralsPage() {
         </p>
         <Link
           to="/brand-ambassadors"
+          onClick={() => trackEvent("referrals_programme_link_clicked", { destination: "brand_ambassadors" })}
           className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4"
         >
           Interested in a wider partnership? Explore the Brand Ambassador Programme{" "}

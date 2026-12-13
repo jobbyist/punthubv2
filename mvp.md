@@ -1031,3 +1031,10 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 ## 13 December 2026: homepage live scores and compact Good Sport card for members (Platform Updates 1200)
 - "Next fixtures" on the home page shows the live score (labelled "live, unofficial", with the info tip) for a match in play, and the kick-off date otherwise.
 - Signed-in members see a one-line The Good Sport card with a premiere reminder until episode one (5 Jan 2027); guests and everyone after the premiere keep the full block.
+
+## 13 December 2026: analytics events audit and instrumentation (Platform Updates 1180)
+- [x] Audit of 12 to 13 Dec releases against `trackEvent` coverage; catalogue in `docs/analytics/events-2026-12-13.md` and `src/lib/analytics-events.ts`.
+- [x] 26 new consent-gated events: PuntPicks (9), PUNT AI (4), Annual Pass (4), release pop-ups (3), Roadmap (2), Good Sport (2), Referrals (2). Live-score events not duplicated.
+- [x] Migration `20261213210000_analytics_flow_events.sql`: categories `live_scores`, `puntpicks`, `punt_ai`; flow funnels in `admin_analytics_enhanced`; shown in Admin > Analytics.
+- [x] Test `analytics-events.test.ts`: names, allow-list keys, category rules, every event fired in `src`.
+- [x] Legal: no page changes; changelog entry `[attorney review]`. No member email or notification.

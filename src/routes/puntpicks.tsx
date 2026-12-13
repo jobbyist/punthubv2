@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { usePuntPicksStatus } from "@/hooks/use-puntpicks-status";
+import { trackEvent } from "@/lib/analytics";
 import { headT } from "@/lib/i18n/head";
 import { formatDateTime, odds as formatOdds } from "@/lib/format";
 import { parseOdds } from "@/lib/picks";
@@ -70,6 +71,11 @@ function PuntPicksPage() {
   const [runId, setRunId] = useState<string | null>(null);
   const resumed = status?.state === "ready" ? status.latestRunId : null;
   const activeRunId = runId ?? (dismissed ? null : resumed);
+  const accessState = status?.state;
+  useEffect(() => {
+    // Once per visit, when access is known.
+    if (accessState) trackEvent("puntpicks_viewed", { status: accessState });
+  }, [accessState]);
 
   return (
     <AppShell>
@@ -167,15 +173,20 @@ function Start({
   const run = async () => {
     setBusy(true);
     setError(null);
+    const props = { kind: mode, variant: effective, count: n2 };
+    trackEvent("puntpicks_run_started", props);
     try {
       const res = await runPuntPicks({ data: { mode, tier, fixtureIds: chosen, count } });
       if (!res.ok) {
+        trackEvent("puntpicks_run_failed", { error_code: res.code });
         setError(res.code);
         if (res.code === "insufficient_credits") openTopUp({ placement: "puntpicks", need: Math.max(1, total - status.balance) });
         return;
       }
+      trackEvent("puntpicks_run_created", props);
       onRun(res.runId);
     } catch {
+      trackEvent("puntpicks_run_failed", { error_code: "unavailable" });
       setError("unavailable");
     } finally {
       setBusy(false);
@@ -342,8 +353,9 @@ function Review({ runId, onDone }: { runId: string; onDone: () => void }) {
     return () => window.clearInterval(timer);
   }, [working, load]);
 
-  const lockOne = async (d: PuntPicksDraft): Promise<boolean> => {
+  const lockOne = async (d: PuntPicksDraft, method: "single" | "all" = "single"): Promise<boolean> => {
     if (parseOdds(odds[d.id] ?? "") === null) {
+      trackEvent("puntpicks_lock_failed", { error_code: "bad_odds" });
       setErrors((e) => ({ ...e, [d.id]: "bad_odds" }));
       return false;
     }
@@ -351,9 +363,11 @@ function Review({ runId, onDone }: { runId: string; onDone: () => void }) {
     try {
       const res = await lockPuntPick({ data: { draftId: d.id, odds: odds[d.id] ?? "" } });
       if (!res.ok) {
+        trackEvent("puntpicks_lock_failed", { error_code: res.code });
         setErrors((e) => ({ ...e, [d.id]: res.code }));
         return false;
       }
+      trackEvent("puntpicks_draft_locked", { method });
       setErrors((e) => {
         const { [d.id]: _gone, ...rest } = e;
         return rest;
@@ -374,7 +388,7 @@ function Review({ runId, onDone }: { runId: string; onDone: () => void }) {
   const lockAll = async () => {
     setConfirmAll(false);
     let done = 0;
-    for (const d of open) if (await lockOne(d)) done += 1;
+    for (const d of open) if (await lockOne(d, "all")) done += 1;
     toast.success(t("review.lockedMany", { count: done }));
     await load();
   };
@@ -495,6 +509,7 @@ function Review({ runId, onDone }: { runId: string; onDone: () => void }) {
                   variant="outline"
                   disabled={busy === d.id}
                   onClick={async () => {
+                    trackEvent("puntpicks_draft_skipped");
                     await skipPuntPick({ data: { draftId: d.id } });
                     await load();
                   }}

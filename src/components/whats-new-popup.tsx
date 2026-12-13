@@ -7,6 +7,8 @@ import { useTranslation } from "react-i18next";
 import { useSession } from "@/components/session";
 import { Button } from "@/components/ui/button";
 import { useConsentBannerPending, useOverlaySlot } from "@/hooks/use-overlay-slot";
+import { trackEvent } from "@/lib/analytics";
+import { releaseSlug } from "@/lib/analytics-events";
 import { fetchPopups, markPopupSeen, type Popup } from "@/lib/whats-new";
 
 const SHOW_MS = 12_000;
@@ -34,7 +36,9 @@ export function WhatsNewPopup() {
     };
   }, [userId]);
 
-  const next = () => {
+  const next = (how: "close" | "timeout" | "open" = "close") => {
+    if (current && how !== "open")
+      trackEvent("release_popup_dismissed", { slug: releaseSlug(current.target_url), reason: how });
     setPaused(false);
     setQueue((q) => (q ? { ...q, items: q.items.slice(1) } : q));
   };
@@ -44,10 +48,16 @@ export function WhatsNewPopup() {
   useEffect(() => {
     if (visible && userId && id) void markPopupSeen(userId, id);
   }, [visible, userId, id]);
+  const shownSlug = visible ? releaseSlug(current?.target_url) : null;
+  useEffect(() => {
+    if (shownSlug && id) trackEvent("release_popup_shown", { slug: shownSlug });
+    // One event per pop-up on screen.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id, shownSlug !== null]);
 
   useEffect(() => {
     if (!visible || paused) return;
-    const timer = window.setTimeout(next, SHOW_MS);
+    const timer = window.setTimeout(() => next("timeout"), SHOW_MS);
     return () => window.clearTimeout(timer);
   }, [visible, paused, id]);
 
@@ -76,7 +86,8 @@ export function WhatsNewPopup() {
               size="sm"
               className="mt-3"
               onClick={() => {
-                next();
+                trackEvent("release_popup_opened", { slug: releaseSlug(url) });
+                next("open");
                 if (url.startsWith("/")) router.history.push(url);
                 else window.open(url, "_blank", "noopener,noreferrer");
               }}
@@ -85,7 +96,7 @@ export function WhatsNewPopup() {
             </Button>
           )}
         </div>
-        <button type="button" onClick={next} aria-label={t("whatsNew.close")} className="p-1">
+        <button type="button" onClick={() => next("close")} aria-label={t("whatsNew.close")} className="p-1">
           <X className="size-4" aria-hidden />
         </button>
       </div>

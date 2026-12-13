@@ -420,6 +420,7 @@ export function AnalyticsTab() {
   const tracking = (a?.["tracking"] as JsonObject | undefined) ?? {};
   const categories = list(a?.["categories"]);
   const funnel = list(a?.["funnel"]);
+  const funnels = list(a?.["funnels"]);
   const eventHealth = (a?.["event_health"] as JsonObject | undefined) ?? {};
   const max = Math.max(1, ...daily.map((d) => num(d["visitors"])));
 
@@ -523,6 +524,35 @@ export function AnalyticsTab() {
               rows={list(a["sources"]).map((e) => [String(e["source"]), num(e["count"])])}
             />
           </div>
+          {funnels.length > 0 && (
+            <section className={panel}>
+              <h3 className="text-sm font-semibold">Flow funnels (view, click, convert)</h3>
+              <div className="mt-3 grid gap-5 sm:grid-cols-2">
+                {funnels.map((f) => (
+                  <div key={String(f["flow"])}>
+                    <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                      {String(f["flow"])}
+                    </p>
+                    <ol className="mt-1 divide-y divide-border text-sm">
+                      {list(f["steps"]).map((st, i, all) => {
+                        const first = num(all[0]?.["users"]);
+                        const users = num(st["users"]);
+                        return (
+                          <li key={String(st["stage"])} className="flex justify-between gap-3 py-1.5">
+                            <span>{String(st["stage"])}</span>
+                            <span className="tnum font-semibold">
+                              {users}
+                              {i > 0 && first > 0 ? ` (${Math.round((users / first) * 100)}%)` : ""}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
           <EventInventory days={days} />
           <p className="text-xs text-muted-foreground">
             Event pipeline: last event{" "}
