@@ -37,7 +37,7 @@ function staticEntries(today: string): SitemapEntry[] {
     { path: "/fantasy-arena", changefreq: "weekly", priority: "0.7", lastmod: today },
     { path: "/responsible-play", changefreq: "monthly", priority: "0.6", lastmod: today },
     { path: "/roadmap", changefreq: "weekly", priority: "0.6", lastmod: today },
-    ...["soccer", "basketball", "rugby", "racing", "combat", "athletics", "cricket", "tennis"].map(
+    ...["soccer", "basketball", "rugby", "racing", "combat", "cricket", "tennis"].map(
       (s): SitemapEntry => ({
         path: `/sports/${s}`,
         changefreq: "weekly",

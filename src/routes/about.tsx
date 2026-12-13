@@ -6,10 +6,11 @@ import {
   BadgeCheck,
   BarChart3,
   Brain,
+  BrainCircuit,
   Compass,
   Crown,
   DatabaseZap,
-  FlaskConical,
+  Coins,
   Gift,
   HandCoins,
   Heart,
@@ -17,11 +18,13 @@ import {
   LineChart,
   ListOrdered,
   Lock,
+  Sparkles,
   SearchCheck,
   Shield,
   Star,
   Swords,
   Target,
+  Wrench,
   TrendingUp,
   Trophy,
   Users,
@@ -33,13 +36,14 @@ import { useEffect } from "react";
 
 import { ExplainerVideo } from "@/components/explainer-video";
 import { PartnerLogo } from "@/components/partner-logo";
+import { usePuntPicksPublic } from "@/hooks/use-puntpicks-public";
 import { Button } from "@/components/ui/button";
 import { useBrandLogos } from "@/hooks/use-brand-logos";
 import { analytics } from "@/lib/analytics";
 import { money } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
 import { DEFAULT_LAUNCH_DATE } from "@/lib/launch";
-import { SPORT_ROADMAP, weekWindow } from "@/lib/roadmap";
+import { comingNext, type AboutLayerKey } from "@/lib/about-page";
 import { soccerCoverage } from "@/lib/sports/coverage";
 
 export const Route = createFileRoute("/about")({
@@ -122,7 +126,7 @@ const PRINCIPLES = [
 ] as const;
 
 type Layer = {
-  key: string;
+  key: AboutLayerKey;
   icon: LucideIcon;
   to:
     | "/discover"
@@ -132,13 +136,19 @@ type Layer = {
     | "/predictions"
     | "/duels"
     | "/leaderboards"
-    | "/practice"
+    | "/punt-ai"
+    | "/tools"
+    | "/wallet"
+    | "/puntpicks"
     | "/puntpoints"
     | "/pricing";
-  badge?: "badgeFounding" | "badgePro";
+  badge?: "badgePro";
 };
 
-/** Every layer links to the live page that delivers it, so the About page never describes something hidden. */
+/**
+ * Every layer links to the live page that delivers it, so the About page never describes something hidden. Keys
+ * are listed in ABOUT_LAYER_KEYS (tested for copy). PuntPicks shows only once it is switched on.
+ */
 const LAYERS: readonly Layer[] = [
   { key: "discover", icon: Compass, to: "/discover" },
   { key: "teams", icon: Star, to: "/teams" },
@@ -147,7 +157,10 @@ const LAYERS: readonly Layer[] = [
   { key: "record", icon: Lock, to: "/predictions" },
   { key: "duels", icon: Swords, to: "/duels" },
   { key: "board", icon: Trophy, to: "/leaderboards" },
-  { key: "practice", icon: FlaskConical, to: "/practice", badge: "badgeFounding" },
+  { key: "ai", icon: BrainCircuit, to: "/punt-ai" },
+  { key: "tools", icon: Wrench, to: "/tools" },
+  { key: "credits", icon: Coins, to: "/wallet" },
+  { key: "puntpicks", icon: Sparkles, to: "/puntpicks" },
   { key: "points", icon: Gift, to: "/puntpoints" },
   { key: "pro", icon: Crown, to: "/pricing", badge: "badgePro" },
 ];
@@ -179,22 +192,8 @@ function monthWindow(from: string, to: string, lang: string): string {
   return fm === tm ? `${a} ${ty}` : `${a}–${b} ${ty}`;
 }
 
-/** Later sports, grouped by shared launch window (basketball and rugby share one). */
-const ROADMAP_WINDOWS = (() => {
-  const map = new Map<string, { from: string; to: string; sports: string[] }>();
-  for (const { sport, weeks } of SPORT_ROADMAP) {
-    if (sport === "soccer") continue;
-    const { from, to } = weekWindow(DEFAULT_LAUNCH_DATE, weeks);
-    const entry = map.get(from) ?? { from, to, sports: [] };
-    if (to > entry.to) entry.to = to;
-    entry.sports.push(sport);
-    map.set(from, entry);
-  }
-  return [...map.values()];
-})();
-
-/** Ten logo slots for the partnership network. Replace with approved partner logos as agreements are confirmed. */
-const PARTNER_SLOTS = Array.from({ length: 10 }, (_, i) => i + 1);
+/** Later sports, straight from the roadmap (src/lib/roadmap.ts), grouped by shared launch window. */
+const ROADMAP_WINDOWS = comingNext(DEFAULT_LAUNCH_DATE);
 
 const KNOWLEDGE = [
   [Target, "predict"],
@@ -241,14 +240,19 @@ function About() {
   const { t: tc } = useTranslation("common");
   const { t: tr } = useTranslation("roadmap");
   const navigate = useNavigate();
-  const aboutLogos = useBrandLogos("about").filter((l) => l.active && l.imageUrl);
+  const puntPicksLive = usePuntPicksPublic();
+  // Only active, uploaded logos for the About placement, and never a bookmaker's: no bookmaker is live.
+  const aboutLogos = useBrandLogos("about").filter(
+    (l) => l.active && l.imageUrl && !l.placements.includes("bookmakers"),
+  );
+  const layers = LAYERS.filter((l) => l.key !== "puntpicks" || puntPicksLive);
 
   useEffect(() => {
     analytics.aboutPageViewed();
   }, []);
 
   return (
-    <div className="overflow-hidden bg-background">
+    <div className="overflow-x-clip bg-background">
       {/* Hero */}
       <section className="relative overflow-hidden bg-[#111111] text-white">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -267,8 +271,7 @@ function About() {
               {t("hero.eyebrow")}
             </p>
             <h1 className="mt-4 text-[clamp(2.4rem,7vw,5rem)] font-extrabold leading-[1.05] tracking-tight">
-              {t("hero.title1")}
-              <br />
+              {t("hero.title1")} <br />
               {t("hero.title3")} <span className="text-[#16A34A]">{t("hero.title2")}</span>.
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-gray-300 sm:text-lg">
@@ -417,7 +420,7 @@ function About() {
             body={t("ecosystem.body")}
           />
           <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-            {LAYERS.map(({ key, icon: Icon, to, badge }, index) => (
+            {layers.map(({ key, icon: Icon, to, badge }, index) => (
               <motion.li
                 key={key}
                 initial={{ opacity: 0, y: 14 }}
@@ -433,17 +436,12 @@ function About() {
                     <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary">
                       <Icon className="size-5" strokeWidth={1.75} />
                     </span>
-                    {badge && (
-                      <span className="hidden rounded-full bg-muted px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground sm:inline">
-                        {t(`ecosystem.${badge}`)}
-                      </span>
-                    )}
                   </div>
                   <div className="min-w-0 flex-1 sm:mt-4 sm:flex sm:w-full sm:flex-col">
                     <h3 className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold group-hover:text-primary">
                       {t(`ecosystem.${key}.title`)}
                       {badge && (
-                        <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground sm:hidden">
+                        <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                           {t(`ecosystem.${badge}`)}
                         </span>
                       )}
@@ -560,7 +558,13 @@ function About() {
                       {w.sports.map((s) => tr(`sport.${s}.name`)).join(" · ")}
                     </span>
                     <span className="shrink-0 text-xs text-muted-foreground tnum">
-                      {t("sports.planned", { when: monthWindow(w.from, w.to, i18n.language) })}
+                      {t("sports.planned", {
+                        when: `${
+                          w.weeks[0] === w.weeks[1]
+                            ? tr("week.single", { week: w.weeks[0] })
+                            : tr("week.range", { from: w.weeks[0], to: w.weeks[1] })
+                        } · ${monthWindow(w.from, w.to, i18n.language)}`,
+                      })}
                     </span>
                   </li>
                 ))}
@@ -720,25 +724,21 @@ function About() {
             </h2>
             <p className="mx-auto mt-4 max-w-3xl text-muted-foreground">{t("tech.body")}</p>
           </div>
-          <ul
-            className="mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
-            aria-label={t("tech.logosLabel")}
-          >
-            {aboutLogos.length > 0
-              ? aboutLogos.map((l) => (
-                  <li key={l.id} className="card-surface group grid h-20 place-items-center p-3">
-                    <PartnerLogo src={l.imageUrl ?? ""} alt={l.name} loading="lazy" />
-                  </li>
-                ))
-              : PARTNER_SLOTS.map((n) => (
-                  <li
-                    key={n}
-                    className="grid h-20 place-items-center rounded-xl border border-dashed border-border bg-card text-xs font-medium text-muted-foreground"
-                  >
-                    {t("tech.logoPlaceholder", { n })}
-                  </li>
-                ))}
-          </ul>
+          {aboutLogos.length > 0 && (
+            <ul
+              className="mx-auto mt-12 flex max-w-5xl flex-wrap justify-center gap-3"
+              aria-label={t("tech.logosLabel")}
+            >
+              {aboutLogos.map((l) => (
+                <li
+                  key={l.id}
+                  className="card-surface group grid h-20 w-[calc(50%-0.375rem)] place-items-center p-3 sm:w-48"
+                >
+                  <PartnerLogo src={l.imageUrl ?? ""} alt={l.name} loading="lazy" />
+                </li>
+              ))}
+            </ul>
+          )}
         </motion.section>
 
         {/* How it fits together */}

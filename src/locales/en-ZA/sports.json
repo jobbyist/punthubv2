@@ -123,25 +123,6 @@
         "Goes the distance (yes or no)"
       ]
     },
-    "athletics": {
-      "name": "Athletics",
-      "metaTitle": "Athletics predictions South Africa: track, field, Comrades | Puntr",
-      "metaDescription": "Athletics is planned for Puntr in weeks 6 to 8 after launch: track and field meetings and major races, graded from official results.",
-      "intro": "Athletics is planned for weeks 6 to 8 after launch, alongside combat sports.",
-      "sa": "South Africa produces world-class sprinters and distance runners, and road races like the Comrades Marathon and the Two Oceans Marathon are national events. Fans also follow the Diamond League and the World Athletics Championships.",
-      "engine": "Athletics is about individual performances, so Puntr's engine will look at season-best times, recent results and championship form. Picks lock before the start and are graded from official results.",
-      "competitions": [
-        "Diamond League meetings",
-        "World Athletics Championships",
-        "Comrades Marathon",
-        "Two Oceans Marathon"
-      ],
-      "markets": [
-        "Event winner",
-        "Podium finish",
-        "Head-to-head between athletes"
-      ]
-    },
     "cricket": {
       "name": "Cricket",
       "metaTitle": "Cricket predictions South Africa: Proteas, SA20 | Puntr",

@@ -2,7 +2,7 @@
   "meta": {
     "title": "Oor Puntr | Sportintelligensie, op rekord",
     "description": "Puntr is 'n Suid-Afrikaanse sportintelligensieplatform waar die gemeenskap eerste kom: ontdek wedstryde, ontleed bevestigde data, publiseer geslote voorspellings, vergelyk met die gemeenskap en versamel PuntPoints. 18+.",
-    "ogTitle": "Oor Puntr | Sportkennis, op rekord"
+    "ogTitle": "Oor Puntr | Sportintelligensie, op rekord"
   },
   "hero": {
     "eyebrow": "Oor Puntr",
@@ -101,7 +101,6 @@
     "title2": "insig",
     "body": "Alles hang saam: die wedstryde wat jy ontdek, voed die ontleding, jou keuses voed jou rekord, en jou rekord voed die gemeenskap.",
     "open": "Maak oop",
-    "badgeFounding": "Stigterslede",
     "badgePro": "Puntr Pro",
     "discover": {
       "title": "Ontdek",
@@ -131,13 +130,25 @@
       "title": "Ranglyste",
       "body": "Gerangskik op uitslae en steekproefgrootte. PuntPoints beïnvloed nooit die rangorde nie."
     },
-    "practice": {
-      "title": "Oefenmodus",
-      "body": "'n Fiktiewe liga wat binne minute afspeel, om sonder risiko die tou te leer."
-    },
     "points": {
       "title": "PuntPoints",
       "body": "Versamel vir aktiwiteit, inruilbaar vir koopbewyse, geborgde belonings en voordele. Geen kontantwaarde nie."
+    },
+    "ai": {
+      "title": "PUNT AI",
+      "body": "Vra oor sokkerwedstryde, vorm en die syfers agter 'n wedstryd. Net sokker. Ingesluit by Puntr Pro of betaal met krediete, en dit kan verkeerd wees."
+    },
+    "credits": {
+      "title": "Krediete",
+      "body": "Pay-As-You-Go-krediete vir premium-nutsmiddels, een gebruik op 'n slag. Geen kontantwaarde nie."
+    },
+    "tools": {
+      "title": "Wedkaartomskakelaar",
+      "body": "Skakel 'n wedkaart om in naspeurbare Puntr-keuses. Puntr plaas nooit weddenskappe nie."
+    },
+    "puntpicks": {
+      "title": "PuntPicks",
+      "body": "PUNT AI stel sokkerkeuses uit aangetekende uitslae op. Jy hersien elkeen en sluit net dié wat jy wil hê."
     },
     "pro": {
       "title": "Puntr Pro",
@@ -179,10 +190,9 @@
   "tech": {
     "title1": "Gebou op 'n",
     "title2": "wêreldklas",
-    "title3": "fondament, 'n strategiese vennootnetwerk en volgende-generasie-tegnologie…",
-    "body": "'n Betroubare platform, sportdata en sorgvuldig gekose dienste ondersteun die ervaring. Ons sal duidelik wees oor wat regstreeks is, wat in ontwikkeling is en wat beplan word.",
-    "logosLabel": "Puntr se vennote en tegnologie",
-    "logoPlaceholder": "Logo {{n}}"
+    "title3": "fondament",
+    "body": "'n Betroubare platform, sportdata en sorgvuldig gekose tegnologiedienste ondersteun die ervaring. Dit is die tegnologiedienste wat Puntr vandag gebruik; ons sal duidelik wees oor wat regstreeks is, wat in ontwikkeling is en wat beplan word.",
+    "logosLabel": "Puntr se vennote en tegnologie"
   },
   "fits": {
     "title1": "Hoe Puntr",
