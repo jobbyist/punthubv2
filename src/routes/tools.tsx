@@ -5,6 +5,7 @@ import { ArrowRight, Bot, FileText, Newspaper, Sparkles, Wrench, ListChecks } fr
 import { AppShell } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
+import { PuntPicksPromo } from "@/components/puntpicks/puntpicks-promo";
 import { usePuntPicksPublic } from "@/hooks/use-puntpicks-public";
 import { headT } from "@/lib/i18n/head";
 import { getPuntAiStatus } from "@/lib/punt-ai-member.functions";
@@ -102,6 +103,7 @@ function ToolsPage() {
           </div>
           <PageArt kind="radar" className="hidden h-44 w-72 shrink-0 md:block" />
         </div>
+        <PuntPicksPromo className="mt-9" />
         <div className="mt-9 grid gap-4 md:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))]">
           {TOOLS.filter(
             (tool) =>

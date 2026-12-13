@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
+import { PuntPicksLogo } from "@/components/puntpicks/puntpicks-logo";
 import { usePuntPicksStatus } from "@/hooks/use-puntpicks-status";
 import { cn } from "@/lib/utils";
 
-import type { PuntPicksPlacement } from "@/lib/puntpicks";
+import { puntPicksIsNew, type PuntPicksPlacement } from "@/lib/puntpicks";
 export type { PuntPicksPlacement };
 
 /**
@@ -32,11 +32,16 @@ export function PuntPicksPrompt({
       aria-label={t("prompt.aria")}
     >
       <div className="flex items-start gap-3">
-        <span className="grid size-9 shrink-0 place-items-center bg-primary-soft text-primary">
-          <Sparkles className="size-4" aria-hidden />
-        </span>
         <div>
-          <h2 className="text-base font-bold">{t(`prompt.${placement}.title`)}</h2>
+          <div className="flex items-center gap-2">
+            <PuntPicksLogo className="text-base" />
+            {puntPicksIsNew() && (
+              <span className="bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
+                {t("new")}
+              </span>
+            )}
+          </div>
+          <h2 className="mt-2 text-base font-bold">{t(`prompt.${placement}.title`)}</h2>
           <p className="mt-1 text-sm text-muted-foreground">{t(`prompt.${placement}.body`)}</p>
         </div>
       </div>

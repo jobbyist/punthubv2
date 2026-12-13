@@ -309,3 +309,9 @@ export function parseResearch(
 /** Where the entry point can sit. One list, so every `prompt.<placement>` key has copy (see puntpicks.test.ts). */
 export const PUNTPICKS_PLACEMENTS = ["match", "discover", "after_pick", "punt_ai"] as const;
 export type PuntPicksPlacement = (typeof PUNTPICKS_PLACEMENTS)[number];
+
+/** PuntPicks carries a "New" tag until this date (owner launch, 13 Dec 2026), then the tag disappears on its own. */
+export const PUNTPICKS_NEW_UNTIL = Date.parse("2027-02-01T00:00:00+02:00");
+export function puntPicksIsNew(now = Date.now()): boolean {
+  return now < PUNTPICKS_NEW_UNTIL;
+}

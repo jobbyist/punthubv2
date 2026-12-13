@@ -84,6 +84,12 @@
       "name": "WhatsApp-kennisgewings",
       "payg": "Nie met krediete beskikbaar nie.",
       "pro": "Kom binnekort: waarskuwings wat jy kies."
+    },
+    "newTag": "Nuut",
+    "puntPicks": {
+      "name": "PuntPicks-konsepte (sokker)",
+      "payg": "{{quick}} krediet per wedstryd vir 'n Vinnige konsep, {{deep}} krediete vir 'n Diep konsep. Gehef net wanneer konsepte afgelewer word. Billike gebruik: {{day}} wedstryde per dag.",
+      "pro": "Ingesluit. Billike gebruik: {{day}} wedstryde per dag."
     }
   }
 }

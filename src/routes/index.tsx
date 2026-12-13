@@ -18,6 +18,7 @@ import { BookmakerIndependenceNotice } from "@/components/bookmaker-independence
 import { YouTubeShort } from "@/components/youtube-short";
 import { Button } from "@/components/ui/button";
 import { PuntAiPromo } from "@/components/punt-ai-promo";
+import { PuntPicksPromo } from "@/components/puntpicks/puntpicks-promo";
 import { RgNotice } from "@/components/rg-notice";
 import { SHOW_BOOKMAKER_WALL } from "@/lib/flags";
 import { useEffect, useRef, useState } from "react";
@@ -286,6 +287,9 @@ function Landing() {
       </div>
       <div className="mt-10 empty:hidden">
         <PuntAiPromo />
+      </div>
+      <div className="mt-6 empty:hidden">
+        <PuntPicksPromo />
       </div>
       {/* Next fixtures: real data from the daily sync. Hidden when there are none. */}
       {next.length > 0 && (

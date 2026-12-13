@@ -170,5 +170,27 @@
       "spend": "Parallel-uitgawe / perk"
     },
     "help": "Diep-navorsing gebruik die parallel-picks-begrotingsgesin (US$10 per maand, uit die kern geneem). 'n Waarskuwing word by 80% gestuur. PuntPicks sluit wanneer PUNT AI afgeskakel word."
+  },
+  "new": "Nuut",
+  "promo": {
+    "aria": "PuntPicks",
+    "title": "PUNT AI skryf jou voorspellings as konsepte. Jy besluit watter jy sluit.",
+    "body": "Kies jou sokkerwedstryde, of neem vandag se top vyf. PUNT AI stel vir elk 'n voorspelling op uit aangetekende uitslae en aangehaalde navorsing. Jy hersien elke konsep en sluit net dié wat jy wil hê.",
+    "cta": "Probeer PuntPicks",
+    "note": "18+. Niks word vir jou geplaas nie, en Puntr plaas nooit weddenskappe nie.",
+    "steps": {
+      "choose": {
+        "title": "Kies wedstryde",
+        "body": "Kies self, neem vandag se top vyf of laat ons jou verras."
+      },
+      "research": {
+        "title": "PUNT AI stel op",
+        "body": "'n Konsep met vertroue, kort redenasie en aangehaalde bronne."
+      },
+      "lock": {
+        "title": "Jy sluit",
+        "body": "'n Konsep word eers 'n voorspelling wanneer jy Sluit tik."
+      }
+    }
   }
 }
