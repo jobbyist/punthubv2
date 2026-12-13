@@ -1007,4 +1007,4 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [x] Realtime on `live_scores` with 30-second polling fallback. Admin > System: kill switch, API-Sports display switch, feed health, call counts; `live_scores_stale` admin alert when the feed has not answered for over 5 minutes while fixtures are in play.
 - [x] Legal: `docs/legal-changelog.md` and `docs/legal-alignment.md` entries `[attorney review]`; no page changes needed (no personal data). Football on Puntr copy updated (EN, AF).
 - [ ] Owner: decide display rights for ESPN's public scoreboard and API-Football (see changelog); goal and full-time alerts are a separate task (notification preferences, consent, legal copy).
-- [ ] Owner: apply migration 20261213160000_live_scores.sql if the database connector refuses it, then switch live scores on in Admin > System.
+- [ ] Owner: apply migration 20261213172500_live_scores.sql if the database connector refuses it, then switch live scores on in Admin > System.
