@@ -942,6 +942,11 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [ ] Phase 0 clearances: free-to-play legal opinion, data and name rights, Yahoo written permission, trade mark search [attorney review]
 - [ ] Owner decision: the roadmap date (weeks 2–3) does not fit this scope
 
+### 13 December 2026: PuntPicks background drafting, owner test fix (Platform Updates 1160)
+- Owner test: Today's top 5 on Deep timed out. Measured Parallel Task (core) at 64 to 100 seconds a fixture, run one after another inside the member's web request; three of five finished, the request died, nothing was charged (as designed).
+- Fix: `runPuntPicks` now only queues the run. `/api/cron/puntpicks-worker` (nudged at once, plus pg_cron every minute) claims it atomically, drafts fixtures in parallel, and `puntpicks_deliver_as` takes the credits on delivery. The member sees "drafting in the background" with progress and can leave; a bell notification says when the drafts are ready or that nothing was charged. One open run at a time. Migration `20261213130000_puntpicks_background.sql`.
+- Legal: no new collection beyond the existing run and draft records plus one bell notification per run; Terms already cover PuntPicks.
+
 ### 13 December 2026: PuntPicks, Job 5 (Platform Updates 1160)
 
 - [x] PuntPicks built (switched off): PUNT AI drafts football picks for chosen fixtures, "Today's top 5" or "Surprise me"; Quick (1 credit a fixture, recorded results plus cached research) and Deep (3 credits a fixture, one shared Parallel Task core run per fixture). Review screen with sources, Lock one, Lock all (with confirm) or skip; locking uses `create_prediction` as the member (odds are the member's own entry). Locked picks carry a small "PuntPicks" tag and count on leaderboards.
