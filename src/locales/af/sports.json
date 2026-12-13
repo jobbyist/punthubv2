@@ -286,7 +286,7 @@
           "body": "Keuses word slegs op geverifieerde uitslae gegradeer. Tabelle word uit geverifieerde uitslae herbou en teenoor mekaar gekontroleer."
         }
       ],
-      "cadence": "Wedstryde word daagliks herlaai. 'n Uitslag verskyn gewoonlik binne 'n uur of twee ná die eindfluitjie. Puntr is nie 'n regstreekse tellingsvoer nie."
+      "cadence": "Wedstryde word daagliks herlaai. 'n Uitslag verskyn gewoonlik binne 'n uur of twee ná die eindfluitjie. Tellings vir wedstryde wat aan die gang is, verskyn op die bladsy Regstreekse tellings, gemerk as regstreeks en nie-amptelik; die geverifieerde uitslag is wat voorspellings gradeer."
     },
     "faq": {
       "title": "Sokker op Puntr: vrae",
@@ -301,7 +301,7 @@
         },
         {
           "q": "Wys Puntr regstreekse tellings of kansvergelyking?",
-          "a": "Nee. Keuses sluit met die afskop en word gegradeer sodra die eindtelling geverifieer is. Puntr vergelyk nog nie boekmakerkanse nie: pryse-vergelyking word vanaf 11 Desember ontwikkel en is nie nou beskikbaar nie."
+          "a": "Regstreekse tellings, ja: wedstryde wat aan die gang is, wys 'n telling van derdeparty-voere, gemerk as regstreeks en nie-amptelik, en dit kan vertraag of reggestel word. Keuses sluit met die afskop en word eers gegradeer sodra die eindtelling geverifieer is. Puntr vergelyk nog nie boekmakerkanse nie: pryse-vergelyking word vanaf 11 Desember ontwikkel en is nie nou beskikbaar nie."
         },
         {
           "q": "Kan ek Puntr probeer sonder om iets te waag?",

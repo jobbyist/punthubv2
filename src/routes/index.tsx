@@ -29,6 +29,7 @@ import { fetchUpcomingFixtures } from "@/lib/fixtures";
 import { formatDate, formatTime } from "@/lib/format";
 import { FixtureCard, KickoffMeta } from "@/components/fixture-card";
 import { trackEvent } from "@/lib/analytics";
+import { LiveNowStrip } from "@/components/live-score";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
@@ -222,6 +223,8 @@ function Landing() {
           <MatchPreview />
         </div>
       </section>
+
+      <LiveNowStrip className="mt-4 sm:mt-6" />
 
       {!isSignedIn && (
         <motion.section

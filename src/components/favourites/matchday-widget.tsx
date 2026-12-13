@@ -125,7 +125,7 @@ export function MatchdayWidget({ userId }: { userId: string }) {
                       <TeamLogo team={f.away} sport={f.sport} size="sm" className="size-6" />
                     </span>
                   </span>
-                  <KickoffPill kickoff={f.kickoff_at} status={f.status} />
+                  <KickoffPill kickoff={f.kickoff_at} status={f.status} fixtureId={f.id} home={f.home} away={f.away} />
                 </Link>
               </li>
             ))}

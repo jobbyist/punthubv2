@@ -31,7 +31,7 @@ export const ESPN_SOCCER_LEAGUES: Partial<Record<CompetitionKey, string>> = {
   "caf-cc": "caf.confed",
 };
 
-interface Feed {
+export interface Feed {
   league: string;
   /** Keep only matches with this team (national-team feeds list every country). */
   team?: string;
@@ -48,7 +48,7 @@ export const ESPN_SOCCER_FEEDS: Partial<Record<CompetitionKey, Feed[]>> = {
   ],
 };
 
-const feedsFor = (key: CompetitionKey): Feed[] => {
+export const espnFeedsFor = (key: CompetitionKey): Feed[] => {
   const league = ESPN_SOCCER_LEAGUES[key];
   return ESPN_SOCCER_FEEDS[key] ?? (league ? [{ league }] : []);
 };
@@ -129,7 +129,7 @@ export async function fetchEspnScoreboardSource(
     targetDates?: string[];
   } = {},
 ): Promise<PfieSource | null> {
-  const feeds = feedsFor(key);
+  const feeds = espnFeedsFor(key);
   if (feeds.length === 0) return null;
   const doFetch = opts.fetch ?? (globalThis.fetch as unknown as FetchLike);
   const DAY = 86_400_000;

@@ -49,23 +49,23 @@
     "cta": "Maak belonings oop"
   },
   "liveScores": {
+    "title": "Regstreekse tellings",
+    "subtitle": "Tellings vir wedstryde wat aan die gang is, opgedateer soos dit gebeur.",
     "meta": {
       "title": "Regstreekse tellings | Puntr",
-      "description": "Puntr se tuiste vir regstreekse tellings. Volg geverifieerde wedstryd- en uitslagopdaterings soos regstreekse dekking bygevoeg word."
+      "description": "Tellings vir sokkerwedstryde wat op Puntr aan die gang is, gemerk as regstreeks en nie-amptelik. Voorspellings word eers gegradeer nadat die finale uitslag geverifieer is."
     },
-    "title": "Regstreekse tellings",
-    "subtitle": "'n Toegewyde wedstryddag-bestemming word vir Puntr gebou.",
     "eyebrow": "Wedstrydsentrum",
-    "heading": "Regstreekse telling-dekking kom",
-    "body": "Hierdie bladsy is die tuiste vir toekomstige regstreekse wedstrydopdaterings. Regstreekse tellings is tans nie hier beskikbaar nie, en ons sal nie voorbeeldtellings wys asof dit nou gebeur nie.",
+    "heading": "Wedstryde aan die gang",
+    "body": "Tellings kom van derdeparty-voere en word as regstreeks en nie-amptelik gewys. Die finale uitslag word geverifieer voordat enige voorspelling gegradeer word.",
     "fixtures": {
       "title": "Wedstryde en uitslae",
-      "body": "Kyk in die Uitslae-afdeling vir beskikbare wedstryd- en eindtellinginligting.",
+      "body": "Kyk in die Uitslae-afdeling vir voltooide wedstryde en geverifieerde uitslae.",
       "cta": "Bekyk uitslae"
     },
     "data": {
       "title": "Gebou rondom betroubare data",
-      "body": "Regstreekse status- en tellingopdaterings sal eers verskyn sodra 'n geverifieerde databron gekoppel en in werking is.",
+      "body": "As 'n voer nie 'n telling vir 'n wedstryd het nie, wys ons \"geen regstreekse telling\" eerder as om te raai. Vertel ons wat jy hier wil sien.",
       "cta": "Stel 'n funksie voor"
     }
   },
