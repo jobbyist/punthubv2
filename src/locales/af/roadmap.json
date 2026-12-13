@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Produkpadkaart | Puntr",
-    "description": "Wat regstreeks op Puntr is en wat volgende kom: sokker met die bekendstelling, dan basketbal, rugby, perdewedrenne, gevegsport, atletiek, krieket en tennis.",
+    "description": "Wat regstreeks op Puntr is en wat volgende kom: sokker met die bekendstelling, dan basketbal, rugby, perdewedrenne, gevegsport, krieket en tennis.",
     "ogTitle": "Puntr se produkpadkaart"
   },
   "eyebrow": "Produkpadkaart",
@@ -48,10 +48,6 @@
     "combat": {
       "name": "Gevegsport",
       "body": "Boks- en MMA-gevegskaarte."
-    },
-    "athletics": {
-      "name": "Atletiek",
-      "body": "Baan-en-veld-byeenkomste. Kompetisies word nader aan die tyd bevestig."
     },
     "cricket": {
       "name": "Krieket",

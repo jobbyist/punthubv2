@@ -49,7 +49,6 @@ const SPORT_KEYS: Record<string, string> = {
   Tennis: "tennis",
   Cricket: "cricket",
   "Combat sports": "combat",
-  Athletics: "athletics",
   "Horse racing": "racing",
 };
 

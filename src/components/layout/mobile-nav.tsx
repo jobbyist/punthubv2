@@ -207,7 +207,6 @@ const sports = [
   { key: "tennis", emoji: "🎾", active: false },
   { key: "cricket", emoji: "🏏", active: false },
   { key: "combat", emoji: "🥊", active: false },
-  { key: "athletics", emoji: "🏃", active: false },
   { key: "racing", emoji: "🏇", active: false },
 ] as const;
 
