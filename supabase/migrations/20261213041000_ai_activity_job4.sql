@@ -144,6 +144,7 @@ declare
   v_persona record;
   v_reaction text;
   v_roll double precision;
+  v_rows integer;
 begin
   if coalesce(auth.jwt() ->> 'role', '') <> 'service_role' and current_user not in ('postgres', 'service_role') then
     raise exception 'service_role_required' using errcode = '42501';
@@ -195,7 +196,8 @@ begin
     insert into public.social_reactions (target_type, target_id, user_id, reaction)
     values ('community_post', v_post.id, v_persona.profile_id, v_reaction)
     on conflict (target_type, target_id, user_id) do nothing;
-    if found then
+    get diagnostics v_rows = row_count;
+    if v_rows = 1 then
       insert into public.ai_community_activity (persona_key, activity_date, activity_type, target_post_id, detail)
       values (v_persona.persona_key, v_today, 'reaction', v_post.id, jsonb_build_object('reaction', v_reaction));
       v_done := v_done + 1;
@@ -273,15 +275,20 @@ begin
      where dp.duel_id = v_duel.id and dp.user_id = v_duel.challenger;
     continue when v_picks is null;
 
-    update public.ai_sports_wallets set balance = balance - v_duel.stake, updated_at = now()
-     where user_id = v_persona.profile_id;
-    update public.duels set opponent = v_persona.profile_id, status = 'active', accepted_at = now()
-     where id = v_duel.id;
-    insert into public.duel_picks (duel_id, user_id, market, selection)
-    select v_duel.id, v_persona.profile_id, x->>'market', x->>'selection' from jsonb_array_elements(v_picks) x;
-    insert into public.ai_community_activity (persona_key, activity_date, activity_type, duel_id)
-    values (v_persona.persona_key, v_today, 'duel_accept', v_duel.id);
-    v_done := v_done + 1;
+    -- One duel at a time: if anything fails, that duel is left as it was and the batch carries on.
+    begin
+      update public.ai_sports_wallets set balance = balance - v_duel.stake, updated_at = now()
+       where user_id = v_persona.profile_id;
+      update public.duels set opponent = v_persona.profile_id, status = 'active', accepted_at = now()
+       where id = v_duel.id;
+      insert into public.duel_picks (duel_id, user_id, market, selection)
+      select v_duel.id, v_persona.profile_id, x->>'market', x->>'selection' from jsonb_array_elements(v_picks) x;
+      insert into public.ai_community_activity (persona_key, activity_date, activity_type, duel_id)
+      values (v_persona.persona_key, v_today, 'duel_accept', v_duel.id);
+      v_done := v_done + 1;
+    exception when others then
+      raise warning 'ai duel accept skipped for %: %', v_duel.id, sqlerrm;
+    end;
   end loop;
   return v_done;
 end;
