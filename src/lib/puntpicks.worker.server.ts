@@ -18,7 +18,11 @@ const STALE_MS = 270_000;
 /** Fire-and-forget start for one run. The minute-by-minute cron is the backstop if this never lands. */
 export async function nudgePuntPicksWorker(runId: string): Promise<void> {
   const secret = process.env["CRON_SECRET"];
-  const base = process.env["PUBLIC_SITE_URL"] ?? process.env["VITE_SITE_URL"] ?? "https://puntr.co.za";
+  const configured = process.env["PUBLIC_SITE_URL"] ?? process.env["VITE_SITE_URL"] ?? "";
+  // The secret is only ever sent to Puntr's own hosts, whatever the environment says.
+  const base = /^https:\/\/([a-z0-9-]+\.)*(puntr\.co\.za|vercel\.app)(\/|$)/i.test(configured)
+    ? configured
+    : "https://puntr.co.za";
   if (!secret) return;
   try {
     await Promise.race([

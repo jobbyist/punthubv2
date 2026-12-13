@@ -75,12 +75,16 @@ export async function freshResearch(
   const key = process.env["PARALLEL_API_KEY"]?.trim();
   if (!key) return null;
   if (state.used >= dailyDeepCap) return null;
+  // Take the slot before any await, so parallel fixtures in one run cannot all pass the check together.
+  state.used += 1;
   state.claim ??= await makeClaim();
   // The daily and monthly caps and the family ceiling are enforced atomically in the database by the claim
   // (api_quota_limits + api_budget_claim_context); state.used is only an early, per-request stop.
   const granted = await state.claim(PROVIDER);
-  if (!granted.granted) return null;
-  state.used += 1;
+  if (!granted.granted) {
+    state.used -= 1;
+    return null;
+  }
   try {
     const { createParallelTask } = await import("@/lib/parallel/task");
     const result = await createParallelTask(key).run<Record<string, unknown>>({
