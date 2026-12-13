@@ -33,7 +33,7 @@ import {
   Bug,
   HeartHandshake,
   MessageSquare,
-  Sparkles,
+  PenLine,
   Star,
   type LucideIcon,
 } from "lucide-react";
@@ -138,7 +138,7 @@ const NAV_GROUPS: readonly NavGroup[] = [
     key: "tools",
     icon: Wrench,
     items: [
-      { key: "puntPicks", to: "/puntpicks", icon: Sparkles, puntPicks: true },
+      { key: "puntPicks", to: "/puntpicks", icon: PenLine, puntPicks: true },
       { key: "bettingTools", to: "/tools", icon: Wrench },
       { key: "bookmakers", to: "/bookmakers", icon: Building2 },
       { key: "fantasyArena", to: "/fantasy-arena", icon: Target, badge: true },

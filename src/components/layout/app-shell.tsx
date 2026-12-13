@@ -11,7 +11,8 @@ import {
   Swords,
   ReceiptText,
   HeartHandshake,
-  Sparkles,
+  PenLine,
+  Star,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -38,6 +39,7 @@ const sideNav = [
   { key: "duels", to: "/duels", icon: Swords },
   { key: "tipsterSupport", to: "/tipster-support", icon: HeartHandshake },
   { key: "slips", to: "/slips", icon: ReceiptText },
+  { key: "puntPoints", to: "/puntpoints", icon: Star },
   { key: "leaderboards", to: "/leaderboard", icon: Trophy },
   { key: "support", to: "/support", icon: LifeBuoy },
 ] as const;
@@ -75,7 +77,7 @@ function LeftRail() {
         </button>
       </div>
       <nav className="space-y-1" aria-label={t("side.navigation")}>
-        {(puntPicksOn ? [{ key: "puntPicks", to: "/puntpicks", icon: Sparkles }, ...sideNav] : sideNav).map(({ key, to, icon: Icon }) => (
+        {(puntPicksOn ? [{ key: "puntPicks", to: "/puntpicks", icon: PenLine }, ...sideNav] : sideNav).map(({ key, to, icon: Icon }) => (
           <Link
             key={key}
             to={to}

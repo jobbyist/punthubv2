@@ -13,7 +13,7 @@ h1,h2,h3,.d{font-family:Montserrat,sans-serif;font-weight:800;line-height:1.05;l
 .mark{display:inline-grid;place-items:center;background:#16A34A;color:#fff}
 .rg{position:absolute;left:0;right:0;bottom:0;color:rgba(255,255,255,.72);font-size:13px;line-height:1.4}
 """
-SPARK = '<svg viewBox="0 0 24 24" width="60%" height="60%" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="square"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg>'
+PEN = '<svg viewBox="0 0 24 24" width="62%" height="62%" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>'
 PITCH = '<svg class="pitch" viewBox="0 0 200 200" style="%s"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="40"/><path d="M100 10v180"/></g></svg>'
 def logo(size):  # PuntPicks wordmark, size = mark px
-    return f'<span style="display:inline-flex;align-items:center;gap:{size*.3}px" class="d"><span class="mark" style="width:{size}px;height:{size}px">{SPARK}</span><span style="font-size:{size*.85}px">Punt<span class="g">Picks</span></span></span>'
+    return f'<span style="display:inline-flex;align-items:center;gap:{size*.3}px" class="d"><span class="mark" style="width:{size}px;height:{size}px">{PEN}</span><span style="font-size:{size*.85}px">Punt<span class="g">Picks</span></span></span>'

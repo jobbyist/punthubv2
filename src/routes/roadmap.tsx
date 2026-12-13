@@ -15,7 +15,7 @@ import {
   BrainCircuit,
   Flag,
   Newspaper,
-  Sparkles,
+  PenLine,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { HeroBackdrop } from "@/components/motion/hero-backdrop";
@@ -245,7 +245,7 @@ function Roadmap() {
             <div className="card-surface flex flex-col gap-2 p-4">
               <div className="flex items-center gap-2">
                 <span className="grid size-9 shrink-0 place-items-center bg-primary-soft text-primary">
-                  <Sparkles className="size-[18px]" aria-hidden />
+                  <PenLine className="size-[18px]" aria-hidden />
                 </span>
                 <h3 className="text-base">{t("puntpicks.title")}</h3>
               </div>

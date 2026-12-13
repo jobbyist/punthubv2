@@ -18,7 +18,7 @@ import {
   LineChart,
   ListOrdered,
   Lock,
-  Sparkles,
+  PenLine,
   SearchCheck,
   Shield,
   Star,
@@ -160,7 +160,7 @@ const LAYERS: readonly Layer[] = [
   { key: "ai", icon: BrainCircuit, to: "/punt-ai" },
   { key: "tools", icon: Wrench, to: "/tools" },
   { key: "credits", icon: Coins, to: "/wallet" },
-  { key: "puntpicks", icon: Sparkles, to: "/puntpicks" },
+  { key: "puntpicks", icon: PenLine, to: "/puntpicks" },
   { key: "points", icon: Gift, to: "/puntpoints" },
   { key: "pro", icon: Crown, to: "/pricing", badge: "badgePro" },
 ];

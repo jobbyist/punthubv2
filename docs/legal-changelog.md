@@ -984,3 +984,6 @@ The pre-launch email sequence, launch-day waves, waitlist invite and early-acces
 
 - What changed (owner): the roadmap in `src/lib/roadmap.ts` is the updated rollout plan, so the 20261213171500 change is undone. `/terms` section 4 (EN and AF) lists athletics again; new terms notice version `2026-12-13-sports-list-restored`. The About partner logos are back as they were.
 - Pages: `/terms` section 4. Nothing else needed.
+
+## 13 December 2026: "Discover" renamed "Matchday Hub" in the cookies notice (wording only)
+- The Privacy choices (cookies) page now says "the Matchday Hub and the homepage" where it said "Discover". Nothing collected, stored or promised changed. `[attorney review]` (not yet approved)

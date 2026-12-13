@@ -1,4 +1,4 @@
-import { Sparkles } from "lucide-react";
+import { PenLine } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -7,7 +7,7 @@ export function PuntPicksLogo({ onInk = false, className }: { onInk?: boolean; c
   return (
     <span className={cn("inline-flex items-center gap-2 font-display text-lg font-extrabold leading-none", className)}>
       <span className="grid size-7 place-items-center bg-primary text-primary-foreground" aria-hidden="true">
-        <Sparkles className="size-4" />
+        <PenLine className="size-4" />
       </span>
       <span className={onInk ? "text-ink-foreground" : "text-foreground"}>
         Punt<span className="text-primary">Picks</span>

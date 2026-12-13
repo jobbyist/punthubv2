@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Discover sports predictions | Puntr",
+    "title": "Matchday Hub: sports predictions | Puntr",
     "description": "Explore upcoming football fixtures, verified results, league tables, head-to-head duels and weekly leaderboards. 18+.",
-    "ogTitle": "Discover sports predictions | Puntr",
+    "ogTitle": "Matchday Hub: sports predictions | Puntr",
     "ogDescription": "Fixtures, results, league tables, duels and weekly leaders."
   },
-  "title": "Discover",
+  "title": "Matchday Hub",
   "subtitle": "Your sports hub: upcoming fixtures, verified results, league tables, head-to-head duels and weekly leaders, all in South African time.",
   "filter": {
     "all": "All leagues",
@@ -45,7 +45,7 @@
     "privacy": "Photos are read on your device and personal details are removed before anything is saved."
   },
   "hub": {
-    "navLabel": "Discover hub",
+    "navLabel": "Matchday Hub",
     "tiles": {
       "fixtures": {
         "title": "Fixtures",
@@ -115,7 +115,7 @@
   },
   "discover": {
     "hero": {
-      "eyebrow": "Discover",
+      "eyebrow": "Matchday Hub",
       "greeting": {
         "morningGuest": "Good morning",
         "afternoonGuest": "Good afternoon",
@@ -199,7 +199,7 @@
       "title": "For you",
       "edit": "Edit favourites",
       "open": "Open match",
-      "nudgeTitle": "Make Discover yours",
+      "nudgeTitle": "Make the Matchday Hub yours",
       "nudgeBody": "Pick your teams and leagues and their matches show up here first.",
       "nudgeCta": "Pick teams",
       "dismiss": "Hide this tip"

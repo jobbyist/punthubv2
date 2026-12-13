@@ -961,6 +961,15 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - Fix: `runPuntPicks` now only queues the run. `/api/cron/puntpicks-worker` (nudged at once, plus pg_cron every minute) claims it atomically, drafts fixtures in parallel, and `puntpicks_deliver_as` takes the credits on delivery. The member sees "drafting in the background" with progress and can leave; a bell notification says when the drafts are ready or that nothing was charged. One open run at a time. Migration `20261213130000_puntpicks_background.sql`.
 - Legal: no new collection beyond the existing run and draft records plus one bell notification per run; Terms already cover PuntPicks.
 
+### 13 December 2026: Owner rules, PuntPoints branding, Matchday Hub wording (Platform Updates, new row)
+
+- [x] "Discover" is now "Matchday Hub" in member-facing copy (English and Afrikaans, cookies notice); routes unchanged (`/discover`). "Predictions" no longer names the hub ("Explore the Matchday Hub").
+- [x] PuntPoints branding like PuntPicks: `PuntPointsLogo`, `PuntPointsPromo` (homepage), logo on `/puntpoints` and `/rewards`, side-navigation entry.
+- [x] Sparkles icon retired platform-wide; PuntPicks uses the pen-line icon (menus, Tools, About, Roadmap, wordmark, assets, cover).
+- [x] Entry-point clean-up: duplicate PuntPicks banner removed from Tools (the Tools card stays); /punt-ai shows the full PuntPicks banner instead of the small prompt.
+- [x] Email draft and Newsroom article reworded (Matchday Hub, PUNT AI, PuntPoints look); email stays a draft awaiting approval. Migration `20261213200000_puntpicks_comms_wording.sql`.
+- Legal: wording of the cookies notice only (Discover to Matchday Hub); no change to what is collected.
+
 ### 13 December 2026: PuntPicks switched on, nav, pricing and banner (Platform Updates, new row)
 
 - [x] Owner approved switching PuntPicks on (13 Dec 2026). Production check: two Deep runs (2 and 5 fixtures) delivered and charged on delivery after the background fix. Migration `20261213150000_puntpicks_on.sql` sets `puntpicks_enabled` true.

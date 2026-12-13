@@ -147,5 +147,26 @@
       "title": "Tipster Support",
       "body": "Ondersteun ’n geverifieerde wenkgewer en kry hul keuses gekopieer soos hulle plaas."
     }
+  },
+  "promo": {
+    "aria": "PuntPoints",
+    "title": "Jou aktiwiteit word beloon met PuntPoints.",
+    "body": "Versamel PuntPoints vir wedstrydkeuses, tweegevegte en take en wissel dit dan in vir geskenkbewyse, geborgde belonings en voordele. Punte beloon aktiwiteit, nooit uitslae.",
+    "cta": "Sien my belonings",
+    "note": "18+. Bepalings geld. PuntPoints het geen kontantwaarde nie.",
+    "steps": {
+      "earn": {
+        "title": "Versamel",
+        "body": "Punte vir wedstrydkeuses, tweegevegte en take."
+      },
+      "redeem": {
+        "title": "Wissel in",
+        "body": "Geskenkbewyse, geborgde belonings en voordele."
+      },
+      "fair": {
+        "title": "Billike spel",
+        "body": "Aktiwiteit tel. Uitslae nooit."
+      }
+    }
   }
 }
