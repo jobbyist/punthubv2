@@ -185,7 +185,7 @@ function GroupMenu({
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className={`inline-flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 data-[state=open]:bg-muted ${open ? "text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}
+          className={`inline-flex h-10 whitespace-nowrap items-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 data-[state=open]:bg-muted ${open ? "text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}
         >
           <group.icon className="size-4" />
           {t(`desktop.groups.${group.key}`)}
@@ -304,7 +304,7 @@ export function SiteHeader() {
                 key={key}
                 to={to}
                 aria-current={active ? "page" : undefined}
-                className={`inline-flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors hover:bg-muted hover:text-foreground ${active ? "text-primary" : "text-muted-foreground"}`}
+                className={`inline-flex h-10 whitespace-nowrap items-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors hover:bg-muted hover:text-foreground ${active ? "text-primary" : "text-muted-foreground"}`}
               >
                 <Icon className="size-4" />
                 {t(`desktop.direct.${key}`)}
