@@ -66,8 +66,8 @@ export const NEW_CATEGORY_RULES = [
 export type TrackedEvent = {
   name: string;
   category: (typeof NEW_CATEGORY_RULES)[number]["category"];
-  /** Property keys the event sends (a subset of ALLOWED_PROPERTY_KEYS). */
-  props: readonly (typeof ALLOWED_PROPERTY_KEYS)[number][];
+  /** Property keys the event sends (a subset of ALLOWED_PROPERTY_KEYS; `fixture_id` is excluded by type). */
+  props: readonly Exclude<(typeof ALLOWED_PROPERTY_KEYS)[number], "fixture_id">[];
   /** Where it fires, in plain words. */
   where: string;
   /** The question it answers. */

@@ -54,7 +54,7 @@ describe("Job 8 analytics events", () => {
   });
 
   it("sends only declared property keys when the call passes an object literal", () => {
-    for (const name of NEW_EVENT_NAMES) {
+    for (const name of TRACKED_EVENTS.map((e) => e.name)) {
       const def = TRACKED_EVENTS.find((e) => e.name === name)!;
       const calls = code.matchAll(new RegExp(`trackEvent\\(\\s*"${name}"\\s*,\\s*\\{([^}]*)\\}`, "g"));
       for (const [, body] of calls) {
@@ -64,6 +64,13 @@ describe("Job 8 analytics events", () => {
           .filter(Boolean);
         for (const k of keys) expect(def.props as readonly string[], `${name}.${k}`).toContain(k);
       }
+    }
+  });
+
+  it("no declared event passes fixture_id in an inline payload", () => {
+    for (const { name } of TRACKED_EVENTS) {
+      const calls = code.matchAll(new RegExp(`trackEvent\\(\\s*"${name}"\\s*,\\s*\\{([^}]*)\\}`, "g"));
+      for (const [, body] of calls) expect(body, name).not.toContain("fixture_id");
     }
   });
 
