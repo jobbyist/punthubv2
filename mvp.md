@@ -52,6 +52,18 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 13 December 2026: owner rows 1100-1106 and Annual Pass closure (Platform Updates sync)
+
+Inserted directly in the database by the owner on 13 Dec 2026; listed here so Platform Updates and mvp.md match.
+- [x] 941: Annual Pass payments verified, 12 months counted from 14 Dec (entitlement ends 14 Dec 2027); hosted-link payments confirmed by an admin. Closed by the owner.
+- [ ] 1100: Admin alerts beyond PFIE: cron, PayFast notification and email failures, each with an Open button to the right tab.
+- [ ] 1101: Parallel budget review after 7 days on the new ceilings (core 150, aux 10, newsroom 12, synthetic 28).
+- [ ] 1102: PFIE operator runbook in Admin > Internal Docs.
+- [ ] 1103: Database security review: SECURITY DEFINER functions and pg_net schema. Leaked-password protection stays off until the Supabase plan upgrade (Jan/Feb 2027).
+- [ ] 1104: Bookmaker gap register: split open items (G3-01, G4-07, G5-05, G5-11 and others) into tasks.
+- [ ] 1105: Signed-in admin testing on production (gap G5-10).
+- [ ] 1106: AI-generated member profile product: scoping only.
+
 ### 13 December 2026: synthetic AI activity, Job 4 (Platform Updates 1115-1117)
 
 - **Picks:** all 50 labelled AI participants pick pre-kick-off fixtures in 2 to 8 runs a day between 06:00 and 22:00 SAST (`ai_pick_runs_per_day`, `ai_pick_daily_cap` 100). One research call per fixture is shared by 2 to 8 personas (followers of the competition first), so cost stays flat. Picks still go through `publish_ai_pick`; the hash-chained pick log is untouched and nothing is backdated. AI picks count in the leaderboards (the balanced board stays).
