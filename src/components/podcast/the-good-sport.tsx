@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
 import {
   ArrowUpRight,
   Check,
@@ -314,11 +315,45 @@ function AuthPromptModal({ close }: { close: () => void }) {
   );
 }
 
-export function TheGoodSportPromo() {
+export function TheGoodSportPromo({ compact = false }: { compact?: boolean }) {
+  const { t } = useTranslation("home");
   const { isSignedIn } = useSession();
   const [episodesOpen, setEpisodesOpen] = useState(false);
   const [notifyOpen, setNotifyOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
+  // Members get a one-line card until the premiere; the full block returns once episode one is out.
+  if (compact && premiereUpcoming()) {
+    return (
+      <section
+        aria-label={t("goodSport.compact.label")}
+        className="card-surface mt-8 flex flex-wrap items-center justify-between gap-3 p-4"
+      >
+        <p className="flex min-w-0 items-center gap-2 text-sm">
+          <Radio className="size-4 shrink-0 text-primary" aria-hidden="true" />
+          <span>
+            <span className="font-semibold">{t("goodSport.compact.title")}</span>{" "}
+            <span className="text-muted-foreground">{t("goodSport.compact.body")}</span>
+          </span>
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setNotifyOpen(true)}
+            className="inline-flex h-9 items-center rounded-md bg-primary px-4 text-xs font-bold text-primary-foreground hover:bg-primary/90"
+          >
+            {t("goodSport.compact.remind")}
+          </button>
+          <Link
+            to="/the-good-sport"
+            className="inline-flex h-9 items-center rounded-md border border-border px-4 text-xs font-bold hover:border-primary"
+          >
+            {t("goodSport.compact.more")}
+          </Link>
+        </div>
+        {notifyOpen && <NotifyForm close={() => setNotifyOpen(false)} />}
+      </section>
+    );
+  }
   return (
     <section className="relative isolate mt-12 overflow-hidden rounded-[2rem] border border-border bg-[#0c100d] p-5 text-white sm:mt-16 sm:p-8 lg:p-10">
       <div className="pointer-events-none absolute -right-20 -top-24 -z-10 size-80 rounded-full bg-[#16A34A]/15 blur-3xl" />

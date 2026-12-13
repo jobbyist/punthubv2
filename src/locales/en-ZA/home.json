@@ -257,5 +257,14 @@
       }
     },
     "fine": "Puntr records are database-backed and publicly auditable. Blockchain verification is not claimed."
+  },
+  "goodSport": {
+    "compact": {
+      "label": "The Good Sport podcast",
+      "title": "The Good Sport",
+      "body": "Episode one premieres 5 January 2027.",
+      "remind": "Remind me",
+      "more": "About the series"
+    }
   }
 }

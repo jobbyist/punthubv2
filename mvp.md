@@ -1027,3 +1027,7 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - Consent-gated analytics events: `live_score_page_viewed`, `live_score_my_picks_viewed`, `live_score_card_clicked`, `live_score_strip_viewed`, `live_score_strip_clicked`, `live_score_info_opened`.
 - Job 8 (1180): analytics events audit for 12 to 13 Dec work and under-tracked features. Scheduled 13 Dec 19:00 UTC, new session.
 - Job 9 (1190): engagement email, in-app and push notifications, including goal and full-time alerts; Resend and Brevo free-tier limits apply; owner approves email screenshots before any send. Scheduled 13 Dec 21:00 UTC, new session.
+
+## 13 December 2026: homepage live scores and compact Good Sport card for members (Platform Updates 1200)
+- "Next fixtures" on the home page shows the live score (labelled "live, unofficial", with the info tip) for a match in play, and the kick-off date otherwise.
+- Signed-in members see a one-line The Good Sport card with a premiere reminder until episode one (5 Jan 2027); guests and everyone after the premiere keep the full block.

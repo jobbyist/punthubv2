@@ -30,7 +30,7 @@ import { fetchUpcomingFixtures } from "@/lib/fixtures";
 import { formatDate, formatTime } from "@/lib/format";
 import { FixtureCard, KickoffMeta } from "@/components/fixture-card";
 import { trackEvent } from "@/lib/analytics";
-import { LiveNowStrip } from "@/components/live-score";
+import { LiveNowStrip, LiveScoreBadge, useLiveDisplay } from "@/components/live-score";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
@@ -141,9 +141,7 @@ function Landing() {
             </p>
           ) : (
             <>
-              <p className="mt-4 text-base font-semibold sm:text-lg">
-                {t("hero.free")}
-              </p>
+              <p className="mt-4 text-base font-semibold sm:text-lg">{t("hero.free")}</p>
               <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-muted-foreground sm:text-base">
                 {t("hero.lede")}
               </p>
@@ -324,7 +322,7 @@ function Landing() {
                     competition={f.competition}
                     time={formatTime(f.kickoff_at)}
                     vsLabel={tc("vs")}
-                    footer={<KickoffMeta label={formatDate(f.kickoff_at)} />}
+                    footer={<HomeFixtureFooter f={f} />}
                   />
                 </Link>
               </li>
@@ -422,7 +420,7 @@ function Landing() {
         </>
       )}
 
-      <TheGoodSportPromo />
+      <TheGoodSportPromo compact={isSignedIn} />
 
       {/* Newsroom, then the bookmaker logo wall below it (owner, 27 Nov 2026). */}
       <LatestFromPuntr />
@@ -486,4 +484,15 @@ function HomePreview() {
   // Server HTML and first paint show the guest preview (crawlable); members switch once the session loads.
   const { user } = useSession();
   return user ? <MatchdayWidget userId={user.id} /> : <IllustrativeFixtures />;
+}
+
+/** Kick-off date for a fixture still to start; the live score, labelled "live, unofficial", once it is in play. */
+function HomeFixtureFooter({
+  f,
+}: {
+  f: { id: string; home: string; away: string; kickoff_at: string; status: string };
+}) {
+  const display = useLiveDisplay(f.id, f.status, f.kickoff_at);
+  if (display) return <LiveScoreBadge display={display} homeName={f.home} awayName={f.away} />;
+  return <KickoffMeta label={formatDate(f.kickoff_at)} />;
 }
