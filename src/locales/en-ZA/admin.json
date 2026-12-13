@@ -1264,7 +1264,27 @@
         "witness_required": "Enter the witness name.",
         "no_entries": "There are no eligible entries.",
         "failed": "The draw failed. Nothing was recorded."
+      },
+      "settings": {
+        "title": "Giveaway rules",
+        "save": "Save rules",
+        "tier2": "Members for 2 entries",
+        "tier3": "Members for 3 entries",
+        "verified": "Entries need an approved identity check",
+        "verifiedHelp": "Stops fake accounts padding leagues. Members upload an ID once (Admin > ID checks) and it is deleted after review. Untick to allow all 18+ members.",
+        "flat": "Tip: to give everyone 1 entry regardless of league size, set both numbers to 2000."
       }
+    },
+    "pub": {
+      "title": "Create a public league",
+      "body": "A public league is open to any 18+ member who has the link (no prize). You become its captain. Share the link on social, email and the Newsroom.",
+      "name": "League name",
+      "start": "Starts (SAST)",
+      "end": "Ends (SAST)",
+      "max": "Member cap",
+      "create": "Create league",
+      "created": "League created. Invite link:",
+      "error": "Could not create the league."
     }
   }
 }
