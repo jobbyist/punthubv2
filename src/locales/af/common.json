@@ -340,5 +340,27 @@
       "body": "Sluit keuses in voor afskop, bou ’n openbare rekord en verdien PuntPoints wat jy vir belonings kan inruil. Geen kontantwaarde nie. Bepalings en voorwaardes geld.",
       "cta": "Sluit gratis by Puntr aan"
     }
+  },
+  "liveScore": {
+    "label": "regstreeks, nie-amptelik",
+    "infoLabel": "Oor regstreekse tellings",
+    "disclaimer": "Regstreekse tellings kom van derdeparty-voere en kan tydens 'n wedstryd vertraag of reggestel word. Dit is nie die amptelike uitslag nie. Voorspellings word eers gegradeer nadat die finale uitslag geverifieer is.",
+    "none": "Geen regstreekse telling",
+    "fullTime": "Eindfluitjie, wag vir geverifieerde uitslag",
+    "halfTime": "Rustyd",
+    "extraTime": "Ekstra tyd",
+    "penalties": "Strafskoppe",
+    "ariaScore": "{{home}} {{homeScore}}, {{away}} {{awayScore}}",
+    "strip": {
+      "title": "Nou regstreeks",
+      "all": "Alle regstreekse tellings"
+    },
+    "page": {
+      "empty": "Geen wedstryde is nou aan die gang nie.",
+      "emptyBody": "Wanneer 'n wedstryd wat ons dek aan die gang is, verskyn die telling hier en dateer dit self op.",
+      "seeFixtures": "Sien komende wedstryde",
+      "switchedOff": "Regstreekse tellings is tans gepouseer. Wedstryde en geverifieerde uitslae is nie geraak nie.",
+      "noneCovered": "Geen voer dek hierdie wedstryd nie, dus is daar geen regstreekse telling nie."
+    }
   }
 }

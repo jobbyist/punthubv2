@@ -340,5 +340,27 @@
       "body": "Lock picks before kick-off, build a public record and earn PuntPoints you can redeem for rewards. No cash value. T&Cs apply.",
       "cta": "Join Puntr free"
     }
+  },
+  "liveScore": {
+    "label": "live, unofficial",
+    "infoLabel": "About live scores",
+    "disclaimer": "Live scores come from third-party feeds and may be delayed or corrected during a match. They are not the official result. Picks are only graded once the final result has been verified.",
+    "none": "No live score",
+    "fullTime": "Full time, awaiting verified result",
+    "halfTime": "Half time",
+    "extraTime": "Extra time",
+    "penalties": "Penalties",
+    "ariaScore": "{{home}} {{homeScore}}, {{away}} {{awayScore}}",
+    "strip": {
+      "title": "Live now",
+      "all": "All live scores"
+    },
+    "page": {
+      "empty": "No matches are in play right now.",
+      "emptyBody": "When a match we cover is in play, its score appears here and updates by itself.",
+      "seeFixtures": "See upcoming fixtures",
+      "switchedOff": "Live scores are paused for now. Fixtures and verified results are unaffected.",
+      "noneCovered": "No feed covers this match, so there is no live score."
+    }
   }
 }

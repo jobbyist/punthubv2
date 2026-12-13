@@ -286,7 +286,7 @@
           "body": "Picks are graded only on verified results. Tables are rebuilt from verified results and cross-checked."
         }
       ],
-      "cadence": "Fixtures refresh daily. A result usually appears within an hour or two of full time. Puntr is not a live-score feed."
+      "cadence": "Fixtures refresh daily. A result usually appears within an hour or two of full time. Scores for matches in play appear on the Live Scores page, labelled live and unofficial; the verified result is what grades picks."
     },
     "faq": {
       "title": "Football on Puntr: questions",
@@ -301,7 +301,7 @@
         },
         {
           "q": "Does Puntr show live scores or odds comparison?",
-          "a": "No. Picks lock at kick-off and are graded once the final score is verified. Puntr does not compare bookmaker odds yet: odds comparison is in development from 11 December and is not available now."
+          "a": "Live scores, yes: matches in play show a score from third-party feeds, labelled live and unofficial, and they may be delayed or corrected. Picks lock at kick-off and are graded only once the final score is verified. Puntr does not compare bookmaker odds yet: odds comparison is in development from 11 December and is not available now."
         },
         {
           "q": "Can I try Puntr without risking anything?",

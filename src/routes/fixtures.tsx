@@ -665,7 +665,7 @@ function ListRow({
         ))}
       </Link>
       <div className="flex flex-col items-end gap-1.5">
-        <KickoffPill kickoff={f.kickoff_at} status={f.status} className="hidden md:inline-flex" />
+        <KickoffPill kickoff={f.kickoff_at} status={f.status} fixtureId={f.id} home={f.home} away={f.away} className="hidden md:inline-flex" />
         <button
           type="button"
           onClick={() => setOpen(true)}

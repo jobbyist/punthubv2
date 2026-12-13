@@ -9,6 +9,7 @@ import { formatDate, formatTime, odds as formatOdds } from "@/lib/format";
 import { selectionLabel } from "@/lib/pick-labels";
 import type { FeedPick, PickRow } from "@/lib/pick-data";
 import { lockedBefore } from "@/lib/picks";
+import { LivePickLine } from "@/components/live-score";
 
 const RESULT_STYLE = {
   won: "bg-primary-soft text-primary",
@@ -150,6 +151,10 @@ export function PickCard({
           />
         </div>
       </div>
+
+      {!pick.result && (
+        <LivePickLine fixtureId={pick.fixture_id} kickoffAt={kickoff} />
+      )}
 
       {pick.reasoning && <p className="mt-3 text-[15px] leading-relaxed">{pick.reasoning}</p>}
 
