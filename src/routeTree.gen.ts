@@ -74,6 +74,9 @@ import { Route as AuthConfirmRouteImport } from './routes/auth.confirm'
 import { Route as BookmakersSlugRouteImport } from './routes/bookmakers_.$slug'
 import { Route as DuelsIndexRouteImport } from './routes/duels.index'
 import { Route as DuelsDuelIdRouteImport } from './routes/duels.$duelId'
+import { Route as LCodeRouteImport } from './routes/l.$code'
+import { Route as LeaguesIndexRouteImport } from './routes/leagues.index'
+import { Route as LeaguesLeagueIdRouteImport } from './routes/leagues.$leagueId'
 import { Route as MatchFixtureIdRouteImport } from './routes/match.$fixtureId'
 import { Route as NewsroomIndexRouteImport } from './routes/newsroom.index'
 import { Route as NewsroomSlugRouteImport } from './routes/newsroom.$slug'
@@ -449,6 +452,21 @@ const DuelsDuelIdRoute = DuelsDuelIdRouteImport.update({
   path: '/duels/$duelId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LCodeRoute = LCodeRouteImport.update({
+  id: '/l/$code',
+  path: '/l/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeaguesIndexRoute = LeaguesIndexRouteImport.update({
+  id: '/leagues/',
+  path: '/leagues/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeaguesLeagueIdRoute = LeaguesLeagueIdRouteImport.update({
+  id: '/leagues/$leagueId',
+  path: '/leagues/$leagueId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MatchFixtureIdRoute = MatchFixtureIdRouteImport.update({
   id: '/match/$fixtureId',
   path: '/match/$fixtureId',
@@ -768,6 +786,8 @@ export interface FileRoutesByFullPath {
   '/auth/confirm': typeof AuthConfirmRoute
   '/bookmakers/$slug': typeof BookmakersSlugRoute
   '/duels/$duelId': typeof DuelsDuelIdRoute
+  '/l/$code': typeof LCodeRoute
+  '/leagues/$leagueId': typeof LeaguesLeagueIdRoute
   '/match/$fixtureId': typeof MatchFixtureIdRoute
   '/newsroom/$slug': typeof NewsroomSlugRoute
   '/partners/dashboard': typeof PartnersDashboardRoute
@@ -779,6 +799,7 @@ export interface FileRoutesByFullPath {
   '/account/': typeof AccountIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/duels/': typeof DuelsIndexRoute
+  '/leagues/': typeof LeaguesIndexRoute
   '/newsroom/': typeof NewsroomIndexRoute
   '/teams/': typeof TeamsIndexRoute
   '/api/annual-pass/pay': typeof ApiAnnualPassPayRoute
@@ -884,6 +905,8 @@ export interface FileRoutesByTo {
   '/auth/confirm': typeof AuthConfirmRoute
   '/bookmakers/$slug': typeof BookmakersSlugRoute
   '/duels/$duelId': typeof DuelsDuelIdRoute
+  '/l/$code': typeof LCodeRoute
+  '/leagues/$leagueId': typeof LeaguesLeagueIdRoute
   '/match/$fixtureId': typeof MatchFixtureIdRoute
   '/newsroom/$slug': typeof NewsroomSlugRoute
   '/partners/dashboard': typeof PartnersDashboardRoute
@@ -895,6 +918,7 @@ export interface FileRoutesByTo {
   '/account': typeof AccountIndexRoute
   '/admin': typeof AdminIndexRoute
   '/duels': typeof DuelsIndexRoute
+  '/leagues': typeof LeaguesIndexRoute
   '/newsroom': typeof NewsroomIndexRoute
   '/teams': typeof TeamsIndexRoute
   '/api/annual-pass/pay': typeof ApiAnnualPassPayRoute
@@ -1001,6 +1025,8 @@ export interface FileRoutesById {
   '/auth/confirm': typeof AuthConfirmRoute
   '/bookmakers_/$slug': typeof BookmakersSlugRoute
   '/duels/$duelId': typeof DuelsDuelIdRoute
+  '/l/$code': typeof LCodeRoute
+  '/leagues/$leagueId': typeof LeaguesLeagueIdRoute
   '/match/$fixtureId': typeof MatchFixtureIdRoute
   '/newsroom/$slug': typeof NewsroomSlugRoute
   '/partners/dashboard': typeof PartnersDashboardRoute
@@ -1012,6 +1038,7 @@ export interface FileRoutesById {
   '/account/': typeof AccountIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/duels/': typeof DuelsIndexRoute
+  '/leagues/': typeof LeaguesIndexRoute
   '/newsroom/': typeof NewsroomIndexRoute
   '/teams/': typeof TeamsIndexRoute
   '/api/annual-pass/pay': typeof ApiAnnualPassPayRoute
@@ -1119,6 +1146,8 @@ export interface FileRouteTypes {
     | '/auth/confirm'
     | '/bookmakers/$slug'
     | '/duels/$duelId'
+    | '/l/$code'
+    | '/leagues/$leagueId'
     | '/match/$fixtureId'
     | '/newsroom/$slug'
     | '/partners/dashboard'
@@ -1130,6 +1159,7 @@ export interface FileRouteTypes {
     | '/account/'
     | '/admin/'
     | '/duels/'
+    | '/leagues/'
     | '/newsroom/'
     | '/teams/'
     | '/api/annual-pass/pay'
@@ -1235,6 +1265,8 @@ export interface FileRouteTypes {
     | '/auth/confirm'
     | '/bookmakers/$slug'
     | '/duels/$duelId'
+    | '/l/$code'
+    | '/leagues/$leagueId'
     | '/match/$fixtureId'
     | '/newsroom/$slug'
     | '/partners/dashboard'
@@ -1246,6 +1278,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/admin'
     | '/duels'
+    | '/leagues'
     | '/newsroom'
     | '/teams'
     | '/api/annual-pass/pay'
@@ -1351,6 +1384,8 @@ export interface FileRouteTypes {
     | '/auth/confirm'
     | '/bookmakers_/$slug'
     | '/duels/$duelId'
+    | '/l/$code'
+    | '/leagues/$leagueId'
     | '/match/$fixtureId'
     | '/newsroom/$slug'
     | '/partners/dashboard'
@@ -1362,6 +1397,7 @@ export interface FileRouteTypes {
     | '/account/'
     | '/admin/'
     | '/duels/'
+    | '/leagues/'
     | '/newsroom/'
     | '/teams/'
     | '/api/annual-pass/pay'
@@ -1468,6 +1504,8 @@ export interface RootRouteChildren {
   AuthConfirmRoute: typeof AuthConfirmRoute
   BookmakersSlugRoute: typeof BookmakersSlugRoute
   DuelsDuelIdRoute: typeof DuelsDuelIdRoute
+  LCodeRoute: typeof LCodeRoute
+  LeaguesLeagueIdRoute: typeof LeaguesLeagueIdRoute
   MatchFixtureIdRoute: typeof MatchFixtureIdRoute
   NewsroomSlugRoute: typeof NewsroomSlugRoute
   PartnersDashboardRoute: typeof PartnersDashboardRoute
@@ -1478,6 +1516,7 @@ export interface RootRouteChildren {
   AccountIndexRoute: typeof AccountIndexRoute
   AdminIndexRoute: typeof AdminIndexRoute
   DuelsIndexRoute: typeof DuelsIndexRoute
+  LeaguesIndexRoute: typeof LeaguesIndexRoute
   NewsroomIndexRoute: typeof NewsroomIndexRoute
   TeamsIndexRoute: typeof TeamsIndexRoute
   ApiAnnualPassPayRoute: typeof ApiAnnualPassPayRoute
@@ -1978,6 +2017,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DuelsDuelIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/l/$code': {
+      id: '/l/$code'
+      path: '/l/$code'
+      fullPath: '/l/$code'
+      preLoaderRoute: typeof LCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/leagues/': {
+      id: '/leagues/'
+      path: '/leagues'
+      fullPath: '/leagues/'
+      preLoaderRoute: typeof LeaguesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/leagues/$leagueId': {
+      id: '/leagues/$leagueId'
+      path: '/leagues/$leagueId'
+      fullPath: '/leagues/$leagueId'
+      preLoaderRoute: typeof LeaguesLeagueIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/match/$fixtureId': {
       id: '/match/$fixtureId'
       path: '/match/$fixtureId'
@@ -2399,6 +2459,8 @@ const rootRouteChildren: RootRouteChildren = {
   AuthConfirmRoute: AuthConfirmRoute,
   BookmakersSlugRoute: BookmakersSlugRoute,
   DuelsDuelIdRoute: DuelsDuelIdRoute,
+  LCodeRoute: LCodeRoute,
+  LeaguesLeagueIdRoute: LeaguesLeagueIdRoute,
   MatchFixtureIdRoute: MatchFixtureIdRoute,
   NewsroomSlugRoute: NewsroomSlugRoute,
   PartnersDashboardRoute: PartnersDashboardRoute,
@@ -2409,6 +2471,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountIndexRoute: AccountIndexRoute,
   AdminIndexRoute: AdminIndexRoute,
   DuelsIndexRoute: DuelsIndexRoute,
+  LeaguesIndexRoute: LeaguesIndexRoute,
   NewsroomIndexRoute: NewsroomIndexRoute,
   TeamsIndexRoute: TeamsIndexRoute,
   ApiAnnualPassPayRoute: ApiAnnualPassPayRoute,

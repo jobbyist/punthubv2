@@ -118,6 +118,7 @@ const NAV_GROUPS: readonly NavGroup[] = [
     items: [
       { key: "discussions", to: "/forum", icon: MessageSquare },
       { key: "duels", to: "/duels", icon: Swords },
+      { key: "leagues", to: "/leagues", icon: Users },
       { key: "leaderboards", to: "/leaderboards", icon: Trophy },
       { key: "tipsterSupport", to: "/tipster-support", icon: HeartHandshake },
       { key: "newsroom", to: "/newsroom", icon: Radio },

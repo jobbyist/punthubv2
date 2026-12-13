@@ -1,9 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
+import { GOOD_SPORT_PREMIERE_AT } from "@/lib/good-sport-premiere";
+
 const EPISODE_SLUG = "the-good-sport-episode-01";
-const PREMIERE_AT = Date.parse("2027-01-05T06:55:00Z"); // 09:00 SAST premiere on 5 January 2027
-const PREMIERE_WINDOW_END = Date.parse("2027-01-05T11:05:00Z"); // Retry window closes at 13:05 SAST
+// Premiere moved to March 2027 (owner, 13 Dec 2026). The email goes out 5 minutes before the premiere time
+// set in `good-sport-premiere.ts`, with a 4h10m retry window. No day set yet means nothing is sent.
+const PREMIERE_AT = GOOD_SPORT_PREMIERE_AT === null ? null : GOOD_SPORT_PREMIERE_AT - 5 * 60_000;
+const PREMIERE_WINDOW_END = PREMIERE_AT === null ? null : PREMIERE_AT + 4 * 3_600_000 + 10 * 60_000;
 
 export const Route = createFileRoute("/api/cron/podcast-premiere")({
   server: {
@@ -12,7 +16,7 @@ export const Route = createFileRoute("/api/cron/podcast-premiere")({
         const { checkCronAuth } = await import("@/lib/cron-auth.server");
         const denied = checkCronAuth(request);
         if (denied) return denied;
-        if (Date.now() < PREMIERE_AT) {
+        if (PREMIERE_AT === null || PREMIERE_WINDOW_END === null || Date.now() < PREMIERE_AT) {
           return Response.json({ ok: true, status: "waiting_for_premiere" });
         }
         if (Date.now() > PREMIERE_WINDOW_END) {

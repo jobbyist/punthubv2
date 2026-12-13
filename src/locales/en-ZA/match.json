@@ -168,7 +168,7 @@
     "body": "Snap a photo, paste it or type it in. Puntr turns each leg into a tracked pick, so your calls end up on your record.",
     "cta": "Convert my slip"
   },
-  "pickPoints": "A pick on this match earns up to {{count}} PuntPoints: 2 when you lock it, the rest when it settles, won or lost. Up to 10 picks a day.",
+  "pickPoints": "A correct pick on this match earns {{count}} PuntPoints, and locking any pick earns 1 (up to 10 locks a week). A correct pick at odds of 2.50 or more earns 50% more.",
   "heroRail": {
     "join": {
       "title": "Get closer to the action",

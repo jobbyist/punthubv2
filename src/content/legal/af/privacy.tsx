@@ -87,6 +87,12 @@ const PURPOSES: [string, string, string, string][] = [
     "Terwyl jou rekening oop is. Wanneer jy jou rekening skrap, word oop uitdagings gekanselleer, aktiewe duelle nietig verklaar met insette terugbetaal en jou stemme geskrap; afgehandelde duelle bly by die anonieme rekening sodat die ander lid se rekord korrek bly [attorney review]",
   ],
   [
+    "Mini-Ligas (vanaf 14 Desember 2026)",
+    "Die ligas wat jy begin of by aansluit, jou rol (kaptein of lid), wanneer jy aangesluit of verlaat het, en die uitnodigingskakel waardeur jy aangesluit het, met enige openbare veldtogmerkers (UTM) op daardie skakel. Ligamaats sien jou gebruikersnaam, avatar, aantal korrekte voorspellings, akkuraatheid en ligapunte sodra voorspellings afgehandel is; jou voorspellings bly tot afskop van jou liga versteek",
+    "Kontrak (om die liga te verskaf wat jy kies om by aan te sluit of te begin)",
+    "Terwyl jou rekening oop is en die liga bestaan. Jy kan enige tyd 'n liga verlaat, en 'n kaptein kan die uitnodigingskakel vervang; by skrapping word jou lidmaatskappe verwyder [attorney review]",
+  ],
+  [
     "Tipsterondersteuning (vanaf bekendstelling)",
     "Of jy Tipsterondersteuning ontsluit het en jou reeks by ontsluiting; jou pryse en beskrywing; wie jy ondersteun of wie jou ondersteun, die plan, prys en datums; die voorspellings wat na jou gekopieer is; PuntPoints wat gehou, betaal en terugbetaal is; notas slegs vir ondersteuners wat jy skryf. Jou aantal ondersteuners en pryse is openbaar; wie wie ondersteun, is slegs sigbaar vir die twee lede en Puntr-administrateurs",
     "Kontrak (om die Tipsterondersteuning-funksie te verskaf wat jy kies om te gebruik)",
@@ -256,7 +262,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 13 Desember 2026 (weergawe 2026-12-13-puntpicks). Konsep wat
+          <strong>Laas bygewerk:</strong> 14 Desember 2026 (weergawe 2026-12-14-mini-leagues). Konsep wat
           op hersiening deur 'n prokureur wag.
         </p>
 

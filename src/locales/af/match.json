@@ -168,7 +168,7 @@
     "body": "Neem 'n foto, plak dit of tik dit in. Puntr skakel elke been om in 'n opgespoorde keuse, sodat jou keuses op jou rekord beland.",
     "cta": "Skakel my slip om"
   },
-  "pickPoints": "'n Keuse op hierdie wedstryd verdien tot {{count}} PuntPoints: 2 wanneer jy dit sluit, die res wanneer dit beslis word, wen of verloor. Tot 10 keuses per dag.",
+  "pickPoints": "'n Korrekte keuse op hierdie wedstryd verdien {{count}} PuntPoints, en om enige keuse te sluit verdien 1 (tot 10 per week). 'n Korrekte keuse teen 2.50 of hoër verdien 50% meer.",
   "heroRail": {
     "join": {
       "title": "Kom nader aan die aksie",
