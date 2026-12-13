@@ -6,6 +6,19 @@
 - **Email limits (no member-facing change):** a daily send budget with an Admin alert at 80 percent and automatic deferral of marketing and digest email; service, transactional and sign-in email are never dropped.
 - **Pages:** `/privacy` (new row, version line), `notice_versions` row `privacy` 2026-12-13-live-alerts. `/terms`, `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
 - **Review `[attorney review]`:** (1) whether the Privacy row is enough for push of live scores, or Terms should also say alerts are not results or offers to bet; (2) retention of the consent record and alerts; (3) ESPN feed licence (unchanged open item from the live-scores entry); (4) Afrikaans in-app copy (no Afrikaans Privacy page exists).
+## 14 December 2026 (addendum): giveaway entries need a verified identity; public Festive League (no page changes) `[attorney review]`
+
+- **What changed (owner, 13 Dec 2026):** monthly giveaway entries (and the league-size count behind the weighted entries) only count members whose identity check is Approved (the existing manual ID check, document deleted after review). Admin can switch this off per giveaway. A public Festive League (26 Dec 2026 to 7 Jan 2027, no prize) can be created in admin and shared by link; members see each other's username and results, including strangers.
+- **Pages:** no page changes yet. `/privacy` and `/terms` should say public leagues show username and results to other members, and the giveaway rules must mention the identity check before the giveaway opens `[attorney review]`.
+- **Review `[attorney review]`:** identity check as a condition of a free giveaway (POPIA minimisation: we keep only the approved flag and over-18 result, not the document); public-league visibility wording.
+
+## 14 December 2026: Admin "Mini-Leagues & Growth" hub and weighted-entry monthly giveaway design (no page changes, giveaway NOT live) `[attorney review]`
+
+- **What changed:** an admin-only tab tracks league health, the 180-day plan, attorney review items and a monthly OTT voucher giveaway (Puntr-funded, up to R250). Nothing about the giveaway is shown to members: it cannot be approved, opened or drawn until its linked attorney review item is set to Approved (enforced in the database). No new member data is collected; entries are computed from existing picks and league membership.
+- **Design to review:** free automatic entry for human members aged 18+ (not on a break, not banned) with at least 15 settled picks in the month inside a league of 4 or more such members. Entries by qualifying league size: 4-7 members = 1, 8-14 = 2, 15+ = 3 (best league, maximum 3). One weighted random draw, admin-witnessed, entry snapshot stored. Admin can exclude a member with a recorded reason (for example suspected duplicate accounts).
+- **Pages:** `/terms`, `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed until counsel approves; giveaway rules and a Terms clause will be added in the release that opens it. `notice_versions`: no new row.
+- **Review `[attorney review]`:** (1) whether a free-entry draw weighted by league size is a promotional competition under CPA s36 or needs more (it is a random draw, not a skill ranking); (2) rules wording, winner publication and records; (3) whether bigger-league weighting is acceptable or should be flat; (4) POPIA for publishing the winner's username; (5) the earlier items (weekly bonus, league visibility, PuntPoints v2, public Festive League) are tracked in the admin tab.
+
 
 ## 13 December 2026: feature-usage analytics for PuntPicks, PUNT AI, Annual Pass, release pop-ups, Roadmap, Good Sport and Referrals (no page changes) `[attorney review]`
 
@@ -1003,3 +1016,16 @@ The pre-launch email sequence, launch-day waves, waitlist invite and early-acces
 
 ## 13 December 2026: "Discover" renamed "Matchday Hub" in the cookies notice (wording only)
 - The Privacy choices (cookies) page now says "the Matchday Hub and the homepage" where it said "Discover". Nothing collected, stored or promised changed. `[attorney review]` (not yet approved)
+
+## 14 December 2026: Mini-Leagues and PuntPoints v2 (migrations 20261213220000, 20261213220100, 20261213220200)
+
+- What changed (owner, 13 Dec): free private Mini-Leagues for members aged 18 and over (up to 3 each, 30 members per league). Stored: league name, captain, membership (role, joined and left times) and the invite link used with any public campaign (UTM) tags. League mates see username, avatar, correct-pick count, accuracy and league points after picks settle; picks stay hidden from the league until kick-off. A captain can replace the invite link; members can leave. Leagues have no entry fee, prizes or money. AI profiles cannot join. PuntPoints now pay only for correct picks (lock +1, correct 5 to 10, upset +50%, streak bonuses); balances are untouched and points are still never cash.
+- Pages: `/terms` (new Mini-Leagues paragraph; PuntPoints wording unchanged because Terms already describes points as non-cash loyalty points), `/privacy` (new Mini-Leagues row), EN and AF; new notice versions `2026-12-14-mini-leagues`. `/cookies`, `/affiliate-disclosure` and `/refunds` needed no change.
+- `[attorney review]`: (1) showing league mates a member's username, avatar and results (contract basis); (2) whether a league with no entry fee and no prize is outside the competition rules in CPA s36; (3) the change to how PuntPoints are earned, made without a notice period (existing balances kept).
+
+## 14 December 2026: Mini-League weekly PuntPoints bonuses (migration 20261213230000)
+
+- What changed (owner, 13 Dec 2026): members of a Mini-League with 4 or more ranked members get +5 PuntPoints for a week with 3 or more settled picks, and the week's winner (ties share) gets +25. Double for weeks starting 14, 21 and 28 December 2026. PuntPoints only: never cash, never a prize. A new table `league_bonus_runs` records league, week and counts only (no personal data).
+- Pages: no copy change needed. `/terms` already describes PuntPoints as non-cash loyalty points and the rewards page lists the rules from the live rule table. `/privacy` unchanged: no new personal data.
+- `[attorney review]`: (1) whether the weekly league bonus is a "promotional competition" under CPA s36 (we think not: no prize beyond loyalty points); (2) the planned monthly OTT voucher giveaway (up to R250, funded by Puntr) is NOT live and needs your sign-off first; see `claude/mini-leagues-monthly-giveaway-brief-2026-12-14.md` in the project.
+

@@ -1,3 +1,31 @@
+## 14 December 2026 — Fix: admin 180-day plan, attorney reviews and giveaway tabs
+
+- The growth hub tables had no table privileges, so those three tabs failed to load. Migration `20261214040000_admin_growth_hub_grants.sql` (applied) grants admin read/write (RLS still admin-only) and removes the default truncate grants.
+
+## 14 December 2026 — Festive League card; giveaway announcement drafts
+
+- /leagues shows a Festive League card with a join button (English and Afrikaans) while the public league runs. Newsroom article and email for the Festive League and January giveaway are saved as drafts, not published or sent.
+
+## 14 December 2026 — Giveaway needs verified identity; public leagues
+
+- Giveaway entries require an approved identity check (switchable per giveaway in admin); admin can edit the minimum picks and entry tiers. Admin can create public leagues (up to 2,000 members) for the Festive League. Migration `20261214010000_giveaway_verified_and_festive_league.sql`.
+
+## 14 December 2026 — Admin: Mini-Leagues & Growth hub
+
+- New admin tab (Growth & partnerships > Mini-Leagues & Growth): league health KPIs and size buckets, league actions (archive, new invite link, remove member), 180-day milestones with live numbers, attorney review tracker, and the monthly OTT voucher giveaway with entries, exclusions and a witnessed, once-only weighted draw. The giveaway cannot open or be drawn until counsel approves it. Migration `20261214000000_admin_growth_hub.sql`.
+
+## 14 December 2026 — Mini-League weekly PuntPoints bonuses
+
+- Leagues with 4 or more ranked members: +5 PuntPoints for a week with 3 or more settled picks, +25 for the week's winner, double for the festive weeks (14 to 28 Dec). Paid Tuesday 06:00 SAST. Migration `20261213230000_mini_leagues_weekly_bonuses.sql`.
+- League page nudges captains to reach 4 members. No prize or cash; monthly giveaway awaits legal sign-off.
+
+## 13 December 2026 — Mini-Leagues, PuntPoints v2, Good Sport moved to March 2027
+
+- Mini-Leagues: free, private leagues of friends scored on accuracy (3 points per correct pick, +1 upset at odds 2.50+). New `/leagues`, `/leagues/$leagueId` and invite page `/l/$code`; migration `20261213220000_mini_leagues_1.sql`. AI profiles cannot join.
+- PuntPoints v2: only correct picks pay; lock +1 (10 a week); upset +50%; streak bonuses; existing balances untouched. Migration `20261213220100_puntpoints_v2_accuracy_not_volume.sql`.
+- The Good Sport premiere is "March 2027" (`src/lib/good-sport-premiere.ts`); countdown and premiere email are off until a day is set.
+- Terms and Privacy updated (version `2026-12-14-mini-leagues`); see `docs/legal-changelog.md`.
+
 ## 28 November 2026 — Type checks, lint and database migrations
 
 - `bun run lint` is clean (was about 2,250 errors): one repo-wide Prettier sweep (#312) plus a parse error in `experiments/synthetic/tests/public-journeys.spec.ts`.

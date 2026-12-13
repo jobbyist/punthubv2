@@ -1030,7 +1030,7 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 
 ## 13 December 2026: homepage live scores and compact Good Sport card for members (Platform Updates 1200)
 - "Next fixtures" on the home page shows the live score (labelled "live, unofficial", with the info tip) for a match in play, and the kick-off date otherwise.
-- Signed-in members see a one-line The Good Sport card with a premiere reminder until episode one (5 Jan 2027); guests and everyone after the premiere keep the full block.
+- Signed-in members see a one-line The Good Sport card with a premiere reminder until episode one (March 2027; moved from 5 Jan 2027 on 13 Dec 2026); guests and everyone after the premiere keep the full block.
 
 ## 13 December 2026: analytics events audit and instrumentation (Platform Updates 1180)
 - [x] Audit of 12 to 13 Dec releases against `trackEvent` coverage; catalogue in `docs/analytics/events-2026-12-13.md` and `src/lib/analytics-events.ts`.
@@ -1041,3 +1041,22 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 
 ## Job 9 (13 Dec 2026): engagement notifications (Platform Updates 1190)
 Optional live goal and full-time alerts (opt-in, off by default, consent `live_score_alerts`, 6 a day, "live, unofficial", Admin switch OFF); email send budget with an Admin alert at 80 percent and priority deferral; three email drafts awaiting owner approval; Newsroom draft; privacy row. Details: `docs/ENGAGEMENT_NOTIFICATIONS.md`.
+## 13 December 2026: Mini-Leagues, PuntPoints v2 and Good Sport moved to March (Platform Updates 1210 to 1277)
+- [x] Owner approvals (13 Dec): Mini-Leagues scoring (3 points per correct pick, +1 upset at odds 2.50+), name "Mini-Leagues", 30-member cap; PuntPoints v2 numbers, existing balances untouched; Good Sport premiere "March 2027" (no day yet); NO PUNT INTENDED Vol. 1 publishes Fri 18 Dec; the 50 AI profiles stay as they are.
+- [x] Mini-Leagues 1 (migration `20261213220000_mini_leagues_1.sql`, applied): `leagues`, `league_members`, `league_join_events`, RPCs `create_league`, `join_league`, `leave_league`, `league_preview`, `regenerate_invite`, `league_standings`; RLS on all three tables; AI profiles blocked from leagues by trigger; 18+ attested, not on a break, 3 leagues per member, 30 members per league.
+- [x] Mini-Leagues 2 and 3 (code): `/leagues` hub, `/leagues/$leagueId` standings (This week, Season), invite landing `/l/$code`, WhatsApp share, side, header and mobile navigation, English and Afrikaans copy, legal copy (Terms, Privacy, versions `2026-12-14-mini-leagues`).
+- [x] PuntPoints v2 (migration `20261213220100_puntpoints_v2_accuracy_not_volume.sql`, applied): lock +1 (10 a week); settled pays only correct picks at odds 1.50+ (15 a week); upset +50% at odds 2.50+; streaks 3/5/10 correct = +10/+25/+60. Rewards page and pick form copy updated.
+- [x] Good Sport premiere moved to March 2027: `src/lib/good-sport-premiere.ts` is the single source; countdown, notify-me cut-off and premiere email cron stay off until a day is set.
+- [ ] Release comms migration `20261213220200_mini_leagues_release_comms.sql` (Newsroom article, pop-up, draft email): apply after deploy; owner approves the email screenshot before any send.
+- [x] Mini-Leagues 5 (admin part): Admin > Growth & partnerships > Mini-Leagues & Growth (overview, leagues, 180-day plan, attorney reviews, monthly giveaway with weighted entries 1/2/3 at 4/8/15 qualifying members, witnessed once-only draw, gated on counsel approval). Migration `20261214000000_admin_growth_hub.sql`, applied. Analytics events for leagues still to do.
+- [x] Owner (13 Dec): public Festive League approved (26 Dec to 7 Jan, no prize); giveaway entries require verified identity; weighting is the owner's call in admin. Migration `20261214010000_giveaway_verified_and_festive_league.sql`, applied. Create the league in Admin > Mini-Leagues & Growth > Leagues.
+- [x] Festive League live (created 13 Dec, invite `ZN4R6ZF`, 26 Dec to 7 Jan, no prize); card on /leagues via `festive_league_public()` (migration `20261214020000`). Giveaway announcement article and email are DRAFTS (migration `20261214030000`), held for counsel approval and email screenshot approval. Marketing assets in the project docs.
+- [ ] Mini-Leagues 4 (nudges, weekly recap, captain tools, by 12 Jan).
+- [ ] Owner: choose the Good Sport premiere day; confirm a public Festive League (opt-in, no prize until CPA s36 rules exist).
+
+## 14 December 2026: Mini-League weekly bonuses (Platform Updates 1278)
+- [x] Owner decision: incentive for joining Mini-Leagues = PuntPoints bonus (not blanket double points) plus a Puntr-funded monthly OTT voucher giveaway (up to R250), giveaway pending attorney sign-off and not announced.
+- [x] Migration `20261213230000_mini_leagues_weekly_bonuses.sql` (applied): rules `league_active` (+5) and `league_week_win` (+25), double for weeks starting 14, 21 and 28 Dec; leagues qualify at 4 or more ranked members; `award_league_weekly_bonuses()` runs Tuesday 06:00 SAST (pg_cron `league-weekly-bonuses`); idempotent per league and week (`league_bonus_runs`).
+- [x] League page shows "Invite N more" until 4 members, then the bonus line; en-ZA and af copy and rule titles.
+- [ ] Monthly OTT voucher giveaway: rules and attorney brief drafted; build (eligibility table, admin draw, winner notice) only after sign-off.
+

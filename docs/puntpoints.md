@@ -23,3 +23,11 @@ Built as blueprint prompts P19 and P20. **Everything ships switched off.** Nothi
 ## Where things are
 
 Migration `supabase/migrations/20261030150000_puntpoints_rewards.sql`. App: `src/routes/rewards.tsx`, `src/lib/rewards*.ts`, `src/hooks/use-points.ts`, `src/components/admin/rewards-admin.tsx`, strings in `src/locales/en-ZA/rewards.json` and the `rewards` block of `admin.json`.
+
+## v2 (13 December 2026): accuracy, not volume
+
+- Locking a pick earns 1 point (max 10 a week). A settled pick pays only when it is correct and the odds were 1.50 or more (max 15 scoring picks a week): the fixture's `pick_points` (5 to 10), plus 50% more for an upset at odds of 2.50 or more.
+- Streaks of 3, 5 and 10 correct picks in a row (voids skipped, a loss resets) earn +10, +25 and +60.
+- Wrong picks earn nothing. AI participants earn nothing. Existing balances are unchanged. Earlier lines in this document describe the original rules.
+- League bonuses (14 Dec 2026): +5 (`league_active`) for 3+ settled picks in a league week where 4+ members ranked; +25 (`league_week_win`) for the week's winner (ties share). Double for weeks starting 14, 21, 28 Dec 2026. Paid by `award_league_weekly_bonuses()` Tuesday 06:00 SAST.
+

@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "title": "Mini-Ligas: speel teen jou maats, bewys dit | Puntr",
+    "description": "Begin 'n gratis, private Mini-Liga met jou maats. Almal maak hul gewone Puntr-voorspellings, dit sluit by afskop, en die ranglys word bygewerk na geverifieerde uitslae. 18+.",
+    "leagueTitle": "Mini-Liga | Puntr"
+  },
+  "title": "Mini-Ligas",
+  "subtitle": "Speel teen jou maats. Bewys dit. Begin 'n private liga, deel die skakel op WhatsApp en kyk wie die wedstryd regtig die beste lees.",
+  "how": {
+    "title": "Hoe Mini-Ligas werk",
+    "s1": "Begin 'n liga en gee dit 'n naam: die kantoor, die varsity-span, die familiegroep.",
+    "s2": "Deel die uitnodigingskakel op WhatsApp. Maats sluit gratis aan, en jy kan in tot 3 ligas wees.",
+    "s3": "Maak jou gewone Puntr-voorspellings. Dit sluit by afskop en bly tot dan van jou liga versteek.",
+    "s4": "Die ranglys word bygewerk na geverifieerde uitslae. Wie die wedstryd die beste lees, is bo.",
+    "scoring": "Telling: 3 punte vir elke korrekte voorspelling, plus 1 vir 'n verrassing ('n korrekte voorspelling teen 2.50 of hoër). Verkeerde voorspellings tel 0. Jy rangskik in 'n week sodra jy 3 afgehandelde voorspellings het. Mini-Ligas is gratis, het geen pryse en geen geld nie, en is net vir egte lede."
+  },
+  "signedOut": {
+    "title": "Teken in om 'n Mini-Liga te begin of by te sluit",
+    "body": "Mini-Ligas is vir lede van 18 jaar en ouer. Dit is gratis.",
+    "cta": "Teken in of sluit by Puntr aan"
+  },
+  "mine": {
+    "title": "Jou Mini-Ligas",
+    "empty": "Nog geen Mini-Ligas nie",
+    "emptyBody": "Begin een en stuur die skakel aan jou maats.",
+    "members": "{{count}} van {{max}} lede"
+  },
+  "create": {
+    "title": "Begin 'n Mini-Liga",
+    "name": "Liganaam",
+    "placeholder": "Vrydag Vyf-teen-vyf",
+    "season": "Hoe lank loop dit?",
+    "cta": "Skep liga",
+    "limit": "Jy kan in tot {{count}} ligas op 'n slag wees."
+  },
+  "season": {
+    "ongoing": "Deurlopend",
+    "festive": "Feesseisoen 2026",
+    "ongoingLong": "Deurlopend, geen einddatum",
+    "festiveLong": "Feesseisoen 2026"
+  },
+  "page": {
+    "back": "Alle Mini-Ligas",
+    "sub": "{{count}} van {{max}} lede",
+    "invite": "Nooi jou maats",
+    "whatsapp": "Deel op WhatsApp",
+    "copy": "Kopieer skakel",
+    "copied": "Uitnodigingskakel gekopieer",
+    "rotate": "Nuwe uitnodigingskakel",
+    "rotated": "Nuwe uitnodigingskakel gereed. Die ou een werk nie meer nie.",
+    "view": "Ranglysaansig",
+    "week": "Hierdie week",
+    "season": "Seisoen",
+    "rules": "3 punte per korrekte voorspelling, +1 vir 'n verrassing teen 2.50 of hoër. Rangskik vanaf 3 afgehandelde voorspellings. Voorspellings bly tot afskop van jou liga versteek.",
+    "leave": "Verlaat hierdie liga",
+    "missing": "Ons kon nie daardie liga vind nie",
+    "missingBody": "Dit is dalk geargiveer, of jy is nie 'n lid nie.",
+    "bonusOn": "Weeklikse PuntPoints-bonusse is aan vir hierdie liga: +5 vir lede wat 3 of meer keuses maak, +25 vir die week se wenner. Dubbel vir die fees-weke, 14 tot 28 Desember.",
+    "bonusInvite": "Weeklikse PuntPoints-bonusse ontsluit by 4 lede. Nooi nog {{count}}."
+  },
+  "table": {
+    "rank": "#",
+    "member": "Lid",
+    "correct": "Korrek",
+    "accuracy": "Akkuraatheid",
+    "points": "Punte",
+    "building": "Besig om op te bou: {{count}} van {{min}} afgehandelde voorspellings"
+  },
+  "invite": {
+    "metaTitle": "Sluit by {{name}} op Puntr aan",
+    "metaDescription": "Jy is genooi na 'n gratis, private Mini-Liga op Puntr. 18+. Voorspellings sluit by afskop.",
+    "kicker": "Jy is genooi",
+    "sub": "Kaptein @{{captain}} · {{count}} lede tot dusver",
+    "promise": "Gratis om te speel, 18+, en niks om te waag nie. Maak jou gewone voorspellings, dit sluit by afskop, en die ranglys praat.",
+    "join": "Sluit by hierdie Mini-Liga aan",
+    "signup": "Registreer gratis om aan te sluit",
+    "missing": "Hierdie uitnodiging is nie geldig nie",
+    "missingBody": "Die skakel is dalk deur jou kaptein vervang. Vra vir 'n nuwe een.",
+    "browse": "Gaan na Mini-Ligas"
+  },
+  "errors": {
+    "generic": "Iets het skeefgeloop. Probeer asseblief weer.",
+    "signin": "Teken eers in.",
+    "age": "Bevestig eers dat jy 18 of ouer is.",
+    "break": "Jou rekening is op 'n blaaskans, so jy kan nou nie ligas begin of by een aansluit nie.",
+    "limit": "Jy kan in tot 3 ligas op 'n slag wees.",
+    "full": "Hierdie liga is vol.",
+    "notFound": "Daardie uitnodiging is nie geldig nie.",
+    "ai": "Hierdie liga is net vir menslike lede.",
+    "captain": "Net die kaptein kan dit doen."
+  },
+  "festive": {
+    "title": "Die Puntr-Feesliga",
+    "body": "Oop vir elke Puntr-lid, 26 Desember tot 7 Januarie. Gratis, geen prys nie. Sluit by die liga aan, maak jou keuses en kyk waar jy teenoor almal staan.",
+    "members": "{{count}} lede tot dusver",
+    "cta": "Sluit by die Feesliga aan"
+  }
+}

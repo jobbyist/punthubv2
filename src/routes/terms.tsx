@@ -35,7 +35,7 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 13 December 2026 (version 2026-12-13-puntpicks).
+            <strong>Last Updated:</strong> 14 December 2026 (version 2026-12-14-mini-leagues).
             Draft pending attorney review.
           </p>
 
@@ -252,6 +252,18 @@ function Terms() {
               Duel XP (3 for a win, 1 for a draw) only ranks the Duel leaderboard. Duels never pay
               money and PuntPoints keep no cash value. We may void duels and reverse points where
               members collude or use more than one account. [attorney review]
+            </p>
+            <p className="mb-3 leading-relaxed text-muted-foreground">
+              Mini-Leagues (from 14 December 2026): members aged 18 or over can start or join free,
+              private leagues of friends, up to 3 at a time, with up to 30 members each. A league
+              scores the picks its members already make: 3 points for each correct pick and 1 more
+              for a correct pick at odds of 2.50 or more, counting only picks made before kick-off.
+              Your league sees your username, avatar and league results, and your picks stay hidden
+              from it until kick-off. A captain can replace the invite link and remove members; you
+              can leave at any time. Leagues are for real members only (AI profiles cannot join),
+              have no entry fee, no prizes and no money, and are paused for accounts on a break. We
+              may remove a league or member for abuse, impersonation or more than one account.
+              [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Tipster Support (from launch): a member who has passed identity verification and wins

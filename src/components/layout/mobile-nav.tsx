@@ -67,6 +67,7 @@ type FlyoutItem = {
     | "/leaderboards"
     | "/forum"
     | "/duels"
+    | "/leagues"
     | "/tipster-support"
     | "/newsroom"
     | "/tools"
@@ -98,6 +99,7 @@ const flyoutGroups: Record<
       { key: "leaderboards", to: "/leaderboards", icon: Trophy },
       { key: "discussions", to: "/forum", icon: MessageSquare },
       { key: "duels", to: "/duels", icon: Swords },
+      { key: "leagues", to: "/leagues", icon: Users },
       { key: "tipsterSupport", to: "/tipster-support", icon: HeartHandshake },
       { key: "newsroom", to: "/newsroom", icon: Radio },
     ],
@@ -106,6 +108,8 @@ const flyoutGroups: Record<
       "/leaderboard",
       "/forum",
       "/duels",
+      "/leagues",
+      "/l",
       "/tipster-support",
       "/newsroom",
       "/u",

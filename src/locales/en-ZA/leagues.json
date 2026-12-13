@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "title": "Mini-Leagues: play your mates, prove it | Puntr",
+    "description": "Start a free, private Mini-League with your mates. Everyone makes their normal Puntr picks, picks lock at kick-off, and the standings update after verified results. 18+.",
+    "leagueTitle": "Mini-League | Puntr"
+  },
+  "title": "Mini-Leagues",
+  "subtitle": "Play your mates. Prove it. Start a private league, share the link on WhatsApp and see who really reads the game best.",
+  "how": {
+    "title": "How Mini-Leagues work",
+    "s1": "Start a league and name it: the office, the varsity crew, the family group chat.",
+    "s2": "Share the invite link on WhatsApp. Mates join free, and you can be in up to 3 leagues.",
+    "s3": "Make your normal Puntr picks. Picks lock at kick-off and stay hidden from your league until then.",
+    "s4": "Standings update after verified results. The member who reads the game best is on top.",
+    "scoring": "Scoring: 3 points for every correct pick, plus 1 for an upset (a correct pick at odds of 2.50 or more). Wrong picks score 0. You rank in a week once you have 3 settled picks. Mini-Leagues are free, have no prizes and no money, and are for real members only."
+  },
+  "signedOut": {
+    "title": "Sign in to start or join a Mini-League",
+    "body": "Mini-Leagues are for members aged 18 and over. It is free.",
+    "cta": "Sign in or join Puntr"
+  },
+  "mine": {
+    "title": "Your Mini-Leagues",
+    "empty": "No Mini-Leagues yet",
+    "emptyBody": "Start one and send the link to your mates.",
+    "members": "{{count}} of {{max}} members"
+  },
+  "create": {
+    "title": "Start a Mini-League",
+    "name": "League name",
+    "placeholder": "Friday Five-a-side",
+    "season": "How long does it run?",
+    "cta": "Create league",
+    "limit": "You can be in up to {{count}} leagues at a time."
+  },
+  "season": {
+    "ongoing": "Ongoing",
+    "festive": "Festive season 2026",
+    "ongoingLong": "Ongoing, no end date",
+    "festiveLong": "Festive season 2026"
+  },
+  "page": {
+    "back": "All Mini-Leagues",
+    "sub": "{{count}} of {{max}} members",
+    "invite": "Invite your mates",
+    "whatsapp": "Share on WhatsApp",
+    "copy": "Copy link",
+    "copied": "Invite link copied",
+    "rotate": "New invite link",
+    "rotated": "New invite link ready. The old one no longer works.",
+    "view": "Standings view",
+    "week": "This week",
+    "season": "Season",
+    "rules": "3 points per correct pick, +1 for an upset at odds of 2.50 or more. Rank from 3 settled picks. Picks stay hidden from your league until kick-off.",
+    "leave": "Leave this league",
+    "missing": "We couldn't find that league",
+    "missingBody": "It may have been archived, or you are not a member of it.",
+    "bonusOn": "Weekly PuntPoints bonuses are on for this league: +5 for members who make 3 or more picks, +25 for the week's winner. Double for the festive weeks, 14 to 28 December.",
+    "bonusInvite": "Weekly PuntPoints bonuses unlock at 4 members. Invite {{count}} more."
+  },
+  "table": {
+    "rank": "#",
+    "member": "Member",
+    "correct": "Correct",
+    "accuracy": "Accuracy",
+    "points": "Points",
+    "building": "Building: {{count}} of {{min}} settled picks"
+  },
+  "invite": {
+    "metaTitle": "Join {{name}} on Puntr",
+    "metaDescription": "You have been invited to a free, private Mini-League on Puntr. 18+. Picks lock at kick-off.",
+    "kicker": "You're invited",
+    "sub": "Captain @{{captain}} · {{count}} members so far",
+    "promise": "Free to play, 18+, and nothing to stake. Make your normal picks, they lock at kick-off, and the standings do the talking.",
+    "join": "Join this Mini-League",
+    "signup": "Sign up free to join",
+    "missing": "This invite isn't valid",
+    "missingBody": "The link may have been replaced by your captain. Ask them for a fresh one.",
+    "browse": "Go to Mini-Leagues"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "signin": "Sign in first.",
+    "age": "Confirm you are 18 or over first.",
+    "break": "Your account is on a break, so you can't start or join leagues right now.",
+    "limit": "You can be in up to 3 leagues at a time.",
+    "full": "This league is full.",
+    "notFound": "That invite isn't valid.",
+    "ai": "This league is for human members only.",
+    "captain": "Only the captain can do that."
+  },
+  "festive": {
+    "title": "The Puntr Festive League",
+    "body": "Open to every Puntr member, 26 December to 7 January. Free, no prize. Join the league, make your picks and see where you rank against everyone.",
+    "members": "{{count}} members so far",
+    "cta": "Join the Festive League"
+  }
+}

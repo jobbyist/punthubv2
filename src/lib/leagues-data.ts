@@ -1,0 +1,151 @@
+import { supabase } from "@/integrations/supabase/client";
+import { currentUtm } from "@/lib/campaign";
+import { SITE } from "@/lib/referral";
+
+export interface LeagueSummary {
+  id: string;
+  name: string;
+  slug: string;
+  invite_code: string;
+  season_key: string;
+  max_members: number;
+  owner_id: string;
+  members: number;
+}
+
+export interface LeagueRow {
+  user_id: string;
+  username: string;
+  avatar_url: string | null;
+  picks_settled: number;
+  correct: number;
+  points: number;
+  accuracy: number;
+  ranked: boolean;
+}
+
+export interface LeaguePreview {
+  name: string;
+  captain: string;
+  members: number;
+}
+
+export const LEAGUE_CODE = /^[A-HJ-NP-Z2-9]{7}$/;
+export const MAX_LEAGUES_PER_MEMBER = 3;
+export const POINTS_PER_CORRECT = 3;
+export const UPSET_BONUS = 1;
+export const UPSET_ODDS = 2.5;
+export const MIN_PICKS_TO_RANK = 3;
+/** A league unlocks weekly PuntPoints bonuses once this many members rank in a week. */
+export const LEAGUE_BONUS_MIN_MEMBERS = 4;
+
+/** Seasons a captain can pick. `ongoing` has no end date. */
+export const LEAGUE_SEASONS = ["ongoing", "festive-2026"] as const;
+export type LeagueSeason = (typeof LEAGUE_SEASONS)[number];
+
+export function leagueInviteUrl(code: string): string {
+  return `${SITE}/l/${encodeURIComponent(code)}`;
+}
+
+/** WhatsApp text carries only the league name and the link, never personal details. */
+export function leagueShareText(name: string, code: string): string {
+  return `Join my Mini-League "${name}" on Puntr. Free, 18+, picks lock at kick-off. ${leagueInviteUrl(code)}`;
+}
+
+/** Every suffix `leagueErrorKey` can return. Each needs copy under `errors.` in the leagues namespace. */
+export const LEAGUE_ERROR_KEYS = [
+  "signin",
+  "age",
+  "break",
+  "limit",
+  "full",
+  "notFound",
+  "ai",
+  "captain",
+  "generic",
+] as const;
+
+/** Translation key suffix for an error raised by the league functions. */
+export function leagueErrorKey(message: string): string {
+  const m = message.toLowerCase();
+  if (m.includes("sign in")) return "signin";
+  if (m.includes("18+")) return "age";
+  if (m.includes("break")) return "break";
+  if (m.includes("up to 3")) return "limit";
+  if (m.includes("full")) return "full";
+  if (m.includes("not found")) return "notFound";
+  if (m.includes("ai profiles")) return "ai";
+  if (m.includes("captain")) return "captain";
+  return "generic";
+}
+
+export async function fetchMyLeagues(): Promise<LeagueSummary[]> {
+  const { data, error } = await supabase
+    .from("leagues")
+    .select("id, name, slug, invite_code, season_key, max_members, owner_id, league_members(count)")
+    .is("archived_at", null)
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return (data ?? []).map((l) => {
+    const { league_members, ...rest } = l as typeof l & { league_members: { count: number }[] };
+    return { ...rest, members: league_members?.[0]?.count ?? 0 };
+  });
+}
+
+export async function fetchLeague(id: string): Promise<LeagueSummary | null> {
+  const all = await fetchMyLeagues();
+  return all.find((l) => l.id === id) ?? null;
+}
+
+export async function fetchStandings(leagueId: string, weekStart?: string): Promise<LeagueRow[]> {
+  const { data, error } = await supabase.rpc("league_standings", {
+    p_league: leagueId,
+    ...(weekStart ? { p_week: weekStart } : {}),
+  });
+  if (error) throw error;
+  return (data ?? []) as LeagueRow[];
+}
+
+export async function fetchLeaguePreview(code: string): Promise<LeaguePreview | null> {
+  const { data, error } = await supabase.rpc("league_preview", { p_code: code });
+  if (error) throw error;
+  return ((data ?? [])[0] as LeaguePreview | undefined) ?? null;
+}
+
+export async function createLeague(name: string, season: LeagueSeason): Promise<string> {
+  const { data, error } = await supabase.rpc("create_league", {
+    p_name: name,
+    p_season: season,
+  });
+  if (error) throw error;
+  return (data as unknown as { id: string }).id;
+}
+
+/** Joins with the campaign tags this tab remembers (public ad tags only), so the invite can be counted. */
+export async function joinLeague(code: string): Promise<string> {
+  const { data, error } = await supabase.rpc("join_league", {
+    p_code: code,
+    p_utm: currentUtm(),
+  });
+  if (error) throw error;
+  return data as string;
+}
+
+export async function leaveLeague(id: string): Promise<void> {
+  const { error } = await supabase.rpc("leave_league", { p_league: id });
+  if (error) throw error;
+}
+
+export async function regenerateInvite(id: string): Promise<string> {
+  const { data, error } = await supabase.rpc("regenerate_invite", { p_league: id });
+  if (error) throw error;
+  return data as string;
+}
+
+/** Monday of the current week in South Africa, as YYYY-MM-DD. */
+export function currentWeekStart(now: Date = new Date()): string {
+  const sast = new Date(now.getTime() + 2 * 3600_000);
+  const day = (sast.getUTCDay() + 6) % 7;
+  sast.setUTCDate(sast.getUTCDate() - day);
+  return sast.toISOString().slice(0, 10);
+}

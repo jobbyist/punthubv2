@@ -1,3 +1,4 @@
+import { goodSportPremiereUpcoming } from "@/lib/good-sport-premiere";
 import { createServerFn } from "@tanstack/react-start";
 
 export type PodcastSignupResult = { ok: true } | { ok: false; code: "unavailable" };
@@ -20,7 +21,8 @@ export const subscribeToPodcastPremiere = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }): Promise<PodcastSignupResult> => {
     if (data.spam) return { ok: true };
-    if (Date.now() >= Date.parse("2027-01-05T06:30:00Z")) return { ok: false, code: "unavailable" };
+    if (!goodSportPremiereUpcoming(Date.now() + 30 * 60_000))
+      return { ok: false, code: "unavailable" };
     const url = process.env["SUPABASE_URL"];
     const key = process.env["SUPABASE_SERVICE_ROLE_KEY"];
     if (!url || !key) return { ok: false, code: "unavailable" };

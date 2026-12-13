@@ -24,7 +24,7 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 13 Desember 2026 (weergawe 2026-12-13-puntpicks).
+            <strong>Laas bygewerk:</strong> 14 Desember 2026 (weergawe 2026-12-14-mini-leagues).
             Konsep wat op hersiening deur 'n prokureur wag.
           </p>
 
@@ -256,6 +256,18 @@ export function TermsAf() {
               vir gelykop) bepaal slegs die Duel-ranglys. Duelle betaal nooit geld uit nie en
               PuntPoints het geen kontantwaarde nie. Ons kan duelle nietig verklaar en punte
               terugtrek waar lede saamspan of meer as een rekening gebruik. [attorney review]
+            </p>
+            <p className={P}>
+              Mini-Ligas (vanaf 14 Desember 2026): lede van 18 jaar en ouer kan gratis, private
+              ligas van vriende begin of by aansluit, tot 3 op 'n slag, met tot 30 lede elk. 'n
+              Liga tel die voorspellings wat sy lede reeds maak: 3 punte vir elke korrekte
+              voorspelling en 1 meer vir 'n korrekte voorspelling teen 2.50 of hoër, en tel slegs
+              voorspellings wat voor afskop gemaak is. Jou liga sien jou gebruikersnaam, avatar en
+              ligauitslae, en jou voorspellings bly tot afskop daarvan versteek. 'n Kaptein kan die
+              uitnodigingskakel vervang en lede verwyder; jy kan enige tyd verlaat. Ligas is slegs
+              vir egte lede (KI-profiele kan nie aansluit nie), het geen intreegeld, pryse of geld
+              nie, en word vir rekeninge op 'n blaaskans gepouseer. Ons kan 'n liga of lid verwyder
+              weens misbruik, nabootsing of meer as een rekening. [attorney review]
             </p>
             <p className={P}>
               Tipsterondersteuning (vanaf bekendstelling): 'n lid wat identiteitsverifikasie geslaag
