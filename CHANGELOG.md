@@ -1,3 +1,7 @@
+## 14 December 2026 — Fix: admin 180-day plan, attorney reviews and giveaway tabs
+
+- The growth hub tables had no table privileges, so those three tabs failed to load. Migration `20261214040000_admin_growth_hub_grants.sql` (applied) grants admin read/write (RLS still admin-only) and removes the default truncate grants.
+
 ## 14 December 2026 — Festive League card; giveaway announcement drafts
 
 - /leagues shows a Festive League card with a join button (English and Afrikaans) while the public league runs. Newsroom article and email for the Festive League and January giveaway are saved as drafts, not published or sent.
