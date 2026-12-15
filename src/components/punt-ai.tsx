@@ -197,8 +197,7 @@ export function PuntAI() {
   useEffect(() => {
     void getPuntAiStatus()
       .then((s) => setEnabled(s.enabled))
-      .catch(() => setEnabled(false));
-  }, []);
+      .catch(() => setEnabled(false));  }, []);
 
   // The browser copy belongs to one member; signing out clears what is on screen.
   useEffect(() => {
@@ -397,8 +396,7 @@ export function PuntAI() {
         });
         say({ role: "ai", text: t("error.unavailable"), retry: text });
       } finally {
-        setTyping(false);
-      }
+        setTyping(false);      }
     },
     [typing, isSignedIn, navigate, language, t, messages, matchId, match],
   );
@@ -450,7 +448,8 @@ export function PuntAI() {
 
   if (!available) return null;
 
-  const sheet = match !== null && mobile;
+  // All mobile PUNT AI sessions use the Vaul bottom sheet, including general chat.
+  const sheet = mobile;
 
   const prompts = home?.prompts ?? [];
   const needsNotice = isSignedIn && home !== null && !home.noticeAccepted;
@@ -563,6 +562,7 @@ export function PuntAI() {
           <PuntPicksPrompt
             placement={match ? "match" : "punt_ai"}
             fixtureId={match?.id}
+            onNavigate={() => setOpen(false)}
           />
         )}
 
@@ -597,8 +597,7 @@ export function PuntAI() {
                       : t(message.mode === "live_web" ? "mode.live" : "mode.internal")}
                     {message.creditsCharged
                       ? ` · ${t("charged", { count: message.creditsCharged })}`
-                      : ""}
-                  </p>
+                      : ""}                  </p>
                 )}
                 {message.notice && (
                   <p className="mb-2 border border-border bg-muted px-3 py-2 text-xs text-muted-foreground">
@@ -797,8 +796,7 @@ export function PuntAI() {
         {isSignedIn && homeFailed && (
           <button type="button" onClick={loadHome} className="text-xs underline">
             {t("retry")}
-          </button>
-        )}
+          </button>        )}
         <div ref={endRef} />
       </div>
 
@@ -997,8 +995,7 @@ function PromptList({
                     </span>
                   </button>
                 );
-              })}
-            </div>
+              })}            </div>
           </section>
         );
       })}
