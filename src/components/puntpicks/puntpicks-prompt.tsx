@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import "@/components/punt-feature-experience.css";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
