@@ -1075,3 +1075,9 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 ## 15 December 2026: Navigation tidy-up (owner request)
 - [x] Mobile dock tab renamed "Matchday Hub" to "Matchday" (`mobile.dock.predictions`, EN and AF); the hub keeps its full name elsewhere. Live Scores added to the Matchday flyout (`mobile.dock.flyout.liveScores`) and `/live-scores` lights the tab.
 - [x] Mini-Leagues now uses the Medal icon in the header, mobile menu, dock flyout and sidebar, so it no longer matches Brand ambassadors. Migration `20261215110000_nav_matchday_live_scores.sql` records it in Platform Updates.
+
+## 15 December 2026: Mini-League share cards (owner request)
+
+- Invite card and weekly/season standings card on the league page. Drawn on the member's device (canvas, 1080x1350 PNG), shared through the native share sheet with WhatsApp, or downloaded on desktop. Top 3 plus the sharer's own rank; the message text carries only the league name and link. UTM-tagged links, 18+ and helpline on every card. EN and AF copy in `leagues.json`. Analytics reuse `league_invite_shared` (`channel`: `invite_card`, `standings_card`).
+- Next: a dedicated analytics event once the ML5 events land; extend cards to PUNT AI picks, Annual Pass and result moments.
+- Release comms (pop-up, email, Newsroom article) are not sent yet: owner to decide whether this ships with the next service update.

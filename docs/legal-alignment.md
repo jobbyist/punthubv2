@@ -12,6 +12,7 @@ legal pages in the same PR. The owner and counsel approve afterwards, so each ch
 | Two-factor, email confirmation | §3 | §3, data table (security) | | |
 | Betting slips (upload, OCR, AI reading, slip images) | §6 Betting slips | Data table "Betting slips", §6 processors (Gemini fallback) | | `docs/BETTING_SLIPS.md` |
 | Live scores (display-only scores for matches in play; ESPN primary, API-Sports secondary and off) | None (on-screen "live, unofficial" disclaimer only) | None (no personal data; feed requests carry a league and a date) | None | `docs/legal-changelog.md` (13 Dec 2026) `[attorney review]` |
+| Mini-League share cards (invite and weekly standings image, drawn on-device, shared through the phone's share sheet) | None | None (no upload; usernames of the top 3 appear on the image the member chooses to share) | None | `docs/legal-changelog.md` (15 Dec 2026, addendum 3) `[attorney review]` |
 | Optional live goal and full-time alerts (opt-in push, off by default, 6 a day) | None | `/privacy` (Live goal and full-time alerts row) | None | `docs/legal-changelog.md` (13 Dec 2026) `[attorney review]` |
 | PuntPicks (PUNT AI drafts picks; runs, drafts, assisted tag; Parallel research for Deep) | PUNT AI clause (PuntPicks paragraph) | PUNT AI data section (runs, drafts, shared research) | None (no new cookie or tracker) | `/refunds` (credits on delivery); `docs/PARALLEL_ARCHITECTURE.md` (parallel-picks family) |
 | New data field on a profile or table | | Data table in §2 | | `docs/privacy/README.md` data map |
