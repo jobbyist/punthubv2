@@ -81,7 +81,7 @@ export function PuntAiNotch({ onOpen }: { onOpen: () => void }) {
         window.setTimeout(() => (dragged.current = false), 0);
       }}
       style={{ top: `${position * 100}%`, touchAction: "none" }}
-      className="fixed right-0 z-45 -mt-16"
+      className="punt-ai-notch-launcher fixed right-0 z-45 -mt-16"
     >
       <div
         className={`flex flex-col border-y-2 border-l-2 border-primary bg-ink text-ink-foreground shadow-lift transition-transform duration-200 motion-reduce:transition-none ${
