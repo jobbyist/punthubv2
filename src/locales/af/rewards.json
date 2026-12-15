@@ -2,10 +2,10 @@
   "meta": {
     "title": "PuntPoints en belonings | Puntr",
     "description": "Verdien PuntPoints vir keuses, tweegevegte en take en ruil dit vir OTT-geskenkbewyse, krediete, Puntr Pro-passe en wedstrydkaartjies. Geen kontantwaarde nie. 18+.",
-    "ogDescription": "PuntPoints beloon bedrywigheid, nooit uitslae nie. Geen kontantwaarde nie."
+    "ogDescription": "PuntPoints beloon deelname en korrekte keuses. Geen kontantwaarde nie."
   },
   "title": "PuntPoints en belonings",
-  "subtitle": "'n Lojaliteitskema vir aktiewe lede. Punte beloon bedrywigheid, nooit uitslae nie.",
+  "subtitle": "'n Lojaliteitskema vir aktiewe lede. Punte beloon deelname en korrekte keuses.",
   "unit": "PuntPoints",
   "ad": "Advertensie",
   "balance": "Jou saldo",
@@ -158,7 +158,7 @@
   "promo": {
     "aria": "PuntPoints",
     "title": "Jou aktiwiteit word beloon met PuntPoints.",
-    "body": "Versamel PuntPoints vir wedstrydkeuses, tweegevegte en take en wissel dit dan in vir geskenkbewyse, geborgde belonings en voordele. Punte beloon aktiwiteit, nooit uitslae.",
+    "body": "Versamel PuntPoints vir die sluit van keuses, korrekte uitslae, tweegevegte en take, en ruil dit dan in vir geskenkbewyse, geborgde belonings en voordele. Punte beloon deelname en korrekte keuses.",
     "cta": "Sien my belonings",
     "note": "18+. Bepalings geld. PuntPoints het geen kontantwaarde nie.",
     "steps": {
@@ -172,7 +172,7 @@
       },
       "fair": {
         "title": "Billike spel",
-        "body": "Aktiwiteit tel. Uitslae nooit."
+        "body": "Deelname en korrekte keuses tel. Elke beloning volg die gepubliseerde reëls."
       }
     }
   }
