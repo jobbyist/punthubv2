@@ -10,13 +10,37 @@ import { cn } from "@/lib/utils";
  * activity, never results, are redeemed only for vouchers, sponsored rewards and perks, and have no cash value.
  * No bookmaker link and no sponsored unit here.
  */
-export function PuntPointsPromo({ className }: { className?: string }) {
+export function PuntPointsPromo({ className, compact = false }: { className?: string; compact?: boolean }) {
   const { t } = useTranslation("rewards");
   const steps = [
     { key: "earn", Icon: Star },
     { key: "redeem", Icon: Gift },
     { key: "fair", Icon: Ticket },
   ] as const;
+  if (compact) {
+    return (
+      <section className={cn("group relative flex min-h-[278px] flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_18px_45px_-24px_rgba(0,220,110,0.45)] sm:p-6", className)} aria-label={t("promo.aria")}>
+        <div className="pointer-events-none absolute -right-10 -top-10 size-36 rounded-full bg-primary/10 blur-3xl transition-colors group-hover:bg-primary/20" />
+        <div className="relative"><PuntPointsLogo /></div>
+        <h2 className="relative mt-6 text-xl font-extrabold tracking-tight">{t("promo.title")}</h2>
+        <p className="relative mt-2 text-sm leading-relaxed text-muted-foreground">{t("promo.body")}</p>
+        <ul className="relative mt-4 grid grid-cols-3 gap-2">
+          {steps.map(({ key, Icon }) => (
+            <li key={key} className="min-w-0 rounded-lg border border-border bg-muted/40 p-2.5">
+              <Icon className="size-4 text-primary" aria-hidden="true" />
+              <span className="mt-2 block text-[11px] font-bold leading-tight">{t(`promo.steps.${key}.title`)}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="relative mt-auto flex items-center justify-between gap-3 pt-5">
+          <Link to="/rewards" className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90">
+            {t("promo.cta")} <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+          <span className="text-right text-[11px] text-muted-foreground">{t("promo.note")}</span>
+        </div>
+      </section>
+    );
+  }
   return (
     <section
       className={cn("relative overflow-hidden bg-ink p-5 text-ink-foreground sm:p-8", className)}

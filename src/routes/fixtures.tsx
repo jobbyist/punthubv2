@@ -1,4 +1,5 @@
 import { BuilderPrompt } from "@/components/slips/builder-prompt";
+import { RequireAuth } from "@/components/require-auth";
 import { FestiveJoinCard } from "@/components/growth/festive-join-card";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "motion/react";
@@ -126,7 +127,11 @@ export const Route = createFileRoute("/fixtures")({
       ],
     };
   },
-  component: Fixtures,
+  component: () => (
+    <RequireAuth>
+      <Fixtures />
+    </RequireAuth>
+  ),
 });
 
 /**
