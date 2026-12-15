@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
+import "@/components/punt-feature-experience.css";
 import { openTopUp } from "@/lib/topup";
 import {
   ArrowUp,
@@ -459,7 +460,7 @@ export function PuntAI() {
   const chat = (
     <>
       <header
-        className={`border-b-4 border-primary bg-ink px-4 pb-3 text-ink-foreground ${sheet ? "pt-2" : "pt-[max(1rem,env(safe-area-inset-top))]"}`}
+        className={`punt-ai-header border-b-4 border-primary bg-ink px-4 pb-3 text-ink-foreground ${sheet ? "pt-2" : "pt-[max(1rem,env(safe-area-inset-top))]"}`}
       >
         <div className="flex items-center justify-between gap-2">
           <PuntAiLogo onInk />
@@ -527,7 +528,7 @@ export function PuntAI() {
       </header>
 
       <div
-        className="flex-1 space-y-4 overflow-y-auto bg-muted/40 px-4 py-4"
+        className="punt-ai-transcript flex-1 space-y-4 overflow-y-auto bg-muted/40 px-4 py-4"
         role="log"
         aria-live="polite"
       >
@@ -841,7 +842,7 @@ export function PuntAI() {
             const typed = input.trim();
             if (typed) void send(match ? `${match.home} vs ${match.away}: ${typed}` : typed);
           }}
-          className="flex items-center gap-2 border-2 border-ink py-1 pl-3 pr-1 focus-within:border-primary"
+          className="punt-ai-composer flex items-center gap-2 border-2 border-ink py-1 pl-3 pr-1 focus-within:border-primary"
         >
           <input
             value={input}
@@ -878,7 +879,7 @@ export function PuntAI() {
   );
 
   return (
-    <>
+    <div className="punt-ai-experience">
       {!open && (
         <PuntAiNotch
           onOpen={() => {
@@ -943,7 +944,7 @@ export function PuntAI() {
           )}
         </AnimatePresence>
       )}
-    </>
+    </div>
   );
 }
 
