@@ -12,9 +12,9 @@ import {
   Swords,
   ReceiptText,
   HeartHandshake,
-  Users,
   PenLine,
   Star,
+  Medal,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -39,7 +39,7 @@ const sideNav = [
   { key: "results", to: "/results", icon: Activity },
   { key: "standings", to: "/tables", icon: ListOrdered },
   { key: "duels", to: "/duels", icon: Swords },
-  { key: "leagues", to: "/leagues", icon: Users },
+  { key: "leagues", to: "/leagues", icon: Medal },
   { key: "tipsterSupport", to: "/tipster-support", icon: HeartHandshake },
   { key: "slips", to: "/slips", icon: ReceiptText },
   { key: "puntPoints", to: "/puntpoints", icon: Star },

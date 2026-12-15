@@ -33,6 +33,7 @@ import {
   Wrench,
   HeartHandshake,
   PenLine,
+  Medal,
 } from "lucide-react";
 import {
   useCallback,
@@ -64,6 +65,7 @@ type FlyoutItem = {
   to:
     | "/fixtures"
     | "/results"
+    | "/live-scores"
     | "/tables"
     | "/leaderboards"
     | "/forum"
@@ -89,10 +91,11 @@ const flyoutGroups: Record<
     icon: TrendingUp,
     items: [
       { key: "fixtures", to: "/fixtures", icon: CalendarDays },
+      { key: "liveScores", to: "/live-scores", icon: Radio },
       { key: "results", to: "/results", icon: CheckCircle2 },
       { key: "tables", to: "/tables", icon: BarChart3 },
     ],
-    match: ["/discover", "/fixtures", "/results", "/tables", "/match"],
+    match: ["/discover", "/fixtures", "/live-scores", "/results", "/tables", "/match"],
   },
   community: {
     icon: Users,
@@ -100,7 +103,7 @@ const flyoutGroups: Record<
       { key: "leaderboards", to: "/leaderboards", icon: Trophy },
       { key: "discussions", to: "/forum", icon: MessageSquare },
       { key: "duels", to: "/duels", icon: Swords },
-      { key: "leagues", to: "/leagues", icon: Users },
+      { key: "leagues", to: "/leagues", icon: Medal },
       { key: "tipsterSupport", to: "/tipster-support", icon: HeartHandshake },
       { key: "newsroom", to: "/newsroom", icon: Radio },
     ],
@@ -528,7 +531,7 @@ export function MobileNav() {
                   path={path}
                   onNavigate={close}
                   to="/leagues"
-                  icon={Users}
+                  icon={Medal}
                   label={t("mobile.tools.leagues")}
                   {...(miniLeaguesIsNew()
                     ? { badge: tc("badge.new"), badgeColor: "bg-primary text-primary-foreground" }
