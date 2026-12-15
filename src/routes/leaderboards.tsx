@@ -1,4 +1,5 @@
 import { WEEKLY_TOP_TIERS, weeklyTopIsDouble } from "@/lib/weekly-top-bonus";
+import { RequireAuth } from "@/components/require-auth";
 import { AiTag } from "@/components/ai-tag";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ClipboardCheck, Flame, PencilLine, Target, TrendingUp, Trophy, Zap } from "lucide-react";
@@ -41,7 +42,11 @@ export const Route = createFileRoute("/leaderboards")({
       ],
     };
   },
-  component: Leaderboards,
+  component: () => (
+    <RequireAuth>
+      <Leaderboards />
+    </RequireAuth>
+  ),
 });
 
 const HOW = [
