@@ -127,6 +127,9 @@ function Leaderboards() {
           {t("weekly.bonus.fine")}
           {weeklyTopIsDouble() && ` ${t("weekly.bonus.festive")}`}
         </p>
+        {which === "last" && (
+          <p className="mt-1 text-xs font-semibold">{t("weekly.bonus.lastWeek")}</p>
+        )}
       </div>
 
       {profile ? (

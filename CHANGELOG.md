@@ -460,3 +460,5 @@ Pending
 - Allow signed-in desktop browsers to explicitly opt in to web push; the prompt remains user-initiated and does not request permission automatically.
 - Reject test sends and campaigns when no active opted-in devices match, preventing empty campaigns and false-success responses.
 - Require at least one confirmed device delivery before the admin test action reports success.
+
+- Follow-up: the "last week" board now says its PuntPoints are added on Tuesday morning (copy only, EN and AF).
