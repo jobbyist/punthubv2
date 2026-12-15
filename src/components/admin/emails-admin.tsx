@@ -328,6 +328,49 @@ export function EmailsAdmin() {
   if (!data) return <p className="text-sm text-muted-foreground">…</p>;
   return (
     <div className="space-y-5">
+      <section className={panel} aria-labelledby="email-quota">
+        <h2 id="email-quota" className="text-lg">
+          {t("emails.quota.title")}
+        </h2>
+        <p className="mt-1 text-sm text-muted-foreground">{t("emails.quota.hint")}</p>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          {(["resend", "brevo"] as const).map((p) => {
+            const b = data.budgets[p];
+            const share = b.dailyCap > 0 ? Math.min(1, b.today / b.dailyCap) : 0;
+            return (
+              <div key={p} className="border border-border p-3">
+                <p className="text-sm font-bold">
+                  {providerName(p)}{" "}
+                  <span className="text-xs font-normal text-muted-foreground">
+                    {p === "resend" ? t("emails.quota.primary") : t("emails.quota.fallback")}
+                    {!data.configured[p] && ` · ${t("emails.quota.notSetUp")}`}
+                  </span>
+                </p>
+                <p className="mt-1 font-display text-2xl font-extrabold tnum">
+                  {b.today}{" "}
+                  <span className="text-sm font-semibold text-muted-foreground">
+                    / {b.dailyCap} {t("emails.quota.today")}
+                  </span>
+                </p>
+                <div
+                  className="mt-2 h-2 bg-muted"
+                  role="progressbar"
+                  aria-valuenow={b.today}
+                  aria-valuemax={b.dailyCap}
+                >
+                  <div
+                    className={`h-2 ${share >= 0.8 ? "bg-destructive" : "bg-primary"}`}
+                    style={{ width: `${share * 100}%` }}
+                  />
+                </div>
+                <p className="mt-2 text-xs text-muted-foreground tnum">
+                  {t("emails.quota.month", { used: b.month, cap: b.monthlyCap })}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
       <section className={panel}>
         <h2 className="text-lg">{t("emails.campaigns")}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{t("emails.reach", data.reach)}</p>

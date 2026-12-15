@@ -1,5 +1,6 @@
 import { LatestFromPuntr } from "@/components/latest-from-puntr";
 import { MatchdayPrompt } from "@/components/growth/matchday-prompt";
+import { MiniLeaguesPromo } from "@/components/growth/mini-leagues-promo";
 import { TheGoodSportPromo } from "@/components/podcast/the-good-sport";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { motion } from "motion/react";
@@ -420,6 +421,7 @@ function Landing() {
         </>
       )}
 
+      <MiniLeaguesPromo />
       <TheGoodSportPromo compact={isSignedIn} />
 
       {/* Newsroom, then the bookmaker logo wall below it (owner, 27 Nov 2026). */}

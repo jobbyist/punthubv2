@@ -1,3 +1,4 @@
+import { miniLeaguesIsNew } from "@/lib/mini-leagues-new";
 import { PuntAiLink } from "@/components/punt-ai";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -29,6 +30,7 @@ const columns = [
     links: [
       ["discussions", "/forum"],
       ["duels", "/duels"],
+      ["leagues", "/leagues"],
       ["leaderboards", "/leaderboards"],
       ["howItWorks", "/how-it-works"],
       ["puntPoints", "/puntpoints"],
@@ -94,8 +96,7 @@ export function SiteFooter() {
 
   // Mirrors MobileNav: the dock shows for everyone except guests on /join and /admin; guests also get the join row.
   const dockVisible = isSignedIn || (path !== "/join" && !path.startsWith("/admin"));
-  const guestBarVisible =
-    !isSignedIn && !path.startsWith("/admin") && path !== "/join";
+  const guestBarVisible = !isSignedIn && !path.startsWith("/admin") && path !== "/join";
 
   return (
     <footer
@@ -126,8 +127,18 @@ export function SiteFooter() {
             <p className="mt-3 text-sm text-muted-foreground">{tc("brand.tagline")}</p>
             <div className="mt-5 rounded-xl border border-border bg-card p-4">
               <p className="text-sm font-bold">Help shape what Puntr becomes.</p>
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Report issues, share ideas or tell us about your experience.</p>
-              <Link to="/feedback" className="mt-3 inline-flex text-sm font-semibold text-primary hover:underline">Send feedback <span aria-hidden="true" className="ml-1">→</span></Link>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                Report issues, share ideas or tell us about your experience.
+              </p>
+              <Link
+                to="/feedback"
+                className="mt-3 inline-flex text-sm font-semibold text-primary hover:underline"
+              >
+                Send feedback{" "}
+                <span aria-hidden="true" className="ml-1">
+                  →
+                </span>
+              </Link>
             </div>
             <PuntAiLink className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold hover:text-primary" />
           </div>
@@ -143,6 +154,11 @@ export function SiteFooter() {
                       className="text-sm text-muted-foreground transition-colors hover:text-primary"
                     >
                       {label === "systemStatus" ? "System Status" : t(`footer.link.${label}`)}
+                      {label === "leagues" && miniLeaguesIsNew() && (
+                        <span className="ml-2 bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
+                          {t("desktop.new")}
+                        </span>
+                      )}
                     </Link>
                   </li>
                 ))}

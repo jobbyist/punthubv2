@@ -117,7 +117,8 @@
       "puntPoints": "PuntPoints",
       "referrals": "Referrals",
       "brandAmbassadors": "Brand ambassadors",
-      "puntPicks": "PuntPicks"
+      "puntPicks": "PuntPicks",
+      "leagues": "Mini-Leagues"
     },
     "signIn": "Sign in",
     "roadmap": "Roadmap",
@@ -215,7 +216,8 @@
       "referrals": "Referrals",
       "brandAmbassadors": "Brand ambassadors",
       "responsiblePlay": "Responsible Play",
-      "teams": "Teams"
+      "teams": "Teams",
+      "leagues": "Mini-Leagues"
     },
     "social": {
       "x": "Puntr on X",

@@ -22,6 +22,7 @@ import { NotificationsHub } from "@/components/admin/notifications-hub";
 import { ActionLogTab, AnalyticsTab, SystemTab } from "@/components/admin/system-admin";
 import { TeamFollowsPanel } from "@/components/admin/team-follows-admin";
 import { GrowthTab } from "@/components/admin/growth-admin";
+import { PopupsTab } from "@/components/admin/popups-admin";
 import { PracticeDrawTab } from "@/components/admin/practice-draw-admin";
 import { NotificationBanner } from "@/components/admin/launch-panel";
 import { SyntheticExperimentTab } from "@/components/admin/synthetic-experiment-admin";
@@ -89,6 +90,7 @@ const TAB_GROUPS = [
       "affiliates",
       "endorsements",
       "growth",
+      "popups",
       "draw",
       "bookmakers",
     ],
@@ -376,6 +378,9 @@ function Admin() {
                   </TabsContent>
                   <TabsContent value="growth" className="mt-0">
                     <GrowthTab />
+                  </TabsContent>
+                  <TabsContent value="popups" className="mt-0">
+                    <PopupsTab />
                   </TabsContent>
                   <TabsContent value="draw" className="mt-0">
                     <PracticeDrawTab />

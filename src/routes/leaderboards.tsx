@@ -6,7 +6,6 @@ import { useTranslation } from "react-i18next";
 
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
 import { EmptyState } from "@/components/empty-state";
-import { IllustrativeLeaderboard } from "@/components/illustrative-panels";
 import { Podium, RankRow } from "@/components/leader-board";
 import { LaunchGate } from "@/components/launch-gate";
 import { DuelBoard } from "@/components/duels/duel-board";
@@ -85,7 +84,6 @@ function Leaderboards() {
   return (
     <AppShell>
       <PageHeading art="podium" title={t("title")} subtitle={t("subtitle")} />
-      <IllustrativeLeaderboard />
       {!PRIZES_ENABLED && <p className="mt-3 text-sm font-semibold text-primary">{t("pride")}</p>}
 
       <div className="my-10">
@@ -96,16 +94,24 @@ function Leaderboards() {
 
       <DuelBoard className="mb-10" />
 
-      <h2 className="mb-4 text-xl">{t("weekly.title")}</h2>
-      <FilterChips
-        id="weekly-board"
-        className="mb-2"
-        chips={(["this", "last"] as const).map((w) => ({ key: w, label: t(`week.${w}`) }))}
-        active={which}
-        onSelect={(k) => setWhich(k === "last" ? "last" : "this")}
-        label={t("weekly.title")}
-      />
-      <p className="mb-6 text-xs text-muted-foreground tnum">{t("week.range", range)}</p>
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4">
+        <div>
+          <p className="text-[10px] font-bold uppercase tracking-[.2em] text-primary">
+            {t("weekly.kicker", { count: ranked.length })}
+          </p>
+          <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+            {t("weekly.title")}
+          </h2>
+          <p className="mt-1 text-xs text-muted-foreground tnum">{t("week.range", range)}</p>
+        </div>
+        <FilterChips
+          id="weekly-board"
+          chips={(["this", "last"] as const).map((w) => ({ key: w, label: t(`week.${w}`) }))}
+          active={which}
+          onSelect={(k) => setWhich(k === "last" ? "last" : "this")}
+          label={t("weekly.title")}
+        />
+      </div>
 
       {profile ? (
         <div className="card-surface mb-6 grid grid-cols-2 gap-4 p-5 lg:grid-cols-4">

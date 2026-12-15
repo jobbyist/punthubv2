@@ -232,29 +232,3 @@ export function IllustrativeFixtures() {
     </section>
   );
 }
-
-/** A separate sample board; the live weekly leaderboard continues to use Supabase data. */
-export function IllustrativeLeaderboard() {
-  const { t } = useTranslation("common");
-
-  return (
-    <section className="card-surface overflow-hidden" aria-labelledby="illustrative-board-title">
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border p-5">
-        <div className="min-w-0">
-          <h2 id="illustrative-board-title" className="text-lg">
-            {t("illustrative.leaderboard.title")}
-          </h2>
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            {t("illustrative.leaderboard.body")}
-          </p>
-        </div>
-        <IllustrativeBadge label={t("illustrative.badge")} />
-      </div>
-      <SampleBoard
-        unitsLabel={t("illustrative.experience.unitsShort")}
-        roiLabel={t("illustrative.leaderboard.roi")}
-        picksLabel={t("illustrative.leaderboard.picks")}
-      />
-    </section>
-  );
-}

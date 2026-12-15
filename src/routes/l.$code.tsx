@@ -85,15 +85,18 @@ function Invite() {
 
   return (
     <AppShell>
-      <section className="card-surface mx-auto max-w-xl p-6 text-center sm:p-8">
-        <p className="text-xs font-bold uppercase tracking-wide text-primary">
+      <section className="relative isolate mx-auto max-w-xl overflow-hidden rounded-[2rem] bg-[#0c100d] p-6 text-center text-white sm:p-10">
+        <div className="pointer-events-none absolute -right-16 -top-20 -z-10 size-64 rounded-full bg-[#16A34A]/20 blur-3xl" />
+        <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#4ADE80]">
           {t("invite.kicker")}
         </p>
-        <h1 className="mt-2 text-2xl sm:text-3xl">{preview.name}</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <h1 className="mt-3 font-display text-4xl font-black leading-[.95] tracking-[-.04em] text-white sm:text-5xl">
+          {preview.name}
+        </h1>
+        <p className="mt-3 text-sm text-white/70">
           {t("invite.sub", { captain: preview.captain, count: preview.members })}
         </p>
-        <p className="mt-4 text-sm text-muted-foreground">{t("invite.promise")}</p>
+        <p className="mt-4 text-sm text-white/70">{t("invite.promise")}</p>
         <div className="mt-6">
           {user ? (
             <Button onClick={() => void join()} disabled={busy} className="w-full sm:w-auto">

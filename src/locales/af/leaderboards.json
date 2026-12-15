@@ -102,6 +102,7 @@
   },
   "emptyTitle": "Nog geen ranglys nie",
   "weekly": {
-    "title": "Weeklikse ranglys"
+    "title": "Weeklikse ranglys",
+    "kicker": "{{count}} gerangskik hierdie week"
   }
 }

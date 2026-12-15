@@ -1,4 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { FestiveLeaguePopup } from "@/components/growth/festive-league-popup";
+import { PopupGate } from "@/components/growth/popup-gate";
 import { NpiPopup } from "@/components/growth/npi-popup";
 import {
   Outlet,
@@ -338,12 +340,19 @@ function RootComponent() {
             <AdminNotch />
             {SHOW_PUNT_AI_CHAT && <PuntAI />}
             <TopUpDrawer />
-            <NpiPopup />
-            <ExitPromos />
+            <FestiveLeaguePopup />
+            <PopupGate popupKey="npi">
+              <NpiPopup />
+            </PopupGate>
+            <PopupGate popupKey="exit_promos">
+              <ExitPromos />
+            </PopupGate>
             <AdOverlay />
             <ConsentBanner />
             <Toaster />
-            <WhatsNewPopup />
+            <PopupGate popupKey="whats_new">
+              <WhatsNewPopup />
+            </PopupGate>
           </AdsProvider>
         </UserContextProvider>
       </SessionProvider>

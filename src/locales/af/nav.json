@@ -117,7 +117,8 @@
       "referrals": "Verwysings",
       "fantasyArena": "Fantasie-arena",
       "brandAmbassadors": "Handelsmerkambassadeurs",
-      "puntPicks": "PuntPicks"
+      "puntPicks": "PuntPicks",
+      "leagues": "Mini-Ligas"
     },
     "signIn": "Teken aan",
     "roadmap": "Padkaart",
@@ -215,7 +216,8 @@
       "referrals": "Verwysings",
       "brandAmbassadors": "Handelsmerkambassadeurs",
       "responsiblePlay": "Verantwoordelike spel",
-      "teams": "Spanne"
+      "teams": "Spanne",
+      "leagues": "Mini-Ligas"
     },
     "social": {
       "x": "Puntr op X",

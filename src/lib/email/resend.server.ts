@@ -69,6 +69,10 @@ async function postBrevo(payload: Record<string, unknown>) {
     console.warn("email: Brevo is selected but BREVO_API_KEY is not set; using Resend");
     return null;
   }
+  // Brevo's free plan allows 300 a day. Puntr's own cap (api_quota_limits, 295) is claimed first, like Resend's.
+  const { createQuotaClaim } = await import("@/lib/quota.server");
+  const claim = await (await createQuotaClaim("email:brevo-send"))("brevo");
+  if (!claim.granted) return { ok: false as const, status: 429, body: EMAIL_QUOTA_REACHED };
   const response = await fetch(BREVO_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json", accept: "application/json", "api-key": key },
