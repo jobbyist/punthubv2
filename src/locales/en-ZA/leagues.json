@@ -93,6 +93,44 @@
     "title": "The Puntr Festive League",
     "body": "Open to every Puntr member, 26 December to 7 January. Free, no prize. Join the league, make your picks and see where you rank against everyone.",
     "members": "{{count}} members so far",
-    "cta": "Join the Festive League"
+    "cta": "Join the Festive League",
+    "promo": {
+      "tag": "New",
+      "kicker": "Mini-Leagues · Free to play",
+      "title1": "PUNTR FESTIVE",
+      "title2": "LEAGUE.",
+      "body": "Pick your matches, climb the table and see who reads the game best this festive season. Bring your mates: bigger leagues are more fun. {{from}} to {{to}}.",
+      "open": "Open your leagues",
+      "how": "How Mini-Leagues work",
+      "fine": "Free · No prizes · 18+ · T&Cs apply",
+      "fineGiveaway": "Free to play · 18+ · T&Cs apply",
+      "panel": "Live table preview",
+      "membersIn": "members in",
+      "runs": "Runs",
+      "scoring": "Scoring",
+      "scoringValue": "3 pts + 1 upset",
+      "size": "Private leagues",
+      "sizeValue": "Up to 30"
+    },
+    "popup": {
+      "body": "Join the public Festive League, {{from}} to {{to}}. Make your picks, climb the table and bring your mates.",
+      "close": "Close",
+      "later": "Maybe later"
+    },
+    "ad": "Ad",
+    "giveawayTag": "Monthly giveaway",
+    "giveawayTitle": "Win a Puntr-funded OTT voucher, up to {{cap}}, every month",
+    "giveawayBody": "Free entry for verified members. Bigger leagues earn more entries (up to 3). 18+ · T&Cs apply.",
+    "giveawayCta": "See how entries work",
+    "giveawayLine": "Monthly giveaway: a Puntr-funded OTT voucher, up to {{cap}}. Free entry for verified members. 18+ · T&Cs apply."
+  },
+  "giveaway": {
+    "intro": "Make at least {{picks}} settled picks in the month, inside a league with 4 or more qualifying members, and verify your identity to be entered.",
+    "tier1": "League of {{from}} to {{to}}",
+    "tier2": "League of {{from}} to {{to}}",
+    "tier3": "League of {{from}} or more",
+    "entry1": "1 entry",
+    "entryN": "{{count}} entries",
+    "rules": "Your best league counts, up to 3 entries. Free entry, 18+ only. Winners are drawn at random and witnessed. T&Cs apply."
   }
 }

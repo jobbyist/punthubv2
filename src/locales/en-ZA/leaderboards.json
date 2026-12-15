@@ -102,6 +102,7 @@
   },
   "emptyTitle": "No rankings yet",
   "weekly": {
-    "title": "Weekly leaderboard"
+    "title": "Weekly leaderboard",
+    "kicker": "{{count}} ranked this week"
   }
 }

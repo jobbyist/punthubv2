@@ -64,7 +64,8 @@
     "platformUpdates": "Platform Updates",
     "emails": "Emails",
     "puntAi": "PUNT AI",
-    "growth": "Mini-Leagues & Growth"
+    "growth": "Mini-Leagues & Growth",
+    "popups": "Pop-ups"
   },
   "settle": {
     "title": "Settlement",
@@ -1109,7 +1110,16 @@
     "save": "Save",
     "saved": "Saved",
     "error": "That did not work. Try again.",
-    "brevoMissing": "Brevo is not set up (BREVO_API_KEY missing), so emails set to Brevo are sent with Resend."
+    "brevoMissing": "Brevo is not set up (BREVO_API_KEY missing), so emails set to Brevo are sent with Resend.",
+    "quota": {
+      "title": "Daily email allowance",
+      "hint": "Resend sends first. When its daily cap is reached, Brevo takes the overflow. Nothing is dropped: anything over both waits for the next day.",
+      "primary": "sends first",
+      "fallback": "overflow",
+      "notSetUp": "not set up",
+      "today": "today",
+      "month": "{{used}} of {{cap}} this month"
+    }
   },
   "npiWaitlist": {
     "title": "NO PUNT INTENDED waiting list: {{count}}",
@@ -1288,5 +1298,40 @@
       "created": "League created. Invite link:",
       "error": "Could not create the league."
     }
+  },
+  "popups": {
+    "title": "Pop-ups",
+    "intro": "Control every pop-up in one place: switch them on or off, choose who sees them and where, and set how often. The master switch hides them all. A pop-up never shows on sign-up, account, wallet, legal or safety pages, never before the cookie choice, and never to members on a break.",
+    "on": "On",
+    "off": "Off",
+    "save": "Save",
+    "saved": "Pop-up settings saved",
+    "error": "Could not load or save pop-up settings.",
+    "audience": "Who sees it",
+    "audiences": {
+      "all": "Everyone",
+      "guests": "Visitors only",
+      "members": "Signed-in members only"
+    },
+    "frequency": "How often",
+    "frequencies": {
+      "once": "Once per browser",
+      "session": "Once per visit",
+      "daily": "Once a day",
+      "every_visit": "No limit (use cool-down)"
+    },
+    "delay": "Delay (seconds)",
+    "cooldown": "Cool-down (hours)",
+    "starts": "Starts",
+    "ends": "Ends",
+    "paths": "Only on these pages",
+    "pathsHint": "Comma-separated, starting with /. Leave empty for every page.",
+    "exclude": "Never on these pages",
+    "maxPerDay": "Most pop-ups one person sees a day",
+    "maxPerDayHint": "Counts in that person's browser. 1 keeps the site calm.",
+    "stats": "Last 14 days: {{shown}} shown, {{clicked}} clicked ({{ctr}}%), {{dismissed}} dismissed",
+    "reset": "Reset pop-up history in this browser",
+    "resetHint": "Use it to preview a pop-up again. It only clears your own browser.",
+    "resetDone": "Pop-up history cleared in this browser."
   }
 }

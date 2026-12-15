@@ -1,3 +1,4 @@
+import { miniLeaguesIsNew } from "@/lib/mini-leagues-new";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -79,7 +80,10 @@ function LeftRail() {
         </button>
       </div>
       <nav className="space-y-1" aria-label={t("side.navigation")}>
-        {(puntPicksOn ? [{ key: "puntPicks", to: "/puntpicks", icon: PenLine }, ...sideNav] : sideNav).map(({ key, to, icon: Icon }) => (
+        {(puntPicksOn
+          ? [{ key: "puntPicks", to: "/puntpicks", icon: PenLine }, ...sideNav]
+          : sideNav
+        ).map(({ key, to, icon: Icon }) => (
           <Link
             key={key}
             to={to}
@@ -90,6 +94,11 @@ function LeftRail() {
           >
             <Icon className="size-[18px] shrink-0 text-muted-foreground transition-transform group-hover:scale-110 group-hover:text-primary" />
             {!collapsed && <span className="flex-1">{t(`side.${key}`)}</span>}
+            {!collapsed && key === "leagues" && miniLeaguesIsNew() && (
+              <span className="bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
+                {t("side.new")}
+              </span>
+            )}
             {!collapsed && key === "puntPicks" && puntPicksIsNew() && (
               <span className="bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
                 {t("side.new")}

@@ -1,3 +1,8 @@
+## 15 December 2026 — Festive League campaign surfaces, pop-up controls, Brevo allowance
+
+- Homepage Mini-Leagues card, Mini-Leagues link with a New tag in header, footer, sidebar and mobile menu (removed from PuntPoints), restyled invite page, leaderboard page now shows only the functional boards.
+- Admin > Pop-ups: master switch and per-popup rules; Festive League pop-up shown to visitors, NPI and exit promos paused. Admin > Emails shows the Resend and Brevo daily allowance, and Brevo overflow now respects a 295/day cap. Migrations `20261215020000`, `20261215030000`, `20261215040000` (applied separately where noted).
+
 ## 15 December 2026 — Fix: Mini-Leagues page error
 
 - `/leagues` showed "Something went wrong" because members had no read permission on the leagues tables. Migration `20261215010000_leagues_member_read_grants.sql` (applied) restores it; row-level security still shows each member only their own leagues.

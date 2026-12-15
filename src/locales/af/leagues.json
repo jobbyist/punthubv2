@@ -93,6 +93,44 @@
     "title": "Die Puntr-Feesliga",
     "body": "Oop vir elke Puntr-lid, 26 Desember tot 7 Januarie. Gratis, geen prys nie. Sluit by die liga aan, maak jou keuses en kyk waar jy teenoor almal staan.",
     "members": "{{count}} lede tot dusver",
-    "cta": "Sluit by die Feesliga aan"
+    "cta": "Sluit by die Feesliga aan",
+    "promo": {
+      "tag": "Nuut",
+      "kicker": "Mini-Ligas · Gratis om te speel",
+      "title1": "PUNTR-FEES",
+      "title2": "LIGA.",
+      "body": "Kies jou wedstryde, klim teen die tabel op en kyk wie die spel die beste lees hierdie feesseisoen. Bring jou maats: groter ligas is lekkerder. {{from}} tot {{to}}.",
+      "open": "Maak jou ligas oop",
+      "how": "Hoe Mini-Ligas werk",
+      "fine": "Gratis · Geen pryse nie · 18+ · Bepalings geld",
+      "fineGiveaway": "Gratis om te speel · 18+ · Bepalings geld",
+      "panel": "Regstreekse tabelvoorskou",
+      "membersIn": "lede binne",
+      "runs": "Loop",
+      "scoring": "Telling",
+      "scoringValue": "3 punte + 1 verrassing",
+      "size": "Private ligas",
+      "sizeValue": "Tot 30"
+    },
+    "popup": {
+      "body": "Sluit by die openbare Feesliga aan, {{from}} tot {{to}}. Maak jou keuses, klim teen die tabel op en bring jou maats.",
+      "close": "Maak toe",
+      "later": "Dalk later"
+    },
+    "ad": "Advertensie",
+    "giveawayTag": "Maandelikse weggee",
+    "giveawayTitle": "Wen 'n Puntr-gefinansierde OTT-geskenkbewys, tot {{cap}}, elke maand",
+    "giveawayBody": "Gratis inskrywing vir geverifieerde lede. Groter ligas verdien meer inskrywings (tot 3). 18+ · Bepalings geld.",
+    "giveawayCta": "Sien hoe inskrywings werk",
+    "giveawayLine": "Maandelikse weggee: 'n Puntr-gefinansierde OTT-geskenkbewys, tot {{cap}}. Gratis inskrywing vir geverifieerde lede. 18+ · Bepalings geld."
+  },
+  "giveaway": {
+    "intro": "Maak minstens {{picks}} besliste keuses in die maand, binne 'n liga met 4 of meer kwalifiserende lede, en verifieer jou identiteit om ingeskryf te word.",
+    "tier1": "Liga van {{from}} tot {{to}}",
+    "tier2": "Liga van {{from}} tot {{to}}",
+    "tier3": "Liga van {{from}} of meer",
+    "entry1": "1 inskrywing",
+    "entryN": "{{count}} inskrywings",
+    "rules": "Jou beste liga tel, tot 3 inskrywings. Gratis inskrywing, net 18+. Wenners word lukraak getrek en bygewoon. Bepalings geld."
   }
 }

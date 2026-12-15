@@ -1029,3 +1029,9 @@ The pre-launch email sequence, launch-day waves, waitlist invite and early-acces
 - Pages: no copy change needed. `/terms` already describes PuntPoints as non-cash loyalty points and the rewards page lists the rules from the live rule table. `/privacy` unchanged: no new personal data.
 - `[attorney review]`: (1) whether the weekly league bonus is a "promotional competition" under CPA s36 (we think not: no prize beyond loyalty points); (2) the planned monthly OTT voucher giveaway (up to R250, funded by Puntr) is NOT live and needs your sign-off first; see `claude/mini-leagues-monthly-giveaway-brief-2026-12-14.md` in the project.
 
+
+## 15 December 2026 — Festive League pop-up, homepage card and pop-up controls (migrations 20261215020000, 20261215030000)
+
+- What changed: a Festive League pop-up and homepage card are shown to visitors and members. Admin can switch pop-ups on or off and set audience, pages, frequency and dates. The browser keeps a small pop-up history (localStorage and sessionStorage keys `puntr:popup:*`) to cap how often one is shown. Anonymous counts of pop-up shown, clicked and dismissed are stored (no user id, no personal data). Public Festive League name, dates and member count, and the open giveaway's rules (prize label, cap, entry tiers), are readable by anyone.
+- Pages: `/privacy` and `/cookies` describe the frequency-cap storage as essential, not tracking. `[attorney review]` confirm no consent is needed for it and that the anonymous counts need no notice change.
+- Giveaway wording (counsel approved, 15 Dec 2026) shows only while the giveaway status is open.

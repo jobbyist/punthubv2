@@ -1,3 +1,4 @@
+import { miniLeaguesIsNew } from "@/lib/mini-leagues-new";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   Activity,
@@ -107,7 +108,14 @@ function isActive(path: string, to: string) {
   return path === to || (to !== "/" && path.startsWith(to + "/"));
 }
 
-type NavItem = { key: string; to: string; icon: LucideIcon; badge?: boolean; puntPicks?: boolean };
+type NavItem = {
+  key: string;
+  to: string;
+  icon: LucideIcon;
+  badge?: boolean;
+  puntPicks?: boolean;
+  leagues?: boolean;
+};
 type NavGroup = { key: string; icon: LucideIcon; items: readonly NavItem[]; sports?: boolean };
 
 /** Desktop groups mirror the mobile menu: same destinations, grouped so nothing needs a long "More" list. */
@@ -118,7 +126,7 @@ const NAV_GROUPS: readonly NavGroup[] = [
     items: [
       { key: "discussions", to: "/forum", icon: MessageSquare },
       { key: "duels", to: "/duels", icon: Swords },
-      { key: "leagues", to: "/leagues", icon: Users },
+      { key: "leagues", to: "/leagues", icon: Users, leagues: true },
       { key: "leaderboards", to: "/leaderboards", icon: Trophy },
       { key: "tipsterSupport", to: "/tipster-support", icon: HeartHandshake },
       { key: "newsroom", to: "/newsroom", icon: Radio },
@@ -196,7 +204,7 @@ function GroupMenu({
       <DropdownMenuContent align="start" sideOffset={10} className="w-72 rounded-xl p-2 shadow-xl">
         <DropdownMenuLabel>{t(`desktop.groups.${group.key}`)}</DropdownMenuLabel>
         <DropdownMenuSeparator />
-        {items.map(({ key, to, icon: Icon, badge, puntPicks }) => (
+        {items.map(({ key, to, icon: Icon, badge, puntPicks, leagues }) => (
           <DropdownMenuItem key={key} asChild className={itemClass}>
             <Link to={to} className={isActive(path, to) ? "text-primary" : ""}>
               <Icon className="size-4 text-muted-foreground" />
@@ -207,6 +215,11 @@ function GroupMenu({
                 </span>
               )}
               {puntPicks && puntPicksIsNew() && (
+                <span className="bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
+                  {t("desktop.new")}
+                </span>
+              )}
+              {leagues && miniLeaguesIsNew() && (
                 <span className="bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
                   {t("desktop.new")}
                 </span>
@@ -465,9 +478,19 @@ export function SiteHeader() {
                   onSelect={() => navigate({ to: "/account/privacy" })}
                 />
                 <DropdownMenuSeparator />
-                <DropdownMenuLabel className="px-2 pb-1 pt-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Help & feedback</DropdownMenuLabel>
-                <MenuItem icon={MessageSquare} label="Send feedback or suggestions" onSelect={() => navigate({ to: "/feedback" })} />
-                <MenuItem icon={Bug} label="Report a bug or abuse" onSelect={() => navigate({ to: "/feedback" })} />
+                <DropdownMenuLabel className="px-2 pb-1 pt-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                  Help & feedback
+                </DropdownMenuLabel>
+                <MenuItem
+                  icon={MessageSquare}
+                  label="Send feedback or suggestions"
+                  onSelect={() => navigate({ to: "/feedback" })}
+                />
+                <MenuItem
+                  icon={Bug}
+                  label="Report a bug or abuse"
+                  onSelect={() => navigate({ to: "/feedback" })}
+                />
                 {isAdmin && (
                   <MenuItem
                     icon={LayoutDashboard}

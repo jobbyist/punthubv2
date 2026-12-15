@@ -1,3 +1,4 @@
+import { miniLeaguesIsNew } from "@/lib/mini-leagues-new";
 import { useOnboardingQuiet } from "@/hooks/use-onboarding-quiet";
 import { PuntAiLink } from "@/components/punt-ai";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
@@ -361,11 +362,7 @@ export function MobileNav() {
   };
 
   const guestStripVisible =
-    !onboarding &&
-    !sessionLoading &&
-    !isSignedIn &&
-    !path.startsWith("/admin") &&
-    path !== "/join";
+    !onboarding && !sessionLoading && !isSignedIn && !path.startsWith("/admin") && path !== "/join";
   // Guests on the sign-up and admin screens get no dock, so nothing competes with the form.
   // No dock during sign-up. A new member gets it on Discover and keeps it from there.
   const dockVisible =
@@ -526,8 +523,16 @@ export function MobileNav() {
                   to="/puntpoints"
                   icon={Star}
                   label={t("mobile.tools.puntPoints")}
-                  badge={tc("badge.new")}
-                  badgeColor="bg-primary/15 text-primary"
+                />
+                <NavLink
+                  path={path}
+                  onNavigate={close}
+                  to="/leagues"
+                  icon={Users}
+                  label={t("mobile.tools.leagues")}
+                  {...(miniLeaguesIsNew()
+                    ? { badge: tc("badge.new"), badgeColor: "bg-primary text-primary-foreground" }
+                    : {})}
                 />
                 <NavLink
                   path={path}

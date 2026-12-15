@@ -87,6 +87,46 @@ export interface CampaignView {
   failed: number;
 }
 
+export interface ProviderBudget {
+  today: number;
+  dailyCap: number;
+  month: number;
+  monthlyCap: number;
+}
+
+async function providerBudgets(db: Awaited<ReturnType<typeof adminDb>>["db"]) {
+  const now = new Date();
+  const today = now.toISOString().slice(0, 10);
+  const monthStart = `${today.slice(0, 7)}-01`;
+  const [limits, usage] = await Promise.all([
+    db
+      .from("api_quota_limits")
+      .select("provider, daily_cap, monthly_cap")
+      .in("provider", ["resend", "brevo"]),
+    db
+      .from("content_api_usage")
+      .select("provider, day, calls")
+      .in("provider", ["resend", "brevo"])
+      .gte("day", monthStart),
+  ]);
+  const out = {} as Record<"resend" | "brevo", ProviderBudget>;
+  for (const p of ["resend", "brevo"] as const) {
+    const lim = (
+      (limits.data ?? []) as { provider: string; daily_cap: number; monthly_cap: number }[]
+    ).find((l) => l.provider === p);
+    const rows = ((usage.data ?? []) as { provider: string; day: string; calls: number }[]).filter(
+      (u) => u.provider === p,
+    );
+    out[p] = {
+      today: rows.filter((u) => u.day === today).reduce((n, u) => n + Number(u.calls), 0),
+      dailyCap: lim?.daily_cap ?? 0,
+      month: rows.reduce((n, u) => n + Number(u.calls), 0),
+      monthlyCap: lim?.monthly_cap ?? 0,
+    };
+  }
+  return out;
+}
+
 export const adminEmailOverview = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
@@ -156,6 +196,7 @@ export const adminEmailOverview = createServerFn({ method: "POST" })
       })),
       campaigns: views,
       reach: { service: service.length, marketing: marketing.length },
+      budgets: await providerBudgets(db),
     };
   });
 
