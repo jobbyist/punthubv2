@@ -18,10 +18,12 @@ export function PuntPicksPrompt({
   placement,
   fixtureId,
   className,
+  onNavigate,
 }: {
   placement: PuntPicksPlacement;
   fixtureId?: string | undefined;
   className?: string;
+  onNavigate?: () => void;
 }) {
   const { t } = useTranslation("puntpicks");
   const status = usePuntPicksStatus();
@@ -47,7 +49,7 @@ export function PuntPicksPrompt({
         </div>
       </div>
       <Button asChild size="sm" className="shrink-0">
-        <Link to="/puntpicks" search={to}>
+        <Link to="/puntpicks" search={to} onClick={() => onNavigate?.()}>
           {t(`prompt.${placement}.cta`)}
         </Link>
       </Button>
