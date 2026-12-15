@@ -56,7 +56,11 @@
     "missing": "We couldn't find that league",
     "missingBody": "It may have been archived, or you are not a member of it.",
     "bonusOn": "Weekly PuntPoints bonuses are on for this league: +5 for members who make 3 or more picks, +25 for the week's winner. Double for the festive weeks, 14 to 28 December.",
-    "bonusInvite": "Weekly PuntPoints bonuses unlock at 4 members. Invite {{count}} more."
+    "bonusInvite": "Weekly PuntPoints bonuses unlock at 4 members. Invite {{count}} more.",
+    "shareInviteCard": "Share invite card",
+    "shareStandingsCard": "Share standings card",
+    "cardBusy": "Preparing card…",
+    "cardSaved": "Card saved to your device. Attach it in WhatsApp."
   },
   "table": {
     "rank": "#",
@@ -150,5 +154,21 @@
     "entry1": "1 entry",
     "entryN": "{{count}} entries",
     "rules": "Your best league counts, up to 3 entries. Free entry, 18+ only. Winners are drawn at random and witnessed. T&Cs apply."
+  },
+  "card": {
+    "label": "Mini-League",
+    "tagline": "Play your mates. Prove it.",
+    "legal": "18+ only. T&Cs apply. Helpline {{helpline}}.",
+    "inviteHeading": "Join my Mini-League",
+    "slots": "{{count}} of {{max}} in",
+    "cta": "Free to join. Picks lock at kick-off.",
+    "standingsWeek": "Top predictors this week",
+    "standingsSeason": "Top predictors this season",
+    "periodWeek": "Week of {{date}}",
+    "periodSeason": "Season so far",
+    "points": "{{count}} pts",
+    "accuracy": "{{pct}}% accurate",
+    "you": "You are #{{rank}} · {{points}} pts",
+    "empty": "Nobody has ranked yet. Make 3 settled picks to appear here."
   }
 }

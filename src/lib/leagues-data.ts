@@ -52,6 +52,22 @@ export function leagueShareText(name: string, code: string): string {
   return `Join my Mini-League "${name}" on Puntr. Free, 18+, picks lock at kick-off. ${leagueInviteUrl(code)}`;
 }
 
+/** Link printed on a share card and sent with it. UTM tags are plain campaign labels, never personal data. */
+export function leagueCardUrl(code: string, kind: "invite" | "standings"): string {
+  const campaign = kind === "invite" ? "mini_league_invite_card" : "mini_league_standings_card";
+  return `${leagueInviteUrl(code)}?utm_source=whatsapp&utm_medium=share_card&utm_campaign=${campaign}`;
+}
+
+/** Text sent with an invite card: league name and link only. */
+export function leagueInviteCardText(name: string, code: string): string {
+  return `Join my Mini-League "${name}" on Puntr. Free, 18+, picks lock at kick-off. ${leagueCardUrl(code, "invite")}`;
+}
+
+/** Text sent with a standings card: the league name and the link only. Usernames stay on the image. */
+export function leagueStandingsShareText(name: string, code: string): string {
+  return `Where "${name}" stands this week on Puntr. Join free, 18+. ${leagueCardUrl(code, "standings")}`;
+}
+
 /** Every suffix `leagueErrorKey` can return. Each needs copy under `errors.` in the leagues namespace. */
 export const LEAGUE_ERROR_KEYS = [
   "signin",

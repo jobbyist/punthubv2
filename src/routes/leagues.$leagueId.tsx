@@ -8,6 +8,8 @@ import { EmptyState } from "@/components/empty-state";
 import { AppShell } from "@/components/layout/app-shell";
 import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
+import { ShareCardButton } from "@/components/growth/share-card-button";
+import { HELPLINE_DISPLAY } from "@/components/rg-notice";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
 import { headT } from "@/lib/i18n/head";
@@ -16,7 +18,9 @@ import {
   fetchLeague,
   fetchStandings,
   leagueInviteUrl,
+  leagueInviteCardText,
   leagueShareText,
+  leagueStandingsShareText,
   leaveLeague,
   regenerateInvite,
   LEAGUE_BONUS_MIN_MEMBERS,
@@ -25,6 +29,12 @@ import {
   type LeagueSummary,
 } from "@/lib/leagues-data";
 import { whatsappUrl } from "@/lib/referral";
+import {
+  linkForDisplay,
+  pickPodium,
+  shareCardFileName,
+  type ShareCardSpec,
+} from "@/lib/share-card";
 import { cn } from "@/lib/utils";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -41,7 +51,7 @@ export const Route = createFileRoute("/leagues/$leagueId")({
 });
 
 function LeaguePage() {
-  const { t } = useTranslation("leagues");
+  const { t, i18n } = useTranslation("leagues");
   const { leagueId } = Route.useParams();
   const { user, loading } = useSession();
   const navigate = useNavigate();
@@ -116,6 +126,51 @@ function LeaguePage() {
     }
   }
 
+  function cardChrome() {
+    return {
+      tagline: t("card.tagline"),
+      legal: t("card.legal", { helpline: HELPLINE_DISPLAY }),
+    };
+  }
+
+  function buildInviteCard(): ShareCardSpec {
+    return {
+      kind: "invite",
+      ...cardChrome(),
+      heading: t("card.inviteHeading"),
+      leagueName: league!.name,
+      slots: t("card.slots", { count: league!.members, max: league!.max_members }),
+      linkDisplay: linkForDisplay(url),
+      cta: t("card.cta"),
+    };
+  }
+
+  function buildStandingsCard(): ShareCardSpec {
+    const podium = pickPodium(rows ?? [], user?.id, {
+      points: (n) => t("card.points", { count: n }),
+      detail: (a) => t("card.accuracy", { pct: a }),
+    });
+    const weekly = view === "week";
+    const date = new Date(`${currentWeekStart()}T12:00:00Z`).toLocaleDateString(
+      i18n.language.startsWith("af") ? "af-ZA" : "en-ZA",
+      { day: "numeric", month: "short", timeZone: "UTC" },
+    );
+    return {
+      kind: "standings",
+      ...cardChrome(),
+      leagueName: league!.name,
+      heading: weekly ? t("card.standingsWeek") : t("card.standingsSeason"),
+      period: weekly ? t("card.periodWeek", { date }) : t("card.periodSeason"),
+      top: podium.top,
+      you:
+        podium.viewerRank !== null && podium.viewerPoints !== null
+          ? t("card.you", { rank: podium.viewerRank, points: podium.viewerPoints })
+          : null,
+      empty: t("card.empty"),
+      linkDisplay: linkForDisplay(url),
+    };
+  }
+
   async function rotate() {
     try {
       await regenerateInvite(league!.id);
@@ -177,6 +232,19 @@ function LeaguePage() {
           <Button variant="outline" onClick={() => void copy()}>
             <Link2 className="size-4" aria-hidden /> {t("page.copy")}
           </Button>
+          <ShareCardButton
+            build={buildInviteCard}
+            label={t("card.label")}
+            text={leagueInviteCardText(league.name, league.invite_code)}
+            fileName={shareCardFileName("invite", league.name)}
+            onShared={(method) =>
+              trackEvent("league_invite_shared", {
+                channel: method === "native" ? "invite_card" : "invite_card_saved",
+              })
+            }
+          >
+            {t("page.shareInviteCard")}
+          </ShareCardButton>
           {isCaptain && (
             <Button variant="ghost" onClick={() => void rotate()}>
               {t("page.rotate")}
@@ -245,6 +313,23 @@ function LeaguePage() {
               ))}
             </tbody>
           </table>
+        </div>
+      )}
+      {rows !== null && ranked.length > 0 && (
+        <div className="mt-4">
+          <ShareCardButton
+            build={buildStandingsCard}
+            label={t("card.label")}
+            text={leagueStandingsShareText(league.name, league.invite_code)}
+            fileName={shareCardFileName("standings", league.name)}
+            onShared={(method) =>
+              trackEvent("league_invite_shared", {
+                channel: method === "native" ? "standings_card" : "standings_card_saved",
+              })
+            }
+          >
+            {t("page.shareStandingsCard")}
+          </ShareCardButton>
         </div>
       )}
       <p className="mt-3 text-xs text-muted-foreground">{t("page.rules")}</p>

@@ -56,7 +56,11 @@
     "missing": "Ons kon nie daardie liga vind nie",
     "missingBody": "Dit is dalk geargiveer, of jy is nie 'n lid nie.",
     "bonusOn": "Weeklikse PuntPoints-bonusse is aan vir hierdie liga: +5 vir lede wat 3 of meer keuses maak, +25 vir die week se wenner. Dubbel vir die fees-weke, 14 tot 28 Desember.",
-    "bonusInvite": "Weeklikse PuntPoints-bonusse ontsluit by 4 lede. Nooi nog {{count}}."
+    "bonusInvite": "Weeklikse PuntPoints-bonusse ontsluit by 4 lede. Nooi nog {{count}}.",
+    "shareInviteCard": "Deel uitnodigingskaart",
+    "shareStandingsCard": "Deel ranglyskaart",
+    "cardBusy": "Berei kaart voor…",
+    "cardSaved": "Kaart op jou toestel gestoor. Heg dit in WhatsApp aan."
   },
   "table": {
     "rank": "#",
@@ -150,5 +154,21 @@
     "entry1": "1 inskrywing",
     "entryN": "{{count}} inskrywings",
     "rules": "Jou beste liga tel, tot 3 inskrywings. Gratis inskrywing, net 18+. Wenners word lukraak getrek en bygewoon. Bepalings geld."
+  },
+  "card": {
+    "label": "Mini-Liga",
+    "tagline": "Speel teen jou maats. Bewys dit.",
+    "legal": "Slegs 18+. T&Cs geld. Hulplyn {{helpline}}.",
+    "inviteHeading": "Sluit by my Mini-Liga aan",
+    "slots": "{{count}} van {{max}} binne",
+    "cta": "Gratis om aan te sluit. Voorspellings sluit by afskop.",
+    "standingsWeek": "Top voorspellers hierdie week",
+    "standingsSeason": "Top voorspellers hierdie seisoen",
+    "periodWeek": "Week van {{date}}",
+    "periodSeason": "Seisoen tot dusver",
+    "points": "{{count}} pte",
+    "accuracy": "{{pct}}% akkuraat",
+    "you": "Jy is #{{rank}} · {{points}} pte",
+    "empty": "Niemand is nog gerangskik nie. Maak 3 afgehandelde voorspellings om hier te verskyn."
   }
 }
