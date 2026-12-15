@@ -1,4 +1,5 @@
 import { useOnboardingQuiet } from "@/hooks/use-onboarding-quiet";
+import "@/components/punt-feature-experience.css";
 import { useRouterState } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
