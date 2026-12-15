@@ -288,15 +288,16 @@ function Landing() {
         <MatchdayPrompt placement="home" className="mb-4" />
         <HomePreview />
       </div>
-      <div className="mt-10 empty:hidden">
-        <PuntAiPromo />
-      </div>
-      <div className="mt-6 empty:hidden">
-        <PuntPicksPromo />
-      </div>
-      <div className="mt-6">
-        <PuntPointsPromo />
-      </div>
+      {!sessionLoading && isSignedIn && (
+        <section
+          aria-label="Puntr member features"
+          className="mt-10 grid gap-4 empty:hidden md:grid-cols-2 xl:grid-cols-3"
+        >
+          <PuntAiPromo compact />
+          <PuntPicksPromo compact />
+          <PuntPointsPromo compact />
+        </section>
+      )}
       {/* Next fixtures: real data from the daily sync. Hidden when there are none. */}
       {next.length > 0 && (
         <motion.section {...fade} className="mt-12 sm:mt-16">
