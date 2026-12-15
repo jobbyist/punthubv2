@@ -53,7 +53,7 @@ export function MiniLeaguesPromo({ variant = "home" }: { variant?: "home" | "pag
   return (
     <section
       aria-labelledby="mini-leagues-promo"
-      className={`relative isolate overflow-hidden rounded-[2rem] border border-border bg-[#0c100d] p-5 text-white sm:p-8 lg:p-10 ${variant === "home" ? "mt-12 sm:mt-16" : "mb-8"}`}
+      className={`relative isolate overflow-hidden rounded-[2rem] [clip-path:inset(0_round_2rem)] transform-gpu border border-border bg-[#0c100d] p-5 text-white sm:p-8 lg:p-10 ${variant === "home" ? "mt-12 sm:mt-16" : "mb-8"}`}
     >
       <div className="pointer-events-none absolute -right-20 -top-24 -z-10 size-80 rounded-full bg-[#16A34A]/20 blur-3xl" />
       <div className="grid items-center gap-7 md:grid-cols-[minmax(0,1fr)_minmax(250px,340px)]">
