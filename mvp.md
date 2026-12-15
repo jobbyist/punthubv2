@@ -1071,3 +1071,7 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] Stage 2: `FestiveJoinCard` (one-tap join and WhatsApp share) after a pick and on the fixtures, match and Discover pages. Admin > Release control (migration `20261215080000`, applied): daily health card and comms calendar.
 - [ ] Stage 2 remainder: onboarding join step; feature-switch audit log.
 - [x] Owner decision (15 Dec): R500 OTT draw retired (closed 14 Dec, 0 valid entries, no draw run). Entry form, Practice card and Privacy row removed; Terms says retired (2026-12-15-draw-retired); Feedback keeps rules with a closed notice. Migration `20261215100000`.
+
+## 15 December 2026: Navigation tidy-up (owner request)
+- [x] Mobile dock tab renamed "Matchday Hub" to "Matchday" (`mobile.dock.predictions`, EN and AF); the hub keeps its full name elsewhere. Live Scores added to the Matchday flyout (`mobile.dock.flyout.liveScores`) and `/live-scores` lights the tab.
+- [x] Mini-Leagues now uses the Medal icon in the header, mobile menu, dock flyout and sidebar, so it no longer matches Brand ambassadors. Migration `20261215110000_nav_matchday_live_scores.sql` records it in Platform Updates.

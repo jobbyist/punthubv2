@@ -123,7 +123,7 @@
     "signIn": "Sign in",
     "roadmap": "Roadmap",
     "dock": {
-      "predictions": "Matchday Hub",
+      "predictions": "Matchday",
       "puntPoints": "PuntPoints",
       "foundingTitle": "Puntr is live 🇿🇦",
       "foundingMessage": "Join free · Annual Pass open to 31 Dec",
@@ -131,6 +131,7 @@
       "community": "Community",
       "platform": "Platform",
       "flyout": {
+        "liveScores": "Live scores",
         "fixtures": "Fixtures",
         "results": "Results",
         "tables": "Tables",

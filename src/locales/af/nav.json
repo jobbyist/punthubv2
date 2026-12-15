@@ -123,7 +123,7 @@
     "signIn": "Teken aan",
     "roadmap": "Padkaart",
     "dock": {
-      "predictions": "Matchday Hub",
+      "predictions": "Matchday",
       "puntPoints": "PuntPoints",
       "foundingTitle": "Puntr is aan die gang 🇿🇦",
       "foundingMessage": "Sluit gratis aan · Jaarpas oop tot 31 Des",
@@ -131,6 +131,7 @@
       "community": "Gemeenskap",
       "platform": "Platform",
       "flyout": {
+        "liveScores": "Regstreekse tellings",
         "fixtures": "Wedstryde",
         "results": "Uitslae",
         "tables": "Puntelyste",

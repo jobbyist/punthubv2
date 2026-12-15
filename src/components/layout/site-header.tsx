@@ -36,6 +36,7 @@ import {
   MessageSquare,
   PenLine,
   Star,
+  Medal,
   type LucideIcon,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -126,7 +127,7 @@ const NAV_GROUPS: readonly NavGroup[] = [
     items: [
       { key: "discussions", to: "/forum", icon: MessageSquare },
       { key: "duels", to: "/duels", icon: Swords },
-      { key: "leagues", to: "/leagues", icon: Users, leagues: true },
+      { key: "leagues", to: "/leagues", icon: Medal, leagues: true },
       { key: "leaderboards", to: "/leaderboards", icon: Trophy },
       { key: "tipsterSupport", to: "/tipster-support", icon: HeartHandshake },
       { key: "newsroom", to: "/newsroom", icon: Radio },
