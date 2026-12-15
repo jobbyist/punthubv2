@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import "@/components/punt-feature-experience.css";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -79,6 +80,7 @@ function PuntPicksPage() {
 
   return (
     <AppShell>
+      <div className="puntpicks-experience">
       <PageHeading title={t("title")} subtitle={t("lead")} />
       <div className="mt-6 space-y-6">
         {status === null && <p className="text-sm text-muted-foreground">{t("loading")}</p>}
@@ -124,6 +126,7 @@ function PuntPicksPage() {
           </ul>
         </section>
         <RgNotice variant="compact" />
+      </div>
       </div>
     </AppShell>
   );
