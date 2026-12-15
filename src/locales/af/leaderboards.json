@@ -103,6 +103,12 @@
   "emptyTitle": "Nog geen ranglys nie",
   "weekly": {
     "title": "Weeklikse ranglys",
-    "kicker": "{{count}} gerangskik hierdie week"
+    "kicker": "{{count}} gerangskik hierdie week",
+    "bonus": {
+      "title": "Top voorspellers verdien elke week PuntPoints",
+      "tier": "{{rank}}: +{{points}}",
+      "fine": "Top 10 op die weeklikse tabel, wat 10 besliste keuses vereis. Dinsdag betaal vir die week daarvoor. PuntPoints is lojaliteitspunte, net vir geskenkbewyse, geborgde belonings en voordele af te los, nooit kontant nie. 18+. Bepalings geld.",
+      "festive": "Weke wat op 14, 21 en 28 Desember begin, betaal dubbel."
+    }
   }
 }

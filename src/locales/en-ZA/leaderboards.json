@@ -103,6 +103,12 @@
   "emptyTitle": "No rankings yet",
   "weekly": {
     "title": "Weekly leaderboard",
-    "kicker": "{{count}} ranked this week"
+    "kicker": "{{count}} ranked this week",
+    "bonus": {
+      "title": "Top predictors earn PuntPoints every week",
+      "tier": "{{rank}}: +{{points}}",
+      "fine": "Top 10 on the weekly board, which needs 10 settled picks. Paid on Tuesday for the week before. PuntPoints are loyalty points, redeemable only for vouchers, sponsored rewards and perks, never cash. 18+. T&Cs apply.",
+      "festive": "Weeks starting 14, 21 and 28 December pay double."
+    }
   }
 }
