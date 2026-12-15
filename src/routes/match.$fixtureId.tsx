@@ -1,4 +1,5 @@
 import { PuntAiLink } from "@/components/punt-ai";
+import { RequireAuth } from "@/components/require-auth";
 import { DiscoverCta } from "@/components/growth/discover-cta";
 import { MatchWriteupCard } from "@/components/match/match-writeup";
 import { setPuntAiPageMatch } from "@/lib/punt-ai-events";
@@ -62,7 +63,11 @@ export const Route = createFileRoute("/match/$fixtureId")({
     };
   },
   notFoundComponent: MatchNotFound,
-  component: Match,
+  component: () => (
+    <RequireAuth>
+      <Match />
+    </RequireAuth>
+  ),
 });
 
 function MatchNotFound() {
