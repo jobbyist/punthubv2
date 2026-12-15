@@ -35,6 +35,7 @@ import {
   validatePick,
   type Market,
 } from "@/lib/picks";
+import { FestiveJoinCard } from "@/components/growth/festive-join-card";
 import { cn } from "@/lib/utils";
 import { triggerSuccessFeedback } from "@/lib/interaction-feedback";
 import { useNow } from "@/hooks/use-now";
@@ -238,6 +239,7 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
       {shared && fixture.sport === "soccer" && (
         <BuilderPrompt placement="after_pick" fixtureId={fixture.id} className="mb-6" />
       )}
+      {shared && <FestiveJoinCard placement="after_pick" className="mb-6" />}
       {shared && (
         <section className="card-surface mb-6 border-primary p-5" aria-live="polite">
           <h2 className="text-lg">{t("share.title")}</h2>

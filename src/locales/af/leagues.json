@@ -122,7 +122,25 @@
     "giveawayTitle": "Wen 'n Puntr-gefinansierde OTT-geskenkbewys, tot {{cap}}, elke maand",
     "giveawayBody": "Gratis inskrywing vir geverifieerde lede. Groter ligas verdien meer inskrywings (tot 3). 18+ · Bepalings geld.",
     "giveawayCta": "Sien hoe inskrywings werk",
-    "giveawayLine": "Maandelikse weggee: 'n Puntr-gefinansierde OTT-geskenkbewys, tot {{cap}}. Gratis inskrywing vir geverifieerde lede. 18+ · Bepalings geld."
+    "giveawayLine": "Maandelikse weggee: 'n Puntr-gefinansierde OTT-geskenkbewys, tot {{cap}}. Gratis inskrywing vir geverifieerde lede. 18+ · Bepalings geld.",
+    "join": {
+      "kicker": "Fees-liga · Gratis om te speel",
+      "title": {
+        "after_pick": "Keuse gesluit. Speel dit nou teen almal.",
+        "fixtures": "Neem jou keuses na die Fees-liga",
+        "match": "Laat hierdie keuse tel in die Fees-liga",
+        "discover": "Die Fees-liga is oop"
+      },
+      "body": "Een tik om by die openbare liga aan te sluit, 26 Desember tot 7 Januarie. Dieselfde keuses, 'n groter tabel.",
+      "cta": "Sluit by die Fees-liga aan",
+      "ctaSignedOut": "Registreer en sluit aan",
+      "how": "Hoe Mini-Ligas werk",
+      "dismiss": "Versteek hierdie kaart",
+      "joinedTitle": "Jy is in die Fees-liga",
+      "joinedBody": "Jou keuses tel nou op die tabel. Deel die skakel sodat jou maats teen jou kan speel.",
+      "share": "Deel op WhatsApp",
+      "view": "Sien die tabel"
+    }
   },
   "giveaway": {
     "intro": "Maak minstens {{picks}} besliste keuses in die maand, binne 'n liga met 4 of meer kwalifiserende lede, en verifieer jou identiteit om ingeskryf te word.",

@@ -462,3 +462,7 @@ Pending
 - Require at least one confirmed device delivery before the admin test action reports success.
 
 - Follow-up: the "last week" board now says its PuntPoints are added on Tuesday morning (copy only, EN and AF).
+
+## 15 December 2026 — Festive League entry points; admin Release control
+
+- "Join the Festive League" card with one-tap join and WhatsApp share, after a pick and on Fixtures, match and Discover pages. Admin > Release control shows daily health (sign-ups, active predictors, failed jobs, email allowance, pop-ups, attorney reviews, tasks) and a comms calendar. Migrations `20261215080000`, `20261215090000`.

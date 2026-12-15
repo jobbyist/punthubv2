@@ -1060,3 +1060,14 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] League page shows "Invite N more" until 4 members, then the bonus line; en-ZA and af copy and rule titles.
 - [ ] Monthly OTT voucher giveaway: rules and attorney brief drafted; build (eligibility table, admin draw, winner notice) only after sign-off.
 
+
+## 15 December 2026: Festive League campaign, weekly bonus, counsel tracker, Release control
+- [x] Homepage Mini-Leagues card, "Mini-Leagues" nav link with New tag (header, footer, sidebar, mobile), restyled invite page, leaderboards show only the functional boards (PR #681).
+- [x] Admin > Pop-ups (master switch, per-popup rules, stats) and the Festive League pop-up for visitors; NPI and exit promos paused. Migrations `20261215020000`, `20261215030000`, `20261215040000` (applied).
+- [x] Brevo allowance tracked (295/day) and shown in Admin > Emails; Brevo is the automatic overflow when Resend's daily cap is reached.
+- [x] Counsel tracker: all 110 legal-changelog items import into Admin > Attorney reviews (status, due date, notes, CSV). Counsel approved the monthly giveaway, so giveaway wording shows wherever the giveaway is open.
+- [x] Weekly top-predictor PuntPoints bonus (migration `20261215060000`, applied): 100/60/40/20, +10 streak, cap 500, double in festive weeks, paid Tuesday 06:15 SAST from the week of 14 Dec. "Last week" board says when points land (PR #684).
+- [ ] Release comms for the weekly bonus and the Festive League (pop-up, email, Newsroom): the owner activates and sends these manually from admin; the email needs an approved screenshot first. Tracked in Admin > Release control.
+- [x] Stage 2: `FestiveJoinCard` (one-tap join and WhatsApp share) after a pick and on the fixtures, match and Discover pages. Admin > Release control (migration `20261215080000`, applied): daily health card and comms calendar.
+- [ ] Stage 2 remainder: onboarding join step; feature-switch audit log.
+- [ ] Owner decision: extend or retire the R500 OTT draw (closed 14 Dec, 0 valid entries). Platform Updates task added (migration `20261215090000`).

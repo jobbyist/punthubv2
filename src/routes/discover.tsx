@@ -2,6 +2,7 @@ import { PuntPicksPrompt } from "@/components/puntpicks/puntpicks-prompt";
 import { BuilderPrompt } from "@/components/slips/builder-prompt";
 import { TipsterUnlockProgress } from "@/components/tipster-support/unlock-progress";
 import { MatchdayPrompt } from "@/components/growth/matchday-prompt";
+import { FestiveJoinCard } from "@/components/growth/festive-join-card";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "motion/react";
@@ -177,6 +178,7 @@ function Predictions() {
           <GuestStart />
           <QuickActions liveCount={fixtures.filter((f) => f.status === "live").length} />
           <MatchdayPrompt placement="discover" className="mb-8" />
+          <FestiveJoinCard placement="discover" className="mb-8" />
           <ForYou fixtures={fixtures} />
           <TipsterUnlockProgress compact className="mb-8" />
         </>
