@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { useAsync } from "@/hooks/use-async";
 import { supabase } from "@/integrations/supabase/client";
 import { formatDateTime } from "@/lib/format";
+import { syncLegalChangelog } from "@/lib/legal-review.functions";
 import {
   GIVEAWAY_STATUSES,
   LEGAL_STATUSES,
@@ -44,6 +45,7 @@ type LegalItem = {
   status: (typeof LEGAL_STATUSES)[number];
   counsel_notes: string | null;
   due_date: string | null;
+  source_ref?: string | null;
 };
 type Giveaway = {
   id: string;
@@ -438,10 +440,22 @@ function Milestones() {
 function LegalReviews() {
   const { t } = useTranslation("admin");
   const [tick, setTick] = useState(0);
+  const [filter, setFilter] = useState<"all" | (typeof LEGAL_STATUSES)[number]>("open");
+  const [area, setArea] = useState("all");
+  const synced = useRef(false);
   const { data, failed } = useAsync(async () => {
+    if (!synced.current) {
+      synced.current = true;
+      try {
+        const res = await syncLegalChangelog();
+        if (res.added > 0) toast.success(t("growth.legal.imported", { count: res.added }));
+      } catch (err) {
+        console.error("legal sync", err);
+      }
+    }
     const { data, error } = await db
       .from("legal_review_items")
-      .select("id,title,area,detail,priority,status,counsel_notes,due_date")
+      .select("id,title,area,detail,priority,status,counsel_notes,due_date,source_ref")
       .order("sort_order");
     if (error) throw error;
     return data as LegalItem[];
@@ -467,31 +481,105 @@ function LegalReviews() {
   }
 
   if (!data) return <Loading failed={failed} />;
+  const areas = Array.from(new Set(data.map((i) => i.area))).sort();
+  const counts = Object.fromEntries(
+    LEGAL_STATUSES.map((st) => [st, data.filter((i) => i.status === st).length]),
+  ) as Record<(typeof LEGAL_STATUSES)[number], number>;
+  const shown = data.filter(
+    (i) => (filter === "all" || i.status === filter) && (area === "all" || i.area === area),
+  );
+  const csv = () => {
+    const esc = (v: string | null) => `"${(v ?? "").replace(/"/g, '""')}"`;
+    const rows = [
+      ["Title", "Area", "Priority", "Status", "Due", "Detail", "Counsel notes", "Source"],
+    ]
+      .concat(
+        shown.map((i) => [
+          i.title,
+          i.area,
+          i.priority,
+          i.status,
+          i.due_date ?? "",
+          i.detail ?? "",
+          i.counsel_notes ?? "",
+          i.source_ref ?? "",
+        ]),
+      )
+      .map((r) => r.map((c) => esc(c)).join(","));
+    const url = URL.createObjectURL(new Blob([rows.join("\n")], { type: "text/csv" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `puntr-counsel-review-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
   return (
     <section className={panel}>
       <p className="text-sm text-muted-foreground">{t("growth.legal.helper")}</p>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        {(["all", ...LEGAL_STATUSES] as const).map((st) => (
+          <button
+            key={st}
+            type="button"
+            onClick={() => setFilter(st)}
+            className={`border px-3 py-1 text-xs font-semibold ${filter === st ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}
+          >
+            {st === "all"
+              ? t("growth.legal.all", { count: data.length })
+              : `${t(`growth.legalStatus.${st}`)} (${counts[st]})`}
+          </button>
+        ))}
+        <select
+          className={selectCls}
+          value={area}
+          onChange={(e) => setArea(e.target.value)}
+          aria-label={t("growth.legal.area")}
+        >
+          <option value="all">{t("growth.legal.allAreas")}</option>
+          {areas.map((a) => (
+            <option key={a} value={a}>
+              {a}
+            </option>
+          ))}
+        </select>
+        <Button size="sm" variant="outline" onClick={csv}>
+          {t("growth.legal.export")}
+        </Button>
+      </div>
       <ul className="mt-3 divide-y divide-border text-sm">
-        {data.map((i) => (
+        {shown.map((i) => (
           <li key={i.id} className="space-y-2 py-3">
             <div className="flex flex-wrap items-start justify-between gap-2">
-              <div>
+              <div className="min-w-0 flex-1">
                 <p className="font-semibold">{i.title}</p>
                 <p className="text-xs text-muted-foreground">
                   {i.area} · {t(`growth.priority.${i.priority}`)}
                 </p>
                 {i.detail && <p className="mt-1 text-muted-foreground">{i.detail}</p>}
               </div>
-              <select
-                className={selectCls}
-                value={i.status}
-                onChange={(e) => save(i.id, { status: e.target.value as LegalItem["status"] })}
-              >
-                {LEGAL_STATUSES.map((s) => (
-                  <option key={s} value={s}>
-                    {t(`growth.legalStatus.${s}`)}
-                  </option>
-                ))}
-              </select>
+              <div className="flex flex-wrap items-center gap-2">
+                <Input
+                  type="date"
+                  className="h-9 w-40"
+                  aria-label={t("growth.legal.due")}
+                  defaultValue={i.due_date ?? ""}
+                  onBlur={(e) =>
+                    e.target.value !== (i.due_date ?? "") &&
+                    save(i.id, { due_date: e.target.value || null })
+                  }
+                />
+                <select
+                  className={selectCls}
+                  value={i.status}
+                  onChange={(e) => save(i.id, { status: e.target.value as LegalItem["status"] })}
+                >
+                  {LEGAL_STATUSES.map((s) => (
+                    <option key={s} value={s}>
+                      {t(`growth.legalStatus.${s}`)}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
             <Input
               defaultValue={i.counsel_notes ?? ""}
@@ -504,6 +592,9 @@ function LegalReviews() {
             />
           </li>
         ))}
+        {shown.length === 0 && (
+          <li className="py-3 text-muted-foreground">{t("growth.legal.none")}</li>
+        )}
       </ul>
     </section>
   );

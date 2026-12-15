@@ -1,3 +1,8 @@
+## 15 December 2026 — Weekly top-predictor PuntPoints bonus; counsel review tracker
+
+- Top 10 on the weekly leaderboard earn PuntPoints (100, 60, 40, then 20), starting with the week of 14 Dec, paid Tuesdays. Banner on /leaderboards. Migration `20261215060000` (applied).
+- Admin > Attorney reviews now holds all 110 legal-changelog items with status filter, due date, counsel notes and CSV export; they import automatically on first open.
+
 ## 15 December 2026 — Festive League campaign surfaces, pop-up controls, Brevo allowance
 
 - Homepage Mini-Leagues card, Mini-Leagues link with a New tag in header, footer, sidebar and mobile menu (removed from PuntPoints), restyled invite page, leaderboard page now shows only the functional boards.

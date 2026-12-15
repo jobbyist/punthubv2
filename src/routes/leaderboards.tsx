@@ -1,3 +1,4 @@
+import { WEEKLY_TOP_TIERS, weeklyTopIsDouble } from "@/lib/weekly-top-bonus";
 import { AiTag } from "@/components/ai-tag";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ClipboardCheck, Flame, PencilLine, Target, TrendingUp, Trophy, Zap } from "lucide-react";
@@ -111,6 +112,21 @@ function Leaderboards() {
           onSelect={(k) => setWhich(k === "last" ? "last" : "this")}
           label={t("weekly.title")}
         />
+      </div>
+
+      <div className="mb-6 border border-primary/30 bg-primary-soft p-4">
+        <p className="text-sm font-bold">{t("weekly.bonus.title")}</p>
+        <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm tnum">
+          {WEEKLY_TOP_TIERS.map((tier) => (
+            <span key={tier.rank}>
+              {t("weekly.bonus.tier", { rank: tier.rank, points: tier.points })}
+            </span>
+          ))}
+        </p>
+        <p className="mt-2 text-xs text-muted-foreground">
+          {t("weekly.bonus.fine")}
+          {weeklyTopIsDouble() && ` ${t("weekly.bonus.festive")}`}
+        </p>
       </div>
 
       {profile ? (

@@ -1232,7 +1232,13 @@
       "notes": "Counsel notes",
       "due": "Due",
       "linked": "Linked to the giveaway",
-      "helper": "The giveaway cannot open or be drawn until its linked item is Approved."
+      "helper": "The giveaway cannot open or be drawn until its linked item is Approved.",
+      "imported": "{{count}} items brought in from the legal changelog",
+      "all": "All ({{count}})",
+      "allAreas": "All areas",
+      "area": "Area",
+      "export": "Export for counsel (CSV)",
+      "none": "Nothing in this view."
     },
     "gv": {
       "intro": "Puntr-funded OTT voucher (up to R250 a month). Free entry for human members aged 18+. Bigger leagues earn more entries into the draw. Nothing is shown to members until the giveaway is Open, and it can only open once counsel has approved it.",

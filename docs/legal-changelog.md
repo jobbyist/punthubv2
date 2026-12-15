@@ -1035,3 +1035,9 @@ The pre-launch email sequence, launch-day waves, waitlist invite and early-acces
 - What changed: a Festive League pop-up and homepage card are shown to visitors and members. Admin can switch pop-ups on or off and set audience, pages, frequency and dates. The browser keeps a small pop-up history (localStorage and sessionStorage keys `puntr:popup:*`) to cap how often one is shown. Anonymous counts of pop-up shown, clicked and dismissed are stored (no user id, no personal data). Public Festive League name, dates and member count, and the open giveaway's rules (prize label, cap, entry tiers), are readable by anyone.
 - Pages: `/privacy` and `/cookies` describe the frequency-cap storage as essential, not tracking. `[attorney review]` confirm no consent is needed for it and that the anonymous counts need no notice change.
 - Giveaway wording (counsel approved, 15 Dec 2026) shows only while the giveaway status is open.
+
+## 15 December 2026 — Weekly top-predictor PuntPoints bonus and counsel tracker (migration 20261215060000)
+
+- What changed (owner, 15 Dec 2026): the top 10 on the weekly leaderboard (10 settled picks needed) earn PuntPoints each week: 1st +100, 2nd +60, 3rd +40, 4th to 10th +20, +10 for a second week running in the top 10. Weekly cap 500 (double in the festive weeks starting 14, 21 and 28 Dec). PuntPoints only, never cash. A new table `weekly_top_bonus_runs` records week, member, rank and points (no new personal data). Shown on `/leaderboards` (EN and AF); `/terms` already describes PuntPoints as non-cash loyalty points.
+- Admin: every item in this changelog flagged for the attorney is now in Admin > Mini-Leagues & Growth > Attorney reviews, with status, due date, counsel notes and a CSV export.
+- `[attorney review]`: whether a weekly points reward for leaderboard rank is outside CPA s36 (loyalty points, no cash, no entry fee); the board ranks by settled-pick units, so confirm that ranking does not imply profit.

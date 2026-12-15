@@ -1,0 +1,552 @@
+[
+ {
+  "title": "13 December 2026: optional live goal and full-time alerts (Privacy 2026-12-13-live-alerts)",
+  "detail": "Review: (1) whether the Privacy row is enough for push of live scores, or Terms should also say alerts are not results or offers to bet; (2) retention of the consent record and alerts; (3) ESPN feed licence (unchanged open item from the live-scores entry); (4) Afrikaans in-app copy (no Afrikaans Privacy page exists).",
+  "priority": "high"
+ },
+ {
+  "title": "14 December 2026 (addendum): giveaway entries need a verified identity; public Festive League (no page changes)",
+  "detail": "Pages: no page changes yet. /privacy and /terms should say public leagues show username and results to other members, and the giveaway rules must mention the identity check before the giveaway opens . | Review: identity check as a condition of a free giveaway (POPIA minimisation: we keep only the approved flag and over-18 result, not the document); public-league visibility wording.",
+  "priority": "high"
+ },
+ {
+  "title": "14 December 2026: Admin \"Mini-Leagues & Growth\" hub and weighted-entry monthly giveaway design (no page changes, giveaway NOT live)",
+  "detail": "Review: (1) whether a free-entry draw weighted by league size is a promotional competition under CPA s36 or needs more (it is a random draw, not a skill ranking); (2) rules wording, winner publication and records; (3) whether bigger-league weighting is acceptable or should be flat; (4) POPIA for publishing the winner's username; (5) the earlier items (weekly bonus, league visibility, PuntPoints v2, public Festive League) are tracked in the admin tab.",
+  "priority": "high"
+ },
+ {
+  "title": "13 December 2026: feature-usage analytics for PuntPicks, PUNT AI, Annual Pass, release pop-ups, Roadmap, Good Sport and Referrals (no page changes)",
+  "detail": "Review: confirm Privacy's analytics description is wide enough to name feature-usage events (including that a PUNT AI question was sent, never its content) and that an anonymous visitor's PuntPicks banner view is covered.",
+  "priority": "high"
+ },
+ {
+  "title": "13 December 2026: live scores for matches in play, labelled \"live, unofficial\" (no page changes)",
+  "detail": "Review: (1) whether the on-screen disclaimer is enough or Terms should also say live scores are not a result or an offer to bet; (2) ESPN's public scoreboard has no published commercial licence: confirm Puntr may display its scores, or switch to a licensed feed; (3) API-Football's terms say it grants no licence to publish the data and that betting-related use may need rights-holder licences, so its display stays off until counsel or the owner confirms; (4) goal and full-time alerts are not built and need notification preferences, consent and legal copy first. | Owner confirmed (13 Dec 2026) that Puntr may display scores from ESPN. API-Football display stays off pending its terms.",
+  "priority": "high"
+ },
+ {
+  "title": "13 December 2026: PuntPicks, PUNT AI drafts picks you review and lock (Terms and Privacy 2026-12-13-puntpicks)",
+  "detail": "Owner decisions (13 Dec 2026): PUNT AI scope update approved; tagged PuntPicks picks count on human leaderboards; Puntr Pro members use their AI-action fair-use allowance (40 a month, 15 a day, one per fixture drafted), then credits. Terms now say so . | Review: (1) whether a draft sold per fixture needs more than the \"not tips or advice\" wording; (2) leaderboard treatment: assisted picks are included and tagged (owner decision needed); (3) the refund wording for delivered drafts that are not locked; (4) retention of runs and drafts (no retention period is set yet); (5) Parallel as processor for Deep drafts (teams, competition and date only); (6) Afrikaans.",
+  "priority": "high"
+ },
+ {
+  "title": "12 December 2026: a sports data feed can confirm a final score (How it works, Results, Sports pages)",
+  "detail": "Review: (1) whether grading picks from one data feed, without a second source, needs wording in the Terms (no clause on result verification today); (2) how a later correction from the official site is handled (today: admin correction, recorded as a new settlement event); (3) ESPN's terms for use of its public scoreboard; (4) Afrikaans.",
+  "priority": "medium"
+ },
+ {
+  "title": "12 December 2026: every reward redemption needs approval (Terms 2026-12-12-reward-approval)",
+  "detail": "Review: (1) the approval and decline wording and the return of points; (2) the admin's decline reason is shown to the member by email; (3) the betting-voucher email carries \"Ad\", 18+, T&Cs and the helpline, though none is in the catalogue yet; (4) Afrikaans.",
+  "priority": "high"
+ },
+ {
+  "title": "5 December 2026: required sign-up details (Privacy 2026-12-05-signup)",
+  "detail": "Review: (1) lawful basis and minimality of requiring a name and a followed team; (2) consent wording needed before any text or WhatsApp notification; (3) showing five bookmaker names as preference buttons at sign-up; (4) Afrikaans.",
+  "priority": "high"
+ },
+ {
+  "title": "5 December 2026: sign-up, notify-me and pop-ups (Privacy 2026-12-05-onboarding; Cookies page text)",
+  "detail": "Review: (1) keeping an under-18 sign-in and flag for 12 months; (2) whether the release notice is a service message; (3) the exit pop-up storage without consent; (4) the draw rules mention a Founding Member survey that is not currently on the site; (5) Afrikaans.",
+  "priority": "high"
+ },
+ {
+  "title": "5 December 2026: R500 voucher draw open to all members (terms r30)",
+  "detail": "mid-promotion change to draw rules; validity needs at least one qualified referral; at least three valid entries are needed.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-12-05: ambassador programme administration, documents and messages (Privacy 2026-12-05-programme)",
+  "detail": "Review: (1) the Programme Terms PDF (src/lib/ambassadors/library-files/Puntr_Ambassador_Programme_Terms.pdf); (2) retention of payout and audit records; (3) Afrikaans.",
+  "priority": "high"
+ },
+ {
+  "title": "5 December 2026: NO PUNT INTENDED timing and admin email (Cookies page text)",
+  "detail": "Review: whether /privacy should mention the internal email copy of a waiting-list address and its retention in that mailbox.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-12-05: ambassador discount codes (Terms and Privacy 2026-12-05-discount)",
+  "detail": "Review: (1) discount terms under the CPA; (2) disclosure by ambassadors that they earn commission; (3) Afrikaans.",
+  "priority": "high"
+ },
+ {
+  "title": "5 December 2026: Betslip Builder (release 14 December)",
+  "detail": "Terms (new paragraph), Privacy (new data row: match picks and analyses, Parallel, 90 days) and Refunds (4 credits only on success), English and Afrikaans; notice versions 2026-12-05-betslip-builder.: gambling-adjacent analysis wording, 90-day retention, credit terms under CPA section 63.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-12-05: ambassador referral links (Privacy 2026-12-05-ambassadors; Cookies page text)",
+  "detail": "Review: (1) storing the click reference without consent on legitimate interest; (2) retention of commission records; (3) whether ambassador programme terms and disclosure belong in /terms and /affiliate-disclosure; (4) Afrikaans.",
+  "priority": "high"
+ },
+ {
+  "title": "5 December 2026: smaller AI account tag",
+  "detail": "The \"AI participant\" label is now a small \"AI\" tag (hover or screen reader: \"AI account run by Puntr\"), still shown beside every AI account. Support FAQs and some AI wording shortened. Terms unchanged and still accurate (\"labelled as AI\").: confirm the shorter tag is a sufficient disclosure.",
+  "priority": "medium"
+ },
+ {
+  "title": "2026-12-04, Deep Analytics: Confidence Score, Algorithmic Read, model analysis (Terms 2026-12-04-deep-analytics)",
+  "detail": "Review: (1) whether \"Confidence Score\" and \"Leans <team>\" could be read as a tip; (2) Afrikaans.",
+  "priority": "medium"
+ },
+ {
+  "title": "5 December 2026: Brevo fallback for email",
+  "detail": "When Resend's daily or monthly allowance is used up, emails (including sign-in emails) go through Brevo. No page copy changed: /privacy already says some emails may be sent through Brevo.: confirm that wording covers an automatic fallback.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-12-05: AI tipsters and AI match picks (Terms 2026-12-05-ai-tipsters)",
+  "detail": "Review: (1) members spending PuntPoints to support an operator-run AI account, where the points are removed; (2) model-estimated prices counting on the public board; (3) CPA disclosure of AI actors; (4) Afrikaans.",
+  "priority": "medium"
+ },
+ {
+  "title": "2026-12-05: NO PUNT INTENDED waiting list (Privacy 2026-12-05-npi; Cookies page text)",
+  "detail": "Review: (1) single opt-in for an unverified address; (2) the date-of-consent record without a double opt-in; (3) Afrikaans; (4) the Cookies Afrikaans page.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-12-11: NO PUNT INTENDED landing page (no legal copy change)",
+  "detail": "Review: none beyond the earlier waiting-list items.",
+  "priority": "medium"
+ },
+ {
+  "title": "2026-12-05: analytics wording, quick top-up and daily member prompts (Privacy 2026-12-05-analytics)",
+  "detail": "Review: (1) the earlier \"never with your account\" statement was wrong: whether members need a specific notice; (2) the low-credit prompt against responsible-gambling duties; (3) the 14-month analytics retention; (4) Afrikaans.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-12-05, Founding credit rate notice and PUNT AI quality checklist (no policy change)",
+  "detail": "Review: notice of a price that already applies to free Founding credits.",
+  "priority": "medium"
+ },
+ {
+  "title": "2026-12-05, PUNT AI 1.3.1 (beta) release notice, scheduled for 11 December (no policy change)",
+  "detail": "Review: whether the 11 December announcement is adequate notice to existing Founding Members of the 3-credit rate, which already applies.",
+  "priority": "medium"
+ },
+ {
+  "title": "2026-12-05: Founding free-credit rate for PUNT AI",
+  "detail": "This lowers what an already-promised free benefit buys (30 credits: 10 uses, not 15). Check notice to existing Founding Members under the Consumer Protection Act.",
+  "priority": "medium"
+ },
+ {
+  "title": "2026-12-05, PUNT AI 1.3.1 stage 4: sponsored cards in chat, switched off (Affiliate disclosure)",
+  "detail": "Review: (1) gambling advertising inside an AI chat; (2) partner terms (Hollywoodbets written approval before switching on); (3) Afrikaans.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-12-05, PUNT AI 1.3.1 stage 3: paid match write-ups (Terms and Privacy 2026-12-05-punt-ai-writeups)",
+  "detail": "Review: (1) refund position for an AI write-up the member finds wrong; (2) shared and refreshed content sold as an unlock; (3) Afrikaans.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-12-05, PUNT AI 1.3.1 stage 2: actions under answers (Privacy 2026-12-05-punt-ai-131-actions)",
+  "detail": "Review: (1) upgrade and top-up buttons based on the member's own usage; (2) Afrikaans.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-12-05, PUNT AI 1.3.1 stage 1: match chat and tab (Cookies page wording)",
+  "detail": "Review: Afrikaans wording.",
+  "priority": "medium"
+ },
+ {
+  "title": "2026-12-05, major-match campaign drafts and onboarding emails (Privacy 2026-12-05-email-automations)",
+  "detail": "Review: (1) the single finish-sign-up reminder as a service message to someone who has not completed registration (age not yet attested); (2) unsubscribe by way of account settings; (3) naming clubs, competition and venue in promotional email with no club or sponsor affiliation.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-12-04, PUNT AI 1.3.0 (beta): thumbs-down reasons and admin review (Privacy 2026-12-04-punt-ai-130)",
+  "detail": "Review: (1) admin review of stored chats; (2) the 11 December development date shown to members; (3) Afrikaans.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-12-04, PUNT AI v3: external research, chat context and feedback (Privacy and Terms 2026-12-04-punt-ai-v3)",
+  "detail": "Review: (1) followed team name and chat context sent to Parallel; (2) summarising and citing third-party publisher content in answers; (3) feedback comments; (4) Afrikaans.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-12-04, PUNT AI switched on; chat storage required; personalised prompts (Privacy and Terms 2026-12-04-punt-ai-v2)",
+  "detail": "Review: (1) whether storage and service-improvement use can be a condition of the feature under POPIA (consent is not freely given when bundled; consider legitimate interest under s11(1)(f) and the s11(3) right to object); (2) use of chat text for PFIE; (3) personalised prompts as processing of pick history; (4) Afrikaans wording.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-12-04, PUNT AI v1 built, switched off (Privacy and Terms 2026-12-04-punt-ai-v1)",
+  "detail": "Review: (1) sending member-typed text to Parallel and unpaid Gemini, including cross-border transfer; (2) chat-text consent, retention, and whether deletion covers derived PFIE data (no training pipeline reads it yet); (3) automated harm-word detection and the event recorded; (4) Terms wording on AI answers and fair-use limits; (5) Afrikaans safety wording needs a native-speaker check.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-12-04, PUNT AI v1 and OpenRouter planned (documentation only, no notice version change)",
+  "detail": "Review: (1) lawful basis, scrubbing, retention and deletion for chat text; (2) OpenRouter as a new operator and onward model providers.",
+  "priority": "medium"
+ },
+ {
+  "title": "2026-12-04, paid features live, analytics, email providers (Terms 2026-12-04-r30-paid-features-live, Privacy 2026-12-04-email-providers)",
+  "detail": "Review: (1) bringing the date forward for people who bought credits or reserved an Annual Pass under the earlier wording; (2) removal of two advertised Pro benefits; (3) the public Pro badge as disclosure of membership tier; (4) Brevo as operator and cross-border transfer; (5) what may be sent as a service email without marketing consent.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-12-04, analytics accuracy: partner ID on click events (no notice version change)",
+  "detail": "Review: whether the existing analytics wording covers recording which partner was clicked.",
+  "priority": "medium"
+ },
+ {
+  "title": "2026-12-04, gap remediation: ad-free legal and help pages, separate consent choices (no notice version change)",
+  "detail": "Review: whether granular choice one tap away, beside \"Accept all\", is sufficient unbundling of the PFIE learning consent under POPIA.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-12-04, strategic partner programme: dashboard, data register and quarantine (Privacy 2026-12-04-partner-portal)",
+  "detail": "Review: (1) the draft match-data authorisation agreement; (2) rights to distribute any PFIE-derived intelligence to operators (the dashboard's intelligence section is off by default); (3) retention, revocation and deletion terms, including data already used if training permission is ever granted (no training path exists); (4) operator staff as data subjects; (5) processor or joint responsible party position for contributed data.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-12-04, bookmaker campaign attribution and partnership records (Privacy 2026-12-04-partner-attribution)",
+  "detail": "Review: (1) the daily hashed key is pseudonymous personal information: the consent notice version was bumped so visitors are asked again, and the key and attribution storage stay off until they accept the new wording; confirm; (2) retention of key-free daily totals and of signup attribution; (3) business contact details of operator staff in the CRM (legitimate interest, notice to contacts).",
+  "priority": "high"
+ },
+ {
+  "title": "2026-12-04, ad audience gating and offshore licence note (no notice version change)",
+  "detail": "Review: the owner states 1xBet is permitted to operate in South Africa; no South African provincial licence is recorded and the product does not claim one. Evidence of the authorisation is needed.",
+  "priority": "medium"
+ },
+ {
+  "title": "2026-12-04, payments on sale and PayFast fix (Terms 2026-12-04-r29-payments-on-sale)",
+  "detail": "Review: (1) R99 monthly billing and credit sales before the AI features that use them open: confirm disclosure is sufficient and what refund applies; (2) Annual Pass wording; (3) any member charged before this fix without receiving credits or Pro.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-12-04, betslip converter paid access from 14 December (Terms 2026-12-04-r28-betslip-paid-access)",
+  "detail": "Review: (1) a feature free until 13 December becomes paid: confirm notice to members is sufficient; (2) Annual Pass buyers get the same 10 reads a day, outside the 40 a month fair-use cap; (3) a Pro member past 10 reads cannot buy more with credits that day; (4) confirm the refunds wording.",
+  "priority": "medium"
+ },
+ {
+  "title": "2026-12-04, betslip converter rate limits and unpaid Gemini disclosure (Privacy 2026-12-04-slip-converter)",
+  "detail": "Review: Google's terms for unpaid Gemini services allow use of content for product improvement and human review, and say not to submit personal information. Slip text is scrubbed but detection is not guaranteed, and the same paragraph says we never send personal data to AI services. Please decide whether the AI fallback needs explicit consent, a paid Gemini tier, or removal.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-12-04, push preference fix, Kickoff Quests merge, followed teams only (no notice version change)",
+  "detail": "Review: (1) carried-over follows are used for matchday notifications under the member's existing channel preferences and consents; confirm no further notice is needed; (2) the bookmaker preference quest still awards PuntPoints for naming a bookmaker already used (no link, no registration): confirm this is not read as incentivising sign-ups.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-30, go-live copy switch widened to the whole site (no notice version change)",
+  "detail": "Review: Terms still say Practice Mode is \"open to Founding Members before launch\" and that Rewards \"can be redeemed from the launch on 1 December 2026; before then the Rewards page shows a preview\". Both are now slightly out of date after go-live (Practice Mode stays open to Founding Members until the draw closes). Not changed here; please confirm the wording.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-30, pending Founding credits, WhatsApp as a planned Pro feature, release dates on /roadmap (no notice version change)",
+  "detail": "Review: (1) WhatsApp notifications are a promise of a future Pro feature: before they go live, Privacy needs a WhatsApp/processor row, a separate opt-in consent record and a Terms line; (2) confirm \"pending\" wording is accurate for credits that are already granted but not yet usable.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-28, league logos on match cards and first-sign-up product tour (no notice version change)",
+  "detail": "Review: (1) confirm the footer wording is sufficient; league and competition names and logos are third-party trademarks used to identify competitions, not to imply endorsement: confirm the wording of the disclaimer and whether any league requires a licence for logo use; (2) confirm the tour flag sits under Essential in /cookies; (3) confirm the slip converter prompt carries no gambling promotion (it links to an in-product tool and has no partner link).",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-28, Tipster Support (Terms r26, Privacy 2026-11-28-tipster-support)",
+  "detail": "Review: (1) points move between members in exchange for access to another member's picks: confirm this stays a loyalty-scheme feature (points never purchasable or cashable) and is not a paid tipping service or gambling under the National Gambling Act 7 of 2004 or provincial law; (2) whether paid tips need extra disclosure under the Consumer Protection Act (we state copied picks are opinion, not advice, and the charge does not depend on the result); (3) Pro-linked fee and limits; (4) the no-refund-for-current-period rule when a supporter stops a weekly or monthly plan; (5) identity verification as an eligibility gate; (6) retention of support records while the account is open.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-28, bookmaker profiles, member reviews and affiliate sign-up links (Privacy 2026-11-28-bookmaker-reviews)",
+  "detail": "Review: (1) whether Puntr may promote 1xBet at all: CLAUDE.md requires a recorded provincial licence check before a bookmaker goes live, 1xBet holds only a Curaçao licence, and the National Gambling Act prohibits offering or advertising unlicensed interactive gambling to South Africans; the owner recorded it as \"permitted to operate in South Africa\" in the Affiliates tab, which we could not verify. (2) Consent as the lawful basis for public reviews, moderation (hide) and the defamation risk of member comments about named operators. (3) The Affiliate disclosure says ads are not shown to members who are on a break; Puntr has no in-product break flag yet, so neither the existing partner banner nor the new profile link can check it. (4) Payment and popularity data come from third-party review sites and Semrush estimates; confirm the attribution wording.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-28, referral FAQ aligned with recurring Pro commission (no notice version change)",
+  "detail": "Review: the programme agreement itself (tiers, thresholds, payout timing and tax treatment, clawback on refunds or chargebacks) is still pending. Until it is approved, copy must not state rates beyond \"10–30% recurring\" or payout dates.",
+  "priority": "medium"
+ },
+ {
+  "title": "2026-11-28, context-aware Discover and homepage (Privacy choices r3)",
+  "detail": "Review: confirm on-device personalisation storage can sit under Essential (it is not sent anywhere and is not used for analytics or advertising) rather than behind a consent toggle.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-28, team crests sourced from SofaScore (no notice version change)",
+  "detail": "Review: (1) whether SofaScore's terms allow automated retrieval and reuse of their crest images, or whether a licence or attribution is needed; (2) club crests are trademarks: confirm identification-only use next to fixtures and tables is acceptable, and whether a trademark notice belongs in the Terms.",
+  "priority": "medium"
+ },
+ {
+  "title": "2026-11-28, Team directory follows (Privacy 2026-11-28-team-follows)",
+  "detail": "Review: confirm consent as the lawful basis for follows, the public anonymous follower count, admin aggregate analytics, retention of the follow log while the account is open, and the Afrikaans wording.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-27, simpler sign-up flow (no notice version change)",
+  "detail": "Review: confirm that a continue-means-agree line at the email step plus the profile-step checkboxes is sufficient age attestation and Terms acceptance.",
+  "priority": "medium"
+ },
+ {
+  "title": "2026-11-22, Terms operator name consistency (Terms r23)",
+  "detail": "Review: counsel to confirm the operator is consistently identified as the contracting party",
+  "priority": "medium"
+ },
+ {
+  "title": "2026-11-22, Gravitas operator disclosure and new-signup support alerts (Terms r22, Privacy r20)",
+  "detail": "Review: confirm the contracting-party and POPIA responsible-party wording, Information",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-23, internal synthetic QA telemetry (no public legal text changed)",
+  "detail": "No public Privacy or Terms wording changed because this is an internal QA-only dataset and does not collect real member activity.: confirm this internal operational telemetry and use of the existing Parallel processor do not require a public notice amendment under POPIA or the existing processor disclosure.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-14, Puntr Pro recurring billing (PR: feat/puntr-pro-billing), built OFF, no page changed yet",
+  "detail": "Copy to publish before switching on: /terms (auto-renewal monthly until cancelled; how to | adding a limit after the pass was sold (4 holders; the limit starts with Pro on 1 Dec, and",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-14, Fixtures surfacing and season results backfill (PR: feat/fixtures-and-history), no page changed",
+  "detail": "Review: showing third-party match scores with the source domain named (factual data, no",
+  "priority": "medium"
+ },
+ {
+  "title": "2026-11-14, Favourites and member Matchday card (PR: feat/matchday-favourites), Privacy r17",
+  "detail": "Review: consent as the basis for an optional personalisation setting; no profiling beyond",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-14, Afrikaans translations and Cookies page (PR: multi-language, Afrikaans)",
+  "detail": "Translated legal pages: Afrikaans versions of /terms, /privacy (both version 2026-11-13-r15), /cookies, /refunds, /affiliate-disclosure and /privacy/request, each with a notice: \"This is a translation of the English page. If the two differ, the English version applies.\" The English text is unchanged.: accuracy of the legal translations; whether the precedence notice is enough under the Consumer Protection Act's plain-language rules (s22) for an Afrikaans-speaking consumer; markers are carried over untranslated. | /cookies (English and Afrikaans): new essential cookie listed: puntr_lang_preview (30 days), set only when an admin previews a language in review. No new notice_versions row: it is an essential, admin-only cookie and does not change what visitors consent to.: confirm no tracking-notice version bump is needed.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-13, Privacy and Terms r15 (PR: no rewarded social follows; reward funding)",
+  "detail": "Review: WhatsApp (Meta) group joins still earn points; confirm WhatsApp's business/community terms allow this.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-13, no legal page text changed (PR: motion, preloader, light/dark mode)",
+  "detail": "Storage: the theme choice is kept in the browser's localStorage (puntr-theme) and \"preloader shown\" in sessionStorage (puntr-preloaded). Both are strictly necessary/functional preferences, never sent to Puntr or anyone else.: whether /cookies (Privacy choices) should list these two browser storage keys under functional storage.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-13, Privacy and Terms r14 (PR: onboarding quests and profile completion)",
+  "detail": "Review: (1) POPIA s11 and the Consumer Protection Act on giving points for turning on marketing email and WhatsApp/SMS: consent must stay voluntary and specific, which is why points are kept if consent is withdrawn; (2) points for social follows/likes and the platforms' own promotion rules (Meta, X and TikTok restrict incentivised likes/follows in some cases); (3) \"install the app\" and \"push on\" are reported by the member's device and can't be fully proven; (4) 90-day retention for social usernames.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-13, Privacy and Terms r13 (PR: rewards catalogue)",
+  "detail": "Review: (1) OTT is a third-party brand: use of the name and whether a reseller/partner agreement is needed before listing; (2) club scarves/jerseys and match tickets use club and league marks, and PSL ticket resale/transfer rules; (3) Puntr funding rewards itself (CLAUDE.md said sponsors unless the owner decides otherwise; the owner asked for this catalogue on 13 Nov): any Consumer Protection Act promotional-competition or loyalty-programme rules; (4) the 12-month retention for delivery details.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-13, no legal page text changed (PR: real team badges)",
+  "detail": "Review: (1) displaying club crests (trademarks) next to fixtures, predictions and results as nominative/identifying use, including whether any league or club (e.g. PSL, Premier League) restricts crest use by prediction or tipster sites; (2) crests copied from Wikipedia are usually non-free logos there (used on Wikipedia under fair use), so Wikipedia is a source, not a licence.",
+  "priority": "medium"
+ },
+ {
+  "title": "2026-11-13, no legal page text changed (PR: Annual Pass bank transfers)",
+  "detail": "Review: whether /privacy should name \"bank transfer details you send us for the Annual Pass\" in the payments row (today it names PayFast only). Terms, Privacy choices, Affiliate disclosure and Refunds: not changed.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-13, Privacy and Terms r12 (PR: platform controls, wallet, newsroom desk)",
+  "detail": "Review: (1) PuntPoints transfers between members: points can buy betting vouchers, so transfers may move gambling-promotion value between people; limits, holds and the ban on referral-point transfers are meant to stop farming; (2) whether a transferable loyalty point raises any stored-value or e-money question (no cash in or out exists); (3) keeping transfer records and the admin log after deletion; (4) wording of warnings, suspensions and paused features in Terms; (5) the AI label on articles; (6) admin messages by email: service notices go to everyone, marketing only to members who opted in.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-13, no legal page text changed (PR: competition scoring and points leaderboards)",
+  "detail": "Review: (1) whether Terms should describe competition points and how a corrected result re-scores a pick; (2) whether the Privacy table should list the derived score next to picks; (3) if a prize is ever attached to this leaderboard it becomes a promotional competition and needs rules first.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-13, no legal page text changed (PR: PFIE fixtures provider)",
+  "detail": "Review: (1) fixture lists and scores are facts, but they are read from third-party sites, some of whose terms restrict automated reading; the engine stores short quotes and page hashes as evidence and does not republish page text; (2) whether Terms should say how results are verified and that a result can be corrected.",
+  "priority": "medium"
+ },
+ {
+  "title": "2026-11-13, no legal page text changed (PR: content engine foundation)",
+  "detail": "Review before switching on: (1) whether Privacy should name the three services even though no personal data goes to them; (2) the label on AI-written articles (proposed: \"Written with AI assistance, checked against the sources listed\"); (3) reuse of facts from third-party news pages with attribution and links: the engine stores short supporting quotes for checking and shows source links, it does not republish source text; (4) Google's free tier may use submitted content to improve its products.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-11, no legal page text changed (PR: Annual Pass expiry notice, Practice Mode feedback email)",
+  "detail": "Review: (1) the R500 OTT voucher draw is a promotional competition (CPA s36 and the CPA regulations). The /feedback page says the draw rules, closing date and how the winner is chosen and told \"will be published on this page\"; they are NOT published yet and must be before this email is sent and before any winner is chosen. The email repeats that wording and does not claim the rules exist. (2) Whether Privacy should say we email a notice when an unpaid reservation lapses. (3) Practice Mode itself (practice points, demo rewards) needs its own legal review when it is built.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-11, no legal page text changed (PR: Annual Pass payment reminder email)",
+  "detail": "Review: whether Privacy should say we send a reminder about an unpaid reservation, and whether a lapsed hold should be described anywhere beyond the existing \"expires and the place is released\" wording.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-06 (explainer video, Tipster Support wording), no legal page text changed",
+  "detail": "Tipster Support copy (from #57) toned down to match the copy rules: \"monetise their knowledge\" and \"long winning streaks\" are replaced with \"recognise verified Tipsters with a consistent track record\", and every mention says it is planned, not available yet, that points have no cash value and that it never affects rankings. Review: the planned transfer of PuntPoints between members still needs Terms §6 and attorney sign-off before it is built .",
+  "priority": "medium"
+ },
+ {
+  "title": "2026-11-06, Privacy 2026-11-06-r10 (PR: account deletion erases member details; survey retention)",
+  "detail": "Review: lawful basis and purpose for keeping pseudonymised survey data after deletion, whether the free-text field needs a \"do not include personal information\" notice at the form, retention length for survey data (none set), and how the draw entry is handled for an anonymised member. Terms, Privacy choices, Affiliate disclosure and Refunds: reviewed, not changed.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-06, Privacy 2026-11-06-r9 (PR: X Ads Founding campaign tracking)",
+  "detail": "Privacy §4 Analytics row updated. Review: whether storing UTM tags with a consent-cookie ID needs any wording beyond the Analytics row ; the X Ads creatives say \"Free to join\", \"First 100\", \"18+\" and carry no profit claim. Terms, Privacy choices, Affiliate disclosure and Refunds: reviewed, not changed.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-06 (KYC), Terms 2026-11-06-r10 and Privacy 2026-11-06-r8 (PR: identity verification, manual phase)",
+  "detail": "Review: lawful basis for ID documents (legal obligation for gambling promotions vs legitimate interest), whether an ID document is special personal information under POPIA s26 (it isn't by itself, but it shows race on the green ID book; collecting it may still need care), the 30-day retention, admin access controls, and a breach plan for the bucket. Staff must never copy an ID number.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-06 (intel cards), no legal page text changed (PR: intelligence fixture cards, guest gate, mobile nav, sports pages)",
+  "detail": "No new data collected, stored, shared or sent. Review: whether the \"FOUNDING ACCESS • 100 SPOTS\" tag and the placeholder Confidence Score read as a promise before the model exists .",
+  "priority": "medium"
+ },
+ {
+  "title": "2026-11-06 (PayFast prep), Terms 2026-11-06-r9 and Privacy 2026-11-06-r7 (PR: Annual Pass payment onboarding, profile pictures)",
+  "detail": "Refunds page no longer says Puntr charges nothing: it covers the Founding Annual Pass and states statutory rights (CPA, ECTA cooling-off) are unaffected: whether a fixed refund window should be stated, and how a refund interacts with a pass that starts on 1 December. | Profile pictures: optional, compressed in the browser (512 px square, WebP), public on the member's profile and in the header; removable on /account. Privacy table and §4 updated: moderation of uploaded images and a takedown route.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-06 (later), Terms 2026-11-06-r8 and Privacy 2026-11-06-r6 (PR: welcome-cron fix, referral wording, confirm-before-sign-in)",
+  "detail": "Referral wording (owner, 6 Nov 2026): referrals are described as \"Earn up to 30% in bonus PuntPoints\" on qualifying purchases made by invited people, never cash. Roadmap, Terms §4 and the welcome email now say this and that PuntPoints are redeemable only for vouchers, sponsored rewards and perks. Still a plan: nothing is built or promised as available (is a purchase-linked bonus a commission or an inducement; qualifying-purchase terms before it opens).",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-06, Terms 2026-11-06-r7 and Privacy 2026-11-06-r5 (PR: Founding welcome email, Annual Pass offer)",
+  "detail": "Review: whether the reservation-before-payment wording and the 20-place limit are acceptable under the Consumer Protection Act and the ECT Act ; whether \"earn up to 30%\" on the roadmap reads as a profit or income claim, and whether referral payments on purchases need Terms and Affiliate-disclosure wording before launch ; the LIVE marker before launch day (soccer starts 1 December). Privacy choices, Affiliate disclosure and Refunds: reviewed, not changed (Refunds still says no paid products; revisit when checkout opens).",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-05, no legal page text changed (PR: Founding Member landing page and sitewide copy)",
+  "detail": "Review: whether \"Prove your worth\" and \"Get in early\" read as inducements under the advertising rules ; whether the 30-credit perk needs a fuller condition on /terms before credits launch. Terms, Privacy, Privacy choices, Affiliate disclosure and Refunds: reviewed, not changed.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-05, Privacy 2026-11-05-r4 (PR: launch date 1 December, Founding sign-ups from 2 November)",
+  "detail": "Review: whether \"Founding Member\" perks described before launch (numbered badge, 30 free Pay-As-You-Go credits a month for 3 months once they launch) need extra wording while credits are not on sale . Terms, Privacy choices, Affiliate disclosure and Refunds: reviewed, not changed.",
+  "priority": "high"
+ },
+ {
+  "title": "Open for counsel (carried forward)",
+  "detail": "Retention periods marked on /privacy.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-06: Pay-As-You-Go and Puntr Pro \"available at launch\" copy",
+  "detail": "Review: Terms still need a subscription clause and the Refunds page needs the credits and",
+  "priority": "medium"
+ },
+ {
+  "title": "2026-11-06: member survey, R500 OTT voucher draw, Newsroom, in-app notifications",
+  "detail": "Pages to update: /privacy data table (survey answers: purpose, retention, who sees them)",
+  "priority": "high"
+ },
+ {
+  "title": "6 Nov 2026: forms to support, member details, Founding-only survey, campaign email",
+  "detail": "Every public form now also writes to form_submissions and emails support@puntr.co.za. Contact form: name, email, subject, message. Privacy request: email and request type (details stay in the database). Survey: member number, rating, Annual Pass answer. Pages: /privacy (what we collect, who receives it) . | New private table member_details (first and last name, mobile, date of birth, province), optional, member and admins only, never on public profiles. Pages: /privacy . | Survey is for Founding Members only, stores structured answers and Annual Pass interest. R500 OTT voucher draw rules and closing date still to be published . | One-off marketing email about the Founding Member Annual Pass, sent only to people who opted in, with unsubscribe. Pages: /privacy, /refunds (Annual Pass is prepaid, no auto-renewal; checkout not live yet) .",
+  "priority": "high"
+ },
+ {
+  "title": "8 Nov 2026: rewritten Founding Member emails and support inbox alerts",
+  "detail": "Pages to check: /privacy (support inbox receives these alerts; survey comment now included in the alert), /affiliate-disclosure and /terms (referral wording stays \"coming soon\"). No legal page text changed in this PR.",
+  "priority": "high"
+ },
+ {
+  "title": "9 Nov 2026: Newsroom articles",
+  "detail": "Counsel should look at: the Annual Pass article (R299 once-off, R99/month comparison, \"saves R889\", no auto-renewal) and the roadmap article (\"not launching with\" list, PuntPoints never cash).",
+  "priority": "medium"
+ },
+ {
+  "title": "11 Nov 2026: Practice Mode and the R500 OTT voucher draw rules",
+  "detail": "Counsel should look at (owner says no review is needed; marked per project rules ): the draw is a promotional competition (Consumer Protection Act s36 and the National Gambling Act \"free-to-enter\" position); retention of practice data; the winner being published by username and Founding number.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-14: Logos/Branding admin and footer logo strip",
+  "detail": "Pages: none changed.: showing a regulator's or payment provider's logo can imply endorsement or a relationship; showing a bookmaker logo is an affiliate creative (Hollywoodbets terms: partner-issued, unaltered creatives only; no partner is Live yet). The admin tab warns about both. Counsel should confirm wording of the footer label (\"Regulators, payment and technology partners\") before any logo is activated.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-14: Endorsements admin and outreach emails",
+  "detail": "Pages: none changed. Business contact details of third-party organisations are stored.: whether /privacy should say Puntr keeps business contact details of organisations it corresponds with (POPIA covers named individuals at them); the opt-out line in B2B outreach (ECTA s45); sender identity \"Michael from Puntr\" / \"Puntr Partners\" for Puntr (Pty) Ltd.",
+  "priority": "high"
+ },
+ {
+  "title": "2026-11-14: Founding Annual Pass close date moved to 30 November 2026 (migration 20261114170000)",
+  "detail": "Counsel should look at: extending a stated offer period after it was published (members who saw \"16 November\"); the owner has decided this and the change only extends the period.",
+  "priority": "medium"
+ },
+ {
+  "title": "2026-11-14: PAYG credit packs through PayFast built (migration 20261114200000), switched off",
+  "detail": "Pages: none changed yet, because the product does not take payments yet. before the switch is turned on: /terms (purchase and credit terms), /privacy (PayFast as operator, payment records kept), /refunds (credits are not refundable as cash; unused credits and failed payments), /pricing (\"planned\" wording) and the Privacy choices page. Prices are shown in rand; Puntr is not VAT-registered.",
+  "priority": "high"
+ },
+ {
+  "title": "28 Nov 2026: Sponsored units, interstitial advertisements and ad-free Puntr Pro (migration 20261128300000)",
+  "detail": "Counsel should look at: whether full-screen gambling advertisements between page loads fit the provincial advertising rules and the NGB/ASA codes; the neutral default unit copy (\"Sign up at {partner}\", \"Set a budget before you play\", \"18+ only. New customers. T&Cs apply.\") when a partner has not supplied approved copy; 1xBet's licence position for South African placements (recorded in Admin > Affiliates as a Curaçao licence).",
+  "priority": "high"
+ },
+ {
+  "title": "29 Nov 2026: Homepage \"Watch the video\" now plays a YouTube Short (no migration)",
+  "detail": "Pages: /privacy section 6 (Google/YouTube named as a processor-style third party, only on click), /cookies (new \"Video (only when you press play)\" section), English and Afrikaans. \"Last updated\" and the notice_versions rows were not bumped in this PR.: whether clicking to play counts as consent for the YouTube player's storage, or whether a consent-record entry is wanted, and whether the notice version should be bumped (a notice_versions migration was left for the owner to approve).",
+  "priority": "high"
+ },
+ {
+  "title": "29 Nov 2026: R500 OTT voucher draw now closes 14 December 2026, winners announced 15 December (no migration)",
+  "detail": "(1) the close date moves EARLIER than the 31 December published on 28 Nov: counsel should confirm this is acceptable for entrants who relied on it. (2) The owner also described a second entry route (new members sign up and share a referral link on an Instagram/TikTok story; the most new members referred wins). It is NOT built and is NOT in the published rules, and the draw logic still admits only Founding Members with active Puntr Pro. Nothing here promises it. Before it is advertised, the rules, eligibility, fraud rules, tie-break and legal copy must be written and built. (3) Winner announcement date added to the rules.",
+  "priority": "high"
+ },
+ {
+  "title": "30 Nov 2026: Launch-day alignment: draw tracks, referral entry, founder credits, phases (migration 20261130200000, NOT yet applied)",
+  "detail": "(a) the definition of a qualified referral (new member, signed up with the link from go-live to 23:59 SAST 14 Dec, email confirmed, not banned or synthetic), the random tie-break and disqualification for fake or automated entries are product defaults, not owner-approved terms. (b) The referral track ranks entrants by sign-ups, a skill-free contest element: confirm it fits the Consumer Protection Act promotion rules and that no purchase is required. (c) Instagram, TikTok and Facebook promotion rules: no Facebook timeline sharing or tagging, and the \"not sponsored, endorsed or administered by\" line is on the rules and the entry form. (d) The launch-day email goes to every Founding Member whether or not they ticked marketing consent, as a message about their own membership; unsubscribes are honoured. (e) Founder credits have no stated expiry and no end date for the monthly grant. (f) Annual",
+  "priority": "high"
+ },
+ {
+  "title": "5 Dec 2026: Purchase receipts, pack names, preferred bookmaker, /tools (migrations 20261205140000 to 20261205143000)",
+  "detail": "(1) the non-refundable wording against ECT Act s42 and s44 and CPA s63; (2) that a receipt that is not a tax invoice is enough while Puntr is not VAT registered; (3) retention of receipts after account deletion; (4) the existing PuntPoints quest for setting a preferred bookmaker, which now covers every directory listing including offshore ones.",
+  "priority": "medium"
+ },
+ {
+  "title": "5 December 2026: pre-launch emails retired",
+  "detail": "The pre-launch email sequence, launch-day waves, waitlist invite and early-access welcome were removed and their schedules cancelled. Send and unsubscribe records are kept. No public legal page changed: nothing new is collected, sent or promised. whether any retention wording for the old send records should be shortened.",
+  "priority": "medium"
+ },
+ {
+  "title": "5 December 2026: Variable pick points and two new rewards (migration 20261205280000)",
+  "detail": "(1) Puntr, not a sponsor, funds both new rewards; (2) a points value set by Puntr's rating of a fixture, not by odds or result, in a loyalty scheme; (3) the new R10 voucher is priced at 300 points per rand against 450 for R20.",
+  "priority": "high"
+ },
+ {
+  "title": "5 December 2026: Betslip Builder moves to 7 December, in-app prompts",
+  "detail": "promoting a paid AI slip read next to the pick form, and the credit-balance wording in the prompt.",
+  "priority": "medium"
+ },
+ {
+  "title": "11 December 2026: Auto top-up built, switched off (migration 20261211170000)",
+  "detail": "Draft wording for that release: /terms \"Auto top-up\": opt-in, card only, you choose the pack, level and monthly limit, we charge your saved card when your credits fall below the level, up to your limit, you can pause or cancel any time, we pause it after two failed charges and during a break or exclusion; credit purchases are non-refundable except where the law requires it. /privacy: we store a PayFast card token (not card numbers), your auto top-up choices, the time you agreed and each automatic charge; PayFast processes the card. /refunds: automatic purchases follow the same credit rules; cancel before the next charge to avoid it. | (1) a recurring charge agreed by a ticked box and a stored timestamp (auto_topup_settings.consented_at) rather than a consent_records row, because that table's purposes do not cover payments; (2) ECT Act section 44 cooling-off and Consumer Protection Act pr",
+  "priority": "high"
+ },
+ {
+  "title": "13 December 2026: About page fixes, athletics removed from the sports list (migration 20261213171500)",
+  "detail": "nothing new; confirm the shorter sports list in Terms section 4.",
+  "priority": "medium"
+ },
+ {
+  "title": "13 December 2026: \"Discover\" renamed \"Matchday Hub\" in the cookies notice (wording only)",
+  "detail": "The Privacy choices (cookies) page now says \"the Matchday Hub and the homepage\" where it said \"Discover\". Nothing collected, stored or promised changed. (not yet approved)",
+  "priority": "high"
+ },
+ {
+  "title": "14 December 2026: Mini-Leagues and PuntPoints v2 (migrations 20261213220000, 20261213220100, 20261213220200)",
+  "detail": "(1) showing league mates a member's username, avatar and results (contract basis); (2) whether a league with no entry fee and no prize is outside the competition rules in CPA s36; (3) the change to how PuntPoints are earned, made without a notice period (existing balances kept).",
+  "priority": "medium"
+ },
+ {
+  "title": "14 December 2026: Mini-League weekly PuntPoints bonuses (migration 20261213230000)",
+  "detail": "(1) whether the weekly league bonus is a \"promotional competition\" under CPA s36 (we think not: no prize beyond loyalty points); (2) the planned monthly OTT voucher giveaway (up to R250, funded by Puntr) is NOT live and needs your sign-off first; see claude/mini-leagues-monthly-giveaway-brief-2026-12-14.md in the project.",
+  "priority": "high"
+ },
+ {
+  "title": "15 December 2026 — Festive League pop-up, homepage card and pop-up controls (migrations 20261215020000, 20261215030000)",
+  "detail": "Pages: /privacy and /cookies describe the frequency-cap storage as essential, not tracking. confirm no consent is needed for it and that the anonymous counts need no notice change.",
+  "priority": "high"
+ }
+]
