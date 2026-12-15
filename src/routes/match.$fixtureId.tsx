@@ -17,6 +17,7 @@ import { PuntPicksPrompt } from "@/components/puntpicks/puntpicks-prompt";
 import { getPuntPicksAssisted } from "@/lib/puntpicks.functions";
 import { BuilderPrompt } from "@/components/slips/builder-prompt";
 import { FirstPickCoach } from "@/components/first-pick-coach";
+import { FestiveJoinCard } from "@/components/growth/festive-join-card";
 import { MatchDuels } from "@/components/duels/match-duels";
 import { AnalyticsDrawer, puntAiMatchOf } from "@/components/match/analytics-drawer";
 import { CompetitionBadge } from "@/components/match/competition-badge";
@@ -171,7 +172,13 @@ function Match() {
               {tc(`sport.${fixture.sport}`)}
             </span>
           </span>
-          <KickoffPill kickoff={fixture.kickoff_at} status={fixture.status} fixtureId={fixture.id} home={fixture.home} away={fixture.away} />
+          <KickoffPill
+            kickoff={fixture.kickoff_at}
+            status={fixture.status}
+            fixtureId={fixture.id}
+            home={fixture.home}
+            away={fixture.away}
+          />
         </div>
         {/* One heading for the page; the two team names are parts of it. */}
         <h1 className="mt-5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 text-base leading-tight sm:text-2xl">
@@ -273,6 +280,7 @@ function Match() {
             Date.parse(fixture.kickoff_at) > Date.now() + 5 * 60_000
           }
         />
+        <FestiveJoinCard placement="match" className="mb-4" />
         <FirstPickCoach
           open={fixture.status === "scheduled" && Date.parse(fixture.kickoff_at) > Date.now()}
         />

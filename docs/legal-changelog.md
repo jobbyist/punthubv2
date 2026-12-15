@@ -1041,3 +1041,10 @@ The pre-launch email sequence, launch-day waves, waitlist invite and early-acces
 - What changed (owner, 15 Dec 2026): the top 10 on the weekly leaderboard (10 settled picks needed) earn PuntPoints each week: 1st +100, 2nd +60, 3rd +40, 4th to 10th +20, +10 for a second week running in the top 10. Weekly cap 500 (double in the festive weeks starting 14, 21 and 28 Dec). PuntPoints only, never cash. A new table `weekly_top_bonus_runs` records week, member, rank and points (no new personal data). Shown on `/leaderboards` (EN and AF); `/terms` already describes PuntPoints as non-cash loyalty points.
 - Admin: every item in this changelog flagged for the attorney is now in Admin > Mini-Leagues & Growth > Attorney reviews, with status, due date, counsel notes and a CSV export.
 - `[attorney review]`: whether a weekly points reward for leaderboard rank is outside CPA s36 (loyalty points, no cash, no entry fee); the board ranks by settled-pick units, so confirm that ranking does not imply profit.
+
+## 15 December 2026 (addendum): Festive League join card and Release control (no page changes)
+
+- **What changed:** a "Join the Festive League" card shows after a pick and on the fixtures, match and Discover pages. Joining uses the existing `join_league` function and shares nothing new. New analytics events (`festive_card_shown`, `festive_card_clicked`, `festive_card_dismissed`, `festive_share_clicked`) only fire after Analytics consent. The WhatsApp share text carries only the league name and invite link. The card shows giveaway wording only while the giveaway is open (counsel approved the giveaway on 15 Dec).
+- **Admin only:** Release control (health counts and a comms calendar, table `release_comms`) holds no member data beyond counts.
+- **Pages:** `/terms`, `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure` and `notice_versions`: nothing needed.
+- **Open item `[attorney review]`:** the R500 OTT voucher draw closed on 14 Dec with no valid entries. If the owner extends it, the published rules and Terms date need counsel's approval first.

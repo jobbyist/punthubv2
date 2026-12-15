@@ -1,4 +1,5 @@
 import { BuilderPrompt } from "@/components/slips/builder-prompt";
+import { FestiveJoinCard } from "@/components/growth/festive-join-card";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "motion/react";
 import { ArrowRight, LayoutGrid, List, Search, X, Radar } from "lucide-react";
@@ -308,6 +309,8 @@ function Fixtures() {
   return (
     <AppShell showAffiliateBanner={false}>
       <PageHeading art="pitch" title={t("title")} subtitle={t("subtitle")} />
+
+      <FestiveJoinCard placement="fixtures" className="mb-6" />
 
       <div className="mb-6 flex flex-wrap items-center gap-2 text-xs">
         <span className="rounded-full bg-ink px-3 py-1.5 font-semibold text-ink-foreground tnum">
@@ -665,7 +668,14 @@ function ListRow({
         ))}
       </Link>
       <div className="flex flex-col items-end gap-1.5">
-        <KickoffPill kickoff={f.kickoff_at} status={f.status} fixtureId={f.id} home={f.home} away={f.away} className="hidden md:inline-flex" />
+        <KickoffPill
+          kickoff={f.kickoff_at}
+          status={f.status}
+          fixtureId={f.id}
+          home={f.home}
+          away={f.away}
+          className="hidden md:inline-flex"
+        />
         <button
           type="button"
           onClick={() => setOpen(true)}

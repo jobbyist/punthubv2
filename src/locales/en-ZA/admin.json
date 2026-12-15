@@ -65,7 +65,8 @@
     "emails": "Emails",
     "puntAi": "PUNT AI",
     "growth": "Mini-Leagues & Growth",
-    "popups": "Pop-ups"
+    "popups": "Pop-ups",
+    "release": "Release control"
   },
   "settle": {
     "title": "Settlement",
@@ -1339,5 +1340,66 @@
     "reset": "Reset pop-up history in this browser",
     "resetHint": "Use it to preview a pop-up again. It only clears your own browser.",
     "resetDone": "Pop-up history cleared in this browser."
+  },
+  "release": {
+    "title": "Release control",
+    "intro": "Today's health, and the comms still to go out for each release. Nothing here sends anything: pop-ups, emails and Newsroom articles are activated from their own tabs.",
+    "refresh": "Refresh",
+    "healthFailed": "Could not load the health read-out.",
+    "calendarFailed": "Could not load the comms calendar.",
+    "saved": "Saved",
+    "save": "Save",
+    "notes": "Notes",
+    "status": "Status",
+    "when": "Planned for",
+    "health": {
+      "signups": "Sign-ups, 24 hours",
+      "signupsHint": "{{count}} in the last 7 days",
+      "wap": "Weekly active predictors",
+      "wapHint": "Members who posted a pick in the last 7 days",
+      "picks": "Picks posted, 24 hours",
+      "failedJobs": "Failed scheduled jobs, 24 hours",
+      "resend": "Resend emails today",
+      "brevo": "Brevo emails today",
+      "legal": "Attorney reviews open",
+      "legalHint": "{{count}} past their due date",
+      "popups": "Pop-ups on",
+      "masterOn": "Master switch on",
+      "masterOff": "Master switch OFF: no pop-ups show",
+      "tasks": "Platform tasks open",
+      "tasksHint": "{{count}} blocked"
+    },
+    "links": {
+      "emails": "Emails",
+      "notifications": "Notifications",
+      "newsroom": "Newsroom",
+      "popups": "Pop-ups",
+      "growth": "Attorney reviews and growth",
+      "platformUpdates": "Platform Updates"
+    },
+    "channel": {
+      "popup": "Pop-up",
+      "email": "Email",
+      "newsroom": "Newsroom",
+      "legal": "Legal",
+      "social": "Social"
+    },
+    "statuses": {
+      "todo": "To do",
+      "ready": "Ready",
+      "scheduled": "Scheduled",
+      "sent": "Sent",
+      "skipped": "Skipped"
+    },
+    "calendar": {
+      "title": "Comms calendar",
+      "body": "One row per pop-up, email, Newsroom article or legal step a release needs. Emails need an approved screenshot before they are sent."
+    },
+    "add": {
+      "release": "Release name",
+      "channel": "Channel",
+      "title": "What needs to go out",
+      "cta": "Add"
+    }
   }
 }

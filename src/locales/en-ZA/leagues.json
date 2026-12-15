@@ -122,7 +122,25 @@
     "giveawayTitle": "Win a Puntr-funded OTT voucher, up to {{cap}}, every month",
     "giveawayBody": "Free entry for verified members. Bigger leagues earn more entries (up to 3). 18+ · T&Cs apply.",
     "giveawayCta": "See how entries work",
-    "giveawayLine": "Monthly giveaway: a Puntr-funded OTT voucher, up to {{cap}}. Free entry for verified members. 18+ · T&Cs apply."
+    "giveawayLine": "Monthly giveaway: a Puntr-funded OTT voucher, up to {{cap}}. Free entry for verified members. 18+ · T&Cs apply.",
+    "join": {
+      "kicker": "Festive League · Free to play",
+      "title": {
+        "after_pick": "Pick locked in. Now play it against everyone.",
+        "fixtures": "Take your picks into the Festive League",
+        "match": "Make this pick count in the Festive League",
+        "discover": "The Festive League is open"
+      },
+      "body": "One tap to join the public league, 26 December to 7 January. Same picks, a bigger table.",
+      "cta": "Join the Festive League",
+      "ctaSignedOut": "Sign up and join",
+      "how": "How Mini-Leagues work",
+      "dismiss": "Hide this card",
+      "joinedTitle": "You're in the Festive League",
+      "joinedBody": "Your picks now count on the table. Share the link so your mates can play you.",
+      "share": "Share on WhatsApp",
+      "view": "See the table"
+    }
   },
   "giveaway": {
     "intro": "Make at least {{picks}} settled picks in the month, inside a league with 4 or more qualifying members, and verify your identity to be entered.",

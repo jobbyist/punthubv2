@@ -23,6 +23,7 @@ import { ActionLogTab, AnalyticsTab, SystemTab } from "@/components/admin/system
 import { TeamFollowsPanel } from "@/components/admin/team-follows-admin";
 import { GrowthTab } from "@/components/admin/growth-admin";
 import { PopupsTab } from "@/components/admin/popups-admin";
+import { ReleaseControlTab } from "@/components/admin/release-control-admin";
 import { PracticeDrawTab } from "@/components/admin/practice-draw-admin";
 import { NotificationBanner } from "@/components/admin/launch-panel";
 import { SyntheticExperimentTab } from "@/components/admin/synthetic-experiment-admin";
@@ -58,6 +59,7 @@ const TAB_GROUPS = [
     label: "Overview",
     items: [
       "system",
+      "release",
       "serviceStatus",
       "analytics",
       "apiUsage",
@@ -381,6 +383,9 @@ function Admin() {
                   </TabsContent>
                   <TabsContent value="popups" className="mt-0">
                     <PopupsTab />
+                  </TabsContent>
+                  <TabsContent value="release" className="mt-0">
+                    <ReleaseControlTab onOpenTab={setTab} />
                   </TabsContent>
                   <TabsContent value="draw" className="mt-0">
                     <PracticeDrawTab />
