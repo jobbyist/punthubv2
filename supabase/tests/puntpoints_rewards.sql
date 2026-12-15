@@ -261,7 +261,7 @@ end $$;
 -- 8. A verified one-time quest can never pay twice, even when its award function is called again.
 insert into public.quests (code, title, description, category, verification, points, active, coming_soon, rewarded)
 values ('test_idempotency', 'Idempotency test', 'Test that one-time awards are idempotent.', 'account', 'auto', 77, true, false, true);
-do $
+do $quest_idempotency$
 declare v_first integer; v_second integer; v_n integer; v_awarded integer;
 begin
   v_first := public.quest_award((select id from t_u where n = 2), 'test_idempotency', null);
@@ -275,7 +275,7 @@ begin
     raise exception 'ASSERT FAILED: one-time quest idempotency failed (first %, second %, ledger rows %, progress points %)',
       v_first, v_second, v_n, v_awarded;
   end if;
-end $;
+end $quest_idempotency$;
 
 select 'puntpoints_rewards: all assertions passed' as result;
 rollback;
