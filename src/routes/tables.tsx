@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { RequireAuth } from "@/components/require-auth";
 import { AlertTriangle } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -40,7 +41,11 @@ export const Route = createFileRoute("/tables")({
       ],
     };
   },
-  component: Standings,
+  component: () => (
+    <RequireAuth>
+      <Standings />
+    </RequireAuth>
+  ),
 });
 
 function Standings() {
