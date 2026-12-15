@@ -1,3 +1,7 @@
+## 15 December 2026 — Fix: Mini-Leagues page error
+
+- `/leagues` showed "Something went wrong" because members had no read permission on the leagues tables. Migration `20261215010000_leagues_member_read_grants.sql` (applied) restores it; row-level security still shows each member only their own leagues.
+
 ## 14 December 2026 — Fix: admin 180-day plan, attorney reviews and giveaway tabs
 
 - The growth hub tables had no table privileges, so those three tabs failed to load. Migration `20261214040000_admin_growth_hub_grants.sql` (applied) grants admin read/write (RLS still admin-only) and removes the default truncate grants.
