@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { RequireAuth } from "@/components/require-auth";
 import { useTranslation } from "react-i18next";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Activity, CalendarClock } from "lucide-react";
@@ -24,7 +25,11 @@ export const Route = createFileRoute("/live-scores")({
       ],
     };
   },
-  component: LiveScoresPage,
+  component: () => (
+    <RequireAuth>
+      <LiveScoresPage />
+    </RequireAuth>
+  ),
 });
 
 function LiveScoresPage() {
