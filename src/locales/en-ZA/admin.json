@@ -228,7 +228,7 @@
     },
     "rules": {
       "title": "Earning rules",
-      "body": "Points reward activity, never results. A blank cap means no cap. Each rule needs its own Active tick.",
+      "body": "Points reward eligible activity and correct picks. A blank cap means no cap. Each rule needs its own Active tick.",
       "points": "Points",
       "day": "Max a day",
       "month": "Max a month",

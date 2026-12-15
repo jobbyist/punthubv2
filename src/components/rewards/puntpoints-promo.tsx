@@ -6,8 +6,8 @@ import { PuntPointsLogo } from "@/components/rewards/puntpoints-logo";
 import { cn } from "@/lib/utils";
 
 /**
- * The PuntPoints feature banner for the homepage, Matchday Hub and rewards pages. A loyalty scheme: points reward
- * activity, never results, are redeemed only for vouchers, sponsored rewards and perks, and have no cash value.
+ * The PuntPoints feature banner for the homepage, Matchday Hub and rewards pages. Points reward eligible activity and
+ * correct picks; they can be redeemed for vouchers, sponsored rewards and perks, and have no cash value.
  * No bookmaker link and no sponsored unit here.
  */
 export function PuntPointsPromo({ className, compact = false }: { className?: string; compact?: boolean }) {
