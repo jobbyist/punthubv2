@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import "@/components/punt-feature-experience.css";
 import { BrainCircuit } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -13,7 +14,7 @@ export function PuntAiPromo({ learnMore = true, compact = false }: { learnMore?:
   if (!available) return null;
   if (compact) {
     return (
-      <section className="group relative flex min-h-[278px] flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_18px_45px_-24px_rgba(0,220,110,0.45)] sm:p-6">
+      <section className="punt-ai-promo-card group relative flex min-h-[278px] flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_18px_45px_-24px_rgba(0,220,110,0.45)] sm:p-6">
         <div className="pointer-events-none absolute -right-10 -top-10 size-36 rounded-full bg-primary/10 blur-3xl transition-colors group-hover:bg-primary/20" />
         <div className="relative flex items-center justify-between gap-3">
           <PuntAiLogo />
@@ -37,7 +38,7 @@ export function PuntAiPromo({ learnMore = true, compact = false }: { learnMore?:
     );
   }
   return (
-    <section className="relative overflow-hidden bg-ink p-5 text-ink-foreground sm:p-8">
+    <section className="punt-ai-promo-card relative overflow-hidden rounded-2xl border border-border/60 bg-ink p-5 text-ink-foreground shadow-[0_18px_55px_-38px_rgba(0,220,110,0.5)] sm:p-8">
       <svg
         viewBox="0 0 200 200"
         className="pointer-events-none absolute -right-12 -top-10 size-56 text-primary opacity-30"

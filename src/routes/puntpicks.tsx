@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import "@/components/punt-feature-experience.css";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -79,7 +80,14 @@ function PuntPicksPage() {
 
   return (
     <AppShell>
-      <PageHeading title={t("title")} subtitle={t("lead")} />
+      <div className="puntpicks-experience">
+      <div className="puntpicks-hero">
+        <PageHeading title={t("title")} subtitle={t("lead")} eyebrow="PUNTR PICKS STUDIO" />
+        <div className="puntpicks-hero-mark" aria-hidden="true">
+          <span className="puntpicks-hero-orb" />
+          <span className="puntpicks-hero-orb puntpicks-hero-orb-secondary" />
+        </div>
+      </div>
       <div className="mt-6 space-y-6">
         {status === null && <p className="text-sm text-muted-foreground">{t("loading")}</p>}
         {status?.state === "signed_out" && (
@@ -124,6 +132,7 @@ function PuntPicksPage() {
           </ul>
         </section>
         <RgNotice variant="compact" />
+      </div>
       </div>
     </AppShell>
   );
@@ -194,8 +203,7 @@ function Start({
   };
 
   return (
-    <section className="card-surface space-y-5 p-5" aria-labelledby="pp-start">
-      <h2 id="pp-start" className="text-lg">
+    <section className="card-surface space-y-5 p-5" aria-labelledby="pp-start">      <h2 id="pp-start" className="text-lg">
         {t("start.title")}
       </h2>
       <div role="radiogroup" aria-label={t("start.modeLabel")} className="grid gap-2 sm:grid-cols-3">
@@ -394,8 +402,7 @@ function Review({ runId, onDone }: { runId: string; onDone: () => void }) {
   };
 
   return (
-    <section className="space-y-4" aria-labelledby="pp-review">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <section className="space-y-4" aria-labelledby="pp-review">      <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="pp-review" className="text-lg">
           {t("review.title")}
         </h2>
