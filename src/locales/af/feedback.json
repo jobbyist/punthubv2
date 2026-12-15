@@ -1,17 +1,15 @@
 {
   "meta": {
-    "title": "Stigterslid-opname | Drie wenners van R500 OTT-bewyse | Puntr",
-    "description": "Vertel ons wat jy van Puntr wil hê, en lees die reëls van die trekking vir een van drie R500 OTT-bewyse.",
-    "ogTitle": "Stigterslid-opname: help om Puntr te vorm"
+    "title": "Terugvoer | Puntr",
+    "description": "Vertel ons wat jy van Puntr wil hê en meld enigiets wat nie reg is nie.",
+    "ogTitle": "Terugvoer: help vorm Puntr"
   },
   "eyebrow": "Stigterslid-opname",
   "title1": "Help om Puntr te vorm.",
-  "title2": "Drie wenners. Drie R500 OTT-bewyse.",
   "lead": "'n Paar vinnige vrae, een op 'n slag. Jou antwoorde bepaal wat ons volgende bou.",
   "signIn": "Teken aan om die stigterslid-opname te voltooi.",
   "signInCta": "Sluit gratis aan",
   "done": "Dankie. Jou terugvoer is ontvang.",
-  "doneDraw": "Jy neem deel aan die trekking vir een van drie R500 OTT-bewyse.",
   "already": "Jy het hierdie opname reeds voltooi. Dankie.",
   "q1": "Hoe sou jy Puntr tot dusver beoordeel?",
   "q1hint": "1 is swak, 5 is uitstekend",
@@ -34,9 +32,7 @@
     "good_value": "Goeie waarde",
     "unsure": "Nog nie seker nie"
   },
-  "draw": "Skryf my in vir die trekking van een van drie R500 OTT-bewyse",
   "contact": "Julle mag my oor my terugvoer kontak (opsioneel)",
-  "rules": "Een inskrywing per lid. Slegs 18+. Inskrywing geskied deur jou verwysingskakel op die Verwysingsblad. Bepalings en voorwaardes geld. Die volledige reëls is hieronder.",
   "privacy": "Ons gebruik jou antwoorde om Puntr te verbeter. Lees in ons Privaatheidsbeleid hoe ons jou data hanteer.",
   "submit": "Dien terugvoer in",
   "sending": "Stuur tans",
@@ -150,7 +146,7 @@
     "cta": "Sien die Jaarpas"
   },
   "drawRules": {
-    "title": "Trekking vir drie R500 OTT-bewyse: reëls",
+    "title": "Trekking vir drie R500 OTT-bewyse: gesluit",
     "items": [
       "Oop vir enigiemand van 18 of ouer met 'n Puntr-rekening, stigterslede ingesluit. Elke lid het een inskrywing.",
       "Om in te skryf, deel jou verwysingskakel op jou Instagram- en/of TikTok-storie en registreer jou inskrywing op die Verwysingsblad. Moenie op 'n Facebook-tydlyn deel of mense merk om in te skryf nie.",
@@ -162,6 +158,7 @@
       "Wenners word op 15 Desember 2026 op puntr.co.za en ons sosiale kanale aangekondig, slegs by gebruikersnaam.",
       "Ons kontak wenners per e-pos, of per foon indien 'n nommer verskaf is. As 'n wenner nie bereik kan word nie, kan ons 'n plaasvervanger kies.",
       "Puntr-spanlede en hul onmiddellike familie mag nie deelneem nie. Nie geborg, onderskryf of geadministreer deur Instagram, TikTok of Facebook nie. T&Cs geld. 18+. Hulplyn 0800 006 008."
-    ]
+    ],
+    "closed": "Hierdie trekking het om 23:59 SAST op 14 Desember 2026 gesluit sonder die drie geldige inskrywings wat nodig was, so dit is nie gehou nie. Geen wenners is gekies nie en geen pryse is toegeken nie. Dit sal nie weer oopgemaak word nie. Die reëls hieronder word as die gepubliseerde rekord bewaar."
   }
 }

@@ -1,17 +1,15 @@
 {
   "meta": {
-    "title": "Founding Member survey | Three R500 OTT voucher winners | Puntr",
-    "description": "Tell us what you want from Puntr, and read the rules of the draw for one of three R500 OTT vouchers.",
-    "ogTitle": "Founding Member survey: help shape Puntr"
+    "title": "Feedback | Puntr",
+    "description": "Tell us what you want from Puntr and report anything that is not right.",
+    "ogTitle": "Feedback: help shape Puntr"
   },
   "eyebrow": "Founding Member survey",
   "title1": "Help shape Puntr.",
-  "title2": "Three winners. Three R500 OTT vouchers.",
   "lead": "A few quick questions, one at a time. Your answers decide what we build next.",
   "signIn": "Sign in to take the Founding Member survey.",
   "signInCta": "Join free",
   "done": "Thank you. Your feedback has been received.",
-  "doneDraw": "You are entered into the draw for one of three R500 OTT vouchers.",
   "already": "You have already completed this survey. Thank you.",
   "q1": "How would you rate Puntr so far?",
   "q1hint": "1 is poor, 5 is excellent",
@@ -34,9 +32,7 @@
     "good_value": "Good value",
     "unsure": "Not sure yet"
   },
-  "draw": "Enter me into the draw for one of three R500 OTT vouchers",
   "contact": "You may contact me about my feedback (optional)",
-  "rules": "One entry per member. 18+ only. Entry is through your referral link on the Referrals page. T&Cs apply. Full draw rules are below.",
   "privacy": "We use your answers to improve Puntr. Read how we handle your data in our Privacy Policy.",
   "submit": "Submit feedback",
   "sending": "Sending",
@@ -150,7 +146,7 @@
     "cta": "See the Annual Pass"
   },
   "drawRules": {
-    "title": "Three R500 OTT voucher draw: rules",
+    "title": "Three R500 OTT voucher draw: closed",
     "items": [
       "Open to anyone aged 18 or older with a Puntr account, Founding Members included. Each member has one entry.",
       "To enter, share your referral link on your Instagram and/or TikTok story and register your entry on the Referrals page. Do not share on a Facebook timeline or tag people in order to enter.",
@@ -162,6 +158,7 @@
       "Winners are announced on puntr.co.za and our social channels on 15 December 2026, by username only.",
       "We contact winners by email, or by phone if they supplied a number. If a winner cannot be reached, we may select a replacement.",
       "Puntr team members and their immediate family cannot enter. Not sponsored, endorsed or administered by Instagram, TikTok or Facebook. T&Cs apply. 18+. Helpline 0800 006 008."
-    ]
+    ],
+    "closed": "This draw closed at 23:59 SAST on 14 December 2026 without the three valid entries it needed, so it did not run. No winners were chosen and no prizes were awarded. It will not be reopened. The rules below are kept as the published record."
   }
 }
