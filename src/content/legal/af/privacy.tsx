@@ -39,12 +39,6 @@ const PURPOSES: [string, string, string, string][] = [
     "Terwyl jou rekening oop is; geskrap wanneer jy jou rekening skrap",
   ],
   [
-    "Trekking: verwysingsinskrywing",
-    "Die Instagram- of TikTok-gebruikersnaam, of storie- of plasingskakel, wat jy aan ons gee (3 tot 300 karakters), watter platform jy gebruik het, wanneer jy ingeskryf het, en die aantal nuwe lede wat met jou verwysingskakel aangesluit het",
-    "Jou versoek (jy registreer die inskrywing self); ons wettige belang om inskrywings te kontroleer en bedrog te voorkom",
-    "Terwyl jou rekening oop is; geskrap wanneer jy jou rekening skrap. Wenners word slegs by gebruikersnaam aangekondig [attorney review]",
-  ],
-  [
     "Stigterslid-opname",
     "Jou antwoorde (graderings, wat jy verwag, mening oor pryse, belangstelling in die jaarpas, kommentaar in vrye teks), of jy aan die trekking wil deelneem, en of ons jou daaroor mag kontak",
     "Jou toestemming (die opname en trekking is opsioneel)",
@@ -262,8 +256,8 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 14 Desember 2026 (weergawe 2026-12-14-mini-leagues). Konsep wat
-          op hersiening deur 'n prokureur wag.
+          <strong>Laas bygewerk:</strong> 15 Desember 2026 (weergawe 2026-12-15-draw-retired).
+          Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 
         <section>
@@ -351,11 +345,11 @@ export function PrivacyAf() {
             4. Vroeë toegang, bekendstellingsboodskappe en bemarking
           </h2>
           <p>
-            Registrasie vir stigterslede en die vroeë-toegangslys het op 1 Desember 2026 gesluit,
-            en ons neem nie meer nuwe versoeke vir vroeë toegang nie. As jy voor daardie datum vir
-            vroeë toegang gevra het, hou ons jou naam, e-pos, opsionele telefoonnommer en
-            of jy bemarking gemerk het. Ons stuur 'n kort reeks e-posse rondom die bekendstelling:
-            een wanneer registrasie vir stigterslede oopmaak (2 November 2026) en, as jy nog nie
+            Registrasie vir stigterslede en die vroeë-toegangslys het op 1 Desember 2026 gesluit, en
+            ons neem nie meer nuwe versoeke vir vroeë toegang nie. As jy voor daardie datum vir
+            vroeë toegang gevra het, hou ons jou naam, e-pos, opsionele telefoonnommer en of jy
+            bemarking gemerk het. Ons stuur 'n kort reeks e-posse rondom die bekendstelling: een
+            wanneer registrasie vir stigterslede oopmaak (2 November 2026) en, as jy nog nie
             geregistreer het nie, tot twee herinneringe. Elke e-pos het 'n uitteken-skakel. Die
             herinneringe gaan slegs aan mense wat bemarking gemerk het. As jy ingeteken en 'n
             telefoonnommer gegee het, kan 'n persoon by Puntr jou ook 'n eenmalige
@@ -377,8 +371,8 @@ export function PrivacyAf() {
           <p className="mt-3">
             As jy as stigterslid aangesluit en bemarking gemerk het, het ons jou ook kort nadat jy
             geregistreer het een verwelkomings-e-pos van die stigter gestuur, en ons het aangeteken
-            dat dit gestuur is. As jy die beperkte Jaarpas opeis, stoor ons jou rekening-ID,
-            wanneer jy dit opgeëis het, hoe lank jou plek gehou word, en sodra jy betaal, die
+            dat dit gestuur is. As jy die beperkte Jaarpas opeis, stoor ons jou rekening-ID, wanneer
+            jy dit opgeëis het, hoe lank jou plek gehou word, en sodra jy betaal, die
             betaalverwysing, bedrag, status en datum. PayFast by Network ontvang jou
             betaalbesonderhede direk; ons sien of stoor nie jou volle kaart- of bankbesonderhede
             nie. As jy 'n Handelsmerkambassadeur-aansoek indien, stoor ons die besonderhede en
@@ -488,7 +482,12 @@ export function PrivacyAf() {
             reëls op jou plan, balans, keuses, gevolgde spanne en ons rekord van gebruikte krediete
             bepaal, nie deur 'n KI nie. As jy 'n wedstrydverslag ontsluit, teken ons aan watter
             wedstryd en wanneer; om dit te skryf stuur ons net die spanne, kompetisie en datum aan
-            Parallel (of die rugsteunskrywer), niks oor jou nie. As jy PuntPicks gebruik, teken ons elke lopie aan (watter wedstryde, Vinnig of Diep, en die krediete gebruik), elke konsep en of jy dit gesluit of oorgeslaan het; 'n gesluite konsep word aan die keuse gekoppel wat jy gemaak het, en so word die klein PuntPicks-etiket gewys. Diep-konsepte stuur net die spanne, kompetisie en datum aan Parallel, en die navorsing vir 'n wedstryd word een keer gestoor en tussen lede gedeel. [attorney review] 'n Kopie van die gesprek word ook
+            Parallel (of die rugsteunskrywer), niks oor jou nie. As jy PuntPicks gebruik, teken ons
+            elke lopie aan (watter wedstryde, Vinnig of Diep, en die krediete gebruik), elke konsep
+            en of jy dit gesluit of oorgeslaan het; 'n gesluite konsep word aan die keuse gekoppel
+            wat jy gemaak het, en so word die klein PuntPicks-etiket gewys. Diep-konsepte stuur net
+            die spanne, kompetisie en datum aan Parallel, en die navorsing vir 'n wedstryd word een
+            keer gestoor en tussen lede gedeel. [attorney review] 'n Kopie van die gesprek word ook
             in jou blaaier gehou. Ons kyk vir woorde wat op dobbelskade dui en antwoord dan met die
             hulplyn in plaas van 'n KI-antwoord. [attorney review]
           </p>

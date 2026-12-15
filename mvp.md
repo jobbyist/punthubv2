@@ -1070,4 +1070,4 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [ ] Release comms for the weekly bonus and the Festive League (pop-up, email, Newsroom): the owner activates and sends these manually from admin; the email needs an approved screenshot first. Tracked in Admin > Release control.
 - [x] Stage 2: `FestiveJoinCard` (one-tap join and WhatsApp share) after a pick and on the fixtures, match and Discover pages. Admin > Release control (migration `20261215080000`, applied): daily health card and comms calendar.
 - [ ] Stage 2 remainder: onboarding join step; feature-switch audit log.
-- [ ] Owner decision: extend or retire the R500 OTT draw (closed 14 Dec, 0 valid entries). Platform Updates task added (migration `20261215090000`).
+- [x] Owner decision (15 Dec): R500 OTT draw retired (closed 14 Dec, 0 valid entries, no draw run). Entry form, Practice card and Privacy row removed; Terms says retired (2026-12-15-draw-retired); Feedback keeps rules with a closed notice. Migration `20261215100000`.

@@ -24,7 +24,7 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 14 Desember 2026 (weergawe 2026-12-14-mini-leagues).
+            <strong>Laas bygewerk:</strong> 15 Desember 2026 (weergawe 2026-12-15-draw-retired).
             Konsep wat op hersiening deur 'n prokureur wag.
           </p>
 
@@ -146,12 +146,10 @@ export function TermsAf() {
               </li>
               <li>
                 'n R500 OTT-bewystrekking (drie wenners) wat om 23:59 SAST op 14 Desember 2026
-                sluit, met wenners wat op 15 Desember 2026 aangekondig word. Dit is oop vir alle
-                lede, stigterslede ingesluit, wat hul verwysingskakel op 'n Instagram- en/of
-                TikTok-storie deel en die inskrywing registreer. Drie wenners word gekies: die twee
-                lede met die meeste gekwalifiseerde verwysings en een wat ewekansig uit die ander
-                geldige inskrywings getrek word. Die volledige trekkingsreëls is op die
-                Terugvoer-bladsy [attorney review].
+                gesluit het. Volgens die reëls was minstens drie geldige inskrywings nodig; dit het
+                nie daardie getal gehaal nie, so geen trekking is gehou nie, geen wenners is gekies
+                nie en geen pryse is toegeken nie. Die trekking is uitgefaseer en sal nie weer
+                oopgemaak word nie [attorney review].
               </li>
               <li>Opvoedkundige inhoud en hulpbronne oor wed</li>
               <li>Skakels na gelisensieerde vennote, gemerk &quot;Advertensie&quot;</li>
@@ -259,11 +257,11 @@ export function TermsAf() {
             </p>
             <p className={P}>
               Mini-Ligas (vanaf 14 Desember 2026): lede van 18 jaar en ouer kan gratis, private
-              ligas van vriende begin of by aansluit, tot 3 op 'n slag, met tot 30 lede elk. 'n
-              Liga tel die voorspellings wat sy lede reeds maak: 3 punte vir elke korrekte
-              voorspelling en 1 meer vir 'n korrekte voorspelling teen 2.50 of hoër, en tel slegs
-              voorspellings wat voor afskop gemaak is. Jou liga sien jou gebruikersnaam, avatar en
-              ligauitslae, en jou voorspellings bly tot afskop daarvan versteek. 'n Kaptein kan die
+              ligas van vriende begin of by aansluit, tot 3 op 'n slag, met tot 30 lede elk. 'n Liga
+              tel die voorspellings wat sy lede reeds maak: 3 punte vir elke korrekte voorspelling
+              en 1 meer vir 'n korrekte voorspelling teen 2.50 of hoër, en tel slegs voorspellings
+              wat voor afskop gemaak is. Jou liga sien jou gebruikersnaam, avatar en ligauitslae, en
+              jou voorspellings bly tot afskop daarvan versteek. 'n Kaptein kan die
               uitnodigingskakel vervang en lede verwyder; jy kan enige tyd verlaat. Ligas is slegs
               vir egte lede (KI-profiele kan nie aansluit nie), het geen intreegeld, pryse of geld
               nie, en word vir rekeninge op 'n blaaskans gepouseer. Ons kan 'n liga of lid verwyder
@@ -470,14 +468,16 @@ export function TermsAf() {
               &apos;n sokkerkeuse opstel vir wedstryde wat jy kies (of Vandag se top 5, of lukrake
               komende wedstryde) uit aangetekende uitslae en, vir Diep-konsepte, aangehaalde
               navorsing. Die prys per wedstryd word gewys voordat jy dit laat loop, en jy betaal net
-              wanneer jou konsepte afgelewer is, nooit vir &apos;n mislukte lopie nie. Vir Puntr Pro-lede tel elke wedstryd wat opgestel word teen die billike-gebruik-limiet vir KI-aksies (40 per maand en 15 per dag); daarna word krediete gebruik.
-              &apos;n Konsep is nie &apos;n keuse nie: niks word geplaas tensy jy dit hersien, jou eie
-              kanse invoer en dit sluit nie, en &apos;n gesluite keuse volg dieselfde reëls,
-              afskopafsnypunt en permanente keuselogboek as enige ander keuse. Gesluite keuses dra
-              &apos;n klein &quot;PuntPicks&quot;-etiket, tel op die ranglyste soos ander keuses, en is
-              nie wedwenke of advies nie. Puntr plaas nooit weddenskappe nie. PuntPicks is tydens
-              &apos;n breek of selfuitsluiting gesluit en is vir lede wat bevestig het hulle is 18 of
-              ouer. [attorney review]
+              wanneer jou konsepte afgelewer is, nooit vir &apos;n mislukte lopie nie. Vir Puntr
+              Pro-lede tel elke wedstryd wat opgestel word teen die billike-gebruik-limiet vir
+              KI-aksies (40 per maand en 15 per dag); daarna word krediete gebruik. &apos;n Konsep
+              is nie &apos;n keuse nie: niks word geplaas tensy jy dit hersien, jou eie kanse invoer
+              en dit sluit nie, en &apos;n gesluite keuse volg dieselfde reëls, afskopafsnypunt en
+              permanente keuselogboek as enige ander keuse. Gesluite keuses dra &apos;n klein
+              &quot;PuntPicks&quot;-etiket, tel op die ranglyste soos ander keuses, en is nie
+              wedwenke of advies nie. Puntr plaas nooit weddenskappe nie. PuntPicks is tydens
+              &apos;n breek of selfuitsluiting gesluit en is vir lede wat bevestig het hulle is 18
+              of ouer. [attorney review]
             </p>
           </section>
 

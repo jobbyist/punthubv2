@@ -1,4 +1,3 @@
-import { GiveawayReferralEntry } from "@/components/giveaway-referral-entry";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -101,15 +100,15 @@ function ReferralsPage() {
         </p>
         <Link
           to="/brand-ambassadors"
-          onClick={() => trackEvent("referrals_programme_link_clicked", { destination: "brand_ambassadors" })}
+          onClick={() =>
+            trackEvent("referrals_programme_link_clicked", { destination: "brand_ambassadors" })
+          }
           className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4"
         >
           Interested in a wider partnership? Explore the Brand Ambassador Programme{" "}
           <ArrowRight className="size-4" />
         </Link>
       </section>
-
-      {isSignedIn ? <GiveawayReferralEntry /> : null}
 
       {isSignedIn && profile?.referral_code ? (
         <ReferralCard />

@@ -1048,3 +1048,10 @@ The pre-launch email sequence, launch-day waves, waitlist invite and early-acces
 - **Admin only:** Release control (health counts and a comms calendar, table `release_comms`) holds no member data beyond counts.
 - **Pages:** `/terms`, `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure` and `notice_versions`: nothing needed.
 - **Open item `[attorney review]`:** the R500 OTT voucher draw closed on 14 Dec with no valid entries. If the owner extends it, the published rules and Terms date need counsel's approval first.
+
+## 15 December 2026 (addendum 2): R500 OTT voucher draw retired (Terms and Privacy 2026-12-15-draw-retired) `[attorney review]`
+
+- **What changed (owner, 15 Dec 2026):** the R500 OTT voucher prize draw closed at 23:59 SAST on 14 Dec with no valid entries. Its published rules need at least three valid entries to run, so no draw was held, no winners were chosen and no prizes were awarded. The owner retired it so it does not clash with the Mini-Leagues giveaway. It will not be reopened.
+- **Product:** the entry form on `/referrals` and the card on `/practice` are removed. `/feedback` keeps the published rules with a notice that the draw is closed.
+- **Pages:** `/terms` (draw clause now says closed and retired; Last updated 15 Dec) and `/privacy` (row "Prize draw: referral entry" removed because it is no longer collected; Last updated 15 Dec), English and Afrikaans. `notice_versions` rows `terms` and `privacy` 2026-12-15-draw-retired. `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** (1) the wording that the draw "did not reach the number of entries its rules required"; (2) whether any notice to members is needed (there were no entrants); (3) the Founding Member survey still mentions an optional draw entry in its own copy and should be checked.

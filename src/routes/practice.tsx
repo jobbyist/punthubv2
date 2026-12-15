@@ -153,14 +153,6 @@ function Arena() {
 
       <DemoWalletCard nonce={tick} />
 
-      <section className="card-surface mt-6 p-5">
-        <h2 className="text-lg">{t("draw.title")}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">{t("draw.body")}</p>
-        <Button asChild className="mt-3">
-          <Link to="/referrals">{t("draw.cta")}</Link>
-        </Button>
-      </section>
-
       <Fixtures
         season={season.data}
         fixtures={fixtures.data ?? []}

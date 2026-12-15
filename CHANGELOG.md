@@ -466,3 +466,7 @@ Pending
 ## 15 December 2026 — Festive League entry points; admin Release control
 
 - "Join the Festive League" card with one-tap join and WhatsApp share, after a pick and on Fixtures, match and Discover pages. Admin > Release control shows daily health (sign-ups, active predictors, failed jobs, email allowance, pop-ups, attorney reviews, tasks) and a comms calendar. Migrations `20261215080000`, `20261215090000`.
+
+## 15 December 2026 — R500 OTT voucher draw retired
+
+- Closed 14 Dec with no valid entries, so no draw ran. Entry form removed from Referrals, card removed from Practice, Terms and Privacy updated (English and Afrikaans), Feedback keeps the rules with a closed notice. Migration `20261215100000`.

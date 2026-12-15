@@ -35,8 +35,8 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 14 December 2026 (version 2026-12-14-mini-leagues).
-            Draft pending attorney review.
+            <strong>Last Updated:</strong> 15 December 2026 (version 2026-12-15-draw-retired). Draft
+            pending attorney review.
           </p>
 
           <Separator className="my-6" />
@@ -112,8 +112,8 @@ function Terms() {
               <li>A page to check that a prediction has not been changed (/verify)</li>
               <li>
                 Founding Membership: sign-ups closed on 1 December 2026. Members who joined as
-                Founding Members keep their numbered Founding badge and the Founding Member
-                benefits in these Terms
+                Founding Members keep their numbered Founding badge and the Founding Member benefits
+                in these Terms
               </li>
               <li>
                 A limited Annual Pass offer: the first 20 members to reserve it before 31 December
@@ -146,12 +146,10 @@ function Terms() {
                 review: expiry and the end date of the monthly grant are not set].
               </li>
               <li>
-                A R500 OTT voucher prize draw (three winners) closing at 23:59 SAST on 14 December
-                2026, with winners announced on 15 December 2026. It is open to all members,
-                Founding Members included, who share their referral link on an Instagram and/or
-                TikTok story and register the entry. Three winners are chosen: the two members with
-                the most qualified referrals and one picked at random from the other valid entries.
-                The full draw rules are on the Feedback page [attorney review].
+                A R500 OTT voucher prize draw (three winners) that closed at 23:59 SAST on 14
+                December 2026. Its rules required at least three valid entries; it did not reach
+                that number, so no draw was run, no winners were chosen and no prizes were awarded.
+                The draw is retired and will not be reopened [attorney review].
               </li>
               <li>Educational content and betting resources</li>
               <li>Links to licensed partners, marked &quot;Ad&quot;</li>
@@ -457,13 +455,13 @@ function Terms() {
               football pick for fixtures you choose (or Today&apos;s top 5, or random upcoming
               fixtures) from recorded results and, for Deep drafts, cited research. Its price per
               fixture is shown before you run it, and you are charged only when your drafts are
-              delivered, never for a failed run. A draft is not a pick: nothing is placed unless
-              you review it, enter your own odds and lock it, and a locked pick follows the same
-              rules, kick-off cut-off and permanent pick log as any other pick. Locked picks carry a
-              small &quot;PuntPicks&quot; tag, count on the leaderboards like other picks, and are
-              not betting tips or advice. Puntr never places bets. PuntPicks is closed during a
-              break or self-exclusion and is for members who have confirmed they are 18 or older.
-              [attorney review]
+              delivered, never for a failed run. A draft is not a pick: nothing is placed unless you
+              review it, enter your own odds and lock it, and a locked pick follows the same rules,
+              kick-off cut-off and permanent pick log as any other pick. Locked picks carry a small
+              &quot;PuntPicks&quot; tag, count on the leaderboards like other picks, and are not
+              betting tips or advice. Puntr never places bets. PuntPicks is closed during a break or
+              self-exclusion and is for members who have confirmed they are 18 or older. [attorney
+              review]
             </p>
           </section>
 

@@ -55,12 +55,6 @@ const PURPOSES: [string, string, string, string][] = [
     "While your account is open; deleted when you delete your account",
   ],
   [
-    "Prize draw: referral entry",
-    "The Instagram or TikTok handle, or story or post link, you give us (3 to 300 characters), which platform you used, when you entered, and the number of new members who joined with your referral link",
-    "Your request (you register the entry yourself); our legitimate interest in checking entries and preventing fraud",
-    "While your account is open; deleted when you delete your account. Winners are announced by username only [attorney review]",
-  ],
-  [
     "Founding Member survey",
     "Your answers (ratings, what you expect, pricing view, Annual Pass interest, free-text comments), whether you want to enter the draw, and whether we may contact you about it",
     "Your consent (the survey and draw are optional)",
@@ -298,8 +292,8 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 14 December 2026 (version 2026-12-14-mini-leagues; live alerts row version 2026-12-13-live-alerts). Draft pending
-          attorney review.
+          <strong>Last updated:</strong> 15 December 2026 (version 2026-12-15-draw-retired; live
+          alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
         </p>
 
         <section>
@@ -388,14 +382,13 @@ function Privacy() {
           <p>
             Founding Member sign-ups and the early-access list closed on 1 December 2026, and we no
             longer take new early-access requests. If you asked for early access before then, we
-            hold your name, email, optional phone number and
-            whether you ticked marketing. We send a short series of emails around the launch: one
-            when Founding Member sign-ups open (2 November 2026) and, if you have not yet signed up,
-            up to two reminders. Every email has an unsubscribe link. The reminders go only to
-            people who ticked marketing. If you opted in and gave a phone number, a person at Puntr
-            may also send you a one-off launch message on WhatsApp or SMS from our own accounts.
-            Marketing is never a condition of joining and is off unless you tick it. You can change
-            your choice at any time on{" "}
+            hold your name, email, optional phone number and whether you ticked marketing. We send a
+            short series of emails around the launch: one when Founding Member sign-ups open (2
+            November 2026) and, if you have not yet signed up, up to two reminders. Every email has
+            an unsubscribe link. The reminders go only to people who ticked marketing. If you opted
+            in and gave a phone number, a person at Puntr may also send you a one-off launch message
+            on WhatsApp or SMS from our own accounts. Marketing is never a condition of joining and
+            is off unless you tick it. You can change your choice at any time on{" "}
             <Link to="/account/privacy" className="underline">
               your privacy page
             </Link>{" "}
@@ -410,13 +403,13 @@ function Privacy() {
           </p>
           <p className="mt-3">
             If you joined as a Founding Member and ticked marketing, we also sent you one welcome
-            email from the Founder shortly after you signed up, and we recorded that it was sent. For
-            any paid feature, we store the account and order or subscription identifiers, payment
-            reference, amount, status and relevant purchase or renewal dates. PayFast by Network
-            receives your payment details directly; we do not see or store your full card or bank
-            details. If you submit a Brand Ambassador application, we store the details and answers
-            you provide so our partnerships team can assess it and contact you. We email that
-            application to partners@puntr.co.za using our email provider. If you add a profile
+            email from the Founder shortly after you signed up, and we recorded that it was sent.
+            For any paid feature, we store the account and order or subscription identifiers,
+            payment reference, amount, status and relevant purchase or renewal dates. PayFast by
+            Network receives your payment details directly; we do not see or store your full card or
+            bank details. If you submit a Brand Ambassador application, we store the details and
+            answers you provide so our partnerships team can assess it and contact you. We email
+            that application to partners@puntr.co.za using our email provider. If you add a profile
             picture, we store a compressed copy and show it publicly on your profile and next to
             your username; you can remove it at any time on your account page. [attorney review]
           </p>
@@ -516,13 +509,13 @@ function Privacy() {
             of credits used, not by an AI. If you unlock a match write-up we record which match you
             unlocked and when; to write it we send only the teams, competition and date to Parallel
             (or the backup writer), nothing about you. If you use PuntPicks we record each run
-            (which fixtures, Quick or Deep, and the credits used), each draft and whether you
-            locked or skipped it; a locked draft is linked to the pick you made, which is how the
-            small PuntPicks tag is shown. Deep drafts send only the teams, competition and date to
+            (which fixtures, Quick or Deep, and the credits used), each draft and whether you locked
+            or skipped it; a locked draft is linked to the pick you made, which is how the small
+            PuntPicks tag is shown. Deep drafts send only the teams, competition and date to
             Parallel, and the research for a fixture is stored once and shared between members.
-            [attorney review] A copy of the chat is also kept in your
-            browser. We check for words that suggest gambling harm and reply with the helpline
-            instead of an AI answer. [attorney review]
+            [attorney review] A copy of the chat is also kept in your browser. We check for words
+            that suggest gambling harm and reply with the helpline instead of an AI answer.
+            [attorney review]
           </p>
         </section>
 
