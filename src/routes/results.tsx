@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { RequireAuth } from "@/components/require-auth";
 import { useTranslation } from "react-i18next";
 
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
@@ -27,7 +28,11 @@ export const Route = createFileRoute("/results")({
       ],
     };
   },
-  component: Results,
+  component: () => (
+    <RequireAuth>
+      <Results />
+    </RequireAuth>
+  ),
 });
 
 const EXAMPLES = [
