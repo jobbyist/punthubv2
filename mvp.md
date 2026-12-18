@@ -52,6 +52,12 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 18 December 2026: Friday wrap-up, Job 6 (Platform Updates sort 1180)
+- [x] Status of Friday's seven jobs: (1) sign-up attribution shipped, PR #695/#696; (2) measurement shipped, PR #699/#700, Discover analytics PR #698 still open; (3) campaigns, spend and tracked links (Campaign Manager 2) in progress at 80%, no PR yet; (4) Festive sign-up step and switch audit log shipped, PR #702; (5) weekly bonus payout check shipped, PR #701/#703/#704, first payout Tue 22 Dec; (6) this wrap-up; (7) PSL coverage shipped, PR #705.
+- [x] Giveaway assets no longer held (counsel approved 15 Dec). Entries stay closed until the ID-verification gate and rules/T&Cs page are live. Festive League has no prize. R500 OTT draw stays retired.
+- [x] Counsel tracker: 6 rows, all approved; the 110 changelog items import when an admin opens Admin > Attorney reviews. Owner to mark any cleared items; none marked by Claude.
+- No email, pop-up or Newsroom article sent.
+
 ### 18 December 2026: Job 7, PSL coverage enhancement (Platform Updates sort 1170)
 
 Strategy report sections 2.3, 3, 4.3 and 5.3 (PSL-first, local voice, derby moments, SEO fixture pages).
