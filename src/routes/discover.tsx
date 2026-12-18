@@ -33,6 +33,7 @@ import {
   SlipConverterPromo,
 } from "@/components/predictions/slip-converter-promo";
 import { FilterChips, type FilterChip } from "@/components/match/filter-chips";
+import { pinPslFirst } from "@/lib/psl/flags";
 import { LiveMatchCard } from "@/components/match/live-match-card";
 import { useMemberWelcome } from "@/hooks/use-member-welcome";
 import { useNow } from "@/hooks/use-now";
@@ -133,7 +134,7 @@ function Predictions() {
   const todayCount = todayKey
     ? fixtures.filter((f) => saDayKey(f.kickoff_at) === todayKey).length
     : 0;
-  const shown = fixtures.filter(
+  const shown = pinPslFirst(fixtures).filter(
     (f) =>
       (!competition || f.competition === competition) &&
       (when !== "today" || (todayKey !== null && saDayKey(f.kickoff_at) === todayKey)),

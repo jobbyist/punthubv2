@@ -12,6 +12,8 @@ import { AffiliateBanner } from "@/components/affiliate";
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
 import { AnalyticsDrawer } from "@/components/match/analytics-drawer";
 import { CompetitionBadge } from "@/components/match/competition-badge";
+import { PslFlagBadges } from "@/components/psl/flag-badges";
+import { pinPslFirst } from "@/lib/psl/flags";
 import { FilterChips, type FilterChip } from "@/components/match/filter-chips";
 import { FormGuide } from "@/components/match/form-guide";
 import { KickoffPill } from "@/components/match/kickoff-pill";
@@ -255,7 +257,7 @@ function Fixtures() {
     });
 
   const { bySearch, byRegion, byComp, shown } = filterFixtures(fixtures, { q, day, region, comp });
-  const paged = paginate(shown, search.page);
+  const paged = paginate(pinPslFirst(shown), search.page);
 
   // Each filter row counts what the other filters leave, so a chip never promises matches that are not there.
   const dayCounts = count(byComp, (f) => saDayKey(f.kickoff_at));
@@ -671,6 +673,7 @@ function ListRow({
             </span>
           </span>
         ))}
+        <PslFlagBadges fixture={f} />
       </Link>
       <div className="flex flex-col items-end gap-1.5">
         <KickoffPill

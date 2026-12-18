@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "{{home}} v {{away}} | Puntr",
-    "description": "Plaas 'n keuse op {{home}} v {{away}} ({{competition}}) voor die afskop. Gesluit met die afskop, outomaties gegradeer en vir altyd bewaar.",
+    "title": "{{home}} v {{away}} voorspelling | {{competition}} | Puntr",
+    "description": "Gratis gemeenskapskeuses vir {{home}} v {{away}} ({{competition}}). Kies voor die afskop, gesluit met die afskop en outomaties gegradeer. 18+. Puntr is 'n gratis voorspellingspel; ons neem nooit weddenskappe nie.",
     "notFound": "Wedstryd nie gevind nie | Puntr"
   },
   "back": "Alle wedstryde",
@@ -176,5 +176,21 @@
       "note": "Gratis om aan te sluit. Geen kaart nodig nie. Slegs 18+.",
       "cta": "Sluit gratis by Puntr aan"
     }
+  },
+  "flags": {
+    "soweto-derby": "Soweto-derby",
+    "derby-week": "Derbyweek",
+    "big-club": "Groot-klub-wedstryd",
+    "finale": "PSL-eindstryd"
+  },
+  "public": {
+    "intro": "{{home}} v {{away}} in die {{competition}}. Plaas jou keuse voor die afskop, gratis, en sien hoe die gemeenskap dit roep.",
+    "splitTitle": "Hoe die gemeenskap dit roep",
+    "splitNote": "Gebaseer op {{count}} Wedstryduitslag-keuses van Puntr-lede. 'n Klein steekproef sê min.",
+    "splitPending": "Gemeenskapspersentasies verskyn sodra vyf lede hierdie wedstryd gekies het.",
+    "cta": "Plaas jou keuse",
+    "ctaFinished": "Sluit by Puntr aan en sien die volgende wedstryde",
+    "tableLink": "Sien die Betway Premiership-tabel",
+    "freeNote": "Puntr is 'n gratis voorspellingspel vir volwassenes (18+). Ons neem nooit weddenskappe nie."
   }
 }
