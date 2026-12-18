@@ -258,6 +258,8 @@
     "continue": {
       "title": "Gaan voort waar jy opgehou het",
       "slipTitle": "Onvoltooide strokie",
+      "puntPicksTitle": "PuntPicks wag op jou",
+      "puntPicksBody": "{{count}} konsepvoorspellings gereed om te hersien en vas te sluit",
       "savedDraft": "Jou gestoorde konsep",
       "updated": "Opgedateer {{date}}",
       "activeDuel": "Aktiewe tweestryd",
