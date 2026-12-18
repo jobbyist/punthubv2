@@ -52,6 +52,14 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 18 December 2026: Job 7, PSL coverage enhancement (Platform Updates sort 1170)
+
+Strategy report sections 2.3, 3, 4.3 and 5.3 (PSL-first, local voice, derby moments, SEO fixture pages).
+- [x] 1170: PSL fixtures pinned first within each SA day on Fixtures and the Matchday Hub (`src/lib/psl/flags.ts`, `pinPslFirst`). The three big clubs (Chiefs, Pirates, Sundowns) sort ahead of other PSL fixtures.
+- [x] `/match/:id` is public for signed-out visitors (`PublicFixture`): title, meta, canonical, `SportsEvent` JSON-LD, community 1X2 percentages from human picks only once 5 exist (`getPublicFixtureSplit`, aggregate only), 18+ line and `<RgNotice />`. Members still see the match room. PSL slate fixtures (3 days back to 3 weeks ahead) are in `/sitemap.xml`.
+- [x] Flags: Soweto derby, Derby Week (6 to 13 Mar 2027), big-club match, PSL finale (22 May 2027); badges on fixture rows and match pages; copy in `match.json` (en-ZA, af), test checks every key.
+- [ ] Open: derby and finale flags light up only when the provider lists those fixtures; crest and standings audit found no gaps (16 of 16 teams verified, table synced 18 Dec); settlement latency confirmed in practice, formal 30 minute measurement left to the PFIE SLA panel. No email, pop-up or Newsroom article: the owner activates comms.
+
 ### 18 December 2026: Campaign Manager 3, funnel snapshots, activation and WAP (Platform Updates sort 1230)
 
 Strategy report sections 4.4, 4.5 and 8, and the 13 Mar 2027 gate (250+ Weekly Active Predictors, W4 retention 25%+). Builds on Campaign Manager 1 (sign-up attribution).

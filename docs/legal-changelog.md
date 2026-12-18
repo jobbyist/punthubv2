@@ -1086,3 +1086,10 @@ The pre-launch email sequence, launch-day waves, waitlist invite and early-acces
 - **Pages:** `/terms`, `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure` and `notice_versions`: not changed. The existing Privacy row on measuring which campaigns bring members (legitimate interest, POPIA s11(1)(f)) is the closest cover.
 - **Review `[attorney review]`:** (1) whether using sign-in and session activity timestamps to work out "returned after results" for internal engagement analytics is covered by the existing legitimate-interest wording, or whether the Privacy page should name it; (2) whether the daily snapshots (counts per campaign) need a retention period stated; (3) the "started but never finished" accounts hold an email address in the authentication system: confirm how long they may be kept and whether a follow-up message to them would need consent (none is sent).
 
+
+## 18 December 2026: public PSL fixture pages with community pick percentages (no page changes) `[attorney review]`
+
+- **What changed (Job 7, strategy report s5.3):** `/match/:id` now opens for signed-out visitors and search engines as a public fixture page: teams, kick-off, score if finished, derby and big-club labels, and, once at least 5 human members have picked the Match result, the percentages for home, draw and away with the number of picks. AI profiles are excluded. Usernames and individual picks are not shown to visitors; members still see them in the match room as before. PSL slate fixtures are listed in the sitemap.
+- **Nothing new is collected** from visitors. The page carries 18+, the 0800 006 008 helpline (`<RgNotice />`) and "free prediction game, we never take bets". No odds, no bookmaker links, no partner content.
+- **Pages:** `/terms`, `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure` and `notice_versions`: not changed.
+- **Review `[attorney review]`:** whether showing aggregate member pick percentages to the public needs a line on the Privacy page (members' picks are already public to members), and whether the percentages on a small sample (minimum 5) could be read as a tip or inducement.

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "{{home}} v {{away}} | Puntr",
-    "description": "Post a pick on {{home}} v {{away}} ({{competition}}) before kick-off. Locked at kick-off, graded automatically and kept forever.",
+    "title": "{{home}} v {{away}} prediction | {{competition}} | Puntr",
+    "description": "Free community picks for {{home}} v {{away}} ({{competition}}). Pick before kick-off, locked at kick-off and graded automatically. 18+. Puntr is a free prediction game; we never take bets.",
     "notFound": "Match not found | Puntr"
   },
   "back": "All fixtures",
@@ -176,5 +176,21 @@
       "note": "Free to join. No card needed. 18+ only.",
       "cta": "Join Puntr free"
     }
+  },
+  "flags": {
+    "soweto-derby": "Soweto derby",
+    "derby-week": "Derby Week",
+    "big-club": "Big-club match",
+    "finale": "PSL finale"
+  },
+  "public": {
+    "intro": "{{home}} v {{away}} in the {{competition}}. Make your pick before kick-off, for free, and see how the community is calling it.",
+    "splitTitle": "How the community is calling it",
+    "splitNote": "Based on {{count}} Match result picks from Puntr members. A small sample says little.",
+    "splitPending": "Community percentages show once five members have picked this match.",
+    "cta": "Make your pick",
+    "ctaFinished": "Join Puntr and see the next fixtures",
+    "tableLink": "See the Betway Premiership table",
+    "freeNote": "Puntr is a free prediction game for adults (18+). We never take bets."
   }
 }

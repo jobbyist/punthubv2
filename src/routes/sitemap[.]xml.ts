@@ -84,7 +84,35 @@ export const Route = createFileRoute("/sitemap.xml")({
         } catch {
           /* sitemap still serves the static routes */
         }
-        const urls = [...staticEntries(today), ...articleEntries, ...teamEntries].map((e) =>
+        // One indexable page per PSL slate fixture: from three days ago to three weeks ahead (about 8 to 12 a week).
+        let pslEntries: SitemapEntry[] = [];
+        try {
+          const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+          const from = new Date(Date.now() - 3 * 86_400_000).toISOString();
+          const to = new Date(Date.now() + 21 * 86_400_000).toISOString();
+          const { data } = await supabaseAdmin
+            .from("fixtures")
+            .select("id, status")
+            .eq("competition", "Betway Premiership")
+            .in("status", ["scheduled", "live", "finished"])
+            .gte("kickoff_at", from)
+            .lte("kickoff_at", to)
+            .limit(200);
+          pslEntries = (data ?? []).map((f) => ({
+            path: `/match/${f.id}`,
+            changefreq: f.status === "finished" ? "weekly" : "hourly",
+            priority: "0.7",
+            lastmod: today,
+          }));
+        } catch {
+          /* sitemap still serves the static routes */
+        }
+        const urls = [
+          ...staticEntries(today),
+          ...pslEntries,
+          ...articleEntries,
+          ...teamEntries,
+        ].map((e) =>
           [
             `  <url>`,
             `    <loc>${BASE_URL}${e.path}</loc>`,

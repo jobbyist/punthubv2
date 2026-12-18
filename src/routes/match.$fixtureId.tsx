@@ -30,6 +30,10 @@ import { TeamLogo } from "@/components/team-logo";
 import { useNow } from "@/hooks/use-now";
 import { useTeamForms } from "@/hooks/use-team-forms";
 import { rememberRef } from "@/lib/ref-store";
+import { useSession } from "@/components/session";
+import { PslFlagBadges } from "@/components/psl/flag-badges";
+import { PublicFixture } from "@/components/psl/public-fixture";
+import { getPublicFixtureSplit } from "@/lib/psl/public-fixture.functions";
 import { formatDate, formatTime } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
 import { trackEvent } from "@/lib/analytics";
@@ -45,7 +49,10 @@ export const Route = createFileRoute("/match/$fixtureId")({
     if (!UUID.test(params.fixtureId)) throw notFound();
     const fixture = await fetchFixture(params.fixtureId);
     if (!fixture) throw notFound();
-    return { fixture };
+    const split = await getPublicFixtureSplit({ data: { fixtureId: params.fixtureId } }).catch(
+      () => null,
+    );
+    return { fixture, split };
   },
   head: ({ match, loaderData, params }) => {
     const t = headT(match.context.locale, "match");
@@ -59,16 +66,50 @@ export const Route = createFileRoute("/match/$fixtureId")({
         { name: "description", content: t("meta.description", vars) },
         { property: "og:title", content: t("meta.title", vars) },
         { property: "og:description", content: t("meta.description", vars) },
+        { property: "og:url", content: `https://puntr.co.za/match/${params.fixtureId}` },
+      ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "SportsEvent",
+            name: `${f.home} v ${f.away}`,
+            sport: "Association football",
+            startDate: f.kickoff_at,
+            url: `https://puntr.co.za/match/${params.fixtureId}`,
+            eventStatus:
+              f.status === "postponed"
+                ? "https://schema.org/EventPostponed"
+                : f.status === "cancelled"
+                  ? "https://schema.org/EventCancelled"
+                  : "https://schema.org/EventScheduled",
+            homeTeam: { "@type": "SportsTeam", name: f.home },
+            awayTeam: { "@type": "SportsTeam", name: f.away },
+            superEvent: { "@type": "SportsEvent", name: f.competition },
+            inLanguage: "en-ZA",
+          }),
+        },
       ],
     };
   },
   notFoundComponent: MatchNotFound,
-  component: () => (
+  component: MatchEntry,
+});
+
+/** Signed-out visitors (and search engines) get the public fixture page; members get the match room. */
+function MatchEntry() {
+  const { loading, isSignedIn } = useSession();
+  const { fixture, split } = Route.useLoaderData();
+  if (!isSignedIn && (!loading || typeof window === "undefined")) {
+    return <PublicFixture fixture={fixture} split={split} />;
+  }
+  return (
     <RequireAuth>
       <Match />
     </RequireAuth>
-  ),
-});
+  );
+}
 
 function MatchNotFound() {
   const { t } = useTranslation("match");
@@ -176,6 +217,7 @@ function Match() {
             <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">
               {tc(`sport.${fixture.sport}`)}
             </span>
+            <PslFlagBadges fixture={fixture} />
           </span>
           <KickoffPill
             kickoff={fixture.kickoff_at}
