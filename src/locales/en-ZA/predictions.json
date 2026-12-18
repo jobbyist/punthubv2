@@ -159,6 +159,11 @@
       }
     },
     "tiles": {
+      "slips": { "title": "Slips", "body": "Your saved slips and activity" },
+      "rewards": { "title": "Rewards", "body": "Redeem your PuntPoints" },
+      "puntpicks": { "title": "PuntPicks", "body": "Explore today’s picks" },
+      "builder": { "title": "Builder", "body": "Build a betslip" },
+      "practice": { "title": "Practice Mode", "body": "Test your match knowledge" },
       "fixtures": {
         "title": "Fixtures",
         "body": "Every upcoming match"
