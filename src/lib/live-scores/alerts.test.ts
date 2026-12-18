@@ -23,12 +23,31 @@ const row = (h: number, a: number, state = "in_play") => ({
 
 describe("live alerts", () => {
   it("records a first sight silently when it is not near kick-off", () => {
-    expect(detectAlerts(null, row(2, 1), "2026-12-18T08:00:00Z", new Date("2026-12-18T10:00:00Z"))).toEqual([]);
+    expect(
+      detectAlerts(
+        null,
+        row(2, 1),
+        "2026-12-18T08:00:00Z",
+        new Date("2026-12-18T10:00:00Z"),
+      ),
+    ).toEqual([]);
   });
   it("alerts on first live sight close to scheduled kick-off", () => {
-    const e = detectAlerts(null, row(0, 0), "2026-12-18T10:00:00Z", new Date("2026-12-18T10:02:00Z"));
+    const e = detectAlerts(
+      null,
+      row(0, 0),
+      "2026-12-18T10:00:00Z",
+      new Date("2026-12-18T10:02:00Z"),
+    );
     expect(e.map((x) => x.kind)).toEqual(["kickoff"]);
-    expect(detectAlerts({ home: 0, away: 0, state: "in_play" }, row(0, 0), "2026-12-18T10:00:00Z", new Date("2026-12-18T10:03:00Z"))).toEqual([]);
+    expect(
+      detectAlerts(
+        { home: 0, away: 0, state: "in_play" },
+        row(0, 0),
+        "2026-12-18T10:00:00Z",
+        new Date("2026-12-18T10:03:00Z"),
+      ),
+    ).toEqual([]);
   });
   it("alerts once when the feed enters half-time", () => {
     const e = detectAlerts({ home: 1, away: 0, state: "in_play" }, row(1, 0, "half_time"));
