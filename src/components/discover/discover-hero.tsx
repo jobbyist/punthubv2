@@ -137,7 +137,7 @@ export function DiscoverHero({
       )}
 
       <ul className="mt-6 grid grid-cols-3 gap-2 sm:max-w-md">
-          {stats.map(({ key, icon: Icon, value, to }, i) => (
+          {stats.map(({ key, icon: Icon, value, to }) => (
             <li key={key}>
               <Link
                 to={to}
