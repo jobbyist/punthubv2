@@ -60,12 +60,12 @@ export function DiscoverMatchdayAlerts() {
           <div className="flex items-center gap-3 rounded-lg bg-muted/50 p-3">
             <CalendarClock className="size-4 shrink-0 text-primary" />
             <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{t("discover.alerts.teamReminders")}</span><span className="block text-xs text-muted-foreground">{state?.follows ? t(state.follows === 1 ? "discover.alerts.oneTeamFollowed" : "discover.alerts.teamsFollowed", { count: state.follows }) : t("discover.alerts.followTeams")}</span></span>
-            <span className={`shrink-0 text-[11px] font-semibold ${remindersOn ? "text-primary" : "text-muted-foreground"}`}>{loading ? "…" : remindersOn ? "On" : "Off"}</span>
+            <span className={`shrink-0 text-[11px] font-semibold ${remindersOn ? "text-primary" : "text-muted-foreground"}`}>{remindersOn ? t("discover.alerts.on") : t("discover.alerts.off")}</span>
           </div>
           <div className="flex items-center gap-3 rounded-lg bg-muted/50 p-3">
             <BellRing className="size-4 shrink-0 text-primary" />
             <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{t("discover.alerts.liveAlerts")}</span><span className="block text-xs text-muted-foreground">{liveOn ? t("discover.alerts.pushEnabled") : state?.live && !state.push ? t("discover.alerts.needPush") : t("discover.alerts.optional")}</span></span>
-            <span className={`shrink-0 text-[11px] font-semibold ${liveOn ? "text-primary" : "text-muted-foreground"}`}>{liveOn ? "On" : "Off"}</span>
+            <span className={`shrink-0 text-[11px] font-semibold ${liveOn ? "text-primary" : "text-muted-foreground"}`}>{liveOn ? t("discover.alerts.on") : t("discover.alerts.off")}</span>
           </div>
         </div>
       )}
