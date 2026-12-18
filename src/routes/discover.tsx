@@ -160,7 +160,7 @@ function Predictions() {
       <WelcomeCelebration />
       {/* PWA start page: greeting, one clear next step and a live snapshot, then every destination one tap away. */}
       <DiscoverHero fixtures={fixtures} now={now} welcome={welcome} />
-      <QuickActions liveCount={fixtures.filter((f) => f.status === "live").length} />
+      <QuickActions />
       <DiscoverFirstTimeWelcome welcome={welcome} now={now} fixtures={fixtures} forms={{}} rows={[]} />
       <MatchdayPrompt placement="discover" className="mb-8" />
       <FestiveJoinCard placement="discover" className="mb-8" />
