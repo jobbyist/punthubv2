@@ -7,6 +7,7 @@ import {
   Lock,
   Shirt,
   Ticket,
+  ShoppingBag,
   Trophy,
   type LucideIcon,
 } from "lucide-react";
@@ -97,6 +98,7 @@ function Earn() {
 
 const CATEGORY_ICON: Record<RewardCategory, LucideIcon> = {
   ott_voucher: Ticket,
+  retail_voucher: ShoppingBag,
   credit_pack: Coins,
   pro_pass: Crown,
   puntr_merch: Shirt,
@@ -223,7 +225,7 @@ function Catalogue({
               <span className="grid size-7 place-items-center bg-primary-soft text-primary">
                 <Icon className="size-4" aria-hidden="true" />
               </span>
-              {t(`category.${g.category}`)}
+              {t(`category.${g.category}`, { defaultValue: g.category === "retail_voucher" ? "Retail vouchers" : g.category })}
             </h3>
             <Stagger as="ul" className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {g.items.map((r) => (
