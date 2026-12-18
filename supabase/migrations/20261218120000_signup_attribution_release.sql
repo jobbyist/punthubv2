@@ -1,8 +1,7 @@
 -- Campaign Manager 1 release: legal notice versions and Platform Updates (no pop-up, email or Newsroom article:
 -- the owner activates communications manually).
 insert into public.notice_versions (kind, version, effective_at, url) values
-  ('privacy', '2026-12-18-signup-attribution', now(), '/privacy'),
-  ('cookies', '2026-12-18-signup-attribution', now(), '/cookies')
+  ('privacy', '2026-12-18-signup-attribution', now(), '/privacy')
 on conflict (kind, version) do nothing;
 
 update public.platform_implementation_tasks
