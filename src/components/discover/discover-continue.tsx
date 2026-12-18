@@ -19,6 +19,7 @@ type ResumeData = {
 export function DiscoverContinue() {
   const { t } = useTranslation("predictions");
   const { user } = useSession();
+  const ctx = useUserContext();
   const [data, setData] = useState<ResumeData>({ slip: null, duel: null, match: null });
   const [loading, setLoading] = useState(true);
 
@@ -48,7 +49,7 @@ export function DiscoverContinue() {
   return (
     <section className="mb-8" aria-labelledby="discover-continue-title">
       <div className="mb-3 flex items-center justify-between gap-3">
-        <h2 id="discover-continue-title" className="text-lg font-bold">{/* translated by shared copy below */}{t("discover.continue.title")}</h2>
+        <h2 id="discover-continue-title" className="text-lg font-bold">{t("discover.continue.title")}</h2>
       </div>
       {loading ? (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true">
@@ -59,7 +60,7 @@ export function DiscoverContinue() {
           {data.slip && (
             <Link to="/slips" search={{ tab: "mine" }} className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-card p-3 transition-colors hover:border-primary/50">
               <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary"><FileText className="size-5" /></span>
-              <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{t("discover.continue.slipTitle")}</span><span className="block truncate text-xs text-muted-foreground">{data.slip.bookmaker || "{t("discover.continue.savedDraft")}"} · {t("discover.continue.updated", { date: formatDateTime(new Date(data.slip.updated_at)) })}</span></span>
+              <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{t("discover.continue.slipTitle")}</span><span className="block truncate text-xs text-muted-foreground">{data.slip.bookmaker || t("discover.continue.savedDraft")} · {t("discover.continue.updated", { date: formatDateTime(new Date(data.slip.updated_at)) })}</span></span>
               <ArrowRight className="size-4 shrink-0 text-muted-foreground" />
             </Link>
           )}
