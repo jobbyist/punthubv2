@@ -47,9 +47,15 @@ export function DiscoverMatchdayAlerts() {
           <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary"><BellRing className="size-5" /></span>
           <div><h2 id="discover-alerts-title" className="font-bold">{t("discover.alerts.title")}</h2><p className="mt-1 text-xs text-muted-foreground">{t("discover.alerts.body")}</p></div>
         </div>
-        <Link to={user ? "/account" : "/join"} className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
-          {user ? t("discover.alerts.manage") : t("discover.alerts.signIn")} <Settings2 className="size-3.5" />
-        </Link>
+        {user ? (
+          <Link to="/account" hash="notification-settings" className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
+            {t("discover.alerts.manage")} <Settings2 className="size-3.5" />
+          </Link>
+        ) : (
+          <Link to="/join" className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
+            {t("discover.alerts.signIn")} <Settings2 className="size-3.5" />
+          </Link>
+        )}
       </div>
       {!user ? (
         <p className="mt-4 text-sm text-muted-foreground">{t("discover.alerts.guest")}</p>
