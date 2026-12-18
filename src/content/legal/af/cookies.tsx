@@ -76,10 +76,13 @@ export function CookiesAf({
               getel word.
             </li>
             <li>
-              Blaaierberging <code>puntr:attribution</code> (slegs as jy Ontledings aanvaar): die
-              veldtogmerkers en tyd van die eerste en laaste veldtogskakel wat jy gevolg het, vir
-              hoogstens 90 dae. Word een keer gestuur as jy 'n rekening skep en dan verwyder, of
-              dadelik verwyder as jy toestemming terugtrek.
+              Blaaierberging <code>puntr:touch</code> (sessieberging, slegs hierdie oortjie): die
+              openbare veldtogmerkers, Puntr-kortskakelkode, ligauitnodiging- of verwysingskode,
+              landingsbladsy en tyd van die eerste en laaste veldtogskakel wat jy gevolg het. Dit
+              bevat geen persoonlike inligting nie en word nêrens heen gestuur totdat jy 'n rekening
+              skep nie, wanneer ons bediener dit saam met jou nuwe rekening aanteken (sien
+              Privaatheid, "Veldtogtoekenning vir nuwe rekeninge"). Dit word verwyder as jy die
+              oortjie toemaak [prokureur se hersiening].
             </li>
             <li>
               Blaaierberging <code>puntr:security-prompt</code>: onthou dat jy die herinnering oor

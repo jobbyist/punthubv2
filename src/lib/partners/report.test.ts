@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import { nextJourney } from "./attribution";
 import { reportPdf } from "./pdf";
 import {
   ctr,
@@ -102,16 +101,5 @@ describe("partnership dashboard", () => {
       "2026-12-04",
     );
     expect(out).toEqual([{ label: "b", kind: "k", date: "2026-12-01", overdue: true }]);
-  });
-});
-
-describe("registration attribution", () => {
-  it("keeps the first touch, updates the last and expires old touches", () => {
-    const t0 = new Date("2026-12-01T00:00:00Z");
-    const a = nextJourney(null, { utm_campaign: "a" }, t0);
-    const b = nextJourney(a, { utm_campaign: "b" }, new Date("2026-12-05T00:00:00Z"));
-    expect([b?.first.campaign, b?.last.campaign]).toEqual(["a", "b"]);
-    expect(nextJourney(b, {}, new Date("2027-06-01T00:00:00Z"))).toBeNull();
-    expect(nextJourney(null, { utm_source: "x" }, t0)).toBeNull();
   });
 });

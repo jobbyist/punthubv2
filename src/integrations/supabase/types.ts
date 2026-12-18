@@ -3670,6 +3670,92 @@ export type Database = {
         }
         Relationships: []
       }
+      giveaway_draws: {
+        Row: {
+          drawn_at: string
+          entries_total: number
+          giveaway_id: string
+          id: string
+          note: string | null
+          snapshot: NonNullable<Json>
+          winner_user_id: string | null
+          witness: string
+        }
+        ComputedFields: never
+        Insert: {
+          drawn_at?: string
+          entries_total: number
+          giveaway_id: string
+          id?: string
+          note?: string | null
+          snapshot: NonNullable<Json>
+          winner_user_id?: string | null
+          witness: string
+        }
+        Update: {
+          drawn_at?: string
+          entries_total?: number
+          giveaway_id?: string
+          id?: string
+          note?: string | null
+          snapshot?: NonNullable<Json>
+          winner_user_id?: string | null
+          witness?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "giveaway_draws_giveaway_id_fkey"
+            columns: ["giveaway_id"]
+            isOneToOne: true
+            referencedRelation: "giveaways"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "giveaway_draws_winner_user_id_fkey"
+            columns: ["winner_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      giveaway_exclusions: {
+        Row: {
+          created_at: string
+          giveaway_id: string
+          reason: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          giveaway_id: string
+          reason: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          giveaway_id?: string
+          reason?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "giveaway_exclusions_giveaway_id_fkey"
+            columns: ["giveaway_id"]
+            isOneToOne: false
+            referencedRelation: "giveaways"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "giveaway_exclusions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       giveaway_referral_entries: {
         Row: {
           created_at: string
@@ -3705,6 +3791,118 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      giveaways: {
+        Row: {
+          created_at: string
+          id: string
+          legal_item_id: string | null
+          min_picks: number
+          month_start: string
+          note: string | null
+          prize_label: string
+          prize_value_cap_rand: number
+          require_verified: boolean
+          status: string
+          tier2_members: number
+          tier3_members: number
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          legal_item_id?: string | null
+          min_picks?: number
+          month_start: string
+          note?: string | null
+          prize_label?: string
+          prize_value_cap_rand?: number
+          require_verified?: boolean
+          status?: string
+          tier2_members?: number
+          tier3_members?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          legal_item_id?: string | null
+          min_picks?: number
+          month_start?: string
+          note?: string | null
+          prize_label?: string
+          prize_value_cap_rand?: number
+          require_verified?: boolean
+          status?: string
+          tier2_members?: number
+          tier3_members?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "giveaways_legal_item_id_fkey"
+            columns: ["legal_item_id"]
+            isOneToOne: false
+            referencedRelation: "legal_review_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      growth_milestones: {
+        Row: {
+          created_at: string
+          current_value: number | null
+          due_date: string | null
+          id: string
+          metric: string | null
+          note: string | null
+          phase: string
+          sort_order: number
+          source: string
+          status: string
+          target: number | null
+          title: string
+          unit: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          current_value?: number | null
+          due_date?: string | null
+          id?: string
+          metric?: string | null
+          note?: string | null
+          phase: string
+          sort_order?: number
+          source?: string
+          status?: string
+          target?: number | null
+          title: string
+          unit?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          current_value?: number | null
+          due_date?: string | null
+          id?: string
+          metric?: string | null
+          note?: string | null
+          phase?: string
+          sort_order?: number
+          source?: string
+          status?: string
+          target?: number | null
+          title?: string
+          unit?: string | null
+          updated_at?: string
+        }
+        Relationships: []
       }
       hidden_predictions: {
         Row: {
@@ -3804,6 +4002,42 @@ export type Database = {
           wave?: number
         }
         Relationships: []
+      }
+      league_bonus_runs: {
+        Row: {
+          awarded_at: string
+          boost: number
+          league_id: string
+          qualified: boolean
+          ranked_members: number
+          week_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          awarded_at?: string
+          boost: number
+          league_id: string
+          qualified: boolean
+          ranked_members: number
+          week_start: string
+        }
+        Update: {
+          awarded_at?: string
+          boost?: number
+          league_id?: string
+          qualified?: boolean
+          ranked_members?: number
+          week_start?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "league_bonus_runs_league_id_fkey"
+            columns: ["league_id"]
+            isOneToOne: false
+            referencedRelation: "leagues"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       league_join_events: {
         Row: {
@@ -4019,6 +4253,88 @@ export type Database = {
           },
         ]
       }
+      legal_review_items: {
+        Row: {
+          area: string
+          counsel_notes: string | null
+          created_at: string
+          detail: string | null
+          due_date: string | null
+          id: string
+          priority: string
+          resolved_at: string | null
+          sort_order: number
+          source_ref: string | null
+          status: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          area?: string
+          counsel_notes?: string | null
+          created_at?: string
+          detail?: string | null
+          due_date?: string | null
+          id?: string
+          priority?: string
+          resolved_at?: string | null
+          sort_order?: number
+          source_ref?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          area?: string
+          counsel_notes?: string | null
+          created_at?: string
+          detail?: string | null
+          due_date?: string | null
+          id?: string
+          priority?: string
+          resolved_at?: string | null
+          sort_order?: number
+          source_ref?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      live_score_alert_state: {
+        Row: {
+          away_score: number
+          fixture_id: string
+          home_score: number
+          state: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          away_score: number
+          fixture_id: string
+          home_score: number
+          state: string
+          updated_at?: string
+        }
+        Update: {
+          away_score?: number
+          fixture_id?: string
+          home_score?: number
+          state?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "live_score_alert_state_fixture_id_fkey"
+            columns: ["fixture_id"]
+            isOneToOne: true
+            referencedRelation: "fixtures"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       live_score_feed_health: {
         Row: {
           calls_date: string | null
@@ -4061,6 +4377,7 @@ export type Database = {
       }
       live_score_settings: {
         Row: {
+          alerts_enabled: boolean
           apisports_display_enabled: boolean
           enabled: boolean
           id: boolean
@@ -4069,6 +4386,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          alerts_enabled?: boolean
           apisports_display_enabled?: boolean
           enabled?: boolean
           id?: boolean
@@ -4076,6 +4394,7 @@ export type Database = {
           updated_by?: string | null
         }
         Update: {
+          alerts_enabled?: boolean
           apisports_display_enabled?: boolean
           enabled?: boolean
           id?: boolean
@@ -4858,6 +5177,7 @@ export type Database = {
           campaign: string | null
           campaign_id: string | null
           clicks: number
+          content: string | null
           conversions: number
           created_at: string
           created_by: string | null
@@ -4868,7 +5188,9 @@ export type Database = {
           medium: string | null
           notes: string
           revenue_zar: number
+          short_code: string | null
           source: string | null
+          term: string | null
           tracking_url: string | null
         }
         ComputedFields: never
@@ -4878,6 +5200,7 @@ export type Database = {
           campaign?: string | null
           campaign_id?: string | null
           clicks?: number
+          content?: string | null
           conversions?: number
           created_at?: string
           created_by?: string | null
@@ -4888,7 +5211,9 @@ export type Database = {
           medium?: string | null
           notes?: string
           revenue_zar?: number
+          short_code?: string | null
           source?: string | null
+          term?: string | null
           tracking_url?: string | null
         }
         Update: {
@@ -4897,6 +5222,7 @@ export type Database = {
           campaign?: string | null
           campaign_id?: string | null
           clicks?: number
+          content?: string | null
           conversions?: number
           created_at?: string
           created_by?: string | null
@@ -4907,7 +5233,9 @@ export type Database = {
           medium?: string | null
           notes?: string
           revenue_zar?: number
+          short_code?: string | null
           source?: string | null
+          term?: string | null
           tracking_url?: string | null
         }
         Relationships: [
@@ -5239,6 +5567,7 @@ export type Database = {
           categories: string[]
           email_enabled: boolean
           in_app_enabled: boolean
+          live_score_alerts: boolean
           push_enabled: boolean
           quiet_hours_end: string | null
           quiet_hours_start: string | null
@@ -5252,6 +5581,7 @@ export type Database = {
           categories?: string[]
           email_enabled?: boolean
           in_app_enabled?: boolean
+          live_score_alerts?: boolean
           push_enabled?: boolean
           quiet_hours_end?: string | null
           quiet_hours_start?: string | null
@@ -5264,6 +5594,7 @@ export type Database = {
           categories?: string[]
           email_enabled?: boolean
           in_app_enabled?: boolean
+          live_score_alerts?: boolean
           push_enabled?: boolean
           quiet_hours_end?: string | null
           quiet_hours_start?: string | null
@@ -6642,6 +6973,89 @@ export type Database = {
           sort?: number
           title?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      popup_events: {
+        Row: {
+          created_at: string
+          event: string
+          id: number
+          popup_key: string
+          signed_in: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          event: string
+          id?: never
+          popup_key: string
+          signed_in?: boolean
+        }
+        Update: {
+          created_at?: string
+          event?: string
+          id?: never
+          popup_key?: string
+          signed_in?: boolean
+        }
+        Relationships: []
+      }
+      popup_settings: {
+        Row: {
+          audience: string
+          cooldown_hours: number
+          delay_seconds: number
+          description: string | null
+          enabled: boolean
+          ends_at: string | null
+          exclude_paths: string[]
+          frequency: string
+          key: string
+          label: string
+          max_per_day: number
+          paths: string[]
+          priority: number
+          starts_at: string | null
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          audience?: string
+          cooldown_hours?: number
+          delay_seconds?: number
+          description?: string | null
+          enabled?: boolean
+          ends_at?: string | null
+          exclude_paths?: string[]
+          frequency?: string
+          key: string
+          label: string
+          max_per_day?: number
+          paths?: string[]
+          priority?: number
+          starts_at?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          audience?: string
+          cooldown_hours?: number
+          delay_seconds?: number
+          description?: string | null
+          enabled?: boolean
+          ends_at?: string | null
+          exclude_paths?: string[]
+          frequency?: string
+          key?: string
+          label?: string
+          max_per_day?: number
+          paths?: string[]
+          priority?: number
+          starts_at?: string | null
+          updated_at?: string
+          updated_by?: string | null
         }
         Relationships: []
       }
@@ -8485,6 +8899,46 @@ export type Database = {
           },
         ]
       }
+      release_comms: {
+        Row: {
+          channel: string
+          created_at: string
+          id: string
+          notes: string | null
+          release: string
+          scheduled_for: string | null
+          sort_order: number
+          status: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          channel: string
+          created_at?: string
+          id?: string
+          notes?: string | null
+          release: string
+          scheduled_for?: string | null
+          sort_order?: number
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          channel?: string
+          created_at?: string
+          id?: string
+          notes?: string | null
+          release?: string
+          scheduled_for?: string | null
+          sort_order?: number
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       reports: {
         Row: {
           created_at: string
@@ -8966,43 +9420,118 @@ export type Database = {
       }
       signup_attribution: {
         Row: {
+          ambassador_id: string | null
+          capture_method: string
           created_at: string
+          device_type: string | null
           first_at: string | null
           first_campaign: string | null
+          first_content: string | null
+          first_landing: string | null
+          first_link_id: string | null
           first_medium: string | null
           first_source: string | null
+          first_term: string | null
           last_at: string | null
           last_campaign: string | null
+          last_content: string | null
+          last_landing: string | null
+          last_link_id: string | null
           last_medium: string | null
           last_source: string | null
+          last_term: string | null
+          league_id: string | null
+          referrer_user_id: string | null
           user_id: string
         }
         ComputedFields: never
         Insert: {
+          ambassador_id?: string | null
+          capture_method?: string
           created_at?: string
+          device_type?: string | null
           first_at?: string | null
           first_campaign?: string | null
+          first_content?: string | null
+          first_landing?: string | null
+          first_link_id?: string | null
           first_medium?: string | null
           first_source?: string | null
+          first_term?: string | null
           last_at?: string | null
           last_campaign?: string | null
+          last_content?: string | null
+          last_landing?: string | null
+          last_link_id?: string | null
           last_medium?: string | null
           last_source?: string | null
+          last_term?: string | null
+          league_id?: string | null
+          referrer_user_id?: string | null
           user_id: string
         }
         Update: {
+          ambassador_id?: string | null
+          capture_method?: string
           created_at?: string
+          device_type?: string | null
           first_at?: string | null
           first_campaign?: string | null
+          first_content?: string | null
+          first_landing?: string | null
+          first_link_id?: string | null
           first_medium?: string | null
           first_source?: string | null
+          first_term?: string | null
           last_at?: string | null
           last_campaign?: string | null
+          last_content?: string | null
+          last_landing?: string | null
+          last_link_id?: string | null
           last_medium?: string | null
           last_source?: string | null
+          last_term?: string | null
+          league_id?: string | null
+          referrer_user_id?: string | null
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "signup_attribution_ambassador_id_fkey"
+            columns: ["ambassador_id"]
+            isOneToOne: false
+            referencedRelation: "marketing_ambassadors"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "signup_attribution_first_link_id_fkey"
+            columns: ["first_link_id"]
+            isOneToOne: false
+            referencedRelation: "marketing_links"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "signup_attribution_last_link_id_fkey"
+            columns: ["last_link_id"]
+            isOneToOne: false
+            referencedRelation: "marketing_links"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "signup_attribution_league_id_fkey"
+            columns: ["league_id"]
+            isOneToOne: false
+            referencedRelation: "leagues"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "signup_attribution_referrer_user_id_fkey"
+            columns: ["referrer_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       slip_analyses: {
         Row: {
@@ -10177,6 +10706,34 @@ export type Database = {
         }
         Relationships: []
       }
+      weekly_top_bonus_runs: {
+        Row: {
+          awarded_at: string
+          points: number
+          rank: number
+          streak_bonus: number
+          user_id: string
+          week_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          awarded_at?: string
+          points: number
+          rank: number
+          streak_bonus?: number
+          user_id: string
+          week_start: string
+        }
+        Update: {
+          awarded_at?: string
+          points?: number
+          rank?: number
+          streak_bonus?: number
+          user_id?: string
+          week_start?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       api_call_usage_attribution: {
@@ -10689,6 +11246,16 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      admin_create_public_league: {
+        Args: {
+          p_ends: string
+          p_max?: number
+          p_name: string
+          p_season: string
+          p_starts: string
+        }
+        Returns: string
+      }
       admin_data_batches: { Args: { p_partner: string }; Returns: Json }
       admin_event_inventory: {
         Args: { p_days?: number }
@@ -10737,10 +11304,22 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      admin_giveaway_entries: {
+        Args: { p_giveaway: string }
+        Returns: {
+          best_league_size: number
+          entries: number
+          excluded: boolean
+          settled_picks: number
+          user_id: string
+          username: string
+        }[]
+      }
       admin_grant_credits: {
         Args: { p_credits: number; p_reason: string; p_user: string }
         Returns: number
       }
+      admin_growth_metrics: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_identity_queue: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -10757,6 +11336,41 @@ export type Database = {
       admin_issue_ingest_key: {
         Args: { p_authorization: string }
         Returns: string
+      }
+      admin_league_members: {
+        Args: { p_league: string }
+        Returns: {
+          joined_at: string
+          role: string
+          user_id: string
+          username: string
+        }[]
+      }
+      admin_league_regenerate_invite: {
+        Args: { p_league: string }
+        Returns: string
+      }
+      admin_league_remove_member: {
+        Args: { p_league: string; p_user: string }
+        Returns: undefined
+      }
+      admin_league_set_archived: {
+        Args: { p_archived: boolean; p_league: string }
+        Returns: undefined
+      }
+      admin_leagues_list: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          archived_at: string
+          captain: string
+          created_at: string
+          id: string
+          invite_code: string
+          members: number
+          name: string
+          ranked_last_week: number
+          season_key: string
+        }[]
       }
       admin_link_ambassador: {
         Args: { p_id: string; p_username: string }
@@ -10797,6 +11411,15 @@ export type Database = {
           last_run_at: string
           last_status: string
           schedule: string
+        }[]
+      }
+      admin_popup_stats: {
+        Args: { p_days?: number }
+        Returns: {
+          clicked: number
+          dismissed: number
+          popup_key: string
+          shown: number
         }[]
       }
       admin_practice_draw_entries: {
@@ -10868,6 +11491,7 @@ export type Database = {
           vests_at: string
         }[]
       }
+      admin_release_health: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_retry_ambassador_message: {
         Args: { p_message: string }
         Returns: string
@@ -10884,6 +11508,10 @@ export type Database = {
         Args: { p_admin_id: string; p_approve: boolean; p_request_id: string }
         Returns: boolean
       }
+      admin_run_giveaway_draw: {
+        Args: { p_giveaway: string; p_note?: string; p_witness: string }
+        Returns: Json
+      }
       admin_send_ambassador_welcome: { Args: { p_id: string }; Returns: string }
       admin_set_ambassador_programme: {
         Args: { p_days: number; p_emails: boolean; p_schedule: string }
@@ -10892,6 +11520,10 @@ export type Database = {
       admin_set_ambassador_state: {
         Args: { p_action: string; p_id: string; p_reason?: string }
         Returns: string
+      }
+      admin_set_giveaway_status: {
+        Args: { p_giveaway: string; p_status: string }
+        Returns: undefined
       }
       admin_set_odds_check: {
         Args: { p_prediction: string; p_reason: string; p_unverified: boolean }
@@ -10933,6 +11565,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      admin_signup_attribution_summary: {
+        Args: { p_days?: number }
+        Returns: Json
+      }
       admin_team_follow_stats: {
         Args: Record<PropertyKey, never>
         Returns: Json
@@ -10940,6 +11576,15 @@ export type Database = {
       admin_tipster_overview: {
         Args: Record<PropertyKey, never>
         Returns: Json
+      }
+      admin_weekly_top_preview: {
+        Args: { p_week?: string }
+        Returns: {
+          picks_settled: number
+          points: number
+          rank: number
+          username: string
+        }[]
       }
       affiliate_ad_stats: {
         Args: { p_days?: number }
@@ -11135,6 +11780,10 @@ export type Database = {
         Args: { p_order: string; p_token: string }
         Returns: string
       }
+      award_league_weekly_bonuses: {
+        Args: { p_week?: string }
+        Returns: number
+      }
       award_points: {
         Args: {
           p_points?: number
@@ -11144,6 +11793,7 @@ export type Database = {
         }
         Returns: number
       }
+      award_weekly_top_bonuses: { Args: { p_week?: string }; Returns: number }
       can_post: { Args: { p_user: string }; Returns: boolean }
       charge_slip_ai_read: {
         Args: { p_id: number; p_user: string }
@@ -11500,6 +12150,32 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      festive_campaign_public: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          ends_at: string
+          giveaway_open: boolean
+          invite_code: string
+          members: number
+          min_picks: number
+          name: string
+          prize_label: string
+          prize_value_cap_rand: number
+          starts_at: string
+          tier2_members: number
+          tier3_members: number
+        }[]
+      }
+      festive_league_public: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          ends_at: string
+          invite_code: string
+          members: number
+          name: string
+          starts_at: string
+        }[]
+      }
       fixture_pick_points: {
         Args: {
           p_away: string
@@ -11539,6 +12215,28 @@ export type Database = {
         }[]
       }
       gen_invite_code: { Args: Record<PropertyKey, never>; Returns: string }
+      giveaway_entries_calc: {
+        Args: { p_giveaway: string }
+        Returns: {
+          best_league_size: number
+          entries: number
+          excluded: boolean
+          settled_picks: number
+          user_id: string
+          username: string
+        }[]
+      }
+      giveaway_public: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          min_picks: number
+          month_start: string
+          prize_label: string
+          prize_value_cap_rand: number
+          tier2_members: number
+          tier3_members: number
+        }[]
+      }
       giveaway_referral_count: { Args: { p_user: string }; Returns: number }
       grant_annual_pass_pro: { Args: { p_user: string }; Returns: undefined }
       grant_credit_purchase: {
@@ -11622,6 +12320,32 @@ export type Database = {
           captain: string
           members: number
           name: string
+        }[]
+      }
+      league_scores_core: {
+        Args: { p_league: string; p_week?: string }
+        Returns: {
+          accuracy: number
+          avatar_url: string
+          correct: number
+          picks_settled: number
+          points: number
+          ranked: boolean
+          user_id: string
+          username: string
+        }[]
+      }
+      league_scores_range: {
+        Args: { p_from?: string; p_league: string; p_to?: string }
+        Returns: {
+          accuracy: number
+          avatar_url: string
+          correct: number
+          picks_settled: number
+          points: number
+          ranked: boolean
+          user_id: string
+          username: string
         }[]
       }
       league_standings: {
@@ -11867,6 +12591,37 @@ export type Database = {
           title: string
         }[]
       }
+      popup_event: {
+        Args: { p_event: string; p_key: string; p_signed_in?: boolean }
+        Returns: undefined
+      }
+      popup_settings_public: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          audience: string
+          cooldown_hours: number
+          delay_seconds: number
+          description: string | null
+          enabled: boolean
+          ends_at: string | null
+          exclude_paths: string[]
+          frequency: string
+          key: string
+          label: string
+          max_per_day: number
+          paths: string[]
+          priority: number
+          starts_at: string | null
+          updated_at: string
+          updated_by: string | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "popup_settings"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       practice_award: {
         Args: { p_ref: string; p_rule: string; p_user: string }
         Returns: number
@@ -12094,6 +12849,10 @@ export type Database = {
         Args: { p_first: Json; p_last: Json }
         Returns: undefined
       }
+      record_signup_attribution_server: {
+        Args: { p_device: string; p_payload: Json; p_user: string }
+        Returns: undefined
+      }
       record_sync: {
         Args: {
           p_error: string
@@ -12164,6 +12923,18 @@ export type Database = {
           p_request_key: string
         }
         Returns: boolean
+      }
+      resolve_marketing_link: {
+        Args: { p_code: string }
+        Returns: {
+          destination: string
+          link_id: string
+          utm_campaign: string
+          utm_content: string
+          utm_medium: string
+          utm_source: string
+          utm_term: string
+        }[]
       }
       revert_puntpoints_reward_cost_promo: {
         Args: Record<PropertyKey, never>
@@ -12490,3 +13261,4 @@ export const Constants = {
     Enums: {},
   },
 } as const
+

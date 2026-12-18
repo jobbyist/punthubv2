@@ -52,6 +52,11 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 18 December 2026: Campaign Manager 1, sign-up attribution (Platform Updates sort 1210)
+
+Strategy report section 8 and the 13 Mar 2027 gate (250+ Weekly Active Predictors, W4 retention 25%+): no sign-up could be traced to a campaign because `signup_attribution` had 0 rows.
+- [x] 1210: every new human account now gets one `signup_attribution` row, written by the server inside the sign-up request (first and last touch: utm_source/medium/campaign/content/term, `marketing_links.short_code`, league invite, referrer member, ambassador, landing path, device type; `direct` when no tags). Tags wait in `sessionStorage` (`puntr:touch`) until sign-up. Short links resolve at `/go/CODE`. Existing accounts backfilled as `unknown`. Admin > Marketing > Measurement shows sign-ups by source. Legal copy (Privacy, Cookies, EN and AF), `docs/legal-changelog.md` and `notice_versions` 2026-12-18-signup-attribution updated `[attorney review]`. No email, pop-up or Newsroom article sent.
+
 ### 13 December 2026: owner rows 1100-1106 and Annual Pass closure (Platform Updates sync)
 
 Inserted directly in the database by the owner on 13 Dec 2026; listed here so Platform Updates and mvp.md match.

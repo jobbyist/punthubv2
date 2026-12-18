@@ -238,9 +238,9 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Campaign attribution for new accounts",
-    "The campaign tags and time of the first and last campaign link you followed before creating your account. Used to count sign-ups per campaign; operators see totals only, with small numbers masked",
-    "Your consent (Analytics)",
-    "While your account is open [attorney review]",
+    "When you create your account, our server records where you came from: the public campaign tags (utm_source, utm_medium, utm_campaign, utm_content, utm_term) and Puntr short-link code of the first and the last campaign link you followed in that browser tab, the page you landed on (never its full address or any code in it), whether you arrived through a league invite or a member's or ambassador's referral link, and whether you used a phone, tablet or computer. If you arrived with none of these it is recorded as direct. We do not store your IP address, browser details or any device ID for this, and no tag or link ever contains personal information. Used to count sign-ups per campaign and to check that invites and referrals are credited correctly; staff see totals by source, not a profile of what you browsed",
+    "Our legitimate interest in measuring which campaigns bring members and crediting invites correctly (POPIA section 11(1)(f)). You can object by contacting us [attorney review]",
+    "While your account is open; removed when it is deleted",
   ],
   [
     "Marketing email, WhatsApp and SMS",
@@ -292,8 +292,8 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 15 December 2026 (version 2026-12-15-draw-retired; live
-          alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
+          <strong>Last updated:</strong> 18 December 2026 (version 2026-12-18-signup-attribution;
+          live alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
         </p>
 
         <section>

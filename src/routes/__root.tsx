@@ -33,7 +33,7 @@ import { WhatsNewPopup } from "@/components/whats-new-popup";
 import { SHOW_PUNT_AI_CHAT } from "@/lib/flags";
 import { ConsentBanner } from "@/components/consent-banner";
 import { CONSENT_CHANGED_EVENT } from "@/lib/consent";
-import { syncAttribution } from "@/lib/partners/attribution";
+import { captureTouch } from "@/lib/signup-attribution";
 import { captureUtm } from "@/lib/campaign";
 import { analytics } from "@/lib/analytics";
 import { Toaster } from "@/components/ui/sonner";
@@ -294,10 +294,8 @@ function RootComponent() {
   // Remember which ad link brought this visit (UTM tags only; nothing is sent without Analytics consent).
   useEffect(() => {
     captureUtm();
-    syncAttribution();
+    captureTouch();
     void captureAmbassadorClick().then(claimAmbassadorClick);
-    window.addEventListener(CONSENT_CHANGED_EVENT, syncAttribution);
-    return () => window.removeEventListener(CONSENT_CHANGED_EVENT, syncAttribution);
   }, []);
   useEffect(() => {
     // Keep internal admin/developer navigation out of product analytics.
