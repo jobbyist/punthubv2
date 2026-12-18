@@ -186,13 +186,25 @@
         "title": "Strokies",
         "body": "Maak keuses van 'n strokie"
       },
-      "community": {
-        "title": "Gemeenskap",
-        "body": "Gesels oor wedstryde"
-      },
       "newsroom": {
         "title": "Nuuskamer",
         "body": "Voorskoue en nuus"
+      },
+      "rewards": {
+        "title": "Belonings",
+        "body": "Ruil jou PuntPoints in"
+      },
+      "puntpicks": {
+        "title": "PuntPicks",
+        "body": "Verken vandag se keuses"
+      },
+      "builder": {
+        "title": "Bouwer",
+        "body": "Bou 'n weddenskapstrokie"
+      },
+      "discussions": {
+        "title": "Besprekings",
+        "body": "Sluit aan by die gemeenskapsforum"
       }
     },
     "forYou": {
@@ -232,6 +244,53 @@
       },
       "signInHint": "Reeds 'n lid?",
       "signIn": "Meld aan"
+    },
+    "shortcutSettings": {
+      "manage": "Pas kortpaaie aan",
+      "count": "{{count}} sigbaar",
+      "help": "Skuif kortpaaie op of af, of versteek dié wat jy nie gebruik nie. Jou keuses word op hierdie toestel gestoor.",
+      "moveUp": "Skuif op",
+      "moveDown": "Skuif af",
+      "show": "Wys kortpad",
+      "hide": "Versteek kortpad",
+      "reset": "Herstel verstekke"
+    },
+    "continue": {
+      "title": "Gaan voort waar jy opgehou het",
+      "slipTitle": "Onvoltooide strokie",
+      "savedDraft": "Jou gestoorde konsep",
+      "updated": "Opgedateer {{date}}",
+      "activeDuel": "Aktiewe tweestryd",
+      "pendingDuel": "Hangende tweestryd",
+      "recentMatch": "Wedstryd wat jy onlangs bekyk het",
+      "empty": "Jou konsepte, tweestryde en onlangs bekykte wedstryde sal hier verskyn.",
+      "explore": "Verken wedstryde"
+    },
+    "alerts": {
+      "title": "Jou wedstryddag-kennisgewings",
+      "body": "Opdaterings gebaseer op die spanne en wedstryde wat jy volg.",
+      "manage": "Bestuur kennisgewings",
+      "signIn": "Teken aan",
+      "guest": "Teken aan en volg jou spanne vir persoonlike wedstryddag-herinneringe.",
+      "teamReminders": "Herinneringe vir gevolgde spanne",
+      "teamsFollowed": "{{count}} spanne gevolg",
+      "oneTeamFollowed": "1 span gevolg",
+      "followTeams": "Volg spanne in Rekening om herinneringe te personaliseer",
+      "liveAlerts": "Regstreekse doel- en eindfluitjie-kennisgewings",
+      "pushEnabled": "Stootkennisgewings geaktiveer",
+      "needPush": "Aktiveer stootkennisgewings in Rekening",
+      "optional": "Opsioneel; skakel dit in Rekening aan",
+      "on": "Aan",
+      "off": "Af"
+    },
+    "activity": {
+      "title": "Jou onlangse aktiwiteit",
+      "history": "Aktiwiteitsgeskiedenis",
+      "empty": "Jou uitslae, PuntPoints en beloningsopdaterings sal hier verskyn.",
+      "pointsEarned": "PuntPoints verdien",
+      "pointsUsed": "PuntPoints gebruik",
+      "redemption": "Beloning-inruiling",
+      "redemptionStatus": "Inruiling {{status}} · {{points}} PP"
     }
   }
 }

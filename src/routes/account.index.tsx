@@ -80,9 +80,12 @@ function Account() {
 
           <TipsterUnlockProgress compact className="mt-6" />
 
+          <div id="notification-settings" className="scroll-mt-24">
+            <h2 className="mb-2 text-xl font-semibold">Notification settings</h2>
+            <PushNotificationSettings />
+            {user ? <NotificationPreferences userId={user.id} /> : null}
+          </div>
           <IdentityCard />
-          <PushNotificationSettings />
-          {user ? <NotificationPreferences userId={user.id} /> : null}
 
           <dl className="card-surface mt-6 divide-y divide-border">
             <UsernameEditor initialUsername={profile.username} />
