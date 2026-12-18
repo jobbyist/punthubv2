@@ -4800,6 +4800,8 @@ export type Database = {
       }
       marketing_campaign_metrics: {
         Row: {
+          activated: number
+          activated_lite: number
           campaign_id: string
           clicks: number
           created_at: string
@@ -4808,17 +4810,25 @@ export type Database = {
           id: string
           impressions: number
           landing_page_views: number
+          marketing_optins: number
           metric_date: string
           notes: string
           paid_conversions: number
+          push_optins: number
           reach: number
           registrations: number
           revenue_zar: number
+          signups_completed: number
+          signups_started: number
           source: string
           spend_amount: number
+          w1_retained: number
+          w4_retained: number
         }
         ComputedFields: never
         Insert: {
+          activated?: number
+          activated_lite?: number
           campaign_id: string
           clicks?: number
           created_at?: string
@@ -4827,16 +4837,24 @@ export type Database = {
           id?: string
           impressions?: number
           landing_page_views?: number
+          marketing_optins?: number
           metric_date?: string
           notes?: string
           paid_conversions?: number
+          push_optins?: number
           reach?: number
           registrations?: number
           revenue_zar?: number
+          signups_completed?: number
+          signups_started?: number
           source?: string
           spend_amount?: number
+          w1_retained?: number
+          w4_retained?: number
         }
         Update: {
+          activated?: number
+          activated_lite?: number
           campaign_id?: string
           clicks?: number
           created_at?: string
@@ -4845,14 +4863,20 @@ export type Database = {
           id?: string
           impressions?: number
           landing_page_views?: number
+          marketing_optins?: number
           metric_date?: string
           notes?: string
           paid_conversions?: number
+          push_optins?: number
           reach?: number
           registrations?: number
           revenue_zar?: number
+          signups_completed?: number
+          signups_started?: number
           source?: string
           spend_amount?: number
+          w1_retained?: number
+          w4_retained?: number
         }
         Relationships: [
           {
@@ -5472,6 +5496,25 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      north_star_snapshots: {
+        Row: {
+          created_at: string
+          payload: NonNullable<Json>
+          snapshot_date: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          payload: NonNullable<Json>
+          snapshot_date: string
+        }
+        Update: {
+          created_at?: string
+          payload?: NonNullable<Json>
+          snapshot_date?: string
+        }
+        Relationships: []
       }
       notice_versions: {
         Row: {
@@ -11391,6 +11434,7 @@ export type Database = {
           user_id: string
         }[]
       }
+      admin_north_star_panel: { Args: { p_weeks?: number }; Returns: Json }
       admin_partner_report: {
         Args: {
           p_campaign?: string
@@ -11511,6 +11555,10 @@ export type Database = {
       admin_run_giveaway_draw: {
         Args: { p_giveaway: string; p_note?: string; p_witness: string }
         Returns: Json
+      }
+      admin_run_measurement_snapshot: {
+        Args: Record<PropertyKey, never>
+        Returns: number
       }
       admin_send_ambassador_welcome: { Args: { p_id: string }; Returns: string }
       admin_set_ambassador_programme: {
