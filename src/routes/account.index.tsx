@@ -3,6 +3,7 @@ import { DiscoverCta } from "@/components/growth/discover-cta";
 import { FollowedTeams } from "@/components/teams/followed-teams";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { useEffect, type ReactNode } from "react";
 
 import { AccountPage, RequireMember } from "@/components/account-gate";
 import { UsernameEditor } from "@/components/username-editor";
@@ -80,11 +81,11 @@ function Account() {
 
           <TipsterUnlockProgress compact className="mt-6" />
 
-          <div id="notification-settings" tabIndex={-1} className="scroll-mt-24 focus:outline-none">
+          <NotificationSettingsAnchor>
             <h2 className="mb-2 text-xl font-semibold">Notification settings</h2>
             <PushNotificationSettings />
             {user ? <NotificationPreferences userId={user.id} /> : null}
-          </div>
+          </NotificationSettingsAnchor>
           <IdentityCard />
 
           <dl className="card-surface mt-6 divide-y divide-border">
@@ -153,5 +154,33 @@ function Account() {
         </AccountPage>
       )}
     </RequireMember>
+  );
+}
+
+
+/**
+ * The account route is member-gated and hydrates asynchronously. Native fragment scrolling can
+ * happen before this section exists, so repeat the scroll once the gated section has mounted.
+ */
+function NotificationSettingsAnchor({ children }: { children: ReactNode }) {
+  useEffect(() => {
+    if (window.location.hash !== "#notification-settings") return;
+
+    const firstFrame = window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        const target = document.getElementById("notification-settings");
+        if (!target) return;
+        target.scrollIntoView({ behavior: "auto", block: "start" });
+        target.focus({ preventScroll: true });
+      });
+    });
+
+    return () => window.cancelAnimationFrame(firstFrame);
+  }, []);
+
+  return (
+    <div id="notification-settings" tabIndex={-1} className="scroll-mt-24 focus:outline-none">
+      {children}
+    </div>
   );
 }
