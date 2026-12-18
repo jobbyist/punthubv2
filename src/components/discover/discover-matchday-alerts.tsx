@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { BellRing, CalendarClock, Settings2 } from "lucide-react";
-import { useState } from "react";
-
 import { Button } from "@/components/ui/button";
 import { DiscoverNotificationDrawer } from "@/components/discover/discover-notification-drawer";
 import type { SupabaseClient } from "@supabase/supabase-js";
