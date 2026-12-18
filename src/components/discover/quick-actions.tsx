@@ -25,10 +25,12 @@ const SHORTCUTS: Shortcut[] = [
   { key: "tables", to: "/tables", icon: ListOrdered },
   { key: "duels", to: "/duels", icon: Swords },
   { key: "leaderboards", to: "/leaderboards", icon: Trophy },
-  { key: "community", to: "/forum", icon: Users },
+  { key: "discussions", to: "/forum", icon: Users },
   { key: "newsroom", to: "/newsroom", icon: Newspaper },
 ];
 const DEFAULT_ORDER = SHORTCUTS.map((item) => item.key);
+const DEFAULT_VISIBLE = ["slips", "rewards", "puntpicks", "builder", "practice"];
+const DEFAULT_HIDDEN = DEFAULT_ORDER.filter((key) => !DEFAULT_VISIBLE.includes(key));
 const shortcutByKey = new Map(SHORTCUTS.map((item) => [item.key, item]));
 
 function preferenceKey(userId?: string) {
@@ -37,13 +39,15 @@ function preferenceKey(userId?: string) {
 
 function readPreferences(key: string) {
   try {
-    const parsed = JSON.parse(localStorage.getItem(key) || "null") as { order?: unknown; hidden?: unknown } | null;
+    const parsed = JSON.parse(localStorage.getItem(key) || "null") as { version?: number; order?: unknown; hidden?: unknown } | null;
     const savedOrder = Array.isArray(parsed?.order) ? parsed.order.filter((v): v is string => typeof v === "string" && shortcutByKey.has(v)) : [];
     const order = [...new Set([...savedOrder, ...DEFAULT_ORDER])];
-    const hidden = Array.isArray(parsed?.hidden) ? parsed.hidden.filter((v): v is string => typeof v === "string" && shortcutByKey.has(v)) : [];
+    const hidden = parsed?.version === 2 && Array.isArray(parsed.hidden)
+      ? parsed.hidden.filter((v): v is string => typeof v === "string" && shortcutByKey.has(v))
+      : DEFAULT_HIDDEN;
     return { order, hidden };
   } catch {
-    return { order: DEFAULT_ORDER, hidden: [] as string[] };
+    return { order: DEFAULT_ORDER, hidden: DEFAULT_HIDDEN };
   }
 }
 
@@ -52,7 +56,7 @@ export function QuickActions({ liveCount }: { liveCount: number }) {
   const { t } = useTranslation("predictions");
   const { user } = useSession();
   const [order, setOrder] = useState<string[]>(DEFAULT_ORDER);
-  const [hidden, setHidden] = useState<string[]>([]);
+  const [hidden, setHidden] = useState<string[]>(DEFAULT_HIDDEN);
   const [ready, setReady] = useState(false);
   const [builderOpen, setBuilderOpen] = useState(false);
   const key = preferenceKey(user?.id);
@@ -66,7 +70,7 @@ export function QuickActions({ liveCount }: { liveCount: number }) {
 
   useEffect(() => {
     if (!ready) return;
-    try { localStorage.setItem(key, JSON.stringify({ order, hidden })); } catch { /* Private browsing: session-only customisation. */ }
+    try { localStorage.setItem(key, JSON.stringify({ version: 2, order, hidden })); } catch { /* Private browsing: session-only customisation. */ }
   }, [key, order, hidden, ready]);
 
   const visible = useMemo(() => order.filter((id) => !hidden.includes(id)).map((id) => shortcutByKey.get(id)).filter((item): item is Shortcut => Boolean(item)), [order, hidden]);
@@ -88,7 +92,7 @@ export function QuickActions({ liveCount }: { liveCount: number }) {
 
   function reset() {
     setOrder(DEFAULT_ORDER);
-    setHidden([]);
+    setHidden(DEFAULT_HIDDEN);
   }
 
   return (
