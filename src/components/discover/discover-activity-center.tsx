@@ -7,6 +7,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { useSession } from "@/components/session";
 import { supabase } from "@/integrations/supabase/client";
 import { formatDateTime } from "@/lib/format";
+import { trackEvent } from "@/lib/analytics";
 
 type ActivityItem = { id: string; title: string; detail: string; createdAt: string; href: string; icon: "notice" | "points" | "reward" };
 
@@ -51,10 +52,10 @@ export function DiscoverActivityCenter() {
   if (!user) return null;
   return (
     <section className="mb-8 rounded-2xl border border-border bg-card p-4 sm:p-5" aria-labelledby="discover-activity-title">
-      <div className="mb-3 flex items-center justify-between gap-3"><h2 id="discover-activity-title" className="font-bold">{t("discover.activity.title")}</h2><Link to="/puntpoints" className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">{t("discover.activity.history")} <ArrowRight className="size-3.5" /></Link></div>
+      <div className="mb-3 flex items-center justify-between gap-3"><h2 id="discover-activity-title" className="font-bold">{t("discover.activity.title")}</h2><Link to="/puntpoints" onClick={() => trackEvent("discover_activity_clicked", { destination: "puntpoints_history" })} className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">{t("discover.activity.history")} <ArrowRight className="size-3.5" /></Link></div>
       {loading ? <div className="space-y-2" aria-busy="true">{[0,1,2].map((i) => <div key={i} className="h-14 animate-pulse rounded-lg bg-muted" />)}</div> :
        items.length === 0 ? <p className="py-3 text-sm text-muted-foreground">{t("discover.activity.empty")}</p> :
-       <ul className="divide-y divide-border">{items.map((item) => { const Icon = item.icon === "points" ? Coins : item.icon === "reward" ? Gift : Bell; return <li key={item.id}><Link to={item.href as never} className="flex items-center gap-3 py-3 hover:text-primary"><span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-primary"><Icon className="size-4" /></span><span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold">{item.title}</span><span className="block truncate text-xs text-muted-foreground">{item.detail}</span></span><span className="shrink-0 text-[10px] text-muted-foreground tnum">{formatDateTime(new Date(item.createdAt))}</span></Link></li>; })}</ul>}
+       <ul className="divide-y divide-border">{items.map((item) => { const Icon = item.icon === "points" ? Coins : item.icon === "reward" ? Gift : Bell; return <li key={item.id}><Link to={item.href as never} onClick={() => trackEvent("discover_activity_clicked", { destination: item.icon })} className="flex items-center gap-3 py-3 hover:text-primary"><span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-primary"><Icon className="size-4" /></span><span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold">{item.title}</span><span className="block truncate text-xs text-muted-foreground">{item.detail}</span></span><span className="shrink-0 text-[10px] text-muted-foreground tnum">{formatDateTime(new Date(item.createdAt))}</span></Link></li>; })}</ul>}
     </section>
   );
 }
