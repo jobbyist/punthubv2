@@ -4,7 +4,7 @@ import { FestiveJoinCard } from "@/components/growth/festive-join-card";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "motion/react";
-import { Fragment, useCallback, useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AppShell } from "@/components/layout/app-shell";
@@ -13,7 +13,6 @@ import { WelcomeCelebration } from "@/components/onboarding/welcome-celebration"
 import { DiscoverFirstTimeWelcome } from "@/components/discover/discover-first-time-welcome";
 import { DiscoverHero } from "@/components/discover/discover-hero";
 import { ForYou } from "@/components/discover/for-you";
-import { GuestStart } from "@/components/discover/guest-start";
 import { LeagueRail } from "@/components/discover/league-rail";
 import { QuickActions } from "@/components/discover/quick-actions";
 import { Blurred, FoundingGateCard, FREE_ITEMS, useGated } from "@/components/intel/guest-gate";
@@ -164,13 +163,10 @@ function Predictions() {
       <QuickActions liveCount={fixtures.filter((f) => f.status === "live").length} />
       <DiscoverFirstTimeWelcome welcome={welcome} now={now} fixtures={fixtures} forms={{}} rows={[]} />
       <MatchdayPrompt placement="discover" className="mb-8" />
-          <FestiveJoinCard placement="discover" className="mb-8" />
-          <ForYou fixtures={fixtures} />
-          <TipsterUnlockProgress compact className="mb-8" />
-        </>
-      )}
-      {/* A new member's feed is personalised from the favourites they have just chosen. */}
-      <PointsValue className="mb-8" />}
+      <FestiveJoinCard placement="discover" className="mb-8" />
+      <ForYou fixtures={fixtures} />
+      <TipsterUnlockProgress compact className="mb-8" />
+      <PointsValue className="mb-8" />
       <div className="mb-3 flex items-end justify-between gap-3">
         <h2 className="text-xl sm:text-2xl">{t("hub.next.title")}</h2>
         <Link
