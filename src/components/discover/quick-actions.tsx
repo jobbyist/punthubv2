@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next";
 import { useSession } from "@/components/session";
 import { BuilderDrawer } from "@/components/slips/betslip-builder";
 import { Button } from "@/components/ui/button";
+import { trackEvent } from "@/lib/analytics";
 
 type Shortcut = { key: string; to?: string; icon: LucideIcon; action?: "builder" };
 
@@ -87,10 +88,12 @@ export function QuickActions({ liveCount }: { liveCount: number }) {
   }
 
   function toggleHidden(id: string, isHidden: boolean) {
+    trackEvent("discover_shortcut_visibility_changed", { action: isHidden ? "hidden" : "shown", feature: id });
     setHidden((current) => isHidden ? [...new Set([...current, id])] : current.filter((item) => item !== id));
   }
 
   function reset() {
+    trackEvent("discover_shortcuts_reset", { count: DEFAULT_VISIBLE.length });
     setOrder(DEFAULT_ORDER);
     setHidden(DEFAULT_HIDDEN);
   }
@@ -102,13 +105,13 @@ export function QuickActions({ liveCount }: { liveCount: number }) {
           {visible.map(({ key: id, to, icon: Icon, action }) => (
             <li key={id}>
               {action === "builder" ? (
-                <Button type="button" variant="ghost" onClick={() => setBuilderOpen(true)}
+                <Button type="button" variant="ghost" onClick={() => { trackEvent("discover_shortcut_clicked", { feature: id }); setBuilderOpen(true); }}
                   className="group relative flex h-full min-h-[76px] w-full items-center justify-start gap-3 overflow-hidden rounded-xl border border-border bg-card p-3 text-left transition-colors hover:border-primary/50 hover:bg-card sm:p-4">
                   <ShortcutIcon Icon={Icon} />
                   <ShortcutCopy title={t(`discover.tiles.${id}.title`)} body={t(`discover.tiles.${id}.body`)} />
                 </Button>
               ) : (
-                <Link to={to as never} className="group relative flex min-h-[76px] h-full items-center gap-3 overflow-hidden rounded-xl border border-border bg-card p-3 transition-colors hover:border-primary/50 active:scale-[0.98] sm:p-4">
+                <Link to={to as never} onClick={() => trackEvent("discover_shortcut_clicked", { feature: id })} className="group relative flex min-h-[76px] h-full items-center gap-3 overflow-hidden rounded-xl border border-border bg-card p-3 transition-colors hover:border-primary/50 active:scale-[0.98] sm:p-4">
                   <ShortcutIcon Icon={Icon} liveCount={id === "live" ? liveCount : 0} />
                   <ShortcutCopy title={t(`discover.tiles.${id}.title`)} body={t(`discover.tiles.${id}.body`)} />
                 </Link>
@@ -122,7 +125,7 @@ export function QuickActions({ liveCount }: { liveCount: number }) {
           </div>
         )}
         <details className="group mt-3 rounded-xl border border-border bg-card/60">
-          <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2.5 text-xs font-semibold text-muted-foreground hover:text-foreground">
+          <summary onClick={() => trackEvent("discover_shortcut_customizer_opened", { count: visible.length })} className="flex cursor-pointer list-none items-center gap-2 px-3 py-2.5 text-xs font-semibold text-muted-foreground hover:text-foreground">
             <SlidersHorizontal className="size-3.5" /> {t("discover.shortcutSettings.manage")}
             <span className="ml-auto">{t("discover.shortcutSettings.count", { count: visible.length })}</span>
           </summary>
