@@ -198,13 +198,13 @@
         "title": "Leaderboards",
         "body": "This week's best"
       },
-      "community": {
-        "title": "Community",
-        "body": "Talk matches"
-      },
       "newsroom": {
         "title": "Newsroom",
         "body": "Previews and news"
+      },
+      "discussions": {
+        "title": "Discussions",
+        "body": "Join the community forum"
       }
     },
     "forYou": {
