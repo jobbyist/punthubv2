@@ -20,7 +20,6 @@ export interface LiveScoreInput {
   away_score: number;
   state: string;
   minute: string | null;
-  kickoff_at?: string;
 }
 
 export interface LiveAlertEvent {
@@ -34,10 +33,15 @@ export interface LiveAlertEvent {
 }
 
 /**
- * What changed since the last snapshot. The first sight of a fixture only records it (no alert), so starting the
- * poller mid-match never sends a burst. A score going down (a corrected feed) is ignored.
+ * What changed since the last snapshot. The first sight of a fixture only alerts for kick-off when it is within
+ * six minutes of the scheduled start; other first sightings are silent. A score correction downward is ignored.
  */
-export function detectAlerts(prev: ScoreSnapshot | null, next: LiveScoreInput, kickoffAt?: string, now: Date = new Date()): LiveAlertEvent[] {
+export function detectAlerts(
+  prev: ScoreSnapshot | null,
+  next: LiveScoreInput,
+  kickoffAt?: string,
+  now: Date = new Date(),
+): LiveAlertEvent[] {
   const out: LiveAlertEvent[] = [];
   const base = {
     fixtureId: next.fixture_id,
@@ -47,8 +51,15 @@ export function detectAlerts(prev: ScoreSnapshot | null, next: LiveScoreInput, k
   };
   const kickoffMs = kickoffAt ? Date.parse(kickoffAt) : NaN;
   // First live sight is enough for kick-off only when the feed arrives close to the scheduled start.
-  if (next.state === "in_play" && prev?.state !== "in_play" && Number.isFinite(kickoffMs) && now.getTime() >= kickoffMs - 60_000 && now.getTime() <= kickoffMs + 6 * 60_000)
+  if (
+    next.state === "in_play" &&
+    prev?.state !== "in_play" &&
+    Number.isFinite(kickoffMs) &&
+    now.getTime() >= kickoffMs - 60_000 &&
+    now.getTime() <= kickoffMs + 6 * 60_000
+  ) {
     out.push({ ...base, kind: "kickoff", key: `live:kickoff:${next.fixture_id}` });
+  }
   if (prev && next.state === "half_time" && prev.state !== "half_time")
     out.push({ ...base, kind: "half_time", key: `live:half_time:${next.fixture_id}` });
   if (prev && next.home_score + next.away_score > prev.home + prev.away && prev.state !== "finished")
