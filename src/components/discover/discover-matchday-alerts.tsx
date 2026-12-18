@@ -2,6 +2,10 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { BellRing, CalendarClock, Settings2 } from "lucide-react";
+import { useState } from "react";
+
+import { Button } from "@/components/ui/button";
+import { DiscoverNotificationDrawer } from "@/components/discover/discover-notification-drawer";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { useSession } from "@/components/session";
@@ -14,6 +18,7 @@ export function DiscoverMatchdayAlerts() {
   const { t } = useTranslation("predictions");
   const { user } = useSession();
   const [state, setState] = useState<AlertState | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const db = supabase as unknown as SupabaseClient;
 
