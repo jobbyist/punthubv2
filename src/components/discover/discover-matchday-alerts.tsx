@@ -5,6 +5,7 @@ import { BellRing, CalendarClock, Settings2 } from "lucide-react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { useSession } from "@/components/session";
+import { trackEvent } from "@/lib/analytics";
 import { supabase } from "@/integrations/supabase/client";
 
 type AlertState = { follows: number; push: boolean; live: boolean; matchday: boolean; inApp: boolean; email: boolean };
@@ -48,7 +49,7 @@ export function DiscoverMatchdayAlerts() {
           <div><h2 id="discover-alerts-title" className="font-bold">{t("discover.alerts.title")}</h2><p className="mt-1 text-xs text-muted-foreground">{t("discover.alerts.body")}</p></div>
         </div>
         {user ? (
-          <a href="/account/#notification-settings" className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
+          <a href="/account/#notification-settings" onClick={() => trackEvent("discover_alerts_manage_clicked")} className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
             {t("discover.alerts.manage")} <Settings2 className="size-3.5" />
           </a>
         ) : (

@@ -10,6 +10,7 @@ import { fetchFixture } from "@/lib/pick-data";
 import { formatDateTime } from "@/lib/format";
 import { useUserContext } from "@/components/user-context";
 import { getPuntPicksStatus } from "@/lib/puntpicks.functions";
+import { trackEvent } from "@/lib/analytics";
 
 type ResumeData = {
   slip: { id: string; bookmaker: string | null; bet_type: string; updated_at: string } | null;
@@ -65,28 +66,28 @@ export function DiscoverContinue() {
       ) : hasItems ? (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {data.puntPicksDrafts > 0 && (
-            <Link to="/puntpicks" className="flex min-w-0 items-center gap-3 rounded-xl border border-primary/30 bg-primary/5 p-3 transition-colors hover:border-primary/60">
+            <Link to="/puntpicks" onClick={() => trackEvent("discover_continue_clicked", { feature: "puntpicks", count: data.puntPicksDrafts })} className="flex min-w-0 items-center gap-3 rounded-xl border border-primary/30 bg-primary/5 p-3 transition-colors hover:border-primary/60">
               <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary"><Sparkles className="size-5" /></span>
               <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{t("discover.continue.puntPicksTitle")}</span><span className="block truncate text-xs text-muted-foreground">{t("discover.continue.puntPicksBody", { count: data.puntPicksDrafts })}</span></span>
               <ArrowRight className="size-4 shrink-0 text-muted-foreground" />
             </Link>
           )}
           {data.slip && (
-            <Link to="/slips" search={{ tab: "mine" }} className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-card p-3 transition-colors hover:border-primary/50">
+            <Link to="/slips" search={{ tab: "mine" }} onClick={() => trackEvent("discover_continue_clicked", { feature: "slip" })} className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-card p-3 transition-colors hover:border-primary/50">
               <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary"><FileText className="size-5" /></span>
               <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{t("discover.continue.slipTitle")}</span><span className="block truncate text-xs text-muted-foreground">{data.slip.bookmaker || t("discover.continue.savedDraft")} · {t("discover.continue.updated", { date: formatDateTime(new Date(data.slip.updated_at)) })}</span></span>
               <ArrowRight className="size-4 shrink-0 text-muted-foreground" />
             </Link>
           )}
           {data.duel && (
-            <Link to="/duels/$duelId" params={{ duelId: data.duel.id }} className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-card p-3 transition-colors hover:border-primary/50">
+            <Link to="/duels/$duelId" params={{ duelId: data.duel.id }} onClick={() => trackEvent("discover_continue_clicked", { feature: "duel" })} className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-card p-3 transition-colors hover:border-primary/50">
               <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary"><Swords className="size-5" /></span>
               <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{data.duel.status === "active" ? t("discover.continue.activeDuel") : t("discover.continue.pendingDuel")}</span><span className="block truncate text-xs text-muted-foreground">{data.duel.fixture.home} vs {data.duel.fixture.away}</span></span>
               <ArrowRight className="size-4 shrink-0 text-muted-foreground" />
             </Link>
           )}
           {data.match && (
-            <Link to="/match/$fixtureId" params={{ fixtureId: data.match.id }} className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-card p-3 transition-colors hover:border-primary/50">
+            <Link to="/match/$fixtureId" params={{ fixtureId: data.match.id }} onClick={() => trackEvent("discover_continue_clicked", { feature: "recent_match" })} className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-card p-3 transition-colors hover:border-primary/50">
               <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary"><History className="size-5" /></span>
               <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{t("discover.continue.recentMatch")}</span><span className="block truncate text-xs text-muted-foreground">{data.match.home} vs {data.match.away}</span></span>
               <ArrowRight className="size-4 shrink-0 text-muted-foreground" />
