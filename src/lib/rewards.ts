@@ -23,6 +23,7 @@ const REDEEM_ERRORS = [
 
 export const REWARD_CATEGORIES = [
   "ott_voucher",
+  "retail_voucher",
   "credit_pack",
   "pro_pass",
   "puntr_merch",
