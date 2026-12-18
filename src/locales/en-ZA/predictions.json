@@ -154,11 +154,26 @@
       }
     },
     "tiles": {
-      "slips": { "title": "Slips", "body": "Your saved slips and activity" },
-      "rewards": { "title": "Rewards", "body": "Redeem your PuntPoints" },
-      "puntpicks": { "title": "PuntPicks", "body": "Explore today’s picks" },
-      "builder": { "title": "Builder", "body": "Build a betslip" },
-      "practice": { "title": "Practice Mode", "body": "Test your match knowledge" },
+      "slips": {
+        "title": "Slips",
+        "body": "Turn a slip into picks"
+      },
+      "rewards": {
+        "title": "Rewards",
+        "body": "Redeem your PuntPoints"
+      },
+      "puntpicks": {
+        "title": "PuntPicks",
+        "body": "Explore today's picks"
+      },
+      "builder": {
+        "title": "Builder",
+        "body": "Build a betslip"
+      },
+      "practice": {
+        "title": "Practice Mode",
+        "body": "Virtual points, no record"
+      },
       "fixtures": {
         "title": "Fixtures",
         "body": "Every upcoming match"
@@ -179,17 +194,9 @@
         "title": "Duels",
         "body": "Head-to-head calls"
       },
-      "practice": {
-        "title": "Practice Mode",
-        "body": "Virtual points, no record"
-      },
       "leaderboards": {
         "title": "Leaderboards",
         "body": "This week's best"
-      },
-      "slips": {
-        "title": "Slips",
-        "body": "Turn a slip into picks"
       },
       "community": {
         "title": "Community",
@@ -237,6 +244,53 @@
       },
       "signInHint": "Already a member?",
       "signIn": "Sign in"
+    },
+    "shortcutSettings": {
+      "manage": "Customise shortcuts",
+      "count": "{{count}} shown",
+      "help": "Move shortcuts up or down, or hide the ones you don't use. Your choices are saved on this device.",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "show": "Show shortcut",
+      "hide": "Hide shortcut",
+      "reset": "Restore defaults"
+    },
+    "continue": {
+      "title": "Continue where you left off",
+      "slipTitle": "Unfinished slip",
+      "savedDraft": "Your saved draft",
+      "updated": "Updated {{date}}",
+      "activeDuel": "Active duel",
+      "pendingDuel": "Pending duel",
+      "recentMatch": "Recently viewed match",
+      "empty": "Your drafts, duels and recently viewed matches will appear here.",
+      "explore": "Explore fixtures"
+    },
+    "alerts": {
+      "title": "Your matchday alerts",
+      "body": "Updates shaped around the teams and matches you follow.",
+      "manage": "Manage alerts",
+      "signIn": "Sign in",
+      "guest": "Sign in and follow your teams to get personalised matchday reminders.",
+      "teamReminders": "Followed-team reminders",
+      "teamsFollowed": "{{count}} teams followed",
+      "oneTeamFollowed": "1 team followed",
+      "followTeams": "Follow teams in Account to personalise reminders",
+      "liveAlerts": "Live goal & full-time alerts",
+      "pushEnabled": "Push alerts enabled",
+      "needPush": "Enable push notifications in Account",
+      "optional": "Optional; switch on in Account",
+      "on": "On",
+      "off": "Off"
+    },
+    "activity": {
+      "title": "Your recent activity",
+      "history": "Activity history",
+      "empty": "Your pick results, PuntPoints and reward updates will appear here.",
+      "pointsEarned": "PuntPoints earned",
+      "pointsUsed": "PuntPoints used",
+      "redemption": "Reward redemption",
+      "redemptionStatus": "Redemption {{status}} · {{points}} PP"
     }
   }
 }
