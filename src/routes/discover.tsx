@@ -161,10 +161,8 @@ function Predictions() {
       {/* PWA start page: greeting, one clear next step and a live snapshot, then every destination one tap away. */}
       <DiscoverHero fixtures={fixtures} now={now} welcome={welcome} />
       <QuickActions />
-      <DiscoverFirstTimeWelcome welcome={welcome} now={now} fixtures={fixtures} forms={{}} rows={[]} />
       <MatchdayPrompt placement="discover" className="mb-8" />
       <FestiveJoinCard placement="discover" className="mb-8" />
-      <ForYou fixtures={fixtures} />
       <TipsterUnlockProgress compact className="mb-8" />
       <PointsValue className="mb-8" />
       <div className="mb-3 flex items-end justify-between gap-3">
@@ -263,6 +261,9 @@ function Predictions() {
           </Link>
         </div>
       )}
+
+      <DiscoverFirstTimeWelcome welcome={welcome} now={now} fixtures={fixtures} forms={forms} rows={rows} />
+      <ForYou fixtures={fixtures} />
 
       {(
         <>
