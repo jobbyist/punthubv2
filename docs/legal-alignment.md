@@ -22,6 +22,7 @@ legal pages in the same PR. The owner and counsel approve afterwards, so each ch
 | New-account support notification | | §2 internal signup notifications | | Supabase Auth trigger → `email_outbox` → Resend → `support@puntr.co.za` |
 | Picks, grading, corrections, hiding | §9 | §5 public record | | `/how-it-works#grading` |
 | Invites and referrals | §7 | Data table (invites) | | `docs/growth.md` |
+| Sign-up attribution (campaign tags, short links, device type) | | Data table "Campaign attribution for new accounts" | `puntr:touch` (sessionStorage) | `docs/legal-changelog.md` 18 Dec 2026; `signup_attribution`, `/go/CODE` |
 | Brand Ambassador applications | | Data table (applications), §6 processors (Resend/Supabase) | | `partners@puntr.co.za` via Resend |
 | Points, rewards, prizes | §6, §8 | | | |
 | Tipster Support (unlock, support plans, copied picks, notes) | §6 Tipster Support | Data table "Tipster Support" | | `docs/tipster-support.md` |

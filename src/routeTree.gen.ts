@@ -74,6 +74,7 @@ import { Route as AuthConfirmRouteImport } from './routes/auth.confirm'
 import { Route as BookmakersSlugRouteImport } from './routes/bookmakers_.$slug'
 import { Route as DuelsIndexRouteImport } from './routes/duels.index'
 import { Route as DuelsDuelIdRouteImport } from './routes/duels.$duelId'
+import { Route as GoCodeRouteImport } from './routes/go.$code'
 import { Route as LCodeRouteImport } from './routes/l.$code'
 import { Route as LeaguesIndexRouteImport } from './routes/leagues.index'
 import { Route as LeaguesLeagueIdRouteImport } from './routes/leagues.$leagueId'
@@ -452,6 +453,11 @@ const DuelsDuelIdRoute = DuelsDuelIdRouteImport.update({
   path: '/duels/$duelId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GoCodeRoute = GoCodeRouteImport.update({
+  id: '/go/$code',
+  path: '/go/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LCodeRoute = LCodeRouteImport.update({
   id: '/l/$code',
   path: '/l/$code',
@@ -786,6 +792,7 @@ export interface FileRoutesByFullPath {
   '/auth/confirm': typeof AuthConfirmRoute
   '/bookmakers/$slug': typeof BookmakersSlugRoute
   '/duels/$duelId': typeof DuelsDuelIdRoute
+  '/go/$code': typeof GoCodeRoute
   '/l/$code': typeof LCodeRoute
   '/leagues/$leagueId': typeof LeaguesLeagueIdRoute
   '/match/$fixtureId': typeof MatchFixtureIdRoute
@@ -905,6 +912,7 @@ export interface FileRoutesByTo {
   '/auth/confirm': typeof AuthConfirmRoute
   '/bookmakers/$slug': typeof BookmakersSlugRoute
   '/duels/$duelId': typeof DuelsDuelIdRoute
+  '/go/$code': typeof GoCodeRoute
   '/l/$code': typeof LCodeRoute
   '/leagues/$leagueId': typeof LeaguesLeagueIdRoute
   '/match/$fixtureId': typeof MatchFixtureIdRoute
@@ -1025,6 +1033,7 @@ export interface FileRoutesById {
   '/auth/confirm': typeof AuthConfirmRoute
   '/bookmakers_/$slug': typeof BookmakersSlugRoute
   '/duels/$duelId': typeof DuelsDuelIdRoute
+  '/go/$code': typeof GoCodeRoute
   '/l/$code': typeof LCodeRoute
   '/leagues/$leagueId': typeof LeaguesLeagueIdRoute
   '/match/$fixtureId': typeof MatchFixtureIdRoute
@@ -1146,6 +1155,7 @@ export interface FileRouteTypes {
     | '/auth/confirm'
     | '/bookmakers/$slug'
     | '/duels/$duelId'
+    | '/go/$code'
     | '/l/$code'
     | '/leagues/$leagueId'
     | '/match/$fixtureId'
@@ -1265,6 +1275,7 @@ export interface FileRouteTypes {
     | '/auth/confirm'
     | '/bookmakers/$slug'
     | '/duels/$duelId'
+    | '/go/$code'
     | '/l/$code'
     | '/leagues/$leagueId'
     | '/match/$fixtureId'
@@ -1384,6 +1395,7 @@ export interface FileRouteTypes {
     | '/auth/confirm'
     | '/bookmakers_/$slug'
     | '/duels/$duelId'
+    | '/go/$code'
     | '/l/$code'
     | '/leagues/$leagueId'
     | '/match/$fixtureId'
@@ -1504,6 +1516,7 @@ export interface RootRouteChildren {
   AuthConfirmRoute: typeof AuthConfirmRoute
   BookmakersSlugRoute: typeof BookmakersSlugRoute
   DuelsDuelIdRoute: typeof DuelsDuelIdRoute
+  GoCodeRoute: typeof GoCodeRoute
   LCodeRoute: typeof LCodeRoute
   LeaguesLeagueIdRoute: typeof LeaguesLeagueIdRoute
   MatchFixtureIdRoute: typeof MatchFixtureIdRoute
@@ -2017,6 +2030,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DuelsDuelIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/go/$code': {
+      id: '/go/$code'
+      path: '/go/$code'
+      fullPath: '/go/$code'
+      preLoaderRoute: typeof GoCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/l/$code': {
       id: '/l/$code'
       path: '/l/$code'
@@ -2459,6 +2479,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthConfirmRoute: AuthConfirmRoute,
   BookmakersSlugRoute: BookmakersSlugRoute,
   DuelsDuelIdRoute: DuelsDuelIdRoute,
+  GoCodeRoute: GoCodeRoute,
   LCodeRoute: LCodeRoute,
   LeaguesLeagueIdRoute: LeaguesLeagueIdRoute,
   MatchFixtureIdRoute: MatchFixtureIdRoute,

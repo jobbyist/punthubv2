@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Trans, useTranslation } from "react-i18next";
 
 import { MfaChallenge } from "@/components/mfa-challenge";
-import { recordSignupAttribution } from "@/lib/partners/attribution";
+import { attributionPayload } from "@/lib/signup-attribution";
 import { RgNotice } from "@/components/rg-notice";
 import { FavouritesStep } from "@/components/onboarding/favourites-step";
 import { JoinProgress } from "@/components/onboarding/join-progress";
@@ -709,6 +709,7 @@ function OnboardingStep({
         marketingEmail,
         marketingWhatsapp,
         ref: storedRef(),
+        attribution: attributionPayload(storedRef()),
       },
     }).catch((error: unknown) => {
       // Keep the member-facing message generic, but retain the server-function failure for production diagnosis.
@@ -736,7 +737,6 @@ function OnboardingStep({
     forgetRef();
     analytics.profileCreated();
     analytics.signupCompleted(result.foundingNumber !== null);
-    void recordSignupAttribution();
     await onDone(result.foundingNumber);
   };
 

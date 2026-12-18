@@ -13,6 +13,27 @@ export const usernameSchema = z
   .toLowerCase()
   .regex(/^[a-z0-9_]{3,20}$/);
 
+const touchSchema = z.object({
+  utm_source: z.string().max(64).optional(),
+  utm_medium: z.string().max(64).optional(),
+  utm_campaign: z.string().max(64).optional(),
+  utm_content: z.string().max(64).optional(),
+  utm_term: z.string().max(64).optional(),
+  lc: z.string().max(12).optional(),
+  ref: z.string().max(32).optional(),
+  league: z.string().max(12).optional(),
+  landing: z.string().max(121),
+  at: z.string().max(40),
+});
+export const attributionSchema = z.object({
+  first: touchSchema,
+  last: touchSchema,
+  ref: z.string().max(32).optional(),
+  league: z.string().max(12).optional(),
+  device: z.enum(["mobile", "tablet", "desktop"]),
+});
+export type AttributionInput = z.infer<typeof attributionSchema>;
+
 export const signupSchema = z.object({
   // Blank asks the database to assign a unique handle in the same first_lastInitialNN style as Puntr's profiles.
   username: z
@@ -35,6 +56,8 @@ export const signupSchema = z.object({
   marketingEmail: z.boolean(),
   marketingWhatsapp: z.boolean(),
   ref: z.string().trim().max(32).nullable(),
+  // Public campaign tags for this sign-up (see signup-attribution.ts). Optional and never blocks sign-up.
+  attribution: attributionSchema.optional().catch(undefined),
 });
 export type SignupInput = z.infer<typeof signupSchema>;
 

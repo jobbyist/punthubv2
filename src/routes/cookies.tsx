@@ -130,10 +130,12 @@ function Cookies() {
               a random browser ID so repeat visits through ambassador links are counted once.
             </li>
             <li>
-              Browser storage <code>puntr:attribution</code> (only if you accept Analytics): the
-              campaign tags and time of the first and last campaign link you followed, for up to 90
-              days. Sent once if you create an account, then removed. Removed at once if you
-              withdraw Analytics consent.
+              Browser storage <code>puntr:touch</code> (session storage, this tab only): the public
+              campaign tags, Puntr short-link code, league invite or referral code, landing page and
+              time of the first and last campaign link you followed. It holds no personal
+              information and is not sent anywhere until you create an account, when our server
+              records it with your new account (see Privacy, "Campaign attribution for new
+              accounts"). It is removed when you close the tab [attorney review].
             </li>
             <li>
               Browser storage <code>puntr:security-prompt</code>: remembers that you dismissed the
@@ -142,8 +144,8 @@ function Cookies() {
             <li>
               Browser storage <code>puntr:context:v1</code>: remembers on this device how many times
               you have visited, the last few Puntr pages and match you opened, and tips you hid, so
-              the Matchday Hub and the homepage can show the next step that fits you. It never leaves your
-              browser.
+              the Matchday Hub and the homepage can show the next step that fits you. It never
+              leaves your browser.
             </li>
             <li>
               Browser storage <code>puntr:npi</code>: how many times the NO PUNT INTENDED

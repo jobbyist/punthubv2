@@ -215,9 +215,9 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Veldtogtoekenning vir nuwe rekeninge",
-    "Die veldtogmerkers en tyd van die eerste en laaste veldtogskakel wat jy gevolg het voordat jy jou rekening geskep het. Gebruik om registrasies per veldtog te tel; operateurs sien slegs totale, met klein getalle versteek",
-    "Jou toestemming (Ontledings)",
-    "Terwyl jou rekening oop is [attorney review]",
+    "Wanneer jy jou rekening skep, teken ons bediener aan waar jy vandaan gekom het: die openbare veldtogmerkers (utm_source, utm_medium, utm_campaign, utm_content, utm_term) en Puntr-kortskakelkode van die eerste en die laaste veldtogskakel wat jy in daardie blaaieroortjie gevolg het, die bladsy waarop jy beland het (nooit die volle adres of enige kode daarin nie), of jy deur 'n ligauitnodiging of 'n lid of ambassadeur se verwysingskakel gekom het, en of jy 'n foon, tablet of rekenaar gebruik het. As jy sonder enige hiervan gekom het, word dit as direk aangeteken. Ons stoor nie jou IP-adres, blaaierbesonderhede of enige toestel-ID hiervoor nie, en geen merker of skakel bevat ooit persoonlike inligting nie. Gebruik om registrasies per veldtog te tel en te kontroleer dat uitnodigings en verwysings reg toegeskryf word; personeel sien totale per bron, nie 'n profiel van wat jy deurblaai het nie",
+    "Ons wettige belang om te meet watter veldtogte lede bring en uitnodigings reg toe te ken (POPIA artikel 11(1)(f)). Jy kan beswaar maak deur ons te kontak [attorney review]",
+    "Terwyl jou rekening oop is; verwyder wanneer dit geskrap word",
   ],
   [
     "Bemarking per e-pos, WhatsApp en SMS",
@@ -256,7 +256,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 15 Desember 2026 (weergawe 2026-12-15-draw-retired).
+          <strong>Laas bygewerk:</strong> 18 Desember 2026 (weergawe 2026-12-18-signup-attribution).
           Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 

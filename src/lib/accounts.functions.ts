@@ -7,6 +7,7 @@ import {
 import {
   runCompleteSignup,
   signupSchema,
+  type AttributionInput,
   usernameSchema,
   type SignupResult,
 } from "@/lib/accounts.logic";
@@ -60,6 +61,32 @@ async function flagUnderage(userId: string): Promise<boolean> {
   return !(await supabaseAdmin.auth.admin.deleteUser(userId)).error;
 }
 
+/** Writes the sign-up's first/last touch with the service role. Always writes a row ("direct" when there are no tags). */
+async function recordSignupAttributionServer(
+  userId: string,
+  attribution: AttributionInput | undefined,
+  ref: string | null,
+) {
+  try {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const payload = attribution
+      ? {
+          first: attribution.first,
+          last: attribution.last,
+          ref: attribution.ref ?? ref ?? undefined,
+          league: attribution.league,
+        }
+      : { ref: ref ?? undefined };
+    const { error } = await (supabaseAdmin as unknown as SupabaseClient).rpc(
+      "record_signup_attribution_server",
+      { p_user: userId, p_payload: payload, p_device: attribution?.device ?? "unknown" },
+    );
+    if (error) console.error("signup attribution not saved", error.message);
+  } catch (error) {
+    console.error("signup attribution failed", error instanceof Error ? error.message : error);
+  }
+}
+
 /**
  * Creates the signed-in user's profile and consent rows in one transaction (complete_signup).
  * Age is checked first, on the server. An under-18 attempt creates no profile and keeps no date of birth.
@@ -73,7 +100,7 @@ export const completeSignup = createServerFn({ method: "POST" })
   .validator((input: unknown) => signupSchema.parse(input))
   .handler(async ({ data, context }): Promise<SignupResult> => {
     const { supabase, userId } = context;
-    return runCompleteSignup(data, {
+    const result = await runCompleteSignup(data, {
       now: new Date(),
       rpc: (fn, args) => supabase.rpc(fn, args),
       flagUnderage: async () => {
@@ -86,6 +113,10 @@ export const completeSignup = createServerFn({ method: "POST" })
         if (error) console.error("signup private details not saved", error.message);
       },
     });
+    // Attribution is written here, on the server, for every new account (tags only, no personal information).
+    // It runs after the profile exists and can never fail or delay the sign-up.
+    if (result.ok) await recordSignupAttributionServer(userId, data.attribution, data.ref);
+    return result;
   });
 
 /** Called when the browser has already blocked an under-18 date of birth. The date itself is not sent. */
