@@ -41,6 +41,7 @@ import { needsOnboardingFavourites } from "@/lib/onboarding";
 import { useTeamForms } from "@/hooks/use-team-forms";
 import { fetchUpcomingFixtures, groupFixturesByDay } from "@/lib/fixtures";
 import { saDayKey } from "@/lib/format";
+import { trackEvent } from "@/lib/analytics";
 import { headT } from "@/lib/i18n/head";
 import type { Sport } from "@/lib/sports/types";
 
@@ -96,6 +97,9 @@ function Predictions() {
   const welcome = useMemberWelcome();
   // A new member who arrives here before saving favourites (for example by closing the app) goes back to that step.
   const { user, profile } = useSession();
+  useEffect(() => {
+    trackEvent("discover_viewed", { authenticated: Boolean(user) });
+  }, [user?.id]);
   useEffect(() => {
     if (!user || !profile) return;
     void needsOnboardingFavourites(user.id, user.created_at).then((needed) => {
