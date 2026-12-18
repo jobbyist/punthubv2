@@ -186,10 +186,6 @@
         "title": "Strokies",
         "body": "Maak keuses van 'n strokie"
       },
-      "community": {
-        "title": "Gemeenskap",
-        "body": "Gesels oor wedstryde"
-      },
       "newsroom": {
         "title": "Nuuskamer",
         "body": "Voorskoue en nuus"
@@ -205,6 +201,10 @@
       "builder": {
         "title": "Bouwer",
         "body": "Bou 'n weddenskapstrokie"
+      },
+      "discussions": {
+        "title": "Besprekings",
+        "body": "Sluit aan by die gemeenskapsforum"
       }
     },
     "forYou": {
