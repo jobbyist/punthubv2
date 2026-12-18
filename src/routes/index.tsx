@@ -107,6 +107,7 @@ function Landing() {
   const member = isSignedIn && ctx.ready;
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [showVerified, setShowVerified] = useState(true);
+  const [showVoucherAnnouncement, setShowVoucherAnnouncement] = useState(true);
 
   const handleCloseVideoModal = () => {
     setIsVideoModalOpen(false);
@@ -225,6 +226,37 @@ function Landing() {
       </section>
 
       <LiveNowStrip className="mt-4 sm:mt-6" />
+
+      {showVoucherAnnouncement && (
+        <motion.section
+          {...fade}
+          aria-label="New Takealot and Mr D voucher rewards"
+          className="relative mt-4 flex flex-col gap-4 overflow-hidden rounded-2xl border border-primary/25 bg-primary/[0.06] p-4 pr-12 sm:mt-5 sm:flex-row sm:items-center sm:justify-between sm:p-5 sm:pr-14"
+        >
+          <div className="min-w-0">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-primary">
+              New PuntPoints rewards
+            </p>
+            <h2 className="mt-1 text-lg font-bold sm:text-xl">
+              Takealot &amp; Mr D vouchers are here.
+            </h2>
+            <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+              Turn your PuntPoints into shopping or food delivery vouchers, with rewards from R50 to R1,000.
+            </p>
+          </div>
+          <Button asChild className="shrink-0">
+            <Link to="/rewards">Explore rewards</Link>
+          </Button>
+          <button
+            type="button"
+            onClick={() => setShowVoucherAnnouncement(false)}
+            aria-label="Dismiss voucher announcement"
+            className="absolute right-3 top-3 grid size-8 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            <CloseIcon className="size-4" />
+          </button>
+        </motion.section>
+      )}
 
       {!isSignedIn && (
         <motion.section
