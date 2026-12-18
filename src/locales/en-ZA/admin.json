@@ -1400,6 +1400,38 @@
       "channel": "Channel",
       "title": "What needs to go out",
       "cta": "Add"
+    },
+    "audit": {
+      "title": "Switch audit log",
+      "body": "Who changed which switch, and when. Read-only, written automatically by the database for pop-ups, platform settings, rewards, content, live scores, practice mode, giveaways and bookmaker odds permissions.",
+      "failed": "Could not load the audit log.",
+      "empty": "No switch changes recorded yet. Changes made from now on appear here.",
+      "filter": "Filter by area",
+      "all": "All areas",
+      "when": "When",
+      "who": "Who",
+      "area": "Area",
+      "switch": "Switch",
+      "change": "Change",
+      "system": "System or service role",
+      "from": "from",
+      "to": "to",
+      "ops": {
+        "INSERT": "Added",
+        "UPDATE": "Changed",
+        "DELETE": "Removed"
+      },
+      "tables": {
+        "popup_settings": "Pop-ups",
+        "app_settings": "Platform settings",
+        "ops_settings": "Operations",
+        "reward_settings": "Rewards",
+        "content_settings": "Content engine",
+        "live_score_settings": "Live scores",
+        "practice_settings": "Practice mode",
+        "giveaways": "Giveaways",
+        "bookmaker_odds_permissions": "Bookmaker odds"
+      }
     }
   }
 }

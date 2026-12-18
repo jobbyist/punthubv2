@@ -21,7 +21,7 @@ import { getMemberSignals } from "@/lib/member-signals.functions";
 import { whatsappUrl } from "@/lib/referral";
 import { cn } from "@/lib/utils";
 
-export const FESTIVE_JOIN_PLACEMENTS = ["after_pick", "fixtures", "match", "discover"] as const;
+export const FESTIVE_JOIN_PLACEMENTS = ["after_pick", "fixtures", "match", "discover", "onboarding"] as const;
 export type FestiveJoinPlacement = (typeof FESTIVE_JOIN_PLACEMENTS)[number];
 
 const DISMISS_ID = "festive-join-card";

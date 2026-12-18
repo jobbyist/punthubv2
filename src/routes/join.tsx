@@ -6,6 +6,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { MfaChallenge } from "@/components/mfa-challenge";
 import { attributionPayload } from "@/lib/signup-attribution";
 import { RgNotice } from "@/components/rg-notice";
+import { FestiveStep } from "@/components/onboarding/festive-step";
 import { FavouritesStep } from "@/components/onboarding/favourites-step";
 import { JoinProgress } from "@/components/onboarding/join-progress";
 import { PlanStep } from "@/components/onboarding/plan-step";
@@ -62,7 +63,7 @@ export const Route = createFileRoute("/join")({
   component: Join,
 });
 
-type Step = "email" | "code" | "mfa" | "onboarding" | "favourites" | "plan" | "done" | "blocked";
+type Step = "email" | "code" | "mfa" | "onboarding" | "favourites" | "plan" | "festive" | "done" | "blocked";
 type CodeKind = "email" | "signup";
 
 const RESEND_SECONDS = 30;
@@ -106,13 +107,13 @@ function Join() {
         // Favourites are a required step: a new member who left before saving them is brought back to it.
         if (!justJoined && user && (await needsOnboardingFavourites(user.id, user.created_at))) {
           if (!active) return;
-          setStep((s) => (s === "plan" ? s : "favourites"));
+          setStep((s) => (s === "plan" || s === "festive" ? s : "favourites"));
           setJustJoined(true);
           return;
         }
         if (!active) return;
         // A member who has just created their profile carries on through the favourites and plan steps.
-        setStep((s) => (s === "favourites" || s === "plan" ? s : "done"));
+        setStep((s) => (s === "favourites" || s === "plan" || s === "festive" ? s : "done"));
         rememberAccount();
         if (!justJoined) void navigate({ to: returnTo as never });
       } else if (user) {
@@ -148,7 +149,7 @@ function Join() {
           ? 2
           : step === "favourites"
             ? 3
-            : step === "plan"
+            : step === "plan" || step === "festive"
               ? 4
               : 5;
   const showProgress =
@@ -156,6 +157,7 @@ function Join() {
     step === "onboarding" ||
     step === "favourites" ||
     step === "plan" ||
+    step === "festive" ||
     (step === "email" && mode !== "signin");
 
   return (
@@ -222,7 +224,8 @@ function Join() {
           />
         )}
         {step === "favourites" && <FavouritesStep onNext={() => setStep("plan")} />}
-        {step === "plan" && <PlanStep onNext={finish} />}
+        {step === "plan" && <PlanStep onNext={() => setStep("festive")} />}
+        {step === "festive" && <FestiveStep onNext={finish} />}
       </div>
 
       <RgNotice variant="compact" className="mt-6" />
