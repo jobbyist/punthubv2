@@ -80,7 +80,7 @@ function Account() {
 
           <TipsterUnlockProgress compact className="mt-6" />
 
-          <div id="notification-settings" className="scroll-mt-24">
+          <div id="notification-settings" tabIndex={-1} className="scroll-mt-24 focus:outline-none">
             <h2 className="mb-2 text-xl font-semibold">Notification settings</h2>
             <PushNotificationSettings />
             {user ? <NotificationPreferences userId={user.id} /> : null}

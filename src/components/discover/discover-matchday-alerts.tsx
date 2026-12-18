@@ -48,9 +48,9 @@ export function DiscoverMatchdayAlerts() {
           <div><h2 id="discover-alerts-title" className="font-bold">{t("discover.alerts.title")}</h2><p className="mt-1 text-xs text-muted-foreground">{t("discover.alerts.body")}</p></div>
         </div>
         {user ? (
-          <Link to="/account" hash="notification-settings" className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
+          <a href="/account/#notification-settings" className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
             {t("discover.alerts.manage")} <Settings2 className="size-3.5" />
-          </Link>
+          </a>
         ) : (
           <Link to="/join" className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
             {t("discover.alerts.signIn")} <Settings2 className="size-3.5" />

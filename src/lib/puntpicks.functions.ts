@@ -110,8 +110,10 @@ export type PuntPicksStatus =
       prices: Record<PuntPicksTier, number>;
       maxPerRun: number;
       leftToday: number;
-      /** The member's newest run from the last day that is still drafting or has drafts to review, if any. */
+      /** The member's newest run that is still drafting or has unlocked drafts to review. */
       latestRunId: string | null;
+      /** Ready PuntPicks drafts that have not yet been locked or skipped. */
+      resumableDrafts: number;
     };
 
 /** What the entry points need: whether to show at all, the price per fixture and what is left today. */
@@ -133,18 +135,34 @@ export const getPuntPicksStatus = createServerFn({ method: "POST" })
         .eq("user_id", userId)
         .gte("created_at", sastDayStart(now))
         .neq("status", "pending");
-      const latest = await db
-        .from("puntpicks_runs")
-        .select("id, status")
-        .eq("user_id", userId)
-        .in("status", ["queued", "drafting", "delivered"])
-        .gte("created_at", new Date(now.getTime() - 24 * 3_600_000).toISOString())
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .maybeSingle();
+      const [activeRun, latestReadyDraft] = await Promise.all([
+        db
+          .from("puntpicks_runs")
+          .select("id")
+          .eq("user_id", userId)
+          .in("status", ["queued", "drafting"])
+          .gte("created_at", new Date(now.getTime() - 24 * 3_600_000).toISOString())
+          .order("created_at", { ascending: false })
+          .limit(1)
+          .maybeSingle(),
+        db
+          .from("puntpicks_drafts")
+          .select("run_id")
+          .eq("user_id", userId)
+          .eq("status", "ready")
+          .order("created_at", { ascending: false })
+          .limit(1)
+          .maybeSingle(),
+      ]);
+      const readyRunId = latestReadyDraft.data?.run_id ? String(latestReadyDraft.data.run_id) : null;
+      const readyCount = readyRunId
+        ? await db.from("puntpicks_drafts").select("id", { count: "exact", head: true })
+            .eq("user_id", userId).eq("run_id", readyRunId).eq("status", "ready")
+        : { count: 0 };
       return {
         state: "ready",
-        latestRunId: latest.data ? String(latest.data.id) : null,
+        latestRunId: activeRun.data ? String(activeRun.data.id) : readyRunId,
+        resumableDrafts: readyCount.count ?? 0,
         balance: m.balance,
         pro: m.pro,
         prices: { quick: m.prices.quick, deep: m.prices.deep },

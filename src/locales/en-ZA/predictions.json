@@ -258,6 +258,8 @@
     "continue": {
       "title": "Continue where you left off",
       "slipTitle": "Unfinished slip",
+      "puntPicksTitle": "Unreviewed PuntPicks",
+      "puntPicksBody": "{{count}} draft picks ready to review and lock",
       "savedDraft": "Your saved draft",
       "updated": "Updated {{date}}",
       "activeDuel": "Active duel",

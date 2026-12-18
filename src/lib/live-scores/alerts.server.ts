@@ -61,6 +61,15 @@ export async function runLiveAlerts(
   const rows = (scores ?? []) as ScoreRow[];
   if (!rows.length) return { events: 0, notified: 0 };
 
+  const { data: fx, error: fixtureError } = await client
+    .from("fixtures")
+    .select("id, home, away, kickoff_at")
+    .in("id", rows.map((r) => r.fixture_id));
+  if (fixtureError) throw fixtureError;
+  const fixtures = new Map(
+    ((fx ?? []) as { id: string; home: string; away: string; kickoff_at: string }[]).map((f) => [f.id, f]),
+  );
+
   const { data: stateRows } = await client
     .from("live_score_alert_state")
     .select("fixture_id, home_score, away_score, state")
@@ -79,7 +88,7 @@ export async function runLiveAlerts(
     ).map((s) => [s.fixture_id, { home: s.home_score, away: s.away_score, state: s.state }]),
   );
   const events: LiveAlertEvent[] = rows.flatMap((r) =>
-    detectAlerts(prev.get(r.fixture_id) ?? null, r),
+    detectAlerts(prev.get(r.fixture_id) ?? null, r, fixtures.get(r.fixture_id)?.kickoff_at, now),
   );
   // Record first, so a failure while notifying can never double-alert on the next poll.
   const saved = await client.from("live_score_alert_state").upsert(
@@ -96,10 +105,6 @@ export async function runLiveAlerts(
   if (!events.length) return { events: 0, notified: 0 };
 
   const fixtureIds = [...new Set(events.map((e) => e.fixtureId))];
-  const { data: fx } = await client.from("fixtures").select("id, home, away").in("id", fixtureIds);
-  const fixtures = new Map(
-    ((fx ?? []) as { id: string; home: string; away: string }[]).map((f) => [f.id, f]),
-  );
 
   const { data: optedIn } = await client
     .from("notification_preferences")
@@ -163,7 +168,7 @@ export async function runLiveAlerts(
     client
       .from("personalized_notification_events")
       .select("user_id")
-      .in("event_type", ["live_goal", "live_full_time"])
+      .in("event_type", ["live_kickoff", "live_half_time", "live_goal", "live_full_time"])
       .in("user_id", ids)
       .gte("created_at", sastDayStart(now)),
   ]);
@@ -209,20 +214,14 @@ export async function runLiveAlerts(
         awayScore: e.away,
         minute: e.minute ?? "",
       };
-      const goal = e.kind === "goal";
+      const copy = e.kind === "full_time" ? "fullTime" : e.kind === "half_time" ? "halfTime" : e.kind;
       const { error: enqueueError } = await client.rpc("enqueue_personalized_notification", {
         p_user_id: userId,
         p_event_key: e.key,
-        p_event_type: goal ? "live_goal" : "live_full_time",
+        p_event_type: `live_${e.kind}`,
         p_category: "matchday",
-        p_title: t(goal ? "liveAlerts.goalTitle" : "liveAlerts.fullTimeTitle", values).slice(
-          0,
-          140,
-        ),
-        p_message: t(goal ? "liveAlerts.goalBody" : "liveAlerts.fullTimeBody", values).slice(
-          0,
-          400,
-        ),
+        p_title: t(`liveAlerts.${copy}Title`, values).slice(0, 140),
+        p_message: t(`liveAlerts.${copy}Body`, values).slice(0, 400),
         p_target_url: "/live-scores",
       });
       if (enqueueError) {
