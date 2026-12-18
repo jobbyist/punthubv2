@@ -265,8 +265,7 @@ function Predictions() {
       <DiscoverFirstTimeWelcome welcome={welcome} now={now} fixtures={fixtures} forms={forms} rows={rows} />
       <ForYou fixtures={fixtures} />
 
-      {(
-        <>
+      <>
           <div className="mt-12">
             <LeagueRail fixtures={fixtures} />
           </div>
@@ -275,7 +274,6 @@ function Predictions() {
             <FantasyArenaPromo />
           </div>
         </>
-      )}
 
       <div className="mt-8 grid gap-4 lg:grid-cols-2">
         <DuelsTeaser />
