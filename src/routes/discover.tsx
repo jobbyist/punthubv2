@@ -108,13 +108,19 @@ function Predictions() {
     let active = true;
     setFixturesLoading(true);
     fetchUpcomingFixtures({ sport, days: 10, limit: 60 })
-      .then((rows) => { if (active) setFixtures(rows); })
+      .then((rows) => {
+        if (active) setFixtures(rows);
+      })
       .catch((error: unknown) => {
         console.error("Discover fixtures load failed", error);
         if (active) setFixtures([]);
       })
-      .finally(() => { if (active) setFixturesLoading(false); });
-    return () => { active = false; };
+      .finally(() => {
+        if (active) setFixturesLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, [sport]);
   const todayKey = now ? saDayKey(now) : null;
   // League chips come from what is actually loaded, so a league appears only when it has fixtures.
@@ -189,68 +195,79 @@ function Predictions() {
         />
       )}
 
-      {fixturesLoading && <div className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3" aria-busy="true">{[0,1,2].map((i) => <div key={i} className="h-44 animate-pulse rounded-2xl border border-border bg-card/60" />)}</div>}
+      {fixturesLoading && (
+        <div className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3" aria-busy="true">
+          {[0, 1, 2].map((i) => (
+            <div
+              key={i}
+              className="h-44 animate-pulse rounded-2xl border border-border bg-card/60"
+            />
+          ))}
+        </div>
+      )}
       {!fixturesLoading && days.length === 0 && (
         <EmptyState art="pitch" title={t("empty.title")} body={t("empty.body")} />
       )}
 
-      {!fixturesLoading && <MotionConfig reducedMotion="user">
-        <LayoutGroup id="predictions-grid">
-          <div className="space-y-8">
-            {days.map((day) => (
-              <motion.section key={day.label} layout aria-label={day.label}>
-                <h2 className="mb-3 flex items-center gap-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-                  <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
-                  {day.label}
-                  <span className="h-px flex-1 bg-border" aria-hidden="true" />
-                  <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] tnum">
-                    {day.fixtures.length}
-                  </span>
-                </h2>
-                <ul className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    {day.fixtures.map((f) => {
-                      const i = order.get(f.id) ?? 0;
-                      const locked = gated(i);
-                      return (
-                        <Fragment key={f.id}>
-                          {i === FREE_ITEMS && locked && (
-                            <li className="col-span-full">
-                              <FoundingGateCard />
-                            </li>
-                          )}
-                          <motion.li
-                            layout
-                            initial={{ opacity: 0, y: 12, scale: 0.98 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.96 }}
-                            transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                            className="min-w-0"
-                          >
-                            <LiveMatchCard
-                              fixture={f}
-                              forms={forms}
-                              rows={rows}
-                              sportLabel={tc(`sport.${f.sport}`)}
-                              locked={locked}
+      {!fixturesLoading && (
+        <MotionConfig reducedMotion="user">
+          <LayoutGroup id="predictions-grid">
+            <div className="space-y-8">
+              {days.map((day) => (
+                <motion.section key={day.label} layout aria-label={day.label}>
+                  <h2 className="mb-3 flex items-center gap-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                    <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
+                    {day.label}
+                    <span className="h-px flex-1 bg-border" aria-hidden="true" />
+                    <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] tnum">
+                      {day.fixtures.length}
+                    </span>
+                  </h2>
+                  <ul className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
+                    <AnimatePresence mode="popLayout" initial={false}>
+                      {day.fixtures.map((f) => {
+                        const i = order.get(f.id) ?? 0;
+                        const locked = gated(i);
+                        return (
+                          <Fragment key={f.id}>
+                            {i === FREE_ITEMS && locked && (
+                              <li className="col-span-full">
+                                <FoundingGateCard />
+                              </li>
+                            )}
+                            <motion.li
+                              layout
+                              initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              exit={{ opacity: 0, scale: 0.96 }}
+                              transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                              className="min-w-0"
                             >
-                              {locked && (
-                                <Blurred gated>
-                                  <IntelPanel compact />
-                                </Blurred>
-                              )}
-                            </LiveMatchCard>
-                          </motion.li>
-                        </Fragment>
-                      );
-                    })}
-                  </AnimatePresence>
-                </ul>
-              </motion.section>
-            ))}
-          </div>
-        </LayoutGroup>
-      </MotionConfig>}
+                              <LiveMatchCard
+                                fixture={f}
+                                forms={forms}
+                                rows={rows}
+                                sportLabel={tc(`sport.${f.sport}`)}
+                                locked={locked}
+                              >
+                                {locked && (
+                                  <Blurred gated>
+                                    <IntelPanel compact />
+                                  </Blurred>
+                                )}
+                              </LiveMatchCard>
+                            </motion.li>
+                          </Fragment>
+                        );
+                      })}
+                    </AnimatePresence>
+                  </ul>
+                </motion.section>
+              ))}
+            </div>
+          </LayoutGroup>
+        </MotionConfig>
+      )}
 
       {!fixturesLoading && shown.length > HUB_FIXTURES && (
         <div className="mt-6 flex justify-center">
@@ -264,19 +281,25 @@ function Predictions() {
         </div>
       )}
 
-      <DiscoverFirstTimeWelcome welcome={welcome} now={now} fixtures={fixtures} forms={forms} rows={rows} />
+      <DiscoverFirstTimeWelcome
+        welcome={welcome}
+        now={now}
+        fixtures={fixtures}
+        forms={forms}
+        rows={rows}
+      />
       <ForYou fixtures={fixtures} />
       <DiscoverActivityCenter />
 
       <>
-          <div className="mt-12">
-            <LeagueRail fixtures={fixtures} />
-          </div>
-          <div className="grid gap-4 lg:grid-cols-2">
-            <SlipConverterPromo />
-            <FantasyArenaPromo />
-          </div>
-        </>
+        <div className="mt-12">
+          <LeagueRail fixtures={fixtures} />
+        </div>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <SlipConverterPromo />
+          <FantasyArenaPromo />
+        </div>
+      </>
 
       <div className="mt-8 grid gap-4 lg:grid-cols-2">
         <DuelsTeaser />

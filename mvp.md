@@ -1,6 +1,6 @@
 # Puntr MVP — Launch Scope & Change Log
 
-Last updated: 13 December 2026
+Last updated: 18 December 2026
 
 ## Pre-launch release priorities
 
@@ -51,6 +51,11 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - Do not increase provider budgets or daily quotas without a separate, evidence-based approval.
 
 ## Change log
+
+### 18 December 2026: Campaign Manager 3, funnel snapshots, activation and WAP (Platform Updates sort 1230)
+
+Strategy report sections 4.4, 4.5 and 8, and the 13 Mar 2027 gate (250+ Weekly Active Predictors, W4 retention 25%+). Builds on Campaign Manager 1 (sign-up attribution).
+- [x] 1230: human-only measurement layer. WAP, Activated (3 picks in a matchweek + league or duel vs a named human + returned after settlement, within 7 days), Activated-lite, W1/W4 retention, % of WAP in a league and reachability, new/retained/resurrected split. AI profiles and admins are excluded everywhere (`private.m_humans`). Admin-only RPCs `admin_north_star_panel` and `admin_run_measurement_snapshot`; daily cron `measurement-daily-snapshot` writes per-campaign funnel counts to `marketing_campaign_metrics` (source `funnel_snapshot`, new columns) and history to `north_star_snapshots`. Admin > Marketing > Measurement shows the weekly North Star panel against the Phase 1 targets and the gate. Targets live in `src/lib/north-star.ts`. Sign-ups that started but never finished are counted (7 on 18 Dec). No email, pop-up or Newsroom article. Legal: nothing collected changes; `docs/legal-changelog.md` entry `[attorney review]`.
 
 ### 18 December 2026: Campaign Manager 1, sign-up attribution (Platform Updates sort 1210)
 
