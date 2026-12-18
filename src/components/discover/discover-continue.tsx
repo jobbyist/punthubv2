@@ -25,6 +25,7 @@ export function DiscoverContinue() {
 
   useEffect(() => {
     if (!user) { setLoading(false); return; }
+    setLoading(true);
     let active = true;
     const lastMatchId = ctx.local.lastMatchId;
     void Promise.allSettled([
