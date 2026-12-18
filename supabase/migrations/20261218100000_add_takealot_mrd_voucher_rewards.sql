@@ -55,8 +55,8 @@ insert into public.puntpoints_reward_cost_promotions
   (reward_id, base_points_cost, promotional_points_cost, starts_at, ends_at, reverted_at)
 select
   r.id,
-  r.points_cost,
-  r.points_cost * 3,
+  r.face_value_cents,
+  r.face_value_cents * 3,
   '2026-11-27 22:00:00+00'::timestamptz,
   '2026-12-31 22:00:00+00'::timestamptz,
   null
