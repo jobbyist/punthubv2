@@ -1,21 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import {
-  CalendarDays,
-  ClipboardCheck,
-  Gamepad2,
-  Gift,
-  ListChecks,
-  ListOrdered,
-  Newspaper,
-  Radio,
-  Target,
-  ReceiptText,
-  Swords,
-  Trophy,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
+import { Gamepad2, Gift, ListChecks, Target, ReceiptText, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { BuilderDrawer } from "@/components/slips/betslip-builder";
@@ -32,7 +17,7 @@ const SHORTCUTS: Tile[] = [
 ];
 
 /** Stable PWA shortcuts: same order for guests and members; Builder opens without leaving Discover. */
-export function QuickActions({ liveCount }: { liveCount: number }) {
+export function QuickActions() {
   const { t } = useTranslation("predictions");
   const [builderOpen, setBuilderOpen] = useState(false);
   return (
@@ -49,7 +34,7 @@ export function QuickActions({ liveCount }: { liveCount: number }) {
                 </Button>
               ) : (
                 <Link to={to as never} className="group relative flex min-h-[76px] h-full items-center gap-3 overflow-hidden rounded-xl border border-border bg-card p-3 transition-colors hover:border-primary/50 active:scale-[0.98] sm:p-4">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary transition-transform group-hover:-rotate-3"><Icon className="size-5" aria-hidden />{key === "live" && liveCount > 0 && <span className="absolute -right-1 -top-1 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground tnum">{liveCount}</span>}</span>
+                  <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary transition-transform group-hover:-rotate-3"><Icon className="size-5" aria-hidden /></span>
                   <span className="min-w-0"><span className="block truncate font-display text-sm font-bold">{t(`discover.tiles.${key}.title`)}</span><span className="line-clamp-2 block text-xs leading-snug text-muted-foreground">{t(`discover.tiles.${key}.body`)}</span></span>
                 </Link>
               )}
