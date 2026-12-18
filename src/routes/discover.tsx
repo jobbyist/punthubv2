@@ -1,5 +1,3 @@
-import { PuntPicksPrompt } from "@/components/puntpicks/puntpicks-prompt";
-import { BuilderPrompt } from "@/components/slips/builder-prompt";
 import { TipsterUnlockProgress } from "@/components/tipster-support/unlock-progress";
 import { MatchdayPrompt } from "@/components/growth/matchday-prompt";
 import { FestiveJoinCard } from "@/components/growth/festive-join-card";
@@ -57,14 +55,8 @@ export const Route = createFileRoute("/discover")({
     return out;
   },
   loaderDeps: ({ search }) => ({ sport: search.sport }),
-  loader: async ({ deps }) => {
-    try {
-      return { fixtures: await fetchUpcomingFixtures({ sport: deps.sport }), failed: false };
-    } catch (error) {
-      console.error("fixtures load failed", error);
-      return { fixtures: [], failed: true };
-    }
-  },
+  // First paint must not wait for the fixtures API.
+  loader: () => ({ fixtures: [] as Awaited<ReturnType<typeof fetchUpcomingFixtures>>, failed: false }),
   head: ({ match }) => {
     const t = headT(match.context.locale, "predictions");
     return {
@@ -100,9 +92,8 @@ function Predictions() {
   const { t: tc } = useTranslation("common");
   const { t: tm } = useTranslation("matchcard");
   const navigate = useNavigate({ from: "/discover" });
-  const { fixtures } = Route.useLoaderData();
-  const [firstTimeWelcome, setFirstTimeWelcome] = useState(false);
-  const [activationComplete, setActivationComplete] = useState(false);
+  const [fixtures, setFixtures] = useState<Awaited<ReturnType<typeof fetchUpcomingFixtures>>>([]);
+  const [fixturesLoading, setFixturesLoading] = useState(true);
   const welcome = useMemberWelcome();
   // A new member who arrives here before saving favourites (for example by closing the app) goes back to that step.
   const { user, profile } = useSession();
@@ -112,15 +103,20 @@ function Predictions() {
       if (needed) void navigate({ to: "/join" as never, replace: true });
     });
   }, [user, profile, navigate]);
-  const handleWelcomeState = useCallback(
-    (state: { firstTime: boolean; activationComplete: boolean }) => {
-      setFirstTimeWelcome(state.firstTime);
-      setActivationComplete(state.activationComplete);
-    },
-    [],
-  );
   const { sport, competition, when } = Route.useSearch();
   const now = useNow(60_000);
+  useEffect(() => {
+    let active = true;
+    setFixturesLoading(true);
+    fetchUpcomingFixtures({ sport, days: 10, limit: 60 })
+      .then((rows) => { if (active) setFixtures(rows); })
+      .catch((error: unknown) => {
+        console.error("Discover fixtures load failed", error);
+        if (active) setFixtures([]);
+      })
+      .finally(() => { if (active) setFixturesLoading(false); });
+    return () => { active = false; };
+  }, [sport]);
   const todayKey = now ? saDayKey(now) : null;
   // League chips come from what is actually loaded, so a league appears only when it has fixtures.
   const leagues = Array.from(
@@ -164,31 +160,17 @@ function Predictions() {
     <AppShell>
       <WelcomeCelebration />
       {/* PWA start page: greeting, one clear next step and a live snapshot, then every destination one tap away. */}
-      <DiscoverFirstTimeWelcome
-        onStateChange={handleWelcomeState}
-        welcome={welcome}
-        now={now}
-        fixtures={fixtures}
-        forms={forms}
-        rows={rows}
-      />
-      {!firstTimeWelcome && <DiscoverHero fixtures={fixtures} now={now} welcome={welcome} />}
-      {(!firstTimeWelcome || activationComplete) && (
-        <>
-          <GuestStart />
-          <QuickActions liveCount={fixtures.filter((f) => f.status === "live").length} />
-          <MatchdayPrompt placement="discover" className="mb-8" />
+      <DiscoverHero fixtures={fixtures} now={now} welcome={welcome} />
+      <QuickActions liveCount={fixtures.filter((f) => f.status === "live").length} />
+      <DiscoverFirstTimeWelcome welcome={welcome} now={now} fixtures={fixtures} forms={{}} rows={[]} />
+      <MatchdayPrompt placement="discover" className="mb-8" />
           <FestiveJoinCard placement="discover" className="mb-8" />
           <ForYou fixtures={fixtures} />
           <TipsterUnlockProgress compact className="mb-8" />
         </>
       )}
       {/* A new member's feed is personalised from the favourites they have just chosen. */}
-      {firstTimeWelcome && !activationComplete && <ForYou fixtures={fixtures} />}
-      <PuntPicksPrompt placement="discover" className="mb-8" />
-      <BuilderPrompt placement="discover" className="mb-8" />
-      <BuilderPrompt placement="discover" variant="floating" />
-      {(!firstTimeWelcome || activationComplete) && <PointsValue className="mb-8" />}
+      <PointsValue className="mb-8" />}
       <div className="mb-3 flex items-end justify-between gap-3">
         <h2 className="text-xl sm:text-2xl">{t("hub.next.title")}</h2>
         <Link
@@ -211,11 +193,12 @@ function Predictions() {
         />
       )}
 
-      {days.length === 0 && (
+      {fixturesLoading && <div className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3" aria-busy="true">{[0,1,2].map((i) => <div key={i} className="h-44 animate-pulse rounded-2xl border border-border bg-card/60" />)}</div>}
+      {!fixturesLoading && days.length === 0 && (
         <EmptyState art="pitch" title={t("empty.title")} body={t("empty.body")} />
       )}
 
-      <MotionConfig reducedMotion="user">
+      {!fixturesLoading && <MotionConfig reducedMotion="user">
         <LayoutGroup id="predictions-grid">
           <div className="space-y-8">
             {days.map((day) => (
@@ -271,9 +254,9 @@ function Predictions() {
             ))}
           </div>
         </LayoutGroup>
-      </MotionConfig>
+      </MotionConfig>}
 
-      {shown.length > HUB_FIXTURES && (
+      {!fixturesLoading && shown.length > HUB_FIXTURES && (
         <div className="mt-6 flex justify-center">
           <Link
             to="/fixtures"
@@ -285,7 +268,7 @@ function Predictions() {
         </div>
       )}
 
-      {(!firstTimeWelcome || activationComplete) && (
+      {(
         <>
           <div className="mt-12">
             <LeagueRail fixtures={fixtures} />
@@ -299,14 +282,10 @@ function Predictions() {
 
       <div className="mt-8 grid gap-4 lg:grid-cols-2">
         <DuelsTeaser />
-        {(!firstTimeWelcome || activationComplete) && (
-          <>
-            <LatestResults />
-            <TableSnapshot />
-            <LeadersTeaser />
-            <NewsroomTeaser />
-          </>
-        )}
+        <LatestResults />
+        <TableSnapshot />
+        <LeadersTeaser />
+        <NewsroomTeaser />
       </div>
 
       <p className="mt-6 text-xs text-muted-foreground">{t("note")}</p>
