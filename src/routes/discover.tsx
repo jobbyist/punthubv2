@@ -53,9 +53,6 @@ export const Route = createFileRoute("/discover")({
     if (search["source"] === "pwa") out.source = "pwa";
     return out;
   },
-  loaderDeps: ({ search }) => ({ sport: search.sport }),
-  // First paint must not wait for the fixtures API.
-  loader: () => ({ fixtures: [] as Awaited<ReturnType<typeof fetchUpcomingFixtures>>, failed: false }),
   head: ({ match }) => {
     const t = headT(match.context.locale, "predictions");
     return {
