@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { BellRing, CalendarClock, Settings2 } from "lucide-react";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -9,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 type AlertState = { follows: number; push: boolean; live: boolean; matchday: boolean; inApp: boolean; email: boolean };
 
 export function DiscoverMatchdayAlerts() {
+  const { t } = useTranslation("predictions");
   const { user } = useSession();
   const [state, setState] = useState<AlertState | null>(null);
   const [loading, setLoading] = useState(true);
@@ -43,26 +45,26 @@ export function DiscoverMatchdayAlerts() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary"><BellRing className="size-5" /></span>
-          <div><h2 id="discover-alerts-title" className="font-bold">Your matchday alerts</h2><p className="mt-1 text-xs text-muted-foreground">Updates shaped around the teams and matches you follow.</p></div>
+          <div><h2 id="discover-alerts-title" className="font-bold">{t("discover.alerts.title")}</h2><p className="mt-1 text-xs text-muted-foreground">{t("discover.alerts.body")}</p></div>
         </div>
         <Link to={user ? "/account" : "/join"} className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
-          {user ? "Manage alerts" : "Sign in"} <Settings2 className="size-3.5" />
+          {user ? t("discover.alerts.manage") : t("discover.alerts.signIn")} <Settings2 className="size-3.5" />
         </Link>
       </div>
       {!user ? (
-        <p className="mt-4 text-sm text-muted-foreground">Sign in and follow your teams to get personalised matchday reminders.</p>
+        <p className="mt-4 text-sm text-muted-foreground">{t("discover.alerts.guest")}</p>
       ) : loading ? (
         <div className="mt-4 grid gap-2 sm:grid-cols-2" aria-busy="true"><div className="h-14 animate-pulse rounded-lg bg-muted" /><div className="h-14 animate-pulse rounded-lg bg-muted" /></div>
       ) : (
         <div className="mt-4 grid gap-2 sm:grid-cols-2">
           <div className="flex items-center gap-3 rounded-lg bg-muted/50 p-3">
             <CalendarClock className="size-4 shrink-0 text-primary" />
-            <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">Followed-team reminders</span><span className="block text-xs text-muted-foreground">{state?.follows ? `${state.follows} team${state.follows === 1 ? "" : "s"} followed` : "Follow teams in Account to personalise reminders"}</span></span>
+            <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{t("discover.alerts.teamReminders")}</span><span className="block text-xs text-muted-foreground">{state?.follows ? `${state.follows} team${state.follows === 1 ? "" : "s"} followed` : "{t("discover.alerts.followTeams")}"}</span></span>
             <span className={`shrink-0 text-[11px] font-semibold ${remindersOn ? "text-primary" : "text-muted-foreground"}`}>{loading ? "…" : remindersOn ? "On" : "Off"}</span>
           </div>
           <div className="flex items-center gap-3 rounded-lg bg-muted/50 p-3">
             <BellRing className="size-4 shrink-0 text-primary" />
-            <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">Live goal & full-time alerts</span><span className="block text-xs text-muted-foreground">{liveOn ? "Push alerts enabled" : state?.live && !state.push ? "Enable push notifications in Account" : "Optional; switch on in Account"}</span></span>
+            <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">Live goal & full-time alerts</span><span className="block text-xs text-muted-foreground">{liveOn ? t("discover.alerts.pushEnabled") : state?.live && !state.push ? t("discover.alerts.needPush") : t("discover.alerts.optional")}</span></span>
             <span className={`shrink-0 text-[11px] font-semibold ${liveOn ? "text-primary" : "text-muted-foreground"}`}>{liveOn ? "On" : "Off"}</span>
           </div>
         </div>
