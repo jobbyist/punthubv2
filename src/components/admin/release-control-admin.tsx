@@ -13,6 +13,19 @@ const panel = "card-surface p-5";
 const selectCls = "h-9 border border-border bg-background px-2 text-sm";
 
 export const COMMS_CHANNELS = ["popup", "email", "newsroom", "legal", "social"] as const;
+/** Tables whose changes the database records in switch_audit_log (see migration 20261218160000). */
+export const AUDITED_SWITCH_TABLES = [
+  "popup_settings",
+  "app_settings",
+  "ops_settings",
+  "reward_settings",
+  "content_settings",
+  "live_score_settings",
+  "practice_settings",
+  "giveaways",
+  "bookmaker_odds_permissions",
+] as const;
+export const AUDIT_OPERATIONS = ["INSERT", "UPDATE", "DELETE"] as const;
 export const COMMS_STATUSES = ["todo", "ready", "scheduled", "sent", "skipped"] as const;
 
 interface Health {
@@ -42,6 +55,103 @@ interface Comms {
   status: (typeof COMMS_STATUSES)[number];
   scheduled_for: string | null;
   notes: string | null;
+}
+
+interface AuditRow {
+  id: number;
+  changed_at: string;
+  actor_name: string | null;
+  source_table: string;
+  switch_key: string;
+  operation: "INSERT" | "UPDATE" | "DELETE";
+  changes: Record<string, { old: unknown; new: unknown }>;
+}
+
+const show = (v: unknown) => (typeof v === "string" ? v : JSON.stringify(v));
+
+/** Read-only list of switch changes: who, which switch, what changed and when. Written by database triggers. */
+function SwitchAuditLog() {
+  const { t } = useTranslation("admin");
+  const [area, setArea] = useState("");
+  const rows = useAsync(async () => {
+    const { data, error } = await db.rpc("admin_switch_audit", {
+      p_limit: 100,
+      p_table: area || null,
+    });
+    if (error) throw error;
+    return (data ?? []) as AuditRow[];
+  }, [area]);
+  return (
+    <section className={panel}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-lg">{t("release.audit.title")}</h2>
+          <p className="mt-1 text-sm text-muted-foreground">{t("release.audit.body")}</p>
+        </div>
+        <select
+          className={selectCls}
+          value={area}
+          onChange={(e) => setArea(e.target.value)}
+          aria-label={t("release.audit.filter")}
+        >
+          <option value="">{t("release.audit.all")}</option>
+          {AUDITED_SWITCH_TABLES.map((x) => (
+            <option key={x} value={x}>
+              {t(`release.audit.tables.${x}`)}
+            </option>
+          ))}
+        </select>
+      </div>
+      {rows.loading && <div className="mt-4 h-24 animate-pulse bg-muted" />}
+      {rows.failed && <p className="mt-3 text-sm text-destructive">{t("release.audit.failed")}</p>}
+      {rows.data && rows.data.length === 0 && (
+        <p className="mt-3 text-sm text-muted-foreground">{t("release.audit.empty")}</p>
+      )}
+      {rows.data && rows.data.length > 0 && (
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead>
+              <tr className="text-[11px] font-bold uppercase text-muted-foreground">
+                <th className="py-2 pr-3">{t("release.audit.when")}</th>
+                <th className="py-2 pr-3">{t("release.audit.who")}</th>
+                <th className="py-2 pr-3">{t("release.audit.area")}</th>
+                <th className="py-2 pr-3">{t("release.audit.switch")}</th>
+                <th className="py-2">{t("release.audit.change")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.data.map((r) => (
+                <tr key={r.id} className="border-t border-border align-top">
+                  <td className="whitespace-nowrap py-2 pr-3 tnum">
+                    {new Date(r.changed_at).toLocaleString("en-ZA", {
+                      timeZone: "Africa/Johannesburg",
+                    })}
+                  </td>
+                  <td className="py-2 pr-3">{r.actor_name ?? t("release.audit.system")}</td>
+                  <td className="py-2 pr-3">
+                    {AUDITED_SWITCH_TABLES.includes(r.source_table as never)
+                      ? t(`release.audit.tables.${r.source_table}`)
+                      : r.source_table}
+                  </td>
+                  <td className="py-2 pr-3 font-semibold">{r.switch_key}</td>
+                  <td className="py-2">
+                    <span className="mr-2 font-bold uppercase text-primary">
+                      {t(`release.audit.ops.${r.operation}`)}
+                    </span>
+                    {Object.entries(r.changes).map(([field, c]) => (
+                      <span key={field} className="mr-3 inline-block">
+                        {field}: {show(c.old)} {t("release.audit.to")} {show(c.new)}
+                      </span>
+                    ))}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  );
 }
 
 const toLocal = (iso: string | null) => (iso ? new Date(iso).toISOString().slice(0, 16) : "");
@@ -301,6 +411,7 @@ export function ReleaseControlTab({ onOpenTab }: { onOpenTab: (tab: string) => v
           </Button>
         </div>
       </section>
+      <SwitchAuditLog />
     </div>
   );
 }

@@ -18,6 +18,12 @@ describe("Festive join card copy", () => {
   });
 });
 
+describe("Festive join placements", () => {
+  it("includes the onboarding step", () => {
+    expect(FESTIVE_JOIN_PLACEMENTS).toContain("onboarding");
+  });
+});
+
 describe("Release control copy", () => {
   it("has copy for every channel and status", () => {
     const release = adminEn.release as {

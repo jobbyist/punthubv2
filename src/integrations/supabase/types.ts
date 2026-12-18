@@ -9784,6 +9784,45 @@ export type Database = {
           },
         ]
       }
+      switch_audit_log: {
+        Row: {
+          actor_id: string | null
+          changed_at: string
+          changes: NonNullable<Json>
+          id: number
+          operation: string
+          source_table: string
+          switch_key: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id?: string | null
+          changed_at?: string
+          changes?: NonNullable<Json>
+          id?: never
+          operation: string
+          source_table: string
+          switch_key: string
+        }
+        Update: {
+          actor_id?: string | null
+          changed_at?: string
+          changes?: NonNullable<Json>
+          id?: never
+          operation?: string
+          source_table?: string
+          switch_key?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "switch_audit_log_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sync_status: {
         Row: {
           consecutive_failures: number
@@ -11616,6 +11655,18 @@ export type Database = {
       admin_signup_attribution_summary: {
         Args: { p_days?: number }
         Returns: Json
+      }
+      admin_switch_audit: {
+        Args: { p_limit?: number; p_table?: string }
+        Returns: {
+          actor_name: string
+          changed_at: string
+          changes: Json
+          id: number
+          operation: string
+          source_table: string
+          switch_key: string
+        }[]
       }
       admin_team_follow_stats: {
         Args: Record<PropertyKey, never>
