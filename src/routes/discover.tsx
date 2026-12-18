@@ -12,6 +12,9 @@ import { PointsValue } from "@/components/rewards/points-value";
 import { WelcomeCelebration } from "@/components/onboarding/welcome-celebration";
 import { DiscoverFirstTimeWelcome } from "@/components/discover/discover-first-time-welcome";
 import { DiscoverHero } from "@/components/discover/discover-hero";
+import { DiscoverContinue } from "@/components/discover/discover-continue";
+import { DiscoverMatchdayAlerts } from "@/components/discover/discover-matchday-alerts";
+import { DiscoverActivityCenter } from "@/components/discover/discover-activity-center";
 import { ForYou } from "@/components/discover/for-you";
 import { LeagueRail } from "@/components/discover/league-rail";
 import { QuickActions } from "@/components/discover/quick-actions";
@@ -157,7 +160,9 @@ function Predictions() {
       <WelcomeCelebration />
       {/* PWA start page: greeting, one clear next step and a live snapshot, then every destination one tap away. */}
       <DiscoverHero fixtures={fixtures} now={now} welcome={welcome} />
-      <QuickActions />
+      <QuickActions liveCount={fixtures.filter((f) => f.status === "live").length} />
+      <DiscoverContinue />
+      <DiscoverMatchdayAlerts />
       <MatchdayPrompt placement="discover" className="mb-8" />
       <FestiveJoinCard placement="discover" className="mb-8" />
       <TipsterUnlockProgress compact className="mb-8" />
@@ -261,6 +266,7 @@ function Predictions() {
 
       <DiscoverFirstTimeWelcome welcome={welcome} now={now} fixtures={fixtures} forms={forms} rows={rows} />
       <ForYou fixtures={fixtures} />
+      <DiscoverActivityCenter />
 
       <>
           <div className="mt-12">
