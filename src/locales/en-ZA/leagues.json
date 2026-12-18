@@ -133,7 +133,8 @@
         "after_pick": "Pick locked in. Now play it against everyone.",
         "fixtures": "Take your picks into the Festive League",
         "match": "Make this pick count in the Festive League",
-        "discover": "The Festive League is open"
+        "discover": "The Festive League is open",
+        "onboarding": "Get your first picks into the Festive League"
       },
       "body": "One tap to join the public league, 26 December to 7 January. Same picks, a bigger table.",
       "cta": "Join the Festive League",
