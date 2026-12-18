@@ -136,15 +136,9 @@ export function DiscoverHero({
         </button>
       )}
 
-      {fixtures.length > 0 && (
-        <ul className="mt-6 grid grid-cols-3 gap-2 sm:max-w-md">
+      <ul className="mt-6 grid grid-cols-3 gap-2 sm:max-w-md">
           {stats.map(({ key, icon: Icon, value, to }, i) => (
-            <motion.li
-              key={key}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 + i * 0.06, type: "spring", stiffness: 320, damping: 26 }}
-            >
+            <li key={key}>
               <Link
                 to={to}
                 className="group flex h-full flex-col rounded-xl border border-border bg-background/70 p-3 backdrop-blur transition-colors hover:border-primary/50"
@@ -160,10 +154,9 @@ export function DiscoverHero({
                   {value}
                 </span>
               </Link>
-            </motion.li>
+            </li>
           ))}
-        </ul>
-      )}
+      </ul>
     </section>
   );
 }
