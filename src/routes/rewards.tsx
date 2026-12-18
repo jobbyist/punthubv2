@@ -431,6 +431,7 @@ function BalanceCard({ value }: { value: number }) {
 
 const USES = [
   { key: "vouchers", icon: Ticket },
+  { key: "retail", icon: ShoppingBag },
   { key: "credits", icon: Coins },
   { key: "pro", icon: Crown },
   { key: "tickets", icon: Trophy },
