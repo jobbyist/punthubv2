@@ -1,12 +1,12 @@
 /**
- * Goal and full-time alerts. Pure rules, unit-tested. An alert reports a live, unofficial score only: it never says
+ * Kick-off, half-time, goal and full-time alerts. Pure rules, unit-tested. An alert reports a live, unofficial score only: it never says
  * a pick won or lost, and it never reads or changes pick grading. Grading follows the verified result.
  */
 
 /** Hard cap on live alerts per member per day (SAST day). */
 export const LIVE_ALERT_DAILY_CAP = 6;
 
-export type LiveAlertKind = "goal" | "full_time";
+export type LiveAlertKind = "kickoff" | "half_time" | "goal" | "full_time";
 
 export interface ScoreSnapshot {
   home: number;
@@ -20,6 +20,7 @@ export interface LiveScoreInput {
   away_score: number;
   state: string;
   minute: string | null;
+  kickoff_at?: string;
 }
 
 export interface LiveAlertEvent {
@@ -36,8 +37,7 @@ export interface LiveAlertEvent {
  * What changed since the last snapshot. The first sight of a fixture only records it (no alert), so starting the
  * poller mid-match never sends a burst. A score going down (a corrected feed) is ignored.
  */
-export function detectAlerts(prev: ScoreSnapshot | null, next: LiveScoreInput): LiveAlertEvent[] {
-  if (!prev) return [];
+export function detectAlerts(prev: ScoreSnapshot | null, next: LiveScoreInput, kickoffAt?: string, now: Date = new Date()): LiveAlertEvent[] {
   const out: LiveAlertEvent[] = [];
   const base = {
     fixtureId: next.fixture_id,
@@ -45,13 +45,19 @@ export function detectAlerts(prev: ScoreSnapshot | null, next: LiveScoreInput): 
     away: next.away_score,
     minute: next.minute,
   };
-  if (next.home_score + next.away_score > prev.home + prev.away && prev.state !== "finished")
+  const kickoffMs = kickoffAt ? Date.parse(kickoffAt) : NaN;
+  // First live sight is enough for kick-off only when the feed arrives close to the scheduled start.
+  if (next.state === "in_play" && prev?.state !== "in_play" && Number.isFinite(kickoffMs) && now.getTime() >= kickoffMs - 60_000 && now.getTime() <= kickoffMs + 6 * 60_000)
+    out.push({ ...base, kind: "kickoff", key: `live:kickoff:${next.fixture_id}` });
+  if (prev && next.state === "half_time" && prev.state !== "half_time")
+    out.push({ ...base, kind: "half_time", key: `live:half_time:${next.fixture_id}` });
+  if (prev && next.home_score + next.away_score > prev.home + prev.away && prev.state !== "finished")
     out.push({
       ...base,
       kind: "goal",
       key: `live:goal:${next.fixture_id}:${next.home_score}-${next.away_score}`,
     });
-  if (next.state === "finished" && prev.state !== "finished")
+  if (prev && next.state === "finished" && prev.state !== "finished")
     out.push({ ...base, kind: "full_time", key: `live:full_time:${next.fixture_id}` });
   return out;
 }
@@ -69,6 +75,10 @@ export function sastDayStart(now: Date): string {
 
 /** Keys used through a template by the alert text (namespace `account`). One list, checked by a test. */
 export const LIVE_ALERT_KEYS = [
+  "liveAlerts.kickoffTitle",
+  "liveAlerts.kickoffBody",
+  "liveAlerts.halfTimeTitle",
+  "liveAlerts.halfTimeBody",
   "liveAlerts.goalTitle",
   "liveAlerts.goalBody",
   "liveAlerts.fullTimeTitle",
