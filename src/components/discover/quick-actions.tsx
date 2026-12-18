@@ -42,7 +42,7 @@ export function QuickActions() {
           ))}
         </ul>
       </nav>
-      <BuilderDrawer open={builderOpen} onOpenChange={setBuilderOpen} />
+      {builderOpen && <BuilderDrawer open={builderOpen} onOpenChange={setBuilderOpen} />}
     </>
   );
 }
