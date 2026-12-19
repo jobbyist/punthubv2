@@ -92,7 +92,11 @@
     "nudgeBody": "Stuur 'n vinnige herinnering in die groep. Dit gaan van jou foon af, en Puntr stuur vir niemand boodskappe nie.",
     "nudgeCta": "Stuur 'n herinnering op WhatsApp",
     "another": "Bestuur jy nog 'n groep elders? Bring dit ook oor.",
-    "anotherCta": "Bring nog 'n poel"
+    "anotherCta": "Bring nog 'n poel",
+    "qrTitle": "Skandeer om aan te sluit",
+    "qrBody": "Wys dit op jou skerm of druk dit vir die kantoorkombuis. Enigiemand van 18+ kan dit skandeer om by die poel aan te sluit.",
+    "qrDownload": "Laai QR-kode af",
+    "qrAlt": "QR-kode om by {{name}} op Puntr aan te sluit"
   },
   "invite": {
     "kicker": "Jou poel het na Puntr geskuif",

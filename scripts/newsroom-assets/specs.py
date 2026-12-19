@@ -353,6 +353,25 @@ SPECS = [
          panel="Entries per member", rows=[("League of 4 or more", "1 entry"), ("League of 8 or more", "2 entries"),
                                            ("League of 15 or more", "3 entries")],
          alt="Draw entries per member: 1 for a league of 4 or more, 2 for 8 or more and 3 for 15 or more"),
+    # Bring your pool over (21 Dec 2026). The article body carries these images itself, so insert_sql.py is not needed.
+    dict(file="pool-move-1.png", slug="bring-your-pool-over", after="How it works",
+         tag="Bring your pool over", head="Your pool,", head2="moved in one tap.",
+         sub="Your pool becomes a free Mini-League and WhatsApp opens with the invite.", numbered=True,
+         panel="How it works", rows=[("Name your pool", "Office, varsity or five-a-side"), ("Say where it runs now", "And about how many people play"),
+                                     ("Tap once", "WhatsApp opens with the invite"), ("Your mates tap the link", "They sign up free and land in the pool")],
+         alt="How it works: name your pool, say where it runs now, tap once to open WhatsApp with the invite, and your mates land straight in the pool"),
+    dict(file="pool-move-2.png", slug="bring-your-pool-over", after="Tools for the pool captain",
+         tag="Pool captain", head="See who is in.", head2="Remind the rest.",
+         sub="Everything goes from your own phone. Puntr messages nobody.",
+         panel="Captain tools", rows=[("Joined so far", "Against the size of your group"), ("Reminder", "One tap, from your own WhatsApp"),
+                                      ("Group description", "Copy a line with the link"), ("QR code", "Scan to join, on a computer screen")],
+         alt="Pool captain tools: see how many have joined, send a reminder from your own WhatsApp, copy a line for the group description and show a QR code"),
+    dict(file="pool-move-3.png", slug="bring-your-pool-over", after="Good to know",
+         tag="Bring your pool over", head="Everyone starts", head2="on 0 points.",
+         sub="Free for members aged 18 and over, with nothing to stake and no money involved.",
+         panel="Good to know", rows=[("Old points", "Not carried over"), ("Your old pool", "Keep it going if you like"),
+                                     ("Pool size", "Up to 30, or 50 for bigger pools"), ("Your contacts", "Puntr never sees them")],
+         alt="Good to know: everyone starts on 0, you can keep your old pool, pools hold up to 30 or 50 members, and Puntr never sees your contacts"),
 ]
 
 # Earlier release covers reused between sections, where they still match the copy. section_card.py draws
