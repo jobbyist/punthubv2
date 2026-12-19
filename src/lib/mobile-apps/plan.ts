@@ -53,32 +53,38 @@ export const COMPLIANCE: ComplianceRule[] = [
   {
     area: "Bookmaker ads and odds",
     rule: "Google Play allows gambling ads only in apps without odds or score tracking that do not direct users to gambling. Apple reviewers treat odds plus betting links as real-money gaming (5.3.4).",
-    action: "Store-safe mode: no bookmaker ads, affiliate links, booking codes, Bookmakers directory or bookmaker names; odds only as the scoring price.",
+    action:
+      "Store-safe mode: no bookmaker ads, affiliate links, booking codes, Bookmakers directory or bookmaker names; odds only as the scoring price.",
   },
   {
     area: "Payments",
     rule: "Play Billing is required for digital goods in South Africa (billing choice covers the UK, EEA, Australia, Japan and the US only). Apple 3.1.1 requires in-app purchase; 3.1.3(b) lets web purchases work if also sold in-app.",
-    action: "Play Billing in the TWA and Apple in-app purchase, granted through the existing credit ledger and Pro entitlement. No PayFast links in the apps.",
+    action:
+      "Play Billing in the TWA and Apple in-app purchase, granted through the existing credit ledger and Pro entitlement. No PayFast links in the apps.",
   },
   {
     area: "Contests and prizes",
     rule: "Apple 5.3.1 and 5.3.2: contests sponsored by the developer, official rules in the app saying Apple is not a sponsor. Google: official rules in the app with fixed winners, deadline and prize date.",
-    action: "In-app rules page; free entry; Pro and credits never raise prize chances or PuntPoints earnings.",
+    action:
+      "In-app rules page; free entry; Pro and credits never raise prize chances or PuntPoints earnings.",
   },
   {
     area: "Sign-in",
     rule: "Apple 4.8: apps offering Google sign-in must also offer an equal option such as Sign in with Apple. Google blocks its sign-in in embedded web views.",
-    action: "Sign in with Apple on iOS; Google sign-in opens in the system browser and returns through a universal link.",
+    action:
+      "Sign in with Apple on iOS; Google sign-in opens in the system browser and returns through a universal link.",
   },
   {
     area: "Age rating and privacy",
     rule: "Adults-only rating; Play Data safety form and an account deletion web page; Apple privacy label and in-app deletion (already built).",
-    action: "Privacy notice names Google, Apple and Firebase; legal changelog entry for attorney review.",
+    action:
+      "Privacy notice names Google, Apple and Firebase; legal changelog entry for attorney review.",
   },
   {
     area: "Minimum functionality",
     rule: "Apple 4.2: an app must offer more than a repackaged website.",
-    action: "Native push, Sign in with Apple, in-app purchase, share sheet, haptics; a league-rank widget in reserve.",
+    action:
+      "Native push, Sign in with Apple, in-app purchase, share sheet, haptics; a league-rank widget in reserve.",
   },
   {
     area: "Who submits",
@@ -102,12 +108,14 @@ export const RISKS: RiskRow[] = [
   {
     risk: "Apple classifies Puntr as real-money gaming (5.3.4)",
     likelihood: "Medium",
-    mitigation: "Store-safe mode, in-app rules with the Apple disclaimer, review note, App Review consultation.",
+    mitigation:
+      "Store-safe mode, in-app rules with the Apple disclaimer, review note, App Review consultation.",
   },
   {
     risk: "Apple rejects it as a repackaged website (4.2)",
     likelihood: "Medium",
-    mitigation: "Native push, Sign in with Apple, in-app purchase, share sheet, haptics; widget in reserve.",
+    mitigation:
+      "Native push, Sign in with Apple, in-app purchase, share sheet, haptics; widget in reserve.",
   },
   {
     risk: "D-U-N-S takes the full 30 days",
@@ -230,7 +238,12 @@ export function phase1Checks(g: GateInput): GateCheck[] {
 /** 13 Mar 2027 gate, which unlocks the App Store submission. */
 export function marchGateChecks(g: GateInput): GateCheck[] {
   return [
-    check("Weekly Active Predictors (last full week)", g.lastCompleteWap, NORTH_STAR_GATE.scale, ""),
+    check(
+      "Weekly Active Predictors (last full week)",
+      g.lastCompleteWap,
+      NORTH_STAR_GATE.scale,
+      "",
+    ),
     check("W4 retention", pct(g.w4Any, g.w4Cohort), NORTH_STAR_GATE.w4, "%"),
   ];
 }

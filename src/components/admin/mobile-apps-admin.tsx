@@ -457,9 +457,7 @@ function ItemRow({
               <select
                 className={`${select} mt-1 block`}
                 value={draft.owner}
-                onChange={(e) =>
-                  setDraft({ ...draft, owner: e.target.value as PlanItem["owner"] })
-                }
+                onChange={(e) => setDraft({ ...draft, owner: e.target.value as PlanItem["owner"] })}
               >
                 <option value="owner">Owner</option>
                 <option value="claude">Claude</option>
@@ -470,7 +468,8 @@ function ItemRow({
               disabled={saving}
               onClick={() =>
                 void save({
-                  decision: item.kind === "decision" ? draft.decision.trim() || null : item.decision,
+                  decision:
+                    item.kind === "decision" ? draft.decision.trim() || null : item.decision,
                   notes: draft.notes.trim() || null,
                   due_on: draft.due_on || null,
                   owner: draft.owner,
@@ -529,7 +528,9 @@ function AddItem({ onAdded }: { onAdded: (item: PlanItem) => void }) {
 
   return (
     <form onSubmit={(e) => void add(e)} className="mt-6 border-t border-border pt-4">
-      <h3 className="text-sm font-bold uppercase tracking-wide text-muted-foreground">Add an item</h3>
+      <h3 className="text-sm font-bold uppercase tracking-wide text-muted-foreground">
+        Add an item
+      </h3>
       <div className="mt-2 flex flex-wrap items-end gap-2">
         <Input
           aria-label="Title"

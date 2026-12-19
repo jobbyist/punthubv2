@@ -79,8 +79,8 @@ describe("mobile app plan", () => {
     const checks = marchGateChecks({ ...today, lastCompleteWap: 300 });
     expect(checks.find((c) => c.label === "W4 retention")?.met).toBeNull();
     expect(gateMet(checks)).toBe(false);
-    expect(gateMet(marchGateChecks({ ...today, lastCompleteWap: 300, w4Any: 30, w4Cohort: 100 }))).toBe(
-      true,
-    );
+    expect(
+      gateMet(marchGateChecks({ ...today, lastCompleteWap: 300, w4Any: 30, w4Cohort: 100 })),
+    ).toBe(true);
   });
 });
