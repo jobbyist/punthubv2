@@ -1,6 +1,6 @@
 /**
  * Afrikaans translation of /privacy. The English route file is the version that applies; keep this in step with
- * it (Admin > Translations marks the review stale when either file changes). Version shown: 2026-11-27-r23.
+ * it (Admin > Translations marks the review stale when either file changes). Version shown: 2026-12-19-google-ads.
  */
 import { Link } from "@tanstack/react-router";
 
@@ -585,10 +585,18 @@ export function PrivacyAf() {
             dieselfde advertensie sien, advertensies te meet en bedrog te voorkom. Google kan jou
             besoeke aan Puntr en ander webwerwe gebruik om jou advertensies volgens jou belangstellings
             te wys. Google gebruik hierdie inligting onder sy eie privaatheidsbeleid; sien hoe
-            Google inligting gebruik van werwe wat sy dienste gebruik by
-            policies.google.com/technologies/partner-sites. Jy kan gepersonaliseerde advertensies
-            van Google afskakel by adssettings.google.com, en gepersonaliseerde advertensies van
-            ander advertensiemaatskappye by www.aboutads.info. Puntr Pro-lede sal nie hierdie
+            Google inligting gebruik van werwe wat sy dienste gebruik by{" "}
+            <a className="underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">
+              policies.google.com/technologies/partner-sites
+            </a>. Jy kan
+            gepersonaliseerde advertensies van Google afskakel by{" "}
+            <a className="underline" href="https://adssettings.google.com" target="_blank" rel="noreferrer">
+              adssettings.google.com
+            </a>, en gepersonaliseerde advertensies van ander
+            advertensiemaatskappye by{" "}
+            <a className="underline" href="https://www.aboutads.info" target="_blank" rel="noreferrer">
+              www.aboutads.info
+            </a>. Puntr Pro-lede sal nie hierdie
             advertensies sien nie, en bladsye met Google-advertensies sal nie bookmaker-advertensies
             hê nie. Ons gee nie jou naam, e-posadres of rekeningbesonderhede aan Google nie.
             [attorney review]
