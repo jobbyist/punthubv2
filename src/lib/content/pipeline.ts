@@ -12,6 +12,7 @@ import { sastDate } from "@/lib/sast";
 import { missingCredentials, type ContentEnv } from "./config";
 import { modelQuotaOptions } from "./usage";
 import { ProviderError } from "./http";
+import { competitionFor, withSectionImages } from "./images";
 import { AllModelsFailed, createModelRouter } from "./model-router";
 import { articleRequest, parseReview, reviewRequest, revisionRequest } from "./prompt";
 import { projectSources, rankHits, sportsBrief, toSource } from "./research";
@@ -408,13 +409,22 @@ export async function runContentJob(deps: PipelineDeps, options: RunOptions): Pr
     }
 
     const cited = [...new Set(draft.claims.map((c) => c.source))];
+    // Owner rule (19 Dec 2026): images between sections on every Newsroom article. Sports articles get section
+    // cards from the fixed set; development updates are about Puntr itself and get none from it.
+    const body =
+      kind === "sports"
+        ? withSectionImages(draft.body, {
+            competition: competitionFor(beat, `${draft.title}\n${draft.body}`),
+            reviewed: reviewRan,
+          })
+        : draft.body;
     const saved = await store.saveArticle({
       jobId: job.id,
       article: {
         slug: `${slugFor(draft.title, sastDate(started))}${options.slot ? `-${options.slot}` : ""}`,
         title: draft.title,
         excerpt: draft.excerpt,
-        body: draft.body,
+        body,
         category:
           options.slot === "breaking"
             ? "breaking"
