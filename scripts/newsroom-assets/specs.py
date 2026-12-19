@@ -228,7 +228,7 @@ SPECS = [
     # Mini-Leagues are here (13 Dec 2026)
     dict(file="mini-leagues-1.png", slug="mini-leagues-are-here", after="How it works",
          tag="Mini-Leagues", head="Four steps", head2="to your league.",
-         sub="Up to 3 leagues, with up to 30 members each.", numbered=True,
+         sub="Up to 10 leagues, with up to 100 members each.", numbered=True,
          panel="How it works", rows=[("Start a league", "Name it and choose how long it runs"), ("Share the link", "On WhatsApp, mates join free"),
                                      ("Make your picks", "Hidden from your league until kick-off"), ("Check the standings", "After each verified result")],
          alt="Mini-Leagues in four steps: start a league, share the link, make your picks and check the standings"),
@@ -353,6 +353,20 @@ SPECS = [
          panel="Entries per member", rows=[("League of 4 or more", "1 entry"), ("League of 8 or more", "2 entries"),
                                            ("League of 15 or more", "3 entries")],
          alt="Draw entries per member: 1 for a league of 4 or more, 2 for 8 or more and 3 for 15 or more"),
+
+    # Bigger Mini-Leagues for your office (release Mon 5 Jan 2027; owner approved the plan 19 Dec 2026)
+    dict(file="office-leagues-1.png", slug="bigger-mini-leagues-office", after="Room for the whole office",
+         tag="Mini-Leagues", head="10 leagues.", head2="100 members each.",
+         sub="Bring the whole office, the res or the supporters' club. Still free.",
+         panel="Your limits now", rows=[("Leagues you can be in", "10 (was 3)"), ("Leagues you can captain", "5"),
+                                        ("Members in a league", "100 (was 30)"), ("Public leagues", "Don't count")],
+         alt="Mini-League limits now: be in 10 leagues, captain 5, up to 100 members a league, and public leagues don't count"),
+    dict(file="office-leagues-2.png", slug="bigger-mini-leagues-office", after="Weekly PuntPoints, kept fair",
+         tag="Mini-Leagues", head="Your best 3 leagues", head2="count each week.",
+         sub="League PuntPoints are paid for your best 3 leagues, and one league win a week.",
+         panel="Weekly league PuntPoints", rows=[("3 or more picks", "+5, best 3 leagues"), ("Win your league", "+25, once a week"),
+                                                 ("Bonus unlocks at", "4 ranked members")],
+         alt="Weekly league PuntPoints: +5 for 3 or more picks in your best 3 leagues, +25 for one league win a week, from 4 ranked members"),
 ]
 
 # Earlier release covers reused between sections, where they still match the copy. section_card.py draws

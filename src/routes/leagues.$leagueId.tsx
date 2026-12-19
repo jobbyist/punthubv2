@@ -24,7 +24,10 @@ import {
   leagueInviteCardText,
   leagueShareText,
   leagueStandingsShareText,
+  DEFAULT_LEAGUE_LIMITS,
+  fetchLeagueLimits,
   leagueErrorKey,
+  leagueSizeBucket,
   leaveLeague,
   regenerateInvite,
   LEAGUE_BONUS_MIN_MEMBERS,
@@ -106,6 +109,25 @@ function LeaguePage() {
   useEffect(() => {
     if (league) load();
   }, [league, load]);
+
+  const [bonusLeagues, setBonusLeagues] = useState(DEFAULT_LEAGUE_LIMITS.bonusMaxLeagues);
+  useEffect(() => {
+    let live = true;
+    fetchLeagueLimits()
+      .then((l) => live && setBonusLeagues(l.bonusMaxLeagues))
+      .catch(() => {
+        /* the default is shown */
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  // Once per league opened: how big the leagues people look at are (a size band, never a name or member).
+  const sizeBucket = league ? leagueSizeBucket(league.members) : null;
+  useEffect(() => {
+    if (sizeBucket) trackEvent("league_size_bucket", { bucket: sizeBucket });
+  }, [leagueId, sizeBucket]);
 
   if (league === undefined) {
     return (
@@ -245,6 +267,9 @@ function LeaguePage() {
           {league.members >= LEAGUE_BONUS_MIN_MEMBERS
             ? t("page.bonusOn")
             : t("page.bonusInvite", { count: LEAGUE_BONUS_MIN_MEMBERS - league.members })}
+        </p>
+        <p className="mt-1 text-xs text-muted-foreground">
+          {t("page.bonusCap", { count: bonusLeagues })} {t("page.privacy")}
         </p>
       </header>
 

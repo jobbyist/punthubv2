@@ -19,10 +19,13 @@ import { trackEvent } from "@/lib/analytics";
 import { headT } from "@/lib/i18n/head";
 import {
   createLeague,
+  DEFAULT_LEAGUE_LIMITS,
+  fetchLeagueLimits,
   fetchMyLeagues,
   leagueErrorKey,
   LEAGUE_SEASONS,
-  MAX_LEAGUES_PER_MEMBER,
+  trackLeagueLimitHit,
+  type LeagueLimits,
   type LeagueSeason,
   type LeagueSummary,
 } from "@/lib/leagues-data";
@@ -66,6 +69,7 @@ function LeaguesHub() {
   const [mode, setMode] = useState<ScoringMode>("markets");
   const [comps, setComps] = useState<string[]>([SCORE_DEFAULT_COMPETITION]);
   const [compOptions, setCompOptions] = useState<string[] | null>(null);
+  const [limits, setLimits] = useState<LeagueLimits>(DEFAULT_LEAGUE_LIMITS);
 
   useEffect(() => {
     if (!user || !modeOpen || mode !== "score" || compOptions !== null) return;
@@ -93,6 +97,16 @@ function LeaguesHub() {
           : [...cur, name],
     );
   }
+
+  useEffect(() => {
+    let live = true;
+    fetchLeagueLimits()
+      .then((l) => live && setLimits(l))
+      .catch((e: unknown) => console.error("league limits failed", e));
+    return () => {
+      live = false;
+    };
+  }, [user, leagues]);
 
   useEffect(() => {
     if (!user) {
@@ -135,7 +149,9 @@ function LeaguesHub() {
       });
       void navigate({ to: "/leagues/$leagueId", params: { leagueId: id } });
     } catch (err) {
-      toast.error(t(`errors.${leagueErrorKey(err instanceof Error ? err.message : "")}`));
+      const key = leagueErrorKey(err instanceof Error ? err.message : "");
+      trackLeagueLimitHit(key, "create");
+      toast.error(t(`errors.${key}`));
     } finally {
       setBusy(false);
     }
@@ -172,7 +188,9 @@ function LeaguesHub() {
               <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
                 {i + 1}
               </span>
-              <span>{t(`how.${k}`)}</span>
+              <span>
+                {t(`how.${k}`, { count: limits.maxMemberships, members: limits.defaultMaxMembers })}
+              </span>
             </li>
           ))}
         </ol>
@@ -195,9 +213,16 @@ function LeaguesHub() {
       ) : (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
           <section aria-labelledby="my-leagues">
-            <h2 id="my-leagues" className="mb-3 text-lg">
-              {t("mine.title")}
-            </h2>
+            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="my-leagues" className="text-lg">
+                {t("mine.title")}
+              </h2>
+              {limits.membershipsUsed !== null && (
+                <p className="text-sm text-muted-foreground tnum">
+                  {t("mine.usage", { count: limits.membershipsUsed, max: limits.maxMemberships })}
+                </p>
+              )}
+            </div>
             {failed ? (
               <EmptyState art="podium" title={t("errors.generic")} body="" />
             ) : leagues === null ? (
@@ -343,7 +368,11 @@ function LeaguesHub() {
               {t("create.cta")}
             </Button>
             <p className="mt-3 text-xs text-muted-foreground">
-              {t("create.limit", { count: MAX_LEAGUES_PER_MEMBER })}
+              {t("create.limit", {
+                count: limits.maxMemberships,
+                captain: limits.maxCaptained,
+                members: limits.defaultMaxMembers,
+              })}
             </p>
             <BringPoolButton
               surface="leagues_create"

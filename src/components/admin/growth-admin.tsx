@@ -9,6 +9,7 @@ import { useAsync } from "@/hooks/use-async";
 import { supabase } from "@/integrations/supabase/client";
 import { formatDateTime } from "@/lib/format";
 import { syncLegalChangelog } from "@/lib/legal-review.functions";
+import { fetchLeagueLimits } from "@/lib/leagues-data";
 import {
   GIVEAWAY_STATUSES,
   LEGAL_STATUSES,
@@ -211,6 +212,7 @@ function Leagues() {
   if (!data) return <Loading failed={failed} />;
   return (
     <>
+      <LeagueLimitsCard />
       <PublicLeagueForm onCreated={() => setTick((n) => n + 1)} />
       <section className={panel}>
         {data.length === 0 ? (
@@ -224,6 +226,11 @@ function Leagues() {
                     <p className="font-semibold">
                       {l.name}
                       {l.archived_at ? ` · ${t("growth.archived")}` : ""}
+                      {!l.archived_at && isNearFull(l.members, l.max_members) && (
+                        <span className="ml-2 border border-amber-500/30 bg-amber-500/5 px-1.5 py-0.5 text-[11px] font-bold uppercase text-amber-600">
+                          {t("growth.nearFull")}
+                        </span>
+                      )}
                     </p>
                     <p className="text-xs text-muted-foreground">
                       @{l.captain ?? "?"} · {t("growth.leaguesCol.members")}: {l.members} ·{" "}
@@ -265,6 +272,14 @@ function Leagues() {
                           {t("growth.raiseCap", { count: l.expected_members ?? 0 })}
                         </Button>
                       )}
+                    {!l.archived_at && (
+                      <CapEditor
+                        current={l.max_members ?? null}
+                        onSave={(max) =>
+                          act("admin_league_set_cap", { p_league: l.id, p_max: max })
+                        }
+                      />
+                    )}
                     <Button
                       size="sm"
                       variant="outline"
@@ -318,6 +333,103 @@ function Leagues() {
         )}
       </section>
     </>
+  );
+}
+
+/** A league is near full at 90% of its cap. */
+function isNearFull(members: number, max: number | null | undefined): boolean {
+  return !!max && members >= Math.ceil(max * 0.9);
+}
+
+function CapEditor({ current, onSave }: { current: number | null; onSave: (max: number) => void }) {
+  const { t } = useTranslation("admin");
+  const [value, setValue] = useState(String(current ?? ""));
+  const n = Number(value);
+  const valid = Number.isInteger(n) && n >= 2 && n <= 2000 && n !== current;
+  return (
+    <span className="flex items-center gap-1">
+      <Input
+        type="number"
+        min={2}
+        max={2000}
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        aria-label={t("growth.capLabel")}
+        className="h-8 w-20"
+      />
+      <Button size="sm" variant="outline" disabled={!valid} onClick={() => onSave(n)}>
+        {t("growth.setCap")}
+      </Button>
+    </span>
+  );
+}
+
+function LeagueLimitsCard() {
+  const { t } = useTranslation("admin");
+  const [tick, setTick] = useState(0);
+  const { data, failed } = useAsync(() => fetchLeagueLimits(), [tick]);
+  const [draft, setDraft] = useState<Record<string, string> | null>(null);
+  const [busy, setBusy] = useState(false);
+  if (!data) return <Loading failed={failed} />;
+  const values = draft ?? {
+    memberships: String(data.maxMemberships),
+    captained: String(data.maxCaptained),
+    members: String(data.defaultMaxMembers),
+    bonus: String(data.bonusMaxLeagues),
+  };
+  const num = (k: string) => Number(values[k]);
+  const valid =
+    [num("memberships"), num("captained"), num("members"), num("bonus")].every(Number.isInteger) &&
+    num("memberships") >= 1 &&
+    num("memberships") <= 50 &&
+    num("captained") >= 1 &&
+    num("captained") <= num("memberships") &&
+    num("members") >= 2 &&
+    num("members") <= 2000 &&
+    num("bonus") >= 1 &&
+    num("bonus") <= num("memberships");
+
+  async function save() {
+    setBusy(true);
+    try {
+      await rpc("admin_set_league_limits", {
+        p_max_memberships: num("memberships"),
+        p_max_captained: num("captained"),
+        p_default_max_members: num("members"),
+        p_bonus_max_leagues: num("bonus"),
+      });
+      toast.success(t("growth.saved"));
+      setDraft(null);
+      setTick((n) => n + 1);
+    } catch (e) {
+      console.error("league limits", e);
+      toast.error(t("growth.saveError"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className={panel}>
+      <h3 className="text-base">{t("growth.limits.title")}</h3>
+      <p className="mt-1 text-sm text-muted-foreground">{t("growth.limits.body")}</p>
+      <div className="mt-3 grid gap-3 sm:grid-cols-4">
+        {(["memberships", "captained", "members", "bonus"] as const).map((k) => (
+          <label key={k} className="grid gap-1">
+            <span className={label}>{t(`growth.limits.${k}`)}</span>
+            <Input
+              type="number"
+              value={values[k]}
+              onChange={(e) => setDraft({ ...values, [k]: e.target.value })}
+            />
+          </label>
+        ))}
+      </div>
+      {!valid && <p className="mt-2 text-xs text-destructive">{t("growth.limits.invalid")}</p>}
+      <Button className="mt-3" disabled={busy || !valid || draft === null} onClick={save}>
+        {t("growth.limits.save")}
+      </Button>
+    </section>
   );
 }
 

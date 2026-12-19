@@ -47,8 +47,8 @@
     "streak_3": "Streak: 3 correct picks in a row",
     "streak_5": "Streak: 5 correct picks in a row",
     "streak_10": "Streak: 10 correct picks in a row",
-    "league_active": "Mini-League week: 3 or more picks in a league of 4 or more",
-    "league_week_win": "Win your Mini-League week (league of 4 or more)"
+    "league_active": "Mini-League week: 3 or more picks in a league of 4 or more (your best 3 leagues a week)",
+    "league_week_win": "Win your Mini-League week (league of 4 or more, one win a week)"
   },
   "kind": {
     "perk": "Perk",
