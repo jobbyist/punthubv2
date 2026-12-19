@@ -120,7 +120,57 @@
       },
       "share": "Deel",
       "shareCopied": "Skakel gekopieer",
-      "formSummary": "{{won}} gewen, {{lost}} verloor, {{voided}} nietig"
+      "formSummary": "{{won}} gewen, {{lost}} verloor, {{voided}} nietig",
+      "badges": {
+        "label": "Kentekens",
+        "timesN": "×{{count}}",
+        "weekly": "Week van {{range}}",
+        "how": "Kentekens word elke week verdien deur die top 3 in openbare ligas en op voorspellingsakkuraatheid. Private Mini-Ligas verdien nie kentekens nie.",
+        "tier": {
+          "gold": "Goud",
+          "silver": "Silwer",
+          "bronze": "Brons",
+          "special": "Spesiaal"
+        },
+        "items": {
+          "league_champion": {
+            "name": "Ligakampioen",
+            "description": "1ste in 'n openbare liga vir 'n week."
+          },
+          "league_runner_up": {
+            "name": "Liga-naaswenner",
+            "description": "2de in 'n openbare liga vir 'n week."
+          },
+          "league_podium": {
+            "name": "Liga-podium",
+            "description": "3de in 'n openbare liga vir 'n week."
+          },
+          "accuracy_ace": {
+            "name": "Akkuraatheidsaas",
+            "description": "Beste voorspellingsakkuraatheid van die week."
+          },
+          "accuracy_sharp": {
+            "name": "Skerp oog",
+            "description": "2de beste voorspellingsakkuraatheid van die week."
+          },
+          "accuracy_steady": {
+            "name": "Vaste hand",
+            "description": "3de beste voorspellingsakkuraatheid van die week."
+          },
+          "first_podium": {
+            "name": "Podium-debuut",
+            "description": "'n Eerste top-3-eindpunt."
+          },
+          "podium_regular": {
+            "name": "Podium-gereelde",
+            "description": "Top 3 in drie verskillende weke."
+          },
+          "community_star": {
+            "name": "Gemeenskapsster",
+            "description": "Deur die Puntr-span toegeken vir hulp aan die gemeenskap."
+          }
+        }
+      }
     }
   },
   "invite": {

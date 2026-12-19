@@ -105,6 +105,12 @@ const PURPOSES: [string, string, string, string][] = [
     "Terwyl jou rekening oop is en die liga bestaan. Verlaat die liga om van sy tabel af te kom; by skrapping word jou lidmaatskap verwyder [attorney review]",
   ],
   [
+    "Gemeenskapsborde (vanaf 20 Desember 2026)",
+    "Borde wat Puntr toeken vir 'n top-3-posisie in 'n openbare liga vir 'n week of in die top 3 vir voorspellingsakkuraatheid daardie week (10 of meer afgehandelde voorspellings), die eerste-podium- en podium-gereelde mylpale, en enige bord wat 'n admin met die hand toeken. 'n Bord teken die bord, die week, jou rang en, vir 'n handtoegekende bord, die rede aan. Borde word op jou openbare profiel gewys. Private Mini-Liga-uitslae verdien nooit 'n bord nie",
+    "Kontrak (om die ranglys- en profielfunksies te verskaf wat jy kies om te gebruik)",
+    "Terwyl jou rekening oop is; by uitvee word jou borde verwyder. 'n Admin kan 'n bord herroep, en die ouditlêer hou vas wie dit gedoen het en hoekom [attorney review]",
+  ],
+  [
     "Tipsterondersteuning (vanaf bekendstelling)",
     "Of jy Tipsterondersteuning ontsluit het en jou reeks by ontsluiting; jou pryse en beskrywing; wie jy ondersteun of wie jou ondersteun, die plan, prys en datums; die voorspellings wat na jou gekopieer is; PuntPoints wat gehou, betaal en terugbetaal is; notas slegs vir ondersteuners wat jy skryf. Jou aantal ondersteuners en pryse is openbaar; wie wie ondersteun, is slegs sigbaar vir die twee lede en Puntr-administrateurs",
     "Kontrak (om die Tipsterondersteuning-funksie te verskaf wat jy kies om te gebruik)",
@@ -298,7 +304,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-npi-subscribe).
+          <strong>Laas bygewerk:</strong> 20 Desember 2026 (weergawe 2026-12-20-community-badges).
           Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 

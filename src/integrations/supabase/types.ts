@@ -2013,6 +2013,93 @@ export type Database = {
           },
         ]
       }
+      community_badges: {
+        Row: {
+          active: boolean
+          created_at: string
+          description: string
+          icon: string
+          key: string
+          kind: string
+          name: string
+          sort: number
+          tier: string
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          description: string
+          icon: string
+          key: string
+          kind: string
+          name: string
+          sort?: number
+          tier: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          description?: string
+          icon?: string
+          key?: string
+          kind?: string
+          name?: string
+          sort?: number
+          tier?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      member_badges: {
+        Row: {
+          awarded_at: string
+          awarded_by: string | null
+          badge_key: string
+          detail: Json
+          id: string
+          league_id: string | null
+          period_key: string
+          rank: number | null
+          revoke_reason: string | null
+          revoked_at: string | null
+          revoked_by: string | null
+          source: string
+          user_id: string
+        }
+        Insert: {
+          awarded_at?: string
+          awarded_by?: string | null
+          badge_key: string
+          detail?: Json
+          id?: string
+          league_id?: string | null
+          period_key: string
+          rank?: number | null
+          revoke_reason?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+          source?: string
+          user_id: string
+        }
+        Update: {
+          awarded_at?: string
+          awarded_by?: string | null
+          badge_key?: string
+          detail?: Json
+          id?: string
+          league_id?: string | null
+          period_key?: string
+          rank?: number | null
+          revoke_reason?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+          source?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       community_posts: {
         Row: {
           author_id: string
@@ -13619,6 +13706,55 @@ export type Database = {
           starts_at: string
         }[]
       }
+      profile_badges: {
+        Args: { p_username: string }
+        Returns: {
+          badge_key: string
+          best_rank: number | null
+          icon: string
+          last_awarded_at: string
+          tier: string
+          times: number
+        }[]
+      }
+      admin_badge_overview: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          active: boolean
+          awarded: number
+          description: string
+          icon: string
+          key: string
+          kind: string
+          name: string
+          sort: number
+          tier: string
+        }[]
+      }
+      admin_badge_preview: {
+        Args: { p_week: string }
+        Returns: { already: boolean; badge_key: string; is_ai: boolean; rank: number; username: string }[]
+      }
+      admin_run_badge_awards: { Args: { p_week: string }; Returns: number }
+      admin_member_badges: {
+        Args: { p_username: string }
+        Returns: {
+          awarded_at: string
+          badge_key: string
+          id: string
+          period_key: string
+          rank: number | null
+          revoke_reason: string | null
+          revoked_at: string | null
+          source: string
+        }[]
+      }
+      admin_grant_member_badge: {
+        Args: { p_key: string; p_reason: string; p_username: string }
+        Returns: boolean
+      }
+      admin_revoke_member_badge: { Args: { p_id: string; p_reason: string }; Returns: boolean }
+      admin_set_badge_active: { Args: { p_active: boolean; p_key: string }; Returns: boolean }
       public_league_standings: {
         Args: { p_key: string; p_limit?: number; p_week?: string }
         Returns: {

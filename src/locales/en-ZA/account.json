@@ -120,7 +120,57 @@
       },
       "share": "Share",
       "shareCopied": "Link copied",
-      "formSummary": "{{won}} won, {{lost}} lost, {{voided}} void"
+      "formSummary": "{{won}} won, {{lost}} lost, {{voided}} void",
+      "badges": {
+        "label": "Badges",
+        "timesN": "×{{count}}",
+        "weekly": "Week of {{range}}",
+        "how": "Badges are earned each week by the top 3 in public leagues and on pick accuracy. Private Mini-Leagues do not earn badges.",
+        "tier": {
+          "gold": "Gold",
+          "silver": "Silver",
+          "bronze": "Bronze",
+          "special": "Special"
+        },
+        "items": {
+          "league_champion": {
+            "name": "League Champion",
+            "description": "1st in a public league for a week."
+          },
+          "league_runner_up": {
+            "name": "League Runner-up",
+            "description": "2nd in a public league for a week."
+          },
+          "league_podium": {
+            "name": "League Podium",
+            "description": "3rd in a public league for a week."
+          },
+          "accuracy_ace": {
+            "name": "Accuracy Ace",
+            "description": "Best pick accuracy of the week."
+          },
+          "accuracy_sharp": {
+            "name": "Sharp Eye",
+            "description": "2nd best pick accuracy of the week."
+          },
+          "accuracy_steady": {
+            "name": "Steady Hand",
+            "description": "3rd best pick accuracy of the week."
+          },
+          "first_podium": {
+            "name": "Podium Debut",
+            "description": "A first top 3 finish."
+          },
+          "podium_regular": {
+            "name": "Podium Regular",
+            "description": "Top 3 in three different weeks."
+          },
+          "community_star": {
+            "name": "Community Star",
+            "description": "Given by the Puntr team for helping the community."
+          }
+        }
+      }
     }
   },
   "invite": {
