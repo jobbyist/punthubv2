@@ -11,6 +11,7 @@ import { RgNotice } from "@/components/rg-notice";
 import { TeamLogo } from "@/components/team-logo";
 import { PSL_NAME } from "@/lib/competitions/directory";
 import { formatDate, formatTime } from "@/lib/format";
+import type { PslPreview } from "@/lib/competitions/psl-previews.functions";
 import type { PublicSplit } from "@/lib/psl/community-split";
 import type { UpcomingFixture } from "@/lib/fixtures";
 
@@ -21,9 +22,11 @@ import type { UpcomingFixture } from "@/lib/fixtures";
 export function PublicFixture({
   fixture,
   split,
+  preview = null,
 }: {
   fixture: UpcomingFixture;
   split: PublicSplit | null;
+  preview?: PslPreview | null;
 }) {
   const { t } = useTranslation("match");
   const { t: tc } = useTranslation("common");
@@ -118,7 +121,7 @@ export function PublicFixture({
       {/* The free PUNT AI preview is public on Betway Premiership matches, so visitors and search engines see it. */}
       {fixture.competition === PSL_NAME && (
         <>
-          <PslPreviewCard fixtureId={fixture.id} className="mt-6" />
+          <PslPreviewCard fixtureId={fixture.id} initial={preview} className="mt-6" />
           <PslHubBanner placement="match" className="mt-6" />
         </>
       )}
