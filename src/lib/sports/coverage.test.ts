@@ -4,7 +4,15 @@ import { PFIE_SOURCES } from "@/lib/pfie/provider";
 import { STANDINGS_LAUNCH_KEYS } from "@/lib/pfie/standings";
 
 import { competitions } from "./competitions";
-import { competitionsIn, coverageKeyFor, SOCCER_PHASE, soccerCoverage } from "./coverage";
+import {
+  competitionsIn,
+  coverageKeyFor,
+  coveredSoccerCompetitions,
+  isCoveredCompetition,
+  isNewCompetition,
+  SOCCER_PHASE,
+  soccerCoverage,
+} from "./coverage";
 
 describe("football coverage registry", () => {
   it("gives every football competition a phase", () => {
@@ -42,5 +50,40 @@ describe("football coverage registry", () => {
     expect(coverageKeyFor("Betway Premiership")).toBe("psl");
     expect(coverageKeyFor("United Rugby Championship")).toBeNull();
     expect(coverageKeyFor("Unknown Cup")).toBeNull();
+  });
+
+  it("lists every league added on 19 December as covered and new for 30 days", () => {
+    const added = [
+      "scottish-prem",
+      "super-lig",
+      "belgian-pro",
+      "copa-del-rey",
+      "coppa-italia",
+      "dfb-pokal",
+      "coupe-de-france",
+    ];
+    const day = Date.parse("2026-12-19T10:00:00+02:00");
+    const covered = coveredSoccerCompetitions(day).map((c) => c.key);
+    for (const key of added) {
+      expect(covered).toContain(key);
+      expect(isNewCompetition(key, day)).toBe(true);
+      expect(isNewCompetition(key, Date.parse("2027-01-20T10:00:00+02:00"))).toBe(false);
+    }
+    expect(isNewCompetition("epl", day)).toBe(false);
+    expect(
+      coveredSoccerCompetitions(day)
+        .filter((c) => c.isNew)
+        .map((c) => c.key),
+    ).toEqual(added);
+  });
+
+  it("leaves planned competitions out of the covered list, launch ones first", () => {
+    const covered = coveredSoccerCompetitions(Date.parse("2026-12-19T10:00:00+02:00"));
+    expect(covered.some((c) => c.phase === "planned")).toBe(false);
+    const firstAdded = covered.findIndex((c) => c.phase === "post-launch");
+    expect(covered.slice(0, firstAdded).every((c) => c.phase === "launch")).toBe(true);
+    expect(isCoveredCompetition("Süper Lig")).toBe(true);
+    expect(isCoveredCompetition("MTN8")).toBe(false);
+    expect(isCoveredCompetition("Some Other League")).toBe(false);
   });
 });

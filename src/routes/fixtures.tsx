@@ -32,6 +32,7 @@ import {
   type CompetitionRegion,
 } from "@/lib/match/competition-meta";
 import { competitions } from "@/lib/sports/competitions";
+import { isNewCompetition } from "@/lib/sports/coverage";
 import { filterFixtures, hasFilters } from "@/lib/match/fixture-filters";
 import { FIXTURES_PER_PAGE, pageWindow, paginate } from "@/lib/pagination";
 import { cn } from "@/lib/utils";
@@ -568,11 +569,16 @@ function Fixtures() {
                   onClick={() => set({ comp: name, region: undefined, day: undefined })}
                   title={has ? undefined : t("coverage.quiet")}
                   className={cn(
-                    "rounded-full border border-border px-3 py-1.5 transition-colors",
+                    "inline-flex items-center rounded-full border border-border px-3 py-1.5 transition-colors",
                     has ? "hover:border-primary" : "cursor-default opacity-50",
                   )}
                 >
                   <CompetitionBadge name={name} />
+                  {isNewCompetition(key) && (
+                    <span className="ml-1.5 bg-primary px-1.5 text-[10px] font-bold uppercase tracking-wide text-primary-foreground">
+                      {t("coverage.new")}
+                    </span>
+                  )}
                 </button>
               </li>
             );

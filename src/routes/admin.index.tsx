@@ -14,6 +14,7 @@ import {
 import { AffiliatesTab } from "@/components/admin/affiliates-admin";
 import { AnnualPassTab } from "@/components/admin/annual-pass-admin";
 import { CampaignsTab } from "@/components/admin/campaigns-admin";
+import { ComparisonsTab } from "@/components/admin/comparisons-admin";
 import { IdentityTab } from "@/components/admin/identity-admin";
 import { MembersTab } from "@/components/admin/members-admin";
 import { NewsroomTab } from "@/components/admin/newsroom-admin";
@@ -95,6 +96,7 @@ const TAB_GROUPS = [
       "popups",
       "draw",
       "bookmakers",
+      "comparisons",
     ],
   },
   {
@@ -377,6 +379,9 @@ function Admin() {
                   </TabsContent>
                   <TabsContent value="bookmakers" className="mt-0">
                     <BookmakerComplianceTab />
+                  </TabsContent>
+                  <TabsContent value="comparisons" className="mt-0">
+                    <ComparisonsTab />
                   </TabsContent>
                   <TabsContent value="growth" className="mt-0">
                     <GrowthTab />

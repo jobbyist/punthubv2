@@ -6,7 +6,10 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { supabase } from "@/integrations/supabase/client";
+import { STANDINGS_LAUNCH_KEYS } from "@/lib/pfie/standings";
+import { STANDINGS_FEED_ONLY_KEYS } from "@/lib/pfie/standings-feed";
 import { soccerCoverage, type CoverageCompetition } from "@/lib/sports/coverage";
+import { fetchSyncStatuses, freshStandingsKeys, type SyncStatus } from "@/lib/standings-data";
 import type { CompetitionKey } from "@/lib/sports/competitions";
 
 const db = supabase as unknown as SupabaseClient;
@@ -18,6 +21,8 @@ export interface CompetitionLive extends CoverageCompetition {
   tableTeams: number;
   /** When the stored table was last confirmed. */
   tableUpdatedAt: string | null;
+  /** The table is listed on /tables right now (same rule as that page: launch tables, or a fresh feed table). */
+  tableListed: boolean;
   /** Teams seen in this competition's fixtures, tables or verified results. */
   teams: number | null;
 }
@@ -44,11 +49,11 @@ async function safe<T>(label: string, run: () => PromiseLike<T>, fallback: T): P
 }
 
 export async function fetchSoccerCoverage(now = new Date()): Promise<SoccerCoverageLive> {
-  const list = soccerCoverage();
+  const list = soccerCoverage(now.getTime());
   const byName = new Map(list.map((c) => [c.name, c.key]));
   const to = new Date(now.getTime() + 14 * 86_400_000).toISOString();
 
-  const [fixtures, tables, results] = await Promise.all([
+  const [fixtures, tables, results, statuses] = await Promise.all([
     safe(
       "fixtures",
       async () => {
@@ -98,6 +103,11 @@ export async function fetchSoccerCoverage(now = new Date()): Promise<SoccerCover
       },
       0,
     ),
+    safe("sync status", () => fetchSyncStatuses(), [] as SyncStatus[]),
+  ]);
+  const listedTables = new Set<string>([
+    ...STANDINGS_LAUNCH_KEYS,
+    ...freshStandingsKeys([...STANDINGS_FEED_ONLY_KEYS], statuses, now.getTime()),
   ]);
 
   const upcoming = new Map<CompetitionKey, number>();
@@ -132,6 +142,7 @@ export async function fetchSoccerCoverage(now = new Date()): Promise<SoccerCover
     upcoming: upcoming.get(c.key) ?? 0,
     tableTeams: tableTeams.get(c.key) ?? 0,
     tableUpdatedAt: tableUpdated.get(c.key) ?? null,
+    tableListed: (tableTeams.get(c.key) ?? 0) > 0 && listedTables.has(c.key),
     teams: teamsBy.get(c.key)?.size || c.teams,
   }));
 

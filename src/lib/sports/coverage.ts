@@ -72,6 +72,34 @@ export interface CoverageCompetition {
   table: boolean;
   /** Teams in the league format, when known (a table competition). */
   teams: number | null;
+  /** Added recently (see COMPETITION_ADDED_ON): shown with a "New" label across the platform. */
+  isNew: boolean;
+}
+
+/**
+ * When a competition joined Puntr after launch. Every surface that lists leagues (soccer page, About, onboarding,
+ * fixtures, Matchday Hub) reads `isNewCompetition` from here, so a league added later only needs a line below.
+ */
+export const COMPETITION_ADDED_ON: Readonly<Partial<Record<CompetitionKey, string>>> = {
+  // Owner (19 Dec 2026): more leagues by popularity in South Africa.
+  "scottish-prem": "2026-12-19",
+  "super-lig": "2026-12-19",
+  "belgian-pro": "2026-12-19",
+  "copa-del-rey": "2026-12-19",
+  "coppa-italia": "2026-12-19",
+  "dfb-pokal": "2026-12-19",
+  "coupe-de-france": "2026-12-19",
+};
+
+/** How long a competition keeps its "New" label after it was added. */
+export const NEW_COMPETITION_DAYS = 30;
+
+/** True for the first NEW_COMPETITION_DAYS after a competition was added (SAST dates). */
+export function isNewCompetition(key: string | null | undefined, now = Date.now()): boolean {
+  const added = key ? COMPETITION_ADDED_ON[key as CompetitionKey] : undefined;
+  if (!added) return false;
+  const from = Date.parse(`${added}T00:00:00+02:00`);
+  return now >= from && now < from + NEW_COMPETITION_DAYS * 86_400_000;
 }
 
 /** The football coverage list, phase by phase, built from the registries above. */
@@ -98,6 +126,7 @@ export function soccerCoverage(now = Date.now()): CoverageCompetition[] {
         fixtures: SOCCER_PHASE[c.key] !== "planned",
         table: Boolean(standings),
         teams: standings && !standings.groups ? standings.teams : null,
+        isNew: isNewCompetition(c.key, now),
       };
     })
     .sort(
@@ -113,6 +142,21 @@ export function competitionsIn(phase: CoveragePhase, now = Date.now()): Competit
   return soccerCoverage(now)
     .filter((c) => c.phase === phase)
     .map((c) => c.key);
+}
+
+/**
+ * Every football competition members can pick on today (launch plus added since launch), launch ones first. This is
+ * the one list to use wherever members choose or browse leagues; "planned" ones are left out because nothing is
+ * fetched for them yet.
+ */
+export function coveredSoccerCompetitions(now = Date.now()): CoverageCompetition[] {
+  return soccerCoverage(now).filter((c) => c.phase !== "planned");
+}
+
+/** True when a stored competition name is a covered football competition (launch or added since). */
+export function isCoveredCompetition(name: string, now = Date.now()): boolean {
+  const key = coverageKeyFor(name);
+  return key !== null && coveredSoccerCompetitions(now).some((c) => c.key === key);
 }
 
 /** Markets members can predict in football (the database enforces the same list). */
