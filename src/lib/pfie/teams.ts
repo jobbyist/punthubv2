@@ -22,6 +22,11 @@ const ALIASES: Record<string, string> = {
   // ESPN's standings feed (19 Dec 2026).
   "hamburg sv": "hamburger sv",
   cologne: "koln",
+  // Atlético Petróleos de Luanda: the CAF fixture list said "Petro Atlético", ESPN and results say "Petro de Luanda"
+  // (ES Tunis v Petro, 18 Dec 2026, stored twice and left open under the first name).
+  "petro atletico": "petro de luanda",
+  "atletico petroleos de luanda": "petro de luanda",
+  "petro luanda": "petro de luanda",
   newcastle: "newcastle united",
   "west ham": "west ham united",
   qpr: "queens park rangers",

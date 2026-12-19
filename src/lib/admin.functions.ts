@@ -141,7 +141,13 @@ export interface SettlementOverview {
     status: string;
     kickoffAt: string;
     pending: number;
+    /** The free live feed's score for this match, not yet verified (display only, never graded from here). */
+    feedScore: string | null;
+    /** "post" once the feed shows full time. */
+    feedState: string | null;
   }[];
+  /** When this was read, so the tab can show how fresh it is. */
+  readAt: string;
 }
 
 /** Final fixtures that still have picks waiting for a first settlement. */
@@ -156,15 +162,33 @@ export const adminSettlementOverview = createServerFn({ method: "GET" })
       await supabaseAdmin.rpc("pending_result_fixtures");
     // A Vercel preview may point at a database before this additive migration has been applied.
     if (awaitingError && awaitingError.code !== "PGRST202") throw awaitingError;
-    const resultPending = (awaiting ?? []).map((f) => ({
-      fixtureId: f.fixture_id,
-      label: `${f.home} v ${f.away}`,
-      status: f.status,
-      kickoffAt: f.kickoff_at,
-      pending: Number(f.pending),
-    }));
+    const readAt = new Date().toISOString();
+    const awaitingIds = (awaiting ?? []).map((f) => f.fixture_id);
+    const feed = new Map<string, { home_score: number | null; away_score: number | null; state: string | null }>();
+    if (awaitingIds.length) {
+      const { data: live } = await supabaseAdmin
+        .from("live_scores")
+        .select("fixture_id, home_score, away_score, state")
+        .in("fixture_id", awaitingIds);
+      for (const row of live ?? []) feed.set(row.fixture_id, row);
+    }
+    const resultPending = (awaiting ?? []).map((f) => {
+      const live = feed.get(f.fixture_id);
+      return {
+        fixtureId: f.fixture_id,
+        label: `${f.home} v ${f.away}`,
+        status: f.status,
+        kickoffAt: f.kickoff_at,
+        pending: Number(f.pending),
+        feedScore:
+          live && live.home_score !== null && live.away_score !== null
+            ? `${live.home_score} - ${live.away_score}`
+            : null,
+        feedState: live?.state ?? null,
+      };
+    });
     const ids = (pending ?? []).map((p) => p.prediction_id);
-    if (ids.length === 0) return { totalPending: 0, fixtures: [], resultPending };
+    if (ids.length === 0) return { totalPending: 0, fixtures: [], resultPending, readAt };
     const { data: preds, error: predsError } = await supabaseAdmin
       .from("predictions")
       .select("id, fixture_id")
@@ -193,6 +217,7 @@ export const adminSettlementOverview = createServerFn({ method: "GET" })
         settleable: f.status === "finished" && f.home_score !== null && f.away_score !== null,
       })),
       resultPending,
+      readAt,
     };
   });
 

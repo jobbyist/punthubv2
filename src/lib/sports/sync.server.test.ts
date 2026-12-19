@@ -331,3 +331,80 @@ describe("dueStandardResultFixtures", () => {
     expect(dueStandardResultFixtures([edge], new Date("2026-12-12T19:37:00Z"))).toEqual([edge]);
   });
 });
+
+describe("syncResults duplicate spellings", () => {
+  it("gives a verified final to the same match stored under a known alias of one club", async () => {
+    const now = new Date("2026-12-18T21:30:00.000Z");
+    const open = [
+      {
+        provider: "pfie",
+        providerRef: "caf-cl:2026:tunis:petro-de-luanda",
+        competition: "CAF Champions League",
+        home: "ES Tunis",
+        away: "Petro de Luanda",
+        kickoffAt: "2026-12-18T19:00:00.000Z",
+      },
+      {
+        provider: "pfie",
+        providerRef: "caf-cl:2026:tunis:petro-atletico",
+        competition: "CAF Champions League",
+        home: "ES Tunis",
+        away: "Petro Atlético",
+        kickoffAt: "2026-12-18T19:00:00.000Z",
+      },
+      {
+        provider: "pfie",
+        providerRef: "caf-cl:2026:pyramids:al-hilal-omdurman",
+        competition: "CAF Champions League",
+        home: "Pyramids FC",
+        away: "Al Hilal Omdurman",
+        kickoffAt: "2026-12-18T19:00:00.000Z",
+      },
+    ];
+    const saved: { providerRef: string; homeScore: number | null; awayScore: number | null; status: string }[] = [];
+    const provider = {
+      name: "pfie",
+      async listFeedFinals() {
+        return {
+          fixtures: [
+            {
+              provider: "pfie",
+              providerRef: "caf-cl:2026:tunis:petro-de-luanda",
+              sport: "soccer",
+              competition: "CAF Champions League",
+              home: "ES Tunis",
+              away: "Petro de Luanda",
+              kickoffAt: "2026-12-18T19:00:00.000Z",
+              status: "finished",
+              homeScore: 4,
+              awayScore: 3,
+            },
+          ],
+          calls: 0,
+          skipped: [],
+        };
+      },
+      async listResults() {
+        throw new Error("feed-only runs must not call listResults");
+      },
+    } as unknown as SportsProvider;
+    const store = {
+      async openSince() {
+        return open;
+      },
+      async upsert(rows: typeof saved) {
+        saved.push(...rows);
+      },
+    } as unknown as FixtureStore;
+
+    const report = await syncResults(provider, store, now, { priority: true, feedOnly: true });
+
+    expect(report.upserted).toBe(2);
+    expect(saved.map((r) => [r.providerRef, r.status, r.homeScore, r.awayScore]).sort()).toEqual([
+      ["caf-cl:2026:tunis:petro-atletico", "finished", 4, 3],
+      ["caf-cl:2026:tunis:petro-de-luanda", "finished", 4, 3],
+    ]);
+    // A different club at the same kick-off is never given another match's result.
+    expect(saved.some((r) => r.providerRef === "caf-cl:2026:pyramids:al-hilal-omdurman")).toBe(false);
+  });
+});
