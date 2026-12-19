@@ -5757,17 +5757,20 @@ export type Database = {
           created_at: string
           followee_id: string
           follower_id: string
+          status: string
         }
         ComputedFields: never
         Insert: {
           created_at?: string
           followee_id: string
           follower_id: string
+          status?: string
         }
         Update: {
           created_at?: string
           followee_id?: string
           follower_id?: string
+          status?: string
         }
         Relationships: [
           {
@@ -13410,6 +13413,10 @@ export type Database = {
           >
         }
         Returns: string
+      }
+      follow_requires_approval: {
+        Args: { p_user: string }
+        Returns: boolean
       }
       member_follow_counts: {
         Args: { p_user_id: string }

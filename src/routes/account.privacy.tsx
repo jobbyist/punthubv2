@@ -27,6 +27,7 @@ import {
   readConsent,
   writeConsent,
 } from "@/lib/consent";
+import { fetchApproveFollowers, setApproveFollowers } from "@/lib/invitations";
 import { setPfieLearningConsent } from "@/lib/pfie-learning.functions";
 import { formatDate } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
@@ -65,6 +66,7 @@ function AccountPrivacy() {
           <ExportSection />
           <MarketingSection userId={profile.id} />
           <PfieLearningSection userId={profile.id} />
+          <ApproveFollowersSection userId={profile.id} />
           <TrackingSection />
           <RequestSection />
           <DeleteSection />
@@ -300,6 +302,56 @@ function PfieLearningSection({ userId }: { userId: string }) {
         </Label>
       </div>
       <p className="mt-3 text-xs text-muted-foreground">{t("privacy.pfieLearning.withdrawal")}</p>
+    </Section>
+  );
+}
+
+function ApproveFollowersSection({ userId }: { userId: string }) {
+  const { t } = useTranslation("account");
+  const [on, setOn] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetchApproveFollowers(userId)
+      .then((v) => active && setOn(v))
+      .catch(() => undefined)
+      .finally(() => active && setReady(true));
+    return () => {
+      active = false;
+    };
+  }, [userId]);
+
+  const change = async (next: boolean) => {
+    const previous = on;
+    setOn(next);
+    setBusy(true);
+    try {
+      await setApproveFollowers(userId, next);
+      toast.success(t("privacy.approveFollowers.saved"));
+    } catch {
+      setOn(previous);
+      toast.error(t("privacy.approveFollowers.error"));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Section title={t("privacy.approveFollowers.title")} body={t("privacy.approveFollowers.body")}>
+      <div className="flex items-start gap-3">
+        <Checkbox
+          id="approve-followers"
+          checked={on}
+          disabled={busy || !ready}
+          onCheckedChange={(value) => void change(value === true)}
+        />
+        <Label htmlFor="approve-followers" className="text-sm font-normal leading-snug">
+          {t("privacy.approveFollowers.toggle")}
+        </Label>
+      </div>
+      <p className="mt-3 text-xs text-muted-foreground">{t("privacy.approveFollowers.note")}</p>
     </Section>
   );
 }

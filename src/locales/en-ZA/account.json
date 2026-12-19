@@ -86,6 +86,14 @@
       "withdrawal": "You can withdraw at any time. Withdrawal stops future collection and deletes your raw activity and derived learning examples associated with your pseudonymous learning record. Your public pick record remains governed by the separate public-pick terms.",
       "saved": "Your PFIE learning choice is saved.",
       "error": "We could not save that. Please try again."
+    },
+    "approveFollowers": {
+      "title": "Approve new followers",
+      "body": "When this is on, members must send a follow request and you accept or decline it in Invitations on the Mini-Leagues page. Members who already follow you keep following.",
+      "toggle": "Ask me to approve new followers first.",
+      "note": "Following only shows your public picks in their Following feed. Declined requesters are not told.",
+      "saved": "Your follower choice is saved.",
+      "error": "We could not save that. Please try again."
     }
   },
   "record": {

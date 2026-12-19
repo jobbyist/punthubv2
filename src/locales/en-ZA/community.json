@@ -75,7 +75,11 @@
     "error": "That didn't work. Please try again.",
     "feedNote": "Their public picks appear in your Following feed.",
     "openFeed": "Open feed",
-    "supportNote": "Want every pick copied with an alert? Support them with Tipster Support when it's open."
+    "supportNote": "Want every pick copied with an alert? Support them with Tipster Support when it's open.",
+    "request": "Request to follow",
+    "requestedLabel": "Requested",
+    "requested": "Request sent. @{{username}} approves new followers first.",
+    "requestCancelled": "Your follow request to @{{username}} is cancelled."
   },
   "following": {
     "title": "From members you follow",

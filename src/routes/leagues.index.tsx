@@ -1,3 +1,4 @@
+import { InvitationsPanel } from "@/components/leagues/invitations-panel";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { PslSeasonLeagueCard } from "@/components/competitions/psl-season-league";
 import { Users } from "lucide-react";
@@ -172,6 +173,8 @@ function LeaguesHub() {
       <GiveawayWinCard />
       <GiveawayHowItWorks />
       <PslSeasonLeagueCard placement="leagues" showTable={false} className="mb-8" />
+
+      {user && <InvitationsPanel />}
 
       <section
         className="card-surface mb-8 flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6"

@@ -111,6 +111,12 @@ const PURPOSES: [string, string, string, string][] = [
     "Terwyl jou rekening oop is; by uitvee word jou borde verwyder. 'n Admin kan 'n bord herroep, en die ouditlêer hou vas wie dit gedoen het en hoekom [attorney review]",
   ],
   [
+    "Volgversoeke en ligauitnodigings (vanaf 20 Desember 2026)",
+    "Wie wie volg en of 'n volg aktief is of nog op goedkeuring wag; jou keuse om nuwe volgelinge eers goed te keur; uitnodigings wat 'n Mini-Liga-kaptein stuur aan lede wat die kaptein volg, met die liga, wie dit gestuur het, die status en wanneer dit beantwoord is. Die ander lid sien jou gebruikersnaam en avatar op 'n versoek of uitnodiging. Geweierde versoeke word geskrap en die versoeker word nie ingelig nie; 'n geweierde uitnodiging keer 'n herhaling vir 7 dae",
+    "Kontrak (om die volg- en Mini-Liga-funksies te verskaf wat jy kies om te gebruik)",
+    "Terwyl jou rekening oop is. Trek 'n versoek enige tyd terug of hou op volg; by skrapping word jou volgers, versoeke en uitnodigings verwyder. Ingesluit in jou data-uitvoer [attorney review]",
+  ],
+  [
     "Tipsterondersteuning (vanaf bekendstelling)",
     "Of jy Tipsterondersteuning ontsluit het en jou reeks by ontsluiting; jou pryse en beskrywing; wie jy ondersteun of wie jou ondersteun, die plan, prys en datums; die voorspellings wat na jou gekopieer is; PuntPoints wat gehou, betaal en terugbetaal is; notas slegs vir ondersteuners wat jy skryf. Jou aantal ondersteuners en pryse is openbaar; wie wie ondersteun, is slegs sigbaar vir die twee lede en Puntr-administrateurs",
     "Kontrak (om die Tipsterondersteuning-funksie te verskaf wat jy kies om te gebruik)",
@@ -304,7 +310,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 20 Desember 2026 (weergawe 2026-12-20-community-badges).
+          <strong>Laas bygewerk:</strong> 20 Desember 2026 (weergawe 2026-12-20-follow-requests-invitations).
           Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 

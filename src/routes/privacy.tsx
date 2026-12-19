@@ -127,6 +127,12 @@ const PURPOSES: [string, string, string, string][] = [
     "While your account is open; on deletion your badges are removed. An admin can revoke a badge, and the audit log keeps who did it and why [attorney review]",
   ],
   [
+    "Follow requests and league invitations (from 20 December 2026)",
+    "Who follows whom and whether a follow is active or still waiting for approval; your choice to approve new followers first; invitations a Mini-League captain sends to members the captain follows, with the league, who sent it, its status and when it was answered. The other member sees your username and avatar on a request or invitation. Declined requests are deleted and the requester is not told; a declined invitation blocks a repeat for 7 days",
+    "Contract (providing the follow and Mini-League features you choose to use)",
+    "While your account is open. Withdraw a request or unfollow any time; on deletion your follows, requests and invitations are removed. Included in your data export [attorney review]",
+  ],
+  [
     "Tipster Support (from launch)",
     "Whether you have unlocked Tipster Support and your streak at unlock; your prices and pitch; who you support or who supports you, the plan, price and dates; the picks copied to you; PuntPoints held, paid and refunded; supporters-only notes you write. Your supporter count and prices are public; who supports whom is visible only to the two members and to Puntr admins",
     "Contract (providing the Tipster Support feature you choose to use)",
@@ -346,7 +352,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 20 December 2026 (version 2026-12-20-community-badges; live
+          <strong>Last updated:</strong> 20 December 2026 (version 2026-12-20-follow-requests-invitations; live
           alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
         </p>
 
