@@ -19,6 +19,7 @@ import {
 } from "@/lib/competitions/directory";
 import { useCompetitionFavourites } from "@/lib/competitions/favourites";
 import { fetchCompetitionFixtures, type LeagueFixture } from "@/lib/competitions/hub-data";
+import { getPslPreviews, type PslPreview } from "@/lib/competitions/psl-previews.functions";
 import { formatDate, formatTime } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
 import { fetchSoccerCoverage } from "@/lib/sports/coverage-data";
@@ -32,9 +33,17 @@ export const Route = createFileRoute("/competitions/$slug")({
       fetchSoccerCoverage().catch(() => null),
     ]);
     const live = coverage?.competitions.find((c) => c.key === league.key);
+    // PSL previews are loaded with the page so visitors and search engines get them in the first HTML.
+    const previews =
+      league.key === FEATURED_COMPETITION && fixtures.length > 0
+        ? await getPslPreviews({
+            data: { fixtureIds: fixtures.slice(0, 12).map((f) => f.id), language: "en" },
+          }).catch((): PslPreview[] => [])
+        : [];
     return {
       league,
       fixtures,
+      previews,
       tableListed: live?.tableListed ?? false,
       teams: live?.teams ?? league.teams,
     };
@@ -108,7 +117,7 @@ export const Route = createFileRoute("/competitions/$slug")({
 
 function LeaguePage() {
   const { t } = useTranslation("competitions");
-  const { league, fixtures, tableListed, teams } = Route.useLoaderData();
+  const { league, fixtures, previews, tableListed, teams } = Route.useLoaderData();
   const favourites = useCompetitionFavourites();
   const psl = league.key === FEATURED_COMPETITION;
 
@@ -178,7 +187,7 @@ function LeaguePage() {
       {psl ? (
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
           <div className="min-w-0 space-y-8">
-            <PslPreviewList fixtures={fixtures} />
+            <PslPreviewList fixtures={fixtures} initial={previews} />
           </div>
           <div className="space-y-6">
             <PslSeasonLeagueCard placement="hub" />
