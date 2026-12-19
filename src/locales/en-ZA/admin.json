@@ -100,7 +100,11 @@
         "invalid_result": "Choose a result.",
         "generic": "Could not save the correction."
       }
-    }
+    },
+    "feedFinal": "Live feed: full time {{score}} (verifying)",
+    "feedLive": "Live feed: {{score}}",
+    "overdue": "{{minutes}} min past full time",
+    "readAt": "Updated {{time}}. Refreshes every 30 seconds."
   },
   "reports": {
     "title": "Reports",

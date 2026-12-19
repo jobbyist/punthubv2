@@ -974,6 +974,70 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
       return items;
     }
   }
+  /**
+   * Fast settlement from the free ESPN scoreboard (owner rule, 12 Dec 2026: a structured feed final verifies on its
+   * own when no official or trusted source states a different score). No Parallel search, extract or model call:
+   * the full-time lines are parsed in code, then pass the same validation and corroboration as every PFIE run and
+   * are recorded in pfie_runs. The usual results runs still read the official and trusted sites afterwards.
+   */
+  async function feedFinals(
+    competition: Competition,
+    from: Date,
+    to: Date,
+    targetFixtures: NonNullable<ListOptions["fixtures"]>,
+  ): Promise<{ fixtures: NormalisedFixture[]; skipped?: string }> {
+    if (!deps.scoreboard) return { fixtures: [], skipped: "no scoreboard feed" };
+    const board = await deps
+      .scoreboard(competition.key, from, to, "results", [
+        ...new Set(targetFixtures.map((f) => f.kickoffAt.slice(0, 10))),
+      ])
+      .catch(() => null);
+    if (!board) return { fixtures: [], skipped: "scoreboard unavailable" };
+    const source: PfieSource = { ...board, index: 1 };
+    const { espnFinalObservations } = await import("./espn");
+    const raw = espnFinalObservations(source);
+    if (raw.length === 0) return { fixtures: [], skipped: "no final on the scoreboard yet" };
+    const known = await deps.store.knownFixtures(
+      competition.name,
+      new Date(from.getTime() - 3 * 86_400_000),
+      new Date(to.getTime() + 3 * 86_400_000),
+    );
+    const { accepted, rejected } = validateObservations(raw, [source], {
+      from,
+      to,
+      now: now(),
+      homeZone: HOME_ZONES[competition.key] ?? null,
+      knownTeams: [...new Set(known.flatMap((k) => [k.home, k.away]))],
+    });
+    // Only finals that the feed itself prints, checked line by line, may settle here.
+    const finals = accepted.filter((o) => o.feedFinal === true);
+    if (finals.length === 0) return { fixtures: [], skipped: "no checkable final" };
+    const { decisions, ambiguous } = corroborate({
+      competitionKey: competition.key,
+      season: seasonFor(competition.seasonRule, from),
+      observations: finals,
+      known,
+    });
+    for (const o of ambiguous) rejected.push({ raw: o, reason: "ambiguous_team_name" });
+    const publishable = decisions.filter(
+      (d) => d.publish && d.status === "finished" && d.homeScore !== null && d.awayScore !== null,
+    );
+    await deps.store
+      .recordRun({
+        jobRunId: randomUUID(),
+        competition: competition.key,
+        kind: "results",
+        ok: true,
+        model: "espn-feed-final",
+        sources: [source],
+        accepted: finals,
+        rejected,
+        decisions,
+      })
+      .catch((e: unknown) => console.error("pfie: could not record feed-final run", e));
+    return { fixtures: publishable.map((d) => toFixture(d, competition)) };
+  }
+
   return {
     name: PFIE_PROVIDER,
     async listFixtures(from, to, opts): Promise<ListResult> {
@@ -982,6 +1046,18 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
         const r = await run(c, "fixtures", from, to);
         out.fixtures.push(...r.fixtures);
         out.calls += r.calls;
+        if (r.skipped) out.skipped.push({ key: c.key, reason: r.skipped });
+      }
+      return out;
+    },
+    async listFeedFinals(from, to, opts): Promise<ListResult> {
+      const out: ListResult = { fixtures: [], calls: 0, skipped: [] };
+      for (const c of selected({ ...opts, priority: true })) {
+        const r = await feedFinals(c, from, to, opts?.fixtures ?? []).catch((error: unknown) => ({
+          fixtures: [] as NormalisedFixture[],
+          skipped: `failed: ${error instanceof Error ? error.message.slice(0, 200) : "unexpected error"}`,
+        }));
+        out.fixtures.push(...r.fixtures);
         if (r.skipped) out.skipped.push({ key: c.key, reason: r.skipped });
       }
       return out;
