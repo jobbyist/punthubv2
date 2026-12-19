@@ -91,11 +91,13 @@ export function NotificationPreferences({
         .select("push_enabled")
         .eq("user_id", userId)
         .maybeSingle(),
-    ).then(({ data }) => {
-      const push = Boolean((data as { push_enabled?: boolean } | null)?.push_enabled);
-      setValue((v) => ({ ...v, push_enabled: push }));
-      setSaved((v) => ({ ...v, push_enabled: push }));
-    });
+    )
+      .then(({ data }) => {
+        const push = Boolean((data as { push_enabled?: boolean } | null)?.push_enabled);
+        setValue((v) => ({ ...v, push_enabled: push }));
+        setSaved((v) => ({ ...v, push_enabled: push }));
+      })
+      .catch(() => undefined); // A failed refresh keeps the last known flag.
   }, [db, userId]);
   useEffect(() => {
     window.addEventListener(PUSH_CHANGED_EVENT, refreshPushFlag);

@@ -160,7 +160,8 @@ export function DiscoverAlertsDrawer({
         >
           {open && (
             <SettingsBoundary
-              onRetry={() => setSettings(loadSettings)}
+              // Updater form: store a fresh lazy component so Retry really re-imports the chunk.
+              onRetry={() => setSettings(() => loadSettings())}
               fallback={(retry) => (
                 <div role="alert" className="border border-border p-4 text-sm">
                   <p>{t("discover.alerts.drawer.loadError")}</p>

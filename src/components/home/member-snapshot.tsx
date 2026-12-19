@@ -62,9 +62,14 @@ export function MemberSnapshot({ className }: { className?: string }) {
       return;
     }
     let active = true;
-    void loadSnapshot(userId).then((s) => {
-      if (active) setData(s);
-    });
+    void loadSnapshot(userId)
+      .then((s) => {
+        if (active) setData(s);
+      })
+      .catch(() => {
+        // Never leave the skeleton spinning: show "—" for every figure.
+        if (active) setData({ points: null, openPicks: null, leagues: null });
+      });
     return () => {
       active = false;
     };
