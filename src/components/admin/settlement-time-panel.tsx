@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -16,8 +16,13 @@ export function SettlementTimePanel() {
   const [tick, setTick] = useState(0);
   const [saving, setSaving] = useState(false);
   const query = useAsync(() => adminSettlementSla({ data: { days: 7 } }), [tick]);
+  // Refresh every minute while the panel is open, keeping the last figures on screen while it reloads.
+  useEffect(() => {
+    const id = setInterval(() => setTick((n) => n + 1), 60_000);
+    return () => clearInterval(id);
+  }, []);
   const data = query.data;
-  if (query.loading) return <div className="h-32 animate-pulse rounded-xl bg-muted" aria-hidden />;
+  if (query.loading && !data) return <div className="h-32 animate-pulse rounded-xl bg-muted" aria-hidden />;
   if (query.failed || !data) return <p className="text-sm text-destructive">Could not load settlement times.</p>;
 
   const toggle = async (enabled: boolean) => {

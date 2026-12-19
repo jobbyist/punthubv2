@@ -1,12 +1,29 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
+import { emailKeyForEvent, isSafeInternalPath } from "@/lib/email/registry";
+
 /**
  * Sends queued emails (admin messages, account notices, later marketing) in small batches. Every send claims the
  * shared `resend` quota, so this job, the Founding sequences and the service emails together never pass Puntr's
  * daily cap; what is left waits for the next run or the next day. pg_cron: every 15 minutes, 07:00 to 19:59 SAST.
  */
 const BATCH = 15;
+
+interface PersonalizedEvent {
+  category: string;
+  event_type: string | null;
+  target_url: string | null;
+  payload: Record<string, unknown> | null;
+}
+
+/** A personalised alert's button: its own label (payload.email_cta_label) on its internal destination. */
+function personalizedCta(event: PersonalizedEvent | null): { label: string; url: string } | null {
+  const label = event?.payload?.["email_cta_label"];
+  const path = event?.target_url;
+  if (typeof label !== "string" || !label.trim() || !path || !isSafeInternalPath(path)) return null;
+  return { label: label.trim().slice(0, 40), url: `https://puntr.co.za${path}` };
+}
 
 interface CampaignRow {
   kind: "service" | "marketing";
@@ -138,11 +155,12 @@ export const Route = createFileRoute("/api/cron/email-outbox")({
           const personalizedId = row.event_key?.startsWith("personalized:")
             ? row.event_key.slice("personalized:".length)
             : null;
+          let personalized: PersonalizedEvent | null = null;
           if (personalizedId && row.user_id) {
             const [{ data: event }, { data: preference }, { data: consent }] = await Promise.all([
               db
                 .from("personalized_notification_events")
-                .select("category")
+                .select("category, event_type, target_url, payload")
                 .eq("id", personalizedId)
                 .eq("user_id", row.user_id)
                 .maybeSingle(),
@@ -174,6 +192,7 @@ export const Route = createFileRoute("/api/cron/email-outbox")({
               (event.category !== "marketing" ||
                 (profile.marketing_opt_in && consent?.granted === true)),
             );
+            personalized = (event as PersonalizedEvent | null) ?? null;
             if (!allowed) {
               await db
                 .from("email_outbox")
@@ -278,7 +297,7 @@ export const Route = createFileRoute("/api/cron/email-outbox")({
             cta:
               campaign?.cta_label && campaign.cta_url
                 ? { label: campaign.cta_label, url: campaign.cta_url }
-                : null,
+                : personalizedCta(personalized),
             ...(campaign?.kind === "marketing"
               ? { unsubscribeUrl: "https://puntr.co.za/account" }
               : {}),
@@ -293,7 +312,7 @@ export const Route = createFileRoute("/api/cron/email-outbox")({
               : {
                   emailKey: row.event_key?.startsWith("redemption-")
                     ? "reward_redemption"
-                    : "outbox_message",
+                    : (emailKeyForEvent(personalized?.event_type) ?? "outbox_message"),
                 },
           );
           if (isEmailQuotaStop(res)) {

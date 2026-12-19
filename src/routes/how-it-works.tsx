@@ -1,6 +1,6 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Em } from "@/components/em";
 import { RgNotice } from "@/components/rg-notice";
 import { headT } from "@/lib/i18n/head";
+import { GUIDE_SLUG, GUIDE_TOOLKIT, GUIDE_VIDEO_POSTER, GUIDE_VIDEO_URL } from "@/lib/puntr-guide";
 
 export const Route = createFileRoute("/how-it-works")({
   head: ({ match }) => {
@@ -70,6 +71,57 @@ function HowItWorks() {
           </motion.li>
         ))}
       </ol>
+
+      <section
+        id="toolkit"
+        className="card-surface mt-8 scroll-mt-24 p-6"
+        aria-labelledby="toolkit-title"
+      >
+        <h2 id="toolkit-title" className="text-2xl">
+          {t("toolkit.title")}
+        </h2>
+        <p className="mt-1.5 text-sm text-muted-foreground">{t("toolkit.lead")}</p>
+
+        <figure className="mt-5">
+          <video
+            className="block aspect-video w-full border border-border bg-black"
+            src={GUIDE_VIDEO_URL}
+            poster={GUIDE_VIDEO_POSTER}
+            controls
+            playsInline
+            preload="none"
+            aria-label={t("toolkit.videoTitle")}
+          >
+            <a href={GUIDE_VIDEO_URL}>{t("toolkit.videoTitle")}</a>
+          </video>
+          <figcaption className="mt-2 text-xs text-muted-foreground">
+            {t("toolkit.videoNote")}
+          </figcaption>
+        </figure>
+
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+          {GUIDE_TOOLKIT.map((item) => (
+            <li key={item.key} className="flex flex-col border border-border p-4">
+              <h3 className="text-base font-bold">{t(`toolkit.items.${item.key}.title`)}</h3>
+              <p className="mt-1 flex-1 text-sm leading-relaxed text-muted-foreground">
+                {t(`toolkit.items.${item.key}.body`)}
+              </p>
+              <Link
+                to={item.to}
+                className="mt-2 text-sm font-semibold text-primary hover:underline"
+              >
+                {t("toolkit.open")} {t(`toolkit.items.${item.key}.title`)}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <Button asChild variant="outline" className="mt-6">
+          <Link to="/newsroom/$slug" params={{ slug: GUIDE_SLUG }}>
+            {t("toolkit.guideCta")} <ArrowRight className="size-4" />
+          </Link>
+        </Button>
+      </section>
 
       <section
         id="grading"

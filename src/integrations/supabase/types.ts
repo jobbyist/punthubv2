@@ -3372,6 +3372,8 @@ export type Database = {
           provider_ref: string
           sport: string
           status: string
+          status_reason: string | null
+          status_sources: string[] | null
           updated_at: string
         }
         ComputedFields: never
@@ -3388,6 +3390,8 @@ export type Database = {
           provider_ref: string
           sport: string
           status?: string
+          status_reason?: string | null
+          status_sources?: string[] | null
           updated_at?: string
         }
         Update: {
@@ -3403,6 +3407,8 @@ export type Database = {
           provider_ref?: string
           sport?: string
           status?: string
+          status_reason?: string | null
+          status_sources?: string[] | null
           updated_at?: string
         }
         Relationships: []
@@ -4094,6 +4100,43 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      league_logos: {
+        Row: {
+          checked_at: string
+          competition_key: string
+          competition_name: string
+          created_at: string
+          logo_url: string
+          method: string
+          source_image: string | null
+          source_page: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          checked_at?: string
+          competition_key: string
+          competition_name: string
+          created_at?: string
+          logo_url: string
+          method: string
+          source_image?: string | null
+          source_page?: string | null
+          updated_at?: string
+        }
+        Update: {
+          checked_at?: string
+          competition_key?: string
+          competition_name?: string
+          created_at?: string
+          logo_url?: string
+          method?: string
+          source_image?: string | null
+          source_page?: string | null
+          updated_at?: string
+        }
+        Relationships: []
       }
       league_members: {
         Row: {
@@ -5590,6 +5633,7 @@ export type Database = {
           image_attribution: string | null
           og_image_url: string | null
           origin: string
+          pinned_at: string | null
           published_at: string | null
           quality_issues: NonNullable<Json>
           quality_score: number | null
@@ -5601,6 +5645,8 @@ export type Database = {
           tags: string[]
           title: string
           updated_at: string
+          video_poster_url: string | null
+          video_url: string | null
         }
         ComputedFields: never
         Insert: {
@@ -5617,6 +5663,7 @@ export type Database = {
           image_attribution?: string | null
           og_image_url?: string | null
           origin?: string
+          pinned_at?: string | null
           published_at?: string | null
           quality_issues?: NonNullable<Json>
           quality_score?: number | null
@@ -5628,6 +5675,8 @@ export type Database = {
           tags?: string[]
           title: string
           updated_at?: string
+          video_poster_url?: string | null
+          video_url?: string | null
         }
         Update: {
           ai_model?: string | null
@@ -5643,6 +5692,7 @@ export type Database = {
           image_attribution?: string | null
           og_image_url?: string | null
           origin?: string
+          pinned_at?: string | null
           published_at?: string | null
           quality_issues?: NonNullable<Json>
           quality_score?: number | null
@@ -5654,6 +5704,8 @@ export type Database = {
           tags?: string[]
           title?: string
           updated_at?: string
+          video_poster_url?: string | null
+          video_url?: string | null
         }
         Relationships: [
           {
@@ -11809,6 +11861,10 @@ export type Database = {
       }
       admin_set_tipster_status: {
         Args: { p_reason: string; p_status: string; p_user: string }
+        Returns: undefined
+      }
+      admin_mark_fixture_not_played: {
+        Args: { p_fixture: string; p_reason: string; p_sources: string[] }
         Returns: undefined
       }
       admin_settle_prediction: {

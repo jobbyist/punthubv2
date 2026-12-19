@@ -191,6 +191,7 @@
     "updated": "Regstreeks vanaf PFIE · nagegaan {{time}}",
     "stats": {
       "launch": "Bekendstellingsligas",
+      "covered": "Ligas en bekers gedek",
       "upcoming": "Wedstryde in die volgende 14 dae",
       "results": "Geverifieerde uitslae",
       "teams": "Spanne gedek"
@@ -199,13 +200,15 @@
       "title": "Ligas en bekers wat ons dek",
       "lead": "Dekking is 'n register, nie 'n belofte nie. 'n Kompetisie skuif eers op nadat sy bronne PFIE se kontroles slaag.",
       "phase": {
+        "all": "Alles gedek",
         "launch": "By die bekendstelling",
-        "post-launch": "Nog kompetisies",
+        "post-launch": "Bygevoeg ná bekendstelling",
         "planned": "Op die radar"
       },
       "phaseLead": {
+        "all": "Elke liga en beker waarop jy vandag kan voorspel: wedstryde en geverifieerde uitslae, plus 'n geverifieerde tabel vir ligaformate sodra dit PFIE se kontroles slaag.",
         "launch": "Die bekendstellingskompetisies: wedstryde, geverifieerde uitslae en, vir ligaformate, 'n geverifieerde tabel.",
-        "post-launch": "PFIE lees wedstryde en geverifieerde uitslae vir hierdie kompetisies. Nuwe wedstryde verskyn soos hulle geverifieer word; ligatabelle word nog nie hier verfris nie.",
+        "post-launch": "Ná die bekendstelling bygevoeg. PFIE lees wedstryde en geverifieerde uitslae vir hierdie kompetisies, en ligatabelle verskyn sodra hulle dieselfde kontroles teen Puntr se uitslae slaag.",
         "planned": "Op ons lys, maar nog sonder enige dataprobronne aangeskakel."
       },
       "fixtures_other": "{{count}} wedstryde in 14 dae",
@@ -223,7 +226,8 @@
         "africa": "Afrika",
         "world": "Internasionaal"
       },
-      "fixtures_one": "{{count}} wedstryd in 14 dae"
+      "fixtures_one": "{{count}} wedstryd in 14 dae",
+      "new": "Nuut"
     },
     "features": {
       "title": "Wat jy met sokker op Puntr kan doen",
@@ -290,10 +294,11 @@
     },
     "faq": {
       "title": "Sokker op Puntr: vrae",
+      "newlyAdded": "Pas bygevoeg: {{added}}.",
       "items": [
         {
           "q": "Watter sokkerligas dek Puntr?",
-          "a": "By die bekendstelling: {{launch}}. PFIE lees meer kompetisies en hulle sluit aan sodra hul data standhou."
+          "a": "{{covered}}. PFIE lees meer kompetisies en hulle sluit aan sodra hul data standhou."
         },
         {
           "q": "Waar kom Puntr se wedstryde en uitslae vandaan?",

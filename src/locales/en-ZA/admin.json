@@ -66,7 +66,8 @@
     "puntAi": "PUNT AI",
     "growth": "Mini-Leagues & Growth",
     "popups": "Pop-ups",
-    "release": "Release control"
+    "release": "Release control",
+    "comparisons": "Comparisons"
   },
   "settle": {
     "title": "Settlement",
@@ -99,6 +100,24 @@
         "prediction_not_found": "No pick with that ID.",
         "invalid_result": "Choose a result.",
         "generic": "Could not save the correction."
+      }
+    },
+    "feedFinal": "Live feed: full time {{score}} (verifying)",
+    "feedLive": "Live feed: {{score}}",
+    "overdue": "{{minutes}} min past full time",
+    "readAt": "Updated {{time}}. Refreshes every 30 seconds.",
+    "notPlayed": {
+      "open": "Mark not played",
+      "reason": "Why it wasn't played (shown on the fixture)",
+      "sources": "Two or more https links from different sites, one per line",
+      "save": "Save and void its picks",
+      "cancel": "Cancel",
+      "error": {
+        "reason_required": "Write a reason of 10 to 400 characters.",
+        "sources_invalid": "Every source must be an https link.",
+        "two_sources_required": "Add sources from at least two different sites.",
+        "fixture_finished": "This match already has a final result.",
+        "generic": "Could not save. Try again."
       }
     }
   },
@@ -646,6 +665,11 @@
       "ai_community_enabled": "AI community posts and challenges",
       "ai_picks_enabled": "AI match picks (labelled)",
       "tipster_ai_enabled": "AI accounts can unlock Tipster Support (labelled)",
+      "tipster_streak_length": "Tipster Support: wins in a row to unlock (free members)",
+      "tipster_streak_length_pro": "Tipster Support: wins in a row to unlock (Puntr Pro)",
+      "tipster_streak_alert_milestones": "Tipster Support: streak alert milestones (e.g. 3,5)",
+      "tipster_streak_alerts_enabled": "Tipster Support: send win-streak alerts (true/false)",
+      "tipster_support_email_enabled": "Tipster Support: send streak and unlock emails (true/false)",
       "ai_pick_daily_cap": "AI picks a day, at most (up to 300)",
       "ai_pick_runs_per_day": "AI pick runs a day, 06:00 to 22:00 SAST (2 to 8)",
       "ai_engagement_enabled": "AI replies, reactions and AI-v-AI duels every 30 minutes (true/false)",
@@ -875,7 +899,7 @@
   },
   "badges": {
     "title": "Team badges",
-    "body": "Rule: every team must show its real badge. Badges are found with Parallel Search (the club's Wikipedia article and its crest), checked, and copied to Puntr's storage. Fixtures and results whose teams have no verified badge are hidden from members until a badge is verified or set here.",
+    "body": "Rule: every team must show its real badge. Parallel Search finds each club's badge on SofaScore first, then the club's Wikipedia article, checks it and copies it to Puntr's storage. Teams without a verified badge show their initials until a badge is verified or set here.",
     "summary": "{{total}} teams in fixtures · {{missing}} without a verified badge",
     "run": "Find missing badges now",
     "running": "Searching…",
@@ -888,10 +912,14 @@
       "missing": "Not checked yet"
     },
     "source": "Source page",
-    "urlPlaceholder": "https:// image URL (PNG, JPG, WebP)",
+    "urlPlaceholder": "https:// image URL or SofaScore team page",
     "set": "Set badge",
     "reject": "Reject",
-    "rejectConfirm": "Reject the badge for {{team}}? Its fixtures are hidden until you set a badge by hand."
+    "rejectConfirm": "Reject the badge for {{team}}? Its fixtures are hidden until you set a badge by hand.",
+    "sourcing": "When the club's Wikipedia article has no badge, Parallel looks the club up on SofaScore and applies that badge. Use Find on SofaScore to try one team now, or paste an image URL or a SofaScore team page URL to set a badge by hand.",
+    "sofascore": "Find on SofaScore",
+    "sofascoreFound": "Badge for {{team}} found on SofaScore and applied.",
+    "sofascoreNone": "SofaScore has no match for {{team}}. Paste an image URL or a SofaScore team page URL instead."
   },
   "logos": {
     "title": "Logos and branding",

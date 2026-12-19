@@ -859,6 +859,11 @@ const SETTING_KEYS = new Set([
   "ai_community_enabled",
   "ai_picks_enabled",
   "tipster_ai_enabled",
+  "tipster_streak_length",
+  "tipster_streak_length_pro",
+  "tipster_streak_alert_milestones",
+  "tipster_streak_alerts_enabled",
+  "tipster_support_email_enabled",
   "ai_pick_daily_cap",
   ...AI_ACTIVITY_SETTINGS,
 ]);
@@ -877,9 +882,18 @@ export const adminUpdateSetting = createServerFn({ method: "POST" })
         key === "duels_stakes_enabled" ||
         key === "payments_enabled" ||
         (key.startsWith("ai_") && key.endsWith("_enabled")) ||
-        key === "tipster_ai_enabled") &&
+        key === "tipster_ai_enabled" ||
+        key === "tipster_streak_alerts_enabled" ||
+        key === "tipster_support_email_enabled") &&
       !["true", "false"].includes(value)
     )
+      throw new Error("invalid");
+    if (
+      (key === "tipster_streak_length" || key === "tipster_streak_length_pro") &&
+      !(/^\d{1,2}$/.test(value) && Number(value) >= 3 && Number(value) <= 20)
+    )
+      throw new Error("invalid");
+    if (key === "tipster_streak_alert_milestones" && !/^\d{1,2}(,\d{1,2}){0,5}$/.test(value))
       throw new Error("invalid");
     if (
       (key === "ai_pick_daily_cap" ||

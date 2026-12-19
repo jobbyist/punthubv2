@@ -162,7 +162,7 @@ function Newsroom() {
             <Cover article={featured} eager />
             <div className="p-6 sm:p-8">
               <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-                {t("featured")} · {t(`cat.${featured.category}`)}
+                {featured.pinned_at ? t("pinned") : t("featured")} · {t(`cat.${featured.category}`)}
               </p>
               <h2 className="mt-3 text-2xl sm:text-3xl">
                 <Link

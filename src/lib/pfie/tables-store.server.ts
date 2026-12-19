@@ -38,6 +38,61 @@ async function canonicalCompetitionTeams(competition: string): Promise<string[]>
   return [...names];
 }
 
+/** Every verified result of a competition: finished fixtures plus the history table. */
+async function completedEvidence(
+  competition: string,
+  since?: string,
+): Promise<CompletedMatchEvidence[]> {
+  const [fixtures, history] = await Promise.all([
+    db
+      .from("fixtures")
+      .select("home, away, kickoff_at, home_score, away_score")
+      .eq("competition", competition)
+      .eq("status", "finished")
+      .not("home_score", "is", null)
+      .not("away_score", "is", null)
+      .gte("kickoff_at", since ? `${since}T00:00:00Z` : "1970-01-01T00:00:00Z")
+      .order("kickoff_at", { ascending: false })
+      .limit(2000),
+    db
+      .from("team_results")
+      .select("home, away, match_date, home_score, away_score")
+      .eq("competition", competition)
+      .gte("match_date", since ?? "1970-01-01")
+      .order("match_date", { ascending: false })
+      .limit(2000),
+  ]);
+  if (fixtures.error) throw new Error(`verified fixtures: ${fixtures.error.message}`);
+  if (history.error) throw new Error(`verified history: ${history.error.message}`);
+  const dateInSast = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Johannesburg",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
+  return [
+    ...((fixtures.data ?? []) as {
+      home: string; away: string; kickoff_at: string; home_score: number; away_score: number;
+    }[]).map((r) => ({
+      matchDate: dateInSast.format(new Date(r.kickoff_at)),
+      home: r.home,
+      away: r.away,
+      homeScore: r.home_score,
+      awayScore: r.away_score,
+      kickoffAt: r.kickoff_at,
+    })),
+    ...((history.data ?? []) as {
+      home: string; away: string; match_date: string; home_score: number; away_score: number;
+    }[]).map((r) => ({
+      matchDate: r.match_date,
+      home: r.home,
+      away: r.away,
+      homeScore: r.home_score,
+      awayScore: r.away_score,
+    })),
+  ];
+}
+
 export function createTablesStore(): TablesStore {
   return {
     async statuses() {
@@ -95,6 +150,12 @@ export function createTablesStore(): TablesStore {
     async knownTeams(competition) {
       const names = await canonicalCompetitionTeams(competition);
       return [...new Set(names.map((name) => displayTeamName(competition, name)))];
+    },
+    async verifiedMatches(competition, since) {
+      return dedupeCompletedMatches(
+        await completedEvidence(competition, since),
+        await canonicalCompetitionTeams(competition),
+      );
     },
     async completedCounts(competition) {
       const [fixtures, history] = await Promise.all([
@@ -224,6 +285,18 @@ export function createTablesStore(): TablesStore {
         goalsAgainst: r["goals_against"] as number,
         points: r["points"] as number,
       }));
+    },
+    async standingsPublished(key, season): Promise<{ at: string; domain: string } | null> {
+      const { data, error } = await db
+        .from("league_standings")
+        .select("synced_at, source_domain")
+        .eq("competition_key", key)
+        .eq("season", season)
+        .order("synced_at", { ascending: false })
+        .limit(1);
+      if (error) throw new Error(`league_standings published: ${error.message}`);
+      const row = (data ?? [])[0] as { synced_at?: string; source_domain?: string | null } | undefined;
+      return row?.synced_at ? { at: row.synced_at, domain: row.source_domain ?? "" } : null;
     },
     async replaceStandings(input) {
       const { data, error } = await db.rpc("replace_standings", {

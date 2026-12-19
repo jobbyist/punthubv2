@@ -8,7 +8,7 @@
 import type { CompetitionKey } from "@/lib/sports/competitions";
 
 import { normaliseTeam } from "./teams";
-import type { PfieSource } from "./types";
+import type { PfieSource, RawObservation } from "./types";
 
 export const ESPN_SOCCER_LEAGUES: Partial<Record<CompetitionKey, string>> = {
   psl: "rsa.1",
@@ -29,6 +29,13 @@ export const ESPN_SOCCER_LEAGUES: Partial<Record<CompetitionKey, string>> = {
   "sa-championship": "rsa.2",
   "caf-cl": "caf.champions",
   "caf-cc": "caf.confed",
+  "scottish-prem": "sco.1",
+  "super-lig": "tur.1",
+  "belgian-pro": "bel.1",
+  "copa-del-rey": "esp.copa_del_rey",
+  "coppa-italia": "ita.coppa_italia",
+  "dfb-pokal": "ger.dfb_pokal",
+  "coupe-de-france": "fra.coupe_de_france",
 };
 
 export interface Feed {
@@ -206,4 +213,31 @@ export function scoreboardPrintsFinal(text: string, home: string, away: string, 
       normaliseTeam(m[4]!) === normaliseTeam(away)
     );
   });
+}
+
+/**
+ * Finals read straight from the scoreboard text, in code, with no model in between. Each full-time line becomes one
+ * observation quoting that exact line, so `validateObservations` and `scoreboardPrintsFinal` check it like any other
+ * page. Lines that are not a final (scheduled, postponed, status unclear) are left out: this path only settles.
+ */
+export function espnFinalObservations(source: PfieSource): RawObservation[] {
+  const line = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) UTC \| (.+?) (\d+)-(\d+) (.+?) \| (Full time.*)$/;
+  const out: RawObservation[] = [];
+  for (const row of source.text.split("\n")) {
+    const m = line.exec(row.trim());
+    if (!m) continue;
+    out.push({
+      source: source.index,
+      home: m[3]!,
+      away: m[6]!,
+      date: m[1]!,
+      time: m[2]!,
+      tz: "UTC",
+      status: "finished",
+      homeScore: Number(m[4]),
+      awayScore: Number(m[5]),
+      quote: row.trim(),
+    });
+  }
+  return out;
 }

@@ -52,5 +52,10 @@
   },
   "showMore_one": "Wys nog {{count}} artikel",
   "showMore_other": "Wys nog {{count}} artikels",
-  "showing": "Wys {{shown}} van {{total}}"
+  "showing": "Wys {{shown}} van {{total}}",
+  "pinned": "Vasgespeld",
+  "video": {
+    "label": "Video: {{title}}",
+    "caption": "Geen klank nodig nie: elke stap het onderskrifte. Die video laai eers af wanneer jy op speel druk."
+  }
 }

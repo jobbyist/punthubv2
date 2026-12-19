@@ -98,5 +98,31 @@
     "new7": "New (7 days)",
     "empty": "No follows yet.",
     "unavailable": "Team follows will appear once the database migration is applied."
+  },
+  "seo": {
+    "title": "{{team}}: {{competition}} fixtures, table and predictions | Puntr",
+    "titlePsl": "{{team}}: PSL fixtures, log position and predictions | Puntr",
+    "descStanding": "{{team}} are number {{position}} in the {{competition}} with {{points}} points from {{played}} games.",
+    "descStandingPsl": "{{team}} are number {{position}} on the PSL log ({{competition}}) with {{points}} points from {{played}} games.",
+    "descNoTable": "{{team}} fixtures, results and form in the {{competition}}.",
+    "descNext": "Next: {{opponent}} ({{venue}}) on {{date}}.",
+    "descTail": "Verified results, recent form and free predictions on Puntr.",
+    "home": "home",
+    "away": "away",
+    "imageAlt": "{{team}} badge",
+    "aboutTitle": "About {{team}} on Puntr",
+    "faq": {
+      "positionQ": "Where are {{team}} in the {{competition}} table?",
+      "positionQPsl": "Where are {{team}} on the PSL log?",
+      "positionA": "{{team}} are number {{position}} of {{teams}} in the {{competition}} with {{points}} points from {{played}} games ({{won}} won, {{drawn}} drawn, {{lost}} lost). Puntr's table is checked by PFIE before it appears.",
+      "nextQ": "When is {{team}}'s next match?",
+      "nextHomeA": "{{team}} host {{opponent}} on {{date}} in the {{competition}}.",
+      "nextAwayA": "{{team}} visit {{opponent}} on {{date}} in the {{competition}}.",
+      "nextNoneA": "{{team}} have no fixture on Puntr in the next 45 days. New fixtures appear as soon as they are confirmed.",
+      "competitionsQ": "Which competitions do {{team}} play in on Puntr?",
+      "competitionsA": "Puntr covers {{team}} in: {{competitions}}.",
+      "predictQ": "Can I predict {{team}} matches on Puntr?",
+      "predictA": "Yes. Join Puntr free and post a pick on any {{team}} match before kick-off. Every pick is time-stamped and locked at kick-off, so your record can be checked. Puntr is not a bookmaker and takes no bets. 18+ only."
+    }
   }
 }

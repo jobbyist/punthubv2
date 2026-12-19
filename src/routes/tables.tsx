@@ -13,16 +13,21 @@ import { useTeamForms } from "@/hooks/use-team-forms";
 import { formatDate, formatTime } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
 import { STANDINGS_LAUNCH_KEYS } from "@/lib/pfie/standings";
+import { STANDINGS_FEED_ONLY_KEYS } from "@/lib/pfie/standings-feed";
 import { competitions, type CompetitionKey } from "@/lib/sports/competitions";
 import {
   fetchStandings,
   fetchSyncStatuses,
+  freshStandingsKeys,
   isStale,
   type StandingRow,
   type SyncStatus,
 } from "@/lib/standings-data";
 
-const KEYS = [...STANDINGS_LAUNCH_KEYS] as CompetitionKey[];
+const LAUNCH_KEYS = [...STANDINGS_LAUNCH_KEYS] as CompetitionKey[];
+/** Tables refreshed only from the free feed: listed only while their last refresh is recent (19 Dec 2026). */
+const FEED_KEYS = [...STANDINGS_FEED_ONLY_KEYS] as CompetitionKey[];
+const KEYS = [...LAUNCH_KEYS, ...FEED_KEYS];
 
 export const Route = createFileRoute("/tables")({
   validateSearch: (s: Record<string, unknown>): { league?: CompetitionKey } =>
@@ -57,7 +62,10 @@ function Standings() {
   const [statuses, setStatuses] = useState<SyncStatus[] | null>(null);
   // Keep every configured launch competition discoverable even when its last refresh failed.
   // Freshness is communicated on the selected table; it must not remove the league from navigation.
-  const activeKeys = statuses === null ? [] : KEYS;
+  const activeKeys = useMemo(
+    () => (statuses === null ? [] : [...LAUNCH_KEYS, ...freshStandingsKeys(FEED_KEYS, statuses)]),
+    [statuses],
+  );
   const selectedLeague = activeKeys.includes(league) ? league : (activeKeys[0] ?? null);
   const name = selectedLeague
     ? (competitions.find((c) => c.key === selectedLeague)?.name ?? selectedLeague)

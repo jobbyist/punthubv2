@@ -13,7 +13,7 @@
     "cta": "Sluit gratis by Puntr aan",
     "meet": "Sien hoe dit werk",
     "stats": {
-      "leagues": "{{count}} sokkerligas met die bekendstelling",
+      "leagues": "{{count}} sokkerligas en -bekers",
       "locked": "Elke keuse gesluit voor die afskop",
       "launch": "Amptelike bekendstelling 1 Desember 2026"
     }
@@ -181,6 +181,7 @@
     "footballTitle": "Sokker met die bekendstelling",
     "footballBody": "{{count}} hoofkompetisies, plus nog ander met wedstryde en geverifieerde uitslae van PFIE.",
     "postLaunch": "+{{count}} nog kompetisies",
+    "newLabel": "Nuut",
     "roadmapTitle": "Wat volgende kom",
     "fromLaunch": "Vanaf 1 Des 2026",
     "planned": "Beplan · {{when}}",
@@ -247,7 +248,7 @@
     },
     "tipsters": {
       "title": "Tipgewer-ondersteuning",
-      "body": "Geverifieerde lede wat 10 keuses op 'n ry wen, ontsluit tipgewer-ondersteuning, en ander lede kan hulle met PuntPoints ondersteun om hul keuses te kopieer sodra hulle dit plaas. Oop vir almal; Puntr Pro voeg meer by. Punte, nie kontant nie."
+      "body": "Geverifieerde lede wat 10 keuses op 'n ry wen (5 met Puntr Pro), ontsluit tipgewer-ondersteuning, en ander lede kan hulle met PuntPoints ondersteun om hul keuses te kopieer sodra hulle dit plaas. Oop vir almal; Puntr Pro voeg meer by. Punte, nie kontant nie."
     }
   },
   "refer": {

@@ -219,7 +219,8 @@
     "leagues": {
       "title": "Blaai per liga",
       "count_one": "{{count}} wedstryd",
-      "count_other": "{{count}} wedstryde"
+      "count_other": "{{count}} wedstryde",
+      "new": "Nuut"
     },
     "guestStart": {
       "label": "Hoe Puntr werk",

@@ -13,6 +13,16 @@ export const EMAILS = [
   },
   { key: "feedback_update", group: "account", name: "Feedback status update" },
   { key: "ambassador_update", group: "account", name: "Brand ambassador onboarding and updates" },
+  {
+    key: "tipster_streak_update",
+    group: "account",
+    name: "Tipster Support: win-streak update on the way to unlocking",
+  },
+  {
+    key: "tipster_unlocked",
+    group: "account",
+    name: "Tipster Support: unlocked, or streak complete and ID check needed",
+  },
   { key: "annual_pass_confirmation", group: "annualPass", name: "Annual Pass payment link" },
   { key: "annual_pass_reminder", group: "annualPass", name: "Annual Pass reminder" },
   { key: "annual_pass_expired", group: "annualPass", name: "Annual Pass reservation expired" },
@@ -28,6 +38,27 @@ export type EmailKey = (typeof EMAILS)[number]["key"];
 
 export function isEmailKey(value: unknown): value is EmailKey {
   return EMAILS.some((e) => e.key === value);
+}
+
+/** Personalised alerts (personalized_notification_events.event_type) that have their own email key. */
+const EVENT_EMAIL_KEYS: Readonly<Record<string, EmailKey>> = {
+  tipster_streak: "tipster_streak_update",
+  tipster_unlocked: "tipster_unlocked",
+  tipster_verify: "tipster_unlocked",
+};
+
+export function emailKeyForEvent(eventType: string | null | undefined): EmailKey | null {
+  return (eventType && EVENT_EMAIL_KEYS[eventType]) || null;
+}
+
+/** Same rule as the database's notification destinations: an internal path, never auth, admin or api. */
+export function isSafeInternalPath(path: string): boolean {
+  return (
+    path.startsWith("/") &&
+    !path.startsWith("//") &&
+    !/^\/(auth|admin|api)(\/|$)/i.test(path) &&
+    !/%2f|%5c|\\/i.test(path)
+  );
 }
 
 export interface EmailOverride {

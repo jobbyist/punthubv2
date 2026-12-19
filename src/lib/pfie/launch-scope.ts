@@ -46,6 +46,14 @@ export const PFIE_EXTRA_INGEST_KEYS = [
   "caf-cl",
   "afcon",
   "bafana-friendlies",
+  // Owner (19 Dec 2026): more leagues popular in South Africa, read mainly from ESPN's free feed.
+  "scottish-prem",
+  "super-lig",
+  "belgian-pro",
+  "copa-del-rey",
+  "coppa-italia",
+  "dfb-pokal",
+  "coupe-de-france",
 ] as const satisfies readonly CompetitionKey[];
 
 export function isPfieIngestCompetition(key: CompetitionKey): boolean {

@@ -17,6 +17,13 @@ export type CompetitionKey =
   | "eredivisie"
   | "primeira"
   | "saudi-pro"
+  | "scottish-prem"
+  | "super-lig"
+  | "belgian-pro"
+  | "copa-del-rey"
+  | "coppa-italia"
+  | "dfb-pokal"
+  | "coupe-de-france"
   | "nedbank"
   | "mtn8"
   | "sa-championship"
@@ -162,6 +169,57 @@ export const competitions: readonly Competition[] = [
     name: "Saudi Pro League",
     seasonRule: "july",
     searches: ["Pro League", "Saudi Pro League"],
+  },
+  // Owner (19 Dec 2026): 5 to 10 more leagues by popularity in South Africa. All seven are in season from
+  // December to May and on ESPN's free feed, which keeps their tables and results off the Parallel budget.
+  {
+    key: "scottish-prem",
+    sport: "soccer",
+    name: "Scottish Premiership",
+    seasonRule: "july",
+    searches: ["Premiership", "Scottish Premiership"],
+  },
+  {
+    key: "super-lig",
+    sport: "soccer",
+    name: "Süper Lig",
+    seasonRule: "july",
+    searches: ["Süper Lig", "Super Lig"],
+  },
+  {
+    key: "belgian-pro",
+    sport: "soccer",
+    name: "Belgian Pro League",
+    seasonRule: "july",
+    searches: ["Jupiler Pro League", "Pro League"],
+  },
+  {
+    key: "copa-del-rey",
+    sport: "soccer",
+    name: "Copa del Rey",
+    seasonRule: "july",
+    searches: ["Copa del Rey"],
+  },
+  {
+    key: "coppa-italia",
+    sport: "soccer",
+    name: "Coppa Italia",
+    seasonRule: "july",
+    searches: ["Coppa Italia"],
+  },
+  {
+    key: "dfb-pokal",
+    sport: "soccer",
+    name: "DFB-Pokal",
+    seasonRule: "july",
+    searches: ["DFB Pokal"],
+  },
+  {
+    key: "coupe-de-france",
+    sport: "soccer",
+    name: "Coupe de France",
+    seasonRule: "july",
+    searches: ["Coupe de France"],
   },
   {
     key: "nedbank",

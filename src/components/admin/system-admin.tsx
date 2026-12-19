@@ -262,6 +262,11 @@ const SETTINGS = [
   "ai_community_enabled",
   "ai_picks_enabled",
   "tipster_ai_enabled",
+  "tipster_streak_length",
+  "tipster_streak_length_pro",
+  "tipster_streak_alert_milestones",
+  "tipster_streak_alerts_enabled",
+  "tipster_support_email_enabled",
   "ai_pick_daily_cap",
   ...AI_ACTIVITY_SETTINGS,
 ] as const;
@@ -538,7 +543,10 @@ export function AnalyticsTab() {
                         const first = num(all[0]?.["users"]);
                         const users = num(st["users"]);
                         return (
-                          <li key={String(st["stage"])} className="flex justify-between gap-3 py-1.5">
+                          <li
+                            key={String(st["stage"])}
+                            className="flex justify-between gap-3 py-1.5"
+                          >
                             <span>{String(st["stage"])}</span>
                             <span className="tnum font-semibold">
                               {users}

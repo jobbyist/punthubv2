@@ -1,3 +1,16 @@
+## 19 December 2026 — Festive League dates shown in South African time
+
+- The Festive League starts at 00:00 SAST on 26 December (stored as 25 Dec 22:00 UTC). The homepage Mini-Leagues card and the Festive League pop-up formatted that date in the visitor's own time zone, so anyone outside South Africa saw "25 Dec". Both now use `formatDayMonth` (Africa/Johannesburg), so every surface reads 26 December to 7 January.
+- No legal copy changed.
+
+## 19 December 2026 — Pinned "Your guide to Puntr", How it works toolkit, sign-in redirect fix
+
+- Newsroom articles can be pinned (`pinned_at`), carry a self-hosted video (`video_url`, same-origin only) and use `[label](/path)` links and `**bold**` in the body. Migration `20261219075020_newsroom_pinned_and_video.sql` (applied).
+- "Your guide to Puntr" (slug `guide-to-puntr`), with a 58-second captioned explainer (`public/newsroom/puntr-guide-explainer.mp4`, no voiceover yet) and cover image. Published and pinned on 19 Dec 2026 once this release deployed.
+- How it works: refreshed copy (no pre-launch wording) and a "Your Puntr toolkit" section with the explainer and one card per live feature, shared with the guide through `src/lib/puntr-guide.ts`.
+- Fix: signed-out visitors opening Tables, Fixtures, Results, Leaderboards, Live Scores or a member-only match view were sent to `/join` with the join URL nested inside itself many times; they now return to the page they asked for after signing in.
+- No legal copy changed: nothing new is collected, stored or sent, and the video is served from puntr.co.za.
+
 ## 15 December 2026 — Weekly top-predictor PuntPoints bonus; counsel review tracker
 
 - Top 10 on the weekly leaderboard earn PuntPoints (100, 60, 40, then 20), starting with the week of 14 Dec, paid Tuesdays. Banner on /leaderboards. Migration `20261215060000` (applied).

@@ -18,6 +18,7 @@ import {
   type AdminUserRow,
 } from "@/lib/admin.functions";
 import { formatDate, formatDateTime, formatUnits } from "@/lib/format";
+import { SETTLEMENT_TARGET_MIN } from "@/lib/pfie/settlement-sla";
 import { isPickId } from "@/lib/verify";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -82,10 +83,84 @@ interface HistoryRow {
   reason: string | null;
 }
 
+/**
+ * Marks a match that was never played: the reason shows on the fixture with its sources, and its picks are void.
+ * Needs at least two https sources from different sites (checked again in the database).
+ */
+function NotPlayedForm({ fixtureId, onDone }: { fixtureId: string; onDone: () => void }) {
+  const { t } = useTranslation("admin");
+  const [open, setOpen] = useState(false);
+  const [reason, setReason] = useState("");
+  const [sources, setSources] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  if (!open)
+    return (
+      <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
+        {t("settle.notPlayed.open")}
+      </Button>
+    );
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
+    setSaving(true);
+    setMsg(null);
+    const list = sources
+      .split(/\s+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const { error: err } = await supabase.rpc("admin_mark_fixture_not_played", {
+      p_fixture: fixtureId,
+      p_reason: reason.trim(),
+      p_sources: list,
+    });
+    setSaving(false);
+    if (err) {
+      const known = ["reason_required", "sources_invalid", "two_sources_required", "fixture_finished"];
+      const key = known.find((k) => err.message.includes(k)) ?? "generic";
+      setMsg(t(`settle.notPlayed.error.${key}`));
+      return;
+    }
+    setOpen(false);
+    onDone();
+  }
+  return (
+    <form onSubmit={(e) => void save(e)} className="mt-2 w-full space-y-2">
+      <Textarea
+        value={reason}
+        onChange={(e) => setReason(e.target.value)}
+        placeholder={t("settle.notPlayed.reason")}
+        aria-label={t("settle.notPlayed.reason")}
+        rows={2}
+      />
+      <Textarea
+        value={sources}
+        onChange={(e) => setSources(e.target.value)}
+        placeholder={t("settle.notPlayed.sources")}
+        aria-label={t("settle.notPlayed.sources")}
+        rows={2}
+      />
+      <div className="flex flex-wrap items-center gap-2">
+        <Button type="submit" size="sm" disabled={saving}>
+          {t("settle.notPlayed.save")}
+        </Button>
+        <Button type="button" size="sm" variant="ghost" onClick={() => setOpen(false)}>
+          {t("settle.notPlayed.cancel")}
+        </Button>
+        {msg && <span className="text-xs text-destructive">{msg}</span>}
+      </div>
+    </form>
+  );
+}
+
 export function SettlementTab() {
   const { t } = useTranslation("admin");
   const [tick, setTick] = useState(0);
   const { data, failed: error } = useAsync(() => adminSettlementOverview(), [tick]);
+  // Scores used to stay as they were when the tab opened; refresh every 30 seconds while it is open.
+  useEffect(() => {
+    const id = setInterval(() => setTick((n) => n + 1), 30_000);
+    return () => clearInterval(id);
+  }, []);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
 
@@ -166,6 +241,11 @@ export function SettlementTab() {
             {busy ? t("settle.allWorking") : t("settle.all")}
           </Button>
         </div>
+        {data && (
+          <p className="mt-1 text-xs text-muted-foreground">
+            {t("settle.readAt", { time: formatDateTime(data.readAt) })}
+          </p>
+        )}
         {note && (
           <p role="status" className="mt-3 text-sm">
             {note}
@@ -208,9 +288,27 @@ export function SettlementTab() {
                       <span className="text-xs text-muted-foreground tnum">
                         {formatDateTime(f.kickoffAt)}
                       </span>
+                      {f.feedScore && (
+                        <span className="text-xs tnum">
+                          {t(f.feedState === "post" ? "settle.feedFinal" : "settle.feedLive", {
+                            score: f.feedScore,
+                          })}
+                        </span>
+                      )}
+                      {Date.now() - Date.parse(f.kickoffAt) > (110 + SETTLEMENT_TARGET_MIN) * 60_000 && (
+                        <span className="text-xs text-destructive">
+                          {t("settle.overdue", {
+                            minutes: Math.round((Date.now() - Date.parse(f.kickoffAt)) / 60_000) - 110,
+                          })}
+                        </span>
+                      )}
                       <span className="ml-auto text-xs text-muted-foreground">
                         {f.pending} pending picks
                       </span>
+                      <NotPlayedForm
+                        fixtureId={f.fixtureId}
+                        onDone={() => setTick((n) => n + 1)}
+                      />
                     </li>
                   ))}
                 </ul>

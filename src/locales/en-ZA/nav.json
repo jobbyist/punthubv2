@@ -82,7 +82,9 @@
       "pricing": "Pricing & Credits",
       "feedback": "Feedback",
       "puntPicks": "PuntPicks",
-      "leagues": "Mini-Leagues"
+      "leagues": "Mini-Leagues",
+      "leagueTables": "League tables",
+      "fixturesOnly": "Fixtures only"
     },
     "direct": {
       "home": "Home",

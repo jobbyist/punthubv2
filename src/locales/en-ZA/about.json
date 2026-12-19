@@ -13,7 +13,7 @@
     "cta": "Join Puntr free",
     "meet": "See how it works",
     "stats": {
-      "leagues": "{{count}} football leagues at launch",
+      "leagues": "{{count}} football leagues and cups",
       "locked": "Every pick locked before kick-off",
       "launch": "Official launch 1 December 2026"
     }
@@ -181,6 +181,7 @@
     "footballTitle": "Football at launch",
     "footballBody": "{{count}} main competitions, plus more with fixtures and verified results from PFIE.",
     "postLaunch": "+{{count}} more competitions",
+    "newLabel": "New",
     "roadmapTitle": "Coming next",
     "fromLaunch": "From 1 Dec 2026",
     "planned": "Planned · {{when}}",
@@ -247,7 +248,7 @@
     },
     "tipsters": {
       "title": "Tipster Support",
-      "body": "Verified members who win 10 picks in a row unlock Tipster Support, and other members can back them with PuntPoints to get their picks copied the moment they post. Open to everyone; Puntr Pro adds more. Points, not cash."
+      "body": "Verified members who win 10 picks in a row (5 with Puntr Pro) unlock Tipster Support, and other members can back them with PuntPoints to get their picks copied the moment they post. Open to everyone; Puntr Pro adds more. Points, not cash."
     }
   },
   "refer": {

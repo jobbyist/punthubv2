@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { leagueLogoFor, useLeagueLogos } from "@/lib/badges/league-logo-store";
 import { competitionMeta } from "@/lib/match/competition-meta";
 import { cn } from "@/lib/utils";
 
@@ -10,8 +11,9 @@ const TONES = {
 } as const;
 
 /**
- * League logo + competition name. The logo is cropped to fill a white circle so every league mark reads in light and dark
- * mode; a competition without a bundled logo (or one that fails to load) falls back to its monogram tile.
+ * League logo + competition name. The whole logo sits inside a white circle (never cropped) so every league mark reads in
+ * light and dark mode. The stored official logo (league_logos) comes first, then the bundled one; a competition with
+ * neither (or whose logos fail to load) falls back to its monogram tile.
  * Logos are the organisers' trademarks, used only to identify the competition (see the legal pages).
  */
 export function CompetitionBadge({
@@ -24,13 +26,17 @@ export function CompetitionBadge({
   className?: string;
 }) {
   const meta = competitionMeta(name);
-  const [broken, setBroken] = useState(false);
-  const logo = meta.logo && !broken ? meta.logo : null;
+  const logos = useLeagueLogos();
+  const [broken, setBroken] = useState<string[]>([]);
+  const candidates = [leagueLogoFor(logos, meta.key, meta.logo), meta.logo].filter(
+    (src): src is string => Boolean(src) && !broken.includes(src as string),
+  );
+  const logo = candidates[0] ?? null;
   return (
     <span className={cn("flex min-w-0 items-center gap-2", className)}>
       {logo ? (
         <span
-          className="grid size-7 shrink-0 place-items-center overflow-hidden rounded-full bg-white ring-1 ring-border"
+          className="grid size-7 shrink-0 place-items-center overflow-hidden rounded-full bg-white p-1 ring-1 ring-border"
           title={showName ? undefined : name}
         >
           <img
@@ -40,8 +46,8 @@ export function CompetitionBadge({
             height={28}
             loading="lazy"
             decoding="async"
-            onError={() => setBroken(true)}
-            className="size-full rounded-full object-cover"
+            onError={() => setBroken((b) => [...b, logo])}
+            className="size-full object-contain"
           />
         </span>
       ) : (

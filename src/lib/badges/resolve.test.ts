@@ -229,3 +229,36 @@ describe("SofaScore candidates", () => {
     expect(isSofascoreImageHost("https://evil.example/sofascore.com")).toBe(false);
   });
 });
+
+describe("SofaScore fallback", () => {
+  it("reads team links in the newer URL form and inside excerpts", async () => {
+    const { sofascoreCandidates } = await import("./resolve");
+    const hits = [
+      { url: "https://www.sofascore.com/team/football/sc-freiburg/2538" },
+      {
+        url: "https://www.sofascore.com/football/match/x/y",
+        excerpt:
+          "[SC Freiburg](https://sofascore.com/football/team/sc-freiburg/2538) [VfB](https://sofascore.com/football/team/vfb-stuttgart/2677)",
+      },
+    ];
+    expect(sofascoreCandidates(hits, "Sport-Club Freiburg", "soccer")[0]).toBe(2538);
+    expect(
+      sofascoreCandidates(
+        [{ url: "https://www.sofascore.com/football/team/dundee-united/2349" }],
+        "Dundee Utd",
+        "soccer",
+      ),
+    ).toEqual([2349]);
+  });
+
+  it("restricts the fallback search to SofaScore and turns a pasted team page into its crest", async () => {
+    const { sofascoreSearchRequest, sofascoreImageFromPage } = await import("./resolve");
+    expect(sofascoreSearchRequest("Çorum FK", "Süper Lig", "soccer").includeDomains).toEqual([
+      "sofascore.com",
+    ]);
+    expect(
+      sofascoreImageFromPage("https://www.sofascore.com/football/team/samsunspor/3049", "soccer"),
+    ).toBe("https://img.sofascore.com/api/v1/team/3049/image");
+    expect(sofascoreImageFromPage("https://example.com/logo.png", "soccer")).toBeNull();
+  });
+});

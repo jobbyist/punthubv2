@@ -10,6 +10,7 @@ import {
   adminRejectBadge,
   adminRunBadges,
   adminSetBadge,
+  adminSofascoreBadge,
   type BadgeRow,
 } from "@/lib/badges.functions";
 import { formatDateTime } from "@/lib/format";
@@ -40,10 +41,7 @@ export function TeamBadgesPanel() {
     <section className="card-surface p-5">
       <h2 className="text-lg">{t("badges.title")}</h2>
       <p className="mt-1 text-sm text-muted-foreground">{t("badges.body")}</p>
-      <p className="mt-2 text-xs text-muted-foreground">
-        Parallel searches and verifies badges first. Add a manual image URL only when a team remains
-        unresolved or the sourced badge is incorrect.
-      </p>
+      <p className="mt-2 text-xs text-muted-foreground">{t("badges.sourcing")}</p>
       {data && (
         <p className="mt-3 text-sm font-semibold">
           {t("badges.summary", { total: data.length, missing })}
@@ -82,6 +80,20 @@ function BadgeItem({ row, onChange }: { row: BadgeRow; onChange: () => void }) {
         setUrl("");
         onChange();
       } else toast.error(r.message);
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "failed");
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function sofascore() {
+    setBusy(true);
+    try {
+      const r = await adminSofascoreBadge({ data: team });
+      if (r.ok) {
+        toast.success(t("badges.sofascoreFound", { team: row.name }));
+        onChange();
+      } else toast.error(t("badges.sofascoreNone", { team: row.name }));
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "failed");
     } finally {
@@ -136,6 +148,9 @@ function BadgeItem({ row, onChange }: { row: BadgeRow; onChange: () => void }) {
       <div className="flex flex-wrap gap-2">
         {row.status !== "verified" && (
           <>
+            <Button size="sm" variant="outline" disabled={busy} onClick={() => void sofascore()}>
+              {t("badges.sofascore")}
+            </Button>
             <Input
               className="w-56"
               placeholder={t("badges.urlPlaceholder")}

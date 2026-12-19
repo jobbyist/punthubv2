@@ -35,6 +35,9 @@
     "learn": "Hoe dit werk",
     "markW": "Getelde oorwinning",
     "markL": "Verlies",
+    "proUnlock": "Puntr Pro-lede ontsluit dit met {{target}} op 'n ry.",
+    "proActive": "Puntr Pro: jy ontsluit dit met {{target}} op 'n ry.",
+    "proCta": "Sien Puntr Pro",
     "markS": "Oorwinning onder die minimum kanse"
   },
   "card": {
@@ -165,7 +168,7 @@
   },
   "discover": {
     "title": "Tipgewers wat oop is vir ondersteuners",
-    "empty": "Niemand het nog Tipster-ondersteuning ontsluit nie. Wees die eerste: wen 10 op 'n ry.",
+    "empty": "Niemand het nog Tipster-ondersteuning ontsluit nie. Wees die eerste: wen 10 op 'n ry, of 5 met Puntr Pro.",
     "winRate": "{{rate}} wenkoers",
     "settled": "{{count}} afgehandel",
     "from": "vanaf {{points}} PP",
@@ -173,12 +176,12 @@
   },
   "how": {
     "title": "Hoe Tipster-ondersteuning werk",
-    "s1": "Ontsluit dit: verifieer jou ID en wen 10 keuses op 'n ry op wedstryde wat in die afgelope 30 dae gespeel is. Een keuse per wedstryd tel, en oorwinnings onder die minimum kanse nie.",
+    "s1": "Ontsluit dit: verifieer jou ID en wen 10 keuses op 'n ry (5 met Puntr Pro) op wedstryde wat in die afgelope 30 dae gespeel is. Een keuse per wedstryd tel, en oorwinnings onder die minimum kanse nie.",
     "s2": "Stel jou aanbod: 'n prys per gekopieerde keuse, 'n weeklikse prys, 'n maandelikse prys, of enige mengsel.",
     "s3": "Lede ondersteun jou met PuntPoints. Elke nuwe keuse wat jy plaas, word met 'n waarskuwing na hul lys gekopieer, plus enige nota net vir ondersteuners.",
     "s4": "Betalings word teruggehou, nooit blindelings vertrou nie. Per-keuse-betalings word vrygestel wanneer die keuse afgehandel word en word terugbetaal as dit nietig is. Weeklikse en maandelikse betalings gaan na die tipgewer sodra 'n keuse uit daardie tydperk afgehandel word, en word ten volle terugbetaal as geeneen nie.",
     "proTitle": "Gratis vir almal, beter met Pro",
-    "pro": "Enige geverifieerde lid kan Tipster-ondersteuning ontsluit en tipgewers ondersteun. Puntr Pro-lede kan tot {{limitPro}} tipgewers gelyktydig ondersteun (gratis lede {{limitFree}}) en hou 100% van ondersteuning as tipgewers ({{feeFree}}% platformfooi op die gratis plan).",
+    "pro": "Enige geverifieerde lid kan Tipster-ondersteuning ontsluit en tipgewers ondersteun. Puntr Pro-lede ontsluit dit met 5 oorwinnings op 'n ry in plaas van 10, kan tot {{limitPro}} tipgewers gelyktydig ondersteun (gratis lede {{limitFree}}) en hou 100% van ondersteuning as tipgewers ({{feeFree}}% platformfooi op die gratis plan).",
     "safeTitle": "Gebou om regverdig te bly",
     "safe": "Keuses bly openbaar en permanent. Gekopieerde keuses tel nooit op die ondersteuner se eie rekord nie. Rekeninge moet 14 dae oud wees, PuntPoints is nooit kontant nie, en daar is 'n maandelikse perk op wat jy vir Tipster-ondersteuning kan aanwend."
   },

@@ -14,6 +14,7 @@ import { trackEvent } from "@/lib/analytics";
 import { badgeKey } from "@/lib/badges/resolve";
 import { bookmakerBySlug } from "@/lib/bookmaker-directory";
 import { triggerSuccessFeedback } from "@/lib/interaction-feedback";
+import { leagueLogoFor, useLeagueLogos } from "@/lib/badges/league-logo-store";
 import { competitionMeta } from "@/lib/match/competition-meta";
 import { FEATURED_BOOKMAKERS, FEATURED_TEAMS } from "@/lib/onboarding-picks";
 import {
@@ -23,7 +24,7 @@ import {
   saveFavourites,
 } from "@/lib/preferences";
 import { savePreferredBookmaker } from "@/lib/preferred-bookmaker";
-import { soccerCoverage } from "@/lib/sports/coverage";
+import { coveredSoccerCompetitions } from "@/lib/sports/coverage";
 import { fetchDirectory, type DirectoryTeam } from "@/lib/teams/directory";
 import { setTeamFollow } from "@/lib/teams/follows";
 import { cn } from "@/lib/utils";
@@ -43,7 +44,8 @@ const SPORT_EMOJI: Record<(typeof FAVOURITE_SPORTS)[number], string> = {
 
 /** The whole league logo on a white circle (never cropped), or the monogram when there is no logo. */
 function CompetitionIcon({ name }: { name: string }) {
-  const { logo } = competitionMeta(name);
+  const meta = competitionMeta(name);
+  const logo = leagueLogoFor(useLeagueLogos(), meta.key, meta.logo);
   if (!logo) return <CompetitionBadge name={name} showName={false} />;
   return (
     <span className="flex size-8 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-border">
@@ -226,17 +228,16 @@ export function FavouritesStep({ onNext }: { onNext: () => void }) {
         </Section>
         <Section title={t("join.favourites.competitions")}>
           <Rail label={t("join.favourites.competitions")}>
-            {soccerCoverage()
-              .filter((c) => c.phase === "launch")
-              .map((c) => (
-                <Pick
-                  key={c.key}
-                  on={competitions.includes(c.key)}
-                  label={c.name}
-                  icon={<CompetitionIcon name={c.name} />}
-                  onClick={() => pick(setCompetitions, c.key)}
-                />
-              ))}
+            {/* Every covered competition (launch first, then those added since), so new leagues can be followed. */}
+            {coveredSoccerCompetitions().map((c) => (
+              <Pick
+                key={c.key}
+                on={competitions.includes(c.key)}
+                label={c.name}
+                icon={<CompetitionIcon name={c.name} />}
+                onClick={() => pick(setCompetitions, c.key)}
+              />
+            ))}
           </Rail>
         </Section>
         <Section title={t("join.favourites.sports")} hint={t("join.favourites.sportsNote")}>

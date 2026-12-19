@@ -58,7 +58,8 @@
   "coverage": {
     "title": "Competitions we track",
     "body": "A fixture appears once its kick-off time is confirmed by the competition's own site or by two independent sources. Teams show once their real badge is verified.",
-    "quiet": "No fixtures in the next 14 days"
+    "quiet": "No fixtures in the next 14 days",
+    "new": "New"
   },
   "list": {
     "analytics": "Analytics",
