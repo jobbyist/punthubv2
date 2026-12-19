@@ -98,7 +98,22 @@ export async function fetchPublicLeagueStandings(
   }));
 }
 
-/** This week's Betway Premiership points board (Monday to Sunday, SAST; same scoring as Leaderboards > Points). */
-export function fetchPslWeeklyBoard(limit = 10): Promise<ScoreRow[]> {
-  return fetchScoreBoard("week", PSL_NAME, limit);
+/**
+ * This week's Betway Premiership points board (Monday to Sunday, SAST; same scoring as Leaderboards > Points), with
+ * each row marked when the account is one of Puntr's AI participants, so the board can tag it.
+ */
+export async function fetchPslWeeklyBoard(limit = 10): Promise<(ScoreRow & { isAi: boolean })[]> {
+  const rows = await fetchScoreBoard("week", PSL_NAME, limit);
+  const names = rows.map((r) => r.username).filter(Boolean);
+  if (names.length === 0) return rows.map((r) => ({ ...r, isAi: false }));
+  const { data } = await db
+    .from("public_profiles")
+    .select("username, is_ai_participant")
+    .in("username", names);
+  const ai = new Set(
+    ((data ?? []) as { username: string | null; is_ai_participant: boolean | null }[])
+      .filter((p) => p.is_ai_participant)
+      .map((p) => p.username),
+  );
+  return rows.map((r) => ({ ...r, isAi: ai.has(r.username) }));
 }

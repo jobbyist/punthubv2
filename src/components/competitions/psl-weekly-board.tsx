@@ -45,6 +45,7 @@ export function PslWeeklyBoard({ limit = 10, className }: { limit?: number; clas
               name={row.username}
               nameSlot={<>@{row.username}</>}
               highlight={profile?.username === row.username}
+              isAi={row.isAi}
               primary={row.points}
               {...(top > 0 ? { share: row.points / top } : {})}
               stats={[
