@@ -4,9 +4,10 @@ import { useTranslation } from "react-i18next";
 
 import { FollowControls } from "@/components/follow-button";
 import { ProBadge } from "@/components/pro-badge";
-import { ProfileBadgeSlot } from "@/components/profile/profile-badge-slot";
+import { ProfileBadges } from "@/components/profile/profile-badges";
 import { Button } from "@/components/ui/button";
 import { UserAvatar } from "@/components/user-avatar";
+import { type ProfileBadge } from "@/lib/community-badges";
 import { formatDate } from "@/lib/format";
 
 export interface ProfileHeroProps {
@@ -17,6 +18,7 @@ export interface ProfileHeroProps {
   createdAt: string | null;
   isPro: boolean;
   isAi: boolean;
+  badges?: ProfileBadge[];
 }
 
 /** The top of a member's page: ink banner with a slow green glow, avatar, name, tags, share and follow. */
@@ -68,7 +70,7 @@ export function ProfileHero(props: ProfileHeroProps) {
           {props.isAi && <ProBadge aiParticipant />}
           {props.createdAt && <span>· {t("record.joined", { date: formatDate(props.createdAt) })}</span>}
         </p>
-        <ProfileBadgeSlot className="mt-3" />
+        <ProfileBadges badges={props.badges ?? []} className="mt-3" />
         <FollowControls profileId={props.profileId} username={props.username} className="mt-4" />
       </div>
     </section>

@@ -34,6 +34,7 @@ import { PfieLearningTab } from "@/components/admin/pfie-learning-admin";
 import { PfieOperationsTab } from "@/components/admin/pfie-operations-admin";
 import { ApiUsageTab } from "@/components/admin/api-usage-admin";
 import { PlatformUpdatesTab } from "@/components/admin/platform-updates-admin";
+import { CommunityBadgesAdmin } from "@/components/admin/community-badges-admin";
 import { ProjectRulesTab } from "@/components/admin/project-rules-admin";
 import { MarketingCommandCentreTab } from "@/components/admin/marketing-command-centre";
 import { AdminInternalDocumentsTab } from "@/components/admin/internal-documents-admin";
@@ -335,6 +336,9 @@ function Admin() {
                     <FeedbackOperationsTab />
                   </TabsContent>
                   <TabsContent value="users" className="mt-0">
+                    <div className="mb-5">
+                      <CommunityBadgesAdmin />
+                    </div>
                     <section className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-primary/5 p-4">
                       <div>
                         <h3 className="font-semibold">Responsible Play reinstatement reviews</h3>

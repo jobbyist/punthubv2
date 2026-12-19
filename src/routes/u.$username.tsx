@@ -16,7 +16,7 @@ import { useSession } from "@/components/session";
 import { Button } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
 import { fetchFeed, type FeedPick } from "@/lib/pick-data";
-import { fetchPublicProfile, fetchTipsterStats } from "@/lib/records";
+import { fetchProfileBadges, fetchPublicProfile, fetchTipsterStats } from "@/lib/records";
 
 export const Route = createFileRoute("/u/$username")({
   head: ({ params }) => ({
@@ -43,6 +43,8 @@ function PublicProfile() {
     () => (userId ? fetchTipsterStats(userId) : Promise.resolve(undefined)),
     [userId],
   );
+
+  const { data: badges } = useAsync(() => fetchProfileBadges(username), [username]);
 
   const { data: isPro } = useAsync(
     () => (userId ? fetchProBadge(userId) : Promise.resolve(false)),
@@ -95,6 +97,7 @@ function PublicProfile() {
         createdAt={profile.created_at ?? null}
         isPro={!!isPro}
         isAi={!!profile.is_ai_participant}
+        badges={badges ?? []}
       />
 
       <ProfileNav />

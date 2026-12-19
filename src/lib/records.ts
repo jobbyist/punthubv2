@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import { toProfileBadges, type ProfileBadge } from "@/lib/community-badges";
 import { formatDate } from "@/lib/format";
 import { currentWeekStart, type FixtureRow } from "@/lib/pick-data";
 
@@ -124,6 +125,12 @@ export async function fetchPublicProfile(username: string): Promise<PublicProfil
     avatar_url: data.avatar_url ?? null,
     is_ai_participant: data.is_ai_participant === true,
   };
+}
+
+export async function fetchProfileBadges(username: string): Promise<ProfileBadge[]> {
+  const { data, error } = await supabase.rpc("profile_badges", { p_username: username });
+  if (error) throw error;
+  return toProfileBadges(data ?? []);
 }
 
 export async function fetchTipsterStats(userId: string): Promise<TipsterStats> {

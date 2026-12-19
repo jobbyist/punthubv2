@@ -121,6 +121,12 @@ const PURPOSES: [string, string, string, string][] = [
     "While your account is open and the league exists. Leave the league to come off its table; on deletion your membership is removed [attorney review]",
   ],
   [
+    "Community badges (from 20 December 2026)",
+    "Badges Puntr awards for finishing in the top 3 of a public league for a week or in the top 3 for pick accuracy that week (10 or more settled picks), and the first-podium and podium-regular milestones, plus any badge an admin grants by hand. A badge records the badge, the week, your rank and, for a hand-granted badge, the reason. Badges show on your public profile. Private Mini-League results never earn a badge",
+    "Contract (providing the leaderboard and profile features you choose to use)",
+    "While your account is open; on deletion your badges are removed. An admin can revoke a badge, and the audit log keeps who did it and why [attorney review]",
+  ],
+  [
     "Tipster Support (from launch)",
     "Whether you have unlocked Tipster Support and your streak at unlock; your prices and pitch; who you support or who supports you, the plan, price and dates; the picks copied to you; PuntPoints held, paid and refunded; supporters-only notes you write. Your supporter count and prices are public; who supports whom is visible only to the two members and to Puntr admins",
     "Contract (providing the Tipster Support feature you choose to use)",
@@ -340,7 +346,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-npi-subscribe; live
+          <strong>Last updated:</strong> 20 December 2026 (version 2026-12-20-community-badges; live
           alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
         </p>
 
