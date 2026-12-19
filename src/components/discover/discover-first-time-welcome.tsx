@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { useSession } from "@/components/session";
 import type { useMemberWelcome } from "@/hooks/use-member-welcome";
 import { memberGreeting, welcomeBody } from "@/lib/member-greeting";
+import { TodoChecklist } from "@/components/discover/todo-checklist";
 import { KickoffPass } from "@/components/onboarding/kickoff-pass";
 import type { QuestCode } from "@/components/onboarding/kickoff-pass";
 import { LiveMatchCard } from "@/components/match/live-match-card";
@@ -38,6 +39,7 @@ export function DiscoverFirstTimeWelcome({
   const userId = user?.id;
   const [ready, setReady] = useState(false);
   const [firstTime, setFirstTime] = useState(false);
+  const [questsLoaded, setQuestsLoaded] = useState(false);
   const [completed, setCompleted] = useState<QuestCode[]>([]);
   const [followedTeam, setFollowedTeam] = useState<string | null>(null);
   const [preferredBookmaker, setPreferredBookmaker] = useState<string | null>(null);
@@ -46,6 +48,7 @@ export function DiscoverFirstTimeWelcome({
 
   useEffect(() => {
     setReady(true);
+    setQuestsLoaded(false);
     if (!userId) {
       setFirstTime(false);
       setCompleted([]);
@@ -96,8 +99,12 @@ export function DiscoverFirstTimeWelcome({
             null,
         );
         setFirstTime(done.length < WELCOME_CODES.length);
+        setQuestsLoaded(true);
       })
-      .catch(() => setFirstTime(true));
+      .catch(() => {
+        setFirstTime(true);
+        setQuestsLoaded(true);
+      });
     return () => {
       live = false;
       window.removeEventListener(KICKOFF_REFRESH_EVENT, countPicks);
@@ -117,7 +124,9 @@ export function DiscoverFirstTimeWelcome({
     onStateChange?.({ firstTime, activationComplete });
   }, [firstTime, activationComplete, onStateChange]);
 
-  if (!ready || !user || !profile || !firstTime || !welcome.ready || !now) return null;
+  if (!ready || !user || !profile || !welcome.ready || !now) return null;
+  // Once the Kickoff Quests are finished, the welcome gives way to the TO DO checklist.
+  if (!firstTime) return questsLoaded ? <TodoChecklist /> : null;
   const greeting = memberGreeting(welcome.firstVisit, now);
   const body = welcomeBody(pickCount);
 

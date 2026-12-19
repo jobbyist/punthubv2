@@ -123,5 +123,49 @@
     "bodyPicks_one": "You have locked {{count}} pick. Keep going to climb the leaderboard.",
     "bodyPicks_other": "You have locked {{count}} picks. Keep going to climb the leaderboard."
   },
-  "kickoffOnDiscover": "Your Kickoff Quests are in the Matchday Hub"
+  "kickoffOnDiscover": "Your Kickoff Quests are in the Matchday Hub",
+  "todo": {
+    "eyebrow": "Your TO DO list",
+    "title": "Finish setting up",
+    "subtitle": "A few quick steps to get the most out of Puntr.",
+    "subtitleWaiting": "A few quick steps. {{points}} PuntPoints are waiting.",
+    "progressLabel": "TO DO progress",
+    "progress": "{{done}} of {{total}} done",
+    "doneTitle": "All done. You're set for matchday.",
+    "doneBody": "Everything on your TO DO list is ticked off.",
+    "item": {
+      "confirm_email": {
+        "title": "Confirm your email",
+        "description": "Keeps your account safe and lets us reach you about your picks."
+      },
+      "complete_profile": {
+        "title": "Complete your profile",
+        "description": "Add a photo and your details so friends can find you."
+      },
+      "enable_mfa": {
+        "title": "Turn on two-step verification",
+        "description": "An extra lock on your account."
+      },
+      "email_updates": {
+        "title": "Turn on email updates",
+        "description": "Matchday reminders and results, only if you want them."
+      },
+      "whatsapp_updates": {
+        "title": "Turn on WhatsApp and SMS updates",
+        "description": "Quick reminders before kick-off, only if you choose them."
+      },
+      "join_league": {
+        "title": "Join or start a Mini-League",
+        "description": "Play against friends. Free to play, no entry fee and no money."
+      },
+      "three_picks": {
+        "title": "Lock 3 picks",
+        "description": "A few picks start your verified record."
+      },
+      "refer_friend": {
+        "title": "Invite a friend",
+        "description": "When a friend joins and posts a first pick, you both earn PuntPoints."
+      }
+    }
+  }
 }

@@ -123,5 +123,49 @@
     "bodyPicks_one": "Jy het {{count}} keuse gesluit. Hou aan om op die puntelys te klim.",
     "bodyPicks_other": "Jy het {{count}} keuses gesluit. Hou aan om op die puntelys te klim."
   },
-  "kickoffOnDiscover": "Jou afskoptake is in die Matchday Hub"
+  "kickoffOnDiscover": "Jou afskoptake is in die Matchday Hub",
+  "todo": {
+    "eyebrow": "Jou TO DO-lys",
+    "title": "Maak jou opstelling klaar",
+    "subtitle": "'n Paar vinnige stappe om die meeste uit Puntr te kry.",
+    "subtitleWaiting": "'n Paar vinnige stappe. {{points}} PuntPoints wag op jou.",
+    "progressLabel": "TO DO-vordering",
+    "progress": "{{done}} van {{total}} klaar",
+    "doneTitle": "Alles klaar. Jy is reg vir wedstrydag.",
+    "doneBody": "Alles op jou TO DO-lys is afgemerk.",
+    "item": {
+      "confirm_email": {
+        "title": "Bevestig jou e-pos",
+        "description": "Hou jou rekening veilig en laat ons jou oor jou voorspellings bereik."
+      },
+      "complete_profile": {
+        "title": "Voltooi jou profiel",
+        "description": "Voeg 'n foto en jou besonderhede by sodat vriende jou kan vind."
+      },
+      "enable_mfa": {
+        "title": "Skakel tweestapverifikasie aan",
+        "description": "'n Ekstra slot op jou rekening."
+      },
+      "email_updates": {
+        "title": "Skakel e-posopdaterings aan",
+        "description": "Wedstrydag-herinnerings en uitslae, net as jy dit wil hê."
+      },
+      "whatsapp_updates": {
+        "title": "Skakel WhatsApp- en SMS-opdaterings aan",
+        "description": "Vinnige herinnerings voor afskop, net as jy dit kies."
+      },
+      "join_league": {
+        "title": "Sluit by 'n Mini-Liga aan of begin een",
+        "description": "Speel teen vriende. Gratis om te speel, geen inskrywingsgeld en geen geld nie."
+      },
+      "three_picks": {
+        "title": "Sluit 3 voorspellings in",
+        "description": "'n Paar voorspellings begin jou geverifieerde rekord."
+      },
+      "refer_friend": {
+        "title": "Nooi 'n vriend",
+        "description": "Wanneer 'n vriend aansluit en 'n eerste voorspelling plaas, verdien julle albei PuntPoints."
+      }
+    }
+  }
 }
