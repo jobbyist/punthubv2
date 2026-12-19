@@ -12222,6 +12222,15 @@ export type Database = {
         Args: { p_action: string; p_id: string; p_reason?: string }
         Returns: string
       }
+      admin_set_league_limits: {
+        Args: {
+          p_bonus_max_leagues: number
+          p_default_max_members: number
+          p_max_captained: number
+          p_max_memberships: number
+        }
+        Returns: undefined
+      }
       admin_set_giveaway_status: {
         Args: { p_giveaway: string; p_status: string }
         Returns: undefined
@@ -13152,6 +13161,17 @@ export type Database = {
           ranked: boolean
           user_id: string
           username: string
+        }[]
+      }
+      league_limits: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          bonus_max_leagues: number
+          captained_used: number
+          default_max_members: number
+          max_captained: number
+          max_memberships: number
+          memberships_used: number
         }[]
       }
       leave_league: { Args: { p_league: string }; Returns: undefined }

@@ -9,7 +9,7 @@
   "how": {
     "title": "Hoe Mini-Ligas werk",
     "s1": "Begin 'n liga en gee dit 'n naam: die kantoor, die varsity-span, die familiegroep.",
-    "s2": "Deel die uitnodigingskakel op WhatsApp. Maats sluit gratis aan, en jy kan in tot 3 ligas wees.",
+    "s2": "Deel die uitnodigingskakel op WhatsApp. Maats sluit gratis aan. Jy kan in tot {{count}} Mini-Ligas wees, met tot {{members}} lede elk.",
     "s3": "Maak jou gewone Puntr-voorspellings. Dit sluit by afskop en bly tot dan van jou liga versteek.",
     "s4": "Die ranglys word bygewerk na geverifieerde uitslae. Wie die wedstryd die beste lees, is bo.",
     "scoring": "Telling: 3 punte vir elke korrekte voorspelling, plus 1 vir 'n verrassing ('n korrekte voorspelling teen 2.50 of hoër). Verkeerde voorspellings tel 0. Jy rangskik in 'n week sodra jy 3 afgehandelde voorspellings het. Mini-Ligas is gratis, het geen pryse en geen geld nie, en is net vir egte lede."
@@ -23,7 +23,8 @@
     "title": "Jou Mini-Ligas",
     "empty": "Nog geen Mini-Ligas nie",
     "emptyBody": "Begin een en stuur die skakel aan jou maats.",
-    "members": "{{count}} van {{max}} lede"
+    "members": "{{count}} van {{max}} lede",
+    "usage": "{{count}} van {{max}} Mini-Ligas"
   },
   "create": {
     "title": "Begin 'n Mini-Liga",
@@ -31,7 +32,7 @@
     "placeholder": "Vrydag Vyf-teen-vyf",
     "season": "Hoe lank loop dit?",
     "cta": "Skep liga",
-    "limit": "Jy kan in tot {{count}} ligas op 'n slag wees."
+    "limit": "Jy kan in tot {{count}} Mini-Ligas wees en tot {{captain}} as kaptein lei, met tot {{members}} lede elk. Openbare ligas tel nie."
   },
   "season": {
     "ongoing": "Deurlopend",
@@ -61,7 +62,9 @@
     "shareInviteCard": "Deel uitnodigingskaart",
     "shareStandingsCard": "Deel ranglyskaart",
     "cardBusy": "Berei kaart voor…",
-    "cardSaved": "Kaart op jou toestel gestoor. Heg dit in WhatsApp aan."
+    "cardSaved": "Kaart op jou toestel gestoor. Heg dit in WhatsApp aan.",
+    "bonusCap": "Liga-PuntPoints word elke week vir jou beste {{count}} ligas betaal, en vir een liga-oorwinning per week.",
+    "privacy": "Lede van hierdie liga sien jou gebruikersnaam en uitslae."
   },
   "table": {
     "rank": "#",
@@ -90,8 +93,8 @@
     "signin": "Teken eers in.",
     "age": "Bevestig eers dat jy 18 of ouer is.",
     "break": "Jou rekening is op 'n blaaskans, so jy kan nou nie ligas begin of by een aansluit nie.",
-    "limit": "Jy kan in tot 3 ligas op 'n slag wees.",
-    "full": "Hierdie liga is vol.",
+    "limit": "Jy is in soveel Mini-Ligas as wat jy kan wees. Verlaat een om by 'n ander aan te sluit of een te begin. Openbare ligas tel nie.",
+    "full": "Hierdie liga is vol. Laat jou kaptein weet.",
     "notFound": "Daardie uitnodiging is nie geldig nie.",
     "ai": "Hierdie liga is net vir menslike lede.",
     "captain": "Net die kaptein kan dit doen.",
@@ -99,7 +102,10 @@
     "competitions": "Kies 1 tot 3 kompetisies vir 'n Eenvoudige telling-liga.",
     "scoringLocked": "Die telling is gesluit sodra die liga se eerste wedstryd begin het. Begin 'n nuwe liga om die ander telling te gebruik.",
     "kickedOff": "Hierdie wedstryd het begin, so die telling is gesluit.",
-    "noScoreLeague": "Nie een van jou Eenvoudige telling-ligas dek hierdie wedstryd nie."
+    "noScoreLeague": "Nie een van jou Eenvoudige telling-ligas dek hierdie wedstryd nie.",
+    "captainLimit": "Jy is reeds kaptein van soveel Mini-Ligas as wat jy kan wees. Jy kan steeds met 'n uitnodigingskakel by ander ligas aansluit.",
+    "dailyCreate": "Jy het in die afgelope 24 uur 3 ligas begin. Probeer asseblief môre weer.",
+    "dailyJoin": "Jy het in die afgelope 24 uur by 20 ligas aangesluit. Probeer asseblief môre weer."
   },
   "festive": {
     "title": "Die Puntr-Feesliga",
@@ -122,7 +128,7 @@
       "scoring": "Telling",
       "scoringValue": "3 punte + 1 verrassing",
       "size": "Private ligas",
-      "sizeValue": "Tot 30"
+      "sizeValue": "Tot 100"
     },
     "popup": {
       "body": "Sluit by die openbare Feesliga aan, {{from}} tot {{to}}. Maak jou keuses, klim teen die tabel op en bring jou maats.",

@@ -9,7 +9,7 @@
   "how": {
     "title": "How Mini-Leagues work",
     "s1": "Start a league and name it: the office, the varsity crew, the family group chat.",
-    "s2": "Share the invite link on WhatsApp. Mates join free, and you can be in up to 3 leagues.",
+    "s2": "Share the invite link on WhatsApp. Mates join free. You can be in up to {{count}} Mini-Leagues, with up to {{members}} members each.",
     "s3": "Make your normal Puntr picks. Picks lock at kick-off and stay hidden from your league until then.",
     "s4": "Standings update after verified results. The member who reads the game best is on top.",
     "scoring": "Scoring: 3 points for every correct pick, plus 1 for an upset (a correct pick at odds of 2.50 or more). Wrong picks score 0. You rank in a week once you have 3 settled picks. Mini-Leagues are free, have no prizes and no money, and are for real members only."
@@ -23,7 +23,8 @@
     "title": "Your Mini-Leagues",
     "empty": "No Mini-Leagues yet",
     "emptyBody": "Start one and send the link to your mates.",
-    "members": "{{count}} of {{max}} members"
+    "members": "{{count}} of {{max}} members",
+    "usage": "{{count}} of {{max}} Mini-Leagues"
   },
   "create": {
     "title": "Start a Mini-League",
@@ -31,7 +32,7 @@
     "placeholder": "Friday Five-a-side",
     "season": "How long does it run?",
     "cta": "Create league",
-    "limit": "You can be in up to {{count}} leagues at a time."
+    "limit": "You can be in up to {{count}} Mini-Leagues and captain up to {{captain}}, with up to {{members}} members each. Public leagues don't count."
   },
   "season": {
     "ongoing": "Ongoing",
@@ -61,7 +62,9 @@
     "shareInviteCard": "Share invite card",
     "shareStandingsCard": "Share standings card",
     "cardBusy": "Preparing card…",
-    "cardSaved": "Card saved to your device. Attach it in WhatsApp."
+    "cardSaved": "Card saved to your device. Attach it in WhatsApp.",
+    "bonusCap": "League PuntPoints are paid for your best {{count}} leagues each week, and for one league win a week.",
+    "privacy": "Members of this league see your username and results."
   },
   "table": {
     "rank": "#",
@@ -90,8 +93,8 @@
     "signin": "Sign in first.",
     "age": "Confirm you are 18 or over first.",
     "break": "Your account is on a break, so you can't start or join leagues right now.",
-    "limit": "You can be in up to 3 leagues at a time.",
-    "full": "This league is full.",
+    "limit": "You're in as many Mini-Leagues as you can be. Leave one to join or start another. Public leagues don't count.",
+    "full": "This league is full. Let your captain know.",
     "notFound": "That invite isn't valid.",
     "ai": "This league is for human members only.",
     "captain": "Only the captain can do that.",
@@ -99,7 +102,10 @@
     "competitions": "Choose 1 to 3 competitions for a Simple score league.",
     "scoringLocked": "Scoring is locked once the league's first match has kicked off. Start a new league to use the other scoring.",
     "kickedOff": "This match has kicked off, so its score is locked.",
-    "noScoreLeague": "None of your Simple score leagues covers this match."
+    "noScoreLeague": "None of your Simple score leagues covers this match.",
+    "captainLimit": "You already captain as many Mini-Leagues as you can. You can still join other leagues by invite link.",
+    "dailyCreate": "You've started 3 leagues in the last 24 hours. Please try again tomorrow.",
+    "dailyJoin": "You've joined 20 leagues in the last 24 hours. Please try again tomorrow."
   },
   "festive": {
     "title": "The Puntr Festive League",
@@ -122,7 +128,7 @@
       "scoring": "Scoring",
       "scoringValue": "3 pts + 1 upset",
       "size": "Private leagues",
-      "sizeValue": "Up to 30"
+      "sizeValue": "Up to 100"
     },
     "popup": {
       "body": "Join the public Festive League, {{from}} to {{to}}. Make your picks, climb the table and bring your mates.",

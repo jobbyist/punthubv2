@@ -341,9 +341,10 @@ export const SUPERBRU_COMPARISON: ComparisonRow[] = [
   },
   {
     area: "Friends' leagues",
-    puntr: "Up to 3 Mini-Leagues of 30 members, WhatsApp invite, weekly PuntPoints bonus.",
+    puntr:
+      "Up to 10 Mini-Leagues of up to 100 members (from 19 Dec 2026), WhatsApp invite, weekly PuntPoints bonus, public PSL and Festive leagues that don't use a slot.",
     superbru: "Up to 10 pools per tournament, invite by link, open and public pools.",
-    edge: "superbru",
+    edge: "even",
   },
   {
     area: "Head-to-head",
@@ -419,7 +420,7 @@ export const OUTPERFORM_PLAYS: { title: string; detail: string }[] = [
   {
     title: "Raise Mini-League limits for office pools",
     detail:
-      "Compare 3 leagues of 30 members with Superbru's 10 pools: a higher cap for bigger groups removes a reason to stay.",
+      "Built 19 Dec 2026 (Phase 1): join 10 leagues, captain 5, 100 members a league, public leagues don't count. Announce with the office campaign on 5 Jan 2027; captain tools follow in January.",
   },
   {
     title: "Make 'bring your pool over' one tap",

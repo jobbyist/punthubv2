@@ -35,8 +35,8 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 19 December 2026 (version 2026-12-19-simple-score). Draft
-            pending attorney review.
+            <strong>Last Updated:</strong> 19 December 2026 (version 2026-12-19-league-limits).
+            Draft pending attorney review.
           </p>
 
           <Separator className="my-6" />
@@ -253,31 +253,38 @@ function Terms() {
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Mini-Leagues (from 14 December 2026): members aged 18 or over can start or join free,
-              private leagues of friends, up to 3 at a time, with up to 30 members each. A league
-              scores the picks its members already make: 3 points for each correct pick and 1 more
-              for a correct pick at odds of 2.50 or more, counting only picks made before kick-off.
-              Your league sees your username, avatar and league results, and your picks stay hidden
-              from it until kick-off. A captain can replace the invite link and remove members; you
-              can leave at any time. Leagues are for real members only (AI profiles cannot join),
-              have no entry fee, no prizes and no money, and are paused for accounts on a break. We
-              may remove a league or member for abuse, impersonation or more than one account.
-              [attorney review] Moving a pool (from 19 December 2026): a captain can bring a group
-              that already plays somewhere else by starting a Mini-League through &quot;Bring your
-              pool&quot;. Puntr records only the kind of place the pool ran before, the size the
-              captain expects and when it moved. It never copies members, points or anything else
-              from another platform and never asks for anyone&apos;s contact details: the captain
-              shares the link in their own group and each person joins themselves. A moved pool can
-              have up to 50 members, or up to 100 once Puntr raises its limit, and has no entry fee,
-              no prizes and no money. If you sign up from a league invite, you are added to that
-              league when sign-up finishes. [attorney review] Public leagues (from 19 December
-              2026): Puntr also runs public leagues that any member aged 18 or over can join, such
-              as the PSL Season League, which counts only Betway Premiership picks from 1 December
-              2026 to 31 May 2027. A public league has up to 2,000 members, does not count towards
-              your 3 leagues, and its ranked table (usernames, avatars, correct picks, accuracy and
-              points) is shown to anyone on its Puntr page, including visitors who are not signed
-              in. It has no entry fee, no prizes and no money. [attorney review] Simple score
-              leagues (from 8 January 2027): a captain can choose &quot;Simple score&quot; for a new
-              league, or switch a league to it before its first match kicks off, and choose 1 to 3
+              private leagues of friends. From 19 December 2026 you can be in up to 10 private
+              leagues at a time and captain up to 5, and a private league has up to 100 members
+              (before, 3 leagues of up to 30 members). Public leagues never count towards these
+              limits. We may change the limits, and the Mini-Leagues page shows the current ones; an
+              admin may set a bigger cap for a single league. You can start up to 3 leagues and join
+              up to 20 in any 24 hours. Weekly league PuntPoints are paid for your best 3 leagues of
+              the week (by league points) and for at most one league win a week. Leagues have no
+              entry fee and must not be used to collect money, run cash pools or settle side bets. A
+              league scores the picks its members already make: 3 points for each correct pick and 1
+              more for a correct pick at odds of 2.50 or more, counting only picks made before
+              kick-off. Your league sees your username, avatar and league results, and your picks
+              stay hidden from it until kick-off. A captain can replace the invite link and remove
+              members; you can leave at any time. Leagues are for real members only (AI profiles
+              cannot join), have no entry fee, no prizes and no money, and are paused for accounts
+              on a break. We may remove a league or member for abuse, impersonation or more than one
+              account. [attorney review] Moving a pool (from 19 December 2026): a captain can bring
+              a group that already plays somewhere else by starting a Mini-League through
+              &quot;Bring your pool&quot;. Puntr records only the kind of place the pool ran before,
+              the size the captain expects and when it moved. It never copies members, points or
+              anything else from another platform and never asks for anyone&apos;s contact details:
+              the captain shares the link in their own group and each person joins themselves. A
+              moved pool has the same limits as any Mini-League, and has no entry fee, no prizes and
+              no money. If you sign up from a league invite, you are added to that league when
+              sign-up finishes. [attorney review] Public leagues (from 19 December 2026): Puntr also
+              runs public leagues that any member aged 18 or over can join, such as the PSL Season
+              League, which counts only Betway Premiership picks from 1 December 2026 to 31 May
+              2027. A public league has up to 2,000 members, does not count towards your Mini-League
+              limits, and its ranked table (usernames, avatars, correct picks, accuracy and points)
+              is shown to anyone on its Puntr page, including visitors who are not signed in. It has
+              no entry fee, no prizes and no money. [attorney review] Simple score leagues (from 8
+              January 2027): a captain can choose &quot;Simple score&quot; for a new league, or
+              switch a league to it before its first match kicks off, and choose 1 to 3
               competitions. Members then guess the full-time score (after 90 minutes) of each match
               in those competitions: 3 points for the exact score, 2 for the right result and goal
               difference and 1 for the right result. A guess can be changed or cleared until

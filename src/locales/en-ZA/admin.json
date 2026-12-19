@@ -1363,7 +1363,20 @@
       "other": "somewhere else",
       "puntr": "Puntr"
     },
-    "raiseCap": "Raise cap to {{count}}"
+    "raiseCap": "Raise cap to {{count}}",
+    "limits": {
+      "title": "Mini-League limits",
+      "body": "Apply to every member straight away. Public leagues never count. Changes are logged in Release control.",
+      "memberships": "Leagues a member can be in",
+      "captained": "Leagues a member can captain",
+      "members": "Members in a new private league",
+      "bonus": "Leagues paid the weekly PuntPoints bonus",
+      "save": "Save limits",
+      "invalid": "Check the numbers: captain and bonus can't be more than leagues a member can be in, and leagues hold 2 to 2,000."
+    },
+    "nearFull": "Near full",
+    "capLabel": "Member cap",
+    "setCap": "Set cap"
   },
   "popups": {
     "title": "Pop-ups",
