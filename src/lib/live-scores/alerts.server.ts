@@ -14,6 +14,7 @@ import { emailLocale } from "@/lib/email/i18n";
 
 import {
   capRemaining,
+  alertCopyKeys,
   detectAlerts,
   sastDayStart,
   type LiveAlertEvent,
@@ -64,10 +65,16 @@ export async function runLiveAlerts(
   const { data: fx, error: fixtureError } = await client
     .from("fixtures")
     .select("id, home, away, kickoff_at")
-    .in("id", rows.map((r) => r.fixture_id));
+    .in(
+      "id",
+      rows.map((r) => r.fixture_id),
+    );
   if (fixtureError) throw fixtureError;
   const fixtures = new Map(
-    ((fx ?? []) as { id: string; home: string; away: string; kickoff_at: string }[]).map((f) => [f.id, f]),
+    ((fx ?? []) as { id: string; home: string; away: string; kickoff_at: string }[]).map((f) => [
+      f.id,
+      f,
+    ]),
   );
 
   const { data: stateRows } = await client
@@ -213,15 +220,16 @@ export async function runLiveAlerts(
         homeScore: e.home,
         awayScore: e.away,
         minute: e.minute ?? "",
+        team: e.scorer === "home" ? f.home : e.scorer === "away" ? f.away : "",
       };
-      const copy = e.kind === "full_time" ? "fullTime" : e.kind === "half_time" ? "halfTime" : e.kind;
+      const keys = alertCopyKeys(e);
       const { error: enqueueError } = await client.rpc("enqueue_personalized_notification", {
         p_user_id: userId,
         p_event_key: e.key,
         p_event_type: `live_${e.kind}`,
         p_category: "matchday",
-        p_title: t(`liveAlerts.${copy}Title`, values).slice(0, 140),
-        p_message: t(`liveAlerts.${copy}Body`, values).slice(0, 400),
+        p_title: t(keys.title, values).slice(0, 140),
+        p_message: t(keys.body, values).slice(0, 400),
         p_target_url: "/live-scores",
       });
       if (enqueueError) {

@@ -176,7 +176,7 @@ const PURPOSES: [string, string, string, string][] = [
   ],
 
   [
-    "Live goal and full-time alerts (optional, off by default)",
+    "Live match alerts: kick-off, goals, half-time and full time (optional, off by default)",
     "Your choice to receive them, the consent record for it, and which of your ungraded picks or followed teams a live match relates to (read only to decide whether to alert you). An alert carries the match, a live score and minute: no private account or betting data. A push service delivers it, as with other push notifications. At most 6 a day, and your quiet hours apply.",
     "Your explicit consent, recorded when you switch it on in Account settings. You can withdraw it there at any time.",
     "The consent record is kept as proof of your choice. The alert is kept in your notifications like other service notices [attorney review]. Live scores are third-party, unofficial and never decide a result.",
