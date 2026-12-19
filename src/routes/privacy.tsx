@@ -291,6 +291,12 @@ const PURPOSES: [string, string, string, string][] = [
     "Download record 90 days; the new-volume choice up to 12 months from when you gave it, or until you withdraw; deletion on request",
   ],
   [
+    "NO PUNT INTENDED. email list",
+    "Email address, the box you ticked (an email when a new volume is out, and separately, if you tick it, Puntr news and offers), where you signed up (an issue, the magazine page or the PDF form), the first issue, the time and the privacy notice version shown. You confirm you are 18 or older. Signed-in members turn on Puntr emails through their own account consent instead, recorded as from the magazine",
+    "Your consent (both boxes start unticked; withdraw any time with the unsubscribe link in any email, in Account privacy, or by contacting us)",
+    "Until you withdraw; deletion on request [attorney review]",
+  ],
+  [
     "NO PUNT INTENDED. comments and reactions",
     "Your comment or reaction, the issue, the time, and your public username or display name shown beside it. Admins can hide or remove a comment",
     "Your request (posting it) and our legitimate interest in moderating the community",
@@ -334,7 +340,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-npi-magazine; live
+          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-npi-subscribe; live
           alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
         </p>
 

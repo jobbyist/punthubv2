@@ -23,7 +23,15 @@ export const NPI_REACTIONS = [
 type Reaction = (typeof NPI_REACTIONS)[number]["value"];
 type Row = { id: string; user_id: string; reaction: Reaction };
 
-export function NpiReactions({ issueId, volume }: { issueId: string; volume: number }) {
+export function NpiReactions({
+  issueId,
+  volume,
+  slug,
+}: {
+  issueId: string;
+  volume: number;
+  slug: string;
+}) {
   const { t } = useTranslation("common");
   const { profile, isSignedIn } = useSession();
   const [rows, setRows] = useState<Row[]>([]);
@@ -68,7 +76,7 @@ export function NpiReactions({ issueId, volume }: { issueId: string; volume: num
               reaction: value,
             });
     if (res.error) toast.error(t("npi.mag.react.failed"));
-    else trackEvent("npi_reacted", { volume, reaction: value });
+    else trackEvent("npi_reacted", { volume, slug, action: value });
     await load();
     setBusy(false);
   }
@@ -111,11 +119,13 @@ export function NpiShare({
   text,
   url,
   volume,
+  slug,
 }: {
   title: string;
   text: string;
   url: string;
   volume: number;
+  slug: string;
 }) {
   const { t } = useTranslation("common");
   const [native, setNative] = useState(false);
@@ -124,7 +134,7 @@ export function NpiShare({
     [],
   );
   const enc = encodeURIComponent;
-  const shared = (channel: string) => trackEvent("npi_shared", { volume, channel });
+  const shared = (channel: string) => trackEvent("npi_shared", { volume, slug, channel });
   const links: [string, string, string][] = [
     ["whatsapp", t("npi.mag.share.whatsapp"), `https://wa.me/?text=${enc(`${title} ${url}`)}`],
     ["x", t("npi.mag.share.x"), `https://x.com/intent/tweet?text=${enc(title)}&url=${enc(url)}`],

@@ -40,7 +40,15 @@ function when(value: string): string {
 }
 
 /** Comments on an issue: members post and reply one level deep; admins moderate in Admin > NO PUNT INTENDED. */
-export function NpiComments({ issueId, volume }: { issueId: string; volume: number }) {
+export function NpiComments({
+  issueId,
+  volume,
+  slug,
+}: {
+  issueId: string;
+  volume: number;
+  slug: string;
+}) {
   const { t } = useTranslation("common");
   const { isSignedIn, profile } = useSession();
   const [items, setItems] = useState<Comment[]>([]);
@@ -106,7 +114,7 @@ export function NpiComments({ issueId, volume }: { issueId: string; volume: numb
       );
       return false;
     }
-    trackEvent("npi_comment_posted", { volume, reply: Boolean(parentId) });
+    trackEvent("npi_comment_posted", { volume, slug, kind: parentId ? "reply" : "comment" });
     await load();
     return true;
   }

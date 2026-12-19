@@ -84,7 +84,11 @@ export function ListenPlayer({
           setState("idle");
           setIndex(0);
           onSection?.(null);
-          trackEvent("npi_listen_finished", { volume: issue.volume, mode: "device" });
+          trackEvent("npi_listen_finished", {
+            volume: issue.volume,
+            slug: issue.slug,
+            kind: "device",
+          });
           return;
         }
         setIndex(i);
@@ -103,7 +107,7 @@ export function ListenPlayer({
       };
       say(start);
     },
-    [parts, onSection, issue.volume],
+    [parts, onSection, issue.volume, issue.slug],
   );
 
   function play() {
@@ -120,7 +124,7 @@ export function ListenPlayer({
       setState("playing");
       return;
     }
-    trackEvent("npi_listen_started", { volume: issue.volume, mode: "device" });
+    trackEvent("npi_listen_started", { volume: issue.volume, slug: issue.slug, kind: "device" });
     setState("playing");
     speakFrom(index, speed);
   }
@@ -239,12 +243,20 @@ export function ListenPlayer({
           className="mt-3 w-full"
           onPlay={() => {
             setState("playing");
-            trackEvent("npi_listen_started", { volume: issue.volume, mode: "narrated" });
+            trackEvent("npi_listen_started", {
+              volume: issue.volume,
+              slug: issue.slug,
+              kind: "narrated",
+            });
           }}
           onPause={() => setState((s) => (s === "playing" ? "paused" : s))}
           onEnded={() => {
             setState("idle");
-            trackEvent("npi_listen_finished", { volume: issue.volume, mode: "narrated" });
+            trackEvent("npi_listen_finished", {
+              volume: issue.volume,
+              slug: issue.slug,
+              kind: "narrated",
+            });
           }}
         />
       ) : (

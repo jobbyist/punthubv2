@@ -1,4 +1,5 @@
 import { miniLeaguesIsNew } from "@/lib/mini-leagues-new";
+import { npiIsNew } from "@/lib/npi-new";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -15,6 +16,7 @@ import {
   PenLine,
   Star,
   Medal,
+  BookOpen,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -40,6 +42,7 @@ const sideNav = [
   { key: "standings", to: "/tables", icon: ListOrdered },
   { key: "duels", to: "/duels", icon: Swords },
   { key: "leagues", to: "/leagues", icon: Medal },
+  { key: "npi", to: "/no-punt-intended", icon: BookOpen },
   { key: "tipsterSupport", to: "/tipster-support", icon: HeartHandshake },
   { key: "slips", to: "/slips", icon: ReceiptText },
   { key: "puntPoints", to: "/puntpoints", icon: Star },
@@ -94,6 +97,11 @@ function LeftRail() {
           >
             <Icon className="size-[18px] shrink-0 text-muted-foreground transition-transform group-hover:scale-110 group-hover:text-primary" />
             {!collapsed && <span className="flex-1">{t(`side.${key}`)}</span>}
+            {!collapsed && key === "npi" && npiIsNew() && (
+              <span className="bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
+                {t("side.new")}
+              </span>
+            )}
             {!collapsed && key === "leagues" && miniLeaguesIsNew() && (
               <span className="bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
                 {t("side.new")}

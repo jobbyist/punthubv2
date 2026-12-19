@@ -10,6 +10,8 @@ import { Button } from "@/components/ui/button";
 import { headT } from "@/lib/i18n/head";
 import { NPI_PILLARS, NPI_VOL1_AT } from "@/lib/npi";
 import { fetchLiveIssues } from "@/lib/npi-magazine";
+import { NpiSubscribe } from "@/components/npi/npi-subscribe";
+import { trackEvent } from "@/lib/analytics";
 
 export const Route = createFileRoute("/no-punt-intended/")({
   loader: async () => ({ issues: await fetchLiveIssues(60).catch(() => []) }),
@@ -125,6 +127,7 @@ function NoPuntIntendedPage() {
                   <Link
                     to="/no-punt-intended/$slug"
                     params={{ slug: i.slug }}
+                    onClick={() => trackEvent("npi_archive_clicked", { slug: i.slug })}
                     className="group block border border-border bg-card hover:border-primary"
                   >
                     <img
@@ -149,6 +152,8 @@ function NoPuntIntendedPage() {
             </ul>
           </section>
         )}
+
+        {latest && <NpiSubscribe slug={null} source="landing" className="mt-6" />}
 
         <section className="mt-6" aria-labelledby="npi-pillars">
           <h2 id="npi-pillars" className="text-xl font-extrabold">

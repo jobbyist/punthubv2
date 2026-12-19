@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 
+import { NpiFeatureCard } from "@/components/npi/npi-feature-card";
 import { parseInline } from "@/lib/newsroom-inline";
 import type { NpiBlock } from "@/lib/npi-issue";
 import { cn } from "@/lib/utils";
@@ -35,7 +36,16 @@ const TONE: Record<"key" | "myth" | "try" | "care", string> = {
   care: "border-primary bg-primary/[0.06]",
 };
 
-export function NpiBlockView({ block }: { block: NpiBlock }) {
+export function NpiBlockView({
+  block,
+  slug = "",
+  position = "",
+}: {
+  block: NpiBlock;
+  /** The issue and the spot in it, for the feature cards' click events. */
+  slug?: string;
+  position?: string;
+}) {
   const { t } = useTranslation("common");
   switch (block.type) {
     case "p":
@@ -145,6 +155,10 @@ export function NpiBlockView({ block }: { block: NpiBlock }) {
             className="h-auto w-full border border-border"
           />
         </figure>
+      );
+    case "feature":
+      return (
+        <NpiFeatureCard feature={block.feature} text={block.text} slug={slug} position={position} />
       );
   }
 }

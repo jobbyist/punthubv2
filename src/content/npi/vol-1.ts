@@ -101,6 +101,11 @@ export const VOL_1: NpiIssue = {
           ],
         },
         {
+          type: "feature",
+          feature: "tools",
+          text: "Want a second opinion on a match before you work out the chances? Ask PUNT AI, or turn a slip into tracked picks, in the Puntr toolkit.",
+        },
+        {
           type: "callout",
           tone: "key",
           title: "Three shortcuts worth remembering",
@@ -211,6 +216,11 @@ export const VOL_1: NpiIssue = {
             "After the final whistle, note who was closer. Over a season, your record tells you more than any single result.",
           ],
         },
+        {
+          type: "feature",
+          feature: "matchday",
+          text: "Write down your chance, then make your pick. It locks at kick-off, and your record shows how often your reads are right.",
+        },
       ],
     },
     {
@@ -241,6 +251,11 @@ export const VOL_1: NpiIssue = {
             ["3", "6.86", "8.00", "14%"],
             ["5", "24.76", "32.00", "23%"],
           ],
+        },
+        {
+          type: "feature",
+          feature: "slips",
+          text: "Paste a multi from your bookmaker and track every leg as a Puntr pick, so you see exactly which leg let it down.",
         },
         {
           type: "p",

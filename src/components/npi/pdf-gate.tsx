@@ -14,10 +14,12 @@ import { requestNpiPdf } from "@/lib/npi-magazine.functions";
 export function NpiPdfGate({
   issueId,
   volume,
+  slug,
   id = "download",
 }: {
   issueId: string;
   volume: number;
+  slug: string;
   id?: string;
 }) {
   const { t } = useTranslation("common");
@@ -26,6 +28,7 @@ export function NpiPdfGate({
   const [email, setEmail] = useState(user?.email ?? "");
   const [adult, setAdult] = useState(false);
   const [alerts, setAlerts] = useState(false);
+  const [marketing, setMarketing] = useState(false);
   const [website, setWebsite] = useState("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -40,11 +43,23 @@ export function NpiPdfGate({
     setBusy(true);
     setMsg(null);
     try {
-      const r = await requestNpiPdf({ data: { issueId, email, adult, alerts, website } });
+      const r = await requestNpiPdf({
+        data: { issueId, email, adult, alerts, marketing, website },
+      });
       if (r.ok) {
         setLink(r.url);
         setMsg({ ok: true, text: t("npi.mag.pdf.ready") });
-        trackEvent("npi_pdf_downloaded", { volume, alerts });
+        trackEvent("npi_pdf_downloaded", {
+          volume,
+          slug,
+          kind: alerts ? "with_alerts" : "pdf_only",
+        });
+        if (alerts || marketing)
+          trackEvent("npi_subscribed", {
+            slug,
+            source: "pdf",
+            kind: marketing ? "weekly_and_marketing" : "weekly",
+          });
         window.location.assign(r.url);
       } else setMsg({ ok: false, text: t(`npi.mag.pdf.error.${r.code}`) });
     } catch {
@@ -117,6 +132,15 @@ export function NpiPdfGate({
             className="mt-1 size-4 accent-[var(--color-primary)]"
           />
           <span>{t("npi.mag.pdf.alerts")}</span>
+        </label>
+        <label className="flex items-start gap-2 text-sm">
+          <input
+            type="checkbox"
+            checked={marketing}
+            onChange={(e) => setMarketing(e.target.checked)}
+            className="mt-1 size-4 accent-[var(--color-primary)]"
+          />
+          <span>{t("npi.mag.subscribe.marketing")}</span>
         </label>
         <p className="text-xs leading-relaxed text-muted-foreground">
           {t("npi.mag.pdf.privacy")}{" "}
