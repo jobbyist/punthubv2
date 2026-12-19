@@ -88,6 +88,8 @@ export interface TablesStore {
    */
   verifiedMatches?(competition: string, since?: string): Promise<CompletedMatchEvidence[]>;
   currentStandings(key: CompetitionKey, season: string): Promise<StandingRow[]>;
+  /** When the current table for this season was published (ISO time), or null when there is none. */
+  standingsPublishedAt?(key: CompetitionKey, season: string): Promise<string | null>;
   replaceStandings(input: {
     key: CompetitionKey;
     competition: string;
@@ -1132,7 +1134,10 @@ async function syncStandingsFromFeed(
         (m) => (m.kickoffAt ?? m.matchDate) >= seasonStart,
       )
     : [];
-  const check = crossCheckFeedTable({ feed: rows, previous, matches, knownTeams: known });
+  const previousAt = previous.length && deps.store.standingsPublishedAt
+    ? await deps.store.standingsPublishedAt(key, season).catch(() => null)
+    : null;
+  const check = crossCheckFeedTable({ feed: rows, previous, matches, knownTeams: known, previousAt });
   if (!check.ok) return { ok: false, reason: `feed_check_${check.reason ?? "failed"}` };
   const n = await deps.store.replaceStandings({
     key,
