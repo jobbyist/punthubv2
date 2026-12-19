@@ -45,6 +45,23 @@ export const Route = createFileRoute("/l/$code")({
         { name: "description", content: t("invite.metaDescription") },
         { property: "og:title", content: title },
         { property: "og:description", content: t("invite.metaDescription") },
+        // The pool's own card as the WhatsApp link preview (see /api/og/league/$code).
+        ...(loaderData
+          ? [
+              {
+                property: "og:image",
+                content: `https://puntr.co.za/api/og/league/${loaderData.code}`,
+              },
+              { property: "og:image:width", content: "1200" },
+              { property: "og:image:height", content: "630" },
+              { property: "og:image:alt", content: title },
+              { name: "twitter:card", content: "summary_large_image" },
+              {
+                name: "twitter:image",
+                content: `https://puntr.co.za/api/og/league/${loaderData.code}`,
+              },
+            ]
+          : []),
         { name: "robots", content: "noindex" },
       ],
     };

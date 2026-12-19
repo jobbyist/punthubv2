@@ -21,12 +21,22 @@ import { coverSrc } from "@/lib/newsroom-layout";
 const STEP = 5;
 
 export const Route = createFileRoute("/newsroom/")({
-  validateSearch: (search: Record<string, unknown>): { category?: NewsroomCategory } =>
-    isCategory(search["category"]) ? { category: search["category"] } : {},
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { category?: NewsroomCategory; page?: number } => {
+    const page = Number(search["page"]);
+    return {
+      ...(isCategory(search["category"]) ? { category: search["category"] } : {}),
+      ...(Number.isInteger(page) && page > 1 && page <= 100 ? { page } : {}),
+    };
+  },
   loader: async () => ({ articles: await fetchPublished({}).catch(() => null) }),
   head: ({ match, loaderData }) => {
     const t = headT(match.context.locale, "newsroom");
     const articles = loaderData?.articles ?? [];
+    // "Show more" is a real link (?page=2, 3, ...), so search engines reach every article from the Newsroom.
+    const page = match.search.page ?? 1;
+    const canonical = `https://puntr.co.za/newsroom${page > 1 ? `?page=${page}` : ""}`;
     return {
       scripts: [
         {
@@ -38,7 +48,7 @@ export const Route = createFileRoute("/newsroom/")({
             url: "https://puntr.co.za/newsroom",
             description: t("meta.description"),
             publisher: { "@type": "Organization", name: "Puntr", url: "https://puntr.co.za/" },
-            hasPart: articles.map((a) => ({
+            hasPart: articles.slice(0, page * STEP).map((a) => ({
               "@type": "NewsArticle",
               headline: a.title,
               url: `https://puntr.co.za/newsroom/${a.slug}`,
@@ -48,7 +58,15 @@ export const Route = createFileRoute("/newsroom/")({
           }),
         },
       ],
-      links: [{ rel: "canonical", href: "https://puntr.co.za/newsroom" }],
+      links: [
+        { rel: "canonical", href: canonical },
+        {
+          rel: "alternate",
+          type: "application/rss+xml",
+          title: "Puntr Newsroom",
+          href: "https://puntr.co.za/newsroom/rss.xml",
+        },
+      ],
       meta: [
         { title: t("meta.title") },
         { name: "description", content: t("meta.description") },
@@ -93,7 +111,7 @@ function Cover({
 
 function Newsroom() {
   const { t } = useTranslation("newsroom");
-  const { category } = Route.useSearch();
+  const { category, page } = Route.useSearch();
   const navigate = Route.useNavigate();
   const { articles } = Route.useLoaderData();
   const failed = articles === null;
@@ -105,8 +123,8 @@ function Newsroom() {
     analytics.newsroomViewed();
   }, []);
 
-  const [limit, setLimit] = useState(STEP);
-  useEffect(() => setLimit(STEP), [category]);
+  const [limit, setLimit] = useState(STEP * (page ?? 1));
+  useEffect(() => setLimit(STEP * (page ?? 1)), [category, page]);
 
   const [featured, ...restAll] = data;
   // The featured story counts as one of the five.
@@ -233,13 +251,15 @@ function Newsroom() {
 
         {remaining > 0 && (
           <div className="mt-8 flex flex-col items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setLimit((l) => l + STEP)}
+            <Link
+              to="/newsroom"
+              search={{ ...(category ? { category } : {}), page: Math.floor(limit / STEP) + 1 }}
+              replace
+              resetScroll={false}
               className="border border-border px-5 py-2.5 text-sm font-semibold transition-colors hover:border-primary hover:text-primary"
             >
               {t("showMore", { count: Math.min(STEP, remaining) })}
-            </button>
+            </Link>
             <p className="text-xs text-muted-foreground tnum">
               {t("showing", { shown: limit, total: data.length })}
             </p>

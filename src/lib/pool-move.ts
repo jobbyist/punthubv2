@@ -32,7 +32,8 @@ export type PoolCompetitionKey = (typeof POOL_COMPETITIONS)[number]["key"];
 
 /** WhatsApp messages a captain can send. Copy in the `pools` namespace under `message.<kind>`. */
 export const POOL_MESSAGES = ["move", "nudge", "description"] as const;
-export type PoolMessage = (typeof POOL_MESSAGES)[number];
+/** Where an invite link was shared from, for `utm_content`: a WhatsApp message or the captain's QR code. */
+export type PoolMessage = (typeof POOL_MESSAGES)[number] | "qr";
 
 /** Error suffixes under `pools:errors.`. `leagues` errors cover the shared checks. */
 export const POOL_ERROR_KEYS = ["origin", "size", "name", "weekly", "generic"] as const;

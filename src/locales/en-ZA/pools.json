@@ -92,7 +92,11 @@
     "nudgeBody": "Send a quick reminder in the group. It goes from your phone, and Puntr messages nobody.",
     "nudgeCta": "Send a reminder on WhatsApp",
     "another": "Run another group somewhere else? Bring it over too.",
-    "anotherCta": "Bring another pool"
+    "anotherCta": "Bring another pool",
+    "qrTitle": "Scan to join",
+    "qrBody": "Show this on your screen or print it for the office kitchen. Anyone 18+ can scan it to join the pool.",
+    "qrDownload": "Download QR code",
+    "qrAlt": "QR code to join {{name}} on Puntr"
   },
   "invite": {
     "kicker": "Your pool has moved to Puntr",

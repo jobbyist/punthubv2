@@ -1,6 +1,6 @@
 -- Bigger Mini-Leagues, Phase 1: keep published copy true, and draft the Mon 5 Jan 2027 release.
 --
--- 1. The two published articles that state the old limits ("up to 3 leagues, with up to 30 members") are corrected
+-- 1. The published articles that state the old limits (and the scheduled pool-move article) ("up to 3 leagues, with up to 30 members") are corrected
 --    in place, because the new limits apply as soon as 20261219160000_mini_league_limits.sql runs.
 -- 2. DRAFTS ONLY for the release: do not publish the article, create the pop-up or send the email until the owner
 --    approves the screenshots. When approved: set the article to PUBLISHED with published_at
@@ -25,6 +25,17 @@ update public.newsroom_articles
        updated_at = now()
  where slug = 'guide-to-puntr'
    and body like '%You can be in up to 3 leagues of up to 30 members.%';
+
+-- The scheduled "Bring your pool over" article (21 Dec) said moved pools hold 30 or 50; they now get 100 like any league.
+update public.newsroom_articles
+   set body = replace(replace(body,
+         'pools hold up to 30 or 50 members',
+         'pools hold up to 100 members'),
+         'Most pools hold up to 30 members, and bigger pools up to 50. For 51 to 100 people, Puntr''s team raises the limit after you move.',
+         'A moved pool holds up to 100 members, the same as any Mini-League. For a bigger group, let Puntr know after you move and our team can raise the limit.'),
+       updated_at = now()
+ where slug = 'bring-your-pool-over'
+   and body like '%Most pools hold up to 30 members, and bigger pools up to 50.%';
 
 insert into public.newsroom_articles
   (slug, title, excerpt, body, cover_image_url, og_image_url, category, status, seo_title, seo_description)

@@ -30,6 +30,7 @@ import { Route as JoinRouteImport } from './routes/join'
 import { Route as LeaderboardRouteImport } from './routes/leaderboard'
 import { Route as LeaderboardsRouteImport } from './routes/leaderboards'
 import { Route as LiveScoresRouteImport } from './routes/live-scores'
+import { Route as NewsSitemapDotxmlRouteImport } from './routes/news-sitemap[.]xml'
 import { Route as NoPuntIntendedRouteImport } from './routes/no-punt-intended'
 import { Route as PartnerRouteImport } from './routes/partner'
 import { Route as PoolsRouteImport } from './routes/pools'
@@ -84,6 +85,7 @@ import { Route as LeaguesLeagueIdRouteImport } from './routes/leagues.$leagueId'
 import { Route as MatchFixtureIdRouteImport } from './routes/match.$fixtureId'
 import { Route as NewsroomIndexRouteImport } from './routes/newsroom.index'
 import { Route as NewsroomSlugRouteImport } from './routes/newsroom.$slug'
+import { Route as NewsroomRssDotxmlRouteImport } from './routes/newsroom.rss[.]xml'
 import { Route as PartnersDashboardRouteImport } from './routes/partners.dashboard'
 import { Route as PrivacyRequestRouteImport } from './routes/privacy_.request'
 import { Route as SportsSportRouteImport } from './routes/sports.$sport'
@@ -135,6 +137,7 @@ import { Route as ApiCronTeamBadgesRouteImport } from './routes/api.cron.team-ba
 import { Route as ApiNewsroomCoverSlugRouteImport } from './routes/api.newsroom-cover.$slug'
 import { Route as ApiPartnerIngestRouteImport } from './routes/api.partner.ingest'
 import { Route as ApiPayfastItnRouteImport } from './routes/api.payfast.itn'
+import { Route as ApiOgLeagueCodeRouteImport } from './routes/api.og.league.$code'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -239,6 +242,11 @@ const LeaderboardsRoute = LeaderboardsRouteImport.update({
 const LiveScoresRoute = LiveScoresRouteImport.update({
   id: '/live-scores',
   path: '/live-scores',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsSitemapDotxmlRoute = NewsSitemapDotxmlRouteImport.update({
+  id: '/news-sitemap.xml',
+  path: '/news-sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NoPuntIntendedRoute = NoPuntIntendedRouteImport.update({
@@ -511,6 +519,11 @@ const NewsroomSlugRoute = NewsroomSlugRouteImport.update({
   path: '/newsroom/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsroomRssDotxmlRoute = NewsroomRssDotxmlRouteImport.update({
+  id: '/newsroom/rss.xml',
+  path: '/newsroom/rss.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PartnersDashboardRoute = PartnersDashboardRouteImport.update({
   id: '/partners/dashboard',
   path: '/partners/dashboard',
@@ -776,6 +789,11 @@ const ApiPayfastItnRoute = ApiPayfastItnRouteImport.update({
   path: '/api/payfast/itn',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiOgLeagueCodeRoute = ApiOgLeagueCodeRouteImport.update({
+  id: '/api/og/league/$code',
+  path: '/api/og/league/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -799,6 +817,7 @@ export interface FileRoutesByFullPath {
   '/leaderboard': typeof LeaderboardRoute
   '/leaderboards': typeof LeaderboardsRoute
   '/live-scores': typeof LiveScoresRoute
+  '/news-sitemap.xml': typeof NewsSitemapDotxmlRoute
   '/no-punt-intended': typeof NoPuntIntendedRoute
   '/partner': typeof PartnerRoute
   '/pools': typeof PoolsRoute
@@ -847,6 +866,7 @@ export interface FileRoutesByFullPath {
   '/leagues/$leagueId': typeof LeaguesLeagueIdRoute
   '/match/$fixtureId': typeof MatchFixtureIdRoute
   '/newsroom/$slug': typeof NewsroomSlugRoute
+  '/newsroom/rss.xml': typeof NewsroomRssDotxmlRoute
   '/partners/dashboard': typeof PartnersDashboardRoute
   '/privacy/request': typeof PrivacyRequestRoute
   '/sports/$sport': typeof SportsSportRoute
@@ -904,6 +924,7 @@ export interface FileRoutesByFullPath {
   '/api/newsroom-cover/$slug': typeof ApiNewsroomCoverSlugRoute
   '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
+  '/api/og/league/$code': typeof ApiOgLeagueCodeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -927,6 +948,7 @@ export interface FileRoutesByTo {
   '/leaderboard': typeof LeaderboardRoute
   '/leaderboards': typeof LeaderboardsRoute
   '/live-scores': typeof LiveScoresRoute
+  '/news-sitemap.xml': typeof NewsSitemapDotxmlRoute
   '/no-punt-intended': typeof NoPuntIntendedRoute
   '/partner': typeof PartnerRoute
   '/pools': typeof PoolsRoute
@@ -975,6 +997,7 @@ export interface FileRoutesByTo {
   '/leagues/$leagueId': typeof LeaguesLeagueIdRoute
   '/match/$fixtureId': typeof MatchFixtureIdRoute
   '/newsroom/$slug': typeof NewsroomSlugRoute
+  '/newsroom/rss.xml': typeof NewsroomRssDotxmlRoute
   '/partners/dashboard': typeof PartnersDashboardRoute
   '/privacy/request': typeof PrivacyRequestRoute
   '/sports/$sport': typeof SportsSportRoute
@@ -1032,6 +1055,7 @@ export interface FileRoutesByTo {
   '/api/newsroom-cover/$slug': typeof ApiNewsroomCoverSlugRoute
   '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
+  '/api/og/league/$code': typeof ApiOgLeagueCodeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -1056,6 +1080,7 @@ export interface FileRoutesById {
   '/leaderboard': typeof LeaderboardRoute
   '/leaderboards': typeof LeaderboardsRoute
   '/live-scores': typeof LiveScoresRoute
+  '/news-sitemap.xml': typeof NewsSitemapDotxmlRoute
   '/no-punt-intended': typeof NoPuntIntendedRoute
   '/partner': typeof PartnerRoute
   '/pools': typeof PoolsRoute
@@ -1104,6 +1129,7 @@ export interface FileRoutesById {
   '/leagues/$leagueId': typeof LeaguesLeagueIdRoute
   '/match/$fixtureId': typeof MatchFixtureIdRoute
   '/newsroom/$slug': typeof NewsroomSlugRoute
+  '/newsroom/rss.xml': typeof NewsroomRssDotxmlRoute
   '/partners/dashboard': typeof PartnersDashboardRoute
   '/privacy_/request': typeof PrivacyRequestRoute
   '/sports/$sport': typeof SportsSportRoute
@@ -1161,6 +1187,7 @@ export interface FileRoutesById {
   '/api/newsroom-cover/$slug': typeof ApiNewsroomCoverSlugRoute
   '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
+  '/api/og/league/$code': typeof ApiOgLeagueCodeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -1186,6 +1213,7 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/leaderboards'
     | '/live-scores'
+    | '/news-sitemap.xml'
     | '/no-punt-intended'
     | '/partner'
     | '/pools'
@@ -1234,6 +1262,7 @@ export interface FileRouteTypes {
     | '/leagues/$leagueId'
     | '/match/$fixtureId'
     | '/newsroom/$slug'
+    | '/newsroom/rss.xml'
     | '/partners/dashboard'
     | '/privacy/request'
     | '/sports/$sport'
@@ -1291,6 +1320,7 @@ export interface FileRouteTypes {
     | '/api/newsroom-cover/$slug'
     | '/api/partner/ingest'
     | '/api/payfast/itn'
+    | '/api/og/league/$code'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -1314,6 +1344,7 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/leaderboards'
     | '/live-scores'
+    | '/news-sitemap.xml'
     | '/no-punt-intended'
     | '/partner'
     | '/pools'
@@ -1362,6 +1393,7 @@ export interface FileRouteTypes {
     | '/leagues/$leagueId'
     | '/match/$fixtureId'
     | '/newsroom/$slug'
+    | '/newsroom/rss.xml'
     | '/partners/dashboard'
     | '/privacy/request'
     | '/sports/$sport'
@@ -1419,6 +1451,7 @@ export interface FileRouteTypes {
     | '/api/newsroom-cover/$slug'
     | '/api/partner/ingest'
     | '/api/payfast/itn'
+    | '/api/og/league/$code'
   id:
     | '__root__'
     | '/'
@@ -1442,6 +1475,7 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/leaderboards'
     | '/live-scores'
+    | '/news-sitemap.xml'
     | '/no-punt-intended'
     | '/partner'
     | '/pools'
@@ -1490,6 +1524,7 @@ export interface FileRouteTypes {
     | '/leagues/$leagueId'
     | '/match/$fixtureId'
     | '/newsroom/$slug'
+    | '/newsroom/rss.xml'
     | '/partners/dashboard'
     | '/privacy_/request'
     | '/sports/$sport'
@@ -1547,6 +1582,7 @@ export interface FileRouteTypes {
     | '/api/newsroom-cover/$slug'
     | '/api/partner/ingest'
     | '/api/payfast/itn'
+    | '/api/og/league/$code'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1571,6 +1607,7 @@ export interface RootRouteChildren {
   LeaderboardRoute: typeof LeaderboardRoute
   LeaderboardsRoute: typeof LeaderboardsRoute
   LiveScoresRoute: typeof LiveScoresRoute
+  NewsSitemapDotxmlRoute: typeof NewsSitemapDotxmlRoute
   NoPuntIntendedRoute: typeof NoPuntIntendedRoute
   PartnerRoute: typeof PartnerRoute
   PoolsRoute: typeof PoolsRoute
@@ -1619,6 +1656,7 @@ export interface RootRouteChildren {
   LeaguesLeagueIdRoute: typeof LeaguesLeagueIdRoute
   MatchFixtureIdRoute: typeof MatchFixtureIdRoute
   NewsroomSlugRoute: typeof NewsroomSlugRoute
+  NewsroomRssDotxmlRoute: typeof NewsroomRssDotxmlRoute
   PartnersDashboardRoute: typeof PartnersDashboardRoute
   PrivacyRequestRoute: typeof PrivacyRequestRoute
   SportsSportRoute: typeof SportsSportRoute
@@ -1675,6 +1713,7 @@ export interface RootRouteChildren {
   ApiNewsroomCoverSlugRoute: typeof ApiNewsroomCoverSlugRoute
   ApiPartnerIngestRoute: typeof ApiPartnerIngestRoute
   ApiPayfastItnRoute: typeof ApiPayfastItnRoute
+  ApiOgLeagueCodeRoute: typeof ApiOgLeagueCodeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1824,6 +1863,13 @@ declare module '@tanstack/react-router' {
       path: '/live-scores'
       fullPath: '/live-scores'
       preLoaderRoute: typeof LiveScoresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news-sitemap.xml': {
+      id: '/news-sitemap.xml'
+      path: '/news-sitemap.xml'
+      fullPath: '/news-sitemap.xml'
+      preLoaderRoute: typeof NewsSitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/no-punt-intended': {
@@ -2204,6 +2250,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsroomSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/newsroom/rss.xml': {
+      id: '/newsroom/rss.xml'
+      path: '/newsroom/rss.xml'
+      fullPath: '/newsroom/rss.xml'
+      preLoaderRoute: typeof NewsroomRssDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/partners/dashboard': {
       id: '/partners/dashboard'
       path: '/partners/dashboard'
@@ -2561,6 +2614,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPayfastItnRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/og/league/$code': {
+      id: '/api/og/league/$code'
+      path: '/api/og/league/$code'
+      fullPath: '/api/og/league/$code'
+      preLoaderRoute: typeof ApiOgLeagueCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -2598,6 +2658,7 @@ const rootRouteChildren: RootRouteChildren = {
   LeaderboardRoute: LeaderboardRoute,
   LeaderboardsRoute: LeaderboardsRoute,
   LiveScoresRoute: LiveScoresRoute,
+  NewsSitemapDotxmlRoute: NewsSitemapDotxmlRoute,
   NoPuntIntendedRoute: NoPuntIntendedRoute,
   PartnerRoute: PartnerRoute,
   PoolsRoute: PoolsRoute,
@@ -2646,6 +2707,7 @@ const rootRouteChildren: RootRouteChildren = {
   LeaguesLeagueIdRoute: LeaguesLeagueIdRoute,
   MatchFixtureIdRoute: MatchFixtureIdRoute,
   NewsroomSlugRoute: NewsroomSlugRoute,
+  NewsroomRssDotxmlRoute: NewsroomRssDotxmlRoute,
   PartnersDashboardRoute: PartnersDashboardRoute,
   PrivacyRequestRoute: PrivacyRequestRoute,
   SportsSportRoute: SportsSportRoute,
@@ -2703,6 +2765,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiNewsroomCoverSlugRoute: ApiNewsroomCoverSlugRoute,
   ApiPartnerIngestRoute: ApiPartnerIngestRoute,
   ApiPayfastItnRoute: ApiPayfastItnRoute,
+  ApiOgLeagueCodeRoute: ApiOgLeagueCodeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
