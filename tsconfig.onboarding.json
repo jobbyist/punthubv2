@@ -40,6 +40,9 @@
     "src/components/notification-preferences.tsx",
     "src/components/push-notification-settings.tsx",
     "src/lib/notification-settings.ts",
-    "src/lib/home-matchday.ts"
+    "src/lib/home-matchday.ts",
+    "src/lib/member-follows.ts",
+    "src/components/follow-button.tsx",
+    "src/components/discover/discover-following.tsx"
   ]
 }
