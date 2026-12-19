@@ -1,3 +1,9 @@
+## 19 December 2026 — Images between Newsroom sections; December roundup scheduled
+
+- Newsroom article bodies can carry images between sections: a block that is only `![alt text](/newsroom/<file>.png)` renders as a full-width image (same-origin `.png`, `.jpg` or `.webp` only; anything else stays as text). Ads never sit straight under an article image. Owner rule (19 Dec 2026), recorded in CLAUDE.md: every Newsroom article carries images between its sections.
+- "What's new in Puntr - December 2026" (slug `whats-new-in-puntr-december-2026`, Product development, cover `public/newsroom/whats-new-december-2026.png`) with five section images, scheduled for 20 Dec 2026 12:00 SAST with a 14-day pop-up. Migration `20261219110000_whats_new_december_2026.sql` (apply after deploy). The member email stays a draft until the owner approves it.
+- No legal copy changed: nothing new is collected, stored or sent, and images are served from puntr.co.za.
+
 ## 19 December 2026 — Festive League dates shown in South African time
 
 - The Festive League starts at 00:00 SAST on 26 December (stored as 25 Dec 22:00 UTC). The homepage Mini-Leagues card and the Festive League pop-up formatted that date in the visitor's own time zone, so anyone outside South Africa saw "25 Dec". Both now use `formatDayMonth` (Africa/Johannesburg), so every surface reads 26 December to 7 January.
