@@ -1,4 +1,5 @@
 import { TipsterUnlockProgress } from "@/components/tipster-support/unlock-progress";
+import { PslHubBanner } from "@/components/competitions/psl-hub-banner";
 import { MatchdayPrompt } from "@/components/growth/matchday-prompt";
 import { FestiveJoinCard } from "@/components/growth/festive-join-card";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
@@ -189,6 +190,7 @@ function Predictions() {
       <DiscoverFollowing />
       <MatchdayPrompt placement="discover" className="mb-8" />
       <FestiveJoinCard placement="discover" className="mb-8" />
+      <PslHubBanner placement="discover" className="mb-8" />
       <TipsterUnlockProgress compact className="mb-8" />
       <PointsValue className="mb-8" />
       <div className="mb-3 flex items-end justify-between gap-3">

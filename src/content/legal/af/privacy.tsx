@@ -87,6 +87,12 @@ const PURPOSES: [string, string, string, string][] = [
     "Terwyl jou rekening oop is en die liga bestaan. Jy kan enige tyd 'n liga verlaat, en 'n kaptein kan die uitnodigingskakel vervang; by skrapping word jou lidmaatskappe verwyder [attorney review]",
   ],
   [
+    "Openbare ligas, soos die PSL-Seisoenliga (vanaf 19 Desember 2026)",
+    "Dieselfde as Mini-Ligas. 'n Openbare liga se gerangskikte tabel (jou gebruikersnaam, avatar, aantal korrekte voorspellings, akkuraatheid en ligapunte) word aan enigiemand op sy Puntr-bladsy gewys, ook besoekers wat nie aangemeld is nie. Jou voorspellings bly tot afskop versteek",
+    "Kontrak (om die openbare liga te verskaf waarby jy kies om aan te sluit)",
+    "Terwyl jou rekening oop is en die liga bestaan. Verlaat die liga om van sy tabel af te kom; by skrapping word jou lidmaatskap verwyder [attorney review]",
+  ],
+  [
     "Tipsterondersteuning (vanaf bekendstelling)",
     "Of jy Tipsterondersteuning ontsluit het en jou reeks by ontsluiting; jou pryse en beskrywing; wie jy ondersteun of wie jou ondersteun, die plan, prys en datums; die voorspellings wat na jou gekopieer is; PuntPoints wat gehou, betaal en terugbetaal is; notas slegs vir ondersteuners wat jy skryf. Jou aantal ondersteuners en pryse is openbaar; wie wie ondersteun, is slegs sigbaar vir die twee lede en Puntr-administrateurs",
     "Kontrak (om die Tipsterondersteuning-funksie te verskaf wat jy kies om te gebruik)",
@@ -256,7 +262,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 18 Desember 2026 (weergawe 2026-12-18-signup-attribution).
+          <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-public-leagues).
           Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 

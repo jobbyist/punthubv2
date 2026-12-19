@@ -1,4 +1,7 @@
 import { PuntAiLink } from "@/components/punt-ai";
+import { PslHubBanner } from "@/components/competitions/psl-hub-banner";
+import { PslPreviewCard } from "@/components/competitions/psl-preview";
+import { PSL_NAME } from "@/lib/competitions/directory";
 import { RequireAuth } from "@/components/require-auth";
 import { DiscoverCta } from "@/components/growth/discover-cta";
 import { MatchWriteupCard } from "@/components/match/match-writeup";
@@ -333,7 +336,15 @@ function Match() {
         <FirstPickCoach
           open={fixture.status === "scheduled" && Date.parse(fixture.kickoff_at) > Date.now()}
         />
-        {fixture.sport === "soccer" && <MatchWriteupCard fixtureId={fixture.id} />}
+        {fixture.sport === "soccer" && fixture.competition === PSL_NAME && (
+          <>
+            <PslPreviewCard fixtureId={fixture.id} />
+            <PslHubBanner placement="match" />
+          </>
+        )}
+        {fixture.sport === "soccer" && fixture.competition !== PSL_NAME && (
+          <MatchWriteupCard fixtureId={fixture.id} />
+        )}
         {fixture.sport === "soccer" &&
           fixture.status === "scheduled" &&
           Date.parse(fixture.kickoff_at) > Date.now() && (

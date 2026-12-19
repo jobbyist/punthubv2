@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { PslSeasonLeagueCard } from "@/components/competitions/psl-season-league";
 import { Users } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -90,6 +91,7 @@ function LeaguesHub() {
 
       <MiniLeaguesPromo variant="page" />
       <GiveawayHowItWorks />
+      <PslSeasonLeagueCard placement="leagues" showTable={false} className="mb-8" />
 
       <section className="card-surface mb-8 p-5 sm:p-6" aria-labelledby="league-how">
         <h2 id="league-how" className="text-lg">
@@ -145,7 +147,9 @@ function LeaguesHub() {
                       <span>
                         <span className="block font-display text-base font-bold">{l.name}</span>
                         <span className="text-xs text-muted-foreground">
-                          {t(`season.${l.season_key === "festive-2026" ? "festive" : "ongoing"}`)}
+                          {t(
+                            `season.${l.season_key === "festive-2026" ? "festive" : l.season_key.startsWith("psl-") ? "psl" : "ongoing"}`,
+                          )}
                         </span>
                       </span>
                       <span className="flex items-center gap-1.5 text-sm text-muted-foreground tnum">

@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "title": "Sokkerligas: Betway Premiership, EPL, UCL en meer | Puntr",
+    "description": "Elke sokkerliga en -beker wat Puntr dek, met die Betway Premiership voorop. Wedstryde, ranglyste, spanne en gratis PUNT AI-voorskoue vir PSL-wedstryde. Merk jou gunsteling-ligas.",
+    "leagueTitle": "{{league}}: wedstryde, ranglys en spanne | Puntr",
+    "leagueDescription": "{{league}} op Puntr: komende wedstryde, die ranglys en elke span. Voorspel {{league}}-wedstryde en merk die liga as gunsteling om sy wedstryde eerste te sien.",
+    "pslTitle": "Betway Premiership-tuiste: PSL-wedstryde, voorskoue en puntelys | Puntr",
+    "pslDescription": "Die tuiste van die Betway Premiership op Puntr: gratis PUNT AI-voorskoue vir elke PSL-wedstryd, die openbare PSL-Seisoenliga en hierdie week se PSL-puntelys. Gratis, 18+."
+  },
+  "breadcrumb": "Ligas",
+  "eyebrow": "Ligagids",
+  "title": "Elke liga wat ons dek",
+  "lead": "Die Betway Premiership eerste, dan elke liga en beker op Puntr, met wedstryde, ranglyste en spanne. Merk jou gunsteling-ligas om hul wedstryde eerste op jou Wedstryddag-kaart te sit.",
+  "stats": {
+    "leagues": "Ligas en bekers",
+    "fixtures": "Wedstryde, volgende 14 dae",
+    "tables": "Ranglyste",
+    "favourites": "Jou gunstelinge"
+  },
+  "search": {
+    "label": "Soek ligas",
+    "placeholder": "Soek 'n liga, bv. La Liga",
+    "clear": "Maak soektog skoon"
+  },
+  "filters": {
+    "label": "Filtreer volgens streek",
+    "all": "Alles",
+    "favourites": "Gunstelinge"
+  },
+  "region": {
+    "sa": "Suid-Afrika",
+    "england": "Engeland",
+    "europe": "Europa",
+    "africa": "Afrika",
+    "world": "Internasionaal"
+  },
+  "count_one": "{{count}} liga",
+  "count_other": "{{count}} ligas",
+  "new": "Nuut",
+  "vs": "teen",
+  "loading": "Laai…",
+  "points_one": "{{count}} pt",
+  "points_other": "{{count}} pte",
+  "empty": {
+    "title": "Geen ligas pas nie",
+    "body": "Probeer 'n ander naam of streek.",
+    "favourites": "Jy het nog nie 'n gunsteling-liga nie. Tik Gunsteling op 'n liga om dit by te voeg."
+  },
+  "card": {
+    "table": "Ranglys",
+    "noFixtures": "Geen wedstryde in die volgende 14 dae nie",
+    "fixtures_one": "{{count}} wedstryd in die volgende 14 dae",
+    "fixtures_other": "{{count}} wedstryde in die volgende 14 dae"
+  },
+  "featured": {
+    "kicker": "Tuiste van die PSL",
+    "body": "Puntr sit die Betway Premiership eerste: 'n gratis seisoenliga vir elke PSL-ondersteuner, 'n weeklikse PSL-puntelys en 'n gratis PUNT AI-voorskou vir elke wedstryd.",
+    "season": "PSL-Seisoenliga",
+    "weekly": "Weeklikse PSL-puntelys",
+    "previews": "Gratis PUNT AI-voorskoue",
+    "cta": "Maak die PSL-tuiste oop"
+  },
+  "about": {
+    "title": "Hoe ligas op Puntr werk",
+    "body": "Elke liga hier het sy wedstryde op Puntr, en ligas met 'n geverifieerde ranglys skakel daarna. Uitslae word nagegaan voordat keuses afgehandel word. Gunstelinge is privaat: hulle verander net die volgorde van jou eie Wedstryddag-kaart en kortpaaie.",
+    "more": "Soek jy 'n klub?",
+    "teams": "Blaai deur elke span"
+  },
+  "favourite": {
+    "favourite": "Gunsteling",
+    "favourited": "Gunsteling gemerk",
+    "add": "Voeg {{league}} by jou gunstelinge",
+    "remove": "Verwyder {{league}} uit jou gunstelinge",
+    "added": "{{league}} is in jou gunstelinge",
+    "removed": "{{league}} is nie meer in jou gunstelinge nie",
+    "signIn": "Sluit gratis aan of meld aan om ligas as gunsteling te merk",
+    "limit": "Jy kan tot {{count}} gunsteling-ligas hê. Verwyder een in Rekening om nog een by te voeg.",
+    "error": "Kon nie jou gunstelinge opdateer nie. Probeer asseblief weer."
+  },
+  "hub": {
+    "eyebrow": "Tuiste van die Betway Premiership",
+    "title": "Betway Premiership-tuiste",
+    "lead": "Gratis PUNT AI-voorskoue vir elke PSL-wedstryd, die openbare PSL-Seisoenliga en hierdie week se PSL-puntelys. Maak jou keuses voor die afskop en bewys jou PSL-kennis die hele seisoen."
+  },
+  "league": {
+    "lead": "Komende {{league}}-wedstryde op Puntr. Maak jou keuses voor die afskop, en merk die liga as gunsteling om sy wedstryde eerste te sien.",
+    "table": "Ranglys",
+    "teams": "Spanne",
+    "teamsCount_one": "{{count}} span",
+    "teamsCount_other": "{{count}} spanne",
+    "matchday": "Wedstryddag-sentrum",
+    "fixtures": "Komende wedstryde",
+    "noFixtures": "Geen wedstryde in die volgende 14 dae nie. Hulle verskyn hier sodra hulle geskeduleer is.",
+    "back": "Alle ligas"
+  },
+  "season": {
+    "kicker": "Openbare Mini-Liga",
+    "members_one": "{{count}} lid",
+    "members_other": "{{count}} lede",
+    "body": "Een gratis liga vir elke PSL-ondersteuner, die hele seisoen. Net Betway Premiership-keuses tel: 3 punte vir 'n korrekte keuse, plus 1 vir 'n verrassing teen 'n prys van 2.50 of meer. Jy word gerangskik met 3 afgehandelde keuses.",
+    "dates": "Tel PSL-keuses van {{from}} tot {{to}}.",
+    "top": "Seisoen se top 5",
+    "row": "{{correct}}/{{settled}} korrek",
+    "empty": "Niemand het nog 3 afgehandelde PSL-keuses nie. Sluit aan en lei die ranglys.",
+    "join": "Sluit aan by die PSL-Seisoenliga",
+    "joinSignedOut": "Sluit gratis aan om te speel",
+    "joined": "Jy is in die PSL-Seisoenliga",
+    "in": "Jy is in",
+    "view": "Sien die ranglys",
+    "fine": "Gratis om te speel. Geen pryse nie. 'n Openbare liga tel nie teen jou 3 Mini-Ligas nie. Lede sien mekaar se gebruikersname en uitslae."
+  },
+  "weekly": {
+    "title": "Hierdie week se PSL-puntelys",
+    "lead": "Elke lid se Betway Premiership-keuses hierdie week, Maandag tot Sondag. Dieselfde punte as Puntelyste.",
+    "all": "Alle puntelyste",
+    "accuracy": "Akkuraatheid",
+    "correct": "Korrek",
+    "settled": "Afgehandel",
+    "empty": "Geen PSL-keuses is hierdie week al afgehandel nie.",
+    "failed": "Die puntelys kon nie laai nie. Probeer asseblief weer."
+  },
+  "preview": {
+    "title": "PUNT AI-voorskou",
+    "free": "Gratis vir PSL",
+    "researched": "Nagevors {{date}}",
+    "pending": "PUNT AI skryf 'n gratis voorskou vir elke Betway Premiership-wedstryd tot drie dae voor die afskop. Kom kyk binnekort weer.",
+    "note": "Deur KI geskryf uit die bronne wat gewys word. Dit kan verkeerd of verouderd wees, en dit is nie 'n weddenskapwenk nie.",
+    "safety": "18+. Dobbelhulplyn: 0800 006 008."
+  },
+  "previews": {
+    "title": "PUNT AI-wedstrydvoorskoue",
+    "lead": "Gratis vir elke Betway Premiership-wedstryd: vorm, spannuus, onderlinge rekord en waarna om te kyk, met bronne.",
+    "none": "Geen PSL-wedstryde in die volgende 14 dae nie.",
+    "pending": "Voorskou kom tot drie dae voor die afskop.",
+    "read": "Lees die voorskou en voorspel",
+    "predict": "Voorspel hierdie wedstryd"
+  },
+  "banner": {
+    "kicker": "Betway Premiership",
+    "home": "Sluit aan by die PSL-Seisoenliga en lees gratis wedstrydvoorskoue",
+    "discover": "PSL-tuiste: gratis voorskoue, seisoenliga en weeklikse puntelys",
+    "fixtures": "Gratis PUNT AI-voorskoue vir elke PSL-wedstryd",
+    "leagues": "Speel die hele seisoen gratis in die openbare PSL-Seisoenliga",
+    "leaderboards": "Sien hierdie week se PSL-puntelys",
+    "teams": "Volg die PSL: voorskoue, seisoenliga en weeklikse puntelys",
+    "soccer": "Maak die Betway Premiership-tuiste oop",
+    "match": "Meer PSL: seisoenliga, weeklikse puntelys en voorskoue",
+    "punt_ai": "Gratis PUNT AI-voorskoue vir elke PSL-wedstryd"
+  },
+  "nav": {
+    "directory": "Alle ligas",
+    "psl": "PSL-tuiste"
+  }
+}

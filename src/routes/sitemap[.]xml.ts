@@ -1,6 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
+import {
+  competitionPath,
+  directoryCompetitions,
+  FEATURED_COMPETITION,
+} from "@/lib/competitions/directory";
+
 const BASE_URL = "https://puntr.co.za";
 
 interface SitemapEntry {
@@ -20,6 +26,14 @@ function staticEntries(today: string): SitemapEntry[] {
     { path: "/duels", changefreq: "hourly", priority: "0.7", lastmod: today },
     { path: "/tables", changefreq: "daily", priority: "0.8", lastmod: today },
     { path: "/teams", changefreq: "daily", priority: "0.8", lastmod: today },
+    { path: "/competitions", changefreq: "daily", priority: "0.85", lastmod: today },
+    // One page per covered league; the Betway Premiership hub ranks highest (owner, 19 Dec 2026).
+    ...directoryCompetitions().map((c): SitemapEntry => ({
+      path: competitionPath(c),
+      changefreq: "daily",
+      priority: c.key === FEATURED_COMPETITION ? "0.9" : "0.6",
+      lastmod: today,
+    })),
     { path: "/slips", changefreq: "daily", priority: "0.6", lastmod: today },
     { path: "/results", changefreq: "hourly", priority: "0.8", lastmod: today },
     { path: "/leaderboards", changefreq: "daily", priority: "0.85", lastmod: today },

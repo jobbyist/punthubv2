@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { PslHubBanner } from "@/components/competitions/psl-hub-banner";
 import {
   Activity,
   BarChart3,
@@ -327,6 +328,7 @@ function SoccerPage({
       <BadgeMarquee label={t("marquee")} />
 
       <div className="mt-8 space-y-12">
+        <PslHubBanner placement="soccer" />
         <CoverageBoard live={coverage} />
         <SoccerFeatures />
         <SoccerMarketsAndOdds />

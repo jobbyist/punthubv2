@@ -1,4 +1,5 @@
 import { WEEKLY_TOP_TIERS, weeklyTopIsDouble } from "@/lib/weekly-top-bonus";
+import { PslHubBanner } from "@/components/competitions/psl-hub-banner";
 import { RequireAuth } from "@/components/require-auth";
 import { AiTag } from "@/components/ai-tag";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -91,6 +92,7 @@ function Leaderboards() {
     <AppShell>
       <PageHeading art="podium" title={t("title")} subtitle={t("subtitle")} />
       {!PRIZES_ENABLED && <p className="mt-3 text-sm font-semibold text-primary">{t("pride")}</p>}
+      <PslHubBanner placement="leaderboards" className="mt-6" />
 
       <div className="my-10">
         <LaunchGate feature={t("points.title")}>

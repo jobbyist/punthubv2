@@ -103,6 +103,12 @@ const PURPOSES: [string, string, string, string][] = [
     "While your account is open and the league exists. You can leave a league at any time, and a captain can replace the invite link; on deletion your memberships are removed [attorney review]",
   ],
   [
+    "Public leagues, such as the PSL Season League (from 19 December 2026)",
+    "The same as Mini-Leagues. A public league's ranked table (your username, avatar, correct-pick count, accuracy and league points) is shown to anyone on its Puntr page, including visitors who are not signed in. Your picks stay hidden until kick-off",
+    "Contract (providing the public league you choose to join)",
+    "While your account is open and the league exists. Leave the league to come off its table; on deletion your membership is removed [attorney review]",
+  ],
+  [
     "Tipster Support (from launch)",
     "Whether you have unlocked Tipster Support and your streak at unlock; your prices and pitch; who you support or who supports you, the plan, price and dates; the picks copied to you; PuntPoints held, paid and refunded; supporters-only notes you write. Your supporter count and prices are public; who supports whom is visible only to the two members and to Puntr admins",
     "Contract (providing the Tipster Support feature you choose to use)",
@@ -298,7 +304,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-member-follows; live
+          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-public-leagues; live
           alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
         </p>
 
