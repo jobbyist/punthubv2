@@ -34,6 +34,7 @@ import {
   scrubPuntAiMessage,
 } from "@/lib/punt-ai.logic";
 import { teamsNamedIn } from "@/lib/punt-ai-prompts";
+import { PSL_NAME } from "@/lib/competitions/directory";
 import {
   isPuntrProductQuestion,
   pickSources,
@@ -630,6 +631,50 @@ export type MatchWriteup = {
   researchedAt: string;
 };
 
+/**
+ * Researches and stores the shared write-up for one football fixture (one per fixture and language). Server only:
+ * used by `matchWriteup` and the free PSL preview job. The caller checks PUNT AI's switch, spend ceilings and caps
+ * first. Returns null when no usable sources were found. Only the teams, competition and date go to the providers.
+ */
+export async function researchFixtureWriteup(
+  db: SupabaseClient,
+  match: { id: string; home: string; away: string; competition: string; kickoff_at: string },
+  language: PuntAiLanguage,
+  now: Date,
+): Promise<(MatchWriteup & { model: string }) | null> {
+  const { data: guidance } = await db
+    .from("app_settings")
+    .select("value")
+    .eq("key", PUNT_AI_GUIDANCE_KEY)
+    .maybeSingle();
+  const day = String(match.kickoff_at).slice(0, 10);
+  const written = await researchAnswer(
+    `Match write-up for ${match.home} vs ${match.away}, ${match.competition}, ${day}: recent form of both sides, confirmed team news and absences, head-to-head, line-ups only if reported, and what to watch.`,
+    [],
+    [`${match.home} vs ${match.away} ${match.competition} ${day}`],
+    process.env,
+    language,
+    now,
+    String(guidance?.value ?? "").slice(0, PUNT_AI_GUIDANCE_MAX),
+    () => undefined,
+  );
+  if (!written) return null;
+  const researchedAt = now.toISOString();
+  const { error } = await db.from("punt_ai_writeups").upsert(
+    {
+      fixture_id: match.id,
+      language,
+      answer: written.answer,
+      sources: written.sources,
+      model: written.model,
+      researched_at: researchedAt,
+    },
+    { onConflict: "fixture_id,language" },
+  );
+  if (error) throw error;
+  return { answer: written.answer, sources: written.sources, researchedAt, model: written.model };
+}
+
 export type MatchWriteupResult =
   | {
       ok: true;
@@ -733,7 +778,8 @@ export const matchWriteup = createServerFn({ method: "POST" })
       return { ok: false, code: "not_available" };
 
     if (balanceResult.error) return { ok: false, code: "unavailable" };
-    const unlocked = Boolean(unlock.data);
+    // Betway Premiership write-ups are free for every member (owner, 19 Dec 2026): treated as already unlocked.
+    const unlocked = Boolean(unlock.data) || match.competition === PSL_NAME;
     const upcoming = match.status === "scheduled" && Date.parse(match.kickoff_at) > now.getTime();
     const pro = entitlement.data === true || member.account_type === "pro";
     const balance: number = typeof balanceResult.data === "number" ? balanceResult.data : 0;
@@ -796,21 +842,11 @@ export const matchWriteup = createServerFn({ method: "POST" })
           .limit(10000);
         if (spendError || puntAiOverCeiling(spend ?? [], now))
           throw new Error("PUNT AI spend ceiling reached or unreadable");
-        const { data: guidance } = await db
-          .from("app_settings")
-          .select("value")
-          .eq("key", PUNT_AI_GUIDANCE_KEY)
-          .maybeSingle();
-        const day = String(match.kickoff_at).slice(0, 10);
-        const written = await researchAnswer(
-          `Match write-up for ${match.home} vs ${match.away}, ${match.competition}, ${day}: recent form of both sides, confirmed team news and absences, head-to-head, line-ups only if reported, and what to watch.`,
-          [],
-          [`${match.home} vs ${match.away} ${match.competition} ${day}`],
-          process.env,
+        const written = await researchFixtureWriteup(
+          db,
+          { id: data.fixtureId, ...match },
           data.language,
           now,
-          String(guidance?.value ?? "").slice(0, PUNT_AI_GUIDANCE_MAX),
-          () => undefined,
         );
         if (!written) {
           await mark("failed");
@@ -820,20 +856,8 @@ export const matchWriteup = createServerFn({ method: "POST" })
         writeup = {
           answer: written.answer,
           sources: written.sources,
-          researchedAt: now.toISOString(),
+          researchedAt: written.researchedAt,
         };
-        const { error } = await db.from("punt_ai_writeups").upsert(
-          {
-            fixture_id: data.fixtureId,
-            language: data.language,
-            answer: written.answer,
-            sources: written.sources,
-            model: written.model,
-            researched_at: writeup.researchedAt,
-          },
-          { onConflict: "fixture_id,language" },
-        );
-        if (error) throw error;
         await mark("completed", written.model);
       } catch (error) {
         console.error("PUNT AI write-up failed", error);

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { competitionBySlug, competitionSlug } from "@/lib/competitions/directory";
 import { useNavigate } from "@tanstack/react-router";
 import { Command as CommandPrimitive } from "cmdk";
 import {
@@ -233,17 +234,22 @@ export function SiteSearch() {
       to: p.to,
       keywords: p.keywords,
     }));
+    // Covered leagues open their League Directory page; anything else opens its fixtures.
     const leagues: SearchItem[] = competitions
       .filter((c) => c.sport === "soccer")
-      .map((c) => ({
-        id: c.key,
-        kind: "competition",
-        title: c.name,
-        subtitle: t("search.competitionSub"),
-        to: "/fixtures",
-        search: { competition: c.name },
-        keywords: [c.key, ...c.searches],
-      }));
+      .map((c) => {
+        const page = competitionBySlug(c.key);
+        return {
+          id: c.key,
+          kind: "competition",
+          title: c.name,
+          subtitle: t("search.competitionSub"),
+          ...(page
+            ? { to: "/competitions/$slug", params: { slug: competitionSlug(page.name) } }
+            : { to: "/fixtures", search: { competition: c.name } }),
+          keywords: [c.key, ...c.searches],
+        };
+      });
     const nextByTeam = new Map<string, UpcomingFixture>();
     for (const f of fixtures) {
       if (!nextByTeam.has(f.home)) nextByTeam.set(f.home, f);

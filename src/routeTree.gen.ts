@@ -72,6 +72,8 @@ import { Route as ApiPushRouteImport } from './routes/api.push'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as AuthConfirmRouteImport } from './routes/auth.confirm'
 import { Route as BookmakersSlugRouteImport } from './routes/bookmakers_.$slug'
+import { Route as CompetitionsIndexRouteImport } from './routes/competitions.index'
+import { Route as CompetitionsSlugRouteImport } from './routes/competitions.$slug'
 import { Route as DuelsIndexRouteImport } from './routes/duels.index'
 import { Route as DuelsDuelIdRouteImport } from './routes/duels.$duelId'
 import { Route as GoCodeRouteImport } from './routes/go.$code'
@@ -111,6 +113,7 @@ import { Route as ApiCronPfieLearningIngestRouteImport } from './routes/api.cron
 import { Route as ApiCronPfieSyntheticSettlementSlaRouteImport } from './routes/api.cron.pfie-synthetic-settlement-sla'
 import { Route as ApiCronPodcastPremiereRouteImport } from './routes/api.cron.podcast-premiere'
 import { Route as ApiCronPracticeTickRouteImport } from './routes/api.cron.practice-tick'
+import { Route as ApiCronPslPreviewsRouteImport } from './routes/api.cron.psl-previews'
 import { Route as ApiCronPuntpicksWorkerRouteImport } from './routes/api.cron.puntpicks-worker'
 import { Route as ApiCronReceiptEmailsRouteImport } from './routes/api.cron.receipt-emails'
 import { Route as ApiCronServiceStatusRouteImport } from './routes/api.cron.service-status'
@@ -445,6 +448,16 @@ const BookmakersSlugRoute = BookmakersSlugRouteImport.update({
   path: '/bookmakers/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CompetitionsIndexRoute = CompetitionsIndexRouteImport.update({
+  id: '/competitions/',
+  path: '/competitions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompetitionsSlugRoute = CompetitionsSlugRouteImport.update({
+  id: '/competitions/$slug',
+  path: '/competitions/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DuelsIndexRoute = DuelsIndexRouteImport.update({
   id: '/duels/',
   path: '/duels/',
@@ -647,6 +660,11 @@ const ApiCronPracticeTickRoute = ApiCronPracticeTickRouteImport.update({
   path: '/api/cron/practice-tick',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCronPslPreviewsRoute = ApiCronPslPreviewsRouteImport.update({
+  id: '/api/cron/psl-previews',
+  path: '/api/cron/psl-previews',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCronPuntpicksWorkerRoute = ApiCronPuntpicksWorkerRouteImport.update({
   id: '/api/cron/puntpicks-worker',
   path: '/api/cron/puntpicks-worker',
@@ -803,6 +821,7 @@ export interface FileRoutesByFullPath {
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirm': typeof AuthConfirmRoute
   '/bookmakers/$slug': typeof BookmakersSlugRoute
+  '/competitions/$slug': typeof CompetitionsSlugRoute
   '/duels/$duelId': typeof DuelsDuelIdRoute
   '/go/$code': typeof GoCodeRoute
   '/l/$code': typeof LCodeRoute
@@ -817,6 +836,7 @@ export interface FileRoutesByFullPath {
   '/u/$username': typeof UUsernameRoute
   '/account/': typeof AccountIndexRoute
   '/admin/': typeof AdminIndexRoute
+  '/competitions/': typeof CompetitionsIndexRoute
   '/duels/': typeof DuelsIndexRoute
   '/leagues/': typeof LeaguesIndexRoute
   '/newsroom/': typeof NewsroomIndexRoute
@@ -844,6 +864,7 @@ export interface FileRoutesByFullPath {
   '/api/cron/pfie-synthetic-settlement-sla': typeof ApiCronPfieSyntheticSettlementSlaRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
+  '/api/cron/psl-previews': typeof ApiCronPslPreviewsRoute
   '/api/cron/puntpicks-worker': typeof ApiCronPuntpicksWorkerRoute
   '/api/cron/receipt-emails': typeof ApiCronReceiptEmailsRoute
   '/api/cron/service-status': typeof ApiCronServiceStatusRoute
@@ -925,6 +946,7 @@ export interface FileRoutesByTo {
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirm': typeof AuthConfirmRoute
   '/bookmakers/$slug': typeof BookmakersSlugRoute
+  '/competitions/$slug': typeof CompetitionsSlugRoute
   '/duels/$duelId': typeof DuelsDuelIdRoute
   '/go/$code': typeof GoCodeRoute
   '/l/$code': typeof LCodeRoute
@@ -939,6 +961,7 @@ export interface FileRoutesByTo {
   '/u/$username': typeof UUsernameRoute
   '/account': typeof AccountIndexRoute
   '/admin': typeof AdminIndexRoute
+  '/competitions': typeof CompetitionsIndexRoute
   '/duels': typeof DuelsIndexRoute
   '/leagues': typeof LeaguesIndexRoute
   '/newsroom': typeof NewsroomIndexRoute
@@ -966,6 +989,7 @@ export interface FileRoutesByTo {
   '/api/cron/pfie-synthetic-settlement-sla': typeof ApiCronPfieSyntheticSettlementSlaRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
+  '/api/cron/psl-previews': typeof ApiCronPslPreviewsRoute
   '/api/cron/puntpicks-worker': typeof ApiCronPuntpicksWorkerRoute
   '/api/cron/receipt-emails': typeof ApiCronReceiptEmailsRoute
   '/api/cron/service-status': typeof ApiCronServiceStatusRoute
@@ -1048,6 +1072,7 @@ export interface FileRoutesById {
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirm': typeof AuthConfirmRoute
   '/bookmakers_/$slug': typeof BookmakersSlugRoute
+  '/competitions/$slug': typeof CompetitionsSlugRoute
   '/duels/$duelId': typeof DuelsDuelIdRoute
   '/go/$code': typeof GoCodeRoute
   '/l/$code': typeof LCodeRoute
@@ -1062,6 +1087,7 @@ export interface FileRoutesById {
   '/u/$username': typeof UUsernameRoute
   '/account/': typeof AccountIndexRoute
   '/admin/': typeof AdminIndexRoute
+  '/competitions/': typeof CompetitionsIndexRoute
   '/duels/': typeof DuelsIndexRoute
   '/leagues/': typeof LeaguesIndexRoute
   '/newsroom/': typeof NewsroomIndexRoute
@@ -1089,6 +1115,7 @@ export interface FileRoutesById {
   '/api/cron/pfie-synthetic-settlement-sla': typeof ApiCronPfieSyntheticSettlementSlaRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
+  '/api/cron/psl-previews': typeof ApiCronPslPreviewsRoute
   '/api/cron/puntpicks-worker': typeof ApiCronPuntpicksWorkerRoute
   '/api/cron/receipt-emails': typeof ApiCronReceiptEmailsRoute
   '/api/cron/service-status': typeof ApiCronServiceStatusRoute
@@ -1172,6 +1199,7 @@ export interface FileRouteTypes {
     | '/auth/callback'
     | '/auth/confirm'
     | '/bookmakers/$slug'
+    | '/competitions/$slug'
     | '/duels/$duelId'
     | '/go/$code'
     | '/l/$code'
@@ -1186,6 +1214,7 @@ export interface FileRouteTypes {
     | '/u/$username'
     | '/account/'
     | '/admin/'
+    | '/competitions/'
     | '/duels/'
     | '/leagues/'
     | '/newsroom/'
@@ -1213,6 +1242,7 @@ export interface FileRouteTypes {
     | '/api/cron/pfie-synthetic-settlement-sla'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
+    | '/api/cron/psl-previews'
     | '/api/cron/puntpicks-worker'
     | '/api/cron/receipt-emails'
     | '/api/cron/service-status'
@@ -1294,6 +1324,7 @@ export interface FileRouteTypes {
     | '/auth/callback'
     | '/auth/confirm'
     | '/bookmakers/$slug'
+    | '/competitions/$slug'
     | '/duels/$duelId'
     | '/go/$code'
     | '/l/$code'
@@ -1308,6 +1339,7 @@ export interface FileRouteTypes {
     | '/u/$username'
     | '/account'
     | '/admin'
+    | '/competitions'
     | '/duels'
     | '/leagues'
     | '/newsroom'
@@ -1335,6 +1367,7 @@ export interface FileRouteTypes {
     | '/api/cron/pfie-synthetic-settlement-sla'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
+    | '/api/cron/psl-previews'
     | '/api/cron/puntpicks-worker'
     | '/api/cron/receipt-emails'
     | '/api/cron/service-status'
@@ -1416,6 +1449,7 @@ export interface FileRouteTypes {
     | '/auth/callback'
     | '/auth/confirm'
     | '/bookmakers_/$slug'
+    | '/competitions/$slug'
     | '/duels/$duelId'
     | '/go/$code'
     | '/l/$code'
@@ -1430,6 +1464,7 @@ export interface FileRouteTypes {
     | '/u/$username'
     | '/account/'
     | '/admin/'
+    | '/competitions/'
     | '/duels/'
     | '/leagues/'
     | '/newsroom/'
@@ -1457,6 +1492,7 @@ export interface FileRouteTypes {
     | '/api/cron/pfie-synthetic-settlement-sla'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
+    | '/api/cron/psl-previews'
     | '/api/cron/puntpicks-worker'
     | '/api/cron/receipt-emails'
     | '/api/cron/service-status'
@@ -1539,6 +1575,7 @@ export interface RootRouteChildren {
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthConfirmRoute: typeof AuthConfirmRoute
   BookmakersSlugRoute: typeof BookmakersSlugRoute
+  CompetitionsSlugRoute: typeof CompetitionsSlugRoute
   DuelsDuelIdRoute: typeof DuelsDuelIdRoute
   GoCodeRoute: typeof GoCodeRoute
   LCodeRoute: typeof LCodeRoute
@@ -1552,6 +1589,7 @@ export interface RootRouteChildren {
   UUsernameRoute: typeof UUsernameRoute
   AccountIndexRoute: typeof AccountIndexRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  CompetitionsIndexRoute: typeof CompetitionsIndexRoute
   DuelsIndexRoute: typeof DuelsIndexRoute
   LeaguesIndexRoute: typeof LeaguesIndexRoute
   NewsroomIndexRoute: typeof NewsroomIndexRoute
@@ -1579,6 +1617,7 @@ export interface RootRouteChildren {
   ApiCronPfieSyntheticSettlementSlaRoute: typeof ApiCronPfieSyntheticSettlementSlaRoute
   ApiCronPodcastPremiereRoute: typeof ApiCronPodcastPremiereRoute
   ApiCronPracticeTickRoute: typeof ApiCronPracticeTickRoute
+  ApiCronPslPreviewsRoute: typeof ApiCronPslPreviewsRoute
   ApiCronPuntpicksWorkerRoute: typeof ApiCronPuntpicksWorkerRoute
   ApiCronReceiptEmailsRoute: typeof ApiCronReceiptEmailsRoute
   ApiCronServiceStatusRoute: typeof ApiCronServiceStatusRoute
@@ -2042,6 +2081,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BookmakersSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/competitions/': {
+      id: '/competitions/'
+      path: '/competitions'
+      fullPath: '/competitions/'
+      preLoaderRoute: typeof CompetitionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/competitions/$slug': {
+      id: '/competitions/$slug'
+      path: '/competitions/$slug'
+      fullPath: '/competitions/$slug'
+      preLoaderRoute: typeof CompetitionsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/duels/': {
       id: '/duels/'
       path: '/duels'
@@ -2315,6 +2368,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCronPracticeTickRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/cron/psl-previews': {
+      id: '/api/cron/psl-previews'
+      path: '/api/cron/psl-previews'
+      fullPath: '/api/cron/psl-previews'
+      preLoaderRoute: typeof ApiCronPslPreviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/cron/puntpicks-worker': {
       id: '/api/cron/puntpicks-worker'
       path: '/api/cron/puntpicks-worker'
@@ -2518,6 +2578,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthCallbackRoute: AuthCallbackRoute,
   AuthConfirmRoute: AuthConfirmRoute,
   BookmakersSlugRoute: BookmakersSlugRoute,
+  CompetitionsSlugRoute: CompetitionsSlugRoute,
   DuelsDuelIdRoute: DuelsDuelIdRoute,
   GoCodeRoute: GoCodeRoute,
   LCodeRoute: LCodeRoute,
@@ -2531,6 +2592,7 @@ const rootRouteChildren: RootRouteChildren = {
   UUsernameRoute: UUsernameRoute,
   AccountIndexRoute: AccountIndexRoute,
   AdminIndexRoute: AdminIndexRoute,
+  CompetitionsIndexRoute: CompetitionsIndexRoute,
   DuelsIndexRoute: DuelsIndexRoute,
   LeaguesIndexRoute: LeaguesIndexRoute,
   NewsroomIndexRoute: NewsroomIndexRoute,
@@ -2559,6 +2621,7 @@ const rootRouteChildren: RootRouteChildren = {
     ApiCronPfieSyntheticSettlementSlaRoute,
   ApiCronPodcastPremiereRoute: ApiCronPodcastPremiereRoute,
   ApiCronPracticeTickRoute: ApiCronPracticeTickRoute,
+  ApiCronPslPreviewsRoute: ApiCronPslPreviewsRoute,
   ApiCronPuntpicksWorkerRoute: ApiCronPuntpicksWorkerRoute,
   ApiCronReceiptEmailsRoute: ApiCronReceiptEmailsRoute,
   ApiCronServiceStatusRoute: ApiCronServiceStatusRoute,

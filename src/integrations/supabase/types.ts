@@ -4253,6 +4253,7 @@ export type Database = {
           max_members: number
           name: string
           owner_id: string
+          public_key: string | null
           season_key: string
           slug: string
           starts_at: string
@@ -4268,6 +4269,7 @@ export type Database = {
           max_members?: number
           name: string
           owner_id: string
+          public_key?: string | null
           season_key?: string
           slug: string
           starts_at?: string
@@ -4282,6 +4284,7 @@ export type Database = {
           max_members?: number
           name?: string
           owner_id?: string
+          public_key?: string | null
           season_key?: string
           slug?: string
           starts_at?: string
@@ -13062,6 +13065,29 @@ export type Database = {
         Returns: number
       }
       public_pro_badge: { Args: { p_user: string }; Returns: boolean }
+      public_league: {
+        Args: { p_key: string }
+        Returns: {
+          competitions: string[]
+          ends_at: string
+          invite_code: string
+          members: number
+          name: string
+          starts_at: string
+        }[]
+      }
+      public_league_standings: {
+        Args: { p_key: string; p_limit?: number; p_week?: string }
+        Returns: {
+          accuracy: number
+          avatar_url: string
+          correct: number
+          picks_settled: number
+          points: number
+          rank: number
+          username: string
+        }[]
+      }
       publish_ai_community_post: {
         Args: {
           p_activity_date: string

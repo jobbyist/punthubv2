@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "title": "Football leagues: Betway Premiership, EPL, UCL and more | Puntr",
+    "description": "Every football league and cup Puntr covers, led by the Betway Premiership. Fixtures, tables, teams and free PUNT AI previews for PSL matches. Favourite your leagues.",
+    "leagueTitle": "{{league}}: fixtures, table and teams | Puntr",
+    "leagueDescription": "{{league}} on Puntr: upcoming fixtures, the league table and every team. Predict {{league}} matches and favourite the league to see its games first.",
+    "pslTitle": "Betway Premiership hub: PSL fixtures, previews and leaderboard | Puntr",
+    "pslDescription": "The home of the Betway Premiership on Puntr: free PUNT AI previews for every PSL match, the public PSL Season League and this week's PSL leaderboard. Free, 18+."
+  },
+  "breadcrumb": "Leagues",
+  "eyebrow": "League directory",
+  "title": "Every league we cover",
+  "lead": "The Betway Premiership first, then every league and cup on Puntr, with fixtures, tables and teams. Favourite your leagues to put their matches first on your Matchday card.",
+  "stats": {
+    "leagues": "Leagues and cups",
+    "fixtures": "Fixtures, next 14 days",
+    "tables": "League tables",
+    "favourites": "Your favourites"
+  },
+  "search": {
+    "label": "Search leagues",
+    "placeholder": "Search a league, e.g. La Liga",
+    "clear": "Clear search"
+  },
+  "filters": {
+    "label": "Filter by region",
+    "all": "All",
+    "favourites": "Favourites"
+  },
+  "region": {
+    "sa": "South Africa",
+    "england": "England",
+    "europe": "Europe",
+    "africa": "Africa",
+    "world": "International"
+  },
+  "count_one": "{{count}} league",
+  "count_other": "{{count}} leagues",
+  "new": "New",
+  "vs": "vs",
+  "loading": "Loading…",
+  "points_one": "{{count}} pt",
+  "points_other": "{{count}} pts",
+  "empty": {
+    "title": "No leagues match",
+    "body": "Try another name or region.",
+    "favourites": "You haven't favourited a league yet. Tap Favourite on a league to add it."
+  },
+  "card": {
+    "table": "League table",
+    "noFixtures": "No fixtures in the next 14 days",
+    "fixtures_one": "{{count}} fixture in the next 14 days",
+    "fixtures_other": "{{count}} fixtures in the next 14 days"
+  },
+  "featured": {
+    "kicker": "Home of the PSL",
+    "body": "Puntr puts the Betway Premiership first: a free season league for every PSL fan, a weekly PSL leaderboard and a free PUNT AI preview for every match.",
+    "season": "PSL Season League",
+    "weekly": "Weekly PSL leaderboard",
+    "previews": "Free PUNT AI previews",
+    "cta": "Open the PSL hub"
+  },
+  "about": {
+    "title": "How leagues work on Puntr",
+    "body": "Every league here has its fixtures on Puntr, and leagues with a verified table link to it. Results are checked before picks are settled. Favourites are private: they only change the order of your own Matchday card and shortcuts.",
+    "more": "Looking for a club?",
+    "teams": "Browse every team"
+  },
+  "favourite": {
+    "favourite": "Favourite",
+    "favourited": "Favourited",
+    "add": "Add {{league}} to your favourites",
+    "remove": "Remove {{league}} from your favourites",
+    "added": "{{league}} is in your favourites",
+    "removed": "{{league}} is no longer in your favourites",
+    "signIn": "Join free or sign in to favourite leagues",
+    "limit": "You can have up to {{count}} favourite leagues. Remove one in Account to add another.",
+    "error": "Couldn't update your favourites. Please try again."
+  },
+  "hub": {
+    "eyebrow": "Home of the Betway Premiership",
+    "title": "Betway Premiership hub",
+    "lead": "Free PUNT AI previews for every PSL match, the public PSL Season League and this week's PSL leaderboard. Make your picks before kick-off and prove your PSL knowledge all season."
+  },
+  "league": {
+    "lead": "Upcoming {{league}} fixtures on Puntr. Make your picks before kick-off, and favourite the league to see its matches first.",
+    "table": "League table",
+    "teams": "Teams",
+    "teamsCount_one": "{{count}} team",
+    "teamsCount_other": "{{count}} teams",
+    "matchday": "Matchday Hub",
+    "fixtures": "Upcoming fixtures",
+    "noFixtures": "No fixtures in the next 14 days. They show here as soon as they are scheduled.",
+    "back": "All leagues"
+  },
+  "season": {
+    "kicker": "Public Mini-League",
+    "members_one": "{{count}} member",
+    "members_other": "{{count}} members",
+    "body": "One free league for every PSL fan, all season. Only Betway Premiership picks count: 3 points for a correct pick, plus 1 for an upset at odds of 2.50 or more. Rank with 3 settled picks.",
+    "dates": "Counts PSL picks from {{from}} to {{to}}.",
+    "top": "Season top 5",
+    "row": "{{correct}}/{{settled}} correct",
+    "empty": "No one has 3 settled PSL picks yet. Join and lead the table.",
+    "join": "Join the PSL Season League",
+    "joinSignedOut": "Join free to play",
+    "joined": "You're in the PSL Season League",
+    "in": "You're in",
+    "view": "View the table",
+    "fine": "Free to play. No prizes. Joining a public league doesn't count towards your 3 Mini-Leagues. Members see each other's usernames and results."
+  },
+  "weekly": {
+    "title": "This week's PSL leaderboard",
+    "lead": "Every member's Betway Premiership picks this week, Monday to Sunday. Same points as Leaderboards.",
+    "all": "All leaderboards",
+    "accuracy": "Accuracy",
+    "correct": "Correct",
+    "settled": "Settled",
+    "empty": "No PSL picks have settled this week yet.",
+    "failed": "The leaderboard couldn't load. Please try again."
+  },
+  "preview": {
+    "title": "PUNT AI preview",
+    "free": "Free for PSL",
+    "researched": "Researched {{date}}",
+    "pending": "PUNT AI writes a free preview for every Betway Premiership match up to three days before kick-off. Check back soon.",
+    "note": "Written by AI from the sources shown. It can be wrong or out of date, and it is not a betting tip.",
+    "safety": "18+. Gambling helpline: 0800 006 008."
+  },
+  "previews": {
+    "title": "PUNT AI match previews",
+    "lead": "Free for every Betway Premiership match: form, team news, head-to-head and what to watch, with sources.",
+    "none": "No PSL fixtures in the next 14 days.",
+    "pending": "Preview coming up to three days before kick-off.",
+    "read": "Read the preview and predict",
+    "predict": "Predict this match"
+  },
+  "banner": {
+    "kicker": "Betway Premiership",
+    "home": "Join the PSL Season League and read free match previews",
+    "discover": "PSL hub: free previews, season league and weekly leaderboard",
+    "fixtures": "Free PUNT AI previews for every PSL match",
+    "leagues": "Play in the public PSL Season League, free all season",
+    "leaderboards": "See this week's PSL leaderboard",
+    "teams": "Follow the PSL: previews, season league and weekly leaderboard",
+    "soccer": "Open the Betway Premiership hub",
+    "match": "More PSL: season league, weekly leaderboard and previews",
+    "punt_ai": "Free PUNT AI previews for every PSL match"
+  },
+  "nav": {
+    "directory": "All leagues",
+    "psl": "PSL hub"
+  }
+}
