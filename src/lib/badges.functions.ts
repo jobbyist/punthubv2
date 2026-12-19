@@ -118,6 +118,28 @@ export const adminSetBadge = createServerFn({ method: "POST" })
     }
   });
 
+/** Looks the team up on SofaScore now (Parallel Search restricted to sofascore.com) and applies its crest. */
+export const adminSofascoreBadge = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: unknown) => team((input ?? {}) as Record<string, unknown>))
+  .handler(async ({ data, context }): Promise<{ ok: true; logoUrl: string } | Fail> => {
+    const ctx = context as Ctx;
+    const db = await adminDb(ctx);
+    if (!db) return { ok: false, message: "forbidden" };
+    try {
+      const { findSofascoreBadge } = await import("@/lib/badges/resolve.server");
+      const logoUrl = await findSofascoreBadge(data);
+      await log(db, ctx.userId, "badges.sofascore", {
+        team: data.name,
+        sport: data.sport,
+        found: Boolean(logoUrl),
+      });
+      return logoUrl ? { ok: true, logoUrl } : { ok: false, message: "no SofaScore match" };
+    } catch (e) {
+      return { ok: false, message: e instanceof Error ? e.message : "failed" };
+    }
+  });
+
 /** Rejects a wrong badge: the team goes back to unbadged (and its fixtures hidden) until a badge is set by hand. */
 export const adminRejectBadge = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])

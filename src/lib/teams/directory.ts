@@ -52,6 +52,8 @@ export interface DirectoryTeam {
   region: CompetitionRegion;
   competitions: TeamCompetition[];
   badge: string | null;
+  /** The team's page on SofaScore or Wikipedia (where its badge came from), for search engines' sameAs. */
+  sameAs: string | null;
   standing: TeamStanding | null;
   nextFixture: TeamFixture | null;
   upcoming: number;
@@ -82,7 +84,21 @@ interface FixtureRow {
 export interface DirectoryInput {
   standings: StandingRow[];
   fixtures: FixtureRow[];
-  badges: { team_key: string; logo_url: string | null }[];
+  badges: { team_key: string; logo_url: string | null; source_page?: string | null }[];
+}
+
+/** Only well-known reference pages count as the team's identity on other sites. */
+function referencePage(url: string | null | undefined): string | null {
+  if (!url) return null;
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" &&
+      /^(?:www\.)?sofascore\.com$|^en\.wikipedia\.org$/.test(u.hostname)
+      ? u.toString()
+      : null;
+  } catch {
+    return null;
+  }
 }
 
 const PHASE_ORDER: Record<CoveragePhase, number> = { launch: 0, "post-launch": 1, planned: 2 };
@@ -93,6 +109,7 @@ export function buildDirectory(input: DirectoryInput): DirectoryTeam[] {
   const badges = new Map(
     input.badges.filter((b) => b.logo_url).map((b) => [b.team_key, b.logo_url!]),
   );
+  const sources = new Map(input.badges.map((b) => [b.team_key, referencePage(b.source_page)]));
   const teamsInTable = new Map<string, number>();
   for (const r of input.standings)
     teamsInTable.set(r.competition_key, (teamsInTable.get(r.competition_key) ?? 0) + 1);
@@ -113,6 +130,7 @@ export function buildDirectory(input: DirectoryInput): DirectoryTeam[] {
         region: competitionMeta(c.name).region,
         competitions: [],
         badge: null,
+        sameAs: null,
         standing: null,
         nextFixture: null,
         upcoming: 0,
@@ -188,6 +206,7 @@ export function buildDirectory(input: DirectoryInput): DirectoryTeam[] {
         slug: teamSlug(name),
         region: primary ? competitionMeta(primary.name).region : t.region,
         badge: badges.get(t.key) ?? getTeamLogo(name, "soccer") ?? null,
+        sameAs: sources.get(t.key) ?? null,
       };
     })
     .sort((a, b) => a.name.localeCompare(b.name, "en-ZA"));
@@ -231,10 +250,10 @@ export async function fetchDirectory(now = new Date()): Promise<DirectoryTeam[]>
         .order("kickoff_at")
         .limit(2000),
     ),
-    read<{ team_key: string; logo_url: string | null }>("badges", () =>
+    read<{ team_key: string; logo_url: string | null; source_page: string | null }>("badges", () =>
       db
         .from("team_badges")
-        .select("team_key, logo_url")
+        .select("team_key, logo_url, source_page")
         .eq("sport", "soccer")
         .eq("status", "verified")
         .limit(3000),

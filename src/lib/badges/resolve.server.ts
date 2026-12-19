@@ -18,7 +18,9 @@ import {
   isSofascoreImageHost,
   pickCrestImage,
   sofascoreCandidates,
+  sofascoreImageFromPage,
   sofascoreImageUrls,
+  sofascoreSearchRequest,
   wikipediaCandidates,
   type WikiSummary,
 } from "@/lib/badges/resolve";
@@ -31,7 +33,7 @@ const MARQUEE_BADGE_KEYS = new Set(
   MARQUEE_BADGE_TEAMS.map((t) => `${t.sport}:${badgeKey(t.team)}`),
 );
 
-async function db(): Promise<SupabaseClient> {
+export async function db(): Promise<SupabaseClient> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   return supabaseAdmin as unknown as SupabaseClient;
 }
@@ -219,7 +221,8 @@ function compressPng(input: Uint8Array): Uint8Array {
   }
 }
 
-async function mirror(
+/** Downloads a PNG/JPEG/WebP image and stores it in the public `media` bucket; returns its versioned public URL. */
+export async function mirror(
   client: SupabaseClient,
   imageUrl: string,
   path: string,
@@ -287,6 +290,24 @@ async function trySofascore(
     }
   }
   return null;
+}
+
+/**
+ * SofaScore fallback (owner, 19 Dec 2026): when the club's Wikipedia article has no usable badge, or none was found,
+ * a second Parallel Search restricted to sofascore.com looks for the team's SofaScore page and its crest is applied.
+ */
+export async function trySofascoreSearch(
+  client: SupabaseClient,
+  team: TeamRef,
+  apiKey: string,
+): Promise<{ logoUrl: string; page: string; image: string } | null> {
+  const { createQuotaClaim } = await import("@/lib/quota.server");
+  if (!(await (await createQuotaClaim("team-badges:sofascore-fallback"))("parallel")).granted)
+    return null;
+  const { createParallelSearch } = await import("@/lib/content/providers.server");
+  const req = sofascoreSearchRequest(team.name, team.competition, team.sport);
+  const hits = await createParallelSearch(apiKey).search({ ...req, maxResults: 10 });
+  return trySofascore(client, team, hits);
 }
 
 /** Extracts a candidate crest from an official team/league page discovered by Parallel Search. */
@@ -422,29 +443,45 @@ export async function resolveTeamBadge(
       });
       return "verified";
     }
-    const titles = wikipediaCandidates(hits, team.name);
-    if (titles.length === 0) {
-      await save({ status: "failed", last_error: "no Wikipedia article found" });
+    // Wikipedia has no usable badge for this club: look for it on SofaScore before giving up.
+    const sofascoreFallback = async (reason: string, page?: string): Promise<ResolveOutcome> => {
+      const found = sofascore
+        ? await trySofascoreSearch(client, team, apiKey).catch(() => null)
+        : null;
+      if (found) {
+        await save({
+          status: "verified",
+          method: "parallel_sofascore",
+          logo_url: found.logoUrl,
+          source_page: found.page.slice(0, 500),
+          source_image: found.image.slice(0, 500),
+          last_error: null,
+          verified_at: new Date().toISOString(),
+          upgrade_checked_at: new Date().toISOString(),
+        });
+        return "verified";
+      }
+      await save({
+        status: "failed",
+        last_error: `${reason}; no SofaScore match`.slice(0, 300),
+        ...(page ? { source_page: page.slice(0, 500) } : {}),
+      });
       return "failed";
-    }
+    };
+    const titles = wikipediaCandidates(hits, team.name);
+    if (titles.length === 0) return await sofascoreFallback("no Wikipedia article found");
     let title = "";
     let crest: ReturnType<typeof pickCrestImage> = { ok: false, reason: "not checked" };
     for (const candidate of titles) {
-      const summary = await fetchSummary(candidate);
+      const summary = await fetchSummary(candidate).catch(() => null);
       crest = summary
         ? pickCrestImage(summary)
         : { ok: false, reason: `summary unavailable for ${candidate}` };
       title = candidate;
       if (crest.ok) break;
     }
-    if (!crest.ok) {
-      await save({
-        status: "failed",
-        last_error: crest.reason,
-        source_page: `https://en.wikipedia.org/wiki/${title}`.slice(0, 500),
-      });
-      return "failed";
-    }
+    if (!crest.ok)
+      return await sofascoreFallback(crest.reason, `https://en.wikipedia.org/wiki/${title}`);
     const logoUrl = await mirror(client, crest.image, badgePath(team.sport, team.name), true);
     await save({
       status: "verified",
@@ -517,7 +554,11 @@ export async function upgradeTeamBadge(
 /** Mirrors an admin-supplied badge URL and marks it verified. */
 export async function setManualBadge(team: TeamRef, url: string): Promise<string> {
   const client = await db();
-  const logoUrl = await mirror(client, url, badgePath(team.sport, team.name));
+  // A pasted SofaScore team page becomes that team's SofaScore crest.
+  const sofaImage = sofascoreImageFromPage(url, team.sport);
+  const logoUrl = sofaImage
+    ? await mirror(client, sofaImage, badgePath(team.sport, team.name), "sofascore")
+    : await mirror(client, url, badgePath(team.sport, team.name));
   const { error } = await client.from("team_badges").upsert(
     {
       sport: team.sport,
@@ -526,7 +567,8 @@ export async function setManualBadge(team: TeamRef, url: string): Promise<string
       status: "verified",
       method: "manual",
       logo_url: logoUrl,
-      source_image: url,
+      source_image: sofaImage ?? url,
+      source_page: sofaImage ? url.slice(0, 500) : null,
       last_error: null,
       verified_at: new Date().toISOString(),
       checked_at: new Date().toISOString(),
@@ -634,4 +676,36 @@ export async function runBadgeJob(limit = 8, force = false) {
     if (out.quota) break;
   }
   return out;
+}
+
+/**
+ * Admin > Fixtures > Team badges, "Find on SofaScore": searches SofaScore for one team now (Parallel Search restricted
+ * to sofascore.com) and applies the crest. Returns the stored logo address, or null when SofaScore has no match.
+ */
+export async function findSofascoreBadge(team: TeamRef): Promise<string | null> {
+  const apiKey = process.env["PARALLEL_API_KEY"];
+  if (!apiKey) throw new Error("Parallel is not configured");
+  const client = await db();
+  const found = await trySofascoreSearch(client, team, apiKey);
+  if (!found) return null;
+  const now = new Date().toISOString();
+  const { error } = await client.from("team_badges").upsert(
+    {
+      sport: team.sport,
+      team_key: badgeKey(team.name),
+      team_name: team.name,
+      status: "verified",
+      method: "parallel_sofascore",
+      logo_url: found.logoUrl,
+      source_page: found.page.slice(0, 500),
+      source_image: found.image.slice(0, 500),
+      last_error: null,
+      verified_at: now,
+      checked_at: now,
+      upgrade_checked_at: now,
+    },
+    { onConflict: "sport,team_key" },
+  );
+  if (error) throw new Error(error.message);
+  return found.logoUrl;
 }

@@ -14,6 +14,7 @@ import { trackEvent } from "@/lib/analytics";
 import { badgeKey } from "@/lib/badges/resolve";
 import { bookmakerBySlug } from "@/lib/bookmaker-directory";
 import { triggerSuccessFeedback } from "@/lib/interaction-feedback";
+import { leagueLogoFor, useLeagueLogos } from "@/lib/badges/league-logo-store";
 import { competitionMeta } from "@/lib/match/competition-meta";
 import { FEATURED_BOOKMAKERS, FEATURED_TEAMS } from "@/lib/onboarding-picks";
 import {
@@ -43,7 +44,8 @@ const SPORT_EMOJI: Record<(typeof FAVOURITE_SPORTS)[number], string> = {
 
 /** The whole league logo on a white circle (never cropped), or the monogram when there is no logo. */
 function CompetitionIcon({ name }: { name: string }) {
-  const { logo } = competitionMeta(name);
+  const meta = competitionMeta(name);
+  const logo = leagueLogoFor(useLeagueLogos(), meta.key, meta.logo);
   if (!logo) return <CompetitionBadge name={name} showName={false} />;
   return (
     <span className="flex size-8 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-border">

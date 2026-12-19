@@ -894,7 +894,7 @@
   },
   "badges": {
     "title": "Team badges",
-    "body": "Rule: every team must show its real badge. Badges are found with Parallel Search (the club's Wikipedia article and its crest), checked, and copied to Puntr's storage. Fixtures and results whose teams have no verified badge are hidden from members until a badge is verified or set here.",
+    "body": "Rule: every team must show its real badge. Parallel Search finds each club's badge on SofaScore first, then the club's Wikipedia article, checks it and copies it to Puntr's storage. Teams without a verified badge show their initials until a badge is verified or set here.",
     "summary": "{{total}} teams in fixtures · {{missing}} without a verified badge",
     "run": "Find missing badges now",
     "running": "Searching…",
@@ -907,10 +907,14 @@
       "missing": "Not checked yet"
     },
     "source": "Source page",
-    "urlPlaceholder": "https:// image URL (PNG, JPG, WebP)",
+    "urlPlaceholder": "https:// image URL or SofaScore team page",
     "set": "Set badge",
     "reject": "Reject",
-    "rejectConfirm": "Reject the badge for {{team}}? Its fixtures are hidden until you set a badge by hand."
+    "rejectConfirm": "Reject the badge for {{team}}? Its fixtures are hidden until you set a badge by hand.",
+    "sourcing": "When the club's Wikipedia article has no badge, Parallel looks the club up on SofaScore and applies that badge. Use Find on SofaScore to try one team now, or paste an image URL or a SofaScore team page URL to set a badge by hand.",
+    "sofascore": "Find on SofaScore",
+    "sofascoreFound": "Badge for {{team}} found on SofaScore and applied.",
+    "sofascoreNone": "SofaScore has no match for {{team}}. Paste an image URL or a SofaScore team page URL instead."
   },
   "logos": {
     "title": "Logos and branding",
