@@ -31,6 +31,7 @@ import { MatchHero, QuickQuestions } from "@/components/punt-ai-quick";
 import { PuntPicksPrompt } from "@/components/puntpicks/puntpicks-prompt";
 import { PuntAiSources } from "@/components/punt-ai-sources";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useVisualViewport } from "@/hooks/use-visual-viewport";
 import { puntAiPageMatch, type PuntAiMatch } from "@/lib/punt-ai-events";
 import { QUICK_QUESTIONS } from "@/lib/punt-ai-ui";
 import { Drawer } from "vaul";
@@ -193,6 +194,11 @@ export function PuntAI() {
   const endRef = useRef<HTMLDivElement>(null);
   const loadedFor = useRef<string | null>(null);
   const available = enabled || isAdmin;
+  // Keeps the composer above the on-screen keyboard on phones and tablets (iOS does not resize the page for it).
+  const viewport = useVisualViewport(open);
+  useEffect(() => {
+    if (open && viewport.keyboardOpen) endRef.current?.scrollIntoView({ block: "end" });
+  }, [open, viewport.keyboardOpen, viewport.height]);
 
   useEffect(() => {
     void getPuntAiStatus()
@@ -527,7 +533,8 @@ export function PuntAI() {
       </header>
 
       <div
-        className="punt-ai-transcript flex-1 space-y-4 overflow-y-auto bg-muted/40 px-4 py-4"
+        data-vaul-no-drag
+        className="punt-ai-transcript min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain bg-muted/40 px-4 py-4"
         role="log"
         aria-live="polite"
       >
@@ -818,7 +825,10 @@ export function PuntAI() {
         </div>
       )}
 
-      <div className="border-t border-border px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
+      <div
+        data-vaul-no-drag
+        className={`shrink-0 border-t border-border px-4 pt-3 ${viewport.keyboardOpen ? "pb-3" : "pb-[max(0.75rem,env(safe-area-inset-bottom))]"}`}
+      >
         {!match && thread.length > 0 && ready && prompts.length > 0 && (
           <div className="mb-3 flex gap-2 overflow-x-auto pb-1">
             {prompts.map((prompt) => (
@@ -840,7 +850,7 @@ export function PuntAI() {
             const typed = input.trim();
             if (typed) void send(match ? `${match.home} vs ${match.away}: ${typed}` : typed);
           }}
-          className="punt-ai-composer flex items-center gap-2 border-2 border-ink py-1 pl-3 pr-1 focus-within:border-primary"
+          className="punt-ai-composer flex items-center gap-2 rounded-2xl border-2 border-ink py-1 pl-3 pr-1 focus-within:border-primary"
         >
           <input
             value={input}
@@ -849,13 +859,22 @@ export function PuntAI() {
             aria-label={t(match ? "match.placeholder" : "placeholder")}
             maxLength={1_000}
             disabled={typing || !ready}
-            className="min-w-0 flex-1 bg-transparent py-2 text-base outline-none placeholder:text-muted-foreground disabled:opacity-60 sm:text-sm"
+            enterKeyHint="send"
+            autoComplete="off"
+            autoCapitalize="sentences"
+            onFocus={() => {
+              // A short sheet leaves no room for the keyboard: open it fully while typing.
+              if (sheet) setSnap(0.94);
+            }}
+            // 16px always: iOS Safari zooms the whole page into any focused field below 16px (it also did on
+            // tablets, where this used to drop to 14px from the sm breakpoint).
+            className="min-w-0 flex-1 bg-transparent py-2 text-base outline-none placeholder:text-muted-foreground disabled:opacity-60"
           />
           <button
             type="submit"
             aria-label={t("send")}
             disabled={typing || !ready || !input.trim()}
-            className="grid size-10 shrink-0 place-items-center bg-primary text-primary-foreground disabled:opacity-40"
+            className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground disabled:opacity-40"
           >
             <ArrowUp className="size-5" />
           </button>
@@ -896,17 +915,23 @@ export function PuntAI() {
           activeSnapPoint={snap}
           setActiveSnapPoint={setSnap}
           fadeFromIndex={0}
+          repositionInputs={false}
         >
           <Drawer.Portal>
             <Drawer.Overlay className="fixed inset-0 z-50 bg-ink/50" />
             <Drawer.Content
               aria-describedby={undefined}
               className="fixed inset-x-0 bottom-0 z-50 flex h-full max-h-full flex-col outline-none"
+              style={viewport.bottomInset ? { bottom: viewport.bottomInset } : undefined}
             >
               <Drawer.Title className="sr-only">PUNT AI</Drawer.Title>
               <div
-                className="flex min-h-0 flex-col bg-background"
-                style={{ height: `${(typeof snap === "number" ? snap : 0.94) * 100}dvh` }}
+                className="flex min-h-0 flex-col overflow-hidden rounded-t-2xl bg-background"
+                style={{
+                  height: viewport.height
+                    ? `min(${(typeof snap === "number" ? snap : 0.94) * 100}dvh, ${viewport.height}px)`
+                    : `${(typeof snap === "number" ? snap : 0.94) * 100}dvh`,
+                }}
               >
                 <div className="bg-ink pt-2">
                   <Drawer.Handle className="!bg-ink-foreground/40" />
@@ -934,7 +959,8 @@ export function PuntAI() {
                 animate={{ x: 0 }}
                 exit={{ x: "100%" }}
                 transition={{ type: "spring", damping: 30, stiffness: 300 }}
-                className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-border bg-background shadow-lift"
+                className="fixed right-0 top-0 z-50 flex w-full flex-col border-l border-border bg-background shadow-lift sm:max-w-md lg:max-w-lg"
+                style={{ height: viewport.height ? `${viewport.height}px` : "100dvh" }}
               >
                 {chat}
               </motion.aside>

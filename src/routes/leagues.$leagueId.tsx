@@ -374,7 +374,11 @@ function LeaguePage() {
               {ranked.map((r, i) => (
                 <tr key={r.user_id} className="border-b border-border last:border-0">
                   <td className="px-4 py-2 font-bold tnum">{i + 1}</td>
-                  <td className="px-4 py-2">@{r.username}</td>
+                  <td className="px-4 py-2">
+                    <Link to="/u/$username" params={{ username: r.username }} className="rounded-md hover:text-primary hover:underline">
+                      @{r.username}
+                    </Link>
+                  </td>
                   <td className="px-4 py-2 text-right tnum">
                     {isScore
                       ? `${breakdown[r.user_id]?.exact ?? 0} / ${r.correct}`
@@ -390,7 +394,11 @@ function LeaguePage() {
                   className="border-b border-border text-muted-foreground last:border-0"
                 >
                   <td className="px-4 py-2">-</td>
-                  <td className="px-4 py-2">@{r.username}</td>
+                  <td className="px-4 py-2">
+                    <Link to="/u/$username" params={{ username: r.username }} className="rounded-md hover:text-primary hover:underline">
+                      @{r.username}
+                    </Link>
+                  </td>
                   <td className="px-4 py-2 text-right tnum" colSpan={3}>
                     {t(isScore ? "table.buildingScores" : "table.building", {
                       count: r.picks_settled,

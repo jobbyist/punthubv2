@@ -112,3 +112,31 @@ describe("feed team aliases (19 Dec 2026)", () => {
     expect(normaliseTeam("C.D. Nacional")).toBe(normaliseTeam("Nacional Madeira"));
   });
 });
+
+describe("Duplicate fixture spellings found on 19 Dec 2026", () => {
+  it("treats AZ and AZ Alkmaar as one club", () => {
+    expect(normaliseTeam("AZ")).toBe(normaliseTeam("AZ Alkmaar"));
+  });
+
+  it("treats Dundee Utd and Dundee United as one club, but keeps Dundee separate", () => {
+    expect(normaliseTeam("Dundee Utd")).toBe("dundee united");
+    expect(normaliseTeam("Dundee United")).toBe("dundee united");
+    expect(normaliseTeam("Dundee")).toBe("dundee");
+  });
+
+  it("treats N.E.C. and N.E.C. Nijmegen as one club", () => {
+    expect(normaliseTeam("N.E.C.")).toBe(normaliseTeam("N.E.C. Nijmegen"));
+  });
+
+  it("agrees on every alias pair that produced a stored duplicate", () => {
+    const pairs: [string, string][] = [
+      ["Petro Atlético", "Petro de Luanda"],
+      ["Sporting", "Sporting CP"],
+      ["Hapoel Be'er Sheva", "Hapoel Beer-Sheva"],
+      ["Sheffield Utd", "Sheffield United"],
+      ["West Brom", "West Bromwich Albion"],
+      ["Slavia Prague", "Slavia Praha"],
+    ];
+    for (const [a, b] of pairs) expect(normaliseTeam(a)).toBe(normaliseTeam(b));
+  });
+});

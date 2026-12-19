@@ -8576,6 +8576,48 @@ export type Database = {
           },
         ]
       }
+      project_rules: {
+        Row: {
+          active: boolean
+          body: string
+          category: string
+          created_at: string
+          decided_on: string | null
+          id: string
+          severity: string
+          sort_order: number
+          source: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          body: string
+          category?: string
+          created_at?: string
+          decided_on?: string | null
+          id?: string
+          severity?: string
+          sort_order?: number
+          source?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          body?: string
+          category?: string
+          created_at?: string
+          decided_on?: string | null
+          id?: string
+          severity?: string
+          sort_order?: number
+          source?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       punt_ai_writeups: {
         Row: {
           answer: string

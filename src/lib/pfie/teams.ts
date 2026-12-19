@@ -156,6 +156,13 @@ const ALIASES: Record<string, string> = {
   "stade brestois": "brest",
   "hapoel be er sheva": "hapoel beer sheva",
   "bafana bafana": "south africa",
+  // Duplicate fixtures found on 19 Dec 2026. "AS FAR" style codes aside, "AZ Alkmaar" loses its uppercase "AZ" prefix
+  // (publisher-code stripping above) and becomes "alkmaar", so plain "AZ" must land on the same identity. Plain "AZ"
+  // had left Excelsior v AZ open next to the settled Excelsior v AZ Alkmaar, and settlement reported an ambiguous name.
+  az: "alkmaar",
+  "dundee utd": "dundee united",
+  // N.E.C. and N.E.C. Nijmegen: Ararat-Armenia v N.E.C. was stored twice (10 Dec 2026).
+  "nec nijmegen": "nec",
 };
 
 export function normaliseTeam(name: string): string {

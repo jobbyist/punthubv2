@@ -110,7 +110,18 @@
     "empty": "Nog geen keuses nie.",
     "loadMore": "Laai meer",
     "error": "Ons kon nie hierdie rekord laai nie. Herlaai asseblief die bladsy.",
-    "legend": "W gewen · L verloor · V nietig"
+    "legend": "W gewen · L verloor · V nietig",
+    "profile": {
+      "nav": {
+        "label": "Profielafdelings",
+        "overview": "Oorsig",
+        "record": "Rekord",
+        "picks": "Keuses"
+      },
+      "share": "Deel",
+      "shareCopied": "Skakel gekopieer",
+      "formSummary": "{{won}} gewen, {{lost}} verloor, {{voided}} nietig"
+    }
   },
   "invite": {
     "title": "Nooi vriende",
