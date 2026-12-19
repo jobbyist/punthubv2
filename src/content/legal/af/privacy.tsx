@@ -226,6 +226,18 @@ const PURPOSES: [string, string, string, string][] = [
     "Tot die een Vol. 1-e-pos gestuur is, dan tot 30 dae; nooit later as 31 Maart 2027 as dit nie gestuur word nie; skrapping op versoek",
   ],
   [
+    "NO PUNT INTENDED.-tydskrif: PDF-aflaai en e-posse oor nuwe uitgawes",
+    "E-posadres, watter uitgawe jy afgelaai het, wanneer, en of jy die aparte, opsionele blokkie gemerk het om 'n e-pos te kry wanneer 'n nuwe uitgawe uit is (met die weergawe van die privaatheidskennisgewing wat gewys is). As jy aangemeld is, word jou e-posadres vir jou ingevul maar nie aan jou rekening gekoppel nie. Die PDF word gestuur deur 'n skakel wat ná 10 minute verval. \"Luister hierna\" gebruik jou eie toestel se stem, so die teks verlaat nooit jou toestel nie; as 'n uitgawe 'n opgeneemde voorlesing het, speel dit vanaf Puntr",
+    "Jou versoek (die aflaai); jou toestemming (e-posse oor nuwe uitgawes, by verstek af; trek dit enige tyd terug deur ons te kontak of met die uitteken-skakel in enige sodanige e-pos)",
+    "Aflaairekord 90 dae; die keuse oor nuwe uitgawes tot 12 maande vanaf wanneer jy dit gegee het, of tot jy dit terugtrek; skrapping op versoek",
+  ],
+  [
+    "NO PUNT INTENDED.-kommentaar en reaksies",
+    "Jou kommentaar of reaksie, die uitgawe, die tyd, en jou openbare gebruikersnaam of vertoonnaam daarby. Admins kan 'n kommentaar versteek of verwyder",
+    "Jou versoek (deur dit te plaas) en ons regmatige belang om die gemeenskap te modereer",
+    "Tot jy dit of jou rekening skrap; verwyderde kommentaar tot 12 maande vir moderasierekords [attorney review]",
+  ],
+  [
     "Ontledings",
     "Bladsybesoeke en knoppiegebruik, met die veldtogmerkers van die advertensie of skakel wat jou gebring het (byvoorbeeld utm_source=x). Ook produkkeuses soos die bladsy, wedstryd, kredietpak, mark of boekmakerprofiel. In ons eie databasis gestoor met 'n lukrake blaaier-ID en, as jy aangemeld is, jou rekening-ID. Nooit jou naam, e-posadres of enigiets wat jy tik nie. Ons gebruik totale om Puntr te verbeter",
     "Jou toestemming",
@@ -280,7 +292,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-google-ads).
+          <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-npi-magazine).
           Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 

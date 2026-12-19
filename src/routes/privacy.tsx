@@ -285,6 +285,18 @@ const PURPOSES: [string, string, string, string][] = [
     "Until the one Vol. 1 email is sent, then up to 30 days; never later than 31 March 2027 if it is not sent; deletion on request",
   ],
   [
+    "NO PUNT INTENDED. magazine: PDF download and new-volume emails",
+    "Email address, which issue you downloaded, when, and whether you ticked the separate, optional box to get an email when a new volume is out (with the privacy notice version shown). If you are signed in, your email is filled in for you but not linked to your account. The PDF is sent through a link that expires after 10 minutes. \"Listen to this\" uses your own device's voice, so the text never leaves your device; if an issue has a recorded narration, it plays from Puntr",
+    "Your request (the download); your consent (new-volume emails, off by default; withdraw any time by contacting us or with the unsubscribe link in any such email)",
+    "Download record 90 days; the new-volume choice up to 12 months from when you gave it, or until you withdraw; deletion on request",
+  ],
+  [
+    "NO PUNT INTENDED. comments and reactions",
+    "Your comment or reaction, the issue, the time, and your public username or display name shown beside it. Admins can hide or remove a comment",
+    "Your request (posting it) and our legitimate interest in moderating the community",
+    "Until you delete it or your account; removed comments up to 12 months for moderation records [attorney review]",
+  ],
+  [
     "Podcast episode notification",
     "Email address and consent timestamp for the one-off premiere alert",
     "Your explicit request",
@@ -322,8 +334,8 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-google-ads;
-          live alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
+          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-npi-magazine; live
+          alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
         </p>
 
         <section>

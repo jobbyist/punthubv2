@@ -247,7 +247,7 @@
     }
   },
   "npi": {
-    "eyebrow": "'n Puntr-weekblad · Vol. 1 · 18 Desember",
+    "eyebrow": "'n Puntr-weekblad · Gratis om te lees",
     "headline": "Verstaan die spel voor jy voorspel.",
     "body": "Vol. 1, Odds Decoded: How Betting Odds Really Work (in Engels). Sluit by die waglys aan en ons e-pos jou wanneer dit uit is. Die artikel is gratis.",
     "email": "E-posadres",
@@ -259,13 +259,13 @@
     "page": {
       "meta": {
         "title": "NO PUNT INTENDED | Puntr",
-        "description": "NO PUNT INTENDED is Puntr se weeklikse gids oor wedkunde-geletterdheid, voorspellingsvaardigheid, data en sportkultuur. Vol. 1 verskyn Vrydag 18 Desember 2026."
+        "description": "NO PUNT INTENDED. is Puntr se gratis weeklikse gids oor wedkunde-geletterdheid, voorspellingsvaardigheid, data en sportkultuur. Lees, luister of laai elke uitgawe af. 18+."
       },
       "lead": "'n Weeklikse gids vir Suid-Afrikaanse sokkeraanhangers: hoe kanse werk, hoe om 'n voorspelling te beoordeel en hoe om sport pret te hou. Elke week 'n nuwe uitgawe.",
       "videoLabel": "NO PUNT INTENDED-teaservideo, 12 sekondes, sonder klank. 'n Wedkansprys van 2,10 word as 'n 47,6%-kans gewys, dan word Vol. 1 vir 18 Desember aangekondig.",
       "videoCaption": "12-sekonde-teaser. Geen klank.",
       "vol1": {
-        "label": "Vol. 1 · Vrydag 18 Desember",
+        "label": "Vol. 1 · Nou uit",
         "title": "Odds Decoded: How Betting Odds Really Work",
         "body": "Wat 'n prys regtig sê, hoe dit in 'n waarskynlikheid verander en wat 'n kansmaker se marge is. In gewone taal geskryf (in Engels) vir mense wat die spel wil verstaan voor hulle voorspel."
       },
@@ -274,8 +274,8 @@
       },
       "out": {
         "title": "Vol. 1 is uit",
-        "body": "Die waglys is gesluit. Vol. 1 is gratis om in die Nuuskamer te lees.",
-        "cta": "Maak die Nuuskamer oop"
+        "body": "Odds Decoded is gratis om te lees, na te luister of as PDF af te laai.",
+        "cta": "Lees Vol. 1"
       },
       "pillarsTitle": "Wat elke uitgawe dek",
       "pillars": {
@@ -301,6 +301,129 @@
         }
       },
       "fine": "Slegs vir inligting. Niks hier is wedderadvies nie, en vorige uitslae voorspel nooit toekomstige een nie. Puntr plaas nooit wedderye nie. 18+."
+    },
+    "mag": {
+      "masthead": "NO PUNT INTENDED. · 'n Puntr-weekblad",
+      "volume": "Vol. {{volume}}",
+      "minutes_one": "{{count}} min. lees",
+      "minutes_other": "{{count}} min. lees",
+      "editor": "Van die redakteurs",
+      "contents": "In hierdie uitgawe",
+      "callout": {
+        "key": "Kernpunte",
+        "myth": "Mite-toets",
+        "try": "Probeer dit",
+        "care": "Hou dit pret"
+      },
+      "listen": {
+        "title": "Luister hierna",
+        "narrated_one": "Voorgelese klank, omtrent {{count}} minuut.",
+        "narrated_other": "Voorgelese klank, omtrent {{count}} minute.",
+        "device_one": "Hardop gelees deur jou toestel se eie stem, omtrent {{count}} minuut. Niks word iewers heen gestuur nie.",
+        "device_other": "Hardop gelees deur jou toestel se eie stem, omtrent {{count}} minute. Niks word iewers heen gestuur nie.",
+        "play": "Speel",
+        "pause": "Pouseer",
+        "resume": "Gaan voort",
+        "stop": "Stop",
+        "speed": "Leesspoed",
+        "progress": "Luistervordering",
+        "unsupported": "Jou blaaier kan dit nie hardop lees nie. Probeer Chrome, Edge of Safari."
+      },
+      "pdf": {
+        "title": "Laai die PDF af",
+        "body": "Kry hierdie uitgawe as 'n drukvriendelike PDF om vanlyn te lees. Dis gratis.",
+        "adult": "Ek is 18 of ouer.",
+        "alerts": "E-pos my wanneer 'n nuwe uitgawe van NO PUNT INTENDED. uit is. Opsioneel, en ek kan dit enige tyd stop.",
+        "privacy": "Ons gebruik jou e-posadres om jou hierdie aflaai te gee en aflaaie te tel. Ons e-pos jou net oor nuwe uitgawes as jy die blokkie hierbo merk. Ons hou 'n aflaairekord vir 90 dae, en jou keuse oor kennisgewings vir tot 12 maande.",
+        "cta": "Laai die PDF af",
+        "working": "Jou PDF word voorberei…",
+        "ready": "Jou aflaai het begin.",
+        "again": "Laai weer af",
+        "needAdult": "Bevestig asseblief dat jy 18 of ouer is.",
+        "error": {
+          "invalid": "Kontroleer asseblief jou e-posadres en bevestig dat jy 18 of ouer is.",
+          "unavailable": "Die PDF is nog nie beskikbaar nie. Probeer asseblief later weer.",
+          "slow_down": "Baie mense laai nou af. Probeer asseblief oor 'n minuut weer.",
+          "error": "Dit het nie gewerk nie. Probeer asseblief weer."
+        }
+      },
+      "react": {
+        "title": "Reageer",
+        "signIn": "Meld aan om te reageer.",
+        "failed": "Jou reaksie kon nie gestoor word nie. Probeer asseblief weer.",
+        "like_one": "Hou van, {{count}} reaksie",
+        "like_other": "Hou van, {{count}} reaksies",
+        "love_one": "Lief vir, {{count}} reaksie",
+        "love_other": "Lief vir, {{count}} reaksies",
+        "haha_one": "Haha, {{count}} reaksie",
+        "haha_other": "Haha, {{count}} reaksies",
+        "wow_one": "Sjoe, {{count}} reaksie",
+        "wow_other": "Sjoe, {{count}} reaksies",
+        "sad_one": "Hartseer, {{count}} reaksie",
+        "sad_other": "Hartseer, {{count}} reaksies",
+        "angry_one": "Kwaad, {{count}} reaksie",
+        "angry_other": "Kwaad, {{count}} reaksies"
+      },
+      "share": {
+        "title": "Deel hierdie uitgawe",
+        "native": "Deel",
+        "whatsapp": "WhatsApp",
+        "x": "X",
+        "facebook": "Facebook",
+        "linkedin": "LinkedIn",
+        "email": "E-pos",
+        "copy": "Kopieer skakel",
+        "copied": "Skakel gekopieer."
+      },
+      "comments": {
+        "title_one": "{{count}} kommentaar",
+        "title_other": "{{count}} kommentare",
+        "label": "Jou kommentaar",
+        "placeholder": "Wat het jy uit hierdie uitgawe geleer?",
+        "rules": "Wees vriendelik. Geen wenke, weddenskakels of persoonlike besonderhede nie.",
+        "post": "Plaas",
+        "reply": "Antwoord",
+        "replyLabel": "Jou antwoord",
+        "delete": "Skrap",
+        "member": "Puntr-lid",
+        "empty": "Nog geen kommentaar nie. Begin die gesprek.",
+        "signIn": "Meld aan om aan die gesprek deel te neem.",
+        "signInCta": "Meld aan of sluit aan",
+        "slow": "Jy plaas vinnig. Wag asseblief 'n minuut.",
+        "failed": "Dit is nie geplaas nie. Probeer asseblief weer."
+      },
+      "quiz": {
+        "kicker": "Toets jouself",
+        "title": "Vinnige vasvra",
+        "reveal": "Wys die antwoord"
+      },
+      "glossary": {
+        "kicker": "Woorde om te ken",
+        "title": "Woordelys"
+      },
+      "next": {
+        "kicker": "Volgende · Vol. {{volume}}"
+      },
+      "missing": {
+        "title": "Hierdie uitgawe is nog nie uit nie",
+        "body": "Dit is dalk vir later geskeduleer, of die skakel is verkeerd.",
+        "cta": "Sien elke NO PUNT INTENDED.-uitgawe"
+      },
+      "preview": {
+        "draft": "Voorskou: hierdie uitgawe is 'n konsep. Net admins kan dit sien.",
+        "scheduled": "Voorskou: hierdie uitgawe is geskeduleer vir {{date}}. Net admins kan dit tot dan sien."
+      },
+      "promo": {
+        "eyebrow": "NO PUNT INTENDED. · Vol. {{volume}} · Nuut",
+        "read": "Lees die uitgawe",
+        "listen": "Luister",
+        "meta_one": "Gratis · {{count}} min. lees · PDF en klank",
+        "meta_other": "Gratis · {{count}} min. lees · PDF en klank"
+      },
+      "archive": {
+        "title": "Elke uitgawe",
+        "read": "Lees Vol. {{volume}}"
+      }
     }
   },
   "notifyMe": {
