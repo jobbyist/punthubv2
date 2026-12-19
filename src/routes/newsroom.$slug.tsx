@@ -9,7 +9,7 @@ import { useAsync } from "@/hooks/use-async";
 import { analytics } from "@/lib/analytics";
 import { formatDate } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
-import { articleAdBreaks, coverSrc } from "@/lib/newsroom-layout";
+import { articleAdBreaks, coverSrc, parseArticleBody } from "@/lib/newsroom-layout";
 import { fetchArticle, fetchArticleSources, fetchPublished, shareImage } from "@/lib/newsroom";
 import { isInternalPath, parseInline } from "@/lib/newsroom-inline";
 
@@ -130,7 +130,7 @@ function Article() {
     analytics.newsroomArticleViewed(a.slug);
   }, [a.slug]);
 
-  const blocks = parseBody(a.body);
+  const blocks = parseArticleBody(a.body);
   const adBreaks = articleAdBreaks(blocks);
   const canNativeShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
   const enc = encodeURIComponent;
@@ -193,6 +193,18 @@ function Article() {
                 <h2 key={i} className="pt-4 text-2xl">
                   {b.text}
                 </h2>
+              ) : b.type === "img" ? (
+                <figure key={i} className="my-6">
+                  <img
+                    src={b.src}
+                    alt={b.alt}
+                    loading="lazy"
+                    decoding="async"
+                    width={1200}
+                    height={630}
+                    className="h-auto w-full border border-border"
+                  />
+                </figure>
               ) : b.type === "ul" ? (
                 <ul key={i} className="list-disc space-y-1.5 pl-6">
                   {b.items.map((it, j) => (
@@ -352,26 +364,4 @@ function Inline({ text }: { text: string }) {
       )}
     </>
   );
-}
-
-type Block =
-  { type: "h2"; text: string } | { type: "p"; text: string } | { type: "ul"; items: string[] };
-
-/**
- * Body is plain text, never HTML. Blank lines separate blocks; a block starting "## " is a heading and a block
- * whose lines all start "- " is a bullet list.
- */
-function parseBody(body: string): Block[] {
-  return body
-    .split(/\n{2,}/)
-    .map((b) => b.trim())
-    .filter((b) => b.length > 0)
-    .map((b): Block => {
-      if (b.startsWith("## ")) return { type: "h2", text: b.slice(3).trim() };
-      const lines = b.split("\n");
-      if (lines.every((l) => l.startsWith("- "))) {
-        return { type: "ul", items: lines.map((l) => l.slice(2).trim()) };
-      }
-      return { type: "p", text: lines.join(" ") };
-    });
 }
