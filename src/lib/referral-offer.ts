@@ -17,6 +17,7 @@ export interface ReferralOffer {
   key: string;
   count: number;
   target: number;
+  starts_at: string;
   ends_at: string;
   reward_at: string;
   pro_months: number;

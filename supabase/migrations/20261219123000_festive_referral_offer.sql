@@ -363,6 +363,8 @@ declare
   v_code text;
   v_voucher_line text;
 begin
+  -- One run at a time, so two calls (cron plus a manual one) can never grant Pro twice.
+  perform pg_advisory_xact_lock(hashtext('referral_offer_fulfil:' || p_offer));
   select * into o from public.referral_offers where key = p_offer;
   if o.key is null or o.announced_at is null or now() < o.reward_at then return 0; end if;
   select invite_code into v_code from public.leagues where id = o.league_id;

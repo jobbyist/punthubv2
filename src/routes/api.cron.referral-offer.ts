@@ -128,10 +128,12 @@ export const Route = createFileRoute("/api/cron/referral-offer")({
               await db.from("push_subscriptions").delete().eq("id", s.id);
           }
         }
-        await db
-          .from("referral_offers")
-          .update({ push_sent_at: new Date().toISOString() })
-          .eq("key", o.key);
+        // Try again on the next run when every device failed (for example a VAPID or network problem).
+        if (sent > 0 || failed === 0)
+          await db
+            .from("referral_offers")
+            .update({ push_sent_at: new Date().toISOString() })
+            .eq("key", o.key);
         return json({ ok: true, announced, push: { sent, failed } });
       },
     },
