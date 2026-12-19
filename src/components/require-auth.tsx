@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 
 import { useSession } from "@/components/session";
@@ -11,18 +11,29 @@ import { useSession } from "@/components/session";
 export function RequireAuth({ children }: { children: ReactNode }) {
   const { loading, isSignedIn } = useSession();
   const navigate = useNavigate();
-  const next = useRouterState({
+  const href = useRouterState({
     select: (state) => state.location.href,
   });
+  // Remember the page the visitor asked for. While the redirect is under way the location already reads
+  // /join?..., and passing that on nested the join URL inside itself on every render (19 Dec 2026).
+  const asked = useRef(href);
+  if (!href.startsWith("/join")) asked.current = href;
+  const redirected = useRef(false);
 
   useEffect(() => {
-    if (loading || isSignedIn) return;
+    if (loading) return;
+    if (isSignedIn) {
+      redirected.current = false;
+      return;
+    }
+    if (redirected.current) return;
+    redirected.current = true;
     void navigate({
       to: "/join",
-      search: { mode: "signin", next },
+      search: { mode: "signin", next: asked.current },
       replace: true,
     });
-  }, [loading, isSignedIn, navigate, next]);
+  }, [loading, isSignedIn, navigate]);
 
   if (loading || !isSignedIn) {
     return (

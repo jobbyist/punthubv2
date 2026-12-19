@@ -31,19 +31,24 @@ export interface NewsroomArticle {
   origin?: string | null;
   ai_model?: string | null;
   tags?: string[] | null;
+  /** Set when the article is pinned above every unpinned one (newest pin first). */
+  pinned_at?: string | null;
+  /** Optional same-origin explainer video (e.g. /newsroom/x.mp4), shown under the excerpt. */
+  video_url?: string | null;
+  video_poster_url?: string | null;
 }
 
-export type NewsroomSummary = Omit<NewsroomArticle, "body">;
+export type NewsroomSummary = Omit<NewsroomArticle, "body" | "video_url" | "video_poster_url">;
 
 const SUMMARY_COLUMNS =
-  "id, slug, title, excerpt, cover_image_url, category, author_name, published_at, updated_at, seo_title, seo_description, og_image_url, origin, ai_model, tags";
+  "id, slug, title, excerpt, cover_image_url, category, author_name, published_at, updated_at, seo_title, seo_description, og_image_url, origin, ai_model, tags, pinned_at";
 
 export function isCategory(value: unknown): value is NewsroomCategory {
   return typeof value === "string" && (NEWSROOM_CATEGORIES as readonly string[]).includes(value);
 }
 
 /**
- * Published articles only. Row level security already hides drafts, review, scheduled and archived items from
+ * Published articles only, pinned articles first (newest pin first), then newest published first. Row level security already hides drafts, review, scheduled and archived items from
  * everyone but admins, and the filters here keep an admin's own view of the public pages honest.
  */
 export async function fetchPublished(opts: {
@@ -55,6 +60,7 @@ export async function fetchPublished(opts: {
     .select(SUMMARY_COLUMNS)
     .eq("status", "PUBLISHED")
     .lte("published_at", new Date().toISOString())
+    .order("pinned_at", { ascending: false, nullsFirst: false })
     .order("published_at", { ascending: false })
     .limit(opts.limit ?? 50);
   if (opts.category) q = q.eq("category", opts.category);
@@ -66,7 +72,7 @@ export async function fetchPublished(opts: {
 export async function fetchArticle(slug: string): Promise<NewsroomArticle | null> {
   const { data, error } = await supabase
     .from("newsroom_articles")
-    .select(`${SUMMARY_COLUMNS}, body`)
+    .select(`${SUMMARY_COLUMNS}, body, video_url, video_poster_url`)
     .eq("slug", slug)
     .eq("status", "PUBLISHED")
     .lte("published_at", new Date().toISOString())
