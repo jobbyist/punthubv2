@@ -22,7 +22,8 @@
   "tabs": {
     "new": "New",
     "top": "Top tipsters this week",
-    "mine": "My picks"
+    "mine": "My picks",
+    "following": "Following"
   },
   "gate": "Create a free account to join the discussion.",
   "post": {
@@ -39,13 +40,15 @@
     "empty": {
       "new": "No picks yet. Be the first to post one.",
       "top": "Top tipsters appear once this week's first picks are settled.",
-      "mine": "You haven't posted a pick yet."
+      "mine": "You haven't posted a pick yet.",
+      "following": "Picks from members you follow appear here. Follow members from their profiles or the leaderboards."
     },
     "loadMore": "Load more",
     "loading": "Loading…",
     "error": "We couldn't load the feed. Please refresh the page.",
     "title": "Latest picks",
-    "emptyTitle": "Nothing here yet"
+    "emptyTitle": "Nothing here yet",
+    "findMembers": "Find members to follow"
   },
   "discussions": {
     "preview": "Illustrative community preview",
@@ -58,5 +61,29 @@
   "tipSupport": {
     "title": "Recognise standout Tipsters",
     "body": "Tipster Support is open: win 10 picks in a row (5 with Puntr Pro) and verify your ID to unlock it, or back a tipster with PuntPoints and get their picks copied as they post. Points, not cash; support never changes rankings or pick grading."
+  },
+  "follow": {
+    "follow": "Follow",
+    "following": "Following",
+    "signIn": "Sign in to follow",
+    "followers_one": "follower",
+    "followers_other": "followers",
+    "followingCount": "following",
+    "followed": "You now follow @{{username}}. Their picks appear in your Following feed.",
+    "unfollowed": "You no longer follow @{{username}}.",
+    "limit": "You can follow up to 500 members.",
+    "error": "That didn't work. Please try again.",
+    "feedNote": "Their public picks appear in your Following feed.",
+    "openFeed": "Open feed",
+    "supportNote": "Want every pick copied with an alert? Support them with Tipster Support when it's open."
+  },
+  "following": {
+    "title": "From members you follow",
+    "body": "Their latest public picks.",
+    "all": "See all",
+    "error": "We couldn't load picks from members you follow just now.",
+    "empty": "You're not following anyone yet. Follow members to see their picks here.",
+    "find": "Find members on the leaderboards",
+    "pick": "{{pick}} · {{match}}"
   }
 }

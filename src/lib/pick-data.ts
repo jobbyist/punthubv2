@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { UpcomingFixture } from "@/lib/fixtures";
+import { fetchFollowingIds } from "@/lib/member-follows";
 
 export interface FixtureRow extends UpcomingFixture {
   home_score: number | null;
@@ -98,7 +99,10 @@ export interface FeedPick extends PickRow {
   fixture: FixtureRow | null;
 }
 
-export type FeedSort = "new" | "top" | "mine";
+export type FeedSort = "new" | "top" | "mine" | "following";
+
+/** Community feed tabs, in order. Keys used through templates: community `tabs.*` and `feed.empty.*` (tested). */
+export const FEED_SORTS: readonly FeedSort[] = ["new", "following", "top", "mine"];
 
 /** Monday of the current week in Johannesburg as YYYY-MM-DD, the key weekly_leaderboard uses. */
 export function currentWeekStart(now: Date = new Date()): string {
@@ -126,6 +130,12 @@ export async function fetchFeed(opts: {
   if (opts.sort === "mine") {
     if (!opts.userId) return [];
     q = q.eq("user_id", opts.userId);
+  } else if (opts.sort === "following") {
+    // userId is the signed-in member here: their own follow rows are the only ones they can read.
+    if (!opts.userId) return [];
+    const ids = await fetchFollowingIds(opts.userId);
+    if (ids.length === 0) return [];
+    q = q.in("user_id", ids);
   } else if (opts.sort === "top") {
     const { data: leaders } = await supabase
       .from("weekly_leaderboard")

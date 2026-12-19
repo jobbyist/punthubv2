@@ -15,6 +15,7 @@ import { DiscoverHero } from "@/components/discover/discover-hero";
 import { DiscoverContinue } from "@/components/discover/discover-continue";
 import { DiscoverMatchdayAlerts } from "@/components/discover/discover-matchday-alerts";
 import { DiscoverActivityCenter } from "@/components/discover/discover-activity-center";
+import { DiscoverFollowing } from "@/components/discover/discover-following";
 import { ForYou } from "@/components/discover/for-you";
 import { LeagueRail } from "@/components/discover/league-rail";
 import { QuickActions } from "@/components/discover/quick-actions";
@@ -185,6 +186,7 @@ function Predictions() {
       <QuickActions liveCount={fixtures.filter((f) => f.status === "live").length} />
       <DiscoverContinue />
       <DiscoverMatchdayAlerts />
+      <DiscoverFollowing />
       <MatchdayPrompt placement="discover" className="mb-8" />
       <FestiveJoinCard placement="discover" className="mb-8" />
       <TipsterUnlockProgress compact className="mb-8" />

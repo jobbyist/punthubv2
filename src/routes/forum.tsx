@@ -11,11 +11,14 @@ import { PickCard } from "@/components/pick-card";
 import { Button } from "@/components/ui/button";
 import { useSession } from "@/components/session";
 import { headT } from "@/lib/i18n/head";
-import { fetchFeed, type FeedPick, type FeedSort } from "@/lib/pick-data";
+import { FEED_SORTS, fetchFeed, type FeedPick, type FeedSort } from "@/lib/pick-data";
 
 const PAGE = 20;
 
 export const Route = createFileRoute("/forum")({
+  // ?feed=following opens the Following tab (linked from profiles and the Matchday Hub).
+  validateSearch: (search: Record<string, unknown>): { feed?: "following" } =>
+    search["feed"] === "following" ? { feed: "following" } : {},
   head: ({ match }) => {
     const t = headT(match.context.locale, "community");
     return {
@@ -44,7 +47,7 @@ export const Route = createFileRoute("/forum")({
   component: Community,
 });
 
-const SORTS = ["new", "top", "mine"] as const;
+const SIGNED_IN_ONLY: ReadonlySet<FeedSort> = new Set(["mine", "following"]);
 
 function Feed({ sort }: { sort: FeedSort }) {
   const { t } = useTranslation("community");
@@ -99,7 +102,11 @@ function Feed({ sort }: { sort: FeedSort }) {
         title={t("feed.emptyTitle")}
         body={t(`feed.empty.${sort}`)}
         action={
-          sort !== "mine" ? (
+          sort === "following" ? (
+            <Button asChild variant="outline">
+              <Link to="/leaderboards">{t("feed.findMembers")}</Link>
+            </Button>
+          ) : sort !== "mine" ? (
             <Button asChild variant="outline">
               <Link to="/predictions">{t("composer.post")}</Link>
             </Button>
@@ -142,7 +149,8 @@ function Feed({ sort }: { sort: FeedSort }) {
 function Community() {
   const { isSignedIn } = useSession();
   const { t } = useTranslation("community");
-  const [sort, setSort] = useState<FeedSort>("new");
+  const { feed } = Route.useSearch();
+  const [sort, setSort] = useState<FeedSort>(feed === "following" ? "following" : "new");
 
   return (
     <AppShell>
@@ -180,7 +188,7 @@ function Community() {
       </div>
 
       <div className="mb-5 flex flex-wrap gap-2">
-        {SORTS.filter((s) => s !== "mine" || isSignedIn).map((s) => (
+        {FEED_SORTS.filter((s) => isSignedIn || !SIGNED_IN_ONLY.has(s)).map((s) => (
           <button
             key={s}
             onClick={() => setSort(s)}
