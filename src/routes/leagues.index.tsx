@@ -26,6 +26,15 @@ import {
   type LeagueSeason,
   type LeagueSummary,
 } from "@/lib/leagues-data";
+import {
+  fetchUpcomingCompetitions,
+  scoreModeOpen,
+  SCORE_DEFAULT_COMPETITION,
+  SCORE_MAX_COMPETITIONS,
+  SCORING_MODES,
+  type ScoringMode,
+} from "@/lib/score-mode";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/leagues/")({
   head: ({ match }) => {
@@ -46,13 +55,44 @@ export const Route = createFileRoute("/leagues/")({
 function LeaguesHub() {
   const { t } = useTranslation("leagues");
   const { t: tp } = useTranslation("pools");
-  const { user, loading } = useSession();
+  const { user, loading, isAdmin } = useSession();
   const navigate = useNavigate();
+  const modeOpen = scoreModeOpen(isAdmin);
   const [leagues, setLeagues] = useState<LeagueSummary[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [name, setName] = useState("");
   const [season, setSeason] = useState<LeagueSeason>("ongoing");
   const [busy, setBusy] = useState(false);
+  const [mode, setMode] = useState<ScoringMode>("markets");
+  const [comps, setComps] = useState<string[]>([SCORE_DEFAULT_COMPETITION]);
+  const [compOptions, setCompOptions] = useState<string[] | null>(null);
+
+  useEffect(() => {
+    if (!user || !modeOpen || mode !== "score" || compOptions !== null) return;
+    let live = true;
+    fetchUpcomingCompetitions()
+      .then((list) => {
+        if (!live) return;
+        const all = list.includes(SCORE_DEFAULT_COMPETITION)
+          ? list
+          : [SCORE_DEFAULT_COMPETITION, ...list];
+        setCompOptions(all);
+      })
+      .catch(() => live && setCompOptions([SCORE_DEFAULT_COMPETITION]));
+    return () => {
+      live = false;
+    };
+  }, [user, modeOpen, mode, compOptions]);
+
+  function toggleComp(name: string) {
+    setComps((cur) =>
+      cur.includes(name)
+        ? cur.filter((c) => c !== name)
+        : cur.length >= SCORE_MAX_COMPETITIONS
+          ? cur
+          : [...cur, name],
+    );
+  }
 
   useEffect(() => {
     if (!user) {
@@ -75,10 +115,24 @@ function LeaguesHub() {
     e.preventDefault();
     const clean = name.trim();
     if (clean.length < 3 || clean.length > 30 || busy) return;
+    const scoring: ScoringMode = modeOpen ? mode : "markets";
+    if (scoring === "score" && comps.length === 0) {
+      toast.error(t("errors.competitions"));
+      return;
+    }
     setBusy(true);
     try {
-      const id = await createLeague(clean, season);
-      trackEvent("league_created", { season });
+      const id = await createLeague(
+        clean,
+        season,
+        scoring,
+        scoring === "score" ? comps : undefined,
+      );
+      trackEvent("league_created", {
+        season,
+        scoring_mode: scoring,
+        ...(scoring === "score" ? { competitions: comps.length } : {}),
+      });
       void navigate({ to: "/leagues/$leagueId", params: { leagueId: id } });
     } catch (err) {
       toast.error(t(`errors.${leagueErrorKey(err instanceof Error ? err.message : "")}`));
@@ -165,6 +219,7 @@ function LeaguesHub() {
                           {t(
                             `season.${l.season_key === "festive-2026" ? "festive" : l.season_key.startsWith("psl-") ? "psl" : "ongoing"}`,
                           )}
+                          {l.scoring_mode === "score" ? ` · ${t("mode.badge")}` : ""}
                         </span>
                       </span>
                       <span className="flex items-center gap-1.5 text-sm text-muted-foreground tnum">
@@ -216,7 +271,75 @@ function LeaguesHub() {
                 ))}
               </div>
             </fieldset>
-            <Button type="submit" className="mt-5 w-full" disabled={busy || name.trim().length < 3}>
+            {modeOpen && (
+              <fieldset className="mt-4">
+                <legend className="text-sm font-semibold">{t("mode.legend")}</legend>
+                <div className="mt-2 grid gap-2">
+                  {SCORING_MODES.map((m) => (
+                    <label
+                      key={m}
+                      className={cn(
+                        "flex cursor-pointer gap-2 border p-3 text-sm",
+                        mode === m ? "border-primary bg-primary-soft" : "border-border",
+                      )}
+                    >
+                      <input
+                        type="radio"
+                        name="scoring"
+                        value={m}
+                        checked={mode === m}
+                        onChange={() => {
+                          setMode(m);
+                          trackEvent("score_mode_selected", { scoring_mode: m });
+                        }}
+                        className="mt-0.5"
+                      />
+                      <span>
+                        <span className="block font-semibold">
+                          {t(m === "score" ? "mode.score" : "mode.markets")}
+                        </span>
+                        <span className="block text-xs text-muted-foreground">
+                          {t(m === "score" ? "mode.scoreBody" : "mode.marketsBody")}
+                        </span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+            {modeOpen && mode === "score" && (
+              <fieldset className="mt-4">
+                <legend className="text-sm font-semibold">{t("mode.competitions")}</legend>
+                <p className="mt-1 text-xs text-muted-foreground">{t("mode.competitionsHint")}</p>
+                {compOptions === null ? (
+                  <div className="mt-2 h-16 animate-pulse rounded bg-muted" />
+                ) : (
+                  <div className="mt-2 grid max-h-56 gap-1.5 overflow-y-auto">
+                    {compOptions.map((c) => (
+                      <label key={c} className="flex items-center gap-2 text-sm">
+                        <input
+                          type="checkbox"
+                          checked={comps.includes(c)}
+                          disabled={!comps.includes(c) && comps.length >= SCORE_MAX_COMPETITIONS}
+                          onChange={() => toggleComp(c)}
+                        />
+                        {c}
+                      </label>
+                    ))}
+                  </div>
+                )}
+                <p className="mt-2 text-xs text-muted-foreground">{t("scores.leagueOnly")}</p>
+              </fieldset>
+            )}
+            <Button
+              type="submit"
+              className="mt-5 w-full"
+              disabled={
+                busy ||
+                name.trim().length < 3 ||
+                (modeOpen && mode === "score" && comps.length === 0)
+              }
+            >
               {t("create.cta")}
             </Button>
             <p className="mt-3 text-xs text-muted-foreground">

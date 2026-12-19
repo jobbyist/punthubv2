@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { EmptyState } from "@/components/empty-state";
+import { ScorePicks } from "@/components/leagues/score-picks";
 import { ReferralOfferCard } from "@/components/growth/referral-offer-card";
 import { AppShell } from "@/components/layout/app-shell";
 import { RgNotice } from "@/components/rg-notice";
@@ -23,6 +24,7 @@ import {
   leagueInviteCardText,
   leagueShareText,
   leagueStandingsShareText,
+  leagueErrorKey,
   leaveLeague,
   regenerateInvite,
   LEAGUE_BONUS_MIN_MEMBERS,
@@ -32,6 +34,13 @@ import {
 } from "@/lib/leagues-data";
 import { whatsappUrl } from "@/lib/referral";
 import {
+  fetchScoreBreakdown,
+  scoreLeagueShareText,
+  scoreModeOpen,
+  setLeagueScoringMode,
+  type ScoreBreakdown,
+} from "@/lib/score-mode";
+import {
   linkForDisplay,
   pickPodium,
   shareCardFileName,
@@ -40,7 +49,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-type View = "week" | "season";
+type View = "week" | "season" | "scores";
 
 export const Route = createFileRoute("/leagues/$leagueId")({
   head: ({ match }) => {
@@ -55,11 +64,12 @@ export const Route = createFileRoute("/leagues/$leagueId")({
 function LeaguePage() {
   const { t, i18n } = useTranslation("leagues");
   const { leagueId } = Route.useParams();
-  const { user, loading } = useSession();
+  const { user, loading, isAdmin } = useSession();
   const navigate = useNavigate();
   const [league, setLeague] = useState<LeagueSummary | null | undefined>(undefined);
   const [view, setView] = useState<View>("week");
   const [rows, setRows] = useState<LeagueRow[] | null>(null);
+  const [breakdown, setBreakdown] = useState<Record<string, ScoreBreakdown>>({});
 
   useEffect(() => {
     if (!user || !UUID.test(leagueId)) {
@@ -75,15 +85,23 @@ function LeaguePage() {
     };
   }, [leagueId, user, loading]);
 
+  const isScore = league?.scoring_mode === "score";
   const load = useCallback(() => {
+    if (view === "scores") return;
     setRows(null);
-    fetchStandings(leagueId, view === "week" ? currentWeekStart() : undefined)
+    const week = view === "week" ? currentWeekStart() : undefined;
+    fetchStandings(leagueId, week)
       .then(setRows)
       .catch((e: unknown) => {
         console.error("standings failed", e);
         setRows([]);
       });
-  }, [leagueId, view]);
+    if (isScore) {
+      fetchScoreBreakdown(leagueId, week)
+        .then((list) => setBreakdown(Object.fromEntries(list.map((b) => [b.user_id, b]))))
+        .catch(() => setBreakdown({}));
+    }
+  }, [leagueId, view, isScore]);
 
   useEffect(() => {
     if (league) load();
@@ -150,7 +168,7 @@ function LeaguePage() {
   function buildStandingsCard(): ShareCardSpec {
     const podium = pickPodium(rows ?? [], user?.id, {
       points: (n) => t("card.points", { count: n }),
-      detail: (a) => t("card.accuracy", { pct: a }),
+      detail: (a) => (isScore ? t("mode.badge") : t("card.accuracy", { pct: a })),
     });
     const weekly = view === "week";
     const date = new Date(`${currentWeekStart()}T12:00:00Z`).toLocaleDateString(
@@ -183,6 +201,20 @@ function LeaguePage() {
     }
   }
 
+  async function switchScoring() {
+    if (!league) return;
+    const next = league.scoring_mode === "score" ? "markets" : "score";
+    try {
+      await setLeagueScoringMode(league.id, next);
+      setLeague(await fetchLeague(league.id));
+      setView("week");
+      toast.success(t("settings.done"));
+      trackEvent("league_scoring_changed", { scoring_mode: next });
+    } catch (err) {
+      toast.error(t(`errors.${leagueErrorKey(err instanceof Error ? err.message : "")}`));
+    }
+  }
+
   async function leave() {
     try {
       await leaveLeague(league!.id);
@@ -205,6 +237,9 @@ function LeaguePage() {
         <h1 className="text-2xl sm:text-3xl">{league.name}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           {t("page.sub", { count: league.members, max: league.max_members })}
+          {isScore
+            ? ` · ${t("mode.badge")}${league.competitions?.length ? `: ${league.competitions.join(", ")}` : ""}`
+            : ""}
         </p>
         <p className="mt-2 text-sm">
           {league.members >= LEAGUE_BONUS_MIN_MEMBERS
@@ -226,7 +261,11 @@ function LeaguePage() {
             onClick={() => trackEvent("league_invite_shared", { channel: "whatsapp" })}
           >
             <a
-              href={whatsappUrl(leagueShareText(league.name, league.invite_code))}
+              href={whatsappUrl(
+                isScore
+                  ? scoreLeagueShareText(league.name, url)
+                  : leagueShareText(league.name, league.invite_code),
+              )}
               target="_blank"
               rel="noreferrer"
             >
@@ -267,26 +306,30 @@ function LeaguePage() {
       )}
 
       <div className="mb-3 flex gap-2" role="tablist" aria-label={t("page.view")}>
-        {(["week", "season"] as const).map((v) => (
-          <button
-            key={v}
-            type="button"
-            role="tab"
-            aria-selected={view === v}
-            onClick={() => setView(v)}
-            className={cn(
-              "border px-3 py-1.5 text-sm font-semibold",
-              view === v
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {t(`page.${v}`)}
-          </button>
-        ))}
+        {(isScore ? (["scores", "week", "season"] as const) : (["week", "season"] as const)).map(
+          (v) => (
+            <button
+              key={v}
+              type="button"
+              role="tab"
+              aria-selected={view === v}
+              onClick={() => setView(v)}
+              className={cn(
+                "border px-3 py-1.5 text-sm font-semibold",
+                view === v
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {v === "scores" ? t("scores.tab") : t(`page.${v}`)}
+            </button>
+          ),
+        )}
       </div>
 
-      {rows === null ? (
+      {view === "scores" ? (
+        <ScorePicks leagueId={league.id} initialWeek={currentWeekStart()} />
+      ) : rows === null ? (
         <div className="h-40 animate-pulse rounded-xl bg-muted" />
       ) : (
         <div className="card-surface overflow-x-auto">
@@ -295,7 +338,9 @@ function LeaguePage() {
               <tr className="border-b border-border text-left text-xs uppercase text-muted-foreground">
                 <th className="px-4 py-2">{t("table.rank")}</th>
                 <th className="px-4 py-2">{t("table.member")}</th>
-                <th className="px-4 py-2 text-right">{t("table.correct")}</th>
+                <th className="px-4 py-2 text-right">
+                  {isScore ? t("table.exactResult") : t("table.correct")}
+                </th>
                 <th className="px-4 py-2 text-right">{t("table.accuracy")}</th>
                 <th className="px-4 py-2 text-right">{t("table.points")}</th>
               </tr>
@@ -306,7 +351,9 @@ function LeaguePage() {
                   <td className="px-4 py-2 font-bold tnum">{i + 1}</td>
                   <td className="px-4 py-2">@{r.username}</td>
                   <td className="px-4 py-2 text-right tnum">
-                    {r.correct}/{r.picks_settled}
+                    {isScore
+                      ? `${breakdown[r.user_id]?.exact ?? 0} / ${r.correct}`
+                      : `${r.correct}/${r.picks_settled}`}
                   </td>
                   <td className="px-4 py-2 text-right tnum">{r.accuracy}%</td>
                   <td className="px-4 py-2 text-right font-bold tnum">{r.points}</td>
@@ -320,7 +367,10 @@ function LeaguePage() {
                   <td className="px-4 py-2">-</td>
                   <td className="px-4 py-2">@{r.username}</td>
                   <td className="px-4 py-2 text-right tnum" colSpan={3}>
-                    {t("table.building", { count: r.picks_settled, min: MIN_PICKS_TO_RANK })}
+                    {t(isScore ? "table.buildingScores" : "table.building", {
+                      count: r.picks_settled,
+                      min: MIN_PICKS_TO_RANK,
+                    })}
                   </td>
                 </tr>
               ))}
@@ -328,7 +378,7 @@ function LeaguePage() {
           </table>
         </div>
       )}
-      {rows !== null && ranked.length > 0 && (
+      {view !== "scores" && rows !== null && ranked.length > 0 && (
         <div className="mt-4">
           <ShareCardButton
             build={buildStandingsCard}
@@ -345,7 +395,26 @@ function LeaguePage() {
           </ShareCardButton>
         </div>
       )}
-      <p className="mt-3 text-xs text-muted-foreground">{t("page.rules")}</p>
+      {view !== "scores" && (
+        <p className="mt-3 text-xs text-muted-foreground">
+          {isScore ? t("scores.rules") : t("page.rules")}
+        </p>
+      )}
+
+      {isCaptain && league.starts_at && (isScore || scoreModeOpen(isAdmin)) && (
+        <section className="card-surface mt-6 p-5" aria-labelledby="scoring-title">
+          <h2 id="scoring-title" className="text-base">
+            {t("settings.title")}
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {t(isScore ? "mode.scoreBody" : "mode.marketsBody")}
+          </p>
+          <p className="mt-2 text-xs text-muted-foreground">{t("settings.body")}</p>
+          <Button variant="outline" className="mt-3" onClick={() => void switchScoring()}>
+            {isScore ? t("settings.toMarkets") : t("settings.toScore")}
+          </Button>
+        </section>
+      )}
 
       {!isCaptain && (
         <Button variant="ghost" className="mt-6" onClick={() => void leave()}>

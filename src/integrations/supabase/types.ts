@@ -2078,6 +2078,7 @@ export type Database = {
           title: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           competition_key: string
           fetched_at?: string
@@ -4082,6 +4083,7 @@ export type Database = {
           inviter_id: string | null
           joined_at: string
           league_id: string
+          referrer_id: string | null
           user_id: string
           utm: Json | null
           via: string
@@ -4093,6 +4095,7 @@ export type Database = {
           inviter_id?: string | null
           joined_at?: string
           league_id: string
+          referrer_id?: string | null
           user_id: string
           utm?: Json | null
           via?: string
@@ -4103,6 +4106,7 @@ export type Database = {
           inviter_id?: string | null
           joined_at?: string
           league_id?: string
+          referrer_id?: string | null
           user_id?: string
           utm?: Json | null
           via?: string
@@ -4120,6 +4124,13 @@ export type Database = {
             columns: ["league_id"]
             isOneToOne: false
             referencedRelation: "leagues"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "league_join_events_referrer_id_fkey"
+            columns: ["referrer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
           {
@@ -4208,6 +4219,49 @@ export type Database = {
           },
         ]
       }
+      league_score_picks: {
+        Row: {
+          away_goals: number
+          created_at: string
+          fixture_id: string
+          home_goals: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          away_goals: number
+          created_at?: string
+          fixture_id: string
+          home_goals: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          away_goals?: number
+          created_at?: string
+          fixture_id?: string
+          home_goals?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "league_score_picks_fixture_id_fkey"
+            columns: ["fixture_id"]
+            isOneToOne: false
+            referencedRelation: "fixtures"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "league_score_picks_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       league_standings: {
         Row: {
           competition: string
@@ -4287,6 +4341,7 @@ export type Database = {
           origin: string
           owner_id: string
           public_key: string | null
+          scoring_mode: string
           season_key: string
           slug: string
           starts_at: string
@@ -4306,6 +4361,7 @@ export type Database = {
           origin?: string
           owner_id: string
           public_key?: string | null
+          scoring_mode?: string
           season_key?: string
           slug: string
           starts_at?: string
@@ -4324,6 +4380,7 @@ export type Database = {
           origin?: string
           owner_id?: string
           public_key?: string | null
+          scoring_mode?: string
           season_key?: string
           slug?: string
           starts_at?: string
@@ -5655,6 +5712,66 @@ export type Database = {
             foreignKeyName: "member_preferences_user_id_fkey"
             columns: ["user_id"]
             isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mobile_app_plan_items: {
+        Row: {
+          created_at: string
+          decision: string | null
+          detail: string | null
+          due_on: string | null
+          id: string
+          kind: string
+          notes: string | null
+          owner: string
+          platform: string
+          sort: number
+          status: string
+          title: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          decision?: string | null
+          detail?: string | null
+          due_on?: string | null
+          id?: string
+          kind: string
+          notes?: string | null
+          owner?: string
+          platform?: string
+          sort?: number
+          status?: string
+          title: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          decision?: string | null
+          detail?: string | null
+          due_on?: string | null
+          id?: string
+          kind?: string
+          notes?: string | null
+          owner?: string
+          platform?: string
+          sort?: number
+          status?: string
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mobile_app_plan_items_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -9146,6 +9263,198 @@ export type Database = {
         }
         Relationships: []
       }
+      referral_offer_audience: {
+        Row: {
+          added_at: string
+          added_by: string | null
+          offer_key: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          added_at?: string
+          added_by?: string | null
+          offer_key: string
+          user_id: string
+        }
+        Update: {
+          added_at?: string
+          added_by?: string | null
+          offer_key?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "referral_offer_audience_added_by_fkey"
+            columns: ["added_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "referral_offer_audience_offer_key_fkey"
+            columns: ["offer_key"]
+            isOneToOne: false
+            referencedRelation: "referral_offers"
+            referencedColumns: ["key"]
+          },
+          {
+            foreignKeyName: "referral_offer_audience_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      referral_offer_claims: {
+        Row: {
+          chosen_at: string | null
+          offer_key: string
+          pro_entitlement_id: string | null
+          pro_granted_at: string | null
+          reject_reason: string | null
+          rejected_at: string | null
+          unlocked_at: string
+          user_id: string
+          verified_at: string | null
+          verified_by: string | null
+          voucher_choice: string | null
+          voucher_code: string | null
+          voucher_sent_at: string | null
+          voucher_sent_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          chosen_at?: string | null
+          offer_key: string
+          pro_entitlement_id?: string | null
+          pro_granted_at?: string | null
+          reject_reason?: string | null
+          rejected_at?: string | null
+          unlocked_at?: string
+          user_id: string
+          verified_at?: string | null
+          verified_by?: string | null
+          voucher_choice?: string | null
+          voucher_code?: string | null
+          voucher_sent_at?: string | null
+          voucher_sent_by?: string | null
+        }
+        Update: {
+          chosen_at?: string | null
+          offer_key?: string
+          pro_entitlement_id?: string | null
+          pro_granted_at?: string | null
+          reject_reason?: string | null
+          rejected_at?: string | null
+          unlocked_at?: string
+          user_id?: string
+          verified_at?: string | null
+          verified_by?: string | null
+          voucher_choice?: string | null
+          voucher_code?: string | null
+          voucher_sent_at?: string | null
+          voucher_sent_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "referral_offer_claims_offer_key_fkey"
+            columns: ["offer_key"]
+            isOneToOne: false
+            referencedRelation: "referral_offers"
+            referencedColumns: ["key"]
+          },
+          {
+            foreignKeyName: "referral_offer_claims_pro_entitlement_id_fkey"
+            columns: ["pro_entitlement_id"]
+            isOneToOne: false
+            referencedRelation: "user_entitlements"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "referral_offer_claims_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "referral_offer_claims_verified_by_fkey"
+            columns: ["verified_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "referral_offer_claims_voucher_sent_by_fkey"
+            columns: ["voucher_sent_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      referral_offers: {
+        Row: {
+          announce_requested_at: string | null
+          announced_at: string | null
+          created_at: string
+          ends_at: string
+          key: string
+          league_id: string
+          pro_months: number
+          push_sent_at: string | null
+          reward_at: string
+          starts_at: string
+          target: number
+          title: string
+          voucher_options: string[]
+          voucher_value_cents: number
+        }
+        ComputedFields: never
+        Insert: {
+          announce_requested_at?: string | null
+          announced_at?: string | null
+          created_at?: string
+          ends_at: string
+          key: string
+          league_id: string
+          pro_months?: number
+          push_sent_at?: string | null
+          reward_at: string
+          starts_at: string
+          target?: number
+          title: string
+          voucher_options?: string[]
+          voucher_value_cents?: number
+        }
+        Update: {
+          announce_requested_at?: string | null
+          announced_at?: string | null
+          created_at?: string
+          ends_at?: string
+          key?: string
+          league_id?: string
+          pro_months?: number
+          push_sent_at?: string | null
+          reward_at?: string
+          starts_at?: string
+          target?: number
+          title?: string
+          voucher_options?: string[]
+          voucher_value_cents?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "referral_offers_league_id_fkey"
+            columns: ["league_id"]
+            isOneToOne: false
+            referencedRelation: "leagues"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       referral_rewards: {
         Row: {
           created_at: string
@@ -11713,27 +12022,29 @@ export type Database = {
         Args: { p_archived: boolean; p_league: string }
         Returns: undefined
       }
+      admin_league_set_cap: {
+        Args: { p_league: string; p_max: number }
+        Returns: undefined
+      }
       admin_leagues_list: {
         Args: Record<PropertyKey, never>
         Returns: {
           archived_at: string
           captain: string
           created_at: string
+          expected_members: number
           id: string
           invite_code: string
-          members: number
-          name: string
-          ranked_last_week: number
-          season_key: string
-          origin: string
-          expected_members: number
           max_members: number
+          members: number
           moved_at: string
+          name: string
+          origin: string
+          ranked_last_week: number
+          score_picks_7d: number
+          scoring_mode: string
+          season_key: string
         }[]
-      }
-      admin_league_set_cap: {
-        Args: { p_league: string; p_max: number }
-        Returns: undefined
       }
       admin_link_ambassador: {
         Args: { p_id: string; p_username: string }
@@ -11741,6 +12052,10 @@ export type Database = {
       }
       admin_link_partner_user: {
         Args: { p_email: string; p_partner: string }
+        Returns: undefined
+      }
+      admin_mark_fixture_not_played: {
+        Args: { p_fixture: string; p_reason: string; p_sources: string[] }
         Returns: undefined
       }
       admin_member_details: {
@@ -11843,6 +12158,24 @@ export type Database = {
           username: string
         }[]
       }
+      admin_referral_offer: { Args: { p_offer?: string }; Returns: Json }
+      admin_referral_offer_add_member: {
+        Args: { p_offer: string; p_username: string }
+        Returns: Json
+      }
+      admin_referral_offer_review: {
+        Args: {
+          p_offer: string
+          p_ok: boolean
+          p_reason?: string
+          p_user: string
+        }
+        Returns: undefined
+      }
+      admin_referral_offer_send_voucher: {
+        Args: { p_code: string; p_offer: string; p_user: string }
+        Returns: Json
+      }
       admin_referral_review: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -11911,10 +12244,6 @@ export type Database = {
       }
       admin_set_tipster_status: {
         Args: { p_reason: string; p_status: string; p_user: string }
-        Returns: undefined
-      }
-      admin_mark_fixture_not_played: {
-        Args: { p_fixture: string; p_reason: string; p_sources: string[] }
         Returns: undefined
       }
       admin_settle_prediction: {
@@ -12183,6 +12512,10 @@ export type Database = {
         Args: { p_id: number; p_user: string }
         Returns: boolean
       }
+      choose_referral_offer_voucher: {
+        Args: { p_choice: string; p_offer: string }
+        Returns: Json
+      }
       claim_ai_community_run: {
         Args: { p_activity_date: string }
         Returns: boolean
@@ -12260,6 +12593,7 @@ export type Database = {
         }
         Returns: Json
       }
+      clear_score_pick: { Args: { p_fixture: string }; Returns: undefined }
       community_can_post: { Args: Record<PropertyKey, never>; Returns: boolean }
       competition_board: {
         Args: { p_competition: string; p_period: string }
@@ -12358,6 +12692,39 @@ export type Database = {
         }
         Returns: string
       }
+      create_league: {
+        Args: {
+          p_competitions?: string[]
+          p_name: string
+          p_scoring_mode?: string
+          p_season?: string
+        }
+        Returns: {
+          archived_at: string | null
+          competitions: string[] | null
+          created_at: string
+          ends_at: string | null
+          expected_members: number | null
+          id: string
+          invite_code: string
+          max_members: number
+          moved_at: string | null
+          name: string
+          origin: string
+          owner_id: string
+          public_key: string | null
+          scoring_mode: string
+          season_key: string
+          slug: string
+          starts_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "leagues"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       create_pool_league: {
         Args: {
           p_competitions?: string[]
@@ -12369,29 +12736,6 @@ export type Database = {
           code: string
           league_id: string
         }[]
-      }
-      create_league: {
-        Args: { p_competitions?: string[]; p_name: string; p_season?: string }
-        Returns: {
-          archived_at: string | null
-          competitions: string[] | null
-          created_at: string
-          ends_at: string | null
-          id: string
-          invite_code: string
-          max_members: number
-          name: string
-          owner_id: string
-          season_key: string
-          slug: string
-          starts_at: string
-        }
-        SetofOptions: {
-          from: "*"
-          to: "leagues"
-          isOneToOne: true
-          isSetofReturn: false
-        }
       }
       create_prediction: {
         Args: {
@@ -12686,7 +13030,10 @@ export type Database = {
         Returns: boolean
       }
       is_staff_email: { Args: { p_email: string }; Returns: boolean }
-      join_league: { Args: { p_code: string; p_utm?: Json; p_ref?: string }; Returns: string }
+      join_league: {
+        Args: { p_code: string; p_ref?: string; p_utm?: Json }
+        Returns: string
+      }
       kickoff_quests_sync: { Args: Record<PropertyKey, never>; Returns: number }
       kickoff_quests_sync_user: { Args: { p_user: string }; Returns: number }
       launch_at: { Args: Record<PropertyKey, never>; Returns: string }
@@ -12710,6 +13057,27 @@ export type Database = {
           recipient_name: string
         }[]
       }
+      league_captain_progress: {
+        Args: { p_league: string }
+        Returns: {
+          expected: number
+          joined: number
+          joined_48h: number
+          moved_at: string
+          origin: string
+        }[]
+      }
+      league_fixture_scores: {
+        Args: { p_league: string; p_week?: string }
+        Returns: {
+          away_goals: number
+          fixture_id: string
+          home_goals: number
+          points: number
+          user_id: string
+          username: string
+        }[]
+      }
       league_preview: {
         Args: { p_code: string }
         Returns: {
@@ -12721,14 +13089,30 @@ export type Database = {
           origin: string
         }[]
       }
-      league_captain_progress: {
-        Args: { p_league: string }
+      league_score_breakdown: {
+        Args: { p_league: string; p_week?: string }
         Returns: {
-          expected: number
-          joined: number
-          joined_48h: number
-          moved_at: string
-          origin: string
+          exact: number
+          goal_diff: number
+          result_only: number
+          user_id: string
+        }[]
+      }
+      league_score_fixtures: {
+        Args: { p_league: string; p_week?: string }
+        Returns: {
+          away: string
+          away_score: number
+          competition: string
+          counted: boolean
+          fixture_id: string
+          home: string
+          home_score: number
+          kickoff_at: string
+          my_away: number
+          my_home: number
+          my_points: number
+          status: string
         }[]
       }
       league_scores_core: {
@@ -12898,6 +13282,7 @@ export type Database = {
           signed_up: number
         }[]
       }
+      my_referral_offer: { Args: { p_offer?: string }; Returns: Json }
       my_referral_overview: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -13136,7 +13521,6 @@ export type Database = {
         }
         Returns: number
       }
-      public_pro_badge: { Args: { p_user: string }; Returns: boolean }
       public_league: {
         Args: { p_key: string }
         Returns: {
@@ -13160,6 +13544,7 @@ export type Database = {
           username: string
         }[]
       }
+      public_pro_badge: { Args: { p_user: string }; Returns: boolean }
       publish_ai_community_post: {
         Args: {
           p_activity_date: string
@@ -13333,6 +13718,25 @@ export type Database = {
           selection: string
         }[]
       }
+      referral_offer_announce: { Args: { p_offer: string }; Returns: number }
+      referral_offer_count: {
+        Args: { p_offer: string; p_user: string }
+        Returns: number
+      }
+      referral_offer_friends: {
+        Args: { p_offer: string; p_user: string }
+        Returns: {
+          friend_id: string
+          joined_at: string
+          username: string
+          via: string
+        }[]
+      }
+      referral_offer_fulfil: { Args: { p_offer?: string }; Returns: number }
+      referral_offer_voucher_label: {
+        Args: { p_choice: string }
+        Returns: string
+      }
       regenerate_invite: { Args: { p_league: string }; Returns: string }
       replace_standings: {
         Args: {
@@ -13408,6 +13812,37 @@ export type Database = {
           rewards_enabled: boolean
         }[]
       }
+      save_score_pick: {
+        Args: { p_away: number; p_fixture: string; p_home: number }
+        Returns: boolean
+      }
+      score_mode_open: { Args: Record<PropertyKey, never>; Returns: boolean }
+      score_pick_context: {
+        Args: { p_fixture: string }
+        Returns: {
+          league_id: string
+          league_name: string
+          my_away: number
+          my_home: number
+        }[]
+      }
+      score_pick_points: {
+        Args: {
+          p_away: number
+          p_final_away: number
+          p_final_home: number
+          p_home: number
+        }
+        Returns: number
+      }
+      score_picks_due: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          league_id: string
+          league_name: string
+          missing: number
+        }[]
+      }
       season_result_counts: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -13416,6 +13851,34 @@ export type Database = {
         }[]
       }
       seed_ai_open_duels: { Args: { p_target?: number }; Returns: number }
+      set_league_scoring_mode: {
+        Args: { p_competitions?: string[]; p_league: string; p_mode: string }
+        Returns: {
+          archived_at: string | null
+          competitions: string[] | null
+          created_at: string
+          ends_at: string | null
+          expected_members: number | null
+          id: string
+          invite_code: string
+          max_members: number
+          moved_at: string | null
+          name: string
+          origin: string
+          owner_id: string
+          public_key: string | null
+          scoring_mode: string
+          season_key: string
+          slug: string
+          starts_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "leagues"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       set_pro_subscription_status: {
         Args: { p_status: string; p_sub: string }
         Returns: string
@@ -13504,6 +13967,20 @@ export type Database = {
           team_key: string
         }[]
       }
+      tipster_alert: {
+        Args: {
+          p_cta: string
+          p_email_body: string
+          p_email_subject: string
+          p_key: string
+          p_message: string
+          p_title: string
+          p_type: string
+          p_url: string
+          p_user: string
+        }
+        Returns: string
+      }
       tipster_breakdown: {
         Args: { p_tipster: string; p_unlock?: boolean }
         Returns: Json
@@ -13513,6 +13990,10 @@ export type Database = {
         Returns: undefined
       }
       tipster_check_unlock: { Args: { p_user: string }; Returns: string }
+      tipster_email_footer: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       tipster_fee_for: {
         Args: { p_amount: number; p_tipster: string }
         Returns: number
@@ -13538,7 +14019,12 @@ export type Database = {
       }
       tipster_spent_30d: { Args: { p_user: string }; Returns: number }
       tipster_streak: { Args: { p_user: string }; Returns: Json }
+      tipster_streak_alert: {
+        Args: { p_streak: Json; p_user: string }
+        Returns: undefined
+      }
       tipster_support_card: { Args: { p_username: string }; Returns: Json }
+      tipster_target: { Args: { p_user: string }; Returns: number }
       top_supported_tipsters: { Args: { p_limit?: number }; Returns: Json }
       transfer_puntpoints: {
         Args: { p_note?: string; p_points: number; p_to_username: string }
@@ -13700,4 +14186,3 @@ export const Constants = {
     Enums: {},
   },
 } as const
-

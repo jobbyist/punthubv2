@@ -73,6 +73,8 @@ type LeagueRow = {
   expected_members?: number | null;
   max_members?: number | null;
   moved_at?: string | null;
+  scoring_mode?: string;
+  score_picks_7d?: number | null;
 };
 type EntryRow = {
   user_id: string;
@@ -145,6 +147,11 @@ function Overview() {
     ["members", m.members],
     ["wap", m.wap_last_week],
     ["wapNow", m.wap_this_week],
+    ["wapScores", m.wap_last_week_incl_scores ?? 0],
+    ["wapScoresNow", m.wap_this_week_incl_scores ?? 0],
+    ["leaguesScore", m.leagues_score_mode ?? 0],
+    ["scorePicks7", m.score_picks_7d ?? 0],
+    ["scorePickers7", m.score_pickers_7d ?? 0],
     ["leaguesActive", m.leagues_active],
     ["qualified", m.qualified_leagues],
     ["leagueMembers", m.league_members],
@@ -221,6 +228,9 @@ function Leagues() {
                     <p className="text-xs text-muted-foreground">
                       @{l.captain ?? "?"} · {t("growth.leaguesCol.members")}: {l.members} ·{" "}
                       {formatDateTime(l.created_at)} · /l/{l.invite_code}
+                      {l.scoring_mode === "score"
+                        ? ` · ${t("growth.scoreMode", { count: l.score_picks_7d ?? 0 })}`
+                        : ""}
                     </p>
                     {l.moved_at && (
                       <p className="text-xs text-muted-foreground">
