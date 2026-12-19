@@ -35,7 +35,7 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 19 December 2026 (version 2026-12-19-psl-public-leagues).
+            <strong>Last Updated:</strong> 19 December 2026 (version 2026-12-19-psl-news-stats).
             Draft pending attorney review.
           </p>
 
@@ -523,6 +523,18 @@ function Terms() {
             <p className="leading-relaxed text-muted-foreground">
               You may not reproduce, distribute, modify, create derivative works, or exploit any
               part of the Service without our express written permission.
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              <strong>League logos, headlines and statistics:</strong> League and club logos, such
+              as the Betway Premiership logo, belong to their owners and are shown only to identify
+              the competition; their use does not mean the owner endorses Puntr. The Betway
+              Premiership hub shows recent headlines from third-party news sites: Puntr shows only
+              the headline, the site&apos;s name, the date and a link, and the article opens on the
+              publisher&apos;s own site. Puntr does not write, check or endorse those articles.
+              League statistics on the hub (goals scored and conceded per team, top scorers, award
+              winners and past champions) come from the league table Puntr already shows and from
+              the official sources named beside each list. They are for information only, may be out
+              of date or contain errors, and are not betting tips or advice. [attorney review]
             </p>
           </section>
 

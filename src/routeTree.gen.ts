@@ -113,6 +113,7 @@ import { Route as ApiCronPfieLearningIngestRouteImport } from './routes/api.cron
 import { Route as ApiCronPfieSyntheticSettlementSlaRouteImport } from './routes/api.cron.pfie-synthetic-settlement-sla'
 import { Route as ApiCronPodcastPremiereRouteImport } from './routes/api.cron.podcast-premiere'
 import { Route as ApiCronPracticeTickRouteImport } from './routes/api.cron.practice-tick'
+import { Route as ApiCronPslNewsRouteImport } from './routes/api.cron.psl-news'
 import { Route as ApiCronPslPreviewsRouteImport } from './routes/api.cron.psl-previews'
 import { Route as ApiCronPuntpicksWorkerRouteImport } from './routes/api.cron.puntpicks-worker'
 import { Route as ApiCronReceiptEmailsRouteImport } from './routes/api.cron.receipt-emails'
@@ -660,6 +661,11 @@ const ApiCronPracticeTickRoute = ApiCronPracticeTickRouteImport.update({
   path: '/api/cron/practice-tick',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCronPslNewsRoute = ApiCronPslNewsRouteImport.update({
+  id: '/api/cron/psl-news',
+  path: '/api/cron/psl-news',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCronPslPreviewsRoute = ApiCronPslPreviewsRouteImport.update({
   id: '/api/cron/psl-previews',
   path: '/api/cron/psl-previews',
@@ -864,6 +870,7 @@ export interface FileRoutesByFullPath {
   '/api/cron/pfie-synthetic-settlement-sla': typeof ApiCronPfieSyntheticSettlementSlaRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
+  '/api/cron/psl-news': typeof ApiCronPslNewsRoute
   '/api/cron/psl-previews': typeof ApiCronPslPreviewsRoute
   '/api/cron/puntpicks-worker': typeof ApiCronPuntpicksWorkerRoute
   '/api/cron/receipt-emails': typeof ApiCronReceiptEmailsRoute
@@ -989,6 +996,7 @@ export interface FileRoutesByTo {
   '/api/cron/pfie-synthetic-settlement-sla': typeof ApiCronPfieSyntheticSettlementSlaRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
+  '/api/cron/psl-news': typeof ApiCronPslNewsRoute
   '/api/cron/psl-previews': typeof ApiCronPslPreviewsRoute
   '/api/cron/puntpicks-worker': typeof ApiCronPuntpicksWorkerRoute
   '/api/cron/receipt-emails': typeof ApiCronReceiptEmailsRoute
@@ -1115,6 +1123,7 @@ export interface FileRoutesById {
   '/api/cron/pfie-synthetic-settlement-sla': typeof ApiCronPfieSyntheticSettlementSlaRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
+  '/api/cron/psl-news': typeof ApiCronPslNewsRoute
   '/api/cron/psl-previews': typeof ApiCronPslPreviewsRoute
   '/api/cron/puntpicks-worker': typeof ApiCronPuntpicksWorkerRoute
   '/api/cron/receipt-emails': typeof ApiCronReceiptEmailsRoute
@@ -1242,6 +1251,7 @@ export interface FileRouteTypes {
     | '/api/cron/pfie-synthetic-settlement-sla'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
+    | '/api/cron/psl-news'
     | '/api/cron/psl-previews'
     | '/api/cron/puntpicks-worker'
     | '/api/cron/receipt-emails'
@@ -1367,6 +1377,7 @@ export interface FileRouteTypes {
     | '/api/cron/pfie-synthetic-settlement-sla'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
+    | '/api/cron/psl-news'
     | '/api/cron/psl-previews'
     | '/api/cron/puntpicks-worker'
     | '/api/cron/receipt-emails'
@@ -1492,6 +1503,7 @@ export interface FileRouteTypes {
     | '/api/cron/pfie-synthetic-settlement-sla'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
+    | '/api/cron/psl-news'
     | '/api/cron/psl-previews'
     | '/api/cron/puntpicks-worker'
     | '/api/cron/receipt-emails'
@@ -1617,6 +1629,7 @@ export interface RootRouteChildren {
   ApiCronPfieSyntheticSettlementSlaRoute: typeof ApiCronPfieSyntheticSettlementSlaRoute
   ApiCronPodcastPremiereRoute: typeof ApiCronPodcastPremiereRoute
   ApiCronPracticeTickRoute: typeof ApiCronPracticeTickRoute
+  ApiCronPslNewsRoute: typeof ApiCronPslNewsRoute
   ApiCronPslPreviewsRoute: typeof ApiCronPslPreviewsRoute
   ApiCronPuntpicksWorkerRoute: typeof ApiCronPuntpicksWorkerRoute
   ApiCronReceiptEmailsRoute: typeof ApiCronReceiptEmailsRoute
@@ -2368,6 +2381,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCronPracticeTickRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/cron/psl-news': {
+      id: '/api/cron/psl-news'
+      path: '/api/cron/psl-news'
+      fullPath: '/api/cron/psl-news'
+      preLoaderRoute: typeof ApiCronPslNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/cron/psl-previews': {
       id: '/api/cron/psl-previews'
       path: '/api/cron/psl-previews'
@@ -2621,6 +2641,7 @@ const rootRouteChildren: RootRouteChildren = {
     ApiCronPfieSyntheticSettlementSlaRoute,
   ApiCronPodcastPremiereRoute: ApiCronPodcastPremiereRoute,
   ApiCronPracticeTickRoute: ApiCronPracticeTickRoute,
+  ApiCronPslNewsRoute: ApiCronPslNewsRoute,
   ApiCronPslPreviewsRoute: ApiCronPslPreviewsRoute,
   ApiCronPuntpicksWorkerRoute: ApiCronPuntpicksWorkerRoute,
   ApiCronReceiptEmailsRoute: ApiCronReceiptEmailsRoute,

@@ -19,12 +19,19 @@ const TONES = {
 export function CompetitionBadge({
   name,
   showName = true,
+  size = "sm",
+  alt,
   className,
 }: {
   name: string;
   showName?: boolean;
+  /** "lg" is the large hero logo on a league page; "sm" is the inline badge. */
+  size?: "sm" | "lg";
+  /** Alt text for the logo when the name isn't shown (defaults to the league name). */
+  alt?: string;
   className?: string;
 }) {
+  const large = size === "lg";
   const meta = competitionMeta(name);
   const logos = useLeagueLogos();
   const [broken, setBroken] = useState<string[]>([]);
@@ -36,15 +43,18 @@ export function CompetitionBadge({
     <span className={cn("flex min-w-0 items-center gap-2", className)}>
       {logo ? (
         <span
-          className="grid size-7 shrink-0 place-items-center overflow-hidden rounded-full bg-white p-1 ring-1 ring-border"
+          className={cn(
+            "grid shrink-0 place-items-center overflow-hidden rounded-full bg-white ring-1 ring-border",
+            large ? "size-20 p-2.5 sm:size-24" : "size-7 p-1",
+          )}
           title={showName ? undefined : name}
         >
           <img
             src={logo}
-            alt={showName ? "" : name}
-            width={28}
-            height={28}
-            loading="lazy"
+            alt={showName ? "" : (alt ?? name)}
+            width={large ? 96 : 28}
+            height={large ? 96 : 28}
+            loading={large ? "eager" : "lazy"}
             decoding="async"
             onError={() => setBroken((b) => [...b, logo])}
             className="size-full object-contain"
@@ -53,7 +63,8 @@ export function CompetitionBadge({
       ) : (
         <span
           className={cn(
-            "grid size-7 shrink-0 place-items-center rounded-full px-0.5 font-display text-[9px] font-extrabold leading-none tracking-wide",
+            "grid shrink-0 place-items-center rounded-full px-0.5 font-display font-extrabold leading-none tracking-wide",
+            large ? "size-20 text-xl sm:size-24" : "size-7 text-[9px]",
             TONES[meta.tone],
           )}
           aria-hidden={showName ? "true" : undefined}

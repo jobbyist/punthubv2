@@ -119,3 +119,25 @@ export async function fetchPslWeeklyBoard(limit = 10): Promise<(ScoreRow & { isA
   );
   return rows.map((r) => ({ ...r, isAi: ai.has(r.username) }));
 }
+
+export interface LeagueNewsItem {
+  url: string;
+  title: string;
+  source_domain: string;
+  published_at: string | null;
+}
+
+/** The latest stored headlines for a league (the PSL hub's news), newest first. */
+export async function fetchLeagueNews(
+  competitionKey: string,
+  limit = 8,
+): Promise<LeagueNewsItem[]> {
+  const { data, error } = await db
+    .from("competition_news")
+    .select("url, title, source_domain, published_at")
+    .eq("competition_key", competitionKey)
+    .order("published_at", { ascending: false, nullsFirst: false })
+    .limit(limit);
+  if (error) throw error;
+  return (data ?? []) as LeagueNewsItem[];
+}
