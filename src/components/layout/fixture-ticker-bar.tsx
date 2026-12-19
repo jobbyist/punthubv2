@@ -4,9 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 
 import { TeamLogo } from "@/components/team-logo";
 import { fetchUpcomingFixtures, type UpcomingFixture } from "@/lib/fixtures";
+import { isCoveredCompetition } from "@/lib/sports/coverage";
 import { formatTime } from "@/lib/format";
 
-const ACTIVE_COMPETITIONS = ["Betway Premiership", "Premier League", "UEFA Champions League"];
 const FALLBACK: UpcomingFixture[] = [
   {
     id: "preview-pirates-chiefs",
@@ -73,10 +73,9 @@ function shortTeamName(name: string) {
     .toUpperCase();
 }
 
+/** Every covered football competition (coverage registry), so newly added leagues show here too. */
 function isActive(fixture: UpcomingFixture) {
-  return ACTIVE_COMPETITIONS.some((name) =>
-    fixture.competition.toLowerCase().includes(name.toLowerCase()),
-  );
+  return isCoveredCompetition(fixture.competition);
 }
 
 function liveMinute(kickoff: string) {

@@ -58,7 +58,8 @@
   "coverage": {
     "title": "Kompetisies wat ons volg",
     "body": "’n Wedstryd verskyn sodra sy afskoptyd deur die kompetisie se eie webwerf of deur twee onafhanklike bronne bevestig is. Spanne wys sodra hul regte wapen bevestig is.",
-    "quiet": "Geen wedstryde in die volgende 14 dae nie"
+    "quiet": "Geen wedstryde in die volgende 14 dae nie",
+    "new": "Nuut"
   },
   "list": {
     "analytics": "Ontleding",

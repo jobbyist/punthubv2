@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next";
 
 import { CompetitionBadge } from "@/components/match/competition-badge";
 import type { UpcomingFixture } from "@/lib/fixtures";
+import { competitionMeta } from "@/lib/match/competition-meta";
+import { isNewCompetition } from "@/lib/sports/coverage";
 
 /** Every league with matches coming up, as a swipeable rail. Favourite leagues are not reordered here on purpose. */
 export function LeagueRail({ fixtures }: { fixtures: UpcomingFixture[] }) {
@@ -29,6 +31,11 @@ export function LeagueRail({ fixtures }: { fixtures: UpcomingFixture[] }) {
             >
               <CompetitionBadge name={name} showName={false} />
               <span className="whitespace-nowrap">{name}</span>
+              {isNewCompetition(competitionMeta(name).key) && (
+                <span className="bg-primary px-1.5 text-[10px] font-bold uppercase tracking-wide text-primary-foreground">
+                  {t("discover.leagues.new")}
+                </span>
+              )}
               <span className="rounded-full bg-muted px-1.5 text-[11px] font-semibold text-muted-foreground tnum">
                 {t("discover.leagues.count", { count: n })}
               </span>

@@ -13,7 +13,7 @@
     "cta": "Join Puntr free",
     "meet": "See how it works",
     "stats": {
-      "leagues": "{{count}} football leagues at launch",
+      "leagues": "{{count}} football leagues and cups",
       "locked": "Every pick locked before kick-off",
       "launch": "Official launch 1 December 2026"
     }
@@ -181,6 +181,7 @@
     "footballTitle": "Football at launch",
     "footballBody": "{{count}} main competitions, plus more with fixtures and verified results from PFIE.",
     "postLaunch": "+{{count}} more competitions",
+    "newLabel": "New",
     "roadmapTitle": "Coming next",
     "fromLaunch": "From 1 Dec 2026",
     "planned": "Planned · {{when}}",

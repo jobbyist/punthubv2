@@ -33,9 +33,10 @@ const EASE = [0.2, 0.8, 0.2, 1] as const;
 /** Live stat tiles for the soccer hero, counted from the database on each request. */
 export function SoccerStats({ live }: { live: SoccerCoverageLive }) {
   const { t } = useTranslation("sports");
-  const launch = live.competitions.filter((c) => c.phase === "launch").length;
+  // Every competition members can pick on today (launch plus added since), not only the launch list.
+  const covered = live.competitions.filter((c) => c.phase !== "planned").length;
   const tiles: { icon: LucideIcon; value: number; label: string }[] = [
-    { icon: Trophy, value: launch, label: t("soccer.stats.launch") },
+    { icon: Trophy, value: covered, label: t("soccer.stats.covered") },
     { icon: CalendarClock, value: live.totals.upcoming, label: t("soccer.stats.upcoming") },
     { icon: ShieldCheck, value: live.totals.results, label: t("soccer.stats.results") },
     { icon: Users, value: live.totals.teams, label: t("soccer.stats.teams") },
@@ -53,13 +54,23 @@ export function SoccerStats({ live }: { live: SoccerCoverageLive }) {
   );
 }
 
-/** Competitions by phase, with live fixture and table counts. */
+/** "all" lists every covered competition (launch and added since launch); the other tabs are the registry phases. */
+type CoverageView = "all" | CoveragePhase;
+const COVERAGE_VIEWS: readonly CoverageView[] = ["all", ...COVERAGE_PHASES];
+
+function inView(c: CompetitionLive, view: CoverageView): boolean {
+  return view === "all" ? c.phase !== "planned" : c.phase === view;
+}
+
+/** Competitions by phase, with live fixture and table counts. Opens on every covered competition, new ones first. */
 export function CoverageBoard({ live }: { live: SoccerCoverageLive }) {
   const { t } = useTranslation("sports");
   const reduce = useReducedMotion();
-  const [phase, setPhase] = useState<CoveragePhase>("launch");
-  const shown = live.competitions.filter((c) => c.phase === phase);
-  const count = (p: CoveragePhase) => live.competitions.filter((c) => c.phase === p).length;
+  const [phase, setPhase] = useState<CoverageView>("all");
+  const shown = live.competitions
+    .filter((c) => inView(c, phase))
+    .sort((a, b) => Number(b.isNew) - Number(a.isNew));
+  const count = (p: CoverageView) => live.competitions.filter((c) => inView(c, p)).length;
 
   return (
     <section aria-labelledby="coverage-title" className="space-y-4">
@@ -75,7 +86,7 @@ export function CoverageBoard({ live }: { live: SoccerCoverageLive }) {
           aria-label={t("soccer.coverage.title")}
           className="flex gap-1 overflow-x-auto border-b border-border"
         >
-          {COVERAGE_PHASES.map((p) => {
+          {COVERAGE_VIEWS.map((p) => {
             const on = p === phase;
             return (
               <button
@@ -145,8 +156,14 @@ function CompetitionCard({ c }: { c: CompetitionLive }) {
           <h3 className="mt-2 truncate text-base">{c.name}</h3>
           <p className="text-xs text-muted-foreground">{t(`soccer.coverage.region.${c.region}`)}</p>
         </div>
-        {c.phase === "launch" && (
-          <CheckCircle2 className="size-5 shrink-0 text-primary" aria-hidden="true" />
+        {c.isNew ? (
+          <span className="shrink-0 bg-primary px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary-foreground">
+            {t("soccer.coverage.new")}
+          </span>
+        ) : (
+          c.phase === "launch" && (
+            <CheckCircle2 className="size-5 shrink-0 text-primary" aria-hidden="true" />
+          )
         )}
       </div>
       <ul className="space-y-1 text-xs text-muted-foreground">
@@ -182,7 +199,7 @@ function CompetitionCard({ c }: { c: CompetitionLive }) {
               aria-hidden="true"
             />
           </Link>
-          {c.tableTeams > 0 && c.phase === "launch" && (
+          {c.tableListed && (
             <Link
               to="/tables"
               search={{ league: c.key }}
