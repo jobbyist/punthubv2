@@ -379,7 +379,7 @@ export function MobileNav() {
     <>
       {/* Full Screen Menu Overlay matching mockup */}
       {isMenuOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-background lg:hidden">
+        <div className="fixed inset-0 z-50 flex flex-col bg-background xl:hidden">
           {/* Header with logo + close */}
           <div className="flex items-center justify-between border-b border-border px-4 py-3">
             <Logo />
