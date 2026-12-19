@@ -319,7 +319,7 @@ export const adminNewsroomGenerate = createServerFn({ method: "POST" })
       const db = await adminDb(ctx);
       if (!db) return { ok: false, code: "forbidden" };
       const { readContentEnv, modelsForContentSlot } = await import("@/lib/content/config");
-      const { createGemini, createPageReader, createParallelSearch } =
+      const { createParallelResponses, createPageReader, createParallelSearch } =
         await import("@/lib/content/providers.server");
       const { createContentStore } = await import("@/lib/content/store.server");
       const { createCacheStore } = await import("@/lib/parallel/cache.server");
@@ -349,7 +349,8 @@ export const adminNewsroomGenerate = createServerFn({ method: "POST" })
             cache,
             "news",
           ),
-          llm: env.geminiKey ? guardLlm(createGemini(env.geminiKey), claim) : null,
+          // Newsroom models are Parallel only; the Gemini client could not serve them, so manual runs always failed.
+          llm: env.parallelKey ? guardLlm(createParallelResponses(env.parallelKey), claim) : null,
         },
         { trigger: "manual", kind: data.kind, beatOffset: data.beatOffset },
       );

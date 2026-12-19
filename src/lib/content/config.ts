@@ -87,7 +87,9 @@ export function readContentEnv(env: Env = process.env): ContentEnv {
     models,
     refusedModels: refused,
     dailyRequestCap: parseDailyCaps(env["CONTENT_GEMINI_RPD"]),
-    runBudgetMs: Number.isFinite(budget) && budget >= 10_000 ? budget : 120_000,
+    // 210 s (19 Dec 2026): a Parallel Medium write or rewrite takes about 50 s, so 120 s left no time to review a
+    // fixed draft. Scheduled runs already finished at up to 137 s on Vercel without being cut off.
+    runBudgetMs: Number.isFinite(budget) && budget >= 10_000 ? budget : 210_000,
   };
 }
 
