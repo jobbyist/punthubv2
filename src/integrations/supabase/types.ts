@@ -2068,6 +2068,36 @@ export type Database = {
           },
         ]
       }
+      competition_news: {
+        Row: {
+          competition_key: string
+          fetched_at: string
+          id: string
+          published_at: string | null
+          source_domain: string
+          title: string
+          url: string
+        }
+        Insert: {
+          competition_key: string
+          fetched_at?: string
+          id?: string
+          published_at?: string | null
+          source_domain: string
+          title: string
+          url: string
+        }
+        Update: {
+          competition_key?: string
+          fetched_at?: string
+          id?: string
+          published_at?: string | null
+          source_domain?: string
+          title?: string
+          url?: string
+        }
+        Relationships: []
+      }
       competition_score_ledger: {
         Row: {
           competition: string

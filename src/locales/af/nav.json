@@ -84,7 +84,9 @@
       "puntPicks": "PuntPicks",
       "leagues": "Mini-Ligas",
       "leagueTables": "Ligatabelle",
-      "fixturesOnly": "Net wedstryde"
+      "fixturesOnly": "Net wedstryde",
+      "leagueDirectory": "Ligagids",
+      "teams": "Spanne"
     },
     "direct": {
       "home": "Tuis",
@@ -121,6 +123,8 @@
       "brandAmbassadors": "Handelsmerkambassadeurs",
       "puntPicks": "PuntPicks",
       "leagues": "Mini-Ligas",
+      "leagueDirectory": "Ligagids",
+      "teams": "Spanne",
       "pools": "Bring jou poel"
     },
     "signIn": "Teken aan",
@@ -149,7 +153,9 @@
         "roadmap": "Produkpadkaart",
         "feedback": "Deel terugvoer",
         "tipsterSupport": "Tipster-ondersteuning",
-        "leagues": "Mini-Ligas"
+        "leagues": "Mini-Ligas",
+        "teams": "Spanne",
+        "leagueDirectory": "Ligas"
       }
     },
     "responsiblePlay": "Verantwoordelike spel"

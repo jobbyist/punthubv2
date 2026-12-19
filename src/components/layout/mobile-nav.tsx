@@ -4,6 +4,8 @@ import { PuntAiLink } from "@/components/punt-ai";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   BarChart3,
+  LayoutList,
+  Shirt,
   Bug,
   CalendarDays,
   Coins,
@@ -68,6 +70,8 @@ type FlyoutItem = {
     | "/results"
     | "/live-scores"
     | "/tables"
+    | "/teams"
+    | "/competitions"
     | "/leaderboards"
     | "/forum"
     | "/duels"
@@ -95,8 +99,19 @@ const flyoutGroups: Record<
       { key: "liveScores", to: "/live-scores", icon: Radio },
       { key: "results", to: "/results", icon: CheckCircle2 },
       { key: "tables", to: "/tables", icon: BarChart3 },
+      { key: "teams", to: "/teams", icon: Shirt },
+      { key: "leagueDirectory", to: "/competitions", icon: LayoutList },
     ],
-    match: ["/discover", "/fixtures", "/live-scores", "/results", "/tables", "/match"],
+    match: [
+      "/discover",
+      "/fixtures",
+      "/live-scores",
+      "/results",
+      "/tables",
+      "/match",
+      "/teams",
+      "/competitions",
+    ],
   },
   community: {
     icon: Users,
@@ -484,6 +499,24 @@ export function MobileNav() {
                     )}
                   </div>
                 )}
+              </div>
+
+              {/* Leagues and teams */}
+              <div className="mt-2 space-y-0.5 border-t border-border pt-3">
+                <NavLink
+                  path={path}
+                  onNavigate={close}
+                  to="/competitions"
+                  icon={LayoutList}
+                  label={t("mobile.tools.leagueDirectory")}
+                />
+                <NavLink
+                  path={path}
+                  onNavigate={close}
+                  to="/teams"
+                  icon={Shirt}
+                  label={t("mobile.tools.teams")}
+                />
               </div>
 
               {/* Tools & services */}

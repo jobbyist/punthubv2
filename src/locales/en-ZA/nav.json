@@ -84,7 +84,9 @@
       "puntPicks": "PuntPicks",
       "leagues": "Mini-Leagues",
       "leagueTables": "League tables",
-      "fixturesOnly": "Fixtures only"
+      "fixturesOnly": "Fixtures only",
+      "leagueDirectory": "League directory",
+      "teams": "Teams"
     },
     "direct": {
       "home": "Home",
@@ -121,6 +123,8 @@
       "brandAmbassadors": "Brand ambassadors",
       "puntPicks": "PuntPicks",
       "leagues": "Mini-Leagues",
+      "leagueDirectory": "League directory",
+      "teams": "Teams",
       "pools": "Bring your pool"
     },
     "signIn": "Sign in",
@@ -149,7 +153,9 @@
         "credits": "Pay-as-you-go credits",
         "roadmap": "Product roadmap",
         "feedback": "Share feedback",
-        "leagues": "Mini-Leagues"
+        "leagues": "Mini-Leagues",
+        "teams": "Teams",
+        "leagueDirectory": "Leagues"
       }
     },
     "responsiblePlay": "Responsible Play"

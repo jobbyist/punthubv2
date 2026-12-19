@@ -4,8 +4,8 @@
     "description": "Every football league and cup Puntr covers, led by the Betway Premiership. Fixtures, tables, teams and free PUNT AI previews for PSL matches. Favourite your leagues.",
     "leagueTitle": "{{league}}: fixtures, table and teams | Puntr",
     "leagueDescription": "{{league}} on Puntr: upcoming fixtures, the league table and every team. Predict {{league}} matches and favourite the league to see its games first.",
-    "pslTitle": "Betway Premiership hub: PSL fixtures, previews and leaderboard | Puntr",
-    "pslDescription": "The home of the Betway Premiership on Puntr: free PUNT AI previews for every PSL match, the public PSL Season League and this week's PSL leaderboard. Free, 18+."
+    "pslTitle": "Betway Premiership hub: PSL fixtures, stats, news and previews | Puntr",
+    "pslDescription": "The home of the Betway Premiership on Puntr: free PUNT AI previews for every PSL match, attack and defence stats, top scorers, past champions, the latest PSL news and this week's PSL leaderboard. Free, 18+."
   },
   "breadcrumb": "Leagues",
   "eyebrow": "League directory",
@@ -80,7 +80,8 @@
   "hub": {
     "eyebrow": "Home of the Betway Premiership",
     "title": "Betway Premiership hub",
-    "lead": "Free PUNT AI previews for every PSL match, the public PSL Season League and this week's PSL leaderboard. Make your picks before kick-off and prove your PSL knowledge all season."
+    "lead": "Free PUNT AI previews for every PSL match, attack and defence stats, top scorers, past champions, the latest PSL news, the public PSL Season League and this week's PSL leaderboard. Make your picks before kick-off and prove your PSL knowledge all season.",
+    "logoAlt": "Betway Premiership logo"
   },
   "league": {
     "lead": "Upcoming {{league}} fixtures on Puntr. Make your picks before kick-off, and favourite the league to see its matches first.",
@@ -150,5 +151,68 @@
   "nav": {
     "directory": "All leagues",
     "psl": "PSL hub"
+  },
+  "pslStats": {
+    "source": "Source:",
+    "sourceAsOf": "As at {{date}}. Source:",
+    "perMatch": "{{value}} a match",
+    "concededPerMatch": "{{value}} conceded a match",
+    "goals": {
+      "title": "Attack and defence",
+      "lead": "{{goals}} goals in {{matches}} matches so far this season, {{perMatch}} a match. Ranked per match played, so a team with a game in hand is compared fairly.",
+      "bestAttack": "Best attack",
+      "worstAttack": "Lowest-scoring attack",
+      "bestDefence": "Best defence",
+      "worstDefence": "Leakiest defence",
+      "chart": "Goals scored and conceded by each team",
+      "scored": "Scored",
+      "conceded": "Conceded",
+      "rowLabel": "{{team}}: {{scored}} scored, {{conceded}} conceded",
+      "table": "Goals per match, in table order"
+    },
+    "col": {
+      "team": "Team",
+      "played": "P",
+      "scored": "GF",
+      "conceded": "GA",
+      "scoredPer": "GF a match",
+      "concededPer": "GA a match",
+      "season": "Season",
+      "champion": "Champion"
+    },
+    "scorers": {
+      "title": "Top scorers this season",
+      "goals_one": "goal",
+      "goals_other": "goals"
+    },
+    "awards": {
+      "title": "Players of the season: 2025/26 PSL Awards",
+      "lead": "The league's own awards for the 2025/26 Betway Premiership season.",
+      "withGoals_one": "{{club}}, {{count}} goal",
+      "withGoals_other": "{{club}}, {{count}} goals",
+      "footballer": "Footballer of the Season",
+      "playersPlayer": "Players' Player of the Season",
+      "topScorer": "Golden Boot",
+      "coach": "Coach of the Season",
+      "goalkeeper": "Goalkeeper of the Season",
+      "defender": "Defender of the Season",
+      "midfielder": "Midfielder of the Season",
+      "young": "Young Player of the Season"
+    },
+    "champions": {
+      "title": "League winners since 1996/97",
+      "lead": "{{seasons}} PSL seasons. {{club}} won {{season}}. {{runClub}} hold the longest run: {{runCount}} titles in a row, {{runFrom}} to {{runTo}}.",
+      "chart": "League titles by club",
+      "titles_one": "{{count}} title",
+      "titles_other": "{{count}} titles",
+      "last": "last in {{season}}",
+      "all": "Every champion, season by season"
+    }
+  },
+  "news": {
+    "title": "Latest PSL news",
+    "lead": "Headlines from trusted South African and international football sites. Each one opens on the publisher's own site.",
+    "empty": "No PSL headlines yet. Check back soon.",
+    "fine": "Headlines belong to their publishers. Puntr shows the headline and a link only, and doesn't check or endorse the stories."
   }
 }

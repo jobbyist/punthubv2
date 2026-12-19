@@ -4,8 +4,8 @@
     "description": "Elke sokkerliga en -beker wat Puntr dek, met die Betway Premiership voorop. Wedstryde, ranglyste, spanne en gratis PUNT AI-voorskoue vir PSL-wedstryde. Merk jou gunsteling-ligas.",
     "leagueTitle": "{{league}}: wedstryde, ranglys en spanne | Puntr",
     "leagueDescription": "{{league}} op Puntr: komende wedstryde, die ranglys en elke span. Voorspel {{league}}-wedstryde en merk die liga as gunsteling om sy wedstryde eerste te sien.",
-    "pslTitle": "Betway Premiership-tuiste: PSL-wedstryde, voorskoue en puntelys | Puntr",
-    "pslDescription": "Die tuiste van die Betway Premiership op Puntr: gratis PUNT AI-voorskoue vir elke PSL-wedstryd, die openbare PSL-Seisoenliga en hierdie week se PSL-puntelys. Gratis, 18+."
+    "pslTitle": "Betway Premiership-tuiste: PSL-wedstryde, statistiek, nuus en voorskoue | Puntr",
+    "pslDescription": "Die tuiste van die Betway Premiership op Puntr: gratis PUNT AI-voorskoue vir elke PSL-wedstryd, aanval- en verdedigingstatistiek, topdoelskopers, vorige kampioene, die jongste PSL-nuus en hierdie week se PSL-ranglys. Gratis, 18+."
   },
   "breadcrumb": "Ligas",
   "eyebrow": "Ligagids",
@@ -80,7 +80,8 @@
   "hub": {
     "eyebrow": "Tuiste van die Betway Premiership",
     "title": "Betway Premiership-tuiste",
-    "lead": "Gratis PUNT AI-voorskoue vir elke PSL-wedstryd, die openbare PSL-Seisoenliga en hierdie week se PSL-puntelys. Maak jou keuses voor die afskop en bewys jou PSL-kennis die hele seisoen."
+    "lead": "Gratis PUNT AI-voorskoue vir elke PSL-wedstryd, aanval- en verdedigingstatistiek, topdoelskopers, vorige kampioene, die jongste PSL-nuus, die openbare PSL-Seisoenliga en hierdie week se PSL-puntelys. Maak jou keuses voor die afskop en bewys jou PSL-kennis die hele seisoen.",
+    "logoAlt": "Betway Premiership-logo"
   },
   "league": {
     "lead": "Komende {{league}}-wedstryde op Puntr. Maak jou keuses voor die afskop, en merk die liga as gunsteling om sy wedstryde eerste te sien.",
@@ -150,5 +151,68 @@
   "nav": {
     "directory": "Alle ligas",
     "psl": "PSL-tuiste"
+  },
+  "pslStats": {
+    "source": "Bron:",
+    "sourceAsOf": "Soos op {{date}}. Bron:",
+    "perMatch": "{{value}} per wedstryd",
+    "concededPerMatch": "{{value}} afgestaan per wedstryd",
+    "goals": {
+      "title": "Aanval en verdediging",
+      "lead": "{{goals}} doele in {{matches}} wedstryde tot dusver hierdie seisoen, {{perMatch}} per wedstryd. Gerangskik per wedstryd gespeel, sodat 'n span met 'n wedstryd in die hand regverdig vergelyk word.",
+      "bestAttack": "Beste aanval",
+      "worstAttack": "Laagste-tellende aanval",
+      "bestDefence": "Beste verdediging",
+      "worstDefence": "Lekkendste verdediging",
+      "chart": "Doele aangeteken en afgestaan deur elke span",
+      "scored": "Aangeteken",
+      "conceded": "Afgestaan",
+      "rowLabel": "{{team}}: {{scored}} aangeteken, {{conceded}} afgestaan",
+      "table": "Doele per wedstryd, in ranglysvolgorde"
+    },
+    "col": {
+      "team": "Span",
+      "played": "G",
+      "scored": "DV",
+      "conceded": "DT",
+      "scoredPer": "DV per wedstryd",
+      "concededPer": "DT per wedstryd",
+      "season": "Seisoen",
+      "champion": "Kampioen"
+    },
+    "scorers": {
+      "title": "Topdoelskopers hierdie seisoen",
+      "goals_one": "doel",
+      "goals_other": "doele"
+    },
+    "awards": {
+      "title": "Spelers van die seisoen: 2025/26 PSL-toekennings",
+      "lead": "Die liga se eie toekennings vir die 2025/26 Betway Premiership-seisoen.",
+      "withGoals_one": "{{club}}, {{count}} doel",
+      "withGoals_other": "{{club}}, {{count}} doele",
+      "footballer": "Sokkerspeler van die Seisoen",
+      "playersPlayer": "Spelers se Speler van die Seisoen",
+      "topScorer": "Goue Stewel",
+      "coach": "Afrigter van die Seisoen",
+      "goalkeeper": "Doelwagter van die Seisoen",
+      "defender": "Verdediger van die Seisoen",
+      "midfielder": "Middelveldspeler van die Seisoen",
+      "young": "Jong Speler van die Seisoen"
+    },
+    "champions": {
+      "title": "Ligawenners sedert 1996/97",
+      "lead": "{{seasons}} PSL-seisoene. {{club}} het {{season}} gewen. {{runClub}} hou die langste reeks: {{runCount}} titels agtereenvolgens, {{runFrom}} tot {{runTo}}.",
+      "chart": "Ligatitels per klub",
+      "titles_one": "{{count}} titel",
+      "titles_other": "{{count}} titels",
+      "last": "laaste in {{season}}",
+      "all": "Elke kampioen, seisoen vir seisoen"
+    }
+  },
+  "news": {
+    "title": "Jongste PSL-nuus",
+    "lead": "Opskrifte van betroubare Suid-Afrikaanse en internasionale sokkerwebwerwe. Elkeen maak op die uitgewer se eie werf oop.",
+    "empty": "Nog geen PSL-opskrifte nie. Kyk binnekort weer.",
+    "fine": "Opskrifte behoort aan hul uitgewers. Puntr wys net die opskrif en 'n skakel, en kontroleer of onderskryf nie die stories nie."
   }
 }
