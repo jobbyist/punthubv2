@@ -142,13 +142,23 @@ let wasmReady: Promise<void> | null = null;
 
 async function load(origin: string) {
   if (!wasmReady) {
-    // Bytes, not a streamed Response: some hosts serve .wasm without the application/wasm type.
-    wasmReady = initWasm(
-      fetch(`${origin}/og-assets/resvg.wasm`).then((r) => r.arrayBuffer()),
-    ).catch((e: unknown) => {
-      wasmReady = null;
-      throw e;
-    });
+    // Bytes, not a streamed Response: some hosts serve .wasm without the application/wasm type. A failed fetch
+    // can be retried; initWasm runs once per instance, and "Already initialized" after a retry counts as ready.
+    wasmReady = fetch(`${origin}/og-assets/resvg.wasm`)
+      .then((r) => {
+        if (!r.ok) throw new Error(`resvg.wasm ${r.status}`);
+        return r.arrayBuffer();
+      })
+      .then((bytes) =>
+        initWasm(bytes).catch((e: unknown) => {
+          if (e instanceof Error && /already initiali[sz]ed/i.test(e.message)) return;
+          throw e;
+        }),
+      )
+      .catch((e: unknown) => {
+        wasmReady = null;
+        throw e;
+      });
   }
   if (!assets) {
     assets = Promise.all([
