@@ -89,9 +89,9 @@ const ALIASES: Record<string, string> = {
   // "club" is dropped before this lookup, so the same label arrives as "inter d escaldes".
   "inter d escaldes": "inter escaldes",
   "roter stern belgrad": "crvena zvezda",
-  // English name: two PFIE fixtures for one Conference League match on 17 Dec 2026 used both names.
+  // English name: two PFIE fixtures for one Conference League match on 17 Dec 2026 used both names. Not plain
+  // "Red Star": that is also Red Star FC of Paris, who play in the Coupe de France.
   "red star belgrade": "crvena zvezda",
-  "red star": "crvena zvezda",
   "fc iberia 1999 tiflis": "iberia tbilisi",
   "iberia 1999 tiflis": "iberia tbilisi",
   kairat: "kairat almaty",
