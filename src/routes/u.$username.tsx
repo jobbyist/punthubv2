@@ -6,6 +6,7 @@ import { ProBadge } from "@/components/pro-badge";
 import { TipsterAnalytics } from "@/components/tipster-analytics";
 import { fetchProBadge } from "@/lib/tipster-analytics";
 
+import { FollowControls } from "@/components/follow-button";
 import { PickCard } from "@/components/pick-card";
 import { ReferralCard } from "@/components/referral-card";
 import { TipsterSupportCard } from "@/components/tipster-support/support-card";
@@ -131,6 +132,8 @@ function PublicProfile() {
         )}
         {profile.created_at && ` · ${t("record.joined", { date: formatDate(profile.created_at) })}`}
       </p>
+
+      <FollowControls profileId={profile.id} username={profile.username} className="mt-4" />
 
       {stats && (
         <section className="card-surface mt-6 p-5">

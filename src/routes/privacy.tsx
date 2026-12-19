@@ -189,6 +189,12 @@ const PURPOSES: [string, string, string, string][] = [
   ],
 
   [
+    "Following other members (optional)",
+    "Which members you follow and when you followed them. Anyone can see how many followers and how many follows a profile has; only you can see who you follow, and nobody can see who follows them. Following sends no notifications.",
+    "Contract: the community features you choose to use",
+    "Until you unfollow or delete your account. Included in your data export.",
+  ],
+  [
     "Public pick record",
     "Your picks, odds, results, a hash of each pick, any correction made to a result with the reason, and, where one existed, the market reference price when you posted and whether your odds were marked unverified (shown with the pick)",
     "Legitimate interest: a verifiable, permanent track record",

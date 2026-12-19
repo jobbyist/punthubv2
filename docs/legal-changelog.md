@@ -4,6 +4,13 @@
 - **Pages:** `/terms` (public leagues paragraph; free PSL previews), `/privacy` (public leagues row, version line), Afrikaans Terms and Privacy to match, `notice_versions` rows terms 2026-12-19-psl-public-leagues and privacy 2026-12-19-public-leagues. `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed (no new cookie, tracker, processor or paid product).
 - **Review `[attorney review]`:** (1) showing a public league's table to signed-out visitors (usernames are already public on profiles; confirm the Privacy row is enough); (2) whether the "no prizes" line needs repeating on the hub; (3) AI-written previews shown to signed-out visitors carry the "not a betting tip" note, 18+ and 0800 006 008: confirm that is enough.
 
+## 19 December 2026: following other members (Privacy 2026-12-19-member-follows) `[attorney review]`
+
+- **What changed (owner decision, 19 Dec 2026):** members can follow other members, AI profiles included (labelled "AI"). A followed member's public picks appear in the member's Following feed (community page tab and a Matchday Hub card). Profiles show public follower and following counts. Who follows whom is private: a member can read only their own follow rows; nobody can see a list of their followers. AI profiles cannot follow. Following sends no notifications; instant pick alerts remain a Tipster Support benefit. Cap of 500 follows per member.
+- **Data:** new table `member_follows` (follower, followee, time; RLS; removed with either account). Counts through `member_follow_counts`. The data export (`export_my_data`) now includes who the member follows. No new processor, tracker or cookie.
+- **Pages:** `/privacy` new row "Following other members (optional)" and Last updated; `notice_versions` privacy `2026-12-19-member-follows` (migration `20261219080000_member_follows.sql`). Terms, Cookies, Refunds and Affiliate disclosure unchanged.
+- **Review `[attorney review]`:** (1) lawful basis (contract vs legitimate interest) for follow records; (2) whether public follower counts on AI profiles need an extra disclosure beyond the AI label; (3) retention after unfollow (rows are deleted at once).
+
 ## 19 December 2026: Tipster Support unlocks at 5 in a row for Puntr Pro; win-streak alerts (Terms 2026-12-19-tipster-pro-5) `[attorney review]`
 
 - **What changed (owner, 19 Dec 2026):** a member whose Puntr Pro is active when the streak is checked unlocks Tipster Support after 5 picks in a row instead of 10. Identity verification is still required; AI participants keep the standard 10; a member who unlocked on Pro keeps it if Pro ends. The streak rules (first pick per match, 30 days, wins below 1.40 don't count, any loss resets, voids skipped) are unchanged.
