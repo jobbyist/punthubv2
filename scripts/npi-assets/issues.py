@@ -140,41 +140,58 @@ def cover(v: dict) -> Image.Image:
 
 
 def share(v: dict) -> Image.Image:
+    """The Open Graph / share image: a landscape take on the cover, with the cover itself on the right."""
     W, H = 1200, 630
     im = Image.new("RGB", (W, H), INK)
     d = ImageDraw.Draw(im)
     grid(d, W, H)
-    d.rectangle([0, 0, W, 8], fill=GREEN)
-    masthead(d, 68, 52, 58)
-    sf = font("inter", 700, 18)
-    d.text((72, 128), f"VOL. {v['volume']} · {v['pillar'].upper()} · FREE TO READ", font=sf, fill=GREEN)
+    d.ellipse([300, 260, 900, 860], outline=(14, 58, 28), width=6)
+    d.rectangle([0, 0, W, 10], fill=GREEN)
+
+    # The cover, as on the magazine page, with a thin green edge.
+    c = cover(v)
+    ch = 520
+    cw = int(c.width * ch / c.height)
+    c = c.resize((cw, ch), Image.LANCZOS)
+    cx, cy = W - 64 - cw, 44
+    d.rectangle([cx - 6, cy - 6, cx + cw + 6, cy + ch + 6], fill=GREEN)
+    im.paste(c, (cx, cy))
+
+    left = cx - 64 - 64
+    sf = font("inter", 700, 17)
+    d.text((64, 44), f"A PUNTR WEEKLY · VOL. {v['volume']} · FREE", font=sf, fill=GREEN)
+    mf = 60
+    while font("montserrat", 800, mf).getlength("NO PUNT INTENDED") + mf * 0.32 > left:
+        mf -= 2
+    masthead(d, 62, 74, mf)
+    tf = font("inter", 800, 16)
+    tag = v["pillar"].upper()
+    tw = d.textlength(tag, font=tf)
+    d.rectangle([64, 160, 64 + tw + 26, 160 + 32], fill=GREEN)
+    d.text((77, 166), tag, font=tf, fill=WHITE)
+
     l1, l2 = v["headline"]
-    for size in range(96, 40, -4):
+    for size in range(104, 40, -4):
         hf = font("montserrat", 900, size)
-        if max(d.textlength(l1, font=hf), d.textlength(l2, font=hf)) <= 640:
+        if max(d.textlength(l1, font=hf), d.textlength(l2, font=hf)) <= left:
             break
-    d.text((66, 176 + (96 - size)), l1, font=hf, fill=WHITE)
-    d.text((66, 272), l2, font=hf, fill=WHITE)
-    sub = font("inter", 400, 24)
-    y = 400
-    for line in wrap(d, v["dek"], sub, 600)[:3]:
-        d.text((72, y), line, font=sub, fill=MUTED)
-        y += 34
-    # Right block with the hero conversion.
-    d.rectangle([760, 140, 1128, 520], fill=WHITE)
-    d.rectangle([760, 140, 1128, 148], fill=GREEN)
-    a, b = v["hero"]
-    for size in range(110, 40, -4):
-        if d.textlength(a, font=font("montserrat", 900, size)) <= 300:
-            break
-    d.text((792, 176 + (110 - size) // 2), a, font=font("montserrat", 900, size), fill=INK)
-    for size2 in range(92, 30, -4):
-        if d.textlength(b, font=font("montserrat", 900, size2)) <= 300:
-            break
-    d.text((792, 312), b, font=font("montserrat", 900, size2), fill=GREEN)
-    for j, line in enumerate(wrap(d, v["share_caption"], font("inter", 600, 22), 300)[:2]):
-        d.text((794, 430 + j * 30), line, font=font("inter", 600, 22), fill=PANEL_MUTED)
-    d.text((72, 590), RG, font=font("inter", 400, 14), fill=(190, 190, 190))
+    lh = int(size * 1.0)
+    d.text((62, 214), l1, font=hf, fill=WHITE)
+    d.text((62, 214 + lh), l2, font=hf, fill=WHITE)
+    y = 214 + 2 * lh + 22
+    sub = font("inter", 500, 23)
+    for line in wrap(d, v["dek"], sub, left)[:3]:
+        d.text((66, y), line, font=sub, fill=MUTED)
+        y += 32
+    assert y < 540, f"vol {v['volume']}: share text too tall"
+
+    # Footer bar, as on the cover.
+    d.rectangle([0, 568, W, H], fill=WHITE)
+    wm = Image.open(ROOT / "public/brand/puntr-wordmark.png").convert("RGBA")
+    wm = wm.resize((int(wm.width * 28 / wm.height), 28), Image.LANCZOS)
+    im.paste(wm, (64, 585), wm)
+    d.text((64 + wm.width + 24, 589), "puntr.co.za · Free to read · 18+ only · Helpline 0800 006 008 · Puntr never takes bets",
+           font=font("inter", 600, 16), fill=PANEL_TEXT)
     return im
 
 
@@ -500,6 +517,62 @@ VOLS = [
             ("2027", "A plan made while you're calm"),
         ],
         "sections": VOL3_SECTIONS,
+    },
+    {
+        "volume": 4, "month": "JANUARY 2027", "pillar": "Data and integrity", "short": "No Such Thing as a Lock",
+        "hero": ("12-3", "STREAK"), "equals": False, "hero_caption": "A hot streak isn't a record.",
+        "headline": ("NO SUCH THING", "AS A LOCK"),
+        "dek": "How to judge a tipster: sample size, the prices they took, and why a time-stamped record beats a screenshot.",
+        "share_caption": "A streak isn't a record",
+        "cover_lines": [
+            ("SAMPLE", "Why 20 picks tell you almost nothing"),
+            ("70% AT 1.30", "A high hit rate that still loses money"),
+            ("RECEIPTS", "Time-stamped records versus screenshots"),
+            ("RED FLAGS", "Six signs a tipster is selling hope"),
+        ],
+        "sections": [],
+    },
+    {
+        "volume": 5, "month": "JANUARY 2027", "pillar": "Money and mind", "short": "Bankroll Without the Myths",
+        "hero": ("BUDGET", "FIRST"), "equals": False, "hero_caption": "Set it before matchday, not after.",
+        "headline": ("BANKROLL", "WITHOUT MYTHS"),
+        "dek": "Budgets, stake sizes and limits that hold, and why no staking plan can beat the margin.",
+        "share_caption": "Set the budget first",
+        "cover_lines": [
+            ("BUDGET", "Money you can afford to lose, set in advance"),
+            ("FLAT STAKES", "Why small, steady stakes last longer"),
+            ("LIMITS", "Deposit, time and loss limits that hold"),
+            ("MYTHS", "Doubling up and other plans that can't win"),
+        ],
+        "sections": [],
+    },
+    {
+        "volume": 6, "month": "JANUARY 2027", "pillar": "Data and integrity", "short": "Expected Goals Explained",
+        "hero": ("0.79", "xG"), "equals": False, "hero_caption": "Roughly what a penalty is worth.",
+        "headline": ("EXPECTED", "GOALS (xG)"),
+        "dek": "What xG measures, what it misses, and how to use it without pretending it predicts the score.",
+        "share_caption": "Chances, not just goals",
+        "cover_lines": [
+            ("1 SHOT", "Why a penalty is worth about 0.79 goals"),
+            ("2.1 v 0.4", "How to read an xG scoreline"),
+            ("BLIND SPOTS", "What xG can't see"),
+            ("QUIZ", "Test yourself, plus a glossary"),
+        ],
+        "sections": [],
+    },
+    {
+        "volume": 7, "month": "JANUARY 2027", "pillar": "Sports culture", "short": "Derby Day",
+        "hero": ("FORM", "BOOK?"), "equals": False, "hero_caption": "Rivalry games play by their own rules.",
+        "headline": ("DERBY", "DAY"),
+        "dek": "Why rivalry games break the form book, from the Soweto derby to Europe's biggest grudge matches.",
+        "share_caption": "Rivalry beats the table",
+        "cover_lines": [
+            ("SOWETO", "Chiefs v Pirates and why the table lies"),
+            ("PRESSURE", "Nerves, cards and cagey first halves"),
+            ("TIGHT GAMES", "Why derbies are hard to call"),
+            ("FAN BIAS", "Calling a derby when it's your team"),
+        ],
+        "sections": [],
     },
 ]
 
