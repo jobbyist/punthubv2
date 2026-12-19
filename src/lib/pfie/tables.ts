@@ -1112,13 +1112,19 @@ async function syncStandingsFromFeed(
   if (!parsed) return { ok: false, reason: "feed_table_incomplete" };
   const problem = feedTableProblem(parsed, cfg.teams);
   if (problem) return { ok: false, reason: `feed_table_${problem}` };
-  const known = await deps.store.knownTeams(c.name).catch(() => [] as string[]);
-  // Store clubs under the names Puntr already uses, so tables, fixtures and team pages line up.
+  const previous = await deps.store.currentStandings(key, season);
+  // Store clubs under the names Puntr already uses (its team list and the last published table), so tables,
+  // fixtures and team pages line up.
+  const known = [
+    ...new Set([
+      ...(await deps.store.knownTeams(c.name).catch(() => [] as string[])),
+      ...previous.map((row) => row.team),
+    ]),
+  ];
   const rows = parsed.map((row) => {
     const resolved = known.length ? resolveTeam(row.team, known) : null;
     return resolved && resolved !== "ambiguous" ? { ...row, team: resolved } : row;
   });
-  const previous = await deps.store.currentStandings(key, season);
   // Only this season's results can explain a change in this season's table.
   const seasonStart = c.seasonRule === "calendar" ? `${season}-01-01` : `${season}-07-01`;
   const matches: CompletedMatchEvidence[] = deps.store.verifiedMatches

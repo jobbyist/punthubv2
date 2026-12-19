@@ -19,6 +19,8 @@ const ALIASES: Record<string, string> = {
   "nott m forest": "nottingham forest",
   hsv: "hamburger sv",
   hamburg: "hamburger sv",
+  // ESPN's standings feed (19 Dec 2026).
+  "hamburg sv": "hamburger sv",
   cologne: "koln",
   newcastle: "newcastle united",
   "west ham": "west ham united",
@@ -87,6 +89,9 @@ const ALIASES: Record<string, string> = {
   // "club" is dropped before this lookup, so the same label arrives as "inter d escaldes".
   "inter d escaldes": "inter escaldes",
   "roter stern belgrad": "crvena zvezda",
+  // English name: two PFIE fixtures for one Conference League match on 17 Dec 2026 used both names.
+  "red star belgrade": "crvena zvezda",
+  "red star": "crvena zvezda",
   "fc iberia 1999 tiflis": "iberia tbilisi",
   "iberia 1999 tiflis": "iberia tbilisi",
   kairat: "kairat almaty",
