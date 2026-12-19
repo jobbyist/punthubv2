@@ -23,16 +23,20 @@ set scheduled_at = '2027-01-08T05:00:00Z',
     notes = 'Owner approved 19 Dec 2026. Queued automatically on 8 Jan 2027 at 07:00 SAST by the one-off job simple-score-email. Cancel here before then to stop it.'
 where name = 'Simple score Mini-Leagues' and status = 'draft';
 
+-- One DO block, so the queue step and the self-removal run as a single statement.
 select cron.schedule('simple-score-email', '0 5 8 1 *', $job$
-with c as (
-  update public.marketing_email_campaigns set status = 'sending'
-  where name = 'Simple score Mini-Leagues' and status = 'draft'
-    and now() >= '2027-01-08T05:00:00Z' and now() < '2027-01-09T05:00:00Z'
-  returning id, subject, content, created_by
-)
-insert into public.email_outbox (user_id, kind, subject, body, priority, campaign_id, created_by)
-select p.id, 'service', c.subject, c.content, 4, c.id, c.created_by
-from c cross join public.profiles p
-where p.is_banned = false and p.is_ai_participant = false and p.username not like 'deleted-%';
-select cron.unschedule('simple-score-email') where now() >= '2027-01-08T05:00:00Z';
+do $do$
+begin
+  with c as (
+    update public.marketing_email_campaigns set status = 'sending'
+    where name = 'Simple score Mini-Leagues' and status = 'draft'
+      and now() >= '2027-01-08T05:00:00Z' and now() < '2027-01-09T05:00:00Z'
+    returning id, subject, content, created_by
+  )
+  insert into public.email_outbox (user_id, kind, subject, body, priority, campaign_id, created_by)
+  select p.id, 'service', c.subject, c.content, 4, c.id, c.created_by
+  from c cross join public.profiles p
+  where p.is_banned = false and p.is_ai_participant = false and p.username not like 'deleted-%';
+  if now() >= '2027-01-08T05:00:00Z' then perform cron.unschedule('simple-score-email'); end if;
+end $do$;
 $job$);
