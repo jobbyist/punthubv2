@@ -39,7 +39,10 @@ async function canonicalCompetitionTeams(competition: string): Promise<string[]>
 }
 
 /** Every verified result of a competition: finished fixtures plus the history table. */
-async function completedEvidence(competition: string): Promise<CompletedMatchEvidence[]> {
+async function completedEvidence(
+  competition: string,
+  since?: string,
+): Promise<CompletedMatchEvidence[]> {
   const [fixtures, history] = await Promise.all([
     db
       .from("fixtures")
@@ -48,11 +51,15 @@ async function completedEvidence(competition: string): Promise<CompletedMatchEvi
       .eq("status", "finished")
       .not("home_score", "is", null)
       .not("away_score", "is", null)
+      .gte("kickoff_at", since ? `${since}T00:00:00Z` : "1970-01-01T00:00:00Z")
+      .order("kickoff_at", { ascending: false })
       .limit(2000),
     db
       .from("team_results")
       .select("home, away, match_date, home_score, away_score")
       .eq("competition", competition)
+      .gte("match_date", since ?? "1970-01-01")
+      .order("match_date", { ascending: false })
       .limit(2000),
   ]);
   if (fixtures.error) throw new Error(`verified fixtures: ${fixtures.error.message}`);
@@ -144,9 +151,9 @@ export function createTablesStore(): TablesStore {
       const names = await canonicalCompetitionTeams(competition);
       return [...new Set(names.map((name) => displayTeamName(competition, name)))];
     },
-    async verifiedMatches(competition) {
+    async verifiedMatches(competition, since) {
       return dedupeCompletedMatches(
-        await completedEvidence(competition),
+        await completedEvidence(competition, since),
         await canonicalCompetitionTeams(competition),
       );
     },

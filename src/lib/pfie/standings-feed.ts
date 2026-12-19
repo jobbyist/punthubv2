@@ -128,7 +128,10 @@ const MAX_DEDUCTION = 15;
 export function feedTableProblem(rows: StandingRow[], expectedTeams: number): string | null {
   if (rows.length !== expectedTeams) return `team_count_${rows.length}_expected_${expectedTeams}`;
   const names = new Set<string>();
+  const positions = new Set<number>();
   for (const row of rows) {
+    if (positions.has(row.position)) return `duplicate_position_${row.position}`;
+    positions.add(row.position);
     const key = normaliseTeam(row.team);
     if (!key || names.has(key)) return `duplicate_team_${row.team}`;
     names.add(key);
@@ -210,11 +213,18 @@ export function crossCheckFeedTable(input: {
     }
   }
   const when = (m: CompletedMatchEvidence) => m.kickoffAt ?? `${m.matchDate}T12:00:00.000Z`;
-  const refuse = (reason: string): FeedCheck => ({ ok: false, reason, ...base });
-
   let changed = 0;
   let confirmed = 0;
   const unconfirmed: string[] = [];
+  // Reports the counts reached so far, for the sync log.
+  const refuse = (reason: string): FeedCheck => ({
+    ok: false,
+    reason,
+    ...base,
+    changed,
+    confirmed,
+    unconfirmed: [...unconfirmed],
+  });
   for (const row of input.feed) {
     const key = identity(row.team);
     const old = previous.get(key);

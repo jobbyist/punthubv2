@@ -121,6 +121,9 @@ describe("standings feed parsing", () => {
     expect(
       feedTableProblem([row("A", 1, [2, 0, 1, 1, 1, 2, 1]), row("B", 2, [2, 2, 0, 0, 4, 0, 6])], 2),
     ).toMatch(/points_out_of_order/);
+    expect(
+      feedTableProblem([row("A", 1, [2, 2, 0, 0, 4, 0, 6]), row("B", 1, [2, 0, 1, 1, 1, 2, 1])], 2),
+    ).toMatch(/duplicate_position_1/);
     // A points deduction (here 3) is accepted.
     expect(feedTableProblem([row("A", 1, [2, 2, 0, 0, 4, 0, 3])], 1)).toBeNull();
   });

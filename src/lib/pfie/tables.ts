@@ -82,8 +82,11 @@ export interface TablesStore {
   finishedFixtureCount?(competition: string, from: Date, to: Date): Promise<number>;
   knownTeams(competition: string): Promise<string[]>;
   completedCounts(competition: string): Promise<Map<string, number>>;
-  /** Verified results of a competition (fixtures and history, deduplicated), used to check a feed table. */
-  verifiedMatches?(competition: string): Promise<CompletedMatchEvidence[]>;
+  /**
+   * Verified results of a competition (fixtures and history, deduplicated), newest first, from `since`
+   * (YYYY-MM-DD) when given. Used to check a feed table.
+   */
+  verifiedMatches?(competition: string, since?: string): Promise<CompletedMatchEvidence[]>;
   currentStandings(key: CompetitionKey, season: string): Promise<StandingRow[]>;
   replaceStandings(input: {
     key: CompetitionKey;
@@ -1116,8 +1119,12 @@ async function syncStandingsFromFeed(
     return resolved && resolved !== "ambiguous" ? { ...row, team: resolved } : row;
   });
   const previous = await deps.store.currentStandings(key, season);
+  // Only this season's results can explain a change in this season's table.
+  const seasonStart = c.seasonRule === "calendar" ? `${season}-01-01` : `${season}-07-01`;
   const matches: CompletedMatchEvidence[] = deps.store.verifiedMatches
-    ? await deps.store.verifiedMatches(c.name).catch(() => [])
+    ? (await deps.store.verifiedMatches(c.name, seasonStart).catch(() => [])).filter(
+        (m) => (m.kickoffAt ?? m.matchDate) >= seasonStart,
+      )
     : [];
   const check = crossCheckFeedTable({ feed: rows, previous, matches, knownTeams: known });
   if (!check.ok) return { ok: false, reason: `feed_check_${check.reason ?? "failed"}` };
