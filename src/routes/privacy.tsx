@@ -322,7 +322,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-giveaway-vouchers;
+          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-google-ads;
           live alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
         </p>
 
@@ -480,7 +480,9 @@ function Privacy() {
             (transactional email, including Brand Ambassador applications sent to
             partners@puntr.co.za). We may send some emails through Brevo (an email provider) instead
             of Resend; whichever provider sends an email receives your email address, the name in
-            the greeting and the content of that email. Ozow is a planned future payment option; it
+            the greeting and the content of that email. Google AdSense is a planned advertising
+            provider; it is not switched on yet (see section 10). Ozow is a planned future payment
+            option; it
             is not currently integrated and does not receive your personal or payment information
             through Puntr. We will update this notice before enabling it. We also get match fixtures
             and results from a sports-data provider; no personal information is sent to it. Reward
@@ -589,7 +591,7 @@ function Privacy() {
 
         <section>
           <h2 className="mb-2 text-xl font-semibold text-foreground">
-            10. Cookies, browser storage and affiliate links
+            10. Cookies, browser storage, affiliate links and advertising
           </h2>
           <p>
             Only what is needed to run Puntr is used until you agree to more. See{" "}
@@ -601,6 +603,24 @@ function Privacy() {
               affiliate disclosure
             </Link>
             .
+          </p>
+          <p className="mt-3">
+            <strong>Advertising by Google.</strong> We plan to show ads served by Google AdSense on
+            some editorial pages (the Newsroom, league tables, and team and league pages). These ads
+            are not switched on yet. Before they are, we will add an &quot;Advertising&quot; choice
+            to Privacy choices, and Google&apos;s ad code will only load in your browser after you
+            turn it on. Until then, or if you leave it off, Puntr does not show you Google ads and
+            does not let Google set advertising cookies through Puntr. When it is on, third parties,
+            including Google, may place and read cookies in your browser (or use similar identifiers
+            and web beacons) to show ads, limit how often you see the same ad, measure ads and
+            prevent fraud. Google may use your visits to Puntr and to other websites to show you ads
+            based on your interests. Google uses this information under its own privacy policy; see
+            how Google uses information from sites that use its services at
+            policies.google.com/technologies/partner-sites. You can turn off personalised ads from
+            Google at adssettings.google.com, and opt out of personalised ads from other ad
+            companies at www.aboutads.info. Puntr Pro members will not see these ads, and pages
+            that carry Google ads will not carry bookmaker ads. We do not give Google your name,
+            email address or account details. [attorney review]
           </p>
         </section>
 

@@ -1,0 +1,4 @@
+# ads.txt for puntr.co.za
+# Authorised sellers of ads on this site (IAB Tech Lab ads.txt standard).
+# Puntr does not sell ads through any ad network yet.
+# The Google AdSense line is added here once Puntr's AdSense publisher ID is issued.
