@@ -48,6 +48,12 @@ export const ODDS_API_BOOKMAKERS: Readonly<Record<string, string>> = {
   onexbet: "1xbet.com",
 };
 
+/** Approved domains the website job may read: every one except bookmakers whose data comes from The Odds API. */
+export function websiteOddsDomains(approved: readonly string[]): string[] {
+  const apiOnly = new Set(Object.values(ODDS_API_BOOKMAKERS));
+  return approved.filter((d) => !apiOnly.has(d.toLowerCase().replace(/^www\./, "")));
+}
+
 export const ODDS_API_SOURCE_URL = "https://the-odds-api.com";
 const BASE = "https://api.the-odds-api.com/v4";
 const HOUR = 3_600_000;
