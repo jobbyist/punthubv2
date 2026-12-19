@@ -1,3 +1,8 @@
+## 19 December 2026 — Festive League dates shown in South African time
+
+- The Festive League starts at 00:00 SAST on 26 December (stored as 25 Dec 22:00 UTC). The homepage Mini-Leagues card and the Festive League pop-up formatted that date in the visitor's own time zone, so anyone outside South Africa saw "25 Dec". Both now use `formatDayMonth` (Africa/Johannesburg), so every surface reads 26 December to 7 January.
+- No legal copy changed.
+
 ## 19 December 2026 — Pinned "Your guide to Puntr", How it works toolkit, sign-in redirect fix
 
 - Newsroom articles can be pinned (`pinned_at`), carry a self-hosted video (`video_url`, same-origin only) and use `[label](/path)` links and `**bold**` in the body. Migration `20261219075020_newsroom_pinned_and_video.sql` (applied).

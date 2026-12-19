@@ -12,10 +12,9 @@ import {
   loadFestiveCampaign,
   type FestiveCampaign,
 } from "@/lib/festive-campaign";
-import { money } from "@/lib/format";
+import { formatDayMonth, money } from "@/lib/format";
 
-const fmt = (iso: string | null) =>
-  iso ? new Date(iso).toLocaleDateString("en-ZA", { day: "numeric", month: "short" }) : "";
+const fmt = (iso: string | null) => (iso ? formatDayMonth(iso) : "");
 
 /**
  * Homepage card for Mini-Leagues, led by the public Festive League. The monthly giveaway strip appears only while an

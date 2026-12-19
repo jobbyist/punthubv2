@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   formatDate,
+  formatDayMonth,
   formatDateTime,
   formatPhone,
   formatTime,
@@ -77,5 +78,14 @@ describe("formatUnits", () => {
     expect(formatUnits(-2)).toBe("-2.00");
     expect(formatUnits(0)).toBe("0.00");
     expect(formatUnits(-0.001)).toBe("0.00");
+  });
+});
+
+describe("formatDayMonth", () => {
+  it("shows the South African calendar day, whatever the visitor's time zone", () => {
+    // The Festive League starts at midnight SAST on 26 December, which is still 25 December in UTC.
+    expect(formatDayMonth("2026-12-25T22:00:00Z")).toBe("26 Dec");
+    expect(formatDayMonth("2026-12-25T22:00:00Z", "long")).toBe("26 December");
+    expect(formatDayMonth("2027-01-07T21:59:59Z", "long")).toBe("7 January");
   });
 });
