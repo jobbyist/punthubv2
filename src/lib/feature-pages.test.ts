@@ -9,7 +9,9 @@ import {
   PUNTPOINTS_FACT_KEYS,
   PUNTPOINTS_RULE_KEYS,
   PUNTPOINTS_SPEND_KEYS,
+  PUNTPOINTS_WEEK_KEYS,
 } from "./feature-pages";
+import { STREAK_TARGETS } from "./puntpoints-week";
 import { flattenStrings } from "./translations";
 
 const load = (code: string, ns: string) =>
@@ -23,6 +25,8 @@ describe("feature page copy", () => {
       ...PUNTPOINTS_SPEND_KEYS.flatMap((k) => ["title", "body"].map((f) => `puntpoints.spend.items.${k}.${f}`)),
       ...PUNTPOINTS_RULE_KEYS.flatMap((k) => ["title", "body"].map((f) => `puntpoints.rules.${k}.${f}`)),
       ...PUNTPOINTS_FACT_KEYS.flatMap((k) => [`puntpoints.facts.${k}`, `puntpoints.facts.${k}Value`]),
+      ...PUNTPOINTS_WEEK_KEYS.map((k) => `puntpoints.week.${k}`),
+      ...STREAK_TARGETS.map((n) => `puntpoints.week.next${n}`),
     ];
     for (const key of keys) expect(copy[key], key).toBeTruthy();
   });

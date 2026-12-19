@@ -234,7 +234,7 @@ function Leagues() {
                       {l.name}
                       {l.archived_at ? ` · ${t("growth.archived")}` : ""}
                       {!l.archived_at && isNearFull(l.members, l.max_members) && (
-                        <span className="ml-2 border border-amber-500/30 bg-amber-500/5 px-1.5 py-0.5 text-[11px] font-bold uppercase text-amber-600">
+                        <span className="rounded-full ml-2 border border-amber-500/30 bg-amber-500/5 px-1.5 py-0.5 text-[11px] font-bold uppercase text-amber-600">
                           {t("growth.nearFull")}
                         </span>
                       )}

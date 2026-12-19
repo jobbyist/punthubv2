@@ -771,7 +771,7 @@ export function MobileNav() {
                       />
                       <span className="flex-1 truncate">{t(`mobile.dock.flyout.${key}`)}</span>
                       {key === "npi" && npiIsNew() && (
-                        <span className="bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
+                        <span className="rounded-full bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
                           {tc("badge.new")}
                         </span>
                       )}

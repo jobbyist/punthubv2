@@ -133,6 +133,19 @@
         "title": "Tweestryd-insette",
         "body": "Net geskikte punte kan ingesit word, en perke geld."
       }
+    },
+    "week": {
+      "title": "Hierdie week",
+      "locks": "Sluitpunte",
+      "scoring": "Puntverdienende voorspellings",
+      "of": "{{value}} van {{max}}",
+      "streak": "Jou reeks",
+      "streakValue": "{{count}} korrek op ’n ry",
+      "next3": "Volgende bonus: +10 by 3 op ’n ry",
+      "next5": "Volgende bonus: +25 by 5 op ’n ry",
+      "next10": "Volgende bonus: +60 by 10 op ’n ry",
+      "top": "Jy het die hoogste reeksbonus bereik",
+      "reset": "Weeklikse tellings begin elke Maandag oor."
     }
   },
   "liveScores": {

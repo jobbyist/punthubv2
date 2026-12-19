@@ -306,7 +306,7 @@ export function ReadinessPanel({ snapshot }: { snapshot: ReadinessSnapshot }) {
                       {t.title}
                     </span>
                     {t.blocker && !t.isDone ? (
-                      <span className="bg-destructive/10 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-destructive">
+                      <span className="rounded-full bg-destructive/10 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-destructive">
                         Blocker
                       </span>
                     ) : null}

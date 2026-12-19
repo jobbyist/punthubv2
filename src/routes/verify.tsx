@@ -232,7 +232,7 @@ function ChainHeads() {
                   <td className="px-5 py-3 tnum">
                     {formatDate(`${r.day}T12:00:00+02:00`)}
                     {r.day === today && (
-                      <span className="ml-2 bg-primary-soft px-1.5 py-0.5 text-[10px] font-bold uppercase text-primary">
+                      <span className="rounded-full ml-2 bg-primary-soft px-1.5 py-0.5 text-[10px] font-bold uppercase text-primary">
                         {t("heads.today")}
                       </span>
                     )}

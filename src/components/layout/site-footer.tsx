@@ -162,7 +162,7 @@ export function SiteFooter() {
                           ? tComp("nav.directory")
                           : t(`footer.link.${label}`)}
                       {label === "leagues" && miniLeaguesIsNew() && (
-                        <span className="ml-2 bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
+                        <span className="rounded-full ml-2 bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
                           {t("desktop.new")}
                         </span>
                       )}
