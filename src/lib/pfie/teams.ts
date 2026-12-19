@@ -92,6 +92,8 @@ const ALIASES: Record<string, string> = {
   // English name: two PFIE fixtures for one Conference League match on 17 Dec 2026 used both names. Not plain
   // "Red Star": that is also Red Star FC of Paris, who play in the Coupe de France.
   "red star belgrade": "crvena zvezda",
+  // ESPN prints the Danish name.
+  kobenhavn: "copenhagen",
   "fc iberia 1999 tiflis": "iberia tbilisi",
   "iberia 1999 tiflis": "iberia tbilisi",
   kairat: "kairat almaty",
@@ -163,6 +165,12 @@ export function normaliseTeam(name: string): string {
   // would otherwise turn ™ into the letters "TM" and ℠ into "SM".
   const rawBase = withoutNumberedFcPrefix
     .replace(/[\u00AE\u2122\u00A9\u2120\u2117\u2020\u2021\u00B0*]/gu, "")
+    // Letters NFKD does not split into a base letter ("Bodø/Glimt", "København") would otherwise be dropped.
+    .replace(/[øØ]/g, "o")
+    .replace(/[æÆ]/g, "ae")
+    .replace(/ß/g, "ss")
+    .replace(/[łŁ]/g, "l")
+    .replace(/[đĐ]/g, "d")
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()

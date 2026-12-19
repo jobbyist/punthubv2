@@ -103,6 +103,8 @@ describe("feed team aliases (19 Dec 2026)", () => {
   it("matches ESPN and English names to the stored club", () => {
     expect(normaliseTeam("Hamburg SV")).toBe(normaliseTeam("Hamburger SV"));
     expect(normaliseTeam("Red Star Belgrade")).toBe(normaliseTeam("Crvena Zvezda"));
+    expect(normaliseTeam("Bodo/Glimt")).toBe(normaliseTeam("Bodø/Glimt"));
+    expect(normaliseTeam("F.C. København")).toBe(normaliseTeam("FC Copenhagen"));
     // Red Star FC (Paris) stays its own club.
     expect(normaliseTeam("Red Star FC")).not.toBe(normaliseTeam("Crvena Zvezda"));
   });
