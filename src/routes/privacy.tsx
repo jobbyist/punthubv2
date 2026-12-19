@@ -103,6 +103,12 @@ const PURPOSES: [string, string, string, string][] = [
     "While your account is open and the league exists. You can leave a league at any time, and a captain can replace the invite link; on deletion your memberships are removed [attorney review]",
   ],
   [
+    "Public leagues, such as the PSL Season League (from 19 December 2026)",
+    "The same as Mini-Leagues. A public league's ranked table (your username, avatar, correct-pick count, accuracy and league points) is shown to anyone on its Puntr page, including visitors who are not signed in. Your picks stay hidden until kick-off",
+    "Contract (providing the public league you choose to join)",
+    "While your account is open and the league exists. Leave the league to come off its table; on deletion your membership is removed [attorney review]",
+  ],
+  [
     "Tipster Support (from launch)",
     "Whether you have unlocked Tipster Support and your streak at unlock; your prices and pitch; who you support or who supports you, the plan, price and dates; the picks copied to you; PuntPoints held, paid and refunded; supporters-only notes you write. Your supporter count and prices are public; who supports whom is visible only to the two members and to Puntr admins",
     "Contract (providing the Tipster Support feature you choose to use)",
@@ -182,6 +188,12 @@ const PURPOSES: [string, string, string, string][] = [
     "The consent record is kept as proof of your choice. The alert is kept in your notifications like other service notices [attorney review]. Live scores are third-party, unofficial and never decide a result.",
   ],
 
+  [
+    "Following other members (optional)",
+    "Which members you follow and when you followed them. Anyone can see how many followers and how many follows a profile has; only you can see who you follow, and nobody can see who follows them. Following sends no notifications.",
+    "Contract: the community features you choose to use",
+    "Until you unfollow or delete your account. Included in your data export.",
+  ],
   [
     "Public pick record",
     "Your picks, odds, results, a hash of each pick, any correction made to a result with the reason, and, where one existed, the market reference price when you posted and whether your odds were marked unverified (shown with the pick)",

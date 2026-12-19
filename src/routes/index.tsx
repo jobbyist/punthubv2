@@ -1,4 +1,5 @@
 import { LatestFromPuntr } from "@/components/latest-from-puntr";
+import { PslHubBanner } from "@/components/competitions/psl-hub-banner";
 import { MatchdayPrompt } from "@/components/growth/matchday-prompt";
 import { MiniLeaguesPromo } from "@/components/growth/mini-leagues-promo";
 import { TheGoodSportPromo } from "@/components/podcast/the-good-sport";
@@ -369,6 +370,7 @@ function Landing() {
         </section>
 
         <HomeMatchday fixtures={next} failed={nextFailed} />
+        <PslHubBanner placement="home" className="mt-6" />
 
         <div className="mt-12">
           <BadgeMarquee label={t("marquee")} />

@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { CompetitionBadge } from "@/components/match/competition-badge";
 import { Button } from "@/components/ui/button";
-import { TRACKED_COMPETITIONS } from "@/lib/match/competition-meta";
+import { coveredSoccerCompetitions } from "@/lib/sports/coverage";
 import {
   EMPTY_FAVOURITES,
   FAVOURITE_SPORTS,
@@ -17,6 +17,12 @@ import { competitions } from "@/lib/sports/competitions";
 import { cn } from "@/lib/utils";
 
 const LIVE_SPORTS = new Set(["soccer"]);
+
+/** Every covered league (same list as the League Directory), plus any favourite no longer in it so it can be removed. */
+function editorCompetitions(saved: string[]): string[] {
+  const covered = coveredSoccerCompetitions().map((c) => c.key as string);
+  return [...covered, ...saved.filter((k) => !covered.includes(k))];
+}
 
 /** Account section: favourite sports and competitions (private). Teams are followed, not favourited. */
 export function FavouritesEditor({ userId }: { userId: string }) {
@@ -83,7 +89,7 @@ export function FavouritesEditor({ userId }: { userId: string }) {
           {t("editor.competitions")} <span className="normal-case">· {t("editor.limit")}</span>
         </legend>
         <div className="flex flex-wrap gap-2">
-          {TRACKED_COMPETITIONS.map((key) => {
+          {editorCompetitions(fav.competitions).map((key) => {
             const name = competitions.find((c) => c.key === key)?.name ?? key;
             const on = fav.competitions.includes(key);
             return (

@@ -265,7 +265,14 @@ export function TermsAf() {
               uitnodigingskakel vervang en lede verwyder; jy kan enige tyd verlaat. Ligas is slegs
               vir egte lede (KI-profiele kan nie aansluit nie), het geen intreegeld, pryse of geld
               nie, en word vir rekeninge op 'n blaaskans gepouseer. Ons kan 'n liga of lid verwyder
-              weens misbruik, nabootsing of meer as een rekening. [attorney review]
+              weens misbruik, nabootsing of meer as een rekening. [attorney review] Openbare ligas
+              (vanaf 19 Desember 2026): Puntr bied ook openbare ligas aan waarby enige lid van 18
+              jaar en ouer kan aansluit, soos die PSL-Seisoenliga, wat slegs Betway
+              Premiership-voorspellings van 1 Desember 2026 tot 31 Mei 2027 tel. 'n Openbare liga
+              het tot 2 000 lede, tel nie teen jou 3 ligas nie, en sy gerangskikte tabel
+              (gebruikersname, avatars, korrekte voorspellings, akkuraatheid en punte) word aan
+              enigiemand op sy Puntr-bladsy gewys, ook besoekers wat nie aangemeld is nie. Dit het
+              geen intreegeld, pryse of geld nie. [attorney review]
             </p>
             <p className={P}>
               Tipsterondersteuning (vanaf bekendstelling): 'n lid wat identiteitsverifikasie geslaag
@@ -478,11 +485,15 @@ export function TermsAf() {
               kos 2 krediete om te ontsluit, of is by Puntr Pro ingesluit en tel teen billike
               gebruik (daarna kos dit 2 krediete). Jy betaal net wanneer daar &apos;n verslag is, en
               dit bly vir jou ontsluit. Een verslag word gedeel, kan voor aftrap verfris word en wys
-              wanneer dit nagevors is. [attorney review] In &apos;n wedstryd se Diep ontleding sien
-              aangemelde lede ook &apos;n Vertrouetelling, &apos;n Algoritmiese lesing en &apos;n
-              kort modelontleding vir komende sokkerwedstryde. Puntr bereken dit uit aangetekende
-              uitslae met &apos;n vaste metode, nie KI nie. Die telling wys hoe sterk die uitslae in
-              een rigting wys, nie die kans om reg te wees nie. Dit is nie weddenskapwenke of advies
+              wanneer dit nagevors is. [attorney review] Vanaf 19 Desember 2026 is die verslag vir
+              elke Betway Premiership-wedstryd &apos;n gratis PUNT AI-voorskou: enigiemand kan dit
+              op die wedstrydbladsy lees, dit kos geen krediete nie en tel nie teen Pro se billike
+              gebruik nie. Puntr skryf dit voor die afskop slegs uit die spanne, kompetisie en
+              datum. [attorney review] In &apos;n wedstryd se Diep ontleding sien aangemelde lede
+              ook &apos;n Vertrouetelling, &apos;n Algoritmiese lesing en &apos;n kort
+              modelontleding vir komende sokkerwedstryde. Puntr bereken dit uit aangetekende uitslae
+              met &apos;n vaste metode, nie KI nie. Die telling wys hoe sterk die uitslae in een
+              rigting wys, nie die kans om reg te wees nie. Dit is nie weddenskapwenke of advies
               nie. [attorney review] [attorney review] PuntPicks is &apos;n PUNT AI-kenmerk wat
               &apos;n sokkerkeuse opstel vir wedstryde wat jy kies (of Vandag se top 5, of lukrake
               komende wedstryde) uit aangetekende uitslae en, vir Diep-konsepte, aangehaalde

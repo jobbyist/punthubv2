@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { PslHubBanner } from "@/components/competitions/psl-hub-banner";
 import { Search, Users, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useMemo, useState, type MouseEvent } from "react";
@@ -194,6 +195,8 @@ function TeamsDirectory() {
           )}
         </dl>
       </header>
+
+      <PslHubBanner placement="teams" className="mt-6" />
 
       <div className="sticky top-14 z-20 -mx-4 space-y-3 border-b border-border bg-background/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
         <label className="relative block">

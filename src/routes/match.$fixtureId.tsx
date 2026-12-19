@@ -1,4 +1,7 @@
 import { PuntAiLink } from "@/components/punt-ai";
+import { PslHubBanner } from "@/components/competitions/psl-hub-banner";
+import { PslPreviewCard } from "@/components/competitions/psl-preview";
+import { PSL_NAME } from "@/lib/competitions/directory";
 import { RequireAuth } from "@/components/require-auth";
 import { DiscoverCta } from "@/components/growth/discover-cta";
 import { MatchWriteupCard } from "@/components/match/match-writeup";
@@ -35,6 +38,7 @@ import { PslFlagBadges } from "@/components/psl/flag-badges";
 import { NotPlayedNote } from "@/components/match/not-played-note";
 import { PublicFixture } from "@/components/psl/public-fixture";
 import { getPublicFixtureSplit } from "@/lib/psl/public-fixture.functions";
+import { getPslPreviews } from "@/lib/competitions/psl-previews.functions";
 import { formatDate, formatTime } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
 import { trackEvent } from "@/lib/analytics";
@@ -50,10 +54,14 @@ export const Route = createFileRoute("/match/$fixtureId")({
     if (!UUID.test(params.fixtureId)) throw notFound();
     const fixture = await fetchFixture(params.fixtureId);
     if (!fixture) throw notFound();
-    const split = await getPublicFixtureSplit({ data: { fixtureId: params.fixtureId } }).catch(
-      () => null,
-    );
-    return { fixture, split };
+    const [split, previews] = await Promise.all([
+      getPublicFixtureSplit({ data: { fixtureId: params.fixtureId } }).catch(() => null),
+      // The free PSL preview is part of the page's first HTML, so search engines can read it.
+      fixture.sport === "soccer" && fixture.competition === PSL_NAME
+        ? getPslPreviews({ data: { fixtureIds: [fixture.id], language: "en" } }).catch(() => [])
+        : Promise.resolve([]),
+    ]);
+    return { fixture, split, preview: previews[0] ?? null };
   },
   head: ({ match, loaderData, params }) => {
     const t = headT(match.context.locale, "match");
@@ -101,9 +109,9 @@ export const Route = createFileRoute("/match/$fixtureId")({
 /** Signed-out visitors (and search engines) get the public fixture page; members get the match room. */
 function MatchEntry() {
   const { loading, isSignedIn } = useSession();
-  const { fixture, split } = Route.useLoaderData();
+  const { fixture, split, preview } = Route.useLoaderData();
   if (!isSignedIn && (!loading || typeof window === "undefined")) {
-    return <PublicFixture fixture={fixture} split={split} />;
+    return <PublicFixture fixture={fixture} split={split} preview={preview} />;
   }
   return (
     <RequireAuth>
@@ -129,7 +137,7 @@ function Match() {
   const { t } = useTranslation("match");
   const { t: tc } = useTranslation("common");
   const { t: tm } = useTranslation("matchcard");
-  const { fixture } = Route.useLoaderData();
+  const { fixture, preview } = Route.useLoaderData();
   const [drawer, setDrawer] = useState(false);
   const { forms, rows } = useTeamForms([fixture.home, fixture.away]);
   const insight = useInsight(fixture.home, fixture.away, forms);
@@ -333,7 +341,15 @@ function Match() {
         <FirstPickCoach
           open={fixture.status === "scheduled" && Date.parse(fixture.kickoff_at) > Date.now()}
         />
-        {fixture.sport === "soccer" && <MatchWriteupCard fixtureId={fixture.id} />}
+        {fixture.sport === "soccer" && fixture.competition === PSL_NAME && (
+          <>
+            <PslPreviewCard fixtureId={fixture.id} initial={preview} />
+            <PslHubBanner placement="match" />
+          </>
+        )}
+        {fixture.sport === "soccer" && fixture.competition !== PSL_NAME && (
+          <MatchWriteupCard fixtureId={fixture.id} />
+        )}
         {fixture.sport === "soccer" &&
           fixture.status === "scheduled" &&
           Date.parse(fixture.kickoff_at) > Date.now() && (
