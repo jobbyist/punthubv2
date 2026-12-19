@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { PslHubBanner } from "@/components/competitions/psl-hub-banner";
 import { CircleCheck, Eye, Search, Shirt } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -39,6 +40,7 @@ function PuntAiPage() {
   return (
     <AppShell>
       <PageHeading art="route" title="PUNT AI" subtitle={t("page.lead")} />
+      <PslHubBanner placement="punt_ai" className="mt-6" />
       <div className="mt-6">
         {available === false ? (
           <p className="border border-border bg-muted p-4 text-sm">{t("page.off")}</p>

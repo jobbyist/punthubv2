@@ -19,6 +19,8 @@ const columns = [
       ["fixtures", "/fixtures"],
       ["results", "/results"],
       ["tables", "/tables"],
+      ["competitionsDirectory", "/competitions"],
+      ["pslHub", "/competitions/betway-premiership"],
       ["teams", "/teams"],
       ["roadmap", "/roadmap"],
       ["pricing", "/pricing"],
@@ -85,6 +87,7 @@ export function SiteFooter() {
   const { isSignedIn } = useSession();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const { t: tc } = useTranslation("common");
+  const { t: tComp } = useTranslation("competitions");
   const [currentDateTime, setCurrentDateTime] = useState<string>("");
 
   useEffect(() => {
@@ -153,7 +156,13 @@ export function SiteFooter() {
                       to={to}
                       className="text-sm text-muted-foreground transition-colors hover:text-primary"
                     >
-                      {label === "systemStatus" ? "System Status" : t(`footer.link.${label}`)}
+                      {label === "systemStatus"
+                        ? "System Status"
+                        : label === "competitionsDirectory"
+                          ? tComp("nav.directory")
+                          : label === "pslHub"
+                            ? tComp("nav.psl")
+                            : t(`footer.link.${label}`)}
                       {label === "leagues" && miniLeaguesIsNew() && (
                         <span className="ml-2 bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
                           {t("desktop.new")}

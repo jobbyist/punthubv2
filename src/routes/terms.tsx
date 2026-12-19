@@ -35,7 +35,7 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 15 December 2026 (version 2026-12-15-draw-retired). Draft
+            <strong>Last Updated:</strong> 19 December 2026 (version 2026-12-19-psl-public-leagues). Draft
             pending attorney review.
           </p>
 
@@ -261,7 +261,13 @@ function Terms() {
               can leave at any time. Leagues are for real members only (AI profiles cannot join),
               have no entry fee, no prizes and no money, and are paused for accounts on a break. We
               may remove a league or member for abuse, impersonation or more than one account.
-              [attorney review]
+              [attorney review] Public leagues (from 19 December 2026): Puntr also runs public
+              leagues that any member aged 18 or over can join, such as the PSL Season League, which
+              counts only Betway Premiership picks from 1 December 2026 to 31 May 2027. A public
+              league has up to 2,000 members, does not count towards your 3 leagues, and its ranked
+              table (usernames, avatars, correct picks, accuracy and points) is shown to anyone on
+              its Puntr page, including visitors who are not signed in. It has no entry fee, no
+              prizes and no money. [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Tipster Support (from launch): a member who has passed identity verification and wins
@@ -446,7 +452,11 @@ function Terms() {
               is included with Puntr Pro and counts towards fair use (past that limit it costs 2
               credits). You are charged only when there is a write-up to show, and it stays unlocked
               for you for that match. One write-up is shared by everyone who unlocks it, may be
-              refreshed before kick-off, and shows when it was researched. [attorney review] In a
+              refreshed before kick-off, and shows when it was researched. [attorney review] From
+              19 December 2026, the write-up for every Betway Premiership match is a free PUNT AI
+              preview: anyone can read it on the match page, it costs no credits and does not count
+              towards Pro fair use. Puntr writes it ahead of kick-off from the teams, competition and
+              date only. [attorney review] In a
               match&apos;s Deep Analytics, signed-in members also see a Confidence Score, an
               Algorithmic Read and a short model analysis for upcoming football matches. Puntr
               calculates them from recorded results with a fixed method, not AI. The score shows how
