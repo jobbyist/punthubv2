@@ -44,12 +44,12 @@ export function outboxEmail(
 
 /**
  * The one NO PUNT INTENDED. waiting-list email (owner, 19 Dec 2026): queued in email_outbox with event_key
- * `npi-waitlist:<issue slug>` to the addresses that asked for it. Gives the right reason line and a button to the issue.
+ * `npi-waitlist:<issue slug>:<waitlist row id>` (event keys are unique, so one per address) to the addresses that asked for it. Gives the right reason line and a button to the issue.
  */
 export function npiWaitlistLayout(
   eventKey: string | null | undefined,
 ): { reason: string; cta: { label: string; url: string } } | null {
-  const m = /^npi-waitlist:([a-z0-9-]{3,80})$/.exec(eventKey ?? "");
+  const m = /^npi-waitlist:([a-z0-9-]{3,80})(?::[a-z0-9-]{1,40})?$/.exec(eventKey ?? "");
   if (!m) return null;
   return {
     reason:
