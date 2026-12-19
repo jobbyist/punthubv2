@@ -15,7 +15,7 @@ import { competitions, seasonFor, type CompetitionKey } from "@/lib/sports/compe
 import { extractionRequest, parseObservations, validateObservations } from "./extract";
 import { ARCHIVE_SOURCES, archiveUrls } from "./archive";
 import { archiveJobsDue, runArchiveJob } from "./archive-run";
-import { verifyHistory, type HistoryRow } from "./history";
+import { verifyHistory, type CompletedMatchEvidence, type HistoryRow } from "./history";
 import { isPfieLaunchCompetition } from "./launch-scope";
 import { PFIE_SOURCES, tierOf } from "./provider";
 import { normaliseTeam } from "./teams";
@@ -38,6 +38,16 @@ import {
   type StandingRow,
 } from "./standings";
 import type { Observation, PfieSource } from "./types";
+import {
+  ESPN_STANDINGS_LEAGUES,
+  STANDINGS_FEED_ONLY_KEYS,
+  crossCheckFeedTable,
+  espnStandingsUrl,
+  feedTableProblem,
+  isFeedOnlyStandings,
+  parseEspnStandings,
+} from "./standings-feed";
+import { resolveTeam } from "./teams";
 
 export type TableJob = "standings" | "history" | "season" | "archive";
 
@@ -72,6 +82,8 @@ export interface TablesStore {
   finishedFixtureCount?(competition: string, from: Date, to: Date): Promise<number>;
   knownTeams(competition: string): Promise<string[]>;
   completedCounts(competition: string): Promise<Map<string, number>>;
+  /** Verified results of a competition (fixtures and history, deduplicated), used to check a feed table. */
+  verifiedMatches?(competition: string): Promise<CompletedMatchEvidence[]>;
   currentStandings(key: CompetitionKey, season: string): Promise<StandingRow[]>;
   replaceStandings(input: {
     key: CompetitionKey;
@@ -204,6 +216,12 @@ export interface TablesDeps {
     error?: string;
   }) => Promise<void>;
   now?: () => Date;
+  /** Fetch used for the free standings feed (tests pass a stub). */
+  feedFetch?: (url: string, init?: { headers?: Record<string, string>; signal?: AbortSignal }) => Promise<{
+    ok: boolean;
+    status?: number;
+    json(): Promise<unknown>;
+  }>;
 }
 
 const HOUR = 3_600_000;
@@ -666,16 +684,18 @@ export async function runTablesSync(
   }
   const status = (job: TableJob, scope: string) =>
     statuses.find((s) => s.job === job && s.scope === scope);
-  const keys = STANDINGS_LAUNCH_KEYS.filter(
+  // Feed-only tables join the standings job; history, season and archive jobs stay with the launch ten.
+  const standingsKeys = [...STANDINGS_LAUNCH_KEYS, ...STANDINGS_FEED_ONLY_KEYS].filter(
     (k) => STANDINGS_COMPETITIONS[k] && PFIE_SOURCES[k] && (!opts.only || opts.only.includes(k)),
   ) as CompetitionKey[];
+  const keys = standingsKeys.filter((k) => !isFeedOnlyStandings(k));
   const finished = await deps.store.latestFinished(new Date(now().getTime() - 8 * DAY));
   const inProgress = deps.store.matchdayInProgress
     ? await deps.store.matchdayInProgress(now()).catch(() => new Set<string>())
     : new Set<string>();
 
   const due: { job: TableJob; key: CompetitionKey }[] = [];
-  for (const key of keys) {
+  for (const key of standingsKeys) {
     const c = competitions.find((x) => x.key === key)!;
     if (
       opts.job !== "history" &&
@@ -937,14 +957,6 @@ export function shouldIncludeSecondaryStandingsSources(key: CompetitionKey): boo
   return STANDINGS_LAUNCH_KEYS.some((launchKey) => launchKey === key);
 }
 
-const ESPN_STANDINGS_LEAGUES: Partial<Record<CompetitionKey, string>> = {
-  epl: "eng.1",
-  championship: "eng.2",
-  laliga: "esp.1",
-  seriea: "ita.1",
-  bundesliga: "ger.1",
-  ligue1: "fra.1",
-};
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -1064,13 +1076,95 @@ async function fetchEspnStandingsSource(
   }
 }
 
+/**
+ * The free feed path (standings-feed.ts). Returns the job result when the feed table was published, or the reason it
+ * was not. It spends nothing on Parallel.
+ */
+async function syncStandingsFromFeed(
+  deps: TablesDeps,
+  key: CompetitionKey,
+  now: () => Date,
+): Promise<{ ok: true; detail: string } | { ok: false; reason: string }> {
+  const c = competitions.find((x) => x.key === key)!;
+  const cfg = STANDINGS_COMPETITIONS[key]!;
+  const league = ESPN_STANDINGS_LEAGUES[key];
+  if (!league || cfg.groups?.length) return { ok: false, reason: "no_feed" };
+  const season = String(seasonFor(c.seasonRule, now()));
+  const url = espnStandingsUrl(league, season);
+  // The cron route passes the real fetch; a caller without one (tests, older callers) keeps the page path only.
+  const doFetch = deps.feedFetch;
+  if (!doFetch) return { ok: false, reason: "feed_not_wired" };
+  let payload: unknown;
+  try {
+    const response = await doFetch(url, {
+      headers: { accept: "application/json" },
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) return { ok: false, reason: `feed_http_${response.status ?? "error"}` };
+    payload = await response.json();
+  } catch (error) {
+    return { ok: false, reason: `feed_unreachable:${message(error)}` };
+  }
+  const parsed = parseEspnStandings(payload, season, cfg.teams);
+  if (!parsed) return { ok: false, reason: "feed_table_incomplete" };
+  const problem = feedTableProblem(parsed, cfg.teams);
+  if (problem) return { ok: false, reason: `feed_table_${problem}` };
+  const known = await deps.store.knownTeams(c.name).catch(() => [] as string[]);
+  // Store clubs under the names Puntr already uses, so tables, fixtures and team pages line up.
+  const rows = parsed.map((row) => {
+    const resolved = known.length ? resolveTeam(row.team, known) : null;
+    return resolved && resolved !== "ambiguous" ? { ...row, team: resolved } : row;
+  });
+  const previous = await deps.store.currentStandings(key, season);
+  const matches: CompletedMatchEvidence[] = deps.store.verifiedMatches
+    ? await deps.store.verifiedMatches(c.name).catch(() => [])
+    : [];
+  const check = crossCheckFeedTable({ feed: rows, previous, matches, knownTeams: known });
+  if (!check.ok) return { ok: false, reason: `feed_check_${check.reason ?? "failed"}` };
+  const n = await deps.store.replaceStandings({
+    key,
+    competition: c.name,
+    season,
+    rows,
+    domain: "espn.com",
+    url,
+  });
+  await deps.store.record("standings", key, true, null, {
+    verdict: check.firstTable ? "feed_first_table" : "feed_checked_against_results",
+    domain: "espn.com",
+    sources: ["espn.com"],
+    primarySource: url,
+    teams: n,
+    changedTeams: check.changed,
+    confirmedTeams: check.confirmed,
+    unconfirmedTeams: check.unconfirmed,
+    models: [],
+  });
+  return {
+    ok: true,
+    detail: check.firstTable
+      ? `${n} teams from the free feed (first table)`
+      : `${n} teams from the free feed; ${check.confirmed} of ${check.changed} changed clubs confirmed by Puntr results`,
+  };
+}
+
 async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => Date) {
   const c = competitions.find((x) => x.key === key)!;
   const cfg = STANDINGS_COMPETITIONS[key]!;
+  const feed = await syncStandingsFromFeed(deps, key, now).catch(
+    (error: unknown) => ({ ok: false as const, reason: `feed_error:${message(error)}` }),
+  );
+  if (feed.ok) return feed;
+  if (isFeedOnlyStandings(key)) {
+    await deps.store
+      .record("standings", key, false, `feed table not published (${feed.reason})`, { domain: "espn.com", models: [] })
+      .catch(() => undefined);
+    return { ok: false, detail: feed.reason };
+  }
   const season = String(seasonFor(c.seasonRule, now()));
   let sources: PfieSource[] = [];
   const modelsUsed = new Set<string>();
-  const sourceFailures: string[] = [];
+  const sourceFailures: string[] = [`feed:${feed.reason}`];
   let sourceDiagnostics: Array<Record<string, unknown>> = [];
   let usedSecondaryFallback = false;
   let primarySources: PfieSource[] = [];

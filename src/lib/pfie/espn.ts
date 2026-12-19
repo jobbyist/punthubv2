@@ -29,6 +29,13 @@ export const ESPN_SOCCER_LEAGUES: Partial<Record<CompetitionKey, string>> = {
   "sa-championship": "rsa.2",
   "caf-cl": "caf.champions",
   "caf-cc": "caf.confed",
+  "scottish-prem": "sco.1",
+  "super-lig": "tur.1",
+  "belgian-pro": "bel.1",
+  "copa-del-rey": "esp.copa_del_rey",
+  "coppa-italia": "ita.coppa_italia",
+  "dfb-pokal": "ger.dfb_pokal",
+  "coupe-de-france": "fra.coupe_de_france",
 };
 
 export interface Feed {

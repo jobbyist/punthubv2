@@ -47,6 +47,14 @@ export const SOCCER_PHASE: Readonly<Partial<Record<CompetitionKey, CoveragePhase
   eflcup: "post-launch",
   nedbank: "post-launch",
   "caf-cl": "post-launch",
+  // Added 19 Dec 2026 (owner: more leagues by popularity in South Africa).
+  "scottish-prem": "post-launch",
+  "super-lig": "post-launch",
+  "belgian-pro": "post-launch",
+  "copa-del-rey": "post-launch",
+  "coppa-italia": "post-launch",
+  "dfb-pokal": "post-launch",
+  "coupe-de-france": "post-launch",
   // Registry only, no PFIE sources yet.
   mtn8: "planned",
   "wcq-caf": "planned",

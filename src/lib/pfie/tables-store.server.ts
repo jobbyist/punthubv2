@@ -38,6 +38,54 @@ async function canonicalCompetitionTeams(competition: string): Promise<string[]>
   return [...names];
 }
 
+/** Every verified result of a competition: finished fixtures plus the history table. */
+async function completedEvidence(competition: string): Promise<CompletedMatchEvidence[]> {
+  const [fixtures, history] = await Promise.all([
+    db
+      .from("fixtures")
+      .select("home, away, kickoff_at, home_score, away_score")
+      .eq("competition", competition)
+      .eq("status", "finished")
+      .not("home_score", "is", null)
+      .not("away_score", "is", null)
+      .limit(2000),
+    db
+      .from("team_results")
+      .select("home, away, match_date, home_score, away_score")
+      .eq("competition", competition)
+      .limit(2000),
+  ]);
+  if (fixtures.error) throw new Error(`verified fixtures: ${fixtures.error.message}`);
+  if (history.error) throw new Error(`verified history: ${history.error.message}`);
+  const dateInSast = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Johannesburg",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
+  return [
+    ...((fixtures.data ?? []) as {
+      home: string; away: string; kickoff_at: string; home_score: number; away_score: number;
+    }[]).map((r) => ({
+      matchDate: dateInSast.format(new Date(r.kickoff_at)),
+      home: r.home,
+      away: r.away,
+      homeScore: r.home_score,
+      awayScore: r.away_score,
+      kickoffAt: r.kickoff_at,
+    })),
+    ...((history.data ?? []) as {
+      home: string; away: string; match_date: string; home_score: number; away_score: number;
+    }[]).map((r) => ({
+      matchDate: r.match_date,
+      home: r.home,
+      away: r.away,
+      homeScore: r.home_score,
+      awayScore: r.away_score,
+    })),
+  ];
+}
+
 export function createTablesStore(): TablesStore {
   return {
     async statuses() {
@@ -95,6 +143,12 @@ export function createTablesStore(): TablesStore {
     async knownTeams(competition) {
       const names = await canonicalCompetitionTeams(competition);
       return [...new Set(names.map((name) => displayTeamName(competition, name)))];
+    },
+    async verifiedMatches(competition) {
+      return dedupeCompletedMatches(
+        await completedEvidence(competition),
+        await canonicalCompetitionTeams(competition),
+      );
     },
     async completedCounts(competition) {
       const [fixtures, history] = await Promise.all([

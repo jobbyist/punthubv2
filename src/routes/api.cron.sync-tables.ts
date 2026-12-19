@@ -3,7 +3,9 @@ import { withLlmCache } from "@/lib/parallel/cached";
 import type {} from "@tanstack/react-start";
 
 /**
- * League standings refresh and rolling 42-day form history refresh (PFIE). Parallel-only: Search, Extract and Responses. Scheduled every five minutes in two daily windows (04:10-05:55 and 16:10-17:55 SAST); production cron processes one due competition per request to stay within the HTTP timeout. `?only=epl,psl`, `?job=standings|history` and
+ * League standings refresh and rolling 42-day form history refresh (PFIE). Standings read ESPN's free feed first,
+ * checked against Puntr's verified results (standings-feed.ts); only a launch table that fails that check falls back
+ * to Parallel Search, Extract and Responses. Scheduled every five minutes in two daily windows (04:10-05:55 and 16:10-17:55 SAST); production cron processes one due competition per request to stay within the HTTP timeout. `?only=epl,psl`, `?job=standings|history` and
  * `?max=N` (1-4) are for manual runs; authenticated `?force=1` is scoped to explicit standings/history competitions.
  */
 export const Route = createFileRoute("/api/cron/sync-tables")({
@@ -97,6 +99,8 @@ export const Route = createFileRoute("/api/cron/sync-tables")({
                 }),
               models: ["parallel-low"],
               usageToday: () => pfieStore.usageToday(),
+              // Free standings feed (standings-feed.ts), tried before any Parallel call.
+              feedFetch: (input, init) => fetch(input, init),
             },
             {
               maxJobs: max,

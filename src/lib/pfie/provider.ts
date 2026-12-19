@@ -64,6 +64,11 @@ export const HOME_ZONES: Partial<Record<CompetitionKey, string>> = {
   eredivisie: "Europe/Amsterdam",
   primeira: "Europe/Lisbon",
   "saudi-pro": "Asia/Riyadh",
+  "scottish-prem": "Europe/London",
+  "super-lig": "Europe/Istanbul",
+  "belgian-pro": "Europe/Brussels",
+  "coppa-italia": "Europe/Rome",
+  "dfb-pokal": "Europe/Berlin",
 };
 
 /**
@@ -307,6 +312,69 @@ export const PFIE_SOURCES: Partial<Record<CompetitionKey, CompetitionSources>> =
       results: ["Saudi Pro League results", "Saudi Pro League full time scores"],
     },
   },
+  "scottish-prem": {
+    official: ["spfl.co.uk"],
+    // Search only (no full-page reads): ESPN's free scoreboard is the main structured source for this league.
+    pages: { fixtures: [], results: [] },
+    queries: {
+      fixtures: ["Scottish Premiership fixtures SAST kick-off times", "Scottish Premiership fixtures this week kick-off times"],
+      results: ["Scottish Premiership results", "Scottish Premiership full time scores"],
+    },
+  },
+  "super-lig": {
+    official: ["tff.org"],
+    // Search only (no full-page reads): ESPN's free scoreboard is the main structured source for this league.
+    pages: { fixtures: [], results: [] },
+    queries: {
+      fixtures: ["Süper Lig fixtures SAST kick-off times", "Turkish Super Lig fixtures this week kick-off times"],
+      results: ["Süper Lig results", "Turkish Super Lig full time scores"],
+    },
+  },
+  "belgian-pro": {
+    official: ["proleague.be"],
+    // Search only (no full-page reads): ESPN's free scoreboard is the main structured source for this league.
+    pages: { fixtures: [], results: [] },
+    queries: {
+      fixtures: ["Belgian Pro League fixtures SAST kick-off times", "Jupiler Pro League fixtures this week kick-off times"],
+      results: ["Belgian Pro League results", "Jupiler Pro League full time scores"],
+    },
+  },
+  "copa-del-rey": {
+    official: ["rfef.es"],
+    // Search only (no full-page reads): ESPN's free scoreboard is the main structured source for this league.
+    pages: { fixtures: [], results: [] },
+    queries: {
+      fixtures: ["Copa del Rey fixtures SAST kick-off times", "Copa del Rey fixtures this round kick-off times"],
+      results: ["Copa del Rey results", "Copa del Rey full time scores"],
+    },
+  },
+  "coppa-italia": {
+    official: ["legaseriea.it"],
+    // Search only (no full-page reads): ESPN's free scoreboard is the main structured source for this league.
+    pages: { fixtures: [], results: [] },
+    queries: {
+      fixtures: ["Coppa Italia fixtures SAST kick-off times", "Coppa Italia fixtures this round kick-off times"],
+      results: ["Coppa Italia results", "Coppa Italia full time scores"],
+    },
+  },
+  "dfb-pokal": {
+    official: ["dfb.de"],
+    // Search only (no full-page reads): ESPN's free scoreboard is the main structured source for this league.
+    pages: { fixtures: [], results: [] },
+    queries: {
+      fixtures: ["DFB-Pokal fixtures SAST kick-off times", "DFB-Pokal fixtures this round kick-off times"],
+      results: ["DFB-Pokal results", "DFB-Pokal full time scores"],
+    },
+  },
+  "coupe-de-france": {
+    official: ["fff.fr"],
+    // Search only (no full-page reads): ESPN's free scoreboard is the main structured source for this league.
+    pages: { fixtures: [], results: [] },
+    queries: {
+      fixtures: ["Coupe de France fixtures SAST kick-off times", "Coupe de France fixtures this round kick-off times"],
+      results: ["Coupe de France results", "Coupe de France full time scores"],
+    },
+  },
   nedbank: {
     official: ["psl.co.za"],
     // Search only (no full-page reads), so the wider coverage uses Parallel Search excerpts without unnecessary page-extract calls.
@@ -411,6 +479,11 @@ const TRUSTED = [
   "thefa.com",
   "eredivisie.nl",
   "ligaportugal.pt",
+  "spfl.co.uk",
+  "tff.org",
+  "proleague.be",
+  "rfef.es",
+  "fff.fr",
   "spl.com.sa",
   "cafonline.com",
   "safa.net",
