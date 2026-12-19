@@ -22,7 +22,7 @@ describe("feature page copy", () => {
       ...PUNTPOINTS_EARN_KEYS.flatMap((k) => ["value", "title", "body"].map((f) => `puntpoints.earn.items.${k}.${f}`)),
       ...PUNTPOINTS_SPEND_KEYS.flatMap((k) => ["title", "body"].map((f) => `puntpoints.spend.items.${k}.${f}`)),
       ...PUNTPOINTS_RULE_KEYS.flatMap((k) => ["title", "body"].map((f) => `puntpoints.rules.${k}.${f}`)),
-      ...PUNTPOINTS_FACT_KEYS.map((k) => `puntpoints.facts.${k}`),
+      ...PUNTPOINTS_FACT_KEYS.flatMap((k) => [`puntpoints.facts.${k}`, `puntpoints.facts.${k}Value`]),
     ];
     for (const key of keys) expect(copy[key], key).toBeTruthy();
   });

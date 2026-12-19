@@ -81,7 +81,7 @@ function PuntPointsPage() {
           <li key={k} className="flex items-baseline justify-between gap-3">
             <span className="text-muted-foreground">{t(`puntpoints.facts.${k}`)}</span>
             <span className="font-display font-extrabold text-primary">
-              {k === "streak" ? "+60" : t(`puntpoints.earn.items.${k}.value`)}
+              {t(`puntpoints.facts.${k}Value`)}
             </span>
           </li>
         ))}

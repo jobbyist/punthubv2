@@ -39,7 +39,10 @@
     "facts": {
       "lock": "’n gesluite voorspelling, tot 10 per week",
       "correct": "’n korrekte voorspelling",
-      "streak": "vir 10 korrek op ’n ry"
+      "streak": "vir 10 korrek op ’n ry",
+      "streakValue": "+60",
+      "lockValue": "+1",
+      "correctValue": "+5 tot +10"
     },
     "balance": {
       "title": "Jou PuntPoints",
@@ -57,7 +60,7 @@
           "body": "Tot 10 punte per week vir gesluite voorspellings."
         },
         "correct": {
-          "value": "+5 to +10",
+          "value": "+5 tot +10",
           "title": "Korrekte voorspelling",
           "body": "Teen pryse van 1.50 of meer, tot 15 puntgewende voorspellings per week. Groter wedstryde betaal meer."
         },

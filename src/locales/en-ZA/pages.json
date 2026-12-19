@@ -39,7 +39,10 @@
     "facts": {
       "lock": "a locked pick, up to 10 a week",
       "correct": "a correct pick",
-      "streak": "for 10 correct in a row"
+      "streak": "for 10 correct in a row",
+      "streakValue": "+60",
+      "lockValue": "+1",
+      "correctValue": "+5 to +10"
     },
     "balance": {
       "title": "Your PuntPoints",
