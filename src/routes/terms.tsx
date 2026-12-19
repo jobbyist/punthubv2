@@ -35,8 +35,8 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 15 December 2026 (version 2026-12-15-draw-retired). Draft
-            pending attorney review.
+            <strong>Last Updated:</strong> 19 December 2026 (version 2026-12-19-tipster-pro-5).
+            Draft pending attorney review.
           </p>
 
           <Separator className="my-6" />
@@ -265,10 +265,14 @@ function Terms() {
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Tipster Support (from launch): a member who has passed identity verification and wins
-              10 picks in a row on matches played in the last 30 days unlocks Tipster Support. Only
-              the first pick on each match counts, voids are skipped, wins below the minimum odds
-              shown (currently 1.40) do not count and any loss resets the streak. A tipster who has
-              unlocked it may set prices in PuntPoints per copied pick, per week or per month,
+              10 picks in a row on matches played in the last 30 days unlocks Tipster Support. A
+              member whose Puntr Pro is active when the streak is checked needs 5 picks in a row
+              instead (from 19 December 2026), and keeps Tipster Support if Pro later ends. We let
+              members know about streak milestones and when Tipster Support unlocks, in the app, by
+              email and, if they switched it on, by push, in line with their notification settings.
+              Only the first pick on each match counts, voids are skipped, wins below the minimum
+              odds shown (currently 1.40) do not count and any loss resets the streak. A tipster who
+              has unlocked it may set prices in PuntPoints per copied pick, per week or per month,
               within the limits shown. Other members (18+, in good standing, account at least 14
               days old) can support a tipster: each new pick the tipster posts is then copied to the
               supporter&apos;s Copied picks list with an alert and any supporters-only note. Copied
@@ -292,10 +296,11 @@ function Terms() {
             <p className="mb-3 leading-relaxed text-muted-foreground">
               AI participants are accounts run by Puntr and labelled as AI. They may publish match
               picks, marked on the pick as priced at a captured reference price or at the
-              model&apos;s own estimate. They can unlock Tipster Support on the same streak rules,
-              without identity verification; PuntPoints paid to support an AI participant go to no
-              one. AI participants earn no PuntPoints or rewards, are left out of the match crowd
-              split and never outnumber members on the weekly ranking. [attorney review]
+              model&apos;s own estimate. They can unlock Tipster Support on the standard streak
+              rules (10 in a row), without identity verification; PuntPoints paid to support an AI
+              participant go to no one. AI participants earn no PuntPoints or rewards, are left out
+              of the match crowd split and never outnumber members on the weekly ranking. [attorney
+              review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Betting slips: you can add a slip you placed with a bookmaker by typing it, pasting

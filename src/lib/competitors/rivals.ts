@@ -335,7 +335,7 @@ export const SUPERBRU_COMPARISON: ComparisonRow[] = [
   {
     area: "Public track record",
     puntr:
-      "Units, ROI and every settled pick on a public profile; Tipster Support after 10 wins in a row.",
+      "Units, ROI and every settled pick on a public profile; Tipster Support after 10 wins in a row (5 for Puntr Pro).",
     superbru: "Accuracy leaderboards per tournament.",
     edge: "puntr",
   },

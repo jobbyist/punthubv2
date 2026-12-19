@@ -5,6 +5,7 @@ import {
   netOfFee,
   offeredPlans,
   priceError,
+  proUnlockLine,
   streakShare,
   tipsterErrorKey,
   unlockStage,
@@ -20,6 +21,17 @@ const progress = (streak: number, target = 10) => ({
 });
 
 describe("tipster support helpers", () => {
+  it("shows the Puntr Pro unlock line only when Pro lowers the target", () => {
+    const p = { ...progress(2, 10), standard_target: 10, pro_target: 5 };
+    expect(proUnlockLine({ progress: p, is_pro: false })).toEqual({ kind: "upsell", target: 5 });
+    expect(proUnlockLine({ progress: { ...p, target: 5 }, is_pro: true })).toEqual({
+      kind: "active",
+      target: 5,
+    });
+    expect(proUnlockLine({ progress: progress(2), is_pro: false })).toBeNull();
+    expect(proUnlockLine({ progress: { ...p, pro_target: 10 }, is_pro: false })).toBeNull();
+  });
+
   it("measures streak progress", () => {
     expect(streakShare(progress(5))).toBe(0.5);
     expect(streakShare(progress(14))).toBe(1);

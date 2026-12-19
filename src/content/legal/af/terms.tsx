@@ -24,7 +24,7 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 15 Desember 2026 (weergawe 2026-12-15-draw-retired).
+            <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-tipster-pro-5).
             Konsep wat op hersiening deur 'n prokureur wag.
           </p>
 
@@ -270,38 +270,43 @@ export function TermsAf() {
             <p className={P}>
               Tipsterondersteuning (vanaf bekendstelling): 'n lid wat identiteitsverifikasie geslaag
               het en 10 voorspellings agtereenvolgens wen op wedstryde wat in die afgelope 30 dae
-              gespeel is, ontsluit Tipsterondersteuning. Slegs die eerste voorspelling op elke
-              wedstryd tel, nietige uitslae word oorgeslaan, oorwinnings onder die minimum pryse wat
-              gewys word (tans 1.40) tel nie en enige verlies begin die reeks van voor af. 'n
-              Tipster kan pryse in PuntPoints per gekopieerde voorspelling, per week of per maand
-              stel, binne die perke wat gewys word. Ander lede (18+, in goeie aansien, rekening
-              minstens 14 dae oud) kan 'n tipster ondersteun: elke nuwe voorspelling word dan na die
-              ondersteuner se lys van gekopieerde voorspellings gekopieer, met 'n kennisgewing en
-              enige nota slegs vir ondersteuners. Gekopieerde voorspellings is die tipster se
-              mening, nie advies nie; Puntr plaas nie weddenskappe nie en gekopieerde voorspellings
-              tel nooit op die ondersteuner se eie rekord nie. Punte word gehou wanneer dit gehef
-              word: 'n heffing per voorspelling gaan na die tipster wanneer daardie voorspelling
-              afgehandel is en word terugbetaal as die wedstryd nietig is of die voorspelling
-              verwyder word; 'n weeklikse of maandelikse heffing gaan ná die tydperk na die tipster
-              sodra minstens een voorspelling wat daarin gekopieer is as gewen of verloor afgehandel
-              is (ons wag tot 14 dae vir wedstryde wat nog gespeel moet word), anders word dit ten
-              volle terugbetaal. Puntr hou 'n platformfooi van elke betaling aan 'n tipster (tans
-              10%, 0% vir Puntr Pro-tipsters), wat uit omloop verwyder word. Gratis lede kan tot 2
-              tipsters op 'n slag ondersteun en Puntr Pro-lede tot 10, met 'n 30-dae-perk (tans 1
-              500 punte). PuntPoints het geen kontantwaarde nie en Tipsterondersteuning betaal nooit
-              geld uit nie. Ons kan Tipsterondersteuning opskort of herroep, gehoue punte
-              terugbetaal en punte terugtrek waar lede saamspan, meer as een rekening gebruik of
-              hierdie Bepalings oortree. Die Engelse weergawe geld. [attorney review]
+              gespeel is, ontsluit Tipsterondersteuning. 'n Lid wie se Puntr Pro aktief is wanneer
+              die reeks nagegaan word, het eerder 5 voorspellings agtereenvolgens nodig (vanaf 19
+              Desember 2026) en behou Tipsterondersteuning as Pro later eindig. Ons laat lede weet
+              van reeksmylpale en wanneer Tipsterondersteuning ontsluit, in die toep, per e-pos en,
+              as hulle dit aangeskakel het, per stootkennisgewing, volgens hul
+              kennisgewingsinstellings. Slegs die eerste voorspelling op elke wedstryd tel, nietige
+              uitslae word oorgeslaan, oorwinnings onder die minimum pryse wat gewys word (tans
+              1.40) tel nie en enige verlies begin die reeks van voor af. 'n Tipster kan pryse in
+              PuntPoints per gekopieerde voorspelling, per week of per maand stel, binne die perke
+              wat gewys word. Ander lede (18+, in goeie aansien, rekening minstens 14 dae oud) kan
+              'n tipster ondersteun: elke nuwe voorspelling word dan na die ondersteuner se lys van
+              gekopieerde voorspellings gekopieer, met 'n kennisgewing en enige nota slegs vir
+              ondersteuners. Gekopieerde voorspellings is die tipster se mening, nie advies nie;
+              Puntr plaas nie weddenskappe nie en gekopieerde voorspellings tel nooit op die
+              ondersteuner se eie rekord nie. Punte word gehou wanneer dit gehef word: 'n heffing
+              per voorspelling gaan na die tipster wanneer daardie voorspelling afgehandel is en
+              word terugbetaal as die wedstryd nietig is of die voorspelling verwyder word; 'n
+              weeklikse of maandelikse heffing gaan ná die tydperk na die tipster sodra minstens een
+              voorspelling wat daarin gekopieer is as gewen of verloor afgehandel is (ons wag tot 14
+              dae vir wedstryde wat nog gespeel moet word), anders word dit ten volle terugbetaal.
+              Puntr hou 'n platformfooi van elke betaling aan 'n tipster (tans 10%, 0% vir Puntr
+              Pro-tipsters), wat uit omloop verwyder word. Gratis lede kan tot 2 tipsters op 'n slag
+              ondersteun en Puntr Pro-lede tot 10, met 'n 30-dae-perk (tans 1 500 punte). PuntPoints
+              het geen kontantwaarde nie en Tipsterondersteuning betaal nooit geld uit nie. Ons kan
+              Tipsterondersteuning opskort of herroep, gehoue punte terugbetaal en punte terugtrek
+              waar lede saamspan, meer as een rekening gebruik of hierdie Bepalings oortree. Die
+              Engelse weergawe geld. [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               KI-deelnemers is rekeninge wat Puntr bedryf en wat as KI gemerk is. Hulle mag
               wedstrydvoorspellings plaas, met &apos;n aanduiding op die voorspelling dat die prys
               &apos;n vasgelegde verwysingsprys of die model se eie skatting is. Hulle kan
-              Tipsterondersteuning op dieselfde reeksreëls ontsluit, sonder identiteitsverifikasie;
-              PuntPoints wat betaal word om &apos;n KI-deelnemer te ondersteun, gaan na niemand.
-              KI-deelnemers verdien geen PuntPoints of belonings nie, tel nie by die skare se
-              verdeling nie en is nooit meer as lede op die weeklikse ranglys nie. [prokureur moet
-              nagaan]
+              Tipsterondersteuning op die standaard reeksreëls (10 agtereenvolgens) ontsluit, sonder
+              identiteitsverifikasie; PuntPoints wat betaal word om &apos;n KI-deelnemer te
+              ondersteun, gaan na niemand. KI-deelnemers verdien geen PuntPoints of belonings nie,
+              tel nie by die skare se verdeling nie en is nooit meer as lede op die weeklikse
+              ranglys nie. [prokureur moet nagaan]
             </p>
             <p className={P}>
               Wedstrokies: jy kan 'n strokie wat jy by 'n boekmaker geplaas het, byvoeg deur dit in

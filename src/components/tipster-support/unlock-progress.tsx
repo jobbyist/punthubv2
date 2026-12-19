@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { BadgeCheck, Flame, ShieldCheck } from "lucide-react";
+import { BadgeCheck, Crown, Flame, ShieldCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { useSession } from "@/components/session";
@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
 import {
   fetchMyTipsterSupport,
+  proUnlockLine,
   streakShare,
   unlockStage,
   winsToGo,
@@ -58,6 +59,7 @@ function UnlockCard({
   if (compact && stage === "paused") return null;
 
   const share = streakShare(progress);
+  const pro = proUnlockLine(data);
   const r = 26;
   const circ = 2 * Math.PI * r;
   const heading =
@@ -144,6 +146,20 @@ function UnlockCard({
       {!compact && (stage === "building" || stage === "close" || stage === "verify") && (
         <p className="mt-3 text-xs text-muted-foreground">
           {t("nudge.rules", { odds: progress.min_odds.toFixed(2) })}
+        </p>
+      )}
+
+      {pro && (stage === "building" || stage === "close") && (
+        <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold">
+          <Crown className="size-3.5 text-primary" aria-hidden="true" />
+          {pro.kind === "active"
+            ? t("nudge.proActive", { target: pro.target })
+            : t("nudge.proUnlock", { target: pro.target })}
+          {pro.kind === "upsell" && (
+            <Link to="/pricing" className="text-primary underline underline-offset-2">
+              {t("nudge.proCta")}
+            </Link>
+          )}
         </p>
       )}
 
