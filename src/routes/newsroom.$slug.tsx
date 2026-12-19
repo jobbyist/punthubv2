@@ -213,6 +213,18 @@ function Article() {
                     </li>
                   ))}
                 </ul>
+              ) : b.type === "ol" ? (
+                <ol
+                  key={i}
+                  start={b.start === 1 ? undefined : b.start}
+                  className="list-decimal space-y-1.5 pl-6"
+                >
+                  {b.items.map((it, j) => (
+                    <li key={j}>
+                      <Inline text={it} />
+                    </li>
+                  ))}
+                </ol>
               ) : (
                 <p key={i}>
                   <Inline text={b.text} />

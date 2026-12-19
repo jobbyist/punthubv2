@@ -40,6 +40,31 @@ describe("parseArticleBody", () => {
       { type: "p", text: "Last words." },
     ]);
   });
+  it("splits a heading written straight above its text", () => {
+    const body = "## Top up where you are\nWhen you need credits, pay through PayFast.\nIt takes a minute.";
+    expect(parseArticleBody(body)).toEqual([
+      { type: "h2", text: "Top up where you are" },
+      { type: "p", text: "When you need credits, pay through PayFast. It takes a minute." },
+    ]);
+  });
+  it("reads numbered lists and lists that follow a line of text", () => {
+    const body =
+      "## How it works\n1. **Start a league.** Name it.\n2. Share the link.\n\nPoints:\n- Correct: 3\n- Wrong: 0\nThat is all.";
+    expect(parseArticleBody(body)).toEqual([
+      { type: "h2", text: "How it works" },
+      { type: "ol", start: 1, items: ["**Start a league.** Name it.", "Share the link."] },
+      { type: "p", text: "Points:" },
+      { type: "ul", items: ["Correct: 3", "Wrong: 0"] },
+      { type: "p", text: "That is all." },
+    ]);
+  });
+  it("reads an image line inside a block", () => {
+    expect(parseArticleBody("## Section\n![Alt](/newsroom/sections/a.png)\nText.")).toEqual([
+      { type: "h2", text: "Section" },
+      { type: "img", src: "/newsroom/sections/a.png", alt: "Alt" },
+      { type: "p", text: "Text." },
+    ]);
+  });
   it("keeps an off-site or unsafe image as plain text", () => {
     for (const src of ["https://evil.example/x.png", "//evil.example/x.png", "/a/../b.png", "/x.svg", "javascript:x"])
       expect(parseArticleBody(`![x](${src})`)[0]!.type).toBe("p");
