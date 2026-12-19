@@ -1,5 +1,6 @@
 /** Shared pieces of the Founding Member emails: the real Puntr logo in header and footer, and the Annual Pass offer terms. */
 import { SITE } from "../launch";
+import { isSameOriginImage } from "../newsroom-layout";
 import {
   COMMUNITY_TEXT,
   STEPS_TEXT,
@@ -91,6 +92,28 @@ export interface BuiltEmailInput {
   partner?: EmailPartner | null;
 }
 
+const IMAGE_PARAGRAPH = /^!\[([^\]\n]*)\]\(([^)\s]+)\)$/;
+
+/** A paragraph that is only `![alt](/newsroom/x.png)`, with a puntr.co.za PNG or JPEG path: an image between paragraphs. */
+export function imageParagraph(t: string): { src: string; alt: string } | null {
+  const m = IMAGE_PARAGRAPH.exec(t.trim());
+  // PNG and JPEG only: Outlook shows WebP as a broken image.
+  return m && isSameOriginImage(m[2]!) && /\.(png|jpe?g)$/i.test(m[2]!)
+    ? { src: `${SITE}${m[2]}`, alt: m[1]!.trim() }
+    : null;
+}
+
+/**
+ * Owner rule (19 Dec 2026): member emails carry images between paragraphs to make them easier to read. Only
+ * images served by puntr.co.za, full width, square corners; anything else in that shape stays a paragraph.
+ */
+export function emailImage(t: string): string | null {
+  const img = imageParagraph(t);
+  return img
+    ? `<p style="margin:4px 0 18px;"><img src="${esc(img.src)}" alt="${esc(img.alt)}" width="504" style="display:block;width:100%;max-width:504px;height:auto;border:1px solid #e5e7eb;" /></p>`
+    : null;
+}
+
 export function buildEmail(i: BuiltEmailInput): { subject: string; html: string; text: string } {
   const p = (t: string, extra = "") =>
     `<p class="dm-p" style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#374151;${extra}">${esc(t).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")}</p>`;
@@ -144,7 +167,7 @@ export function buildEmail(i: BuiltEmailInput): { subject: string; html: string;
       <tr><td style="padding:24px 28px 0;">
         <h1 class="dm-h" style="margin:0 0 14px;font-size:22px;line-height:1.3;">${esc(i.heading)}</h1>
         ${p(i.greeting, "margin-bottom:10px;")}
-        ${i.paragraphs.map((t) => p(t)).join("\n        ")}
+        ${i.paragraphs.map((t) => emailImage(t) ?? p(t)).join("\n        ")}
         ${bullets ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 14px;">${bullets}</table>` : ""}
         ${panel}
         ${code}
@@ -165,7 +188,9 @@ export function buildEmail(i: BuiltEmailInput): { subject: string; html: string;
     "",
     i.greeting,
     "",
-    ...i.paragraphs.flatMap((t) => [t.replace(/\*\*([^*]+)\*\*/g, "$1"), ""]),
+    ...i.paragraphs
+      .filter((t) => !imageParagraph(t))
+      .flatMap((t) => [t.replace(/\*\*([^*]+)\*\*/g, "$1"), ""]),
     ...(i.bullets ?? []).map((b) => `- ${b.title ? `${b.title}: ` : ""}${b.body}`),
     ...(i.bullets?.length ? [""] : []),
     ...(i.panel

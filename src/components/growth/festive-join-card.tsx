@@ -14,14 +14,20 @@ import {
   isInLeague,
   loadFestiveCampaign,
   type FestiveCampaign,
+  giveawayCopyArgs,
 } from "@/lib/festive-campaign";
-import { money } from "@/lib/format";
 import { joinLeague, leagueErrorKey, leagueInviteUrl, leagueShareText } from "@/lib/leagues-data";
 import { getMemberSignals } from "@/lib/member-signals.functions";
 import { whatsappUrl } from "@/lib/referral";
 import { cn } from "@/lib/utils";
 
-export const FESTIVE_JOIN_PLACEMENTS = ["after_pick", "fixtures", "match", "discover", "onboarding"] as const;
+export const FESTIVE_JOIN_PLACEMENTS = [
+  "after_pick",
+  "fixtures",
+  "match",
+  "discover",
+  "onboarding",
+] as const;
 export type FestiveJoinPlacement = (typeof FESTIVE_JOIN_PLACEMENTS)[number];
 
 const DISMISS_ID = "festive-join-card";
@@ -39,7 +45,7 @@ export function FestiveJoinCard({
   placement: FestiveJoinPlacement;
   className?: string;
 }) {
-  const { t } = useTranslation("leagues");
+  const { t, i18n } = useTranslation("leagues");
   const { isSignedIn, loading } = useSession();
   const ctx = useUserContext();
   const [campaign, setCampaign] = useState<FestiveCampaign | null>(null);
@@ -161,7 +167,7 @@ export function FestiveJoinCard({
           <span className="mr-1.5 border border-foreground/40 px-1 text-[9px] font-bold uppercase">
             {t("festive.ad")}
           </span>
-          {t("festive.giveawayLine", { cap: money(campaign.prize_value_cap_rand ?? 250) })}
+          {t("festive.giveawayLine", giveawayCopyArgs(campaign, t, i18n.language))}
         </p>
       )}
       <div className="mt-3 flex flex-wrap items-center gap-3">

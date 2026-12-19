@@ -8,7 +8,7 @@
     "build": "node scripts/inject-pwa-version.mjs && node scripts/check-color-contrast.mjs && node scripts/copy-ocr-assets.mjs && vite build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
-    "lint": "eslint src/components/onboarding/kickoff-pass.tsx src/components/discover/discover-first-time-welcome.tsx src/components/pwa-experience.tsx src/components/pick-form.tsx src/components/session.tsx src/lib/ab-testing.ts src/lib/analytics.ts src/lib/duels-data.ts src/lib/quests.ts src/lib/teams/follows.ts src/routes/discover.tsx src/components/home/feature-card.tsx src/components/home/member-snapshot.tsx src/components/home/home-matchday.tsx src/components/discover/discover-alerts-drawer.tsx src/components/discover/discover-alerts-settings.tsx src/components/discover/discover-matchday-alerts.tsx src/components/notification-preferences.tsx src/components/push-notification-settings.tsx src/lib/notification-settings.ts src/lib/home-matchday.ts src/routes/index.tsx src/lib/member-follows.ts src/components/follow-button.tsx src/components/discover/discover-following.tsx",
+    "lint": "eslint src/lib/npi-new.ts src/lib/npi-features.ts src/components/npi/npi-feature-card.tsx src/components/npi/npi-subscribe.tsx src/components/npi/use-npi-analytics.ts src/components/onboarding/kickoff-pass.tsx src/components/discover/discover-first-time-welcome.tsx src/components/pwa-experience.tsx src/components/pick-form.tsx src/components/session.tsx src/lib/ab-testing.ts src/lib/analytics.ts src/lib/duels-data.ts src/lib/quests.ts src/lib/teams/follows.ts src/routes/discover.tsx src/components/home/feature-card.tsx src/components/home/member-snapshot.tsx src/components/home/home-matchday.tsx src/components/discover/discover-alerts-drawer.tsx src/components/discover/discover-alerts-settings.tsx src/components/discover/discover-matchday-alerts.tsx src/components/notification-preferences.tsx src/components/push-notification-settings.tsx src/lib/notification-settings.ts src/lib/home-matchday.ts src/routes/index.tsx src/lib/member-follows.ts src/components/follow-button.tsx src/components/discover/discover-following.tsx src/lib/npi-issue.ts src/content/npi src/lib/npi-magazine.ts src/lib/npi-magazine.functions.ts src/components/npi/listen-player.tsx src/components/npi/pdf-gate.tsx src/components/npi/npi-comments.tsx src/components/npi/npi-engage.tsx src/components/npi/npi-blocks.tsx src/components/npi/npi-promo-card.tsx src/components/admin/npi-admin.tsx",
     "typecheck": "tsc --noEmit -p tsconfig.onboarding.json",
     "format": "prettier --write .",
     "test": "vitest run",
@@ -48,6 +48,7 @@
     "@radix-ui/react-toggle": "^1.1.10",
     "@radix-ui/react-toggle-group": "^1.1.11",
     "@radix-ui/react-tooltip": "^1.2.8",
+    "@resvg/resvg-wasm": "^2.6.2",
     "@supabase/supabase-js": "^2.112.1",
     "@tailwindcss/vite": "^4.2.1",
     "@tanstack/react-query": "^5.101.1",
@@ -66,6 +67,7 @@
     "lucide-react": "^0.575.0",
     "motion": "^12.43.0",
     "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4",
     "react": "^19.2.0",
     "react-day-picker": "^9.14.0",
     "react-dom": "^19.2.0",
@@ -73,6 +75,7 @@
     "react-i18next": "^17.1.9",
     "react-resizable-panels": "^4.6.5",
     "recharts": "^2.15.4",
+    "satori": "^0.67.1",
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.5.0",
     "tailwindcss": "^4.2.1",
@@ -89,8 +92,10 @@
     "@fontsource/montserrat": "^5.3.0",
     "@lovable.dev/vite-tanstack-config": "2.28.0",
     "@types/node": "^22.16.5",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "@types/web-push": "^3.6.4",
     "@vitejs/plugin-react": "^5.2.0",
     "eslint": "^9.32.0",
     "eslint-config-prettier": "^10.1.1",
@@ -103,7 +108,6 @@
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",
     "vite": "^8.1.5",
-    "vitest": "^5.0.5",
-    "@types/web-push": "^3.6.4"
+    "vitest": "^5.0.5"
   }
 }

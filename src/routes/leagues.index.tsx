@@ -6,9 +6,11 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { GiveawayHowItWorks } from "@/components/growth/giveaway-how-it-works";
+import { GiveawayWinCard } from "@/components/growth/giveaway-win-card";
 import { MiniLeaguesPromo } from "@/components/growth/mini-leagues-promo";
 
 import { EmptyState } from "@/components/empty-state";
+import { BringPoolButton } from "@/components/leagues/bring-pool";
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
 import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
@@ -18,13 +20,25 @@ import { trackEvent } from "@/lib/analytics";
 import { headT } from "@/lib/i18n/head";
 import {
   createLeague,
+  DEFAULT_LEAGUE_LIMITS,
+  fetchLeagueLimits,
   fetchMyLeagues,
   leagueErrorKey,
   LEAGUE_SEASONS,
-  MAX_LEAGUES_PER_MEMBER,
+  trackLeagueLimitHit,
+  type LeagueLimits,
   type LeagueSeason,
   type LeagueSummary,
 } from "@/lib/leagues-data";
+import {
+  fetchUpcomingCompetitions,
+  scoreModeOpen,
+  SCORE_DEFAULT_COMPETITION,
+  SCORE_MAX_COMPETITIONS,
+  SCORING_MODES,
+  type ScoringMode,
+} from "@/lib/score-mode";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/leagues/")({
   head: ({ match }) => {
@@ -44,13 +58,56 @@ export const Route = createFileRoute("/leagues/")({
 
 function LeaguesHub() {
   const { t } = useTranslation("leagues");
-  const { user, loading } = useSession();
+  const { t: tp } = useTranslation("pools");
+  const { user, loading, isAdmin } = useSession();
   const navigate = useNavigate();
+  const modeOpen = scoreModeOpen(isAdmin);
   const [leagues, setLeagues] = useState<LeagueSummary[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [name, setName] = useState("");
   const [season, setSeason] = useState<LeagueSeason>("ongoing");
   const [busy, setBusy] = useState(false);
+  const [mode, setMode] = useState<ScoringMode>("markets");
+  const [comps, setComps] = useState<string[]>([SCORE_DEFAULT_COMPETITION]);
+  const [compOptions, setCompOptions] = useState<string[] | null>(null);
+  const [limits, setLimits] = useState<LeagueLimits>(DEFAULT_LEAGUE_LIMITS);
+
+  useEffect(() => {
+    if (!user || !modeOpen || mode !== "score" || compOptions !== null) return;
+    let live = true;
+    fetchUpcomingCompetitions()
+      .then((list) => {
+        if (!live) return;
+        const all = list.includes(SCORE_DEFAULT_COMPETITION)
+          ? list
+          : [SCORE_DEFAULT_COMPETITION, ...list];
+        setCompOptions(all);
+      })
+      .catch(() => live && setCompOptions([SCORE_DEFAULT_COMPETITION]));
+    return () => {
+      live = false;
+    };
+  }, [user, modeOpen, mode, compOptions]);
+
+  function toggleComp(name: string) {
+    setComps((cur) =>
+      cur.includes(name)
+        ? cur.filter((c) => c !== name)
+        : cur.length >= SCORE_MAX_COMPETITIONS
+          ? cur
+          : [...cur, name],
+    );
+  }
+
+  useEffect(() => {
+    let live = true;
+    fetchLeagueLimits()
+      .then((l) => live && setLimits(l))
+      .catch((e: unknown) => console.error("league limits failed", e));
+    return () => {
+      live = false;
+    };
+  }, [user, leagues]);
 
   useEffect(() => {
     if (!user) {
@@ -73,13 +130,29 @@ function LeaguesHub() {
     e.preventDefault();
     const clean = name.trim();
     if (clean.length < 3 || clean.length > 30 || busy) return;
+    const scoring: ScoringMode = modeOpen ? mode : "markets";
+    if (scoring === "score" && comps.length === 0) {
+      toast.error(t("errors.competitions"));
+      return;
+    }
     setBusy(true);
     try {
-      const id = await createLeague(clean, season);
-      trackEvent("league_created", { season });
+      const id = await createLeague(
+        clean,
+        season,
+        scoring,
+        scoring === "score" ? comps : undefined,
+      );
+      trackEvent("league_created", {
+        season,
+        scoring_mode: scoring,
+        ...(scoring === "score" ? { competitions: comps.length } : {}),
+      });
       void navigate({ to: "/leagues/$leagueId", params: { leagueId: id } });
     } catch (err) {
-      toast.error(t(`errors.${leagueErrorKey(err instanceof Error ? err.message : "")}`));
+      const key = leagueErrorKey(err instanceof Error ? err.message : "");
+      trackLeagueLimitHit(key, "create");
+      toast.error(t(`errors.${key}`));
     } finally {
       setBusy(false);
     }
@@ -90,8 +163,22 @@ function LeaguesHub() {
       <PageHeading art="podium" title={t("title")} subtitle={t("subtitle")} />
 
       <MiniLeaguesPromo variant="page" />
+      <GiveawayWinCard />
       <GiveawayHowItWorks />
       <PslSeasonLeagueCard placement="leagues" showTable={false} className="mb-8" />
+
+      <section
+        className="card-surface mb-8 flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6"
+        aria-labelledby="bring-pool-hub"
+      >
+        <div className="max-w-xl">
+          <h2 id="bring-pool-hub" className="text-lg">
+            {tp("hub.title")}
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">{tp("hub.body")}</p>
+        </div>
+        <BringPoolButton surface="leagues_hub" />
+      </section>
 
       <section className="card-surface mb-8 p-5 sm:p-6" aria-labelledby="league-how">
         <h2 id="league-how" className="text-lg">
@@ -103,7 +190,9 @@ function LeaguesHub() {
               <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
                 {i + 1}
               </span>
-              <span>{t(`how.${k}`)}</span>
+              <span>
+                {t(`how.${k}`, { count: limits.maxMemberships, members: limits.defaultMaxMembers })}
+              </span>
             </li>
           ))}
         </ol>
@@ -126,9 +215,16 @@ function LeaguesHub() {
       ) : (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
           <section aria-labelledby="my-leagues">
-            <h2 id="my-leagues" className="mb-3 text-lg">
-              {t("mine.title")}
-            </h2>
+            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="my-leagues" className="text-lg">
+                {t("mine.title")}
+              </h2>
+              {limits.membershipsUsed !== null && (
+                <p className="text-sm text-muted-foreground tnum">
+                  {t("mine.usage", { count: limits.membershipsUsed, max: limits.maxMemberships })}
+                </p>
+              )}
+            </div>
             {failed ? (
               <EmptyState art="podium" title={t("errors.generic")} body="" />
             ) : leagues === null ? (
@@ -150,6 +246,7 @@ function LeaguesHub() {
                           {t(
                             `season.${l.season_key === "festive-2026" ? "festive" : l.season_key.startsWith("psl-") ? "psl" : "ongoing"}`,
                           )}
+                          {l.scoring_mode === "score" ? ` · ${t("mode.badge")}` : ""}
                         </span>
                       </span>
                       <span className="flex items-center gap-1.5 text-sm text-muted-foreground tnum">
@@ -201,12 +298,92 @@ function LeaguesHub() {
                 ))}
               </div>
             </fieldset>
-            <Button type="submit" className="mt-5 w-full" disabled={busy || name.trim().length < 3}>
+            {modeOpen && (
+              <fieldset className="mt-4">
+                <legend className="text-sm font-semibold">{t("mode.legend")}</legend>
+                <div className="mt-2 grid gap-2">
+                  {SCORING_MODES.map((m) => (
+                    <label
+                      key={m}
+                      className={cn(
+                        "flex cursor-pointer gap-2 border p-3 text-sm",
+                        mode === m ? "border-primary bg-primary-soft" : "border-border",
+                      )}
+                    >
+                      <input
+                        type="radio"
+                        name="scoring"
+                        value={m}
+                        checked={mode === m}
+                        onChange={() => {
+                          setMode(m);
+                          trackEvent("score_mode_selected", { scoring_mode: m });
+                        }}
+                        className="mt-0.5"
+                      />
+                      <span>
+                        <span className="block font-semibold">
+                          {t(m === "score" ? "mode.score" : "mode.markets")}
+                        </span>
+                        <span className="block text-xs text-muted-foreground">
+                          {t(m === "score" ? "mode.scoreBody" : "mode.marketsBody")}
+                        </span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+            {modeOpen && mode === "score" && (
+              <fieldset className="mt-4">
+                <legend className="text-sm font-semibold">{t("mode.competitions")}</legend>
+                <p className="mt-1 text-xs text-muted-foreground">{t("mode.competitionsHint")}</p>
+                {compOptions === null ? (
+                  <div className="mt-2 h-16 animate-pulse rounded bg-muted" />
+                ) : (
+                  <div className="mt-2 grid max-h-56 gap-1.5 overflow-y-auto">
+                    {compOptions.map((c) => (
+                      <label key={c} className="flex items-center gap-2 text-sm">
+                        <input
+                          type="checkbox"
+                          checked={comps.includes(c)}
+                          disabled={!comps.includes(c) && comps.length >= SCORE_MAX_COMPETITIONS}
+                          onChange={() => toggleComp(c)}
+                        />
+                        {c}
+                      </label>
+                    ))}
+                  </div>
+                )}
+                <p className="mt-2 text-xs text-muted-foreground">{t("scores.leagueOnly")}</p>
+              </fieldset>
+            )}
+            <Button
+              type="submit"
+              className="mt-5 w-full"
+              disabled={
+                busy ||
+                name.trim().length < 3 ||
+                (modeOpen && mode === "score" && comps.length === 0)
+              }
+            >
               {t("create.cta")}
             </Button>
             <p className="mt-3 text-xs text-muted-foreground">
-              {t("create.limit", { count: MAX_LEAGUES_PER_MEMBER })}
+              {t("create.limit", {
+                count: limits.maxMemberships,
+                captain: limits.maxCaptained,
+                members: limits.defaultMaxMembers,
+              })}
             </p>
+            <BringPoolButton
+              surface="leagues_create"
+              variant="link"
+              size="sm"
+              className="mt-2 h-auto whitespace-normal px-0 text-left text-xs"
+            >
+              {tp("hub.link")}
+            </BringPoolButton>
           </form>
         </div>
       )}

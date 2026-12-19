@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
+import { ReferralOfferAdmin } from "@/components/admin/referral-offer-admin";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
@@ -630,6 +631,7 @@ function Referrals() {
 export function RewardsTab() {
   return (
     <div className="space-y-5">
+      <ReferralOfferAdmin />
       <Settings />
       <Rules />
       <Catalogue />

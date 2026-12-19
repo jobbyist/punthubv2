@@ -7,7 +7,10 @@ import {
   LEAGUE_BONUS_MIN_MEMBERS,
   LEAGUE_CODE,
   LEAGUE_ERROR_KEYS,
+  LEAGUE_LIMIT_EVENTS,
+  DEFAULT_LEAGUE_LIMITS,
   leagueErrorKey,
+  leagueSizeBucket,
 } from "./leagues-data";
 import { flattenStrings } from "./translations";
 
@@ -39,9 +42,44 @@ describe("mini-leagues", () => {
   it("maps database errors to copy keys", () => {
     expect(leagueErrorKey("This league is full")).toBe("full");
     expect(leagueErrorKey("You can be in up to 3 leagues")).toBe("limit");
+    expect(leagueErrorKey("limit_memberships")).toBe("limit");
+    expect(leagueErrorKey("limit_captained")).toBe("captainLimit");
+    expect(leagueErrorKey("limit_daily_create")).toBe("dailyCreate");
+    expect(leagueErrorKey("limit_daily_join")).toBe("dailyJoin");
+    expect(leagueErrorKey("league_full")).toBe("full");
+    expect(leagueErrorKey("Only the captain can do that")).toBe("captain");
     expect(leagueErrorKey("AI profiles cannot join private leagues")).toBe("ai");
     expect(leagueErrorKey("Your account is on a break")).toBe("break");
     expect(LEAGUE_ERROR_KEYS).toContain(leagueErrorKey("something unexpected"));
+  });
+
+  it("uses the approved default limits until the server answers", () => {
+    expect(DEFAULT_LEAGUE_LIMITS).toMatchObject({
+      maxMemberships: 10,
+      maxCaptained: 5,
+      defaultMaxMembers: 100,
+      bonusMaxLeagues: 3,
+    });
+  });
+
+  it("only reports limit errors as limit hits, each with copy", () => {
+    for (const k of Object.keys(LEAGUE_LIMIT_EVENTS))
+      expect(LEAGUE_ERROR_KEYS as readonly string[]).toContain(k);
+  });
+
+  it.each(["en-ZA", "af"])("has %s copy for the limit labels", (code) => {
+    const copy = load(code);
+    for (const k of ["create.limit", "mine.usage", "page.privacy", "page.bonusCap"])
+      expect(copy[k], k).toBeTruthy();
+    expect(copy["mine.usage"]).toContain("{{max}}");
+  });
+
+  it("buckets league sizes for analytics", () => {
+    expect(leagueSizeBucket(1)).toBe("1-3");
+    expect(leagueSizeBucket(4)).toBe("4-9");
+    expect(leagueSizeBucket(29)).toBe("10-29");
+    expect(leagueSizeBucket(99)).toBe("30-99");
+    expect(leagueSizeBucket(100)).toBe("100+");
   });
 
   it("accepts only invite codes without look-alike characters", () => {

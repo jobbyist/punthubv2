@@ -9,8 +9,12 @@ import { useSession } from "@/components/session";
 import { Button } from "@/components/ui/button";
 import { headT } from "@/lib/i18n/head";
 import { NPI_PILLARS, NPI_VOL1_AT } from "@/lib/npi";
+import { fetchLiveIssues } from "@/lib/npi-magazine";
+import { NpiSubscribe } from "@/components/npi/npi-subscribe";
+import { trackEvent } from "@/lib/analytics";
 
-export const Route = createFileRoute("/no-punt-intended")({
+export const Route = createFileRoute("/no-punt-intended/")({
+  loader: async () => ({ issues: await fetchLiveIssues(60).catch(() => []) }),
   head: ({ match }) => {
     const t = headT(match.context.locale, "common");
     return {
@@ -27,6 +31,8 @@ export const Route = createFileRoute("/no-punt-intended")({
 function NoPuntIntendedPage() {
   const { t } = useTranslation("common");
   const { user } = useSession();
+  const { issues } = Route.useLoaderData();
+  const latest = issues[0];
   // Decided after mount so the server and first client render match.
   const [out, setOut] = useState(false);
   useEffect(() => setOut(Date.now() >= NPI_VOL1_AT), []);
@@ -48,9 +54,7 @@ function NoPuntIntendedPage() {
               <span aria-hidden className="ml-1.5 inline-block size-3.5 bg-primary sm:size-5" />
             </h1>
             <p className="mt-6 max-w-md text-lg font-bold">{t("npi.headline")}</p>
-            <p className="mt-2 max-w-md text-sm leading-relaxed opacity-80">
-              {t("npi.page.lead")}
-            </p>
+            <p className="mt-2 max-w-md text-sm leading-relaxed opacity-80">{t("npi.page.lead")}</p>
           </div>
           <figure className="mx-auto w-full max-w-[260px]">
             <video
@@ -63,7 +67,9 @@ function NoPuntIntendedPage() {
             >
               <source src="/npi/npi-teaser-9x16.mp4" type="video/mp4" />
             </video>
-            <figcaption className="mt-2 text-xs opacity-70">{t("npi.page.videoCaption")}</figcaption>
+            <figcaption className="mt-2 text-xs opacity-70">
+              {t("npi.page.videoCaption")}
+            </figcaption>
           </figure>
         </section>
 
@@ -80,15 +86,21 @@ function NoPuntIntendedPage() {
             </p>
           </div>
           <div className="space-y-3">
-            {out ? (
+            {latest ? (
               <>
                 <p className="text-base font-bold">{t("npi.page.out.title")}</p>
                 <p className="text-sm text-muted-foreground">{t("npi.page.out.body")}</p>
                 <Button asChild className="rounded-none">
-                  <Link to="/newsroom">
-                    {t("npi.page.out.cta")} <ArrowRight className="size-4" />
+                  <Link to="/no-punt-intended/$slug" params={{ slug: latest.slug }}>
+                    {t("npi.mag.archive.read", { volume: latest.volume })}{" "}
+                    <ArrowRight className="size-4" />
                   </Link>
                 </Button>
+              </>
+            ) : out ? (
+              <>
+                <p className="text-base font-bold">{t("npi.mag.missing.title")}</p>
+                <p className="text-sm text-muted-foreground">{t("npi.mag.missing.body")}</p>
               </>
             ) : (
               <>
@@ -103,6 +115,45 @@ function NoPuntIntendedPage() {
             )}
           </div>
         </section>
+
+        {issues.length > 0 && (
+          <section className="mt-6" aria-labelledby="npi-archive">
+            <h2 id="npi-archive" className="text-xl font-extrabold">
+              {t("npi.mag.archive.title")}
+            </h2>
+            <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {issues.map((i) => (
+                <li key={i.id}>
+                  <Link
+                    to="/no-punt-intended/$slug"
+                    params={{ slug: i.slug }}
+                    onClick={() => trackEvent("npi_archive_clicked", { slug: i.slug })}
+                    className="group block border border-border bg-card hover:border-primary"
+                  >
+                    <img
+                      src={i.cover}
+                      alt={i.coverAlt}
+                      width={1200}
+                      height={1600}
+                      loading="lazy"
+                      className="aspect-[3/4] w-full object-cover"
+                    />
+                    <div className="p-4">
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">
+                        {t("npi.mag.volume", { volume: i.volume })} · {i.pillar}
+                      </p>
+                      <p className="mt-1 text-lg font-extrabold group-hover:text-primary">
+                        {i.title}
+                      </p>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {latest && <NpiSubscribe slug={null} source="landing" className="mt-6" />}
 
         <section className="mt-6" aria-labelledby="npi-pillars">
           <h2 id="npi-pillars" className="text-xl font-extrabold">

@@ -1,0 +1,113 @@
+{
+  "meta": {
+    "title": "Bring your prediction pool to Puntr | Office, varsity and five-a-side pools",
+    "description": "Move your office, varsity or five-a-side prediction pool to a free Puntr Mini-League in one tap. Share it on WhatsApp, picks lock at kick-off and every result is checked. 18+."
+  },
+  "button": "Bring your pool",
+  "kicker": "Bring your pool over",
+  "hero": {
+    "title": "Move your pool to Puntr in one tap",
+    "body": "Already run a prediction pool in a WhatsApp group, a spreadsheet, a fantasy league or another predictor app? Turn it into a free Puntr Mini-League and share it with your group in one tap.",
+    "cta": "Bring your pool",
+    "ctaSignedOut": "Sign up free to bring your pool"
+  },
+  "steps": {
+    "title": "How it works",
+    "s1": "Tap Bring your pool and give it a name.",
+    "s2": "Say where it runs now and about how many people play.",
+    "s3": "Tap once: your Mini-League is ready and WhatsApp opens with the invite.",
+    "s4": "Your mates tap the link, sign up free and land straight in the pool."
+  },
+  "why": {
+    "title": "Why groups move to Puntr",
+    "proof": "Every pick locks at kick-off and every result is checked, so nobody argues about who called it.",
+    "table": "A weekly table and a season table, plus a standings card to post back in the group.",
+    "free": "Free for everyone, 18+, with nothing to stake and no money involved.",
+    "football": "Betway Premiership, EPL, UCL and more, with PUNT AI previews to help you pick."
+  },
+  "faq": {
+    "title": "Good to know",
+    "keepQ": "Can we keep our old pool going?",
+    "keepA": "Yes. Run both side by side for as long as you like. Puntr doesn't need anything from your old pool.",
+    "pointsQ": "Do our old points carry over?",
+    "pointsA": "No. Everyone starts on 0, so the table is fair from the first round. Nothing is copied from anywhere else.",
+    "sizeQ": "How big can our pool be?",
+    "sizeA": "Up to 100 members, the same as any Mini-League. For a bigger group, let Puntr know after you move and our team can raise the limit.",
+    "contactsQ": "Do you need my group's phone numbers?",
+    "contactsA": "No. You share the link in your own group. Each person signs up themselves, and Puntr never sees your contacts."
+  },
+  "origin": {
+    "label": "Where does your pool run now?",
+    "whatsapp_sheet": "WhatsApp group or spreadsheet",
+    "predictor_app": "Another predictor app",
+    "fpl": "Fantasy league",
+    "bookmaker_predictor": "Bookmaker predictor game",
+    "other": "Somewhere else"
+  },
+  "size": {
+    "label": "About how many people play?",
+    "2-10": "2 to 10",
+    "11-30": "11 to 30",
+    "31-50": "31 to 50",
+    "51-100": "51 to 100"
+  },
+  "competitions": {
+    "label": "Which matches count?",
+    "hint": "Leave all off to count every football match on Puntr.",
+    "psl": "Betway Premiership",
+    "epl": "Premier League",
+    "ucl": "Champions League"
+  },
+  "sheet": {
+    "title": "Bring your pool over",
+    "description": "Your pool becomes a free Mini-League. Nothing is copied from your old pool and everyone starts on 0.",
+    "name": "Pool name",
+    "placeholder": "Office Pool",
+    "submit": "Create and share on WhatsApp",
+    "busy": "Setting up your pool…",
+    "note": "Scoring: 3 points per correct pick, +1 for an upset at odds of 2.50 or more. Free, 18+.",
+    "done": "Your pool is on Puntr. Share it in your group."
+  },
+  "errors": {
+    "origin": "Choose where your pool runs now.",
+    "size": "Choose about how many people play.",
+    "name": "Give your pool a name of 3 to 30 characters.",
+    "weekly": "You can move up to 2 pools a week.",
+    "generic": "We couldn't set up your pool. Please try again."
+  },
+  "message": {
+    "move": "We're moving \"{{name}}\" to Puntr. Free, 18+, picks lock at kick-off and every result is checked. Tap to join: {{url}}",
+    "nudge": "{{count}} of us are already in \"{{name}}\" on Puntr. Picks close at kick-off. Join here: {{url}}",
+    "description": "Our predictions pool lives on Puntr: {{url}} Free, 18+."
+  },
+  "captain": {
+    "kicker": "Your moved pool",
+    "progress": "{{count}} of about {{expected}} joined",
+    "progressLabel": "Members joined so far",
+    "share": "Share on WhatsApp again",
+    "copyDescription": "Copy a line for your group description",
+    "copied": "Copied. Paste it into your WhatsApp group description.",
+    "capNote": "Up to {{max}} can join for now. You said about {{expected}} play, so Puntr's team will raise the limit.",
+    "nudgeTitle": "Some of your group haven't joined yet",
+    "nudgeBody": "Send a quick reminder in the group. It goes from your phone, and Puntr messages nobody.",
+    "nudgeCta": "Send a reminder on WhatsApp",
+    "another": "Run another group somewhere else? Bring it over too.",
+    "anotherCta": "Bring another pool",
+    "qrTitle": "Scan to join",
+    "qrBody": "Show this on your screen or print it for the office kitchen. Anyone 18+ can scan it to join the pool.",
+    "qrDownload": "Download QR code",
+    "qrAlt": "QR code to join {{name}} on Puntr"
+  },
+  "invite": {
+    "kicker": "Your pool has moved to Puntr",
+    "sub": "Captain @{{captain}} · {{count}} of about {{expected}} joined",
+    "promise": "Same group, new home. Free to play, 18+, nothing to stake. Picks lock at kick-off and every result is checked.",
+    "join": "Join the pool",
+    "scoring": "3 points per correct pick, +1 for an upset at odds of 2.50 or more. Everyone starts on 0."
+  },
+  "hub": {
+    "title": "Already run a pool somewhere else?",
+    "body": "Bring your WhatsApp, office or varsity pool over in one tap. Your group joins from one link.",
+    "link": "Moving a group from somewhere else? Bring your pool over."
+  }
+}

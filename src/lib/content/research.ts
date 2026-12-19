@@ -28,6 +28,40 @@ const SPORTS_BEATS: { label: string; queries: string[] }[] = [
   },
 ];
 
+/**
+ * Breaking News searches for the day's beat. Until 19 Dec 2026 every beat searched South African sites, so the
+ * Premier League and Champions League days found no story on their beat and the writer refused (7 of 15 breaking
+ * runs, 5 to 19 Dec). International beats now search their own official and news desks.
+ */
+function breakingQueries(beat: string, date: string): string[] {
+  if (beat === "English Premier League")
+    return [
+      `Premier League confirmed news ${date}`,
+      `site:premierleague.com/news ${date}`,
+      `site:bbc.com/sport/football Premier League ${date}`,
+      `site:skysports.com/football/news Premier League ${date}`,
+      `Premier League injury team news manager press conference ${date}`,
+      `South African football confirmed news ${date}`,
+    ];
+  if (beat === "UEFA Champions League")
+    return [
+      `UEFA Champions League confirmed news ${date}`,
+      `site:uefa.com/uefachampionsleague/news ${date}`,
+      `site:bbc.com/sport/football Champions League ${date}`,
+      `CAF Champions League Mamelodi Sundowns Orlando Pirates news ${date}`,
+      `South African football confirmed news ${date}`,
+    ];
+  return [
+    `South African football confirmed news ${date}`,
+    `site:psl.co.za/news football ${date}`,
+    `site:sabcsport.com/soccer/news Betway Premiership ${date}`,
+    `site:africasoccer.com South African football ${date}`,
+    `site:soccerladuma.co.za/news South African football ${date}`,
+    `site:kickoff.com/news South African football ${date}`,
+    `site:supersport.com/football South African football news ${date}`,
+  ];
+}
+
 export function sportsBrief(
   dayNumber: number,
   now: Date = new Date(),
@@ -39,16 +73,7 @@ export function sportsBrief(
       label: "Breaking News",
       objective:
         "Find the most important verified football developments published within the last 24 hours for South African fans. Prioritise official league, club and federation announcements, confirmed results, suspensions, injuries, transfers and fixture changes. Use sources from the last seven days only for supporting context, never as the lead development. Prefer individual, dated article pages from official and established publishers; avoid generic homepages, index pages and team profiles. Return only genuinely current stories and distinguish confirmed facts from reports.",
-      queries: [
-        `South African football confirmed news ${sastDate(now)}`,
-        `site:psl.co.za/news football ${sastDate(now)}`,
-        `site:sabcsport.com/soccer/news Betway Premiership ${sastDate(now)}`,
-        `site:africasoccer.com South African football ${sastDate(now)}`,
-        `site:soccerladuma.co.za/news South African football ${sastDate(now)}`,
-        `site:kickoff.com/news South African football ${sastDate(now)}`,
-        `site:supersport.com/football South African football news ${sastDate(now)}`,
-        `Premier League official football news ${sastDate(now)}`,
-      ],
+      queries: breakingQueries(beat.label, sastDate(now)),
     },
     editorial: {
       label: "Editorial Analysis",
@@ -283,7 +308,34 @@ export function rankHits(
 }
 
 const MAX_SOURCE_CHARS = 6_000;
-const MAX_RESEARCH_SOURCE_CHARS = 1_500;
+/** Per source. 6 sources x 2,000 plus the instructions stay under Parallel's 20,000-character request limit. */
+const MAX_RESEARCH_SOURCE_CHARS = 2_000;
+
+/**
+ * Drops page furniture before the text is cut to size: menus, buttons, share bars, cookie and sign-up lines. Until
+ * 19 Dec 2026 the first 1,500 characters of a page were often navigation, which left the writer short of facts.
+ * A short line stays when it carries a number (a score, a table row, a date).
+ */
+export function stripBoilerplate(markdown: string): string {
+  const furniture =
+    /^(home|menu|search|share|subscribe|sign in|log in|login|register|advertisement|advert|cookie|accept|skip to|follow us|read more|related|trending|most read|newsletter|privacy|terms)\b/i;
+  return markdown
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => {
+      if (!line) return false;
+      const plain = line
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+        .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+        .replace(/[#*_>`|-]/g, " ")
+        .trim();
+      if (!plain) return false;
+      if (furniture.test(plain)) return false;
+      const words = plain.split(/\s+/).length;
+      return words >= 6 || /\d/.test(plain);
+    })
+    .join("\n");
+}
 
 /** Removes links, images and markup noise; keeps the words. The validator checks quotes against this exact text. */
 export function cleanText(markdown: string, maxChars = MAX_SOURCE_CHARS): string {
@@ -308,7 +360,9 @@ export function toSource(
     title: page?.title || hit.title || domainOf(hit.url),
     publishedAt: hit.publishedAt,
     text: cleanText(
-      [hit.excerpt, page?.markdown].filter(Boolean).join("\n\n"),
+      [hit.excerpt, page?.markdown ? stripBoilerplate(page.markdown) : ""]
+        .filter(Boolean)
+        .join("\n\n"),
       MAX_RESEARCH_SOURCE_CHARS,
     ),
     via: page ? "extract" : "search",

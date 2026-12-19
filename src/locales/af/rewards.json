@@ -47,8 +47,8 @@
     "streak_3": "Reeks: 3 korrekte keuses op 'n ry",
     "streak_5": "Reeks: 5 korrekte keuses op 'n ry",
     "streak_10": "Reeks: 10 korrekte keuses op 'n ry",
-    "league_active": "Mini-Liga-week: 3 of meer keuses in 'n liga van 4 of meer",
-    "league_week_win": "Wen jou Mini-Liga-week (liga van 4 of meer)"
+    "league_active": "Mini-Liga-week: 3 of meer keuses in 'n liga van 4 of meer (jou beste 3 ligas per week)",
+    "league_week_win": "Wen jou Mini-Liga-week (liga van 4 of meer, een oorwinning per week)"
   },
   "kind": {
     "perk": "Voordeel",

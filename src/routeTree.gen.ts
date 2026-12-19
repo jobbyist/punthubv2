@@ -30,8 +30,9 @@ import { Route as JoinRouteImport } from './routes/join'
 import { Route as LeaderboardRouteImport } from './routes/leaderboard'
 import { Route as LeaderboardsRouteImport } from './routes/leaderboards'
 import { Route as LiveScoresRouteImport } from './routes/live-scores'
-import { Route as NoPuntIntendedRouteImport } from './routes/no-punt-intended'
+import { Route as NewsSitemapDotxmlRouteImport } from './routes/news-sitemap[.]xml'
 import { Route as PartnerRouteImport } from './routes/partner'
+import { Route as PoolsRouteImport } from './routes/pools'
 import { Route as PracticeRouteImport } from './routes/practice'
 import { Route as PredictionsRouteImport } from './routes/predictions'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -83,6 +84,9 @@ import { Route as LeaguesLeagueIdRouteImport } from './routes/leagues.$leagueId'
 import { Route as MatchFixtureIdRouteImport } from './routes/match.$fixtureId'
 import { Route as NewsroomIndexRouteImport } from './routes/newsroom.index'
 import { Route as NewsroomSlugRouteImport } from './routes/newsroom.$slug'
+import { Route as NewsroomRssDotxmlRouteImport } from './routes/newsroom.rss[.]xml'
+import { Route as NoPuntIntendedIndexRouteImport } from './routes/no-punt-intended.index'
+import { Route as NoPuntIntendedSlugRouteImport } from './routes/no-punt-intended.$slug'
 import { Route as PartnersDashboardRouteImport } from './routes/partners.dashboard'
 import { Route as PrivacyRequestRouteImport } from './routes/privacy_.request'
 import { Route as SportsSportRouteImport } from './routes/sports.$sport'
@@ -113,9 +117,11 @@ import { Route as ApiCronPfieLearningIngestRouteImport } from './routes/api.cron
 import { Route as ApiCronPfieSyntheticSettlementSlaRouteImport } from './routes/api.cron.pfie-synthetic-settlement-sla'
 import { Route as ApiCronPodcastPremiereRouteImport } from './routes/api.cron.podcast-premiere'
 import { Route as ApiCronPracticeTickRouteImport } from './routes/api.cron.practice-tick'
+import { Route as ApiCronPslNewsRouteImport } from './routes/api.cron.psl-news'
 import { Route as ApiCronPslPreviewsRouteImport } from './routes/api.cron.psl-previews'
 import { Route as ApiCronPuntpicksWorkerRouteImport } from './routes/api.cron.puntpicks-worker'
 import { Route as ApiCronReceiptEmailsRouteImport } from './routes/api.cron.receipt-emails'
+import { Route as ApiCronReferralOfferRouteImport } from './routes/api.cron.referral-offer'
 import { Route as ApiCronServiceStatusRouteImport } from './routes/api.cron.service-status'
 import { Route as ApiCronSettleRouteImport } from './routes/api.cron.settle'
 import { Route as ApiCronSlipImagesRouteImport } from './routes/api.cron.slip-images'
@@ -132,6 +138,7 @@ import { Route as ApiCronTeamBadgesRouteImport } from './routes/api.cron.team-ba
 import { Route as ApiNewsroomCoverSlugRouteImport } from './routes/api.newsroom-cover.$slug'
 import { Route as ApiPartnerIngestRouteImport } from './routes/api.partner.ingest'
 import { Route as ApiPayfastItnRouteImport } from './routes/api.payfast.itn'
+import { Route as ApiOgLeagueCodeRouteImport } from './routes/api.og.league.$code'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -238,14 +245,19 @@ const LiveScoresRoute = LiveScoresRouteImport.update({
   path: '/live-scores',
   getParentRoute: () => rootRouteImport,
 } as any)
-const NoPuntIntendedRoute = NoPuntIntendedRouteImport.update({
-  id: '/no-punt-intended',
-  path: '/no-punt-intended',
+const NewsSitemapDotxmlRoute = NewsSitemapDotxmlRouteImport.update({
+  id: '/news-sitemap.xml',
+  path: '/news-sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PartnerRoute = PartnerRouteImport.update({
   id: '/partner',
   path: '/partner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoolsRoute = PoolsRouteImport.update({
+  id: '/pools',
+  path: '/pools',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PracticeRoute = PracticeRouteImport.update({
@@ -503,6 +515,21 @@ const NewsroomSlugRoute = NewsroomSlugRouteImport.update({
   path: '/newsroom/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsroomRssDotxmlRoute = NewsroomRssDotxmlRouteImport.update({
+  id: '/newsroom/rss.xml',
+  path: '/newsroom/rss.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NoPuntIntendedIndexRoute = NoPuntIntendedIndexRouteImport.update({
+  id: '/no-punt-intended/',
+  path: '/no-punt-intended/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NoPuntIntendedSlugRoute = NoPuntIntendedSlugRouteImport.update({
+  id: '/no-punt-intended/$slug',
+  path: '/no-punt-intended/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PartnersDashboardRoute = PartnersDashboardRouteImport.update({
   id: '/partners/dashboard',
   path: '/partners/dashboard',
@@ -660,6 +687,11 @@ const ApiCronPracticeTickRoute = ApiCronPracticeTickRouteImport.update({
   path: '/api/cron/practice-tick',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCronPslNewsRoute = ApiCronPslNewsRouteImport.update({
+  id: '/api/cron/psl-news',
+  path: '/api/cron/psl-news',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCronPslPreviewsRoute = ApiCronPslPreviewsRouteImport.update({
   id: '/api/cron/psl-previews',
   path: '/api/cron/psl-previews',
@@ -673,6 +705,11 @@ const ApiCronPuntpicksWorkerRoute = ApiCronPuntpicksWorkerRouteImport.update({
 const ApiCronReceiptEmailsRoute = ApiCronReceiptEmailsRouteImport.update({
   id: '/api/cron/receipt-emails',
   path: '/api/cron/receipt-emails',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCronReferralOfferRoute = ApiCronReferralOfferRouteImport.update({
+  id: '/api/cron/referral-offer',
+  path: '/api/cron/referral-offer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiCronServiceStatusRoute = ApiCronServiceStatusRouteImport.update({
@@ -758,6 +795,11 @@ const ApiPayfastItnRoute = ApiPayfastItnRouteImport.update({
   path: '/api/payfast/itn',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiOgLeagueCodeRoute = ApiOgLeagueCodeRouteImport.update({
+  id: '/api/og/league/$code',
+  path: '/api/og/league/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -781,8 +823,9 @@ export interface FileRoutesByFullPath {
   '/leaderboard': typeof LeaderboardRoute
   '/leaderboards': typeof LeaderboardsRoute
   '/live-scores': typeof LiveScoresRoute
-  '/no-punt-intended': typeof NoPuntIntendedRoute
+  '/news-sitemap.xml': typeof NewsSitemapDotxmlRoute
   '/partner': typeof PartnerRoute
+  '/pools': typeof PoolsRoute
   '/practice': typeof PracticeRoute
   '/predictions': typeof PredictionsRoute
   '/pricing': typeof PricingRoute
@@ -828,6 +871,8 @@ export interface FileRoutesByFullPath {
   '/leagues/$leagueId': typeof LeaguesLeagueIdRoute
   '/match/$fixtureId': typeof MatchFixtureIdRoute
   '/newsroom/$slug': typeof NewsroomSlugRoute
+  '/newsroom/rss.xml': typeof NewsroomRssDotxmlRoute
+  '/no-punt-intended/$slug': typeof NoPuntIntendedSlugRoute
   '/partners/dashboard': typeof PartnersDashboardRoute
   '/privacy/request': typeof PrivacyRequestRoute
   '/sports/$sport': typeof SportsSportRoute
@@ -840,6 +885,7 @@ export interface FileRoutesByFullPath {
   '/duels/': typeof DuelsIndexRoute
   '/leagues/': typeof LeaguesIndexRoute
   '/newsroom/': typeof NewsroomIndexRoute
+  '/no-punt-intended/': typeof NoPuntIntendedIndexRoute
   '/teams/': typeof TeamsIndexRoute
   '/api/annual-pass/pay': typeof ApiAnnualPassPayRoute
   '/api/auth/send-email': typeof ApiAuthSendEmailRoute
@@ -864,9 +910,11 @@ export interface FileRoutesByFullPath {
   '/api/cron/pfie-synthetic-settlement-sla': typeof ApiCronPfieSyntheticSettlementSlaRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
+  '/api/cron/psl-news': typeof ApiCronPslNewsRoute
   '/api/cron/psl-previews': typeof ApiCronPslPreviewsRoute
   '/api/cron/puntpicks-worker': typeof ApiCronPuntpicksWorkerRoute
   '/api/cron/receipt-emails': typeof ApiCronReceiptEmailsRoute
+  '/api/cron/referral-offer': typeof ApiCronReferralOfferRoute
   '/api/cron/service-status': typeof ApiCronServiceStatusRoute
   '/api/cron/settle': typeof ApiCronSettleRoute
   '/api/cron/slip-images': typeof ApiCronSlipImagesRoute
@@ -883,6 +931,7 @@ export interface FileRoutesByFullPath {
   '/api/newsroom-cover/$slug': typeof ApiNewsroomCoverSlugRoute
   '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
+  '/api/og/league/$code': typeof ApiOgLeagueCodeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -906,8 +955,9 @@ export interface FileRoutesByTo {
   '/leaderboard': typeof LeaderboardRoute
   '/leaderboards': typeof LeaderboardsRoute
   '/live-scores': typeof LiveScoresRoute
-  '/no-punt-intended': typeof NoPuntIntendedRoute
+  '/news-sitemap.xml': typeof NewsSitemapDotxmlRoute
   '/partner': typeof PartnerRoute
+  '/pools': typeof PoolsRoute
   '/practice': typeof PracticeRoute
   '/predictions': typeof PredictionsRoute
   '/pricing': typeof PricingRoute
@@ -953,6 +1003,8 @@ export interface FileRoutesByTo {
   '/leagues/$leagueId': typeof LeaguesLeagueIdRoute
   '/match/$fixtureId': typeof MatchFixtureIdRoute
   '/newsroom/$slug': typeof NewsroomSlugRoute
+  '/newsroom/rss.xml': typeof NewsroomRssDotxmlRoute
+  '/no-punt-intended/$slug': typeof NoPuntIntendedSlugRoute
   '/partners/dashboard': typeof PartnersDashboardRoute
   '/privacy/request': typeof PrivacyRequestRoute
   '/sports/$sport': typeof SportsSportRoute
@@ -965,6 +1017,7 @@ export interface FileRoutesByTo {
   '/duels': typeof DuelsIndexRoute
   '/leagues': typeof LeaguesIndexRoute
   '/newsroom': typeof NewsroomIndexRoute
+  '/no-punt-intended': typeof NoPuntIntendedIndexRoute
   '/teams': typeof TeamsIndexRoute
   '/api/annual-pass/pay': typeof ApiAnnualPassPayRoute
   '/api/auth/send-email': typeof ApiAuthSendEmailRoute
@@ -989,9 +1042,11 @@ export interface FileRoutesByTo {
   '/api/cron/pfie-synthetic-settlement-sla': typeof ApiCronPfieSyntheticSettlementSlaRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
+  '/api/cron/psl-news': typeof ApiCronPslNewsRoute
   '/api/cron/psl-previews': typeof ApiCronPslPreviewsRoute
   '/api/cron/puntpicks-worker': typeof ApiCronPuntpicksWorkerRoute
   '/api/cron/receipt-emails': typeof ApiCronReceiptEmailsRoute
+  '/api/cron/referral-offer': typeof ApiCronReferralOfferRoute
   '/api/cron/service-status': typeof ApiCronServiceStatusRoute
   '/api/cron/settle': typeof ApiCronSettleRoute
   '/api/cron/slip-images': typeof ApiCronSlipImagesRoute
@@ -1008,6 +1063,7 @@ export interface FileRoutesByTo {
   '/api/newsroom-cover/$slug': typeof ApiNewsroomCoverSlugRoute
   '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
+  '/api/og/league/$code': typeof ApiOgLeagueCodeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -1032,8 +1088,9 @@ export interface FileRoutesById {
   '/leaderboard': typeof LeaderboardRoute
   '/leaderboards': typeof LeaderboardsRoute
   '/live-scores': typeof LiveScoresRoute
-  '/no-punt-intended': typeof NoPuntIntendedRoute
+  '/news-sitemap.xml': typeof NewsSitemapDotxmlRoute
   '/partner': typeof PartnerRoute
+  '/pools': typeof PoolsRoute
   '/practice': typeof PracticeRoute
   '/predictions': typeof PredictionsRoute
   '/pricing': typeof PricingRoute
@@ -1079,6 +1136,8 @@ export interface FileRoutesById {
   '/leagues/$leagueId': typeof LeaguesLeagueIdRoute
   '/match/$fixtureId': typeof MatchFixtureIdRoute
   '/newsroom/$slug': typeof NewsroomSlugRoute
+  '/newsroom/rss.xml': typeof NewsroomRssDotxmlRoute
+  '/no-punt-intended/$slug': typeof NoPuntIntendedSlugRoute
   '/partners/dashboard': typeof PartnersDashboardRoute
   '/privacy_/request': typeof PrivacyRequestRoute
   '/sports/$sport': typeof SportsSportRoute
@@ -1091,6 +1150,7 @@ export interface FileRoutesById {
   '/duels/': typeof DuelsIndexRoute
   '/leagues/': typeof LeaguesIndexRoute
   '/newsroom/': typeof NewsroomIndexRoute
+  '/no-punt-intended/': typeof NoPuntIntendedIndexRoute
   '/teams/': typeof TeamsIndexRoute
   '/api/annual-pass/pay': typeof ApiAnnualPassPayRoute
   '/api/auth/send-email': typeof ApiAuthSendEmailRoute
@@ -1115,9 +1175,11 @@ export interface FileRoutesById {
   '/api/cron/pfie-synthetic-settlement-sla': typeof ApiCronPfieSyntheticSettlementSlaRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
+  '/api/cron/psl-news': typeof ApiCronPslNewsRoute
   '/api/cron/psl-previews': typeof ApiCronPslPreviewsRoute
   '/api/cron/puntpicks-worker': typeof ApiCronPuntpicksWorkerRoute
   '/api/cron/receipt-emails': typeof ApiCronReceiptEmailsRoute
+  '/api/cron/referral-offer': typeof ApiCronReferralOfferRoute
   '/api/cron/service-status': typeof ApiCronServiceStatusRoute
   '/api/cron/settle': typeof ApiCronSettleRoute
   '/api/cron/slip-images': typeof ApiCronSlipImagesRoute
@@ -1134,6 +1196,7 @@ export interface FileRoutesById {
   '/api/newsroom-cover/$slug': typeof ApiNewsroomCoverSlugRoute
   '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
+  '/api/og/league/$code': typeof ApiOgLeagueCodeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -1159,8 +1222,9 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/leaderboards'
     | '/live-scores'
-    | '/no-punt-intended'
+    | '/news-sitemap.xml'
     | '/partner'
+    | '/pools'
     | '/practice'
     | '/predictions'
     | '/pricing'
@@ -1206,6 +1270,8 @@ export interface FileRouteTypes {
     | '/leagues/$leagueId'
     | '/match/$fixtureId'
     | '/newsroom/$slug'
+    | '/newsroom/rss.xml'
+    | '/no-punt-intended/$slug'
     | '/partners/dashboard'
     | '/privacy/request'
     | '/sports/$sport'
@@ -1218,6 +1284,7 @@ export interface FileRouteTypes {
     | '/duels/'
     | '/leagues/'
     | '/newsroom/'
+    | '/no-punt-intended/'
     | '/teams/'
     | '/api/annual-pass/pay'
     | '/api/auth/send-email'
@@ -1242,9 +1309,11 @@ export interface FileRouteTypes {
     | '/api/cron/pfie-synthetic-settlement-sla'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
+    | '/api/cron/psl-news'
     | '/api/cron/psl-previews'
     | '/api/cron/puntpicks-worker'
     | '/api/cron/receipt-emails'
+    | '/api/cron/referral-offer'
     | '/api/cron/service-status'
     | '/api/cron/settle'
     | '/api/cron/slip-images'
@@ -1261,6 +1330,7 @@ export interface FileRouteTypes {
     | '/api/newsroom-cover/$slug'
     | '/api/partner/ingest'
     | '/api/payfast/itn'
+    | '/api/og/league/$code'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -1284,8 +1354,9 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/leaderboards'
     | '/live-scores'
-    | '/no-punt-intended'
+    | '/news-sitemap.xml'
     | '/partner'
+    | '/pools'
     | '/practice'
     | '/predictions'
     | '/pricing'
@@ -1331,6 +1402,8 @@ export interface FileRouteTypes {
     | '/leagues/$leagueId'
     | '/match/$fixtureId'
     | '/newsroom/$slug'
+    | '/newsroom/rss.xml'
+    | '/no-punt-intended/$slug'
     | '/partners/dashboard'
     | '/privacy/request'
     | '/sports/$sport'
@@ -1343,6 +1416,7 @@ export interface FileRouteTypes {
     | '/duels'
     | '/leagues'
     | '/newsroom'
+    | '/no-punt-intended'
     | '/teams'
     | '/api/annual-pass/pay'
     | '/api/auth/send-email'
@@ -1367,9 +1441,11 @@ export interface FileRouteTypes {
     | '/api/cron/pfie-synthetic-settlement-sla'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
+    | '/api/cron/psl-news'
     | '/api/cron/psl-previews'
     | '/api/cron/puntpicks-worker'
     | '/api/cron/receipt-emails'
+    | '/api/cron/referral-offer'
     | '/api/cron/service-status'
     | '/api/cron/settle'
     | '/api/cron/slip-images'
@@ -1386,6 +1462,7 @@ export interface FileRouteTypes {
     | '/api/newsroom-cover/$slug'
     | '/api/partner/ingest'
     | '/api/payfast/itn'
+    | '/api/og/league/$code'
   id:
     | '__root__'
     | '/'
@@ -1409,8 +1486,9 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/leaderboards'
     | '/live-scores'
-    | '/no-punt-intended'
+    | '/news-sitemap.xml'
     | '/partner'
+    | '/pools'
     | '/practice'
     | '/predictions'
     | '/pricing'
@@ -1456,6 +1534,8 @@ export interface FileRouteTypes {
     | '/leagues/$leagueId'
     | '/match/$fixtureId'
     | '/newsroom/$slug'
+    | '/newsroom/rss.xml'
+    | '/no-punt-intended/$slug'
     | '/partners/dashboard'
     | '/privacy_/request'
     | '/sports/$sport'
@@ -1468,6 +1548,7 @@ export interface FileRouteTypes {
     | '/duels/'
     | '/leagues/'
     | '/newsroom/'
+    | '/no-punt-intended/'
     | '/teams/'
     | '/api/annual-pass/pay'
     | '/api/auth/send-email'
@@ -1492,9 +1573,11 @@ export interface FileRouteTypes {
     | '/api/cron/pfie-synthetic-settlement-sla'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
+    | '/api/cron/psl-news'
     | '/api/cron/psl-previews'
     | '/api/cron/puntpicks-worker'
     | '/api/cron/receipt-emails'
+    | '/api/cron/referral-offer'
     | '/api/cron/service-status'
     | '/api/cron/settle'
     | '/api/cron/slip-images'
@@ -1511,6 +1594,7 @@ export interface FileRouteTypes {
     | '/api/newsroom-cover/$slug'
     | '/api/partner/ingest'
     | '/api/payfast/itn'
+    | '/api/og/league/$code'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1535,8 +1619,9 @@ export interface RootRouteChildren {
   LeaderboardRoute: typeof LeaderboardRoute
   LeaderboardsRoute: typeof LeaderboardsRoute
   LiveScoresRoute: typeof LiveScoresRoute
-  NoPuntIntendedRoute: typeof NoPuntIntendedRoute
+  NewsSitemapDotxmlRoute: typeof NewsSitemapDotxmlRoute
   PartnerRoute: typeof PartnerRoute
+  PoolsRoute: typeof PoolsRoute
   PracticeRoute: typeof PracticeRoute
   PredictionsRoute: typeof PredictionsRoute
   PricingRoute: typeof PricingRoute
@@ -1582,6 +1667,8 @@ export interface RootRouteChildren {
   LeaguesLeagueIdRoute: typeof LeaguesLeagueIdRoute
   MatchFixtureIdRoute: typeof MatchFixtureIdRoute
   NewsroomSlugRoute: typeof NewsroomSlugRoute
+  NewsroomRssDotxmlRoute: typeof NewsroomRssDotxmlRoute
+  NoPuntIntendedSlugRoute: typeof NoPuntIntendedSlugRoute
   PartnersDashboardRoute: typeof PartnersDashboardRoute
   PrivacyRequestRoute: typeof PrivacyRequestRoute
   SportsSportRoute: typeof SportsSportRoute
@@ -1593,6 +1680,7 @@ export interface RootRouteChildren {
   DuelsIndexRoute: typeof DuelsIndexRoute
   LeaguesIndexRoute: typeof LeaguesIndexRoute
   NewsroomIndexRoute: typeof NewsroomIndexRoute
+  NoPuntIntendedIndexRoute: typeof NoPuntIntendedIndexRoute
   TeamsIndexRoute: typeof TeamsIndexRoute
   ApiAnnualPassPayRoute: typeof ApiAnnualPassPayRoute
   ApiAuthSendEmailRoute: typeof ApiAuthSendEmailRoute
@@ -1617,9 +1705,11 @@ export interface RootRouteChildren {
   ApiCronPfieSyntheticSettlementSlaRoute: typeof ApiCronPfieSyntheticSettlementSlaRoute
   ApiCronPodcastPremiereRoute: typeof ApiCronPodcastPremiereRoute
   ApiCronPracticeTickRoute: typeof ApiCronPracticeTickRoute
+  ApiCronPslNewsRoute: typeof ApiCronPslNewsRoute
   ApiCronPslPreviewsRoute: typeof ApiCronPslPreviewsRoute
   ApiCronPuntpicksWorkerRoute: typeof ApiCronPuntpicksWorkerRoute
   ApiCronReceiptEmailsRoute: typeof ApiCronReceiptEmailsRoute
+  ApiCronReferralOfferRoute: typeof ApiCronReferralOfferRoute
   ApiCronServiceStatusRoute: typeof ApiCronServiceStatusRoute
   ApiCronSettleRoute: typeof ApiCronSettleRoute
   ApiCronSlipImagesRoute: typeof ApiCronSlipImagesRoute
@@ -1636,6 +1726,7 @@ export interface RootRouteChildren {
   ApiNewsroomCoverSlugRoute: typeof ApiNewsroomCoverSlugRoute
   ApiPartnerIngestRoute: typeof ApiPartnerIngestRoute
   ApiPayfastItnRoute: typeof ApiPayfastItnRoute
+  ApiOgLeagueCodeRoute: typeof ApiOgLeagueCodeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1787,11 +1878,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LiveScoresRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/no-punt-intended': {
-      id: '/no-punt-intended'
-      path: '/no-punt-intended'
-      fullPath: '/no-punt-intended'
-      preLoaderRoute: typeof NoPuntIntendedRouteImport
+    '/news-sitemap.xml': {
+      id: '/news-sitemap.xml'
+      path: '/news-sitemap.xml'
+      fullPath: '/news-sitemap.xml'
+      preLoaderRoute: typeof NewsSitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/partner': {
@@ -1799,6 +1890,13 @@ declare module '@tanstack/react-router' {
       path: '/partner'
       fullPath: '/partner'
       preLoaderRoute: typeof PartnerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pools': {
+      id: '/pools'
+      path: '/pools'
+      fullPath: '/pools'
+      preLoaderRoute: typeof PoolsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/practice': {
@@ -2158,6 +2256,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsroomSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/newsroom/rss.xml': {
+      id: '/newsroom/rss.xml'
+      path: '/newsroom/rss.xml'
+      fullPath: '/newsroom/rss.xml'
+      preLoaderRoute: typeof NewsroomRssDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/no-punt-intended/': {
+      id: '/no-punt-intended/'
+      path: '/no-punt-intended'
+      fullPath: '/no-punt-intended/'
+      preLoaderRoute: typeof NoPuntIntendedIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/no-punt-intended/$slug': {
+      id: '/no-punt-intended/$slug'
+      path: '/no-punt-intended/$slug'
+      fullPath: '/no-punt-intended/$slug'
+      preLoaderRoute: typeof NoPuntIntendedSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/partners/dashboard': {
       id: '/partners/dashboard'
       path: '/partners/dashboard'
@@ -2368,6 +2487,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCronPracticeTickRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/cron/psl-news': {
+      id: '/api/cron/psl-news'
+      path: '/api/cron/psl-news'
+      fullPath: '/api/cron/psl-news'
+      preLoaderRoute: typeof ApiCronPslNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/cron/psl-previews': {
       id: '/api/cron/psl-previews'
       path: '/api/cron/psl-previews'
@@ -2387,6 +2513,13 @@ declare module '@tanstack/react-router' {
       path: '/api/cron/receipt-emails'
       fullPath: '/api/cron/receipt-emails'
       preLoaderRoute: typeof ApiCronReceiptEmailsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cron/referral-offer': {
+      id: '/api/cron/referral-offer'
+      path: '/api/cron/referral-offer'
+      fullPath: '/api/cron/referral-offer'
+      preLoaderRoute: typeof ApiCronReferralOfferRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/cron/service-status': {
@@ -2501,6 +2634,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPayfastItnRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/og/league/$code': {
+      id: '/api/og/league/$code'
+      path: '/api/og/league/$code'
+      fullPath: '/api/og/league/$code'
+      preLoaderRoute: typeof ApiOgLeagueCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -2538,8 +2678,9 @@ const rootRouteChildren: RootRouteChildren = {
   LeaderboardRoute: LeaderboardRoute,
   LeaderboardsRoute: LeaderboardsRoute,
   LiveScoresRoute: LiveScoresRoute,
-  NoPuntIntendedRoute: NoPuntIntendedRoute,
+  NewsSitemapDotxmlRoute: NewsSitemapDotxmlRoute,
   PartnerRoute: PartnerRoute,
+  PoolsRoute: PoolsRoute,
   PracticeRoute: PracticeRoute,
   PredictionsRoute: PredictionsRoute,
   PricingRoute: PricingRoute,
@@ -2585,6 +2726,8 @@ const rootRouteChildren: RootRouteChildren = {
   LeaguesLeagueIdRoute: LeaguesLeagueIdRoute,
   MatchFixtureIdRoute: MatchFixtureIdRoute,
   NewsroomSlugRoute: NewsroomSlugRoute,
+  NewsroomRssDotxmlRoute: NewsroomRssDotxmlRoute,
+  NoPuntIntendedSlugRoute: NoPuntIntendedSlugRoute,
   PartnersDashboardRoute: PartnersDashboardRoute,
   PrivacyRequestRoute: PrivacyRequestRoute,
   SportsSportRoute: SportsSportRoute,
@@ -2596,6 +2739,7 @@ const rootRouteChildren: RootRouteChildren = {
   DuelsIndexRoute: DuelsIndexRoute,
   LeaguesIndexRoute: LeaguesIndexRoute,
   NewsroomIndexRoute: NewsroomIndexRoute,
+  NoPuntIntendedIndexRoute: NoPuntIntendedIndexRoute,
   TeamsIndexRoute: TeamsIndexRoute,
   ApiAnnualPassPayRoute: ApiAnnualPassPayRoute,
   ApiAuthSendEmailRoute: ApiAuthSendEmailRoute,
@@ -2621,9 +2765,11 @@ const rootRouteChildren: RootRouteChildren = {
     ApiCronPfieSyntheticSettlementSlaRoute,
   ApiCronPodcastPremiereRoute: ApiCronPodcastPremiereRoute,
   ApiCronPracticeTickRoute: ApiCronPracticeTickRoute,
+  ApiCronPslNewsRoute: ApiCronPslNewsRoute,
   ApiCronPslPreviewsRoute: ApiCronPslPreviewsRoute,
   ApiCronPuntpicksWorkerRoute: ApiCronPuntpicksWorkerRoute,
   ApiCronReceiptEmailsRoute: ApiCronReceiptEmailsRoute,
+  ApiCronReferralOfferRoute: ApiCronReferralOfferRoute,
   ApiCronServiceStatusRoute: ApiCronServiceStatusRoute,
   ApiCronSettleRoute: ApiCronSettleRoute,
   ApiCronSlipImagesRoute: ApiCronSlipImagesRoute,
@@ -2640,6 +2786,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiNewsroomCoverSlugRoute: ApiNewsroomCoverSlugRoute,
   ApiPartnerIngestRoute: ApiPartnerIngestRoute,
   ApiPayfastItnRoute: ApiPayfastItnRoute,
+  ApiOgLeagueCodeRoute: ApiOgLeagueCodeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

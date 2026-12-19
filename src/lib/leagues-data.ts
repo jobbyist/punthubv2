@@ -1,6 +1,8 @@
 import { supabase } from "@/integrations/supabase/client";
+import { trackEvent } from "@/lib/analytics";
 import { currentUtm } from "@/lib/campaign";
 import { SITE } from "@/lib/referral";
+import type { ScoringMode } from "@/lib/score-mode";
 
 export interface LeagueSummary {
   id: string;
@@ -11,6 +13,9 @@ export interface LeagueSummary {
   max_members: number;
   owner_id: string;
   members: number;
+  scoring_mode: ScoringMode;
+  competitions: string[] | null;
+  starts_at: string;
 }
 
 export interface LeagueRow {
@@ -28,10 +33,86 @@ export interface LeaguePreview {
   name: string;
   captain: string;
   members: number;
+  /** Where a moved pool ran before ("puntr" for an ordinary league). */
+  origin?: string | null;
+  /** Size the captain expects for a moved pool. */
+  expected?: number | null;
+  /** True when the league was created through "Bring your pool over". */
+  moved?: boolean | null;
 }
 
 export const LEAGUE_CODE = /^[A-HJ-NP-Z2-9]{7}$/;
-export const MAX_LEAGUES_PER_MEMBER = 3;
+
+/**
+ * Mini-League limits. The server reads them from Admin > Growth > Leagues (`league_limits()`); these defaults match the
+ * owner's decisions of 19 Dec 2026 and are shown only until the server answers.
+ */
+export interface LeagueLimits {
+  maxMemberships: number;
+  maxCaptained: number;
+  defaultMaxMembers: number;
+  bonusMaxLeagues: number;
+  /** Private leagues the signed-in member is in (public leagues never count). Null when signed out. */
+  membershipsUsed: number | null;
+  captainedUsed: number | null;
+}
+
+export const DEFAULT_LEAGUE_LIMITS: LeagueLimits = {
+  maxMemberships: 10,
+  maxCaptained: 5,
+  defaultMaxMembers: 100,
+  bonusMaxLeagues: 3,
+  membershipsUsed: null,
+  captainedUsed: null,
+};
+
+export async function fetchLeagueLimits(): Promise<LeagueLimits> {
+  const { data, error } = await supabase.rpc("league_limits");
+  if (error) throw error;
+  const row = (data ?? [])[0] as
+    | {
+        max_memberships: number;
+        max_captained: number;
+        default_max_members: number;
+        bonus_max_leagues: number;
+        memberships_used: number | null;
+        captained_used: number | null;
+      }
+    | undefined;
+  if (!row) return DEFAULT_LEAGUE_LIMITS;
+  return {
+    maxMemberships: row.max_memberships,
+    maxCaptained: row.max_captained,
+    defaultMaxMembers: row.default_max_members,
+    bonusMaxLeagues: row.bonus_max_leagues,
+    membershipsUsed: row.memberships_used,
+    captainedUsed: row.captained_used,
+  };
+}
+
+/** Error keys that mean a member hit a limit, and the `limit` value sent with `league_limit_hit`. */
+export const LEAGUE_LIMIT_EVENTS = {
+  limit: "memberships",
+  captainLimit: "captained",
+  full: "league_full",
+  dailyCreate: "daily_create",
+  dailyJoin: "daily_join",
+} as const;
+
+/** Records that a member hit a league limit (consent-gated like every event). */
+export function trackLeagueLimitHit(errorKey: string, action: "create" | "join") {
+  const limit = LEAGUE_LIMIT_EVENTS[errorKey as keyof typeof LEAGUE_LIMIT_EVENTS];
+  if (limit) trackEvent("league_limit_hit", { limit, action });
+}
+
+/** Size band sent with `league_size_bucket` when standings are viewed. */
+export function leagueSizeBucket(members: number): string {
+  if (members <= 3) return "1-3";
+  if (members <= 9) return "4-9";
+  if (members <= 29) return "10-29";
+  if (members <= 99) return "30-99";
+  return "100+";
+}
 export const POINTS_PER_CORRECT = 3;
 export const UPSET_BONUS = 1;
 export const UPSET_ODDS = 2.5;
@@ -74,37 +155,63 @@ export const LEAGUE_ERROR_KEYS = [
   "age",
   "break",
   "limit",
+  "captainLimit",
+  "dailyCreate",
+  "dailyJoin",
   "full",
   "notFound",
   "ai",
   "captain",
+  "scoreClosed",
+  "competitions",
+  "scoringLocked",
+  "kickedOff",
+  "noScoreLeague",
   "generic",
 ] as const;
 
 /** Translation key suffix for an error raised by the league functions. */
 export function leagueErrorKey(message: string): string {
   const m = message.toLowerCase();
+  // Coded errors from the league functions (19 Dec 2026). Matched first and exactly.
+  if (m.includes("limit_memberships")) return "limit";
+  if (m.includes("limit_captained")) return "captainLimit";
+  if (m.includes("limit_daily_create")) return "dailyCreate";
+  if (m.includes("limit_daily_join")) return "dailyJoin";
+  if (m.includes("league_full")) return "full";
   if (m.includes("sign in")) return "signin";
   if (m.includes("18+")) return "age";
   if (m.includes("break")) return "break";
-  if (m.includes("up to 3")) return "limit";
+  // Messages from before the coded errors, kept while an older app version is cached.
+  if (m.includes("you can be in up to")) return "limit";
   if (m.includes("full")) return "full";
   if (m.includes("not found")) return "notFound";
   if (m.includes("ai profiles")) return "ai";
   if (m.includes("captain")) return "captain";
+  if (m.includes("simple score opens")) return "scoreClosed";
+  if (m.includes("1 to 3 competitions")) return "competitions";
+  if (m.includes("scoring is locked")) return "scoringLocked";
+  if (m.includes("kicked off")) return "kickedOff";
+  if (m.includes("no simple score league")) return "noScoreLeague";
   return "generic";
 }
 
 export async function fetchMyLeagues(): Promise<LeagueSummary[]> {
   const { data, error } = await supabase
     .from("leagues")
-    .select("id, name, slug, invite_code, season_key, max_members, owner_id, league_members(count)")
+    .select(
+      "id, name, slug, invite_code, season_key, max_members, owner_id, scoring_mode, competitions, starts_at, league_members(count)",
+    )
     .is("archived_at", null)
     .order("created_at", { ascending: false });
   if (error) throw error;
   return (data ?? []).map((l) => {
     const { league_members, ...rest } = l as typeof l & { league_members: { count: number }[] };
-    return { ...rest, members: league_members?.[0]?.count ?? 0 };
+    return {
+      ...rest,
+      scoring_mode: rest.scoring_mode === "score" ? "score" : "markets",
+      members: league_members?.[0]?.count ?? 0,
+    } as LeagueSummary;
   });
 }
 
@@ -128,20 +235,30 @@ export async function fetchLeaguePreview(code: string): Promise<LeaguePreview | 
   return ((data ?? [])[0] as LeaguePreview | undefined) ?? null;
 }
 
-export async function createLeague(name: string, season: LeagueSeason): Promise<string> {
+export async function createLeague(
+  name: string,
+  season: LeagueSeason,
+  mode: ScoringMode = "markets",
+  competitions?: string[],
+): Promise<string> {
   const { data, error } = await supabase.rpc("create_league", {
     p_name: name,
     p_season: season,
+    ...(mode === "score" ? { p_scoring_mode: mode, p_competitions: competitions ?? [] } : {}),
   });
   if (error) throw error;
   return (data as unknown as { id: string }).id;
 }
 
-/** Joins with the campaign tags this tab remembers (public ad tags only), so the invite can be counted. */
-export async function joinLeague(code: string): Promise<string> {
+/**
+ * Joins with the campaign tags this tab remembers (public ad tags only), so the invite can be counted. `ref` is the
+ * referral code from a member's personal link, so the league can credit them (it identifies no one).
+ */
+export async function joinLeague(code: string, ref?: string | null): Promise<string> {
   const { data, error } = await supabase.rpc("join_league", {
     p_code: code,
     p_utm: currentUtm(),
+    ...(ref ? { p_ref: ref } : {}),
   });
   if (error) throw error;
   return data as string;

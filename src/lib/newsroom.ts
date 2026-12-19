@@ -81,6 +81,37 @@ export async function fetchArticle(slug: string): Promise<NewsroomArticle | null
   return (data as unknown as NewsroomArticle | null) ?? null;
 }
 
+export type NewsroomFeedItem = Pick<
+  NewsroomArticle,
+  | "slug"
+  | "title"
+  | "excerpt"
+  | "body"
+  | "category"
+  | "author_name"
+  | "published_at"
+  | "updated_at"
+  | "seo_description"
+  | "cover_image_url"
+  | "og_image_url"
+  | "tags"
+>;
+
+/** Published articles with their text, newest first, for the sitemaps and the RSS feed (thin ones are filtered there). */
+export async function fetchPublishedFeed(limit = 500): Promise<NewsroomFeedItem[]> {
+  const { data, error } = await supabase
+    .from("newsroom_articles")
+    .select(
+      "slug, title, excerpt, body, category, author_name, published_at, updated_at, seo_description, cover_image_url, og_image_url, tags",
+    )
+    .eq("status", "PUBLISHED")
+    .lte("published_at", new Date().toISOString())
+    .order("published_at", { ascending: false })
+    .limit(limit);
+  if (error) throw error;
+  return (data ?? []) as unknown as NewsroomFeedItem[];
+}
+
 export interface ArticleSource {
   ordinal: number;
   url: string;

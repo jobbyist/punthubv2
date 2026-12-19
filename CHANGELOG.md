@@ -1,3 +1,28 @@
+## 19 December 2026 — Monthly Mini-League giveaway: R250 OTT, Takealot or Mr D voucher; rules published; no "no prizes" copy
+
+- The monthly giveaway's winner picks a R250 OTT, Takealot or Mr D voucher (`giveaways.prize_options`). The draw notifies the winner (in-app and email, with images between paragraphs); the winner picks on `/leagues` (`GiveawayWinCard`); admins send the code from Admin > Mini-Leagues & Growth > Giveaway (`admin_giveaway_send_voucher`), which reaches the winner in the app and by email.
+- Giveaway copy names the retailers from the database (`giveawayCopyArgs` in `src/lib/festive-campaign.ts`), with a link to the rules at `/terms#giveaway`.
+- Owner rule (19 Dec 2026): Mini-League copy and comms never say there are no prizes. Swept the locales, Terms, two published articles, three unpublished articles and four email drafts; redrew `mini-leagues-2.png`, `festive-1.png` and `festive-2.png`, and added `giveaway-voucher-1/2.png` for the winner emails.
+- Legal: Terms and Privacy `2026-12-19-giveaway-vouchers` (English and Afrikaans), see `docs/legal-changelog.md`.
+
+## 19 December 2026 — Pool invites: link preview picture and captain QR code; release comms scheduled
+
+- Every Mini-League invite (`/l/<code>`) now has its own link preview picture (`/api/og/league/<code>`, rendered with satori and resvg from public facts: the league name, captain's username and member count). A moved pool reads "Our pool has moved to Puntr". Fonts and the PNG encoder are served from `public/og-assets`.
+- Captains of a moved pool see a QR code on desktop (`qrcode`, drawn in the browser) that opens the invite, with a download link.
+- "Bring your pool over" release comms: Newsroom article (slug `bring-your-pool-over`, Product development, cover `public/newsroom/bring-your-pool-over.png`, four images between sections in `public/newsroom/sections/pool-move-*.png`), 14-day pop-up and a service email draft with images between paragraphs, all scheduled for Monday 21 Dec 2026 12:00 SAST. Migration `20261219150300_pool_move_release_comms.sql` (apply after deploy). The email stays a draft until the owner approves its screenshot.
+- No legal copy changed: nothing new is collected or stored.
+
+## 19 December 2026 — Images between paragraphs in member emails
+
+- Owner rule (19 Dec 2026), recorded in CLAUDE.md: member emails carry images between paragraphs. In campaign and outbox bodies, a paragraph that is only `![alt text](/newsroom/<file>.png)` renders as a full-width image served from puntr.co.za (`emailImage()` in `src/lib/email/founding-shared.ts`); other addresses stay as text, and the plain-text twin leaves the image out.
+- No legal copy changed: images load from puntr.co.za with no tracking parameters, and nothing new is collected.
+
+## 19 December 2026 — Images between Newsroom sections; December roundup scheduled
+
+- Newsroom article bodies can carry images between sections: a block that is only `![alt text](/newsroom/<file>.png)` renders as a full-width image (same-origin `.png`, `.jpg` or `.webp` only; anything else stays as text). Ads never sit straight under an article image. Owner rule (19 Dec 2026), recorded in CLAUDE.md: every Newsroom article carries images between its sections.
+- "What's new in Puntr - December 2026" (slug `whats-new-in-puntr-december-2026`, Product development, cover `public/newsroom/whats-new-december-2026.png`) with five section images, scheduled for 20 Dec 2026 12:00 SAST with a 14-day pop-up. Migration `20261219110000_whats_new_december_2026.sql` (apply after deploy). The member email stays a draft until the owner approves it.
+- No legal copy changed: nothing new is collected, stored or sent, and images are served from puntr.co.za.
+
 ## 19 December 2026 — Festive League dates shown in South African time
 
 - The Festive League starts at 00:00 SAST on 26 December (stored as 25 Dec 22:00 UTC). The homepage Mini-Leagues card and the Festive League pop-up formatted that date in the visitor's own time zone, so anyone outside South Africa saw "25 Dec". Both now use `formatDayMonth` (Africa/Johannesburg), so every surface reads 26 December to 7 January.

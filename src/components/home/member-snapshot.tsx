@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Coins, Target, Trophy } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import { ScoresDueNote } from "@/components/leagues/match-score-box";
 import { useSession } from "@/components/session";
 import { supabase } from "@/integrations/supabase/client";
 import { trackEvent } from "@/lib/analytics";
@@ -114,14 +115,14 @@ export function MemberSnapshot({ className }: { className?: string }) {
 
   return (
     <section aria-labelledby="home-snapshot-title" className={className}>
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <h2 id="home-snapshot-title" className="text-lg font-bold sm:text-xl">
+      <div className="mb-3 flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
+        <h2 id="home-snapshot-title" className="min-w-0 text-lg font-bold sm:text-xl">
           {t("snapshot.title")}
         </h2>
         <Link
           to="/discover"
           onClick={() => trackEvent("home_snapshot_clicked", { destination: "discover" })}
-          className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           {t("snapshot.hub")} <ArrowRight className="size-3.5" aria-hidden />
         </Link>
@@ -137,15 +138,19 @@ export function MemberSnapshot({ className }: { className?: string }) {
               <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary">
                 <Icon className="size-5" aria-hidden="true" />
               </span>
-              <span className="min-w-0">
-                <span className="block text-xs font-medium text-muted-foreground">{label}</span>
+              {/* w-full: in the stacked three-column layout (420 to 639 px) the text column must take the
+                  card's width, or the hint's text sets its width and spills past the card's edge. */}
+              <span className="w-full min-w-0">
+                <span className="block text-xs font-medium text-muted-foreground wrap-anywhere">
+                  {label}
+                </span>
                 {data === null ? (
                   <span
                     className="mt-1 block h-6 w-12 animate-pulse rounded bg-muted"
                     aria-hidden
                   />
                 ) : (
-                  <span className="block font-display text-xl font-extrabold tnum">
+                  <span className="block font-display text-xl font-extrabold tnum min-[420px]:max-sm:text-lg">
                     {value === null ? (
                       <span title={t("snapshot.unavailable")}>
                         —<span className="sr-only">{t("snapshot.unavailable")}</span>
@@ -155,12 +160,15 @@ export function MemberSnapshot({ className }: { className?: string }) {
                     )}
                   </span>
                 )}
-                <span className="block truncate text-[11px] text-muted-foreground">{hint}</span>
+                <span className="block text-[11px] leading-snug text-muted-foreground wrap-anywhere">
+                  {hint}
+                </span>
               </span>
             </Link>
           </li>
         ))}
       </ul>
+      <ScoresDueNote className="mt-3" />
     </section>
   );
 }

@@ -2,6 +2,8 @@ import { miniLeaguesIsNew } from "@/lib/mini-leagues-new";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   Activity,
+  LayoutList,
+  Shirt,
   CalendarDays,
   ChevronDown,
   ClipboardCheck,
@@ -37,8 +39,11 @@ import {
   Star,
   Medal,
   type LucideIcon,
+  BookOpen,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
+import { npiIsNew } from "@/lib/npi-new";
 
 import { Logo } from "@/components/brand";
 import { openMobileMenu } from "@/components/layout/mobile-nav";
@@ -141,6 +146,7 @@ type NavItem = {
   badge?: boolean;
   puntPicks?: boolean;
   leagues?: boolean;
+  npi?: boolean;
 };
 type NavGroup = { key: string; icon: LucideIcon; items: readonly NavItem[]; sports?: boolean };
 
@@ -156,6 +162,7 @@ const NAV_GROUPS: readonly NavGroup[] = [
       { key: "leaderboards", to: "/leaderboards", icon: Trophy },
       { key: "tipsterSupport", to: "/tipster-support", icon: HeartHandshake },
       { key: "newsroom", to: "/newsroom", icon: Radio },
+      { key: "npi", to: "/no-punt-intended", icon: BookOpen, npi: true },
     ],
   },
   {
@@ -163,10 +170,12 @@ const NAV_GROUPS: readonly NavGroup[] = [
     icon: Goal,
     sports: true,
     items: [
+      { key: "leagueDirectory", to: "/competitions", icon: LayoutList },
       { key: "fixtures", to: "/fixtures", icon: CalendarDays },
       { key: "results", to: "/results", icon: ClipboardCheck },
       { key: "tables", to: "/tables", icon: BarChart3 },
       { key: "liveScores", to: "/live-scores", icon: Radio },
+      { key: "teams", to: "/teams", icon: Shirt },
     ],
   },
   {
@@ -233,7 +242,7 @@ function GroupMenu({
       <DropdownMenuContent align="start" sideOffset={10} className="w-72 rounded-xl p-2 shadow-xl">
         <DropdownMenuLabel>{t(`desktop.groups.${group.key}`)}</DropdownMenuLabel>
         <DropdownMenuSeparator />
-        {items.map(({ key, to, icon: Icon, badge, puntPicks, leagues }) => (
+        {items.map(({ key, to, icon: Icon, badge, puntPicks, leagues, npi }) => (
           <DropdownMenuItem key={key} asChild className={itemClass}>
             <Link to={to} className={isActive(path, to) ? "text-primary" : ""}>
               <Icon className="size-4 text-muted-foreground" />
@@ -244,6 +253,11 @@ function GroupMenu({
                 </span>
               )}
               {puntPicks && puntPicksIsNew() && (
+                <span className="bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
+                  {t("desktop.new")}
+                </span>
+              )}
+              {npi && npiIsNew() && (
                 <span className="bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
                   {t("desktop.new")}
                 </span>

@@ -9,10 +9,10 @@
   "how": {
     "title": "How Mini-Leagues work",
     "s1": "Start a league and name it: the office, the varsity crew, the family group chat.",
-    "s2": "Share the invite link on WhatsApp. Mates join free, and you can be in up to 3 leagues.",
+    "s2": "Share the invite link on WhatsApp. Mates join free. You can be in up to {{count}} Mini-Leagues, with up to {{members}} members each.",
     "s3": "Make your normal Puntr picks. Picks lock at kick-off and stay hidden from your league until then.",
     "s4": "Standings update after verified results. The member who reads the game best is on top.",
-    "scoring": "Scoring: 3 points for every correct pick, plus 1 for an upset (a correct pick at odds of 2.50 or more). Wrong picks score 0. You rank in a week once you have 3 settled picks. Mini-Leagues are free, have no prizes and no money, and are for real members only."
+    "scoring": "Scoring: 3 points for every correct pick, plus 1 for an upset (a correct pick at odds of 2.50 or more). Wrong picks score 0. You rank in a week once you have 3 settled picks. Mini-Leagues are free to play, involve no money and are for real members only. Verified members can be entered into the monthly voucher giveaway."
   },
   "signedOut": {
     "title": "Sign in to start or join a Mini-League",
@@ -23,7 +23,8 @@
     "title": "Your Mini-Leagues",
     "empty": "No Mini-Leagues yet",
     "emptyBody": "Start one and send the link to your mates.",
-    "members": "{{count}} of {{max}} members"
+    "members": "{{count}} of {{max}} members",
+    "usage": "{{count}} of {{max}} Mini-Leagues"
   },
   "create": {
     "title": "Start a Mini-League",
@@ -31,7 +32,7 @@
     "placeholder": "Friday Five-a-side",
     "season": "How long does it run?",
     "cta": "Create league",
-    "limit": "You can be in up to {{count}} leagues at a time."
+    "limit": "You can be in up to {{count}} Mini-Leagues and captain up to {{captain}}, with up to {{members}} members each. Public leagues don't count."
   },
   "season": {
     "ongoing": "Ongoing",
@@ -61,7 +62,9 @@
     "shareInviteCard": "Share invite card",
     "shareStandingsCard": "Share standings card",
     "cardBusy": "Preparing card…",
-    "cardSaved": "Card saved to your device. Attach it in WhatsApp."
+    "cardSaved": "Card saved to your device. Attach it in WhatsApp.",
+    "bonusCap": "League PuntPoints are paid for your best {{count}} leagues each week, and for one league win a week.",
+    "privacy": "Members of this league see your username and results."
   },
   "table": {
     "rank": "#",
@@ -69,7 +72,9 @@
     "correct": "Correct",
     "accuracy": "Accuracy",
     "points": "Points",
-    "building": "Building: {{count}} of {{min}} settled picks"
+    "building": "Building: {{count}} of {{min}} settled picks",
+    "exactResult": "Exact / Result",
+    "buildingScores": "Building: {{count}} of {{min}} settled scores"
   },
   "invite": {
     "metaTitle": "Join {{name}} on Puntr",
@@ -101,15 +106,23 @@
     "signin": "Sign in first.",
     "age": "Confirm you are 18 or over first.",
     "break": "Your account is on a break, so you can't start or join leagues right now.",
-    "limit": "You can be in up to 3 leagues at a time.",
-    "full": "This league is full.",
+    "limit": "You're in as many Mini-Leagues as you can be. Leave one to join or start another. Public leagues don't count.",
+    "full": "This league is full. Let your captain know.",
     "notFound": "That invite isn't valid.",
     "ai": "This league is for human members only.",
-    "captain": "Only the captain can do that."
+    "captain": "Only the captain can do that.",
+    "scoreClosed": "Simple score opens on Friday 8 January 2027.",
+    "competitions": "Choose 1 to 3 competitions for a Simple score league.",
+    "scoringLocked": "Scoring is locked once the league's first match has kicked off. Start a new league to use the other scoring.",
+    "kickedOff": "This match has kicked off, so its score is locked.",
+    "noScoreLeague": "None of your Simple score leagues covers this match.",
+    "captainLimit": "You already captain as many Mini-Leagues as you can. You can still join other leagues by invite link.",
+    "dailyCreate": "You've started 3 leagues in the last 24 hours. Please try again tomorrow.",
+    "dailyJoin": "You've joined 20 leagues in the last 24 hours. Please try again tomorrow."
   },
   "festive": {
     "title": "The Puntr Festive League",
-    "body": "Open to every Puntr member, 26 December to 7 January. Free, no prize. Join the league, make your picks and see where you rank against everyone.",
+    "body": "Open to every Puntr member, 26 December to 7 January. Free to play. Join the league, make your picks and see where you rank against everyone.",
     "members": "{{count}} members so far",
     "cta": "Join the Festive League",
     "promo": {
@@ -120,7 +133,7 @@
       "body": "Pick your matches, climb the table and see who reads the game best this festive season. Bring your mates: bigger leagues are more fun. {{from}} to {{to}}.",
       "open": "Open your leagues",
       "how": "How Mini-Leagues work",
-      "fine": "Free · No prizes · 18+ · T&Cs apply",
+      "fine": "Free to play · 18+ · T&Cs apply",
       "fineGiveaway": "Free to play · 18+ · T&Cs apply",
       "panel": "Live table preview",
       "membersIn": "members in",
@@ -128,7 +141,7 @@
       "scoring": "Scoring",
       "scoringValue": "3 pts + 1 upset",
       "size": "Private leagues",
-      "sizeValue": "Up to 30"
+      "sizeValue": "Up to 100"
     },
     "popup": {
       "body": "Join the public Festive League, {{from}} to {{to}}. Make your picks, climb the table and bring your mates.",
@@ -137,10 +150,10 @@
     },
     "ad": "Ad",
     "giveawayTag": "Monthly giveaway",
-    "giveawayTitle": "Win a Puntr-funded OTT voucher, up to {{cap}}, every month",
-    "giveawayBody": "Free entry for verified members. Bigger leagues earn more entries (up to 3). 18+ · T&Cs apply.",
+    "giveawayTitle": "Win a {{cap}} {{vouchers}} voucher every month",
+    "giveawayBody": "Funded by Puntr. The winner picks the voucher. Free entry for verified members. Bigger leagues earn more entries (up to 3). 18+ · T&Cs apply.",
     "giveawayCta": "See how entries work",
-    "giveawayLine": "Monthly giveaway: a Puntr-funded OTT voucher, up to {{cap}}. Free entry for verified members. 18+ · T&Cs apply.",
+    "giveawayLine": "Monthly giveaway: a Puntr-funded {{cap}} {{vouchers}} voucher, and the winner picks. Free entry for verified members. 18+ · T&Cs apply.",
     "join": {
       "kicker": "Festive League · Free to play",
       "title": {
@@ -168,7 +181,25 @@
     "tier3": "League of {{from}} or more",
     "entry1": "1 entry",
     "entryN": "{{count}} entries",
-    "rules": "Your best league counts, up to 3 entries. Free entry, 18+ only. Winners are drawn at random and witnessed. T&Cs apply."
+    "rules": "Your best league counts, up to 3 entries. Free entry, 18+ only. One winner a month is drawn at random and witnessed, and picks a {{cap}} {{vouchers}} voucher. T&Cs apply.",
+    "rulesLink": "Read the giveaway rules",
+    "retailer": {
+      "ott": "OTT",
+      "takealot": "Takealot",
+      "mrd": "Mr D"
+    },
+    "win": {
+      "tag": "You won",
+      "title": "You won the {{month}} giveaway",
+      "pick": "Pick your {{cap}} voucher. We send the code once you have picked.",
+      "chosen": "You picked a {{cap}} {{voucher}} voucher. Your code is on its way, usually within 2 working days.",
+      "sent": "Your {{cap}} {{voucher}} voucher code:",
+      "copy": "Copy code",
+      "copied": "Code copied",
+      "change": "You can change your pick until the code is sent.",
+      "terms": "Use it under the retailer's own terms. No cash value from Puntr. Keep the code private.",
+      "error": "That didn't save. Please try again."
+    }
   },
   "card": {
     "label": "Mini-League",
@@ -185,5 +216,88 @@
     "accuracy": "{{pct}}% accurate",
     "you": "You are #{{rank}} · {{points}} pts",
     "empty": "Nobody has ranked yet. Make 3 settled picks to appear here."
+  },
+  "offer": {
+    "kicker": "Festive League offer",
+    "title": "Refer 3 friends and unlock festive rewards",
+    "body": "Get {{target}} friends to join the Festive League through your link by {{ends}} and unlock a {{voucher}} voucher (OTT, Takealot or Mr D) plus {{months}} months of Puntr Pro, free.",
+    "progress": "{{count}} of {{target}} friends joined",
+    "progressLabel": "Friends who joined through your link",
+    "friends": "Counted so far: {{names}}",
+    "left_one": "{{count}} more friend to go. Share your personal link: only this link credits you.",
+    "left_other": "{{count}} more friends to go. Share your personal link: only this link credits you.",
+    "copy": "Copy my link",
+    "copied": "Your personal link is copied",
+    "whatsapp": "Share on WhatsApp",
+    "linkNote": "Friends count when they join the Festive League through this link, or sign up with your referral link and then join.",
+    "closed": "The offer closed before 3 friends joined. Thanks for spreading the word.",
+    "unlocked": "You've unlocked your rewards.",
+    "choose": "Pick your {{voucher}} voucher:",
+    "chosen": "You picked {{brand}}. You can change it until we send your code.",
+    "choiceSaved": "{{brand}} it is. We'll send your code after we check your referrals.",
+    "choiceError": "We couldn't save your choice. Please try again.",
+    "rewardDay": "We check every referral. Your voucher code and {{months}} months of Puntr Pro arrive on or before {{date}}.",
+    "proOn": "Puntr Pro is on until {{date}}.",
+    "sent": "Your {{brand}} voucher code:",
+    "rejected": "We couldn't verify enough referrals for this offer. If you think that's wrong, contact support@puntr.co.za.",
+    "terms": "One reward per member. Friends must be new to the Festive League, 18+, and still in the league when we check. Vouchers and Puntr Pro have no cash value. Puntr never takes bets.",
+    "voucher": {
+      "ott": "OTT",
+      "takealot": "Takealot",
+      "mrd": "Mr D"
+    }
+  },
+  "mode": {
+    "legend": "How will you score?",
+    "markets": "Puntr scoring",
+    "marketsBody": "Pick markets at real odds. 3 points a correct pick, +1 for an upset. Your picks also build your public record.",
+    "score": "Simple score",
+    "scoreBody": "Guess the score of each match. 3 for the exact score, 2 for the right result and goal difference, 1 for the right result. No odds needed.",
+    "competitions": "Which competitions? (choose 1 to 3)",
+    "competitionsHint": "Members fill in a score for every match in these competitions.",
+    "badge": "Simple score",
+    "badgeMarkets": "Puntr scoring",
+    "new": "New"
+  },
+  "scores": {
+    "tab": "Scores",
+    "leagueOnly": "Just for your league. Your public record only counts market picks.",
+    "locks": "Locks at kick-off",
+    "locked": "Locked",
+    "saved": "Saved",
+    "clear": "Clear",
+    "empty": "No matches in this league's competitions this week.",
+    "prev": "Previous week",
+    "next": "Next week",
+    "weekOf": "Week of {{date}}",
+    "others": "League scores",
+    "noOthers": "No one in the league entered a score for this match.",
+    "final": "Final {{home}}-{{away}}",
+    "points_one": "{{count}} pt",
+    "points_other": "{{count}} pts",
+    "notCounted": "Not counted: saved after kick-off",
+    "missed": "No score entered",
+    "home": "{{team}} goals",
+    "away": "{{team}} goals",
+    "increase": "Add a goal for {{team}}",
+    "decrease": "Take a goal off {{team}}",
+    "rules": "3 points for the exact score, 2 for the right result and goal difference, 1 for the right result. Full time after 90 minutes. Postponed and cancelled matches don't count. Rank from 3 settled scores. Other members' scores show after kick-off.",
+    "matchBox": "Your league score",
+    "matchBoxBody": "For {{leagues}}. You can change it until kick-off.",
+    "matchBoxCta": "All this week's scores",
+    "due_one": "{{count}} score to fill in for {{league}}",
+    "due_other": "{{count}} scores to fill in for {{league}}",
+    "dueCta": "Fill them in"
+  },
+  "settings": {
+    "title": "League scoring",
+    "body": "Captains can change how the league scores until its first match kicks off.",
+    "toScore": "Switch to Simple score",
+    "toMarkets": "Switch to Puntr scoring",
+    "locked": "Scoring is locked because the league's first match has kicked off. Start a new league to use the other scoring.",
+    "done": "Scoring updated"
+  },
+  "share": {
+    "scoreText": "Guess the scores with me on Puntr"
   }
 }

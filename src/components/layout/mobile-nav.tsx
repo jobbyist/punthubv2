@@ -1,9 +1,12 @@
 import { miniLeaguesIsNew } from "@/lib/mini-leagues-new";
+import { npiIsNew } from "@/lib/npi-new";
 import { useOnboardingQuiet } from "@/hooks/use-onboarding-quiet";
 import { PuntAiLink } from "@/components/punt-ai";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   BarChart3,
+  LayoutList,
+  Shirt,
   Bug,
   CalendarDays,
   Coins,
@@ -34,6 +37,8 @@ import {
   HeartHandshake,
   PenLine,
   Medal,
+  ArrowRightLeft,
+  BookOpen,
 } from "lucide-react";
 import {
   useCallback,
@@ -67,12 +72,15 @@ type FlyoutItem = {
     | "/results"
     | "/live-scores"
     | "/tables"
+    | "/teams"
+    | "/competitions"
     | "/leaderboards"
     | "/forum"
     | "/duels"
     | "/leagues"
     | "/tipster-support"
     | "/newsroom"
+    | "/no-punt-intended"
     | "/tools"
     | "/bookmakers"
     | "/puntpoints"
@@ -94,8 +102,19 @@ const flyoutGroups: Record<
       { key: "liveScores", to: "/live-scores", icon: Radio },
       { key: "results", to: "/results", icon: CheckCircle2 },
       { key: "tables", to: "/tables", icon: BarChart3 },
+      { key: "teams", to: "/teams", icon: Shirt },
+      { key: "leagueDirectory", to: "/competitions", icon: LayoutList },
     ],
-    match: ["/discover", "/fixtures", "/live-scores", "/results", "/tables", "/match"],
+    match: [
+      "/discover",
+      "/fixtures",
+      "/live-scores",
+      "/results",
+      "/tables",
+      "/match",
+      "/teams",
+      "/competitions",
+    ],
   },
   community: {
     icon: Users,
@@ -106,6 +125,7 @@ const flyoutGroups: Record<
       { key: "leagues", to: "/leagues", icon: Medal },
       { key: "tipsterSupport", to: "/tipster-support", icon: HeartHandshake },
       { key: "newsroom", to: "/newsroom", icon: Radio },
+      { key: "npi", to: "/no-punt-intended", icon: BookOpen },
     ],
     match: [
       "/leaderboards",
@@ -116,6 +136,7 @@ const flyoutGroups: Record<
       "/l",
       "/tipster-support",
       "/newsroom",
+      "/no-punt-intended",
       "/u",
     ],
   },
@@ -422,6 +443,16 @@ export function MobileNav() {
                 <NavLink
                   path={path}
                   onNavigate={close}
+                  to="/no-punt-intended"
+                  icon={BookOpen}
+                  label={t("primary.npi")}
+                  {...(npiIsNew()
+                    ? { badge: tc("badge.new"), badgeColor: "bg-primary text-primary-foreground" }
+                    : {})}
+                />
+                <NavLink
+                  path={path}
+                  onNavigate={close}
                   to="/tools"
                   icon={Wrench}
                   label={t("primary.tools")}
@@ -485,6 +516,24 @@ export function MobileNav() {
                 )}
               </div>
 
+              {/* Leagues and teams */}
+              <div className="mt-2 space-y-0.5 border-t border-border pt-3">
+                <NavLink
+                  path={path}
+                  onNavigate={close}
+                  to="/competitions"
+                  icon={LayoutList}
+                  label={t("mobile.tools.leagueDirectory")}
+                />
+                <NavLink
+                  path={path}
+                  onNavigate={close}
+                  to="/teams"
+                  icon={Shirt}
+                  label={t("mobile.tools.teams")}
+                />
+              </div>
+
               {/* Tools & services */}
               <div className="mt-2 space-y-0.5 border-t border-border pt-3">
                 {puntPicksOn && (
@@ -536,6 +585,13 @@ export function MobileNav() {
                   {...(miniLeaguesIsNew()
                     ? { badge: tc("badge.new"), badgeColor: "bg-primary text-primary-foreground" }
                     : {})}
+                />
+                <NavLink
+                  path={path}
+                  onNavigate={close}
+                  to="/pools"
+                  icon={ArrowRightLeft}
+                  label={t("mobile.tools.pools")}
                 />
                 <NavLink
                   path={path}
@@ -714,6 +770,11 @@ export function MobileNav() {
                         className={`size-5 shrink-0 ${active ? "text-primary" : "text-muted-foreground"}`}
                       />
                       <span className="flex-1 truncate">{t(`mobile.dock.flyout.${key}`)}</span>
+                      {key === "npi" && npiIsNew() && (
+                        <span className="bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
+                          {tc("badge.new")}
+                        </span>
+                      )}
                       <ChevronRight className="size-4 text-muted-foreground" />
                     </Link>
                   </li>

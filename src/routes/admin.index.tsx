@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { NpiAdminTab } from "@/components/admin/npi-admin";
 import { NpiWaitlistCard } from "@/components/admin/npi-waitlist-card";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -15,6 +16,7 @@ import { AffiliatesTab } from "@/components/admin/affiliates-admin";
 import { AnnualPassTab } from "@/components/admin/annual-pass-admin";
 import { CampaignsTab } from "@/components/admin/campaigns-admin";
 import { ComparisonsTab } from "@/components/admin/comparisons-admin";
+import { MobileAppsTab } from "@/components/admin/mobile-apps-admin";
 import { IdentityTab } from "@/components/admin/identity-admin";
 import { MembersTab } from "@/components/admin/members-admin";
 import { NewsroomTab } from "@/components/admin/newsroom-admin";
@@ -87,6 +89,7 @@ const TAB_GROUPS = [
     label: "Growth & partnerships",
     items: [
       "newsroom",
+      "npi",
       "campaigns",
       "marketing",
       "annualPass",
@@ -110,6 +113,7 @@ const TAB_GROUPS = [
       "logos",
       "translations",
       "documents",
+      "mobileApps",
     ],
   },
 ] as const;
@@ -271,6 +275,9 @@ function Admin() {
                   <TabsContent value="system" className="mt-0">
                     <SystemTab />
                   </TabsContent>
+                  <TabsContent value="npi" className="mt-0">
+                    <NpiAdminTab />
+                  </TabsContent>
                   <TabsContent value="newsroom" className="mt-0">
                     <NewsroomTab />
                   </TabsContent>
@@ -382,6 +389,9 @@ function Admin() {
                   </TabsContent>
                   <TabsContent value="comparisons" className="mt-0">
                     <ComparisonsTab />
+                  </TabsContent>
+                  <TabsContent value="mobileApps" className="mt-0">
+                    <MobileAppsTab />
                   </TabsContent>
                   <TabsContent value="growth" className="mt-0">
                     <GrowthTab />

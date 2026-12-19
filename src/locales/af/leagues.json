@@ -9,10 +9,10 @@
   "how": {
     "title": "Hoe Mini-Ligas werk",
     "s1": "Begin 'n liga en gee dit 'n naam: die kantoor, die varsity-span, die familiegroep.",
-    "s2": "Deel die uitnodigingskakel op WhatsApp. Maats sluit gratis aan, en jy kan in tot 3 ligas wees.",
+    "s2": "Deel die uitnodigingskakel op WhatsApp. Maats sluit gratis aan. Jy kan in tot {{count}} Mini-Ligas wees, met tot {{members}} lede elk.",
     "s3": "Maak jou gewone Puntr-voorspellings. Dit sluit by afskop en bly tot dan van jou liga versteek.",
     "s4": "Die ranglys word bygewerk na geverifieerde uitslae. Wie die wedstryd die beste lees, is bo.",
-    "scoring": "Telling: 3 punte vir elke korrekte voorspelling, plus 1 vir 'n verrassing ('n korrekte voorspelling teen 2.50 of hoër). Verkeerde voorspellings tel 0. Jy rangskik in 'n week sodra jy 3 afgehandelde voorspellings het. Mini-Ligas is gratis, het geen pryse en geen geld nie, en is net vir egte lede."
+    "scoring": "Telling: 3 punte vir elke korrekte voorspelling, plus 1 vir 'n verrassing ('n korrekte voorspelling teen 2.50 of hoër). Verkeerde voorspellings tel 0. Jy rangskik in 'n week sodra jy 3 afgehandelde voorspellings het. Mini-Ligas is gratis om te speel, behels geen geld nie en is net vir egte lede. Geverifieerde lede kan by die maandelikse geskenkbewys-weggee ingeskryf word."
   },
   "signedOut": {
     "title": "Teken in om 'n Mini-Liga te begin of by te sluit",
@@ -23,7 +23,8 @@
     "title": "Jou Mini-Ligas",
     "empty": "Nog geen Mini-Ligas nie",
     "emptyBody": "Begin een en stuur die skakel aan jou maats.",
-    "members": "{{count}} van {{max}} lede"
+    "members": "{{count}} van {{max}} lede",
+    "usage": "{{count}} van {{max}} Mini-Ligas"
   },
   "create": {
     "title": "Begin 'n Mini-Liga",
@@ -31,7 +32,7 @@
     "placeholder": "Vrydag Vyf-teen-vyf",
     "season": "Hoe lank loop dit?",
     "cta": "Skep liga",
-    "limit": "Jy kan in tot {{count}} ligas op 'n slag wees."
+    "limit": "Jy kan in tot {{count}} Mini-Ligas wees en tot {{captain}} as kaptein lei, met tot {{members}} lede elk. Openbare ligas tel nie."
   },
   "season": {
     "ongoing": "Deurlopend",
@@ -61,7 +62,9 @@
     "shareInviteCard": "Deel uitnodigingskaart",
     "shareStandingsCard": "Deel ranglyskaart",
     "cardBusy": "Berei kaart voor…",
-    "cardSaved": "Kaart op jou toestel gestoor. Heg dit in WhatsApp aan."
+    "cardSaved": "Kaart op jou toestel gestoor. Heg dit in WhatsApp aan.",
+    "bonusCap": "Liga-PuntPoints word elke week vir jou beste {{count}} ligas betaal, en vir een liga-oorwinning per week.",
+    "privacy": "Lede van hierdie liga sien jou gebruikersnaam en uitslae."
   },
   "table": {
     "rank": "#",
@@ -69,7 +72,9 @@
     "correct": "Korrek",
     "accuracy": "Akkuraatheid",
     "points": "Punte",
-    "building": "Besig om op te bou: {{count}} van {{min}} afgehandelde voorspellings"
+    "building": "Besig om op te bou: {{count}} van {{min}} afgehandelde voorspellings",
+    "exactResult": "Presies / Uitslag",
+    "buildingScores": "Bou op: {{count}} van {{min}} afgehandelde tellings"
   },
   "invite": {
     "metaTitle": "Sluit by {{name}} op Puntr aan",
@@ -101,15 +106,23 @@
     "signin": "Teken eers in.",
     "age": "Bevestig eers dat jy 18 of ouer is.",
     "break": "Jou rekening is op 'n blaaskans, so jy kan nou nie ligas begin of by een aansluit nie.",
-    "limit": "Jy kan in tot 3 ligas op 'n slag wees.",
-    "full": "Hierdie liga is vol.",
+    "limit": "Jy is in soveel Mini-Ligas as wat jy kan wees. Verlaat een om by 'n ander aan te sluit of een te begin. Openbare ligas tel nie.",
+    "full": "Hierdie liga is vol. Laat jou kaptein weet.",
     "notFound": "Daardie uitnodiging is nie geldig nie.",
     "ai": "Hierdie liga is net vir menslike lede.",
-    "captain": "Net die kaptein kan dit doen."
+    "captain": "Net die kaptein kan dit doen.",
+    "scoreClosed": "Eenvoudige telling begin op Vrydag 8 Januarie 2027.",
+    "competitions": "Kies 1 tot 3 kompetisies vir 'n Eenvoudige telling-liga.",
+    "scoringLocked": "Die telling is gesluit sodra die liga se eerste wedstryd begin het. Begin 'n nuwe liga om die ander telling te gebruik.",
+    "kickedOff": "Hierdie wedstryd het begin, so die telling is gesluit.",
+    "noScoreLeague": "Nie een van jou Eenvoudige telling-ligas dek hierdie wedstryd nie.",
+    "captainLimit": "Jy is reeds kaptein van soveel Mini-Ligas as wat jy kan wees. Jy kan steeds met 'n uitnodigingskakel by ander ligas aansluit.",
+    "dailyCreate": "Jy het in die afgelope 24 uur 3 ligas begin. Probeer asseblief môre weer.",
+    "dailyJoin": "Jy het in die afgelope 24 uur by 20 ligas aangesluit. Probeer asseblief môre weer."
   },
   "festive": {
     "title": "Die Puntr-Feesliga",
-    "body": "Oop vir elke Puntr-lid, 26 Desember tot 7 Januarie. Gratis, geen prys nie. Sluit by die liga aan, maak jou keuses en kyk waar jy teenoor almal staan.",
+    "body": "Oop vir elke Puntr-lid, 26 Desember tot 7 Januarie. Gratis om te speel. Sluit by die liga aan, maak jou keuses en kyk waar jy teenoor almal staan.",
     "members": "{{count}} lede tot dusver",
     "cta": "Sluit by die Feesliga aan",
     "promo": {
@@ -120,7 +133,7 @@
       "body": "Kies jou wedstryde, klim teen die tabel op en kyk wie die spel die beste lees hierdie feesseisoen. Bring jou maats: groter ligas is lekkerder. {{from}} tot {{to}}.",
       "open": "Maak jou ligas oop",
       "how": "Hoe Mini-Ligas werk",
-      "fine": "Gratis · Geen pryse nie · 18+ · Bepalings geld",
+      "fine": "Gratis om te speel · 18+ · Bepalings geld",
       "fineGiveaway": "Gratis om te speel · 18+ · Bepalings geld",
       "panel": "Regstreekse tabelvoorskou",
       "membersIn": "lede binne",
@@ -128,7 +141,7 @@
       "scoring": "Telling",
       "scoringValue": "3 punte + 1 verrassing",
       "size": "Private ligas",
-      "sizeValue": "Tot 30"
+      "sizeValue": "Tot 100"
     },
     "popup": {
       "body": "Sluit by die openbare Feesliga aan, {{from}} tot {{to}}. Maak jou keuses, klim teen die tabel op en bring jou maats.",
@@ -137,10 +150,10 @@
     },
     "ad": "Advertensie",
     "giveawayTag": "Maandelikse weggee",
-    "giveawayTitle": "Wen 'n Puntr-gefinansierde OTT-geskenkbewys, tot {{cap}}, elke maand",
-    "giveawayBody": "Gratis inskrywing vir geverifieerde lede. Groter ligas verdien meer inskrywings (tot 3). 18+ · Bepalings geld.",
+    "giveawayTitle": "Wen elke maand 'n {{vouchers}}-geskenkbewys van {{cap}}",
+    "giveawayBody": "Deur Puntr gefinansier. Die wenner kies die geskenkbewys. Gratis inskrywing vir geverifieerde lede. Groter ligas verdien meer inskrywings (tot 3). 18+ · Bepalings geld.",
     "giveawayCta": "Sien hoe inskrywings werk",
-    "giveawayLine": "Maandelikse weggee: 'n Puntr-gefinansierde OTT-geskenkbewys, tot {{cap}}. Gratis inskrywing vir geverifieerde lede. 18+ · Bepalings geld.",
+    "giveawayLine": "Maandelikse weggee: 'n Puntr-gefinansierde {{vouchers}}-geskenkbewys van {{cap}}, en die wenner kies. Gratis inskrywing vir geverifieerde lede. 18+ · Bepalings geld.",
     "join": {
       "kicker": "Fees-liga · Gratis om te speel",
       "title": {
@@ -168,7 +181,25 @@
     "tier3": "Liga van {{from}} of meer",
     "entry1": "1 inskrywing",
     "entryN": "{{count}} inskrywings",
-    "rules": "Jou beste liga tel, tot 3 inskrywings. Gratis inskrywing, net 18+. Wenners word lukraak getrek en bygewoon. Bepalings geld."
+    "rules": "Jou beste liga tel, tot 3 inskrywings. Gratis inskrywing, net 18+. Een wenner per maand word lukraak getrek en bygewoon, en kies 'n {{vouchers}}-geskenkbewys van {{cap}}. Bepalings geld.",
+    "rulesLink": "Lees die weggee-reëls",
+    "retailer": {
+      "ott": "OTT",
+      "takealot": "Takealot",
+      "mrd": "Mr D"
+    },
+    "win": {
+      "tag": "Jy het gewen",
+      "title": "Jy het die {{month}}-weggee gewen",
+      "pick": "Kies jou geskenkbewys van {{cap}}. Ons stuur die kode sodra jy gekies het.",
+      "chosen": "Jy het 'n {{voucher}}-geskenkbewys van {{cap}} gekies. Jou kode is op pad, gewoonlik binne 2 werksdae.",
+      "sent": "Jou {{voucher}}-geskenkbewys van {{cap}}, kode:",
+      "copy": "Kopieer kode",
+      "copied": "Kode gekopieer",
+      "change": "Jy kan jou keuse verander totdat die kode gestuur is.",
+      "terms": "Gebruik dit volgens die handelaar se eie bepalings. Geen kontantwaarde van Puntr nie. Hou die kode privaat.",
+      "error": "Dit is nie gestoor nie. Probeer asseblief weer."
+    }
   },
   "card": {
     "label": "Mini-Liga",
@@ -185,5 +216,88 @@
     "accuracy": "{{pct}}% akkuraat",
     "you": "Jy is #{{rank}} · {{points}} pte",
     "empty": "Niemand is nog gerangskik nie. Maak 3 afgehandelde voorspellings om hier te verskyn."
+  },
+  "offer": {
+    "kicker": "Feesliga-aanbod",
+    "title": "Verwys 3 vriende en ontsluit feesbelonings",
+    "body": "Kry {{target}} vriende om teen {{ends}} deur jou skakel by die Feesliga aan te sluit en ontsluit 'n {{voucher}}-koopbewys (OTT, Takealot of Mr D) plus {{months}} maande Puntr Pro, gratis.",
+    "progress": "{{count}} van {{target}} vriende het aangesluit",
+    "progressLabel": "Vriende wat deur jou skakel aangesluit het",
+    "friends": "Tot dusver getel: {{names}}",
+    "left_one": "Nog {{count}} vriend oor. Deel jou persoonlike skakel: net hierdie skakel tel vir jou.",
+    "left_other": "Nog {{count}} vriende oor. Deel jou persoonlike skakel: net hierdie skakel tel vir jou.",
+    "copy": "Kopieer my skakel",
+    "copied": "Jou persoonlike skakel is gekopieer",
+    "whatsapp": "Deel op WhatsApp",
+    "linkNote": "Vriende tel wanneer hulle deur hierdie skakel by die Feesliga aansluit, of met jou verwysingskakel registreer en dan aansluit.",
+    "closed": "Die aanbod het gesluit voordat 3 vriende aangesluit het. Dankie dat jy die woord versprei het.",
+    "unlocked": "Jy het jou belonings ontsluit.",
+    "choose": "Kies jou {{voucher}}-koopbewys:",
+    "chosen": "Jy het {{brand}} gekies. Jy kan dit verander totdat ons jou kode stuur.",
+    "choiceSaved": "{{brand}} dit is. Ons stuur jou kode nadat ons jou verwysings nagegaan het.",
+    "choiceError": "Ons kon nie jou keuse stoor nie. Probeer asseblief weer.",
+    "rewardDay": "Ons gaan elke verwysing na. Jou koopbewyskode en {{months}} maande Puntr Pro kom op of voor {{date}}.",
+    "proOn": "Puntr Pro is aan tot {{date}}.",
+    "sent": "Jou {{brand}}-koopbewyskode:",
+    "rejected": "Ons kon nie genoeg verwysings vir hierdie aanbod bevestig nie. As jy dink dis verkeerd, kontak support@puntr.co.za.",
+    "terms": "Een beloning per lid. Vriende moet nuut in die Feesliga wees, 18+, en nog in die liga wees wanneer ons nagaan. Koopbewyse en Puntr Pro het geen kontantwaarde nie. Puntr neem nooit weddenskappe nie.",
+    "voucher": {
+      "ott": "OTT",
+      "takealot": "Takealot",
+      "mrd": "Mr D"
+    }
+  },
+  "mode": {
+    "legend": "Hoe sal julle punte tel?",
+    "markets": "Puntr-telling",
+    "marketsBody": "Kies markte teen regte pryse. 3 punte vir 'n regte keuse, +1 vir 'n verrassing. Jou keuses bou ook jou openbare rekord.",
+    "score": "Eenvoudige telling",
+    "scoreBody": "Raai die telling van elke wedstryd. 3 vir die presiese telling, 2 vir die regte uitslag en doelverskil, 1 vir die regte uitslag. Geen pryse nodig nie.",
+    "competitions": "Watter kompetisies? (kies 1 tot 3)",
+    "competitionsHint": "Lede vul 'n telling in vir elke wedstryd in hierdie kompetisies.",
+    "badge": "Eenvoudige telling",
+    "badgeMarkets": "Puntr-telling",
+    "new": "Nuut"
+  },
+  "scores": {
+    "tab": "Tellings",
+    "leagueOnly": "Net vir jou liga. Jou openbare rekord tel net markkeuses.",
+    "locks": "Sluit by die afskop",
+    "locked": "Gesluit",
+    "saved": "Gestoor",
+    "clear": "Vee uit",
+    "empty": "Geen wedstryde in hierdie liga se kompetisies hierdie week nie.",
+    "prev": "Vorige week",
+    "next": "Volgende week",
+    "weekOf": "Week van {{date}}",
+    "others": "Liga-tellings",
+    "noOthers": "Niemand in die liga het 'n telling vir hierdie wedstryd ingevul nie.",
+    "final": "Eindtelling {{home}}-{{away}}",
+    "points_one": "{{count}} punt",
+    "points_other": "{{count}} punte",
+    "notCounted": "Tel nie: gestoor na die afskop",
+    "missed": "Geen telling ingevul nie",
+    "home": "{{team}} se doele",
+    "away": "{{team}} se doele",
+    "increase": "Voeg 'n doel by vir {{team}}",
+    "decrease": "Haal 'n doel af vir {{team}}",
+    "rules": "3 punte vir die presiese telling, 2 vir die regte uitslag en doelverskil, 1 vir die regte uitslag. Volle tyd na 90 minute. Uitgestelde en gekanselleerde wedstryde tel nie. Jy word gerangskik vanaf 3 afgehandelde tellings. Ander lede se tellings wys na die afskop.",
+    "matchBox": "Jou liga-telling",
+    "matchBoxBody": "Vir {{leagues}}. Jy kan dit tot die afskop verander.",
+    "matchBoxCta": "Al hierdie week se tellings",
+    "due_one": "{{count}} telling om in te vul vir {{league}}",
+    "due_other": "{{count}} tellings om in te vul vir {{league}}",
+    "dueCta": "Vul hulle in"
+  },
+  "settings": {
+    "title": "Liga-telling",
+    "body": "Kapteins kan verander hoe die liga punte tel totdat die eerste wedstryd begin.",
+    "toScore": "Skakel oor na Eenvoudige telling",
+    "toMarkets": "Skakel oor na Puntr-telling",
+    "locked": "Die telling is gesluit omdat die liga se eerste wedstryd begin het. Begin 'n nuwe liga om die ander telling te gebruik.",
+    "done": "Telling bygewerk"
+  },
+  "share": {
+    "scoreText": "Raai die tellings saam met my op Puntr"
   }
 }

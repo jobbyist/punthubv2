@@ -1,6 +1,6 @@
 /**
  * Afrikaans translation of /privacy. The English route file is the version that applies; keep this in step with
- * it (Admin > Translations marks the review stale when either file changes). Version shown: 2026-11-27-r23.
+ * it (Admin > Translations marks the review stale when either file changes). Version shown: 2026-12-19-google-ads.
  */
 import { Link } from "@tanstack/react-router";
 
@@ -85,6 +85,18 @@ const PURPOSES: [string, string, string, string][] = [
     "Die ligas wat jy begin of by aansluit, jou rol (kaptein of lid), wanneer jy aangesluit of verlaat het, en die uitnodigingskakel waardeur jy aangesluit het, met enige openbare veldtogmerkers (UTM) op daardie skakel. Ligamaats sien jou gebruikersnaam, avatar, aantal korrekte voorspellings, akkuraatheid en ligapunte sodra voorspellings afgehandel is; jou voorspellings bly tot afskop van jou liga versteek",
     "Kontrak (om die liga te verskaf wat jy kies om by aan te sluit of te begin)",
     "Terwyl jou rekening oop is en die liga bestaan. Jy kan enige tyd 'n liga verlaat, en 'n kaptein kan die uitnodigingskakel vervang; by skrapping word jou lidmaatskappe verwyder [attorney review]",
+  ],
+  [
+    "Tellingraaiskote in Eenvoudige telling-ligas (vanaf 8 Januarie 2027)",
+    "In 'n Eenvoudige telling-Mini-Liga, die telling wat jy vir elke wedstryd raai en wanneer jy dit gestoor of verander het. Net jy sien jou raaiskote voor afskop; jou liga sien hulle, met die punte wat hulle behaal het, ná afskop. Hulle word nooit by jou openbare voorspellings of profiel gevoeg nie",
+    "Kontrak (om die liga te verskaf wat jy kies om by aan te sluit of te begin)",
+    "Terwyl jou rekening oop is. Jy kan 'n raaiskoot tot afskop verander of uitvee; by skrapping word jou raaiskote geskrap. Raaiskote is by jou data-uitvoer ingesluit [attorney review]",
+  ],
+  [
+    "'n Poel na 'n Mini-Liga skuif (vanaf 19 Desember 2026)",
+    "Vir die kaptein: die soort plek waar die poel voorheen geloop het (soos \"WhatsApp-groep of sigblad\"; nooit 'n skakel, naam, ledelys of ID van 'n ander platform nie), die grootte wat jy verwag en wanneer dit geskuif het. Vir mense wat aansluit: die liga se uitnodigingskode word tot 24 uur op jou toestel gehou sodat jy by die liga gevoeg word wanneer registrasie klaar is, en jou aansluiting word aangeteken as van 'n geskuifde poel. Geen kontakte word opgelaai of ingesamel nie",
+    "Kontrak (om die liga te verskaf wat jy kies om te begin of by aan te sluit)",
+    "Terwyl die liga bestaan; die uitnodigingskode op jou toestel word uitgevee sodra jy aansluit of ná 24 uur [attorney review]",
   ],
   [
     "Openbare ligas, soos die PSL-Seisoenliga (vanaf 19 Desember 2026)",
@@ -184,6 +196,12 @@ const PURPOSES: [string, string, string, string][] = [
     "Terwyl jou rekening oop is; sonder jou naam gehou nadat jy dit geskrap het [attorney review]",
   ],
   [
+    "Maandelikse Mini-Liga-weggee",
+    "Of jy kwalifiseer, uitgewerk uit jou ligakeuses, ligagrootte en identiteitskontrole-uitslag; jou aantal inskrywings; die momentopname van inskrywings en die getuie se naam wat met elke trekking gehou word; en, as jy wen, die geskenkbewys wat jy gekies het en die kode wat ons jou stuur",
+    "Regmatige belang: om die gratis weggee regverdig te bestuur en rekord van die trekking te hou [attorney review]",
+    "Trekkingsrekords vir 3 jaar ná die trekking [attorney review]",
+  ],
+  [
     "Ambassadeurverwysings",
     "Wanneer jy 'n ambassadeur se skakel oopmaak: die tyd, landingsbladsy en, slegs as jy Ontledings aanvaar, 'n ewekansige blaaier-ID. As jy daarna 'n rekening skep: watter ambassadeur jou verwys het (deur hul skakel of 'n afslagkode wat jy by Pro-betaalpunt invoer), die kode, die verlaagde bedrag, of jy 'n keuse geplaas het, en jou kwalifiserende betalingsbedrae wat gebruik word om kommissie te bereken. Die ambassadeur sien 'n verwysing, datums, statusse en bedrae, nooit jou naam, e-pos of betaalbesonderhede nie",
     "Regmatige belang: krediet aan die ambassadeur wie se skakel jy gebruik het [attorney review]",
@@ -197,7 +215,7 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Uitnodigings",
-    "'n Verwysingskode wat 'n nuwe lid koppel aan die lid wat hulle uitgenooi het, en of die nuwe lid 'n eerste keuse geplaas het",
+    "'n Verwysingskode wat 'n nuwe lid koppel aan die lid wat hulle uitgenooi het, en of die nuwe lid 'n eerste keuse geplaas het. Wanneer jy deur 'n lid se persoonlike skakel by 'n liga aansluit, wie se skakel jy gebruik het. As jy aan 'n verwysingsaanbod deelneem: die vriende wat aan jou toegeskryf word (hul gebruikersname en aansluitdatums, wat personeel nagaan), die koopbewys wat jy gekies het, en die koopbewyskode wat ons jou stuur",
     "Jou versoek (deur 'n uitnodigingskakel te gebruik)",
     "Terwyl jou rekening oop is",
   ],
@@ -206,6 +224,24 @@ const PURPOSES: [string, string, string, string][] = [
     "E-posadres en die tyd waarop jy ingestem het",
     "Jou uitdruklike versoek",
     "Tot die een Vol. 1-e-pos gestuur is, dan tot 30 dae; nooit later as 31 Maart 2027 as dit nie gestuur word nie; skrapping op versoek",
+  ],
+  [
+    "NO PUNT INTENDED.-tydskrif: PDF-aflaai en e-posse oor nuwe uitgawes",
+    "E-posadres, watter uitgawe jy afgelaai het, wanneer, en of jy die aparte, opsionele blokkie gemerk het om 'n e-pos te kry wanneer 'n nuwe uitgawe uit is (met die weergawe van die privaatheidskennisgewing wat gewys is). As jy aangemeld is, word jou e-posadres vir jou ingevul maar nie aan jou rekening gekoppel nie. Die PDF word gestuur deur 'n skakel wat ná 10 minute verval. \"Luister hierna\" gebruik jou eie toestel se stem, so die teks verlaat nooit jou toestel nie; as 'n uitgawe 'n opgeneemde voorlesing het, speel dit vanaf Puntr",
+    "Jou versoek (die aflaai); jou toestemming (e-posse oor nuwe uitgawes, by verstek af; trek dit enige tyd terug deur ons te kontak of met die uitteken-skakel in enige sodanige e-pos)",
+    "Aflaairekord 90 dae; die keuse oor nuwe uitgawes tot 12 maande vanaf wanneer jy dit gegee het, of tot jy dit terugtrek; skrapping op versoek",
+  ],
+  [
+    "NO PUNT INTENDED.-e-poslys",
+    "E-posadres, die blokkie wat jy gemerk het ('n e-pos wanneer 'n nuwe uitgawe uit is, en apart, as jy dit merk, Puntr-nuus en -aanbiedinge), waar jy ingeteken het ('n uitgawe, die tydskrifblad of die PDF-vorm), die eerste uitgawe, die tyd en die weergawe van die privaatheidskennisgewing wat gewys is. Jy bevestig dat jy 18 of ouer is. Aangemelde lede skakel Puntr-e-posse eerder aan deur hul eie rekeningtoestemming, aangeteken as van die tydskrif",
+    "Jou toestemming (albei blokkies begin ongemerk; trek dit enige tyd terug met die uitteken-skakel in enige e-pos, in Rekeningprivaatheid, of deur ons te kontak)",
+    "Tot jy dit terugtrek; skrapping op versoek [attorney review]",
+  ],
+  [
+    "NO PUNT INTENDED.-kommentaar en reaksies",
+    "Jou kommentaar of reaksie, die uitgawe, die tyd, en jou openbare gebruikersnaam of vertoonnaam daarby. Admins kan 'n kommentaar versteek of verwyder",
+    "Jou versoek (deur dit te plaas) en ons regmatige belang om die gemeenskap te modereer",
+    "Tot jy dit of jou rekening skrap; verwyderde kommentaar tot 12 maande vir moderasierekords [attorney review]",
   ],
   [
     "Ontledings",
@@ -262,7 +298,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-public-leagues).
+          <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-npi-subscribe).
           Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 
@@ -427,7 +463,9 @@ export function PrivacyAf() {
             terug), en Resend (transaksionele e-pos, insluitend Handelsmerkambassadeur-aansoeke aan
             partners@puntr.co.za). Ons kan sommige e-posse deur Brevo ('n e-posverskaffer) in plaas
             van Resend stuur; die verskaffer wat 'n e-pos stuur, ontvang jou e-posadres, die naam in
-            die aanhef en die inhoud van daardie e-pos. Ozow is 'n beplande toekomstige betaalopsie;
+            die aanhef en die inhoud van daardie e-pos. Google AdSense is &apos;n beplande
+            advertensieverskaffer; dit is nog nie aangeskakel nie (sien afdeling 10). Ozow is 'n
+            beplande toekomstige betaalopsie;
             dit is nog nie geïntegreer nie en ontvang tans geen persoonlike of betalingsinligting
             deur Puntr nie. Ons sal hierdie kennisgewing bywerk voordat dit geaktiveer word. Ons kry
             ook wedstryde en uitslae van 'n sportdataverskaffer; geen persoonlike inligting word
@@ -539,7 +577,7 @@ export function PrivacyAf() {
 
         <section>
           <h2 className="mb-2 text-xl font-semibold text-foreground">
-            10. Koekies, blaaierberging en geaffilieerde skakels
+            10. Koekies, blaaierberging, geaffilieerde skakels en advertensies
           </h2>
           <p>
             Slegs wat nodig is om Puntr te laat werk, word gebruik totdat jy tot meer instem. Sien{" "}
@@ -551,6 +589,35 @@ export function PrivacyAf() {
               openbaarmaking oor geaffilieerde skakels
             </Link>
             .
+          </p>
+          <p className="mt-3">
+            <strong>Advertensies deur Google.</strong> Ons beplan om advertensies wat Google AdSense
+            bedien op sommige redaksionele bladsye te wys (die Nuuskamer, ligatabelle, en span- en
+            ligabladsye). Hierdie advertensies is nog nie aangeskakel nie. Voordat hulle aangeskakel
+            word, voeg ons &apos;n &quot;Advertensies&quot;-keuse by Privaatheidskeuses, en
+            Google se advertensiekode laai eers in jou blaaier nadat jy dit aanskakel. Tot dan, of as
+            jy dit afgeskakel laat, wys Puntr jou nie Google-advertensies nie en laat Puntr Google
+            nie toe om advertensiekoekies deur Puntr te stel nie. Wanneer dit aan is, kan derde
+            partye, insluitend Google, koekies in jou blaaier plaas en lees (of soortgelyke
+            identifiseerders en webbakens gebruik) om advertensies te wys, te beperk hoe gereeld jy
+            dieselfde advertensie sien, advertensies te meet en bedrog te voorkom. Google kan jou
+            besoeke aan Puntr en ander webwerwe gebruik om jou advertensies volgens jou belangstellings
+            te wys. Google gebruik hierdie inligting onder sy eie privaatheidsbeleid; sien hoe
+            Google inligting gebruik van werwe wat sy dienste gebruik by{" "}
+            <a className="underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">
+              policies.google.com/technologies/partner-sites
+            </a>. Jy kan
+            gepersonaliseerde advertensies van Google afskakel by{" "}
+            <a className="underline" href="https://adssettings.google.com" target="_blank" rel="noreferrer">
+              adssettings.google.com
+            </a>, en gepersonaliseerde advertensies van ander
+            advertensiemaatskappye by{" "}
+            <a className="underline" href="https://www.aboutads.info" target="_blank" rel="noreferrer">
+              www.aboutads.info
+            </a>. Puntr Pro-lede sal nie hierdie
+            advertensies sien nie, en bladsye met Google-advertensies sal nie bookmaker-advertensies
+            hê nie. Ons gee nie jou naam, e-posadres of rekeningbesonderhede aan Google nie.
+            [attorney review]
           </p>
         </section>
 

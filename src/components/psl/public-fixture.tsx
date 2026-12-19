@@ -1,13 +1,17 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
+import { PslHubBanner } from "@/components/competitions/psl-hub-banner";
+import { PslPreviewCard } from "@/components/competitions/psl-preview";
 import { AppShell } from "@/components/layout/app-shell";
 import { CompetitionBadge } from "@/components/match/competition-badge";
 import { NotPlayedNote } from "@/components/match/not-played-note";
 import { PslFlagBadges } from "@/components/psl/flag-badges";
 import { RgNotice } from "@/components/rg-notice";
 import { TeamLogo } from "@/components/team-logo";
+import { PSL_NAME } from "@/lib/competitions/directory";
 import { formatDate, formatTime } from "@/lib/format";
+import type { PslPreview } from "@/lib/competitions/psl-previews.functions";
 import type { PublicSplit } from "@/lib/psl/community-split";
 import type { UpcomingFixture } from "@/lib/fixtures";
 
@@ -18,9 +22,11 @@ import type { UpcomingFixture } from "@/lib/fixtures";
 export function PublicFixture({
   fixture,
   split,
+  preview = null,
 }: {
   fixture: UpcomingFixture;
   split: PublicSplit | null;
+  preview?: PslPreview | null;
 }) {
   const { t } = useTranslation("match");
   const { t: tc } = useTranslation("common");
@@ -111,6 +117,14 @@ export function PublicFixture({
           <p className="mt-2 text-sm text-muted-foreground">{t("public.splitPending")}</p>
         )}
       </section>
+
+      {/* The free PUNT AI preview is public on Betway Premiership matches, so visitors and search engines see it. */}
+      {fixture.sport === "soccer" && fixture.competition === PSL_NAME && (
+        <>
+          <PslPreviewCard fixtureId={fixture.id} initial={preview} className="mt-6" />
+          <PslHubBanner placement="match" className="mt-6" />
+        </>
+      )}
 
       <section className="mt-6 flex flex-wrap items-center gap-3">
         <Link

@@ -38,6 +38,12 @@ export type GrowthMetrics = {
   members: number;
   wap_last_week: number;
   wap_this_week: number;
+  /** Same as wap_*_week, counting Simple score league guesses as picks (owner decision 4, 19 Dec 2026). */
+  wap_last_week_incl_scores?: number;
+  wap_this_week_incl_scores?: number;
+  leagues_score_mode?: number;
+  score_picks_7d?: number;
+  score_pickers_7d?: number;
   leagues_created: number;
   leagues_active: number;
   league_members: number;

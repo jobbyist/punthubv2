@@ -8,7 +8,9 @@ import { trackEvent } from "@/lib/analytics";
 import { isInLeague } from "@/lib/festive-campaign";
 import { fetchLeaguePreview, joinLeague } from "@/lib/leagues-data";
 import { needsOnboardingFavourites } from "@/lib/onboarding";
+import { forgetPendingLeague } from "@/lib/pool-move";
 import { saveFavourites } from "@/lib/preferences";
+import { forgetRef, storedRef } from "@/lib/ref-store";
 
 /**
  * Sign-up step for members who arrived from a league invite (/join?next=/l/CODE), for example from a Meta ad for
@@ -44,9 +46,12 @@ export function LeagueStep({
         ]);
         // Count a join only when one happens, so league_joined stays a true activation signal.
         if (!already) {
-          await joinLeague(code);
+          await joinLeague(code, storedRef());
           trackEvent("league_joined", { via: "signup" });
         }
+        // Joined (or already in): the sign-up's own "join the pending league" step must not run a second time.
+        forgetPendingLeague();
+        forgetRef();
         if (await needsOnboardingFavourites(user.id, user.created_at))
           await saveFavourites(profile.id, { sports: ["soccer"], competitions: [] });
         trackEvent("onboarding_step", {

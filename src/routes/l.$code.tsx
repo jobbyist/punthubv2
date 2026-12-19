@@ -1,9 +1,10 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { EmptyState } from "@/components/empty-state";
+import { ReferralOfferCard } from "@/components/growth/referral-offer-card";
 import { AppShell } from "@/components/layout/app-shell";
 import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
@@ -19,11 +20,18 @@ import {
   fetchLeaguePreview,
   joinLeague,
   leagueErrorKey,
+  trackLeagueLimitHit,
   LEAGUE_CODE,
   type LeaguePreview,
 } from "@/lib/leagues-data";
+import { forgetPendingLeague, pendingLeague, rememberPendingLeague } from "@/lib/pool-move";
+import { forgetRef, rememberRef, storedRef } from "@/lib/ref-store";
 
 export const Route = createFileRoute("/l/$code")({
+  validateSearch: (search: Record<string, unknown>): { ref?: string } => {
+    const ref = typeof search["ref"] === "string" ? search["ref"].trim().slice(0, 32) : "";
+    return /^[A-Za-z0-9_-]{4,32}$/.test(ref) ? { ref } : {};
+  },
   loader: async ({ params }) => {
     const code = params.code.toUpperCase();
     if (!LEAGUE_CODE.test(code)) throw notFound();
@@ -50,6 +58,23 @@ export const Route = createFileRoute("/l/$code")({
         { name: "description", content: description },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
+        // The pool's own card as the WhatsApp link preview (see /api/og/league/$code).
+        ...(loaderData
+          ? [
+              {
+                property: "og:image",
+                content: `https://puntr.co.za/api/og/league/${loaderData.code}`,
+              },
+              { property: "og:image:width", content: "1200" },
+              { property: "og:image:height", content: "630" },
+              { property: "og:image:alt", content: title },
+              { name: "twitter:card", content: "summary_large_image" },
+              {
+                name: "twitter:image",
+                content: `https://puntr.co.za/api/og/league/${loaderData.code}`,
+              },
+            ]
+          : []),
         { name: "robots", content: "noindex" },
       ],
     };
@@ -78,34 +103,69 @@ function InviteMissing() {
 
 function Invite() {
   const { t } = useTranslation("leagues");
+  const { t: tp } = useTranslation("pools");
   const { code, preview, isFestive } = Route.useLoaderData() as {
     code: string;
     preview: LeaguePreview;
     isFestive: boolean;
   };
-  const { user } = useSession();
+  const { user, profile } = useSession();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
+  const { ref } = Route.useSearch();
+  const autoTried = useRef(false);
+  const moved = preview.moved === true;
 
-  async function join() {
+  // A member's personal link carries their referral code: keep it through sign-up so the join credits them.
+  useEffect(() => {
+    if (ref) rememberRef(ref);
+  }, [ref]);
+
+  useEffect(() => {
+    if (moved) {
+      trackEvent("pool_invite_viewed", {
+        source: preview.origin ?? "other",
+        authenticated: Boolean(user),
+      });
+    }
+    // Once per page view.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [moved]);
+
+  async function join(method: "tap" | "auto") {
     setBusy(true);
     try {
-      const id = await joinLeague(code);
+      const id = await joinLeague(code, ref ?? storedRef());
+      forgetRef();
+      forgetPendingLeague();
       trackEvent("league_joined", { via: "invite_link" });
+      if (moved) trackEvent("pool_invite_joined", { method, source: preview.origin ?? "other" });
       void navigate({ to: "/leagues/$leagueId", params: { leagueId: id } });
     } catch (err) {
-      toast.error(t(`errors.${leagueErrorKey(err instanceof Error ? err.message : "")}`));
+      forgetPendingLeague();
+      const key = leagueErrorKey(err instanceof Error ? err.message : "");
+      trackLeagueLimitHit(key, "join");
+      toast.error(t(`errors.${key}`));
     } finally {
       setBusy(false);
     }
   }
+
+  // A member who tapped "Sign up to join" here and signed in comes back to this page: join without a second tap.
+  useEffect(() => {
+    if (autoTried.current || !user || !profile) return;
+    if (pendingLeague() !== code) return;
+    autoTried.current = true;
+    void join("auto");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user, profile, code]);
 
   return (
     <AppShell>
       <section className="relative isolate mx-auto max-w-xl overflow-hidden rounded-[2rem] [clip-path:inset(0_round_2rem)] transform-gpu bg-[#0c100d] p-6 text-center text-white sm:p-10">
         <div className="pointer-events-none absolute -right-16 -top-20 -z-10 size-64 rounded-full bg-[#16A34A]/20 blur-3xl" />
         <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#4ADE80]">
-          {isFestive ? t("invite.festive.kicker") : t("invite.kicker")}
+          {isFestive ? t("invite.festive.kicker") : moved ? tp("invite.kicker") : t("invite.kicker")}
         </p>
         <h1 className="mt-3 font-display text-4xl font-black leading-[.95] tracking-[-.04em] text-white sm:text-5xl">
           {preview.name}
@@ -133,25 +193,40 @@ function Invite() {
         ) : (
           <>
             <p className="mt-3 text-sm text-white/70">
-              {t("invite.sub", { captain: preview.captain, count: preview.members })}
+              {moved && preview.expected
+                ? tp("invite.sub", {
+                    captain: preview.captain,
+                    count: preview.members,
+                    expected: preview.expected,
+                  })
+                : t("invite.sub", { captain: preview.captain, count: preview.members })}
             </p>
-            <p className="mt-4 text-sm text-white/70">{t("invite.promise")}</p>
+            <p className="mt-4 text-sm text-white/70">
+              {moved ? tp("invite.promise") : t("invite.promise")}
+            </p>
           </>
         )}
         <div className="mt-6">
           {user ? (
-            <Button onClick={() => void join()} disabled={busy} className="w-full sm:w-auto">
-              {isFestive ? t("invite.festive.join") : t("invite.join")}
+            <Button onClick={() => void join("tap")} disabled={busy} className="w-full sm:w-auto">
+              {isFestive ? t("invite.festive.join") : moved ? tp("invite.join") : t("invite.join")}
             </Button>
           ) : (
             <Button asChild className="w-full sm:w-auto">
-              <Link to="/join" search={{ next: `/l/${code}`, mode: "create" }}>
+              <Link
+                to="/join"
+                search={{ next: `/l/${code}`, mode: "create" }}
+                onClick={() => rememberPendingLeague(code)}
+              >
                 {isFestive ? t("invite.festive.signup") : t("invite.signup")}
               </Link>
             </Button>
           )}
         </div>
+        {moved && <p className="mt-4 text-xs text-white/60">{tp("invite.scoring")}</p>}
+        <p className="mt-4 text-xs text-white/60">{t("page.privacy")}</p>
       </section>
+      <ReferralOfferCard leagueCode={code} className="mx-auto mt-6 max-w-xl" />
       <RgNotice variant="compact" className="mt-8" />
     </AppShell>
   );

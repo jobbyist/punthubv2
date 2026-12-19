@@ -12,7 +12,8 @@
     "home": "Home",
     "about": "About",
     "updates": "Updates",
-    "tools": "Tools"
+    "tools": "Tools",
+    "npi": "NO PUNT INTENDED."
   },
   "header": {
     "openMenu": "Open menu",
@@ -84,7 +85,10 @@
       "puntPicks": "PuntPicks",
       "leagues": "Mini-Leagues",
       "leagueTables": "League tables",
-      "fixturesOnly": "Fixtures only"
+      "fixturesOnly": "Fixtures only",
+      "leagueDirectory": "League directory",
+      "teams": "Teams",
+      "npi": "NO PUNT INTENDED."
     },
     "direct": {
       "home": "Home",
@@ -120,7 +124,10 @@
       "referrals": "Referrals",
       "brandAmbassadors": "Brand ambassadors",
       "puntPicks": "PuntPicks",
-      "leagues": "Mini-Leagues"
+      "leagues": "Mini-Leagues",
+      "leagueDirectory": "League directory",
+      "teams": "Teams",
+      "pools": "Bring your pool"
     },
     "signIn": "Sign in",
     "roadmap": "Roadmap",
@@ -148,7 +155,10 @@
         "credits": "Pay-as-you-go credits",
         "roadmap": "Product roadmap",
         "feedback": "Share feedback",
-        "leagues": "Mini-Leagues"
+        "leagues": "Mini-Leagues",
+        "teams": "Teams",
+        "leagueDirectory": "Leagues",
+        "npi": "Read NO PUNT INTENDED."
       }
     },
     "responsiblePlay": "Responsible Play"
@@ -185,7 +195,8 @@
     "puntPicks": "PuntPicks",
     "new": "New",
     "puntPoints": "PuntPoints",
-    "leagues": "Mini-Leagues"
+    "leagues": "Mini-Leagues",
+    "npi": "NO PUNT INTENDED."
   },
   "footer": {
     "platform": "Platform",
@@ -220,7 +231,8 @@
       "brandAmbassadors": "Brand ambassadors",
       "responsiblePlay": "Responsible Play",
       "teams": "Teams",
-      "leagues": "Mini-Leagues"
+      "leagues": "Mini-Leagues",
+      "pools": "Bring your pool"
     },
     "social": {
       "x": "Puntr on X",

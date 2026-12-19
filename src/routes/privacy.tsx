@@ -103,6 +103,18 @@ const PURPOSES: [string, string, string, string][] = [
     "While your account is open and the league exists. You can leave a league at any time, and a captain can replace the invite link; on deletion your memberships are removed [attorney review]",
   ],
   [
+    "Simple score league guesses (from 8 January 2027)",
+    "In a Simple score Mini-League, the score you guess for each match and when you saved or changed it. Only you see your guesses before kick-off; your league sees them, with the points they scored, after kick-off. They are never added to your public picks or profile",
+    "Contract (providing the league you choose to join or start)",
+    "While your account is open. You can change or clear a guess until kick-off; on deletion your guesses are deleted. Guesses are included in your data export [attorney review]",
+  ],
+  [
+    "Moving a pool into a Mini-League (from 19 December 2026)",
+    'For the captain: the kind of place the pool ran before (such as "WhatsApp group or spreadsheet"; never a link, name, member list or ID from another platform), the size you expect and when it moved. For people who join: the league invite code is kept on your device for up to 24 hours so you are added to the league when sign-up finishes, and your join is recorded as coming from a moved pool. No contacts are uploaded or collected',
+    "Contract (providing the league you choose to start or join)",
+    "While the league exists; the invite code on your device is cleared once you join or after 24 hours [attorney review]",
+  ],
+  [
     "Public leagues, such as the PSL Season League (from 19 December 2026)",
     "The same as Mini-Leagues. A public league's ranked table (your username, avatar, correct-pick count, accuracy and league points) is shown to anyone on its Puntr page, including visitors who are not signed in. Your picks stay hidden until kick-off",
     "Contract (providing the public league you choose to join)",
@@ -213,6 +225,12 @@ const PURPOSES: [string, string, string, string][] = [
     "While your account is open; kept without your name after you delete it [attorney review]",
   ],
   [
+    "Monthly Mini-League giveaway",
+    "Whether you qualify, worked out from your league picks, league size and identity-check result; your number of entries; the entries snapshot and witness name kept with each draw; and, if you win, the voucher you picked and the code we send you",
+    "Legitimate interest: running the free giveaway fairly and keeping a record of the draw [attorney review]",
+    "Draw records for 3 years after the draw [attorney review]",
+  ],
+  [
     "Ambassador referrals",
     "When you open an ambassador's link: the time, landing page and, only if you accept Analytics, a random browser ID. If you then create an account: which ambassador referred you (through their link or a discount code you enter at Pro checkout), the code, the discounted amount, whether you have posted a pick, and your qualifying payment amounts used to calculate commission. The ambassador sees a reference, dates, statuses and amounts, never your name, email or payment details",
     "Legitimate interest: crediting the ambassador whose link you used [attorney review]",
@@ -226,7 +244,7 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Invites",
-    "A referral code that links a new member to the member who invited them, and whether the new member has posted a first pick",
+    "A referral code that links a new member to the member who invited them, and whether the new member has posted a first pick. When you join a league through a member's personal link, which member's link you used. If you take part in a referral offer: the friends credited to you (their usernames and join dates, which staff check), the voucher you picked, and the voucher code we send you",
     "Your request (using an invite link)",
     "While your account is open",
   ],
@@ -267,6 +285,24 @@ const PURPOSES: [string, string, string, string][] = [
     "Until the one Vol. 1 email is sent, then up to 30 days; never later than 31 March 2027 if it is not sent; deletion on request",
   ],
   [
+    "NO PUNT INTENDED. magazine: PDF download and new-volume emails",
+    "Email address, which issue you downloaded, when, and whether you ticked the separate, optional box to get an email when a new volume is out (with the privacy notice version shown). If you are signed in, your email is filled in for you but not linked to your account. The PDF is sent through a link that expires after 10 minutes. \"Listen to this\" uses your own device's voice, so the text never leaves your device; if an issue has a recorded narration, it plays from Puntr",
+    "Your request (the download); your consent (new-volume emails, off by default; withdraw any time by contacting us or with the unsubscribe link in any such email)",
+    "Download record 90 days; the new-volume choice up to 12 months from when you gave it, or until you withdraw; deletion on request",
+  ],
+  [
+    "NO PUNT INTENDED. email list",
+    "Email address, the box you ticked (an email when a new volume is out, and separately, if you tick it, Puntr news and offers), where you signed up (an issue, the magazine page or the PDF form), the first issue, the time and the privacy notice version shown. You confirm you are 18 or older. Signed-in members turn on Puntr emails through their own account consent instead, recorded as from the magazine",
+    "Your consent (both boxes start unticked; withdraw any time with the unsubscribe link in any email, in Account privacy, or by contacting us)",
+    "Until you withdraw; deletion on request [attorney review]",
+  ],
+  [
+    "NO PUNT INTENDED. comments and reactions",
+    "Your comment or reaction, the issue, the time, and your public username or display name shown beside it. Admins can hide or remove a comment",
+    "Your request (posting it) and our legitimate interest in moderating the community",
+    "Until you delete it or your account; removed comments up to 12 months for moderation records [attorney review]",
+  ],
+  [
     "Podcast episode notification",
     "Email address and consent timestamp for the one-off premiere alert",
     "Your explicit request",
@@ -304,7 +340,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-public-leagues; live
+          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-npi-subscribe; live
           alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
         </p>
 
@@ -462,7 +498,9 @@ function Privacy() {
             (transactional email, including Brand Ambassador applications sent to
             partners@puntr.co.za). We may send some emails through Brevo (an email provider) instead
             of Resend; whichever provider sends an email receives your email address, the name in
-            the greeting and the content of that email. Ozow is a planned future payment option; it
+            the greeting and the content of that email. Google AdSense is a planned advertising
+            provider; it is not switched on yet (see section 10). Ozow is a planned future payment
+            option; it
             is not currently integrated and does not receive your personal or payment information
             through Puntr. We will update this notice before enabling it. We also get match fixtures
             and results from a sports-data provider; no personal information is sent to it. Reward
@@ -571,7 +609,7 @@ function Privacy() {
 
         <section>
           <h2 className="mb-2 text-xl font-semibold text-foreground">
-            10. Cookies, browser storage and affiliate links
+            10. Cookies, browser storage, affiliate links and advertising
           </h2>
           <p>
             Only what is needed to run Puntr is used until you agree to more. See{" "}
@@ -583,6 +621,32 @@ function Privacy() {
               affiliate disclosure
             </Link>
             .
+          </p>
+          <p className="mt-3">
+            <strong>Advertising by Google.</strong> We plan to show ads served by Google AdSense on
+            some editorial pages (the Newsroom, league tables, and team and league pages). These ads
+            are not switched on yet. Before they are, we will add an &quot;Advertising&quot; choice
+            to Privacy choices, and Google&apos;s ad code will only load in your browser after you
+            turn it on. Until then, or if you leave it off, Puntr does not show you Google ads and
+            does not let Google set advertising cookies through Puntr. When it is on, third parties,
+            including Google, may place and read cookies in your browser (or use similar identifiers
+            and web beacons) to show ads, limit how often you see the same ad, measure ads and
+            prevent fraud. Google may use your visits to Puntr and to other websites to show you ads
+            based on your interests. Google uses this information under its own privacy policy; see
+            how Google uses information from sites that use its services at{" "}
+            <a className="underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">
+              policies.google.com/technologies/partner-sites
+            </a>. You can turn off
+            personalised ads from Google at{" "}
+            <a className="underline" href="https://adssettings.google.com" target="_blank" rel="noreferrer">
+              adssettings.google.com
+            </a>, and opt out of personalised ads from other ad
+            companies at{" "}
+            <a className="underline" href="https://www.aboutads.info" target="_blank" rel="noreferrer">
+              www.aboutads.info
+            </a>. Puntr Pro members will not see these ads, and pages
+            that carry Google ads will not carry bookmaker ads. We do not give Google your name,
+            email address or account details. [attorney review]
           </p>
         </section>
 

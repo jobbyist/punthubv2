@@ -5,51 +5,98 @@ import { toast } from "sonner";
 
 import { AdSlot } from "@/components/ads/ad-units";
 import { AppShell } from "@/components/layout/app-shell";
-import { useAsync } from "@/hooks/use-async";
 import { analytics } from "@/lib/analytics";
 import { formatDate } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
-import { articleAdBreaks, coverSrc } from "@/lib/newsroom-layout";
+import { articleAdBreaks, coverSrc, parseArticleBody } from "@/lib/newsroom-layout";
 import { fetchArticle, fetchArticleSources, fetchPublished, shareImage } from "@/lib/newsroom";
-import { isInternalPath, parseInline } from "@/lib/newsroom-inline";
+import { isInternalPath, parseInline, stripInline } from "@/lib/newsroom-inline";
+import { fetchLinkTargets } from "@/lib/newsroom-links";
+import {
+  articleJsonLd,
+  articleUrl,
+  autoLinkBlocks,
+  clip,
+  isThin,
+  mentionedTargets,
+  metaDescription,
+  pageTitle,
+  publicTags,
+  relatedArticles,
+} from "@/lib/newsroom-seo";
 
 export const Route = createFileRoute("/newsroom/$slug")({
   loader: async ({ params }) => {
     const article = await fetchArticle(params.slug).catch(() => null);
     if (!article) throw notFound();
-    return article;
+    // Related articles, sources and link targets come with the page so search engines see every link.
+    const [recent, sources, targets] = await Promise.all([
+      fetchPublished({ limit: 60 }).catch(() => []),
+      article.origin === "ai" ? fetchArticleSources(article.slug) : Promise.resolve([]),
+      fetchLinkTargets().catch(() => []),
+    ]);
+    // The first mention of each team and competition links to its page on Puntr (only the result is sent, not the list).
+    const { blocks } = autoLinkBlocks(parseArticleBody(article.body), targets);
+    return {
+      ...article,
+      blocks,
+      mentions: mentionedTargets(article.body, targets).map(({ name, href, kind, label }) => ({
+        name,
+        href,
+        kind,
+        label,
+      })),
+      related: relatedArticles(article, recent, 4),
+      sources,
+    };
   },
   head: ({ match, loaderData }) => {
     const t = headT(match.context.locale, "newsroom");
     if (!loaderData) return { meta: [{ title: t("meta.title") }] };
-    const url = `https://puntr.co.za/newsroom/${loaderData.slug}`;
-    const title = loaderData.seo_title || loaderData.title;
-    const description = loaderData.seo_description || loaderData.excerpt;
-    const image = shareImage(loaderData);
+    const a = loaderData;
+    const url = articleUrl(a.slug);
+    const title = pageTitle(a);
+    const shareTitle = clip(a.seo_title || a.title, 90);
+    const description = metaDescription(a);
+    const image = shareImage(a);
+    const tags = publicTags(a.tags);
+    const thin = isThin(a.body);
+    const categoryLabel = t(`cat.${a.category}`);
     return {
-      links: [{ rel: "canonical", href: url }],
+      links: [
+        { rel: "canonical", href: url },
+        {
+          rel: "alternate",
+          type: "application/rss+xml",
+          title: "Puntr Newsroom",
+          href: "https://puntr.co.za/newsroom/rss.xml",
+        },
+      ],
       meta: [
-        { title: /\bPuntr\b/.test(title) ? title : `${title} | Puntr` },
+        { title },
         { name: "description", content: description },
-        { property: "og:title", content: title },
+        // Very short articles stay out of search results; their links still count.
+        ...(thin ? [{ name: "robots", content: "noindex, follow, max-image-preview:large" }] : []),
+        { property: "og:title", content: shareTitle },
         { property: "og:description", content: description },
         { property: "og:type", content: "article" },
         { property: "og:url", content: url },
-        ...(image ? [{ property: "og:image", content: image }] : []),
-        { name: "twitter:card", content: image ? "summary_large_image" : "summary" },
-        { name: "twitter:title", content: title },
+        { property: "og:image", content: image },
+        { property: "og:image:alt", content: stripInline(a.title) },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: shareTitle },
         { name: "twitter:description", content: description },
-        ...(image ? [{ name: "twitter:image", content: image }] : []),
+        { name: "twitter:image", content: image },
+        { name: "twitter:image:alt", content: stripInline(a.title) },
         { property: "og:site_name", content: "Puntr" },
         { property: "og:locale", content: "en_ZA" },
-        { property: "article:published_time", content: loaderData.published_at },
-        {
-          property: "article:modified_time",
-          content: loaderData.updated_at ?? loaderData.published_at,
-        },
-        { property: "article:author", content: loaderData.author_name },
-        { property: "article:section", content: loaderData.category },
-        { name: "author", content: loaderData.author_name },
+        { property: "article:published_time", content: a.published_at },
+        { property: "article:modified_time", content: a.updated_at ?? a.published_at },
+        { property: "article:author", content: a.author_name },
+        { property: "article:section", content: categoryLabel },
+        ...tags.map((tag) => ({ property: "article:tag", content: tag })),
+        ...(tags.length ? [{ name: "keywords", content: tags.join(", ") }] : []),
+        { name: "author", content: a.author_name },
       ],
       scripts: [
         {
@@ -65,33 +112,19 @@ export const Route = createFileRoute("/newsroom/$slug")({
                 name: "Newsroom",
                 item: "https://puntr.co.za/newsroom",
               },
-              { "@type": "ListItem", position: 3, name: loaderData.title, item: url },
+              { "@type": "ListItem", position: 3, name: stripInline(a.title), item: url },
             ],
           }),
         },
         {
           type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "NewsArticle",
-            headline: loaderData.title,
-            description,
-            datePublished: loaderData.published_at,
-            dateModified: loaderData.updated_at ?? loaderData.published_at,
-            inLanguage: "en-ZA",
-            articleSection: loaderData.category,
-            author: { "@type": "Person", name: loaderData.author_name },
-            publisher: {
-              "@type": "Organization",
-              name: "Puntr",
-              url: "https://puntr.co.za/",
-              logo: { "@type": "ImageObject", url: "https://puntr.co.za/puntrlogo.png" },
-            },
-            mainEntityOfPage: { "@type": "WebPage", "@id": url },
-            image,
-            ...(loaderData.tags?.length ? { keywords: loaderData.tags.join(", ") } : {}),
-            isAccessibleForFree: true,
-          }),
+          children: JSON.stringify(
+            articleJsonLd(a, {
+              shareImage: image,
+              categoryLabel,
+              mentions: a.mentions,
+            }),
+          ),
         },
       ],
     };
@@ -115,22 +148,14 @@ function NotFound() {
 function Article() {
   const { t } = useTranslation("newsroom");
   const a = Route.useLoaderData();
-  const { data: others } = useAsync(
-    () => fetchPublished({ category: a.category, limit: 4 }).catch(() => []),
-    [a.category],
-  );
-  const related = (others ?? []).filter((o) => o.slug !== a.slug).slice(0, 3);
-  const { data: sources } = useAsync(
-    () => (a.origin === "ai" ? fetchArticleSources(a.slug) : Promise.resolve([])),
-    [a.slug, a.origin],
-  );
-  const url = `https://puntr.co.za/newsroom/${a.slug}`;
+  const { related, sources } = a;
+  const url = articleUrl(a.slug);
 
   useEffect(() => {
     analytics.newsroomArticleViewed(a.slug);
   }, [a.slug]);
 
-  const blocks = parseBody(a.body);
+  const { blocks } = a;
   const adBreaks = articleAdBreaks(blocks);
   const canNativeShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
   const enc = encodeURIComponent;
@@ -193,6 +218,18 @@ function Article() {
                 <h2 key={i} className="pt-4 text-2xl">
                   {b.text}
                 </h2>
+              ) : b.type === "img" ? (
+                <figure key={i} className="my-6">
+                  <img
+                    src={b.src}
+                    alt={b.alt}
+                    loading="lazy"
+                    decoding="async"
+                    width={1200}
+                    height={630}
+                    className="h-auto w-full border border-border"
+                  />
+                </figure>
               ) : b.type === "ul" ? (
                 <ul key={i} className="list-disc space-y-1.5 pl-6">
                   {b.items.map((it, j) => (
@@ -201,6 +238,18 @@ function Article() {
                     </li>
                   ))}
                 </ul>
+              ) : b.type === "ol" ? (
+                <ol
+                  key={i}
+                  start={b.start === 1 ? undefined : b.start}
+                  className="list-decimal space-y-1.5 pl-6"
+                >
+                  {b.items.map((it, j) => (
+                    <li key={j}>
+                      <Inline text={it} />
+                    </li>
+                  ))}
+                </ol>
               ) : (
                 <p key={i}>
                   <Inline text={b.text} />
@@ -352,26 +401,4 @@ function Inline({ text }: { text: string }) {
       )}
     </>
   );
-}
-
-type Block =
-  { type: "h2"; text: string } | { type: "p"; text: string } | { type: "ul"; items: string[] };
-
-/**
- * Body is plain text, never HTML. Blank lines separate blocks; a block starting "## " is a heading and a block
- * whose lines all start "- " is a bullet list.
- */
-function parseBody(body: string): Block[] {
-  return body
-    .split(/\n{2,}/)
-    .map((b) => b.trim())
-    .filter((b) => b.length > 0)
-    .map((b): Block => {
-      if (b.startsWith("## ")) return { type: "h2", text: b.slice(3).trim() };
-      const lines = b.split("\n");
-      if (lines.every((l) => l.startsWith("- "))) {
-        return { type: "ul", items: lines.map((l) => l.slice(2).trim()) };
-      }
-      return { type: "p", text: lines.join(" ") };
-    });
 }

@@ -37,6 +37,7 @@ import {
 import { FilterChips, type FilterChip } from "@/components/match/filter-chips";
 import { pinPslFirst } from "@/lib/psl/flags";
 import { LiveMatchCard } from "@/components/match/live-match-card";
+import { NpiPromoCard } from "@/components/npi/npi-promo-card";
 import { useMemberWelcome } from "@/hooks/use-member-welcome";
 import { useNow } from "@/hooks/use-now";
 import { useSession } from "@/components/session";
@@ -308,6 +309,8 @@ function Predictions() {
         forms={forms}
         rows={rows}
       />
+      {/* NO PUNT INTENDED.: members only; renders nothing until an issue is live (owner, 19 Dec 2026). */}
+      <NpiPromoCard placement="discover" className="mt-10" />
       <ForYou fixtures={fixtures} />
       <DiscoverActivityCenter />
 

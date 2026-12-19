@@ -115,7 +115,7 @@
       "positionQ": "Where are {{team}} in the {{competition}} table?",
       "positionQPsl": "Where are {{team}} on the PSL log?",
       "positionA": "{{team}} are number {{position}} of {{teams}} in the {{competition}} with {{points}} points from {{played}} games ({{won}} won, {{drawn}} drawn, {{lost}} lost). Puntr's table is checked by PFIE before it appears.",
-      "nextQ": "When is {{team}}'s next match?",
+      "nextQ": "When do {{team}} play next?",
       "nextHomeA": "{{team}} host {{opponent}} on {{date}} in the {{competition}}.",
       "nextAwayA": "{{team}} visit {{opponent}} on {{date}} in the {{competition}}.",
       "nextNoneA": "{{team}} have no fixture on Puntr in the next 45 days. New fixtures appear as soon as they are confirmed.",

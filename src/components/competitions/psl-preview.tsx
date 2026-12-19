@@ -31,9 +31,12 @@ function Researched({ preview }: { preview: PslPreview }) {
 /** The free PUNT AI preview on a Betway Premiership match page. Says when it will arrive if it isn't written yet. */
 export function PslPreviewCard({
   fixtureId,
+  initial = null,
   className,
 }: {
   fixtureId: string;
+  /** The English preview loaded with the page, shown in the first HTML and until the member's language loads. */
+  initial?: PslPreview | null;
   className?: string;
 }) {
   const { t } = useTranslation("competitions");
@@ -42,8 +45,8 @@ export function PslPreviewCard({
     () => getPslPreviews({ data: { fixtureIds: [fixtureId], language } }),
     [fixtureId, language],
   );
-  const preview = data?.[0];
-  if (loading && !data) return null;
+  const preview = data?.[0] ?? (data ? undefined : (initial ?? undefined));
+  if (loading && !data && !initial) return null;
 
   return (
     <section aria-labelledby="psl-preview-title" className={cn("border-2 border-ink", className)}>
@@ -77,9 +80,12 @@ export function PslPreviewCard({
 /** Upcoming PSL fixtures with their free PUNT AI previews (a short opening, then a link to the match). */
 export function PslPreviewList({
   fixtures,
+  initial = [],
   className,
 }: {
   fixtures: LeagueFixture[];
+  /** English previews loaded with the page, shown in the first HTML and until the member's language loads. */
+  initial?: PslPreview[];
   className?: string;
 }) {
   const { t } = useTranslation("competitions");
@@ -89,7 +95,7 @@ export function PslPreviewList({
     () => getPslPreviews({ data: { fixtureIds: ids, language } }),
     [ids.join(","), language],
   );
-  const byId = new Map((data ?? []).map((p) => [p.fixtureId, p]));
+  const byId = new Map((data ?? initial).map((p) => [p.fixtureId, p]));
 
   return (
     <section aria-labelledby="psl-previews-title" className={cn("space-y-3", className)}>

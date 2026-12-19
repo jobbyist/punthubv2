@@ -16,6 +16,8 @@ type Week = {
   week_start: string;
   complete: boolean;
   wap: number;
+  /** Public picks plus Simple score league guesses (owner decision 4, 19 Dec 2026). Absent on older payloads. */
+  wap_incl_score_picks?: number;
   pickers: number;
   picks_per_wap: number | null;
   new: number;
@@ -204,6 +206,7 @@ export function NorthStarPanel() {
             <tr>
               <th className="p-2">Week (Mon)</th>
               <th className="p-2">WAP (target {PHASE_1_TARGETS.wap})</th>
+              <th className="p-2">WAP incl. score leagues</th>
               <th className="p-2">New</th>
               <th className="p-2">Retained</th>
               <th className="p-2">Resurrected</th>
@@ -228,6 +231,7 @@ export function NorthStarPanel() {
                     <span className="tabular-nums font-semibold">{w.wap}</span>
                   </div>
                 </td>
+                <td className="p-2 tabular-nums">{w.wap_incl_score_picks ?? w.wap}</td>
                 <td className="p-2 tabular-nums">{w.new}</td>
                 <td className="p-2 tabular-nums">{w.retained}</td>
                 <td className="p-2 tabular-nums">{w.resurrected}</td>

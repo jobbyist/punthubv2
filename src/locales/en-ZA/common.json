@@ -247,7 +247,7 @@
     }
   },
   "npi": {
-    "eyebrow": "A Puntr weekly · Vol. 1 · 18 December",
+    "eyebrow": "A Puntr weekly · Free to read",
     "headline": "Understand the game before you call it.",
     "body": "Vol. 1, Odds Decoded: How Betting Odds Really Work. Join the waiting list and we'll email you when it's out. The article is free to read.",
     "email": "Email address",
@@ -259,13 +259,13 @@
     "page": {
       "meta": {
         "title": "NO PUNT INTENDED | Puntr",
-        "description": "NO PUNT INTENDED is Puntr's weekly guide to betting literacy, prediction craft, data and sport culture. Vol. 1 arrives on Friday 18 December 2026."
+        "description": "NO PUNT INTENDED. is Puntr's free weekly guide to betting literacy, prediction craft, data and sport culture. Read, listen or download every volume. 18+."
       },
       "lead": "A weekly guide for South African football fans: how odds work, how to judge a prediction, and how to keep sport fun. A new volume every week.",
       "videoLabel": "NO PUNT INTENDED teaser video, 12 seconds, no sound. A betting price of 2.10 is shown as a 47.6% chance, then Vol. 1 is announced for 18 December.",
       "videoCaption": "12-second teaser. No sound.",
       "vol1": {
-        "label": "Vol. 1 · Friday 18 December",
+        "label": "Vol. 1 · Out now",
         "title": "Odds Decoded: How Betting Odds Really Work",
         "body": "What a price really says, how it turns into a probability, and what a bookmaker's margin is. Written in plain language for people who want to understand the game before they call it."
       },
@@ -274,8 +274,8 @@
       },
       "out": {
         "title": "Vol. 1 is out",
-        "body": "The waiting list is closed. Vol. 1 is free to read in the Newsroom.",
-        "cta": "Open the Newsroom"
+        "body": "Odds Decoded is free to read, listen to or download as a PDF.",
+        "cta": "Read Vol. 1"
       },
       "pillarsTitle": "What every volume covers",
       "pillars": {
@@ -301,6 +301,208 @@
         }
       },
       "fine": "For information only. Nothing here is betting advice, and past results never predict future ones. Puntr never places bets. 18+."
+    },
+    "mag": {
+      "masthead": "NO PUNT INTENDED. · A Puntr weekly",
+      "volume": "Vol. {{volume}}",
+      "minutes_one": "{{count}} min read",
+      "minutes_other": "{{count}} min read",
+      "editor": "From the editors",
+      "contents": "In this issue",
+      "callout": {
+        "key": "Key points",
+        "myth": "Myth check",
+        "try": "Try this",
+        "care": "Keep it fun"
+      },
+      "listen": {
+        "title": "Listen to this",
+        "narrated_one": "Narrated audio, about {{count}} minute.",
+        "narrated_other": "Narrated audio, about {{count}} minutes.",
+        "device_one": "Read aloud by your device's own voice, about {{count}} minute. Nothing is sent anywhere.",
+        "device_other": "Read aloud by your device's own voice, about {{count}} minutes. Nothing is sent anywhere.",
+        "play": "Play",
+        "pause": "Pause",
+        "resume": "Resume",
+        "stop": "Stop",
+        "speed": "Reading speed",
+        "progress": "Listening progress",
+        "unsupported": "Your browser can't read this aloud. Try Chrome, Edge or Safari."
+      },
+      "pdf": {
+        "title": "Download the PDF",
+        "body": "Get this issue as a print-friendly PDF to read offline. It's free.",
+        "adult": "I'm 18 or older.",
+        "alerts": "Email me when a new volume of NO PUNT INTENDED. is out. Optional, and I can stop it at any time.",
+        "privacy": "We use your email to give you this download and count downloads. We only email you about new volumes if you tick the box above. We keep a download record for 90 days, and your alerts choice for up to 12 months.",
+        "cta": "Download the PDF",
+        "working": "Preparing your PDF…",
+        "ready": "Your download has started.",
+        "again": "Download again",
+        "needAdult": "Please confirm you're 18 or older.",
+        "error": {
+          "invalid": "Please check your email address and confirm you're 18 or older.",
+          "unavailable": "The PDF isn't available yet. Please try again later.",
+          "slow_down": "Lots of people are downloading right now. Please try again in a minute.",
+          "error": "That didn't work. Please try again."
+        }
+      },
+      "react": {
+        "title": "React",
+        "signIn": "Sign in to react.",
+        "failed": "Your reaction couldn't be saved. Please try again.",
+        "like_one": "Like, {{count}} reaction",
+        "like_other": "Like, {{count}} reactions",
+        "love_one": "Love, {{count}} reaction",
+        "love_other": "Love, {{count}} reactions",
+        "haha_one": "Haha, {{count}} reaction",
+        "haha_other": "Haha, {{count}} reactions",
+        "wow_one": "Wow, {{count}} reaction",
+        "wow_other": "Wow, {{count}} reactions",
+        "sad_one": "Sad, {{count}} reaction",
+        "sad_other": "Sad, {{count}} reactions",
+        "angry_one": "Angry, {{count}} reaction",
+        "angry_other": "Angry, {{count}} reactions"
+      },
+      "share": {
+        "title": "Share this issue",
+        "native": "Share",
+        "whatsapp": "WhatsApp",
+        "x": "X",
+        "facebook": "Facebook",
+        "linkedin": "LinkedIn",
+        "email": "Email",
+        "copy": "Copy link",
+        "copied": "Link copied."
+      },
+      "comments": {
+        "title_one": "{{count}} comment",
+        "title_other": "{{count}} comments",
+        "label": "Your comment",
+        "placeholder": "What did you take from this issue?",
+        "rules": "Be kind. No tips, betting links or personal details.",
+        "post": "Post",
+        "reply": "Reply",
+        "replyLabel": "Your reply",
+        "delete": "Delete",
+        "member": "Puntr member",
+        "empty": "No comments yet. Start the conversation.",
+        "signIn": "Sign in to join the conversation.",
+        "signInCta": "Sign in or join",
+        "slow": "You're posting quickly. Please wait a minute.",
+        "failed": "That didn't post. Please try again."
+      },
+      "quiz": {
+        "kicker": "Test yourself",
+        "title": "Quick quiz",
+        "reveal": "Show the answer"
+      },
+      "glossary": {
+        "kicker": "Words to know",
+        "title": "Glossary"
+      },
+      "next": {
+        "kicker": "Coming next · Vol. {{volume}}"
+      },
+      "missing": {
+        "title": "This issue isn't out yet",
+        "body": "It may be scheduled for later, or the link may be wrong.",
+        "cta": "See every NO PUNT INTENDED. issue"
+      },
+      "preview": {
+        "draft": "Preview: this issue is a draft. Only admins can see it.",
+        "scheduled": "Preview: this issue is scheduled for {{date}}. Only admins can see it until then."
+      },
+      "promo": {
+        "eyebrow": "NO PUNT INTENDED. · Vol. {{volume}} · New",
+        "read": "Read the issue",
+        "listen": "Listen",
+        "meta_one": "Free · {{count}} min read · PDF and audio",
+        "meta_other": "Free · {{count}} min read · PDF and audio",
+        "dismiss": "Hide this card"
+      },
+      "archive": {
+        "title": "Every issue",
+        "read": "Read Vol. {{volume}}"
+      },
+      "feature": {
+        "kicker": "On Puntr",
+        "matchday": {
+          "title": "Make your call in the Matchday Hub",
+          "line": "Pick a match, lock your call before kick-off and get graded on the real result.",
+          "cta": "Open the Matchday Hub"
+        },
+        "leagues": {
+          "title": "Start a free Mini-League",
+          "line": "Play your mates every week, see who reads the game best and play for the monthly voucher giveaway.",
+          "cta": "Start a league"
+        },
+        "slips": {
+          "title": "Turn a slip into tracked picks",
+          "line": "Paste or build a bookmaker slip and track every leg on your Puntr record.",
+          "cta": "Convert a slip"
+        },
+        "tools": {
+          "title": "Puntr's betting toolkit",
+          "line": "The slip converter, PuntPicks and PUNT AI match reads, all in one place.",
+          "cta": "Open the toolkit"
+        },
+        "tipsterSupport": {
+          "title": "Back a proven tipster",
+          "line": "Tipster Support is for members with a verified, time-stamped run. PuntPoints, not cash.",
+          "cta": "See Tipster Support"
+        },
+        "leaderboards": {
+          "title": "See whose reads hold up",
+          "line": "Leaderboards rank members on settled, time-stamped picks, not screenshots.",
+          "cta": "View the leaderboards"
+        },
+        "duels": {
+          "title": "Call it head to head",
+          "line": "Challenge another member on one match and let the result settle it.",
+          "cta": "Start a duel"
+        },
+        "puntPoints": {
+          "title": "Earn PuntPoints as you play",
+          "line": "Picks, streaks and leagues earn PuntPoints you can spend on rewards.",
+          "cta": "See PuntPoints"
+        },
+        "pools": {
+          "title": "Bring your office pool over",
+          "line": "Move your WhatsApp or office pool onto Puntr in one tap, with scoring done for you.",
+          "cta": "Bring your pool"
+        },
+        "forum": {
+          "title": "Talk it through with the community",
+          "line": "Ask a question or share a read in Sports Discussions.",
+          "cta": "Join the discussion"
+        },
+        "responsiblePlay": {
+          "title": "Stay in control",
+          "line": "Take a break, set limits or self-exclude at any time. Help is free on 0800 006 008.",
+          "cta": "Responsible play"
+        }
+      },
+      "subscribe": {
+        "kicker": "Free every week",
+        "title": "Get every volume by email",
+        "body": "One email when a new volume of NO PUNT INTENDED. is out. Unsubscribe in one click.",
+        "marketing": "Also send me Puntr news and offers by email (optional).",
+        "privacy": "We use your email only for what you tick here. You must be 18 or older.",
+        "cta": "Email me each volume",
+        "working": "Signing you up…",
+        "done": "You're on the list. Watch for the next volume in your inbox.",
+        "memberBody": "Turn on Puntr emails to get each new volume, plus Puntr news and offers.",
+        "memberCta": "Turn on Puntr emails",
+        "memberNote": "You can change this at any time in",
+        "memberLink": "Account privacy",
+        "memberOn": "You get Puntr emails, so each new volume will reach your inbox.",
+        "error": {
+          "invalid": "Check your email address and the 18+ box.",
+          "slow_down": "Lots of sign-ups right now. Please try again in a minute.",
+          "error": "Something went wrong. Please try again."
+        }
+      }
     }
   },
   "notifyMe": {

@@ -32,7 +32,10 @@ export function createParallelSearch(apiKey: string, overrides: Overrides = {}):
           objective,
           search_queries: queries,
           mode: "fast",
-          ...(includeDomains?.length ? { source_policy: { include_domains: includeDomains } } : {}),
+          // The v1 request refuses unknown top-level fields: the domain filter lives under advanced_settings.
+          ...(includeDomains?.length
+            ? { advanced_settings: { source_policy: { include_domains: includeDomains } } }
+            : {}),
         },
         { provider: "parallel", timeoutMs: 15_000, attempts: 2, baseDelayMs: 1_000, ...overrides },
       );

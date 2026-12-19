@@ -12,7 +12,8 @@
     "home": "Tuis",
     "about": "Oor ons",
     "updates": "Opdaterings",
-    "tools": "Gereedskap"
+    "tools": "Gereedskap",
+    "npi": "NO PUNT INTENDED."
   },
   "header": {
     "openMenu": "Maak kieslys oop",
@@ -84,7 +85,10 @@
       "puntPicks": "PuntPicks",
       "leagues": "Mini-Ligas",
       "leagueTables": "Ligatabelle",
-      "fixturesOnly": "Net wedstryde"
+      "fixturesOnly": "Net wedstryde",
+      "leagueDirectory": "Ligagids",
+      "teams": "Spanne",
+      "npi": "NO PUNT INTENDED."
     },
     "direct": {
       "home": "Tuis",
@@ -120,7 +124,10 @@
       "fantasyArena": "Fantasie-arena",
       "brandAmbassadors": "Handelsmerkambassadeurs",
       "puntPicks": "PuntPicks",
-      "leagues": "Mini-Ligas"
+      "leagues": "Mini-Ligas",
+      "leagueDirectory": "Ligagids",
+      "teams": "Spanne",
+      "pools": "Bring jou poel"
     },
     "signIn": "Teken aan",
     "roadmap": "Padkaart",
@@ -148,7 +155,10 @@
         "roadmap": "Produkpadkaart",
         "feedback": "Deel terugvoer",
         "tipsterSupport": "Tipster-ondersteuning",
-        "leagues": "Mini-Ligas"
+        "leagues": "Mini-Ligas",
+        "teams": "Spanne",
+        "leagueDirectory": "Ligas",
+        "npi": "Lees NO PUNT INTENDED."
       }
     },
     "responsiblePlay": "Verantwoordelike spel"
@@ -185,7 +195,8 @@
     "puntPicks": "PuntPicks",
     "new": "Nuut",
     "puntPoints": "PuntPoints",
-    "leagues": "Mini-Ligas"
+    "leagues": "Mini-Ligas",
+    "npi": "NO PUNT INTENDED."
   },
   "footer": {
     "platform": "Platform",
@@ -220,7 +231,8 @@
       "brandAmbassadors": "Handelsmerkambassadeurs",
       "responsiblePlay": "Verantwoordelike spel",
       "teams": "Spanne",
-      "leagues": "Mini-Ligas"
+      "leagues": "Mini-Ligas",
+      "pools": "Bring jou poel"
     },
     "social": {
       "x": "Puntr op X",

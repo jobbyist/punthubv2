@@ -66,6 +66,11 @@ export function CookiesAf({
               oopgemaak het, gehou totdat jy klaar geregistreer het.
             </li>
             <li>
+              Blaaierberging <code>puntr:pending-league</code>: die Mini-Liga se uitnodigingskode
+              van 'n skakel wat jy voor registrasie oopgemaak het, sodat jy by daardie liga gevoeg
+              word wanneer registrasie klaar is. Uitgevee sodra jy aansluit, of ná 24 uur.
+            </li>
+            <li>
               Blaaierberging <code>puntr:ambassador</code>: as jy 'n Puntr-ambassadeur se skakel
               oopmaak, die kode en 'n verwysing vir daardie besoek, vir hoogstens 30 dae of totdat
               jy 'n rekening skep.
