@@ -157,7 +157,7 @@ function CompetitionCard({ c }: { c: CompetitionLive }) {
           <p className="text-xs text-muted-foreground">{t(`soccer.coverage.region.${c.region}`)}</p>
         </div>
         {c.isNew ? (
-          <span className="shrink-0 bg-primary px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary-foreground">
+          <span className="rounded-full shrink-0 bg-primary px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary-foreground">
             {t("soccer.coverage.new")}
           </span>
         ) : (

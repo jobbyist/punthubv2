@@ -164,7 +164,7 @@ export function FestiveJoinCard({
       </p>
       {campaign.giveaway_open && (
         <p className="mt-3 border border-primary/30 bg-primary-soft/50 p-2.5 text-xs leading-relaxed">
-          <span className="mr-1.5 border border-foreground/40 px-1 text-[9px] font-bold uppercase">
+          <span className="mr-1.5 rounded-full border border-foreground/40 px-1.5 text-[9px] font-bold uppercase">
             {t("festive.ad")}
           </span>
           {t("festive.giveawayLine", giveawayCopyArgs(campaign, t, i18n.language))}

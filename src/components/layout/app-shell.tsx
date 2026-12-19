@@ -98,17 +98,17 @@ function LeftRail() {
             <Icon className="size-[18px] shrink-0 text-muted-foreground transition-transform group-hover:scale-110 group-hover:text-primary" />
             {!collapsed && <span className="flex-1">{t(`side.${key}`)}</span>}
             {!collapsed && key === "npi" && npiIsNew() && (
-              <span className="bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
+              <span className="rounded-full bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
                 {t("side.new")}
               </span>
             )}
             {!collapsed && key === "leagues" && miniLeaguesIsNew() && (
-              <span className="bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
+              <span className="rounded-full bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
                 {t("side.new")}
               </span>
             )}
             {!collapsed && key === "puntPicks" && puntPicksIsNew() && (
-              <span className="bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
+              <span className="rounded-full bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
                 {t("side.new")}
               </span>
             )}

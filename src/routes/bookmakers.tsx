@@ -347,7 +347,7 @@ function BookmakersPage() {
                       <p className="text-xs text-muted-foreground">{item.province}</p>
                     </div>
                     {isPartner(item) && (
-                      <span className="shrink-0 border border-primary/40 bg-primary-soft px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-primary">
+                      <span className="rounded-full shrink-0 border border-primary/40 bg-primary-soft px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-primary">
                         {t("card.affiliate")}
                       </span>
                     )}

@@ -133,6 +133,19 @@
         "title": "Duel stakes",
         "body": "Only eligible points can be staked, and limits apply."
       }
+    },
+    "week": {
+      "title": "This week",
+      "locks": "Lock points",
+      "scoring": "Scoring picks",
+      "of": "{{value}} of {{max}}",
+      "streak": "Your streak",
+      "streakValue": "{{count}} correct in a row",
+      "next3": "Next bonus: +10 at 3 in a row",
+      "next5": "Next bonus: +25 at 5 in a row",
+      "next10": "Next bonus: +60 at 10 in a row",
+      "top": "You’ve reached the top streak bonus",
+      "reset": "Weekly counts restart every Monday."
     }
   },
   "liveScores": {
