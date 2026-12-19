@@ -101,7 +101,7 @@ export function NpiPopup() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="z-[80] max-h-[90dvh] max-w-md gap-0 overflow-y-auto rounded-none p-0 sm:rounded-none">
+      <DialogContent className="z-[80] max-h-[90dvh] max-w-md gap-0 overflow-hidden overflow-y-auto p-0">
         <div className="bg-ink px-6 py-7 text-ink-foreground">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em]">
             {t("npi.eyebrow")}

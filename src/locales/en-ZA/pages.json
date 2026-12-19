@@ -29,24 +29,111 @@
     },
     "title": "PuntPoints",
     "subtitle": "A little recognition for being part of the Puntr community.",
-    "heading": "Points for participation — and friendly competition.",
-    "body": "PuntPoints are non-cash loyalty points earned through eligible community activity and rewards. In Community Duels, members can stake eligible PuntPoints in a head-to-head challenge. When the duel is settled, the winner receives the PuntPoints pot. PuntPoints are not real money and cannot be cashed out.",
-    "cards": {
-      "earn": {
-        "title": "Earn through activity",
-        "body": "Eligible actions can earn points under published programme rules."
-      },
-      "explore": {
-        "title": "Explore member rewards",
-        "body": "Redeem points for available partner perks when the programme is enabled."
-      },
-      "transparent": {
-        "title": "Keep it transparent",
-        "body": "PuntPoints have no cash value and cannot be exchanged for money. Community Duel stakes are limited to eligible points, and the settled winner receives the pot."
-      }
+    "hero": {
+      "title": "Points for reading the game right.",
+      "lead": "Puntr’s loyalty points reward correct picks, streaks and good Mini-League weeks. Redeem them in Rewards. They have no cash value and never change your ranking.",
+      "rewards": "Open Rewards",
+      "earn": "How you earn",
+      "join": "Join free"
     },
-    "fine": "Earning rules, reward availability and duel-staking limits apply. Only eligible points can be staked; account-age and daily limits may apply. PuntPoints do not affect match-pick grading or leaderboard rankings.",
-    "cta": "Open rewards"
+    "facts": {
+      "lock": "a locked pick, up to 10 a week",
+      "correct": "a correct pick",
+      "streak": "for 10 correct in a row",
+      "streakValue": "+60",
+      "lockValue": "+1",
+      "correctValue": "+5 to +10"
+    },
+    "balance": {
+      "title": "Your PuntPoints",
+      "history": "See your points history",
+      "signedOut": "Join free and your first locked pick starts your balance.",
+      "off": "PuntPoints are paused right now."
+    },
+    "earn": {
+      "eyebrow": "How you earn",
+      "title": "Accuracy, not volume",
+      "items": {
+        "lock": {
+          "value": "+1",
+          "title": "Lock a pick",
+          "body": "Up to 10 points a week for locking picks."
+        },
+        "correct": {
+          "value": "+5 to +10",
+          "title": "Correct pick",
+          "body": "At odds of 1.50 or more, up to 15 scoring picks a week. Bigger fixtures pay more."
+        },
+        "upset": {
+          "value": "+50%",
+          "title": "Upset bonus",
+          "body": "A correct pick at odds of 2.50 or more pays half as much again."
+        },
+        "streak": {
+          "value": "+10 / +25 / +60",
+          "title": "Streaks",
+          "body": "For 3, 5 and 10 correct picks in a row. A wrong pick resets it, and voids are skipped."
+        },
+        "league": {
+          "value": "+5 / +25",
+          "title": "Mini-League weeks",
+          "body": "+5 for 3 settled picks in a league week with 4 or more ranked members, +25 for the week’s winner."
+        },
+        "duels": {
+          "value": "Pot",
+          "title": "Duels",
+          "body": "Stake eligible points on one match. The settled winner takes the pot."
+        }
+      },
+      "note": "Wrong picks earn nothing. Mini-League weekly bonuses are doubled for the weeks starting 14, 21 and 28 December 2026."
+    },
+    "spend": {
+      "eyebrow": "How you spend",
+      "title": "Redeem in Rewards",
+      "all": "See all rewards",
+      "items": {
+        "ott": {
+          "title": "OTT vouchers",
+          "body": "While stock lasts"
+        },
+        "credits": {
+          "title": "Pay-As-You-Go credits",
+          "body": "For PUNT AI and PuntPicks"
+        },
+        "pro": {
+          "title": "Puntr Pro passes",
+          "body": "Pro features for a set time"
+        },
+        "tickets": {
+          "title": "PSL match tickets",
+          "body": "When available"
+        },
+        "tipster": {
+          "title": "Back a tipster",
+          "body": "Through Tipster Support"
+        }
+      },
+      "fine": "Rewards depend on stock and eligibility, and some need a verified identity. 18+. T&Cs apply."
+    },
+    "rules": {
+      "title": "The rules",
+      "cash": {
+        "title": "No cash value",
+        "body": "Points can’t be cashed out or transferred."
+      },
+      "sale": {
+        "title": "Never for sale",
+        "body": "Buying credits or Pro never buys points."
+      },
+      "rank": {
+        "title": "Rankings stay clean",
+        "body": "Points never affect grading or leaderboards."
+      },
+      "duels": {
+        "title": "Duel stakes",
+        "body": "Only eligible points can be staked, and limits apply."
+      }
+    }
   },
   "liveScores": {
     "title": "Live Scores",

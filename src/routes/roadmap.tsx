@@ -328,7 +328,7 @@ function Roadmap() {
         </div>
       </section>
 
-      <section className="puntr-reveal mt-12 flex flex-col items-start justify-between gap-4 bg-ink p-6 text-ink-foreground sm:flex-row sm:items-center">
+      <section className="puntr-reveal mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl bg-ink p-6 text-ink-foreground sm:flex-row sm:items-center">
         <div>
           <h2 className="text-xl text-ink-foreground">{t("suggest.title")}</h2>
           <p className="mt-1 text-sm opacity-80">{t("suggest.body")}</p>

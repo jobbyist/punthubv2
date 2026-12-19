@@ -308,7 +308,7 @@ function FeaturedLeague({
       aria-labelledby="featured-league"
       className="relative mt-6 border-2 border-ink bg-card"
     >
-      <div className="flex flex-wrap items-center gap-3 border-b-4 border-primary bg-ink p-4 text-ink-foreground sm:p-5">
+      <div className="flex flex-wrap items-center gap-3 rounded-t-lg border-b-4 border-primary bg-ink p-4 text-ink-foreground sm:p-5">
         <CompetitionBadge name={league.name} showName={false} />
         <div className="min-w-0 flex-1">
           <p className="text-[10px] font-bold uppercase tracking-[.2em] text-primary">

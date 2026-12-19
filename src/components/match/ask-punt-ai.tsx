@@ -22,7 +22,7 @@ export function AskPuntAi({ match, onAsk }: { match: PuntAiMatch; onAsk: () => v
 
   return (
     <section className="border-2 border-ink">
-      <div className="border-b-4 border-primary bg-ink p-3 text-ink-foreground">
+      <div className="rounded-t-lg border-b-4 border-primary bg-ink p-3 text-ink-foreground">
         <div className="flex items-center justify-between gap-2">
           <PuntAiLogo onInk />
           <span className="inline-flex items-center gap-1 border border-primary/60 px-2 py-0.5 text-[11px] font-bold">

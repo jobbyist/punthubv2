@@ -19,20 +19,26 @@ export function PuntAiMark({ className = "size-6" }: { className?: string }) {
 export function PuntAiLogo({
   onInk = false,
   className = "",
+  size = "md",
 }: {
   onInk?: boolean;
   className?: string;
+  /** `lg` for feature-page heroes. */
+  size?: "md" | "lg";
 }) {
+  const lg = size === "lg";
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
-      <PuntAiMark className="size-8" />
+      <PuntAiMark className={lg ? "size-11" : "size-8"} />
       <span
-        className={`flex items-center gap-1 font-display text-base font-extrabold uppercase tracking-tight ${
-          onInk ? "text-ink-foreground" : "text-foreground"
-        }`}
+        className={`flex items-center gap-1 font-display font-extrabold uppercase tracking-tight ${
+          lg ? "text-2xl sm:text-3xl" : "text-base"
+        } ${onInk ? "text-ink-foreground" : "text-foreground"}`}
       >
         Punt
-        <span className="bg-primary px-1 leading-5 text-primary-foreground">AI</span>
+        <span className={`rounded-md bg-primary text-primary-foreground ${lg ? "px-1.5 leading-tight" : "px-1 leading-5"}`}>
+          AI
+        </span>
       </span>
     </span>
   );

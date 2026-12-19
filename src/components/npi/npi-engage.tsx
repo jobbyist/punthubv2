@@ -165,7 +165,7 @@ export function NpiShare({
               shared("native");
               void navigator.share({ title, text, url }).catch(() => undefined);
             }}
-            className="inline-flex h-10 items-center gap-1.5 bg-ink px-3 text-sm font-semibold text-ink-foreground"
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-ink px-3 text-sm font-semibold text-ink-foreground"
           >
             <Share2 className="size-4" aria-hidden /> {t("npi.mag.share.native")}
           </button>

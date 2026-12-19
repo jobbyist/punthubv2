@@ -66,7 +66,7 @@ export function MatchWriteupCard({ fixtureId }: { fixtureId: string }) {
 
   return (
     <section className="border-2 border-ink">
-      <h2 className="flex items-center gap-2 border-b-4 border-primary bg-ink p-3 text-sm text-ink-foreground">
+      <h2 className="flex items-center gap-2 rounded-t-lg border-b-4 border-primary bg-ink p-3 text-sm text-ink-foreground">
         <FileText className="size-4 text-primary" aria-hidden="true" />
         {t("writeup.title")}
       </h2>

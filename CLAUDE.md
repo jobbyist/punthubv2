@@ -17,7 +17,9 @@ Repo: jobbyist/punthubv2. TanStack Start + Vite (React 19, Tailwind v4, shadcn/u
 - RLS on every table. Regenerate `src/integrations/supabase/types.ts` after applying.
 
 ## Brand
-- Montserrat (display, 700-800) + Inter (body). Ink #0D0D0D, primary green #16A34A (hover #1E9752), white background, square corners, 8px spacing grid.
+- Montserrat (display, 700-800) + Inter (body). Ink #0D0D0D, primary green #16A34A (hover #1E9752), white background, 8px spacing grid.
+- Rounded corners everywhere (owner rule, 19 Dec 2026: "Always use rounded corners as a design rule going forward"). Use the radius tokens (`rounded-lg`, `rounded-xl`, `rounded-2xl`, `card-surface`); never `rounded-none` or a square card, panel, banner or button. A bordered box without its own radius gets `--radius-lg` from `src/styles.css`.
+- Feature pages (PuntPicks, PuntPoints, PUNT AI, Mini-Leagues, Duels, Tipster Support and any new feature) open with `FeatureHero` (`src/components/feature/feature-hero.tsx`) carrying the feature's own logo (`FeatureLogo` family in `src/components/feature/feature-logo.tsx`, PUNT AI uses `PuntAiLogo`), so every feature page has the same branded look (owner rule, 19 Dec 2026).
 - Use the existing tokens in `src/styles.css`. No new colours.
 
 ## Copy

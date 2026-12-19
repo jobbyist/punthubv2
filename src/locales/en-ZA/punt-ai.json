@@ -313,7 +313,9 @@
         "body": "No tips and no certain outcomes. PUNT AI can be wrong."
       }
     },
-    "privacy": "Read the Privacy Policy"
+    "privacy": "Read the Privacy Policy",
+    "heroTitle": "Ask about any match. See the sources.",
+    "heroLead": "Previews, team news, form and head to head, with every source listed. Football only for now. PUNT AI can be wrong, and it never gives tips."
   },
   "action": {
     "makePick": "Make your pick",

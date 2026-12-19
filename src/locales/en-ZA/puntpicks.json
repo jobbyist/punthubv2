@@ -14,7 +14,10 @@
     "title": "How PuntPicks works",
     "lock": "Nothing is placed for you. A draft becomes a pick only when you tap Lock, and a locked pick is final.",
     "data": "PUNT AI reads recorded results and, for Deep drafts, cited research on the fixture. Only team, competition and date details are used. Nothing about you is sent.",
-    "cost": "Credits are taken only when your drafts are delivered. If a run fails, you pay nothing. Locked picks carry a small PuntPicks tag. Puntr never places bets and gives no staking advice."
+    "cost": "Credits are taken only when your drafts are delivered. If a run fails, you pay nothing. Locked picks carry a small PuntPicks tag. Puntr never places bets and gives no staking advice.",
+    "lockTitle": "Nothing is placed for you",
+    "dataTitle": "Nothing about you is sent",
+    "costTitle": "Pay only on delivery"
   },
   "start": {
     "title": "Choose your drafts",
@@ -192,5 +195,44 @@
         "body": "A draft becomes a pick only when you tap Lock."
       }
     }
+  },
+  "hero": {
+    "title": "PUNT AI drafts the picks. You decide what gets locked.",
+    "badge": "By PUNT AI",
+    "start": "Start drafting",
+    "how": "How it works",
+    "join": "Join free to draft",
+    "facts": {
+      "quick": "Quick draft, from recorded results",
+      "deep": "Deep draft, with fresh cited research",
+      "pro": "Included in Puntr Pro, within fair use",
+      "proValue": "Pro"
+    }
+  },
+  "example": {
+    "label": "Example draft",
+    "fixture": "Home side v Away side",
+    "meta": "Betway Premiership · Saturday",
+    "pick": "Home side to win in 90 minutes",
+    "confidence": "Confidence 3 of 5",
+    "reason": "Every draft explains its reasoning from recorded results, and Deep drafts list their sources.",
+    "odds": "Your odds",
+    "note": "An example of how a draft looks. It is not a tip."
+  },
+  "nav": {
+    "label": "PuntPicks sections",
+    "studio": "Draft studio",
+    "how": "How it works"
+  },
+  "steps": {
+    "one": "Step 1",
+    "two": "Step 2",
+    "three": "Step 3",
+    "tierTitle": "Quick or Deep"
+  },
+  "run": {
+    "title": "Your run",
+    "fixtures": "Fixtures",
+    "tier": "Draft type"
   }
 }

@@ -1,10 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import "@/components/punt-feature-experience.css";
+import { ArrowRight, Dices, ListChecks, TrendingUp } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-import { AppShell, PageHeading } from "@/components/layout/app-shell";
+import {
+  FeatureHero,
+  FeatureSectionHeading,
+  featureHeroPrimary,
+  featureHeroSecondary,
+} from "@/components/feature/feature-hero";
+import { AppShell } from "@/components/layout/app-shell";
+import { PuntPicksLogo } from "@/components/puntpicks/puntpicks-logo";
 import { RgNotice } from "@/components/rg-notice";
 import {
   AlertDialog,
@@ -21,6 +29,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { usePuntPicksStatus } from "@/hooks/use-puntpicks-status";
 import { trackEvent } from "@/lib/analytics";
+import { PUNTPICKS_FACT_KEYS, PUNTPICKS_HOW_KEYS } from "@/lib/feature-pages";
 import { headT } from "@/lib/i18n/head";
 import { formatDateTime, odds as formatOdds } from "@/lib/format";
 import { parseOdds } from "@/lib/picks";
@@ -78,63 +87,162 @@ function PuntPicksPage() {
     if (accessState) trackEvent("puntpicks_viewed", { status: accessState });
   }, [accessState]);
 
+  const prices = status?.state === "ready" ? status.prices : null;
+  const factValue = (k: (typeof PUNTPICKS_FACT_KEYS)[number]) =>
+    k === "pro"
+      ? t("hero.facts.proValue")
+      : prices
+        ? t("price.each", { count: prices[k] })
+        : t(`tier.${k}.title`);
+
   return (
     <AppShell>
       <div className="puntpicks-experience">
-      <div className="puntpicks-hero">
-        <PageHeading title={t("title")} subtitle={t("lead")} eyebrow="PUNTR PICKS STUDIO" />
-        <div className="puntpicks-hero-mark" aria-hidden="true">
-          <span className="puntpicks-hero-orb" />
-          <span className="puntpicks-hero-orb puntpicks-hero-orb-secondary" />
-        </div>
-      </div>
-      <div className="mt-6 space-y-6">
-        {status === null && <p className="text-sm text-muted-foreground">{t("loading")}</p>}
-        {status?.state === "signed_out" && (
-          <div className="card-surface p-5">
-            <p className="text-sm">{t("signIn")}</p>
-            <Button asChild className="mt-3">
-              <Link to="/join">{t("signInCta")}</Link>
-            </Button>
-          </div>
-        )}
-        {(status?.state === "off" || status?.state === "blocked") && (
-          <p className="border border-border bg-muted p-4 text-sm">
-            {t(status.state === "off" ? "off" : "blocked")}
-          </p>
-        )}
-        {status?.state === "ready" &&
-          (activeRunId ? (
-            <Review
-              runId={activeRunId}
-              onDone={() => {
-                setRunId(null);
-                setDismissed(true);
-              }}
-            />
-          ) : (
-            <Start
-              status={status}
-              initialFixture={search.fixture}
-              initialMode={search.mode}
-              onRun={(id) => {
-                setDismissed(false);
-                setRunId(id);
-              }}
-            />
-          ))}
-        <section className="border-l-4 border-ink pl-4 text-sm text-muted-foreground">
-          <h2 className="text-base text-foreground">{t("how.title")}</h2>
-          <ul className="mt-2 list-disc space-y-1 pl-5">
-            {(["lock", "data", "cost"] as const).map((k) => (
-              <li key={k}>{t(`how.${k}`)}</li>
+        <FeatureHero
+          logo={<PuntPicksLogo onInk className="text-2xl sm:text-3xl" />}
+          badge={
+            <span className="rounded-full border border-white/25 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-ink-foreground/80">
+              {t("hero.badge")}
+            </span>
+          }
+          title={t("hero.title")}
+          lead={t("lead")}
+          actions={
+            <>
+              {status?.state === "signed_out" ? (
+                <Link to="/join" className={featureHeroPrimary}>
+                  {t("hero.join")} <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              ) : (
+                <a href="#studio" className={featureHeroPrimary}>
+                  {t("hero.start")} <ArrowRight className="size-4" aria-hidden="true" />
+                </a>
+              )}
+              <a href="#how" className={featureHeroSecondary}>
+                {t("hero.how")}
+              </a>
+            </>
+          }
+          facts={PUNTPICKS_FACT_KEYS.map((k) => ({ key: k, value: factValue(k), label: t(`hero.facts.${k}`) }))}
+          aside={<ExampleDraft />}
+        />
+        <nav
+          aria-label={t("nav.label")}
+          className="mb-6 flex gap-2 overflow-x-auto border-b border-border pb-3 text-sm font-semibold"
+        >
+          <a href="#studio" className="shrink-0 rounded-full bg-ink px-4 py-2 text-ink-foreground">
+            {t("nav.studio")}
+          </a>
+          <a href="#how" className="shrink-0 rounded-full border border-border px-4 py-2 hover:border-primary">
+            {t("nav.how")}
+          </a>
+        </nav>
+        <div id="studio" className="scroll-mt-24 space-y-6">
+          {status === null && <p className="text-sm text-muted-foreground">{t("loading")}</p>}
+          {status?.state === "signed_out" && (
+            <div className="card-surface flex flex-wrap items-center justify-between gap-4 p-5">
+              <p className="text-sm">{t("signIn")}</p>
+              <Button asChild>
+                <Link to="/join">{t("signInCta")}</Link>
+              </Button>
+            </div>
+          )}
+          {(status?.state === "off" || status?.state === "blocked") && (
+            <p className="rounded-xl border border-border bg-muted p-4 text-sm">
+              {t(status.state === "off" ? "off" : "blocked")}
+            </p>
+          )}
+          {status?.state === "ready" &&
+            (activeRunId ? (
+              <Review
+                runId={activeRunId}
+                onDone={() => {
+                  setRunId(null);
+                  setDismissed(true);
+                }}
+              />
+            ) : (
+              <Start
+                status={status}
+                initialFixture={search.fixture}
+                initialMode={search.mode}
+                onRun={(id) => {
+                  setDismissed(false);
+                  setRunId(id);
+                }}
+              />
             ))}
-          </ul>
+        </div>
+        <section id="how" aria-labelledby="pp-how" className="mt-10 scroll-mt-24 space-y-4">
+          <h2 id="pp-how" className="text-xl sm:text-2xl">
+            {t("how.title")}
+          </h2>
+          <ol className="grid gap-3 md:grid-cols-3">
+            {PUNTPICKS_HOW_KEYS.map((k, i) => (
+              <li key={k} className="relative overflow-hidden rounded-2xl bg-surface p-5">
+                <span className="absolute inset-x-0 top-0 h-1 bg-primary" aria-hidden="true" />
+                <p className="font-display text-2xl font-extrabold text-primary" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+                <h3 className="mt-2 text-base">{t(`how.${k}Title`)}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`how.${k}`)}</p>
+              </li>
+            ))}
+          </ol>
         </section>
-        <RgNotice variant="compact" />
-      </div>
+        <RgNotice variant="compact" className="mt-8" />
       </div>
     </AppShell>
+  );
+}
+
+/** A static example of a draft card for the hero, so visitors see what PuntPicks gives before they sign in. */
+function ExampleDraft() {
+  const { t } = useTranslation("puntpicks");
+  return (
+    <figure className="rounded-2xl bg-card p-5 text-card-foreground shadow-lift" aria-label={t("example.label")}>
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+          {t("example.label")}
+        </span>
+        <span className="rounded-full bg-primary-soft px-2.5 py-1 text-[11px] font-bold uppercase text-primary">
+          {t("tier.deep.title")}
+        </span>
+      </div>
+      <p className="mt-3 font-display text-lg font-extrabold">{t("example.fixture")}</p>
+      <p className="text-xs text-muted-foreground">{t("example.meta")}</p>
+      <div className="mt-3 space-y-2 rounded-xl border border-border p-3">
+        <div className="flex flex-wrap justify-between gap-2 text-sm">
+          <span className="font-bold">{t("example.pick")}</span>
+          <span className="text-muted-foreground">{t("example.confidence")}</span>
+        </div>
+        <ConfidenceBar value={3} />
+      </div>
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t("example.reason")}</p>
+      <div className="mt-4 flex flex-wrap items-end gap-2 border-t border-border pt-4" aria-hidden="true">
+        <span className="flex flex-col gap-1 text-xs font-semibold">
+          {t("example.odds")}
+          <span className="flex h-10 w-20 items-center rounded-lg border border-input px-3 text-sm font-normal">2.10</span>
+        </span>
+        <span className="inline-flex h-10 items-center rounded-lg bg-primary px-4 text-sm font-bold text-primary-foreground">
+          {t("review.lock")}
+        </span>
+        <span className="inline-flex h-10 items-center rounded-lg border border-input px-4 text-sm font-semibold">
+          {t("review.skip")}
+        </span>
+      </div>
+      <figcaption className="mt-3 text-[11px] text-muted-foreground">{t("example.note")}</figcaption>
+    </figure>
+  );
+}
+
+/** Confidence (1 to 5) as a bar. */
+function ConfidenceBar({ value }: { value: number }) {
+  const pct = Math.max(0, Math.min(5, value)) * 20;
+  return (
+    <div className="h-1.5 overflow-hidden rounded-full bg-border" aria-hidden="true">
+      <div className="h-full rounded-full bg-primary" style={{ width: `${pct}%` }} />
+    </div>
   );
 }
 
@@ -202,122 +310,150 @@ function Start({
     }
   };
 
+  const MODE_ICONS = { selected: ListChecks, top5: TrendingUp, surprise: Dices } as const;
+  const tile = (on: boolean) =>
+    cn(
+      "rounded-xl border p-4 text-left text-sm transition-colors",
+      on ? "border-primary bg-primary-soft ring-1 ring-primary" : "border-border bg-card hover:border-primary",
+    );
+
   return (
-    <section className="card-surface space-y-5 p-5" aria-labelledby="pp-start">      <h2 id="pp-start" className="text-lg">
+    <section aria-labelledby="pp-start" className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+      <h2 id="pp-start" className="sr-only">
         {t("start.title")}
       </h2>
-      <div role="radiogroup" aria-label={t("start.modeLabel")} className="grid gap-2 sm:grid-cols-3">
-        {(["selected", "top5", "surprise"] as const).map((m) => (
-          <button
-            key={m}
-            type="button"
-            role="radio"
-            aria-checked={mode === m}
-            onClick={() => setMode(m)}
-            className={cn(
-              "border p-3 text-left text-sm transition-colors",
-              mode === m ? "border-primary bg-primary-soft" : "border-border hover:border-primary",
+      <div className="min-w-0 space-y-6">
+        <div className="space-y-3">
+          <FeatureSectionHeading eyebrow={t("steps.one")} title={t("start.modeLabel")} />
+          <div role="radiogroup" aria-label={t("start.modeLabel")} className="grid gap-3 sm:grid-cols-3">
+            {(["selected", "top5", "surprise"] as const).map((m) => {
+              const Icon = MODE_ICONS[m];
+              return (
+                <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)} className={tile(mode === m)}>
+                  <Icon className={cn("size-5", mode === m ? "text-primary" : "text-foreground")} aria-hidden="true" />
+                  <span className="mt-2 block font-bold">{t(`mode.${m}.title`)}</span>
+                  <span className="mt-1 block text-xs text-muted-foreground">{t(`mode.${m}.body`)}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          <FeatureSectionHeading eyebrow={t("steps.two")} title={t("steps.tierTitle")} />
+          {mode !== "surprise" ? (
+            <div role="radiogroup" aria-label={t("start.tierLabel")} className="grid gap-3 sm:grid-cols-2">
+              {PUNTPICKS_TIERS.map((k) => (
+                <button key={k} type="button" role="radio" aria-checked={tier === k} onClick={() => setTier(k)} className={tile(tier === k)}>
+                  <span className="block font-bold">
+                    {t(`tier.${k}.title`)} · {t("price.each", { count: status.prices[k] })}
+                  </span>
+                  <span className="mt-1 block text-xs text-muted-foreground">{t(`tier.${k}.body`)}</span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p className="rounded-xl bg-muted p-3 text-xs text-muted-foreground">{t("mode.surprise.note")}</p>
+          )}
+        </div>
+
+        {mode === "selected" && (
+          <fieldset className="space-y-3" aria-labelledby="pp-fixtures">
+            <FeatureSectionHeading
+              id="pp-fixtures"
+              eyebrow={t("steps.three")}
+              title={t("start.pick", { max: status.maxPerRun })}
+            />
+            {fixtures === null && <p className="text-sm text-muted-foreground">{t("loading")}</p>}
+            {fixtures?.length === 0 && <p className="text-sm text-muted-foreground">{t("start.noFixtures")}</p>}
+            {fixtures && fixtures.length > 0 && (
+              <ul className="max-h-96 divide-y divide-border overflow-y-auto rounded-xl border border-border">
+                {fixtures.map((f) => (
+                  <li key={f.id}>
+                    <label
+                      className={cn(
+                        "flex min-h-14 cursor-pointer items-center gap-3 px-4 py-2 text-sm hover:bg-muted/60",
+                        chosen.includes(f.id) && "bg-primary-soft/60",
+                      )}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={chosen.includes(f.id)}
+                        onChange={() => toggle(f.id)}
+                        className="size-4 accent-primary"
+                      />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate font-semibold">
+                          {f.home} v {f.away}
+                        </span>
+                        <span className="block text-xs text-muted-foreground">
+                          {f.competition} · {formatDateTime(f.kickoffAt)}
+                        </span>
+                      </span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
             )}
-          >
-            <span className="block font-bold">{t(`mode.${m}.title`)}</span>
-            <span className="mt-1 block text-xs text-muted-foreground">{t(`mode.${m}.body`)}</span>
-          </button>
-        ))}
+          </fieldset>
+        )}
+        {mode === "surprise" && (
+          <div className="space-y-3">
+            <FeatureSectionHeading eyebrow={t("steps.three")} title={t("start.howMany")} />
+            <Label htmlFor="pp-count" className="sr-only">
+              {t("start.howMany")}
+            </Label>
+            <Input
+              id="pp-count"
+              type="number"
+              min={1}
+              max={status.maxPerRun}
+              value={count}
+              onChange={(e) => setCount(Math.min(status.maxPerRun, Math.max(1, Number(e.target.value) || 1)))}
+              className="w-24"
+            />
+          </div>
+        )}
       </div>
 
-      {mode !== "surprise" && (
-        <div role="radiogroup" aria-label={t("start.tierLabel")} className="grid gap-2 sm:grid-cols-2">
-          {PUNTPICKS_TIERS.map((k) => (
-            <button
-              key={k}
-              type="button"
-              role="radio"
-              aria-checked={tier === k}
-              onClick={() => setTier(k)}
-              className={cn(
-                "border p-3 text-left text-sm transition-colors",
-                tier === k ? "border-primary bg-primary-soft" : "border-border hover:border-primary",
-              )}
-            >
-              <span className="block font-bold">
-                {t(`tier.${k}.title`)} · {t("price.each", { count: status.prices[k] })}
-              </span>
-              <span className="mt-1 block text-xs text-muted-foreground">{t(`tier.${k}.body`)}</span>
-            </button>
-          ))}
-        </div>
-      )}
-      {mode === "surprise" && <p className="text-xs text-muted-foreground">{t("mode.surprise.note")}</p>}
-
-      {mode === "selected" && (
-        <fieldset>
-          <legend className="text-sm font-bold">
-            {t("start.pick", { max: status.maxPerRun })}
-          </legend>
-          {fixtures === null && <p className="mt-2 text-sm text-muted-foreground">{t("loading")}</p>}
-          {fixtures?.length === 0 && <p className="mt-2 text-sm text-muted-foreground">{t("start.noFixtures")}</p>}
-          <ul className="mt-2 max-h-72 space-y-1 overflow-y-auto">
-            {fixtures?.map((f) => (
-              <li key={f.id}>
-                <label className="flex cursor-pointer items-center gap-3 border border-border p-2 text-sm hover:border-primary">
-                  <input
-                    type="checkbox"
-                    checked={chosen.includes(f.id)}
-                    onChange={() => toggle(f.id)}
-                    className="size-4 accent-primary"
-                  />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate font-semibold">
-                      {f.home} v {f.away}
-                    </span>
-                    <span className="block text-xs text-muted-foreground">
-                      {f.competition} · {formatDateTime(f.kickoffAt)}
-                    </span>
-                  </span>
-                </label>
-              </li>
-            ))}
-          </ul>
-        </fieldset>
-      )}
-      {mode === "surprise" && (
-        <div>
-          <Label htmlFor="pp-count">{t("start.howMany")}</Label>
-          <Input
-            id="pp-count"
-            type="number"
-            min={1}
-            max={status.maxPerRun}
-            value={count}
-            onChange={(e) => setCount(Math.min(status.maxPerRun, Math.max(1, Number(e.target.value) || 1)))}
-            className="mt-1 w-24"
-          />
-        </div>
-      )}
-
-      <div className="border-t border-border pt-4" aria-live="polite">
-        <p className="text-sm font-bold">
+      <aside
+        aria-label={t("run.title")}
+        className="card-surface space-y-3 p-5 lg:sticky lg:top-24"
+        aria-live="polite"
+      >
+        <p className="font-display text-lg font-extrabold">{t("run.title")}</p>
+        <dl className="space-y-2 text-sm">
+          <div className="flex justify-between gap-3">
+            <dt className="text-muted-foreground">{t("run.fixtures")}</dt>
+            <dd className="font-bold tnum">{n2}</dd>
+          </div>
+          <div className="flex justify-between gap-3">
+            <dt className="text-muted-foreground">{t("run.tier")}</dt>
+            <dd className="font-bold">{t(`tier.${effective}.title`)}</dd>
+          </div>
+        </dl>
+        <p className="border-t border-border pt-3 text-sm font-bold">
           {status.pro ? t("price.pro", { count: n2 }) : t("price.total", { count: total, fixtures: n2 })}
         </p>
-        <p className="mt-1 text-xs text-muted-foreground">
+        <p className="text-xs text-muted-foreground">
           {t("price.balance", { count: status.balance })} · {t("price.left", { count: status.leftToday })}
         </p>
-        <p className="mt-1 text-xs text-muted-foreground">{t("price.onDelivery")}</p>
+        <p className="text-xs text-muted-foreground">{t("price.onDelivery")}</p>
         {short && (
-          <Button type="button" variant="outline" size="sm" className="mt-3" onClick={() => openTopUp({ placement: "puntpicks", need: total - status.balance })}>
+          <Button type="button" variant="outline" size="sm" onClick={() => openTopUp({ placement: "puntpicks", need: total - status.balance })}>
             {t("price.topUp")}
           </Button>
         )}
         {error && (
-          <p role="alert" className="mt-3 border border-destructive/40 bg-destructive/5 p-3 text-sm">
+          <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm">
             {t(`error.${error}`)}
           </p>
         )}
-        <Button type="button" className="mt-3" disabled={busy || n2 === 0 || short} onClick={run}>
+        <Button type="button" className="h-12 w-full" disabled={busy || n2 === 0 || short} onClick={run}>
           {busy ? t("start.working") : t("start.run")}
         </Button>
-        <p className="mt-2 text-xs text-muted-foreground">{t("start.background")}</p>
-      </div>
+        <p className="text-xs text-muted-foreground">{t("start.background")}</p>
+      </aside>
     </section>
   );
 }
@@ -420,12 +556,12 @@ function Review({ runId, onDone }: { runId: string; onDone: () => void }) {
         </div>
       )}
       {run?.status === "failed" && (
-        <p className="border border-destructive p-3 text-sm" role="alert">
+        <p className="rounded-lg border border-destructive p-3 text-sm" role="alert">
           {t(`error.${run.errorCode ?? "unavailable"}`)}
         </p>
       )}
       {run?.status === "delivered" && (
-        <p className="border border-border bg-muted p-3 text-sm">
+        <p className="rounded-lg border border-border bg-muted p-3 text-sm">
           {t("review.charged", { count: run.charged })}
           {run.downgraded > 0 && ` ${t("review.downgraded", { count: run.downgraded })}`}
         </p>
@@ -446,7 +582,7 @@ function Review({ runId, onDone }: { runId: string; onDone: () => void }) {
                   {d.fixture.competition} · {formatDateTime(d.fixture.kickoffAt)}
                 </p>
               </div>
-              <span className="border border-primary/30 bg-primary-soft px-2 py-1 text-[11px] font-bold uppercase tracking-wide text-primary">
+              <span className="rounded-full bg-primary-soft px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-primary">
                 {t(`tier.${d.tier}.title`)}
               </span>
             </div>
@@ -454,6 +590,7 @@ function Review({ runId, onDone }: { runId: string; onDone: () => void }) {
               <span className="font-bold">{t("review.draft")}:</span> {t("review.result", { team: sel })} ·{" "}
               {t("review.confidence", { count: d.confidence })}
             </p>
+            <ConfidenceBar value={d.confidence} />
             <p className="text-sm text-muted-foreground">
               {t(`reasoning.${d.reasoningCode}`, {
                 home: d.fixture.home,
@@ -466,7 +603,7 @@ function Review({ runId, onDone }: { runId: string; onDone: () => void }) {
                 awayPlayed: f["awayPlayed"],
               })}
             </p>
-            {d.summary && <p className="border-l-2 border-border pl-3 text-sm">{d.summary}</p>}
+            {d.summary && <p className="rounded-lg bg-muted/60 p-3 text-sm">{d.summary}</p>}
             {d.sources.length > 0 && (
               <p className="text-xs text-muted-foreground">
                 {t("review.sources")}:{" "}

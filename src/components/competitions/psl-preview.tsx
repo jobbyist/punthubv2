@@ -52,7 +52,7 @@ export function PslPreviewCard({
     <section aria-labelledby="psl-preview-title" className={cn("border-2 border-ink", className)}>
       <h2
         id="psl-preview-title"
-        className="flex items-center gap-2 border-b-4 border-primary bg-ink p-3 text-sm text-ink-foreground"
+        className="flex items-center gap-2 rounded-t-lg border-b-4 border-primary bg-ink p-3 text-sm text-ink-foreground"
       >
         <BrainCircuit className="size-4 text-primary" aria-hidden="true" />
         {t("preview.title")}

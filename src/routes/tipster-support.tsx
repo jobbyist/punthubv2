@@ -3,7 +3,9 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { EmptyState } from "@/components/empty-state";
-import { AppShell, PageHeading } from "@/components/layout/app-shell";
+import { FeatureHero } from "@/components/feature/feature-hero";
+import { TipsterSupportLogo } from "@/components/feature/feature-logo";
+import { AppShell } from "@/components/layout/app-shell";
 import { FilterChips } from "@/components/match/filter-chips";
 import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
@@ -55,7 +57,11 @@ function TipsterSupportPage() {
 
   return (
     <AppShell>
-      <PageHeading art="support" title={t("title")} subtitle={t("subtitle")} />
+      <FeatureHero
+        logo={<TipsterSupportLogo onInk className="text-2xl sm:text-3xl" />}
+        title={t("heroTitle")}
+        lead={t("subtitle")}
+      />
 
       <FilterChips
         id="tipster-tabs"

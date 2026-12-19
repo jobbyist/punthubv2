@@ -14,7 +14,10 @@
     "title": "Hoe PuntPicks werk",
     "lock": "Niks word vir jou geplaas nie. 'n Konsep word eers 'n keuse as jy Sluit tik, en 'n gesluite keuse is finaal.",
     "data": "PUNT AI lees aangetekende uitslae en, vir Diep-konsepte, aangehaalde navorsing oor die wedstryd. Slegs span-, kompetisie- en datumbesonderhede word gebruik. Niks oor jou word gestuur nie.",
-    "cost": "Krediete word eers afgetrek wanneer jou konsepte afgelewer is. As 'n lopie misluk, betaal jy niks. Gesluite keuses dra 'n klein PuntPicks-etiket. Puntr plaas nooit weddenskappe nie en gee geen inset-advies nie."
+    "cost": "Krediete word eers afgetrek wanneer jou konsepte afgelewer is. As 'n lopie misluk, betaal jy niks. Gesluite keuses dra 'n klein PuntPicks-etiket. Puntr plaas nooit weddenskappe nie en gee geen inset-advies nie.",
+    "lockTitle": "Niks word vir jou geplaas nie",
+    "dataTitle": "Niks oor jou word gestuur nie",
+    "costTitle": "Betaal net by aflewering"
   },
   "start": {
     "title": "Kies jou konsepte",
@@ -192,5 +195,44 @@
         "body": "'n Konsep word eers 'n voorspelling wanneer jy Sluit tik."
       }
     }
+  },
+  "hero": {
+    "title": "PUNT AI stel die voorspellings op. Jy besluit wat gesluit word.",
+    "badge": "Deur PUNT AI",
+    "start": "Begin opstel",
+    "how": "Hoe dit werk",
+    "join": "Sluit gratis aan om op te stel",
+    "facts": {
+      "quick": "Vinnige konsep, uit aangetekende uitslae",
+      "deep": "Diep konsep, met vars navorsing en bronne",
+      "pro": "Ingesluit by Puntr Pro, binne billike gebruik",
+      "proValue": "Pro"
+    }
+  },
+  "example": {
+    "label": "Voorbeeldkonsep",
+    "fixture": "Tuisspan v Besoekers",
+    "meta": "Betway Premiership · Saterdag",
+    "pick": "Tuisspan wen in 90 minute",
+    "confidence": "Vertroue 3 uit 5",
+    "reason": "Elke konsep verduidelik sy redenasie uit aangetekende uitslae, en diep konsepte noem hul bronne.",
+    "odds": "Jou pryse",
+    "note": "’n Voorbeeld van hoe ’n konsep lyk. Dit is nie ’n wenk nie."
+  },
+  "nav": {
+    "label": "PuntPicks-afdelings",
+    "studio": "Konsepateljee",
+    "how": "Hoe dit werk"
+  },
+  "steps": {
+    "one": "Stap 1",
+    "two": "Stap 2",
+    "three": "Stap 3",
+    "tierTitle": "Vinnig of diep"
+  },
+  "run": {
+    "title": "Jou lopie",
+    "fixtures": "Wedstryde",
+    "tier": "Konseptipe"
   }
 }

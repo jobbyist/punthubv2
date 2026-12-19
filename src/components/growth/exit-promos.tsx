@@ -87,7 +87,7 @@ function Survey({ onDone }: { onDone: () => void }) {
   };
   if (state === "done")
     return (
-      <p role="status" className="bg-primary-soft p-3 text-sm font-semibold">
+      <p role="status" className="rounded-lg bg-primary-soft p-3 text-sm font-semibold">
         {t("promo.survey.done")}
       </p>
     );
@@ -199,7 +199,7 @@ export function ExitPromos() {
 
   return (
     <Dialog open onOpenChange={(open) => !open && close()}>
-      <DialogContent className="z-[80] max-h-[90dvh] max-w-md gap-4 overflow-y-auto rounded-none sm:rounded-none">
+      <DialogContent className="z-[80] max-h-[90dvh] max-w-md gap-4 overflow-y-auto">
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
           {t(`promo.${promo}.eyebrow`)}
         </p>

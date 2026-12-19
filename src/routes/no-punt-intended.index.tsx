@@ -40,7 +40,7 @@ function NoPuntIntendedPage() {
   return (
     <AppShell>
       <div className="mx-auto max-w-[1000px] py-4 sm:py-8">
-        <section className="grid gap-8 bg-ink p-6 text-ink-foreground sm:p-10 md:grid-cols-[1fr_280px] md:items-center">
+        <section className="grid gap-8 rounded-2xl bg-ink p-6 text-ink-foreground sm:p-10 md:grid-cols-[1fr_280px] md:items-center">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
               {t("npi.eyebrow")}
@@ -90,7 +90,7 @@ function NoPuntIntendedPage() {
               <>
                 <p className="text-base font-bold">{t("npi.page.out.title")}</p>
                 <p className="text-sm text-muted-foreground">{t("npi.page.out.body")}</p>
-                <Button asChild className="rounded-none">
+                <Button asChild>
                   <Link to="/no-punt-intended/$slug" params={{ slug: latest.slug }}>
                     {t("npi.mag.archive.read", { volume: latest.volume })}{" "}
                     <ArrowRight className="size-4" />
