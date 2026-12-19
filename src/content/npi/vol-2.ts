@@ -79,6 +79,11 @@ export const VOL_2: NpiIssue = {
         },
         { type: "h3", text: "Four questions to ask about a changed line-up" },
         {
+          type: "feature",
+          feature: "matchday",
+          text: "Line-ups usually drop about an hour before kick-off. Check them, then lock your pick in the Matchday Hub.",
+        },
+        {
           type: "list",
           ordered: true,
           items: [
@@ -196,6 +201,11 @@ export const VOL_2: NpiIssue = {
           ],
         },
         {
+          type: "feature",
+          feature: "leagues",
+          text: "Festive fixtures come thick and fast. Start a free league with your mates and keep score right through the holidays.",
+        },
+        {
           type: "p",
           text: "On Puntr you can make picks on festive fixtures in the [Matchday Hub](/discover). Picks lock at kick-off and are graded on the real result, so your record is honest. Start or join a free [Mini-League](/leagues) and see who reads the festive chaos best.",
         },
@@ -261,6 +271,7 @@ export const VOL_2: NpiIssue = {
             "If betting stops being fun, call the National Responsible Gambling Programme on 0800 006 008. It's free and confidential. 18+ only.",
           ],
         },
+        { type: "feature", feature: "responsiblePlay" },
       ],
     },
   ],

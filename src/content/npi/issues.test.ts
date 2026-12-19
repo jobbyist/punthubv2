@@ -50,6 +50,15 @@ describe.each(BUNDLED_ISSUES.map((i) => [i.volume, i] as const))(
         ).toBe(true);
     });
 
+    it("places at least three Puntr feature cards between paragraphs, never two in a row", () => {
+      const features = issue.sections.flatMap((s) => s.blocks.filter((b) => b.type === "feature"));
+      expect(features.length).toBeGreaterThanOrEqual(3);
+      for (const s of issue.sections)
+        s.blocks.forEach((b, i) => {
+          if (b.type === "feature") expect(s.blocks[i - 1]?.type, s.id).not.toBe("feature");
+        });
+    });
+
     it("never uses banned profit wording and keeps the 18+ helpline", () => {
       const all = JSON.stringify(issue).toLowerCase();
       for (const banned of [

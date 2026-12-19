@@ -12,7 +12,8 @@
     "home": "Home",
     "about": "About",
     "updates": "Updates",
-    "tools": "Tools"
+    "tools": "Tools",
+    "npi": "NO PUNT INTENDED."
   },
   "header": {
     "openMenu": "Open menu",
@@ -86,7 +87,8 @@
       "leagueTables": "League tables",
       "fixturesOnly": "Fixtures only",
       "leagueDirectory": "League directory",
-      "teams": "Teams"
+      "teams": "Teams",
+      "npi": "NO PUNT INTENDED."
     },
     "direct": {
       "home": "Home",
@@ -155,7 +157,8 @@
         "feedback": "Share feedback",
         "leagues": "Mini-Leagues",
         "teams": "Teams",
-        "leagueDirectory": "Leagues"
+        "leagueDirectory": "Leagues",
+        "npi": "Read NO PUNT INTENDED."
       }
     },
     "responsiblePlay": "Responsible Play"
@@ -192,7 +195,8 @@
     "puntPicks": "PuntPicks",
     "new": "New",
     "puntPoints": "PuntPoints",
-    "leagues": "Mini-Leagues"
+    "leagues": "Mini-Leagues",
+    "npi": "NO PUNT INTENDED."
   },
   "footer": {
     "platform": "Platform",

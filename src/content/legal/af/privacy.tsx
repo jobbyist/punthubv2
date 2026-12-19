@@ -232,6 +232,12 @@ const PURPOSES: [string, string, string, string][] = [
     "Aflaairekord 90 dae; die keuse oor nuwe uitgawes tot 12 maande vanaf wanneer jy dit gegee het, of tot jy dit terugtrek; skrapping op versoek",
   ],
   [
+    "NO PUNT INTENDED.-e-poslys",
+    "E-posadres, die blokkie wat jy gemerk het ('n e-pos wanneer 'n nuwe uitgawe uit is, en apart, as jy dit merk, Puntr-nuus en -aanbiedinge), waar jy ingeteken het ('n uitgawe, die tydskrifblad of die PDF-vorm), die eerste uitgawe, die tyd en die weergawe van die privaatheidskennisgewing wat gewys is. Jy bevestig dat jy 18 of ouer is. Aangemelde lede skakel Puntr-e-posse eerder aan deur hul eie rekeningtoestemming, aangeteken as van die tydskrif",
+    "Jou toestemming (albei blokkies begin ongemerk; trek dit enige tyd terug met die uitteken-skakel in enige e-pos, in Rekeningprivaatheid, of deur ons te kontak)",
+    "Tot jy dit terugtrek; skrapping op versoek [attorney review]",
+  ],
+  [
     "NO PUNT INTENDED.-kommentaar en reaksies",
     "Jou kommentaar of reaksie, die uitgawe, die tyd, en jou openbare gebruikersnaam of vertoonnaam daarby. Admins kan 'n kommentaar versteek of verwyder",
     "Jou versoek (deur dit te plaas) en ons regmatige belang om die gemeenskap te modereer",
@@ -292,7 +298,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-npi-magazine).
+          <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-npi-subscribe).
           Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 

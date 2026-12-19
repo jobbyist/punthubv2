@@ -3,6 +3,8 @@
  * the web page, the "Listen to this" reader and the PDF all render the same words. Text fields allow the Newsroom
  * inline syntax only (`**bold**` and `[label](/internal-path)`, see `newsroom-inline.ts`), never HTML.
  */
+import { isNpiFeature, type NpiFeatureKey } from "@/lib/npi-features";
+
 export type NpiBlock =
   | { type: "p"; text: string }
   | { type: "h3"; text: string }
@@ -10,7 +12,9 @@ export type NpiBlock =
   | { type: "table"; caption: string; head: string[]; rows: string[][] }
   | { type: "quote"; text: string }
   | { type: "callout"; tone: "key" | "myth" | "try" | "care"; title: string; items: string[] }
-  | { type: "image"; src: string; alt: string };
+  | { type: "image"; src: string; alt: string }
+  /** A card for a Puntr feature, placed between paragraphs. `text` is this issue's own line for it. */
+  | { type: "feature"; feature: NpiFeatureKey; text?: string };
 
 export interface NpiSection {
   /** Anchor id, also used for the audio reader's "now reading" highlight. */
@@ -151,9 +155,10 @@ type Loose = {
       | "next"
       | "volume"
       | "body"
+      | "feature"
   ]?: unknown;
 };
-const BLOCK_TYPES = new Set(["p", "h3", "list", "table", "quote", "callout", "image"]);
+const BLOCK_TYPES = new Set(["p", "h3", "list", "table", "quote", "callout", "image", "feature"]);
 const TONES = new Set(["key", "myth", "try", "care"]);
 
 function blockError(b: unknown, where: string): string | null {
@@ -182,6 +187,12 @@ function blockError(b: unknown, where: string): string | null {
         o.alt.trim()
         ? null
         : `${where}: image needs a site path (.png, .jpg or .webp) and alt text`;
+    case "feature":
+      if (!isNpiFeature(o.feature))
+        return `${where}: feature must be one of the Puntr feature keys`;
+      return o.text === undefined || (str(o.text) && o.text.trim().length <= 200)
+        ? null
+        : `${where}: feature text must be 200 characters or fewer`;
   }
   return null;
 }

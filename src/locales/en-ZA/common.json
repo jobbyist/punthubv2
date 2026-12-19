@@ -418,11 +418,90 @@
         "read": "Read the issue",
         "listen": "Listen",
         "meta_one": "Free · {{count}} min read · PDF and audio",
-        "meta_other": "Free · {{count}} min read · PDF and audio"
+        "meta_other": "Free · {{count}} min read · PDF and audio",
+        "dismiss": "Hide this card"
       },
       "archive": {
         "title": "Every issue",
         "read": "Read Vol. {{volume}}"
+      },
+      "feature": {
+        "kicker": "On Puntr",
+        "matchday": {
+          "title": "Make your call in the Matchday Hub",
+          "line": "Pick a match, lock your call before kick-off and get graded on the real result.",
+          "cta": "Open the Matchday Hub"
+        },
+        "leagues": {
+          "title": "Start a free Mini-League",
+          "line": "Play your mates every week, see who reads the game best and play for the monthly voucher giveaway.",
+          "cta": "Start a league"
+        },
+        "slips": {
+          "title": "Turn a slip into tracked picks",
+          "line": "Paste or build a bookmaker slip and track every leg on your Puntr record.",
+          "cta": "Convert a slip"
+        },
+        "tools": {
+          "title": "Puntr's betting toolkit",
+          "line": "The slip converter, PuntPicks and PUNT AI match reads, all in one place.",
+          "cta": "Open the toolkit"
+        },
+        "tipsterSupport": {
+          "title": "Back a proven tipster",
+          "line": "Tipster Support is for members with a verified, time-stamped run. PuntPoints, not cash.",
+          "cta": "See Tipster Support"
+        },
+        "leaderboards": {
+          "title": "See whose reads hold up",
+          "line": "Leaderboards rank members on settled, time-stamped picks, not screenshots.",
+          "cta": "View the leaderboards"
+        },
+        "duels": {
+          "title": "Call it head to head",
+          "line": "Challenge another member on one match and let the result settle it.",
+          "cta": "Start a duel"
+        },
+        "puntPoints": {
+          "title": "Earn PuntPoints as you play",
+          "line": "Picks, streaks and leagues earn PuntPoints you can spend on rewards.",
+          "cta": "See PuntPoints"
+        },
+        "pools": {
+          "title": "Bring your office pool over",
+          "line": "Move your WhatsApp or office pool onto Puntr in one tap, with scoring done for you.",
+          "cta": "Bring your pool"
+        },
+        "forum": {
+          "title": "Talk it through with the community",
+          "line": "Ask a question or share a read in Sports Discussions.",
+          "cta": "Join the discussion"
+        },
+        "responsiblePlay": {
+          "title": "Stay in control",
+          "line": "Take a break, set limits or self-exclude at any time. Help is free on 0800 006 008.",
+          "cta": "Responsible play"
+        }
+      },
+      "subscribe": {
+        "kicker": "Free every week",
+        "title": "Get every volume by email",
+        "body": "One email when a new volume of NO PUNT INTENDED. is out. Unsubscribe in one click.",
+        "marketing": "Also send me Puntr news and offers by email (optional).",
+        "privacy": "We use your email only for what you tick here. You must be 18 or older.",
+        "cta": "Email me each volume",
+        "working": "Signing you up…",
+        "done": "You're on the list. Watch for the next volume in your inbox.",
+        "memberBody": "Turn on Puntr emails to get each new volume, plus Puntr news and offers.",
+        "memberCta": "Turn on Puntr emails",
+        "memberNote": "You can change this at any time in",
+        "memberLink": "Account privacy",
+        "memberOn": "You get Puntr emails, so each new volume will reach your inbox.",
+        "error": {
+          "invalid": "Check your email address and the 18+ box.",
+          "slow_down": "Lots of sign-ups right now. Please try again in a minute.",
+          "error": "Something went wrong. Please try again."
+        }
       }
     }
   },

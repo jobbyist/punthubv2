@@ -418,11 +418,90 @@
         "read": "Lees die uitgawe",
         "listen": "Luister",
         "meta_one": "Gratis · {{count}} min. lees · PDF en klank",
-        "meta_other": "Gratis · {{count}} min. lees · PDF en klank"
+        "meta_other": "Gratis · {{count}} min. lees · PDF en klank",
+        "dismiss": "Versteek hierdie kaart"
       },
       "archive": {
         "title": "Elke uitgawe",
         "read": "Lees Vol. {{volume}}"
+      },
+      "feature": {
+        "kicker": "Op Puntr",
+        "matchday": {
+          "title": "Maak jou keuse in die Matchday Hub",
+          "line": "Kies 'n wedstryd, sluit jou keuse voor die afskop en word op die regte uitslag beoordeel.",
+          "cta": "Open die Matchday Hub"
+        },
+        "leagues": {
+          "title": "Begin 'n gratis Mini-Liga",
+          "line": "Speel elke week teen jou maats, sien wie die spel die beste lees en speel vir die maandelikse koeponweggee.",
+          "cta": "Begin 'n liga"
+        },
+        "slips": {
+          "title": "Maak van 'n strokie nagespoorde keuses",
+          "line": "Plak of bou 'n boekmakerstrokie en volg elke been op jou Puntr-rekord.",
+          "cta": "Skakel 'n strokie om"
+        },
+        "tools": {
+          "title": "Puntr se gereedskapskis",
+          "line": "Die strokie-omskakelaar, PuntPicks en PUNT AI-wedstrydontledings op een plek.",
+          "cta": "Open die gereedskapskis"
+        },
+        "tipsterSupport": {
+          "title": "Steun 'n bewese voorspeller",
+          "line": "Tipster Support is vir lede met 'n geverifieerde, tydgestempelde lopie. PuntPoints, nie kontant nie.",
+          "cta": "Sien Tipster Support"
+        },
+        "leaderboards": {
+          "title": "Sien wie se voorspellings hou",
+          "line": "Ranglyste rangskik lede op afgehandelde, tydgestempelde keuses, nie skermskote nie.",
+          "cta": "Sien die ranglyste"
+        },
+        "duels": {
+          "title": "Kom kop aan kop te staan",
+          "line": "Daag 'n ander lid uit op een wedstryd en laat die uitslag besluit.",
+          "cta": "Begin 'n tweestryd"
+        },
+        "puntPoints": {
+          "title": "Verdien PuntPoints terwyl jy speel",
+          "line": "Keuses, lopies en ligas verdien PuntPoints wat jy op belonings kan spandeer.",
+          "cta": "Sien PuntPoints"
+        },
+        "pools": {
+          "title": "Bring jou kantoorpoel oor",
+          "line": "Skuif jou WhatsApp- of kantoorpoel met een tik na Puntr, en die punte word vir jou getel.",
+          "cta": "Bring jou poel"
+        },
+        "forum": {
+          "title": "Praat dit deur met die gemeenskap",
+          "line": "Vra 'n vraag of deel 'n mening in Sportbesprekings.",
+          "cta": "Sluit aan by die gesprek"
+        },
+        "responsiblePlay": {
+          "title": "Bly in beheer",
+          "line": "Neem 'n blaaskans, stel perke of sluit jouself enige tyd uit. Hulp is gratis by 0800 006 008.",
+          "cta": "Verantwoordelike spel"
+        }
+      },
+      "subscribe": {
+        "kicker": "Gratis elke week",
+        "title": "Kry elke uitgawe per e-pos",
+        "body": "Een e-pos wanneer 'n nuwe uitgawe van NO PUNT INTENDED. verskyn. Teken met een klik uit.",
+        "marketing": "Stuur my ook Puntr-nuus en -aanbiedinge per e-pos (opsioneel).",
+        "privacy": "Ons gebruik jou e-pos net vir wat jy hier merk. Jy moet 18 of ouer wees.",
+        "cta": "E-pos my elke uitgawe",
+        "working": "Ons teken jou in…",
+        "done": "Jy is op die lys. Hou jou inkassie dop vir die volgende uitgawe.",
+        "memberBody": "Skakel Puntr-e-posse aan om elke nuwe uitgawe te kry, plus Puntr-nuus en -aanbiedinge.",
+        "memberCta": "Skakel Puntr-e-posse aan",
+        "memberNote": "Jy kan dit enige tyd verander in",
+        "memberLink": "Rekeningprivaatheid",
+        "memberOn": "Jy kry Puntr-e-posse, so elke nuwe uitgawe sal jou inkassie bereik.",
+        "error": {
+          "invalid": "Kontroleer jou e-posadres en die 18+-blokkie.",
+          "slow_down": "Baie mense teken nou in. Probeer asseblief oor 'n minuut weer.",
+          "error": "Iets het skeefgeloop. Probeer asseblief weer."
+        }
       }
     }
   },

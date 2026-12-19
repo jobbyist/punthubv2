@@ -48,6 +48,11 @@ export const VOL_3: NpiIssue = {
           text: "The fix is simple: look at a record that was written down at the time. A record made before kick-off, with the result added afterwards, can't be edited by hindsight. That's why every Puntr pick locks at kick-off and is graded on the real result.",
         },
         {
+          type: "feature",
+          feature: "leaderboards",
+          text: "Every Puntr pick is time-stamped and graded on the real result, so your record can't be rewritten by memory.",
+        },
+        {
           type: "quote",
           text: "Memory remembers the wins. A record remembers everything.",
         },
@@ -115,6 +120,11 @@ export const VOL_3: NpiIssue = {
         {
           type: "p",
           text: "The more picks you have, the more your record tells you. Twenty picks tell you very little. A few hundred, made the same way and recorded honestly, start to say something. That's one reason to keep making predictions on Puntr through the whole season: the record gets more meaningful with every matchweek.",
+        },
+        {
+          type: "feature",
+          feature: "duels",
+          text: "Want a fair test? Take on a friend over one match and let the result settle it.",
         },
         {
           type: "callout",
@@ -226,6 +236,7 @@ export const VOL_3: NpiIssue = {
             "Check your public record on your Puntr profile after each round of results.",
           ],
         },
+        { type: "feature", feature: "leagues" },
       ],
     },
     {

@@ -303,7 +303,9 @@ export function NpiAdminTab() {
 
       {current && <IssueEditor key={current.id} row={current} onSaved={load} />}
       {current && <CommentsPanel issueId={current.id} />}
+      {current && <AnalyticsPanel slug={current.slug} volume={current.volume} />}
       {current && <DownloadsPanel issueId={current.id} volume={current.volume} />}
+      <SubscribersPanel />
       <NpiWaitlistCard />
     </div>
   );
@@ -644,6 +646,184 @@ function DownloadsPanel({ issueId, volume }: { issueId: string; volume: number }
             Export CSV
           </Button>
         </div>
+      </div>
+    </section>
+  );
+}
+
+type EventRow = { event: string; visitor: string; properties: Record<string, unknown> | null };
+
+const FUNNEL: { event: string; label: string; step?: number }[] = [
+  { event: "npi_issue_viewed", label: "Views" },
+  { event: "npi_read_progress", label: "Read half", step: 50 },
+  { event: "npi_read_progress", label: "Read to the end", step: 100 },
+  { event: "npi_listen_started", label: "Started listening" },
+  { event: "npi_listen_finished", label: "Listened to the end" },
+  { event: "npi_pdf_downloaded", label: "PDF downloads" },
+  { event: "npi_quiz_revealed", label: "Quiz answers opened" },
+  { event: "npi_feature_clicked", label: "Feature card clicks" },
+  { event: "npi_subscribed", label: "Email sign-ups" },
+  { event: "npi_shared", label: "Shares" },
+  { event: "npi_reacted", label: "Reactions" },
+  { event: "npi_comment_posted", label: "Comments" },
+];
+
+/**
+ * Reading analytics for one issue, from the consented first-party event log (campaign_events). Counts are events and
+ * distinct visitors; only readers who allowed analytics are counted, so treat them as a floor.
+ */
+function AnalyticsPanel({ slug, volume }: { slug: string; volume: number }) {
+  const [rows, setRows] = useState<EventRow[] | null>(null);
+  useEffect(() => {
+    let live = true;
+    setRows(null);
+    void db
+      .from("campaign_events")
+      .select("event, visitor, properties")
+      .like("event", "npi_%")
+      .eq("properties->>slug", slug)
+      .limit(20000)
+      .then(({ data }) => {
+        if (live) setRows((data ?? []) as EventRow[]);
+      });
+    return () => {
+      live = false;
+    };
+  }, [slug]);
+
+  const stats = useMemo(() => {
+    const out = FUNNEL.map((f) => {
+      const hits = (rows ?? []).filter(
+        (r) =>
+          r.event === f.event &&
+          (f.step === undefined || Number(r.properties?.["step"]) === f.step),
+      );
+      return { ...f, events: hits.length, people: new Set(hits.map((h) => h.visitor)).size };
+    });
+    const features = new Map<string, number>();
+    const sections = new Map<string, number>();
+    for (const r of rows ?? []) {
+      if (r.event === "npi_feature_clicked") {
+        const k = String(r.properties?.["feature"] ?? "?");
+        features.set(k, (features.get(k) ?? 0) + 1);
+      }
+      if (r.event === "npi_section_viewed") {
+        const k = String(r.properties?.["source"] ?? "?");
+        sections.set(k, (sections.get(k) ?? 0) + 1);
+      }
+    }
+    const times = (rows ?? [])
+      .filter((r) => r.event === "npi_read_time")
+      .map((r) => Number(r.properties?.["duration_ms"]) || 0)
+      .sort((a, b) => a - b);
+    const median = times.length ? (times[Math.floor(times.length / 2)] ?? 0) : 0;
+    return { out, features, sections, median };
+  }, [rows]);
+
+  return (
+    <section className={panel}>
+      <h3 className="text-lg">Vol. {volume} analytics</h3>
+      <p className="mt-1 text-sm text-muted-foreground">
+        From readers who allowed analytics, so these are a floor, not a total. People are distinct
+        devices.
+      </p>
+      {rows === null ? (
+        <p className="mt-3 text-sm text-muted-foreground">Loading…</p>
+      ) : (
+        <>
+          <div className="mt-4 grid gap-2 sm:grid-cols-3 lg:grid-cols-4">
+            {stats.out.map((f) => (
+              <div key={f.label} className="border border-border p-3">
+                <p className="text-xs text-muted-foreground">{f.label}</p>
+                <p className="mt-1 text-xl font-bold tnum">{f.people}</p>
+                <p className="text-xs text-muted-foreground tnum">{f.events} events</p>
+              </div>
+            ))}
+            <div className="border border-border p-3">
+              <p className="text-xs text-muted-foreground">Median time on the issue</p>
+              <p className="mt-1 text-xl font-bold tnum">
+                {stats.median ? `${Math.round(stats.median / 60000)} min` : "–"}
+              </p>
+            </div>
+          </div>
+          {stats.sections.size > 0 && (
+            <p className="mt-4 text-sm tnum">
+              <span className="font-semibold">Sections seen:</span>{" "}
+              {[...stats.sections].map(([k, n]) => `${k} ${n}`).join(" · ")}
+            </p>
+          )}
+          {stats.features.size > 0 && (
+            <p className="mt-2 text-sm tnum">
+              <span className="font-semibold">Feature clicks:</span>{" "}
+              {[...stats.features].map(([k, n]) => `${k} ${n}`).join(" · ")}
+            </p>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+
+type SubscriberRow = {
+  email: string;
+  weekly: boolean;
+  marketing: boolean;
+  source: string;
+  first_slug: string | null;
+  created_at: string;
+};
+
+/** The NO PUNT INTENDED. email list: weekly new-volume emails and, separately, Puntr news and offers. */
+function SubscribersPanel() {
+  const [rows, setRows] = useState<SubscriberRow[]>([]);
+  const [unsub, setUnsub] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    void Promise.all([
+      db
+        .from("npi_subscribers")
+        .select("email, weekly, marketing, source, first_slug, created_at")
+        .order("created_at", { ascending: false })
+        .limit(10000),
+      db.from("waitlist_unsubscribes").select("email").limit(20000),
+    ]).then(([a, b]) => {
+      setRows((a.data ?? []) as SubscriberRow[]);
+      setUnsub(new Set(((b.data ?? []) as { email: string }[]).map((r) => r.email)));
+    });
+  }, []);
+  const active = rows.filter((r) => !unsub.has(r.email));
+  const weekly = active.filter((r) => r.weekly).length;
+  const marketing = active.filter((r) => r.marketing).length;
+
+  function exportCsv() {
+    const csv = [
+      "email,weekly,marketing,source,first_issue,created_at",
+      ...active.map(
+        (r) =>
+          `${csvField(r.email)},${r.weekly},${r.marketing},${r.source},${r.first_slug ?? ""},${r.created_at}`,
+      ),
+    ].join("\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "npi-email-list.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  return (
+    <section className={panel}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 className="text-lg">Email list</h3>
+          <p className="mt-1 text-sm text-muted-foreground tnum">
+            {active.length} addresses · {weekly} want each new volume · {marketing} also want Puntr
+            news and offers. Unsubscribed addresses are left out. Members who turn on Puntr emails
+            from an issue are in Admin &gt; Emails with the other members.
+          </p>
+        </div>
+        <Button size="sm" variant="outline" disabled={active.length === 0} onClick={exportCsv}>
+          Export CSV
+        </Button>
       </div>
     </section>
   );

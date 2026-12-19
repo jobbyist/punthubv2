@@ -94,8 +94,24 @@ li { margin-bottom: 1.2mm; }
 .gloss div { break-inside: avoid; border-top: 1.2pt solid #0d0d0d; padding-top: 1.5mm; margin-bottom: 3mm; }
 .gloss b { font-family: Montserrat; }
 .next { border: 1.2mm solid #16a34a; padding: 5mm; page-break-inside: avoid; }
+.feat { background: #0d0d0d; color: #fff; padding: 4mm 5mm; margin: 4mm 0; page-break-inside: avoid; border-left: 2mm solid #16a34a; }
+.feat .t { font: 800 7.5pt Inter; letter-spacing: 0.14em; text-transform: uppercase; color: #16a34a; }
+.feat .h { font-family: Montserrat; font-weight: 800; font-size: 12pt; margin-top: 1mm; }
+.feat p { margin: 1mm 0 0; font-size: 9.5pt; color: #e5e5e5; }
+.feat .u { font: 700 9pt Inter; color: #16a34a; margin-top: 1.5mm; }
 .rg { margin-top: 8mm; font-size: 8.5pt; color: #4b4b4b; border-top: 0.5pt solid #d4d4d4; padding-top: 3mm; }
 """
+
+
+_COMMON = json.loads((pathlib.Path(__file__).resolve().parents[2] / "src/locales/en-ZA/common.json").read_text())
+FEATURES = _COMMON["npi"]["mag"]["feature"]
+FEATURE_KICKER = FEATURES["kicker"]
+# Same paths as src/lib/npi-features.ts.
+FEATURE_PATHS = {
+    "matchday": "/discover", "leagues": "/leagues", "slips": "/slips", "tools": "/tools",
+    "tipsterSupport": "/tipster-support", "leaderboards": "/leaderboards", "duels": "/duels",
+    "puntPoints": "/puntpoints", "pools": "/pools", "forum": "/forum", "responsiblePlay": "/responsible-play",
+}
 
 
 def block(b: dict) -> str:
@@ -120,6 +136,11 @@ def block(b: dict) -> str:
         return f'<div class="callout {b["tone"]}"><div class="t">{label}</div><div class="h">{esc(b["title"])}</div>{body}</div>'
     if t == "image":
         return f'<figure><img src="{img(b["src"])}" alt="{esc(b["alt"])}"></figure>'
+    if t == "feature":
+        f = FEATURES[b["feature"]]
+        line = inline(b["text"]) if b.get("text") else esc(f["line"])
+        return (f'<div class="feat"><div class="t">{esc(FEATURE_KICKER)}</div><div class="h">{esc(f["title"])}</div>'
+                f'<p>{line}</p><div class="u">puntr.co.za{FEATURE_PATHS[b["feature"]]}</div></div>')
     return ""
 
 

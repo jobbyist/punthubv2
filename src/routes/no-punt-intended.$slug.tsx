@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Download, Headphones } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AppShell } from "@/components/layout/app-shell";
@@ -9,6 +9,8 @@ import { Inline, NpiBlockView } from "@/components/npi/npi-blocks";
 import { NpiComments } from "@/components/npi/npi-comments";
 import { NpiReactions, NpiShare } from "@/components/npi/npi-engage";
 import { NpiPdfGate } from "@/components/npi/pdf-gate";
+import { NpiSubscribe } from "@/components/npi/npi-subscribe";
+import { useNpiAnalytics } from "@/components/npi/use-npi-analytics";
 import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
 import { trackEvent } from "@/lib/analytics";
@@ -45,6 +47,14 @@ export const Route = createFileRoute("/no-punt-intended/$slug")({
         { property: "og:image", content: image },
         { property: "og:image:width", content: "1200" },
         { property: "og:image:height", content: "630" },
+        {
+          property: "og:image:alt",
+          content: `NO PUNT INTENDED. Vol. ${issue.volume}: ${issue.title}. ${issue.subtitle}`,
+        },
+        {
+          name: "twitter:image:alt",
+          content: `NO PUNT INTENDED. Vol. ${issue.volume}: ${issue.title}`,
+        },
         { property: "article:published_time", content: issue.publishedAt },
         { name: "twitter:card", content: "summary_large_image" },
         {
@@ -135,9 +145,16 @@ function Magazine({ issue }: { issue: LoadedIssue }) {
   const url = `${SITE}${npiIssuePath(issue.slug)}`;
   const minutes = readingMinutes(issue);
 
+  const articleRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
-    trackEvent("npi_issue_viewed", { volume: issue.volume, slug: issue.slug });
-  }, [issue.volume, issue.slug]);
+    if (live) trackEvent("npi_issue_viewed", { volume: issue.volume, slug: issue.slug });
+  }, [issue.volume, issue.slug, live]);
+  useNpiAnalytics(
+    articleRef,
+    issue.slug,
+    issue.sections.map((s) => s.id),
+    live,
+  );
 
   useEffect(() => {
     if (!reading) return;
@@ -148,7 +165,7 @@ function Magazine({ issue }: { issue: LoadedIssue }) {
 
   return (
     <AppShell>
-      <article className="mx-auto max-w-[1100px] pb-10">
+      <article ref={articleRef} className="mx-auto max-w-[1100px] pb-10">
         {!live && (
           <p
             role="status"
@@ -261,7 +278,12 @@ function Magazine({ issue }: { issue: LoadedIssue }) {
                 )}
                 <div className="mt-6 space-y-5">
                   {s.blocks.map((b, i) => (
-                    <NpiBlockView key={i} block={b} />
+                    <NpiBlockView
+                      key={i}
+                      block={b}
+                      slug={issue.slug}
+                      position={`${s.id}-${i + 1}`}
+                    />
                   ))}
                 </div>
               </section>
@@ -286,7 +308,16 @@ function Magazine({ issue }: { issue: LoadedIssue }) {
                         <span className="mr-2 text-primary">{i + 1}.</span>
                         {q.question}
                       </p>
-                      <details className="mt-2 text-sm">
+                      <details
+                        className="mt-2 text-sm"
+                        onToggle={(e) => {
+                          if ((e.currentTarget as HTMLDetailsElement).open)
+                            trackEvent("npi_quiz_revealed", {
+                              slug: issue.slug,
+                              position: i + 1,
+                            });
+                        }}
+                      >
                         <summary className="cursor-pointer font-semibold text-primary">
                           {t("npi.mag.quiz.reveal")}
                         </summary>
@@ -331,21 +362,24 @@ function Magazine({ issue }: { issue: LoadedIssue }) {
 
             {issue.pdfPath && live && (
               <div className="mt-10">
-                <NpiPdfGate issueId={issue.id} volume={issue.volume} />
+                <NpiPdfGate issueId={issue.id} volume={issue.volume} slug={issue.slug} />
               </div>
             )}
 
             <div className="mt-10 grid gap-6 border-t border-border pt-6 sm:grid-cols-2">
-              <NpiReactions issueId={issue.id} volume={issue.volume} />
+              <NpiReactions issueId={issue.id} volume={issue.volume} slug={issue.slug} />
               <NpiShare
                 title={`NO PUNT INTENDED. Vol. ${issue.volume}: ${issue.title}`}
                 text={issue.subtitle}
                 url={url}
                 volume={issue.volume}
+                slug={issue.slug}
               />
             </div>
 
-            <NpiComments issueId={issue.id} volume={issue.volume} />
+            {live && <NpiSubscribe slug={issue.slug} source="issue" className="mt-10" />}
+
+            <NpiComments issueId={issue.id} volume={issue.volume} slug={issue.slug} />
 
             <RgNotice className="mt-12" />
           </div>
