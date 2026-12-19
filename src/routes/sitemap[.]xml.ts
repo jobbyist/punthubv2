@@ -24,6 +24,7 @@ function staticEntries(today: string): SitemapEntry[] {
     { path: "/discover", changefreq: "hourly", priority: "0.9", lastmod: today },
     { path: "/fixtures", changefreq: "hourly", priority: "0.9", lastmod: today },
     { path: "/duels", changefreq: "hourly", priority: "0.7", lastmod: today },
+    { path: "/pools", changefreq: "monthly", priority: "0.7", lastmod: today },
     { path: "/tables", changefreq: "daily", priority: "0.8", lastmod: today },
     { path: "/teams", changefreq: "daily", priority: "0.8", lastmod: today },
     { path: "/competitions", changefreq: "daily", priority: "0.85", lastmod: today },

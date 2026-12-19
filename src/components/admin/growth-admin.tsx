@@ -69,6 +69,10 @@ type LeagueRow = {
   members: number;
   created_at: string;
   archived_at: string | null;
+  origin?: string | null;
+  expected_members?: number | null;
+  max_members?: number | null;
+  moved_at?: string | null;
 };
 type EntryRow = {
   user_id: string;
@@ -218,6 +222,15 @@ function Leagues() {
                       @{l.captain ?? "?"} · {t("growth.leaguesCol.members")}: {l.members} ·{" "}
                       {formatDateTime(l.created_at)} · /l/{l.invite_code}
                     </p>
+                    {l.moved_at && (
+                      <p className="text-xs text-muted-foreground">
+                        {t("growth.poolMoved", {
+                          origin: t(`growth.poolOrigin.${l.origin ?? "other"}`),
+                          expected: l.expected_members ?? "?",
+                          max: l.max_members ?? "?",
+                        })}
+                      </p>
+                    )}
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <Button
@@ -227,6 +240,21 @@ function Leagues() {
                     >
                       {open === l.id ? t("growth.hideMembers") : t("growth.viewMembers")}
                     </Button>
+                    {l.moved_at &&
+                      (l.expected_members ?? 0) > (l.max_members ?? 0) &&
+                      !l.archived_at && (
+                        <Button
+                          size="sm"
+                          onClick={() =>
+                            act("admin_league_set_cap", {
+                              p_league: l.id,
+                              p_max: l.expected_members,
+                            })
+                          }
+                        >
+                          {t("growth.raiseCap", { count: l.expected_members ?? 0 })}
+                        </Button>
+                      )}
                     <Button
                       size="sm"
                       variant="outline"

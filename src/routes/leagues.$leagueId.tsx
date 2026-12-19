@@ -10,6 +10,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
 import { ShareCardButton } from "@/components/growth/share-card-button";
+import { PoolCaptainPanel } from "@/components/leagues/pool-captain-panel";
 import { HELPLINE_DISPLAY } from "@/components/rg-notice";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
@@ -255,6 +256,15 @@ function LeaguePage() {
           )}
         </div>
       </section>
+
+      {isCaptain && (
+        <PoolCaptainPanel
+          leagueId={league.id}
+          leagueName={league.name}
+          inviteCode={league.invite_code}
+          maxMembers={league.max_members}
+        />
+      )}
 
       <div className="mb-3 flex gap-2" role="tablist" aria-label={t("page.view")}>
         {(["week", "season"] as const).map((v) => (

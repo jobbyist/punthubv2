@@ -120,7 +120,8 @@
       "referrals": "Referrals",
       "brandAmbassadors": "Brand ambassadors",
       "puntPicks": "PuntPicks",
-      "leagues": "Mini-Leagues"
+      "leagues": "Mini-Leagues",
+      "pools": "Bring your pool"
     },
     "signIn": "Sign in",
     "roadmap": "Roadmap",
@@ -220,7 +221,8 @@
       "brandAmbassadors": "Brand ambassadors",
       "responsiblePlay": "Responsible Play",
       "teams": "Teams",
-      "leagues": "Mini-Leagues"
+      "leagues": "Mini-Leagues",
+      "pools": "Bring your pool"
     },
     "social": {
       "x": "Puntr on X",

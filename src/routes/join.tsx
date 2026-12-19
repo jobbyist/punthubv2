@@ -31,6 +31,8 @@ import { mfaRequired } from "@/lib/mfa";
 import { validatePassword } from "@/lib/password";
 import { claimAmbassadorClick } from "@/lib/ambassadors/capture";
 import { forgetRef, rememberRef, storedRef } from "@/lib/ref-store";
+import { joinLeague } from "@/lib/leagues-data";
+import { forgetPendingLeague, pendingLeague } from "@/lib/pool-move";
 import { isAdultOn, validDob } from "@/lib/dob";
 import { safeNext } from "@/lib/email/auth-emails";
 import { headT } from "@/lib/i18n/head";
@@ -137,6 +139,27 @@ function Join() {
     } catch {
       /* the celebration is optional */
     }
+    // A new member who came from a Mini-League invite is joined to it straight away, without a second tap.
+    const pending = pendingLeague();
+    if (pending) {
+      void joinLeague(pending, storedRef())
+        .then((id) => {
+          forgetPendingLeague();
+          trackEvent("league_joined", { via: "invite_link", method: "after_signup" });
+          void navigate({ to: "/leagues/$leagueId", params: { leagueId: id }, replace: true });
+        })
+        .catch(() => {
+          // The invite page explains what went wrong (full, replaced link) and offers Join again.
+          forgetPendingLeague();
+          void navigate({ to: "/l/$code", params: { code: pending }, replace: true });
+        });
+      return;
+    }
+    // A new captain who started "Bring your pool" before signing up goes back to finish it.
+    if (returnTo.startsWith("/pools")) {
+      void navigate({ to: returnTo as never, replace: true });
+      return;
+    }
     void navigate({ to: "/discover", replace: true });
   };
 
@@ -224,7 +247,10 @@ function Join() {
           />
         )}
         {step === "favourites" && <FavouritesStep onNext={() => setStep("plan")} />}
-        {step === "plan" && <PlanStep onNext={() => setStep("festive")} />}
+        {step === "plan" && (
+          // Members joining a friend's league from an invite skip the Festive League offer and land in that league.
+          <PlanStep onNext={() => (pendingLeague() ? finish() : setStep("festive"))} />
+        )}
         {step === "festive" && <FestiveStep onNext={finish} />}
       </div>
 

@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "title": "Bring jou voorspellingspoel na Puntr | Kantoor-, universiteit- en vyfmanpoele",
+    "description": "Skuif jou kantoor-, universiteit- of vyfman-voorspellingspoel met een tik na 'n gratis Puntr Mini-Liga. Deel dit op WhatsApp, voorspellings sluit by afskop en elke uitslag word nagegaan. 18+."
+  },
+  "button": "Bring jou poel",
+  "kicker": "Bring jou poel oor",
+  "hero": {
+    "title": "Skuif jou poel met een tik na Puntr",
+    "body": "Bestuur jy reeds 'n voorspellingspoel in 'n WhatsApp-groep, 'n sigblad, 'n fantasieliga of 'n ander voorspellingstoep? Maak dit 'n gratis Puntr Mini-Liga en deel dit met een tik met jou groep.",
+    "cta": "Bring jou poel",
+    "ctaSignedOut": "Registreer gratis om jou poel te bring"
+  },
+  "steps": {
+    "title": "Hoe dit werk",
+    "s1": "Tik Bring jou poel en gee dit 'n naam.",
+    "s2": "Sê waar dit nou loop en omtrent hoeveel mense speel.",
+    "s3": "Tik een keer: jou Mini-Liga is gereed en WhatsApp maak oop met die uitnodiging.",
+    "s4": "Jou maats tik die skakel, registreer gratis en beland reguit in die poel."
+  },
+  "why": {
+    "title": "Waarom groepe na Puntr skuif",
+    "proof": "Elke voorspelling sluit by afskop en elke uitslag word nagegaan, so niemand stry oor wie dit reg gehad het nie.",
+    "table": "'n Weeklikse en 'n seisoenranglys, plus 'n ranglyskaart om terug in die groep te plaas.",
+    "free": "Gratis vir almal, 18+, met niks om te waag nie en geen geld betrokke nie.",
+    "football": "Betway Premiership, EPL, UCL en meer, met PUNT AI-voorskoue om jou te help kies."
+  },
+  "faq": {
+    "title": "Goed om te weet",
+    "keepQ": "Kan ons ons ou poel aan die gang hou?",
+    "keepA": "Ja. Hou albei so lank as wat julle wil aan die gang. Puntr het niks van julle ou poel nodig nie.",
+    "pointsQ": "Dra ons ou punte oor?",
+    "pointsA": "Nee. Almal begin op 0, so die ranglys is regverdig van die eerste rondte af. Niks word van elders gekopieer nie.",
+    "sizeQ": "Hoe groot kan ons poel wees?",
+    "sizeA": "Tot 30 lede vir die meeste groepe en tot 50 vir groter groepe. Vir 51 tot 100 mense verhoog Puntr se span die limiet nadat julle geskuif het.",
+    "contactsQ": "Het julle my groep se telefoonnommers nodig?",
+    "contactsA": "Nee. Jy deel die skakel in jou eie groep. Elkeen registreer self, en Puntr sien nooit jou kontakte nie."
+  },
+  "origin": {
+    "label": "Waar loop jou poel nou?",
+    "whatsapp_sheet": "WhatsApp-groep of sigblad",
+    "predictor_app": "'n Ander voorspellingstoep",
+    "fpl": "Fantasieliga",
+    "bookmaker_predictor": "Boekmaker se voorspellingspeletjie",
+    "other": "Elders"
+  },
+  "size": {
+    "label": "Omtrent hoeveel mense speel?",
+    "2-10": "2 tot 10",
+    "11-30": "11 tot 30",
+    "31-50": "31 tot 50",
+    "51-100": "51 tot 100"
+  },
+  "competitions": {
+    "label": "Watter wedstryde tel?",
+    "hint": "Los almal af om elke sokkerwedstryd op Puntr te tel.",
+    "psl": "Betway Premiership",
+    "epl": "Premier League",
+    "ucl": "Champions League"
+  },
+  "sheet": {
+    "title": "Bring jou poel oor",
+    "description": "Jou poel word 'n gratis Mini-Liga. Niks word van jou ou poel gekopieer nie en almal begin op 0.",
+    "name": "Poelnaam",
+    "placeholder": "Kantoorpoel",
+    "submit": "Skep en deel op WhatsApp",
+    "busy": "Ons stel jou poel op…",
+    "note": "Punte: 3 punte per korrekte voorspelling, +1 vir 'n verrassing teen 2.50 of hoër. Gratis, 18+.",
+    "done": "Jou poel is op Puntr. Deel dit in jou groep."
+  },
+  "errors": {
+    "origin": "Kies waar jou poel nou loop.",
+    "size": "Kies omtrent hoeveel mense speel.",
+    "name": "Gee jou poel 'n naam van 3 tot 30 karakters.",
+    "weekly": "Jy kan tot 2 poele per week skuif.",
+    "generic": "Ons kon nie jou poel opstel nie. Probeer asseblief weer."
+  },
+  "message": {
+    "move": "Ons skuif \"{{name}}\" na Puntr. Gratis, 18+, voorspellings sluit by afskop en elke uitslag word nagegaan. Tik om aan te sluit: {{url}}",
+    "nudge": "{{count}} van ons is reeds in \"{{name}}\" op Puntr. Voorspellings sluit by afskop. Sluit hier aan: {{url}}",
+    "description": "Ons voorspellingspoel is op Puntr: {{url}} Gratis, 18+."
+  },
+  "captain": {
+    "kicker": "Jou geskuifde poel",
+    "progress": "{{count}} van omtrent {{expected}} het aangesluit",
+    "progressLabel": "Lede wat tot dusver aangesluit het",
+    "share": "Deel weer op WhatsApp",
+    "copyDescription": "Kopieer 'n reël vir jou groepbeskrywing",
+    "copied": "Gekopieer. Plak dit in jou WhatsApp-groep se beskrywing.",
+    "capNote": "Tot {{max}} kan nou aansluit. Jy het gesê omtrent {{expected}} speel, so Puntr se span sal die limiet verhoog.",
+    "nudgeTitle": "Sommige van jou groep het nog nie aangesluit nie",
+    "nudgeBody": "Stuur 'n vinnige herinnering in die groep. Dit gaan van jou foon af, en Puntr stuur vir niemand boodskappe nie.",
+    "nudgeCta": "Stuur 'n herinnering op WhatsApp",
+    "another": "Bestuur jy nog 'n groep elders? Bring dit ook oor.",
+    "anotherCta": "Bring nog 'n poel"
+  },
+  "invite": {
+    "kicker": "Jou poel het na Puntr geskuif",
+    "sub": "Kaptein @{{captain}} · {{count}} van omtrent {{expected}} het aangesluit",
+    "promise": "Dieselfde groep, nuwe tuiste. Gratis om te speel, 18+, niks om te waag nie. Voorspellings sluit by afskop en elke uitslag word nagegaan.",
+    "join": "Sluit by die poel aan",
+    "scoring": "3 punte per korrekte voorspelling, +1 vir 'n verrassing teen 2.50 of hoër. Almal begin op 0."
+  },
+  "hub": {
+    "title": "Bestuur jy reeds 'n poel elders?",
+    "body": "Bring jou WhatsApp-, kantoor- of universiteitspoel met een tik oor. Jou groep sluit met een skakel aan.",
+    "link": "Skuif jy 'n groep van elders af? Bring jou poel oor."
+  }
+}

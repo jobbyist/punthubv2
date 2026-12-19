@@ -120,7 +120,8 @@
       "fantasyArena": "Fantasie-arena",
       "brandAmbassadors": "Handelsmerkambassadeurs",
       "puntPicks": "PuntPicks",
-      "leagues": "Mini-Ligas"
+      "leagues": "Mini-Ligas",
+      "pools": "Bring jou poel"
     },
     "signIn": "Teken aan",
     "roadmap": "Padkaart",
@@ -220,7 +221,8 @@
       "brandAmbassadors": "Handelsmerkambassadeurs",
       "responsiblePlay": "Verantwoordelike spel",
       "teams": "Spanne",
-      "leagues": "Mini-Ligas"
+      "leagues": "Mini-Ligas",
+      "pools": "Bring jou poel"
     },
     "social": {
       "x": "Puntr op X",
