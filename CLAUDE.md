@@ -2,6 +2,10 @@
 
 Repo: jobbyist/punthubv2. TanStack Start + Vite (React 19, Tailwind v4, shadcn/ui), built in Lovable, deployed to Vercel (project "punthubv2", domain puntr.co.za). Backend: Supabase. Puntr launched on Tuesday 1 December 2026. Founding Member sign-ups (first 100) ran from 2 November and are closed (owner decision, 13 Dec 2026): never invite visitors to become a Founding Member, claim a spot or join early access, and `/founding` redirects home. Existing Founding Members keep their numbered badges, credits and benefits. The paid pass is called "Annual Pass" (claim on `/pricing#annual-pass`). `LAUNCH_DATE` (default 2026-12-01) drives `/roadmap`; `FOUNDING_OPEN_DATE` (default 2026-11-02) drives the early-access email waves.
 
+## Project Rules (primary guardrail)
+- Before planning or building any task, read every active rule in Admin > Project Rules (`project_rules` table, `active = true`). Where a request conflicts with a rule, stop and ask the owner. Rules marked `guardrail` are never worked around. Add each new owner rule there as well as here (owner, 19 Dec 2026).
+- Track every task in Admin > Platform Updates and keep `mvp.md` in step.
+
 ## Stack
 - File routes live in `src/routes`. `src/routeTree.gen.ts` is generated: never edit it by hand.
 - Server logic uses `createServerFn` or server routes. Authenticated server functions use the `requireSupabaseAuth` middleware in `src/integrations/supabase/auth-middleware.ts`.

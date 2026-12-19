@@ -34,6 +34,7 @@ import { PfieLearningTab } from "@/components/admin/pfie-learning-admin";
 import { PfieOperationsTab } from "@/components/admin/pfie-operations-admin";
 import { ApiUsageTab } from "@/components/admin/api-usage-admin";
 import { PlatformUpdatesTab } from "@/components/admin/platform-updates-admin";
+import { ProjectRulesTab } from "@/components/admin/project-rules-admin";
 import { MarketingCommandCentreTab } from "@/components/admin/marketing-command-centre";
 import { AdminInternalDocumentsTab } from "@/components/admin/internal-documents-admin";
 import { AdminResponsiblePlayTab } from "@/components/responsible-play-controls";
@@ -67,6 +68,7 @@ const TAB_GROUPS = [
       "analytics",
       "apiUsage",
       "platformUpdates",
+      "projectRules",
       "synthetic",
       "pfieLearning",
       "puntAi",
@@ -304,6 +306,9 @@ function Admin() {
                   </TabsContent>
                   <TabsContent value="platformUpdates" className="mt-0">
                     <PlatformUpdatesTab />
+                  </TabsContent>
+                  <TabsContent value="projectRules" className="mt-0">
+                    <ProjectRulesTab />
                   </TabsContent>
                   <TabsContent value="synthetic" className="mt-0">
                     <SyntheticExperimentTab />
