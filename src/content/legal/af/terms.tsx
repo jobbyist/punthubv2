@@ -24,7 +24,7 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-psl-news-stats).
+            <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-simple-score).
             Konsep wat op hersiening deur 'n prokureur wag.
           </p>
 
@@ -272,7 +272,18 @@ export function TermsAf() {
               het tot 2 000 lede, tel nie teen jou 3 ligas nie, en sy gerangskikte tabel
               (gebruikersname, avatars, korrekte voorspellings, akkuraatheid en punte) word aan
               enigiemand op sy Puntr-bladsy gewys, ook besoekers wat nie aangemeld is nie. Dit het
-              geen intreegeld, pryse of geld nie. [attorney review]
+              geen intreegeld, pryse of geld nie. [attorney review] Eenvoudige telling-ligas (vanaf
+              8 Januarie 2027): &apos;n kaptein kan &quot;Eenvoudige telling&quot; vir &apos;n nuwe
+              liga kies, of &apos;n liga daarna oorskakel voordat sy eerste wedstryd begin, en 1 tot
+              3 kompetisies kies. Lede raai dan die eindtelling (na 90 minute) van elke wedstryd in
+              daardie kompetisies: 3 punte vir die presiese telling, 2 vir die regte uitslag en
+              doelverskil en 1 vir die regte uitslag. &apos;n Raaiskoot kan tot afskop verander of
+              uitgevee word en tel slegs as dit laas voor afskop gestoor is; uitgestelde, gestaakte
+              en gekanselleerde wedstryde tel nie. Tellingraaiskote is net vir jou liga: dit is nie
+              voorspellings nie, is nooit deel van jou openbare rekord, eenhede, akkuraatheid,
+              ranglyste, Tipster Support of tweestryde nie, en verdien nie self PuntPoints nie
+              (weeklikse ligabonusse geld steeds). Jou liga sien jou raaiskote ná afskop. [attorney
+              review]
             </p>
             <p className={P}>
               Tipsterondersteuning (vanaf bekendstelling): 'n lid wat identiteitsverifikasie geslaag

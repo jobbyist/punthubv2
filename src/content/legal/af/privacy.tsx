@@ -87,6 +87,12 @@ const PURPOSES: [string, string, string, string][] = [
     "Terwyl jou rekening oop is en die liga bestaan. Jy kan enige tyd 'n liga verlaat, en 'n kaptein kan die uitnodigingskakel vervang; by skrapping word jou lidmaatskappe verwyder [attorney review]",
   ],
   [
+    "Tellingraaiskote in Eenvoudige telling-ligas (vanaf 8 Januarie 2027)",
+    "In 'n Eenvoudige telling-Mini-Liga, die telling wat jy vir elke wedstryd raai en wanneer jy dit gestoor of verander het. Net jy sien jou raaiskote voor afskop; jou liga sien hulle, met die punte wat hulle behaal het, ná afskop. Hulle word nooit by jou openbare voorspellings of profiel gevoeg nie",
+    "Kontrak (om die liga te verskaf wat jy kies om by aan te sluit of te begin)",
+    "Terwyl jou rekening oop is. Jy kan 'n raaiskoot tot afskop verander of uitvee; by skrapping word jou raaiskote geskrap. Raaiskote is by jou data-uitvoer ingesluit [attorney review]",
+  ],
+  [
     "Openbare ligas, soos die PSL-Seisoenliga (vanaf 19 Desember 2026)",
     "Dieselfde as Mini-Ligas. 'n Openbare liga se gerangskikte tabel (jou gebruikersnaam, avatar, aantal korrekte voorspellings, akkuraatheid en ligapunte) word aan enigiemand op sy Puntr-bladsy gewys, ook besoekers wat nie aangemeld is nie. Jou voorspellings bly tot afskop versteek",
     "Kontrak (om die openbare liga te verskaf waarby jy kies om aan te sluit)",
@@ -262,7 +268,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-referral-offer).
+          <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-simple-score).
           Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 

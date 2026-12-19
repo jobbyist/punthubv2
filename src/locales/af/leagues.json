@@ -69,7 +69,9 @@
     "correct": "Korrek",
     "accuracy": "Akkuraatheid",
     "points": "Punte",
-    "building": "Besig om op te bou: {{count}} van {{min}} afgehandelde voorspellings"
+    "building": "Besig om op te bou: {{count}} van {{min}} afgehandelde voorspellings",
+    "exactResult": "Presies / Uitslag",
+    "buildingScores": "Bou op: {{count}} van {{min}} afgehandelde tellings"
   },
   "invite": {
     "metaTitle": "Sluit by {{name}} op Puntr aan",
@@ -92,7 +94,12 @@
     "full": "Hierdie liga is vol.",
     "notFound": "Daardie uitnodiging is nie geldig nie.",
     "ai": "Hierdie liga is net vir menslike lede.",
-    "captain": "Net die kaptein kan dit doen."
+    "captain": "Net die kaptein kan dit doen.",
+    "scoreClosed": "Eenvoudige telling begin op Vrydag 8 Januarie 2027.",
+    "competitions": "Kies 1 tot 3 kompetisies vir 'n Eenvoudige telling-liga.",
+    "scoringLocked": "Die telling is gesluit sodra die liga se eerste wedstryd begin het. Begin 'n nuwe liga om die ander telling te gebruik.",
+    "kickedOff": "Hierdie wedstryd het begin, so die telling is gesluit.",
+    "noScoreLeague": "Nie een van jou Eenvoudige telling-ligas dek hierdie wedstryd nie."
   },
   "festive": {
     "title": "Die Puntr-Feesliga",
@@ -202,5 +209,58 @@
       "takealot": "Takealot",
       "mrd": "Mr D"
     }
+  },
+  "mode": {
+    "legend": "Hoe sal julle punte tel?",
+    "markets": "Puntr-telling",
+    "marketsBody": "Kies markte teen regte pryse. 3 punte vir 'n regte keuse, +1 vir 'n verrassing. Jou keuses bou ook jou openbare rekord.",
+    "score": "Eenvoudige telling",
+    "scoreBody": "Raai die telling van elke wedstryd. 3 vir die presiese telling, 2 vir die regte uitslag en doelverskil, 1 vir die regte uitslag. Geen pryse nodig nie.",
+    "competitions": "Watter kompetisies? (kies 1 tot 3)",
+    "competitionsHint": "Lede vul 'n telling in vir elke wedstryd in hierdie kompetisies.",
+    "badge": "Eenvoudige telling",
+    "badgeMarkets": "Puntr-telling",
+    "new": "Nuut"
+  },
+  "scores": {
+    "tab": "Tellings",
+    "leagueOnly": "Net vir jou liga. Jou openbare rekord tel net markkeuses.",
+    "locks": "Sluit by die afskop",
+    "locked": "Gesluit",
+    "saved": "Gestoor",
+    "clear": "Vee uit",
+    "empty": "Geen wedstryde in hierdie liga se kompetisies hierdie week nie.",
+    "prev": "Vorige week",
+    "next": "Volgende week",
+    "weekOf": "Week van {{date}}",
+    "others": "Liga-tellings",
+    "noOthers": "Niemand in die liga het 'n telling vir hierdie wedstryd ingevul nie.",
+    "final": "Eindtelling {{home}}-{{away}}",
+    "points_one": "{{count}} punt",
+    "points_other": "{{count}} punte",
+    "notCounted": "Tel nie: gestoor na die afskop",
+    "missed": "Geen telling ingevul nie",
+    "home": "{{team}} se doele",
+    "away": "{{team}} se doele",
+    "increase": "Voeg 'n doel by vir {{team}}",
+    "decrease": "Haal 'n doel af vir {{team}}",
+    "rules": "3 punte vir die presiese telling, 2 vir die regte uitslag en doelverskil, 1 vir die regte uitslag. Volle tyd na 90 minute. Uitgestelde en gekanselleerde wedstryde tel nie. Jy word gerangskik vanaf 3 afgehandelde tellings. Ander lede se tellings wys na die afskop.",
+    "matchBox": "Jou liga-telling",
+    "matchBoxBody": "Vir {{leagues}}. Jy kan dit tot die afskop verander.",
+    "matchBoxCta": "Al hierdie week se tellings",
+    "due_one": "{{count}} telling om in te vul vir {{league}}",
+    "due_other": "{{count}} tellings om in te vul vir {{league}}",
+    "dueCta": "Vul hulle in"
+  },
+  "settings": {
+    "title": "Liga-telling",
+    "body": "Kapteins kan verander hoe die liga punte tel totdat die eerste wedstryd begin.",
+    "toScore": "Skakel oor na Eenvoudige telling",
+    "toMarkets": "Skakel oor na Puntr-telling",
+    "locked": "Die telling is gesluit omdat die liga se eerste wedstryd begin het. Begin 'n nuwe liga om die ander telling te gebruik.",
+    "done": "Telling bygewerk"
+  },
+  "share": {
+    "scoreText": "Raai die tellings saam met my op Puntr"
   }
 }

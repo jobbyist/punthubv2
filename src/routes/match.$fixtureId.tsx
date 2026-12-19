@@ -17,6 +17,7 @@ import { AffiliateBanner } from "@/components/affiliate";
 import { AppShell } from "@/components/layout/app-shell";
 import { PickCard } from "@/components/pick-card";
 import { PickForm } from "@/components/pick-form";
+import { MatchScoreBox } from "@/components/leagues/match-score-box";
 import { PuntPicksPrompt } from "@/components/puntpicks/puntpicks-prompt";
 import { getPuntPicksAssisted } from "@/lib/puntpicks.functions";
 import { BuilderPrompt } from "@/components/slips/builder-prompt";
@@ -356,6 +357,7 @@ function Match() {
             <PuntPicksPrompt placement="match" fixtureId={fixture.id} />
           )}
         <PickForm fixture={fixture} onPosted={() => void load()} />
+        <MatchScoreBox fixture={fixture} />
         {fixture.sport === "soccer" &&
           fixture.status === "scheduled" &&
           Date.parse(fixture.kickoff_at) > Date.now() && (

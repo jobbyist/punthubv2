@@ -35,8 +35,8 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 19 December 2026 (version 2026-12-19-psl-news-stats).
-            Draft pending attorney review.
+            <strong>Last Updated:</strong> 19 December 2026 (version 2026-12-19-simple-score). Draft
+            pending attorney review.
           </p>
 
           <Separator className="my-6" />
@@ -267,7 +267,17 @@ function Terms() {
               league has up to 2,000 members, does not count towards your 3 leagues, and its ranked
               table (usernames, avatars, correct picks, accuracy and points) is shown to anyone on
               its Puntr page, including visitors who are not signed in. It has no entry fee, no
-              prizes and no money. [attorney review]
+              prizes and no money. [attorney review] Simple score leagues (from 8 January 2027): a
+              captain can choose &quot;Simple score&quot; for a new league, or switch a league to it
+              before its first match kicks off, and choose 1 to 3 competitions. Members then guess
+              the full-time score (after 90 minutes) of each match in those competitions: 3 points
+              for the exact score, 2 for the right result and goal difference and 1 for the right
+              result. A guess can be changed or cleared until kick-off and counts only if it was
+              last saved before kick-off; postponed, abandoned and cancelled matches do not count.
+              Score guesses are only for your league: they are not picks, are never part of your
+              public pick record, units, accuracy, leaderboards, Tipster Support or duels, and do
+              not earn PuntPoints of their own (weekly league bonuses still apply). Your league sees
+              your guesses after kick-off. [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Tipster Support (from launch): a member who has passed identity verification and wins

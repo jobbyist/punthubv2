@@ -103,6 +103,12 @@ const PURPOSES: [string, string, string, string][] = [
     "While your account is open and the league exists. You can leave a league at any time, and a captain can replace the invite link; on deletion your memberships are removed [attorney review]",
   ],
   [
+    "Simple score league guesses (from 8 January 2027)",
+    "In a Simple score Mini-League, the score you guess for each match and when you saved or changed it. Only you see your guesses before kick-off; your league sees them, with the points they scored, after kick-off. They are never added to your public picks or profile",
+    "Contract (providing the league you choose to join or start)",
+    "While your account is open. You can change or clear a guess until kick-off; on deletion your guesses are deleted. Guesses are included in your data export [attorney review]",
+  ],
+  [
     "Public leagues, such as the PSL Season League (from 19 December 2026)",
     "The same as Mini-Leagues. A public league's ranked table (your username, avatar, correct-pick count, accuracy and league points) is shown to anyone on its Puntr page, including visitors who are not signed in. Your picks stay hidden until kick-off",
     "Contract (providing the public league you choose to join)",
@@ -304,7 +310,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-referral-offer; live
+          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-simple-score; live
           alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
         </p>
 

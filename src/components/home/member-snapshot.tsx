@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Coins, Target, Trophy } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import { ScoresDueNote } from "@/components/leagues/match-score-box";
 import { useSession } from "@/components/session";
 import { supabase } from "@/integrations/supabase/client";
 import { trackEvent } from "@/lib/analytics";
@@ -161,6 +162,7 @@ export function MemberSnapshot({ className }: { className?: string }) {
           </li>
         ))}
       </ul>
+      <ScoresDueNote className="mt-3" />
     </section>
   );
 }
