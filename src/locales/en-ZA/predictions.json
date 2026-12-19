@@ -278,12 +278,23 @@
       "teamsFollowed": "{{count}} teams followed",
       "oneTeamFollowed": "1 team followed",
       "followTeams": "Follow teams in Account to personalise reminders",
-      "liveAlerts": "Live goal & full-time alerts",
+      "liveAlerts": "Live match alerts",
       "pushEnabled": "Push alerts enabled",
-      "needPush": "Enable push notifications in Account",
-      "optional": "Optional; switch on in Account",
+      "needPush": "Turn on push in Manage alerts",
+      "optional": "Optional; switch on in Manage alerts",
       "on": "On",
-      "off": "Off"
+      "off": "Off",
+      "drawer": {
+        "title": "Manage alerts",
+        "description": "Push on this device, live match alerts, delivery channels and quiet hours.",
+        "close": "Close Manage alerts",
+        "unsaved": "You have unsaved changes.",
+        "keepEditing": "Keep editing",
+        "discard": "Discard and close",
+        "loadError": "Your alert settings didn't load. Check your connection and try again.",
+        "retry": "Try again",
+        "loading": "Loading your alert settings"
+      }
     },
     "activity": {
       "title": "Your recent activity",

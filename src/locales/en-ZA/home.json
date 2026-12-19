@@ -266,5 +266,43 @@
       "remind": "Remind me",
       "more": "About the series"
     }
+  },
+  "toolkit": {
+    "eyebrow": "Your matchday toolkit",
+    "title": "Everything you need for matchday.",
+    "body": "Research a match, make your call and see your activity rewarded, all in one place."
+  },
+  "snapshot": {
+    "title": "Your Puntr",
+    "hub": "Open the Matchday Hub",
+    "points": "PuntPoints",
+    "pointsHint": "See history and rewards",
+    "openPicks": "Picks awaiting results",
+    "openPicksHint": "Graded from the verified result",
+    "leagues": "Mini-Leagues",
+    "leaguesHint": "See your league tables",
+    "leaguesEmpty": "Start one with your mates",
+    "unavailable": "Couldn't load this right now"
+  },
+  "matchday": {
+    "eyebrow": "Matchday",
+    "navLabel": "Matchday shortcuts",
+    "liveScores": "Live scores",
+    "hub": "Matchday Hub",
+    "results": "Latest results",
+    "live": "Live",
+    "upcoming": "Upcoming",
+    "fullTime": "Full time",
+    "emptyTitle": "No fixtures in the next few days",
+    "emptyBody": "New fixtures appear here as soon as they are scheduled. Meanwhile, browse all fixtures or catch up on the latest results.",
+    "errorTitle": "Fixtures didn't load",
+    "errorBody": "We couldn't reach the fixture list just now. Refresh the page or open all fixtures."
+  },
+  "voucher": {
+    "eyebrow": "New PuntPoints rewards",
+    "title": "Takealot & Mr D vouchers are here.",
+    "body": "Turn your PuntPoints into shopping or food delivery vouchers, with rewards from R50 to R1,000.",
+    "cta": "Explore rewards",
+    "dismiss": "Dismiss voucher announcement"
   }
 }

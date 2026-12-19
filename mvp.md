@@ -1,6 +1,6 @@
 # Puntr MVP — Launch Scope & Change Log
 
-Last updated: 18 December 2026
+Last updated: 19 December 2026
 
 ## Pre-launch release priorities
 
@@ -1100,3 +1100,9 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - Invite card and weekly/season standings card on the league page. Drawn on the member's device (canvas, 1080x1350 PNG), shared through the native share sheet with WhatsApp, or downloaded on desktop. Top 3 plus the sharer's own rank; the message text carries only the league name and link. UTM-tagged links, 18+ and helpline on every card. EN and AF copy in `leagues.json`. Analytics reuse `league_invite_shared` (`channel`: `invite_card`, `standings_card`).
 - Next: a dedicated analytics event once the ML5 events land; extend cards to PUNT AI picks, Annual Pass and result moments.
 - Release comms (pop-up, email, Newsroom article) are not sent yet: owner to decide whether this ships with the next service update.
+
+## 19 December 2026: Homepage polish and Matchday Hub "Manage alerts" drawer (Platform Updates, row f3c6fc4e)
+
+- [x] Homepage: PUNT AI, PuntPicks and PuntPoints cards share one design (`src/components/home/feature-card.tsx`) in a "matchday toolkit" row shown to guests and members (each card still hides itself when its feature is off). Members get a snapshot of their own PuntPoints balance, picks awaiting a result and Mini-Leagues (a figure that fails to load shows "—", never 0). The old "Next fixtures" block is now a Matchday section with Live / Upcoming / Full-time states (PSL first), latest verified results, Live scores and Matchday Hub links, and empty and error states. Refreshed live strip. Voucher banner moved to i18n and stays dismissed on the device. Reveals respect reduced motion.
+- [x] Matchday Hub: "Manage alerts" opens a Vaul bottom sheet on `/discover` (no navigation, no new route). Its body loads only when it opens (`React.lazy`), so the settings modules stay out of the route's first render (the #709 isolation stays in place). It reuses the existing push and notification preference components and persistence: no new settings and no migration. Push is shown as "on" only when this device can receive it. Preference copy moved to i18n (EN and AF). Unsaved edits are guarded on close. The Discover summary refreshes after changes.
+- Release comms (pop-up, email, Newsroom article) not sent: owner to decide.

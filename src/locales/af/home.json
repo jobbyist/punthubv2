@@ -266,5 +266,43 @@
       "remind": "Herinner my",
       "more": "Oor die reeks"
     }
+  },
+  "toolkit": {
+    "eyebrow": "Jou wedstryddag-gereedskap",
+    "title": "Alles wat jy vir wedstryddag nodig het.",
+    "body": "Ondersoek 'n wedstryd, maak jou keuse en sien hoe jou aktiwiteit beloon word, alles op een plek."
+  },
+  "snapshot": {
+    "title": "Jou Puntr",
+    "hub": "Maak die Matchday Hub oop",
+    "points": "PuntPoints",
+    "pointsHint": "Sien geskiedenis en belonings",
+    "openPicks": "Keuses wat op uitslae wag",
+    "openPicksHint": "Gegradeer volgens die geverifieerde uitslag",
+    "leagues": "Mini-ligas",
+    "leaguesHint": "Sien jou ligatabelle",
+    "leaguesEmpty": "Begin een saam met jou maats",
+    "unavailable": "Kon dit nie nou laai nie"
+  },
+  "matchday": {
+    "eyebrow": "Wedstryddag",
+    "navLabel": "Wedstryddag-kortpaaie",
+    "liveScores": "Regstreekse tellings",
+    "hub": "Matchday Hub",
+    "results": "Jongste uitslae",
+    "live": "Regstreeks",
+    "upcoming": "Komend",
+    "fullTime": "Eindfluitjie",
+    "emptyTitle": "Geen wedstryde in die volgende paar dae nie",
+    "emptyBody": "Nuwe wedstryde verskyn hier sodra hulle geskeduleer is. Blaai intussen deur alle wedstryde of kyk na die jongste uitslae.",
+    "errorTitle": "Wedstryde het nie gelaai nie",
+    "errorBody": "Ons kon nie nou die wedstrydlys bereik nie. Herlaai die bladsy of maak alle wedstryde oop."
+  },
+  "voucher": {
+    "eyebrow": "Nuwe PuntPoints-belonings",
+    "title": "Takealot- en Mr D-geskenkbewyse is hier.",
+    "body": "Ruil jou PuntPoints in vir inkopie- of kosafleweringsbewyse, met belonings van R50 tot R1 000.",
+    "cta": "Verken belonings",
+    "dismiss": "Maak geskenkbewys-aankondiging toe"
   }
 }

@@ -124,3 +124,21 @@ export async function disablePushNotifications(): Promise<void> {
   });
   if (consentError) throw consentError;
 }
+
+/** Fired on window after this browser's push opt-in changes, so other settings views can refresh. */
+export const PUSH_CHANGED_EVENT = "puntr:push-changed";
+
+/**
+ * Whether this browser holds a live push subscription. Uses getRegistration (not `ready`, which never resolves
+ * when no service worker is registered), so it always settles. Browser-only; returns false elsewhere.
+ */
+export async function hasDevicePushSubscription(): Promise<boolean> {
+  if (!supportsWebPush()) return false;
+  try {
+    const registration = await navigator.serviceWorker.getRegistration();
+    if (!registration) return false;
+    return Boolean(await registration.pushManager.getSubscription());
+  } catch {
+    return false;
+  }
+}

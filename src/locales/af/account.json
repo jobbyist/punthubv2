@@ -203,7 +203,17 @@
     "disabled": "Drukkennisgewings is vir jou Puntr-rekening afgeskakel.",
     "error": "Kon nie drukkennisgewinginstellings bywerk nie.",
     "loading": "Laai…",
-    "updating": "Werk by…"
+    "updating": "Werk by…",
+    "state": {
+      "unsupported": "Nie ondersteun nie",
+      "blocked": "Geblokkeer",
+      "on": "Aan op hierdie toestel",
+      "otherDevice": "Nie op hierdie toestel nie",
+      "off": "Af"
+    },
+    "otherDevice": "Stootkennisgewings is vir jou rekening aangeskakel, maar hierdie toestel is nie opgestel om dit te ontvang nie. Aktiveer dit hier om ook op hierdie toestel kennisgewings te kry.",
+    "statusError": "Ons kon nie nou jou stootkennisgewing-status nagaan nie. Jy kan steeds probeer om dit te aktiveer.",
+    "enableDevice": "Aktiveer op hierdie toestel"
   },
   "notifications": {
     "whatsappSoon": "WhatsApp-kennisgewings kom binnekort",
@@ -253,5 +263,46 @@
     "goalBody": "{{minute}} · Lewendige telling, nie amptelik nie. Nie die amptelike uitslag nie. 18+ · 0800 006 008",
     "fullTimeTitle": "Eindfluitjie (lewendig, nie amptelik): {{home}} {{homeScore}}–{{awayScore}} {{away}}",
     "fullTimeBody": "Lewendige telling, nie amptelik nie. Voorspellings word eers gegradeer sodra die finale uitslag geverifieer is. 18+ · 0800 006 008"
+  },
+  "preferences": {
+    "title": "Kennisgewingvoorkeure",
+    "body": "Kies wat Puntr stuur en wanneer. Die blaaier se toestemming vir stootkennisgewings word apart hierbo beheer.",
+    "loadError": "Ons kon nie jou kennisgewingvoorkeure laai nie.",
+    "retry": "Probeer weer",
+    "inApp": "Kennisgewings in die app",
+    "email": "E-poskennisgewings",
+    "pushNote": "Stootkennisgewings word deur die inteken-kontrole hierbo bestuur. Promosie-stootkennisgewings vereis steeds jou jongste toestemming.",
+    "liveEventsLabel": "Regstreekse kennisgewings dek",
+    "liveEvents": {
+      "kickoff": "Afskop",
+      "goal": "Doele",
+      "halfTime": "Rustyd",
+      "fullTime": "Eindfluitjie"
+    },
+    "categoriesTitle": "Kennisgewingkategorieë",
+    "categories": {
+      "account": "Rekening en sekuriteit",
+      "service": "Keuse-, tweestryd- en rekeningaktiwiteit",
+      "matchday": "Wedstryddag-herinneringe vir gevolgde spanne",
+      "product": "Produkopdaterings",
+      "marketing": "Aanbiedinge en promosies"
+    },
+    "quietTitle": "Stil ure",
+    "quietBody": "Outomatiese kennisgewings word gedurende hierdie tydperk teruggehou. Laat albei tye oop om stil ure af te skakel.",
+    "quietStart": "Begin",
+    "quietEnd": "Einde",
+    "timezone": "Tydsone",
+    "timezones": {
+      "sast": "Suid-Afrika (SAST)",
+      "uk": "Verenigde Koninkryk",
+      "usEastern": "VSA Oos"
+    },
+    "quietIncomplete": "Stel 'n begin- en 'n eindtyd, of maak albei skoon.",
+    "unsaved": "Ongestoorde veranderinge",
+    "savedInline": "Gestoor",
+    "saving": "Stoor tans…",
+    "save": "Stoor voorkeure",
+    "saved": "Kennisgewingvoorkeure gestoor.",
+    "saveError": "Ons kon nie jou voorkeure stoor nie. Jou veranderinge is nog hier, so probeer asseblief weer."
   }
 }

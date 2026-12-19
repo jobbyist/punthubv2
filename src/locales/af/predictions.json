@@ -278,12 +278,23 @@
       "teamsFollowed": "{{count}} spanne gevolg",
       "oneTeamFollowed": "1 span gevolg",
       "followTeams": "Volg spanne in Rekening om herinneringe te personaliseer",
-      "liveAlerts": "Regstreekse doel- en eindfluitjie-kennisgewings",
+      "liveAlerts": "Regstreekse wedstrydkennisgewings",
       "pushEnabled": "Stootkennisgewings geaktiveer",
-      "needPush": "Aktiveer stootkennisgewings in Rekening",
-      "optional": "Opsioneel; skakel dit in Rekening aan",
+      "needPush": "Skakel stootkennisgewings aan in Bestuur kennisgewings",
+      "optional": "Opsioneel; skakel aan in Bestuur kennisgewings",
       "on": "Aan",
-      "off": "Af"
+      "off": "Af",
+      "drawer": {
+        "title": "Bestuur kennisgewings",
+        "description": "Stootkennisgewings op hierdie toestel, regstreekse wedstrydkennisgewings, afleweringskanale en stil ure.",
+        "close": "Maak Bestuur kennisgewings toe",
+        "unsaved": "Jy het ongestoorde veranderinge.",
+        "keepEditing": "Hou aan wysig",
+        "discard": "Gooi weg en maak toe",
+        "loadError": "Jou kennisgewing-instellings het nie gelaai nie. Gaan jou verbinding na en probeer weer.",
+        "retry": "Probeer weer",
+        "loading": "Laai tans jou kennisgewing-instellings"
+      }
     },
     "activity": {
       "title": "Jou onlangse aktiwiteit",
