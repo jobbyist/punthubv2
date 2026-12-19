@@ -196,6 +196,12 @@ const PURPOSES: [string, string, string, string][] = [
     "Terwyl jou rekening oop is; sonder jou naam gehou nadat jy dit geskrap het [attorney review]",
   ],
   [
+    "Maandelikse Mini-Liga-weggee",
+    "Of jy kwalifiseer, uitgewerk uit jou ligakeuses, ligagrootte en identiteitskontrole-uitslag; jou aantal inskrywings; die momentopname van inskrywings en die getuie se naam wat met elke trekking gehou word; en, as jy wen, die geskenkbewys wat jy gekies het en die kode wat ons jou stuur",
+    "Regmatige belang: om die gratis weggee regverdig te bestuur en rekord van die trekking te hou [attorney review]",
+    "Trekkingsrekords vir 3 jaar ná die trekking [attorney review]",
+  ],
+  [
     "Ambassadeurverwysings",
     "Wanneer jy 'n ambassadeur se skakel oopmaak: die tyd, landingsbladsy en, slegs as jy Ontledings aanvaar, 'n ewekansige blaaier-ID. As jy daarna 'n rekening skep: watter ambassadeur jou verwys het (deur hul skakel of 'n afslagkode wat jy by Pro-betaalpunt invoer), die kode, die verlaagde bedrag, of jy 'n keuse geplaas het, en jou kwalifiserende betalingsbedrae wat gebruik word om kommissie te bereken. Die ambassadeur sien 'n verwysing, datums, statusse en bedrae, nooit jou naam, e-pos of betaalbesonderhede nie",
     "Regmatige belang: krediet aan die ambassadeur wie se skakel jy gebruik het [attorney review]",
@@ -274,7 +280,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-simple-score).
+          <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-giveaway-vouchers).
           Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 

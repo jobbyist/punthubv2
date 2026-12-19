@@ -3709,33 +3709,48 @@ export type Database = {
       }
       giveaway_draws: {
         Row: {
+          chosen_at: string | null
           drawn_at: string
           entries_total: number
           giveaway_id: string
           id: string
           note: string | null
           snapshot: NonNullable<Json>
+          voucher_choice: string | null
+          voucher_code: string | null
+          voucher_sent_at: string | null
+          voucher_sent_by: string | null
           winner_user_id: string | null
           witness: string
         }
         ComputedFields: never
         Insert: {
+          chosen_at?: string | null
           drawn_at?: string
           entries_total: number
           giveaway_id: string
           id?: string
           note?: string | null
           snapshot: NonNullable<Json>
+          voucher_choice?: string | null
+          voucher_code?: string | null
+          voucher_sent_at?: string | null
+          voucher_sent_by?: string | null
           winner_user_id?: string | null
           witness: string
         }
         Update: {
+          chosen_at?: string | null
           drawn_at?: string
           entries_total?: number
           giveaway_id?: string
           id?: string
           note?: string | null
           snapshot?: NonNullable<Json>
+          voucher_choice?: string | null
+          voucher_code?: string | null
+          voucher_sent_at?: string | null
+          voucher_sent_by?: string | null
           winner_user_id?: string | null
           witness?: string
         }
@@ -3838,6 +3853,7 @@ export type Database = {
           month_start: string
           note: string | null
           prize_label: string
+          prize_options: string[]
           prize_value_cap_rand: number
           require_verified: boolean
           status: string
@@ -3855,6 +3871,7 @@ export type Database = {
           month_start: string
           note?: string | null
           prize_label?: string
+          prize_options?: string[]
           prize_value_cap_rand?: number
           require_verified?: boolean
           status?: string
@@ -3871,6 +3888,7 @@ export type Database = {
           month_start?: string
           note?: string | null
           prize_label?: string
+          prize_options?: string[]
           prize_value_cap_rand?: number
           require_verified?: boolean
           status?: string
@@ -11979,6 +11997,7 @@ export type Database = {
           username: string
         }[]
       }
+      admin_giveaway_send_voucher: { Args: { p_choice?: string; p_code: string; p_draw: string }; Returns: Json }
       admin_grant_credits: {
         Args: { p_credits: number; p_reason: string; p_user: string }
         Returns: number
@@ -12521,6 +12540,7 @@ export type Database = {
         Args: { p_id: number; p_user: string }
         Returns: boolean
       }
+      choose_giveaway_voucher: { Args: { p_choice: string; p_draw: string }; Returns: Json }
       choose_referral_offer_voucher: {
         Args: { p_choice: string; p_offer: string }
         Returns: Json
@@ -12909,6 +12929,7 @@ export type Database = {
           min_picks: number
           name: string
           prize_label: string
+          prize_options: string[]
           prize_value_cap_rand: number
           starts_at: string
           tier2_members: number
@@ -12981,11 +13002,14 @@ export type Database = {
           min_picks: number
           month_start: string
           prize_label: string
+          prize_options: string[]
           prize_value_cap_rand: number
           tier2_members: number
           tier3_members: number
         }[]
       }
+      giveaway_voucher_label: { Args: { p_choice: string }; Returns: string }
+      giveaway_voucher_list: { Args: { p_options: string[] }; Returns: string }
       giveaway_referral_count: { Args: { p_user: string }; Returns: number }
       grant_annual_pass_pro: { Args: { p_user: string }; Returns: undefined }
       grant_credit_purchase: {
@@ -13294,6 +13318,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      my_giveaway_win: { Args: Record<PropertyKey, never>; Returns: Json }
       my_puntpoints: { Args: Record<PropertyKey, never>; Returns: number }
       my_referral_counts: {
         Args: Record<PropertyKey, never>

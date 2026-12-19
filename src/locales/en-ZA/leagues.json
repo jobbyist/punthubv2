@@ -12,7 +12,7 @@
     "s2": "Share the invite link on WhatsApp. Mates join free. You can be in up to {{count}} Mini-Leagues, with up to {{members}} members each.",
     "s3": "Make your normal Puntr picks. Picks lock at kick-off and stay hidden from your league until then.",
     "s4": "Standings update after verified results. The member who reads the game best is on top.",
-    "scoring": "Scoring: 3 points for every correct pick, plus 1 for an upset (a correct pick at odds of 2.50 or more). Wrong picks score 0. You rank in a week once you have 3 settled picks. Mini-Leagues are free, have no prizes and no money, and are for real members only."
+    "scoring": "Scoring: 3 points for every correct pick, plus 1 for an upset (a correct pick at odds of 2.50 or more). Wrong picks score 0. You rank in a week once you have 3 settled picks. Mini-Leagues are free to play, involve no money and are for real members only. Verified members can be entered into the monthly voucher giveaway."
   },
   "signedOut": {
     "title": "Sign in to start or join a Mini-League",
@@ -109,7 +109,7 @@
   },
   "festive": {
     "title": "The Puntr Festive League",
-    "body": "Open to every Puntr member, 26 December to 7 January. Free, no prize. Join the league, make your picks and see where you rank against everyone.",
+    "body": "Open to every Puntr member, 26 December to 7 January. Free to play. Join the league, make your picks and see where you rank against everyone.",
     "members": "{{count}} members so far",
     "cta": "Join the Festive League",
     "promo": {
@@ -120,7 +120,7 @@
       "body": "Pick your matches, climb the table and see who reads the game best this festive season. Bring your mates: bigger leagues are more fun. {{from}} to {{to}}.",
       "open": "Open your leagues",
       "how": "How Mini-Leagues work",
-      "fine": "Free · No prizes · 18+ · T&Cs apply",
+      "fine": "Free to play · 18+ · T&Cs apply",
       "fineGiveaway": "Free to play · 18+ · T&Cs apply",
       "panel": "Live table preview",
       "membersIn": "members in",
@@ -137,10 +137,10 @@
     },
     "ad": "Ad",
     "giveawayTag": "Monthly giveaway",
-    "giveawayTitle": "Win a Puntr-funded OTT voucher, up to {{cap}}, every month",
-    "giveawayBody": "Free entry for verified members. Bigger leagues earn more entries (up to 3). 18+ · T&Cs apply.",
+    "giveawayTitle": "Win a {{cap}} {{vouchers}} voucher every month",
+    "giveawayBody": "Funded by Puntr. The winner picks the voucher. Free entry for verified members. Bigger leagues earn more entries (up to 3). 18+ · T&Cs apply.",
     "giveawayCta": "See how entries work",
-    "giveawayLine": "Monthly giveaway: a Puntr-funded OTT voucher, up to {{cap}}. Free entry for verified members. 18+ · T&Cs apply.",
+    "giveawayLine": "Monthly giveaway: a Puntr-funded {{cap}} {{vouchers}} voucher, and the winner picks. Free entry for verified members. 18+ · T&Cs apply.",
     "join": {
       "kicker": "Festive League · Free to play",
       "title": {
@@ -168,7 +168,25 @@
     "tier3": "League of {{from}} or more",
     "entry1": "1 entry",
     "entryN": "{{count}} entries",
-    "rules": "Your best league counts, up to 3 entries. Free entry, 18+ only. Winners are drawn at random and witnessed. T&Cs apply."
+    "rules": "Your best league counts, up to 3 entries. Free entry, 18+ only. One winner a month is drawn at random and witnessed, and picks a {{cap}} {{vouchers}} voucher. T&Cs apply.",
+    "rulesLink": "Read the giveaway rules",
+    "retailer": {
+      "ott": "OTT",
+      "takealot": "Takealot",
+      "mrd": "Mr D"
+    },
+    "win": {
+      "tag": "You won",
+      "title": "You won the {{month}} giveaway",
+      "pick": "Pick your {{cap}} voucher. We send the code once you have picked.",
+      "chosen": "You picked a {{cap}} {{voucher}} voucher. Your code is on its way, usually within 2 working days.",
+      "sent": "Your {{cap}} {{voucher}} voucher code:",
+      "copy": "Copy code",
+      "copied": "Code copied",
+      "change": "You can change your pick until the code is sent.",
+      "terms": "Use it under the retailer's own terms. No cash value from Puntr. Keep the code private.",
+      "error": "That didn't save. Please try again."
+    }
   },
   "card": {
     "label": "Mini-League",
