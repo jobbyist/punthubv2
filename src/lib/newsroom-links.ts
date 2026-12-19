@@ -7,6 +7,7 @@ import { competitionPath, directoryCompetitions } from "@/lib/competitions/direc
 import type { LinkTarget } from "@/lib/newsroom-seo";
 
 const TTL_MS = 30 * 60_000;
+const RETRY_MS = 2 * 60_000;
 let cache: { at: number; targets: LinkTarget[] } | null = null;
 
 /** Team names that are also ordinary words or a city that more than one club shares, so they are never linked. */
@@ -70,6 +71,7 @@ export async function fetchLinkTargets(): Promise<LinkTarget[]> {
     /* competitions still link */
   }
   const targets = buildLinkTargets(teams, competitions);
-  if (teams.length) cache = { at: Date.now(), targets };
+  // Without teams (directory unavailable) keep the competition links for two minutes, then try the teams again.
+  cache = { at: teams.length ? Date.now() : Date.now() - TTL_MS + RETRY_MS, targets };
   return targets;
 }

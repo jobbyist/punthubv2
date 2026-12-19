@@ -258,7 +258,7 @@ export function articleJsonLd(
   const cover = absoluteUrl(a.cover_image_url || `/api/newsroom-cover/${a.slug}`);
   const images = [...new Set([opts.shareImage, cover])];
   const tags = publicTags(a.tags);
-  const team = (a.author_name || "").toLowerCase().includes("team");
+  const team = /\bteam\b/i.test(a.author_name || "");
   const mentions = opts.mentions ?? [];
   const entity = (t: LinkTarget) => ({
     "@type": t.kind === "team" ? "SportsTeam" : "SportsOrganization",

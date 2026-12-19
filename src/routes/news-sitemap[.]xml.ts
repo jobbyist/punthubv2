@@ -35,7 +35,7 @@ export const Route = createFileRoute("/news-sitemap.xml")({
                 `        <news:name>Puntr</news:name>`,
                 `        <news:language>en</news:language>`,
                 `      </news:publication>`,
-                `      <news:publication_date>${a.published_at}</news:publication_date>`,
+                `      <news:publication_date>${xmlEscape(a.published_at)}</news:publication_date>`,
                 `      <news:title>${xmlEscape(stripInline(a.title))}</news:title>`,
                 `    </news:news>`,
                 `  </url>`,
