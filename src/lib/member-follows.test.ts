@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { followErrorCode } from "./member-follows";
-import { FEED_SORTS } from "./pick-data";
+import { FEED_SORTS, FOLLOW_BATCH, chunk, mergeNewest } from "./pick-data";
 import { flattenStrings } from "./translations";
 
 const load = (code: string) =>
@@ -28,5 +28,23 @@ describe("member follows", () => {
     }
     expect(copy["follow.followers_one"]).toBeTruthy();
     expect(copy["follow.followers_other"]).toBeTruthy();
+  });
+
+  it("reads follows in URL-safe batches and keeps the newest picks overall", () => {
+    const ids = Array.from({ length: 500 }, (_, i) => `id-${i}`);
+    const batches = chunk(ids, FOLLOW_BATCH);
+    expect(batches).toHaveLength(5);
+    expect(batches.flat()).toEqual(ids);
+    const merged = mergeNewest(
+      [
+        [{ created_at: "2026-12-19T10:00:00Z" }, { created_at: "2026-12-18T10:00:00Z" }],
+        [{ created_at: "2026-12-19T12:00:00Z" }],
+      ],
+      2,
+    );
+    expect(merged.map((m) => m.created_at)).toEqual([
+      "2026-12-19T12:00:00Z",
+      "2026-12-19T10:00:00Z",
+    ]);
   });
 });
