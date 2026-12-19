@@ -153,6 +153,8 @@ export function pendingLeague(now: Date = new Date()): string | null {
     window.localStorage.removeItem(PENDING_KEY);
     return null;
   } catch {
+    // An unreadable entry is cleared, so it can't block the next invite.
+    forgetPendingLeague();
     return null;
   }
 }

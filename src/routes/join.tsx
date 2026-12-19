@@ -145,6 +145,7 @@ function Join() {
       void joinLeague(pending, storedRef())
         .then((id) => {
           forgetPendingLeague();
+          forgetRef();
           trackEvent("league_joined", { via: "invite_link", method: "after_signup" });
           void navigate({ to: "/leagues/$leagueId", params: { leagueId: id }, replace: true });
         })

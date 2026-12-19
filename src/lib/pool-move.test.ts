@@ -143,6 +143,14 @@ describe("pending invite", () => {
     expect(pendingLeague(new Date("2026-12-20T09:00:00Z"))).toBeNull();
   });
 
+  it("clears an unreadable entry", () => {
+    const storage = memoryStorage();
+    vi.stubGlobal("window", { localStorage: storage });
+    storage.setItem("puntr:pending-league", "{not json");
+    expect(pendingLeague()).toBeNull();
+    expect(storage.getItem("puntr:pending-league")).toBeNull();
+  });
+
   it("ignores codes that are not league invite codes and clears on request", () => {
     vi.stubGlobal("window", { localStorage: memoryStorage() });
     rememberPendingLeague("not-a-code");
