@@ -9,7 +9,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { db, mirror } from "@/lib/badges/resolve.server";
 import {
   leagueLogoPath,
-  pickTournamentId,
+  pickTournament,
   SOFASCORE_TOURNAMENTS,
   tournamentImageUrls,
   type TournamentRef,
@@ -23,11 +23,13 @@ interface Outcome {
   error?: string;
 }
 
-async function discover(name: string): Promise<TournamentRef | null> {
+/** Looks a competition up on SofaScore with Parallel Search. "quota" when the shared Parallel quota is spent. */
+async function discover(name: string): Promise<TournamentRef | "quota" | null> {
   const apiKey = process.env["PARALLEL_API_KEY"];
-  if (!apiKey) return null;
+  if (!apiKey) return "quota";
   const { createQuotaClaim } = await import("@/lib/quota.server");
-  if (!(await (await createQuotaClaim("league-logos:discover"))("parallel")).granted) return null;
+  if (!(await (await createQuotaClaim("league-logos:discover"))("parallel")).granted)
+    return "quota";
   const { createParallelSearch } = await import("@/lib/content/providers.server");
   const hits = await createParallelSearch(apiKey).search({
     objective: `Find the SofaScore tournament page for the football competition "${name}".`,
@@ -38,8 +40,7 @@ async function discover(name: string): Promise<TournamentRef | null> {
     maxResults: 10,
     includeDomains: ["sofascore.com"],
   });
-  const id = pickTournamentId(hits, name);
-  return id ? { id, page: `https://www.sofascore.com/tournament/${id}` } : null;
+  return pickTournament(hits, name);
 }
 
 async function storeOne(
@@ -51,6 +52,7 @@ async function storeOne(
 ): Promise<Outcome> {
   if (!force && existing.has(key)) return { key, status: "kept" };
   const ref = SOFASCORE_TOURNAMENTS[key] ?? (await discover(name).catch(() => null));
+  if (ref === "quota") return { key, status: "quota" };
   if (!ref) return { key, status: "failed", error: "no SofaScore tournament found" };
   let lastError = "no image";
   for (const image of tournamentImageUrls(ref.id)) {
@@ -92,11 +94,14 @@ export async function runLeagueLogoJob(force = false, only?: string[]) {
       all.slice(i, i + 4).map((c) => storeOne(client, c.key, c.name, force, existing)),
     );
     outcomes.push(...batch);
+    // Same rule as the team badge job: stop after the first batch that finds the Parallel quota spent.
+    if (batch.some((o) => o.status === "quota")) break;
   }
   return {
     covered: covered.size,
     stored: outcomes.filter((o) => o.status === "stored").length,
     kept: outcomes.filter((o) => o.status === "kept").length,
     failed: outcomes.filter((o) => o.status === "failed"),
+    quota: outcomes.some((o) => o.status === "quota"),
   };
 }

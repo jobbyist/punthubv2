@@ -90,12 +90,13 @@ export function tournamentLinks(
 
 /**
  * The SofaScore tournament id for a competition name in Parallel Search hits, or null. A link counts when every
- * meaningful word of its slug appears in the competition name (or the reverse); the id seen most often wins.
+ * meaningful word of its slug appears in the competition name (or the reverse); the id seen most often wins. The page
+ * is that tournament's own SofaScore address, as it appeared in the hits.
  */
-export function pickTournamentId(
+export function pickTournament(
   hits: { url: string; excerpt?: string }[],
   competitionName: string,
-): number | null {
+): TournamentRef | null {
   const words = (s: string) =>
     s
       .normalize("NFKD")
@@ -105,15 +106,17 @@ export function pickTournamentId(
       .filter((w) => w.length >= 3 && !["the", "league", "cup", "football"].includes(w));
   const name = new Set(words(competitionName));
   const score = new Map<number, number>();
+  const pages = new Map<number, string>();
   for (const link of tournamentLinks(hits)) {
     const slug = words(link.slug);
     if (slug.length === 0 || name.size === 0) continue;
     const covered = slug.every((w) => name.has(w)) || [...name].every((w) => slug.includes(w));
     if (!covered) continue;
     score.set(link.id, (score.get(link.id) ?? 0) + 1);
+    if (!pages.has(link.id)) pages.set(link.id, link.url);
   }
   const best = [...score.entries()].sort((a, b) => b[1] - a[1])[0];
-  return best ? best[0] : null;
+  return best ? { id: best[0], page: pages.get(best[0])! } : null;
 }
 
 export function leagueLogoPath(key: string): string {

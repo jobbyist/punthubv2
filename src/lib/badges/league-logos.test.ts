@@ -4,7 +4,7 @@ import { coveredSoccerCompetitions } from "@/lib/sports/coverage";
 
 import {
   leagueLogoPath,
-  pickTournamentId,
+  pickTournament,
   SOFASCORE_TOURNAMENTS,
   tournamentImageUrls,
   tournamentLinks,
@@ -36,8 +36,11 @@ describe("league logos", () => {
       { url: "https://www.sofascore.com/football/tournament/scotland/premiership/36" },
       { url: "https://www.sofascore.com/en-us/football/tournament/scotland/premiership/36" },
     ];
-    expect(pickTournamentId(hits, "Scottish Premiership")).toBe(36);
-    expect(pickTournamentId(hits, "Coppa Italia")).toBeNull();
+    expect(pickTournament(hits, "Scottish Premiership")).toEqual({
+      id: 36,
+      page: "https://www.sofascore.com/football/tournament/scotland/premiership/36",
+    });
+    expect(pickTournament(hits, "Coppa Italia")).toBeNull();
   });
 
   it("builds image addresses and storage paths", () => {
