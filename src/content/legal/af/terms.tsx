@@ -24,7 +24,7 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-referral-offer).
+            <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-psl-news-stats).
             Konsep wat op hersiening deur 'n prokureur wag.
           </p>
 
@@ -569,6 +569,19 @@ export function TermsAf() {
             <p className={PL}>
               Jy mag nie enige deel van die Diens sonder ons uitdruklike skriftelike toestemming
               reproduseer, versprei, wysig, afgeleide werke daarvan skep of dit uitbuit nie.
+            </p>
+            <p className={`mt-3 ${PL}`}>
+              <strong>Ligalogo&apos;s, opskrifte en statistiek:</strong> Liga- en klublogo&apos;s,
+              soos die Betway Premiership-logo, behoort aan hul eienaars en word net gewys om die
+              kompetisie te identifiseer; die gebruik daarvan beteken nie dat die eienaar Puntr
+              onderskryf nie. Die Betway Premiership-tuiste wys onlangse opskrifte van derdeparty-
+              nuuswebwerwe: Puntr wys net die opskrif, die werf se naam, die datum en &apos;n
+              skakel, en die artikel maak op die uitgewer se eie werf oop. Puntr skryf, kontroleer
+              of onderskryf nie daardie artikels nie. Ligastatistiek op die tuiste (doele aangeteken
+              en afgestaan per span, topdoelskopers, toekenningswenners en vorige kampioene) kom uit
+              die ranglys wat Puntr reeds wys en uit die amptelike bronne wat langs elke lys genoem
+              word. Dit is net vir inligting, kan verouderd wees of foute bevat, en is nie
+              weddenskapwenke of advies nie. [attorney review]
             </p>
           </section>
 
