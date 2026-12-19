@@ -68,21 +68,43 @@ const THEME_WORDS: [AutoTheme, RegExp][] = [
   ],
 ];
 
-/** The competition an article is about: the research beat when it names one, otherwise the text. */
+/**
+ * The competition an article is about. The text decides when it names a competition and the research beat's
+ * competition is not in it: the beat is only a preference, so a Premier League day can produce a Betway Premiership
+ * story, and its cards must say Betway Premiership.
+ */
 export function competitionFor(beat: string, text: string): AutoCompetition {
-  if (/English Premier League/i.test(beat)) return "epl";
-  if (/UEFA Champions League/i.test(beat)) return "ucl";
-  if (/Betway Premiership/i.test(beat)) return "psl";
   const count = (re: RegExp) => (text.match(re) ?? []).length;
-  const scores: [AutoCompetition, number][] = [
-    ["psl", count(/Betway Premiership|\bPSL\b|Premier Soccer League/gi)],
-    ["epl", count(/(?<!Soccer )Premier League|\bEPL\b/gi)],
-    ["ucl", count(/UEFA Champions League|(?<!CAF )Champions League/gi)],
-    ["sa", count(/Bafana|CAF|SAFA|Nedbank Cup|Carling|South African football/gi)],
-  ];
-  scores.sort((a, b) => b[1] - a[1]);
-  const [best, n] = scores[0]!;
-  return n > 0 ? best : "sa";
+  // "South African football" first, so it wins a tie: it is never wrong for a South African club.
+  const scores: Record<AutoCompetition, number> = {
+    // A continental or national-team story is about South African football even when it names PSL clubs.
+    sa:
+      count(/Bafana|\bCAF\b|SAFA|Nedbank Cup|Carling|South African football|AFCON/gi) +
+      3 * count(/CAF Champions League|CAF Confederation Cup|Bafana Bafana/gi),
+    psl: count(
+      /Betway Premiership|\bPSL\b|Premier Soccer League|Sundowns|Orlando Pirates|Kaizer Chiefs|AmaZulu|Stellenbosch|Chippa|Polokwane City|Richards Bay|Sekhukhune|Golden Arrows|TS Galaxy|Durban City|Siwelele|Magesi|Marumo|Orbit College|Milford/gi,
+    ),
+    epl: count(
+      /(?<!Soccer )Premier League|\bEPL\b|Arsenal|Liverpool|Manchester (?:City|United)|Chelsea|Tottenham|Brighton|Everton|Newcastle|Aston Villa|Crystal Palace|Brentford|Fulham|Bournemouth|Nottingham Forest|West Ham|Wolves/gi,
+    ),
+    ucl: count(
+      /UEFA Champions League|(?<!CAF )Champions League|league phase|Real Madrid|Barcelona|Bayern|Paris Saint-Germain|\bPSG\b|Juventus|Atl[eé]tico|Borussia|Benfica|Sporting CP|Napoli/gi,
+    ),
+  };
+  const fromBeat: AutoCompetition | null = /English Premier League/i.test(beat)
+    ? "epl"
+    : /UEFA Champions League/i.test(beat)
+      ? "ucl"
+      : /Betway Premiership/i.test(beat)
+        ? "psl"
+        : null;
+  if (fromBeat && scores[fromBeat] > 0) return fromBeat;
+  const ranked = (Object.entries(scores) as [AutoCompetition, number][]).sort(
+    (a, b) => b[1] - a[1],
+  );
+  const [best, n] = ranked[0]!;
+  if (n > 0) return best;
+  return fromBeat ?? "sa";
 }
 
 export function autoImagePath(competition: AutoCompetition, theme: AutoTheme): string {
