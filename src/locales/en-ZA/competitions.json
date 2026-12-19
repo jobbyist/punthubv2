@@ -80,7 +80,7 @@
   "hub": {
     "eyebrow": "Home of the Betway Premiership",
     "title": "Betway Premiership hub",
-    "lead": "Free PUNT AI previews for every PSL match, the public PSL Season League and this week's PSL leaderboard. Make your picks before kick-off and prove your PSL knowledge all season.",
+    "lead": "Free PUNT AI previews for every PSL match, attack and defence stats, top scorers, past champions, the latest PSL news, the public PSL Season League and this week's PSL leaderboard. Make your picks before kick-off and prove your PSL knowledge all season.",
     "logoAlt": "Betway Premiership logo"
   },
   "league": {
@@ -201,7 +201,7 @@
     },
     "champions": {
       "title": "League winners since 1996/97",
-      "lead": "{{seasons}} PSL seasons. {{club}} won {{season}}. The longest run is {{runClub}}'s {{runCount}} titles in a row, {{runFrom}} to {{runTo}}.",
+      "lead": "{{seasons}} PSL seasons. {{club}} won {{season}}. {{runClub}} hold the longest run: {{runCount}} titles in a row, {{runFrom}} to {{runTo}}.",
       "chart": "League titles by club",
       "titles_one": "{{count}} title",
       "titles_other": "{{count}} titles",

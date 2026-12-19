@@ -80,7 +80,7 @@
   "hub": {
     "eyebrow": "Tuiste van die Betway Premiership",
     "title": "Betway Premiership-tuiste",
-    "lead": "Gratis PUNT AI-voorskoue vir elke PSL-wedstryd, die openbare PSL-Seisoenliga en hierdie week se PSL-puntelys. Maak jou keuses voor die afskop en bewys jou PSL-kennis die hele seisoen.",
+    "lead": "Gratis PUNT AI-voorskoue vir elke PSL-wedstryd, aanval- en verdedigingstatistiek, topdoelskopers, vorige kampioene, die jongste PSL-nuus, die openbare PSL-Seisoenliga en hierdie week se PSL-puntelys. Maak jou keuses voor die afskop en bewys jou PSL-kennis die hele seisoen.",
     "logoAlt": "Betway Premiership-logo"
   },
   "league": {
@@ -201,7 +201,7 @@
     },
     "champions": {
       "title": "Ligawenners sedert 1996/97",
-      "lead": "{{seasons}} PSL-seisoene. {{club}} het {{season}} gewen. Die langste reeks is {{runClub}} se {{runCount}} titels agtereenvolgens, {{runFrom}} tot {{runTo}}.",
+      "lead": "{{seasons}} PSL-seisoene. {{club}} het {{season}} gewen. {{runClub}} hou die langste reeks: {{runCount}} titels agtereenvolgens, {{runFrom}} tot {{runTo}}.",
       "chart": "Ligatitels per klub",
       "titles_one": "{{count}} titel",
       "titles_other": "{{count}} titels",
