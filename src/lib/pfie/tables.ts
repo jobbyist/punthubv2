@@ -1138,9 +1138,10 @@ async function syncStandingsFromFeed(
     ? await deps.store.standingsPublished(key, season).catch(() => null)
     : null;
   // A feed-only table is checked against the feed's own earlier table. An older table read from web pages
-  // (before the feed) is not a reliable baseline, so the feed table is checked as a first table instead.
-  const baseline =
-    isFeedOnlyStandings(key) && published && published.domain !== "espn.com" ? [] : previous;
+  // (before the feed; its domain names the pages, e.g. "goal.com + tntsports.co.uk") is not a reliable
+  // baseline, so the feed table is checked as a first table instead. A table of unknown source stays the baseline.
+  const fromPages = !!published && published.domain !== "" && published.domain !== "espn.com";
+  const baseline = isFeedOnlyStandings(key) && fromPages ? [] : previous;
   const check = crossCheckFeedTable({
     feed: rows,
     previous: baseline,

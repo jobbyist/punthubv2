@@ -344,6 +344,15 @@ describe("standings job with the feed", () => {
     });
     expect(feed.ran[0]?.ok).toBe(false);
     expect(fromFeed.replaced).toHaveLength(0);
+
+    // A table of unknown source stays the baseline.
+    const unknown = makeDeps(scotland([]), stale, { at: "2026-11-18T02:30:00Z", domain: "" });
+    const fromUnknown = await runTablesSync(unknown.deps as never, {
+      job: "standings",
+      only: ["scottish-prem"],
+      maxJobs: 1,
+    });
+    expect(fromUnknown.ran[0]?.ok).toBe(false);
   });
 
   it("never runs history or season jobs for feed-only tables", async () => {
