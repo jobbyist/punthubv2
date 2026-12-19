@@ -2,6 +2,8 @@ import { miniLeaguesIsNew } from "@/lib/mini-leagues-new";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   Activity,
+  LayoutList,
+  Shirt,
   CalendarDays,
   ChevronDown,
   ClipboardCheck,
@@ -163,10 +165,12 @@ const NAV_GROUPS: readonly NavGroup[] = [
     icon: Goal,
     sports: true,
     items: [
+      { key: "leagueDirectory", to: "/competitions", icon: LayoutList },
       { key: "fixtures", to: "/fixtures", icon: CalendarDays },
       { key: "results", to: "/results", icon: ClipboardCheck },
       { key: "tables", to: "/tables", icon: BarChart3 },
       { key: "liveScores", to: "/live-scores", icon: Radio },
+      { key: "teams", to: "/teams", icon: Shirt },
     ],
   },
   {
