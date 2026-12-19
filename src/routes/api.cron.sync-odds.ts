@@ -50,7 +50,9 @@ export const Route = createFileRoute("/api/cron/sync-odds")({
         try {
           const keys = readContentEnv(env);
           const store = await createOddsStore();
-          const allowedDomains = await store.authorizedDomains();
+          const { websiteOddsDomains } = await import("@/lib/odds/odds-api");
+          // Bookmakers approved through The Odds API are read from that API only, never from their websites.
+          const allowedDomains = websiteOddsDomains(await store.authorizedDomains());
           if (allowedDomains.length === 0) {
             return Response.json({
               ok: true,

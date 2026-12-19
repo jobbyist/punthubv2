@@ -4,6 +4,7 @@ import {
   approvedBookmakerKeys,
   createOddsApiFetch,
   pricesFromEvent,
+  websiteOddsDomains,
   runOddsApiSync,
   type OddsApiDeps,
   type OddsApiEvent,
@@ -175,5 +176,13 @@ describe("createOddsApiFetch", () => {
     expect(init.headers["x-api-key"]).toBe("k");
     expect(out.remaining).toBe(321);
     expect(out.events).toHaveLength(1);
+  });
+});
+
+describe("websiteOddsDomains", () => {
+  it("keeps Odds API bookmakers away from the website job", () => {
+    expect(websiteOddsDomains(["hollywoodbets.net", "1xbet.com", "www.1xbet.com"])).toEqual([
+      "hollywoodbets.net",
+    ]);
   });
 });
