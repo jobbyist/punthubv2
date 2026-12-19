@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { AppShell } from "@/components/layout/app-shell";
 import { CompetitionBadge } from "@/components/match/competition-badge";
+import { NotPlayedNote } from "@/components/match/not-played-note";
 import { PslFlagBadges } from "@/components/psl/flag-badges";
 import { RgNotice } from "@/components/rg-notice";
 import { TeamLogo } from "@/components/team-logo";
@@ -80,6 +81,7 @@ export function PublicFixture({
             competition: fixture.competition,
           })}
         </p>
+        <NotPlayedNote reason={fixture.status_reason} sources={fixture.status_sources} />
       </header>
 
       <section className="card-surface mt-6 p-5" aria-labelledby="public-split-title">

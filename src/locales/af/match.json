@@ -192,5 +192,10 @@
     "ctaFinished": "Sluit by Puntr aan en sien die volgende wedstryde",
     "tableLink": "Sien die Betway Premiership-tabel",
     "freeNote": "Puntr is 'n gratis voorspellingspel vir volwassenes (18+). Ons neem nooit weddenskappe nie."
+  },
+  "notPlayed": {
+    "title": "Nie gespeel nie",
+    "picksVoid": "Voorspellings vir hierdie wedstryd is nietig.",
+    "sources": "Bronne"
   }
 }

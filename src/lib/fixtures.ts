@@ -15,6 +15,9 @@ export interface UpcomingFixture {
   away_score?: number | null;
   /** PuntPoints a pick on this match can earn (5 to 10), set by the database. */
   pick_points?: number | null;
+  /** Why a cancelled, postponed or abandoned match was not played, with its sources (admin-set). */
+  status_reason?: string | null;
+  status_sources?: string[] | null;
 }
 
 export interface FixtureDay {

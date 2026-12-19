@@ -32,6 +32,7 @@ import { useTeamForms } from "@/hooks/use-team-forms";
 import { rememberRef } from "@/lib/ref-store";
 import { useSession } from "@/components/session";
 import { PslFlagBadges } from "@/components/psl/flag-badges";
+import { NotPlayedNote } from "@/components/match/not-played-note";
 import { PublicFixture } from "@/components/psl/public-fixture";
 import { getPublicFixtureSplit } from "@/lib/psl/public-fixture.functions";
 import { formatDate, formatTime } from "@/lib/format";
@@ -310,6 +311,7 @@ function Match() {
             )
           )}
         </p>
+        <NotPlayedNote reason={fixture.status_reason} sources={fixture.status_sources} />
       </header>
       <AnalyticsDrawer
         fixture={fixture}
