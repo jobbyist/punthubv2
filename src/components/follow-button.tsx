@@ -11,8 +11,10 @@ import {
   FOLLOWS_CHANGED_EVENT,
   fetchFollowCounts,
   followErrorCode,
-  isFollowing,
+  followRequiresApproval,
+  followState,
   setFollowing,
+  type FollowState,
   type FollowCounts,
 } from "@/lib/member-follows";
 
@@ -32,7 +34,10 @@ export function FollowControls({
   const { t } = useTranslation("community");
   const { user, profile: me } = useSession();
   const [counts, setCounts] = useState<FollowCounts | null>(null);
-  const [following, setFollowingState] = useState<boolean | null>(null);
+  const [state, setState] = useState<FollowState | null>(null);
+  const [needsApproval, setNeedsApproval] = useState(false);
+  const following = state === null ? null : state === "active";
+  const pending = state === "pending";
   const [busy, setBusy] = useState(false);
   const [version, setVersion] = useState(0);
   const isSelf = user?.id === profileId;
@@ -52,13 +57,16 @@ export function FollowControls({
   const viewerId = user?.id;
   useEffect(() => {
     if (!viewerId || isSelf) {
-      setFollowingState(false);
+      setState("none");
       return;
     }
     let active = true;
-    isFollowing(viewerId, profileId)
-      .then((f) => active && setFollowingState(f))
-      .catch(() => active && setFollowingState(false));
+    followState(viewerId, profileId)
+      .then((f) => active && setState(f))
+      .catch(() => active && setState("none"));
+    followRequiresApproval(profileId)
+      .then((r) => active && setNeedsApproval(r))
+      .catch(() => active && setNeedsApproval(false));
     return () => {
       active = false;
     };
@@ -71,18 +79,25 @@ export function FollowControls({
   }, []);
 
   async function toggle() {
-    if (!viewerId || following === null) return;
-    const next = !following;
+    if (!viewerId || state === null) return;
+    const turnOn = state === "none";
+    const before = state;
     setBusy(true);
-    setFollowingState(next); // optimistic
+    setState(turnOn ? (needsApproval ? "pending" : "active") : "none"); // optimistic
     try {
-      await setFollowing(viewerId, profileId, next);
-      trackEvent("member_follow_toggled", { action: next ? "follow" : "unfollow" });
+      await setFollowing(viewerId, profileId, turnOn);
+      trackEvent("member_follow_toggled", { action: turnOn ? "follow" : "unfollow" });
       toast.success(
-        next ? t("follow.followed", { username }) : t("follow.unfollowed", { username }),
+        !turnOn
+          ? before === "pending"
+            ? t("follow.requestCancelled", { username })
+            : t("follow.unfollowed", { username })
+          : needsApproval
+            ? t("follow.requested", { username })
+            : t("follow.followed", { username }),
       );
     } catch (error) {
-      setFollowingState(!next);
+      setState(before);
       toast.error(
         followErrorCode(error instanceof Error ? error.message : undefined) === "limit"
           ? t("follow.limit")
@@ -99,19 +114,25 @@ export function FollowControls({
         {canFollow && (
           <Button
             size="sm"
-            variant={following ? "outline" : "default"}
-            disabled={busy || following === null}
-            aria-pressed={following === true}
+            variant={following || pending ? "outline" : "default"}
+            disabled={busy || state === null}
+            aria-pressed={following === true || pending}
             onClick={() => void toggle()}
           >
             {busy ? (
               <LoaderCircle className="mr-1.5 size-4 animate-spin" aria-hidden />
-            ) : following ? (
+            ) : following || pending ? (
               <UserCheck className="mr-1.5 size-4" aria-hidden />
             ) : (
               <UserPlus className="mr-1.5 size-4" aria-hidden />
             )}
-            {following ? t("follow.following") : t("follow.follow")}
+            {following
+              ? t("follow.following")
+              : pending
+                ? t("follow.requestedLabel")
+                : needsApproval
+                  ? t("follow.request")
+                  : t("follow.follow")}
           </Button>
         )}
         {!user && (

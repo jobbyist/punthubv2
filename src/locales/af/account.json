@@ -86,6 +86,14 @@
       "withdrawal": "Jy kan dit enige tyd terugtrek. Terugtrekking stop toekomstige insameling en skrap jou rou aktiwiteit en afgeleide leerdata wat aan jou gepseudonimiseerde leerrekord gekoppel is. Jou openbare keuserekord bly onder die afsonderlike openbare-keuseterme.",
       "saved": "Jou PFIE-leerkeuse is gestoor.",
       "error": "Ons kon dit nie stoor nie. Probeer asseblief weer."
+    },
+    "approveFollowers": {
+      "title": "Keur nuwe volgelinge goed",
+      "body": "Wanneer dit aan is, moet lede 'n volgversoek stuur en jy aanvaar of weier dit onder Uitnodigings op die Mini-Ligas-bladsy. Lede wat jou reeds volg, bly volg.",
+      "toggle": "Vra my om nuwe volgelinge eers goed te keur.",
+      "note": "Volg wys net jou openbare keuses in hul Volg-stroom. Geweierde versoekers word nie ingelig nie.",
+      "saved": "Jou volgelingkeuse is gestoor.",
+      "error": "Ons kon dit nie stoor nie. Probeer asseblief weer."
     }
   },
   "record": {

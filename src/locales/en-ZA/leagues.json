@@ -301,5 +301,47 @@
     "scoreText": "Guess the scores with me on Puntr"
   },
   "heroTitle": "Play your mates. Prove it.",
-  "heroLead": "Start a private league, share the link on WhatsApp and see who really reads the game best. Free to play, with a monthly voucher giveaway for qualifying members."
+  "heroLead": "Start a private league, share the link on WhatsApp and see who really reads the game best. Free to play, with a monthly voucher giveaway for qualifying members.",
+  "invitations": {
+    "title": "Invitations",
+    "lead": "Captains you follow can invite you to their private Mini-Leagues. Free to play: no entry fee and no money.",
+    "tab": {
+      "leagues": "Mini-Leagues ({{count}})",
+      "followers": "Follow requests ({{count}})"
+    },
+    "emptyLeagues": "No league invitations right now.",
+    "emptyFollowers": "No follow requests right now. Want to approve new followers first?",
+    "settings": "Open privacy settings",
+    "from": "Invited by @{{username}} · {{count}} members",
+    "accept": "Accept",
+    "decline": "Decline",
+    "joined": "You joined {{league}}.",
+    "declined": "Invitation declined.",
+    "accepted": "@{{username}} now follows you.",
+    "requestDeclined": "Follow request declined.",
+    "sent": "Invitation sent to @{{username}}.",
+    "error": {
+      "generic": "That didn't work. Please try again.",
+      "not_following": "You can only invite members you follow.",
+      "not_captain": "Only the captain can invite members.",
+      "already_member": "That member is already in this league.",
+      "already_invited": "That member already has a pending invitation.",
+      "recently_declined": "That member declined recently. Try again in 7 days.",
+      "league_full": "This league is full.",
+      "limit_daily_invites": "You can send up to 20 invitations a day.",
+      "limit_memberships": "That member is already in the maximum number of leagues.",
+      "public_league": "Invitations are for private leagues only.",
+      "invitee_not_allowed": "That member can't be invited.",
+      "league_not_found": "This league is no longer available.",
+      "invitation_not_found": "This invitation is no longer open."
+    },
+    "captain": {
+      "title": "Invite members you follow",
+      "lead": "Invite a member you follow to {{league}}. They accept or decline in their Invitations tab.",
+      "empty": "No one to invite yet. Follow members from their profile first.",
+      "invite": "Invite",
+      "pending": "Pending invitations",
+      "cancel": "Cancel"
+    }
+  }
 }

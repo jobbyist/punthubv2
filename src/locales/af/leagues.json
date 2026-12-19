@@ -301,5 +301,47 @@
     "scoreText": "Raai die tellings saam met my op Puntr"
   },
   "heroTitle": "Speel teen jou maats. Bewys dit.",
-  "heroLead": "Begin ’n privaat liga, deel die skakel op WhatsApp en kyk wie die spel regtig die beste lees. Gratis om te speel, met ’n maandelikse koopbewys-weggee vir lede wat kwalifiseer."
+  "heroLead": "Begin ’n privaat liga, deel die skakel op WhatsApp en kyk wie die spel regtig die beste lees. Gratis om te speel, met ’n maandelikse koopbewys-weggee vir lede wat kwalifiseer.",
+  "invitations": {
+    "title": "Uitnodigings",
+    "lead": "Kapteins wat jy volg kan jou na hul private Mini-Ligas nooi. Gratis om te speel: geen intreefooi en geen geld nie.",
+    "tab": {
+      "leagues": "Mini-Ligas ({{count}})",
+      "followers": "Volgversoeke ({{count}})"
+    },
+    "emptyLeagues": "Geen ligauitnodigings op die oomblik nie.",
+    "emptyFollowers": "Geen volgversoeke op die oomblik nie. Wil jy nuwe volgelinge eers goedkeur?",
+    "settings": "Maak privaatheidinstellings oop",
+    "from": "Genooi deur @{{username}} · {{count}} lede",
+    "accept": "Aanvaar",
+    "decline": "Weier",
+    "joined": "Jy het by {{league}} aangesluit.",
+    "declined": "Uitnodiging geweier.",
+    "accepted": "@{{username}} volg jou nou.",
+    "requestDeclined": "Volgversoek geweier.",
+    "sent": "Uitnodiging gestuur aan @{{username}}.",
+    "error": {
+      "generic": "Dit het nie gewerk nie. Probeer asseblief weer.",
+      "not_following": "Jy kan net lede nooi wat jy volg.",
+      "not_captain": "Net die kaptein kan lede nooi.",
+      "already_member": "Daardie lid is reeds in hierdie liga.",
+      "already_invited": "Daardie lid het reeds 'n uitstaande uitnodiging.",
+      "recently_declined": "Daardie lid het onlangs geweier. Probeer oor 7 dae weer.",
+      "league_full": "Hierdie liga is vol.",
+      "limit_daily_invites": "Jy kan tot 20 uitnodigings per dag stuur.",
+      "limit_memberships": "Daardie lid is reeds in die maksimum aantal ligas.",
+      "public_league": "Uitnodigings is net vir private ligas.",
+      "invitee_not_allowed": "Daardie lid kan nie genooi word nie.",
+      "league_not_found": "Hierdie liga is nie meer beskikbaar nie.",
+      "invitation_not_found": "Hierdie uitnodiging is nie meer oop nie."
+    },
+    "captain": {
+      "title": "Nooi lede wat jy volg",
+      "lead": "Nooi 'n lid wat jy volg na {{league}}. Hulle aanvaar of weier in hul Uitnodigings-oortjie.",
+      "empty": "Niemand om te nooi nie. Volg eers lede vanaf hul profiel.",
+      "invite": "Nooi",
+      "pending": "Uitstaande uitnodigings",
+      "cancel": "Kanselleer"
+    }
+  }
 }

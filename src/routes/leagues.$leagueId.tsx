@@ -1,3 +1,4 @@
+import { CaptainInvitePanel } from "@/components/leagues/captain-invite-panel";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Link2, Share2 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
@@ -320,6 +321,10 @@ function LeaguePage() {
           )}
         </div>
       </section>
+
+      {isCaptain && (
+        <CaptainInvitePanel leagueId={league.id} leagueName={league.name} />
+      )}
 
       {isCaptain && (
         <PoolCaptainPanel

@@ -22,19 +22,35 @@ export async function fetchFollowingIds(followerId: string): Promise<string[]> {
     .from("member_follows")
     .select("followee_id")
     .eq("follower_id", followerId)
+    .eq("status", "active")
     .limit(500);
   if (error) throw error;
   return (data ?? []).map((r) => r.followee_id);
 }
 
-export async function isFollowing(followerId: string, followeeId: string): Promise<boolean> {
-  const { count, error } = await supabase
+/** "pending" is a request the other member has not answered yet (they approve followers first). */
+export type FollowState = "none" | "active" | "pending";
+
+export async function followState(followerId: string, followeeId: string): Promise<FollowState> {
+  const { data, error } = await supabase
     .from("member_follows")
-    .select("followee_id", { count: "exact", head: true })
+    .select("status")
     .eq("follower_id", followerId)
-    .eq("followee_id", followeeId);
+    .eq("followee_id", followeeId)
+    .maybeSingle();
   if (error) throw error;
-  return (count ?? 0) > 0;
+  return data ? (data.status === "pending" ? "pending" : "active") : "none";
+}
+
+export async function isFollowing(followerId: string, followeeId: string): Promise<boolean> {
+  return (await followState(followerId, followeeId)) === "active";
+}
+
+/** Does this member approve followers first? Public, so the button can say "Request to follow". */
+export async function followRequiresApproval(userId: string): Promise<boolean> {
+  const { data, error } = await supabase.rpc("follow_requires_approval", { p_user: userId });
+  if (error) throw error;
+  return data === true;
 }
 
 export type FollowError = "limit" | "generic";

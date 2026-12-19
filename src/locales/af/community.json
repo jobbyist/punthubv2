@@ -75,7 +75,11 @@
     "error": "Dit het nie gewerk nie. Probeer asseblief weer.",
     "feedNote": "Hul openbare keuses verskyn in jou Volg-stroom.",
     "openFeed": "Maak stroom oop",
-    "supportNote": "Wil jy elke keuse met 'n kennisgewing gekopieer hê? Ondersteun hulle met Tipster Support wanneer dit oop is."
+    "supportNote": "Wil jy elke keuse met 'n kennisgewing gekopieer hê? Ondersteun hulle met Tipster Support wanneer dit oop is.",
+    "request": "Versoek om te volg",
+    "requestedLabel": "Versoek gestuur",
+    "requested": "Versoek gestuur. @{{username}} keur nuwe volgelinge eers goed.",
+    "requestCancelled": "Jou volgversoek aan @{{username}} is gekanselleer."
   },
   "following": {
     "title": "Van lede wat jy volg",
