@@ -57,7 +57,7 @@ export const Route = createFileRoute("/match/$fixtureId")({
     const [split, previews] = await Promise.all([
       getPublicFixtureSplit({ data: { fixtureId: params.fixtureId } }).catch(() => null),
       // The free PSL preview is part of the page's first HTML, so search engines can read it.
-      fixture.competition === PSL_NAME
+      fixture.sport === "soccer" && fixture.competition === PSL_NAME
         ? getPslPreviews({ data: { fixtureIds: [fixture.id], language: "en" } }).catch(() => [])
         : Promise.resolve([]),
     ]);
@@ -137,7 +137,7 @@ function Match() {
   const { t } = useTranslation("match");
   const { t: tc } = useTranslation("common");
   const { t: tm } = useTranslation("matchcard");
-  const { fixture } = Route.useLoaderData();
+  const { fixture, preview } = Route.useLoaderData();
   const [drawer, setDrawer] = useState(false);
   const { forms, rows } = useTeamForms([fixture.home, fixture.away]);
   const insight = useInsight(fixture.home, fixture.away, forms);
@@ -343,7 +343,7 @@ function Match() {
         />
         {fixture.sport === "soccer" && fixture.competition === PSL_NAME && (
           <>
-            <PslPreviewCard fixtureId={fixture.id} />
+            <PslPreviewCard fixtureId={fixture.id} initial={preview} />
             <PslHubBanner placement="match" />
           </>
         )}

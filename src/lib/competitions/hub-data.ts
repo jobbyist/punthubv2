@@ -106,10 +106,12 @@ export async function fetchPslWeeklyBoard(limit = 10): Promise<(ScoreRow & { isA
   const rows = await fetchScoreBoard("week", PSL_NAME, limit);
   const names = rows.map((r) => r.username).filter(Boolean);
   if (names.length === 0) return rows.map((r) => ({ ...r, isAi: false }));
-  const { data } = await db
+  const { data, error } = await db
     .from("public_profiles")
     .select("username, is_ai_participant")
     .in("username", names);
+  // Without this lookup AI players would show untagged, so fail like the other reads here.
+  if (error) throw error;
   const ai = new Set(
     ((data ?? []) as { username: string | null; is_ai_participant: boolean | null }[])
       .filter((p) => p.is_ai_participant)

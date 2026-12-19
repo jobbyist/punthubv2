@@ -28,18 +28,19 @@ export const Route = createFileRoute("/competitions/$slug")({
   loader: async ({ params }) => {
     const league = competitionBySlug(params.slug);
     if (!league) throw notFound();
-    const [fixtures, coverage] = await Promise.all([
-      fetchCompetitionFixtures(league.name).catch((): LeagueFixture[] => []),
-      fetchSoccerCoverage().catch(() => null),
-    ]);
-    const live = coverage?.competitions.find((c) => c.key === league.key);
+    // Coverage runs alongside the fixtures and the PSL previews, which need the fixture ids.
+    const coverageLoad = fetchSoccerCoverage().catch(() => null);
+    const fixtures = await fetchCompetitionFixtures(league.name).catch((): LeagueFixture[] => []);
     // PSL previews are loaded with the page so visitors and search engines get them in the first HTML.
-    const previews =
+    const [coverage, previews] = await Promise.all([
+      coverageLoad,
       league.key === FEATURED_COMPETITION && fixtures.length > 0
-        ? await getPslPreviews({
+        ? getPslPreviews({
             data: { fixtureIds: fixtures.slice(0, 12).map((f) => f.id), language: "en" },
           }).catch((): PslPreview[] => [])
-        : [];
+        : Promise.resolve([] as PslPreview[]),
+    ]);
+    const live = coverage?.competitions.find((c) => c.key === league.key);
     return {
       league,
       fixtures,
