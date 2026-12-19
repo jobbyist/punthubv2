@@ -96,7 +96,8 @@ export function MobileAppsTab() {
             className="font-semibold text-primary underline-offset-2 hover:underline"
           >
             Open the full plan
-          </a>
+          </a>{" "}
+          (a private Claude doc in the owner's account; everything an admin needs is on this tab).
         </p>
         <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm">
           {PLAN_SUMMARY.map((line) => (
@@ -344,6 +345,16 @@ function ItemRow({
   const [saving, setSaving] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const overdue = isOverdue(item, today);
+
+  // Keep the edit fields in step with the saved row (after a save, or a change by another admin).
+  useEffect(() => {
+    setDraft({
+      decision: item.decision ?? "",
+      notes: item.notes ?? "",
+      due_on: item.due_on ?? "",
+      owner: item.owner,
+    });
+  }, [item.updated_at, item.decision, item.notes, item.due_on, item.owner]);
 
   async function save(patch: Partial<PlanItem>) {
     setSaving(true);

@@ -6,6 +6,7 @@
 import { NORTH_STAR_GATE, NORTH_STAR_GATE_DATE, PHASE_1_TARGETS, pct } from "@/lib/north-star";
 
 export const PLAN_WRITTEN = "2026-12-19";
+/** The owner's private Claude doc (opens only for the owner); the tab carries the plan for every admin. */
 export const PLAN_DOC_URL = "https://claude.ai/artifact/YDJT4tgVnNgM9n2YNMqnZz";
 export const PHASE_1_REVIEW_DATE = "2027-01-12";
 export const ANDROID_TARGET_DATE = "2027-01-31";
