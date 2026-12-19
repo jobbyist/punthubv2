@@ -233,7 +233,12 @@ export async function runOddsApiSync(deps: OddsApiDeps): Promise<OddsApiReport> 
 
   const report: OddsApiReport = { competitions: [], remaining: null };
   for (const competition of due) {
-    if (report.remaining !== null && report.remaining < CREDIT_RESERVE) break;
+    // After the first call, stop when the remaining credits are low or unknown (no x-requests-remaining header).
+    if (
+      report.competitions.length > 0 &&
+      (report.remaining === null || report.remaining < CREDIT_RESERVE)
+    )
+      break;
     const scope = oddsApiScope(competition);
     const fixtures = byCompetition.get(competition)!;
     try {
@@ -265,12 +270,14 @@ export async function runOddsApiSync(deps: OddsApiDeps): Promise<OddsApiReport> 
 export function createOddsApiFetch(apiKey: string, fetchImpl: typeof fetch = fetch): OddsApiFetch {
   return async (sportKey, bookmakers) => {
     const url = new URL(`${BASE}/sports/${encodeURIComponent(sportKey)}/odds`);
-    url.searchParams.set("apiKey", apiKey);
     url.searchParams.set("bookmakers", bookmakers.join(","));
     url.searchParams.set("markets", "h2h,totals");
     url.searchParams.set("oddsFormat", "decimal");
     url.searchParams.set("dateFormat", "iso");
-    const res = await fetchImpl(url, { headers: { accept: "application/json" } });
+    // The key goes in the x-api-key header (supported by The Odds API v4), never in the URL.
+    const res = await fetchImpl(url, {
+      headers: { accept: "application/json", "x-api-key": apiKey },
+    });
     const remainingHeader = res.headers.get("x-requests-remaining");
     const remaining = remainingHeader === null ? null : Number(remainingHeader);
     if (!res.ok) throw new Error(`the-odds-api ${res.status}`);

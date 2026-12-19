@@ -138,6 +138,22 @@ describe("runOddsApiSync", () => {
   });
 });
 
+describe("credit guard", () => {
+  it("stops after one call when remaining credits are unknown", async () => {
+    const { d, fetchOdds } = deps(["1xbet.com"], null);
+    d.upcoming = async () => [fixture, { ...fixture, id: "fx-2", competition: "La Liga" }];
+    await runOddsApiSync(d);
+    expect(fetchOdds).toHaveBeenCalledTimes(1);
+  });
+
+  it("stops when remaining credits fall below the reserve", async () => {
+    const { d, fetchOdds } = deps(["1xbet.com"], 10);
+    d.upcoming = async () => [fixture, { ...fixture, id: "fx-2", competition: "La Liga" }];
+    await runOddsApiSync(d);
+    expect(fetchOdds).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe("createOddsApiFetch", () => {
   it("requests decimal h2h and totals for the given bookmakers and reads remaining credits", async () => {
     const fetchImpl = vi.fn(
@@ -154,6 +170,9 @@ describe("createOddsApiFetch", () => {
     expect(url.pathname).toBe("/v4/sports/soccer_epl/odds");
     expect(url.searchParams.get("bookmakers")).toBe("onexbet");
     expect(url.searchParams.get("markets")).toBe("h2h,totals");
+    expect(url.searchParams.has("apiKey")).toBe(false);
+    const init = (fetchImpl.mock.calls[0] as unknown[])[1] as { headers: Record<string, string> };
+    expect(init.headers["x-api-key"]).toBe("k");
     expect(out.remaining).toBe(321);
     expect(out.events).toHaveLength(1);
   });
