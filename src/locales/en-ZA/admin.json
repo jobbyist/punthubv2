@@ -1461,5 +1461,48 @@
         "bookmaker_odds_permissions": "Bookmaker odds"
       }
     }
+  },
+  "referralOffer": {
+    "title": "Referral offer: refer 3 friends to the Festive League",
+    "body": "Invited members unlock a R50 voucher and {{months}} months of Puntr Pro when {{target}} friends join the Festive League through them by {{ends}}. Puntr Pro turns on automatically at {{reward}}. Check each member's friends, verify them, then send the voucher code the member picked.",
+    "announced": "Announced {{date}}.",
+    "notAnnounced": "Not announced yet. Members don't see the offer until it is.",
+    "count": "{{count}} of {{target}} friends",
+    "status": {
+      "open": "Collecting",
+      "unlocked": "Target reached: check friends",
+      "verified": "Verified: send voucher",
+      "rejected": "Rejected",
+      "sent": "Voucher sent"
+    },
+    "via": {
+      "link": "joined through their link",
+      "signup": "signed up with their referral link"
+    },
+    "noFriends": "No qualifying friends yet.",
+    "choice": "Picked: {{brand}}",
+    "noChoice": "No voucher picked yet",
+    "proOn": "Puntr Pro on since {{date}}",
+    "verify": "Verify friends",
+    "reject": "Reject",
+    "reason": "Reason (shown to no one)",
+    "codePlaceholder": "Voucher code",
+    "send": "Send voucher",
+    "sentAt": "Voucher sent {{date}}. The member got it by email and in the app.",
+    "verifiedToast": "Marked as verified",
+    "rejectedToast": "Marked as rejected",
+    "sentToast": "Voucher sent to @{{username}}",
+    "sendError": {
+      "not_verified": "Verify the friends first.",
+      "no_choice": "The member hasn't picked a voucher yet.",
+      "already_sent": "This voucher was already sent.",
+      "invalid_code": "Enter a code of 4 to 120 characters."
+    },
+    "addPlaceholder": "@username",
+    "add": "Invite member to the offer",
+    "added": "Member added. They see the offer on their next visit.",
+    "notFound": "No member with that username.",
+    "error": "That didn't work. Please try again.",
+    "loadError": "The referral offer couldn't load."
   }
 }

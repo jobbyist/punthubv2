@@ -24,8 +24,8 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe
-            2026-12-19-psl-public-leagues). Konsep wat op hersiening deur 'n prokureur wag.
+            <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-psl-news-stats).
+            Konsep wat op hersiening deur 'n prokureur wag.
           </p>
 
           <Separator className="my-6" />
@@ -394,6 +394,20 @@ export function TermsAf() {
               of kommissie vir uitnodigings nie. Uitnodigings wat deur bedrog, gemorspos of vals
               rekeninge geskep is, kan gekanselleer en die rekeninge opgeskort word.
             </p>
+            <p className={P}>
+              Van tyd tot tyd kan ons geselekteerde lede na 'n verwysingsaanbod met sy eie datums,
+              teiken en beloning nooi, waaroor ons daardie lede direk inlig. Vir die Feesliga-aanbod
+              (19 tot 21 Desember 2026) kan 'n genooide lid wat binne daardie datums 3 vriende kry
+              om deur hul persoonlike skakel by die Feesliga aan te sluit, of met hul
+              verwysingskakel te registreer en dan aan te sluit, 'n R50 OTT-, Takealot- of Mr
+              D-koopbewys kies en kry hulle 3 maande Puntr Pro op of voor 24 Desember 2026. 'n
+              Vriend tel een keer, moet nuut in die Feesliga wees, 18 of ouer wees, 'n bevestigde
+              e-pos hê en nog in die liga wees wanneer ons nagaan. Een beloning per lid. Ons gaan
+              elke verwysing na voordat 'n koopbewys gestuur word en kan 'n beloning weier vir vals,
+              dubbele of eie rekeninge. Koopbewyse word volgens die uitreiker se eie voorwaardes
+              gebruik; nóg die koopbewys nóg Puntr Pro kan vir kontant omgeruil word. Puntr Pro wat
+              so gegee word, eindig vanself en word nooit gehef nie.
+            </p>
           </section>
 
           <section className="mb-8">
@@ -555,6 +569,19 @@ export function TermsAf() {
             <p className={PL}>
               Jy mag nie enige deel van die Diens sonder ons uitdruklike skriftelike toestemming
               reproduseer, versprei, wysig, afgeleide werke daarvan skep of dit uitbuit nie.
+            </p>
+            <p className={`mt-3 ${PL}`}>
+              <strong>Ligalogo&apos;s, opskrifte en statistiek:</strong> Liga- en klublogo&apos;s,
+              soos die Betway Premiership-logo, behoort aan hul eienaars en word net gewys om die
+              kompetisie te identifiseer; die gebruik daarvan beteken nie dat die eienaar Puntr
+              onderskryf nie. Die Betway Premiership-tuiste wys onlangse opskrifte van derdeparty-
+              nuuswebwerwe: Puntr wys net die opskrif, die werf se naam, die datum en &apos;n
+              skakel, en die artikel maak op die uitgewer se eie werf oop. Puntr skryf, kontroleer
+              of onderskryf nie daardie artikels nie. Ligastatistiek op die tuiste (doele aangeteken
+              en afgestaan per span, topdoelskopers, toekenningswenners en vorige kampioene) kom uit
+              die ranglys wat Puntr reeds wys en uit die amptelike bronne wat langs elke lys genoem
+              word. Dit is net vir inligting, kan verouderd wees of foute bevat, en is nie
+              weddenskapwenke of advies nie. [attorney review]
             </p>
           </section>
 

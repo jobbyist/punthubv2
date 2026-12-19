@@ -106,14 +106,38 @@ export async function fetchPslWeeklyBoard(limit = 10): Promise<(ScoreRow & { isA
   const rows = await fetchScoreBoard("week", PSL_NAME, limit);
   const names = rows.map((r) => r.username).filter(Boolean);
   if (names.length === 0) return rows.map((r) => ({ ...r, isAi: false }));
-  const { data } = await db
+  const { data, error } = await db
     .from("public_profiles")
     .select("username, is_ai_participant")
     .in("username", names);
+  // Without this lookup AI players would show untagged, so fail like the other reads here.
+  if (error) throw error;
   const ai = new Set(
     ((data ?? []) as { username: string | null; is_ai_participant: boolean | null }[])
       .filter((p) => p.is_ai_participant)
       .map((p) => p.username),
   );
   return rows.map((r) => ({ ...r, isAi: ai.has(r.username) }));
+}
+
+export interface LeagueNewsItem {
+  url: string;
+  title: string;
+  source_domain: string;
+  published_at: string | null;
+}
+
+/** The latest stored headlines for a league (the PSL hub's news), newest first. */
+export async function fetchLeagueNews(
+  competitionKey: string,
+  limit = 8,
+): Promise<LeagueNewsItem[]> {
+  const { data, error } = await db
+    .from("competition_news")
+    .select("url, title, source_domain, published_at")
+    .eq("competition_key", competitionKey)
+    .order("published_at", { ascending: false, nullsFirst: false })
+    .limit(limit);
+  if (error) throw error;
+  return (data ?? []) as LeagueNewsItem[];
 }

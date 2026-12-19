@@ -58,6 +58,8 @@ Repo: jobbyist/punthubv2. TanStack Start + Vite (React 19, Tailwind v4, shadcn/u
 
 - Every release that sends members a service-update notification also gets a Newsroom article in the "Product development" category (`product`), with a cover image in `public/newsroom`, published with the release; the pop-up's "Take a look" button (`notifications.target_url`) links to it. Publishing creates its own bell notification: keep only the pop-up one (owner, 4 December 2026).
 
+- Images between sections (owner rule, 19 Dec 2026): every Newsroom article written by hand or by a session (release notes, roundups, guides, campaign articles) carries images between its sections to make it easier to read, as well as its cover. Put a block that is only `![alt text](/newsroom/<file>.png)` (same-origin `.png`, `.jpg` or `.webp` in `public/newsroom`, 1200x630, square corners, 18+ line on any promotional image) after a section heading, roughly one per section, and write real alt text. Reusing an earlier release cover that still matches the copy is fine. `parseArticleBody` in `src/lib/newsroom-layout.ts` renders them.
+
 - After each major PUNT AI release, add a refreshed quality question set (new `release` value in `punt_ai_quality_checks`, by migration; owner, 5 December 2026). Before planning the next release, review the checked answers and notes from Admin > PUNT AI.
 
 ## Legal pages stay aligned

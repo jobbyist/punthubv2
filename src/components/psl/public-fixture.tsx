@@ -119,7 +119,7 @@ export function PublicFixture({
       </section>
 
       {/* The free PUNT AI preview is public on Betway Premiership matches, so visitors and search engines see it. */}
-      {fixture.competition === PSL_NAME && (
+      {fixture.sport === "soccer" && fixture.competition === PSL_NAME && (
         <>
           <PslPreviewCard fixtureId={fixture.id} initial={preview} className="mt-6" />
           <PslHubBanner placement="match" className="mt-6" />
