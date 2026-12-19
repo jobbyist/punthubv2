@@ -34,8 +34,6 @@ begin
 end;
 $$;
 revoke all on function public.npi_subscribers_guard() from public, anon, authenticated;
-create trigger npi_subscribers_guard before insert on public.npi_subscribers
-  for each row execute function public.npi_subscribers_guard();
 
 -- Readers who already asked for new-volume emails on the PDF form join the list as weekly subscribers.
 insert into public.npi_subscribers (email, weekly, marketing, source, first_slug, notice_version, created_at)
@@ -44,6 +42,10 @@ from public.npi_downloads d join public.npi_issues i on i.id = d.issue_id
 where d.alerts_opt_in
 order by d.email, d.created_at
 on conflict (email) do nothing;
+
+-- The guard starts after the backfill so the one-time copy is never slowed.
+create trigger npi_subscribers_guard before insert on public.npi_subscribers
+  for each row execute function public.npi_subscribers_guard();
 
 insert into public.notice_versions (kind, version, effective_at, url) values
   ('privacy', '2026-12-19-npi-subscribe', now(), '/privacy')

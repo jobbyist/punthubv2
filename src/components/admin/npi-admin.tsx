@@ -675,6 +675,7 @@ const FUNNEL: { event: string; label: string; step?: number }[] = [
 function AnalyticsPanel({ slug, volume }: { slug: string; volume: number }) {
   const [rows, setRows] = useState<EventRow[] | null>(null);
   useEffect(() => {
+    let live = true;
     setRows(null);
     void db
       .from("campaign_events")
@@ -682,7 +683,12 @@ function AnalyticsPanel({ slug, volume }: { slug: string; volume: number }) {
       .like("event", "npi_%")
       .eq("properties->>slug", slug)
       .limit(20000)
-      .then(({ data }) => setRows((data ?? []) as EventRow[]));
+      .then(({ data }) => {
+        if (live) setRows((data ?? []) as EventRow[]);
+      });
+    return () => {
+      live = false;
+    };
   }, [slug]);
 
   const stats = useMemo(() => {

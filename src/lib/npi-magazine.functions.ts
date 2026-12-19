@@ -138,10 +138,24 @@ async function addSubscriber(
 ): Promise<"ok" | "slow_down" | "error"> {
   const { data: prior } = await admin
     .from("npi_subscribers")
-    .select("id, weekly, marketing")
+    .select("id, weekly, marketing, notice_version")
     .eq("email", s.email)
     .maybeSingle();
-  const p = prior as { id: string; weekly: boolean; marketing: boolean } | null;
+  const p = prior as {
+    id: string;
+    weekly: boolean;
+    marketing: boolean;
+    notice_version: string | null;
+  } | null;
+  // A returning address that adds no new yes under the same notice leaves its row (and its dates) as they are.
+  if (
+    p &&
+    (p.weekly || !s.weekly) &&
+    (p.marketing || !s.marketing) &&
+    p.notice_version === NPI_SUBSCRIBE_NOTICE
+  ) {
+    return "ok";
+  }
   const { error } = p
     ? await admin
         .from("npi_subscribers")
