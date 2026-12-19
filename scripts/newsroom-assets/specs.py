@@ -355,7 +355,8 @@ SPECS = [
          alt="Draw entries per member: 1 for a league of 4 or more, 2 for 8 or more and 3 for 15 or more"),
 ]
 
-# Earlier release covers reused between sections, where they still match the copy.
+# Earlier release covers reused between sections, where they still match the copy. section_card.py draws
+# nothing for these (the files already exist); insert_sql.py places them in the article body.
 REUSE = [
     dict(slug="guide-to-puntr", after="6. Play your mates", src="/newsroom/mini-leagues.png",
          alt="Mini-Leagues on Puntr: play your mates, prove it"),
