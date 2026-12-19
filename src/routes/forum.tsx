@@ -151,6 +151,10 @@ function Community() {
   const { t } = useTranslation("community");
   const { feed } = Route.useSearch();
   const [sort, setSort] = useState<FeedSort>(feed === "following" ? "following" : "new");
+  // Back/forward or a new link with ?feed=following re-selects the tab.
+  useEffect(() => {
+    if (feed === "following") setSort("following");
+  }, [feed]);
 
   return (
     <AppShell>

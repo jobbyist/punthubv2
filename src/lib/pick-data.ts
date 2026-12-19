@@ -112,6 +112,23 @@ export function currentWeekStart(now: Date = new Date()): string {
   return sast.toISOString().slice(0, 10);
 }
 
+/** Follow ids per request: keeps the query string well under gateway URL limits. */
+export const FOLLOW_BATCH = 100;
+
+export function chunk<T>(items: T[], size: number): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
+  return out;
+}
+
+/** Newest-first merge of several newest-first pages, trimmed to `limit`. */
+export function mergeNewest<T extends { created_at: string }>(pages: T[][], limit: number): T[] {
+  return pages
+    .flat()
+    .sort((a, b) => (a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : 0))
+    .slice(0, limit);
+}
+
 /** Latest locked picks across all matches. "top" limits to this week's leading tipsters by units. */
 export async function fetchFeed(opts: {
   sort: FeedSort;
@@ -120,12 +137,17 @@ export async function fetchFeed(opts: {
   limit?: number;
 }): Promise<FeedPick[]> {
   const limit = opts.limit ?? 20;
-  let q = supabase
-    .from("visible_predictions")
-    .select(PICK_COLUMNS)
-    .order("created_at", { ascending: false })
-    .limit(limit);
-  if (opts.before) q = q.lt("created_at", opts.before);
+  const base = () => {
+    let query = supabase
+      .from("visible_predictions")
+      .select(PICK_COLUMNS)
+      .order("created_at", { ascending: false })
+      .limit(limit);
+    if (opts.before) query = query.lt("created_at", opts.before);
+    return query;
+  };
+  let q = base();
+  let rows: unknown[] | null = null;
 
   if (opts.sort === "mine") {
     if (!opts.userId) return [];
@@ -135,7 +157,15 @@ export async function fetchFeed(opts: {
     if (!opts.userId) return [];
     const ids = await fetchFollowingIds(opts.userId);
     if (ids.length === 0) return [];
-    q = q.in("user_id", ids);
+    // Up to 500 ids would overflow the request URL, so read in batches and keep the newest `limit` overall.
+    const pages = await Promise.all(
+      chunk(ids, FOLLOW_BATCH).map(async (batch) => {
+        const { data, error } = await base().in("user_id", batch);
+        if (error) throw error;
+        return (data ?? []) as unknown as { created_at: string }[];
+      }),
+    );
+    rows = mergeNewest(pages, limit);
   } else if (opts.sort === "top") {
     const { data: leaders } = await supabase
       .from("weekly_leaderboard")
@@ -148,9 +178,12 @@ export async function fetchFeed(opts: {
     q = q.in("user_id", ids);
   }
 
-  const { data, error } = await q;
-  if (error) throw error;
-  const picks = await decorate((data ?? []) as unknown as RawPick[]);
+  if (rows === null) {
+    const { data, error } = await q;
+    if (error) throw error;
+    rows = data ?? [];
+  }
+  const picks = await decorate(rows as unknown as RawPick[]);
   const fixtureIds = [...new Set(picks.map((p) => p.fixture_id))];
   const { data: fixtures } = await supabase
     .from("fixtures")
