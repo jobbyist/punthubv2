@@ -60,7 +60,7 @@ export const adminListProjectRules = createServerFn({ method: "GET" })
 
 export const adminSaveProjectRule = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { id?: string; rule: ProjectRuleInput }) => input)
+  .validator((input: { id?: string; rule: ProjectRuleInput }) => input)
   .handler(async ({ context, data }): Promise<{ ok: true; rule: ProjectRule } | Fail> => {
     const db = await adminDb(context as Ctx);
     if (!db) return FORBIDDEN;
@@ -90,7 +90,7 @@ export const adminSaveProjectRule = createServerFn({ method: "POST" })
 
 export const adminDeleteProjectRule = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { id: string }) => input)
+  .validator((input: { id: string }) => input)
   .handler(async ({ context, data }): Promise<{ ok: true } | Fail> => {
     const db = await adminDb(context as Ctx);
     if (!db) return FORBIDDEN;

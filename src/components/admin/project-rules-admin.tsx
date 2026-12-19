@@ -50,7 +50,7 @@ export function ProjectRulesTab() {
   async function save(id: string | undefined, rule: ProjectRuleInput) {
     setBusy(true);
     try {
-      const result = await adminSaveProjectRule({ data: { id, rule } });
+      const result = await adminSaveProjectRule({ data: id ? { id, rule } : { rule } });
       if (!result.ok) {
         toast.error(result.message);
         return;

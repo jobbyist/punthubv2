@@ -186,6 +186,7 @@ function Leaderboards() {
             unit={t("table.units").toLowerCase()}
             entries={ranked.slice(0, 3).map((r) => ({
               name: r.username,
+              username: r.username,
               value: formatUnits(r.units),
               sub: r.is_ai_participant ? (
                 <>

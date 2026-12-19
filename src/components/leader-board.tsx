@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 import { ProBadge } from "@/components/pro-badge";
@@ -38,8 +39,23 @@ export function Monogram({ name, className }: { name: string; className?: string
   );
 }
 
+/** A member's name as a link to their public profile (`/u/<username>`). */
+export function ProfileLink({ username, className }: { username: string; className?: string }) {
+  return (
+    <Link
+      to="/u/$username"
+      params={{ username }}
+      className={cn("rounded-md hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}
+    >
+      {username}
+    </Link>
+  );
+}
+
 export interface PodiumEntry {
   name: string;
+  /** Links the name to the member's profile. */
+  username?: string;
   value: ReactNode;
   sub?: ReactNode;
 }
@@ -60,7 +76,9 @@ export function Podium({ entries, unit }: { entries: PodiumEntry[]; unit?: strin
             name={e.name}
             className={cn("puntr-pop", rank === 1 ? "size-12 text-sm sm:size-14" : "size-10")}
           />
-          <p className="mt-2 w-full truncate text-xs font-semibold sm:text-sm">{e.name}</p>
+          <p className="mt-2 w-full truncate text-xs font-semibold sm:text-sm">
+            {e.username ? <ProfileLink username={e.username} /> : e.name}
+          </p>
           <p className="text-sm font-extrabold text-primary tnum sm:text-base">
             {e.value}
             {unit && (
@@ -96,6 +114,7 @@ export function RankRow({
   rank,
   name,
   nameSlot,
+  username,
   share,
   primary,
   stats,
@@ -107,6 +126,8 @@ export function RankRow({
   name: string;
   /** Replaces the plain name (for a profile link). */
   nameSlot?: ReactNode;
+  /** Links the name to the member's profile when no `nameSlot` is given. */
+  username?: string;
   share?: number;
   primary: ReactNode;
   stats?: { label: string; value: ReactNode }[];
@@ -134,7 +155,7 @@ export function RankRow({
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-3">
           <span className="flex min-w-0 flex-wrap items-center gap-1.5">
-            <span className="min-w-0 truncate text-sm font-semibold">{nameSlot ?? name}</span>
+            <span className="min-w-0 truncate text-sm font-semibold">{nameSlot ?? (username ? <ProfileLink username={username} /> : name)}</span>
             {isAi && <ProBadge aiParticipant />}
           </span>
           <span className="shrink-0 text-sm font-extrabold text-primary tnum">{primary}</span>

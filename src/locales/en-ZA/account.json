@@ -110,7 +110,18 @@
     "empty": "No picks yet.",
     "loadMore": "Load more",
     "error": "We couldn't load this record. Please refresh the page.",
-    "legend": "W won · L lost · V void"
+    "legend": "W won · L lost · V void",
+    "profile": {
+      "nav": {
+        "label": "Profile sections",
+        "overview": "Overview",
+        "record": "Record",
+        "picks": "Picks"
+      },
+      "share": "Share",
+      "shareCopied": "Link copied",
+      "formSummary": "{{won}} won, {{lost}} lost, {{voided}} void"
+    }
   },
   "invite": {
     "title": "Invite friends",
