@@ -2,14 +2,20 @@ import { Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 export const JOIN_STEPS = ["account", "confirm", "profile", "favourites", "plan"] as const;
-export type JoinStepKey = (typeof JOIN_STEPS)[number];
+/** The shorter path for sign-ups that started on a league invite: the league is joined instead of teams and plan. */
+export const JOIN_STEPS_LEAGUE = ["account", "confirm", "profile", "league"] as const;
+export type JoinStepKey = (typeof JOIN_STEPS)[number] | (typeof JOIN_STEPS_LEAGUE)[number];
 
-/** Five short steps, so new members always know how far along they are. */
-export function JoinProgress({ current }: { current: number }) {
+/** Short steps, so new members always know how far along they are. */
+export function JoinProgress({ current, league = false }: { current: number; league?: boolean }) {
   const { t } = useTranslation("auth");
+  const steps: readonly JoinStepKey[] = league ? JOIN_STEPS_LEAGUE : JOIN_STEPS;
   return (
-    <ol className="mt-6 grid grid-cols-5 gap-1.5 sm:gap-2" aria-label={t("join.progress.label")}>
-      {JOIN_STEPS.map((key, i) => {
+    <ol
+      className={`mt-6 grid ${league ? "grid-cols-4" : "grid-cols-5"} gap-1.5 sm:gap-2`}
+      aria-label={t("join.progress.label")}
+    >
+      {steps.map((key, i) => {
         const state = i < current ? "done" : i === current ? "current" : "todo";
         return (
           <li key={key} aria-current={state === "current" ? "step" : undefined} className="min-w-0">

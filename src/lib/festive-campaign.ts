@@ -68,6 +68,11 @@ export async function isInLeague(code: string): Promise<boolean> {
 
 export const festiveHref = (code: string) => `/l/${code}`;
 
+/** Below this, the Festive League landing (/l/CODE) hides its member count: a small number reads as an empty room. */
+export const FESTIVE_MEMBERS_SHOWN_FROM = 25;
+/** The "how it works" lines on the Festive League landing: keys under leagues `invite.festive.<key>`. */
+export const FESTIVE_STEPS = ["step1", "step2", "step3"] as const;
+
 /** Interpolation values for the giveaway copy: the voucher value and the retailers the winner picks from. */
 export function giveawayCopyArgs(
   c: Pick<FestiveCampaign, "prize_value_cap_rand" | "prize_options">,
