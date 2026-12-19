@@ -18,6 +18,10 @@ describe("images between paragraphs", () => {
     expect(r.text).not.toContain("![");
     expect(r.text).toContain("Second.");
   });
+  it("keeps a WebP image as plain text, because Outlook can't show it", () => {
+    const r = outboxEmail("S", "![x](/newsroom/x.webp)");
+    expect(r.html).not.toContain("<img src=\"https://puntr.co.za/newsroom/x.webp\"");
+  });
   it("keeps an off-site image as plain text", () => {
     const r = outboxEmail("S", "![x](https://evil.example/x.png)");
     expect(r.html).not.toContain("evil.example/x.png\"");
