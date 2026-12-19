@@ -47,10 +47,11 @@ export async function runPslNewsJob(now = new Date()): Promise<{
     if (error) throw error;
   }
   const cutoff = new Date(now.getTime() - 30 * 86_400_000).toISOString();
-  await db
+  const { error: deleteError } = await db
     .from("competition_news")
     .delete()
     .eq("competition_key", FEATURED_COMPETITION)
     .lt("fetched_at", cutoff);
+  if (deleteError) throw deleteError;
   return { stored: rows.length };
 }
