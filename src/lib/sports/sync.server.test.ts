@@ -408,3 +408,36 @@ describe("syncResults duplicate spellings", () => {
     expect(saved.some((r) => r.providerRef === "caf-cl:2026:pyramids:al-hilal-omdurman")).toBe(false);
   });
 });
+
+describe("syncResults feed-only mode", () => {
+  it("reports a competition it skips because the provider has no scoreboard feed", async () => {
+    const now = new Date("2026-12-18T21:30:00.000Z");
+    const provider = {
+      name: "pfie",
+      async listResults() {
+        throw new Error("feed-only runs must not call listResults");
+      },
+    } as unknown as SportsProvider;
+    const store = {
+      async openSince() {
+        return [
+          {
+            provider: "pfie",
+            providerRef: "bundesliga:2026:bayern-munich:werder-bremen",
+            competition: "Bundesliga",
+            home: "Bayern München",
+            away: "Werder Bremen",
+            kickoffAt: "2026-12-18T19:30:00.000Z",
+          },
+        ];
+      },
+    } as unknown as FixtureStore;
+
+    const report = await syncResults(provider, store, now, { priority: true, feedOnly: true });
+
+    expect(report.upserted).toBe(0);
+    expect(report.skipped).toEqual([
+      { key: "bundesliga", reason: "no structured scoreboard feed; left for the usual results run" },
+    ]);
+  });
+});

@@ -249,7 +249,10 @@ export async function syncResults(
       ...(options.force ? { force: true } : {}),
       ...(options.priority ? { priority: true } : {}),
     };
-    if (options.feedOnly && !worker.listFeedFinals) return;
+    if (options.feedOnly && !worker.listFeedFinals) {
+      skipped.push({ key, reason: "no structured scoreboard feed; left for the usual results run" });
+      return;
+    }
     const r =
       options.feedOnly && worker.listFeedFinals
         ? await worker.listFeedFinals(earliest, now, listOptions)
