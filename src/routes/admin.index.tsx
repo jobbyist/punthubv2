@@ -15,6 +15,7 @@ import { AffiliatesTab } from "@/components/admin/affiliates-admin";
 import { AnnualPassTab } from "@/components/admin/annual-pass-admin";
 import { CampaignsTab } from "@/components/admin/campaigns-admin";
 import { ComparisonsTab } from "@/components/admin/comparisons-admin";
+import { MobileAppsTab } from "@/components/admin/mobile-apps-admin";
 import { IdentityTab } from "@/components/admin/identity-admin";
 import { MembersTab } from "@/components/admin/members-admin";
 import { NewsroomTab } from "@/components/admin/newsroom-admin";
@@ -110,6 +111,7 @@ const TAB_GROUPS = [
       "logos",
       "translations",
       "documents",
+      "mobileApps",
     ],
   },
 ] as const;
@@ -382,6 +384,9 @@ function Admin() {
                   </TabsContent>
                   <TabsContent value="comparisons" className="mt-0">
                     <ComparisonsTab />
+                  </TabsContent>
+                  <TabsContent value="mobileApps" className="mt-0">
+                    <MobileAppsTab />
                   </TabsContent>
                   <TabsContent value="growth" className="mt-0">
                     <GrowthTab />
