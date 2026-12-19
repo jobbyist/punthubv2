@@ -67,7 +67,8 @@
     "growth": "Mini-Leagues & Growth",
     "popups": "Pop-ups",
     "release": "Release control",
-    "comparisons": "Comparisons"
+    "comparisons": "Comparisons",
+    "mobileApps": "Mobile Apps"
   },
   "settle": {
     "title": "Settlement",
@@ -1339,7 +1340,17 @@
       "error": "Could not create the league."
     },
     "scoreMode_one": "Simple score, {{count}} guess in 7 days",
-    "scoreMode_other": "Simple score, {{count}} guesses in 7 days"
+    "scoreMode_other": "Simple score, {{count}} guesses in 7 days",
+    "poolMoved": "Moved pool from {{origin}} · about {{expected}} people · cap {{max}}",
+    "poolOrigin": {
+      "whatsapp_sheet": "a WhatsApp group or spreadsheet",
+      "predictor_app": "another predictor app",
+      "fpl": "a fantasy league",
+      "bookmaker_predictor": "a bookmaker predictor game",
+      "other": "somewhere else",
+      "puntr": "Puntr"
+    },
+    "raiseCap": "Raise cap to {{count}}"
   },
   "popups": {
     "title": "Pop-ups",

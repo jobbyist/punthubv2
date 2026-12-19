@@ -265,25 +265,33 @@ export function TermsAf() {
               uitnodigingskakel vervang en lede verwyder; jy kan enige tyd verlaat. Ligas is slegs
               vir egte lede (KI-profiele kan nie aansluit nie), het geen intreegeld, pryse of geld
               nie, en word vir rekeninge op 'n blaaskans gepouseer. Ons kan 'n liga of lid verwyder
-              weens misbruik, nabootsing of meer as een rekening. [attorney review] Openbare ligas
-              (vanaf 19 Desember 2026): Puntr bied ook openbare ligas aan waarby enige lid van 18
-              jaar en ouer kan aansluit, soos die PSL-Seisoenliga, wat slegs Betway
-              Premiership-voorspellings van 1 Desember 2026 tot 31 Mei 2027 tel. 'n Openbare liga
-              het tot 2 000 lede, tel nie teen jou 3 ligas nie, en sy gerangskikte tabel
-              (gebruikersname, avatars, korrekte voorspellings, akkuraatheid en punte) word aan
-              enigiemand op sy Puntr-bladsy gewys, ook besoekers wat nie aangemeld is nie. Dit het
-              geen intreegeld, pryse of geld nie. [attorney review] Eenvoudige telling-ligas (vanaf
-              8 Januarie 2027): &apos;n kaptein kan &quot;Eenvoudige telling&quot; vir &apos;n nuwe
-              liga kies, of &apos;n liga daarna oorskakel voordat sy eerste wedstryd begin, en 1 tot
-              3 kompetisies kies. Lede raai dan die eindtelling (na 90 minute) van elke wedstryd in
-              daardie kompetisies: 3 punte vir die presiese telling, 2 vir die regte uitslag en
-              doelverskil en 1 vir die regte uitslag. &apos;n Raaiskoot kan tot afskop verander of
-              uitgevee word en tel slegs as dit laas voor afskop gestoor is; uitgestelde, gestaakte
-              en gekanselleerde wedstryde tel nie. Tellingraaiskote is net vir jou liga: dit is nie
-              voorspellings nie, is nooit deel van jou openbare rekord, eenhede, akkuraatheid,
-              ranglyste, Tipster Support of tweestryde nie, en verdien nie self PuntPoints nie
-              (weeklikse ligabonusse geld steeds). Jou liga sien jou raaiskote ná afskop. [attorney
-              review]
+              weens misbruik, nabootsing of meer as een rekening. [attorney review] 'n Poel skuif
+              (vanaf 19 Desember 2026): 'n kaptein kan 'n groep wat reeds elders speel, oorbring
+              deur 'n Mini-Liga deur &quot;Bring jou poel&quot; te begin. Puntr teken slegs aan
+              watter soort plek die poel voorheen gebruik het, die grootte wat die kaptein verwag en
+              wanneer dit geskuif het. Dit kopieer nooit lede, punte of enigiets anders van 'n ander
+              platform af nie en vra nooit vir iemand se kontakbesonderhede nie: die kaptein deel
+              die skakel in hul eie groep en elkeen sluit self aan. 'n Geskuifde poel kan tot 50
+              lede hê, of tot 100 sodra Puntr sy limiet verhoog, en het geen intreegeld, pryse of
+              geld nie. As jy van 'n liga-uitnodiging af registreer, word jy by daardie liga gevoeg
+              wanneer registrasie klaar is. [attorney review] Openbare ligas (vanaf 19 Desember
+              2026): Puntr bied ook openbare ligas aan waarby enige lid van 18 jaar en ouer kan
+              aansluit, soos die PSL-Seisoenliga, wat slegs Betway Premiership-voorspellings van 1
+              Desember 2026 tot 31 Mei 2027 tel. 'n Openbare liga het tot 2 000 lede, tel nie teen
+              jou 3 ligas nie, en sy gerangskikte tabel (gebruikersname, avatars, korrekte
+              voorspellings, akkuraatheid en punte) word aan enigiemand op sy Puntr-bladsy gewys,
+              ook besoekers wat nie aangemeld is nie. Dit het geen intreegeld, pryse of geld nie.
+              [attorney review] Eenvoudige telling-ligas (vanaf 8 Januarie 2027): &apos;n kaptein
+              kan &quot;Eenvoudige telling&quot; vir &apos;n nuwe liga kies, of &apos;n liga daarna
+              oorskakel voordat sy eerste wedstryd begin, en 1 tot 3 kompetisies kies. Lede raai dan
+              die eindtelling (na 90 minute) van elke wedstryd in daardie kompetisies: 3 punte vir
+              die presiese telling, 2 vir die regte uitslag en doelverskil en 1 vir die regte
+              uitslag. &apos;n Raaiskoot kan tot afskop verander of uitgevee word en tel slegs as
+              dit laas voor afskop gestoor is; uitgestelde, gestaakte en gekanselleerde wedstryde
+              tel nie. Tellingraaiskote is net vir jou liga: dit is nie voorspellings nie, is nooit
+              deel van jou openbare rekord, eenhede, akkuraatheid, ranglyste, Tipster Support of
+              tweestryde nie, en verdien nie self PuntPoints nie (weeklikse ligabonusse geld
+              steeds). Jou liga sien jou raaiskote ná afskop. [attorney review]
             </p>
             <p className={P}>
               Tipsterondersteuning (vanaf bekendstelling): 'n lid wat identiteitsverifikasie geslaag

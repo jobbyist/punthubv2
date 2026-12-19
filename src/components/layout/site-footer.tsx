@@ -32,6 +32,7 @@ const columns = [
       ["discussions", "/forum"],
       ["duels", "/duels"],
       ["leagues", "/leagues"],
+      ["pools", "/pools"],
       ["leaderboards", "/leaderboards"],
       ["howItWorks", "/how-it-works"],
       ["puntPoints", "/puntpoints"],

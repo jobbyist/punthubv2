@@ -261,23 +261,31 @@ function Terms() {
               can leave at any time. Leagues are for real members only (AI profiles cannot join),
               have no entry fee, no prizes and no money, and are paused for accounts on a break. We
               may remove a league or member for abuse, impersonation or more than one account.
-              [attorney review] Public leagues (from 19 December 2026): Puntr also runs public
-              leagues that any member aged 18 or over can join, such as the PSL Season League, which
-              counts only Betway Premiership picks from 1 December 2026 to 31 May 2027. A public
-              league has up to 2,000 members, does not count towards your 3 leagues, and its ranked
-              table (usernames, avatars, correct picks, accuracy and points) is shown to anyone on
-              its Puntr page, including visitors who are not signed in. It has no entry fee, no
-              prizes and no money. [attorney review] Simple score leagues (from 8 January 2027): a
-              captain can choose &quot;Simple score&quot; for a new league, or switch a league to it
-              before its first match kicks off, and choose 1 to 3 competitions. Members then guess
-              the full-time score (after 90 minutes) of each match in those competitions: 3 points
-              for the exact score, 2 for the right result and goal difference and 1 for the right
-              result. A guess can be changed or cleared until kick-off and counts only if it was
-              last saved before kick-off; postponed, abandoned and cancelled matches do not count.
-              Score guesses are only for your league: they are not picks, are never part of your
-              public pick record, units, accuracy, leaderboards, Tipster Support or duels, and do
-              not earn PuntPoints of their own (weekly league bonuses still apply). Your league sees
-              your guesses after kick-off. [attorney review]
+              [attorney review] Moving a pool (from 19 December 2026): a captain can bring a group
+              that already plays somewhere else by starting a Mini-League through &quot;Bring your
+              pool&quot;. Puntr records only the kind of place the pool ran before, the size the
+              captain expects and when it moved. It never copies members, points or anything else
+              from another platform and never asks for anyone&apos;s contact details: the captain
+              shares the link in their own group and each person joins themselves. A moved pool can
+              have up to 50 members, or up to 100 once Puntr raises its limit, and has no entry fee,
+              no prizes and no money. If you sign up from a league invite, you are added to that
+              league when sign-up finishes. [attorney review] Public leagues (from 19 December
+              2026): Puntr also runs public leagues that any member aged 18 or over can join, such
+              as the PSL Season League, which counts only Betway Premiership picks from 1 December
+              2026 to 31 May 2027. A public league has up to 2,000 members, does not count towards
+              your 3 leagues, and its ranked table (usernames, avatars, correct picks, accuracy and
+              points) is shown to anyone on its Puntr page, including visitors who are not signed
+              in. It has no entry fee, no prizes and no money. [attorney review] Simple score
+              leagues (from 8 January 2027): a captain can choose &quot;Simple score&quot; for a new
+              league, or switch a league to it before its first match kicks off, and choose 1 to 3
+              competitions. Members then guess the full-time score (after 90 minutes) of each match
+              in those competitions: 3 points for the exact score, 2 for the right result and goal
+              difference and 1 for the right result. A guess can be changed or cleared until
+              kick-off and counts only if it was last saved before kick-off; postponed, abandoned
+              and cancelled matches do not count. Score guesses are only for your league: they are
+              not picks, are never part of your public pick record, units, accuracy, leaderboards,
+              Tipster Support or duels, and do not earn PuntPoints of their own (weekly league
+              bonuses still apply). Your league sees your guesses after kick-off. [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Tipster Support (from launch): a member who has passed identity verification and wins

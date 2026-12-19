@@ -109,6 +109,12 @@ const PURPOSES: [string, string, string, string][] = [
     "While your account is open. You can change or clear a guess until kick-off; on deletion your guesses are deleted. Guesses are included in your data export [attorney review]",
   ],
   [
+    "Moving a pool into a Mini-League (from 19 December 2026)",
+    'For the captain: the kind of place the pool ran before (such as "WhatsApp group or spreadsheet"; never a link, name, member list or ID from another platform), the size you expect and when it moved. For people who join: the league invite code is kept on your device for up to 24 hours so you are added to the league when sign-up finishes, and your join is recorded as coming from a moved pool. No contacts are uploaded or collected',
+    "Contract (providing the league you choose to start or join)",
+    "While the league exists; the invite code on your device is cleared once you join or after 24 hours [attorney review]",
+  ],
+  [
     "Public leagues, such as the PSL Season League (from 19 December 2026)",
     "The same as Mini-Leagues. A public league's ranked table (your username, avatar, correct-pick count, accuracy and league points) is shown to anyone on its Puntr page, including visitors who are not signed in. Your picks stay hidden until kick-off",
     "Contract (providing the public league you choose to join)",

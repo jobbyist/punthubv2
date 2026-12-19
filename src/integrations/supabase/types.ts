@@ -4332,10 +4332,13 @@ export type Database = {
           competitions: string[] | null
           created_at: string
           ends_at: string | null
+          expected_members: number | null
           id: string
           invite_code: string
           max_members: number
+          moved_at: string | null
           name: string
+          origin: string
           owner_id: string
           public_key: string | null
           scoring_mode: string
@@ -4349,10 +4352,13 @@ export type Database = {
           competitions?: string[] | null
           created_at?: string
           ends_at?: string | null
+          expected_members?: number | null
           id?: string
           invite_code: string
           max_members?: number
+          moved_at?: string | null
           name: string
+          origin?: string
           owner_id: string
           public_key?: string | null
           scoring_mode?: string
@@ -4365,10 +4371,13 @@ export type Database = {
           competitions?: string[] | null
           created_at?: string
           ends_at?: string | null
+          expected_members?: number | null
           id?: string
           invite_code?: string
           max_members?: number
+          moved_at?: string | null
           name?: string
+          origin?: string
           owner_id?: string
           public_key?: string | null
           scoring_mode?: string
@@ -12013,16 +12022,24 @@ export type Database = {
         Args: { p_archived: boolean; p_league: string }
         Returns: undefined
       }
+      admin_league_set_cap: {
+        Args: { p_league: string; p_max: number }
+        Returns: undefined
+      }
       admin_leagues_list: {
         Args: Record<PropertyKey, never>
         Returns: {
           archived_at: string
           captain: string
           created_at: string
+          expected_members: number
           id: string
           invite_code: string
+          max_members: number
           members: number
+          moved_at: string
           name: string
+          origin: string
           ranked_last_week: number
           score_picks_7d: number
           scoring_mode: string
@@ -12687,10 +12704,13 @@ export type Database = {
           competitions: string[] | null
           created_at: string
           ends_at: string | null
+          expected_members: number | null
           id: string
           invite_code: string
           max_members: number
+          moved_at: string | null
           name: string
+          origin: string
           owner_id: string
           public_key: string | null
           scoring_mode: string
@@ -12704,6 +12724,18 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      create_pool_league: {
+        Args: {
+          p_competitions?: string[]
+          p_name: string
+          p_origin: string
+          p_size: string
+        }
+        Returns: {
+          code: string
+          league_id: string
+        }[]
       }
       create_prediction: {
         Args: {
@@ -13025,6 +13057,16 @@ export type Database = {
           recipient_name: string
         }[]
       }
+      league_captain_progress: {
+        Args: { p_league: string }
+        Returns: {
+          expected: number
+          joined: number
+          joined_48h: number
+          moved_at: string
+          origin: string
+        }[]
+      }
       league_fixture_scores: {
         Args: { p_league: string; p_week?: string }
         Returns: {
@@ -13040,8 +13082,11 @@ export type Database = {
         Args: { p_code: string }
         Returns: {
           captain: string
+          expected: number
           members: number
+          moved: boolean
           name: string
+          origin: string
         }[]
       }
       league_score_breakdown: {
@@ -13813,10 +13858,13 @@ export type Database = {
           competitions: string[] | null
           created_at: string
           ends_at: string | null
+          expected_members: number | null
           id: string
           invite_code: string
           max_members: number
+          moved_at: string | null
           name: string
+          origin: string
           owner_id: string
           public_key: string | null
           scoring_mode: string

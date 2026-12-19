@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
@@ -18,6 +18,7 @@ import {
   LEAGUE_CODE,
   type LeaguePreview,
 } from "@/lib/leagues-data";
+import { forgetPendingLeague, pendingLeague, rememberPendingLeague } from "@/lib/pool-move";
 import { forgetRef, rememberRef, storedRef } from "@/lib/ref-store";
 
 export const Route = createFileRoute("/l/$code")({
@@ -71,58 +72,97 @@ function InviteMissing() {
 
 function Invite() {
   const { t } = useTranslation("leagues");
+  const { t: tp } = useTranslation("pools");
   const { code, preview } = Route.useLoaderData() as { code: string; preview: LeaguePreview };
-  const { user } = useSession();
+  const { user, profile } = useSession();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
   const { ref } = Route.useSearch();
+  const autoTried = useRef(false);
+  const moved = preview.moved === true;
 
   // A member's personal link carries their referral code: keep it through sign-up so the join credits them.
   useEffect(() => {
     if (ref) rememberRef(ref);
   }, [ref]);
 
-  async function join() {
+  useEffect(() => {
+    if (moved) {
+      trackEvent("pool_invite_viewed", {
+        source: preview.origin ?? "other",
+        authenticated: Boolean(user),
+      });
+    }
+    // Once per page view.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [moved]);
+
+  async function join(method: "tap" | "auto") {
     setBusy(true);
     try {
       const id = await joinLeague(code, ref ?? storedRef());
       forgetRef();
+      forgetPendingLeague();
       trackEvent("league_joined", { via: "invite_link" });
+      if (moved) trackEvent("pool_invite_joined", { method, source: preview.origin ?? "other" });
       void navigate({ to: "/leagues/$leagueId", params: { leagueId: id } });
     } catch (err) {
+      forgetPendingLeague();
       toast.error(t(`errors.${leagueErrorKey(err instanceof Error ? err.message : "")}`));
     } finally {
       setBusy(false);
     }
   }
 
+  // A member who tapped "Sign up to join" here and signed in comes back to this page: join without a second tap.
+  useEffect(() => {
+    if (autoTried.current || !user || !profile) return;
+    if (pendingLeague() !== code) return;
+    autoTried.current = true;
+    void join("auto");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user, profile, code]);
+
   return (
     <AppShell>
       <section className="relative isolate mx-auto max-w-xl overflow-hidden rounded-[2rem] [clip-path:inset(0_round_2rem)] transform-gpu bg-[#0c100d] p-6 text-center text-white sm:p-10">
         <div className="pointer-events-none absolute -right-16 -top-20 -z-10 size-64 rounded-full bg-[#16A34A]/20 blur-3xl" />
         <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#4ADE80]">
-          {t("invite.kicker")}
+          {moved ? tp("invite.kicker") : t("invite.kicker")}
         </p>
         <h1 className="mt-3 font-display text-4xl font-black leading-[.95] tracking-[-.04em] text-white sm:text-5xl">
           {preview.name}
         </h1>
         <p className="mt-3 text-sm text-white/70">
-          {t("invite.sub", { captain: preview.captain, count: preview.members })}
+          {moved && preview.expected
+            ? tp("invite.sub", {
+                captain: preview.captain,
+                count: preview.members,
+                expected: preview.expected,
+              })
+            : t("invite.sub", { captain: preview.captain, count: preview.members })}
         </p>
-        <p className="mt-4 text-sm text-white/70">{t("invite.promise")}</p>
+        <p className="mt-4 text-sm text-white/70">
+          {moved ? tp("invite.promise") : t("invite.promise")}
+        </p>
         <div className="mt-6">
           {user ? (
-            <Button onClick={() => void join()} disabled={busy} className="w-full sm:w-auto">
-              {t("invite.join")}
+            <Button onClick={() => void join("tap")} disabled={busy} className="w-full sm:w-auto">
+              {moved ? tp("invite.join") : t("invite.join")}
             </Button>
           ) : (
             <Button asChild className="w-full sm:w-auto">
-              <Link to="/join" search={{ next: `/l/${code}`, mode: "create" }}>
+              <Link
+                to="/join"
+                search={{ next: `/l/${code}`, mode: "create" }}
+                onClick={() => rememberPendingLeague(code)}
+              >
                 {t("invite.signup")}
               </Link>
             </Button>
           )}
         </div>
+        {moved && <p className="mt-4 text-xs text-white/60">{tp("invite.scoring")}</p>}
       </section>
       <ReferralOfferCard leagueCode={code} className="mx-auto mt-6 max-w-xl" />
       <RgNotice variant="compact" className="mt-8" />

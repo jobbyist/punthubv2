@@ -93,6 +93,12 @@ const PURPOSES: [string, string, string, string][] = [
     "Terwyl jou rekening oop is. Jy kan 'n raaiskoot tot afskop verander of uitvee; by skrapping word jou raaiskote geskrap. Raaiskote is by jou data-uitvoer ingesluit [attorney review]",
   ],
   [
+    "'n Poel na 'n Mini-Liga skuif (vanaf 19 Desember 2026)",
+    "Vir die kaptein: die soort plek waar die poel voorheen geloop het (soos \"WhatsApp-groep of sigblad\"; nooit 'n skakel, naam, ledelys of ID van 'n ander platform nie), die grootte wat jy verwag en wanneer dit geskuif het. Vir mense wat aansluit: die liga se uitnodigingskode word tot 24 uur op jou toestel gehou sodat jy by die liga gevoeg word wanneer registrasie klaar is, en jou aansluiting word aangeteken as van 'n geskuifde poel. Geen kontakte word opgelaai of ingesamel nie",
+    "Kontrak (om die liga te verskaf wat jy kies om te begin of by aan te sluit)",
+    "Terwyl die liga bestaan; die uitnodigingskode op jou toestel word uitgevee sodra jy aansluit of ná 24 uur [attorney review]",
+  ],
+  [
     "Openbare ligas, soos die PSL-Seisoenliga (vanaf 19 Desember 2026)",
     "Dieselfde as Mini-Ligas. 'n Openbare liga se gerangskikte tabel (jou gebruikersnaam, avatar, aantal korrekte voorspellings, akkuraatheid en ligapunte) word aan enigiemand op sy Puntr-bladsy gewys, ook besoekers wat nie aangemeld is nie. Jou voorspellings bly tot afskop versteek",
     "Kontrak (om die openbare liga te verskaf waarby jy kies om aan te sluit)",

@@ -1,3 +1,8 @@
+## 19 December 2026 — Images between paragraphs in member emails
+
+- Owner rule (19 Dec 2026), recorded in CLAUDE.md: member emails carry images between paragraphs. In campaign and outbox bodies, a paragraph that is only `![alt text](/newsroom/<file>.png)` renders as a full-width image served from puntr.co.za (`emailImage()` in `src/lib/email/founding-shared.ts`); other addresses stay as text, and the plain-text twin leaves the image out.
+- No legal copy changed: images load from puntr.co.za with no tracking parameters, and nothing new is collected.
+
 ## 19 December 2026 — Images between Newsroom sections; December roundup scheduled
 
 - Newsroom article bodies can carry images between sections: a block that is only `![alt text](/newsroom/<file>.png)` renders as a full-width image (same-origin `.png`, `.jpg` or `.webp` only; anything else stays as text). Ads never sit straight under an article image. Owner rule (19 Dec 2026), recorded in CLAUDE.md: every Newsroom article carries images between its sections.

@@ -32,6 +32,12 @@ export interface LeaguePreview {
   name: string;
   captain: string;
   members: number;
+  /** Where a moved pool ran before ("puntr" for an ordinary league). */
+  origin?: string | null;
+  /** Size the captain expects for a moved pool. */
+  expected?: number | null;
+  /** True when the league was created through "Bring your pool over". */
+  moved?: boolean | null;
 }
 
 export const LEAGUE_CODE = /^[A-HJ-NP-Z2-9]{7}$/;
