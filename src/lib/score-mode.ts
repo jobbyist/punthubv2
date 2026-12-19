@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { saDayKey } from "@/lib/format";
 
 /**
  * Mini-Leagues "Simple score" mode (owner approved, 19 Dec 2026). Members guess the full-time score of each match in
@@ -203,7 +204,7 @@ export function orderCompetitions(names: string[]): string[] {
 export function groupByDay<T extends { kickoff_at: string }>(rows: T[]): [string, T[]][] {
   const out = new Map<string, T[]>();
   for (const r of [...rows].sort((a, b) => Date.parse(a.kickoff_at) - Date.parse(b.kickoff_at))) {
-    const day = new Date(Date.parse(r.kickoff_at) + 2 * 3_600_000).toISOString().slice(0, 10);
+    const day = saDayKey(r.kickoff_at);
     const list = out.get(day) ?? [];
     list.push(r);
     out.set(day, list);
