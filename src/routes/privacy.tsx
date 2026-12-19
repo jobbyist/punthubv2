@@ -615,10 +615,18 @@ function Privacy() {
             and web beacons) to show ads, limit how often you see the same ad, measure ads and
             prevent fraud. Google may use your visits to Puntr and to other websites to show you ads
             based on your interests. Google uses this information under its own privacy policy; see
-            how Google uses information from sites that use its services at
-            policies.google.com/technologies/partner-sites. You can turn off personalised ads from
-            Google at adssettings.google.com, and opt out of personalised ads from other ad
-            companies at www.aboutads.info. Puntr Pro members will not see these ads, and pages
+            how Google uses information from sites that use its services at{" "}
+            <a className="underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">
+              policies.google.com/technologies/partner-sites
+            </a>. You can turn off
+            personalised ads from Google at{" "}
+            <a className="underline" href="https://adssettings.google.com" target="_blank" rel="noreferrer">
+              adssettings.google.com
+            </a>, and opt out of personalised ads from other ad
+            companies at{" "}
+            <a className="underline" href="https://www.aboutads.info" target="_blank" rel="noreferrer">
+              www.aboutads.info
+            </a>. Puntr Pro members will not see these ads, and pages
             that carry Google ads will not carry bookmaker ads. We do not give Google your name,
             email address or account details. [attorney review]
           </p>
