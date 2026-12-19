@@ -5415,6 +5415,7 @@ export type Database = {
           image_attribution: string | null
           og_image_url: string | null
           origin: string
+          pinned_at: string | null
           published_at: string | null
           quality_issues: NonNullable<Json>
           quality_score: number | null
@@ -5426,6 +5427,8 @@ export type Database = {
           tags: string[]
           title: string
           updated_at: string
+          video_poster_url: string | null
+          video_url: string | null
         }
         ComputedFields: never
         Insert: {
@@ -5442,6 +5445,7 @@ export type Database = {
           image_attribution?: string | null
           og_image_url?: string | null
           origin?: string
+          pinned_at?: string | null
           published_at?: string | null
           quality_issues?: NonNullable<Json>
           quality_score?: number | null
@@ -5453,6 +5457,8 @@ export type Database = {
           tags?: string[]
           title: string
           updated_at?: string
+          video_poster_url?: string | null
+          video_url?: string | null
         }
         Update: {
           ai_model?: string | null
@@ -5468,6 +5474,7 @@ export type Database = {
           image_attribution?: string | null
           og_image_url?: string | null
           origin?: string
+          pinned_at?: string | null
           published_at?: string | null
           quality_issues?: NonNullable<Json>
           quality_score?: number | null
@@ -5479,6 +5486,8 @@ export type Database = {
           tags?: string[]
           title?: string
           updated_at?: string
+          video_poster_url?: string | null
+          video_url?: string | null
         }
         Relationships: [
           {

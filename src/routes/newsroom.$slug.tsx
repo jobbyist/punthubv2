@@ -11,6 +11,7 @@ import { formatDate } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
 import { articleAdBreaks, coverSrc } from "@/lib/newsroom-layout";
 import { fetchArticle, fetchArticleSources, fetchPublished, shareImage } from "@/lib/newsroom";
+import { isInternalPath, parseInline } from "@/lib/newsroom-inline";
 
 export const Route = createFileRoute("/newsroom/$slug")({
   loader: async ({ params }) => {
@@ -155,6 +156,28 @@ function Article() {
           className="mt-6 h-auto w-full border border-border"
         />
         <p className="mt-6 text-lg font-medium">{a.excerpt}</p>
+        {a.video_url && isInternalPath(a.video_url) && (
+          <figure className="mt-6">
+            <video
+              className="block aspect-video w-full border border-border bg-black"
+              src={a.video_url}
+              poster={
+                a.video_poster_url && isInternalPath(a.video_poster_url)
+                  ? a.video_poster_url
+                  : undefined
+              }
+              controls
+              playsInline
+              preload="none"
+              aria-label={t("video.label", { title: a.title })}
+            >
+              <a href={a.video_url}>{t("video.label", { title: a.title })}</a>
+            </video>
+            <figcaption className="mt-2 text-xs text-muted-foreground">
+              {t("video.caption")}
+            </figcaption>
+          </figure>
+        )}
         <div className="mt-6 space-y-4 leading-relaxed">
           {blocks.map((b, i) => (
             <Fragment key={i}>
@@ -173,11 +196,15 @@ function Article() {
               ) : b.type === "ul" ? (
                 <ul key={i} className="list-disc space-y-1.5 pl-6">
                   {b.items.map((it, j) => (
-                    <li key={j}>{it}</li>
+                    <li key={j}>
+                      <Inline text={it} />
+                    </li>
                   ))}
                 </ul>
               ) : (
-                <p key={i}>{b.text}</p>
+                <p key={i}>
+                  <Inline text={b.text} />
+                </p>
               )}
             </Fragment>
           ))}
@@ -305,6 +332,25 @@ function Article() {
         )}
       </article>
     </AppShell>
+  );
+}
+
+/** Plain-text body with `[label](/path)` site links and `**bold**`; never HTML. */
+function Inline({ text }: { text: string }) {
+  return (
+    <>
+      {parseInline(text).map((tok, i) =>
+        tok.type === "link" ? (
+          <a key={i} href={tok.href} className="font-semibold text-primary hover:underline">
+            {tok.text}
+          </a>
+        ) : tok.type === "strong" ? (
+          <strong key={i}>{tok.text}</strong>
+        ) : (
+          <Fragment key={i}>{tok.text}</Fragment>
+        ),
+      )}
+    </>
   );
 }
 

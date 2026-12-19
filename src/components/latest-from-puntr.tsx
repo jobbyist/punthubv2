@@ -6,7 +6,7 @@ import { useAsync } from "@/hooks/use-async";
 import { formatDate } from "@/lib/format";
 import { fetchPublished } from "@/lib/newsroom";
 
-/** Homepage section: the three most recent published Newsroom articles. Renders nothing until there is one. */
+/** Homepage section: pinned Newsroom articles first, then the most recent, three in all. Renders nothing until there is one. */
 export function LatestFromPuntr() {
   const { t } = useTranslation("newsroom");
   const { data } = useAsync(() => fetchPublished({ limit: 3 }).catch(() => []), []);
@@ -25,6 +25,7 @@ export function LatestFromPuntr() {
           {data.map((a) => (
             <article key={a.id} className="flex flex-col rounded-xl border border-border p-4">
               <p className="text-[11px] font-semibold uppercase tracking-wide text-primary">
+                {a.pinned_at ? `${t("pinned")} · ` : ""}
                 {t(`cat.${a.category}`)}
               </p>
               <h3 className="mt-2 text-base font-bold leading-snug">{a.title}</h3>

@@ -1,23 +1,23 @@
 {
   "meta": {
     "title": "How Puntr works | Predict smarter. Prove it.",
-    "description": "How Puntr works: join free, post a pick before kick-off and let it lock and settle automatically. Picks open at launch on 1 December 2026. 18+.",
+    "description": "How Puntr works: join free, post a pick before kick-off and let it lock and settle from a verified result. Plus PUNT AI, PuntPicks, Mini-Leagues, Duels and PuntPoints. 18+.",
     "ogTitle": "How Puntr works",
-    "ogDescription": "Four steps from sign-up to a public, locked record."
+    "ogDescription": "Four steps from sign-up to a public, locked record, and every tool that helps along the way."
   },
   "title": "How Puntr works",
   "intro": "Puntr is open for picks. Every pick is <1>locked at kick-off</1>, graded automatically and kept forever. Puntr does not take bets or handle money.",
   "steps": {
     "s1": {
       "title": "Join with your email. 18+",
-      "body": "Enter your email and we send you a one-time code (you can use a password instead if you prefer). Then choose a username and confirm you’re 18 or older. You can add two-factor sign-in later.",
+      "body": "Enter your email and we send you a one-time code, or use a password or continue with Google. Then choose a username and confirm you’re 18 or older. You can add two-factor sign-in later.",
       "b1": "Free to join",
       "b2": "No card needed"
     },
     "s2": {
       "title": "Post a pick before kick-off",
-      "body": "Choose a fixture, a market and a selection, then enter the odds you got.",
-      "b1": "Football at launch, more sports to follow (see the roadmap)",
+      "body": "Open a match from the Matchday Hub or Fixtures, choose a market and a selection, then enter the odds you got.",
+      "b1": "Football now, across 10+ leagues; more sports are on the roadmap",
       "b2": "Picks close at kick-off"
     },
     "s3": {
@@ -70,5 +70,59 @@
   },
   "cta": {
     "title": "Build a record people can trust."
+  },
+  "toolkit": {
+    "title": "Your Puntr toolkit",
+    "lead": "Everything you can do on Puntr, in one place. Football only for now.",
+    "videoTitle": "Watch the 60-second tour",
+    "videoNote": "No sound needed: every step is captioned. The video only downloads when you press play.",
+    "guideCta": "Read the full guide",
+    "open": "Open",
+    "items": {
+      "hub": {
+        "title": "Matchday Hub",
+        "body": "Today’s fixtures, live scores, results, league tables and shortcuts to every tool, on one screen."
+      },
+      "picks": {
+        "title": "Picks and your record",
+        "body": "Match result, both teams to score, over/under 2.5 and double chance. Every pick locks at kick-off and stays on your public record."
+      },
+      "puntAi": {
+        "title": "PUNT AI",
+        "body": "Ask about any upcoming football match: team news, form, head to head. Answers cite their sources and use credits or your Puntr Pro allowance."
+      },
+      "puntPicks": {
+        "title": "PuntPicks",
+        "body": "PUNT AI drafts picks for the fixtures you choose. You review each one and lock only what you want."
+      },
+      "slips": {
+        "title": "Slips and Betslip Builder",
+        "body": "Turn a bookmaker slip into tracked picks, or build a slip of up to 10 matches and get a PUNT AI read of it."
+      },
+      "leagues": {
+        "title": "Mini-Leagues",
+        "body": "Free private leagues for your mates. Share the link on WhatsApp: 3 points a correct pick, plus 1 for an upset."
+      },
+      "duels": {
+        "title": "Head-to-Head Duels",
+        "body": "Challenge another member on one match with a PuntPoints stake. Calls lock at kick-off and settle automatically."
+      },
+      "tipster": {
+        "title": "Tipster Support",
+        "body": "Win 10 picks in a row as a verified member and others can back you with PuntPoints."
+      },
+      "puntPoints": {
+        "title": "PuntPoints and rewards",
+        "body": "Correct picks, streaks and league bonuses earn PuntPoints for vouchers, credits and perks. Points have no cash value."
+      },
+      "plans": {
+        "title": "Free, credits or Puntr Pro",
+        "body": "Picks, leagues, duels and leaderboards are free. Pay-As-You-Go credits or Puntr Pro (R99 a month) unlock the PUNT AI tools."
+      },
+      "control": {
+        "title": "Stay in control",
+        "body": "Take a break or self-exclude from your account at any time. Puntr never takes bets or handles your money."
+      }
+    }
   }
 }

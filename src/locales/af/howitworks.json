@@ -1,23 +1,23 @@
 {
   "meta": {
     "title": "Hoe Puntr werk | Voorspel slimmer. Bewys dit.",
-    "description": "Hoe Puntr werk: sluit gratis aan, plaas 'n keuse voor die afskop en laat dit outomaties sluit en afhandel. Keuses open met die bekendstelling op 1 Desember 2026. 18+.",
+    "description": "Hoe Puntr werk: sluit gratis aan, plaas ’n keuse voor die afskop en laat dit sluit en afhandel volgens ’n geverifieerde uitslag. Plus PUNT AI, PuntPicks, Mini-Ligas, Tweestryde en PuntPoints. 18+.",
     "ogTitle": "Hoe Puntr werk",
-    "ogDescription": "Vier stappe van registrasie tot 'n openbare, geslote rekord."
+    "ogDescription": "Vier stappe van registrasie tot ’n openbare, geslote rekord, en elke hulpmiddel wat jou help."
   },
   "title": "Hoe Puntr werk",
   "intro": "Puntr is oop vir keuses. Elke keuse word <1>met die afskop gesluit</1>, outomaties gegradeer en vir altyd bewaar. Puntr neem nie weddenskappe nie en hanteer nie geld nie.",
   "steps": {
     "s1": {
       "title": "Sluit aan met jou e-pos. 18+",
-      "body": "Vul jou e-pos in en ons stuur vir jou ’n eenmalige kode (jy kan eerder ’n wagwoord gebruik as jy verkies). Kies dan ’n gebruikersnaam en bevestig dat jy 18 of ouer is. Jy kan later tweefaktor-aantekening byvoeg.",
+      "body": "Vul jou e-pos in en ons stuur vir jou ’n eenmalige kode, of gebruik ’n wagwoord of gaan voort met Google. Kies dan ’n gebruikersnaam en bevestig dat jy 18 of ouer is. Jy kan later tweefaktor-aantekening byvoeg.",
       "b1": "Gratis om aan te sluit",
       "b2": "Geen kaart nodig nie"
     },
     "s2": {
       "title": "Plaas 'n keuse voor die afskop",
-      "body": "Kies 'n wedstryd, 'n mark en 'n keuse, en vul dan die prys in wat jy gekry het.",
-      "b1": "Sokker met die bekendstelling, meer sportsoorte volg (sien die padkaart)",
+      "body": "Maak ’n wedstryd oop vanaf die Wedstryddag-sentrum of Wedstryde, kies ’n mark en ’n keuse, en vul dan die prys in wat jy gekry het.",
+      "b1": "Sokker nou, oor 10+ ligas; meer sportsoorte is op die padkaart",
       "b2": "Keuses sluit met die afskop"
     },
     "s3": {
@@ -70,5 +70,59 @@
   },
   "cta": {
     "title": "Bou 'n rekord wat mense kan vertrou."
+  },
+  "toolkit": {
+    "title": "Jou Puntr-gereedskapstel",
+    "lead": "Alles wat jy op Puntr kan doen, op een plek. Net sokker vir eers.",
+    "videoTitle": "Kyk na die toer van 60 sekondes",
+    "videoNote": "Geen klank nodig nie: elke stap het onderskrifte. Die video laai eers af wanneer jy op speel druk.",
+    "guideCta": "Lees die volledige gids",
+    "open": "Maak oop",
+    "items": {
+      "hub": {
+        "title": "Wedstryddag-sentrum",
+        "body": "Vandag se wedstryde, regstreekse tellings, uitslae, ligatabelle en kortpaaie na elke hulpmiddel, op een skerm."
+      },
+      "picks": {
+        "title": "Keuses en jou rekord",
+        "body": "Wedstrydresultaat, albei spanne druk, meer/minder as 2.5 en dubbele kans. Elke keuse sluit met die afskop en bly op jou openbare rekord."
+      },
+      "puntAi": {
+        "title": "PUNT AI",
+        "body": "Vra oor enige komende sokkerwedstryd: spannuus, vorm, onderlinge stryde. Antwoorde noem hul bronne en gebruik krediete of jou Puntr Pro-toelaag."
+      },
+      "puntPicks": {
+        "title": "PuntPicks",
+        "body": "PUNT AI stel keuses op vir die wedstryde wat jy kies. Jy gaan elkeen na en sluit net wat jy wil hê."
+      },
+      "slips": {
+        "title": "Strokies en Betslip Builder",
+        "body": "Verander ’n boekmakerstrokie in gevolgde keuses, of bou ’n strokie van tot 10 wedstryde en kry ’n PUNT AI-ontleding daarvan."
+      },
+      "leagues": {
+        "title": "Mini-Ligas",
+        "body": "Gratis privaat ligas vir jou maats. Deel die skakel op WhatsApp: 3 punte vir ’n regte keuse, plus 1 vir ’n verrassing."
+      },
+      "duels": {
+        "title": "Kop-aan-kop-tweestryde",
+        "body": "Daag ’n ander lid uit oor een wedstryd met ’n PuntPoints-inset. Keuses sluit met die afskop en word outomaties afgehandel."
+      },
+      "tipster": {
+        "title": "Tipster Support",
+        "body": "Wen 10 keuses agtereenvolgens as ’n geverifieerde lid en ander kan jou met PuntPoints ondersteun."
+      },
+      "puntPoints": {
+        "title": "PuntPoints en belonings",
+        "body": "Regte keuses, reekse en ligabonusse verdien PuntPoints vir koopbewyse, krediete en voordele. Punte het geen kontantwaarde nie."
+      },
+      "plans": {
+        "title": "Gratis, krediete of Puntr Pro",
+        "body": "Keuses, ligas, tweestryde en ranglyste is gratis. Betaal-soos-jy-gaan-krediete of Puntr Pro (R99 per maand) ontsluit die PUNT AI-hulpmiddels."
+      },
+      "control": {
+        "title": "Bly in beheer",
+        "body": "Neem enige tyd ’n blaaskans of sluit jouself uit van jou rekening. Puntr neem nooit weddenskappe nie en hanteer nie jou geld nie."
+      }
+    }
   }
 }

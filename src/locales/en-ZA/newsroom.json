@@ -52,5 +52,10 @@
   },
   "showMore_one": "Show {{count}} more article",
   "showMore_other": "Show {{count}} more articles",
-  "showing": "Showing {{shown}} of {{total}}"
+  "showing": "Showing {{shown}} of {{total}}",
+  "pinned": "Pinned",
+  "video": {
+    "label": "Video: {{title}}",
+    "caption": "No sound needed: every step is captioned. The video only downloads when you press play."
+  }
 }
