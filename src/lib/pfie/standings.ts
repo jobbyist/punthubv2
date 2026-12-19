@@ -22,6 +22,9 @@ export const STANDINGS_LAUNCH_KEYS = PFIE_LAUNCH_KEYS;
 /** Other table-based competitions are explicitly deferred beyond the ten-competition launch scope. */
 export const STANDINGS_POST_LAUNCH_KEYS = [
   "uel",
+  "scottish-prem",
+  "super-lig",
+  "belgian-pro",
   "eredivisie",
   "primeira",
   "saudi-pro",
@@ -261,6 +264,12 @@ export const STANDINGS_COMPETITIONS: Partial<
       "https://nasiscore.co.za/south-africa/motsepe-foundation-championship/table",
     ],
   },
+  // Feed-only tables (standings-feed.ts): read from ESPN's free feed and checked against Puntr's verified results.
+  // They never use the web-page path, so no queries or pages are listed.
+  uel: { teams: 36, refreshHours: 12, queries: [] },
+  "scottish-prem": { teams: 12, refreshHours: 12, queries: [] },
+  "super-lig": { teams: 18, refreshHours: 12, queries: [] },
+  "belgian-pro": { teams: 18, refreshHours: 12, queries: [] },
   ucl: {
     teams: 36,
     refreshHours: 12,
