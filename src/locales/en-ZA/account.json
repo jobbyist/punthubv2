@@ -203,7 +203,17 @@
     "disabled": "Push notifications are off for your Puntr account.",
     "error": "Couldn't update push notification settings.",
     "loading": "Loading…",
-    "updating": "Updating…"
+    "updating": "Updating…",
+    "state": {
+      "unsupported": "Not supported",
+      "blocked": "Blocked",
+      "on": "On for this device",
+      "otherDevice": "Not on this device",
+      "off": "Off"
+    },
+    "otherDevice": "Push is switched on for your account, but this device isn't set up to receive it. Enable it here to get alerts on this device too.",
+    "statusError": "We couldn't check your push status just now. You can still try enabling it.",
+    "enableDevice": "Enable on this device"
   },
   "notifications": {
     "whatsappSoon": "WhatsApp notifications coming soon",
@@ -253,5 +263,46 @@
     "goalBody": "{{minute}} · Live, unofficial score. Not the official result. 18+ · 0800 006 008",
     "fullTimeTitle": "Full time (live, unofficial): {{home}} {{homeScore}}–{{awayScore}} {{away}}",
     "fullTimeBody": "Live, unofficial score. Picks are graded only once the final result is verified. 18+ · 0800 006 008"
+  },
+  "preferences": {
+    "title": "Notification preferences",
+    "body": "Choose what Puntr sends and when. Browser push permission is controlled separately above.",
+    "loadError": "We couldn't load your notification preferences.",
+    "retry": "Try again",
+    "inApp": "In-app notifications",
+    "email": "Email notifications",
+    "pushNote": "Push notifications are managed by the opt-in control above. Promotional push still requires your latest consent.",
+    "liveEventsLabel": "Live alerts cover",
+    "liveEvents": {
+      "kickoff": "Kick-off",
+      "goal": "Goals",
+      "halfTime": "Half-time",
+      "fullTime": "Full-time"
+    },
+    "categoriesTitle": "Notification categories",
+    "categories": {
+      "account": "Account and security",
+      "service": "Pick, duel and account activity",
+      "matchday": "Followed-team matchday reminders",
+      "product": "Product updates",
+      "marketing": "Offers and promotions"
+    },
+    "quietTitle": "Quiet hours",
+    "quietBody": "Automated notifications are held back during this window. Leave both times blank to switch quiet hours off.",
+    "quietStart": "Start",
+    "quietEnd": "End",
+    "timezone": "Time zone",
+    "timezones": {
+      "sast": "South Africa (SAST)",
+      "uk": "United Kingdom",
+      "usEastern": "US Eastern"
+    },
+    "quietIncomplete": "Set both a start and an end time, or clear both.",
+    "unsaved": "Unsaved changes",
+    "savedInline": "Saved",
+    "saving": "Saving…",
+    "save": "Save preferences",
+    "saved": "Notification preferences saved.",
+    "saveError": "Couldn't save your preferences. Your changes are still here, so please try again."
   }
 }
