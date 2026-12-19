@@ -280,7 +280,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-giveaway-vouchers).
+          <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-google-ads).
           Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 
@@ -445,7 +445,9 @@ export function PrivacyAf() {
             terug), en Resend (transaksionele e-pos, insluitend Handelsmerkambassadeur-aansoeke aan
             partners@puntr.co.za). Ons kan sommige e-posse deur Brevo ('n e-posverskaffer) in plaas
             van Resend stuur; die verskaffer wat 'n e-pos stuur, ontvang jou e-posadres, die naam in
-            die aanhef en die inhoud van daardie e-pos. Ozow is 'n beplande toekomstige betaalopsie;
+            die aanhef en die inhoud van daardie e-pos. Google AdSense is &apos;n beplande
+            advertensieverskaffer; dit is nog nie aangeskakel nie (sien afdeling 10). Ozow is 'n
+            beplande toekomstige betaalopsie;
             dit is nog nie geïntegreer nie en ontvang tans geen persoonlike of betalingsinligting
             deur Puntr nie. Ons sal hierdie kennisgewing bywerk voordat dit geaktiveer word. Ons kry
             ook wedstryde en uitslae van 'n sportdataverskaffer; geen persoonlike inligting word
@@ -557,7 +559,7 @@ export function PrivacyAf() {
 
         <section>
           <h2 className="mb-2 text-xl font-semibold text-foreground">
-            10. Koekies, blaaierberging en geaffilieerde skakels
+            10. Koekies, blaaierberging, geaffilieerde skakels en advertensies
           </h2>
           <p>
             Slegs wat nodig is om Puntr te laat werk, word gebruik totdat jy tot meer instem. Sien{" "}
@@ -569,6 +571,27 @@ export function PrivacyAf() {
               openbaarmaking oor geaffilieerde skakels
             </Link>
             .
+          </p>
+          <p className="mt-3">
+            <strong>Advertensies deur Google.</strong> Ons beplan om advertensies wat Google AdSense
+            bedien op sommige redaksionele bladsye te wys (die Nuuskamer, ligatabelle, en span- en
+            ligabladsye). Hierdie advertensies is nog nie aangeskakel nie. Voordat hulle aangeskakel
+            word, voeg ons &apos;n &quot;Advertensies&quot;-keuse by Privaatheidskeuses, en
+            Google se advertensiekode laai eers in jou blaaier nadat jy dit aanskakel. Tot dan, of as
+            jy dit afgeskakel laat, wys Puntr jou nie Google-advertensies nie en laat Puntr Google
+            nie toe om advertensiekoekies deur Puntr te stel nie. Wanneer dit aan is, kan derde
+            partye, insluitend Google, koekies in jou blaaier plaas en lees (of soortgelyke
+            identifiseerders en webbakens gebruik) om advertensies te wys, te beperk hoe gereeld jy
+            dieselfde advertensie sien, advertensies te meet en bedrog te voorkom. Google kan jou
+            besoeke aan Puntr en ander webwerwe gebruik om jou advertensies volgens jou belangstellings
+            te wys. Google gebruik hierdie inligting onder sy eie privaatheidsbeleid; sien hoe
+            Google inligting gebruik van werwe wat sy dienste gebruik by
+            policies.google.com/technologies/partner-sites. Jy kan gepersonaliseerde advertensies
+            van Google afskakel by adssettings.google.com, en gepersonaliseerde advertensies van
+            ander advertensiemaatskappye by www.aboutads.info. Puntr Pro-lede sal nie hierdie
+            advertensies sien nie, en bladsye met Google-advertensies sal nie bookmaker-advertensies
+            hê nie. Ons gee nie jou naam, e-posadres of rekeningbesonderhede aan Google nie.
+            [attorney review]
           </p>
         </section>
 
