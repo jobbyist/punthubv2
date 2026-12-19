@@ -103,6 +103,7 @@ import { Route as ApiCronEmailAutomationsRouteImport } from './routes/api.cron.e
 import { Route as ApiCronEmailOutboxRouteImport } from './routes/api.cron.email-outbox'
 import { Route as ApiCronFoundingWelcomeRouteImport } from './routes/api.cron.founding-welcome'
 import { Route as ApiCronIdentityRetentionRouteImport } from './routes/api.cron.identity-retention'
+import { Route as ApiCronLeagueLogosRouteImport } from './routes/api.cron.league-logos'
 import { Route as ApiCronLiveScoresRouteImport } from './routes/api.cron.live-scores'
 import { Route as ApiCronPersonalizedPushRouteImport } from './routes/api.cron.personalized-push'
 import { Route as ApiCronPfieHistoryRecoveryRouteImport } from './routes/api.cron.pfie-history-recovery'
@@ -603,6 +604,11 @@ const ApiCronIdentityRetentionRoute =
     path: '/api/cron/identity-retention',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiCronLeagueLogosRoute = ApiCronLeagueLogosRouteImport.update({
+  id: '/api/cron/league-logos',
+  path: '/api/cron/league-logos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCronLiveScoresRoute = ApiCronLiveScoresRouteImport.update({
   id: '/api/cron/live-scores',
   path: '/api/cron/live-scores',
@@ -830,6 +836,7 @@ export interface FileRoutesByFullPath {
   '/api/cron/email-outbox': typeof ApiCronEmailOutboxRoute
   '/api/cron/founding-welcome': typeof ApiCronFoundingWelcomeRoute
   '/api/cron/identity-retention': typeof ApiCronIdentityRetentionRoute
+  '/api/cron/league-logos': typeof ApiCronLeagueLogosRoute
   '/api/cron/live-scores': typeof ApiCronLiveScoresRoute
   '/api/cron/personalized-push': typeof ApiCronPersonalizedPushRoute
   '/api/cron/pfie-history-recovery': typeof ApiCronPfieHistoryRecoveryRoute
@@ -951,6 +958,7 @@ export interface FileRoutesByTo {
   '/api/cron/email-outbox': typeof ApiCronEmailOutboxRoute
   '/api/cron/founding-welcome': typeof ApiCronFoundingWelcomeRoute
   '/api/cron/identity-retention': typeof ApiCronIdentityRetentionRoute
+  '/api/cron/league-logos': typeof ApiCronLeagueLogosRoute
   '/api/cron/live-scores': typeof ApiCronLiveScoresRoute
   '/api/cron/personalized-push': typeof ApiCronPersonalizedPushRoute
   '/api/cron/pfie-history-recovery': typeof ApiCronPfieHistoryRecoveryRoute
@@ -1073,6 +1081,7 @@ export interface FileRoutesById {
   '/api/cron/email-outbox': typeof ApiCronEmailOutboxRoute
   '/api/cron/founding-welcome': typeof ApiCronFoundingWelcomeRoute
   '/api/cron/identity-retention': typeof ApiCronIdentityRetentionRoute
+  '/api/cron/league-logos': typeof ApiCronLeagueLogosRoute
   '/api/cron/live-scores': typeof ApiCronLiveScoresRoute
   '/api/cron/personalized-push': typeof ApiCronPersonalizedPushRoute
   '/api/cron/pfie-history-recovery': typeof ApiCronPfieHistoryRecoveryRoute
@@ -1196,6 +1205,7 @@ export interface FileRouteTypes {
     | '/api/cron/email-outbox'
     | '/api/cron/founding-welcome'
     | '/api/cron/identity-retention'
+    | '/api/cron/league-logos'
     | '/api/cron/live-scores'
     | '/api/cron/personalized-push'
     | '/api/cron/pfie-history-recovery'
@@ -1317,6 +1327,7 @@ export interface FileRouteTypes {
     | '/api/cron/email-outbox'
     | '/api/cron/founding-welcome'
     | '/api/cron/identity-retention'
+    | '/api/cron/league-logos'
     | '/api/cron/live-scores'
     | '/api/cron/personalized-push'
     | '/api/cron/pfie-history-recovery'
@@ -1438,6 +1449,7 @@ export interface FileRouteTypes {
     | '/api/cron/email-outbox'
     | '/api/cron/founding-welcome'
     | '/api/cron/identity-retention'
+    | '/api/cron/league-logos'
     | '/api/cron/live-scores'
     | '/api/cron/personalized-push'
     | '/api/cron/pfie-history-recovery'
@@ -1559,6 +1571,7 @@ export interface RootRouteChildren {
   ApiCronEmailOutboxRoute: typeof ApiCronEmailOutboxRoute
   ApiCronFoundingWelcomeRoute: typeof ApiCronFoundingWelcomeRoute
   ApiCronIdentityRetentionRoute: typeof ApiCronIdentityRetentionRoute
+  ApiCronLeagueLogosRoute: typeof ApiCronLeagueLogosRoute
   ApiCronLiveScoresRoute: typeof ApiCronLiveScoresRoute
   ApiCronPersonalizedPushRoute: typeof ApiCronPersonalizedPushRoute
   ApiCronPfieHistoryRecoveryRoute: typeof ApiCronPfieHistoryRecoveryRoute
@@ -2246,6 +2259,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCronIdentityRetentionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/cron/league-logos': {
+      id: '/api/cron/league-logos'
+      path: '/api/cron/league-logos'
+      fullPath: '/api/cron/league-logos'
+      preLoaderRoute: typeof ApiCronLeagueLogosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/cron/live-scores': {
       id: '/api/cron/live-scores'
       path: '/api/cron/live-scores'
@@ -2530,6 +2550,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCronEmailOutboxRoute: ApiCronEmailOutboxRoute,
   ApiCronFoundingWelcomeRoute: ApiCronFoundingWelcomeRoute,
   ApiCronIdentityRetentionRoute: ApiCronIdentityRetentionRoute,
+  ApiCronLeagueLogosRoute: ApiCronLeagueLogosRoute,
   ApiCronLiveScoresRoute: ApiCronLiveScoresRoute,
   ApiCronPersonalizedPushRoute: ApiCronPersonalizedPushRoute,
   ApiCronPfieHistoryRecoveryRoute: ApiCronPfieHistoryRecoveryRoute,

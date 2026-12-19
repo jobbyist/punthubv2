@@ -4101,6 +4101,43 @@ export type Database = {
           },
         ]
       }
+      league_logos: {
+        Row: {
+          checked_at: string
+          competition_key: string
+          competition_name: string
+          created_at: string
+          logo_url: string
+          method: string
+          source_image: string | null
+          source_page: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          checked_at?: string
+          competition_key: string
+          competition_name: string
+          created_at?: string
+          logo_url: string
+          method: string
+          source_image?: string | null
+          source_page?: string | null
+          updated_at?: string
+        }
+        Update: {
+          checked_at?: string
+          competition_key?: string
+          competition_name?: string
+          created_at?: string
+          logo_url?: string
+          method?: string
+          source_image?: string | null
+          source_page?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       league_members: {
         Row: {
           joined_at: string

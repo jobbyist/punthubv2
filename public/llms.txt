@@ -4,7 +4,7 @@
 
 Key facts:
 - Launched: Tuesday 1 December 2026. Free to join.
-- Launch coverage: football (soccer) first: Betway Premiership, English Premier League and UEFA Champions League. Other sports follow on the published roadmap.
+- Football (soccer) first: the Betway Premiership (PSL) and South African cups, the English Premier League and Championship, the UEFA club competitions, the top European leagues and cups, and CAF competitions (the full list is at /sports/soccer). Other sports follow on the published roadmap.
 - Every pick is time-stamped and locked at kick-off; the record of picks is hash-chained and can be checked at /verify.
 - Competition points: 3 for a correct match result, 2 for both teams to score, 2 for over/under 2.5 goals. Points rank members only and have no cash value.
 - PuntPoints are a loyalty scheme redeemable for vouchers, sponsored rewards and perks, never cash.
@@ -19,6 +19,29 @@ Key facts:
 - [Newsroom](https://puntr.co.za/newsroom): Puntr news and football intelligence articles, with sources listed on AI-assisted articles
 - [About](https://puntr.co.za/about): the company and the team
 - [Support](https://puntr.co.za/support): help and contact (support@puntr.co.za)
+
+## Teams
+- [Team directory](https://puntr.co.za/teams): every football team Puntr covers, with its badge, verified table position (the "log" in South Africa), recent form and next fixture. Each team has its own page at https://puntr.co.za/teams/<team>; the full list is in https://puntr.co.za/sitemap.xml.
+- [Soccer coverage](https://puntr.co.za/sports/soccer): the leagues and cups Puntr covers.
+- [League tables](https://puntr.co.za/tables): verified tables, including the Betway Premiership (PSL).
+
+Betway Premiership (PSL) clubs, 2026/27:
+- [Mamelodi Sundowns](https://puntr.co.za/teams/mamelodi-sundowns)
+- [Orlando Pirates](https://puntr.co.za/teams/orlando-pirates)
+- [AmaZulu FC](https://puntr.co.za/teams/amazulu)
+- [Milford FC](https://puntr.co.za/teams/milford)
+- [Kaizer Chiefs](https://puntr.co.za/teams/kaizer-chiefs)
+- [Sekhukhune United](https://puntr.co.za/teams/sekhukhune-united)
+- [Stellenbosch FC](https://puntr.co.za/teams/stellenbosch)
+- [Golden Arrows](https://puntr.co.za/teams/golden-arrows)
+- [Chippa United](https://puntr.co.za/teams/chippa-united)
+- [Siwelele](https://puntr.co.za/teams/siwelele)
+- [Marumo Gallants](https://puntr.co.za/teams/marumo-gallants)
+- [Kruger United](https://puntr.co.za/teams/kruger-united)
+- [Durban City](https://puntr.co.za/teams/durban-city)
+- [TS Galaxy](https://puntr.co.za/teams/galaxy)
+- [Polokwane City](https://puntr.co.za/teams/polokwane-city)
+- [Richards Bay](https://puntr.co.za/teams/richards-bay)
 
 ## Policies
 - [Terms](https://puntr.co.za/terms)

@@ -19,7 +19,13 @@ export interface SearchHit {
 
 export interface SearchProvider {
   readonly name: string;
-  search(input: { objective: string; queries: string[]; maxResults: number }): Promise<SearchHit[]>;
+  search(input: {
+    objective: string;
+    queries: string[];
+    maxResults: number;
+    /** Only results from these domains (and their subdomains), when the provider supports it. */
+    includeDomains?: string[];
+  }): Promise<SearchHit[]>;
 }
 
 export interface ExtractProvider {
