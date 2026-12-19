@@ -17,7 +17,12 @@ export const PLANS: readonly SupportPlan[] = ["pick", "week", "month"] as const;
 
 export interface StreakProgress {
   streak: number;
+  /** This member's own target: the Puntr Pro target while Pro is active, otherwise the standard one. */
   target: number;
+  /** Wins in a row needed without Pro (migration 20261219110000; absent before it). */
+  standard_target?: number;
+  /** Wins in a row Puntr Pro members need. */
+  pro_target?: number;
   window_days: number;
   min_odds: number;
   recent: StreakMark[];
@@ -218,6 +223,18 @@ export function streakShare(p: Pick<StreakProgress, "streak" | "target">): numbe
 /** Wins still needed to unlock. */
 export function winsToGo(p: Pick<StreakProgress, "streak" | "target">): number {
   return Math.max(0, p.target - p.streak);
+}
+
+/**
+ * The Puntr Pro line on the nudge: "active" when this member already unlocks at the Pro target, "upsell" when Pro
+ * would lower their target, null when Pro makes no difference (or the database does not say yet).
+ */
+export function proUnlockLine(
+  data: Pick<MyTipsterSupport, "progress" | "is_pro">,
+): { kind: "active" | "upsell"; target: number } | null {
+  const { pro_target: pro, standard_target: standard } = data.progress;
+  if (typeof pro !== "number" || typeof standard !== "number" || pro >= standard) return null;
+  return data.is_pro ? { kind: "active", target: pro } : { kind: "upsell", target: pro };
 }
 
 /** Where the member stands, which decides the copy and the call to action on the nudge. */

@@ -98,5 +98,31 @@
     "new7": "Nuut (7 dae)",
     "empty": "Nog geen volgers nie.",
     "unavailable": "Span-volgers sal verskyn sodra die databasismigrasie toegepas is."
+  },
+  "seo": {
+    "title": "{{team}}: {{competition}}-wedstryde, punteleer en voorspellings | Puntr",
+    "titlePsl": "{{team}}: PSL-wedstryde, posisie op die punteleer en voorspellings | Puntr",
+    "descStanding": "{{team}} is nommer {{position}} in die {{competition}} met {{points}} punte uit {{played}} wedstryde.",
+    "descStandingPsl": "{{team}} is nommer {{position}} op die PSL-punteleer ({{competition}}) met {{points}} punte uit {{played}} wedstryde.",
+    "descNoTable": "{{team}} se wedstryde, uitslae en vorm in die {{competition}}.",
+    "descNext": "Volgende: {{opponent}} ({{venue}}) op {{date}}.",
+    "descTail": "Geverifieerde uitslae, onlangse vorm en gratis voorspellings op Puntr.",
+    "home": "tuis",
+    "away": "weg",
+    "imageAlt": "{{team}} se wapen",
+    "aboutTitle": "Oor {{team}} op Puntr",
+    "faq": {
+      "positionQ": "Waar is {{team}} op die {{competition}}-punteleer?",
+      "positionQPsl": "Waar is {{team}} op die PSL-punteleer?",
+      "positionA": "{{team}} is nommer {{position}} van {{teams}} in die {{competition}} met {{points}} punte uit {{played}} wedstryde ({{won}} gewen, {{drawn}} gelykop, {{lost}} verloor). Puntr se punteleer word deur PFIE nagegaan voordat dit verskyn.",
+      "nextQ": "Wanneer speel {{team}} volgende?",
+      "nextHomeA": "{{team}} ontvang {{opponent}} op {{date}} in die {{competition}}.",
+      "nextAwayA": "{{team}} besoek {{opponent}} op {{date}} in die {{competition}}.",
+      "nextNoneA": "{{team}} het geen wedstryd op Puntr in die volgende 45 dae nie. Nuwe wedstryde verskyn sodra hulle bevestig is.",
+      "competitionsQ": "In watter kompetisies speel {{team}} op Puntr?",
+      "competitionsA": "Puntr dek {{team}} in: {{competitions}}.",
+      "predictQ": "Kan ek {{team}} se wedstryde op Puntr voorspel?",
+      "predictA": "Ja. Sluit gratis by Puntr aan en plaas 'n keuse op enige {{team}}-wedstryd voor afskop. Elke keuse kry 'n tydstempel en word by afskop gesluit, sodat jou rekord nagegaan kan word. Puntr is nie 'n bookmaker nie en neem geen weddenskappe nie. Slegs 18+."
+    }
   }
 }

@@ -124,6 +124,27 @@ export function badgeSearchRequest(name: string, competition: string, sport: str
   };
 }
 
+/**
+ * The SofaScore-only search (results restricted to sofascore.com) used when the club's Wikipedia article has no usable
+ * badge, or none was found (owner, 19 Dec 2026). Several spellings, because fixture names are often short forms.
+ */
+export function sofascoreSearchRequest(name: string, competition: string, sport: string) {
+  const full = searchName(name);
+  const plain = name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+  const queries = [
+    ...new Set([
+      `${full} ${sofaSport(sport)} team`,
+      `${plain} ${competition}`,
+      `${plain} sofascore`,
+    ]),
+  ];
+  return {
+    objective: `Find the SofaScore team page (sofascore.com/${sofaSport(sport)}/team/...) for the senior men's ${sport === "soccer" ? "football club" : "team"} "${name}" in ${competition}.`,
+    queries,
+    includeDomains: ["sofascore.com"],
+  };
+}
+
 const WIKI = /^https:\/\/en\.(?:m\.)?wikipedia\.org\/wiki\/([^#?]+)$/;
 const NOT_ARTICLE = /^(File|Category|Template|Talk|Special|Help|Portal|Wikipedia|List_of)[:_]/i;
 const NOT_CLUB_TITLE = /(season|stadium|academy|reserves|_u\d\d|under-\d\d|_\d{4}[–-]\d{2})/i;
@@ -255,8 +276,11 @@ export function sofaSport(sport: string): string {
   return sport === "soccer" ? "football" : sport === "rugby" ? "rugby" : sport;
 }
 
+/** Team pages: sofascore.com/<sport>/team/<slug>/<id>, also the newer /team/<sport>/<slug>/<id> form. */
 const SOFA_TEAM =
-  /^https:\/\/(?:www\.)?sofascore\.com\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?([a-z-]+)\/team\/([a-z0-9-]+)\/(\d{1,9})\/?$/;
+  /^https:\/\/(?:www\.)?sofascore\.com\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:([a-z-]+)\/team|team\/([a-z-]+))\/([a-z0-9-]+)\/(\d{1,9})\/?$/;
+/** Short forms in fixture names that SofaScore slugs spell out. */
+const SOFA_WORD: Record<string, string> = { utd: "united", st: "saint" };
 /** Youth, women's, reserve and B sides: never the senior men's crest unless the team name says so. */
 const SOFA_VARIANT =
   /(^|-)(u\d{2}|under-\d{2}|wfc|women|ladies|ii|b|reserves|youth|academy|res)(-|$)/;
@@ -267,28 +291,39 @@ const SOFA_VARIANT =
  * women's or reserve side the name does not ask for. Ids seen on several hits (language versions) rank higher.
  */
 export function sofascoreCandidates(
-  hits: { url: string; title?: string }[],
+  hits: { url: string; title?: string; excerpt?: string }[],
   name: string,
   sport: string,
 ): number[] {
+  const expand = (w: string) => SOFA_WORD[w] ?? w;
   const words = badgeKey(name)
     .split(" ")
+    .map(expand)
     .filter((w) => w.length >= 3);
   const wantVariant = SOFA_VARIANT.test(teamSlug(name));
   const score = new Map<number, number>();
+  // The hit addresses, then team links quoted in the excerpts (match and league pages list both teams' pages).
+  const links: string[] = [];
   for (const h of hits) {
-    const m = SOFA_TEAM.exec((h.url.split(/[?#]/)[0] ?? "").toLowerCase());
-    if (!m || m[1] !== sofaSport(sport)) continue;
-    const slug = m[2]!;
+    links.push(h.url);
+    for (const match of (h.excerpt ?? "").matchAll(
+      /https:\/\/(?:www\.)?sofascore\.com\/[^\s)\]]+/g,
+    ))
+      links.push(match[0]);
+  }
+  for (const link of links) {
+    const m = SOFA_TEAM.exec((link.split(/[?#]/)[0] ?? "").toLowerCase());
+    if (!m || (m[1] ?? m[2]) !== sofaSport(sport)) continue;
+    const slug = m[3]!;
     if (SOFA_VARIANT.test(slug) !== wantVariant) continue;
-    const slugWords = new Set(badgeKey(slug.replace(/-/g, " ")).split(" "));
-    const nameWords = new Set(badgeKey(name).split(" "));
+    const slugWords = new Set(badgeKey(slug.replace(/-/g, " ")).split(" ").map(expand));
+    const nameWords = new Set(badgeKey(name).split(" ").map(expand));
     const covered =
       (words.length > 0 && words.every((w) => slugWords.has(w))) ||
       ([...slugWords].filter((w) => w.length >= 3).length > 0 &&
         [...slugWords].filter((w) => w.length >= 3).every((w) => nameWords.has(w)));
     if (!covered) continue;
-    const id = Number(m[3]);
+    const id = Number(m[4]);
     score.set(id, (score.get(id) ?? 0) + 1);
   }
   return [...score.entries()]
@@ -313,4 +348,11 @@ export function isSofascoreImageHost(url: string): boolean {
   } catch {
     return false;
   }
+}
+
+/** A SofaScore team page address pasted by an admin becomes that team's SofaScore crest image address. */
+export function sofascoreImageFromPage(url: string, sport: string): string | null {
+  const m = SOFA_TEAM.exec((url.trim().split(/[?#]/)[0] ?? "").toLowerCase());
+  if (!m || (m[1] ?? m[2]) !== sofaSport(sport)) return null;
+  return sofascoreImageUrls(Number(m[4]))[0]!;
 }

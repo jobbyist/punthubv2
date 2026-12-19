@@ -91,12 +91,17 @@ export const Route = createFileRoute("/sitemap.xml")({
         let teamEntries: SitemapEntry[] = [];
         try {
           const { fetchDirectory } = await import("@/lib/teams/directory");
-          teamEntries = (await fetchDirectory()).map((t) => ({
-            path: `/teams/${t.slug}`,
-            changefreq: "weekly",
-            priority: "0.5",
-            lastmod: today,
-          }));
+          // PSL clubs first and highest (owner, 19 Dec 2026); team pages change with every fixture and table update.
+          const { isPslTeam } = await import("@/lib/teams/seo");
+          teamEntries = (await fetchDirectory())
+            .map((t) => ({ t, psl: isPslTeam(t) }))
+            .sort((a, b) => Number(b.psl) - Number(a.psl))
+            .map(({ t, psl }) => ({
+              path: `/teams/${t.slug}`,
+              changefreq: "daily",
+              priority: psl ? "0.8" : t.standing || t.nextFixture ? "0.6" : "0.5",
+              lastmod: today,
+            }));
         } catch {
           /* sitemap still serves the static routes */
         }

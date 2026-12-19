@@ -24,11 +24,16 @@ function str(value: unknown): string {
 export function createParallelSearch(apiKey: string, overrides: Overrides = {}): SearchProvider {
   return {
     name: "parallel",
-    async search({ objective, queries, maxResults }) {
+    async search({ objective, queries, maxResults, includeDomains }) {
       const json = await postJson(
         "https://api.parallel.ai/v1/search",
         { "x-api-key": apiKey },
-        { objective, search_queries: queries, mode: "fast" },
+        {
+          objective,
+          search_queries: queries,
+          mode: "fast",
+          ...(includeDomains?.length ? { source_policy: { include_domains: includeDomains } } : {}),
+        },
         { provider: "parallel", timeoutMs: 15_000, attempts: 2, baseDelayMs: 1_000, ...overrides },
       );
       const results = isRecord(json) && Array.isArray(json["results"]) ? json["results"] : null;
@@ -264,7 +269,10 @@ export function createParallelExtract(
  * read fails or returns nothing does it use the default copy. A stale page can only fail to confirm a result, never
  * invent one, so the fallback is safe.
  */
-export function createFreshParallelExtract(apiKey: string, overrides: Overrides = {}): ExtractProvider {
+export function createFreshParallelExtract(
+  apiKey: string,
+  overrides: Overrides = {},
+): ExtractProvider {
   const fresh = createParallelExtract(apiKey, overrides, { maxAgeSeconds: 600 });
   const standard = createParallelExtract(apiKey, overrides);
   return withExtractFallback([fresh, standard]) ?? standard;

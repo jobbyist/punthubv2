@@ -8,7 +8,6 @@ import {
   Coins,
   Flag,
   Goal,
-  House,
   Info,
   LifeBuoy,
   Map,
@@ -51,9 +50,13 @@ import { usePoints } from "@/hooks/use-points";
 import { usePuntPicksPublic } from "@/hooks/use-puntpicks-public";
 import { puntPicksIsNew } from "@/lib/puntpicks";
 import { useAsync } from "@/hooks/use-async";
+import { useEffect, useState } from "react";
 import { points as formatPoints } from "@/lib/format";
 import { fetchLiveFixtures } from "@/lib/fixtures";
-import { competitions } from "@/lib/sports/competitions";
+import { competitions, type CompetitionKey } from "@/lib/sports/competitions";
+import { STANDINGS_LAUNCH_KEYS } from "@/lib/pfie/standings";
+import { STANDINGS_FEED_ONLY_KEYS } from "@/lib/pfie/standings-feed";
+import { fetchSyncStatuses, freshStandingsKeys } from "@/lib/standings-data";
 import type { RoadmapSport } from "@/lib/roadmap";
 import {
   DropdownMenu,
@@ -84,6 +87,28 @@ const featuredSports: { key: RoadmapSport; labelKey: string; icon: LucideIcon }[
   { key: "cricket", labelKey: "cricket", icon: Activity },
   { key: "combat", labelKey: "combat", icon: Swords },
 ];
+
+/** Competitions that have a league table on /tables (same list the tables page uses). */
+const LAUNCH_TABLE_KEYS: readonly CompetitionKey[] = STANDINGS_LAUNCH_KEYS;
+const FEED_TABLE_KEYS: readonly CompetitionKey[] = STANDINGS_FEED_ONLY_KEYS;
+
+/**
+ * Which competitions link to their league table. Launch tables always do. Feed-only tables do while their last
+ * refresh is recent, as on /tables; until the refresh status loads they link to the table and /tables explains.
+ * Everything else (cups, tournaments, a league with no table this season) links to its fixtures in the Matchday Hub.
+ */
+function useTableKeys(open: boolean): ReadonlySet<CompetitionKey> {
+  const [fresh, setFresh] = useState<CompetitionKey[] | null>(null);
+  const [asked, setAsked] = useState(false);
+  useEffect(() => {
+    if (!open || asked) return;
+    setAsked(true);
+    fetchSyncStatuses()
+      .then((statuses) => setFresh(freshStandingsKeys(FEED_TABLE_KEYS, statuses)))
+      .catch((e: unknown) => console.error("header table status failed", e));
+  }, [open, asked]);
+  return new Set([...LAUNCH_TABLE_KEYS, ...(fresh ?? FEED_TABLE_KEYS)]);
+}
 
 /** One account-menu row: icon, label, consistent spacing. */
 function MenuItem({
@@ -189,15 +214,18 @@ function GroupMenu({
   const puntPicksOn = usePuntPicksPublic();
   const items = group.items.filter((i) => !i.puntPicks || puntPicksOn);
   const open = items.some((i) => isActive(path, i.to));
+  const [menuOpen, setMenuOpen] = useState(false);
+  const tableKeys = useTableKeys(Boolean(group.sports) && menuOpen);
+  const tables = competitions.filter((c) => tableKeys.has(c.key));
+  const fixturesOnly = competitions.filter((c) => !tableKeys.has(c.key));
   const itemClass = "cursor-pointer rounded-lg px-3 py-2.5";
   return (
-    <DropdownMenu>
+    <DropdownMenu onOpenChange={setMenuOpen}>
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className={`inline-flex h-10 whitespace-nowrap items-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 data-[state=open]:bg-muted ${open ? "text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}
+          className={`inline-flex h-10 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg px-2.5 text-sm font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 data-[state=open]:bg-muted 2xl:px-3 ${open ? "text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}
         >
-          <group.icon className="size-4" />
           {t(`desktop.groups.${group.key}`)}
           <ChevronDown className="size-3.5 opacity-60" />
         </button>
@@ -256,18 +284,42 @@ function GroupMenu({
                 <CalendarDays className="size-4 text-muted-foreground" />
                 {t("desktop.items.competitions")}
               </DropdownMenuSubTrigger>
-              <DropdownMenuSubContent className="max-h-[70vh] w-64 overflow-y-auto rounded-xl p-2">
-                {competitions.map((competition) => (
+              <DropdownMenuSubContent className="max-h-[70vh] w-72 overflow-y-auto rounded-xl p-2">
+                <DropdownMenuLabel className="px-3 pb-1 pt-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                  {t("desktop.items.leagueTables")}
+                </DropdownMenuLabel>
+                {tables.map((competition) => (
                   <DropdownMenuItem
                     key={competition.key}
                     asChild
                     className="cursor-pointer rounded-lg px-3 py-2"
                   >
-                    <Link to="/discover" search={{ competition: competition.name }}>
+                    <Link to="/tables" search={{ league: competition.key }}>
+                      <BarChart3 className="size-4 text-muted-foreground" />
                       <span className="flex-1">{competition.name}</span>
                     </Link>
                   </DropdownMenuItem>
                 ))}
+                {fixturesOnly.length > 0 && (
+                  <>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuLabel className="px-3 pb-1 pt-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                      {t("desktop.items.fixturesOnly")}
+                    </DropdownMenuLabel>
+                    {fixturesOnly.map((competition) => (
+                      <DropdownMenuItem
+                        key={competition.key}
+                        asChild
+                        className="cursor-pointer rounded-lg px-3 py-2"
+                      >
+                        <Link to="/discover" search={{ competition: competition.name }}>
+                          <CalendarDays className="size-4 text-muted-foreground" />
+                          <span className="flex-1">{competition.name}</span>
+                        </Link>
+                      </DropdownMenuItem>
+                    ))}
+                  </>
+                )}
               </DropdownMenuSubContent>
             </DropdownMenuSub>
           </>
@@ -286,14 +338,12 @@ export function SiteHeader() {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const { data: liveFixtures } = useAsync(() => fetchLiveFixtures(1), []);
 
-  const directLinks = [
-    { key: "home", to: "/", icon: House },
-    { key: "fixtures", to: "/discover", icon: CalendarDays },
-  ] as const;
+  // Home is the logo; only the Matchday Hub sits beside the groups, so the row fits without overlapping.
+  const directLinks = [{ key: "fixtures", to: "/discover" }] as const;
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:h-[72px]">
+      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:h-[72px] xl:gap-3">
         <div className="flex min-w-0 shrink-0 items-center gap-2">
           {/* Phones and tablets: the full menu opens from here now that the dock has no More tab. */}
           <button
@@ -301,7 +351,7 @@ export function SiteHeader() {
             onClick={openMobileMenu}
             aria-label={t("header.openMenu")}
             aria-haspopup="dialog"
-            className="grid size-10 shrink-0 place-items-center rounded-lg border border-border text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
+            className="grid size-10 shrink-0 place-items-center rounded-lg border border-border text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary xl:hidden"
           >
             <Menu className="size-5" />
           </button>
@@ -310,18 +360,17 @@ export function SiteHeader() {
 
         <nav
           aria-label={t("header.desktopNavigation")}
-          className="hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex"
+          className="hidden min-w-0 flex-1 items-center justify-center-safe gap-0.5 xl:flex 2xl:gap-1"
         >
-          {directLinks.map(({ key, to, icon: Icon }) => {
+          {directLinks.map(({ key, to }) => {
             const active = isActive(path, to);
             return (
               <Link
                 key={key}
                 to={to}
                 aria-current={active ? "page" : undefined}
-                className={`inline-flex h-10 whitespace-nowrap items-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors hover:bg-muted hover:text-foreground ${active ? "text-primary" : "text-muted-foreground"}`}
+                className={`inline-flex h-10 shrink-0 whitespace-nowrap items-center gap-2 rounded-lg px-2.5 text-sm font-semibold transition-colors hover:bg-muted hover:text-foreground 2xl:px-3 ${active ? "text-primary" : "text-muted-foreground"}`}
               >
-                <Icon className="size-4" />
                 {t(`desktop.direct.${key}`)}
                 {key === "fixtures" && (liveFixtures?.length ?? 0) > 0 && (
                   <>
@@ -341,7 +390,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex min-w-0 items-center justify-end gap-2">
+        <div className="flex shrink-0 items-center justify-end gap-2">
           <SearchTrigger />
           <SiteSearch />
           <ThemeToggle />
@@ -355,7 +404,7 @@ export function SiteHeader() {
                   className="flex items-center gap-1.5 rounded-full border border-border py-1 pl-1 pr-2.5 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <UserAvatar username={profile.username} url={profile.avatar_url} />
-                  <span className="hidden max-w-[10rem] truncate sm:inline">
+                  <span className="hidden max-w-[10rem] truncate sm:inline xl:hidden 2xl:inline 2xl:max-w-[8rem]">
                     {profile.username}
                   </span>
                   <ChevronDown className="size-4 text-muted-foreground" />

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Tipster Support | Puntr",
-    "description": "Follow proven tipsters on Puntr and get their picks copied to your list the moment they post. Unlock it yourself with a 10-pick winning streak."
+    "description": "Follow proven tipsters on Puntr and get their picks copied to your list the moment they post. Unlock it yourself with a winning streak: 10 in a row, or 5 with Puntr Pro."
   },
   "title": "Tipster Support",
   "subtitle": "Back proven tipsters with PuntPoints and get their picks the moment they post. Prove yourself and others can back you.",
@@ -35,7 +35,10 @@
     "learn": "How it works",
     "markW": "Counted win",
     "markL": "Loss",
-    "markS": "Win below the minimum odds"
+    "markS": "Win below the minimum odds",
+    "proUnlock": "Puntr Pro members unlock it at {{target}} in a row.",
+    "proActive": "Puntr Pro: you unlock it at {{target}} in a row.",
+    "proCta": "See Puntr Pro"
   },
   "card": {
     "title": "Support @{{username}}",
@@ -165,7 +168,7 @@
   },
   "discover": {
     "title": "Tipsters open to supporters",
-    "empty": "No one has unlocked Tipster Support yet. Be the first: win 10 in a row.",
+    "empty": "No one has unlocked Tipster Support yet. Be the first: win 10 in a row, or 5 with Puntr Pro.",
     "winRate": "{{rate}} win rate",
     "settled": "{{count}} settled",
     "from": "from {{points}} PP",
@@ -173,12 +176,12 @@
   },
   "how": {
     "title": "How Tipster Support works",
-    "s1": "Unlock it: verify your ID and win 10 picks in a row on matches played in the last 30 days. One pick per match counts, and wins below the minimum odds don't.",
+    "s1": "Unlock it: verify your ID and win 10 picks in a row (5 with Puntr Pro) on matches played in the last 30 days. One pick per match counts, and wins below the minimum odds don't.",
     "s2": "Set your offer: a price per copied pick, a weekly price, a monthly price, or any mix.",
     "s3": "Members back you with PuntPoints. Each new pick you post is copied to their list with an alert, plus any supporters-only note.",
     "s4": "Payments are held, never trusted. Per-pick payments release when the pick settles and are refunded if it is void. Weekly and monthly payments go to the tipster once a pick from that period settles, and are refunded in full if none does.",
     "proTitle": "Free for everyone, better with Pro",
-    "pro": "Any verified member can unlock Tipster Support and back tipsters. Puntr Pro members can back up to {{limitPro}} tipsters at once (free members {{limitFree}}) and keep 100% of support as tipsters ({{feeFree}}% platform fee on the free plan).",
+    "pro": "Any verified member can unlock Tipster Support and back tipsters. Puntr Pro members unlock it at 5 wins in a row instead of 10, can back up to {{limitPro}} tipsters at once (free members {{limitFree}}) and keep 100% of support as tipsters ({{feeFree}}% platform fee on the free plan).",
     "safeTitle": "Built to stay fair",
     "safe": "Picks stay public and permanent. Copied picks never count on the supporter's own record. Accounts must be 14 days old, PuntPoints are never cash, and there is a monthly cap on what you can put towards Tipster Support."
   },
