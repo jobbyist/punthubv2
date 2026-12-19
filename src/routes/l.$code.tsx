@@ -1,9 +1,10 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { EmptyState } from "@/components/empty-state";
+import { ReferralOfferCard } from "@/components/growth/referral-offer-card";
 import { AppShell } from "@/components/layout/app-shell";
 import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
@@ -17,8 +18,13 @@ import {
   LEAGUE_CODE,
   type LeaguePreview,
 } from "@/lib/leagues-data";
+import { forgetRef, rememberRef, storedRef } from "@/lib/ref-store";
 
 export const Route = createFileRoute("/l/$code")({
+  validateSearch: (search: Record<string, unknown>): { ref?: string } => {
+    const ref = typeof search["ref"] === "string" ? search["ref"].trim().slice(0, 32) : "";
+    return /^[A-Za-z0-9_-]{4,32}$/.test(ref) ? { ref } : {};
+  },
   loader: async ({ params }) => {
     const code = params.code.toUpperCase();
     if (!LEAGUE_CODE.test(code)) throw notFound();
@@ -69,11 +75,18 @@ function Invite() {
   const { user } = useSession();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
+  const { ref } = Route.useSearch();
+
+  // A member's personal link carries their referral code: keep it through sign-up so the join credits them.
+  useEffect(() => {
+    if (ref) rememberRef(ref);
+  }, [ref]);
 
   async function join() {
     setBusy(true);
     try {
-      const id = await joinLeague(code);
+      const id = await joinLeague(code, ref ?? storedRef());
+      forgetRef();
       trackEvent("league_joined", { via: "invite_link" });
       void navigate({ to: "/leagues/$leagueId", params: { leagueId: id } });
     } catch (err) {
@@ -111,6 +124,7 @@ function Invite() {
           )}
         </div>
       </section>
+      <ReferralOfferCard leagueCode={code} className="mx-auto mt-6 max-w-xl" />
       <RgNotice variant="compact" className="mt-8" />
     </AppShell>
   );

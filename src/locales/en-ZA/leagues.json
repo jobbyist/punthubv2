@@ -171,5 +171,35 @@
     "accuracy": "{{pct}}% accurate",
     "you": "You are #{{rank}} · {{points}} pts",
     "empty": "Nobody has ranked yet. Make 3 settled picks to appear here."
+  },
+  "offer": {
+    "kicker": "Festive League offer",
+    "title": "Refer 3 friends and unlock festive rewards",
+    "body": "Get {{target}} friends to join the Festive League through your link by {{ends}} and unlock a {{voucher}} voucher (OTT, Takealot or Mr D) plus {{months}} months of Puntr Pro, free.",
+    "progress": "{{count}} of {{target}} friends joined",
+    "progressLabel": "Friends who joined through your link",
+    "friends": "Counted so far: {{names}}",
+    "left_one": "{{count}} more friend to go. Share your personal link: only this link credits you.",
+    "left_other": "{{count}} more friends to go. Share your personal link: only this link credits you.",
+    "copy": "Copy my link",
+    "copied": "Your personal link is copied",
+    "whatsapp": "Share on WhatsApp",
+    "linkNote": "Friends count when they join the Festive League through this link, or sign up with your referral link and then join.",
+    "closed": "The offer closed before 3 friends joined. Thanks for spreading the word.",
+    "unlocked": "You've unlocked your rewards.",
+    "choose": "Pick your {{voucher}} voucher:",
+    "chosen": "You picked {{brand}}. You can change it until we send your code.",
+    "choiceSaved": "{{brand}} it is. We'll send your code after we check your referrals.",
+    "choiceError": "We couldn't save your choice. Please try again.",
+    "rewardDay": "We check every referral. Your voucher code and {{months}} months of Puntr Pro arrive on or before {{date}}.",
+    "proOn": "Puntr Pro is on until {{date}}.",
+    "sent": "Your {{brand}} voucher code:",
+    "rejected": "We couldn't verify enough referrals for this offer. If you think that's wrong, contact support@puntr.co.za.",
+    "terms": "One reward per member. Friends must be new to the Festive League, 18+, and still in the league when we check. Vouchers and Puntr Pro have no cash value. Puntr never takes bets.",
+    "voucher": {
+      "ott": "OTT",
+      "takealot": "Takealot",
+      "mrd": "Mr D"
+    }
   }
 }

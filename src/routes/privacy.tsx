@@ -214,7 +214,7 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Invites",
-    "A referral code that links a new member to the member who invited them, and whether the new member has posted a first pick",
+    "A referral code that links a new member to the member who invited them, and whether the new member has posted a first pick. When you join a league through a member's personal link, which member's link you used. If you take part in a referral offer: the friends credited to you (their usernames and join dates, which staff check), the voucher you picked, and the voucher code we send you",
     "Your request (using an invite link)",
     "While your account is open",
   ],
@@ -292,8 +292,8 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 18 December 2026 (version 2026-12-18-signup-attribution;
-          live alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
+          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-referral-offer; live
+          alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
         </p>
 
         <section>

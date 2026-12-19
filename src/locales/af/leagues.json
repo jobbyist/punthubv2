@@ -171,5 +171,35 @@
     "accuracy": "{{pct}}% akkuraat",
     "you": "Jy is #{{rank}} · {{points}} pte",
     "empty": "Niemand is nog gerangskik nie. Maak 3 afgehandelde voorspellings om hier te verskyn."
+  },
+  "offer": {
+    "kicker": "Feesliga-aanbod",
+    "title": "Verwys 3 vriende en ontsluit feesbelonings",
+    "body": "Kry {{target}} vriende om teen {{ends}} deur jou skakel by die Feesliga aan te sluit en ontsluit 'n {{voucher}}-koopbewys (OTT, Takealot of Mr D) plus {{months}} maande Puntr Pro, gratis.",
+    "progress": "{{count}} van {{target}} vriende het aangesluit",
+    "progressLabel": "Vriende wat deur jou skakel aangesluit het",
+    "friends": "Tot dusver getel: {{names}}",
+    "left_one": "Nog {{count}} vriend oor. Deel jou persoonlike skakel: net hierdie skakel tel vir jou.",
+    "left_other": "Nog {{count}} vriende oor. Deel jou persoonlike skakel: net hierdie skakel tel vir jou.",
+    "copy": "Kopieer my skakel",
+    "copied": "Jou persoonlike skakel is gekopieer",
+    "whatsapp": "Deel op WhatsApp",
+    "linkNote": "Vriende tel wanneer hulle deur hierdie skakel by die Feesliga aansluit, of met jou verwysingskakel registreer en dan aansluit.",
+    "closed": "Die aanbod het gesluit voordat 3 vriende aangesluit het. Dankie dat jy die woord versprei het.",
+    "unlocked": "Jy het jou belonings ontsluit.",
+    "choose": "Kies jou {{voucher}}-koopbewys:",
+    "chosen": "Jy het {{brand}} gekies. Jy kan dit verander totdat ons jou kode stuur.",
+    "choiceSaved": "{{brand}} dit is. Ons stuur jou kode nadat ons jou verwysings nagegaan het.",
+    "choiceError": "Ons kon nie jou keuse stoor nie. Probeer asseblief weer.",
+    "rewardDay": "Ons gaan elke verwysing na. Jou koopbewyskode en {{months}} maande Puntr Pro kom op of voor {{date}}.",
+    "proOn": "Puntr Pro is aan tot {{date}}.",
+    "sent": "Jou {{brand}}-koopbewyskode:",
+    "rejected": "Ons kon nie genoeg verwysings vir hierdie aanbod bevestig nie. As jy dink dis verkeerd, kontak support@puntr.co.za.",
+    "terms": "Een beloning per lid. Vriende moet nuut in die Feesliga wees, 18+, en nog in die liga wees wanneer ons nagaan. Koopbewyse en Puntr Pro het geen kontantwaarde nie. Puntr neem nooit weddenskappe nie.",
+    "voucher": {
+      "ott": "OTT",
+      "takealot": "Takealot",
+      "mrd": "Mr D"
+    }
   }
 }

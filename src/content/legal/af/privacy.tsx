@@ -191,7 +191,7 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Uitnodigings",
-    "'n Verwysingskode wat 'n nuwe lid koppel aan die lid wat hulle uitgenooi het, en of die nuwe lid 'n eerste keuse geplaas het",
+    "'n Verwysingskode wat 'n nuwe lid koppel aan die lid wat hulle uitgenooi het, en of die nuwe lid 'n eerste keuse geplaas het. Wanneer jy deur 'n lid se persoonlike skakel by 'n liga aansluit, wie se skakel jy gebruik het. As jy aan 'n verwysingsaanbod deelneem: die vriende wat aan jou toegeskryf word (hul gebruikersname en aansluitdatums, wat personeel nagaan), die koopbewys wat jy gekies het, en die koopbewyskode wat ons jou stuur",
     "Jou versoek (deur 'n uitnodigingskakel te gebruik)",
     "Terwyl jou rekening oop is",
   ],
@@ -256,7 +256,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 18 Desember 2026 (weergawe 2026-12-18-signup-attribution).
+          <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-referral-offer).
           Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 

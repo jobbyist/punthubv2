@@ -137,11 +137,15 @@ export async function createLeague(name: string, season: LeagueSeason): Promise<
   return (data as unknown as { id: string }).id;
 }
 
-/** Joins with the campaign tags this tab remembers (public ad tags only), so the invite can be counted. */
-export async function joinLeague(code: string): Promise<string> {
+/**
+ * Joins with the campaign tags this tab remembers (public ad tags only), so the invite can be counted. `ref` is the
+ * referral code from a member's personal link, so the league can credit them (it identifies no one).
+ */
+export async function joinLeague(code: string, ref?: string | null): Promise<string> {
   const { data, error } = await supabase.rpc("join_league", {
     p_code: code,
     p_utm: currentUtm(),
+    ...(ref ? { p_ref: ref } : {}),
   });
   if (error) throw error;
   return data as string;

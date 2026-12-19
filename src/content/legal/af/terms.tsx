@@ -24,7 +24,7 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-tipster-pro-5).
+            <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-referral-offer).
             Konsep wat op hersiening deur 'n prokureur wag.
           </p>
 
@@ -386,6 +386,20 @@ export function TermsAf() {
               mylpaalbonusse vir verskeie kwalifiserende uitnodigings gee. Puntr betaal geen kontant
               of kommissie vir uitnodigings nie. Uitnodigings wat deur bedrog, gemorspos of vals
               rekeninge geskep is, kan gekanselleer en die rekeninge opgeskort word.
+            </p>
+            <p className={P}>
+              Van tyd tot tyd kan ons geselekteerde lede na 'n verwysingsaanbod met sy eie datums,
+              teiken en beloning nooi, waaroor ons daardie lede direk inlig. Vir die Feesliga-aanbod
+              (19 tot 21 Desember 2026) kan 'n genooide lid wat binne daardie datums 3 vriende kry
+              om deur hul persoonlike skakel by die Feesliga aan te sluit, of met hul
+              verwysingskakel te registreer en dan aan te sluit, 'n R50 OTT-, Takealot- of Mr
+              D-koopbewys kies en kry hulle 3 maande Puntr Pro op of voor 24 Desember 2026. 'n
+              Vriend tel een keer, moet nuut in die Feesliga wees, 18 of ouer wees, 'n bevestigde
+              e-pos hê en nog in die liga wees wanneer ons nagaan. Een beloning per lid. Ons gaan
+              elke verwysing na voordat 'n koopbewys gestuur word en kan 'n beloning weier vir vals,
+              dubbele of eie rekeninge. Koopbewyse word volgens die uitreiker se eie voorwaardes
+              gebruik; nóg die koopbewys nóg Puntr Pro kan vir kontant omgeruil word. Puntr Pro wat
+              so gegee word, eindig vanself en word nooit gehef nie.
             </p>
           </section>
 
