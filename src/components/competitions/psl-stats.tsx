@@ -350,13 +350,13 @@ export function PslChampions() {
               <span className="flex items-center gap-1.5">
                 <span
                   className="h-3 bg-primary"
-                  style={{ width: `${(c.titles / max) * 100}%` }}
+                  style={{ width: `${(c.titles / max) * 70}%` }}
                   aria-hidden="true"
                 />
-                <span className="tnum font-bold">
+                <span className="tnum whitespace-nowrap font-bold">
                   {t("pslStats.champions.titles", { count: c.titles })}
                 </span>
-                <span className="text-[10px] text-muted-foreground">
+                <span className="whitespace-nowrap text-[10px] text-muted-foreground">
                   {t("pslStats.champions.last", { season: c.last })}
                 </span>
               </span>
