@@ -175,10 +175,16 @@ export function slugFor(title: string, isoDate: string): string {
   const base = normalise(title)
     .normalize("NFKD")
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 70)
-    .replace(/-+$/g, "");
-  return `${base || "article"}-${isoDate}`;
+    .replace(/^-+|-+$/g, "");
+  // Short, readable URLs (SEO audit, 19 Dec 2026): at most 60 characters, cut between words, never mid-word.
+  const words = base.split("-");
+  let short = "";
+  for (const w of words) {
+    const next = short ? `${short}-${w}` : w;
+    if (next.length > 60) break;
+    short = next;
+  }
+  return `${short || base.slice(0, 60).replace(/-+$/g, "") || "article"}-${isoDate}`;
 }
 
 function syllables(word: string): number {

@@ -825,7 +825,20 @@
     "publishCriticalConfirm_one": "This article failed {{count}} critical check. Publishing it puts unchecked claims on the site. Publish anyway?",
     "publishCriticalConfirm_other": "This article failed {{count}} critical checks. Publishing it puts unchecked claims on the site. Publish anyway?",
     "publishOnSchedule": "Always publish the scheduled article, even if it fails checks (you get an email at admin@puntr.co.za to review it)",
-    "publishOnScheduleNeedsAuto": "Needs \"Publish automatically\" switched on. While that is off, nothing is published without you."
+    "publishOnScheduleNeedsAuto": "Needs \"Publish automatically\" switched on. While that is off, nothing is published without you.",
+    "seo": {
+      "title": "Search checks",
+      "ok": "Ready for search: title, description, length, headings, images, links and tags all pass.",
+      "title_long": "Title is {{value}} characters. Search results show about 60, so add a shorter SEO title.",
+      "seo_title_missing": "No SEO title. Search results will use the headline.",
+      "description_short": "Search description is {{value}} characters. Write 70 to 160 so search results show a full summary.",
+      "description_long": "Search description is {{value}} characters. Search results cut it after about 160.",
+      "thin": "Only {{value}} words. Articles under 200 words are kept out of search results until they are longer.",
+      "no_headings": "No section headings (lines starting \"## \"). Headings help readers and search engines.",
+      "no_images": "No images between sections. Add one per section (owner rule).",
+      "no_internal_links": "No links to other Puntr pages. Name a team or league, or add a [link](/path).",
+      "few_tags": "{{value}} tags. Add 2 to 6 so related articles and search keywords work."
+    }
   },
   "notify": {
     "title": "Send an in-app notification",

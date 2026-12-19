@@ -10,6 +10,7 @@ Disallow: /practice
 Disallow: /unsubscribe
 Disallow: /dev
 Disallow: /api/
+Allow: /api/newsroom-cover/
 
 # Search engines and AI answer engines may read the public pages (news, roadmap, guides, legal pages).
 User-agent: Googlebot
@@ -43,3 +44,4 @@ User-agent: WhatsApp
 Allow: /
 
 Sitemap: https://puntr.co.za/sitemap.xml
+Sitemap: https://puntr.co.za/news-sitemap.xml
