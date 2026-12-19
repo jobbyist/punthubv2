@@ -176,13 +176,17 @@ interface Tally {
 
 /**
  * Checks a feed table against the last published table and Puntr's verified results (see the file comment).
- * `matches` are deduplicated verified results of the competition, any age.
+ * `matches` are deduplicated verified results of the competition, any age. `previousAt` is when the last
+ * table was published: only matches kicked off after it can explain a change, so an older match never
+ * stands in for one Puntr is missing. A club whose new matches Puntr doesn't all hold is unconfirmed,
+ * not a disagreement.
  */
 export function crossCheckFeedTable(input: {
   feed: StandingRow[];
   previous: StandingRow[];
   matches: CompletedMatchEvidence[];
   knownTeams?: readonly string[];
+  previousAt?: string | null;
 }): FeedCheck {
   const known = input.knownTeams ?? [];
   const identity = (name: string) => {
@@ -205,14 +209,18 @@ export function crossCheckFeedTable(input: {
     };
   }
   const previous = new Map(input.previous.map((row) => [identity(row.team), row]));
+  const when = (m: CompletedMatchEvidence) => m.kickoffAt ?? `${m.matchDate}T12:00:00.000Z`;
+  const after = input.previousAt ? Date.parse(input.previousAt) : Number.NaN;
+  const sinceTable = Number.isFinite(after)
+    ? input.matches.filter((m) => Date.parse(when(m)) > after)
+    : input.matches;
   const byTeam = new Map<string, CompletedMatchEvidence[]>();
-  for (const match of input.matches) {
+  for (const match of sinceTable) {
     for (const side of [match.home, match.away]) {
       const key = identity(side);
       byTeam.set(key, [...(byTeam.get(key) ?? []), match]);
     }
   }
-  const when = (m: CompletedMatchEvidence) => m.kickoffAt ?? `${m.matchDate}T12:00:00.000Z`;
   let changed = 0;
   let confirmed = 0;
   const unconfirmed: string[] = [];

@@ -201,6 +201,32 @@ describe("feed table check against Puntr's verified results", () => {
     });
     expect(crossCheckFeedTable({ feed, previous, matches: matches.slice(0, 1) }).ok).toBe(true);
   });
+
+  it("counts only matches after the last table, so a missing result is unconfirmed, not a disagreement", () => {
+    // Celtic's new match (a 1-3 loss) is not in Puntr yet; its older 0-0 draw must not stand in for it.
+    const older = [
+      match("Hearts", "Hibernian", 2, 1, "2026-12-13T15:00:00Z"),
+      match("Celtic", "Rangers", 0, 0, "2026-11-29T15:00:00Z"),
+    ];
+    const feed = [
+      row("Hearts", 1, [17, 12, 3, 2, 33, 14, 39]),
+      row("Celtic", 2, [17, 11, 2, 4, 36, 18, 35]),
+    ];
+    expect(crossCheckFeedTable({ feed, previous, matches: older }).reason).toMatch(/results_disagree_Celtic/);
+    expect(
+      crossCheckFeedTable({ feed, previous, matches: older, previousAt: "2026-12-01T02:00:00+00:00" }),
+    ).toMatchObject({ ok: true, changed: 2, confirmed: 1, unconfirmed: ["Celtic"] });
+  });
+
+  it("still refuses a disagreement after the last table", () => {
+    const feed = [
+      row("Hearts", 1, [17, 11, 4, 2, 32, 14, 37]),
+      row("Celtic", 2, [17, 11, 3, 3, 36, 16, 36]),
+    ];
+    const check = crossCheckFeedTable({ feed, previous, matches, previousAt: "2026-12-01T02:00:00Z" });
+    expect(check.ok).toBe(false);
+    expect(check.reason).toMatch(/results_disagree_Hearts/);
+  });
 });
 
 describe("standings job with the feed", () => {
