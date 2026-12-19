@@ -94,10 +94,13 @@ export interface BuiltEmailInput {
 
 const IMAGE_PARAGRAPH = /^!\[([^\]\n]*)\]\(([^)\s]+)\)$/;
 
-/** A paragraph that is only `![alt](/newsroom/x.png)`, with a puntr.co.za path: an image between paragraphs. */
+/** A paragraph that is only `![alt](/newsroom/x.png)`, with a puntr.co.za PNG or JPEG path: an image between paragraphs. */
 export function imageParagraph(t: string): { src: string; alt: string } | null {
   const m = IMAGE_PARAGRAPH.exec(t.trim());
-  return m && isSameOriginImage(m[2]!) ? { src: `${SITE}${m[2]}`, alt: m[1]!.trim() } : null;
+  // PNG and JPEG only: Outlook shows WebP as a broken image.
+  return m && isSameOriginImage(m[2]!) && /\.(png|jpe?g)$/i.test(m[2]!)
+    ? { src: `${SITE}${m[2]}`, alt: m[1]!.trim() }
+    : null;
 }
 
 /**
