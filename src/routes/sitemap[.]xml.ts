@@ -14,6 +14,17 @@ interface SitemapEntry {
   changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   priority?: string;
   lastmod?: string;
+  /** Pictures on the page (image sitemap extension), absolute URLs. */
+  images?: { loc: string; title?: string }[];
+}
+
+function xmlEscape(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
 }
 
 function staticEntries(today: string): SitemapEntry[] {
@@ -76,13 +87,30 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         let articleEntries: SitemapEntry[] = [];
         try {
-          const { fetchPublished } = await import("@/lib/newsroom");
-          articleEntries = (await fetchPublished({ limit: 500 })).map((a) => ({
-            path: `/newsroom/${a.slug}`,
-            changefreq: "monthly",
-            priority: "0.6",
-            lastmod: a.published_at.slice(0, 10),
-          }));
+          const { fetchPublishedFeed, shareImage } = await import("@/lib/newsroom");
+          const { absoluteUrl, isThin } = await import("@/lib/newsroom-seo");
+          const { stripInline } = await import("@/lib/newsroom-inline");
+          // Thin articles carry noindex, so they stay out of the sitemap; lastmod follows the last edit.
+          articleEntries = (await fetchPublishedFeed(500))
+            .filter((a) => !isThin(a.body))
+            .map((a) => {
+              const title = stripInline(a.title);
+              const cover = absoluteUrl(a.cover_image_url || `/api/newsroom-cover/${a.slug}`);
+              const inline = [...a.body.matchAll(/^!\[([^\]\n]*)\]\((\/[^)\s]+)\)$/gm)].map(
+                (m) => ({
+                  loc: absoluteUrl(m[2]!),
+                  title: m[1] || title,
+                }),
+              );
+              const images = [{ loc: shareImage(a), title }, { loc: cover, title }, ...inline];
+              return {
+                path: `/newsroom/${a.slug}`,
+                changefreq: "weekly" as const,
+                priority: "0.6",
+                lastmod: (a.updated_at ?? a.published_at).slice(0, 10),
+                images: images.filter((img, i) => images.findIndex((x) => x.loc === img.loc) === i),
+              };
+            });
         } catch {
           /* sitemap still serves the static routes */
         }
@@ -135,10 +163,20 @@ export const Route = createFileRoute("/sitemap.xml")({
         ].map((e) =>
           [
             `  <url>`,
-            `    <loc>${BASE_URL}${e.path}</loc>`,
+            `    <loc>${xmlEscape(BASE_URL + e.path)}</loc>`,
             e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
+            ...(e.images ?? []).map((img) =>
+              [
+                `    <image:image>`,
+                `      <image:loc>${xmlEscape(img.loc)}</image:loc>`,
+                img.title ? `      <image:title>${xmlEscape(img.title)}</image:title>` : null,
+                `    </image:image>`,
+              ]
+                .filter(Boolean)
+                .join("\n"),
+            ),
             `  </url>`,
           ]
             .filter(Boolean)
@@ -147,7 +185,7 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         const xml = [
           `<?xml version="1.0" encoding="UTF-8"?>`,
-          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">`,
+          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">`,
           ...urls,
           `</urlset>`,
         ].join("\n");

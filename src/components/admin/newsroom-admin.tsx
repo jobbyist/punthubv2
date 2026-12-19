@@ -19,6 +19,9 @@ import {
   type DeskData,
 } from "@/lib/newsroom-admin.functions";
 import { NEWSROOM_CATEGORIES } from "@/lib/newsroom";
+import { parseArticleBody } from "@/lib/newsroom-layout";
+import { fetchLinkTargets } from "@/lib/newsroom-links";
+import { seoChecks } from "@/lib/newsroom-seo";
 import { sastDate } from "@/lib/sast";
 
 const panel = "card-surface p-5";
@@ -389,6 +392,15 @@ function ArticleRow({
             </div>
           )}
 
+          <SeoChecklist
+            title={edit.title}
+            excerpt={edit.excerpt}
+            body={edit.body}
+            seoTitle={edit.seoTitle}
+            seoDescription={edit.seoDescription}
+            tags={a.tags}
+          />
+
           <div className="space-y-2">
             <Input
               value={edit.title}
@@ -661,5 +673,49 @@ function ProjectUpdates({
         </ul>
       )}
     </section>
+  );
+}
+
+/** Search checks for the article as it is being edited (same rules the public page and sitemap follow). */
+function SeoChecklist(p: {
+  title: string;
+  excerpt: string;
+  body: string;
+  seoTitle: string;
+  seoDescription: string;
+  tags: string[];
+}) {
+  const { t } = useTranslation("admin");
+  const targets = useAsync(() => fetchLinkTargets().catch(() => []), []);
+  const checks = seoChecks(
+    {
+      title: p.title,
+      excerpt: p.excerpt,
+      body: p.body,
+      seo_title: p.seoTitle || null,
+      seo_description: p.seoDescription || null,
+      tags: p.tags,
+    },
+    parseArticleBody(p.body),
+    targets.data ?? [],
+  );
+  return (
+    <div>
+      <h3 className="font-semibold">{t("desk.seo.title")}</h3>
+      {checks.length === 0 ? (
+        <p className="mt-1 text-primary">{t("desk.seo.ok")}</p>
+      ) : (
+        <ul className="mt-1 space-y-1">
+          {checks.map((c) => (
+            <li
+              key={c.code}
+              className={c.level === "fix" ? "text-destructive" : "text-muted-foreground"}
+            >
+              {c.level === "fix" ? "■" : "□"} {t(`desk.seo.${c.code}`, { value: c.value ?? 0 })}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
