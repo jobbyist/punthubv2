@@ -49,7 +49,7 @@ async function safe<T>(label: string, run: () => PromiseLike<T>, fallback: T): P
 }
 
 export async function fetchSoccerCoverage(now = new Date()): Promise<SoccerCoverageLive> {
-  const list = soccerCoverage();
+  const list = soccerCoverage(now.getTime());
   const byName = new Map(list.map((c) => [c.name, c.key]));
   const to = new Date(now.getTime() + 14 * 86_400_000).toISOString();
 
