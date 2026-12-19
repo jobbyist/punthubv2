@@ -85,6 +85,33 @@ export function saDayKey(input: Date | string | number): string {
   return `${p.year}-${String(p.month).padStart(2, "0")}-${String(p.day).padStart(2, "0")}`;
 }
 
+const MONTHS_LONG = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+/**
+ * "26 Dec" (short) or "26 December" (long), the calendar day in Africa/Johannesburg. Use it for campaign dates:
+ * the browser's own time zone shows a midnight-SAST start as the day before for anyone outside SAST.
+ */
+export function formatDayMonth(
+  input: Date | string | number,
+  style: "short" | "long" = "short",
+): string {
+  const p = parts(new Date(input));
+  return `${p.day} ${(style === "long" ? MONTHS_LONG : MONTHS)[p.month - 1]}`;
+}
+
 /** "Sat 21 Nov" in Africa/Johannesburg (no year), for compact pills. */
 export function formatShortDay(input: Date | string | number): string {
   const p = parts(new Date(input));

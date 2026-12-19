@@ -17,7 +17,7 @@ import {
   type FestiveCampaign,
 } from "@/lib/festive-campaign";
 import { getMemberSignals } from "@/lib/member-signals.functions";
-import { money } from "@/lib/format";
+import { formatDayMonth, money } from "@/lib/format";
 import { logPopupEvent } from "@/lib/popup-settings";
 
 const KEY = "festive_league";
@@ -84,12 +84,8 @@ export function FestiveLeaguePopup() {
 
   if (!campaign) return null;
   const range = {
-    from: campaign.starts_at
-      ? new Date(campaign.starts_at).toLocaleDateString("en-ZA", { day: "numeric", month: "long" })
-      : "",
-    to: campaign.ends_at
-      ? new Date(campaign.ends_at).toLocaleDateString("en-ZA", { day: "numeric", month: "long" })
-      : "",
+    from: campaign.starts_at ? formatDayMonth(campaign.starts_at, "long") : "",
+    to: campaign.ends_at ? formatDayMonth(campaign.ends_at, "long") : "",
   };
   return (
     <Dialog open={open} onOpenChange={(o) => !o && close("dismissed")}>
