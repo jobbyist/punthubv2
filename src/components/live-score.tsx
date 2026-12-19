@@ -266,16 +266,32 @@ export function LiveNowStrip({ className }: { className?: string }) {
   }, [shown, viewed, items.length]);
   if (items.length === 0) return null;
   return (
-    <section aria-label={t("liveScore.strip.title")} className={cn("card-surface p-4", className)}>
+    <section
+      aria-label={t("liveScore.strip.title")}
+      className={cn(
+        "card-surface relative overflow-hidden border-primary/30 p-4 shadow-[0_18px_45px_-32px_rgba(22,163,74,0.55)]",
+        className,
+      )}
+    >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-primary/0 via-primary to-primary/0"
+      />
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 text-sm font-bold">
-          <span className="puntr-blink size-1.5 rounded-full bg-primary" aria-hidden="true" />
+          <span className="relative flex size-2" aria-hidden="true">
+            <span className="absolute inline-flex size-full rounded-full bg-primary opacity-60 motion-safe:animate-ping" />
+            <span className="relative inline-flex size-2 rounded-full bg-primary" />
+          </span>
           {t("liveScore.strip.title")}
+          <span className="rounded-full bg-primary px-1.5 text-[10px] font-bold text-primary-foreground tnum">
+            {items.length}
+          </span>
           <LiveScoreLabel />
         </h2>
         <Link
           to="/live-scores"
-          className="text-xs font-medium text-primary"
+          className="text-xs font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           onClick={() =>
             trackEvent("live_score_strip_clicked", { surface: "home_strip", cta: "all" })
           }
@@ -283,26 +299,41 @@ export function LiveNowStrip({ className }: { className?: string }) {
           {t("liveScore.strip.all")}
         </Link>
       </div>
-      <ul className="mt-3 flex gap-3 overflow-x-auto pb-1">
+      <ul className="-mx-1 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-1 [scrollbar-width:thin]">
         {items.map(({ fixture, row }) => (
-          <li key={fixture.id} className="shrink-0">
+          <li key={fixture.id} className="shrink-0 snap-start">
             <Link
               to="/match/$fixtureId"
               params={{ fixtureId: fixture.id }}
-              className="block min-w-48 border border-border p-3 hover:border-primary focus-visible:outline-offset-2"
+              className="block w-56 rounded-xl border border-border bg-card p-3 transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               onClick={() =>
                 trackEvent("live_score_strip_clicked", { surface: "home_strip", cta: "match" })
               }
             >
-              <span className="block text-[10px] uppercase tracking-wide text-muted-foreground">
-                {fixture.competition}
+              <span className="flex items-center justify-between gap-2">
+                <span className="truncate text-[10px] uppercase tracking-wide text-muted-foreground">
+                  {fixture.competition}
+                </span>
+                <span className="shrink-0 rounded-full bg-primary-soft px-1.5 py-0.5 text-[10px] font-bold text-primary tnum">
+                  {stateText(row.state, row.minute) ?? t("liveScore.strip.title")}
+                </span>
               </span>
-              <span className="mt-1 block text-sm font-semibold">
-                {fixture.home} <span className="tnum text-primary">{scoreText(row)}</span>{" "}
-                {fixture.away}
+              <span
+                className="mt-2 grid grid-cols-[minmax(0,1fr)_auto] gap-x-2 gap-y-0.5 text-sm font-semibold"
+                aria-hidden="true"
+              >
+                <span className="truncate">{fixture.home}</span>
+                <span className="text-right tnum text-primary">{row.home_score}</span>
+                <span className="truncate">{fixture.away}</span>
+                <span className="text-right tnum text-primary">{row.away_score}</span>
               </span>
-              <span className="block text-xs text-muted-foreground">
-                {stateText(row.state, row.minute)}
+              <span className="sr-only">
+                {t("liveScore.ariaScore", {
+                  home: fixture.home,
+                  away: fixture.away,
+                  homeScore: row.home_score,
+                  awayScore: row.away_score,
+                })}
               </span>
             </Link>
           </li>
