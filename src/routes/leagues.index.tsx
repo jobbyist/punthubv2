@@ -9,6 +9,7 @@ import { GiveawayHowItWorks } from "@/components/growth/giveaway-how-it-works";
 import { MiniLeaguesPromo } from "@/components/growth/mini-leagues-promo";
 
 import { EmptyState } from "@/components/empty-state";
+import { BringPoolButton } from "@/components/leagues/bring-pool";
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
 import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
@@ -44,6 +45,7 @@ export const Route = createFileRoute("/leagues/")({
 
 function LeaguesHub() {
   const { t } = useTranslation("leagues");
+  const { t: tp } = useTranslation("pools");
   const { user, loading } = useSession();
   const navigate = useNavigate();
   const [leagues, setLeagues] = useState<LeagueSummary[] | null>(null);
@@ -92,6 +94,19 @@ function LeaguesHub() {
       <MiniLeaguesPromo variant="page" />
       <GiveawayHowItWorks />
       <PslSeasonLeagueCard placement="leagues" showTable={false} className="mb-8" />
+
+      <section
+        className="card-surface mb-8 flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6"
+        aria-labelledby="bring-pool-hub"
+      >
+        <div className="max-w-xl">
+          <h2 id="bring-pool-hub" className="text-lg">
+            {tp("hub.title")}
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">{tp("hub.body")}</p>
+        </div>
+        <BringPoolButton surface="leagues_hub" />
+      </section>
 
       <section className="card-surface mb-8 p-5 sm:p-6" aria-labelledby="league-how">
         <h2 id="league-how" className="text-lg">
@@ -207,6 +222,14 @@ function LeaguesHub() {
             <p className="mt-3 text-xs text-muted-foreground">
               {t("create.limit", { count: MAX_LEAGUES_PER_MEMBER })}
             </p>
+            <BringPoolButton
+              surface="leagues_create"
+              variant="link"
+              size="sm"
+              className="mt-2 h-auto whitespace-normal px-0 text-left text-xs"
+            >
+              {tp("hub.link")}
+            </BringPoolButton>
           </form>
         </div>
       )}

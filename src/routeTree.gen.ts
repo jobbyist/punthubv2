@@ -32,6 +32,7 @@ import { Route as LeaderboardsRouteImport } from './routes/leaderboards'
 import { Route as LiveScoresRouteImport } from './routes/live-scores'
 import { Route as NoPuntIntendedRouteImport } from './routes/no-punt-intended'
 import { Route as PartnerRouteImport } from './routes/partner'
+import { Route as PoolsRouteImport } from './routes/pools'
 import { Route as PracticeRouteImport } from './routes/practice'
 import { Route as PredictionsRouteImport } from './routes/predictions'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -248,6 +249,11 @@ const NoPuntIntendedRoute = NoPuntIntendedRouteImport.update({
 const PartnerRoute = PartnerRouteImport.update({
   id: '/partner',
   path: '/partner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoolsRoute = PoolsRouteImport.update({
+  id: '/pools',
+  path: '/pools',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PracticeRoute = PracticeRouteImport.update({
@@ -795,6 +801,7 @@ export interface FileRoutesByFullPath {
   '/live-scores': typeof LiveScoresRoute
   '/no-punt-intended': typeof NoPuntIntendedRoute
   '/partner': typeof PartnerRoute
+  '/pools': typeof PoolsRoute
   '/practice': typeof PracticeRoute
   '/predictions': typeof PredictionsRoute
   '/pricing': typeof PricingRoute
@@ -922,6 +929,7 @@ export interface FileRoutesByTo {
   '/live-scores': typeof LiveScoresRoute
   '/no-punt-intended': typeof NoPuntIntendedRoute
   '/partner': typeof PartnerRoute
+  '/pools': typeof PoolsRoute
   '/practice': typeof PracticeRoute
   '/predictions': typeof PredictionsRoute
   '/pricing': typeof PricingRoute
@@ -1050,6 +1058,7 @@ export interface FileRoutesById {
   '/live-scores': typeof LiveScoresRoute
   '/no-punt-intended': typeof NoPuntIntendedRoute
   '/partner': typeof PartnerRoute
+  '/pools': typeof PoolsRoute
   '/practice': typeof PracticeRoute
   '/predictions': typeof PredictionsRoute
   '/pricing': typeof PricingRoute
@@ -1179,6 +1188,7 @@ export interface FileRouteTypes {
     | '/live-scores'
     | '/no-punt-intended'
     | '/partner'
+    | '/pools'
     | '/practice'
     | '/predictions'
     | '/pricing'
@@ -1306,6 +1316,7 @@ export interface FileRouteTypes {
     | '/live-scores'
     | '/no-punt-intended'
     | '/partner'
+    | '/pools'
     | '/practice'
     | '/predictions'
     | '/pricing'
@@ -1433,6 +1444,7 @@ export interface FileRouteTypes {
     | '/live-scores'
     | '/no-punt-intended'
     | '/partner'
+    | '/pools'
     | '/practice'
     | '/predictions'
     | '/pricing'
@@ -1561,6 +1573,7 @@ export interface RootRouteChildren {
   LiveScoresRoute: typeof LiveScoresRoute
   NoPuntIntendedRoute: typeof NoPuntIntendedRoute
   PartnerRoute: typeof PartnerRoute
+  PoolsRoute: typeof PoolsRoute
   PracticeRoute: typeof PracticeRoute
   PredictionsRoute: typeof PredictionsRoute
   PricingRoute: typeof PricingRoute
@@ -1825,6 +1838,13 @@ declare module '@tanstack/react-router' {
       path: '/partner'
       fullPath: '/partner'
       preLoaderRoute: typeof PartnerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pools': {
+      id: '/pools'
+      path: '/pools'
+      fullPath: '/pools'
+      preLoaderRoute: typeof PoolsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/practice': {
@@ -2580,6 +2600,7 @@ const rootRouteChildren: RootRouteChildren = {
   LiveScoresRoute: LiveScoresRoute,
   NoPuntIntendedRoute: NoPuntIntendedRoute,
   PartnerRoute: PartnerRoute,
+  PoolsRoute: PoolsRoute,
   PracticeRoute: PracticeRoute,
   PredictionsRoute: PredictionsRoute,
   PricingRoute: PricingRoute,

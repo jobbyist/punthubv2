@@ -1333,7 +1333,17 @@
       "create": "Create league",
       "created": "League created. Invite link:",
       "error": "Could not create the league."
-    }
+    },
+    "poolMoved": "Moved pool from {{origin}} · about {{expected}} people · cap {{max}}",
+    "poolOrigin": {
+      "whatsapp_sheet": "a WhatsApp group or spreadsheet",
+      "predictor_app": "another predictor app",
+      "fpl": "a fantasy league",
+      "bookmaker_predictor": "a bookmaker predictor game",
+      "other": "somewhere else",
+      "puntr": "Puntr"
+    },
+    "raiseCap": "Raise cap to {{count}}"
   },
   "popups": {
     "title": "Pop-ups",

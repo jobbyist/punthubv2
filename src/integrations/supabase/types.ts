@@ -4278,10 +4278,13 @@ export type Database = {
           competitions: string[] | null
           created_at: string
           ends_at: string | null
+          expected_members: number | null
           id: string
           invite_code: string
           max_members: number
+          moved_at: string | null
           name: string
+          origin: string
           owner_id: string
           public_key: string | null
           season_key: string
@@ -4294,10 +4297,13 @@ export type Database = {
           competitions?: string[] | null
           created_at?: string
           ends_at?: string | null
+          expected_members?: number | null
           id?: string
           invite_code: string
           max_members?: number
+          moved_at?: string | null
           name: string
+          origin?: string
           owner_id: string
           public_key?: string | null
           season_key?: string
@@ -4309,10 +4315,13 @@ export type Database = {
           competitions?: string[] | null
           created_at?: string
           ends_at?: string | null
+          expected_members?: number | null
           id?: string
           invite_code?: string
           max_members?: number
+          moved_at?: string | null
           name?: string
+          origin?: string
           owner_id?: string
           public_key?: string | null
           season_key?: string
@@ -11716,7 +11725,15 @@ export type Database = {
           name: string
           ranked_last_week: number
           season_key: string
+          origin: string
+          expected_members: number
+          max_members: number
+          moved_at: string
         }[]
+      }
+      admin_league_set_cap: {
+        Args: { p_league: string; p_max: number }
+        Returns: undefined
       }
       admin_link_ambassador: {
         Args: { p_id: string; p_username: string }
@@ -12341,6 +12358,18 @@ export type Database = {
         }
         Returns: string
       }
+      create_pool_league: {
+        Args: {
+          p_competitions?: string[]
+          p_name: string
+          p_origin: string
+          p_size: string
+        }
+        Returns: {
+          code: string
+          league_id: string
+        }[]
+      }
       create_league: {
         Args: { p_competitions?: string[]; p_name: string; p_season?: string }
         Returns: {
@@ -12685,8 +12714,21 @@ export type Database = {
         Args: { p_code: string }
         Returns: {
           captain: string
+          expected: number
           members: number
+          moved: boolean
           name: string
+          origin: string
+        }[]
+      }
+      league_captain_progress: {
+        Args: { p_league: string }
+        Returns: {
+          expected: number
+          joined: number
+          joined_48h: number
+          moved_at: string
+          origin: string
         }[]
       }
       league_scores_core: {

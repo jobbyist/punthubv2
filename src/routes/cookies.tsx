@@ -121,6 +121,11 @@ function Cookies() {
               until you finish signing up.
             </li>
             <li>
+              Browser storage <code>puntr:pending-league</code>: the Mini-League invite code from a
+              link you opened before signing up, so you are added to that league when sign-up
+              finishes. Cleared once you join, or after 24 hours.
+            </li>
+            <li>
               Browser storage <code>puntr:ambassador</code>: if you open a Puntr ambassador&apos;s
               link, the code and a reference for that visit, for up to 30 days or until you create
               an account.

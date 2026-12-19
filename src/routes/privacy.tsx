@@ -103,6 +103,12 @@ const PURPOSES: [string, string, string, string][] = [
     "While your account is open and the league exists. You can leave a league at any time, and a captain can replace the invite link; on deletion your memberships are removed [attorney review]",
   ],
   [
+    "Moving a pool into a Mini-League (from 19 December 2026)",
+    'For the captain: the kind of place the pool ran before (such as "WhatsApp group or spreadsheet"; never a link, name, member list or ID from another platform), the size you expect and when it moved. For people who join: the league invite code is kept on your device for up to 24 hours so you are added to the league when sign-up finishes, and your join is recorded as coming from a moved pool. No contacts are uploaded or collected',
+    "Contract (providing the league you choose to start or join)",
+    "While the league exists; the invite code on your device is cleared once you join or after 24 hours [attorney review]",
+  ],
+  [
     "Public leagues, such as the PSL Season League (from 19 December 2026)",
     "The same as Mini-Leagues. A public league's ranked table (your username, avatar, correct-pick count, accuracy and league points) is shown to anyone on its Puntr page, including visitors who are not signed in. Your picks stay hidden until kick-off",
     "Contract (providing the public league you choose to join)",
@@ -304,8 +310,8 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-referral-offer; live
-          alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
+          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-pool-move; live alerts
+          row version 2026-12-13-live-alerts). Draft pending attorney review.
         </p>
 
         <section>

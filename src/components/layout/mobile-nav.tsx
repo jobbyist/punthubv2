@@ -36,6 +36,7 @@ import {
   HeartHandshake,
   PenLine,
   Medal,
+  ArrowRightLeft,
 } from "lucide-react";
 import {
   useCallback,
@@ -569,6 +570,13 @@ export function MobileNav() {
                   {...(miniLeaguesIsNew()
                     ? { badge: tc("badge.new"), badgeColor: "bg-primary text-primary-foreground" }
                     : {})}
+                />
+                <NavLink
+                  path={path}
+                  onNavigate={close}
+                  to="/pools"
+                  icon={ArrowRightLeft}
+                  label={t("mobile.tools.pools")}
                 />
                 <NavLink
                   path={path}

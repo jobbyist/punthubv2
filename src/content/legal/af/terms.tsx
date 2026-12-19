@@ -24,8 +24,8 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-psl-news-stats).
-            Konsep wat op hersiening deur 'n prokureur wag.
+            <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-pool-move). Konsep
+            wat op hersiening deur 'n prokureur wag.
           </p>
 
           <Separator className="my-6" />
@@ -265,14 +265,23 @@ export function TermsAf() {
               uitnodigingskakel vervang en lede verwyder; jy kan enige tyd verlaat. Ligas is slegs
               vir egte lede (KI-profiele kan nie aansluit nie), het geen intreegeld, pryse of geld
               nie, en word vir rekeninge op 'n blaaskans gepouseer. Ons kan 'n liga of lid verwyder
-              weens misbruik, nabootsing of meer as een rekening. [attorney review] Openbare ligas
-              (vanaf 19 Desember 2026): Puntr bied ook openbare ligas aan waarby enige lid van 18
-              jaar en ouer kan aansluit, soos die PSL-Seisoenliga, wat slegs Betway
-              Premiership-voorspellings van 1 Desember 2026 tot 31 Mei 2027 tel. 'n Openbare liga
-              het tot 2 000 lede, tel nie teen jou 3 ligas nie, en sy gerangskikte tabel
-              (gebruikersname, avatars, korrekte voorspellings, akkuraatheid en punte) word aan
-              enigiemand op sy Puntr-bladsy gewys, ook besoekers wat nie aangemeld is nie. Dit het
-              geen intreegeld, pryse of geld nie. [attorney review]
+              weens misbruik, nabootsing of meer as een rekening. [attorney review] 'n Poel skuif
+              (vanaf 19 Desember 2026): 'n kaptein kan 'n groep wat reeds elders speel, oorbring
+              deur 'n Mini-Liga deur &quot;Bring jou poel&quot; te begin. Puntr teken slegs aan
+              watter soort plek die poel voorheen gebruik het, die grootte wat die kaptein verwag en
+              wanneer dit geskuif het. Dit kopieer nooit lede, punte of enigiets anders van 'n ander
+              platform af nie en vra nooit vir iemand se kontakbesonderhede nie: die kaptein deel
+              die skakel in hul eie groep en elkeen sluit self aan. 'n Geskuifde poel kan tot 50
+              lede hê, of tot 100 sodra Puntr sy limiet verhoog, en het geen intreegeld, pryse of
+              geld nie. As jy van 'n liga-uitnodiging af registreer, word jy by daardie liga gevoeg
+              wanneer registrasie klaar is. [attorney review] Openbare ligas (vanaf 19 Desember
+              2026): Puntr bied ook openbare ligas aan waarby enige lid van 18 jaar en ouer kan
+              aansluit, soos die PSL-Seisoenliga, wat slegs Betway Premiership-voorspellings van 1
+              Desember 2026 tot 31 Mei 2027 tel. 'n Openbare liga het tot 2 000 lede, tel nie teen
+              jou 3 ligas nie, en sy gerangskikte tabel (gebruikersname, avatars, korrekte
+              voorspellings, akkuraatheid en punte) word aan enigiemand op sy Puntr-bladsy gewys,
+              ook besoekers wat nie aangemeld is nie. Dit het geen intreegeld, pryse of geld nie.
+              [attorney review]
             </p>
             <p className={P}>
               Tipsterondersteuning (vanaf bekendstelling): 'n lid wat identiteitsverifikasie geslaag
