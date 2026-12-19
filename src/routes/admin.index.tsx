@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { NpiAdminTab } from "@/components/admin/npi-admin";
 import { NpiWaitlistCard } from "@/components/admin/npi-waitlist-card";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -88,6 +89,7 @@ const TAB_GROUPS = [
     label: "Growth & partnerships",
     items: [
       "newsroom",
+      "npi",
       "campaigns",
       "marketing",
       "annualPass",
@@ -272,6 +274,9 @@ function Admin() {
                   </TabsContent>
                   <TabsContent value="system" className="mt-0">
                     <SystemTab />
+                  </TabsContent>
+                  <TabsContent value="npi" className="mt-0">
+                    <NpiAdminTab />
                   </TabsContent>
                   <TabsContent value="newsroom" className="mt-0">
                     <NewsroomTab />

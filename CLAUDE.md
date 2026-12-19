@@ -65,6 +65,8 @@ Repo: jobbyist/punthubv2. TanStack Start + Vite (React 19, Tailwind v4, shadcn/u
 
 - After each major PUNT AI release, add a refreshed quality question set (new `release` value in `punt_ai_quality_checks`, by migration; owner, 5 December 2026). Before planning the next release, review the checked answers and notes from Admin > PUNT AI.
 
+- NO PUNT INTENDED. magazine (owner, 19 Dec 2026): issues live in `npi_issues` and are managed in Admin > NO PUNT INTENDED (status Published + a future release time = scheduled). `src/content/npi` holds the seed copy and tests (every worked number is checked); `scripts/npi-assets/issues.py` draws the cover, share and section images into `public/npi`; `scripts/npi-assets/pdf.py` makes the print PDF. PDFs go only to the private `npi` bucket (email-gated, 10-minute signed links): never commit a PDF, because this repository is public. "Listen to this" plays `audio_url` (narration, planned with ElevenLabs) or the reader's device voice.
+
 ## Legal pages stay aligned
 - With every PR that changes what the platform collects, stores, shows, sends or promises, update the legal copy in the same PR: `/terms`, `/privacy`, `/cookies` (Privacy choices), `/affiliate-disclosure` and `/refunds`, plus the Supabase `notice_versions` rows (new version, new migration) and "Last updated". The attorney approves retroactively, so the PR must make the change easy to review.
 - Add an entry to `docs/legal-changelog.md` (what changed, which pages, what counsel should look at). Mark anything uncertain `[attorney review]`. Never state something the product doesn't do, and never leave a claim the product no longer matches.

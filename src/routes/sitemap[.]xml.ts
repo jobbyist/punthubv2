@@ -114,6 +114,23 @@ export const Route = createFileRoute("/sitemap.xml")({
         } catch {
           /* sitemap still serves the static routes */
         }
+        // NO PUNT INTENDED. issues once they are live (scheduled ones appear on their release date).
+        let npiEntries: SitemapEntry[] = [];
+        try {
+          const { fetchLiveIssues } = await import("@/lib/npi-magazine");
+          npiEntries = (await fetchLiveIssues(200)).map((i) => ({
+            path: `/no-punt-intended/${i.slug}`,
+            changefreq: "monthly" as const,
+            priority: "0.6",
+            lastmod: i.publishedAt.slice(0, 10),
+            images: [
+              { loc: `https://puntr.co.za${i.cover}`, title: `NO PUNT INTENDED. Vol. ${i.volume}: ${i.title}` },
+              { loc: `https://puntr.co.za${i.shareImage}`, title: i.title },
+            ],
+          }));
+        } catch {
+          /* sitemap still serves the static routes */
+        }
         const today = new Date().toISOString().slice(0, 10);
         let teamEntries: SitemapEntry[] = [];
         try {
@@ -159,6 +176,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           ...staticEntries(today),
           ...pslEntries,
           ...articleEntries,
+          ...npiEntries,
           ...teamEntries,
         ].map((e) =>
           [

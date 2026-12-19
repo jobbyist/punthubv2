@@ -41,3 +41,19 @@ export function outboxEmail(
   });
   return { html: built.html, text: built.text };
 }
+
+/**
+ * The one NO PUNT INTENDED. waiting-list email (owner, 19 Dec 2026): queued in email_outbox with event_key
+ * `npi-waitlist:<issue slug>` to the addresses that asked for it. Gives the right reason line and a button to the issue.
+ */
+export function npiWaitlistLayout(
+  eventKey: string | null | undefined,
+): { reason: string; cta: { label: string; url: string } } | null {
+  const m = /^npi-waitlist:([a-z0-9-]{3,80})$/.exec(eventKey ?? "");
+  if (!m) return null;
+  return {
+    reason:
+      "You are receiving this because you joined the NO PUNT INTENDED. waiting list and asked for one email when Vol. 1 was out. It's the only email we'll send you about it.",
+    cta: { label: "Read Vol. 1", url: `https://puntr.co.za/no-punt-intended/${m[1]}` },
+  };
+}

@@ -34,6 +34,7 @@ import { trackEvent } from "@/lib/analytics";
 import { LiveNowStrip } from "@/components/live-score";
 import { HomeMatchday } from "@/components/home/home-matchday";
 import { MemberSnapshot } from "@/components/home/member-snapshot";
+import { NpiPromoCard } from "@/components/npi/npi-promo-card";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
@@ -253,6 +254,8 @@ function Landing() {
         <LiveNowStrip className="mt-4 sm:mt-6" />
 
         {!sessionLoading && isSignedIn && <MemberSnapshot className="mt-6 sm:mt-8" />}
+        {/* NO PUNT INTENDED.: members only; renders nothing until an issue is live (owner, 19 Dec 2026). */}
+        <NpiPromoCard placement="home" className="mt-4 sm:mt-6" />
 
         {voucherDismissed === false && (
           <motion.section

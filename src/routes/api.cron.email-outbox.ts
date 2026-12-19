@@ -118,7 +118,7 @@ export const Route = createFileRoute("/api/cron/email-outbox")({
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const { sendViaResend, isEmailQuotaStop, REPLY_TO } =
           await import("@/lib/email/resend.server");
-        const { outboxEmail, UNFINISHED_SIGNUP_REASON } = await import("@/lib/email/outbox");
+        const { outboxEmail, UNFINISHED_SIGNUP_REASON, npiWaitlistLayout } = await import("@/lib/email/outbox");
         const db = supabaseAdmin as unknown as import("@supabase/supabase-js").SupabaseClient;
 
         const { data: batch, error } = await db.rpc("email_outbox_claim", { p_limit: BATCH });
@@ -292,18 +292,20 @@ export const Route = createFileRoute("/api/cron/email-outbox")({
               continue;
             }
           }
+          const npi = campaign ? null : npiWaitlistLayout(row.event_key);
           const { html, text } = outboxEmail(row.subject, row.body, {
             heading: campaign?.heading ?? null,
             cta:
               campaign?.cta_label && campaign.cta_url
                 ? { label: campaign.cta_label, url: campaign.cta_url }
-                : personalizedCta(personalized),
+                : (npi?.cta ?? personalizedCta(personalized)),
             ...(campaign?.kind === "marketing"
               ? { unsubscribeUrl: "https://puntr.co.za/account" }
               : {}),
             ...(campaign?.automation_key === "finish_signup"
               ? { reason: UNFINISHED_SIGNUP_REASON }
               : {}),
+            ...(npi ? { reason: npi.reason } : {}),
           });
           const res = await sendViaResend(
             { to, subject: row.subject, html, text, reply_to: REPLY_TO },
