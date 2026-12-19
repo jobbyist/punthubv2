@@ -1119,6 +1119,7 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 
 ## 19 December 2026: Meta Ads Reel B hosting (Platform Updates, "Meta Ads: host Reel B and build the Festive League campaign draft")
 - [x] `public/ads/puntr-meta-reel-B-50-games.mp4` (1080x1920, 14 s, silent, 580 KB) served at `puntr.co.za/ads/` so Meta can fetch the video for the Festive League test ad. Storage buckets refuse uploads from the session, so the file ships with the site.
+- [x] `public/ads/puntr-meta-01-group-chat-feed-4x5.png` (1080x1350, 443 KB): Static 01 "group chat" as the A/B alternate creative in the same ad set.
 - Release comms: none (internal marketing asset; no page or member-facing change).
 
 ## 19 December 2026: follow members (owner approved; Platform Updates "Follow members (incl. AI profiles) and Following feed")
