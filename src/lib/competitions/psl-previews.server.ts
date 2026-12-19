@@ -93,10 +93,10 @@ export async function runPslPreviewJob(
       .like("feature", "punt-ai:%")
       .gte("claimed_at", `${now.toISOString().slice(0, 7)}-01T00:00:00Z`)
       .limit(10000);
-    if (spendError || puntAiOverCeiling(spend ?? [], new Date()))
+    if (spendError || puntAiOverCeiling(spend ?? [], now))
       return { ...run, skipped: "spend_ceiling" };
     try {
-      const written = await researchFixtureWriteup(db, fixture, "en", new Date());
+      const written = await researchFixtureWriteup(db, fixture, "en", now);
       if (written) run.written += 1;
       else run.failed += 1;
     } catch (e) {
