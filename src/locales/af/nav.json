@@ -82,7 +82,9 @@
       "pricing": "Pryse en krediete",
       "feedback": "Terugvoer",
       "puntPicks": "PuntPicks",
-      "leagues": "Mini-Ligas"
+      "leagues": "Mini-Ligas",
+      "leagueTables": "Ligatabelle",
+      "fixturesOnly": "Net wedstryde"
     },
     "direct": {
       "home": "Tuis",
