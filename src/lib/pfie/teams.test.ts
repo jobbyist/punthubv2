@@ -108,4 +108,7 @@ describe("feed team aliases (19 Dec 2026)", () => {
     // Red Star FC (Paris) stays its own club.
     expect(normaliseTeam("Red Star FC")).not.toBe(normaliseTeam("Crvena Zvezda"));
   });
+  it("matches ESPN's C.D. Nacional with Nacional Madeira", () => {
+    expect(normaliseTeam("C.D. Nacional")).toBe(normaliseTeam("Nacional Madeira"));
+  });
 });

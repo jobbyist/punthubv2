@@ -21,6 +21,7 @@ const ALIASES: Record<string, string> = {
   hamburg: "hamburger sv",
   // ESPN's standings feed (19 Dec 2026).
   "hamburg sv": "hamburger sv",
+  "cd nacional": "nacional madeira",
   cologne: "koln",
   newcastle: "newcastle united",
   "west ham": "west ham united",

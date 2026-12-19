@@ -245,7 +245,11 @@ describe("standings job with the feed", () => {
         ]);
       }),
     );
-  const makeDeps = (feedPayload: unknown, previous: StandingRow[] = []) => {
+  const makeDeps = (
+    feedPayload: unknown,
+    previous: StandingRow[] = [],
+    published: { at: string; domain: string } | null = null,
+  ) => {
     const records: { ok: boolean; error: string | null; meta: Record<string, unknown> }[] = [];
     const replaced: StandingRow[][] = [];
     const failingLlm = {
@@ -274,6 +278,7 @@ describe("standings job with the feed", () => {
           knownTeams: async () => [],
           completedCounts: async () => new Map(),
           currentStandings: async () => previous,
+          standingsPublished: async () => published,
           verifiedMatches: async () => [],
           replaceStandings: async (input: { rows: StandingRow[] }) => {
             replaced.push(input.rows);
@@ -317,6 +322,28 @@ describe("standings job with the feed", () => {
     expect(report.ran[0]?.ok).toBe(false);
     expect(replaced).toHaveLength(0);
     expect(records.at(-1)?.ok).toBe(false);
+  });
+
+  it("checks a feed-only table as a first table when the last one was read from web pages", async () => {
+    // A November table read from pages: Club A's record is ahead of the feed's, so it can't be a baseline.
+    const stale = [row("Club A", 1, [18, 13, 0, 5, 26, 5, 39])];
+    const fromPages = makeDeps(scotland([]), stale, { at: "2026-11-18T02:30:00Z", domain: "spfl.co.uk" });
+    const pages = await runTablesSync(fromPages.deps as never, {
+      job: "standings",
+      only: ["scottish-prem"],
+      maxJobs: 1,
+    });
+    expect(pages.ran[0]?.ok).toBe(true);
+    expect(fromPages.records.at(-1)?.meta["verdict"]).toBe("feed_first_table");
+
+    const fromFeed = makeDeps(scotland([]), stale, { at: "2026-12-18T02:30:00Z", domain: "espn.com" });
+    const feed = await runTablesSync(fromFeed.deps as never, {
+      job: "standings",
+      only: ["scottish-prem"],
+      maxJobs: 1,
+    });
+    expect(feed.ran[0]?.ok).toBe(false);
+    expect(fromFeed.replaced).toHaveLength(0);
   });
 
   it("never runs history or season jobs for feed-only tables", async () => {
