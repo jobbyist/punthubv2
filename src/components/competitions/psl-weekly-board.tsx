@@ -24,10 +24,7 @@ export function PslWeeklyBoard({ limit = 10, className }: { limit?: number; clas
         <h2 id="psl-weekly-title" className="text-lg">
           {t("weekly.title")}
         </h2>
-        <Link
-          to="/leaderboards"
-          className="text-xs font-semibold text-primary hover:underline"
-        >
+        <Link to="/leaderboards" className="text-xs font-semibold text-primary hover:underline">
           {t("weekly.all")}
         </Link>
       </div>

@@ -29,7 +29,13 @@ function Researched({ preview }: { preview: PslPreview }) {
 }
 
 /** The free PUNT AI preview on a Betway Premiership match page. Says when it will arrive if it isn't written yet. */
-export function PslPreviewCard({ fixtureId, className }: { fixtureId: string; className?: string }) {
+export function PslPreviewCard({
+  fixtureId,
+  className,
+}: {
+  fixtureId: string;
+  className?: string;
+}) {
   const { t } = useTranslation("competitions");
   const language = useLanguage();
   const { data, loading } = useAsync(

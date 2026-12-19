@@ -171,7 +171,8 @@ export function PslSeasonLeagueCard({
           ) : (
             <Button asChild size="sm">
               <Link
-                to={`/l/${league.invite_code}`}
+                to="/l/$code"
+                params={{ code: league.invite_code }}
                 onClick={() => trackEvent("psl_season_join_clicked", { placement })}
               >
                 {t("season.joinSignedOut")}

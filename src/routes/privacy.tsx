@@ -298,8 +298,8 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-public-leagues;
-          live alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
+          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-public-leagues; live
+          alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
         </p>
 
         <section>

@@ -35,8 +35,8 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 19 December 2026 (version 2026-12-19-psl-public-leagues). Draft
-            pending attorney review.
+            <strong>Last Updated:</strong> 19 December 2026 (version 2026-12-19-psl-public-leagues).
+            Draft pending attorney review.
           </p>
 
           <Separator className="my-6" />
@@ -457,26 +457,25 @@ function Terms() {
               is included with Puntr Pro and counts towards fair use (past that limit it costs 2
               credits). You are charged only when there is a write-up to show, and it stays unlocked
               for you for that match. One write-up is shared by everyone who unlocks it, may be
-              refreshed before kick-off, and shows when it was researched. [attorney review] From
-              19 December 2026, the write-up for every Betway Premiership match is a free PUNT AI
+              refreshed before kick-off, and shows when it was researched. [attorney review] From 19
+              December 2026, the write-up for every Betway Premiership match is a free PUNT AI
               preview: anyone can read it on the match page, it costs no credits and does not count
-              towards Pro fair use. Puntr writes it ahead of kick-off from the teams, competition and
-              date only. [attorney review] In a
-              match&apos;s Deep Analytics, signed-in members also see a Confidence Score, an
-              Algorithmic Read and a short model analysis for upcoming football matches. Puntr
-              calculates them from recorded results with a fixed method, not AI. The score shows how
-              strongly those results point one way, not the chance of being right. They are not
-              betting tips or advice. [attorney review] PuntPicks is a PUNT AI feature that drafts a
-              football pick for fixtures you choose (or Today&apos;s top 5, or random upcoming
-              fixtures) from recorded results and, for Deep drafts, cited research. Its price per
-              fixture is shown before you run it, and you are charged only when your drafts are
-              delivered, never for a failed run. A draft is not a pick: nothing is placed unless you
-              review it, enter your own odds and lock it, and a locked pick follows the same rules,
-              kick-off cut-off and permanent pick log as any other pick. Locked picks carry a small
-              &quot;PuntPicks&quot; tag, count on the leaderboards like other picks, and are not
-              betting tips or advice. Puntr never places bets. PuntPicks is closed during a break or
-              self-exclusion and is for members who have confirmed they are 18 or older. [attorney
-              review]
+              towards Pro fair use. Puntr writes it ahead of kick-off from the teams, competition
+              and date only. [attorney review] In a match&apos;s Deep Analytics, signed-in members
+              also see a Confidence Score, an Algorithmic Read and a short model analysis for
+              upcoming football matches. Puntr calculates them from recorded results with a fixed
+              method, not AI. The score shows how strongly those results point one way, not the
+              chance of being right. They are not betting tips or advice. [attorney review]
+              PuntPicks is a PUNT AI feature that drafts a football pick for fixtures you choose (or
+              Today&apos;s top 5, or random upcoming fixtures) from recorded results and, for Deep
+              drafts, cited research. Its price per fixture is shown before you run it, and you are
+              charged only when your drafts are delivered, never for a failed run. A draft is not a
+              pick: nothing is placed unless you review it, enter your own odds and lock it, and a
+              locked pick follows the same rules, kick-off cut-off and permanent pick log as any
+              other pick. Locked picks carry a small &quot;PuntPicks&quot; tag, count on the
+              leaderboards like other picks, and are not betting tips or advice. Puntr never places
+              bets. PuntPicks is closed during a break or self-exclusion and is for members who have
+              confirmed they are 18 or older. [attorney review]
             </p>
           </section>
 

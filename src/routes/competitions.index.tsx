@@ -26,18 +26,23 @@ import { headT } from "@/lib/i18n/head";
 import { REGIONS, type CompetitionRegion } from "@/lib/match/competition-meta";
 import { fetchSoccerCoverage, type CompetitionLive } from "@/lib/sports/coverage-data";
 
+type LeagueFilter = CompetitionRegion | "favourites";
+
 interface Search {
   q?: string;
-  region?: CompetitionRegion | "favourites";
+  /** Region chip or "favourites" (named `show`, not `region`, so it never clashes with /fixtures' `region`). */
+  show?: LeagueFilter;
 }
+
+type SearchPatch = { q?: string | undefined; show?: LeagueFilter | undefined };
 
 export const Route = createFileRoute("/competitions/")({
   validateSearch: (s: Record<string, unknown>): Search => {
     const out: Search = {};
     if (typeof s["q"] === "string" && s["q"].trim()) out.q = s["q"].slice(0, 60);
-    const r = s["region"];
+    const r = s["show"];
     if (r === "favourites" || (typeof r === "string" && (REGIONS as string[]).includes(r)))
-      out.region = r as Search["region"];
+      out.show = r as LeagueFilter;
     return out;
   },
   loader: async () => {
@@ -120,7 +125,7 @@ function LeagueDirectory() {
   const navigate = useNavigate({ from: "/competitions/" });
   const favourites = useCompetitionFavourites();
   const q = search.q ?? "";
-  const region = search.region ?? "all";
+  const region = search.show ?? "all";
 
   const featured = leagues.find((c) => c.key === FEATURED_COMPETITION);
   const rest = leagues.filter((c) => c.key !== FEATURED_COMPETITION);
@@ -151,11 +156,13 @@ function LeagueDirectory() {
     });
   }, [rest, q, region, favourites]);
 
-  const setSearch = (patch: Partial<Search>) =>
+  const setSearch = (patch: SearchPatch) =>
     void navigate({
-      search: (prev) => {
-        const next = { ...prev, ...patch };
-        for (const k of Object.keys(next) as (keyof Search)[]) if (!next[k]) delete next[k];
+      search: (prev): Search => {
+        const merged = { ...prev, ...patch };
+        const next: Search = {};
+        if (merged.q) next.q = merged.q;
+        if (merged.show) next.show = merged.show;
         return next;
       },
       replace: true,
@@ -236,7 +243,7 @@ function LeagueDirectory() {
           id="league-region"
           chips={chips}
           active={region}
-          onSelect={(k) => setSearch({ region: k === "all" ? undefined : (k as Search["region"]) })}
+          onSelect={(k) => setSearch({ show: k === "all" ? undefined : (k as LeagueFilter) })}
           label={t("filters.label")}
         />
       </div>
@@ -338,8 +345,8 @@ function FeaturedLeague({
           </ul>
           <p className="mt-3 text-xs text-muted-foreground">
             {league.upcoming
-            ? t("card.fixtures", { count: league.upcoming })
-            : t("card.noFixtures")}
+              ? t("card.fixtures", { count: league.upcoming })
+              : t("card.noFixtures")}
           </p>
         </div>
         <Link
@@ -386,9 +393,7 @@ function LeagueCard({
         </span>
         <span className="flex items-center gap-1 truncate text-[11px] text-muted-foreground">
           <CalendarDays className="size-3" aria-hidden="true" />
-          {league.upcoming
-            ? t("card.fixtures", { count: league.upcoming })
-            : t("card.noFixtures")}
+          {league.upcoming ? t("card.fixtures", { count: league.upcoming }) : t("card.noFixtures")}
         </span>
       </span>
       <FavouriteLeagueButton

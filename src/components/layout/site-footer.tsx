@@ -20,7 +20,6 @@ const columns = [
       ["results", "/results"],
       ["tables", "/tables"],
       ["competitionsDirectory", "/competitions"],
-      ["pslHub", "/competitions/betway-premiership"],
       ["teams", "/teams"],
       ["roadmap", "/roadmap"],
       ["pricing", "/pricing"],
@@ -160,9 +159,7 @@ export function SiteFooter() {
                         ? "System Status"
                         : label === "competitionsDirectory"
                           ? tComp("nav.directory")
-                          : label === "pslHub"
-                            ? tComp("nav.psl")
-                            : t(`footer.link.${label}`)}
+                          : t(`footer.link.${label}`)}
                       {label === "leagues" && miniLeaguesIsNew() && (
                         <span className="ml-2 bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
                           {t("desktop.new")}

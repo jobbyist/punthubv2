@@ -24,8 +24,8 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-psl-public-leagues).
-            Konsep wat op hersiening deur 'n prokureur wag.
+            <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe
+            2026-12-19-psl-public-leagues). Konsep wat op hersiening deur 'n prokureur wag.
           </p>
 
           <Separator className="my-6" />
@@ -472,14 +472,14 @@ export function TermsAf() {
               gebruik (daarna kos dit 2 krediete). Jy betaal net wanneer daar &apos;n verslag is, en
               dit bly vir jou ontsluit. Een verslag word gedeel, kan voor aftrap verfris word en wys
               wanneer dit nagevors is. [attorney review] Vanaf 19 Desember 2026 is die verslag vir
-              elke Betway Premiership-wedstryd &apos;n gratis PUNT AI-voorskou: enigiemand kan dit op
-              die wedstrydbladsy lees, dit kos geen krediete nie en tel nie teen Pro se billike
+              elke Betway Premiership-wedstryd &apos;n gratis PUNT AI-voorskou: enigiemand kan dit
+              op die wedstrydbladsy lees, dit kos geen krediete nie en tel nie teen Pro se billike
               gebruik nie. Puntr skryf dit voor die afskop slegs uit die spanne, kompetisie en
-              datum. [attorney review] In &apos;n wedstryd se Diep ontleding sien
-              aangemelde lede ook &apos;n Vertrouetelling, &apos;n Algoritmiese lesing en &apos;n
-              kort modelontleding vir komende sokkerwedstryde. Puntr bereken dit uit aangetekende
-              uitslae met &apos;n vaste metode, nie KI nie. Die telling wys hoe sterk die uitslae in
-              een rigting wys, nie die kans om reg te wees nie. Dit is nie weddenskapwenke of advies
+              datum. [attorney review] In &apos;n wedstryd se Diep ontleding sien aangemelde lede
+              ook &apos;n Vertrouetelling, &apos;n Algoritmiese lesing en &apos;n kort
+              modelontleding vir komende sokkerwedstryde. Puntr bereken dit uit aangetekende uitslae
+              met &apos;n vaste metode, nie KI nie. Die telling wys hoe sterk die uitslae in een
+              rigting wys, nie die kans om reg te wees nie. Dit is nie weddenskapwenke of advies
               nie. [attorney review] [attorney review] PuntPicks is &apos;n PUNT AI-kenmerk wat
               &apos;n sokkerkeuse opstel vir wedstryde wat jy kies (of Vandag se top 5, of lukrake
               komende wedstryde) uit aangetekende uitslae en, vir Diep-konsepte, aangehaalde
