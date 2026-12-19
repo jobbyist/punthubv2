@@ -118,6 +118,7 @@ import { Route as ApiCronSlipImagesRouteImport } from './routes/api.cron.slip-im
 import { Route as ApiCronSportsApiDiscoveryRouteImport } from './routes/api.cron.sports-api-discovery'
 import { Route as ApiCronSyncFixturesRouteImport } from './routes/api.cron.sync-fixtures'
 import { Route as ApiCronSyncOddsRouteImport } from './routes/api.cron.sync-odds'
+import { Route as ApiCronSyncOddsApiRouteImport } from './routes/api.cron.sync-odds-api'
 import { Route as ApiCronSyncResultsRouteImport } from './routes/api.cron.sync-results'
 import { Route as ApiCronSyncTablesRouteImport } from './routes/api.cron.sync-tables'
 import { Route as ApiCronSyntheticDecisionsRouteImport } from './routes/api.cron.synthetic-decisions'
@@ -681,6 +682,11 @@ const ApiCronSyncOddsRoute = ApiCronSyncOddsRouteImport.update({
   path: '/api/cron/sync-odds',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCronSyncOddsApiRoute = ApiCronSyncOddsApiRouteImport.update({
+  id: '/api/cron/sync-odds-api',
+  path: '/api/cron/sync-odds-api',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCronSyncResultsRoute = ApiCronSyncResultsRouteImport.update({
   id: '/api/cron/sync-results',
   path: '/api/cron/sync-results',
@@ -839,6 +845,7 @@ export interface FileRoutesByFullPath {
   '/api/cron/sports-api-discovery': typeof ApiCronSportsApiDiscoveryRoute
   '/api/cron/sync-fixtures': typeof ApiCronSyncFixturesRoute
   '/api/cron/sync-odds': typeof ApiCronSyncOddsRoute
+  '/api/cron/sync-odds-api': typeof ApiCronSyncOddsApiRoute
   '/api/cron/sync-results': typeof ApiCronSyncResultsRoute
   '/api/cron/sync-tables': typeof ApiCronSyncTablesRoute
   '/api/cron/synthetic-decisions': typeof ApiCronSyntheticDecisionsRoute
@@ -959,6 +966,7 @@ export interface FileRoutesByTo {
   '/api/cron/sports-api-discovery': typeof ApiCronSportsApiDiscoveryRoute
   '/api/cron/sync-fixtures': typeof ApiCronSyncFixturesRoute
   '/api/cron/sync-odds': typeof ApiCronSyncOddsRoute
+  '/api/cron/sync-odds-api': typeof ApiCronSyncOddsApiRoute
   '/api/cron/sync-results': typeof ApiCronSyncResultsRoute
   '/api/cron/sync-tables': typeof ApiCronSyncTablesRoute
   '/api/cron/synthetic-decisions': typeof ApiCronSyntheticDecisionsRoute
@@ -1080,6 +1088,7 @@ export interface FileRoutesById {
   '/api/cron/sports-api-discovery': typeof ApiCronSportsApiDiscoveryRoute
   '/api/cron/sync-fixtures': typeof ApiCronSyncFixturesRoute
   '/api/cron/sync-odds': typeof ApiCronSyncOddsRoute
+  '/api/cron/sync-odds-api': typeof ApiCronSyncOddsApiRoute
   '/api/cron/sync-results': typeof ApiCronSyncResultsRoute
   '/api/cron/sync-tables': typeof ApiCronSyncTablesRoute
   '/api/cron/synthetic-decisions': typeof ApiCronSyntheticDecisionsRoute
@@ -1202,6 +1211,7 @@ export interface FileRouteTypes {
     | '/api/cron/sports-api-discovery'
     | '/api/cron/sync-fixtures'
     | '/api/cron/sync-odds'
+    | '/api/cron/sync-odds-api'
     | '/api/cron/sync-results'
     | '/api/cron/sync-tables'
     | '/api/cron/synthetic-decisions'
@@ -1322,6 +1332,7 @@ export interface FileRouteTypes {
     | '/api/cron/sports-api-discovery'
     | '/api/cron/sync-fixtures'
     | '/api/cron/sync-odds'
+    | '/api/cron/sync-odds-api'
     | '/api/cron/sync-results'
     | '/api/cron/sync-tables'
     | '/api/cron/synthetic-decisions'
@@ -1442,6 +1453,7 @@ export interface FileRouteTypes {
     | '/api/cron/sports-api-discovery'
     | '/api/cron/sync-fixtures'
     | '/api/cron/sync-odds'
+    | '/api/cron/sync-odds-api'
     | '/api/cron/sync-results'
     | '/api/cron/sync-tables'
     | '/api/cron/synthetic-decisions'
@@ -1562,6 +1574,7 @@ export interface RootRouteChildren {
   ApiCronSportsApiDiscoveryRoute: typeof ApiCronSportsApiDiscoveryRoute
   ApiCronSyncFixturesRoute: typeof ApiCronSyncFixturesRoute
   ApiCronSyncOddsRoute: typeof ApiCronSyncOddsRoute
+  ApiCronSyncOddsApiRoute: typeof ApiCronSyncOddsApiRoute
   ApiCronSyncResultsRoute: typeof ApiCronSyncResultsRoute
   ApiCronSyncTablesRoute: typeof ApiCronSyncTablesRoute
   ApiCronSyntheticDecisionsRoute: typeof ApiCronSyntheticDecisionsRoute
@@ -2338,6 +2351,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCronSyncOddsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/cron/sync-odds-api': {
+      id: '/api/cron/sync-odds-api'
+      path: '/api/cron/sync-odds-api'
+      fullPath: '/api/cron/sync-odds-api'
+      preLoaderRoute: typeof ApiCronSyncOddsApiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/cron/sync-results': {
       id: '/api/cron/sync-results'
       path: '/api/cron/sync-results'
@@ -2526,6 +2546,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCronSportsApiDiscoveryRoute: ApiCronSportsApiDiscoveryRoute,
   ApiCronSyncFixturesRoute: ApiCronSyncFixturesRoute,
   ApiCronSyncOddsRoute: ApiCronSyncOddsRoute,
+  ApiCronSyncOddsApiRoute: ApiCronSyncOddsApiRoute,
   ApiCronSyncResultsRoute: ApiCronSyncResultsRoute,
   ApiCronSyncTablesRoute: ApiCronSyncTablesRoute,
   ApiCronSyntheticDecisionsRoute: ApiCronSyntheticDecisionsRoute,

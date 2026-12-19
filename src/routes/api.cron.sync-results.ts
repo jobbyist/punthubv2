@@ -14,7 +14,9 @@ export const Route = createFileRoute("/api/cron/sync-results")({
         const url = new URL(request.url);
         const only = url.searchParams.get("only")?.split(",").filter(Boolean) as
           import("@/lib/sports/competitions").CompetitionKey[] | undefined;
-        const priority = url.searchParams.get("priority") === "1";
+        // feed=1: settlement from the free ESPN scoreboard only (no Parallel), every two minutes. Implies priority.
+        const feedOnly = url.searchParams.get("feed") === "1";
+        const priority = feedOnly || url.searchParams.get("priority") === "1";
         const force = url.searchParams.get("force") === "1" && Boolean(only?.length);
         try {
           const { createSportsProvider } = await import("@/lib/sports/select.server");
@@ -46,9 +48,11 @@ export const Route = createFileRoute("/api/cron/sync-results")({
             ...(force ? { force: true } : {}),
             concurrency: 4,
             createWorker: async () => (await createSportsProvider())!,
-            ...(priority
-              ? { priority: true, budgetMs: 70_000, afterUpsert: settleNow }
-              : { budgetMs: 200_000 }),
+            ...(feedOnly
+              ? { priority: true, feedOnly: true, budgetMs: 45_000, afterUpsert: settleNow }
+              : priority
+                ? { priority: true, budgetMs: 70_000, afterUpsert: settleNow }
+                : { budgetMs: 200_000 }),
           });
 
           // Result observations are persisted by PFIE before this point. Immediately reconcile only the
@@ -85,16 +89,20 @@ export const Route = createFileRoute("/api/cron/sync-results")({
 
           // Priority runs also look for matches with picks still open 30 minutes after full time (alert is off
           // until switched on in Admin > PFIE; one email per match).
-          const overdueAlerts = priority
-            ? await (await import("@/lib/pfie/settlement-alerts.server")).alertOverdueSettlements()
-            : 0;
+          const overdueAlerts =
+            priority && !feedOnly
+              ? await (
+                  await import("@/lib/pfie/settlement-alerts.server")
+                ).alertOverdueSettlements()
+              : 0;
           // Budget visibility (owner, 12 Dec 2026): database reads only, no provider call.
-          const budgetAlerts = priority
-            ? await (await import("@/lib/pfie/budget-alerts.server")).alertBudgetBackoffs()
-            : 0;
+          const budgetAlerts =
+            priority && !feedOnly
+              ? await (await import("@/lib/pfie/budget-alerts.server")).alertBudgetBackoffs()
+              : 0;
 
           const response = {
-            mode: priority ? "settlement-priority" : "standard",
+            mode: feedOnly ? "feed-finals" : priority ? "settlement-priority" : "standard",
             overdueAlerts,
             budgetAlerts,
             ...report,

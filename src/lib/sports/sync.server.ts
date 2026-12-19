@@ -131,6 +131,11 @@ export async function syncResults(
     force?: boolean;
     only?: CompetitionKey[];
     priority?: boolean;
+    /**
+     * Read only the free structured scoreboard (no search, no model) through `listFeedFinals`. Competitions without
+     * such a feed are left for the usual results runs.
+     */
+    feedOnly?: boolean;
     /** Called after each competition's results are saved, so settlement does not wait for the whole run. */
     afterUpsert?: () => Promise<void>;
     /** Stop starting new competitions after this long; the next run picks them up. */
@@ -234,7 +239,7 @@ export async function syncResults(
       (batchIndex + 1) * RESULTS_TARGET_FIXTURE_LIMIT,
     );
     const earliest = new Date(Math.min(...batch.map((fixture) => Date.parse(fixture.kickoffAt))));
-    const r = await worker.listResults(earliest, now, {
+    const listOptions = {
       only: [key],
       fixtures: batch.map((fixture) => ({
         home: fixture.home,
@@ -243,7 +248,15 @@ export async function syncResults(
       })),
       ...(options.force ? { force: true } : {}),
       ...(options.priority ? { priority: true } : {}),
-    });
+    };
+    if (options.feedOnly && !worker.listFeedFinals) {
+      skipped.push({ key, reason: "no structured scoreboard feed; left for the usual results run" });
+      return;
+    }
+    const r =
+      options.feedOnly && worker.listFeedFinals
+        ? await worker.listFeedFinals(earliest, now, listOptions)
+        : await worker.listResults(earliest, now, listOptions);
     // Do not filter returned results by the requested provider_ref: PFIE may legitimately return a verified
     // terminal result for a fixture absent from or mislabelled in the current schedule.
     const found = r.fixtures;

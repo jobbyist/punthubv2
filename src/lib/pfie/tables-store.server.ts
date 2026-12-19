@@ -286,6 +286,18 @@ export function createTablesStore(): TablesStore {
         points: r["points"] as number,
       }));
     },
+    async standingsPublished(key, season): Promise<{ at: string; domain: string } | null> {
+      const { data, error } = await db
+        .from("league_standings")
+        .select("synced_at, source_domain")
+        .eq("competition_key", key)
+        .eq("season", season)
+        .order("synced_at", { ascending: false })
+        .limit(1);
+      if (error) throw new Error(`league_standings published: ${error.message}`);
+      const row = (data ?? [])[0] as { synced_at?: string; source_domain?: string | null } | undefined;
+      return row?.synced_at ? { at: row.synced_at, domain: row.source_domain ?? "" } : null;
+    },
     async replaceStandings(input) {
       const { data, error } = await db.rpc("replace_standings", {
         p_key: input.key,

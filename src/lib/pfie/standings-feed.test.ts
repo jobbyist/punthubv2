@@ -201,6 +201,32 @@ describe("feed table check against Puntr's verified results", () => {
     });
     expect(crossCheckFeedTable({ feed, previous, matches: matches.slice(0, 1) }).ok).toBe(true);
   });
+
+  it("counts only matches after the last table, so a missing result is unconfirmed, not a disagreement", () => {
+    // Celtic's new match (a 1-3 loss) is not in Puntr yet; its older 0-0 draw must not stand in for it.
+    const older = [
+      match("Hearts", "Hibernian", 2, 1, "2026-12-13T15:00:00Z"),
+      match("Celtic", "Rangers", 0, 0, "2026-11-29T15:00:00Z"),
+    ];
+    const feed = [
+      row("Hearts", 1, [17, 12, 3, 2, 33, 14, 39]),
+      row("Celtic", 2, [17, 11, 2, 4, 36, 18, 35]),
+    ];
+    expect(crossCheckFeedTable({ feed, previous, matches: older }).reason).toMatch(/results_disagree_Celtic/);
+    expect(
+      crossCheckFeedTable({ feed, previous, matches: older, previousAt: "2026-12-01T02:00:00+00:00" }),
+    ).toMatchObject({ ok: true, changed: 2, confirmed: 1, unconfirmed: ["Celtic"] });
+  });
+
+  it("still refuses a disagreement after the last table", () => {
+    const feed = [
+      row("Hearts", 1, [17, 11, 4, 2, 32, 14, 37]),
+      row("Celtic", 2, [17, 11, 3, 3, 36, 16, 36]),
+    ];
+    const check = crossCheckFeedTable({ feed, previous, matches, previousAt: "2026-12-01T02:00:00Z" });
+    expect(check.ok).toBe(false);
+    expect(check.reason).toMatch(/results_disagree_Hearts/);
+  });
 });
 
 describe("standings job with the feed", () => {
@@ -219,7 +245,11 @@ describe("standings job with the feed", () => {
         ]);
       }),
     );
-  const makeDeps = (feedPayload: unknown, previous: StandingRow[] = []) => {
+  const makeDeps = (
+    feedPayload: unknown,
+    previous: StandingRow[] = [],
+    published: { at: string; domain: string } | null = null,
+  ) => {
     const records: { ok: boolean; error: string | null; meta: Record<string, unknown> }[] = [];
     const replaced: StandingRow[][] = [];
     const failingLlm = {
@@ -248,6 +278,7 @@ describe("standings job with the feed", () => {
           knownTeams: async () => [],
           completedCounts: async () => new Map(),
           currentStandings: async () => previous,
+          standingsPublished: async () => published,
           verifiedMatches: async () => [],
           replaceStandings: async (input: { rows: StandingRow[] }) => {
             replaced.push(input.rows);
@@ -291,6 +322,37 @@ describe("standings job with the feed", () => {
     expect(report.ran[0]?.ok).toBe(false);
     expect(replaced).toHaveLength(0);
     expect(records.at(-1)?.ok).toBe(false);
+  });
+
+  it("checks a feed-only table as a first table when the last one was read from web pages", async () => {
+    // A November table read from pages: Club A's record is ahead of the feed's, so it can't be a baseline.
+    const stale = [row("Club A", 1, [18, 13, 0, 5, 26, 5, 39])];
+    const fromPages = makeDeps(scotland([]), stale, { at: "2026-11-18T02:30:00Z", domain: "spfl.co.uk" });
+    const pages = await runTablesSync(fromPages.deps as never, {
+      job: "standings",
+      only: ["scottish-prem"],
+      maxJobs: 1,
+    });
+    expect(pages.ran[0]?.ok).toBe(true);
+    expect(fromPages.records.at(-1)?.meta["verdict"]).toBe("feed_first_table");
+
+    const fromFeed = makeDeps(scotland([]), stale, { at: "2026-12-18T02:30:00Z", domain: "espn.com" });
+    const feed = await runTablesSync(fromFeed.deps as never, {
+      job: "standings",
+      only: ["scottish-prem"],
+      maxJobs: 1,
+    });
+    expect(feed.ran[0]?.ok).toBe(false);
+    expect(fromFeed.replaced).toHaveLength(0);
+
+    // A table of unknown source stays the baseline.
+    const unknown = makeDeps(scotland([]), stale, { at: "2026-11-18T02:30:00Z", domain: "" });
+    const fromUnknown = await runTablesSync(unknown.deps as never, {
+      job: "standings",
+      only: ["scottish-prem"],
+      maxJobs: 1,
+    });
+    expect(fromUnknown.ran[0]?.ok).toBe(false);
   });
 
   it("never runs history or season jobs for feed-only tables", async () => {

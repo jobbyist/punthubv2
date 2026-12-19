@@ -26,4 +26,9 @@ export interface SportsProvider {
   listFixtures(from: Date, to: Date, opts?: ListOptions): Promise<ListResult>;
   /** The same window, keeping only fixtures that have started, so scores and final statuses can be applied. */
   listResults(from: Date, to: Date, opts?: ListOptions): Promise<ListResult>;
+  /**
+   * Finals from a free structured scoreboard only (ESPN), checked in code with no search or model call. Optional:
+   * providers without such a feed leave it out and settlement falls back to `listResults`.
+   */
+  listFeedFinals?(from: Date, to: Date, opts?: ListOptions): Promise<ListResult>;
 }

@@ -18,6 +18,7 @@ import {
   type AdminUserRow,
 } from "@/lib/admin.functions";
 import { formatDate, formatDateTime, formatUnits } from "@/lib/format";
+import { SETTLEMENT_TARGET_MIN } from "@/lib/pfie/settlement-sla";
 import { isPickId } from "@/lib/verify";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -86,6 +87,11 @@ export function SettlementTab() {
   const { t } = useTranslation("admin");
   const [tick, setTick] = useState(0);
   const { data, failed: error } = useAsync(() => adminSettlementOverview(), [tick]);
+  // Scores used to stay as they were when the tab opened; refresh every 30 seconds while it is open.
+  useEffect(() => {
+    const id = setInterval(() => setTick((n) => n + 1), 30_000);
+    return () => clearInterval(id);
+  }, []);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
 
@@ -166,6 +172,11 @@ export function SettlementTab() {
             {busy ? t("settle.allWorking") : t("settle.all")}
           </Button>
         </div>
+        {data && (
+          <p className="mt-1 text-xs text-muted-foreground">
+            {t("settle.readAt", { time: formatDateTime(data.readAt) })}
+          </p>
+        )}
         {note && (
           <p role="status" className="mt-3 text-sm">
             {note}
@@ -208,6 +219,20 @@ export function SettlementTab() {
                       <span className="text-xs text-muted-foreground tnum">
                         {formatDateTime(f.kickoffAt)}
                       </span>
+                      {f.feedScore && (
+                        <span className="text-xs tnum">
+                          {t(f.feedState === "post" ? "settle.feedFinal" : "settle.feedLive", {
+                            score: f.feedScore,
+                          })}
+                        </span>
+                      )}
+                      {Date.now() - Date.parse(f.kickoffAt) > (110 + SETTLEMENT_TARGET_MIN) * 60_000 && (
+                        <span className="text-xs text-destructive">
+                          {t("settle.overdue", {
+                            minutes: Math.round((Date.now() - Date.parse(f.kickoffAt)) / 60_000) - 110,
+                          })}
+                        </span>
+                      )}
                       <span className="ml-auto text-xs text-muted-foreground">
                         {f.pending} pending picks
                       </span>
