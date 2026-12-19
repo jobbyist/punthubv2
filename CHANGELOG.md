@@ -2,7 +2,7 @@
 
 - Every Mini-League invite (`/l/<code>`) now has its own link preview picture (`/api/og/league/<code>`, rendered with satori and resvg from public facts: the league name, captain's username and member count). A moved pool reads "Our pool has moved to Puntr". Fonts and the PNG encoder are served from `public/og-assets`.
 - Captains of a moved pool see a QR code on desktop (`qrcode`, drawn in the browser) that opens the invite, with a download link.
-- "Bring your pool over" release comms: Newsroom article (slug `bring-your-pool-over`, Product development, cover `public/newsroom/bring-your-pool-over.png`, four images between sections in `public/newsroom/sections/pool-move-*.png`), 14-day pop-up and a service email draft with images between paragraphs, all scheduled for Monday 21 Dec 2026 12:00 SAST. Migration `20261219150000_pool_move_release_comms.sql` (apply after deploy). The email stays a draft until the owner approves its screenshot.
+- "Bring your pool over" release comms: Newsroom article (slug `bring-your-pool-over`, Product development, cover `public/newsroom/bring-your-pool-over.png`, four images between sections in `public/newsroom/sections/pool-move-*.png`), 14-day pop-up and a service email draft with images between paragraphs, all scheduled for Monday 21 Dec 2026 12:00 SAST. Migration `20261219150300_pool_move_release_comms.sql` (apply after deploy). The email stays a draft until the owner approves its screenshot.
 - No legal copy changed: nothing new is collected or stored.
 
 ## 19 December 2026 — Images between paragraphs in member emails
