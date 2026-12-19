@@ -80,7 +80,20 @@
     "signup": "Registreer gratis om aan te sluit",
     "missing": "Hierdie uitnodiging is nie geldig nie",
     "missingBody": "Die skakel is dalk deur jou kaptein vervang. Vra vir 'n nuwe een.",
-    "browse": "Gaan na Mini-Ligas"
+    "browse": "Gaan na Mini-Ligas",
+    "festive": {
+      "kicker": "Gratis sokker-voorspellingspeletjie",
+      "dates": "26 Desember tot 7 Januarie · een openbare tabel",
+      "members": "{{count}} spelers tot dusver",
+      "promise": "Puntr is gratis en 18+, met niks om te waag nie. Kies die feesseisoen-wedstryde, jou keuses sluit by die afskop en word outomaties afgehandel, en jy klim een tabel teen almal.",
+      "step1": "Teken gratis aan en sluit by die liga aan",
+      "step2": "Maak jou keuses voor die afskop",
+      "step3": "Klim die tabel, bring dan jou maats",
+      "join": "Sluit by die Feesliga aan",
+      "signup": "Teken gratis aan om te speel",
+      "metaTitle": "Puntr Feesliga: gratis sokkervoorspellings, 26 Des tot 7 Jan",
+      "metaDescription": "Sluit gratis by die Puntr Feesliga aan. Maak jou keuses op die feesseisoen-wedstryde en klim een openbare tabel. 18+. Puntr neem nooit weddenskappe nie."
+    }
   },
   "errors": {
     "generic": "Iets het skeefgeloop. Probeer asseblief weer.",

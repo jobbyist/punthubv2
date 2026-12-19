@@ -80,7 +80,20 @@
     "signup": "Sign up free to join",
     "missing": "This invite isn't valid",
     "missingBody": "The link may have been replaced by your captain. Ask them for a fresh one.",
-    "browse": "Go to Mini-Leagues"
+    "browse": "Go to Mini-Leagues",
+    "festive": {
+      "kicker": "Free football prediction game",
+      "dates": "26 December to 7 January · one public table",
+      "members": "{{count}} players so far",
+      "promise": "Puntr is free and 18+, with nothing to stake. Pick the festive fixtures, your picks lock at kick-off and settle automatically, and you climb one table against everyone.",
+      "step1": "Sign up free and join the league",
+      "step2": "Make your picks before kick-off",
+      "step3": "Climb the table, then bring your mates",
+      "join": "Join the Festive League",
+      "signup": "Sign up free to play",
+      "metaTitle": "Puntr Festive League: free football predictions, 26 Dec to 7 Jan",
+      "metaDescription": "Join the free Puntr Festive League. Make your picks on the festive fixtures and climb one public table. 18+. Puntr never takes bets."
+    }
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",

@@ -1,12 +1,13 @@
 import { PageArt } from "@/components/motion/page-art";
 import { createFileRoute, Link, useNavigate, useRouter } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Trans, useTranslation } from "react-i18next";
 
 import { MfaChallenge } from "@/components/mfa-challenge";
 import { attributionPayload } from "@/lib/signup-attribution";
 import { RgNotice } from "@/components/rg-notice";
 import { FestiveStep } from "@/components/onboarding/festive-step";
+import { LeagueStep } from "@/components/onboarding/league-step";
 import { FavouritesStep } from "@/components/onboarding/favourites-step";
 import { JoinProgress } from "@/components/onboarding/join-progress";
 import { PlanStep } from "@/components/onboarding/plan-step";
@@ -36,6 +37,7 @@ import { safeNext } from "@/lib/email/auth-emails";
 import { headT } from "@/lib/i18n/head";
 import { useLocale } from "@/lib/i18n/provider";
 import { needsOnboardingFavourites } from "@/lib/onboarding";
+import { isInAppBrowser, leagueCodeFromNext } from "@/lib/onboarding-arrival";
 import { isValidPhone } from "@/lib/phone";
 
 export const Route = createFileRoute("/join")({
@@ -63,7 +65,17 @@ export const Route = createFileRoute("/join")({
   component: Join,
 });
 
-type Step = "email" | "code" | "mfa" | "onboarding" | "favourites" | "plan" | "festive" | "done" | "blocked";
+type Step =
+  | "email"
+  | "code"
+  | "mfa"
+  | "onboarding"
+  | "league"
+  | "favourites"
+  | "plan"
+  | "festive"
+  | "done"
+  | "blocked";
 type CodeKind = "email" | "signup";
 
 const RESEND_SECONDS = 30;
@@ -75,6 +87,8 @@ function Join() {
   const navigate = useNavigate();
   // Discover is the home base after signing in (and the PWA start page), unless a page sent the member here.
   const returnTo = safeNext(next, "/discover");
+  // Sign-ups that started on a league invite join it and go straight to their first picks (LeagueStep).
+  const leagueCode = leagueCodeFromNext(returnTo);
   const { user, profile, loading, refreshProfile } = useSession();
 
   const [step, setStep] = useState<Step>("email");
@@ -88,7 +102,8 @@ function Join() {
   // Have the personalised feed ready before the last step is finished.
   const router = useRouter();
   useEffect(() => {
-    if (step === "plan") void router.preloadRoute({ to: "/discover" }).catch(() => {});
+    if (step === "plan" || step === "league")
+      void router.preloadRoute({ to: "/discover" }).catch(() => {});
   }, [step, router]);
 
   // Follow the session: a member with two-factor on must pass it first; then a profile means done, and no
@@ -107,13 +122,15 @@ function Join() {
         // Favourites are a required step: a new member who left before saving them is brought back to it.
         if (!justJoined && user && (await needsOnboardingFavourites(user.id, user.created_at))) {
           if (!active) return;
-          setStep((s) => (s === "plan" || s === "festive" ? s : "favourites"));
+          setStep((s) => (s === "plan" || s === "festive" || s === "league" ? s : "favourites"));
           setJustJoined(true);
           return;
         }
         if (!active) return;
         // A member who has just created their profile carries on through the favourites and plan steps.
-        setStep((s) => (s === "favourites" || s === "plan" || s === "festive" ? s : "done"));
+        setStep((s) =>
+          s === "favourites" || s === "plan" || s === "festive" || s === "league" ? s : "done",
+        );
         rememberAccount();
         if (!justJoined) void navigate({ to: returnTo as never });
       } else if (user) {
@@ -139,6 +156,12 @@ function Join() {
     }
     void navigate({ to: "/discover", replace: true });
   };
+  // A league join that fails (full, on a break, league limit) carries on with the normal steps.
+  const [leagueFailed, setLeagueFailed] = useState(false);
+  const toFavourites = useCallback(() => {
+    setLeagueFailed(true);
+    setStep("favourites");
+  }, []);
 
   const stepIndex =
     step === "email"
@@ -147,7 +170,7 @@ function Join() {
         ? 1
         : step === "onboarding"
           ? 2
-          : step === "favourites"
+          : step === "favourites" || step === "league"
             ? 3
             : step === "plan" || step === "festive"
               ? 4
@@ -158,6 +181,7 @@ function Join() {
     step === "favourites" ||
     step === "plan" ||
     step === "festive" ||
+    step === "league" ||
     (step === "email" && mode !== "signin");
 
   return (
@@ -169,7 +193,7 @@ function Join() {
       <h1 className="puntr-rise text-3xl">{t("join.title")}</h1>
       <p className="puntr-rise mt-1 text-sm text-muted-foreground">{t("join.subtitle")}</p>
 
-      {showProgress && <JoinProgress current={stepIndex} />}
+      {showProgress && <JoinProgress current={stepIndex} league={!!leagueCode && !leagueFailed} />}
 
       <div key={step} className="puntr-rise card-surface mt-6 p-5 sm:p-6">
         {step === "email" && (
@@ -218,10 +242,13 @@ function Join() {
               setJustJoined(true);
               setFoundingNumber(n);
               // Set before the profile arrives, so the session effect keeps the member on the next step.
-              setStep("favourites");
+              setStep(leagueCode ? "league" : "favourites");
               await refreshProfile();
             }}
           />
+        )}
+        {step === "league" && leagueCode && (
+          <LeagueStep code={leagueCode} onNext={finish} onFallback={toFavourites} />
         )}
         {step === "favourites" && <FavouritesStep onNext={() => setStep("plan")} />}
         {step === "plan" && <PlanStep onNext={() => setStep("festive")} />}
@@ -317,6 +344,11 @@ function AuthStep({
     typeof window === "undefined"
       ? {}
       : { emailRedirectTo: `${window.location.origin}${redirectTo}` };
+
+  // Google blocks its sign-in inside the Facebook, Instagram and TikTok in-app browsers, where most ad clicks open.
+  // Read after mount so the server render and the first client render match.
+  const [inApp, setInApp] = useState(false);
+  useEffect(() => setInApp(isInAppBrowser(navigator.userAgent)), []);
 
   const google = async () => {
     setError(null);
@@ -452,15 +484,23 @@ function AuthStep({
         ))}
       </div>
 
-      <Button
-        type="button"
-        variant="outline"
-        className="h-11 w-full gap-2"
-        onClick={() => void google()}
-      >
-        <GoogleLogo /> {t("join.google")}
-      </Button>
-      <p className="text-center text-xs text-muted-foreground">{t("join.or")}</p>
+      {inApp ? (
+        <p className="border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
+          {t("join.inAppNote")}
+        </p>
+      ) : (
+        <>
+          <Button
+            type="button"
+            variant="outline"
+            className="h-11 w-full gap-2"
+            onClick={() => void google()}
+          >
+            <GoogleLogo /> {t("join.google")}
+          </Button>
+          <p className="text-center text-xs text-muted-foreground">{t("join.or")}</p>
+        </>
+      )}
 
       <div className="space-y-1.5">
         <Label htmlFor="j-email">

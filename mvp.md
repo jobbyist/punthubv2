@@ -1109,3 +1109,11 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 
 ## 19 December 2026: shorter live match alerts (owner approved)
 - [x] Push and in-app live alerts now read "Kick-off! ⏱️", "Goal for {team}! ⚽️" (falls back to "Goal! ⚽️"), "Half-time ⏸️" and "Full time 🏁", with teams and score underneath (minute on goals). "live, unofficial" and the 18+ / helpline line removed from alerts per the owner; opt-in text and match pages keep the notice. Scoring side comes from the previous score (`detectAlerts`), copy keys from `alertCopyKeys`. EN and AF. Legal changelog entry `[attorney review]`; Privacy row label names all four alert types. No migration.
+
+## 19 December 2026: Meta Ads onboarding fixes (Platform Updates, row 487a9c38)
+- [x] `/l/CODE` for the public Festive League: Festive copy (what Puntr is, 26 Dec to 7 Jan, three-step how it works, Festive meta tags) instead of the private-invite copy; member count hidden below 25 (`FESTIVE_MEMBERS_SHOWN_FROM`).
+- [x] Google sign-in hidden inside Facebook, Instagram, Messenger, TikTok and Snapchat in-app browsers (`isInAppBrowser`), with a note to use email.
+- [x] Sign-ups from a league invite (`/join?next=/l/CODE`) take a four-step path: email, confirm, profile, then `LeagueStep` joins the league, saves a default soccer favourites row and sends them to the Matchday Hub to make picks. Falls back to the normal steps if the join fails.
+- [x] Tracked Meta links for campaign `festive_league_dec26` (`/go/mfsettle`, `mf50games`, `mfchat`, `mftable`, `mfprove`); old Founding Members Meta campaigns ended and their link deactivated.
+- Release comms: none (onboarding change for new visitors; no member-facing feature).
+
