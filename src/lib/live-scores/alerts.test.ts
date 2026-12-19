@@ -7,6 +7,7 @@ import { flattenStrings } from "@/lib/translations";
 
 import {
   capRemaining,
+  alertCopyKeys,
   detectAlerts,
   LIVE_ALERT_DAILY_CAP,
   LIVE_ALERT_KEYS,
@@ -24,12 +25,7 @@ const row = (h: number, a: number, state = "in_play") => ({
 describe("live alerts", () => {
   it("records a first sight silently when it is not near kick-off", () => {
     expect(
-      detectAlerts(
-        null,
-        row(2, 1),
-        "2026-12-18T08:00:00Z",
-        new Date("2026-12-18T10:00:00Z"),
-      ),
+      detectAlerts(null, row(2, 1), "2026-12-18T08:00:00Z", new Date("2026-12-18T10:00:00Z")),
     ).toEqual([]);
   });
   it("alerts on first live sight close to scheduled kick-off", () => {
@@ -52,7 +48,9 @@ describe("live alerts", () => {
   it("alerts once when the feed enters half-time", () => {
     const e = detectAlerts({ home: 1, away: 0, state: "in_play" }, row(1, 0, "half_time"));
     expect(e.map((x) => x.kind)).toEqual(["half_time"]);
-    expect(detectAlerts({ home: 1, away: 0, state: "half_time" }, row(1, 0, "half_time"))).toEqual([]);
+    expect(detectAlerts({ home: 1, away: 0, state: "half_time" }, row(1, 0, "half_time"))).toEqual(
+      [],
+    );
   });
   it("alerts once per goal and never on a repeat poll", () => {
     const e = detectAlerts({ home: 0, away: 0, state: "in_play" }, row(1, 0));
@@ -79,7 +77,7 @@ describe("live alerts", () => {
     expect(sastDayStart(new Date("2026-12-13T21:30:00Z"))).toBe("2026-12-12T22:00:00.000Z");
   });
   it.each(["en-ZA", "af"])(
-    "has %s copy for every alert key, saying live and unofficial",
+    "has %s copy for every alert key, short and never about a pick's outcome",
     (code) => {
       const copy = flattenStrings(
         JSON.parse(
@@ -94,9 +92,42 @@ describe("live alerts", () => {
         .join(" ")
         .toLowerCase();
       expect(text).not.toMatch(/\b(won|lost|win|lose|wen|verloor)\b/);
-      expect(copy["liveAlerts.goalTitle"]!.length).toBeGreaterThan(0);
+      expect(copy["liveAlerts.goalTitle"]).toContain("{{team}}");
+      // Owner decision (19 Dec 2026): titles stay short, without the old "live, unofficial" tag or helpline.
+      for (const k of LIVE_ALERT_KEYS.filter((k) => /Title$|TitleNoTeam$/.test(k)))
+        expect(copy[k]!.length, k).toBeLessThanOrEqual(40);
+      expect(copy["liveAlerts.fullTimeBody"]).toMatch(/verified|geverifieer/);
     },
   );
+  it("names the scoring side only when exactly one side scored", () => {
+    const prev = { home: 0, away: 0, state: "in_play" };
+    const row = (h: number, a: number) => ({
+      fixture_id: "f",
+      home_score: h,
+      away_score: a,
+      state: "in_play",
+      minute: "67'",
+    });
+    expect(detectAlerts(prev, row(1, 0))[0]?.scorer).toBe("home");
+    expect(detectAlerts(prev, row(0, 1))[0]?.scorer).toBe("away");
+    expect(detectAlerts(prev, row(1, 1))[0]?.scorer).toBeUndefined();
+    expect(detectAlerts(prev, row(2, 0))[0]?.scorer).toBe("home");
+  });
+  it("picks the goal title and body by what is known", () => {
+    expect(alertCopyKeys({ kind: "goal", scorer: "home", minute: "67'" })).toEqual({
+      title: "liveAlerts.goalTitle",
+      body: "liveAlerts.goalBody",
+    });
+    expect(alertCopyKeys({ kind: "goal", minute: null })).toEqual({
+      title: "liveAlerts.goalTitleNoTeam",
+      body: "liveAlerts.goalBodyNoMinute",
+    });
+    for (const kind of ["kickoff", "half_time", "full_time", "goal"] as const) {
+      const k = alertCopyKeys({ kind, minute: null });
+      expect(LIVE_ALERT_KEYS).toContain(k.title);
+      expect(LIVE_ALERT_KEYS).toContain(k.body);
+    }
+  });
 });
 
 describe("email budget", () => {

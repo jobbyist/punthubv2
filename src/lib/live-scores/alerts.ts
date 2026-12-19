@@ -1,6 +1,7 @@
 /**
- * Kick-off, half-time, goal and full-time alerts. Pure rules, unit-tested. An alert reports a live, unofficial score only: it never says
- * a pick won or lost, and it never reads or changes pick grading. Grading follows the verified result.
+ * Kick-off, half-time, goal and full-time alerts. Pure rules, unit-tested. An alert reports the live score only: it never says a pick
+ * won or lost, and it never reads or changes pick grading. Grading follows the verified result (the full-time alert says so; the
+ * opt-in text and match pages carry the "live, unofficial" notice).
  */
 
 /** Hard cap on live alerts per member per day (SAST day). */
@@ -28,6 +29,8 @@ export interface LiveAlertEvent {
   home: number;
   away: number;
   minute: string | null;
+  /** Goal alerts only: the side whose score went up, when exactly one side did since the last poll. */
+  scorer?: "home" | "away";
   /** Unique per fixture and score line, so a repeat poll never alerts twice. */
   key: string;
 }
@@ -62,12 +65,21 @@ export function detectAlerts(
   }
   if (prev && next.state === "half_time" && prev.state !== "half_time")
     out.push({ ...base, kind: "half_time", key: `live:half_time:${next.fixture_id}` });
-  if (prev && next.home_score + next.away_score > prev.home + prev.away && prev.state !== "finished")
+  if (
+    prev &&
+    next.home_score + next.away_score > prev.home + prev.away &&
+    prev.state !== "finished"
+  ) {
+    const homeUp = next.home_score > prev.home;
+    const awayUp = next.away_score > prev.away;
     out.push({
       ...base,
       kind: "goal",
+      // Two goals between polls (one each side) leave the scorer unknown, so the title stays generic.
+      ...(homeUp !== awayUp ? { scorer: homeUp ? ("home" as const) : ("away" as const) } : {}),
       key: `live:goal:${next.fixture_id}:${next.home_score}-${next.away_score}`,
     });
+  }
   if (prev && next.state === "finished" && prev.state !== "finished")
     out.push({ ...base, kind: "full_time", key: `live:full_time:${next.fixture_id}` });
   return out;
@@ -91,7 +103,9 @@ export const LIVE_ALERT_KEYS = [
   "liveAlerts.halfTimeTitle",
   "liveAlerts.halfTimeBody",
   "liveAlerts.goalTitle",
+  "liveAlerts.goalTitleNoTeam",
   "liveAlerts.goalBody",
+  "liveAlerts.goalBodyNoMinute",
   "liveAlerts.fullTimeTitle",
   "liveAlerts.fullTimeBody",
   "liveAlerts.title",
@@ -102,3 +116,23 @@ export const LIVE_ALERT_KEYS = [
   "liveAlerts.saved",
   "liveAlerts.error",
 ] as const;
+
+/** Which title and body keys an alert uses (namespace `account`). Every key returned is in LIVE_ALERT_KEYS. */
+export function alertCopyKeys(e: Pick<LiveAlertEvent, "kind" | "scorer" | "minute">): {
+  title: (typeof LIVE_ALERT_KEYS)[number];
+  body: (typeof LIVE_ALERT_KEYS)[number];
+} {
+  switch (e.kind) {
+    case "kickoff":
+      return { title: "liveAlerts.kickoffTitle", body: "liveAlerts.kickoffBody" };
+    case "half_time":
+      return { title: "liveAlerts.halfTimeTitle", body: "liveAlerts.halfTimeBody" };
+    case "full_time":
+      return { title: "liveAlerts.fullTimeTitle", body: "liveAlerts.fullTimeBody" };
+    case "goal":
+      return {
+        title: e.scorer ? "liveAlerts.goalTitle" : "liveAlerts.goalTitleNoTeam",
+        body: e.minute ? "liveAlerts.goalBody" : "liveAlerts.goalBodyNoMinute",
+      };
+  }
+}
