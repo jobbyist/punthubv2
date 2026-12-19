@@ -88,8 +88,8 @@ export interface TablesStore {
    */
   verifiedMatches?(competition: string, since?: string): Promise<CompletedMatchEvidence[]>;
   currentStandings(key: CompetitionKey, season: string): Promise<StandingRow[]>;
-  /** When the current table for this season was published (ISO time), or null when there is none. */
-  standingsPublishedAt?(key: CompetitionKey, season: string): Promise<string | null>;
+  /** When and from which domain the current table for this season was published, or null when there is none. */
+  standingsPublished?(key: CompetitionKey, season: string): Promise<{ at: string; domain: string } | null>;
   replaceStandings(input: {
     key: CompetitionKey;
     competition: string;
@@ -1134,10 +1134,21 @@ async function syncStandingsFromFeed(
         (m) => (m.kickoffAt ?? m.matchDate) >= seasonStart,
       )
     : [];
-  const previousAt = previous.length && deps.store.standingsPublishedAt
-    ? await deps.store.standingsPublishedAt(key, season).catch(() => null)
+  const published = previous.length && deps.store.standingsPublished
+    ? await deps.store.standingsPublished(key, season).catch(() => null)
     : null;
-  const check = crossCheckFeedTable({ feed: rows, previous, matches, knownTeams: known, previousAt });
+  // A feed-only table is checked against the feed's own earlier table. An older table read from web pages
+  // (before the feed; its domain names the pages, e.g. "goal.com + tntsports.co.uk") is not a reliable
+  // baseline, so the feed table is checked as a first table instead. A table of unknown source stays the baseline.
+  const fromPages = !!published && published.domain !== "" && published.domain !== "espn.com";
+  const baseline = isFeedOnlyStandings(key) && fromPages ? [] : previous;
+  const check = crossCheckFeedTable({
+    feed: rows,
+    previous: baseline,
+    matches,
+    knownTeams: known,
+    previousAt: published?.at ?? null,
+  });
   if (!check.ok) return { ok: false, reason: `feed_check_${check.reason ?? "failed"}` };
   const n = await deps.store.replaceStandings({
     key,
