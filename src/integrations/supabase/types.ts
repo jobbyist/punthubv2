@@ -12627,7 +12627,7 @@ export type Database = {
         Returns: boolean
       }
       is_staff_email: { Args: { p_email: string }; Returns: boolean }
-      join_league: { Args: { p_code: string; p_utm?: Json }; Returns: string }
+      join_league: { Args: { p_code: string; p_utm?: Json; p_ref?: string }; Returns: string }
       kickoff_quests_sync: { Args: Record<PropertyKey, never>; Returns: number }
       kickoff_quests_sync_user: { Args: { p_user: string }; Returns: number }
       launch_at: { Args: Record<PropertyKey, never>; Returns: string }

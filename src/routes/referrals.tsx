@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Share2, Users } from "lucide-react";
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
+import { ReferralOfferCard } from "@/components/growth/referral-offer-card";
 import { ReferralCard } from "@/components/referral-card";
 import { useSession } from "@/components/session";
 import { Button } from "@/components/ui/button";
@@ -109,6 +110,8 @@ function ReferralsPage() {
           <ArrowRight className="size-4" />
         </Link>
       </section>
+
+      <ReferralOfferCard className="mt-5" />
 
       {isSignedIn && profile?.referral_code ? (
         <ReferralCard />
