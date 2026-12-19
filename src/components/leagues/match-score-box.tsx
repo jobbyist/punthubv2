@@ -147,7 +147,7 @@ export function ScoresDueNote({ className }: { className?: string }) {
       onClick={() => trackEvent("home_snapshot_clicked", { destination: "scores_due" })}
       className={`flex flex-wrap items-center justify-between gap-2 border border-primary/40 bg-primary-soft px-4 py-3 text-sm hover:border-primary ${className ?? ""}`}
     >
-      <span className="font-semibold">
+      <span className="min-w-0 font-semibold wrap-anywhere">
         {t("scores.due", { count: due.missing, league: due.league_name })}
       </span>
       <span className="text-xs font-semibold text-primary">{t("scores.dueCta")}</span>
