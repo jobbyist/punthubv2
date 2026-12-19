@@ -92,7 +92,8 @@ export const RIVALS: Rival[] = [
     checked: RESEARCH_CHECKED,
     sources: [
       {
-        label: "Bet and Win: Soccer Punters Challenge (Jun 2026)",
+        label:
+          "Bet and Win, staging copy (only indexed version): Soccer Punters Challenge (Jun 2026)",
         url: "https://betandwinstg.wpengine.com/?p=12778",
       },
     ],
@@ -178,7 +179,7 @@ export const RIVALS: Rival[] = [
     checked: RESEARCH_CHECKED,
     sources: [
       {
-        label: "Bet and Win: 10bet predictor games (2024)",
+        label: "Bet and Win, staging copy (only indexed version): 10bet predictor games (2024)",
         url: "https://betandwinstg.wpengine.com/?p=5222",
       },
     ],
