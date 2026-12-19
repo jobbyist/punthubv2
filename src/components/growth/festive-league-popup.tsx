@@ -15,9 +15,10 @@ import {
   isInLeague,
   loadFestiveCampaign,
   type FestiveCampaign,
+  giveawayCopyArgs,
 } from "@/lib/festive-campaign";
 import { getMemberSignals } from "@/lib/member-signals.functions";
-import { formatDayMonth, money } from "@/lib/format";
+import { formatDayMonth } from "@/lib/format";
 import { logPopupEvent } from "@/lib/popup-settings";
 
 const KEY = "festive_league";
@@ -27,7 +28,7 @@ const KEY = "festive_league";
  * already in the league, on a break, in onboarding, or while the cookie banner is waiting.
  */
 export function FestiveLeaguePopup() {
-  const { t } = useTranslation("leagues");
+  const { t, i18n } = useTranslation("leagues");
   const { isSignedIn, loading } = useSession();
   const gate = usePopupGate(KEY);
   const consentPending = useConsentBannerPending();
@@ -120,7 +121,7 @@ export function FestiveLeaguePopup() {
               <span className="mr-1.5 border border-white/30 px-1 text-[9px] font-bold uppercase">
                 {t("festive.ad")}
               </span>
-              {t("festive.giveawayLine", { cap: money(campaign.prize_value_cap_rand ?? 250) })}
+              {t("festive.giveawayLine", giveawayCopyArgs(campaign, t, i18n.language))}
             </p>
           )}
           <Link

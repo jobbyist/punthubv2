@@ -1,12 +1,16 @@
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { loadFestiveCampaign, type FestiveCampaign } from "@/lib/festive-campaign";
-import { money } from "@/lib/format";
+import {
+  loadFestiveCampaign,
+  type FestiveCampaign,
+  giveawayCopyArgs,
+} from "@/lib/festive-campaign";
 
 /** Entry rules for the monthly giveaway. Shown only while an admin has the giveaway open. */
 export function GiveawayHowItWorks() {
-  const { t } = useTranslation("leagues");
+  const { t, i18n } = useTranslation("leagues");
   const [c, setC] = useState<FestiveCampaign | null>(null);
   useEffect(() => {
     let live = true;
@@ -36,7 +40,7 @@ export function GiveawayHowItWorks() {
         </span>
       </p>
       <h2 id="giveaway-title" className="mt-1 text-lg">
-        {t("festive.giveawayTitle", { cap: money(c.prize_value_cap_rand ?? 250) })}
+        {t("festive.giveawayTitle", giveawayCopyArgs(c, t, i18n.language))}
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">
         {t("giveaway.intro", { picks: c.min_picks ?? 15 })}
@@ -52,7 +56,12 @@ export function GiveawayHowItWorks() {
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-xs text-muted-foreground">{t("giveaway.rules")}</p>
+      <p className="mt-4 text-xs text-muted-foreground">
+        {t("giveaway.rules", giveawayCopyArgs(c, t, i18n.language))}{" "}
+        <Link to="/terms" hash="giveaway" className="underline underline-offset-2">
+          {t("giveaway.rulesLink")}
+        </Link>
+      </p>
     </section>
   );
 }

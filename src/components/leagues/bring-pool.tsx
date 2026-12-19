@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/drawer";
 import { Input } from "@/components/ui/input";
 import { trackEvent } from "@/lib/analytics";
-import { leagueErrorKey } from "@/lib/leagues-data";
+import { leagueErrorKey, trackLeagueLimitHit } from "@/lib/leagues-data";
 import {
   createPoolLeague,
   poolErrorKey,
@@ -171,6 +171,7 @@ export function BringPoolSheet({
       const poolKey = poolErrorKey(message);
       const key = poolKey ?? leagueErrorKey(message);
       trackEvent("pool_move_failed", { error_code: key });
+      if (!poolKey) trackLeagueLimitHit(key, "create");
       setError(poolKey ? t(`errors.${poolKey}`) : tl(`errors.${key}`));
     } finally {
       setBusy(false);

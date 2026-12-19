@@ -22,6 +22,7 @@ Repo: jobbyist/punthubv2. TanStack Start + Vite (React 19, Tailwind v4, shadcn/u
 
 ## Copy
 - Never imply profit: no "earn more", "win money", "sure", "guaranteed", "value bet", "#1".
+- Never say Mini-Leagues have "no prizes" or "no prize" in any copy or comms (owner rule, 19 Dec 2026): Mini-League members can win the monthly voucher giveaway (a R250 OTT, Takealot or Mr D voucher, the winner picks; rules at `/terms#giveaway`). Say "free to play" or "no entry fee and no money" instead. The PSL Season League does not count for the giveaway, so its copy claims nothing about it.
 - Brand line: "Predict smarter. Prove it." Campaign line: "Predict what's next. Prove your worth." (the early-access line "Get in early. Become a founding member." is retired, 13 Dec 2026).
 - Keep 18+ and the 0800 006 008 helpline on every page.
 

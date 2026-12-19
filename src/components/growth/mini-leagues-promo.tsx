@@ -11,8 +11,9 @@ import {
   isInLeague,
   loadFestiveCampaign,
   type FestiveCampaign,
+  giveawayCopyArgs,
 } from "@/lib/festive-campaign";
-import { formatDayMonth, money } from "@/lib/format";
+import { formatDayMonth } from "@/lib/format";
 
 const fmt = (iso: string | null) => (iso ? formatDayMonth(iso) : "");
 
@@ -21,7 +22,7 @@ const fmt = (iso: string | null) => (iso ? formatDayMonth(iso) : "");
  * admin has the giveaway open. Hidden when no festive league is running.
  */
 export function MiniLeaguesPromo({ variant = "home" }: { variant?: "home" | "page" }) {
-  const { t } = useTranslation("leagues");
+  const { t, i18n } = useTranslation("leagues");
   const { isSignedIn, loading } = useSession();
   const [c, setC] = useState<FestiveCampaign | null>(null);
   const [joined, setJoined] = useState(false);
@@ -143,7 +144,7 @@ export function MiniLeaguesPromo({ variant = "home" }: { variant?: "home" | "pag
               </span>
             </p>
             <p className="mt-1 font-display text-base font-extrabold">
-              {t("festive.giveawayTitle", { cap: money(c.prize_value_cap_rand ?? 250) })}
+              {t("festive.giveawayTitle", giveawayCopyArgs(c, t, i18n.language))}
             </p>
             <p className="mt-1 text-xs text-white/65">{t("festive.giveawayBody")}</p>
           </div>

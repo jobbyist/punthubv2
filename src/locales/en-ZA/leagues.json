@@ -9,10 +9,10 @@
   "how": {
     "title": "How Mini-Leagues work",
     "s1": "Start a league and name it: the office, the varsity crew, the family group chat.",
-    "s2": "Share the invite link on WhatsApp. Mates join free, and you can be in up to 3 leagues.",
+    "s2": "Share the invite link on WhatsApp. Mates join free. You can be in up to {{count}} Mini-Leagues, with up to {{members}} members each.",
     "s3": "Make your normal Puntr picks. Picks lock at kick-off and stay hidden from your league until then.",
     "s4": "Standings update after verified results. The member who reads the game best is on top.",
-    "scoring": "Scoring: 3 points for every correct pick, plus 1 for an upset (a correct pick at odds of 2.50 or more). Wrong picks score 0. You rank in a week once you have 3 settled picks. Mini-Leagues are free, have no prizes and no money, and are for real members only."
+    "scoring": "Scoring: 3 points for every correct pick, plus 1 for an upset (a correct pick at odds of 2.50 or more). Wrong picks score 0. You rank in a week once you have 3 settled picks. Mini-Leagues are free to play, involve no money and are for real members only. Verified members can be entered into the monthly voucher giveaway."
   },
   "signedOut": {
     "title": "Sign in to start or join a Mini-League",
@@ -23,7 +23,8 @@
     "title": "Your Mini-Leagues",
     "empty": "No Mini-Leagues yet",
     "emptyBody": "Start one and send the link to your mates.",
-    "members": "{{count}} of {{max}} members"
+    "members": "{{count}} of {{max}} members",
+    "usage": "{{count}} of {{max}} Mini-Leagues"
   },
   "create": {
     "title": "Start a Mini-League",
@@ -31,7 +32,7 @@
     "placeholder": "Friday Five-a-side",
     "season": "How long does it run?",
     "cta": "Create league",
-    "limit": "You can be in up to {{count}} leagues at a time."
+    "limit": "You can be in up to {{count}} Mini-Leagues and captain up to {{captain}}, with up to {{members}} members each. Public leagues don't count."
   },
   "season": {
     "ongoing": "Ongoing",
@@ -61,7 +62,9 @@
     "shareInviteCard": "Share invite card",
     "shareStandingsCard": "Share standings card",
     "cardBusy": "Preparing card…",
-    "cardSaved": "Card saved to your device. Attach it in WhatsApp."
+    "cardSaved": "Card saved to your device. Attach it in WhatsApp.",
+    "bonusCap": "League PuntPoints are paid for your best {{count}} leagues each week, and for one league win a week.",
+    "privacy": "Members of this league see your username and results."
   },
   "table": {
     "rank": "#",
@@ -90,8 +93,8 @@
     "signin": "Sign in first.",
     "age": "Confirm you are 18 or over first.",
     "break": "Your account is on a break, so you can't start or join leagues right now.",
-    "limit": "You can be in up to 3 leagues at a time.",
-    "full": "This league is full.",
+    "limit": "You're in as many Mini-Leagues as you can be. Leave one to join or start another. Public leagues don't count.",
+    "full": "This league is full. Let your captain know.",
     "notFound": "That invite isn't valid.",
     "ai": "This league is for human members only.",
     "captain": "Only the captain can do that.",
@@ -99,11 +102,14 @@
     "competitions": "Choose 1 to 3 competitions for a Simple score league.",
     "scoringLocked": "Scoring is locked once the league's first match has kicked off. Start a new league to use the other scoring.",
     "kickedOff": "This match has kicked off, so its score is locked.",
-    "noScoreLeague": "None of your Simple score leagues covers this match."
+    "noScoreLeague": "None of your Simple score leagues covers this match.",
+    "captainLimit": "You already captain as many Mini-Leagues as you can. You can still join other leagues by invite link.",
+    "dailyCreate": "You've started 3 leagues in the last 24 hours. Please try again tomorrow.",
+    "dailyJoin": "You've joined 20 leagues in the last 24 hours. Please try again tomorrow."
   },
   "festive": {
     "title": "The Puntr Festive League",
-    "body": "Open to every Puntr member, 26 December to 7 January. Free, no prize. Join the league, make your picks and see where you rank against everyone.",
+    "body": "Open to every Puntr member, 26 December to 7 January. Free to play. Join the league, make your picks and see where you rank against everyone.",
     "members": "{{count}} members so far",
     "cta": "Join the Festive League",
     "promo": {
@@ -114,7 +120,7 @@
       "body": "Pick your matches, climb the table and see who reads the game best this festive season. Bring your mates: bigger leagues are more fun. {{from}} to {{to}}.",
       "open": "Open your leagues",
       "how": "How Mini-Leagues work",
-      "fine": "Free · No prizes · 18+ · T&Cs apply",
+      "fine": "Free to play · 18+ · T&Cs apply",
       "fineGiveaway": "Free to play · 18+ · T&Cs apply",
       "panel": "Live table preview",
       "membersIn": "members in",
@@ -122,7 +128,7 @@
       "scoring": "Scoring",
       "scoringValue": "3 pts + 1 upset",
       "size": "Private leagues",
-      "sizeValue": "Up to 30"
+      "sizeValue": "Up to 100"
     },
     "popup": {
       "body": "Join the public Festive League, {{from}} to {{to}}. Make your picks, climb the table and bring your mates.",
@@ -131,10 +137,10 @@
     },
     "ad": "Ad",
     "giveawayTag": "Monthly giveaway",
-    "giveawayTitle": "Win a Puntr-funded OTT voucher, up to {{cap}}, every month",
-    "giveawayBody": "Free entry for verified members. Bigger leagues earn more entries (up to 3). 18+ · T&Cs apply.",
+    "giveawayTitle": "Win a {{cap}} {{vouchers}} voucher every month",
+    "giveawayBody": "Funded by Puntr. The winner picks the voucher. Free entry for verified members. Bigger leagues earn more entries (up to 3). 18+ · T&Cs apply.",
     "giveawayCta": "See how entries work",
-    "giveawayLine": "Monthly giveaway: a Puntr-funded OTT voucher, up to {{cap}}. Free entry for verified members. 18+ · T&Cs apply.",
+    "giveawayLine": "Monthly giveaway: a Puntr-funded {{cap}} {{vouchers}} voucher, and the winner picks. Free entry for verified members. 18+ · T&Cs apply.",
     "join": {
       "kicker": "Festive League · Free to play",
       "title": {
@@ -162,7 +168,25 @@
     "tier3": "League of {{from}} or more",
     "entry1": "1 entry",
     "entryN": "{{count}} entries",
-    "rules": "Your best league counts, up to 3 entries. Free entry, 18+ only. Winners are drawn at random and witnessed. T&Cs apply."
+    "rules": "Your best league counts, up to 3 entries. Free entry, 18+ only. One winner a month is drawn at random and witnessed, and picks a {{cap}} {{vouchers}} voucher. T&Cs apply.",
+    "rulesLink": "Read the giveaway rules",
+    "retailer": {
+      "ott": "OTT",
+      "takealot": "Takealot",
+      "mrd": "Mr D"
+    },
+    "win": {
+      "tag": "You won",
+      "title": "You won the {{month}} giveaway",
+      "pick": "Pick your {{cap}} voucher. We send the code once you have picked.",
+      "chosen": "You picked a {{cap}} {{voucher}} voucher. Your code is on its way, usually within 2 working days.",
+      "sent": "Your {{cap}} {{voucher}} voucher code:",
+      "copy": "Copy code",
+      "copied": "Code copied",
+      "change": "You can change your pick until the code is sent.",
+      "terms": "Use it under the retailer's own terms. No cash value from Puntr. Keep the code private.",
+      "error": "That didn't save. Please try again."
+    }
   },
   "card": {
     "label": "Mini-League",

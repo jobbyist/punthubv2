@@ -40,7 +40,23 @@ describe("section images for AI-written articles", () => {
         expect(existsSync(join(process.cwd(), "public", autoImagePath(c, t)))).toBe(true);
   });
   it("chooses the competition from the beat, then from the text", () => {
-    expect(competitionFor("Breaking News: English Premier League", "Sundowns")).toBe("epl");
+    expect(competitionFor("Breaking News: English Premier League", "Arsenal won again")).toBe(
+      "epl",
+    );
+    // A Premier League day that produced a Betway Premiership story gets Betway Premiership cards.
+    expect(
+      competitionFor("Breaking News: English Premier League", "Chippa beat Kaizer Chiefs"),
+    ).toBe("psl");
+    expect(
+      competitionFor("Breaking News: UEFA Champions League", "Pirates in the CAF Champions League"),
+    ).not.toBe("ucl");
+    expect(competitionFor("Breaking News: English Premier League", "No names at all")).toBe("epl");
+    expect(
+      competitionFor(
+        "Sports Intelligence: UEFA Champions League",
+        "Real Madrid lead; Arsenal and Liverpool follow",
+      ),
+    ).toBe("ucl");
     expect(
       competitionFor("Sports Intelligence: South African football", "Betway Premiership leaders"),
     ).toBe("psl");

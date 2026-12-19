@@ -1290,7 +1290,7 @@
       "none": "Nothing in this view."
     },
     "gv": {
-      "intro": "Puntr-funded OTT voucher (up to R250 a month). Free entry for human members aged 18+. Bigger leagues earn more entries into the draw. Nothing is shown to members until the giveaway is Open, and it can only open once counsel has approved it.",
+      "intro": "Puntr-funded voucher each month: the winner picks one of the retailers below (R250). Free entry for human members aged 18+. Bigger leagues earn more entries into the draw. Nothing is shown to members until the giveaway is Open, and it can only open once counsel has approved it.",
       "month": "Month",
       "prize": "Prize",
       "status": "Status",
@@ -1322,7 +1322,25 @@
       "winner": "Winner",
       "winnerLine": "@{{username}} · {{email}} · {{entries}} entries in total",
       "alreadyDrawn": "Drawn on {{date}} by witness {{witness}}. Winner: @{{username}}.",
-      "afterDraw": "Next: contact the winner, record that the voucher was delivered, then publish the winner announcement (username only, with their consent).",
+      "afterDraw": "The winner has been told in the app and by email and asked to pick their voucher. Send the code below once they have picked (the Terms promise it within 5 working days of their pick). Publish a winner announcement only with their consent (username only).",
+      "voucher": {
+        "title": "Winner's voucher",
+        "waiting": "Waiting for @{{username}} to pick a voucher. If they tell you another way, choose it below.",
+        "picked": "@{{username}} picked {{voucher}}.",
+        "sent": "{{voucher}} code sent on {{date}}.",
+        "retailer": "Retailer",
+        "code": "Voucher code",
+        "send": "Send the code",
+        "sending": "Sending…",
+        "done": "Code sent to the winner in the app and by email.",
+        "error": {
+          "no_choice": "Choose the retailer first.",
+          "invalid_code": "Enter the full code (4 to 120 characters).",
+          "already_sent": "A code has already been sent.",
+          "invalid": "That retailer is not offered in this giveaway.",
+          "failed": "The code was not sent. Try again."
+        }
+      },
       "error": {
         "legal_not_approved": "Counsel has not approved this giveaway yet.",
         "month_not_over": "The month has not ended yet.",
@@ -1339,12 +1357,14 @@
         "tier3": "Members for 3 entries",
         "verified": "Entries need an approved identity check",
         "verifiedHelp": "Stops fake accounts padding leagues. Members upload an ID once (Admin > ID checks) and it is deleted after review. Untick to allow all 18+ members.",
-        "flat": "Tip: to give everyone 1 entry regardless of league size, set both numbers to 2000."
+        "flat": "Tip: to give everyone 1 entry regardless of league size, set both numbers to 2000.",
+        "retailers": "Retailers the winner can pick from",
+        "retailersHelp": "Keep at least one. The site and the winner's card name only the ones ticked. The value stays R{{value}}."
       }
     },
     "pub": {
       "title": "Create a public league",
-      "body": "A public league is open to any 18+ member who has the link (no prize). You become its captain. Share the link on social, email and the Newsroom.",
+      "body": "A public league is open to any 18+ member who has the link (free to play). You become its captain. Share the link on social, email and the Newsroom.",
       "name": "League name",
       "start": "Starts (SAST)",
       "end": "Ends (SAST)",
@@ -1364,7 +1384,20 @@
       "other": "somewhere else",
       "puntr": "Puntr"
     },
-    "raiseCap": "Raise cap to {{count}}"
+    "raiseCap": "Raise cap to {{count}}",
+    "limits": {
+      "title": "Mini-League limits",
+      "body": "Apply to every member straight away. Public leagues never count. Changes are logged in Release control.",
+      "memberships": "Leagues a member can be in",
+      "captained": "Leagues a member can captain",
+      "members": "Members in a new private league",
+      "bonus": "Leagues paid the weekly PuntPoints bonus",
+      "save": "Save limits",
+      "invalid": "Check the numbers: captain and bonus can't be more than leagues a member can be in, and leagues hold 2 to 2,000."
+    },
+    "nearFull": "Near full",
+    "capLabel": "Member cap",
+    "setCap": "Set cap"
   },
   "popups": {
     "title": "Pop-ups",

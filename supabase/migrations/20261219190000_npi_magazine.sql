@@ -1,5 +1,5 @@
 -- NO PUNT INTENDED. magazine (19 Dec 2026): issues managed in Admin > NO PUNT INTENDED, reactions and comments on an
--- issue, and the email-gated PDF download. Vol. 1 to 3 are seeded by 20261219170100_npi_issues_seed.sql.
+-- issue, and the email-gated PDF download. Vol. 1 to 3 are seeded by 20261219190100_npi_issues_seed.sql.
 
 -- 1. Issues --------------------------------------------------------------------------------------------------------
 -- An issue is live when status = 'published' and published_at has passed, so a future date schedules it.

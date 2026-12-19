@@ -132,13 +132,13 @@ def card(spec: dict) -> Image.Image:
 
 if __name__ == "__main__":
     sys.path.insert(0, str(pathlib.Path(__file__).parent))
-    from specs import SPECS
+    from specs import EMAIL_SPECS, SPECS
     from auto_specs import AUTO_SPECS
 
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "auto").mkdir(parents=True, exist_ok=True)
     want = sys.argv[1] if len(sys.argv) > 1 else ""
-    for s in SPECS + AUTO_SPECS:
+    for s in SPECS + EMAIL_SPECS + AUTO_SPECS:
         if want in s["file"]:
             card(s).save(OUT / s["file"], optimize=True)
             print("wrote", s["file"])

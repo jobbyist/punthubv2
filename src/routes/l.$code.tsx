@@ -15,6 +15,7 @@ import {
   fetchLeaguePreview,
   joinLeague,
   leagueErrorKey,
+  trackLeagueLimitHit,
   LEAGUE_CODE,
   type LeaguePreview,
 } from "@/lib/leagues-data";
@@ -125,7 +126,9 @@ function Invite() {
       void navigate({ to: "/leagues/$leagueId", params: { leagueId: id } });
     } catch (err) {
       forgetPendingLeague();
-      toast.error(t(`errors.${leagueErrorKey(err instanceof Error ? err.message : "")}`));
+      const key = leagueErrorKey(err instanceof Error ? err.message : "");
+      trackLeagueLimitHit(key, "join");
+      toast.error(t(`errors.${key}`));
     } finally {
       setBusy(false);
     }
@@ -180,6 +183,7 @@ function Invite() {
           )}
         </div>
         {moved && <p className="mt-4 text-xs text-white/60">{tp("invite.scoring")}</p>}
+        <p className="mt-4 text-xs text-white/60">{t("page.privacy")}</p>
       </section>
       <ReferralOfferCard leagueCode={code} className="mx-auto mt-6 max-w-xl" />
       <RgNotice variant="compact" className="mt-8" />

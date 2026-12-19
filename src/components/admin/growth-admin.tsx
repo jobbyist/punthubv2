@@ -7,8 +7,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAsync } from "@/hooks/use-async";
 import { supabase } from "@/integrations/supabase/client";
+import {
+  GIVEAWAY_RETAILERS,
+  adminSendGiveawayVoucher,
+  isGiveawayRetailer,
+  type GiveawayRetailer,
+} from "@/lib/festive-campaign";
 import { formatDateTime } from "@/lib/format";
 import { syncLegalChangelog } from "@/lib/legal-review.functions";
+import { fetchLeagueLimits } from "@/lib/leagues-data";
 import {
   GIVEAWAY_STATUSES,
   LEGAL_STATUSES,
@@ -60,6 +67,7 @@ type Giveaway = {
   legal_item_id: string | null;
   require_verified: boolean;
   note: string | null;
+  prize_options: string[];
 };
 type LeagueRow = {
   id: string;
@@ -211,6 +219,7 @@ function Leagues() {
   if (!data) return <Loading failed={failed} />;
   return (
     <>
+      <LeagueLimitsCard />
       <PublicLeagueForm onCreated={() => setTick((n) => n + 1)} />
       <section className={panel}>
         {data.length === 0 ? (
@@ -224,6 +233,11 @@ function Leagues() {
                     <p className="font-semibold">
                       {l.name}
                       {l.archived_at ? ` · ${t("growth.archived")}` : ""}
+                      {!l.archived_at && isNearFull(l.members, l.max_members) && (
+                        <span className="ml-2 border border-amber-500/30 bg-amber-500/5 px-1.5 py-0.5 text-[11px] font-bold uppercase text-amber-600">
+                          {t("growth.nearFull")}
+                        </span>
+                      )}
                     </p>
                     <p className="text-xs text-muted-foreground">
                       @{l.captain ?? "?"} · {t("growth.leaguesCol.members")}: {l.members} ·{" "}
@@ -265,6 +279,14 @@ function Leagues() {
                           {t("growth.raiseCap", { count: l.expected_members ?? 0 })}
                         </Button>
                       )}
+                    {!l.archived_at && (
+                      <CapEditor
+                        current={l.max_members ?? null}
+                        onSave={(max) =>
+                          act("admin_league_set_cap", { p_league: l.id, p_max: max })
+                        }
+                      />
+                    )}
                     <Button
                       size="sm"
                       variant="outline"
@@ -318,6 +340,103 @@ function Leagues() {
         )}
       </section>
     </>
+  );
+}
+
+/** A league is near full at 90% of its cap. */
+function isNearFull(members: number, max: number | null | undefined): boolean {
+  return !!max && members >= Math.ceil(max * 0.9);
+}
+
+function CapEditor({ current, onSave }: { current: number | null; onSave: (max: number) => void }) {
+  const { t } = useTranslation("admin");
+  const [value, setValue] = useState(String(current ?? ""));
+  const n = Number(value);
+  const valid = Number.isInteger(n) && n >= 2 && n <= 2000 && n !== current;
+  return (
+    <span className="flex items-center gap-1">
+      <Input
+        type="number"
+        min={2}
+        max={2000}
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        aria-label={t("growth.capLabel")}
+        className="h-8 w-20"
+      />
+      <Button size="sm" variant="outline" disabled={!valid} onClick={() => onSave(n)}>
+        {t("growth.setCap")}
+      </Button>
+    </span>
+  );
+}
+
+function LeagueLimitsCard() {
+  const { t } = useTranslation("admin");
+  const [tick, setTick] = useState(0);
+  const { data, failed } = useAsync(() => fetchLeagueLimits(), [tick]);
+  const [draft, setDraft] = useState<Record<string, string> | null>(null);
+  const [busy, setBusy] = useState(false);
+  if (!data) return <Loading failed={failed} />;
+  const values = draft ?? {
+    memberships: String(data.maxMemberships),
+    captained: String(data.maxCaptained),
+    members: String(data.defaultMaxMembers),
+    bonus: String(data.bonusMaxLeagues),
+  };
+  const num = (k: string) => Number(values[k]);
+  const valid =
+    [num("memberships"), num("captained"), num("members"), num("bonus")].every(Number.isInteger) &&
+    num("memberships") >= 1 &&
+    num("memberships") <= 50 &&
+    num("captained") >= 1 &&
+    num("captained") <= num("memberships") &&
+    num("members") >= 2 &&
+    num("members") <= 2000 &&
+    num("bonus") >= 1 &&
+    num("bonus") <= num("memberships");
+
+  async function save() {
+    setBusy(true);
+    try {
+      await rpc("admin_set_league_limits", {
+        p_max_memberships: num("memberships"),
+        p_max_captained: num("captained"),
+        p_default_max_members: num("members"),
+        p_bonus_max_leagues: num("bonus"),
+      });
+      toast.success(t("growth.saved"));
+      setDraft(null);
+      setTick((n) => n + 1);
+    } catch (e) {
+      console.error("league limits", e);
+      toast.error(t("growth.saveError"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className={panel}>
+      <h3 className="text-base">{t("growth.limits.title")}</h3>
+      <p className="mt-1 text-sm text-muted-foreground">{t("growth.limits.body")}</p>
+      <div className="mt-3 grid gap-3 sm:grid-cols-4">
+        {(["memberships", "captained", "members", "bonus"] as const).map((k) => (
+          <label key={k} className="grid gap-1">
+            <span className={label}>{t(`growth.limits.${k}`)}</span>
+            <Input
+              type="number"
+              value={values[k]}
+              onChange={(e) => setDraft({ ...values, [k]: e.target.value })}
+            />
+          </label>
+        ))}
+      </div>
+      {!valid && <p className="mt-2 text-xs text-destructive">{t("growth.limits.invalid")}</p>}
+      <Button className="mt-3" disabled={busy || !valid || draft === null} onClick={save}>
+        {t("growth.limits.save")}
+      </Button>
+    </section>
   );
 }
 
@@ -640,6 +759,7 @@ function LegalReviews() {
 
 function Giveaways() {
   const { t } = useTranslation("admin");
+  const { t: tl } = useTranslation("leagues");
   const [tick, setTick] = useState(0);
   const { data, failed } = useAsync(async () => {
     const [g, l] = await Promise.all([
@@ -696,7 +816,8 @@ function Giveaways() {
           <div>
             <dt className={label}>{t("growth.gv.prize")}</dt>
             <dd>
-              {gv.prize_label} (≤ R{gv.prize_value_cap_rand})
+              R{gv.prize_value_cap_rand}:{" "}
+              {(gv.prize_options ?? []).map((o) => tl(`giveaway.retailer.${o}`)).join(", ")}
             </dd>
           </div>
           <div>
@@ -743,6 +864,8 @@ function GiveawaySettings({ gv, onSaved }: { gv: Giveaway; onSaved: () => void }
   const [t2, setT2] = useState(String(gv.tier2_members));
   const [t3, setT3] = useState(String(gv.tier3_members));
   const [verified, setVerified] = useState(gv.require_verified);
+  const [options, setOptions] = useState<string[]>(gv.prize_options ?? [...GIVEAWAY_RETAILERS]);
+  const { t: tl } = useTranslation("leagues");
 
   async function save() {
     const { error } = await db
@@ -752,6 +875,7 @@ function GiveawaySettings({ gv, onSaved }: { gv: Giveaway; onSaved: () => void }
         tier2_members: Math.max(4, Number(t2) || 8),
         tier3_members: Math.max(4, Number(t3) || 15),
         require_verified: verified,
+        prize_options: GIVEAWAY_RETAILERS.filter((r) => options.includes(r)),
         updated_at: new Date().toISOString(),
       })
       .eq("id", gv.id);
@@ -796,7 +920,28 @@ function GiveawaySettings({ gv, onSaved }: { gv: Giveaway; onSaved: () => void }
           </span>
         </span>
       </label>
-      <Button className="mt-3" size="sm" onClick={save}>
+      <fieldset className="mt-3">
+        <legend className={label}>{t("growth.gv.settings.retailers")}</legend>
+        <div className="mt-1 flex flex-wrap gap-4">
+          {GIVEAWAY_RETAILERS.map((r) => (
+            <label key={r} className="flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={options.includes(r)}
+                disabled={options.length === 1 && options.includes(r)}
+                onChange={(e) =>
+                  setOptions((cur) => (e.target.checked ? [...cur, r] : cur.filter((x) => x !== r)))
+                }
+              />
+              {tl(`giveaway.retailer.${r}`)}
+            </label>
+          ))}
+        </div>
+        <p className="mt-1 text-xs text-muted-foreground">
+          {t("growth.gv.settings.retailersHelp", { value: gv.prize_value_cap_rand })}
+        </p>
+      </fieldset>
+      <Button className="mt-3" size="sm" disabled={options.length === 0} onClick={save}>
         {t("growth.gv.settings.save")}
       </Button>
     </section>
@@ -819,13 +964,16 @@ function GiveawayEntries({
       rpc<EntryRow[]>("admin_giveaway_entries", { p_giveaway: gv.id }),
       db
         .from("giveaway_draws")
-        .select("drawn_at,witness,snapshot,winner_user_id")
+        .select("id,drawn_at,witness,snapshot,winner_user_id,voucher_choice,voucher_sent_at")
         .eq("giveaway_id", gv.id)
         .maybeSingle(),
     ]);
     return {
       entries,
       draw: draw.data as {
+        id: string;
+        voucher_choice: string | null;
+        voucher_sent_at: string | null;
         drawn_at: string;
         witness: string;
         snapshot: { user_id: string; username: string }[];
@@ -1007,6 +1155,106 @@ function GiveawayEntries({
           </div>
         )}
       </section>
+      {data.draw?.winner_user_id && (
+        <GiveawayVoucherPanel
+          draw={data.draw}
+          options={(gv.prize_options ?? []).filter(isGiveawayRetailer)}
+          username={
+            data.draw.snapshot.find((s) => s.user_id === data.draw!.winner_user_id)?.username ?? "?"
+          }
+          onSent={() => setTick((n) => n + 1)}
+        />
+      )}
     </>
+  );
+}
+
+function GiveawayVoucherPanel({
+  draw,
+  options,
+  username,
+  onSent,
+}: {
+  draw: { id: string; voucher_choice: string | null; voucher_sent_at: string | null };
+  options: GiveawayRetailer[];
+  username: string;
+  onSent: () => void;
+}) {
+  const { t } = useTranslation("admin");
+  const { t: tl } = useTranslation("leagues");
+  const [choice, setChoice] = useState<string>(draw.voucher_choice ?? "");
+  const [code, setCode] = useState("");
+  const [busy, setBusy] = useState(false);
+  const name = (r: string | null) =>
+    r && isGiveawayRetailer(r) ? tl(`giveaway.retailer.${r}`) : "";
+
+  async function send() {
+    setBusy(true);
+    try {
+      const status = await adminSendGiveawayVoucher(
+        draw.id,
+        code.trim(),
+        isGiveawayRetailer(choice) && choice !== draw.voucher_choice ? choice : null,
+      );
+      if (status === "sent") {
+        toast.success(t("growth.gv.voucher.done"));
+        setCode("");
+        onSent();
+      } else {
+        const key = ["no_choice", "invalid_code", "already_sent", "invalid"].find(
+          (k) => k === status,
+        );
+        toast.error(t(`growth.gv.voucher.error.${key ?? "failed"}`));
+      }
+    } catch (err) {
+      console.error("giveaway voucher", err);
+      toast.error(t("growth.gv.voucher.error.failed"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className={panel}>
+      <h3 className="text-base">{t("growth.gv.voucher.title")}</h3>
+      {draw.voucher_sent_at ? (
+        <p className="mt-2 text-sm font-semibold">
+          {t("growth.gv.voucher.sent", {
+            voucher: name(draw.voucher_choice),
+            date: formatDateTime(draw.voucher_sent_at),
+          })}
+        </p>
+      ) : (
+        <div className="mt-2 space-y-2">
+          <p className="text-sm">
+            {draw.voucher_choice
+              ? t("growth.gv.voucher.picked", { username, voucher: name(draw.voucher_choice) })
+              : t("growth.gv.voucher.waiting", { username })}
+          </p>
+          <label className="block text-sm">
+            <span className={label}>{t("growth.gv.voucher.retailer")}</span>
+            <select
+              className={`${selectCls} mt-1 block`}
+              value={choice}
+              onChange={(e) => setChoice(e.target.value)}
+            >
+              <option value="" />
+              {options.map((o) => (
+                <option key={o} value={o}>
+                  {name(o)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="block text-sm">
+            <span className={label}>{t("growth.gv.voucher.code")}</span>
+            <Input value={code} onChange={(e) => setCode(e.target.value)} maxLength={120} />
+          </label>
+          <Button size="sm" disabled={busy || !choice || code.trim().length < 4} onClick={send}>
+            {busy ? t("growth.gv.voucher.sending") : t("growth.gv.voucher.send")}
+          </Button>
+        </div>
+      )}
+    </section>
   );
 }

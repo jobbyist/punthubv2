@@ -1,6 +1,6 @@
 /**
  * Writes the seed migration for the bundled NO PUNT INTENDED. issues (src/content/npi) to stdout.
- *   bun scripts/npi-assets/seed-sql.ts > supabase/migrations/20261219170100_npi_issues_seed.sql
+ *   bun scripts/npi-assets/seed-sql.ts > supabase/migrations/20261219190100_npi_issues_seed.sql
  * Every volume is inserted as a hidden draft with its planned release time; the owner previews it in
  * Admin > NO PUNT INTENDED, and publishing (or scheduling) is a separate step there.
  * Existing rows are left alone, so edits made in Admin > NO PUNT INTENDED are never overwritten.

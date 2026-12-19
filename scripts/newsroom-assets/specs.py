@@ -228,13 +228,13 @@ SPECS = [
     # Mini-Leagues are here (13 Dec 2026)
     dict(file="mini-leagues-1.png", slug="mini-leagues-are-here", after="How it works",
          tag="Mini-Leagues", head="Four steps", head2="to your league.",
-         sub="Up to 3 leagues, with up to 30 members each.", numbered=True,
+         sub="Up to 10 leagues, with up to 100 members each.", numbered=True,
          panel="How it works", rows=[("Start a league", "Name it and choose how long it runs"), ("Share the link", "On WhatsApp, mates join free"),
                                      ("Make your picks", "Hidden from your league until kick-off"), ("Check the standings", "After each verified result")],
          alt="Mini-Leagues in four steps: start a league, share the link, make your picks and check the standings"),
     dict(file="mini-leagues-2.png", slug="mini-leagues-are-here", after="How leagues score",
          tag="Mini-Leagues", head="3 points", head2="for a correct pick.",
-         sub="No entry fee, no prize and no money in a league.",
+         sub="No entry fee and no money in a league. Verified members can enter the monthly giveaway.",
          panel="League scoring", rows=[("Correct pick", "3 points"), ("Upset at 2.50 or more", "1 bonus point"),
                                        ("Wrong pick", "0 points"), ("To rank in a week", "3 settled picks")],
          alt="Mini-League scoring: 3 points for a correct pick, 1 bonus point for an upset and 0 for a wrong pick"),
@@ -339,20 +339,34 @@ SPECS = [
     dict(file="festive-1.png", slug="festive-league-and-january-giveaway", after="The Festive League",
          tag="Festive League", head="26 December to 7 January.", head2="One free league.",
          sub="Join, make your picks and see where you rank against everyone.",
-         panel="The Festive League", rows=[("Who", "Every Puntr member"), ("Cost", "Free"), ("Prize", "None")],
-         alt="The Puntr Festive League runs from 26 December to 7 January, free for every member, with no prize"),
+         panel="The Festive League", rows=[("Who", "Every Puntr member"), ("Cost", "Free to play"), ("Money", "None involved")],
+         alt="The Puntr Festive League runs from 26 December to 7 January, free to play for every member, with no money involved"),
     dict(file="festive-2.png", slug="festive-league-and-january-giveaway", after="January: the Mini-League giveaway",
-         tag="January giveaway", head="An OTT voucher", head2="worth up to R250.",
-         sub="Funded by Puntr. Entry is free and automatic if you qualify.",
+         tag="January giveaway", head="A R250 voucher:", head2="OTT, Takealot or Mr D.",
+         sub="Funded by Puntr. The winner picks. Entry is free and automatic if you qualify.",
          panel="To qualify", rows=[("Age and identity", "18 or older, verified"), ("Mini-League", "At least 4 qualifying members"),
                                    ("Picks", "15 settled picks in January")],
-         alt="To qualify for the January OTT voucher draw: be 18 or older and verified, in a league of 4 or more, with 15 settled picks"),
+         alt="To qualify for the January voucher draw (a R250 OTT, Takealot or Mr D voucher, the winner picks): be 18 or older and verified, in a league of 4 or more, with 15 settled picks"),
     dict(file="festive-3.png", slug="festive-league-and-january-giveaway", after="Bigger leagues, better chances",
          tag="January giveaway", head="More mates,", head2="more entries.",
          sub="One winner is drawn at random in front of a witness. Never more than 3 entries each.",
          panel="Entries per member", rows=[("League of 4 or more", "1 entry"), ("League of 8 or more", "2 entries"),
                                            ("League of 15 or more", "3 entries")],
          alt="Draw entries per member: 1 for a league of 4 or more, 2 for 8 or more and 3 for 15 or more"),
+
+    # Bigger Mini-Leagues for your office (release Mon 5 Jan 2027; owner approved the plan 19 Dec 2026)
+    dict(file="office-leagues-1.png", slug="bigger-mini-leagues-office", after="Room for the whole office",
+         tag="Mini-Leagues", head="10 leagues.", head2="100 members each.",
+         sub="Bring the whole office, the res or the supporters' club. Still free.",
+         panel="Your limits now", rows=[("Leagues you can be in", "10 (was 3)"), ("Leagues you can captain", "5"),
+                                        ("Members in a league", "100 (was 30)"), ("Public leagues", "Don't count")],
+         alt="Mini-League limits now: be in 10 leagues, captain 5, up to 100 members a league, and public leagues don't count"),
+    dict(file="office-leagues-2.png", slug="bigger-mini-leagues-office", after="Weekly PuntPoints, kept fair",
+         tag="Mini-Leagues", head="Your best 3 leagues", head2="count each week.",
+         sub="League PuntPoints are paid for your best 3 leagues, and one league win a week.",
+         panel="Weekly league PuntPoints", rows=[("3 or more picks", "+5, best 3 leagues"), ("Win your league", "+25, once a week"),
+                                                 ("Bonus unlocks at", "4 ranked members")],
+         alt="Weekly league PuntPoints: +5 for 3 or more picks in your best 3 leagues, +25 for one league win a week, from 4 ranked members"),
     # Bring your pool over (21 Dec 2026). The article body carries these images itself, so insert_sql.py is not needed.
     dict(file="pool-move-1.png", slug="bring-your-pool-over", after="How it works",
          tag="Bring your pool over", head="Your pool,", head2="moved in one tap.",
@@ -370,8 +384,8 @@ SPECS = [
          tag="Bring your pool over", head="Everyone starts", head2="on 0 points.",
          sub="Free for members aged 18 and over, with nothing to stake and no money involved.",
          panel="Good to know", rows=[("Old points", "Not carried over"), ("Your old pool", "Keep it going if you like"),
-                                     ("Pool size", "Up to 30, or 50 for bigger pools"), ("Your contacts", "Puntr never sees them")],
-         alt="Good to know: everyone starts on 0, you can keep your old pool, pools hold up to 30 or 50 members, and Puntr never sees your contacts"),
+                                     ("Pool size", "Up to 100, like any league"), ("Your contacts", "Puntr never sees them")],
+         alt="Good to know: everyone starts on 0, you can keep your old pool, pools hold up to 100 members, and Puntr never sees your contacts"),
 ]
 
 # Earlier release covers reused between sections, where they still match the copy. section_card.py draws
@@ -380,3 +394,17 @@ REUSE = [
     dict(slug="guide-to-puntr", after="6. Play your mates", src="/newsroom/mini-leagues.png",
          alt="Mini-Leagues on Puntr: play your mates, prove it"),
 ]
+
+# Email-only cards for the monthly giveaway winner emails (admin_run_giveaway_draw, admin_giveaway_send_voucher).
+EMAIL_SPECS = [
+    dict(file="giveaway-voucher-1.png", tag="Monthly giveaway", head="A R250 voucher.", head2="You pick the shop.",
+         sub="Funded by Puntr for one Mini-League winner each month.",
+         panel="Pick one", rows=[("OTT", "R250 voucher"), ("Takealot", "R250 voucher"), ("Mr D", "R250 voucher")],
+         alt="Monthly Mini-League giveaway: the winner picks a R250 OTT, Takealot or Mr D voucher"),
+    dict(file="giveaway-voucher-2.png", tag="Monthly giveaway", head="Pick it.", head2="Get the code.",
+         sub="Choose your voucher on Mini-Leagues. The code arrives in the app and by email.", numbered=True,
+         panel="How it reaches you", rows=[("Open Mini-Leagues", "Your win shows at the top"), ("Pick a voucher", "OTT, Takealot or Mr D"),
+                                           ("Get the code", "In the app and by email")],
+         alt="How the voucher reaches you: pick it on Mini-Leagues, then get the code in the app and by email"),
+]
+
