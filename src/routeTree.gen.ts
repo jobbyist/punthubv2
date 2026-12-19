@@ -135,6 +135,7 @@ import { Route as ApiCronTeamBadgesRouteImport } from './routes/api.cron.team-ba
 import { Route as ApiNewsroomCoverSlugRouteImport } from './routes/api.newsroom-cover.$slug'
 import { Route as ApiPartnerIngestRouteImport } from './routes/api.partner.ingest'
 import { Route as ApiPayfastItnRouteImport } from './routes/api.payfast.itn'
+import { Route as ApiOgLeagueCodeRouteImport } from './routes/api.og.league.$code'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -776,6 +777,11 @@ const ApiPayfastItnRoute = ApiPayfastItnRouteImport.update({
   path: '/api/payfast/itn',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiOgLeagueCodeRoute = ApiOgLeagueCodeRouteImport.update({
+  id: '/api/og/league/$code',
+  path: '/api/og/league/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -904,6 +910,7 @@ export interface FileRoutesByFullPath {
   '/api/newsroom-cover/$slug': typeof ApiNewsroomCoverSlugRoute
   '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
+  '/api/og/league/$code': typeof ApiOgLeagueCodeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -1032,6 +1039,7 @@ export interface FileRoutesByTo {
   '/api/newsroom-cover/$slug': typeof ApiNewsroomCoverSlugRoute
   '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
+  '/api/og/league/$code': typeof ApiOgLeagueCodeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -1161,6 +1169,7 @@ export interface FileRoutesById {
   '/api/newsroom-cover/$slug': typeof ApiNewsroomCoverSlugRoute
   '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
+  '/api/og/league/$code': typeof ApiOgLeagueCodeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -1291,6 +1300,7 @@ export interface FileRouteTypes {
     | '/api/newsroom-cover/$slug'
     | '/api/partner/ingest'
     | '/api/payfast/itn'
+    | '/api/og/league/$code'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -1419,6 +1429,7 @@ export interface FileRouteTypes {
     | '/api/newsroom-cover/$slug'
     | '/api/partner/ingest'
     | '/api/payfast/itn'
+    | '/api/og/league/$code'
   id:
     | '__root__'
     | '/'
@@ -1547,6 +1558,7 @@ export interface FileRouteTypes {
     | '/api/newsroom-cover/$slug'
     | '/api/partner/ingest'
     | '/api/payfast/itn'
+    | '/api/og/league/$code'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1675,6 +1687,7 @@ export interface RootRouteChildren {
   ApiNewsroomCoverSlugRoute: typeof ApiNewsroomCoverSlugRoute
   ApiPartnerIngestRoute: typeof ApiPartnerIngestRoute
   ApiPayfastItnRoute: typeof ApiPayfastItnRoute
+  ApiOgLeagueCodeRoute: typeof ApiOgLeagueCodeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -2561,6 +2574,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPayfastItnRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/og/league/$code': {
+      id: '/api/og/league/$code'
+      path: '/api/og/league/$code'
+      fullPath: '/api/og/league/$code'
+      preLoaderRoute: typeof ApiOgLeagueCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -2703,6 +2723,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiNewsroomCoverSlugRoute: ApiNewsroomCoverSlugRoute,
   ApiPartnerIngestRoute: ApiPartnerIngestRoute,
   ApiPayfastItnRoute: ApiPayfastItnRoute,
+  ApiOgLeagueCodeRoute: ApiOgLeagueCodeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

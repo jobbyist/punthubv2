@@ -1,4 +1,4 @@
-import { Link2, Share2 } from "lucide-react";
+import { Download, Link2, Share2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -33,6 +33,7 @@ export function PoolCaptainPanel({
 }) {
   const { t } = useTranslation("pools");
   const [progress, setProgress] = useState<CaptainProgress | null>(null);
+  const [qr, setQr] = useState<string | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -45,6 +46,26 @@ export function PoolCaptainPanel({
   }, [leagueId]);
 
   const moved = Boolean(progress?.moved_at);
+
+  // QR code of the invite for captains on a computer (or a poster in the office kitchen). Drawn on this device.
+  useEffect(() => {
+    if (!moved) return;
+    let live = true;
+    void import("qrcode")
+      .then((QR) =>
+        QR.toDataURL(poolInviteUrl(inviteCode, "qr"), {
+          margin: 1,
+          width: 480,
+          errorCorrectionLevel: "M",
+          color: { dark: "#0D0D0D", light: "#FFFFFF" },
+        }),
+      )
+      .then((url) => live && setQr(url))
+      .catch((e: unknown) => console.error("qr failed", e));
+    return () => {
+      live = false;
+    };
+  }, [moved, inviteCode]);
 
   async function copyDescription() {
     try {
@@ -118,6 +139,37 @@ export function PoolCaptainPanel({
               <Share2 className="size-4" aria-hidden /> {t("captain.nudgeCta")}
             </a>
           </Button>
+        </div>
+      )}
+
+      {qr && (
+        <div className="mt-5 hidden items-center gap-5 border border-border p-4 md:flex">
+          <img
+            src={qr}
+            alt={t("captain.qrAlt", { name: leagueName })}
+            width={160}
+            height={160}
+            className="size-40 shrink-0 bg-white"
+          />
+          <div>
+            <p className="font-semibold">{t("captain.qrTitle")}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{t("captain.qrBody")}</p>
+            <Button asChild size="sm" variant="outline" className="mt-3">
+              <a
+                href={qr}
+                download={`puntr-${leagueName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-qr.png`}
+                onClick={() =>
+                  trackEvent("pool_move_shared", {
+                    channel: "qr",
+                    kind: "qr",
+                    surface: "league_captain",
+                  })
+                }
+              >
+                <Download className="size-4" aria-hidden /> {t("captain.qrDownload")}
+              </a>
+            </Button>
+          </div>
         </div>
       )}
 
