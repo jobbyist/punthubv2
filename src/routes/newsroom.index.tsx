@@ -193,7 +193,7 @@ function Newsroom() {
               </h2>
               <p className="mt-3 max-w-[680px] text-muted-foreground">{featured.excerpt}</p>
               <p className="mt-4 text-xs text-muted-foreground tnum">
-                {formatDate(featured.published_at)} · {t("by", { author: featured.author_name })}
+                {formatDate(featured.published_at)} · {t(featured.origin === "ai" ? "byAi" : "by", { author: featured.author_name })}
               </p>
               <Link
                 to="/newsroom/$slug"

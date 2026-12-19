@@ -104,7 +104,8 @@
     "newsroom": {
       "title": "Uit die nuuskamer",
       "cta": "Alle sportnuus",
-      "empty": "Nuwe sportdekking sal hier verskyn sodra dit gepubliseer word."
+      "empty": "Nuwe sportdekking sal hier verskyn sodra dit gepubliseer word.",
+      "byAi": "Geskryf met PUNT AI, nagegaan deur {{author}}"
     }
   },
   "fantasy": {

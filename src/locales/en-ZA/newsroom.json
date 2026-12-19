@@ -28,6 +28,7 @@
   "readMore": "Read more",
   "back": "Back to the Newsroom",
   "by": "By {{author}}",
+  "byAi": "Written with PUNT AI, reviewed by {{author}}",
   "share": "Share",
   "shareWhatsapp": "Share on WhatsApp",
   "shareX": "Share on X",
