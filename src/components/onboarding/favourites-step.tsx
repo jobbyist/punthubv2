@@ -23,7 +23,7 @@ import {
   saveFavourites,
 } from "@/lib/preferences";
 import { savePreferredBookmaker } from "@/lib/preferred-bookmaker";
-import { soccerCoverage } from "@/lib/sports/coverage";
+import { coveredSoccerCompetitions } from "@/lib/sports/coverage";
 import { fetchDirectory, type DirectoryTeam } from "@/lib/teams/directory";
 import { setTeamFollow } from "@/lib/teams/follows";
 import { cn } from "@/lib/utils";
@@ -226,17 +226,16 @@ export function FavouritesStep({ onNext }: { onNext: () => void }) {
         </Section>
         <Section title={t("join.favourites.competitions")}>
           <Rail label={t("join.favourites.competitions")}>
-            {soccerCoverage()
-              .filter((c) => c.phase === "launch")
-              .map((c) => (
-                <Pick
-                  key={c.key}
-                  on={competitions.includes(c.key)}
-                  label={c.name}
-                  icon={<CompetitionIcon name={c.name} />}
-                  onClick={() => pick(setCompetitions, c.key)}
-                />
-              ))}
+            {/* Every covered competition (launch first, then those added since), so new leagues can be followed. */}
+            {coveredSoccerCompetitions().map((c) => (
+              <Pick
+                key={c.key}
+                on={competitions.includes(c.key)}
+                label={c.name}
+                icon={<CompetitionIcon name={c.name} />}
+                onClick={() => pick(setCompetitions, c.key)}
+              />
+            ))}
           </Rail>
         </Section>
         <Section title={t("join.favourites.sports")} hint={t("join.favourites.sportsNote")}>

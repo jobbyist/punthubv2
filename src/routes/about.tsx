@@ -174,7 +174,10 @@ const PFIE_STEPS = [
 /** Football launch leagues come from the coverage registry, so this page stays in step with /sports/soccer. */
 const COVERAGE = soccerCoverage();
 const LAUNCH_LEAGUES = COVERAGE.filter((c) => c.phase === "launch");
-const POST_LAUNCH_COUNT = COVERAGE.filter((c) => c.phase === "post-launch").length;
+/** Competitions added recently are named on the page; older additions are counted. */
+const NEW_LEAGUES = COVERAGE.filter((c) => c.phase === "post-launch" && c.isNew);
+const COVERED_COUNT = COVERAGE.filter((c) => c.phase !== "planned").length;
+const POST_LAUNCH_COUNT = COVERAGE.filter((c) => c.phase === "post-launch" && !c.isNew).length;
 
 const MONTHS: Record<string, readonly string[]> = {
   en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -303,7 +306,7 @@ function About() {
           <ul className="mx-auto mt-12 grid max-w-4xl gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-3">
             {(
               [
-                [Trophy, t("hero.stats.leagues", { count: LAUNCH_LEAGUES.length })],
+                [Trophy, t("hero.stats.leagues", { count: COVERED_COUNT })],
                 [Lock, t("hero.stats.locked")],
                 [BadgeCheck, t("hero.stats.launch")],
               ] as const
@@ -532,6 +535,17 @@ function About() {
                     className="rounded-full border border-border bg-background px-3 py-1.5 text-xs font-semibold"
                   >
                     {c.name}
+                  </li>
+                ))}
+                {NEW_LEAGUES.map((c) => (
+                  <li
+                    key={c.key}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-primary bg-background px-3 py-1.5 text-xs font-semibold"
+                  >
+                    {c.name}
+                    <span className="text-[10px] font-bold uppercase tracking-wide text-primary">
+                      {t("sports.newLabel")}
+                    </span>
                   </li>
                 ))}
                 {POST_LAUNCH_COUNT > 0 && (

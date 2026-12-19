@@ -14,9 +14,9 @@ import {
 import { CompetitionBadge } from "@/components/match/competition-badge";
 import { TeamLogo } from "@/components/team-logo";
 import { fetchUpcomingFixtures, type UpcomingFixture } from "@/lib/fixtures";
+import { isCoveredCompetition } from "@/lib/sports/coverage";
 import { formatDate, formatTime } from "@/lib/format";
 
-const ACTIVE_COMPETITIONS = ["Betway Premiership", "Premier League", "UEFA Champions League"];
 const PREVIEW_FIXTURES: UpcomingFixture[] = [
   {
     id: "preview-pirates-chiefs",
@@ -56,10 +56,9 @@ const PREVIEW_FIXTURES: UpcomingFixture[] = [
   },
 ];
 
+/** Every covered football competition (coverage registry), so newly added leagues show here too. */
 function isActive(fixture: UpcomingFixture) {
-  return ACTIVE_COMPETITIONS.some((name) =>
-    fixture.competition.toLowerCase().includes(name.toLowerCase()),
-  );
+  return isCoveredCompetition(fixture.competition);
 }
 
 /** Guest-facing Matchday Intelligence rail. The preview state is deterministic for SSR and hydration. */

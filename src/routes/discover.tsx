@@ -87,6 +87,10 @@ export const Route = createFileRoute("/discover")({
 });
 
 const HUB_FIXTURES = 6;
+/** Fixtures loaded for the hub's league chips, league rail and For You. */
+const HUB_FIXTURE_ROWS = 300;
+/** Fixtures whose teams get form dots (the first ones shown); keeps the form query the size it was. */
+const HUB_FORM_FIXTURES = 60;
 
 function Predictions() {
   const { t } = useTranslation("predictions");
@@ -112,7 +116,9 @@ function Predictions() {
   useEffect(() => {
     let active = true;
     setFixturesLoading(true);
-    fetchUpcomingFixtures({ sport, days: 10, limit: 60 })
+    // Enough rows for every covered league in the next 10 days (a 60-row cap only reached about two days ahead, so
+    // leagues playing later in the window, including newly added ones, were missing from the chips and the rail).
+    fetchUpcomingFixtures({ sport, days: 10, limit: HUB_FIXTURE_ROWS })
       .then((rows) => {
         if (active) setFixtures(rows);
       })
@@ -148,7 +154,12 @@ function Predictions() {
   const gated = useGated();
   // Position of each fixture across all days, so the first FREE_ITEMS stay open for guests.
   const order = new Map(days.flatMap((d) => d.fixtures).map((f, i) => [f.id, i]));
-  const { forms, rows } = useTeamForms(fixtures.flatMap((f) => [f.home, f.away]));
+  const { forms, rows } = useTeamForms(
+    [...fixtures.slice(0, HUB_FORM_FIXTURES), ...shown.slice(0, HUB_FIXTURES)].flatMap((f) => [
+      f.home,
+      f.away,
+    ]),
+  );
   const active = when === "today" ? "@today" : (competition ?? "@all");
   const chips: FilterChip[] = [
     { key: "@all", label: tm("filter.all"), count: fixtures.length },

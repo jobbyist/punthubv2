@@ -36,20 +36,23 @@ import { formatDate } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
 import { buildRoadmap, SPORT_ROADMAP, type RoadmapSport } from "@/lib/roadmap";
 import { getRoadmapStatus } from "@/lib/roadmap.functions";
-import { soccerCoverage } from "@/lib/sports/coverage";
+import { coveredSoccerCompetitions } from "@/lib/sports/coverage";
 import { fetchSoccerCoverage, type SoccerCoverageLive } from "@/lib/sports/coverage-data";
 
 type Translate = (key: string, opts?: Record<string, unknown>) => unknown;
 
-/** FAQ entries for the soccer page, with the launch list filled in from the coverage registry. */
+/** FAQ entries for the soccer page, with every covered competition filled in from the coverage registry. */
 function soccerFaq(t: Translate): { q: string; a: string }[] {
-  const launch = soccerCoverage()
-    .filter((c) => c.phase === "launch")
+  const list = coveredSoccerCompetitions();
+  const covered = list.map((c) => c.name).join(", ");
+  const added = list
+    .filter((c) => c.isNew)
     .map((c) => c.name)
     .join(", ");
-  return (t("soccer.faq.items", { returnObjects: true, launch }) as { q: string; a: string }[]).map(
-    (f) => ({ q: f.q, a: f.a.replace("{{launch}}", launch) }),
-  );
+  const newly = added ? ` ${String(t("soccer.faq.newlyAdded", { added }))}` : "";
+  return (
+    t("soccer.faq.items", { returnObjects: true, covered }) as { q: string; a: string }[]
+  ).map((f, i) => ({ q: f.q, a: f.a.replace("{{covered}}", covered) + (i === 0 ? newly : "") }));
 }
 
 const SPORTS = SPORT_ROADMAP.map((s) => s.sport);

@@ -12,11 +12,11 @@ import {
   type BoardPeriod,
   type ScoreRow,
 } from "@/lib/scoreboard";
-import { competitions } from "@/lib/sports/competitions";
+import { coveredSoccerCompetitions } from "@/lib/sports/coverage";
 
 const MARKETS = ["1X2", "BTTS", "OU25", "DC", "HCP"] as const;
-/** Launch competitions (football only). The list grows with the fixtures coverage. */
-const LAUNCH_COMPETITIONS = competitions.filter((c) => ["psl", "epl", "ucl"].includes(c.key));
+/** Every covered football competition (launch first, then those added since), from the coverage registry. */
+const BOARD_COMPETITIONS = coveredSoccerCompetitions();
 
 function Row({
   row,
@@ -101,7 +101,7 @@ export function PointsBoard() {
             className="rounded-lg border border-border bg-background px-3 py-2 text-sm"
           >
             <option value="">{t("points.allCompetitions")}</option>
-            {LAUNCH_COMPETITIONS.map((c) => (
+            {BOARD_COMPETITIONS.map((c) => (
               <option key={c.key} value={c.name}>
                 {c.name}
               </option>

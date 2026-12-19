@@ -191,6 +191,7 @@
     "updated": "Live from PFIE · checked {{time}}",
     "stats": {
       "launch": "Launch leagues",
+      "covered": "Leagues and cups covered",
       "upcoming": "Fixtures in the next 14 days",
       "results": "Verified results",
       "teams": "Teams covered"
@@ -199,13 +200,15 @@
       "title": "Leagues and cups we cover",
       "lead": "Coverage is a registry, not a promise. A competition moves up only once its sources pass PFIE's checks.",
       "phase": {
+        "all": "All covered",
         "launch": "At launch",
-        "post-launch": "More competitions",
+        "post-launch": "Added since launch",
         "planned": "On the radar"
       },
       "phaseLead": {
+        "all": "Every league and cup you can pick on today: fixtures and verified results, plus a verified table for league formats once it passes PFIE's checks.",
         "launch": "The launch competitions: fixtures, verified results and, for league formats, a verified table.",
-        "post-launch": "PFIE reads fixtures and verified results for these. New fixtures appear as they are verified; league tables are not yet refreshed here.",
+        "post-launch": "Added after launch. PFIE reads fixtures and verified results for these, and league tables show once they pass the same checks against Puntr's results.",
         "planned": "On our list, with no data sources switched on yet."
       },
       "fixtures_other": "{{count}} fixtures in 14 days",
@@ -223,7 +226,8 @@
         "africa": "Africa",
         "world": "International"
       },
-      "fixtures_one": "{{count}} fixture in 14 days"
+      "fixtures_one": "{{count}} fixture in 14 days",
+      "new": "New"
     },
     "features": {
       "title": "What you can do with football on Puntr",
@@ -290,10 +294,11 @@
     },
     "faq": {
       "title": "Football on Puntr: questions",
+      "newlyAdded": "Newly added: {{added}}.",
       "items": [
         {
           "q": "Which football leagues does Puntr cover?",
-          "a": "At launch: {{launch}}. More competitions are read by PFIE and join once their data holds up."
+          "a": "{{covered}}. More competitions are read by PFIE and join once their data holds up."
         },
         {
           "q": "Where do Puntr's fixtures and results come from?",

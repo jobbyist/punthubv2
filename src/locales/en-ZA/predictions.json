@@ -219,7 +219,8 @@
     "leagues": {
       "title": "Browse by league",
       "count_one": "{{count}} match",
-      "count_other": "{{count}} matches"
+      "count_other": "{{count}} matches",
+      "new": "New"
     },
     "guestStart": {
       "label": "How Puntr works",
