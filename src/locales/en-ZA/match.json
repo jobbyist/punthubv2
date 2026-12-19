@@ -192,5 +192,10 @@
     "ctaFinished": "Join Puntr and see the next fixtures",
     "tableLink": "See the Betway Premiership table",
     "freeNote": "Puntr is a free prediction game for adults (18+). We never take bets."
+  },
+  "notPlayed": {
+    "title": "Not played",
+    "picksVoid": "Picks on this match are void.",
+    "sources": "Sources"
   }
 }

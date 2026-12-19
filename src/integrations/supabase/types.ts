@@ -3372,6 +3372,8 @@ export type Database = {
           provider_ref: string
           sport: string
           status: string
+          status_reason: string | null
+          status_sources: string[] | null
           updated_at: string
         }
         ComputedFields: never
@@ -3388,6 +3390,8 @@ export type Database = {
           provider_ref: string
           sport: string
           status?: string
+          status_reason?: string | null
+          status_sources?: string[] | null
           updated_at?: string
         }
         Update: {
@@ -3403,6 +3407,8 @@ export type Database = {
           provider_ref?: string
           sport?: string
           status?: string
+          status_reason?: string | null
+          status_sources?: string[] | null
           updated_at?: string
         }
         Relationships: []
@@ -11639,6 +11645,10 @@ export type Database = {
       }
       admin_set_tipster_status: {
         Args: { p_reason: string; p_status: string; p_user: string }
+        Returns: undefined
+      }
+      admin_mark_fixture_not_played: {
+        Args: { p_fixture: string; p_reason: string; p_sources: string[] }
         Returns: undefined
       }
       admin_settle_prediction: {

@@ -104,7 +104,21 @@
     "feedFinal": "Live feed: full time {{score}} (verifying)",
     "feedLive": "Live feed: {{score}}",
     "overdue": "{{minutes}} min past full time",
-    "readAt": "Updated {{time}}. Refreshes every 30 seconds."
+    "readAt": "Updated {{time}}. Refreshes every 30 seconds.",
+    "notPlayed": {
+      "open": "Mark not played",
+      "reason": "Why it wasn't played (shown on the fixture)",
+      "sources": "Two or more https links from different sites, one per line",
+      "save": "Save and void its picks",
+      "cancel": "Cancel",
+      "error": {
+        "reason_required": "Write a reason of 10 to 400 characters.",
+        "sources_invalid": "Every source must be an https link.",
+        "two_sources_required": "Add sources from at least two different sites.",
+        "fixture_finished": "This match already has a final result.",
+        "generic": "Could not save. Try again."
+      }
+    }
   },
   "reports": {
     "title": "Reports",
