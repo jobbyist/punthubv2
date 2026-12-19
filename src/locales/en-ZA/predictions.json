@@ -104,7 +104,8 @@
     "newsroom": {
       "title": "From the newsroom",
       "cta": "All sports news",
-      "empty": "New sports coverage will appear here as it is published."
+      "empty": "New sports coverage will appear here as it is published.",
+      "byAi": "Written with PUNT AI, reviewed by {{author}}"
     }
   },
   "fantasy": {

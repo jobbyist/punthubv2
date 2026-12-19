@@ -171,7 +171,7 @@ function Article() {
         </p>
         <h1 className="mt-3 text-[clamp(2rem,5vw,3rem)] leading-[1.1]">{a.title}</h1>
         <p className="mt-4 text-sm text-muted-foreground tnum">
-          {formatDate(a.published_at)} · {t("by", { author: a.author_name })}
+          {formatDate(a.published_at)} · {t(a.origin === "ai" ? "byAi" : "by", { author: a.author_name })}
         </p>
         <img
           src={coverSrc(a)}

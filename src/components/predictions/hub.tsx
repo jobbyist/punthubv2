@@ -347,7 +347,10 @@ export function NewsroomTeaser() {
                   {article.title}
                 </span>
                 <span className="mt-1 block text-xs text-muted-foreground">
-                  {formatDate(article.published_at)} · {article.author_name}
+                  {formatDate(article.published_at)} ·{" "}
+                  {article.origin === "ai"
+                    ? t("hub.newsroom.byAi", { author: article.author_name })
+                    : article.author_name}
                 </span>
               </Link>
             </li>
