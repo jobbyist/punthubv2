@@ -6,6 +6,7 @@ Uses Pillow and the Montserrat/Inter files from node_modules/@fontsource (run `b
 
   python3 scripts/newsroom-assets/section_card.py           # draws every card in specs.py
   python3 scripts/newsroom-assets/section_card.py mini      # only files whose name contains "mini"
+  python3 scripts/newsroom-assets/section_card.py auto/     # the fixed set for AI-written articles (auto_specs.py)
 """
 import pathlib, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -132,10 +133,12 @@ def card(spec: dict) -> Image.Image:
 if __name__ == "__main__":
     sys.path.insert(0, str(pathlib.Path(__file__).parent))
     from specs import SPECS
+    from auto_specs import AUTO_SPECS
 
     OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "auto").mkdir(parents=True, exist_ok=True)
     want = sys.argv[1] if len(sys.argv) > 1 else ""
-    for s in SPECS:
+    for s in SPECS + AUTO_SPECS:
         if want in s["file"]:
             card(s).save(OUT / s["file"], optimize=True)
             print("wrote", s["file"])
