@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { GiveawayHowItWorks } from "@/components/growth/giveaway-how-it-works";
+import { GiveawayWinCard } from "@/components/growth/giveaway-win-card";
 import { MiniLeaguesPromo } from "@/components/growth/mini-leagues-promo";
 
 import { EmptyState } from "@/components/empty-state";
@@ -162,6 +163,7 @@ function LeaguesHub() {
       <PageHeading art="podium" title={t("title")} subtitle={t("subtitle")} />
 
       <MiniLeaguesPromo variant="page" />
+      <GiveawayWinCard />
       <GiveawayHowItWorks />
       <PslSeasonLeagueCard placement="leagues" showTable={false} className="mb-8" />
 

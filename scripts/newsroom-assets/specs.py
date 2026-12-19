@@ -234,7 +234,7 @@ SPECS = [
          alt="Mini-Leagues in four steps: start a league, share the link, make your picks and check the standings"),
     dict(file="mini-leagues-2.png", slug="mini-leagues-are-here", after="How leagues score",
          tag="Mini-Leagues", head="3 points", head2="for a correct pick.",
-         sub="No entry fee, no prize and no money in a league.",
+         sub="No entry fee and no money in a league. Verified members can enter the monthly giveaway.",
          panel="League scoring", rows=[("Correct pick", "3 points"), ("Upset at 2.50 or more", "1 bonus point"),
                                        ("Wrong pick", "0 points"), ("To rank in a week", "3 settled picks")],
          alt="Mini-League scoring: 3 points for a correct pick, 1 bonus point for an upset and 0 for a wrong pick"),
@@ -339,14 +339,14 @@ SPECS = [
     dict(file="festive-1.png", slug="festive-league-and-january-giveaway", after="The Festive League",
          tag="Festive League", head="26 December to 7 January.", head2="One free league.",
          sub="Join, make your picks and see where you rank against everyone.",
-         panel="The Festive League", rows=[("Who", "Every Puntr member"), ("Cost", "Free"), ("Prize", "None")],
-         alt="The Puntr Festive League runs from 26 December to 7 January, free for every member, with no prize"),
+         panel="The Festive League", rows=[("Who", "Every Puntr member"), ("Cost", "Free to play"), ("Money", "None involved")],
+         alt="The Puntr Festive League runs from 26 December to 7 January, free to play for every member, with no money involved"),
     dict(file="festive-2.png", slug="festive-league-and-january-giveaway", after="January: the Mini-League giveaway",
-         tag="January giveaway", head="An OTT voucher", head2="worth up to R250.",
-         sub="Funded by Puntr. Entry is free and automatic if you qualify.",
+         tag="January giveaway", head="A R250 voucher:", head2="OTT, Takealot or Mr D.",
+         sub="Funded by Puntr. The winner picks. Entry is free and automatic if you qualify.",
          panel="To qualify", rows=[("Age and identity", "18 or older, verified"), ("Mini-League", "At least 4 qualifying members"),
                                    ("Picks", "15 settled picks in January")],
-         alt="To qualify for the January OTT voucher draw: be 18 or older and verified, in a league of 4 or more, with 15 settled picks"),
+         alt="To qualify for the January voucher draw (a R250 OTT, Takealot or Mr D voucher, the winner picks): be 18 or older and verified, in a league of 4 or more, with 15 settled picks"),
     dict(file="festive-3.png", slug="festive-league-and-january-giveaway", after="Bigger leagues, better chances",
          tag="January giveaway", head="More mates,", head2="more entries.",
          sub="One winner is drawn at random in front of a witness. Never more than 3 entries each.",
@@ -394,3 +394,17 @@ REUSE = [
     dict(slug="guide-to-puntr", after="6. Play your mates", src="/newsroom/mini-leagues.png",
          alt="Mini-Leagues on Puntr: play your mates, prove it"),
 ]
+
+# Email-only cards for the monthly giveaway winner emails (admin_run_giveaway_draw, admin_giveaway_send_voucher).
+EMAIL_SPECS = [
+    dict(file="giveaway-voucher-1.png", tag="Monthly giveaway", head="A R250 voucher.", head2="You pick the shop.",
+         sub="Funded by Puntr for one Mini-League winner each month.",
+         panel="Pick one", rows=[("OTT", "R250 voucher"), ("Takealot", "R250 voucher"), ("Mr D", "R250 voucher")],
+         alt="Monthly Mini-League giveaway: the winner picks a R250 OTT, Takealot or Mr D voucher"),
+    dict(file="giveaway-voucher-2.png", tag="Monthly giveaway", head="Pick it.", head2="Get the code.",
+         sub="Choose your voucher on Mini-Leagues. The code arrives in the app and by email.", numbered=True,
+         panel="How it reaches you", rows=[("Open Mini-Leagues", "Your win shows at the top"), ("Pick a voucher", "OTT, Takealot or Mr D"),
+                                           ("Get the code", "In the app and by email")],
+         alt="How the voucher reaches you: pick it on Mini-Leagues, then get the code in the app and by email"),
+]
+

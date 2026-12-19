@@ -7,6 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAsync } from "@/hooks/use-async";
 import { supabase } from "@/integrations/supabase/client";
+import {
+  GIVEAWAY_RETAILERS,
+  adminSendGiveawayVoucher,
+  isGiveawayRetailer,
+  type GiveawayRetailer,
+} from "@/lib/festive-campaign";
 import { formatDateTime } from "@/lib/format";
 import { syncLegalChangelog } from "@/lib/legal-review.functions";
 import { fetchLeagueLimits } from "@/lib/leagues-data";
@@ -61,6 +67,7 @@ type Giveaway = {
   legal_item_id: string | null;
   require_verified: boolean;
   note: string | null;
+  prize_options: string[];
 };
 type LeagueRow = {
   id: string;
@@ -752,6 +759,7 @@ function LegalReviews() {
 
 function Giveaways() {
   const { t } = useTranslation("admin");
+  const { t: tl } = useTranslation("leagues");
   const [tick, setTick] = useState(0);
   const { data, failed } = useAsync(async () => {
     const [g, l] = await Promise.all([
@@ -808,7 +816,8 @@ function Giveaways() {
           <div>
             <dt className={label}>{t("growth.gv.prize")}</dt>
             <dd>
-              {gv.prize_label} (≤ R{gv.prize_value_cap_rand})
+              R{gv.prize_value_cap_rand}:{" "}
+              {(gv.prize_options ?? []).map((o) => tl(`giveaway.retailer.${o}`)).join(", ")}
             </dd>
           </div>
           <div>
@@ -855,6 +864,8 @@ function GiveawaySettings({ gv, onSaved }: { gv: Giveaway; onSaved: () => void }
   const [t2, setT2] = useState(String(gv.tier2_members));
   const [t3, setT3] = useState(String(gv.tier3_members));
   const [verified, setVerified] = useState(gv.require_verified);
+  const [options, setOptions] = useState<string[]>(gv.prize_options ?? [...GIVEAWAY_RETAILERS]);
+  const { t: tl } = useTranslation("leagues");
 
   async function save() {
     const { error } = await db
@@ -864,6 +875,7 @@ function GiveawaySettings({ gv, onSaved }: { gv: Giveaway; onSaved: () => void }
         tier2_members: Math.max(4, Number(t2) || 8),
         tier3_members: Math.max(4, Number(t3) || 15),
         require_verified: verified,
+        prize_options: GIVEAWAY_RETAILERS.filter((r) => options.includes(r)),
         updated_at: new Date().toISOString(),
       })
       .eq("id", gv.id);
@@ -908,7 +920,28 @@ function GiveawaySettings({ gv, onSaved }: { gv: Giveaway; onSaved: () => void }
           </span>
         </span>
       </label>
-      <Button className="mt-3" size="sm" onClick={save}>
+      <fieldset className="mt-3">
+        <legend className={label}>{t("growth.gv.settings.retailers")}</legend>
+        <div className="mt-1 flex flex-wrap gap-4">
+          {GIVEAWAY_RETAILERS.map((r) => (
+            <label key={r} className="flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={options.includes(r)}
+                disabled={options.length === 1 && options.includes(r)}
+                onChange={(e) =>
+                  setOptions((cur) => (e.target.checked ? [...cur, r] : cur.filter((x) => x !== r)))
+                }
+              />
+              {tl(`giveaway.retailer.${r}`)}
+            </label>
+          ))}
+        </div>
+        <p className="mt-1 text-xs text-muted-foreground">
+          {t("growth.gv.settings.retailersHelp", { value: gv.prize_value_cap_rand })}
+        </p>
+      </fieldset>
+      <Button className="mt-3" size="sm" disabled={options.length === 0} onClick={save}>
         {t("growth.gv.settings.save")}
       </Button>
     </section>
@@ -931,13 +964,16 @@ function GiveawayEntries({
       rpc<EntryRow[]>("admin_giveaway_entries", { p_giveaway: gv.id }),
       db
         .from("giveaway_draws")
-        .select("drawn_at,witness,snapshot,winner_user_id")
+        .select("id,drawn_at,witness,snapshot,winner_user_id,voucher_choice,voucher_sent_at")
         .eq("giveaway_id", gv.id)
         .maybeSingle(),
     ]);
     return {
       entries,
       draw: draw.data as {
+        id: string;
+        voucher_choice: string | null;
+        voucher_sent_at: string | null;
         drawn_at: string;
         witness: string;
         snapshot: { user_id: string; username: string }[];
@@ -1119,6 +1155,106 @@ function GiveawayEntries({
           </div>
         )}
       </section>
+      {data.draw?.winner_user_id && (
+        <GiveawayVoucherPanel
+          draw={data.draw}
+          options={(gv.prize_options ?? []).filter(isGiveawayRetailer)}
+          username={
+            data.draw.snapshot.find((s) => s.user_id === data.draw!.winner_user_id)?.username ?? "?"
+          }
+          onSent={() => setTick((n) => n + 1)}
+        />
+      )}
     </>
+  );
+}
+
+function GiveawayVoucherPanel({
+  draw,
+  options,
+  username,
+  onSent,
+}: {
+  draw: { id: string; voucher_choice: string | null; voucher_sent_at: string | null };
+  options: GiveawayRetailer[];
+  username: string;
+  onSent: () => void;
+}) {
+  const { t } = useTranslation("admin");
+  const { t: tl } = useTranslation("leagues");
+  const [choice, setChoice] = useState<string>(draw.voucher_choice ?? "");
+  const [code, setCode] = useState("");
+  const [busy, setBusy] = useState(false);
+  const name = (r: string | null) =>
+    r && isGiveawayRetailer(r) ? tl(`giveaway.retailer.${r}`) : "";
+
+  async function send() {
+    setBusy(true);
+    try {
+      const status = await adminSendGiveawayVoucher(
+        draw.id,
+        code.trim(),
+        isGiveawayRetailer(choice) && choice !== draw.voucher_choice ? choice : null,
+      );
+      if (status === "sent") {
+        toast.success(t("growth.gv.voucher.done"));
+        setCode("");
+        onSent();
+      } else {
+        const key = ["no_choice", "invalid_code", "already_sent", "invalid"].find(
+          (k) => k === status,
+        );
+        toast.error(t(`growth.gv.voucher.error.${key ?? "failed"}`));
+      }
+    } catch (err) {
+      console.error("giveaway voucher", err);
+      toast.error(t("growth.gv.voucher.error.failed"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className={panel}>
+      <h3 className="text-base">{t("growth.gv.voucher.title")}</h3>
+      {draw.voucher_sent_at ? (
+        <p className="mt-2 text-sm font-semibold">
+          {t("growth.gv.voucher.sent", {
+            voucher: name(draw.voucher_choice),
+            date: formatDateTime(draw.voucher_sent_at),
+          })}
+        </p>
+      ) : (
+        <div className="mt-2 space-y-2">
+          <p className="text-sm">
+            {draw.voucher_choice
+              ? t("growth.gv.voucher.picked", { username, voucher: name(draw.voucher_choice) })
+              : t("growth.gv.voucher.waiting", { username })}
+          </p>
+          <label className="block text-sm">
+            <span className={label}>{t("growth.gv.voucher.retailer")}</span>
+            <select
+              className={`${selectCls} mt-1 block`}
+              value={choice}
+              onChange={(e) => setChoice(e.target.value)}
+            >
+              <option value="" />
+              {options.map((o) => (
+                <option key={o} value={o}>
+                  {name(o)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="block text-sm">
+            <span className={label}>{t("growth.gv.voucher.code")}</span>
+            <Input value={code} onChange={(e) => setCode(e.target.value)} maxLength={120} />
+          </label>
+          <Button size="sm" disabled={busy || !choice || code.trim().length < 4} onClick={send}>
+            {busy ? t("growth.gv.voucher.sending") : t("growth.gv.voucher.send")}
+          </Button>
+        </div>
+      )}
+    </section>
   );
 }

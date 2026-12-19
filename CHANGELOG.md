@@ -1,3 +1,10 @@
+## 19 December 2026 — Monthly Mini-League giveaway: R250 OTT, Takealot or Mr D voucher; rules published; no "no prizes" copy
+
+- The monthly giveaway's winner picks a R250 OTT, Takealot or Mr D voucher (`giveaways.prize_options`). The draw notifies the winner (in-app and email, with images between paragraphs); the winner picks on `/leagues` (`GiveawayWinCard`); admins send the code from Admin > Mini-Leagues & Growth > Giveaway (`admin_giveaway_send_voucher`), which reaches the winner in the app and by email.
+- Giveaway copy names the retailers from the database (`giveawayCopyArgs` in `src/lib/festive-campaign.ts`), with a link to the rules at `/terms#giveaway`.
+- Owner rule (19 Dec 2026): Mini-League copy and comms never say there are no prizes. Swept the locales, Terms, two published articles, three unpublished articles and four email drafts; redrew `mini-leagues-2.png`, `festive-1.png` and `festive-2.png`, and added `giveaway-voucher-1/2.png` for the winner emails.
+- Legal: Terms and Privacy `2026-12-19-giveaway-vouchers` (English and Afrikaans), see `docs/legal-changelog.md`.
+
 ## 19 December 2026 — Pool invites: link preview picture and captain QR code; release comms scheduled
 
 - Every Mini-League invite (`/l/<code>`) now has its own link preview picture (`/api/og/league/<code>`, rendered with satori and resvg from public facts: the league name, captain's username and member count). A moved pool reads "Our pool has moved to Puntr". Fonts and the PNG encoder are served from `public/og-assets`.

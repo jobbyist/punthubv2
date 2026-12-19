@@ -225,6 +225,12 @@ const PURPOSES: [string, string, string, string][] = [
     "While your account is open; kept without your name after you delete it [attorney review]",
   ],
   [
+    "Monthly Mini-League giveaway",
+    "Whether you qualify, worked out from your league picks, league size and identity-check result; your number of entries; the entries snapshot and witness name kept with each draw; and, if you win, the voucher you picked and the code we send you",
+    "Legitimate interest: running the free giveaway fairly and keeping a record of the draw [attorney review]",
+    "Draw records for 3 years after the draw [attorney review]",
+  ],
+  [
     "Ambassador referrals",
     "When you open an ambassador's link: the time, landing page and, only if you accept Analytics, a random browser ID. If you then create an account: which ambassador referred you (through their link or a discount code you enter at Pro checkout), the code, the discounted amount, whether you have posted a pick, and your qualifying payment amounts used to calculate commission. The ambassador sees a reference, dates, statuses and amounts, never your name, email or payment details",
     "Legitimate interest: crediting the ambassador whose link you used [attorney review]",
@@ -316,8 +322,8 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-simple-score; live
-          alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
+          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-giveaway-vouchers;
+          live alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
         </p>
 
         <section>

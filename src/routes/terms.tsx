@@ -35,7 +35,7 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 19 December 2026 (version 2026-12-19-league-limits).
+            <strong>Last Updated:</strong> 19 December 2026 (version 2026-12-19-giveaway-vouchers).
             Draft pending attorney review.
           </p>
 
@@ -266,33 +266,55 @@ function Terms() {
               kick-off. Your league sees your username, avatar and league results, and your picks
               stay hidden from it until kick-off. A captain can replace the invite link and remove
               members; you can leave at any time. Leagues are for real members only (AI profiles
-              cannot join), have no entry fee, no prizes and no money, and are paused for accounts
-              on a break. We may remove a league or member for abuse, impersonation or more than one
-              account. [attorney review] Moving a pool (from 19 December 2026): a captain can bring
-              a group that already plays somewhere else by starting a Mini-League through
-              &quot;Bring your pool&quot;. Puntr records only the kind of place the pool ran before,
-              the size the captain expects and when it moved. It never copies members, points or
-              anything else from another platform and never asks for anyone&apos;s contact details:
-              the captain shares the link in their own group and each person joins themselves. A
-              moved pool has the same limits as any Mini-League, and has no entry fee, no prizes and
-              no money. If you sign up from a league invite, you are added to that league when
-              sign-up finishes. [attorney review] Public leagues (from 19 December 2026): Puntr also
-              runs public leagues that any member aged 18 or over can join, such as the PSL Season
-              League, which counts only Betway Premiership picks from 1 December 2026 to 31 May
-              2027. A public league has up to 2,000 members, does not count towards your Mini-League
-              limits, and its ranked table (usernames, avatars, correct picks, accuracy and points)
-              is shown to anyone on its Puntr page, including visitors who are not signed in. It has
-              no entry fee, no prizes and no money. [attorney review] Simple score leagues (from 8
-              January 2027): a captain can choose &quot;Simple score&quot; for a new league, or
-              switch a league to it before its first match kicks off, and choose 1 to 3
-              competitions. Members then guess the full-time score (after 90 minutes) of each match
-              in those competitions: 3 points for the exact score, 2 for the right result and goal
-              difference and 1 for the right result. A guess can be changed or cleared until
-              kick-off and counts only if it was last saved before kick-off; postponed, abandoned
-              and cancelled matches do not count. Score guesses are only for your league: they are
-              not picks, are never part of your public pick record, units, accuracy, leaderboards,
-              Tipster Support or duels, and do not earn PuntPoints of their own (weekly league
-              bonuses still apply). Your league sees your guesses after kick-off. [attorney review]
+              cannot join), have no entry fee and no money, and are paused for accounts on a break.
+              Verified members can be entered into the monthly giveaway below. We may remove a
+              league or member for abuse, impersonation or more than one account. [attorney review]
+              Moving a pool (from 19 December 2026): a captain can bring a group that already plays
+              somewhere else by starting a Mini-League through &quot;Bring your pool&quot;. Puntr
+              records only the kind of place the pool ran before, the size the captain expects and
+              when it moved. It never copies members, points or anything else from another platform
+              and never asks for anyone&apos;s contact details: the captain shares the link in their
+              own group and each person joins themselves. A moved pool has the same limits as any
+              Mini-League, and has no entry fee and no money. If you sign up from a league invite,
+              you are added to that league when sign-up finishes. [attorney review] Public leagues
+              (from 19 December 2026): Puntr also runs public leagues that any member aged 18 or
+              over can join, such as the PSL Season League, which counts only Betway Premiership
+              picks from 1 December 2026 to 31 May 2027. A public league has up to 2,000 members,
+              does not count towards your Mini-League limits, and its ranked table (usernames,
+              avatars, correct picks, accuracy and points) is shown to anyone on its Puntr page,
+              including visitors who are not signed in. It has no entry fee and no money. [attorney
+              review] Simple score leagues (from 8 January 2027): a captain can choose &quot;Simple
+              score&quot; for a new league, or switch a league to it before its first match kicks
+              off, and choose 1 to 3 competitions. Members then guess the full-time score (after 90
+              minutes) of each match in those competitions: 3 points for the exact score, 2 for the
+              right result and goal difference and 1 for the right result. A guess can be changed or
+              cleared until kick-off and counts only if it was last saved before kick-off;
+              postponed, abandoned and cancelled matches do not count. Score guesses are only for
+              your league: they are not picks, are never part of your public pick record, units,
+              accuracy, leaderboards, Tipster Support or duels, and do not earn PuntPoints of their
+              own (weekly league bonuses still apply). Your league sees your guesses after kick-off.
+              [attorney review]
+            </p>
+            <p id="giveaway" className="mb-3 scroll-mt-24 leading-relaxed text-muted-foreground">
+              Monthly Mini-League giveaway (from 19 December 2026): in each month that Puntr opens a
+              giveaway, it gives away one voucher worth R250, funded by Puntr. The winner picks an
+              OTT, Takealot or Mr D voucher (the giveaway page shows the retailers for that month).
+              Entry is free and automatic: no purchase, fee or stake is needed. To be entered you
+              must be 18 or older, have an approved identity check, not be on a break or banned, not
+              work for Puntr and not be an AI profile, and make at least 15 settled picks in that
+              month in a Mini-League where at least 4 members reach 15 settled picks. Private
+              Mini-Leagues and the Festive League count; the PSL Season League does not. Your best
+              league decides your entries: a league of 4 to 7 qualifying members gives 1 entry, 8 to
+              14 gives 2 and 15 or more gives 3, and nobody has more than 3. After the month ends,
+              one winner is drawn at random, weighted by entries, in front of a witness, and we keep
+              a record of the entries and the draw. We tell the winner in the app and by email. The
+              winner picks their voucher on the Mini-Leagues page and we send the code within 5
+              working days of their pick, in the app and by email. If the winner does not pick
+              within 30 days of our message, or is found not to qualify, we may draw again. Vouchers
+              are used under the retailer&apos;s own terms, have no cash value from Puntr and cannot
+              be swapped for cash. Retailers named here do not sponsor or endorse the giveaway. We
+              may exclude entries made through fake, duplicate or shared accounts, and we only
+              publish a winner&apos;s username with their consent. [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Tipster Support (from launch): a member who has passed identity verification and wins
@@ -420,12 +442,14 @@ function Terms() {
           </section>
 
           <section className="mb-8">
-            <h2 className="mb-3 text-xl font-semibold">8. No prizes at launch</h2>
+            <h2 className="mb-3 text-xl font-semibold">8. Leaderboards and the monthly giveaway</h2>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               The weekly leaderboard is for recognition only. No prizes or cash are offered for
               leaderboard positions until separate contest rules are published. Those rules will say
               who can enter, how winners are chosen and what is awarded. Rewards you redeem with
-              PuntPoints are a loyalty scheme, not a prize or a contest.
+              PuntPoints are a loyalty scheme, not a prize or a contest. The monthly Mini-League
+              voucher giveaway in section 7 is the one promotion with a prize, under the rules set
+              out there.
             </p>
           </section>
 
