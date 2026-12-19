@@ -54,7 +54,7 @@ export function PuntPointsPromo({
   }
   return (
     <section
-      className={cn("relative overflow-hidden bg-ink p-5 text-ink-foreground sm:p-8", className)}
+      className={cn("relative overflow-hidden rounded-2xl bg-ink p-5 text-ink-foreground sm:p-8", className)}
       aria-label={t("promo.aria")}
     >
       <svg

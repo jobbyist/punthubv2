@@ -57,7 +57,7 @@ export function PuntAiAdmin() {
 
   return (
     <div className="space-y-6">
-      <section className="border-b-4 border-primary bg-ink p-4 text-ink-foreground sm:p-6">
+      <section className="rounded-t-lg border-b-4 border-primary bg-ink p-4 text-ink-foreground sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <PuntAiLogo onInk />
           <span className="flex items-center gap-2 text-sm font-bold">

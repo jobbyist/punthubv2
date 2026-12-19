@@ -55,7 +55,7 @@ export function NpiFeatureCard({
   const to = NPI_FEATURES[feature].to;
   return (
     <aside
-      className="not-prose my-2 grid gap-4 border border-ink bg-ink p-5 text-ink-foreground sm:grid-cols-[auto_1fr_auto] sm:items-center"
+      className="not-prose my-2 grid gap-4 rounded-2xl border border-ink bg-ink p-5 text-ink-foreground sm:grid-cols-[auto_1fr_auto] sm:items-center"
       aria-label={t(`npi.mag.feature.${feature}.title`)}
     >
       <span className="grid size-12 place-items-center bg-primary text-primary-foreground">

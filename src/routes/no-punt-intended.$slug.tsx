@@ -178,7 +178,7 @@ function Magazine({ issue }: { issue: LoadedIssue }) {
         )}
 
         {/* Cover spread */}
-        <header className="mt-4 grid gap-0 bg-ink text-ink-foreground sm:mt-6 md:grid-cols-[minmax(0,420px)_1fr]">
+        <header className="mt-4 grid gap-0 overflow-hidden rounded-2xl bg-ink text-ink-foreground sm:mt-6 md:grid-cols-[minmax(0,420px)_1fr]">
           <div className="bg-black">
             <img
               src={issue.cover}
@@ -293,7 +293,7 @@ function Magazine({ issue }: { issue: LoadedIssue }) {
             {issue.quiz.length > 0 && (
               <section
                 aria-labelledby="npi-quiz"
-                className="mt-14 bg-ink p-6 text-ink-foreground sm:p-8"
+                className="mt-14 rounded-2xl bg-ink p-6 text-ink-foreground sm:p-8"
               >
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
                   {t("npi.mag.quiz.kicker")}

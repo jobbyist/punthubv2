@@ -582,7 +582,7 @@ export function PuntAI() {
           message.role === "user" ? (
             <div
               key={index}
-              className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap bg-ink px-4 py-3 text-sm leading-relaxed text-ink-foreground"
+              className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-ink px-4 py-3 text-sm leading-relaxed text-ink-foreground"
             >
               {message.text}
             </div>

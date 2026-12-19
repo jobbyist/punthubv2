@@ -1011,3 +1011,14 @@ html.theme-vt .puntr-dock {
 .puntr-confetti {
   animation: puntr-confetti-fall 2.4s ease-in both;
 }
+
+/*
+ * Rounded corners everywhere (owner rule, 19 Dec 2026). A bordered box that sets no radius of its own gets the
+ * standard radius, so cards, panels, callouts and form boxes match the rounded buttons and heroes across the site.
+ * Anything with its own rounded-* class keeps it. Table parts, rules and tick boxes are left alone.
+ */
+@layer base {
+  :where(.border, .border-2):not([class*="rounded"]):not(table, thead, tbody, tr, th, td, hr, input[type="checkbox"], input[type="radio"]) {
+    border-radius: var(--radius-lg);
+  }
+}

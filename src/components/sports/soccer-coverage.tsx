@@ -365,7 +365,7 @@ export function SoccerFaq({ items }: { items: { q: string; a: string }[] }) {
 export function SoccerCta({ signedIn }: { signedIn: boolean }) {
   const { t } = useTranslation("sports");
   return (
-    <Reveal as="section" className="relative overflow-hidden bg-ink p-6 text-ink-foreground sm:p-8">
+    <Reveal as="section" className="relative overflow-hidden rounded-2xl bg-ink p-6 text-ink-foreground sm:p-8">
       <h2 className="text-2xl text-ink-foreground">{t("soccer.cta.title")}</h2>
       <p className="mt-2 max-w-xl text-sm opacity-80">{t("soccer.cta.body")}</p>
       <div className="mt-5 flex flex-wrap gap-3">

@@ -313,7 +313,9 @@
         "body": "Geen wenke en geen sekere uitslae nie. PUNT AI kan verkeerd wees."
       }
     },
-    "privacy": "Lees die Privaatheidsbeleid"
+    "privacy": "Lees die Privaatheidsbeleid",
+    "heroTitle": "Vra oor enige wedstryd. Sien die bronne.",
+    "heroLead": "Voorskoue, spannuus, vorm en kop-teen-kop, met elke bron gelys. Net sokker vir nou. PUNT AI kan verkeerd wees, en gee nooit wenke nie."
   },
   "action": {
     "makePick": "Maak jou keuse",

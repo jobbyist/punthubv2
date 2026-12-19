@@ -29,24 +29,108 @@
     },
     "title": "PuntPoints",
     "subtitle": "'n Bietjie erkenning omdat jy deel van die Puntr-gemeenskap is.",
-    "heading": "Punte vir deelname — en vriendskaplike kompetisie.",
-    "body": "PuntPoints is nie-kontant lojaliteitspunte wat deur kwalifiserende gemeenskapsaktiwiteit en belonings verdien word. In Community Duels kan lede kwalifiserende PuntPoints in 'n kop-aan-kop-uitdaging insit. Wanneer die tweestryd afgehandel is, ontvang die wenner die PuntPoints-pot. PuntPoints is nie regte geld nie en kan nie uitbetaal word nie.",
-    "cards": {
-      "earn": {
-        "title": "Verdien deur bedrywigheid",
-        "body": "Kwalifiserende aksies kan punte verdien volgens gepubliseerde programreëls."
-      },
-      "explore": {
-        "title": "Verken ledebelonings",
-        "body": "Ruil punte in vir beskikbare vennootvoordele wanneer die program aangeskakel is."
-      },
-      "transparent": {
-        "title": "Hou dit deursigtig",
-        "body": "PuntPoints het geen kontantwaarde nie en kan nie vir geld omgeruil word nie. Community Duel-insette is beperk tot kwalifiserende punte, en die wenner ontvang die pot nadat die tweestryd afgehandel is."
-      }
+    "hero": {
+      "title": "Punte vir wie die spel reg lees.",
+      "lead": "Puntr se lojaliteitspunte beloon korrekte voorspellings, reekse en goeie Mini-Liga-weke. Ruil dit in by Belonings. Dit het geen kontantwaarde nie en verander nooit jou posisie nie.",
+      "rewards": "Maak Belonings oop",
+      "earn": "Hoe jy verdien",
+      "join": "Sluit gratis aan"
     },
-    "fine": "Verdienreëls, beskikbaarheid van belonings en perke vir tweestryd-insette geld. Slegs kwalifiserende punte kan ingesit word; rekeningouderdom- en daaglikse perke kan geld. PuntPoints beïnvloed nie die gradering van wedstrydkeuses of posisies op die ranglys nie.",
-    "cta": "Maak belonings oop"
+    "facts": {
+      "lock": "’n gesluite voorspelling, tot 10 per week",
+      "correct": "’n korrekte voorspelling",
+      "streak": "vir 10 korrek op ’n ry"
+    },
+    "balance": {
+      "title": "Jou PuntPoints",
+      "history": "Sien jou puntegeskiedenis",
+      "signedOut": "Sluit gratis aan, en jou eerste gesluite voorspelling begin jou saldo.",
+      "off": "PuntPoints is tans op pouse."
+    },
+    "earn": {
+      "eyebrow": "Hoe jy verdien",
+      "title": "Akkuraatheid, nie hoeveelheid nie",
+      "items": {
+        "lock": {
+          "value": "+1",
+          "title": "Sluit ’n voorspelling",
+          "body": "Tot 10 punte per week vir gesluite voorspellings."
+        },
+        "correct": {
+          "value": "+5 to +10",
+          "title": "Korrekte voorspelling",
+          "body": "Teen pryse van 1.50 of meer, tot 15 puntgewende voorspellings per week. Groter wedstryde betaal meer."
+        },
+        "upset": {
+          "value": "+50%",
+          "title": "Verrassingsbonus",
+          "body": "’n Korrekte voorspelling teen pryse van 2.50 of meer betaal die helfte meer."
+        },
+        "streak": {
+          "value": "+10 / +25 / +60",
+          "title": "Reekse",
+          "body": "Vir 3, 5 en 10 korrekte voorspellings op ’n ry. ’n Verkeerde voorspelling begin dit oor, en nietige wedstryde tel nie."
+        },
+        "league": {
+          "value": "+5 / +25",
+          "title": "Mini-Liga-weke",
+          "body": "+5 vir 3 beslegte voorspellings in ’n ligaweek met 4 of meer gerangskikte lede, +25 vir die week se wenner."
+        },
+        "duels": {
+          "value": "Pot",
+          "title": "Tweestryde",
+          "body": "Plaas geskikte punte op een wedstryd. Die wenner kry die pot."
+        }
+      },
+      "note": "Verkeerde voorspellings verdien niks. Mini-Liga-weekbonusse is dubbel vir die weke wat op 14, 21 en 28 Desember 2026 begin."
+    },
+    "spend": {
+      "eyebrow": "Hoe jy spandeer",
+      "title": "Ruil in by Belonings",
+      "all": "Sien alle belonings",
+      "items": {
+        "ott": {
+          "title": "OTT-koopbewyse",
+          "body": "Solank voorraad hou"
+        },
+        "credits": {
+          "title": "Betaal-soos-jy-gaan-krediete",
+          "body": "Vir PUNT AI en PuntPicks"
+        },
+        "pro": {
+          "title": "Puntr Pro-passe",
+          "body": "Pro-funksies vir ’n vaste tyd"
+        },
+        "tickets": {
+          "title": "PSL-wedstrydkaartjies",
+          "body": "Wanneer beskikbaar"
+        },
+        "tipster": {
+          "title": "Steun ’n voorspeller",
+          "body": "Deur Tipster Support"
+        }
+      },
+      "fine": "Belonings hang af van voorraad en geskiktheid, en sommige vereis ’n geverifieerde identiteit. 18+. T&Cs geld."
+    },
+    "rules": {
+      "title": "Die reëls",
+      "cash": {
+        "title": "Geen kontantwaarde",
+        "body": "Punte kan nie uitbetaal of oorgedra word nie."
+      },
+      "sale": {
+        "title": "Nooit te koop nie",
+        "body": "Krediete of Pro koop nooit punte nie."
+      },
+      "rank": {
+        "title": "Posisies bly skoon",
+        "body": "Punte raak nooit die gradering of ranglyste nie."
+      },
+      "duels": {
+        "title": "Tweestryd-insette",
+        "body": "Net geskikte punte kan ingesit word, en perke geld."
+      }
+    }
   },
   "liveScores": {
     "title": "Regstreekse tellings",

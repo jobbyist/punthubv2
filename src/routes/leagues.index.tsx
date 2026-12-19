@@ -11,7 +11,9 @@ import { MiniLeaguesPromo } from "@/components/growth/mini-leagues-promo";
 
 import { EmptyState } from "@/components/empty-state";
 import { BringPoolButton } from "@/components/leagues/bring-pool";
-import { AppShell, PageHeading } from "@/components/layout/app-shell";
+import { FeatureHero } from "@/components/feature/feature-hero";
+import { MiniLeaguesLogo } from "@/components/feature/feature-logo";
+import { AppShell } from "@/components/layout/app-shell";
 import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
 import { Button } from "@/components/ui/button";
@@ -160,7 +162,11 @@ function LeaguesHub() {
 
   return (
     <AppShell>
-      <PageHeading art="podium" title={t("title")} subtitle={t("subtitle")} />
+      <FeatureHero
+        logo={<MiniLeaguesLogo onInk className="text-2xl sm:text-3xl" />}
+        title={t("heroTitle")}
+        lead={t("heroLead")}
+      />
 
       <MiniLeaguesPromo variant="page" />
       <GiveawayWinCard />

@@ -3,7 +3,9 @@ import { PslHubBanner } from "@/components/competitions/psl-hub-banner";
 import { CircleCheck, Eye, Search, Shirt } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { AppShell, PageHeading } from "@/components/layout/app-shell";
+import { FeatureHero } from "@/components/feature/feature-hero";
+import { AppShell } from "@/components/layout/app-shell";
+import { PuntAiLogo } from "@/components/punt-ai-logo";
 import { PuntAiPromo } from "@/components/punt-ai-promo";
 import { PuntPicksPromo } from "@/components/puntpicks/puntpicks-promo";
 import { RgNotice } from "@/components/rg-notice";
@@ -39,11 +41,15 @@ function PuntAiPage() {
   const available = usePuntAiAvailability();
   return (
     <AppShell>
-      <PageHeading art="route" title="PUNT AI" subtitle={t("page.lead")} />
+      <FeatureHero
+        logo={<PuntAiLogo onInk size="lg" />}
+        title={t("page.heroTitle")}
+        lead={t("page.heroLead")}
+      />
       <PslHubBanner placement="punt_ai" className="mt-6" />
       <div className="mt-6">
         {available === false ? (
-          <p className="border border-border bg-muted p-4 text-sm">{t("page.off")}</p>
+          <p className="rounded-xl border border-border bg-muted p-4 text-sm">{t("page.off")}</p>
         ) : available ? (
           <PuntAiPromo learnMore={false} />
         ) : null}
@@ -51,7 +57,7 @@ function PuntAiPage() {
       <PuntPicksPromo className="mt-6" />
       <ul className="mt-6 grid gap-3 sm:grid-cols-2">
         {FEATURES.map(({ key, Icon }) => (
-          <li key={key} className="border border-border p-4">
+          <li key={key} className="card-surface p-4">
             <Icon className="size-5 text-primary" aria-hidden="true" />
             <h2 className="mt-2 text-base">{t(`page.feature.${key}.title`)}</h2>
             <p className="mt-1 text-sm text-muted-foreground">{t(`page.feature.${key}.body`)}</p>

@@ -43,7 +43,7 @@ export function NpiForm({
 
   if (status === "done")
     return (
-      <p role="status" className="bg-primary-soft p-3 text-sm font-semibold">
+      <p role="status" className="rounded-lg bg-primary-soft p-3 text-sm font-semibold">
         {t("npi.done")}
       </p>
     );
@@ -58,7 +58,6 @@ export function NpiForm({
         placeholder={t("npi.email")}
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        className="rounded-none"
       />
       <input
         tabIndex={-1}
@@ -88,7 +87,7 @@ export function NpiForm({
           {t("npi.error")}
         </p>
       )}
-      <Button type="submit" className="w-full rounded-none" disabled={status === "busy"}>
+      <Button type="submit" className="w-full" disabled={status === "busy"}>
         {t("npi.join")}
       </Button>
     </form>

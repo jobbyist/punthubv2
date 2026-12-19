@@ -89,7 +89,7 @@ export function NpiPromoCard({
     <section
       aria-labelledby={`npi-promo-${placement}`}
       className={cn(
-        "relative grid overflow-hidden border border-ink bg-ink text-ink-foreground sm:grid-cols-[180px_1fr]",
+        "relative grid overflow-hidden rounded-2xl border border-ink bg-ink text-ink-foreground sm:grid-cols-[180px_1fr]",
         className,
       )}
     >

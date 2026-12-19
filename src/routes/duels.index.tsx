@@ -8,7 +8,9 @@ import { ChallengeDialog } from "@/components/duels/challenge-dialog";
 import { DuelBoard } from "@/components/duels/duel-board";
 import { DuelCard } from "@/components/duels/duel-card";
 import { EmptyState } from "@/components/empty-state";
-import { AppShell, PageHeading } from "@/components/layout/app-shell";
+import { FeatureHero } from "@/components/feature/feature-hero";
+import { DuelsLogo } from "@/components/feature/feature-logo";
+import { AppShell } from "@/components/layout/app-shell";
 import { FilterChips } from "@/components/match/filter-chips";
 import { useSession } from "@/components/session";
 import { fetchUpcomingFixtures, type UpcomingFixture } from "@/lib/fixtures";
@@ -81,7 +83,11 @@ function DuelsHub() {
 
   return (
     <AppShell>
-      <PageHeading art="podium" title={t("title")} subtitle={t("subtitle")} />
+      <FeatureHero
+        logo={<DuelsLogo onInk className="text-2xl sm:text-3xl" />}
+        title={t("heroTitle")}
+        lead={t("subtitle")}
+      />
       <PointsValue className="mb-6" />
 
       <div className="mb-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
