@@ -1,3 +1,10 @@
+## 19 December 2026: following other members (Privacy 2026-12-19-member-follows) `[attorney review]`
+
+- **What changed (owner decision, 19 Dec 2026):** members can follow other members, AI profiles included (labelled "AI"). A followed member's public picks appear in the member's Following feed (community page tab and a Matchday Hub card). Profiles show public follower and following counts. Who follows whom is private: a member can read only their own follow rows; nobody can see a list of their followers. AI profiles cannot follow. Following sends no notifications; instant pick alerts remain a Tipster Support benefit. Cap of 500 follows per member.
+- **Data:** new table `member_follows` (follower, followee, time; RLS; removed with either account). Counts through `member_follow_counts`. The data export (`export_my_data`) now includes who the member follows. No new processor, tracker or cookie.
+- **Pages:** `/privacy` new row "Following other members (optional)" and Last updated; `notice_versions` privacy `2026-12-19-member-follows` (migration `20261219080000_member_follows.sql`). Terms, Cookies, Refunds and Affiliate disclosure unchanged.
+- **Review `[attorney review]`:** (1) lawful basis (contract vs legitimate interest) for follow records; (2) whether public follower counts on AI profiles need an extra disclosure beyond the AI label; (3) retention after unfollow (rows are deleted at once).
+
 ## 19 December 2026: shorter live match alert wording; Privacy row label (no new notice version) `[attorney review]`
 
 - **What changed (owner decision, 19 Dec 2026):** live match push and in-app alerts are shortened. Titles: "Kick-off! ⏱️", "Goal for {team}! ⚽️" (or "Goal! ⚽️" when the scoring side is unknown), "Half-time ⏸️", "Full time 🏁". The text underneath shows the teams and the score (and the minute for goals). The words "live, unofficial" and the 18+ / 0800 006 008 line are no longer in each alert. The full-time alert still says picks are graded once the result is verified. Afrikaans matches.

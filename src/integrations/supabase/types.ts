@@ -4891,6 +4891,7 @@ export type Database = {
       marketing_campaigns: {
         Row: {
           budget_amount: number | null
+          budget_cap_r: number | null
           budget_currency: string
           campaign_type: string
           channel: string
@@ -4900,11 +4901,18 @@ export type Database = {
           created_by: string | null
           destination_url: string | null
           ends_at: string | null
+          gate_target: string
+          hypothesis: string
           id: string
+          moment_id: string | null
+          moment_label: string | null
           name: string
           notes: string
           objective: string
+          objective_kind: string | null
+          owner_id: string | null
           partner_id: string | null
+          primary_kpi: string
           renewal_reminder_date: string | null
           starts_at: string | null
           status: string
@@ -4918,6 +4926,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           budget_amount?: number | null
+          budget_cap_r?: number | null
           budget_currency?: string
           campaign_type?: string
           channel: string
@@ -4927,11 +4936,18 @@ export type Database = {
           created_by?: string | null
           destination_url?: string | null
           ends_at?: string | null
+          gate_target?: string
+          hypothesis?: string
           id?: string
+          moment_id?: string | null
+          moment_label?: string | null
           name: string
           notes?: string
           objective?: string
+          objective_kind?: string | null
+          owner_id?: string | null
           partner_id?: string | null
+          primary_kpi?: string
           renewal_reminder_date?: string | null
           starts_at?: string | null
           status?: string
@@ -4944,6 +4960,7 @@ export type Database = {
         }
         Update: {
           budget_amount?: number | null
+          budget_cap_r?: number | null
           budget_currency?: string
           campaign_type?: string
           channel?: string
@@ -4953,11 +4970,18 @@ export type Database = {
           created_by?: string | null
           destination_url?: string | null
           ends_at?: string | null
+          gate_target?: string
+          hypothesis?: string
           id?: string
+          moment_id?: string | null
+          moment_label?: string | null
           name?: string
           notes?: string
           objective?: string
+          objective_kind?: string | null
+          owner_id?: string | null
           partner_id?: string | null
+          primary_kpi?: string
           renewal_reminder_date?: string | null
           starts_at?: string | null
           status?: string
@@ -4969,6 +4993,20 @@ export type Database = {
           value_status?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "marketing_campaigns_moment_id_fkey"
+            columns: ["moment_id"]
+            isOneToOne: false
+            referencedRelation: "marketing_moments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marketing_campaigns_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "marketing_campaigns_partner_id_fkey"
             columns: ["partner_id"]
@@ -5200,11 +5238,13 @@ export type Database = {
           ambassador_id: string | null
           campaign: string | null
           campaign_id: string | null
+          channel: string | null
           clicks: number
           content: string | null
           conversions: number
           created_at: string
           created_by: string | null
+          destination_kind: string | null
           destination_url: string
           id: string
           label: string
@@ -5216,6 +5256,7 @@ export type Database = {
           source: string | null
           term: string | null
           tracking_url: string | null
+          whatsapp_message: string
         }
         ComputedFields: never
         Insert: {
@@ -5223,11 +5264,13 @@ export type Database = {
           ambassador_id?: string | null
           campaign?: string | null
           campaign_id?: string | null
+          channel?: string | null
           clicks?: number
           content?: string | null
           conversions?: number
           created_at?: string
           created_by?: string | null
+          destination_kind?: string | null
           destination_url: string
           id?: string
           label: string
@@ -5239,17 +5282,20 @@ export type Database = {
           source?: string | null
           term?: string | null
           tracking_url?: string | null
+          whatsapp_message?: string
         }
         Update: {
           active?: boolean
           ambassador_id?: string | null
           campaign?: string | null
           campaign_id?: string | null
+          channel?: string | null
           clicks?: number
           content?: string | null
           conversions?: number
           created_at?: string
           created_by?: string | null
+          destination_kind?: string | null
           destination_url?: string
           id?: string
           label?: string
@@ -5261,6 +5307,7 @@ export type Database = {
           source?: string | null
           term?: string | null
           tracking_url?: string | null
+          whatsapp_message?: string
         }
         Relationships: [
           {
@@ -5272,6 +5319,100 @@ export type Database = {
           },
           {
             foreignKeyName: "marketing_links_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "marketing_campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketing_moments: {
+        Row: {
+          concept: string
+          created_at: string
+          go_live_by: string
+          id: string
+          lead_days: number
+          mechanic: string
+          slug: string
+          source: string
+          title: string
+          window_end: string
+          window_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          concept?: string
+          created_at?: string
+          go_live_by: string
+          id?: string
+          lead_days?: number
+          mechanic?: string
+          slug: string
+          source?: string
+          title: string
+          window_end: string
+          window_start: string
+        }
+        Update: {
+          concept?: string
+          created_at?: string
+          go_live_by?: string
+          id?: string
+          lead_days?: number
+          mechanic?: string
+          slug?: string
+          source?: string
+          title?: string
+          window_end?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
+      marketing_spend_entries: {
+        Row: {
+          amount_r: number
+          campaign_id: string
+          channel: string
+          created_at: string
+          created_by: string | null
+          id: string
+          notes: string
+          paid_status: string
+          receipt_ref: string
+          spend_date: string
+          spend_type: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_r: number
+          campaign_id: string
+          channel: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          notes?: string
+          paid_status?: string
+          receipt_ref?: string
+          spend_date?: string
+          spend_type: string
+        }
+        Update: {
+          amount_r?: number
+          campaign_id?: string
+          channel?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          notes?: string
+          paid_status?: string
+          receipt_ref?: string
+          spend_date?: string
+          spend_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketing_spend_entries_campaign_id_fkey"
             columns: ["campaign_id"]
             isOneToOne: false
             referencedRelation: "marketing_campaigns"
@@ -5359,6 +5500,40 @@ export type Database = {
             foreignKeyName: "member_details_user_id_fkey"
             columns: ["user_id"]
             isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      member_follows: {
+        Row: {
+          created_at: string
+          followee_id: string
+          follower_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          followee_id: string
+          follower_id: string
+        }
+        Update: {
+          created_at?: string
+          followee_id?: string
+          follower_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "member_follows_followee_id_fkey"
+            columns: ["followee_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "member_follows_follower_id_fkey"
+            columns: ["follower_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -11307,6 +11482,10 @@ export type Database = {
           visitors: number
         }[]
       }
+      admin_campaign_scorecard: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       admin_cancel_redemption: {
         Args: { p_reason: string; p_redemption: string }
         Returns: {
@@ -12543,6 +12722,13 @@ export type Database = {
           >
         }
         Returns: string
+      }
+      member_follow_counts: {
+        Args: { p_user_id: string }
+        Returns: {
+          followers: number
+          following: number
+        }[]
       }
       member_may_redeem: { Args: { p_user: string }; Returns: boolean }
       mfa_ok: { Args: Record<PropertyKey, never>; Returns: boolean }

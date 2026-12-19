@@ -183,6 +183,12 @@ const PURPOSES: [string, string, string, string][] = [
   ],
 
   [
+    "Following other members (optional)",
+    "Which members you follow and when you followed them. Anyone can see how many followers and how many follows a profile has; only you can see who you follow, and nobody can see who follows them. Following sends no notifications.",
+    "Contract: the community features you choose to use",
+    "Until you unfollow or delete your account. Included in your data export.",
+  ],
+  [
     "Public pick record",
     "Your picks, odds, results, a hash of each pick, any correction made to a result with the reason, and, where one existed, the market reference price when you posted and whether your odds were marked unverified (shown with the pick)",
     "Legitimate interest: a verifiable, permanent track record",
@@ -292,8 +298,8 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 18 December 2026 (version 2026-12-18-signup-attribution;
-          live alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
+          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-member-follows; live
+          alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
         </p>
 
         <section>

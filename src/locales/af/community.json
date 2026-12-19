@@ -22,7 +22,8 @@
   "tabs": {
     "new": "Nuut",
     "top": "Top-tipgewers hierdie week",
-    "mine": "My keuses"
+    "mine": "My keuses",
+    "following": "Volg"
   },
   "gate": "Skep 'n gratis rekening om aan die gesprek deel te neem.",
   "post": {
@@ -39,13 +40,15 @@
     "empty": {
       "new": "Nog geen keuses nie. Wees die eerste om een te plaas.",
       "top": "Top-tipgewers verskyn sodra hierdie week se eerste keuses afgehandel is.",
-      "mine": "Jy het nog nie 'n keuse geplaas nie."
+      "mine": "Jy het nog nie 'n keuse geplaas nie.",
+      "following": "Keuses van lede wat jy volg, verskyn hier. Volg lede vanaf hul profiele of die ranglyste."
     },
     "loadMore": "Laai meer",
     "loading": "Laai tans…",
     "error": "Ons kon nie die voer laai nie. Herlaai asseblief die bladsy.",
     "title": "Jongste keuses",
-    "emptyTitle": "Nog niks hier nie"
+    "emptyTitle": "Nog niks hier nie",
+    "findMembers": "Vind lede om te volg"
   },
   "discussions": {
     "preview": "Illustratiewe gemeenskapsvoorskou",
@@ -58,5 +61,29 @@
   "tipSupport": {
     "title": "Erken uitstaande tipgewers",
     "body": "Tipgewer-ondersteuning is oop: wen 10 keuses op 'n ry en verifieer jou ID om dit te ontsluit, of ondersteun 'n tipgewer met PuntPoints en kry hul keuses gekopieer soos hulle plaas. Punte, nie kontant nie; ondersteuning verander nooit ranglyste of die gradering van keuses nie."
+  },
+  "follow": {
+    "follow": "Volg",
+    "following": "Volg reeds",
+    "signIn": "Teken aan om te volg",
+    "followers_one": "volger",
+    "followers_other": "volgers",
+    "followingCount": "gevolg",
+    "followed": "Jy volg nou @{{username}}. Hul keuses verskyn in jou Volg-stroom.",
+    "unfollowed": "Jy volg nie meer @{{username}} nie.",
+    "limit": "Jy kan tot 500 lede volg.",
+    "error": "Dit het nie gewerk nie. Probeer asseblief weer.",
+    "feedNote": "Hul openbare keuses verskyn in jou Volg-stroom.",
+    "openFeed": "Maak stroom oop",
+    "supportNote": "Wil jy elke keuse met 'n kennisgewing gekopieer hê? Ondersteun hulle met Tipster Support wanneer dit oop is."
+  },
+  "following": {
+    "title": "Van lede wat jy volg",
+    "body": "Hul jongste openbare keuses.",
+    "all": "Sien alles",
+    "error": "Ons kon nie nou keuses van lede wat jy volg, laai nie.",
+    "empty": "Jy volg nog niemand nie. Volg lede om hul keuses hier te sien.",
+    "find": "Vind lede op die ranglyste",
+    "pick": "{{pick}} · {{match}}"
   }
 }
