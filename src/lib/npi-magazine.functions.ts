@@ -57,7 +57,8 @@ export const requestNpiPdf = createServerFn({ method: "POST" })
       !row ||
       row.status !== "published" ||
       Date.parse(row.published_at) > Date.now() ||
-      !row.pdf_path
+      !row.pdf_path ||
+      !/^[a-z0-9-]{3,80}\.pdf$/.test(row.pdf_path)
     )
       return { ok: false, code: "unavailable" };
 

@@ -56,6 +56,12 @@ function fromSast(local: string): string | null {
   return Number.isFinite(ms) ? new Date(ms).toISOString() : null;
 }
 
+/** One CSV cell: quoted when needed, and a leading formula character is neutralised for spreadsheets. */
+function csvField(value: string): string {
+  const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+}
+
 function nextFridayNoon(): string {
   const now = new Date();
   const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 10, 0, 0));
@@ -104,6 +110,7 @@ export function NpiAdminTab() {
   const [stats, setStats] = useState<Record<string, Stats>>({});
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<string | null>(null);
+  const [creating, setCreating] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -152,6 +159,8 @@ export function NpiAdminTab() {
   }, [load]);
 
   async function createIssue() {
+    if (creating) return;
+    setCreating(true);
     const volume = (rows[0]?.volume ?? 0) + 1;
     const { data, error } = await db
       .from("npi_issues")
@@ -165,6 +174,7 @@ export function NpiAdminTab() {
       })
       .select("id")
       .single();
+    setCreating(false);
     if (error) toast.error(error.message);
     else {
       toast.success(`Vol. ${volume} created as a draft.`);
@@ -207,7 +217,9 @@ export function NpiAdminTab() {
             <Button variant="outline" asChild>
               <Link to="/no-punt-intended">Open the magazine</Link>
             </Button>
-            <Button onClick={() => void createIssue()}>New volume</Button>
+            <Button disabled={creating} onClick={() => void createIssue()}>
+              New volume
+            </Button>
           </div>
         </div>
         {loading ? (
@@ -597,7 +609,7 @@ function DownloadsPanel({ issueId, volume }: { issueId: string; volume: number }
   function exportCsv() {
     const csv = [
       "email,alerts_opt_in,created_at",
-      ...rows.map((r) => `${r.email},${r.alerts_opt_in},${r.created_at}`),
+      ...rows.map((r) => `${csvField(r.email)},${r.alerts_opt_in},${r.created_at}`),
     ].join("\n");
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
     const a = document.createElement("a");
