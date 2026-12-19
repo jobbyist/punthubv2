@@ -58,6 +58,51 @@ export function normalise(text: string): string {
     .trim();
 }
 
+/**
+ * Writes equivalent number forms one way, so "2025/26" in a source matches "2025-26" in the article and "61.0"
+ * matches "61". Only the spelling of a number changes: a number that is not in the research still fails.
+ */
+export function canonicalNumbers(text: string): string {
+  return text
+    .replace(/(\d)\s*[-:]\s*(?=\d)/g, "$1-") // 2 - 1, 2:1, 2-1 -> 2-1
+    .replace(/\b(20\d{2})[/-](?:20)?(\d{2})\b/g, "$1-$2") // 2025/26, 2025-2026 -> 2025-26
+    .replace(/(\d),(?=\d{3}\b)/g, "$1") // 1,500 -> 1500
+    .replace(/(\d+)\.0+\b/g, "$1"); // 61.0 -> 61
+}
+
+/**
+ * Words only: punctuation and markdown removed on both sides, so a quote copied word for word still matches when
+ * the model or the page reader changed a comma, a dash or a line break. The words themselves must still match.
+ */
+export function looseText(text: string): string {
+  return canonicalNumbers(normalise(text))
+    .replace(/[^a-z0-9%'\-. ]+/g, " ")
+    .replace(/(?<!\d)[.-]|[.-](?!\d)/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * True when the quote's words appear in the source in the same order. A quote that skips text with an ellipsis
+ * ("...") is checked part by part: every part of three words or more must be on the page, in order.
+ */
+export function quoteInSource(quote: string, sourceText: string): boolean {
+  const haystack = looseText(sourceText);
+  const parts = quote
+    .split(/\.{3}|…/)
+    .map((p) => looseText(p))
+    .filter((p) => p.length > 0);
+  if (parts.length === 0) return false;
+  let from = 0;
+  for (const part of parts) {
+    if (parts.length > 1 && part.split(" ").length < 3) return false;
+    const at = haystack.indexOf(part, from);
+    if (at === -1) return false;
+    from = at + part.length;
+  }
+  return true;
+}
+
 /** CLAUDE.md copy rules: never imply profit or certainty. */
 const BANNED_PHRASES = [
   "guarantee",
@@ -107,7 +152,7 @@ export function titleSimilarity(a: string, b: string): number {
 
 /** Numbers of two or more characters in the article: scores (2-1), dates, minutes, totals, percentages. */
 export function numberTokens(text: string): string[] {
-  const found = normalise(text).match(/\d+(?:[.,:\-/]\d+)*/g) ?? [];
+  const found = canonicalNumbers(normalise(text)).match(/\d+(?:[.,:\-/]\d+)*/g) ?? [];
   return [...new Set(found.filter((t) => t.length >= 2))];
 }
 
@@ -136,6 +181,76 @@ export function slugFor(title: string, isoDate: string): string {
   return `${base || "article"}-${isoDate}`;
 }
 
+function syllables(word: string): number {
+  const w = word.toLowerCase().replace(/[^a-z]/g, "");
+  if (!w) return 0;
+  if (w.length <= 3) return 1;
+  const groups = w.replace(/(?:es|ed|e)$/, "").match(/[aeiouy]+/g);
+  return Math.max(1, groups?.length ?? 1);
+}
+
+export interface Readability {
+  sentences: number;
+  /** Average words per sentence. */
+  averageWords: number;
+  /** Share of sentences longer than 25 words. */
+  longShare: number;
+  /** Flesch-Kincaid school grade, worked out without names (capitalised words), so club and player names do not count against the copy. */
+  grade: number;
+}
+
+/** Plain-language targets (19 Dec 2026): short sentences, everyday words, readable by a 14-year-old. */
+export const READABILITY_TARGET = { averageWords: 18, longShare: 0.15, grade: 9 } as const;
+
+export function readability(body: string): Readability {
+  const prose = body
+    .split("\n")
+    .filter((line) => line.trim() && !line.trim().startsWith("#") && !/^!\[/.test(line.trim()))
+    .map((line) => line.replace(/^\s*(?:[-*]|\d+\.)\s+/, "").trim())
+    .map((line) => (/[.!?:]$/.test(line) ? line : `${line}.`))
+    .join(" ");
+  const sentences = prose
+    .split(/(?<=[.!?])\s+(?=[A-Z0-9"'‘“])/)
+    .map((s) => s.trim())
+    .filter((s) => s.split(/\s+/).length >= 3);
+  if (sentences.length === 0) return { sentences: 0, averageWords: 0, longShare: 0, grade: 0 };
+  const wordLists = sentences.map((s) => s.split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)));
+  const allWords = wordLists.flat();
+  const common = allWords.filter((w) => !/^[A-Z‘'"“(]/.test(w));
+  const averageWords = allWords.length / sentences.length;
+  const longShare = wordLists.filter((w) => w.length > 25).length / sentences.length;
+  const perWord = common.length
+    ? common.reduce((n, w) => n + syllables(w), 0) / common.length
+    : 1.5;
+  const grade = 0.39 * averageWords + 11.8 * perWord - 15.59;
+  return {
+    sentences: sentences.length,
+    averageWords: Math.round(averageWords * 10) / 10,
+    longShare: Math.round(longShare * 100) / 100,
+    grade: Math.round(grade * 10) / 10,
+  };
+}
+
+/** The readability problems in words the writer can act on, or an empty list. */
+export function readabilityProblems(body: string): string[] {
+  const r = readability(body);
+  if (r.sentences === 0) return [];
+  const out: string[] = [];
+  if (r.averageWords > READABILITY_TARGET.averageWords)
+    out.push(
+      `sentences average ${r.averageWords} words (aim for ${READABILITY_TARGET.averageWords} or fewer)`,
+    );
+  if (r.longShare > READABILITY_TARGET.longShare)
+    out.push(
+      `${Math.round(r.longShare * 100)}% of sentences run past 25 words (keep it under ${Math.round(READABILITY_TARGET.longShare * 100)}%)`,
+    );
+  if (r.grade > READABILITY_TARGET.grade)
+    out.push(
+      `reading level is school grade ${r.grade} (aim for grade ${READABILITY_TARGET.grade} or lower: shorter words and sentences)`,
+    );
+  return out;
+}
+
 export interface ValidateInput {
   draft: ArticleDraft;
   kind: ContentKind;
@@ -162,7 +277,8 @@ export function validateDraft(input: ValidateInput): QualityReport {
   };
 
   const byIndex = new Map(sources.map((s) => [s.index, s]));
-  const allSourceText = normalise(sources.map((s) => `${s.title} ${s.text}`).join(" \n "));
+  const rawSourceText = sources.map((s) => `${s.title} ${s.text}`).join(" \n ");
+  const allSourceText = canonicalNumbers(normalise(rawSourceText));
   const article = `${draft.title}\n${draft.excerpt}\n${draft.body}`;
   const articleNorm = normalise(article);
 
@@ -192,6 +308,10 @@ export function validateDraft(input: ValidateInput): QualityReport {
     if (articleNorm.includes(phrase)) minor("cliche", `uses "${phrase}"`, 5);
   }
 
+  // Plain language (owner, 19 Dec 2026). Advisory: it lowers the score and is sent back for a rewrite.
+  const hard = readabilityProblems(draft.body);
+  if (hard.length > 0) minor("hard_to_read", hard.join("; "), 10);
+
   // Every claim must point at a real source and carry words that are really on that page.
   const minClaims =
     input.slot === "editorial" || input.slot === "intelligence" ? 6 : kind === "sports" ? 4 : 2;
@@ -212,7 +332,7 @@ export function validateDraft(input: ValidateInput): QualityReport {
       );
       continue;
     }
-    if (!normalise(`${source.title} ${source.text}`).includes(quote)) {
+    if (!quoteInSource(claim.quote, `${source.title} ${source.text}`)) {
       critical(
         "claim_not_in_source",
         `"${claim.quote.slice(0, 80)}" is not in source ${claim.source}`,
@@ -235,7 +355,7 @@ export function validateDraft(input: ValidateInput): QualityReport {
       critical("number_not_in_sources", `"${token}" appears in no source`);
   }
   for (const passage of quotedPassages(article)) {
-    if (!allSourceText.includes(passage))
+    if (!allSourceText.includes(passage) && !quoteInSource(passage, rawSourceText))
       critical(
         "quotation_not_in_sources",
         `quotation "${passage.slice(0, 80)}" appears in no source`,

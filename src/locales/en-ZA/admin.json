@@ -1203,7 +1203,12 @@
       "joins7": "League joins (7 days)",
       "joins30": "League joins (30 days)",
       "inviteJoins": "Via invite link (30 days)",
-      "bonusAwards": "Leagues paid bonus last week"
+      "bonusAwards": "Leagues paid bonus last week",
+      "wapScores": "WAP incl. score leagues (last week)",
+      "wapScoresNow": "WAP incl. score leagues (this week)",
+      "leaguesScore": "Simple score leagues",
+      "scorePicks7": "Score guesses (7 days)",
+      "scorePickers7": "Members guessing scores (7 days)"
     },
     "sizes": "League sizes: 1-3 members {{a}} · 4-7 {{b}} · 8-14 {{c}} · 15+ {{d}}",
     "leaguesCol": {
@@ -1334,6 +1339,8 @@
       "created": "League created. Invite link:",
       "error": "Could not create the league."
     },
+    "scoreMode_one": "Simple score, {{count}} guess in 7 days",
+    "scoreMode_other": "Simple score, {{count}} guesses in 7 days",
     "poolMoved": "Moved pool from {{origin}} · about {{expected}} people · cap {{max}}",
     "poolOrigin": {
       "whatsapp_sheet": "a WhatsApp group or spreadsheet",

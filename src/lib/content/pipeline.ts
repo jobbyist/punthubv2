@@ -27,7 +27,13 @@ import type {
   ResearchSource,
   SearchProvider,
 } from "./types";
-import { parseDraft, readingMinutes, slugFor, validateDraft } from "./validate";
+import {
+  parseDraft,
+  readabilityProblems,
+  readingMinutes,
+  slugFor,
+  validateDraft,
+} from "./validate";
 
 export interface PipelineDeps {
   store: ContentStore;
@@ -76,6 +82,7 @@ export type RunOutcome =
       articleId?: string;
     }
   | { ok: true; status: "disabled" | "already_ran"; kind?: ContentKind }
+  | { ok: true; status: "no_supported_story"; jobId: string; kind: ContentKind }
   | { ok: false; status: "failed"; jobId: string; kind: ContentKind; error: string };
 
 class StageError extends Error {
@@ -89,6 +96,27 @@ class StageError extends Error {
 }
 
 const MIN_SOURCE_CHARS = 200;
+/** Up to two rewrites: the first by the writing model, the second by Parallel Low to stay inside the US$12 newsroom budget. */
+const MAX_REVISIONS = 2;
+/** A rewrite takes about 50 seconds and the review that follows about 15; start one only with this much time left. */
+const REVISION_MIN_BUDGET_MS = 75_000;
+const REVIEW_MIN_BUDGET_MS = 20_000;
+/** The writer's answer when the research holds no current story (Breaking News). */
+const NO_STORY_TITLE = "NO_SUPPORTED_STORY";
+
+/** Orders drafts: fewer critical problems first, then the higher score. */
+function better(a: QualityReport, b: QualityReport): boolean {
+  const ca = a.issues.filter((i) => i.critical).length;
+  const cb = b.issues.filter((i) => i.critical).length;
+  return ca < cb || (ca === cb && a.score > b.score);
+}
+
+/** What a rewrite is asked to fix: every critical problem, plus plain-language problems. */
+function problemsToFix(report: QualityReport): string[] {
+  return report.issues
+    .filter((i) => i.critical || i.code === "hard_to_read" || i.code === "few_paragraphs")
+    .map((i) => (i.code === "hard_to_read" ? `hard to read: ${i.detail}` : i.detail));
+}
 const SEARCH_RESULTS = 12;
 const PAGES_TO_READ = 4;
 
@@ -180,7 +208,9 @@ export async function runContentJob(deps: PipelineDeps, options: RunOptions): Pr
         }
         const effort = /^parallel-(low|medium|high)$/.exec(a.model)?.[1];
         const provider = effort ? `parallel-chat:${effort}` : `gemini:${a.model}`;
-        await store.countUsage(provider, a.outcome === "ok" ? "ok" : "error").catch(() => undefined);
+        await store
+          .countUsage(provider, a.outcome === "ok" ? "ok" : "error")
+          .catch(() => undefined);
         if (a.outcome !== "ok")
           await log("model", "warn", `${a.model} failed: ${a.outcome}`, a.detail);
       },
@@ -216,44 +246,79 @@ export async function runContentJob(deps: PipelineDeps, options: RunOptions): Pr
       );
     await log("writing", "info", `draft by ${written.model}: "${draft.title}"`);
 
-    // One revision pass when the draft fails a critical check (too short, a claim not in its source, ...),
-    // as long as there is time left for the revision and the review that follows it.
-    const precheck = validateDraft({
-      draft,
-      kind,
-      sources,
-      recentTitles: recent.map((r) => r.title),
-      reviewerUnsupported: [],
-      ...(options.slot ? { slot: options.slot } : {}),
-    });
-    if (precheck.critical && budgetLeft() > 35_000) {
-      const problems = precheck.issues.filter((i) => i.critical).map((i) => i.detail);
+    // Writer gave up: the research holds no current story. Nothing is saved, so the review queue is not filled with
+    // notes saying there is no story (7 of 15 Breaking News runs, 5 to 19 Dec 2026).
+    if (
+      draft.title.trim() === NO_STORY_TITLE ||
+      (draft.claims.length === 0 && draft.body.length < 900)
+    ) {
+      await log("writing", "warn", "no supported story in the research; nothing saved", draft.body);
+      await store.finishJob(job.id, {
+        status: "skipped",
+        model: written.model,
+        error: "no_supported_story: the research held no current story to report",
+      });
+      return { ok: true, status: "no_supported_story", jobId: job.id, kind };
+    }
+
+    // Up to two rewrites while the draft fails a critical check (too short, a claim not in its source, ...) or is
+    // hard to read. A rewrite is kept only when it is better than the draft it replaces.
+    const gate = (d: ArticleDraft) =>
+      validateDraft({
+        draft: d,
+        kind,
+        sources,
+        recentTitles: recent.map((r) => r.title),
+        reviewerUnsupported: [],
+        ...(options.slot ? { slot: options.slot } : {}),
+      });
+    let current = gate(draft);
+    for (let round = 1; round <= MAX_REVISIONS; round++) {
+      const problems = problemsToFix(current);
+      if (problems.length === 0) break;
+      // A second rewrite only when the first one helped and few problems are left.
+      if (round > 1 && current.critical && problems.length > 4) break;
+      if (budgetLeft() <= REVISION_MIN_BUDGET_MS) {
+        await log("revision", "warn", "no time left for a rewrite", problems);
+        break;
+      }
+      const revisionModel = round === 1 ? written.model : "parallel-low";
       await log(
         "revision",
         "info",
-        `asking ${written.model} to fix ${problems.length} problem(s)`,
+        `round ${round}: asking ${revisionModel} to fix ${problems.length} problem(s)`,
         problems,
       );
       try {
-        const revisionModel = written.model;
         const revised = await router.generate(
-          revisionRequest(request, draft, problems),
+          revisionRequest(request, draft, problems, sources),
           revisionModel,
         );
         const revisedDraft = parseDraft(revised.text);
-        if (revisedDraft) {
-          draft = revisedDraft;
-          written = revised;
-          await log("revision", "info", `revised by ${revised.model}: "${revisedDraft.title}"`);
-        } else {
+        if (!revisedDraft) {
+          await log("revision", "warn", "the rewrite was not a valid article; keeping the draft");
+          break;
+        }
+        const revisedReport = gate(revisedDraft);
+        if (!better(revisedReport, current)) {
           await log(
             "revision",
             "warn",
-            "the revision was not a valid article; keeping the first draft",
+            `rewrite by ${revised.model} was no better (score ${revisedReport.score}); keeping the draft`,
           );
+          break;
         }
+        draft = revisedDraft;
+        written = revised;
+        current = revisedReport;
+        await log(
+          "revision",
+          "info",
+          `revised by ${revised.model}: "${revisedDraft.title}" (score ${revisedReport.score})`,
+        );
       } catch (error) {
         await log("revision", "warn", "revision did not run", describe(error));
+        break;
       }
     }
 
@@ -279,11 +344,12 @@ export async function runContentJob(deps: PipelineDeps, options: RunOptions): Pr
         "independent review skipped: draft still has critical QA issues",
         problems,
       );
-    } else if (budgetLeft() > 12_000) {
+    } else if (budgetLeft() > REVIEW_MIN_BUDGET_MS) {
       try {
+        // The fact check always prefers Medium, also when Parallel Low made the last rewrite.
         const review = await router.generate(
           reviewRequest(draft, sources, options.slot),
-          written.model,
+          "parallel-medium",
         );
         const parsed = parseReview(review.text);
         if (parsed) {
@@ -317,7 +383,7 @@ export async function runContentJob(deps: PipelineDeps, options: RunOptions): Pr
     await log(
       "quality",
       quality.critical ? "warn" : "info",
-      `score ${quality.score}`,
+      `score ${quality.score}${readabilityProblems(draft.body).length === 0 ? ", plain language" : ""}`,
       quality.issues,
     );
 

@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import { currentUtm } from "@/lib/campaign";
 import { SITE } from "@/lib/referral";
+import type { ScoringMode } from "@/lib/score-mode";
 
 export interface LeagueSummary {
   id: string;
@@ -11,6 +12,9 @@ export interface LeagueSummary {
   max_members: number;
   owner_id: string;
   members: number;
+  scoring_mode: ScoringMode;
+  competitions: string[] | null;
+  starts_at: string;
 }
 
 export interface LeagueRow {
@@ -84,6 +88,11 @@ export const LEAGUE_ERROR_KEYS = [
   "notFound",
   "ai",
   "captain",
+  "scoreClosed",
+  "competitions",
+  "scoringLocked",
+  "kickedOff",
+  "noScoreLeague",
   "generic",
 ] as const;
 
@@ -98,19 +107,30 @@ export function leagueErrorKey(message: string): string {
   if (m.includes("not found")) return "notFound";
   if (m.includes("ai profiles")) return "ai";
   if (m.includes("captain")) return "captain";
+  if (m.includes("simple score opens")) return "scoreClosed";
+  if (m.includes("1 to 3 competitions")) return "competitions";
+  if (m.includes("scoring is locked")) return "scoringLocked";
+  if (m.includes("kicked off")) return "kickedOff";
+  if (m.includes("no simple score league")) return "noScoreLeague";
   return "generic";
 }
 
 export async function fetchMyLeagues(): Promise<LeagueSummary[]> {
   const { data, error } = await supabase
     .from("leagues")
-    .select("id, name, slug, invite_code, season_key, max_members, owner_id, league_members(count)")
+    .select(
+      "id, name, slug, invite_code, season_key, max_members, owner_id, scoring_mode, competitions, starts_at, league_members(count)",
+    )
     .is("archived_at", null)
     .order("created_at", { ascending: false });
   if (error) throw error;
   return (data ?? []).map((l) => {
     const { league_members, ...rest } = l as typeof l & { league_members: { count: number }[] };
-    return { ...rest, members: league_members?.[0]?.count ?? 0 };
+    return {
+      ...rest,
+      scoring_mode: rest.scoring_mode === "score" ? "score" : "markets",
+      members: league_members?.[0]?.count ?? 0,
+    } as LeagueSummary;
   });
 }
 
@@ -134,10 +154,16 @@ export async function fetchLeaguePreview(code: string): Promise<LeaguePreview | 
   return ((data ?? [])[0] as LeaguePreview | undefined) ?? null;
 }
 
-export async function createLeague(name: string, season: LeagueSeason): Promise<string> {
+export async function createLeague(
+  name: string,
+  season: LeagueSeason,
+  mode: ScoringMode = "markets",
+  competitions?: string[],
+): Promise<string> {
   const { data, error } = await supabase.rpc("create_league", {
     p_name: name,
     p_season: season,
+    ...(mode === "score" ? { p_scoring_mode: mode, p_competitions: competitions ?? [] } : {}),
   });
   if (error) throw error;
   return (data as unknown as { id: string }).id;

@@ -69,7 +69,9 @@
     "correct": "Correct",
     "accuracy": "Accuracy",
     "points": "Points",
-    "building": "Building: {{count}} of {{min}} settled picks"
+    "building": "Building: {{count}} of {{min}} settled picks",
+    "exactResult": "Exact / Result",
+    "buildingScores": "Building: {{count}} of {{min}} settled scores"
   },
   "invite": {
     "metaTitle": "Join {{name}} on Puntr",
@@ -92,7 +94,12 @@
     "full": "This league is full.",
     "notFound": "That invite isn't valid.",
     "ai": "This league is for human members only.",
-    "captain": "Only the captain can do that."
+    "captain": "Only the captain can do that.",
+    "scoreClosed": "Simple score opens on Friday 8 January 2027.",
+    "competitions": "Choose 1 to 3 competitions for a Simple score league.",
+    "scoringLocked": "Scoring is locked once the league's first match has kicked off. Start a new league to use the other scoring.",
+    "kickedOff": "This match has kicked off, so its score is locked.",
+    "noScoreLeague": "None of your Simple score leagues covers this match."
   },
   "festive": {
     "title": "The Puntr Festive League",
@@ -202,5 +209,58 @@
       "takealot": "Takealot",
       "mrd": "Mr D"
     }
+  },
+  "mode": {
+    "legend": "How will you score?",
+    "markets": "Puntr scoring",
+    "marketsBody": "Pick markets at real odds. 3 points a correct pick, +1 for an upset. Your picks also build your public record.",
+    "score": "Simple score",
+    "scoreBody": "Guess the score of each match. 3 for the exact score, 2 for the right result and goal difference, 1 for the right result. No odds needed.",
+    "competitions": "Which competitions? (choose 1 to 3)",
+    "competitionsHint": "Members fill in a score for every match in these competitions.",
+    "badge": "Simple score",
+    "badgeMarkets": "Puntr scoring",
+    "new": "New"
+  },
+  "scores": {
+    "tab": "Scores",
+    "leagueOnly": "Just for your league. Your public record only counts market picks.",
+    "locks": "Locks at kick-off",
+    "locked": "Locked",
+    "saved": "Saved",
+    "clear": "Clear",
+    "empty": "No matches in this league's competitions this week.",
+    "prev": "Previous week",
+    "next": "Next week",
+    "weekOf": "Week of {{date}}",
+    "others": "League scores",
+    "noOthers": "No one in the league entered a score for this match.",
+    "final": "Final {{home}}-{{away}}",
+    "points_one": "{{count}} pt",
+    "points_other": "{{count}} pts",
+    "notCounted": "Not counted: saved after kick-off",
+    "missed": "No score entered",
+    "home": "{{team}} goals",
+    "away": "{{team}} goals",
+    "increase": "Add a goal for {{team}}",
+    "decrease": "Take a goal off {{team}}",
+    "rules": "3 points for the exact score, 2 for the right result and goal difference, 1 for the right result. Full time after 90 minutes. Postponed and cancelled matches don't count. Rank from 3 settled scores. Other members' scores show after kick-off.",
+    "matchBox": "Your league score",
+    "matchBoxBody": "For {{leagues}}. You can change it until kick-off.",
+    "matchBoxCta": "All this week's scores",
+    "due_one": "{{count}} score to fill in for {{league}}",
+    "due_other": "{{count}} scores to fill in for {{league}}",
+    "dueCta": "Fill them in"
+  },
+  "settings": {
+    "title": "League scoring",
+    "body": "Captains can change how the league scores until its first match kicks off.",
+    "toScore": "Switch to Simple score",
+    "toMarkets": "Switch to Puntr scoring",
+    "locked": "Scoring is locked because the league's first match has kicked off. Start a new league to use the other scoring.",
+    "done": "Scoring updated"
+  },
+  "share": {
+    "scoreText": "Guess the scores with me on Puntr"
   }
 }
