@@ -42,11 +42,17 @@ export function LeagueStep({
           fetchLeaguePreview(code).catch(() => null),
           isInLeague(code),
         ]);
-        if (!already) await joinLeague(code);
+        // Count a join only when one happens, so league_joined stays a true activation signal.
+        if (!already) {
+          await joinLeague(code);
+          trackEvent("league_joined", { via: "signup" });
+        }
         if (await needsOnboardingFavourites(user.id, user.created_at))
           await saveFavourites(profile.id, { sports: ["soccer"], competitions: [] });
-        trackEvent("league_joined", { via: "signup" });
-        trackEvent("onboarding_step", { step: "league", action: "joined" });
+        trackEvent("onboarding_step", {
+          step: "league",
+          action: already ? "already_in" : "joined",
+        });
         setName(preview?.name ?? "");
       } catch (err) {
         console.error("onboarding league join failed", err);
