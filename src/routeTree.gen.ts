@@ -117,6 +117,7 @@ import { Route as ApiCronPslNewsRouteImport } from './routes/api.cron.psl-news'
 import { Route as ApiCronPslPreviewsRouteImport } from './routes/api.cron.psl-previews'
 import { Route as ApiCronPuntpicksWorkerRouteImport } from './routes/api.cron.puntpicks-worker'
 import { Route as ApiCronReceiptEmailsRouteImport } from './routes/api.cron.receipt-emails'
+import { Route as ApiCronReferralOfferRouteImport } from './routes/api.cron.referral-offer'
 import { Route as ApiCronServiceStatusRouteImport } from './routes/api.cron.service-status'
 import { Route as ApiCronSettleRouteImport } from './routes/api.cron.settle'
 import { Route as ApiCronSlipImagesRouteImport } from './routes/api.cron.slip-images'
@@ -681,6 +682,11 @@ const ApiCronReceiptEmailsRoute = ApiCronReceiptEmailsRouteImport.update({
   path: '/api/cron/receipt-emails',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCronReferralOfferRoute = ApiCronReferralOfferRouteImport.update({
+  id: '/api/cron/referral-offer',
+  path: '/api/cron/referral-offer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCronServiceStatusRoute = ApiCronServiceStatusRouteImport.update({
   id: '/api/cron/service-status',
   path: '/api/cron/service-status',
@@ -874,6 +880,7 @@ export interface FileRoutesByFullPath {
   '/api/cron/psl-previews': typeof ApiCronPslPreviewsRoute
   '/api/cron/puntpicks-worker': typeof ApiCronPuntpicksWorkerRoute
   '/api/cron/receipt-emails': typeof ApiCronReceiptEmailsRoute
+  '/api/cron/referral-offer': typeof ApiCronReferralOfferRoute
   '/api/cron/service-status': typeof ApiCronServiceStatusRoute
   '/api/cron/settle': typeof ApiCronSettleRoute
   '/api/cron/slip-images': typeof ApiCronSlipImagesRoute
@@ -1000,6 +1007,7 @@ export interface FileRoutesByTo {
   '/api/cron/psl-previews': typeof ApiCronPslPreviewsRoute
   '/api/cron/puntpicks-worker': typeof ApiCronPuntpicksWorkerRoute
   '/api/cron/receipt-emails': typeof ApiCronReceiptEmailsRoute
+  '/api/cron/referral-offer': typeof ApiCronReferralOfferRoute
   '/api/cron/service-status': typeof ApiCronServiceStatusRoute
   '/api/cron/settle': typeof ApiCronSettleRoute
   '/api/cron/slip-images': typeof ApiCronSlipImagesRoute
@@ -1127,6 +1135,7 @@ export interface FileRoutesById {
   '/api/cron/psl-previews': typeof ApiCronPslPreviewsRoute
   '/api/cron/puntpicks-worker': typeof ApiCronPuntpicksWorkerRoute
   '/api/cron/receipt-emails': typeof ApiCronReceiptEmailsRoute
+  '/api/cron/referral-offer': typeof ApiCronReferralOfferRoute
   '/api/cron/service-status': typeof ApiCronServiceStatusRoute
   '/api/cron/settle': typeof ApiCronSettleRoute
   '/api/cron/slip-images': typeof ApiCronSlipImagesRoute
@@ -1255,6 +1264,7 @@ export interface FileRouteTypes {
     | '/api/cron/psl-previews'
     | '/api/cron/puntpicks-worker'
     | '/api/cron/receipt-emails'
+    | '/api/cron/referral-offer'
     | '/api/cron/service-status'
     | '/api/cron/settle'
     | '/api/cron/slip-images'
@@ -1381,6 +1391,7 @@ export interface FileRouteTypes {
     | '/api/cron/psl-previews'
     | '/api/cron/puntpicks-worker'
     | '/api/cron/receipt-emails'
+    | '/api/cron/referral-offer'
     | '/api/cron/service-status'
     | '/api/cron/settle'
     | '/api/cron/slip-images'
@@ -1507,6 +1518,7 @@ export interface FileRouteTypes {
     | '/api/cron/psl-previews'
     | '/api/cron/puntpicks-worker'
     | '/api/cron/receipt-emails'
+    | '/api/cron/referral-offer'
     | '/api/cron/service-status'
     | '/api/cron/settle'
     | '/api/cron/slip-images'
@@ -1633,6 +1645,7 @@ export interface RootRouteChildren {
   ApiCronPslPreviewsRoute: typeof ApiCronPslPreviewsRoute
   ApiCronPuntpicksWorkerRoute: typeof ApiCronPuntpicksWorkerRoute
   ApiCronReceiptEmailsRoute: typeof ApiCronReceiptEmailsRoute
+  ApiCronReferralOfferRoute: typeof ApiCronReferralOfferRoute
   ApiCronServiceStatusRoute: typeof ApiCronServiceStatusRoute
   ApiCronSettleRoute: typeof ApiCronSettleRoute
   ApiCronSlipImagesRoute: typeof ApiCronSlipImagesRoute
@@ -2409,6 +2422,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCronReceiptEmailsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/cron/referral-offer': {
+      id: '/api/cron/referral-offer'
+      path: '/api/cron/referral-offer'
+      fullPath: '/api/cron/referral-offer'
+      preLoaderRoute: typeof ApiCronReferralOfferRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/cron/service-status': {
       id: '/api/cron/service-status'
       path: '/api/cron/service-status'
@@ -2645,6 +2665,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCronPslPreviewsRoute: ApiCronPslPreviewsRoute,
   ApiCronPuntpicksWorkerRoute: ApiCronPuntpicksWorkerRoute,
   ApiCronReceiptEmailsRoute: ApiCronReceiptEmailsRoute,
+  ApiCronReferralOfferRoute: ApiCronReferralOfferRoute,
   ApiCronServiceStatusRoute: ApiCronServiceStatusRoute,
   ApiCronSettleRoute: ApiCronSettleRoute,
   ApiCronSlipImagesRoute: ApiCronSlipImagesRoute,

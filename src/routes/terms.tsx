@@ -379,6 +379,19 @@ function Terms() {
               for invites. Invites created through fraud, spam or fake accounts may be cancelled and
               the accounts suspended.
             </p>
+            <p className="mb-3 leading-relaxed text-muted-foreground">
+              From time to time we may invite selected members to a referral offer with its own
+              dates, target and reward, which we tell those members about directly. For the Festive
+              League offer (19 to 21 December 2026), an invited member who gets 3 friends to join
+              the Festive League through their personal link, or to sign up with their referral link
+              and then join it, inside those dates, can pick a R50 OTT, Takealot or Mr D voucher and
+              gets 3 months of Puntr Pro on or before 24 December 2026. A friend counts once, must
+              be new to the Festive League, 18 or older, have a confirmed email and still be in the
+              league when we check. One reward per member. We check every referral before a voucher
+              is sent and may refuse a reward for fake, duplicate or self-made accounts. Vouchers
+              are used under the issuer's own terms; neither the voucher nor Puntr Pro can be
+              exchanged for cash. Puntr Pro given this way ends by itself and is never billed.
+            </p>
           </section>
 
           <section className="mb-8">

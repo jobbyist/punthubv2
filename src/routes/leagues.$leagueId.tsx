@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { EmptyState } from "@/components/empty-state";
+import { ReferralOfferCard } from "@/components/growth/referral-offer-card";
 import { AppShell } from "@/components/layout/app-shell";
 import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
@@ -210,6 +211,8 @@ function LeaguePage() {
             : t("page.bonusInvite", { count: LEAGUE_BONUS_MIN_MEMBERS - league.members })}
         </p>
       </header>
+
+      <ReferralOfferCard leagueId={league.id} className="mb-6" />
 
       <section className="card-surface mb-6 p-5" aria-labelledby="invite-title">
         <h2 id="invite-title" className="text-base">
