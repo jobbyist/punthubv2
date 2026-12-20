@@ -137,7 +137,7 @@ export function parseGammaEvent(value: unknown): GammaEvent | null {
     slug: text(raw["slug"]),
     title,
     startsAt:
-      isoTimestamp(markets[0]?.["gameStartTime"]) ??
+      markets.map((market) => isoTimestamp(market["gameStartTime"])).find((value) => value !== null) ??
       isoTimestamp(raw["gameStartTime"]) ??
       isoTimestamp(raw["eventStartTime"]) ??
       isoTimestamp(raw["startDate"]) ??
