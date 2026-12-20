@@ -3,7 +3,7 @@ import type { LucideIcon } from "lucide-react";
 import { getAdminLegacyRoute } from "@/lib/admin-navigation";
 import { ArrowUpRight, BarChart3, UsersRound, Megaphone, Trophy, BrainCircuit, Gamepad2, Network, ShieldCheck } from "lucide-react";
 
-import { AdminWorkspaceFrame } from "@/components/admin/admin-workspace-frame";
+import { AdminWorkspaceFrame, AdminWorkspaceTabs } from "@/components/admin/admin-workspace-frame";
 import {
   FixturesTab,
   ReportsTab,
@@ -120,31 +120,13 @@ export function AdminDashboardWorkspace() {
 
 export function MembersWorkspace() {
   return (
-    <AdminWorkspaceFrame title="Members & Community" description="Manage member records, access, moderation, communication and support operations. Existing workflows remain separate and retain their current business rules.">
-      <section className="space-y-4">
-        <div className="rounded-xl border border-primary/20 bg-primary/[0.035] p-4">
-          <h2 className="font-semibold">Member directory & access</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Search members, review account status and perform authorised member administration.</p>
-        </div>
-        <MembersTab />
-        <UsersTab />
-      </section>
-      <section className="space-y-4">
-        <div><h2 className="text-lg font-bold tracking-tight">Waitlists & early access</h2><p className="text-sm text-muted-foreground">NPI and early-access audiences remain distinct workflows.</p></div>
-        <NpiWaitlistCard />
-        <WaitlistTab />
-      </section>
-      <section className="space-y-4">
-        <div><h2 className="text-lg font-bold tracking-tight">Communication centre</h2><p className="text-sm text-muted-foreground">In-app, web-push and email tools retain their individual audience and consent policies.</p></div>
-        <NotificationsHub />
-        <EmailsAdmin />
-      </section>
-      <section className="space-y-4">
-        <div><h2 className="text-lg font-bold tracking-tight">Member support & safety</h2><p className="text-sm text-muted-foreground">Review reports, feedback and Responsible Play requests.</p></div>
-        <ReportsTab />
-        <FeedbackOperationsTab />
-        <AdminResponsiblePlayTab />
-      </section>
+    <AdminWorkspaceFrame title="Members & Community" description="Manage member records, access, moderation, communication and support operations. Existing workflows retain their current business rules.">
+      <AdminWorkspaceTabs sections={[
+        { value: "members", label: "Members & access", content: <><div className="rounded-xl border border-primary/20 bg-primary/[0.035] p-4"><h2 className="font-semibold">Member directory & access</h2><p className="mt-1 text-sm text-muted-foreground">Search members, review account status and perform authorised member administration.</p></div><MembersTab /><UsersTab /></> },
+        { value: "waitlists", label: "Waitlists", content: <><div><h2 className="text-lg font-bold tracking-tight">Waitlists & early access</h2><p className="text-sm text-muted-foreground">NPI and early-access audiences remain distinct workflows.</p></div><NpiWaitlistCard /><WaitlistTab /></> },
+        { value: "communications", label: "Communications", content: <><div><h2 className="text-lg font-bold tracking-tight">Communication centre</h2><p className="text-sm text-muted-foreground">In-app, web-push and email tools retain their individual audience and consent policies.</p></div><NotificationsHub /><EmailsAdmin /></> },
+        { value: "support", label: "Support & safety", content: <><div><h2 className="text-lg font-bold tracking-tight">Member support & safety</h2><p className="text-sm text-muted-foreground">Review reports, feedback and Responsible Play requests.</p></div><ReportsTab /><FeedbackOperationsTab /><AdminResponsiblePlayTab /></> },
+      ]} />
     </AdminWorkspaceFrame>
   );
 }
@@ -152,22 +134,11 @@ export function MembersWorkspace() {
 export function GrowthWorkspace() {
   return (
     <AdminWorkspaceFrame title="Marketing & Growth" description="One operating space for acquisition, campaigns, content distribution, partnerships and retention. The Marketing Command Centre remains the canonical source for marketing operations.">
-      <MarketingCommandCentreTab />
-      <section className="space-y-4">
-        <div><h2 className="text-lg font-bold tracking-tight">Campaigns & content</h2><p className="text-sm text-muted-foreground">Additional editorial and campaign tools retained during consolidation.</p></div>
-        <CampaignsTab />
-        <NewsroomTab />
-        <SocialMediaAdminTab />
-        <NpiAdminTab />
-      </section>
-      <section className="space-y-4">
-        <div><h2 className="text-lg font-bold tracking-tight">Partnerships & retention</h2><p className="text-sm text-muted-foreground">Manage commercial relationships, affiliate activity and member growth programmes.</p></div>
-        <AffiliatesTab />
-        <AnnualPassTab />
-        <EndorsementsTab />
-        <GrowthTab />
-        <PopupsTab />
-      </section>
+      <AdminWorkspaceTabs sections={[
+        { value: "command-centre", label: "Command Centre", content: <MarketingCommandCentreTab /> },
+        { value: "content", label: "Content & campaigns", content: <><div><h2 className="text-lg font-bold tracking-tight">Specialist content & campaign tools</h2><p className="text-sm text-muted-foreground">Existing editorial and campaign workflows are retained pending the overlap audit; no records or capabilities are retired in this phase.</p></div><CampaignsTab /><NewsroomTab /><SocialMediaAdminTab /><NpiAdminTab /></> },
+        { value: "partnerships", label: "Partnerships & retention", content: <><div><h2 className="text-lg font-bold tracking-tight">Partnerships & retention</h2><p className="text-sm text-muted-foreground">Manage commercial relationships, affiliate activity and member growth programmes.</p></div><AffiliatesTab /><AnnualPassTab /><EndorsementsTab /><GrowthTab /><PopupsTab /></> },
+      ]} />
     </AdminWorkspaceFrame>
   );
 }
@@ -194,9 +165,11 @@ export function PuntAiWorkspace() {
 export function ProductWorkspace() {
   return (
     <AdminWorkspaceFrame title="Product & Engagement" description="Configure member engagement mechanics, identity, brand assets, localisation and bookmaker ecosystem experiences.">
-      <section className="space-y-4"><div><h2 className="text-lg font-bold tracking-tight">Member engagement</h2></div><RewardsTab /><QuestsTab /><PracticeDrawTab /></section>
-      <section className="space-y-4"><div><h2 className="text-lg font-bold tracking-tight">Identity & experience</h2></div><IdentityTab /><LogosTab /><TranslationsTab /></section>
-      <section className="space-y-4"><div><h2 className="text-lg font-bold tracking-tight">Bookmaker ecosystem</h2><p className="text-sm text-muted-foreground">Editorial comparison and compliance workflows remain distinct.</p></div><BookmakerComplianceTab /><ComparisonsTab /></section>
+      <AdminWorkspaceTabs sections={[
+        { value: "engagement", label: "Engagement", content: <><div><h2 className="text-lg font-bold tracking-tight">Member engagement</h2></div><RewardsTab /><QuestsTab /><PracticeDrawTab /></> },
+        { value: "experience", label: "Identity & experience", content: <><div><h2 className="text-lg font-bold tracking-tight">Identity & experience</h2></div><IdentityTab /><LogosTab /><TranslationsTab /></> },
+        { value: "bookmakers", label: "Bookmaker ecosystem", content: <><div><h2 className="text-lg font-bold tracking-tight">Bookmaker ecosystem</h2><p className="text-sm text-muted-foreground">Editorial comparison and compliance workflows remain distinct pending the overlap audit.</p></div><BookmakerComplianceTab /><ComparisonsTab /></> },
+      ]} />
     </AdminWorkspaceFrame>
   );
 }
@@ -204,12 +177,11 @@ export function ProductWorkspace() {
 export function PlatformWorkspace() {
   return (
     <AdminWorkspaceFrame title="Platform & Integrations" description="Monitor service health, provider limits, application releases, integrations and platform operations.">
-      <ServiceStatusAdmin />
-      <SystemTab />
-      <ApiUsageTab />
-      <ReleaseControlTab onOpenTab={(tab) => { window.location.assign(getAdminLegacyRoute(tab)); }} />
-      <PlatformUpdatesTab />
-      <MobileAppsTab />
+      <AdminWorkspaceTabs sections={[
+        { value: "health", label: "Health & system", content: <><ServiceStatusAdmin /><SystemTab /></> },
+        { value: "integrations", label: "Integrations & quotas", content: <><ApiUsageTab /><MobileAppsTab /></> },
+        { value: "releases", label: "Releases & updates", content: <><ReleaseControlTab onOpenTab={(tab) => { window.location.assign(getAdminLegacyRoute(tab)); }} /><PlatformUpdatesTab /></> },
+      ]} />
     </AdminWorkspaceFrame>
   );
 }
@@ -217,9 +189,10 @@ export function PlatformWorkspace() {
 export function SecurityWorkspace() {
   return (
     <AdminWorkspaceFrame title="Administration & Security" description="Review privileged changes, internal operating rules and documentation. High-impact controls remain protected by their existing server-side authorization and audit requirements.">
-      <ActionLogTab />
-      <ProjectRulesTab />
-      <AdminInternalDocumentsTab />
+      <AdminWorkspaceTabs sections={[
+        { value: "audit", label: "Audit trail", content: <ActionLogTab /> },
+        { value: "governance", label: "Governance & docs", content: <><ProjectRulesTab /><AdminInternalDocumentsTab /></> },
+      ]} />
     </AdminWorkspaceFrame>
   );
 }
