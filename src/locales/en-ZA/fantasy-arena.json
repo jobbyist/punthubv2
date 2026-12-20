@@ -101,7 +101,9 @@
       "captainOnly": "Only the Mini-League captain can change draft settings.",
       "saving": "Saving…",
       "save": "Save draft setup",
-      "saved": "Draft setup saved."
+      "saved": "Draft setup saved.",
+      "migrationPending": "This preview is ahead of the reviewed database migration. You can inspect the real member list and setup controls; saving will unlock after the migration is approved and deployed.",
+      "migrationPendingButton": "Database migration pending"
     },
     "sports": {
       "soccer": "Soccer",
