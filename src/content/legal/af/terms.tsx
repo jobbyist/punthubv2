@@ -668,6 +668,7 @@ export function TermsAf() {
               Puntr waarborg nie dat die Diens ononderbroke, foutloos of veilig sal wees nie. Ons
               waarborg nie die akkuraatheid, volledigheid of betroubaarheid van voorspellings, pryse
               of ander inligting wat verskaf word nie.
+            </p>
             <p className={PL}>
               <strong>Derdeparty-voorspellingsmarkdata:</strong> Puntr kan publiek toeganklike,
               leesalleen-markpryse en verwante waarskynlikheidsaanwysers wat deur Polymarket verskaf
@@ -677,7 +678,6 @@ export function TermsAf() {
               transaksies uit nie, plaas nie bestellings nie, hou nie beursies nie en fasiliteer nie
               Polymarket-transaksies nie. Polymarket is 'n onafhanklike derdepartybron en borg of
               onderskryf nie Puntr nie.
-            </p>
             </p>
           </section>
 
