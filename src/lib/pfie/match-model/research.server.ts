@@ -20,6 +20,7 @@ const EXTRACTION_SCHEMA = {
   properties: {
     xg: {
       type: "OBJECT",
+      nullable: true,
       properties: {
         homeFor: { type: "NUMBER" },
         homeAgainst: { type: "NUMBER" },
@@ -33,29 +34,30 @@ const EXTRACTION_SCHEMA = {
     },
     performance: {
       type: "OBJECT",
+      nullable: true,
       properties: {
         home: {
           type: "OBJECT",
           properties: {
-            shotsFor: { type: "NUMBER" },
-            shotsAgainst: { type: "NUMBER" },
-            shotsOnTargetFor: { type: "NUMBER" },
-            shotsOnTargetAgainst: { type: "NUMBER" },
-            possession: { type: "NUMBER" },
-            bigChancesFor: { type: "NUMBER" },
-            bigChancesAgainst: { type: "NUMBER" },
+            shotsFor: { type: "NUMBER", nullable: true },
+            shotsAgainst: { type: "NUMBER", nullable: true },
+            shotsOnTargetFor: { type: "NUMBER", nullable: true },
+            shotsOnTargetAgainst: { type: "NUMBER", nullable: true },
+            possession: { type: "NUMBER", nullable: true },
+            bigChancesFor: { type: "NUMBER", nullable: true },
+            bigChancesAgainst: { type: "NUMBER", nullable: true },
           },
         },
         away: {
           type: "OBJECT",
           properties: {
-            shotsFor: { type: "NUMBER" },
-            shotsAgainst: { type: "NUMBER" },
-            shotsOnTargetFor: { type: "NUMBER" },
-            shotsOnTargetAgainst: { type: "NUMBER" },
-            possession: { type: "NUMBER" },
-            bigChancesFor: { type: "NUMBER" },
-            bigChancesAgainst: { type: "NUMBER" },
+            shotsFor: { type: "NUMBER", nullable: true },
+            shotsAgainst: { type: "NUMBER", nullable: true },
+            shotsOnTargetFor: { type: "NUMBER", nullable: true },
+            shotsOnTargetAgainst: { type: "NUMBER", nullable: true },
+            possession: { type: "NUMBER", nullable: true },
+            bigChancesFor: { type: "NUMBER", nullable: true },
+            bigChancesAgainst: { type: "NUMBER", nullable: true },
           },
         },
         sampleSize: { type: "INTEGER" },
@@ -84,7 +86,7 @@ const EXTRACTION_SCHEMA = {
         properties: {
           team: { type: "STRING", enum: ["home", "away"] },
           status: { type: "STRING", enum: ["confirmed", "projected"] },
-          formation: { type: "STRING" },
+          formation: { type: "STRING", nullable: true },
           sourceIndex: { type: "INTEGER" },
         },
         required: ["team", "status", "sourceIndex"],
@@ -105,11 +107,12 @@ const EXTRACTION_SCHEMA = {
     },
     tactics: {
       type: "OBJECT",
+      nullable: true,
       properties: {
-        homeStyle: { type: "STRING" },
-        awayStyle: { type: "STRING" },
-        homeFormation: { type: "STRING" },
-        awayFormation: { type: "STRING" },
+        homeStyle: { type: "STRING", nullable: true },
+        awayStyle: { type: "STRING", nullable: true },
+        homeFormation: { type: "STRING", nullable: true },
+        awayFormation: { type: "STRING", nullable: true },
         explicitEdge: { type: "STRING", enum: ["home", "away", "neutral", "unknown"] },
         sourceIndex: { type: "INTEGER" },
       },
