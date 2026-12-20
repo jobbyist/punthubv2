@@ -28,11 +28,18 @@
     {
       "path": "/api/cron/ai-community-daily",
       "schedule": "0 8 * * *"
-    }
-    ,
+    },
     {
       "path": "/api/cron/service-status",
       "schedule": "0 */6 * * *"
+    },
+    {
+      "path": "/api/cron/pfie-polymarket-sync?kind=discovery",
+      "schedule": "0 */6 * * *"
+    },
+    {
+      "path": "/api/cron/pfie-polymarket-sync?kind=orderbook",
+      "schedule": "*/15 * * * *"
     }
   ]
 }

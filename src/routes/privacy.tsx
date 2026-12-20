@@ -340,8 +340,9 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-npi-subscribe; live
-          alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
+          <strong>Last updated:</strong> 20 December 2026 (version 2026-12-20-market-data; live
+          alerts row version 2026-12-13-live-alerts). Draft pending attorney review for provisions
+          outside this data-source disclosure.
         </p>
 
         <section>
@@ -405,6 +406,17 @@ function Privacy() {
             only that partner&apos;s totals, never individual members. Match data a partner sends
             under a signed agreement is held separately; personal and betting data are refused and
             the data is not sent to any AI service. [attorney review]
+          </p>
+          <p className="mt-3">
+            <strong>Public prediction-market data:</strong> To provide informational odds
+            comparisons, we retrieve publicly accessible event metadata and order-book prices from
+            Polymarket&apos;s read-only APIs. We store market metadata and time-stamped market-price
+            and liquidity snapshots, which may be used to calculate implied probabilities and
+            decimal equivalents. This feed concerns public markets and fixtures, not individual
+            Puntr members. We do not send member names, account details, picks, messages, chat
+            history, payment information or other personal information to Polymarket. Puntr does
+            not connect wallets, place orders or execute trades through these APIs. Displayed
+            market data is attributed to Polymarket and may change, be delayed or be unavailable.
           </p>
         </section>
 

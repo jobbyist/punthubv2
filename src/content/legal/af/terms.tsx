@@ -24,8 +24,9 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe
-            2026-12-19-giveaway-vouchers). Konsep wat op hersiening deur 'n prokureur wag.
+            <strong>Laas bygewerk:</strong> 20 Desember 2026 (weergawe
+            2026-12-20-market-data). Bepalings buite hierdie markdatabekendmaking wag nog op
+            hersiening deur 'n prokureur.
           </p>
 
           <Separator className="my-6" />
@@ -667,6 +668,16 @@ export function TermsAf() {
               Puntr waarborg nie dat die Diens ononderbroke, foutloos of veilig sal wees nie. Ons
               waarborg nie die akkuraatheid, volledigheid of betroubaarheid van voorspellings, pryse
               of ander inligting wat verskaf word nie.
+            </p>
+            <p className={PL}>
+              <strong>Derdeparty-voorspellingsmarkdata:</strong> Puntr kan publiek toeganklike,
+              leesalleen-markpryse en verwante waarskynlikheidsaanwysers wat deur Polymarket verskaf
+              word, vir inligtingsvergelyking wys. Dit is voorspellingsmarkpryse, nie
+              boekmakerkwotasies, aanbiedinge om 'n weddenskap te plaas of aanbevelings nie. Pryse,
+              likiditeit en beskikbaarheid kan verander of onvolledig wees. Puntr voer nie
+              transaksies uit nie, plaas nie bestellings nie, hou nie beursies nie en fasiliteer nie
+              Polymarket-transaksies nie. Polymarket is 'n onafhanklike derdepartybron en borg of
+              onderskryf nie Puntr nie.
             </p>
           </section>
 

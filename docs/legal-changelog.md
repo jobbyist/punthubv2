@@ -1,3 +1,10 @@
+## 20 December 2026: Public prediction-market data source disclosure and PFIE ingestion activation
+
+- **What changed:** Puntr may display publicly accessible Polymarket market prices and probability indicators for informational comparison. Market data is attributed to Polymarket and is distinguished from bookmaker odds. The integration is read-only: no wallet connection, order placement, trade execution or transaction processing.
+- **Data boundary:** PFIE stores public event and market metadata plus time-stamped order-book and liquidity observations. No member personal information, picks, private messages, PUNT AI chat history, payment information or synthetic-user activity is sent to Polymarket.
+- **Pages:** `/terms` and `/privacy` updated in English and Afrikaans; `notice_versions` records Terms and Privacy version `2026-12-20-market-data`.
+- **Operational cadence:** Gamma discovery every six hours; CLOB order-book snapshots every 15 minutes. The provider remains protected by the database rights registry and the server-side ingestion feature flag.
+
 ## 20 December 2026: Polymarket PFIE schema prepared, provider disabled (Phase 2; no live data collection)
 
 - **What changed:** a disabled-by-default provider registry and server-only schema are prepared for Polymarket event discovery, binary markets, outcome asset IDs, order-book observations and sync-run audit. The schema is separate from the bookmaker reference-odds store. No API requests, market observations, member data or private account data are collected or stored by this release.
