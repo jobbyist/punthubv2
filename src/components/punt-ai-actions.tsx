@@ -79,13 +79,14 @@ export function PuntAiActions({
       })
     : [];
   const shown = hidden ? "" : actions.join(",");
+  const canChallenge = Boolean(match && Date.parse(match.kickoffAt) > Date.now() + 5 * 60_000);
 
   useEffect(() => {
     for (const action of shown ? (shown.split(",") as PuntAiAction[]) : [])
       void trackPuntAiAction({ data: { action, kind: "cta_shown" } }).catch(() => undefined);
   }, [shown]);
 
-  if (!shown) return null;
+  if (hidden || (!shown && !canChallenge)) return null;
 
   const run = async (action: PuntAiAction) => {
     void trackPuntAiAction({ data: { action, kind: "cta_click" } }).catch(() => undefined);
@@ -153,7 +154,7 @@ export function PuntAiActions({
             </button>
           );
         })}
-        {match && Date.parse(match.kickoffAt) > Date.now() + 5 * 60_000 && (
+        {canChallenge && (
           <ChallengeDialog
             fixtures={[{
               id: match.id,
