@@ -1,8 +1,8 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-/** The CSV import now lives in the Fixtures tab of /admin. */
+/** Legacy fixture-import URL now lands in the dedicated Football Operations workspace. */
 export const Route = createFileRoute("/admin/fixtures")({
   beforeLoad: () => {
-    throw redirect({ to: "/admin" });
+    throw redirect({ to: "/admin/football" });
   },
 });
