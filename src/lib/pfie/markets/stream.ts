@@ -61,7 +61,6 @@ export function startPolymarketMarketStream(options: PolymarketStreamOptions): (
       socket = socketFactory(POLYMARKET_MARKET_WS_URL);
       socket.addEventListener("open", () => {
         if (!socket || stopped) return;
-        reconnectAttempt = 0;
         socket.send(subscribeMessage);
         heartbeatTimer = setInterval(() => {
           if (socket?.readyState === 1) socket.send("PING");
@@ -83,8 +82,12 @@ export function startPolymarketMarketStream(options: PolymarketStreamOptions): (
             const book = parseOrderBook(item);
             if (book) options.onBook(book);
           } else if (item["event_type"] === "price_change") {
-            const assetId = typeof item["asset_id"] === "string" ? item["asset_id"] : null;
-            if (assetId) options.onRefreshRequired?.(assetId);
+            const changes = Array.isArray(item["price_changes"]) ? item["price_changes"] : [item];
+            for (const change of changes) {
+              if (!change || typeof change !== "object") continue;
+              const assetId = (change as Record<string, unknown>)["asset_id"];
+              if (typeof assetId === "string") options.onRefreshRequired?.(assetId);
+            }
           }
         }
       });
