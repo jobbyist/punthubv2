@@ -231,21 +231,25 @@ async function runOrderbooks(): Promise<{ outcomes: number; observations: number
         }
         const normalised = normaliseOrderBook(book);
         const market = marketById.get(String(outcome["market_id"]));
+        const crossedBook =
+          normalised.bestBidPrice !== null &&
+          normalised.bestAskPrice !== null &&
+          normalised.bestBidPrice > normalised.bestAskPrice;
         const hasTwoSidedBook = normalised.midpointPrice !== null;
-        const reason = hasTwoSidedBook
-          ? "phase_4_eligibility_thresholds_pending"
-          : normalised.bestBidPrice !== null && normalised.bestAskPrice !== null
-            ? "crossed_book"
+        const reason = crossedBook
+          ? "crossed_book"
+          : hasTwoSidedBook
+            ? "phase_4_eligibility_thresholds_pending"
             : "missing_two_sided_book";
         rows.push({
           market_outcome_id: String(outcome["id"]),
           source_timestamp: normalised.sourceTimestamp,
           observed_at: new Date().toISOString(),
           book_hash: normalised.bookHash,
-          best_bid_price: normalised.bestBidPrice,
-          best_bid_size: normalised.bestBidSize,
-          best_ask_price: normalised.bestAskPrice,
-          best_ask_size: normalised.bestAskSize,
+          best_bid_price: crossedBook ? null : normalised.bestBidPrice,
+          best_bid_size: crossedBook ? null : normalised.bestBidSize,
+          best_ask_price: crossedBook ? null : normalised.bestAskPrice,
+          best_ask_size: crossedBook ? null : normalised.bestAskSize,
           midpoint_price: normalised.midpointPrice,
           spread: normalised.spread,
           last_trade_price: normalised.lastTradePrice,
