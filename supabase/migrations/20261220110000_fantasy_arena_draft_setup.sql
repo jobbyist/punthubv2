@@ -159,8 +159,8 @@ begin
   if coalesce(cardinality(p_order), 0) <> v_member_count then
     raise exception 'Draft order must include every active Mini-League member';
   end if;
-  select count(distinct member_id)::integer into v_unique_count
-    from unnest(p_order) as member_id;
+  select count(distinct ordered.user_id)::integer into v_unique_count
+    from unnest(p_order) as ordered(user_id);
   if v_unique_count <> v_member_count then
     raise exception 'Draft order cannot contain duplicate members';
   end if;
@@ -181,12 +181,13 @@ begin
   on conflict (league_id) do update set
     sport = excluded.sport,
     format = excluded.format,
-    status = 'setup',
     pick_seconds = excluded.pick_seconds,
     scheduled_at = excluded.scheduled_at,
-    created_by = auth.uid(),
     updated_at = now()
+  where public.fantasy_drafts.status = 'setup'
   returning id into v_draft;
+
+  if v_draft is null then raise exception 'Draft setup is locked'; end if;
 
   delete from public.fantasy_draft_members where draft_id = v_draft;
   insert into public.fantasy_draft_members (draft_id, user_id, draft_position)
@@ -217,11 +218,11 @@ begin
   if not public.is_league_member(v_league) then raise exception 'Join this Mini-League first'; end if;
 
   if coalesce(cardinality(p_queue), 0) > 50 then raise exception 'Pick queue cannot exceed 50 players'; end if;
-  if exists (select 1 from unnest(coalesce(p_queue, '{}'::text[])) q
-             where length(trim(q)) = 0 or length(trim(q)) > 128) then
+  if exists (select 1 from unnest(coalesce(p_queue, '{}'::text[])) as item(value)
+             where length(trim(item.value)) = 0 or length(trim(item.value)) > 128) then
     raise exception 'Invalid player in pick queue';
   end if;
-  select count(distinct q)::integer into v_unique from unnest(coalesce(p_queue, '{}'::text[])) q;
+  select count(distinct item.value)::integer into v_unique from unnest(coalesce(p_queue, '{}'::text[])) as item(value);
   select coalesce(cardinality(p_queue), 0) into v_count;
   if v_unique <> v_count then raise exception 'Pick queue cannot contain duplicates'; end if;
 
