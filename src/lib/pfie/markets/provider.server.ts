@@ -5,6 +5,7 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { isPolymarketCompetitionEligible } from "./competition";
 import {
   evaluatePolymarketEligibility,
+  evaluateIndicativePolymarketEligibility,
   probabilityToDecimalEquivalent,
   POLYMARKET_ELIGIBILITY_THRESHOLDS,
 } from "./eligibility";
@@ -215,11 +216,11 @@ export async function getOddsQuotesForFixtures(
 }
 
 export async function getPolymarketComparisonForFixture(fixtureId: string): Promise<{
-  status: "available" | "stale" | "illiquid" | "unavailable";
+  status: "available" | "indicative" | "stale" | "illiquid" | "unavailable";
   outcomes: {
-    home: { decimalEquivalent: number; impliedProbability: number } | null;
-    draw: { decimalEquivalent: number; impliedProbability: number } | null;
-    away: { decimalEquivalent: number; impliedProbability: number } | null;
+    home: { decimalEquivalent: number; impliedProbability: number; bidAskRange: { bid: number; ask: number } } | null;
+    draw: { decimalEquivalent: number; impliedProbability: number; bidAskRange: { bid: number; ask: number } } | null;
+    away: { decimalEquivalent: number; impliedProbability: number; bidAskRange: { bid: number; ask: number } } | null;
   };
   updatedAt?: string | null;
 }> {
@@ -241,35 +242,9 @@ export async function getPolymarketComparisonForFixture(fixtureId: string): Prom
     fixture["status"] !== "scheduled" ||
     !isPolymarketCompetitionEligible(String(fixture["competition"] ?? ""))
   ) return empty;
-
   if (!(await providerEnabled())) return empty;
 
-  const fixtureRef: OddsFixtureRef = {
-    fixtureId,
-    sport: "soccer",
-    competition: String(fixture["competition"]),
-    home: String(fixture["home"]),
-    away: String(fixture["away"]),
-    kickoffAt: String(fixture["kickoff_at"]),
-  };
-  const quotes = await polymarketOddsProvider.getQuotes([fixtureRef], { marketTypes: ["match_result"] });
-  const bySelection = new Map(quotes.map((quote) => [quote.selectionKey, quote]));
-  const home = bySelection.get("home");
-  const draw = bySelection.get("draw");
-  const away = bySelection.get("away");
-  if (home && draw && away) {
-    return {
-      status: "available",
-      outcomes: {
-        home: { decimalEquivalent: home.decimalEquivalent, impliedProbability: home.impliedProbability },
-        draw: { decimalEquivalent: draw.decimalEquivalent, impliedProbability: draw.impliedProbability },
-        away: { decimalEquivalent: away.decimalEquivalent, impliedProbability: away.impliedProbability },
-      },
-      updatedAt: [home.sourceTimestamp, draw.sourceTimestamp, away.sourceTimestamp].sort().at(-1) ?? null,
-    };
-  }
-
-  const { data: eventData } = await db
+  const { data: eventData, error: eventError } = await db
     .from("pfie_market_events")
     .select("id")
     .eq("provider_key", "polymarket")
@@ -278,47 +253,94 @@ export async function getPolymarketComparisonForFixture(fixtureId: string): Prom
     .eq("is_closed", false)
     .eq("is_archived", false)
     .limit(1);
+  if (eventError) throw new Error("Unable to load Polymarket event: " + eventError.message);
   const eventId = rows(eventData)[0]?.["id"];
   if (!eventId) return empty;
 
-  const { data: marketData } = await db
+  const { data: marketData, error: marketError } = await db
     .from("pfie_markets")
-    .select("id,selection_key")
+    .select("id,selection_key,status,accepting_orders,enable_order_book")
     .eq("event_id", String(eventId))
     .eq("market_type", "match_result")
     .in("selection_key", ["home", "draw", "away"]);
+  if (marketError) throw new Error("Unable to load Polymarket 1X2 markets: " + marketError.message);
   const markets = rows(marketData);
-  if (!markets.length) return empty;
-  const { data: outcomeData } = await db
+  if (markets.length !== 3) return empty;
+
+  const { data: outcomeData, error: outcomeError } = await db
     .from("pfie_market_outcomes")
     .select("id,market_id")
     .in("market_id", markets.map((market) => String(market["id"])))
     .eq("outcome_key", "yes");
+  if (outcomeError) throw new Error("Unable to load Polymarket outcomes: " + outcomeError.message);
   const outcomes = rows(outcomeData);
-  if (!outcomes.length) return empty;
-  const { data: observationData } = await db
+  if (outcomes.length !== 3) return empty;
+
+  const { data: observationData, error: observationError } = await db
     .from("pfie_latest_market_observations")
-    .select("is_eligible,ineligible_reason,source_timestamp,observed_at")
+    .select("market_outcome_id,source_timestamp,observed_at,best_bid_price,best_bid_size,best_ask_price,best_ask_size,midpoint_price")
     .in("market_outcome_id", outcomes.map((outcome) => String(outcome["id"])));
-  const observations = rows(observationData);
-  const reasons = observations.map((observation) => String(observation["ineligible_reason"] ?? ""));
-  const nowMs = Date.now();
-  const anyStale = observations.some((observation) => {
-    const sourceMs = Date.parse(String(observation["source_timestamp"] ?? ""));
-    const observedMs = Date.parse(String(observation["observed_at"] ?? ""));
-    return !Number.isFinite(sourceMs) || !Number.isFinite(observedMs) ||
-      nowMs - sourceMs > POLYMARKET_ELIGIBILITY_THRESHOLDS.maxSourceAgeMs ||
-      nowMs - observedMs > POLYMARKET_ELIGIBILITY_THRESHOLDS.maxObservationAgeMs;
-  });
-  if (anyStale || reasons.some((reason) =>
-    ["stale_source_timestamp", "stale_observation", "future_source_timestamp", "future_observation_timestamp"].includes(reason),
-  )) {
+  if (observationError) throw new Error("Unable to load Polymarket observations: " + observationError.message);
+
+  const marketById = new Map(markets.map((market) => [String(market["id"]), market]));
+  const observationByOutcome = new Map(rows(observationData).map((observation) => [
+    String(observation["market_outcome_id"]), observation,
+  ]));
+  const result: Record<string, { decimalEquivalent: number; impliedProbability: number; bidAskRange: { bid: number; ask: number } } | null> = {
+    home: null, draw: null, away: null,
+  };
+  const sourceTimestamps: string[] = [];
+  let hasStaleData = false;
+
+  for (const outcome of outcomes) {
+    const market = marketById.get(String(outcome["market_id"]));
+    const observation = observationByOutcome.get(String(outcome["id"]));
+    if (!market || !observation) return empty;
+
+    const sourceTimestamp = String(observation["source_timestamp"] ?? "");
+    const observedAt = String(observation["observed_at"] ?? "");
+    const eligibility = evaluateIndicativePolymarketEligibility({
+      marketStatus: market["status"] === "active" ? "active" : "suspended",
+      acceptingOrders: market["accepting_orders"] === true,
+      enableOrderBook: market["enable_order_book"] === true,
+      sourceTimestamp,
+      observedAt,
+      bestBidPrice: number(observation["best_bid_price"]),
+      bestBidSize: number(observation["best_bid_size"]),
+      bestAskPrice: number(observation["best_ask_price"]),
+      bestAskSize: number(observation["best_ask_size"]),
+      midpointPrice: number(observation["midpoint_price"]),
+      spread: null,
+      volume24h: null,
+      liquidity: null,
+    });
+    if (!eligibility.isEligible || eligibility.selectedPrice === null) {
+      if (eligibility.ineligibleReason === "stale_source_timestamp" || eligibility.ineligibleReason === "stale_observation") {
+        hasStaleData = true;
+        continue;
+      }
+      return empty;
+    }
+    const selection = String(market["selection_key"]);
+    const bid = number(observation["best_bid_price"]);
+    const ask = number(observation["best_ask_price"]);
+    if ((selection !== "home" && selection !== "draw" && selection !== "away") || bid === null || ask === null) return empty;
+    const decimalEquivalent = probabilityToDecimalEquivalent(eligibility.selectedPrice);
+    if (decimalEquivalent === null) return empty;
+    result[selection] = {
+      decimalEquivalent,
+      impliedProbability: eligibility.selectedPrice,
+      bidAskRange: { bid, ask },
+    };
+    sourceTimestamps.push(sourceTimestamp);
+  }
+
+  if (hasStaleData || Object.values(result).some((value) => value === null)) {
     return { ...empty, status: "stale" };
   }
-  if (reasons.some((reason) =>
-    ["spread_too_wide", "insufficient_liquidity", "insufficient_volume", "insufficient_top_of_book_depth", "missing_two_sided_book", "crossed_book", "probability_out_of_range"].includes(reason),
-  )) {
-    return { ...empty, status: "illiquid" };
-  }
-  return empty;
+  return {
+    status: "indicative",
+    outcomes: result,
+    updatedAt: sourceTimestamps.sort().at(-1) ?? null,
+  };
 }

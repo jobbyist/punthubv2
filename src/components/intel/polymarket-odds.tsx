@@ -10,10 +10,11 @@ export interface PolymarketOutcomePrice {
   decimalEquivalent: number;
   /** Raw implied probability represented by the selected market price. */
   impliedProbability: number;
+  bidAskRange?: { bid: number; ask: number };
 }
 
 export interface PolymarketComparison {
-  status: "available" | "stale" | "illiquid" | "unavailable";
+  status: "available" | "indicative" | "stale" | "illiquid" | "unavailable";
   outcomes: {
     home: PolymarketOutcomePrice | null;
     draw: PolymarketOutcomePrice | null;
@@ -78,12 +79,14 @@ export function PolymarketOddsPanel({
     { key: "away", label: awayTeam, value: displayed?.outcomes.away },
   ] as const;
   const marketAvailable =
-    displayed?.status === "available" && rows.every((row) => validPrice(row.value));
+    (displayed?.status === "available" || displayed?.status === "indicative") && rows.every((row) => validPrice(row.value));
   const statusCopy =
     displayed?.status === "stale"
       ? t("polymarket.stale")
-      : displayed?.status === "illiquid"
-        ? t("polymarket.illiquid")
+      : displayed?.status === "indicative"
+        ? t("polymarket.indicative")
+        : displayed?.status === "illiquid"
+          ? t("polymarket.illiquid")
         : marketAvailable
           ? t("polymarket.available")
           : t("polymarket.unavailable");
@@ -143,6 +146,11 @@ export function PolymarketOddsPanel({
             >
               <span className="min-w-0 truncate pr-1 text-xs font-semibold text-foreground">
                 {row.label}
+                {validPrice(row.value) && row.value.bidAskRange && (
+                  <span className="mt-0.5 block text-[9px] font-normal text-muted-foreground">
+                    {t("polymarket.bidAskRange", { bid: pct(row.value.bidAskRange.bid, 1), ask: pct(row.value.bidAskRange.ask, 1) })}
+                  </span>
+                )}
               </span>
               <span className="text-right font-display text-sm font-extrabold tabular-nums">
                 {valid ? odds(value.decimalEquivalent) : "—"}
@@ -156,14 +164,14 @@ export function PolymarketOddsPanel({
       </div>
 
       <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">
-        {t("polymarket.method")}
+        {displayed?.status === "indicative" ? t("polymarket.indicativeMethod") : t("polymarket.method")}
       </p>
 
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
         <p
           className={cn(
             "max-w-[18rem] text-[10px] leading-relaxed text-muted-foreground",
-            displayed?.status === "stale" && "text-amber-600 dark:text-amber-400",
+            (displayed?.status === "stale" || displayed?.status === "indicative") && "text-amber-600 dark:text-amber-400",
           )}
           role="status"
         >
