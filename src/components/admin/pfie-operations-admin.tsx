@@ -30,9 +30,30 @@ export function PfieOperationsTab() {
       setBusy(null);
     }
   };
-  if (query.loading) return <div className="h-40 animate-pulse rounded-xl bg-muted" aria-hidden />;
-  if (query.failed || data === null) return <p className="text-sm text-destructive">Could not load PFIE operations. Verify admin access and the scheduler telemetry migration.</p>;
-  if (!data) return <p className="text-sm text-muted-foreground">Admin access required.</p>;
+  if (query.loading) return (
+    <div className="space-y-5">
+      <ManualPolymarketDiscovery />
+      <div className="h-40 animate-pulse rounded-xl bg-muted" aria-hidden />
+    </div>
+  );
+  if (query.failed) return (
+    <div className="space-y-5">
+      <ManualPolymarketDiscovery />
+      <p className="text-sm text-destructive">PFIE operations telemetry could not be loaded. Manual Polymarket discovery is independent of the scheduler telemetry panel; retry the operations snapshot after checking database connectivity.</p>
+    </div>
+  );
+  if (data === null) return (
+    <div className="space-y-5">
+      <ManualPolymarketDiscovery />
+      <p className="text-sm text-destructive">Admin verification failed for PFIE operations. Confirm this account has the admin role and complete MFA if a verified factor is enrolled.</p>
+    </div>
+  );
+  if (!data) return (
+    <div className="space-y-5">
+      <ManualPolymarketDiscovery />
+      <p className="text-sm text-muted-foreground">PFIE operations snapshot is unavailable. Manual Polymarket discovery remains available to verified admins.</p>
+    </div>
+  );
   const failed = data.runs.filter((row) => row.failures > 0).sort((a, b) => b.consecutiveFailures - a.consecutiveFailures);
   const accepted = data.provenance.filter((row) => row.accepted).length;
   const rejected = data.provenance.filter((row) => !row.accepted).length;
