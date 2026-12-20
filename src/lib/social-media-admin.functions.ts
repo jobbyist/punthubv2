@@ -34,7 +34,7 @@ function mapPost(r: Record<string, unknown>): SocialPost {
 }
 export const adminSocialMediaDesk = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   const db = await adminDb(context as Ctx); if (!db) return null;
-  const { data, error } = await db.from("social_media_posts").select("*").gte("scheduled_at", new Date(Date.now() - 86400000).toISOString()).order("scheduled_at", { ascending: true }).limit(150);
+  const { data, error } = await db.from("social_media_posts").select("*").order("updated_at", { ascending: false }).limit(150);
   if (error) throw new Error("Unable to load social calendar");
   return { posts: ((data ?? []) as Record<string, unknown>[]).map(mapPost) };
 });
@@ -49,7 +49,7 @@ export const adminSocialMediaSave = createServerFn({ method: "POST" }).middlewar
 }).handler(async ({ data, context }): Promise<Result<{ id: string }>> => {
   const ctx = context as Ctx; const db = await adminDb(ctx); if (!db) return { ok: false, code: "forbidden" };
   const values = { title: data.title, topic: data.topic, caption: data.caption, platform: data.platform, format: data.format, status: data.status,
-    scheduled_at: data.scheduledAt, campaign: data.campaign, hashtags: data.hashtags, updated_at: new Date().toISOString() };
+    scheduled_at: data.scheduledAt, campaign: data.campaign, creative_url: data.creativeUrl, hashtags: data.hashtags, updated_at: new Date().toISOString() };
   const result = data.id
     ? await db.from("social_media_posts").update(values).eq("id", data.id).select("id").single()
     : await db.from("social_media_posts").insert({ ...values, created_by: ctx.userId }).select("id").single();
