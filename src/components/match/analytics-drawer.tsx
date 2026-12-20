@@ -253,6 +253,7 @@ export function AnalyticsDrawer({
                   compact
                   model={model}
                   teams={{ home: fixture.home, away: fixture.away }}
+                  competition={fixture.competition}
                 />
               </Blurred>
             </section>

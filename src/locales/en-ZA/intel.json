@@ -25,5 +25,21 @@
   "even": "Too close to call",
   "sideLine": "{{team}}: {{scored}} scored and {{conceded}} conceded per match (last {{played}}).",
   "stale": "Older results: a side has not recorded a match in 60 days, so the score is lowered.",
-  "method": "Puntr's goals method, from recorded results only, with a small home adjustment. It ignores injuries, line-ups and opponent strength. Not betting advice."
+  "method": "Puntr's goals method, from recorded results only, with a small home adjustment. It ignores injuries, line-ups and opponent strength. Not betting advice.",
+  "polymarket": {
+    "title": "Odds comparison (Polymarket)",
+    "subtitle": "Pre-match market · Match result (1X2)",
+    "draw": "Draw",
+    "outcome": "Outcome",
+    "decimal": "Decimal eq.",
+    "probability": "Implied",
+    "available": "Market prices available",
+    "unavailable": "No verified Polymarket market is available for this fixture.",
+    "stale": "Market data is stale. Prices are withheld until a fresh update is verified.",
+    "illiquid": "Market liquidity is too low. Prices are withheld.",
+    "demo": "Sample data",
+    "demoNotice": "Illustrative values only — not live market data.",
+    "attribution": "Odds data supplied by",
+    "method": "Decimal equivalent = 1 ÷ implied probability. Prediction-market prices are not bookmaker odds."
+  }
 }
