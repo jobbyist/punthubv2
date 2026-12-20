@@ -13,6 +13,7 @@ import {
 } from "@/lib/match/model-v2";
 import { getOddsQuotesForFixtures } from "@/lib/pfie/markets/provider.server";
 import type { OddsFixtureRef, OddsProviderQuote } from "@/lib/pfie/markets/types";
+import { isVerifiedSource } from "@/lib/punt-ai-research";
 import { extractMatchResearch } from "./research.server";
 
 type Row = Record<string, unknown>;
@@ -189,6 +190,46 @@ function selectionSide(selection: string, home: string, away: string): "home" | 
   return null;
 }
 
+async function loadPuntPicksResearch(
+  fixtureId: string,
+  kickoffAt: string,
+): Promise<MatchModelInput["puntPicks"]> {
+  if (Date.parse(kickoffAt) <= Date.now()) return null;
+  const { data, error } = await db
+    .from("puntpicks_research")
+    .select("lean,strength,summary,sources,researched_at")
+    .eq("fixture_id", fixtureId)
+    .maybeSingle();
+  if (error) throw new Error(`PuntPicks research signal: ${error.message}`);
+  if (!data || !["home", "draw", "away"].includes(String(data.lean))) return null;
+  const researchedAt = text(data.researched_at);
+  const strength = number(data.strength);
+  const summary = text(data.summary);
+  const age = researchedAt ? Date.now() - Date.parse(researchedAt) : Infinity;
+  if (!researchedAt || !Number.isFinite(age) || age < -30_000 || age > MAX_RESEARCH_AGE_MS ||
+      strength === null || strength < 0 || strength > 100 || !summary) return null;
+
+  const sources = rows(data.sources).flatMap((source) => {
+    const url = text(source["url"]);
+    if (!url || !isVerifiedSource(url)) return [];
+    let domain = "";
+    try {
+      domain = new URL(url).hostname.replace(/^www\\./, "");
+    } catch {
+      return [];
+    }
+    return [{ title: text(source["title"]) ?? domain, url, domain }];
+  });
+  if (new Set(sources.map((source) => source.domain)).size < 2) return null;
+  return {
+    lean: data.lean as "home" | "draw" | "away",
+    strength,
+    summary: summary.slice(0, 500),
+    researchedAt,
+    sources: sources.slice(0, 6),
+  };
+}
+
 async function loadConsentedConsensus(
   fixtureId: string,
   home: string,
@@ -244,6 +285,7 @@ function evidenceFor(input: {
   standings: StandingsRow[];
   consensus: ConsensusSignal | null;
   quotes: OddsProviderQuote[];
+  puntPicks: MatchModelInput["puntPicks"];
 }) {
   const evidence: Row[] = [];
   for (const [index, source] of (input.research?.sources ?? []).entries()) {
@@ -279,6 +321,16 @@ function evidenceFor(input: {
       participant_count: input.consensus.count,
     });
   }
+  if (input.puntPicks) {
+    evidence.push({
+      source_kind: "puntpicks_research",
+      feature_key: "expert_research_lean",
+      lean: input.puntPicks.lean,
+      strength: input.puntPicks.strength,
+      researched_at: input.puntPicks.researchedAt,
+      sources: input.puntPicks.sources,
+    });
+  }
   if (input.quotes.length) {
     evidence.push({
       source_kind: "polymarket",
@@ -299,11 +351,12 @@ async function processFixture(
   const away = String(fixture["away"]);
   const competition = String(fixture["competition"]);
   const kickoffAt = String(fixture["kickoff_at"]);
-  const [history, standings, writeup, consensus] = await Promise.all([
+  const [history, standings, writeup, consensus, puntPicks] = await Promise.all([
     loadHistory(home, away, kickoffAt),
     loadStandings(competition),
     loadWriteup(id),
     loadConsentedConsensus(id, home, away),
+    loadPuntPicksResearch(id, kickoffAt),
   ]);
   const writeupHash = writeup ? hash({ answer: writeup.answer, sources: writeup.sources, researchedAt: writeup.researchedAt }) : null;
   const researchResult = await loadResearch(fixture, writeup, writeupHash, extractionBudget);
@@ -327,6 +380,7 @@ async function processFixture(
     standings,
     research,
     consensus,
+    puntPicks,
     polymarketQuotes: quotes,
   };
   const model = buildMatchModel(modelInput);
@@ -337,11 +391,12 @@ async function processFixture(
     standings,
     research,
     consensus,
+    puntPicks,
     marketQuotes: quotes,
     modelFeatures: model.features,
     teams: { home: model.home, away: model.away },
   };
-  const evidence = evidenceFor({ research, history, standings, consensus, quotes });
+  const evidence = evidenceFor({ research, history, standings, consensus, puntPicks, quotes });
   const featureHash = hash(features);
   const { data: featureRow, error: featureError } = await db
     .from("pfie_match_model_features")
@@ -510,6 +565,7 @@ export async function runPfieMatchModelIngestion(): Promise<Record<string, unkno
       standings: "PFIE league_standings, max age 7 days",
       research: "existing PUNT AI match write-ups only, max age 36 hours, verified source URLs",
       human_consensus: "public match-result picks from opted-in genuine members only; aggregated",
+      puntpicks: "shared research signal with two or more verified source domains; max age 36 hours",
       synthetic_users: "excluded",
       chat_messages: "excluded",
       polymarket: "eligible prediction-market quotes only; separate from bookmaker odds",
