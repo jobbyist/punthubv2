@@ -90,7 +90,20 @@ export function IntelPanel({
             <div className="grid grid-cols-2 gap-2 text-muted-foreground">
               <p>{teams.home}: {t("formLabel")} <b className="text-foreground">{model.home.form || "—"}</b> · {model.home.played} {t("matches")}</p>
               <p>{teams.away}: {t("formLabel")} <b className="text-foreground">{model.away.form || "—"}</b> · {model.away.played} {t("matches")}</p>
+              <p>{teams.home}: {t("strengthIndex")} <b className="text-foreground">{model.home.strengthIndex?.toFixed(2) ?? "—"}</b></p>
+              <p>{teams.away}: {t("strengthIndex")} <b className="text-foreground">{model.away.strengthIndex?.toFixed(2) ?? "—"}</b></p>
             </div>
+
+            {model.features.headToHead.played > 0 && (
+              <p className="text-muted-foreground">
+                {t("h2hSummary", {
+                  played: model.features.headToHead.played,
+                  home: model.features.headToHead.homeWins,
+                  draws: model.features.headToHead.draws,
+                  away: model.features.headToHead.awayWins,
+                })}
+              </p>
+            )}
 
             {xg && (
               <p className="text-muted-foreground">
