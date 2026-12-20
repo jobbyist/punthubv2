@@ -42,6 +42,7 @@ describe("Polymarket Gamma and CLOB adapter", () => {
   it("matches only a unique soccer fixture and rejects PSL", () => {
     const event = parseGammaEvent(gammaEvent())!;
     expect(matchGammaEventToFixture(event, [fixture])?.fixture.id).toBe("fixture-1");
+    expect(matchGammaEventToFixture(event, [{ ...fixture, competition: "Ligue 1" }])?.competitionKey).toBe("ligue1");
     expect(matchGammaEventToFixture(event, [{ ...fixture, competition: "Betway Premiership" }])).toBeNull();
     expect(matchGammaEventToFixture(event, [fixture, { ...fixture, id: "fixture-2" }])).toBeNull();
   });
