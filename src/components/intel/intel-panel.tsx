@@ -1,10 +1,7 @@
 import { Brain, Gauge, Target } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import {
-  PolymarketOddsPanel,
-  type PolymarketComparison,
-} from "@/components/intel/polymarket-odds";
+import { PolymarketOddsPanel, type PolymarketComparison } from "@/components/intel/polymarket-odds";
 import type { MatchModel } from "@/lib/match/model";
 
 /**
@@ -51,9 +48,7 @@ export function IntelPanel({
               style={{ width: String(model?.confidence ?? 0) + "%" }}
             />
           </div>
-          <p className="mt-1 text-muted-foreground">
-            {model ? t("confidenceMeans") : missing}
-          </p>
+          <p className="mt-1 text-muted-foreground">{model ? t("confidenceMeans") : missing}</p>
         </div>
       </div>
 
@@ -63,9 +58,7 @@ export function IntelPanel({
           <p className="font-semibold">{t("algoRead")}</p>
           <p
             className={
-              model
-                ? "mt-0.5 font-display text-sm font-extrabold"
-                : "mt-0.5 text-muted-foreground"
+              model ? "mt-0.5 font-display text-sm font-extrabold" : "mt-0.5 text-muted-foreground"
             }
           >
             {read}
@@ -104,9 +97,7 @@ export function IntelPanel({
             homeTeam={teams.home}
             awayTeam={teams.away}
             competition={competition}
-            {...(polymarketComparison !== undefined
-              ? { comparison: polymarketComparison }
-              : {})}
+            {...(polymarketComparison !== undefined ? { comparison: polymarketComparison } : {})}
           />
         </div>
       )}

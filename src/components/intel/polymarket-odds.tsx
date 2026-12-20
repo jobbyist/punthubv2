@@ -39,11 +39,11 @@ function validPrice(
 ): value is PolymarketOutcomePrice {
   return Boolean(
     value &&
-      Number.isFinite(value.decimalEquivalent) &&
-      value.decimalEquivalent > 1 &&
-      Number.isFinite(value.impliedProbability) &&
-      value.impliedProbability > 0 &&
-      value.impliedProbability <= 1,
+    Number.isFinite(value.decimalEquivalent) &&
+    value.decimalEquivalent > 1 &&
+    Number.isFinite(value.impliedProbability) &&
+    value.impliedProbability > 0 &&
+    value.impliedProbability <= 1,
   );
 }
 
@@ -64,8 +64,7 @@ export function PolymarketOddsPanel({
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setDemoMode(
-      params.get("polymarketPreview") === "1" ||
-        window.location.hash === "#polymarket-preview",
+      params.get("polymarketPreview") === "1" || window.location.hash === "#polymarket-preview",
     );
   }, []);
 
@@ -78,8 +77,7 @@ export function PolymarketOddsPanel({
     { key: "away", label: awayTeam, value: displayed?.outcomes.away },
   ] as const;
   const marketAvailable =
-    displayed?.status === "available" &&
-    rows.every((row) => validPrice(row.value));
+    displayed?.status === "available" && rows.every((row) => validPrice(row.value));
   const statusCopy =
     displayed?.status === "stale"
       ? t("polymarket.stale")
@@ -110,9 +108,7 @@ export function PolymarketOddsPanel({
               1X2
             </span>
           </div>
-          <p className="mt-1 text-[11px] text-muted-foreground">
-            {t("polymarket.subtitle")}
-          </p>
+          <p className="mt-1 text-[11px] text-muted-foreground">{t("polymarket.subtitle")}</p>
         </div>
         {demoMode && !comparison && (
           <span className="rounded-full border border-primary/30 bg-primary/10 px-2 py-1 text-[10px] font-semibold text-primary">
