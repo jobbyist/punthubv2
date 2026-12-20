@@ -3,7 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
 import { isPolymarketCompetitionEligible } from "./competition";
-import { POLYMARKET_ELIGIBILITY_THRESHOLDS } from "./eligibility";
+import { evaluatePolymarketEligibility, POLYMARKET_ELIGIBILITY_THRESHOLDS } from "./eligibility";
 import { OddsProviderRegistry } from "./provider";
 import type {
   OddsFixtureRef,
@@ -118,7 +118,7 @@ export class PolymarketOddsProvider implements OddsProvider {
     const outcomeIds = outcomes.map((outcome) => String(outcome["id"]));
     const { data: observationData, error: observationError } = await db
       .from("pfie_latest_market_observations")
-      .select("market_outcome_id,source_timestamp,observed_at,selected_price,decimal_equivalent,volume_24h,liquidity,spread,is_eligible")
+      .select("market_outcome_id,source_timestamp,observed_at,best_bid_price,best_bid_size,best_ask_price,best_ask_size,midpoint_price,spread,volume_24h,liquidity,selected_price,decimal_equivalent,is_eligible")
       .in("market_outcome_id", outcomeIds)
       .eq("is_eligible", true);
     if (observationError) throw new Error("Unable to load eligible Polymarket observations: " + observationError.message);
@@ -136,16 +136,31 @@ export class PolymarketOddsProvider implements OddsProvider {
       const eventId = String(market["event_id"]);
       const fixtureId = fixtureForEvent.get(eventId);
       const fixture = fixtureId ? fixtureById.get(fixtureId) : undefined;
-      const probability = number(observation["selected_price"]);
-      const decimalEquivalent = number(observation["decimal_equivalent"]);
       const sourceTimestamp = String(observation["source_timestamp"] ?? "");
       const observedAt = String(observation["observed_at"] ?? "");
+      const eligibility = evaluatePolymarketEligibility({
+        marketStatus: market["status"] === "active" ? "active" : "suspended",
+        acceptingOrders: market["accepting_orders"] === true,
+        enableOrderBook: market["enable_order_book"] === true,
+        sourceTimestamp,
+        observedAt,
+        bestBidPrice: number(observation["best_bid_price"]),
+        bestBidSize: number(observation["best_bid_size"]),
+        bestAskPrice: number(observation["best_ask_price"]),
+        bestAskSize: number(observation["best_ask_size"]),
+        midpointPrice: number(observation["midpoint_price"]),
+        spread: number(observation["spread"]),
+        volume24h: number(observation["volume_24h"]),
+        liquidity: number(observation["liquidity"]),
+      });
+      const probability = eligibility.selectedPrice;
+      const decimalEquivalent = probability ? Number((1 / probability).toFixed(4)) : null;
       if (
         !fixture ||
+        observation["is_eligible"] !== true ||
+        !eligibility.isEligible ||
         probability === null ||
         decimalEquivalent === null ||
-        probability <= 0 ||
-        probability > 1 ||
         !fresh(sourceTimestamp, observedAt)
       ) continue;
 
@@ -222,6 +237,8 @@ export async function getPolymarketComparisonForFixture(fixtureId: string): Prom
     !isPolymarketCompetitionEligible(String(fixture["competition"] ?? ""))
   ) return empty;
 
+  if (!(await providerEnabled())) return empty;
+
   const fixtureRef: OddsFixtureRef = {
     fixtureId,
     sport: "soccer",
@@ -280,7 +297,15 @@ export async function getPolymarketComparisonForFixture(fixtureId: string): Prom
     .in("market_outcome_id", outcomes.map((outcome) => String(outcome["id"])));
   const observations = rows(observationData);
   const reasons = observations.map((observation) => String(observation["ineligible_reason"] ?? ""));
-  if (reasons.some((reason) => reason === "stale_source_timestamp" || reason === "stale_observation")) {
+  const nowMs = Date.now();
+  const anyStale = observations.some((observation) => {
+    const sourceMs = Date.parse(String(observation["source_timestamp"] ?? ""));
+    const observedMs = Date.parse(String(observation["observed_at"] ?? ""));
+    return !Number.isFinite(sourceMs) || !Number.isFinite(observedMs) ||
+      nowMs - sourceMs > POLYMARKET_ELIGIBILITY_THRESHOLDS.maxSourceAgeMs ||
+      nowMs - observedMs > POLYMARKET_ELIGIBILITY_THRESHOLDS.maxObservationAgeMs;
+  });
+  if (anyStale || reasons.some((reason) => reason === "stale_source_timestamp" || reason === "stale_observation")) {
     return { ...empty, status: "stale" };
   }
   if (reasons.some((reason) =>
