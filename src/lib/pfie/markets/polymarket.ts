@@ -227,7 +227,7 @@ function classifyMarket(
 ): { marketType: PolymarketMarketType; selectionKey: string } | null {
   const q = normaliseTeam(question);
   // PFIE's Match Card model consumes full-time 1X2 prices only; half-time markets are a different event.
-  if (/\\b(half[ -]?time|first half|1st half)\\b/i.test(question)) return null;
+  if (/\b(half[ -]?time|first half|1st half)\b/i.test(question)) return null;
   if (/both teams to score|both teams score|btts/.test(q)) {
     return { marketType: "both_teams_to_score", selectionKey: "btts" };
   }
