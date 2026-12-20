@@ -76,5 +76,15 @@
     "previous": "Vorige bladsy",
     "next": "Volgende bladsy",
     "page": "Bladsy {{page}}"
+  },
+  "marquee": {
+    "leagues": {
+      "all": "Alle topwedstryde",
+      "psl": "PSL",
+      "epl": "Premier League",
+      "ucl": "Champions League",
+      "laliga": "La Liga",
+      "bundesliga": "Bundesliga"
+    }
   }
 }
