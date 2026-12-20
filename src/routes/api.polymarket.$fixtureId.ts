@@ -23,10 +23,11 @@ export const Route = createFileRoute("/api/polymarket/$fixtureId")({
           return Response.json({ status: "unavailable" }, { status: 503 });
         }
         if (!data) return Response.json({ status: "unavailable" }, { status: 404 });
+        if (data.sport !== "soccer") return Response.json({ status: "unavailable" });
 
         const comparison = await polymarketOddsProvider.getComparison({
           fixtureId: data.id,
-          sport: data.sport === "soccer" ? "soccer" : "soccer",
+          sport: "soccer",
           competition: data.competition,
           home: data.home,
           away: data.away,
