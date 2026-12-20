@@ -127,7 +127,6 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
 
   const changeMarket = (next: string) => {
     setMarket(next as Market);
-    setSuccessOpen(true);
     setSelection(null);
     setLine("");
     setError(null);
