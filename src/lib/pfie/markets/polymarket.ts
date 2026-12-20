@@ -420,6 +420,8 @@ export async function discoverGammaEvents(
     url.searchParams.set("closed", "false");
     url.searchParams.set("archived", "false");
     url.searchParams.set("tag_slug", "soccer");
+    // Only root fixture events carry the complete 1X2 market set; child collections are excluded by the matcher.
+    url.searchParams.set("top_level", "true");
     url.searchParams.set("limit", String(pageSize));
     url.searchParams.set("offset", String(page * pageSize));
     // startDate is market/event metadata, not necessarily the scheduled kickoff.
