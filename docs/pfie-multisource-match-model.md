@@ -24,6 +24,7 @@ Synthetic accounts and synthetic telemetry are excluded from human consensus. Th
 - Opponent strength uses points per game relative to the competition average.
 - Head-to-head uses up to five verified previous meetings and has a deliberately small influence.
 - Source-backed xG is blended with historical goals only when both teams have at least a three-match sample. The xG component contributes 60% of that team's goal estimate.
+- Source-backed shots-on-target and big-chance averages apply small, capped expected-goals adjustments only when the sample covers at least three matches; possession is displayed as context, not treated as a direct scoring guarantee.
 - Explicitly reported key-starter absences and doubtful players apply capped, small expected-goals penalties. Unknown player importance is not scored.
 - Line-ups, formations, team news and tactical style are retained as sourced context. A tactical probability adjustment is applied only when a verified source explicitly reports a matchup edge.
 - A fresh PuntPicks research lean can blend up to 5% into the outcome distribution, scaled by its source-backed strength score.
