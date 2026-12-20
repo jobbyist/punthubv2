@@ -65,7 +65,7 @@ function AdminLayout() {
             )}
           >
             <Icon className={cn("size-[18px] shrink-0", selected && "text-primary")} />
-            {(!collapsed || mobile) && <span className="min-w-0 flex-1 truncate">{item.label}</span>}
+            {(!collapsed || mobile) ? <span className="min-w-0 flex-1 truncate">{item.label}</span> : <span className="sr-only">{item.label}</span>}
             {(!collapsed || mobile) && selected && <span className="size-1.5 rounded-full bg-primary" />}
           </Link>
         );
@@ -87,7 +87,7 @@ function AdminLayout() {
         ) : (
           <div className="min-h-[calc(100dvh-5rem)] bg-background">
             <div className="mx-auto flex w-full max-w-[1720px] gap-0 px-0 md:px-4 lg:px-6">
-              <aside className={cn("sticky top-0 hidden h-[calc(100dvh-0px)] shrink-0 flex-col border-r border-border/70 bg-card/35 py-5 transition-[width] duration-200 md:flex", collapsed ? "w-[76px] px-3" : "w-[264px] px-4")}>
+              <aside className={cn("sticky top-16 hidden h-[calc(100dvh-4rem)] shrink-0 flex-col border-r border-border/70 bg-card/35 py-5 transition-[width] duration-200 md:flex", collapsed ? "w-[76px] px-3" : "w-[264px] px-4")}>
                 <div className={cn("mb-7 flex items-center gap-3 px-2", collapsed && "justify-center px-0")}>
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-lg shadow-primary/20"><ShieldCheck className="size-5" /></span>
                   {!collapsed && <div className="min-w-0"><p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-primary">PUNTR</p><p className="text-sm font-bold tracking-tight">Admin 2.0</p><p className="text-[10px] text-muted-foreground">Control centre</p></div>}
@@ -108,17 +108,16 @@ function AdminLayout() {
               </aside>
 
               <div className="min-w-0 flex-1">
-                <header className="sticky top-0 z-30 flex min-h-[68px] items-center justify-between gap-3 border-b border-border/70 bg-background/90 px-4 backdrop-blur-xl sm:px-6">
+                <header className="sticky top-16 z-30 flex min-h-[68px] items-center justify-between gap-3 border-b border-border/70 bg-background/90 px-4 backdrop-blur-xl sm:px-6">
                   <div className="flex min-w-0 items-center gap-3">
                     <Button variant="outline" size="icon" className="md:hidden" aria-label="Open admin navigation" onClick={() => setMobileOpen(true)}><Menu className="size-4" /></Button>
                     <div className="min-w-0">
-                      <p className="hidden text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground sm:block">PUNTR / ADMIN 2.0</p>
+                      <p className="hidden text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground sm:block"><Link to="/admin/" className="hover:text-primary">ADMIN</Link> / ADMIN 2.0</p>
                       <p className="truncate text-sm font-semibold tracking-tight">{active?.label ?? "Admin workspace"}</p>
                     </div>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
                     <Button variant="outline" size="sm" className="gap-2" onClick={() => setCommandOpen(true)}><Search className="size-4" /><span className="hidden sm:inline">Search workspace</span><kbd className="hidden rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground sm:inline">⌘K</kbd></Button>
-                    <span className="hidden size-2 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.6)] sm:block" aria-label="Admin session" />
                   </div>
                 </header>
 
