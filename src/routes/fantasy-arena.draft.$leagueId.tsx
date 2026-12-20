@@ -258,7 +258,7 @@ function DraftPage() {
           </div>
 
           {isCaptain ? (
-            <Button className="mt-6 w-full sm:w-auto" onClick={() => void saveSetup()} disabled={saving || members.length < 4 || members.length > 20}>
+            <Button className="mt-6 w-full sm:w-auto" onClick={() => void saveSetup()} disabled={saving || members.length < 4 || members.length > 20 || (format === "snake" && !scheduledAt)}>
               {saving ? t("draft.setup.saving") : t("draft.setup.save")}
             </Button>
           ) : (
