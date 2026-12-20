@@ -2,13 +2,8 @@ import { Brain, Target } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { PolymarketOddsPanel, type PolymarketComparison } from "@/components/intel/polymarket-odds";
-import type { MatchModel } from "@/lib/match/model";
+import type { MatchModelV2 } from "@/lib/match/model-v2";
 
-/**
- * Intelligence for a fixture: confidence, algorithmic read, market comparison and model analysis.
- * Match figures come only from matchModel (recorded results). Polymarket prices are a separate,
- * source-attributed market signal and are withheld unless the provider supplies a fresh, liquid market.
- */
 export function IntelPanel({
   compact = false,
   model,
@@ -17,21 +12,28 @@ export function IntelPanel({
   polymarketComparison,
 }: {
   compact?: boolean;
-  /** null: not enough results. Omitted: preview with no figures. */
-  model?: MatchModel | null | undefined;
+  model?: MatchModelV2 | null;
   teams?: { home: string; away: string };
   competition?: string;
   polymarketComparison?: PolymarketComparison | null;
 }) {
   const { t } = useTranslation("intel");
-  const missing = model === null ? t("notEnough") : t("preview");
-  const read =
-    model && teams
-      ? model.read === "home" || model.read === "away"
-        ? t("leans", { team: teams[model.read] })
-        : t(model.read === "draw" ? "leansDraw" : "even")
-      : missing;
-  const num = (n: number) => n.toFixed(1);
+  const missing = model === null ? t("notEnough") : t("loading");
+  const read = model && teams
+    ? model.read === "home"
+      ? t("leans", { team: teams.home })
+      : model.read === "away"
+        ? t("leans", { team: teams.away })
+        : model.read === "draw"
+          ? t("leansDraw")
+          : t("even")
+    : missing;
+  const percent = (value: number) => `${Math.round(value * 100)}%`;
+  const xg = model?.features.xg;
+  const news = model?.features.teamNews ?? [];
+  const injuries = model?.features.injuries ?? [];
+  const lineups = model?.features.lineups ?? [];
+  const tactics = model?.features.tactics;
 
   return (
     <div className={["grid gap-2", compact ? "" : "sm:grid-cols-2", "text-xs"].join(" ")}>
@@ -39,18 +41,14 @@ export function IntelPanel({
         {model ? (
           <ConfidenceDial value={model.confidence} label={t("confidence")} />
         ) : (
-          <div
-            className="grid size-16 shrink-0 place-items-center rounded-full border-4 border-muted text-muted-foreground"
-            role="img"
-            aria-label={t("confidence")}
-          >
+          <div className="grid size-16 shrink-0 place-items-center rounded-full border-4 border-muted text-muted-foreground" role="img" aria-label={t("confidence")}>
             <span className="font-display text-lg font-bold" aria-hidden="true">–</span>
           </div>
         )}
         <div className="min-w-0 flex-1">
           <p className="font-semibold">{t("confidence")}</p>
           <p className="mt-1 leading-relaxed text-muted-foreground">
-            {model ? t("confidenceMeans") : missing}
+            {model ? t("confidenceEvidence", { coverage: model.coverage.total }) : missing}
           </p>
         </div>
       </div>
@@ -59,39 +57,125 @@ export function IntelPanel({
         <Target className="size-4 shrink-0 text-primary" aria-hidden />
         <div className="min-w-0">
           <p className="font-semibold">{t("algoRead")}</p>
-          <p
-            className={
-              model ? "mt-0.5 font-display text-sm font-extrabold" : "mt-0.5 text-muted-foreground"
-            }
-          >
+          <p className={model ? "mt-0.5 font-display text-sm font-extrabold" : "mt-0.5 text-muted-foreground"}>
             {read}
           </p>
         </div>
       </div>
 
-      <div className="flex items-start gap-3 border border-border p-2">
-        <Brain className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-        <div className="min-w-0 space-y-1 text-muted-foreground">
+      <div className="col-span-full border border-border p-3">
+        <div className="flex items-center gap-2">
+          <Brain className="size-4 shrink-0 text-primary" aria-hidden />
           <p className="font-semibold text-foreground">{t("analysis")}</p>
-          {model && teams ? (
-            <>
-              {(["home", "away"] as const).map((side) => (
-                <p key={side}>
-                  {t("sideLine", {
-                    team: teams[side],
-                    played: model[side].played,
-                    scored: num(model[side].scored),
-                    conceded: num(model[side].conceded),
-                  })}
-                </p>
-              ))}
-              {model.stale && <p>{t("stale")}</p>}
-              <p className="text-[11px]">{t("method")}</p>
-            </>
-          ) : (
-            <p>{missing}</p>
-          )}
+          {model && <span className="ml-auto text-[10px] text-muted-foreground">{model.version}</span>}
         </div>
+        {model && teams ? (
+          <div className="mt-3 space-y-3">
+            <div className="grid grid-cols-2 gap-2">
+              <div className="bg-muted/50 p-2">
+                <p className="text-[10px] text-muted-foreground">{t("expectedGoals")}</p>
+                <p className="mt-1 font-display text-base font-extrabold tabular-nums">{teams.home} {model.expectedGoals.home.toFixed(2)}</p>
+                <p className="font-display text-base font-extrabold tabular-nums">{teams.away} {model.expectedGoals.away.toFixed(2)}</p>
+              </div>
+              <div className="bg-muted/50 p-2">
+                <p className="text-[10px] text-muted-foreground">{t("outcomeProbabilities")}</p>
+                <p className="mt-1 tabular-nums">{teams.home}: <b>{percent(model.probabilities.home)}</b></p>
+                <p className="tabular-nums">{t("draw")}: <b>{percent(model.probabilities.draw)}</b></p>
+                <p className="tabular-nums">{teams.away}: <b>{percent(model.probabilities.away)}</b></p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 text-muted-foreground">
+              <p>{teams.home}: {t("formLabel")} <b className="text-foreground">{model.home.form || "—"}</b> · {model.home.played} {t("matches")}</p>
+              <p>{teams.away}: {t("formLabel")} <b className="text-foreground">{model.away.form || "—"}</b> · {model.away.played} {t("matches")}</p>
+            </div>
+
+            {xg && (
+              <p className="text-muted-foreground">
+                {t("xgSummary", {
+                  home: xg.homeFor?.toFixed(2) ?? "—",
+                  away: xg.awayFor?.toFixed(2) ?? "—",
+                  homeSample: xg.homeSample ?? "—",
+                  awaySample: xg.awaySample ?? "—",
+                })}
+              </p>
+            )}
+
+            {injuries.length > 0 && (
+              <div>
+                <p className="font-semibold">{t("availability")}</p>
+                <ul className="mt-1 space-y-1 text-muted-foreground">
+                  {injuries.slice(0, 6).map((item, index) => (
+                    <li key={`${item.team}-${item.player}-${index}`}>
+                      {item.team === "home" ? teams.home : teams.away}: {item.player} · {t(`injuryStatus.${item.status}`)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {lineups.length > 0 && (
+              <p className="text-muted-foreground">
+                {t("lineups")}: {lineups.map((item) => `${item.team === "home" ? teams.home : teams.away} ${item.formation ?? t("formationPending")} (${t(`lineupStatus.${item.status}`)})`).join(" · ")}
+              </p>
+            )}
+
+            {tactics && (tactics.homeStyle || tactics.awayStyle || tactics.homeFormation || tactics.awayFormation) && (
+              <p className="text-muted-foreground">
+                {t("tactics")}: {[tactics.homeStyle && `${teams.home}: ${tactics.homeStyle}`, tactics.awayStyle && `${teams.away}: ${tactics.awayStyle}`, tactics.homeFormation && `${teams.home} ${tactics.homeFormation}`, tactics.awayFormation && `${teams.away} ${tactics.awayFormation}`].filter(Boolean).join(" · ")}
+              </p>
+            )}
+
+            {news.length > 0 && (
+              <div>
+                <p className="font-semibold">{t("teamNews")}</p>
+                <ul className="mt-1 space-y-1 text-muted-foreground">
+                  {news.slice(0, 4).map((item, index) => (
+                    <li key={`${item.team}-${index}`}>{item.team === "home" ? teams.home : teams.away}: {item.summary}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {model.features.consensus && (
+              <p className="text-muted-foreground">
+                {t("consensusSummary", {
+                  count: model.features.consensus.count,
+                  home: percent(model.features.consensus.percentages.home),
+                  draw: percent(model.features.consensus.percentages.draw),
+                  away: percent(model.features.consensus.percentages.away),
+                })}
+              </p>
+            )}
+
+            <div className="flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-muted-foreground">
+              {Object.entries(model.coverage).filter(([key]) => key !== "total").map(([key, value]) => (
+                <span key={key}>{t(`coverageLabels.${key}`)} {Math.round(value)}%</span>
+              ))}
+            </div>
+
+            {model.features.sources.length > 0 && (
+              <div>
+                <p className="font-semibold">{t("sources")}</p>
+                <ul className="mt-1 space-y-1">
+                  {model.features.sources.slice(0, 5).map((source) => (
+                    <li key={source.url}>
+                      <a className="text-primary underline underline-offset-2" href={source.url} target="_blank" rel="noreferrer">
+                        {source.title}
+                      </a>
+                      <span className="ml-1 text-muted-foreground">({source.domain})</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <p className="text-[10px] leading-relaxed text-muted-foreground">
+              {t("modelDisclaimer", { generated: new Date(model.generatedAt).toLocaleString("en-ZA", { timeZone: "Africa/Johannesburg" }) })}
+            </p>
+          </div>
+        ) : (
+          <p className="mt-2 text-muted-foreground">{missing}</p>
+        )}
       </div>
 
       {teams && competition && (
@@ -112,29 +196,13 @@ function ConfidenceDial({ value, label }: { value: number; label: string }) {
   const radius = 26;
   const circumference = 2 * Math.PI * radius;
   const progress = circumference * (1 - Math.max(0, Math.min(100, value)) / 100);
-
   return (
     <div className="relative size-16 shrink-0" role="img" aria-label={`${label}: ${value}%`}>
       <svg viewBox="0 0 64 64" className="size-full -rotate-90" aria-hidden="true">
         <circle cx="32" cy="32" r={radius} fill="none" className="stroke-muted" strokeWidth="5" />
-        <circle
-          cx="32"
-          cy="32"
-          r={radius}
-          fill="none"
-          className="stroke-primary"
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeDasharray={circumference}
-          strokeDashoffset={progress}
-        />
+        <circle cx="32" cy="32" r={radius} fill="none" className="stroke-primary" strokeWidth="5" strokeLinecap="round" strokeDasharray={circumference} strokeDashoffset={progress} />
       </svg>
-      <span
-        className="absolute inset-0 grid place-items-center font-display text-sm font-extrabold tnum"
-        aria-hidden="true"
-      >
-        {value}%
-      </span>
+      <span className="absolute inset-0 grid place-items-center font-display text-sm font-extrabold tabular-nums" aria-hidden="true">{value}%</span>
     </div>
   );
 }
