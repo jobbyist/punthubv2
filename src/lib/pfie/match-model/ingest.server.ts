@@ -386,6 +386,73 @@ async function processFixture(
   return { stored: true };
 }
 
+async function evaluateCompletedPredictions(): Promise<number> {
+  const { data: finished, error } = await db
+    .from("fixtures")
+    .select("id,home,away,kickoff_at,home_score,away_score")
+    .eq("sport", "soccer")
+    .eq("status", "finished")
+    .not("home_score", "is", null)
+    .not("away_score", "is", null)
+    .order("kickoff_at", { ascending: false })
+    .limit(200);
+  if (error) throw new Error(`PFIE finished-fixture evaluation scan: ${error.message}`);
+
+  let evaluated = 0;
+  for (const fixture of rows(finished)) {
+    const fixtureId = String(fixture["id"]);
+    const { data: verified, error: resultError } = await db
+      .from("completed_matches")
+      .select("id,home,away,kickoff_at,home_score,away_score")
+      .eq("id", fixtureId)
+      .maybeSingle();
+    if (resultError) throw new Error(`PFIE verified-result label lookup: ${resultError.message}`);
+    if (!verified || number(verified["home_score"]) === null || number(verified["away_score"]) === null) continue;
+
+    const { data: predictions, error: predictionError } = await db
+      .from("pfie_match_model_predictions")
+      .select("id,probabilities")
+      .eq("fixture_id", fixtureId)
+      .eq("model_version", MATCH_MODEL_VERSION)
+      .limit(20);
+    if (predictionError) throw new Error(`PFIE model evaluation predictions: ${predictionError.message}`);
+
+    const homeScore = number(verified["home_score"]) as number;
+    const awayScore = number(verified["away_score"]) as number;
+    const actual = homeScore > awayScore ? "home" : homeScore < awayScore ? "away" : "draw";
+    for (const prediction of rows(predictions)) {
+      const probability = isRecord(prediction["probabilities"]) ? prediction["probabilities"] : {};
+      const home = number(probability["home"]);
+      const draw = number(probability["draw"]);
+      const away = number(probability["away"]);
+      if (home === null || draw === null || away === null) continue;
+      const target = { home: actual === "home" ? 1 : 0, draw: actual === "draw" ? 1 : 0, away: actual === "away" ? 1 : 0 };
+      const brier = Math.pow(home - target.home, 2) + Math.pow(draw - target.draw, 2) + Math.pow(away - target.away, 2);
+      const actualProbability = actual === "home" ? home : actual === "draw" ? draw : away;
+      const logLoss = -Math.log(Math.max(0.000001, Math.min(1, actualProbability)));
+      const { error: insertError } = await db
+        .from("pfie_match_model_evaluations")
+        .upsert({
+          prediction_id: prediction["id"],
+          fixture_id: fixtureId,
+          actual_home_score: homeScore,
+          actual_away_score: awayScore,
+          actual_result: actual,
+          brier_score: Number(brier.toFixed(8)),
+          log_loss: Number(logLoss.toFixed(8)),
+          label_provenance: {
+            source: "completed_matches",
+            result_id: verified["id"],
+            verified_fixture_id: fixtureId,
+          },
+        }, { onConflict: "prediction_id" });
+      if (insertError) throw new Error(`PFIE model evaluation persistence: ${insertError.message}`);
+      evaluated += 1;
+    }
+  }
+  return evaluated;
+}
+
 export async function runPfieMatchModelIngestion(): Promise<Record<string, unknown>> {
   const runId = await startRun();
   const now = new Date();
@@ -422,11 +489,18 @@ export async function runPfieMatchModelIngestion(): Promise<Record<string, unkno
     }
   }
 
-  const status = errors.length ? (stored ? "partial" : "failed") : "succeeded";
+  let evaluated = 0;
+  try {
+    evaluated = await evaluateCompletedPredictions();
+  } catch (cause) {
+    errors.push(`evaluation: ${cause instanceof Error ? cause.message : "unknown_error"}`);
+  }
+  const status = errors.length ? (stored || evaluated ? "partial" : "failed") : "succeeded";
   const metadata = {
     fixture_count: (data ?? []).length,
     stored,
     skipped,
+    evaluated_predictions: evaluated,
     errors: errors.length,
     research_extractions: extractionBudget.used,
     lookahead_hours: LOOKAHEAD_HOURS,
