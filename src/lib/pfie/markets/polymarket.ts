@@ -248,15 +248,15 @@ function classifyMarket(
 ): { marketType: PolymarketMarketType; selectionKey: string } | null {
   const q = normaliseTeam(question);
   // PFIE Match Card consumes full-time 1X2 prices only; half-time markets are a different event.
-  if (/\\b(half[ -]?time|first half|1st half)\\b/i.test(question)) return null;
+  if (/\b(half[ -]?time|first half|1st half)\b/i.test(question)) return null;
   if (/both teams to score|both teams score|btts/.test(q)) return { marketType: "both_teams_to_score", selectionKey: "btts" };
-  const total = question.toLowerCase().match(/\\b(over|under)\\s*(\\d+(?:\\.\\d+)?)/);
+  const total = question.toLowerCase().match(/\b(over|under)\s*(\\d+(?:\.\\d+)?)/);
   if (total) return { marketType: "total_goals", selectionKey: `${total[1]}_${total[2]!.replace(".", "_")}` };
-  if (/\\b(draw|tie)\\b/.test(q)) return { marketType: "match_result", selectionKey: "draw" };
+  if (/\b(draw|tie)\b/.test(q)) return { marketType: "match_result", selectionKey: "draw" };
   const homeTerms = fixtureTeamTerms(event, fixture.home);
   const awayTerms = fixtureTeamTerms(event, fixture.away);
-  if (homeTerms.some((term) => q.includes(term)) && /\\b(win|winner|to win)\\b/.test(q)) return { marketType: "match_result", selectionKey: "home" };
-  if (awayTerms.some((term) => q.includes(term)) && /\\b(win|winner|to win)\\b/.test(q)) return { marketType: "match_result", selectionKey: "away" };
+  if (homeTerms.some((term) => q.includes(term)) && /\b(win|winner|to win)\b/.test(q)) return { marketType: "match_result", selectionKey: "home" };
+  if (awayTerms.some((term) => q.includes(term)) && /\b(win|winner|to win)\b/.test(q)) return { marketType: "match_result", selectionKey: "away" };
   return null;
 }
 
