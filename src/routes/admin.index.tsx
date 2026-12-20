@@ -192,7 +192,9 @@ function Admin() {
                                   ? "Internal documents"
                                   : key === "responsiblePlay"
                                     ? "Responsible Play"
-                                    : key === "socialMedia"\n                                      ? "Social Media"\n                                      : t(`tabs.${key}`)}
+                                    : key === "socialMedia"
+                                      ? "Social Media"
+                                      : t(`tabs.${key}`)}
                           </option>
                         ))}
                       </optgroup>
@@ -260,8 +262,10 @@ function Admin() {
                                 ? "Internal documents"
                                 : activeTab === "responsiblePlay"
                                   ? "Responsible Play"
-                                  : activeTab
-                                    ? t(`tabs.${activeTab}`)
+                                  : activeTab === "socialMedia"
+                                    ? "Social Media"
+                                    : activeTab
+                                      ? t(`tabs.${activeTab}`)
                                     : t("title")}
                       </h2>
                     </div>
