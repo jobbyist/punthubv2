@@ -32,18 +32,6 @@
     {
       "path": "/api/cron/service-status",
       "schedule": "0 */6 * * *"
-    },
-    {
-      "path": "/api/cron/pfie-polymarket-sync?kind=discovery",
-      "schedule": "0 */6 * * *"
-    },
-    {
-      "path": "/api/cron/pfie-polymarket-sync?kind=orderbook",
-      "schedule": "*/15 * * * *"
-    },
-    {
-      "path": "/api/cron/pfie-match-model-ingest",
-      "schedule": "0 * * * *"
     }
   ]
 }
