@@ -111,7 +111,9 @@ export function IntelPanel({
               <p className="text-muted-foreground">
                 {t("xgSummary", {
                   home: xg.homeFor?.toFixed(2) ?? "—",
+                  homeAgainst: xg.homeAgainst?.toFixed(2) ?? "—",
                   away: xg.awayFor?.toFixed(2) ?? "—",
+                  awayAgainst: xg.awayAgainst?.toFixed(2) ?? "—",
                   homeSample: xg.homeSample ?? "—",
                   awaySample: xg.awaySample ?? "—",
                 })}
