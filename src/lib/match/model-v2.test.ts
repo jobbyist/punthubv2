@@ -64,30 +64,36 @@ describe("buildMatchModel", () => {
   });
 
   it("uses source-backed xG and confirmed absences in expected-goal calculations", () => {
-    const baseline = buildMatchModel(input())!;
+    const research = {
+      researchedAt: "2026-12-20T17:00:00Z",
+      xg: {
+        homeFor: 2.4, homeAgainst: 0.8, awayFor: 1.1, awayAgainst: 1.7,
+        homeSample: 8, awaySample: 8, sourceIndex: 0,
+      },
+      performance: {
+        home: { shotsFor: 15, shotsAgainst: 8, shotsOnTargetFor: 7, shotsOnTargetAgainst: 2, possession: 64, bigChancesFor: 3, bigChancesAgainst: 1 },
+        away: { shotsFor: 9, shotsAgainst: 14, shotsOnTargetFor: 3, shotsOnTargetAgainst: 6, possession: 36, bigChancesFor: 1, bigChancesAgainst: 3 },
+        sampleSize: 8, sourceIndex: 0,
+      },
+      injuries: [],
+      lineups: [{ team: "home" as const, status: "confirmed" as const, formation: "4-3-3", sourceIndex: 0 }],
+      teamNews: [],
+      tactics: {
+        homeStyle: "high press", awayStyle: "counter attack",
+        homeFormation: "4-3-3", awayFormation: "4-2-3-1",
+        explicitEdge: "neutral" as const, sourceIndex: 0,
+      },
+      sources: [{ title: "Verified match report", url: "https://www.bbc.com/sport/football", domain: "bbc.com" }],
+    };
+    const baseline = buildMatchModel(input({ research }))!;
     const enriched = buildMatchModel(input({
       research: {
-        researchedAt: "2026-12-20T17:00:00Z",
-        xg: {
-          homeFor: 2.4, homeAgainst: 0.8, awayFor: 1.1, awayAgainst: 1.7,
-          homeSample: 8, awaySample: 8, sourceIndex: 0,
-        },
-        performance: {
-          home: { shotsFor: 15, shotsAgainst: 8, shotsOnTargetFor: 7, shotsOnTargetAgainst: 2, possession: 64, bigChancesFor: 3, bigChancesAgainst: 1 },
-          away: { shotsFor: 9, shotsAgainst: 14, shotsOnTargetFor: 3, shotsOnTargetAgainst: 6, possession: 36, bigChancesFor: 1, bigChancesAgainst: 3 },
-          sampleSize: 8, sourceIndex: 0,
-        },
+        ...research,
         injuries: [
-          { team: "home", player: "Arsenal starter", status: "out", role: "key_starter", sourceIndex: 0 },
+          { team: "home" as const, player: "Arsenal starter", status: "out" as const, role: "key_starter" as const, sourceIndex: 0 },
         ],
-        lineups: [{ team: "home", status: "confirmed", formation: "4-3-3", sourceIndex: 0 }],
-        teamNews: [{ team: "home", category: "injury", summary: "A key starter is unavailable.", sourceIndex: 0 }],
-        tactics: {
-          homeStyle: "high press", awayStyle: "counter attack",
-          homeFormation: "4-3-3", awayFormation: "4-2-3-1",
-          explicitEdge: "away", sourceIndex: 0,
-        },
-        sources: [{ title: "Verified match report", url: "https://www.bbc.com/sport/football", domain: "bbc.com" }],
+        teamNews: [{ team: "home" as const, category: "injury" as const, summary: "A key starter is unavailable.", sourceIndex: 0 }],
+        tactics: { ...research.tactics, explicitEdge: "away" as const },
       },
     }))!;
     expect(enriched.expectedGoals.home).toBeLessThan(baseline.expectedGoals.home);
