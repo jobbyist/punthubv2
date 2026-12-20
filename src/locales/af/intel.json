@@ -80,6 +80,14 @@
     "headToHead": "H2H",
     "consensus": "Konsensus",
     "market": "Mark",
-    "tactics": "Taktiek"
+    "tactics": "Taktiek",
+    "puntPicks": "PuntPicks"
+  },
+  "puntPicksResearch": "PuntPicks-navorsingskonsensus",
+  "researchLean": "Navorsingsneiging: {{lean}} · sterkte {{strength}}/100",
+  "reads": {
+    "home": "Tuis",
+    "draw": "Gelykop",
+    "away": "Weg"
   }
 }
