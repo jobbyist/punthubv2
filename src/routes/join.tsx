@@ -35,6 +35,7 @@ import { validatePassword } from "@/lib/password";
 import { claimAmbassadorClick } from "@/lib/ambassadors/capture";
 import { forgetRef, rememberRef, storedRef } from "@/lib/ref-store";
 import { joinLeague } from "@/lib/leagues-data";
+import { isInLeague, loadFestiveCampaign } from "@/lib/festive-campaign";
 import { forgetPendingLeague, pendingLeague } from "@/lib/pool-move";
 import { isAdultOn, validDob } from "@/lib/dob";
 import { safeNext } from "@/lib/email/auth-emails";
@@ -182,7 +183,7 @@ function Join() {
     };
   }, [loading, profile, user, mfaTick, navigate, returnTo, justJoined]);
 
-  const finish = () => {
+  const finish = async () => {
     trackEvent("onboarding_step", { step: "complete", action: "completed" });
     try {
       window.sessionStorage.setItem(WELCOME_FLAG, String(foundingNumber ?? 0));
@@ -205,6 +206,20 @@ function Join() {
           void navigate({ to: "/l/$code", params: { code: pending }, replace: true });
         });
       return;
+    }
+    // Referral invitees are enrolled in the live Festive League after completing every onboarding step.
+    if (cleanRef) {
+      try {
+        const campaign = await loadFestiveCampaign();
+        if (campaign && !(await isInLeague(campaign.invite_code))) {
+          await joinLeague(campaign.invite_code, cleanRef);
+          trackEvent("league_joined", { via: "festive_referral_onboarding" });
+        }
+      } catch (error) {
+        // Do not strand a new member on the signup flow if the campaign is unavailable or temporarily full.
+        console.error("Festive League auto-join failed", error);
+        trackEvent("festive_referral_auto_join_failed", { reason: "join_error" });
+      }
     }
     // A new captain who started "Bring your pool" before signing up goes back to finish it.
     if (returnTo.startsWith("/pools")) {
@@ -315,7 +330,7 @@ function Join() {
         {step === "favourites" && <FavouritesStep onNext={() => setStep("plan")} />}
         {step === "plan" && (
           // Members joining a friend's league from an invite skip the Festive League offer and land in that league.
-          <PlanStep onNext={() => (pendingLeague() ? finish() : setStep("festive"))} />
+          <PlanStep onNext={() => (pendingLeague() || cleanRef ? void finish() : setStep("festive"))} />
         )}
         {step === "festive" && <FestiveStep onNext={finish} />}
       </div>
