@@ -9,7 +9,6 @@ export function ReferralInviteHero({
   code: string;
   preview: ReferralPreview | null;
 }) {
-  const inviter = preview?.valid ? preview.referrerUsername : null;
 
   return (
     <section
@@ -21,7 +20,7 @@ export function ReferralInviteHero({
         VIP REFERRAL INVITATION APPLIED
       </div>
       <h2 className="mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">
-        {inviter ? `You've been invited by @${inviter}` : "You've been invited to join Puntr"}
+        "You have been invited to join the Festive League"
       </h2>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
         Join South Africa's premier sports intelligence and prediction community. Lock in your predictions, prove your sports knowledge on an unalterable record, and climb the leaderboards.
