@@ -58,5 +58,16 @@
   "footer": {
     "status": "Fantasy Arena 3.0 is in ontwikkeling. Kenmerke en kompetisiereëls kan voor beta verander.",
     "support": "Vrae? Kontak ondersteuning"
+  },
+  "participation": {
+    "eyebrow": "Jou mense, jou Mini-ligas",
+    "title": "Begin by jou gemeenskap.",
+    "body": "Skep 'n Puntr Mini-liga, verken ligas waarby jy kan aansluit, of voer 'n uitnodigingskode van 'n vriend in. Fantasy Arena gebruik jou bestaande Puntr-lidmaatskap.",
+    "explore": "Verken en skep ligas",
+    "codeLabel": "Het jy 'n uitnodigingskode?",
+    "codePlaceholder": "7-karakter kode",
+    "join": "Sluit aan",
+    "codeError": "Voer 'n geldige 7-karakter Mini-liga-kode in.",
+    "codeHint": "Uitnodigingskodes is nie hooflettergevoelig nie. Aansluiting gebruik jou bestaande Puntr-rekening."
   }
 }
