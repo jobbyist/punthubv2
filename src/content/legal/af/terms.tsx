@@ -24,8 +24,9 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe
-            2026-12-19-giveaway-vouchers). Konsep wat op hersiening deur 'n prokureur wag.
+            <strong>Laas bygewerk:</strong> 20 Desember 2026 (weergawe
+            2026-12-20-market-data). Bepalings buite hierdie markdatabekendmaking wag nog op
+            hersiening deur 'n prokureur.
           </p>
 
           <Separator className="my-6" />
