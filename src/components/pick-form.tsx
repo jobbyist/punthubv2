@@ -35,7 +35,6 @@ import {
   validatePick,
   type Market,
 } from "@/lib/picks";
-import { FestiveJoinCard } from "@/components/growth/festive-join-card";
 import { cn } from "@/lib/utils";
 import { triggerSuccessFeedback } from "@/lib/interaction-feedback";
 import { useNow } from "@/hooks/use-now";
@@ -57,6 +56,7 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [shared, setShared] = useState<string | null>(null);
+  const [successOpen, setSuccessOpen] = useState(false);
 
   // Market reference price (pre-match, 18+ members not on a break only; the database enforces both). It is a hint:
   // the member's own odds are what gets saved. Odds more than 25% above it mark the pick "odds unverified".
@@ -127,6 +127,7 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
 
   const changeMarket = (next: string) => {
     setMarket(next as Market);
+    setSuccessOpen(true);
     setSelection(null);
     setLine("");
     setError(null);
@@ -222,6 +223,7 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
           }
         : undefined,
     );
+    setSuccessOpen(true);
     setSelection(null);
     setLine("");
     setOdds("");
@@ -233,47 +235,99 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
 
   return (
     <>
-      {shared && fixture.sport === "soccer" && (
-        <PuntPicksPrompt placement="after_pick" className="mb-6" />
-      )}
-      {shared && fixture.sport === "soccer" && (
-        <BuilderPrompt placement="after_pick" fixtureId={fixture.id} className="mb-6" />
-      )}
-      {shared && <FestiveJoinCard placement="after_pick" className="mb-6" />}
-      {shared && (
-        <section className="card-surface mb-6 border-primary p-5" aria-live="polite">
-          <h2 className="text-lg">{t("share.title")}</h2>
-          <p className="mt-1 text-sm text-muted-foreground">{t("share.body")}</p>
-          <p className="mt-3 border border-border bg-muted/40 p-3 text-sm">{shared}</p>
-          <div className="mt-3 flex flex-wrap gap-3">
-            <Button asChild variant="outline">
-              <a
-                href={whatsappUrl(shared)}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => analytics.shareClicked("pick")}
+      {shared && successOpen && (
+        <div
+          className="fixed inset-0 z-[100] flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setSuccessOpen(false);
+          }}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="pick-success-title"
+            className="max-h-[92dvh] w-full max-w-xl overflow-y-auto rounded-t-2xl border border-border bg-background p-5 shadow-2xl sm:rounded-2xl"
+          >
+            <div className="mb-4 flex items-start justify-between gap-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
+                  PUNTR PICK LOCKED
+                </p>
+                <h2 id="pick-success-title" className="mt-1 text-xl font-black">
+                  {t("share.title")}
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Your pick is locked in. Build a slip or share it with your crew.
+                </p>
+              </div>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => setSuccessOpen(false)}
+                aria-label="Close"
               >
-                {t("share.whatsapp")}
-              </a>
-            </Button>
-            <Button
-              variant="outline"
-              onClick={async () => {
-                try {
-                  await navigator.clipboard.writeText(shared);
-                  analytics.shareClicked("pick");
-                  toast.success(t("share.copied"));
-                } catch {
-                  /* nothing to do: the text is selectable above */
-                }
-              }}
-            >
-              {t("share.copy")}
-            </Button>
-          </div>
-        </section>
+                ✕
+              </Button>
+            </div>
+            {fixture.sport === "soccer" && (
+              <div className="mb-4">
+                <BuilderPrompt placement="after_pick" fixtureId={fixture.id} />
+              </div>
+            )}
+            <div className="rounded-xl border border-border bg-muted/30 p-4">
+              <h3 className="font-bold">{t("share.title")}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{t("share.body")}</p>
+              <p className="mt-3 break-words rounded-lg border border-border bg-background p-3 text-sm">
+                {shared}
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Button asChild>
+                  <a
+                    href={whatsappUrl(shared)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => analytics.shareClicked("pick")}
+                  >
+                    {t("share.whatsapp")}
+                  </a>
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(shared);
+                      analytics.shareClicked("pick");
+                      toast.success(t("share.copied"));
+                    } catch {
+                      /* selectable text remains available */
+                    }
+                  }}
+                >
+                  {t("share.copy")}
+                </Button>
+              </div>
+            </div>
+            {fixture.sport === "soccer" && (
+              <div className="mt-4">
+                <PuntPicksPrompt placement="after_pick" className="mb-3" />
+              </div>
+            )}
+            <div className="mt-4 flex justify-end">
+              <Button variant="ghost" onClick={() => setSuccessOpen(false)}>
+                Continue to match
+              </Button>
+            </div>
+          </section>
+        </div>
       )}
-      <form onSubmit={submit} className="card-surface space-y-5 p-5" noValidate>
+      <form
+        id="match-picker"
+        onSubmit={submit}
+        className="card-surface scroll-mt-24 space-y-5 border-primary/40 p-5 ring-1 ring-primary/10"
+        noValidate
+      >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-lg">{t("form.title")}</h2>
           {countdown && (
