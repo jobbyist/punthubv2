@@ -31,6 +31,7 @@ export function SocialMediaAdminTab() {
   if(desk.loading&&!desk.data)return <div className="h-48 animate-pulse rounded-2xl bg-muted" aria-label="Loading social calendar"/>;
   if(desk.failed||!desk.data)return <p className="text-sm text-destructive">Unable to load the social media workspace. Refresh and try again.</p>;
   return <div className="space-y-5">
+    {desk.data.migrationPending && <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 text-sm"><strong>Preview setup pending:</strong> The Social Media database migration has not been applied to this environment. The interface and content plan are available to review; saving posts requires applying <code>20261220000000_social_media_studio.sql</code>.</div>}
     <section className="grid gap-3 sm:grid-cols-3">
       {[["30 days","Rolling planning window"],[String(posts.length),"Saved posts"],[String(posts.filter(p=>p.status==="scheduled").length),"Scheduled drafts"]].map(([v,l])=><div key={l} className={panel}><p className="text-2xl font-bold tabular-nums">{v}</p><p className="mt-1 text-xs text-muted-foreground">{l}</p></div>)}
     </section>
