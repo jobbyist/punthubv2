@@ -20,7 +20,7 @@ type Row = Record<string, unknown>;
 const db = supabaseAdmin as unknown as SupabaseClient;
 const LOOKAHEAD_HOURS = 168;
 const MAX_FIXTURES_PER_RUN = 40;
-const MAX_RESEARCH_EXTRACTIONS_PER_RUN = 4;
+const MAX_RESEARCH_EXTRACTIONS_PER_RUN = 2;
 const MAX_RESEARCH_AGE_MS = 36 * 60 * 60 * 1000;
 
 function rows(value: unknown): Row[] {
@@ -379,6 +379,17 @@ async function processFixture(
     loadPuntPicksResearch(id, kickoffAt),
   ]);
   const history = relevantHistory(allHistory, home, away);
+  const homeHistoryCount = history.filter((row) =>
+    row.home.trim().toLocaleLowerCase() === home.trim().toLocaleLowerCase() ||
+    row.away.trim().toLocaleLowerCase() === home.trim().toLocaleLowerCase(),
+  ).length;
+  const awayHistoryCount = history.filter((row) =>
+    row.home.trim().toLocaleLowerCase() === away.trim().toLocaleLowerCase() ||
+    row.away.trim().toLocaleLowerCase() === away.trim().toLocaleLowerCase(),
+  ).length;
+  if (homeHistoryCount < 3 || awayHistoryCount < 3) {
+    return { stored: false, reason: "insufficient_verified_history" };
+  }
   const writeupHash = writeup ? hash({ answer: writeup.answer, sources: writeup.sources, researchedAt: writeup.researchedAt }) : null;
   const researchResult = await loadResearch(fixture, writeup, writeupHash, extractionBudget);
   const research = researchResult.research;
