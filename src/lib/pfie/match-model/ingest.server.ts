@@ -2,7 +2,6 @@ import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { competitionMeta } from "@/lib/match/competition-meta";
 import {
   buildMatchModel,
   MATCH_MODEL_VERSION,
@@ -18,7 +17,7 @@ import { extractMatchResearch } from "./research.server";
 
 type Row = Record<string, unknown>;
 const db = supabaseAdmin as unknown as SupabaseClient;
-const LOOKAHEAD_HOURS = 72;
+const LOOKAHEAD_HOURS = 168;
 const MAX_FIXTURES_PER_RUN = 40;
 const MAX_RESEARCH_EXTRACTIONS_PER_RUN = 8;
 const MAX_RESEARCH_AGE_MS = 36 * 60 * 60 * 1000;
@@ -137,8 +136,8 @@ async function loadWriteup(fixtureId: string): Promise<{
 async function loadPreviousResearch(
   fixtureId: string,
   writeupHash: string | null,
-): Promise<MatchResearch | null> {
-  if (!writeupHash) return null;
+): Promise<{ found: boolean; research: MatchResearch | null }> {
+  if (!writeupHash) return { found: false, research: null };
   const { data, error } = await db
     .from("pfie_match_model_features")
     .select("features")
@@ -148,10 +147,14 @@ async function loadPreviousResearch(
     .order("created_at", { ascending: false })
     .limit(1)
     .maybeSingle();
-  if (error || !data || !isRecord(data.features)) return null;
+  if (error || !data || !isRecord(data.features) || !("research" in data.features)) {
+    return { found: false, research: null };
+  }
   const research = data.features["research"];
-  if (!isRecord(research)) return null;
-  return research as unknown as MatchResearch;
+  return {
+    found: true,
+    research: isRecord(research) ? research as unknown as MatchResearch : null,
+  };
 }
 
 async function loadResearch(
@@ -162,7 +165,7 @@ async function loadResearch(
 ): Promise<MatchResearch | null> {
   if (!writeup) return null;
   const previous = await loadPreviousResearch(String(fixture["id"]), writeupHash);
-  if (previous) return previous;
+  if (previous.found) return previous.research;
   if (extractionBudget.used >= MAX_RESEARCH_EXTRACTIONS_PER_RUN) return null;
   extractionBudget.used += 1;
   return extractMatchResearch({
