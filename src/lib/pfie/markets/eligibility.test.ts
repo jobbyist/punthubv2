@@ -50,7 +50,7 @@ describe("evaluatePolymarketEligibility", () => {
     [{ acceptingOrders: false }, "market_not_accepting_orders"],
     [{ enableOrderBook: false }, "order_book_disabled"],
     [{ bestBidPrice: null }, "missing_two_sided_book"],
-    [{ bestBidPrice: 0.52 }, "crossed_book"],
+    [{ bestBidPrice: 0.52, midpointPrice: null, spread: null }, "crossed_book"],
     [{ sourceTimestamp: "not-a-date" }, "invalid_timestamp"],
     [{ sourceTimestamp: new Date(NOW + 60_000).toISOString() }, "future_source_timestamp"],
     [{ observedAt: new Date(NOW + 60_000).toISOString() }, "future_observation_timestamp"],
