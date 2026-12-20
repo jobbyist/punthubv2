@@ -94,5 +94,7 @@
   "performanceMetrics": "Onlangse prestasiemaatstawwe",
   "shotsOnTarget": "Skote op teiken",
   "possession": "Bald besit",
-  "bigChances": "Groot kanse"
+  "bigChances": "Groot kanse",
+  "strengthIndex": "Sterkte-indeks",
+  "h2hSummary": "Laaste {{played}} ontmoetings: {{home}} {{home}} oorwinnings · {{draws}} gelykop · {{away}} {{away}} oorwinnings."
 }
