@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   createMarketWebSocketSubscription,
   discoverGammaEvents,
+  fetchClobOrderBooks,
   matchGammaEventToFixture,
   normaliseOrderBook,
   parseGammaEvent,
@@ -104,6 +105,45 @@ describe("Polymarket Gamma and CLOB adapter", () => {
     expect(book.bestAskPrice).toBe(0.53);
     expect(book.midpointPrice).toBe(0.52);
     expect(book.spread).toBe(0.02);
+  });
+
+  it("classifies explicit over/under goal lines without confusing decimal points", () => {
+    const event = parseGammaEvent(gammaEvent([
+      {
+        id: "over-1",
+        conditionId: "over-condition",
+        question: "Will this match have over 2.5 goals?",
+        version: 1,
+        outcomes: '["Yes","No"]',
+        clobTokenIds: '["over-yes","over-no"]',
+      },
+      {
+        id: "under-1",
+        conditionId: "under-condition",
+        question: "Will this match have under 3.5 goals?",
+        version: 1,
+        outcomes: '["Yes","No"]',
+        clobTokenIds: '["under-yes","under-no"]',
+      },
+    ]))!;
+    expect(parseGammaMarkets(event, fixture).map((market) => market.selectionKey)).toEqual([
+      "over_2_5",
+      "under_3_5",
+    ]);
+  });
+
+  it("uses the public CLOB batch endpoint for multiple assets", async () => {
+    const fetcher = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      expect(init?.method).toBe("POST");
+      expect(JSON.parse(String(init?.body))).toEqual([{ token_id: "a" }, { token_id: "b" }]);
+      return new Response(JSON.stringify([
+        { market: "m1", asset_id: "a", timestamp: "1797874200", bids: [], asks: [] },
+        { market: "m2", asset_id: "b", timestamp: "1797874200", bids: [], asks: [] },
+      ]), { status: 200 });
+    });
+    const books = await fetchClobOrderBooks(["a", "b", "a"], fetcher as typeof fetch);
+    expect(books.map((book) => book.assetId)).toEqual(["a", "b"]);
+    expect(fetcher).toHaveBeenCalledTimes(1);
   });
 
   it("keeps crossed or one-sided books without inventing a midpoint", () => {
