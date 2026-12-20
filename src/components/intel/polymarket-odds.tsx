@@ -93,6 +93,13 @@ export function PolymarketOddsPanel({
       : marketAvailable
         ? t("polymarket.attribution")
         : t("polymarket.marketSource");
+  const updatedAt = displayed?.updatedAt
+    ? new Date(displayed.updatedAt).toLocaleTimeString("en-ZA", {
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: "Africa/Johannesburg",
+      })
+    : null;
 
   return (
     <section
@@ -161,6 +168,7 @@ export function PolymarketOddsPanel({
           role="status"
         >
           {demoMode && !comparison ? t("polymarket.demoNotice") : statusCopy}
+          {updatedAt && <span className="mt-1 block">{t("polymarket.updatedAt", { time: updatedAt })}</span>}
         </p>
         <div className="ml-auto flex shrink-0 items-center gap-1.5">
           <span className="text-[10px] text-muted-foreground">{attributionLabel}</span>
