@@ -16,7 +16,14 @@ type LooseRow = Record<string, unknown>;
 const db = supabaseAdmin as unknown as import("@supabase/supabase-js").SupabaseClient;
 
 function asRows(value: unknown): LooseRow[] {
-  return Array.isArray(value) ? value.filter((item): item is LooseRow => !!item && typeof item === "object") : [];
+  return Array.isArray(value)
+    ? value.filter((item): item is LooseRow => !!item && typeof item === "object")
+    : [];
+}
+
+function asNumber(value: unknown): number | null {
+  const parsed = typeof value === "number" ? value : typeof value === "string" ? Number(value) : NaN;
+  return Number.isFinite(parsed) ? parsed : null;
 }
 
 async function providerGate(): Promise<{ enabled: boolean; reason?: string }> {
@@ -185,7 +192,7 @@ async function runDiscovery(): Promise<{ events: number; markets: number; outcom
       errors.push(error instanceof Error ? error.message : "market_persist_failed");
     }
   }
-  return { events: matchedEvents, markets: marketCount, outcomes: outcomeCount, requests: Math.max(1, Math.ceil(events.length / 100)), errors };
+  return { events: matchedEvents, markets: marketCount, outcomes: outcomeCount, requests: Math.max(1, Math.ceil(events.length / 200)), errors };
 }
 
 async function runOrderbooks(): Promise<{
@@ -250,10 +257,16 @@ async function runOrderbooks(): Promise<{
         }
         const normalised = normaliseOrderBook(book);
         const market = marketById.get(String(outcome["market_id"]));
+        const crossedBook =
+          normalised.bestBidPrice !== null &&
+          normalised.bestAskPrice !== null &&
+          normalised.bestBidPrice > normalised.bestAskPrice;
+        const volume24h = asNumber(market?.["volume_24h"]);
+        const liquidity = asNumber(market?.["liquidity"]);
         const eligibility = evaluatePolymarketObservation({
           ...normalised,
-          volume24h: typeof market?.["volume_24h"] === "number" ? market["volume_24h"] : null,
-          liquidity: typeof market?.["liquidity"] === "number" ? market["liquidity"] : null,
+          volume24h,
+          liquidity,
         });
         if (eligibility.eligible) {
           eligible += 1;
@@ -274,8 +287,8 @@ async function runOrderbooks(): Promise<{
           midpoint_price: normalised.midpointPrice,
           spread: normalised.spread,
           last_trade_price: normalised.lastTradePrice,
-          volume_24h: market?.["volume_24h"] ?? null,
-          liquidity: market?.["liquidity"] ?? null,
+          volume_24h: volume24h,
+          liquidity,
           selected_price: eligibility.selectedPrice,
           selected_price_basis: "midpoint",
           is_eligible: eligibility.eligible,
