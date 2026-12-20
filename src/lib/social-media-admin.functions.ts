@@ -89,7 +89,7 @@ export const adminSocialMediaGenerateCaption = createServerFn({ method: "POST" }
 });
 export const adminSocialMediaGenerateCreative = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).validator((input: unknown) => {
   const o = obj(input); const format = String(o["format"]); if (!(FORMATS as readonly string[]).includes(format)) throw new Error("Invalid format");
-  return { title: text(o["title"], 100), topic: text(o["topic"], 500), platform: String(o["platform"]), format };
+  return { title: text(o["title"], 100), topic: text(o["topic"], 500), platform, format };
 }).handler(async ({ data, context }): Promise<Result<{ url: string; width: number; height: number }>> => {
   const ctx = context as Ctx; const db = await adminDb(ctx); if (!db) return { ok: false, code: "forbidden" };
   const dimensions = data.format === "story" || data.format === "portrait" ? [1080, 1350] : data.format === "landscape" ? [1200, 675] : [1080, 1080];
