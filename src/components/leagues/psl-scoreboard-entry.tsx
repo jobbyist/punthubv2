@@ -36,4 +36,9 @@ export function PslScoreboardEntry({
         </span>
       </span>
       <ArrowUpRight
-        cl￿￿￿ֻǱ˞￿￿￿
+        className="size-5 shrink-0 text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        aria-hidden="true"
+      />
+    </Link>
+  );
+}
