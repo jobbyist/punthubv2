@@ -42,10 +42,12 @@ export function useVisualViewport(active: boolean): VisualViewportState {
     read();
     vv.addEventListener("resize", read);
     vv.addEventListener("scroll", read);
+    window.addEventListener("resize", read);
     return () => {
       cancelAnimationFrame(frame);
       vv.removeEventListener("resize", read);
       vv.removeEventListener("scroll", read);
+      window.removeEventListener("resize", read);
     };
   }, [active]);
 
