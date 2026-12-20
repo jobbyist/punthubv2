@@ -81,7 +81,8 @@
     "consensus": "Konsensus",
     "market": "Mark",
     "tactics": "Taktiek",
-    "puntPicks": "PuntPicks"
+    "puntPicks": "PuntPicks",
+    "performance": "Prestasie"
   },
   "puntPicksResearch": "PuntPicks-navorsingskonsensus",
   "researchLean": "Navorsingsneiging: {{lean}} · sterkte {{strength}}/100",
@@ -89,5 +90,9 @@
     "home": "Tuis",
     "draw": "Gelykop",
     "away": "Weg"
-  }
+  },
+  "performanceMetrics": "Onlangse prestasiemaatstawwe",
+  "shotsOnTarget": "Skote op teiken",
+  "possession": "Bald besit",
+  "bigChances": "Groot kanse"
 }
