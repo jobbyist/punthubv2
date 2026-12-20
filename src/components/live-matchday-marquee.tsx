@@ -56,7 +56,7 @@ export function LiveMatchdayMarquee() {
       if (!active) return;
       const covered = rows.filter((fixture) => {
         if (fixture.sport !== "soccer") return false;
-        return ["psl", "epl", "ucl", "laliga", "bundesliga"].includes(
+        return fixture.status === "scheduled" && ["psl", "epl", "ucl", "laliga", "bundesliga"].includes(
           competitionMeta(fixture.competition).key ?? "",
         );
       });
@@ -126,7 +126,7 @@ export function LiveMatchdayMarquee() {
       p_fixture_id: fixture.id,
       p_market: "1X2",
       p_selection: selection,
-      p_line: null,
+      p_line: null as unknown as number,
       p_odds: price,
       p_confidence: 3,
       p_reasoning: "Homepage quick pick",
