@@ -67,6 +67,45 @@ export const adminSocialMediaDelete = createServerFn({ method: "POST" }).middlew
   if (error) return { ok: false, code: "error", message: error.message };
   await audit(db, ctx.userId, "social_media.delete", data.id); return { ok: true };
 });
+
+export interface SocialMediaFixture {
+  id: string; sport: string; competition: string; home: string; away: string; kickoffAt: string;
+}
+
+/** Returns a verified Puntr fixture for the requested Johannesburg calendar day. */
+export const adminSocialMediaDailyFixture = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: unknown) => {
+    const o = obj(input); const day = text(o["day"], 10);
+    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(day)) throw new Error("Invalid calendar day");
+    return { day };
+  })
+  .handler(async ({ data, context }): Promise<Result<{ fixture: SocialMediaFixture | null }>> => {
+    const ctx = context as Ctx; const db = await adminDb(ctx); if (!db) return { ok: false, code: "forbidden" };
+    const start = new Date(data.day + "T00:00:00+02:00");
+    const end = new Date(start.getTime() + 24 * 60 * 60 * 1000);
+    const { data: rows, error } = await db.from("fixtures")
+      .select("id,sport,competition,home,away,kickoff_at,status")
+      .eq("sport", "soccer").eq("status", "scheduled")
+      .gte("kickoff_at", start.toISOString()).lt("kickoff_at", end.toISOString())
+      .order("kickoff_at", { ascending: true }).limit(100);
+    if (error) return { ok: false, code: "error", message: "Could not verify fixtures for this date" };
+    const fixtures = (rows ?? []) as { id: string; sport: string; competition: string; home: string; away: string; kickoff_at: string; status: string }[];
+    const score = (f: typeof fixtures[number]) => {
+      const competition = f.competition.toLowerCase();
+      const teams = (f.home + " " + f.away).toLowerCase();
+      let value = 0;
+      if (/betway|premiership|psl|south african premier/.test(competition)) value += 1000;
+      if (/kaizer chiefs|orlando pirates|mamelodi sundowns/.test(teams)) value += 250;
+      if (/derby|cup final|final/.test(competition + " " + teams)) value += 100;
+      return value;
+    };
+    fixtures.sort((a,b) => score(b)-score(a) || Date.parse(a.kickoff_at)-Date.parse(b.kickoff_at));
+    const selected = fixtures[0];
+    await audit(db, ctx.userId, "social_media.daily_fixture_lookup", data.day, { fixtureId: selected?.id ?? null });
+    return { ok: true, data: { fixture: selected ? { id:selected.id, sport:selected.sport, competition:selected.competition, home:selected.home, away:selected.away, kickoffAt:selected.kickoff_at } : null } };
+  });
+
 export const adminSocialMediaGenerateCaption = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).validator((input: unknown) => {
   const o = obj(input); const platform = String(o["platform"]); if (!(PLATFORMS as readonly string[]).includes(platform)) throw new Error("Invalid platform");
   return { topic: text(o["topic"], 500), platform, tone: typeof o["tone"] === "string" ? o["tone"].slice(0, 80) : "Confident, witty, distinctly South African",
