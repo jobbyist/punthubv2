@@ -58,6 +58,23 @@ export interface ExtractedXg {
   sourceIndex: number | null;
 }
 
+export interface ExtractedTeamPerformance {
+  shotsFor: number | null;
+  shotsAgainst: number | null;
+  shotsOnTargetFor: number | null;
+  shotsOnTargetAgainst: number | null;
+  possession: number | null;
+  bigChancesFor: number | null;
+  bigChancesAgainst: number | null;
+}
+
+export interface ExtractedPerformance {
+  home: ExtractedTeamPerformance;
+  away: ExtractedTeamPerformance;
+  sampleSize: number;
+  sourceIndex: number;
+}
+
 export interface ExtractedTactics {
   homeStyle: string | null;
   awayStyle: string | null;
@@ -70,6 +87,7 @@ export interface ExtractedTactics {
 export interface MatchResearch {
   researchedAt: string | null;
   xg: ExtractedXg | null;
+  performance: ExtractedPerformance | null;
   injuries: ExtractedInjury[];
   lineups: ExtractedLineup[];
   teamNews: ExtractedTeamNews[];
@@ -122,6 +140,7 @@ export interface MatchModelCoverage {
   historical: number;
   opponentStrength: number;
   xg: number;
+  performance: number;
   teamNews: number;
   lineups: number;
   headToHead: number;
@@ -144,6 +163,7 @@ export interface MatchModelV2 {
   away: TeamModelSummary;
   features: {
     xg: ExtractedXg | null;
+    performance: ExtractedPerformance | null;
     injuries: ExtractedInjury[];
     lineups: ExtractedLineup[];
     teamNews: ExtractedTeamNews[];
@@ -305,6 +325,7 @@ function coverageScore(input: {
   home: TeamModelSummary;
   away: TeamModelSummary;
   xg: ExtractedXg | null;
+  performance: ExtractedPerformance | null;
   research: MatchResearch | null;
   h2hPlayed: number;
   consensusCount: number;
@@ -315,6 +336,7 @@ function coverageScore(input: {
   const historical = Math.min(input.home.played, input.away.played, MAX_HISTORY) / MAX_HISTORY * 100;
   const opponentStrength = input.home.strengthIndex !== null && input.away.strengthIndex !== null ? 100 : 0;
   const xg = input.xg && (input.xg.homeSample ?? 0) >= 3 && (input.xg.awaySample ?? 0) >= 3 ? 100 : 0;
+  const performance = input.performance && input.performance.sampleSize >= 3 ? 100 : 0;
   const teamNews = input.research && input.research.teamNews.length > 0 ? 100 : 0;
   const lineups = input.research?.lineups.length
     ? input.research.lineups.length >= 2 && input.research.lineups.every((lineup) => lineup.status === "confirmed") ? 100 : 60
@@ -324,8 +346,8 @@ function coverageScore(input: {
   const puntPicks = input.puntPicksAvailable ? 100 : 0;
   const market = input.market ? 100 : 0;
   const tactics = input.research?.tactics && (input.research.tactics.homeStyle || input.research.tactics.awayStyle) ? 100 : 0;
-  const weights = { historical: 18, opponentStrength: 9, xg: 14, teamNews: 14, lineups: 9, headToHead: 5, consensus: 9, puntPicks: 8, market: 9, tactics: 5 };
-  const parts = { historical, opponentStrength, xg, teamNews, lineups, headToHead, consensus, puntPicks, market, tactics };
+  const weights = { historical: 16, opponentStrength: 8, xg: 13, performance: 8, teamNews: 13, lineups: 8, headToHead: 5, consensus: 8, puntPicks: 8, market: 8, tactics: 5 };
+  const parts = { historical, opponentStrength, xg, performance, teamNews, lineups, headToHead, consensus, puntPicks, market, tactics };
   const total = Object.entries(parts).reduce((sum, [key, value]) => sum + value * weights[key as keyof typeof weights] / 100, 0);
   return { ...Object.fromEntries(Object.entries(parts).map(([key, value]) => [key, Math.round(value)])), total: Math.round(total) } as MatchModelCoverage;
 }
@@ -343,6 +365,7 @@ export function buildMatchModel(input: MatchModelInput): MatchModelV2 | null {
 
   const research = input.research;
   const xg = research?.xg ?? null;
+  const performance = research?.performance ?? null;
   const h2h = h2hSummary(history, input.fixture.home, input.fixture.away);
   const consensus = consensusDistribution(input.consensus);
   const market = marketDistribution(input.polymarketQuotes);
@@ -356,6 +379,14 @@ export function buildMatchModel(input: MatchModelInput): MatchModelV2 | null {
   }
   if (xgAwayAvailable) {
     expectedAway = expectedAway * 0.4 + ((xg.awayFor as number) + (xg.homeAgainst as number)) / 2 * 0.6;
+  }
+  if (performance && performance.sampleSize >= 3) {
+    const homeShotsOnTarget = ((performance.home.shotsOnTargetFor ?? 4) + (performance.away.shotsOnTargetAgainst ?? 4)) / 2;
+    const awayShotsOnTarget = ((performance.away.shotsOnTargetFor ?? 4) + (performance.home.shotsOnTargetAgainst ?? 4)) / 2;
+    const homeBigChances = ((performance.home.bigChancesFor ?? 1) + (performance.away.bigChancesAgainst ?? 1)) / 2;
+    const awayBigChances = ((performance.away.bigChancesFor ?? 1) + (performance.home.bigChancesAgainst ?? 1)) / 2;
+    expectedHome += clamp((homeShotsOnTarget - 4) * 0.025, -0.15, 0.15) + clamp((homeBigChances - 1) * 0.06, -0.12, 0.12);
+    expectedAway += clamp((awayShotsOnTarget - 4) * 0.025, -0.15, 0.15) + clamp((awayBigChances - 1) * 0.06, -0.12, 0.12);
   }
 
   const homeStrength = home.strengthIndex ?? 1;
@@ -422,6 +453,7 @@ export function buildMatchModel(input: MatchModelInput): MatchModelV2 | null {
     home,
     away,
     xg,
+    performance,
     research,
     h2hPlayed: h2h.played,
     consensusCount: input.consensus?.count ?? 0,
@@ -451,6 +483,7 @@ export function buildMatchModel(input: MatchModelInput): MatchModelV2 | null {
     away,
     features: {
       xg,
+      performance,
       injuries,
       lineups: research?.lineups ?? [],
       teamNews: research?.teamNews ?? [],
