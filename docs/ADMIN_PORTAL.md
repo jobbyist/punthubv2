@@ -9,6 +9,7 @@
 | Newsroom | Review queue with check results, edit, publish, back to review, reject, sources and run log; generate (first run: 3 articles); engine settings; project-update feed |
 | Analytics | Members, activity, consented first-party events, top pages and sources, visitors per day |
 | Action log | Every admin change, newest first, append-only |
+| Fantasy Arena | Admin-only project library for the Fantasy Arena 3.0 feature guide, specifications, commercial documents, design references and marketing assets; private storage with five-minute signed download links |
 
 ## Launch gate
 
