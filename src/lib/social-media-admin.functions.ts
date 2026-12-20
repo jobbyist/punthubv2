@@ -45,6 +45,7 @@ export const adminSocialMediaSave = createServerFn({ method: "POST" }).middlewar
   if (status === "scheduled" && (!scheduledAt || !Number.isFinite(Date.parse(scheduledAt)))) throw new Error("A valid schedule time is required");
   return { id: typeof o["id"] === "string" ? uuid(o["id"]) : null, title: text(o["title"], 140), topic: text(o["topic"], 500),
     caption: text(o["caption"], 5000), platform, format, status, scheduledAt, campaign: typeof o["campaign"] === "string" ? o["campaign"].slice(0, 100) : null,
+    creativeUrl: typeof o["creativeUrl"] === "string" && /^https:\/\//.test(o["creativeUrl"]) ? o["creativeUrl"].slice(0, 2000) : null,
     hashtags: Array.isArray(o["hashtags"]) ? o["hashtags"].filter((x): x is string => typeof x === "string").slice(0, 30) : [] };
 }).handler(async ({ data, context }): Promise<Result<{ id: string }>> => {
   const ctx = context as Ctx; const db = await adminDb(ctx); if (!db) return { ok: false, code: "forbidden" };
@@ -88,7 +89,8 @@ export const adminSocialMediaGenerateCaption = createServerFn({ method: "POST" }
   return { ok: false, code: "error", message: last };
 });
 export const adminSocialMediaGenerateCreative = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).validator((input: unknown) => {
-  const o = obj(input); const format = String(o["format"]); if (!(FORMATS as readonly string[]).includes(format)) throw new Error("Invalid format");
+  const o = obj(input); const format = String(o["format"]); const platform = String(o["platform"]);
+  if (!(FORMATS as readonly string[]).includes(format) || !(PLATFORMS as readonly string[]).includes(platform)) throw new Error("Invalid creative options");
   return { title: text(o["title"], 100), topic: text(o["topic"], 500), platform, format };
 }).handler(async ({ data, context }): Promise<Result<{ url: string; width: number; height: number }>> => {
   const ctx = context as Ctx; const db = await adminDb(ctx); if (!db) return { ok: false, code: "forbidden" };
