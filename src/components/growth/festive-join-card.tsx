@@ -16,7 +16,7 @@ import {
   type FestiveCampaign,
   giveawayCopyArgs,
 } from "@/lib/festive-campaign";
-import { joinLeague, leagueErrorKey, leagueInviteUrl, leagueShareText } from "@/lib/leagues-data";
+import { fetchMyLeagues, joinLeague, leagueErrorKey, leagueInviteUrl, leagueShareText } from "@/lib/leagues-data";
 import { getMemberSignals } from "@/lib/member-signals.functions";
 import { whatsappUrl } from "@/lib/referral";
 import { cn } from "@/lib/utils";
@@ -41,9 +41,12 @@ const DISMISS_ID = "festive-join-card";
 export function FestiveJoinCard({
   placement,
   className,
+  showIfJoined = false,
 }: {
   placement: FestiveJoinPlacement;
   className?: string;
+  /** Show the joined confirmation on first-visit welcome surfaces instead of hiding enrolled members. */
+  showIfJoined?: boolean;
 }) {
   const { t, i18n } = useTranslation("leagues");
   const { isSignedIn, loading } = useSession();
@@ -66,7 +69,18 @@ export function FestiveJoinCard({
           isInLeague(c.invite_code),
         ]);
         if (!live) return;
-        if (signals.onBreak || already) return setState("hidden");
+        if (signals.onBreak) return setState("hidden");
+        if (already) {
+          if (!showIfJoined) return setState("hidden");
+          const leagues = await fetchMyLeagues();
+          const joined = leagues.find((league) => league.invite_code === c.invite_code);
+          if (!live) return;
+          if (!joined) return setState("hidden");
+          setCampaign(c);
+          setJoinedId(joined.id);
+          setState("show");
+          return;
+        }
       }
       setCampaign(c);
       setState("show");
@@ -75,7 +89,7 @@ export function FestiveJoinCard({
     return () => {
       live = false;
     };
-  }, [loading, isSignedIn, placement]);
+  }, [loading, isSignedIn, placement, showIfJoined]);
 
   if (state !== "show" || !campaign) return null;
   if (!joinedId && ctx.ready && ctx.isDismissed(DISMISS_ID)) return null;

@@ -10,6 +10,9 @@ export const Route = createFileRoute("/auth/callback")({
   validateSearch: (search: Record<string, unknown>) => ({
     ...(typeof search["code"] === "string" ? { code: search["code"].slice(0, 2048) } : {}),
     ...(typeof search["next"] === "string" ? { next: search["next"].slice(0, 200) } : {}),
+    ...(typeof search["ref"] === "string" && /^[A-Za-z0-9_-]{4,32}$/.test(search["ref"].trim())
+      ? { ref: search["ref"].trim() }
+      : {}),
     ...(typeof search["error_description"] === "string"
       ? { error_description: search["error_description"].slice(0, 240) }
       : {}),
@@ -22,10 +25,11 @@ export const Route = createFileRoute("/auth/callback")({
 
 function AuthCallback() {
   const navigate = useNavigate();
-  const { code, next, error_description: errorDescription } = Route.useSearch();
+  const { code, next, ref, error_description: errorDescription } = Route.useSearch();
   const [error, setError] = useState<string | null>(errorDescription ?? null);
   const started = useRef(false);
   const returnTo = safeNext(next, "/predictions");
+  const referral = ref && ref.length >= 4 ? ref : null;
 
   useEffect(() => {
     if (started.current || errorDescription) return;
@@ -33,13 +37,17 @@ function AuthCallback() {
 
     void (async () => {
       try {
+        if (referral) {
+          const { rememberRef } = await import("@/lib/ref-store");
+          rememberRef(referral);
+        }
         // Exchange the PKCE code when present. Also accept an existing session for
         // providers/configurations that return the session directly in the URL fragment.
         if (!code) {
           const { data: existing, error: existingError } = await supabase.auth.getSession();
           if (existingError) throw existingError;
           if (!existing.session) {
-            await navigate({ to: "/join", search: { next: returnTo }, replace: true });
+            await navigate({ to: "/join", search: { next: returnTo, ...(referral ? { ref: referral } : {}) }, replace: true });
             return;
           }
         } else {
@@ -72,7 +80,7 @@ function AuthCallback() {
         if (profile) {
           await navigate({ to: returnTo as never, replace: true });
         } else {
-          await navigate({ to: "/join", search: { next: returnTo }, replace: true });
+          await navigate({ to: "/join", search: { next: returnTo, ...(referral ? { ref: referral } : {}) }, replace: true });
         }
       } catch (callbackError) {
         console.error("[Puntr] Google OAuth callback failed", callbackError);
@@ -81,7 +89,7 @@ function AuthCallback() {
         );
       }
     })();
-  }, [code, errorDescription, navigate, returnTo]);
+  }, [code, errorDescription, navigate, returnTo, referral]);
 
   return (
     <AccountPage>
