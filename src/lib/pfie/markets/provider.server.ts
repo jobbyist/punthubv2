@@ -3,7 +3,11 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
 import { isPolymarketCompetitionEligible } from "./competition";
-import { evaluatePolymarketEligibility, POLYMARKET_ELIGIBILITY_THRESHOLDS } from "./eligibility";
+import {
+  evaluatePolymarketEligibility,
+  probabilityToDecimalEquivalent,
+  POLYMARKET_ELIGIBILITY_THRESHOLDS,
+} from "./eligibility";
 import { OddsProviderRegistry } from "./provider";
 import type {
   OddsFixtureRef,
@@ -154,7 +158,7 @@ export class PolymarketOddsProvider implements OddsProvider {
         liquidity: number(observation["liquidity"]),
       });
       const probability = eligibility.selectedPrice;
-      const decimalEquivalent = probability ? Number((1 / probability).toFixed(4)) : null;
+      const decimalEquivalent = probability ? probabilityToDecimalEquivalent(probability) : null;
       if (
         !fixture ||
         observation["is_eligible"] !== true ||
