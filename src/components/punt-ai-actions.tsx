@@ -154,7 +154,7 @@ export function PuntAiActions({
             </button>
           );
         })}
-        {canChallenge && (
+        {canChallenge && match && (
           <ChallengeDialog
             fixtures={[{
               id: match.id,
