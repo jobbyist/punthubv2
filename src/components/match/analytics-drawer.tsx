@@ -32,9 +32,9 @@ import {
 } from "@/lib/match/form";
 import { matchModel, type MatchModel } from "@/lib/match/model";
 import type { PuntAiMatch } from "@/lib/punt-ai-events";
+import type { PolymarketComparison } from "@/components/intel/polymarket-odds";
 import { fetchPicksForFixture, type PickRow } from "@/lib/pick-data";
 import { fetchPolymarketComparison } from "@/lib/pfie/markets/quotes.functions";
-import type { PolymarketComparison } from "@/components/intel/polymarket-odds";
 
 export function puntAiMatchOf(f: DrawerFixture): PuntAiMatch {
   return {
