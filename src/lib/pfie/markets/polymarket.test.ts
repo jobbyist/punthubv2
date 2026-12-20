@@ -57,8 +57,8 @@ describe("Polymarket Gamma and CLOB adapter", () => {
   });
 
   it("retains Gamma parent identity and excludes child event collections", () => {
-    const child = parseGammaEvent({ ...gammaEvent(), parentEventId: "parent-event" })!;
-    expect(child.parentEventId).toBe("parent-event");
+    const child = parseGammaEvent({ ...gammaEvent(), parentEventId: 1593243 })!;
+    expect(child.parentEventId).toBe("1593243");
     expect(matchGammaEventToFixture(child, [fixture])).toBeNull();
   });
 

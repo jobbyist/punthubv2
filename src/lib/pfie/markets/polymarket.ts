@@ -137,7 +137,11 @@ export function parseGammaEvent(value: unknown): GammaEvent | null {
     id,
     slug: text(raw["slug"]),
     title,
-    parentEventId: text(raw["parentEventId"]),
+    parentEventId: typeof raw["parentEventId"] === "string"
+      ? text(raw["parentEventId"])
+      : typeof raw["parentEventId"] === "number" && Number.isFinite(raw["parentEventId"])
+        ? String(raw["parentEventId"])
+        : null,
     startsAt:
       markets.map((market) => isoTimestamp(market["gameStartTime"])).find((value) => value !== null) ??
       isoTimestamp(raw["gameStartTime"]) ??
