@@ -19,7 +19,7 @@ export function ReferralInviteHero({
         VIP REFERRAL INVITATION APPLIED
       </div>
       <h2 className="mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">
-        "You have been invited to join the Festive League"
+        You have been invited to join the Festive League
       </h2>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
         Join South Africa's premier sports intelligence and prediction community. Lock in your predictions, prove your sports knowledge on an unalterable record, and climb the leaderboards.
