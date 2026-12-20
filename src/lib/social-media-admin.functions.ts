@@ -145,6 +145,12 @@ export const adminSocialMediaGenerateCreative = createServerFn({ method: "POST" 
   const ctx = context as Ctx; const db = await adminDb(ctx); if (!db) return { ok: false, code: "forbidden" };
   const dimensions = data.format === "story" || data.format === "portrait" ? [1080, 1350] : data.format === "landscape" ? [1200, 675] : [1080, 1080];
   const [width, height] = dimensions;
+  let fixture: { id: string; sport: string; competition: string; home: string; away: string; kickoff_at: string } | null = null;
+  if (data.fixtureId) {
+    const { data: current } = await db.from("fixtures").select("id,sport,competition,home,away,kickoff_at,status").eq("id", data.fixtureId).maybeSingle();
+    if (!current || current.status !== "scheduled" || Date.parse(current.kickoff_at) <= Date.now()) return { ok: false, code: "invalid", message: "The selected fixture is no longer upcoming. Refresh the fixture before creating the creative." };
+    fixture = current;
+  }
   const { coverAssets } = await import("@/lib/newsroom-cover-assets.server");
   const assets = coverAssets();
   const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
