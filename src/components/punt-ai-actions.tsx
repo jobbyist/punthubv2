@@ -156,13 +156,15 @@ export function PuntAiActions({
         })}
         {canChallenge && match && (
           <ChallengeDialog
-            fixtures={[{
-              id: match.id,
-              home: match.home,
-              away: match.away,
-              competition: match.competition,
-              kickoff_at: match.kickoffAt,
-            }]}
+            fixtures={[
+              {
+                id: match.id,
+                home: match.home,
+                away: match.away,
+                competition: match.competition,
+                kickoff_at: match.kickoffAt,
+              },
+            ]}
             trigger={
               <button
                 type="button"

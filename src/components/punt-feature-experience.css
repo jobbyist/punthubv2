@@ -1,60 +1,92 @@
 /* Shared PUNT AI / PuntPicks visual language. Scoped to feature surfaces; no global component overrides. */
 .punt-ai-experience .punt-ai-header {
-  box-shadow: 0 12px 34px -24px rgba(0, 220, 110, .55);
+  box-shadow: 0 12px 34px -24px rgba(0, 220, 110, 0.55);
 }
 .punt-ai-experience .punt-ai-transcript {
-  background: radial-gradient(ellipse at 92% 0%, rgba(0, 220, 110, .075), transparent 38%), hsl(var(--muted) / .38);
-  scrollbar-color: hsl(var(--primary) / .35) transparent;
+  background:
+    radial-gradient(ellipse at 92% 0%, rgba(0, 220, 110, 0.075), transparent 38%),
+    hsl(var(--muted) / 0.38);
+  scrollbar-color: hsl(var(--primary) / 0.35) transparent;
 }
 .punt-ai-experience .punt-ai-composer {
   border-radius: 1rem;
   border-color: hsl(var(--border));
   background: hsl(var(--card));
-  box-shadow: 0 12px 34px -28px rgba(0, 220, 110, .6);
-  transition: border-color .2s ease, box-shadow .2s ease;
+  box-shadow: 0 12px 34px -28px rgba(0, 220, 110, 0.6);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 .punt-ai-experience .punt-ai-composer:focus-within {
-  border-color: hsl(var(--primary) / .75);
-  box-shadow: 0 0 0 3px hsl(var(--primary) / .1), 0 12px 34px -24px rgba(0, 220, 110, .55);
+  border-color: hsl(var(--primary) / 0.75);
+  box-shadow:
+    0 0 0 3px hsl(var(--primary) / 0.1),
+    0 12px 34px -24px rgba(0, 220, 110, 0.55);
 }
-.punt-ai-experience .punt-ai-composer button { border-radius: .75rem; }
-.punt-ai-experience button:focus-visible, .puntpicks-experience button:focus-visible,
-.puntpicks-experience a:focus-visible, .puntpicks-experience input:focus-visible {
+.punt-ai-experience .punt-ai-composer button {
+  border-radius: 0.75rem;
+}
+.punt-ai-experience button:focus-visible,
+.puntpicks-experience button:focus-visible,
+.puntpicks-experience a:focus-visible,
+.puntpicks-experience input:focus-visible {
   outline: 2px solid hsl(var(--primary));
   outline-offset: 3px;
 }
 .puntpicks-experience {
-  --punt-feature-glow: hsl(var(--primary) / .12);
+  --punt-feature-glow: hsl(var(--primary) / 0.12);
 }
 .puntpicks-experience [class*="rounded-"][class*="border"] {
-  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 .puntpicks-experience [class*="rounded-"][class*="border"]:hover {
-  border-color: hsl(var(--primary) / .42);
-  box-shadow: 0 16px 38px -30px rgba(0, 220, 110, .5);
+  border-color: hsl(var(--primary) / 0.42);
+  box-shadow: 0 16px 38px -30px rgba(0, 220, 110, 0.5);
 }
-.puntpicks-experience input { border-radius: .75rem; }
+.puntpicks-experience input {
+  border-radius: 0.75rem;
+}
 .punt-ai-notch-launcher {
-  filter: drop-shadow(0 10px 24px rgba(0, 220, 110, .22));
+  filter: drop-shadow(0 10px 24px rgba(0, 220, 110, 0.22));
 }
 @media (prefers-reduced-motion: reduce) {
-  .puntpicks-experience [class*="rounded-"][class*="border"] { transition: none; }
+  .puntpicks-experience [class*="rounded-"][class*="border"] {
+    transition: none;
+  }
 }
-.punt-ai-promo-card, .puntpicks-promo-card {
+.punt-ai-promo-card,
+.puntpicks-promo-card {
   isolation: isolate;
-  box-shadow: 0 18px 55px -38px rgba(0, 220, 110, .48);
+  box-shadow: 0 18px 55px -38px rgba(0, 220, 110, 0.48);
 }
-.punt-ai-promo-card:hover, .puntpicks-promo-card:hover {
-  border-color: hsl(var(--primary) / .5);
-  box-shadow: 0 22px 60px -34px rgba(0, 220, 110, .55);
+.punt-ai-promo-card:hover,
+.puntpicks-promo-card:hover {
+  border-color: hsl(var(--primary) / 0.5);
+  box-shadow: 0 22px 60px -34px rgba(0, 220, 110, 0.55);
 }
 
 /* Mobile Safari: keep form controls at the no-zoom threshold and suppress gesture zoom. */
-.punt-ai-experience, .punt-ai-experience * { -webkit-text-size-adjust: 100%; }
-.punt-ai-experience { touch-action: manipulation; }
+.punt-ai-experience,
+.punt-ai-experience * {
+  -webkit-text-size-adjust: 100%;
+}
+.punt-ai-experience {
+  touch-action: manipulation;
+}
 @media (max-width: 767px) {
   .punt-ai-experience .punt-ai-composer textarea,
-  .punt-ai-experience .punt-ai-composer input { font-size: 16px !important; touch-action: manipulation; }
+  .punt-ai-experience .punt-ai-composer input {
+    font-size: 16px !important;
+    touch-action: manipulation;
+  }
 }
-.punt-ai-experience .punt-ai-tactical-chips { scroll-snap-type: x mandatory; scrollbar-width: none; }
-.punt-ai-experience .punt-ai-tactical-chips::-webkit-scrollbar { display: none; }
+.punt-ai-experience .punt-ai-tactical-chips {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.punt-ai-experience .punt-ai-tactical-chips::-webkit-scrollbar {
+  display: none;
+}
