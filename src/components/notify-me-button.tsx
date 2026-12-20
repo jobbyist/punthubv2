@@ -14,7 +14,15 @@ import { enablePushNotifications, supportsWebPush } from "@/lib/push-notificatio
 const db = () => supabase as unknown as SupabaseClient;
 
 /** Guests are invited to join; members can ask to be told when the feature is released. */
-export function NotifyMeButton({ feature }: { feature: "fantasy_arena" }) {
+export function NotifyMeButton({
+  feature,
+  ctaLabel,
+  doneLabel,
+}: {
+  feature: "fantasy_arena";
+  ctaLabel?: string;
+  doneLabel?: string;
+}) {
   const { t } = useTranslation("common");
   const { profile } = useSession();
   const [asked, setAsked] = useState(false);
@@ -70,7 +78,7 @@ export function NotifyMeButton({ feature }: { feature: "fantasy_arena" }) {
       ) : (
         <BellRing className="mr-2 size-4" aria-hidden />
       )}
-      {asked ? t("notifyMe.done") : t("notifyMe.cta")}
+      {asked ? (doneLabel ?? t("notifyMe.done")) : (ctaLabel ?? t("notifyMe.cta"))}
     </Button>
   );
 }
