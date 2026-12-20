@@ -38,7 +38,7 @@ The initial home adjustment is 1.06. The fixed coefficients are versioned code, 
 
 The confidence score is **evidence strength, not the probability of winning**. It combines 65% feature coverage and 35% separation between the highest and second-highest outcome probabilities, with additional penalties for stale result/research data.
 
-Coverage components are Results (18%), Opponent strength (9%), xG (14%), Team news (14%), Line-ups (9%), H2H (5%), Consented consensus (9%), PuntPicks research (8%), Market (9%) and Tactics (5%). Missing features reduce coverage; the model does not fabricate them to raise the score.
+Coverage components are Results (16%), Opponent strength (8%), xG (13%), Performance metrics (8%), Team news (13%), Line-ups (8%), H2H (5%), Consented consensus (8%), PuntPicks research (8%), Market (8%) and Tactics (5%). Missing features reduce coverage; the model does not fabricate them to raise the score.
 
 ## Ingestion and storage
 
