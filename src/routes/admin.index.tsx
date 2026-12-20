@@ -234,7 +234,9 @@ function Admin() {
                                     ? "Internal documents"
                                     : key === "responsiblePlay"
                                       ? "Responsible Play"
-                                      : t(`tabs.${key}`)}
+                                      : key === "socialMedia"
+                                        ? "Social Media"
+                                        : t(`tabs.${key}`)}
                                 {key === "puntAi" && <PuntAiMark className="ml-auto size-4" />}
                               </TabsTrigger>
                             ))}
