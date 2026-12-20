@@ -1,8 +1,15 @@
 import { describe, expect, it } from "vitest";
 
-import { documentMime, safeDocumentName, zipEntries } from "./internal-documents";
+import { documentMime, FANTASY_ARENA_DOCUMENT_CATEGORIES, safeDocumentName, zipEntries } from "./internal-documents";
 
 describe("internal documents", () => {
+  it("defines unique Fantasy Arena project-library categories", () => {
+    const ids = FANTASY_ARENA_DOCUMENT_CATEGORIES.map((category) => category.id);
+    expect(ids).toContain("feature-guide");
+    expect(ids).toContain("design");
+    expect(ids).toContain("marketing");
+    expect(new Set(ids).size).toBe(ids.length);
+  });
   it("derives the storage type from the extension", () => {
     expect(documentMime("Plan.MD")).toBe("text/markdown");
     expect(documentMime("run.exe")).toBeNull();

@@ -1,3 +1,14 @@
+/** Dedicated categories for Fantasy Arena 3.0 source material. Stored under fantasy-arena/<category>. */
+export const FANTASY_ARENA_DOCUMENT_CATEGORIES = [
+  { id: "feature-guide", label: "Feature guide & product requirements" },
+  { id: "product-specs", label: "Product specifications" },
+  { id: "design", label: "Design references & UI mock-ups" },
+  { id: "marketing", label: "Marketing & launch creatives" },
+  { id: "commercial", label: "Commercial & partnerships" },
+  { id: "technical", label: "Technical documentation" },
+  { id: "other", label: "Other project files" },
+] as const;
+
 /** Folders in the private internal documents bucket, in the order the admin tab shows them. */
 export const DOCUMENT_FOLDERS = [
   { id: "partner-pack", label: "Send to partners", note: "Approved for sharing with operators." },
