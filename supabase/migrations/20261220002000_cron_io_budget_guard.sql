@@ -2,7 +2,7 @@
 -- avoidable backstop polling and bounding pg_cron execution-history growth.
 --
 -- PuntPicks is also nudged directly when work is queued, so the cron job is a
--- recovery backstop. Personalised push deliveries are queued and tolerate a
+-- recovery backstop. Logs show the existing backstop is already running about every two minutes. Personalised push deliveries are queued and tolerate a
 -- three-minute drain interval during database recovery.
 
 do $$
@@ -31,8 +31,8 @@ begin
   -- Reduce 1,440 daily invocations to 480.
   perform cron.alter_job(v_push_ids[1], schedule := '*/3 * * * *');
 
-  -- Reduce 1,440 daily invocations to 720. Immediate app nudges remain active.
-  perform cron.alter_job(v_puntpicks_ids[1], schedule := '1-59/2 * * * *');
+  -- Reduce the backstop to 480 daily invocations. Immediate app nudges remain active.
+  perform cron.alter_job(v_puntpicks_ids[1], schedule := '*/3 * * * *');
 end
 $$;
 
