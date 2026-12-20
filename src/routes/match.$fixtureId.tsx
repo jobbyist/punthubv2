@@ -18,9 +18,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import { PickCard } from "@/components/pick-card";
 import { PickForm } from "@/components/pick-form";
 import { MatchScoreBox } from "@/components/leagues/match-score-box";
-import { PuntPicksPrompt } from "@/components/puntpicks/puntpicks-prompt";
 import { getPuntPicksAssisted } from "@/lib/puntpicks.functions";
-import { BuilderPrompt } from "@/components/slips/builder-prompt";
 import { FirstPickCoach } from "@/components/first-pick-coach";
 import { FestiveJoinCard } from "@/components/growth/festive-join-card";
 import { MatchDuels } from "@/components/duels/match-duels";
@@ -330,7 +328,30 @@ function Match() {
         rows={rows}
       />
 
-      <div className="mt-8 space-y-8">
+      <nav
+        aria-label="Match sections"
+        className="sticky top-0 z-30 -mx-1 mt-4 flex gap-2 overflow-x-auto rounded-xl border border-border bg-background/95 p-2 shadow-sm backdrop-blur sm:mx-0"
+      >
+        <a
+          href="#match-picker"
+          className="shrink-0 rounded-lg bg-primary px-4 py-2 text-xs font-extrabold text-primary-foreground"
+        >
+          Make a pick
+        </a>
+        <a
+          href="#match-community"
+          className="shrink-0 rounded-lg px-3 py-2 text-xs font-semibold text-muted-foreground hover:bg-muted"
+        >
+          Community
+        </a>
+        <a
+          href="#match-details"
+          className="shrink-0 rounded-lg px-3 py-2 text-xs font-semibold text-muted-foreground hover:bg-muted"
+        >
+          Match info
+        </a>
+      </nav>
+      <div className="mt-5 space-y-6">
         <MatchDuels
           fixture={fixture}
           open={
@@ -338,7 +359,24 @@ function Match() {
             Date.parse(fixture.kickoff_at) > Date.now() + 5 * 60_000
           }
         />
-        <FestiveJoinCard placement="match" className="mb-4" />
+        <section
+          aria-label="Make your match prediction"
+          className="scroll-mt-24 rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/5 via-background to-background p-2 sm:p-3"
+        >
+          <div className="mb-2 flex items-center justify-between gap-3 px-2 pt-2">
+            <div>
+              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">
+                YOUR CALL
+              </p>
+              <h2 className="text-lg font-black">Make your pick</h2>
+            </div>
+            <span className="rounded-full bg-primary/10 px-3 py-1 text-[10px] font-bold text-primary">
+              LOCKS AT KICK-OFF
+            </span>
+          </div>
+          <PickForm fixture={fixture} onPosted={() => void load()} />
+        </section>
+        <FestiveJoinCard placement="match" className="mb-2" />
         <FirstPickCoach
           open={fixture.status === "scheduled" && Date.parse(fixture.kickoff_at) > Date.now()}
         />
@@ -351,24 +389,19 @@ function Match() {
         {fixture.sport === "soccer" && fixture.competition !== PSL_NAME && (
           <MatchWriteupCard fixtureId={fixture.id} />
         )}
-        {fixture.sport === "soccer" &&
-          fixture.status === "scheduled" &&
-          Date.parse(fixture.kickoff_at) > Date.now() && (
-            <PuntPicksPrompt placement="match" fixtureId={fixture.id} />
-          )}
-        <PickForm fixture={fixture} onPosted={() => void load()} />
         <MatchScoreBox fixture={fixture} />
-        {fixture.sport === "soccer" &&
-          fixture.status === "scheduled" &&
-          Date.parse(fixture.kickoff_at) > Date.now() && (
-            <BuilderPrompt placement="match" fixtureId={fixture.id} />
-          )}
         <SlipConverterNudge source="match_room" />
         <DiscoverCta placement="match_room" />
 
-        {picks && <CrowdSplit picks={picks} teams={teams} />}
+        <section
+          id="match-community"
+          className="scroll-mt-24 space-y-4"
+          aria-label="Community picks"
+        >
+          {picks && <CrowdSplit picks={picks} teams={teams} />}
+        </section>
 
-        <section aria-labelledby="picks-title">
+        <section id="match-details" className="scroll-mt-24" aria-labelledby="picks-title">
           <h2 id="picks-title" className="mb-3 text-lg">
             {t("picks.title")}
           </h2>
@@ -390,6 +423,19 @@ function Match() {
         </section>
         <AffiliateBanner label="match-detail" />
       </div>
+      {fixture.status === "scheduled" && Date.parse(fixture.kickoff_at) > Date.now() && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_-18px_rgba(0,0,0,0.45)] backdrop-blur sm:hidden">
+          <a
+            href="#match-picker"
+            className="flex min-h-12 w-full items-center justify-center rounded-xl bg-primary px-5 text-sm font-black text-primary-foreground shadow-lg shadow-primary/20"
+          >
+            Make your pick{" "}
+            <span aria-hidden="true" className="ml-2">
+              ↑
+            </span>
+          </a>
+        </div>
+      )}
     </AppShell>
   );
 }
