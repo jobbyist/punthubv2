@@ -86,7 +86,6 @@ export function SiteFooter() {
   const { isSignedIn } = useSession();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const { t: tc } = useTranslation("common");
-  const { t: tComp } = useTranslation("competitions");
   const [currentDateTime, setCurrentDateTime] = useState<string>("");
 
   useEffect(() => {
