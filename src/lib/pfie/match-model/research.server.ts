@@ -302,7 +302,7 @@ Rules:
 - Classify a player as key_starter or starter only if the source explicitly describes that role. Otherwise use unknown.
 - An explicit tactical edge may be returned only when a source directly states the matchup advantage; otherwise use unknown.
 - Do not extract betting odds, tips, stake advice, or predictions.
-- Return empty arrays and omit xg/tactics when evidence is absent.`;
+- Return empty arrays and null for xg, performance or tactics when evidence is absent.`;
 
   try {
     const claim = await createQuotaClaim("pfie:match-model-extract");
