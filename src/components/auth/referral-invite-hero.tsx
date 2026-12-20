@@ -4,7 +4,6 @@ import type { ReferralPreview } from "@/lib/referral-preview.functions";
 
 export function ReferralInviteHero({
   code,
-  preview,
 }: {
   code: string;
   preview: ReferralPreview | null;
