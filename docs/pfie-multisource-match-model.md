@@ -42,11 +42,11 @@ Coverage components are Results (18%), Opponent strength (9%), xG (14%), Team ne
 
 ## Ingestion and storage
 
-- Vercel Cron: `GET /api/cron/pfie-match-model-ingest`, every 30 minutes.
+- Vercel Cron: `GET /api/cron/pfie-match-model-ingest`, hourly.
 - Protected by `CRON_SECRET`.
 - Disabled unless `PFIE_MATCH_MODEL_ENABLED=true`.
 - Processes scheduled football fixtures in the next seven days, up to 40 per run.
-- Reuses unchanged write-up extraction results; at most eight new write-up extractions are attempted per run.
+- Reuses unchanged write-up extraction results; at most two new write-up extractions are attempted per run.
 - The model stores versioned feature snapshots, evidence provenance, predictions, run metadata and an evaluation ledger in service-role-only PFIE tables.
 - The Match Card reads the latest versioned prediction through an authenticated server function. Raw picks and write-up text are not returned to the client.
 
