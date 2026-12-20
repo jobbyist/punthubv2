@@ -3,6 +3,7 @@ import { ArrowUpRight, CircleDot, ShieldCheck, Swords, Trophy, Users } from "luc
 import { useTranslation } from "react-i18next";
 
 import { AppShell } from "@/components/layout/app-shell";
+import { FantasyLeagueEntry } from "@/components/fantasy-arena/fantasy-league-entry";
 import { RequireMember } from "@/components/account-gate";
 import { FeatureHero } from "@/components/feature/feature-hero";
 import { FeatureLogo } from "@/components/feature/feature-logo";
@@ -69,6 +70,8 @@ function FantasyArenaPage() {
             />
 
             <p className="-mt-5 text-xs leading-5 text-muted-foreground">{t("hero.note")}</p>
+
+            <FantasyLeagueEntry />
 
             <section aria-labelledby="fantasy-sports-title">
               <div className="mb-4 flex items-end justify-between gap-3">
