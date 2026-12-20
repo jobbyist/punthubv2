@@ -1158,3 +1158,11 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - Phase 1 (feat/polymarket-match-card-ui): redesign the existing match intelligence sheet's PUNTR MODEL section with a Polymarket 1X2 comparison panel, decimal-equivalent price and implied-probability columns, source logo/attribution, explicit unavailable/stale/illiquid states, and an owner-only illustrative preview mode. PSL / Betway Premiership is excluded from Polymarket.
 - The UI is presentation-only in this phase. No live Polymarket feed, market prices, database schema, learning capture or production behaviour is enabled. Illustrative sample values are shown only when polymarketPreview=1 or the #polymarket-preview hash is explicitly supplied, and are labelled as non-live sample data.
 - Phase 1 is subject to owner review of its Vercel Preview before merge. Later phases cover canonical market data and the OddsProvider abstraction, Gamma/CLOB ingestion, inference and governed calibration, and observability/fallbacks. No production migration or deployment without separate approval.
+
+## 20 December 2026: Phase 2 — PFIE Polymarket canonical data model (owner approved to proceed after Phase 1 merge)
+
+- Phase 1 Match Card UI PR #803 merged to main (squash merge commit b8f134d7a91c4000c0cd80f5211d7d50f4f2873e).
+- Phase 2 branch: feat/pfie-polymarket-data-model. Adds a disabled-by-default provider rights registry and separate PFIE event, market, binary outcome, order-book observation and sync-run tables. The migration is a review artifact only; it is not applied to live Supabase.
+- public.market_odds remains exclusively for approved bookmaker reference prices. Polymarket is kept in a separate source class and cannot enter bookmaker odds verification or pick settlement.
+- Adds the OddsProvider contract, explicit football competition allowlist, PSL exclusion at application and database layers, TypeScript contracts and Python TypedDict mirror for offline validation tooling.
+- The provider remains disabled pending documented collection, storage, display, attribution, retention and redistribution rights approval. No live feed or user-data collection is enabled in this phase.

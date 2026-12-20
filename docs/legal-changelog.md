@@ -1,3 +1,10 @@
+## 20 December 2026: Polymarket PFIE schema prepared, provider disabled (Phase 2; no live data collection)
+
+- **What changed:** a disabled-by-default provider registry and server-only schema are prepared for Polymarket event discovery, binary markets, outcome asset IDs, order-book observations and sync-run audit. The schema is separate from the bookmaker reference-odds store. No API requests, market observations, member data or private account data are collected or stored by this release.
+- **Rights gate:** the Polymarket provider cannot be enabled until collection, storage, display, attribution, retention and redistribution rights have been documented and approved. The current migration is not applied to the live database.
+- **Pages:** /terms, /privacy, /cookies, /refunds and /affiliate-disclosure are unchanged; no notice_versions row is added because the provider is disabled and no new member data or processing is introduced.
+- **Before Phase 3 activation:** update applicable legal copy and notice_versions, with any uncertainty marked [attorney review], before enabling ingestion or displaying live market data.
+
 ## 19 December 2026: league-invite sign-ups join that league; Festive League landing copy; Google button hidden in in-app browsers (no page changes) `[attorney review]`
 
 - **What changed (owner, 19 Dec 2026, before the Meta Ads Festive League test; Platform Updates "Meta Ads onboarding fixes"):** (1) A visitor who taps "Sign up free to play/join" on a league invite page (`/l/CODE`) is joined to that league once their account exists, then goes to the Matchday Hub. The favourites and plan steps are skipped for them (they stay on the free plan; favourites can be added later on the account page). If the join fails, the normal steps follow. (2) The public Festive League invite page explains Puntr (free, 18+, nothing to stake, picks lock at kick-off and settle automatically) and hides its member count below 25. (3) Inside the Facebook, Instagram, Messenger, TikTok and Snapchat in-app browsers the Google sign-in button is replaced by a note to use email, because Google blocks sign-in there.
