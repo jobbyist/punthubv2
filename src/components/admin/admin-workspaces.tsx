@@ -1,4 +1,6 @@
 import { Link } from "@tanstack/react-router";
+import type { LucideIcon } from "lucide-react";
+import { getAdminLegacyRoute } from "@/lib/admin-navigation";
 import { ArrowUpRight, BarChart3, UsersRound, Megaphone, Trophy, BrainCircuit, Gamepad2, Network, ShieldCheck } from "lucide-react";
 
 import { AdminWorkspaceFrame } from "@/components/admin/admin-workspace-frame";
@@ -56,7 +58,7 @@ function QuickLink({
   to: "/admin/members" | "/admin/growth" | "/admin/football" | "/admin/punt-ai" | "/admin/product" | "/admin/platform" | "/admin/security";
   title: string;
   description: string;
-  icon: typeof BarChart3;
+  icon: LucideIcon;
 }) {
   return (
     <Link
