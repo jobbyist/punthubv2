@@ -1,5 +1,6 @@
 import { BuilderPrompt } from "@/components/slips/builder-prompt";
 import { PslHubBanner } from "@/components/competitions/psl-hub-banner";
+import { PslScoreboardEntry } from "@/components/leagues/psl-scoreboard-entry";
 import { RequireAuth } from "@/components/require-auth";
 import { FestiveJoinCard } from "@/components/growth/festive-join-card";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
@@ -320,7 +321,8 @@ function Fixtures() {
       <PageHeading art="pitch" title={t("title")} subtitle={t("subtitle")} />
 
       <FestiveJoinCard placement="fixtures" className="mb-6" />
-      <PslHubBanner placement="fixtures" className="mb-6" />
+      <PslHubBanner placement="fixtures" className="mb-3" />
+      <PslScoreboardEntry placement="fixtures" className="mb-6" />
 
       <div className="mb-6 flex flex-wrap items-center gap-2 text-xs">
         <span className="rounded-full bg-ink px-3 py-1.5 font-semibold text-ink-foreground tnum">
