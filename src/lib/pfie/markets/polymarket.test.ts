@@ -47,6 +47,55 @@ describe("Polymarket Gamma and CLOB adapter", () => {
     expect(matchGammaEventToFixture(event, [fixture, { ...fixture, id: "fixture-2" }])).toBeNull();
   });
 
+  it("parses Gamma markets supplied as a JSON-encoded string", () => {
+    const parsed = parseGammaEvent({
+      ...gammaEvent(),
+      markets: JSON.stringify([{
+        id: "market-json",
+        conditionId: "condition-json",
+        question: "Will Arsenal win?",
+        clobTokenIds: '["yes-json","no-json"]',
+        outcomes: '["Yes","No"]',
+        active: true,
+        acceptingOrders: true,
+        enableOrderBook: true,
+      }]),
+    })!;
+    const [market] = parseGammaMarkets(parsed, fixture);
+    expect(market?.marketVersion).toBe("v1");
+    expect(market?.outcomes[0]?.assetId).toBe("yes-json");
+  });
+
+  it("infers v1 only when CTF token IDs are present and v2 only when position IDs are present", () => {
+    const event = parseGammaEvent(gammaEvent([
+      {
+        id: "market-v1-no-version",
+        conditionId: "condition-v1-no-version",
+        question: "Will Arsenal win?",
+        outcomes: '["Yes","No"]',
+        clobTokenIds: '["yes-v1","no-v1"]',
+      },
+      {
+        id: "market-v2-no-version",
+        conditionId: "condition-v2-no-version",
+        question: "Will Chelsea win?",
+        outcomes: '["Yes","No"]',
+        positionIds: '["yes-v2","no-v2"]',
+      },
+      {
+        id: "market-ambiguous-no-version",
+        conditionId: "condition-ambiguous",
+        question: "Will Arsenal win?",
+        outcomes: '["Yes","No"]',
+        clobTokenIds: '["yes","no"]',
+        positionIds: '["yes-position","no-position"]',
+      },
+    ]))!;
+    const markets = parseGammaMarkets(event, fixture);
+    expect(markets.map((market) => market.marketVersion)).toEqual(["v1", "v2"]);
+    expect(markets[1]?.outcomes[0]?.assetIdKind).toBe("position_id");
+  });
+
   it("maps a v1 YES/NO match-result market using token IDs", () => {
     const event = parseGammaEvent(gammaEvent([{
       id: "market-1",
@@ -164,6 +213,8 @@ describe("Polymarket Gamma and CLOB adapter", () => {
     const fetcher = vi.fn(async (input: RequestInfo | URL) => {
       const url = new URL(String(input));
       const offset = Number(url.searchParams.get("offset"));
+      expect(url.searchParams.get("tag_slug")).toBe("soccer");
+      expect(url.searchParams.has("start_date_min")).toBe(false);
       return new Response(JSON.stringify(offset === 0 ? [gammaEvent()] : []), { status: 200 });
     });
     const events = await discoverGammaEvents({
