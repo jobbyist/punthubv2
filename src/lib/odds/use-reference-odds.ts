@@ -16,6 +16,7 @@ export function useReferenceOdds(fixtureId: string | null, enabled: boolean) {
       setQuotes({});
       return;
     }
+    setQuotes({});
     let cancelled = false;
     void supabase.rpc("reference_odds", { p_fixture_ids: [fixtureId] }).then(({ data, error }) => {
       if (cancelled) return;
