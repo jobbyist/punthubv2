@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { CrowdSplit } from "@/components/crowd-split";
 import { Blurred } from "@/components/intel/guest-gate";
 import { IntelPanel } from "@/components/intel/intel-panel";
+import type { PolymarketComparison } from "@/components/intel/polymarket-odds";
 import { useSession } from "@/components/session";
 import { AskPuntAi } from "@/components/match/ask-punt-ai";
 import { CompetitionBadge } from "@/components/match/competition-badge";
@@ -78,6 +79,8 @@ export function AnalyticsDrawer({
   const [failed, setFailed] = useState(false);
   const { isSignedIn } = useSession();
   const [model, setModel] = useState<MatchModel | null | undefined>(undefined);
+  const [polymarketComparison, setPolymarketComparison] = useState<PolymarketComparison | null>(null);
+  const [polymarketLoading, setPolymarketLoading] = useState(false);
   const modelled = fixture.sport === "soccer" && fixture.status === "scheduled";
 
   useEffect(() => {
@@ -91,6 +94,39 @@ export function AnalyticsDrawer({
       live = false;
     };
   }, [open, modelled, isSignedIn, fixture.home, fixture.away, fixture.kickoff_at]);
+
+  useEffect(() => {
+    setPolymarketComparison(null);
+    if (!open || !modelled) {
+      setPolymarketLoading(false);
+      return;
+    }
+    let live = true;
+    setPolymarketLoading(true);
+    fetch(`/api/polymarket/${encodeURIComponent(fixture.id)}`, {
+      headers: { accept: "application/json" },
+    })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`Polymarket comparison returned ${response.status}`);
+        return (await response.json()) as PolymarketComparison;
+      })
+      .then((comparison) => {
+        if (live) setPolymarketComparison(comparison);
+      })
+      .catch((error: unknown) => {
+        console.warn("drawer Polymarket comparison unavailable", error);
+        if (live) {
+          setPolymarketComparison({
+            status: "unavailable",
+            outcomes: { home: null, draw: null, away: null },
+          });
+        }
+      })
+      .finally(() => live && setPolymarketLoading(false));
+    return () => {
+      live = false;
+    };
+  }, [open, modelled, fixture.id]);
 
   useEffect(() => {
     if (!open) return;
@@ -260,6 +296,14 @@ export function AnalyticsDrawer({
                   model={model}
                   teams={{ home: fixture.home, away: fixture.away }}
                   competition={fixture.competition}
+                  polymarketComparison={
+                    polymarketLoading
+                      ? {
+                          status: "loading",
+                          outcomes: { home: null, draw: null, away: null },
+                        }
+                      : polymarketComparison
+                  }
                 />
               </Blurred>
             </section>
