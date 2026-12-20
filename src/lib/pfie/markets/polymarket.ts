@@ -103,7 +103,7 @@ function marketStatus(raw: Record<string, unknown>): PolymarketMarketStatus {
   if (bool(raw["archived"], false)) return "archived";
   if (bool(raw["resolved"], false)) return "resolved";
   if (bool(raw["closed"], false)) return "closed";
-  if (bool(raw["active"], true) && bool(raw["acceptingOrders"], true)) return "active";
+  if (bool(raw["active"], true) && bool(raw["acceptingOrders"], false)) return "active";
   return "suspended";
 }
 
@@ -266,7 +266,7 @@ export function parseGammaMarkets(
       marketVersion: version,
       status: marketStatus({ ...raw, active, closed, archived }),
       acceptingOrders: bool(raw["acceptingOrders"], false),
-      enableOrderBook: bool(raw["enableOrderBook"], true),
+      enableOrderBook: bool(raw["enableOrderBook"], false),
       volume24h: numeric(raw["volume24hr"] ?? raw["volume24h"]),
       liquidity: numeric(raw["liquidity"]),
       outcomes: [
