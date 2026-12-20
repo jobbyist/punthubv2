@@ -5,6 +5,9 @@ import { PSL_NAME } from "@/lib/competitions/directory";
 import { RequireAuth } from "@/components/require-auth";
 import { DiscoverCta } from "@/components/growth/discover-cta";
 import { MatchWriteupCard } from "@/components/match/match-writeup";
+import { PuntPicksPrompt } from "@/components/puntpicks/puntpicks-prompt";
+import { BuilderDrawer } from "@/components/slips/betslip-builder";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { setPuntAiPageMatch } from "@/lib/punt-ai-events";
 import { EmptyState } from "@/components/empty-state";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -136,8 +139,11 @@ function Match() {
   const { t } = useTranslation("match");
   const { t: tc } = useTranslation("common");
   const { t: tm } = useTranslation("matchcard");
+  const { user } = useSession();
   const { fixture, preview } = Route.useLoaderData();
   const [drawer, setDrawer] = useState(false);
+  const [activeTab, setActiveTab] = useState("pick");
+  const [builderOpen, setBuilderOpen] = useState(false);
   const { forms, rows } = useTeamForms([fixture.home, fixture.away]);
   const insight = useInsight(fixture.home, fixture.away, forms);
   const now = useNow();
@@ -186,6 +192,7 @@ function Match() {
   }, [load]);
 
   const teams = { home: fixture.home, away: fixture.away };
+  const communityPicks = (picks ?? []).filter((pick) => pick.user_id !== user?.id);
   const countdown = now ? countdownTo(fixture.kickoff_at, now) : null;
   const statusLabel =
     fixture.status === "live"
@@ -328,112 +335,208 @@ function Match() {
         rows={rows}
       />
 
-      <nav
-        aria-label="Match sections"
-        className="sticky top-0 z-30 -mx-1 mt-4 flex gap-2 overflow-x-auto rounded-xl border border-border bg-background/95 p-2 shadow-sm backdrop-blur sm:mx-0"
-      >
-        <a
-          href="#match-picker"
-          className="shrink-0 rounded-lg bg-primary px-4 py-2 text-xs font-extrabold text-primary-foreground"
-        >
-          Make a pick
-        </a>
-        <a
-          href="#match-community"
-          className="shrink-0 rounded-lg px-3 py-2 text-xs font-semibold text-muted-foreground hover:bg-muted"
-        >
-          Community
-        </a>
-        <a
-          href="#match-details"
-          className="shrink-0 rounded-lg px-3 py-2 text-xs font-semibold text-muted-foreground hover:bg-muted"
-        >
-          Match info
-        </a>
-      </nav>
-      <div className="mt-5 space-y-6">
-        <MatchDuels
-          fixture={fixture}
-          open={
-            fixture.status === "scheduled" &&
-            Date.parse(fixture.kickoff_at) > Date.now() + 5 * 60_000
-          }
-        />
-        <section
-          aria-label="Make your match prediction"
-          className="scroll-mt-24 rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/5 via-background to-background p-2 sm:p-3"
-        >
-          <div className="mb-2 flex items-center justify-between gap-3 px-2 pt-2">
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="mt-5">
+        <TabsList className="sticky top-0 z-30 grid h-auto w-full grid-cols-3 gap-1 rounded-xl border border-border bg-background/95 p-1.5 shadow-sm backdrop-blur">
+          <TabsTrigger
+            value="pick"
+            className="min-h-11 rounded-lg px-2 text-xs font-extrabold sm:text-sm"
+          >
+            Make a pick
+          </TabsTrigger>
+          <TabsTrigger
+            value="community"
+            className="min-h-11 rounded-lg px-2 text-xs font-extrabold sm:text-sm"
+          >
+            Community Duels
+          </TabsTrigger>
+          <TabsTrigger
+            value="info"
+            className="min-h-11 rounded-lg px-2 text-xs font-extrabold sm:text-sm"
+          >
+            Match info
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="pick" className="mt-5 space-y-5">
+          <section
+            aria-label="Make your match prediction"
+            className="scroll-mt-24 rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/5 via-background to-background p-2 sm:p-3"
+          >
+            <div className="mb-2 flex items-center justify-between gap-3 px-2 pt-2">
+              <div>
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">
+                  YOUR CALL
+                </p>
+                <h2 className="text-lg font-black">Make your pick</h2>
+              </div>
+              <span className="rounded-full bg-primary/10 px-3 py-1 text-[10px] font-bold text-primary">
+                LOCKS AT KICK-OFF
+              </span>
+            </div>
+            <PickForm fixture={fixture} onPosted={() => void load()} />
+          </section>
+          <FestiveJoinCard placement="match" className="mb-2" />
+          <FirstPickCoach
+            open={fixture.status === "scheduled" && Date.parse(fixture.kickoff_at) > Date.now()}
+          />
+          <section aria-labelledby="locked-picks-title" className="space-y-3">
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <p className="text-[10px] font-black uppercase tracking-[0.18em] text-primary">
+                  THE COMMUNITY
+                </p>
+                <h2 id="locked-picks-title" className="text-lg font-black">
+                  Locked picks from members
+                </h2>
+              </div>
+              <span className="text-xs text-muted-foreground">{communityPicks.length} picks</span>
+            </div>
+            {picks && communityPicks.length === 0 && (
+              <EmptyState
+                art="pitch"
+                title="No other member picks yet"
+                body="Be the first to make your call, then check back as the community locks in."
+              />
+            )}
+            <div className="space-y-4">
+              {[...communityPicks].reverse().map((p) => (
+                <PickCard
+                  key={p.id}
+                  pick={p}
+                  teams={teams}
+                  kickoff={fixture.kickoff_at}
+                  assisted={assisted.has(p.id)}
+                />
+              ))}
+            </div>
+          </section>
+        </TabsContent>
+
+        <TabsContent value="community" className="mt-5 space-y-4">
+          <div className="rounded-2xl border border-border bg-card p-4 sm:p-5">
+            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">
+              HEAD-TO-HEAD
+            </p>
+            <h2 className="mt-1 text-xl font-black">Community Duels</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Challenge another member on this fixture, join an open duel or follow the live contests.
+            </p>
+          </div>
+          <MatchDuels
+            fixture={fixture}
+            open={
+              fixture.status === "scheduled" &&
+              Date.parse(fixture.kickoff_at) > Date.now() + 5 * 60_000
+            }
+          />
+        </TabsContent>
+
+        <TabsContent value="info" className="mt-5 space-y-5">
+          <section className="space-y-3" aria-labelledby="match-intelligence-title">
             <div>
               <p className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">
-                YOUR CALL
+                MATCH CENTRE
               </p>
-              <h2 className="text-lg font-black">Make your pick</h2>
+              <h2 id="match-intelligence-title" className="text-xl font-black">
+                Match intelligence
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Analysis, form and tools to help you understand this fixture.
+              </p>
             </div>
-            <span className="rounded-full bg-primary/10 px-3 py-1 text-[10px] font-bold text-primary">
-              LOCKS AT KICK-OFF
-            </span>
-          </div>
-          <PickForm fixture={fixture} onPosted={() => void load()} />
-        </section>
-        <FestiveJoinCard placement="match" className="mb-2" />
-        <FirstPickCoach
-          open={fixture.status === "scheduled" && Date.parse(fixture.kickoff_at) > Date.now()}
-        />
-        {fixture.sport === "soccer" && fixture.competition === PSL_NAME && (
-          <>
-            <PslPreviewCard fixtureId={fixture.id} initial={preview} />
-            <PslHubBanner placement="match" />
-          </>
-        )}
-        {fixture.sport === "soccer" && fixture.competition !== PSL_NAME && (
-          <MatchWriteupCard fixtureId={fixture.id} />
-        )}
-        <MatchScoreBox fixture={fixture} />
-        <SlipConverterNudge source="match_room" />
-        <DiscoverCta placement="match_room" />
+            {fixture.sport === "soccer" && fixture.competition === PSL_NAME && (
+              <>
+                <PslPreviewCard fixtureId={fixture.id} initial={preview} />
+                <PslHubBanner placement="match" />
+              </>
+            )}
+            {fixture.sport === "soccer" && fixture.competition !== PSL_NAME && (
+              <MatchWriteupCard fixtureId={fixture.id} />
+            )}
+            <MatchScoreBox fixture={fixture} />
+            <section
+              className="rounded-xl border border-border bg-card p-4"
+              aria-label="Recent team form"
+            >
+              <h3 className="mb-3 text-sm font-extrabold">Recent form · last five</h3>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <p className="text-xs font-semibold text-muted-foreground">{fixture.home}</p>
+                  <FormGuide
+                    team={fixture.home}
+                    entries={forms[fixture.home]?.entries}
+                    align="start"
+                    size="md"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <p className="text-xs font-semibold text-muted-foreground">{fixture.away}</p>
+                  <FormGuide
+                    team={fixture.away}
+                    entries={forms[fixture.away]?.entries}
+                    align="start"
+                    size="md"
+                  />
+                </div>
+              </div>
+            </section>
+            {picks && <CrowdSplit picks={picks} teams={teams} />}
+            <button
+              type="button"
+              onClick={() => setDrawer(true)}
+              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-4 text-sm font-bold text-primary transition-colors hover:bg-primary/10"
+            >
+              <BrainCircuit className="size-4" aria-hidden="true" />
+              Open full match stats & analytics
+            </button>
+            <SlipConverterNudge source="match_room" />
+          </section>
 
-        <section
-          id="match-community"
-          className="scroll-mt-24 space-y-4"
-          aria-label="Community picks"
-        >
-          {picks && <CrowdSplit picks={picks} teams={teams} />}
-        </section>
-
-        <section id="match-details" className="scroll-mt-24" aria-labelledby="picks-title">
-          <h2 id="picks-title" className="mb-3 text-lg">
-            {t("picks.title")}
-          </h2>
-
-          {picks && picks.length === 0 && (
-            <EmptyState art="pitch" title={t("picks.title")} body={t("picks.empty")} />
-          )}
-          <div className="space-y-4">
-            {[...(picks ?? [])].reverse().map((p) => (
-              <PickCard
-                key={p.id}
-                pick={p}
-                teams={teams}
-                kickoff={fixture.kickoff_at}
-                assisted={assisted.has(p.id)}
-              />
-            ))}
-          </div>
-        </section>
-        <AffiliateBanner label="match-detail" />
-      </div>
+          <section className="space-y-3" aria-labelledby="match-tools-title">
+            <div>
+              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">
+                PUNTR TOOLKIT
+              </p>
+              <h2 id="match-tools-title" className="text-lg font-black">
+                Build and refine your slip
+              </h2>
+            </div>
+            <div className="rounded-xl border border-border bg-card p-4">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <h3 className="font-bold">Betslip Builder</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Build a multi-match slip, starting with this fixture.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setBuilderOpen(true)}
+                  className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg bg-primary px-4 text-sm font-bold text-primary-foreground hover:opacity-90"
+                >
+                  Open builder
+                </button>
+              </div>
+            </div>
+            <BuilderDrawer open={builderOpen} onOpenChange={setBuilderOpen} fixtureId={fixture.id} />
+            <PuntPicksPrompt placement="match" fixtureId={fixture.id} className="mt-3" />
+          </section>
+          <DiscoverCta placement="match_room" />
+        </TabsContent>
+      </Tabs>
+      <AffiliateBanner label="match-detail" />
       {fixture.status === "scheduled" && Date.parse(fixture.kickoff_at) > Date.now() && (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_-18px_rgba(0,0,0,0.45)] backdrop-blur sm:hidden">
-          <a
-            href="#match-picker"
+          <button
+            type="button"
+            onClick={() => setActiveTab("pick")}
             className="flex min-h-12 w-full items-center justify-center rounded-xl bg-primary px-5 text-sm font-black text-primary-foreground shadow-lg shadow-primary/20"
           >
             Make your pick{" "}
             <span aria-hidden="true" className="ml-2">
               ↑
             </span>
-          </a>
+          </button>
         </div>
       )}
     </AppShell>
