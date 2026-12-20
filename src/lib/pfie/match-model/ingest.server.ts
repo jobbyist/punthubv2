@@ -162,13 +162,15 @@ async function loadResearch(
   writeup: Awaited<ReturnType<typeof loadWriteup>>,
   writeupHash: string | null,
   extractionBudget: { used: number },
-): Promise<MatchResearch | null> {
-  if (!writeup) return null;
+): Promise<{ research: MatchResearch | null; deferred: boolean }> {
+  if (!writeup) return { research: null, deferred: false };
   const previous = await loadPreviousResearch(String(fixture["id"]), writeupHash);
-  if (previous.found) return previous.research;
-  if (extractionBudget.used >= MAX_RESEARCH_EXTRACTIONS_PER_RUN) return null;
+  if (previous.found) return { research: previous.research, deferred: false };
+  if (extractionBudget.used >= MAX_RESEARCH_EXTRACTIONS_PER_RUN) {
+    return { research: null, deferred: true };
+  }
   extractionBudget.used += 1;
-  return extractMatchResearch({
+  const research = await extractMatchResearch({
     answer: writeup.answer,
     sources: writeup.sources,
     researchedAt: writeup.researchedAt,
@@ -176,6 +178,7 @@ async function loadResearch(
     away: String(fixture["away"]),
     competition: String(fixture["competition"]),
   });
+  return { research, deferred: false };
 }
 
 function selectionSide(selection: string, home: string, away: string): "home" | "draw" | "away" | null {
@@ -303,7 +306,9 @@ async function processFixture(
     loadConsentedConsensus(id, home, away),
   ]);
   const writeupHash = writeup ? hash({ answer: writeup.answer, sources: writeup.sources, researchedAt: writeup.researchedAt }) : null;
-  const research = await loadResearch(fixture, writeup, writeupHash, extractionBudget);
+  const researchResult = await loadResearch(fixture, writeup, writeupHash, extractionBudget);
+  const research = researchResult.research;
+  const persistedWriteupHash = researchResult.deferred ? null : writeupHash;
   const fixtureRef: OddsFixtureRef = {
     fixtureId: id,
     sport: "soccer",
@@ -344,7 +349,7 @@ async function processFixture(
       fixture_id: id,
       model_version: MATCH_MODEL_VERSION,
       feature_hash: featureHash,
-      writeup_hash: writeupHash,
+      writeup_hash: persistedWriteupHash,
       features,
       evidence,
       coverage_score: model.coverage.total,
