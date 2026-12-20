@@ -26,7 +26,8 @@ export const adminFantasyArenaDocumentsList = createServerFn({ method: "GET" })
           limit: 200,
           sortBy: { column: "name", order: "asc" },
         });
-        if (error) throw new Error("Fantasy Arena documents unavailable.");
+        // Preserve the rest of the library if one category has a transient storage error.
+        if (error) return [];
 
         return Promise.all(
           ((data ?? []) as any[])
