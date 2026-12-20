@@ -135,7 +135,7 @@ export function getAdminLegacyRoute(tab: string): AdminWorkspacePath {
 }
 
 export function isAdminNavigationPath(pathname: string, to: AdminWorkspacePath): boolean {
-  const normalized = pathname === "/admin" || pathname === "/admin/" ? "/admin/" : pathname.replace(/\\/+$/, "");
-  const normalizedTarget = to === "/admin/" ? "/admin/" : to.replace(/\\/+$/, "");
+  const normalized = pathname === "/admin" || pathname === "/admin/" ? "/admin/" : pathname.replace(/\/+$/, "");
+  const normalizedTarget = to === "/admin/" ? "/admin/" : to.replace(/\/+$/, "");
   return normalized === normalizedTarget;
 }
