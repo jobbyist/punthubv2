@@ -19,6 +19,12 @@ function asRows(value: unknown): LooseRow[] {
   return Array.isArray(value) ? value.filter((item): item is LooseRow => !!item && typeof item === "object") : [];
 }
 
+function nullableNumber(value: unknown): number | null {
+  if (value === null || value === undefined || value === "") return null;
+  const parsed = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
 async function providerGate(): Promise<{ enabled: boolean; reason?: string }> {
   const { data, error } = await db
     .from("pfie_market_providers")
@@ -243,8 +249,8 @@ async function runOrderbooks(): Promise<{ outcomes: number; observations: number
           bestAskSize: normalised.bestAskSize,
           midpointPrice: normalised.midpointPrice,
           spread: normalised.spread,
-          volume24h: typeof market?.["volume_24h"] === "number" ? market["volume_24h"] : null,
-          liquidity: typeof market?.["liquidity"] === "number" ? market["liquidity"] : null,
+          volume24h: nullableNumber(market?.["volume_24h"]),
+          liquidity: nullableNumber(market?.["liquidity"]),
         });
         rows.push({
           market_outcome_id: String(outcome["id"]),
