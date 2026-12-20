@@ -10,7 +10,9 @@ export const Route = createFileRoute("/auth/callback")({
   validateSearch: (search: Record<string, unknown>) => ({
     ...(typeof search["code"] === "string" ? { code: search["code"].slice(0, 2048) } : {}),
     ...(typeof search["next"] === "string" ? { next: search["next"].slice(0, 200) } : {}),
-    ...(typeof search["ref"] === "string" ? { ref: search["ref"].trim().slice(0, 32) } : {}),
+    ...(typeof search["ref"] === "string" && /^[A-Za-z0-9_-]{4,32}$/.test(search["ref"].trim())
+      ? { ref: search["ref"].trim() }
+      : {}),
     ...(typeof search["error_description"] === "string"
       ? { error_description: search["error_description"].slice(0, 240) }
       : {}),
