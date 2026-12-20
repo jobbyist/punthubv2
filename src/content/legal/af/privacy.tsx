@@ -365,6 +365,19 @@ export function PrivacyAf() {
             stuur, word apart gehou; persoonlike en weddata word geweier en die data word nie na
             enige KI-diens gestuur nie. [prokureursoorsig]
           </p>
+
+          <p className="mt-3">
+            <strong>Openbare voorspellingsmarkdata:</strong> Om inligtingsvergelykings van kans te
+            bied, haal ons publiek toeganklike gebeurtenisbesonderhede en orderboekpryse uit
+            Polymarket se leesalleen-API's. Ons stoor markbesonderhede en tydgestempelde
+            markprys- en likiditeitsopnames, wat gebruik kan word om geïmpliseerde waarskynlikhede
+            en desimale ekwivalente te bereken. Hierdie toevoer handel oor openbare markte en
+            wedstryde, nie individuele Puntr-lede nie. Ons stuur nie lede se name,
+            rekeningbesonderhede, keuses, boodskappe, kletsgeskiedenis, betalingsinligting of ander
+            persoonlike inligting aan Polymarket nie. Puntr koppel nie beursies nie, plaas nie
+            bestellings nie en voer nie transaksies deur hierdie API's uit nie. Vertoonde markdata
+            word aan Polymarket toegeskryf en kan verander, vertraag of onbeskikbaar wees.
+          </p>
         </section>
 
         <section>
