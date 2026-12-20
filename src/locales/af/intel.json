@@ -17,7 +17,7 @@
   },
   "algoRead": "Algoritmiese lesing",
   "preview": "Word in Diep ontleding gewys",
-  "notEnough": "Benodig minstens 5 aangetekende uitslae vir elke span",
+  "notEnough": "Die model benodig minstens 3 geverifieerde vorige uitslae vir elke span. Dit sal nie ontbrekende data uitdink nie.",
   "outOf": "{{score}} / 100",
   "confidenceMeans": "Hoe sterk aangetekende uitslae in een rigting wys. Nie die kans om reg te wees nie.",
   "leans": "Neig na {{team}}",
@@ -45,5 +45,41 @@
     "marketSource": "Markbron:",
     "method": "Desimale ekwivalent = 1 ÷ geïmpliseerde waarskynlikheid. Dit is voorspellingsmarkpryse, nie boekmakerkwotasies nie.",
     "updatedAt": "Opgedateer {{time}} SAST"
+  },
+  "loading": "Laai die jongste PFIE-modelmomentopname…",
+  "confidenceEvidence": "Bewyssterkte: {{coverage}}% dekking. Hierdie telling is nie die waarskynlikheid dat 'n span wen nie.",
+  "expectedGoals": "Verwagte doele",
+  "outcomeProbabilities": "Modeluitkomswaarskynlikhede",
+  "draw": "Gelykop",
+  "formLabel": "Vorm",
+  "matches": "wedstryde",
+  "xgSummary": "Onlangse xG-gemiddeldes — {{home}} vir {{homeSample}} wedstryde; {{away}} vir {{awaySample}} wedstryde.",
+  "availability": "Beserings en beskikbaarheid",
+  "lineups": "Spanne",
+  "formationPending": "formasie nie gerapporteer nie",
+  "tactics": "Wedstrydplan en taktiek",
+  "teamNews": "Span nuus",
+  "consensusSummary": "Toestemmende ledekonsensus ({{count}} keuses): {{home}} tuis · {{draw}} gelykop · {{away}} weg.",
+  "sources": "Navorsingsbronne",
+  "modelDisclaimer": "Model {{generated}} SAST · Vertroue meet bewysdekking en onderskeid, nie sekerheid nie. Nie weddenskapadvies nie.",
+  "injuryStatus": {
+    "out": "uit",
+    "doubtful": "twyfelagtig",
+    "available": "beskikbaar"
+  },
+  "lineupStatus": {
+    "confirmed": "bevestig",
+    "projected": "geprojekteer"
+  },
+  "coverageLabels": {
+    "historical": "Uitslae",
+    "opponentStrength": "Teenstandersterkte",
+    "xg": "xG",
+    "teamNews": "Spannuus",
+    "lineups": "Spanne",
+    "headToHead": "H2H",
+    "consensus": "Konsensus",
+    "market": "Mark",
+    "tactics": "Taktiek"
   }
 }
