@@ -1,0 +1,66 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  evaluatePolymarketEligibility,
+  POLYMARKET_ELIGIBILITY_THRESHOLDS,
+  type PolymarketEligibilityInput,
+} from "./eligibility";
+
+const NOW = Date.parse("2026-12-20T16:00:00.000Z");
+
+function input(overrides: Partial<PolymarketEligibilityInput> = {}): PolymarketEligibilityInput {
+  return {
+    marketStatus: "active",
+    acceptingOrders: true,
+    enableOrderBook: true,
+    sourceTimestamp: new Date(NOW - 60_000).toISOString(),
+    observedAt: new Date(NOW - 10_000).toISOString(),
+    bestBidPrice: 0.49,
+    bestBidSize: 100,
+    bestAskPrice: 0.51,
+    bestAskSize: 100,
+    midpointPrice: 0.5,
+    spread: 0.02,
+    volume24h: 10_000,
+    liquidity: 5_000,
+    nowMs: NOW,
+    ...overrides,
+  };
+}
+
+describe("evaluatePolymarketEligibility", () => {
+  it("accepts a fresh, liquid, two-sided midpoint quote", () => {
+    expect(evaluatePolymarketEligibility(input())).toEqual({
+      isEligible: true,
+      selectedPrice: 0.5,
+      ineligibleReason: null,
+    });
+  });
+
+  it("uses midpoint only and enforces the configured launch guardrails", () => {
+    expect(POLYMARKET_ELIGIBILITY_THRESHOLDS.maxSourceAgeMs).toBe(20 * 60 * 1000);
+    expect(POLYMARKET_ELIGIBILITY_THRESHOLDS.maxSpread).toBe(0.04);
+    expect(evaluatePolymarketEligibility(input({ midpointPrice: 0.01 })).ineligibleReason).toBe(
+      "probability_out_of_range",
+    );
+  });
+
+  it.each([
+    [{ marketStatus: "suspended" as const }, "market_not_active"],
+    [{ acceptingOrders: false }, "market_not_accepting_orders"],
+    [{ enableOrderBook: false }, "order_book_disabled"],
+    [{ bestBidPrice: null }, "missing_two_sided_book"],
+    [{ bestBidPrice: 0.52 }, "crossed_book"],
+    [{ sourceTimestamp: "not-a-date" }, "invalid_timestamp"],
+    [{ sourceTimestamp: new Date(NOW + 60_000).toISOString() }, "future_source_timestamp"],
+    [{ observedAt: new Date(NOW + 60_000).toISOString() }, "future_observation_timestamp"],
+    [{ sourceTimestamp: new Date(NOW - 21 * 60_000).toISOString() }, "stale_source_timestamp"],
+    [{ observedAt: new Date(NOW - 21 * 60_000).toISOString() }, "stale_observation"],
+    [{ spread: 0.05 }, "spread_too_wide"],
+    [{ liquidity: 999 }, "insufficient_liquidity"],
+    [{ volume24h: 499 }, "insufficient_volume"],
+    [{ bestBidSize: 1 }, "insufficient_top_of_book_depth"],
+  ])("rejects unsafe market data (%s)", (overrides, reason) => {
+    expect(evaluatePolymarketEligibility(input(overrides)).ineligibleReason).toBe(reason);
+  });
+});
