@@ -35,8 +35,8 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 19 December 2026 (version 2026-12-19-giveaway-vouchers).
-            Draft pending attorney review.
+            <strong>Last Updated:</strong> 20 December 2026 (version 2026-12-20-market-data).
+            Draft pending attorney review for provisions outside this market-data disclosure.
           </p>
 
           <Separator className="my-6" />
@@ -628,6 +628,15 @@ function Terms() {
               Puntr does not guarantee that the Service will be uninterrupted, error-free, or
               secure. We do not warrant the accuracy, completeness, or reliability of predictions,
               odds, or other information provided.
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              <strong>Third-party prediction-market data:</strong> Puntr may display publicly
+              accessible, read-only market prices and related probability indicators supplied by
+              Polymarket for informational comparison. These are prediction-market prices, not
+              bookmaker quotes, offers to place a bet, or recommendations. Prices, liquidity and
+              availability can change or be incomplete. Puntr does not execute trades, place orders,
+              hold wallets or facilitate transactions on Polymarket. Polymarket is an independent
+              third-party source and does not sponsor or endorse Puntr.
+            </p>
             </p>
           </section>
 
