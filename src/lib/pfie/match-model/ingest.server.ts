@@ -20,7 +20,7 @@ type Row = Record<string, unknown>;
 const db = supabaseAdmin as unknown as SupabaseClient;
 const LOOKAHEAD_HOURS = 168;
 const MAX_FIXTURES_PER_RUN = 40;
-const MAX_RESEARCH_EXTRACTIONS_PER_RUN = 8;
+const MAX_RESEARCH_EXTRACTIONS_PER_RUN = 4;
 const MAX_RESEARCH_AGE_MS = 36 * 60 * 60 * 1000;
 
 function rows(value: unknown): Row[] {
@@ -94,6 +94,26 @@ async function loadHistory(home: string, away: string, kickoffAt: string): Promi
     home_score: number(row["home_score"]),
     away_score: number(row["away_score"]),
   }));
+}
+
+function relevantHistory(rows: MatchResultRow[], home: string, away: string): MatchResultRow[] {
+  const h = home.trim().toLocaleLowerCase();
+  const a = away.trim().toLocaleLowerCase();
+  const byId = new Map<string, MatchResultRow>();
+  const homeRows = rows.filter((row) =>
+    row.home.trim().toLocaleLowerCase() === h || row.away.trim().toLocaleLowerCase() === h,
+  ).slice(0, 10);
+  const awayRows = rows.filter((row) =>
+    row.home.trim().toLocaleLowerCase() === a || row.away.trim().toLocaleLowerCase() === a,
+  ).slice(0, 10);
+  const meetings = rows.filter((row) =>
+    (row.home.trim().toLocaleLowerCase() === h && row.away.trim().toLocaleLowerCase() === a) ||
+    (row.home.trim().toLocaleLowerCase() === a && row.away.trim().toLocaleLowerCase() === h),
+  ).slice(0, 5);
+  for (const row of [...homeRows, ...awayRows, ...meetings]) byId.set(row.id, row);
+  return [...byId.values()].sort((left, right) =>
+    Date.parse(right.kickoff_at) - Date.parse(left.kickoff_at),
+  );
 }
 
 async function loadStandings(competition: string): Promise<StandingsRow[]> {
@@ -351,13 +371,14 @@ async function processFixture(
   const away = String(fixture["away"]);
   const competition = String(fixture["competition"]);
   const kickoffAt = String(fixture["kickoff_at"]);
-  const [history, standings, writeup, consensus, puntPicks] = await Promise.all([
+  const [allHistory, standings, writeup, consensus, puntPicks] = await Promise.all([
     loadHistory(home, away, kickoffAt),
     loadStandings(competition),
     loadWriteup(id),
     loadConsentedConsensus(id, home, away),
     loadPuntPicksResearch(id, kickoffAt),
   ]);
+  const history = relevantHistory(allHistory, home, away);
   const writeupHash = writeup ? hash({ answer: writeup.answer, sources: writeup.sources, researchedAt: writeup.researchedAt }) : null;
   const researchResult = await loadResearch(fixture, writeup, writeupHash, extractionBudget);
   const research = researchResult.research;
@@ -520,17 +541,48 @@ export async function runPfieMatchModelIngestion(): Promise<Record<string, unkno
     .gte("kickoff_at", now.toISOString())
     .lt("kickoff_at", to.toISOString())
     .order("kickoff_at", { ascending: true })
-    .limit(MAX_FIXTURES_PER_RUN);
+    .limit(200);
   if (error) {
     await finishRun(runId, "failed", { fixture_count: 0, stored: 0 }, [error.message]);
     throw error;
   }
 
+  const candidates = rows(data);
+  const fixtureIds = candidates.map((fixture) => String(fixture["id"]));
+  const { data: previousPredictions, error: previousError } = fixtureIds.length
+    ? await db
+        .from("pfie_match_model_predictions")
+        .select("fixture_id,predicted_at")
+        .eq("model_version", MATCH_MODEL_VERSION)
+        .in("fixture_id", fixtureIds)
+        .order("predicted_at", { ascending: false })
+        .limit(2_000)
+    : { data: [], error: null };
+  if (previousError) {
+    await finishRun(runId, "failed", { fixture_count: candidates.length, stored: 0 }, [previousError.message]);
+    throw previousError;
+  }
+  const latestByFixture = new Map<string, number>();
+  for (const prediction of rows(previousPredictions)) {
+    const fixtureId = text(prediction["fixture_id"]);
+    const predictedAt = text(prediction["predicted_at"]);
+    if (fixtureId && predictedAt && !latestByFixture.has(fixtureId)) {
+      latestByFixture.set(fixtureId, Date.parse(predictedAt));
+    }
+  }
+  const refreshAfterMs = 2 * 60 * 60 * 1000;
+  const fixturesToProcess = candidates
+    .filter((fixture) => {
+      const lastRun = latestByFixture.get(String(fixture["id"]));
+      return lastRun === undefined || now.getTime() - lastRun >= refreshAfterMs;
+    })
+    .slice(0, MAX_FIXTURES_PER_RUN);
+
   let stored = 0;
   let skipped = 0;
   const errors: string[] = [];
   const extractionBudget = { used: 0 };
-  for (const fixture of rows(data)) {
+  for (const fixture of fixturesToProcess) {
     try {
       if (fixture["sport"] !== "soccer" || !text(fixture["home"]) || !text(fixture["away"])) {
         skipped += 1;
@@ -552,12 +604,14 @@ export async function runPfieMatchModelIngestion(): Promise<Record<string, unkno
   }
   const status = errors.length ? (stored || evaluated ? "partial" : "failed") : "succeeded";
   const metadata = {
-    fixture_count: (data ?? []).length,
+    fixtures_scanned: candidates.length,
+    fixture_count: fixturesToProcess.length,
     stored,
     skipped,
     evaluated_predictions: evaluated,
     errors: errors.length,
     research_extractions: extractionBudget.used,
+    refresh_after_hours: refreshAfterMs / 3_600_000,
     lookahead_hours: LOOKAHEAD_HOURS,
     model_version: MATCH_MODEL_VERSION,
     source_policy: {
