@@ -72,6 +72,11 @@ describe("buildMatchModel", () => {
           homeFor: 2.4, homeAgainst: 0.8, awayFor: 1.1, awayAgainst: 1.7,
           homeSample: 8, awaySample: 8, sourceIndex: 0,
         },
+        performance: {
+          home: { shotsFor: 15, shotsAgainst: 8, shotsOnTargetFor: 7, shotsOnTargetAgainst: 2, possession: 64, bigChancesFor: 3, bigChancesAgainst: 1 },
+          away: { shotsFor: 9, shotsAgainst: 14, shotsOnTargetFor: 3, shotsOnTargetAgainst: 6, possession: 36, bigChancesFor: 1, bigChancesAgainst: 3 },
+          sampleSize: 8, sourceIndex: 0,
+        },
         injuries: [
           { team: "home", player: "Arsenal starter", status: "out", role: "key_starter", sourceIndex: 0 },
         ],
@@ -89,6 +94,7 @@ describe("buildMatchModel", () => {
     expect(enriched.expectedGoals.away).toBeGreaterThan(baseline.expectedGoals.away);
     expect(enriched.features.injuries).toHaveLength(1);
     expect(enriched.coverage.xg).toBe(100);
+    expect(enriched.coverage.performance).toBe(100);
   });
 
   it("blends a fresh source-backed PuntPicks research lean at a capped weight", () => {
