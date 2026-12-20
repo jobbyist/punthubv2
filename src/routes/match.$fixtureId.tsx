@@ -376,6 +376,7 @@ function Match() {
             <PickForm fixture={fixture} onPosted={() => void load()} />
           </section>
           {fixture.sport === "soccer" && fixture.competition === PSL_NAME && (
+            <MatchScoreBox fixture={fixture} />
           )}
           <FestiveJoinCard placement="match" className="mb-2" />
           <FirstPickCoach
