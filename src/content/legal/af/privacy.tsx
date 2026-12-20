@@ -298,7 +298,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe 2026-12-19-npi-subscribe).
+          <strong>Laas bygewerk:</strong> 20 Desember 2026 (weergawe 2026-12-20-market-data).
           Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 
