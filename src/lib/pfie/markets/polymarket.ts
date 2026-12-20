@@ -86,6 +86,23 @@ function stringArray(value: unknown): string[] {
   }
 }
 
+function recordArray(value: unknown): Record<string, unknown>[] {
+  const parsed = Array.isArray(value)
+    ? value
+    : typeof value === "string"
+      ? (() => {
+          try {
+            return JSON.parse(value) as unknown;
+          } catch {
+            return [];
+          }
+        })()
+      : [];
+  return Array.isArray(parsed)
+    ? parsed.map(record).filter((item): item is Record<string, unknown> => item !== null)
+    : [];
+}
+
 function isoTimestamp(value: unknown): string | null {
   const raw = text(value);
   if (!raw) return null;
@@ -113,18 +130,16 @@ export function parseGammaEvent(value: unknown): GammaEvent | null {
   const id = text(raw["id"]);
   const title = text(raw["title"]) ?? text(raw["name"]);
   if (!id || !title) return null;
-  const markets = Array.isArray(raw["markets"])
-    ? raw["markets"].map(record).filter((item): item is Record<string, unknown> => item !== null)
-    : [];
+  // Gamma may return the embedded event markets as a JSON-encoded string.
+  const markets = recordArray(raw["markets"]);
   return {
     id,
     slug: text(raw["slug"]),
     title,
     startsAt:
-      isoTimestamp(markets[0]?.["gameStartTime"]) ??
+      markets.map((market) => isoTimestamp(market["gameStartTime"])).find((value) => value !== null) ??
       isoTimestamp(raw["gameStartTime"]) ??
       isoTimestamp(raw["eventStartTime"]) ??
-      isoTimestamp(raw["startDate"]) ??
       isoTimestamp(raw["startTime"]),
     active: bool(raw["active"], true),
     closed: bool(raw["closed"], false),
@@ -235,7 +250,14 @@ export function parseGammaMarkets(
 ): PolymarketMarketRecord[] {
   const output: PolymarketMarketRecord[] = [];
   for (const raw of event.markets) {
-    const version = marketVersion(raw["version"]);
+    const declaredVersion = marketVersion(raw["version"]);
+    const hasV1Ids = raw["clobTokenIds"] !== undefined || raw["clob_token_ids"] !== undefined;
+    const hasV2Ids = raw["positionIds"] !== undefined || raw["position_ids"] !== undefined;
+    // Some CTF/v1 Gamma records omit version. Infer only when one ID family is present;
+    // if both families exist, require the explicit version to avoid choosing the wrong asset IDs.
+    const version = declaredVersion ?? (
+      hasV1Ids && !hasV2Ids ? "v1" : hasV2Ids && !hasV1Ids ? "v2" : null
+    );
     const providerMarketId = text(raw["id"]);
     const conditionId = text(raw["conditionId"]) ?? text(raw["condition_id"]);
     const question = text(raw["question"]);
@@ -267,8 +289,8 @@ export function parseGammaMarkets(
       status: marketStatus({ ...raw, active, closed, archived }),
       acceptingOrders: bool(raw["acceptingOrders"], false),
       enableOrderBook: bool(raw["enableOrderBook"], false),
-      volume24h: numeric(raw["volume24hr"] ?? raw["volume24h"]),
-      liquidity: numeric(raw["liquidity"]),
+      volume24h: numeric(raw["volume24hrClob"] ?? raw["volume24hr"] ?? raw["volume24h"]),
+      liquidity: numeric(raw["liquidityClob"] ?? raw["liquidityNum"] ?? raw["liquidity"]),
       outcomes: [
         {
           outcomeKey: "yes",
@@ -380,23 +402,34 @@ export async function discoverGammaEvents(
 ): Promise<GammaEvent[]> {
   const fetcher = options.fetcher ?? fetch;
   const events: GammaEvent[] = [];
+  const pageSize = 200;
   const maxPages = Math.min(5, Math.max(1, options.maxPages ?? 3));
   for (let page = 0; page < maxPages; page += 1) {
     const url = new URL("/events", POLYMARKET_GAMMA_URL);
     url.searchParams.set("active", "true");
     url.searchParams.set("closed", "false");
     url.searchParams.set("archived", "false");
-    url.searchParams.set("limit", "100");
-    url.searchParams.set("offset", String(page * 100));
+    url.searchParams.set("tag_slug", "soccer");
+    url.searchParams.set("limit", String(pageSize));
+    url.searchParams.set("offset", String(page * pageSize));
+    // startDate is market/event metadata, not necessarily the scheduled kickoff.
+    // Filter on gameStartTime after parsing so older-created upcoming fixtures are retained.
     url.searchParams.set("order", "startDate");
-    url.searchParams.set("ascending", "true");
-    url.searchParams.set("start_date_min", options.from.toISOString());
-    url.searchParams.set("end_date_max", options.to.toISOString());
+    url.searchParams.set("ascending", "false");
     const payload = await getJson<unknown>(url.toString(), fetcher);
     if (!Array.isArray(payload)) break;
-    const parsed = payload.map(parseGammaEvent).filter((item): item is GammaEvent => item !== null);
+    const parsed = payload
+      .map(parseGammaEvent)
+      .filter((item): item is GammaEvent => item !== null)
+      .filter((event) => {
+        if (!event.startsAt) return false;
+        const kickoff = Date.parse(event.startsAt);
+        return Number.isFinite(kickoff) &&
+          kickoff >= options.from.getTime() &&
+          kickoff <= options.to.getTime();
+      });
     events.push(...parsed);
-    if (payload.length < 100) break;
+    if (payload.length < pageSize) break;
   }
   return events;
 }

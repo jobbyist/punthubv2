@@ -39,6 +39,23 @@ describe("Polymarket Gamma and CLOB adapter", () => {
     expect(parsed?.startsAt).toBe("2026-12-21T17:30:00.000Z");
   });
 
+  it("parses Gamma event markets when the API returns JSON-encoded market arrays", () => {
+    const parsed = parseGammaEvent({
+      ...gammaEvent(),
+      markets: JSON.stringify([{
+        id: "market-json",
+        gameStartTime: "2026-12-21T17:30:00Z",
+        question: "Will Arsenal win?",
+        version: 1,
+        outcomes: '["Yes","No"]',
+        clobTokenIds: '["yes-json","no-json"]',
+      }]),
+    })!;
+    expect(parsed.markets).toHaveLength(1);
+    expect(parsed.startsAt).toBe("2026-12-21T17:30:00.000Z");
+    expect(parseGammaMarkets(parsed, fixture)[0]?.outcomes[0]?.assetId).toBe("yes-json");
+  });
+
   it("matches only a unique soccer fixture and rejects PSL", () => {
     const event = parseGammaEvent(gammaEvent())!;
     expect(matchGammaEventToFixture(event, [fixture])?.fixture.id).toBe("fixture-1");
@@ -63,6 +80,36 @@ describe("Polymarket Gamma and CLOB adapter", () => {
     expect(market?.selectionKey).toBe("home");
     expect(market?.outcomes[0]?.assetId).toBe("yes-token");
     expect(market?.outcomes[0]?.assetIdKind).toBe("token_id");
+  });
+
+  it("infers a missing market version only when one asset-ID family is present", () => {
+    const event = parseGammaEvent(gammaEvent([
+      {
+        id: "market-v1-no-version",
+        conditionId: "condition-v1",
+        question: "Will Arsenal win?",
+        outcomes: '["Yes","No"]',
+        clobTokenIds: '["yes-v1","no-v1"]',
+      },
+      {
+        id: "market-v2-no-version",
+        conditionId: "condition-v2",
+        question: "Will Chelsea win?",
+        outcomes: '["Yes","No"]',
+        positionIds: '["yes-v2","no-v2"]',
+      },
+      {
+        id: "market-ambiguous",
+        conditionId: "condition-ambiguous",
+        question: "Will Arsenal win?",
+        outcomes: '["Yes","No"]',
+        clobTokenIds: '["yes","no"]',
+        positionIds: '["yes-position","no-position"]',
+      },
+    ]))!;
+    const parsed = parseGammaMarkets(event, fixture);
+    expect(parsed.map((market) => market.marketVersion)).toEqual(["v1", "v2"]);
+    expect(parsed[1]?.outcomes[0]?.assetIdKind).toBe("position_id");
   });
 
   it("maps v2 markets using position IDs rather than inferring from populated token IDs", () => {
@@ -164,6 +211,9 @@ describe("Polymarket Gamma and CLOB adapter", () => {
     const fetcher = vi.fn(async (input: RequestInfo | URL) => {
       const url = new URL(String(input));
       const offset = Number(url.searchParams.get("offset"));
+      expect(url.searchParams.get("tag_slug")).toBe("soccer");
+      expect(url.searchParams.has("start_date_min")).toBe(false);
+      expect(url.searchParams.has("end_date_max")).toBe(false);
       return new Response(JSON.stringify(offset === 0 ? [gammaEvent()] : []), { status: 200 });
     });
     const events = await discoverGammaEvents({
@@ -173,7 +223,7 @@ describe("Polymarket Gamma and CLOB adapter", () => {
       maxPages: 3,
     });
     expect(events).toHaveLength(1);
-    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(fetcher).toHaveBeenCalledTimes(1);
   });
 
   it("creates deduplicated WebSocket subscriptions and exponential reconnect delays", () => {
