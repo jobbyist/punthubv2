@@ -198,6 +198,25 @@ function canonicalCompetition(value: string): string | null {
   return isPolymarketCompetitionEligible(canonical) ? canonical : null;
 }
 
+function eventTeamCandidates(event: GammaEvent): string[][] {
+  return recordArray(event.raw["teams"]).map((team) =>
+    [text(team["name"]), text(team["alias"]), text(team["abbreviation"])].filter((value): value is string => Boolean(value)),
+  ).filter((candidates) => candidates.length > 0);
+}
+function teamNamesMatch(left: string, right: string): boolean {
+  const a = normaliseTeam(left), b = normaliseTeam(right);
+  return Boolean(a && b && (a === b || (a.length >= 4 && b.includes(a)) || (b.length >= 4 && a.includes(b))));
+}
+function fixtureTeamMatches(event: GammaEvent, fixtureTeam: string, title: string): boolean {
+  const candidates = eventTeamCandidates(event);
+  const matchingTeam = candidates.find((team) => team.some((candidate) => teamNamesMatch(fixtureTeam, candidate)));
+  if (matchingTeam) return matchingTeam.some((candidate) => title.includes(normaliseTeam(candidate)));
+  return title.includes(normaliseTeam(fixtureTeam));
+}
+function fixtureTeamTerms(event: GammaEvent, fixtureTeam: string): string[] {
+  const matchingTeam = eventTeamCandidates(event).find((team) => team.some((candidate) => teamNamesMatch(fixtureTeam, candidate)));
+  return [...new Set([fixtureTeam, ...(matchingTeam ?? [])].map(normaliseTeam).filter(Boolean))];
+}
 export function matchGammaEventToFixture(
   event: GammaEvent,
   fixtures: readonly PolymarketFixtureCandidate[],
@@ -210,9 +229,7 @@ export function matchGammaEventToFixture(
     if (fixture.sport !== "soccer") return false;
     const competitionKey = canonicalCompetition(fixture.competition);
     if (!competitionKey) return false;
-    const home = normaliseTeam(fixture.home);
-    const away = normaliseTeam(fixture.away);
-    if (!home || !away || !title.includes(home) || !title.includes(away)) return false;
+    if (!fixtureTeamMatches(event, fixture.home, title) || !fixtureTeamMatches(event, fixture.away, title)) return false;
     if (event.startsAt) {
       const delta = Math.abs(new Date(event.startsAt).getTime() - new Date(fixture.kickoffAt).getTime());
       if (!Number.isFinite(delta) || delta > 18 * 60 * 60 * 1000) return false;
@@ -224,33 +241,22 @@ export function matchGammaEventToFixture(
   const competitionKey = canonicalCompetition(fixture.competition);
   return competitionKey ? { fixture, competitionKey } : null;
 }
-
 function classifyMarket(
   question: string,
   fixture: PolymarketFixtureCandidate,
+  event: GammaEvent,
 ): { marketType: PolymarketMarketType; selectionKey: string } | null {
   const q = normaliseTeam(question);
-  // PFIE's Match Card model consumes full-time 1X2 prices only; half-time markets are a different event.
+  // PFIE Match Card consumes full-time 1X2 prices only; half-time markets are a different event.
   if (/\b(half[ -]?time|first half|1st half)\b/i.test(question)) return null;
-  if (/both teams to score|both teams score|btts/.test(q)) {
-    return { marketType: "both_teams_to_score", selectionKey: "btts" };
-  }
-  const total = question.toLowerCase().match(/\b(over|under)\s*(\d+(?:\.\d+)?)/);
-  if (total) {
-    return {
-      marketType: "total_goals",
-      selectionKey: `${total[1]}_${total[2]!.replace(".", "_")}`,
-    };
-  }
+  if (/both teams to score|both teams score|btts/.test(q)) return { marketType: "both_teams_to_score", selectionKey: "btts" };
+  const total = question.toLowerCase().match(/\b(over|under)\s*(\\d+(?:\.\\d+)?)/);
+  if (total) return { marketType: "total_goals", selectionKey: `${total[1]}_${total[2]!.replace(".", "_")}` };
   if (/\b(draw|tie)\b/.test(q)) return { marketType: "match_result", selectionKey: "draw" };
-  const home = normaliseTeam(fixture.home);
-  const away = normaliseTeam(fixture.away);
-  if (q.includes(home) && /\b(win|winner|to win)\b/.test(q)) {
-    return { marketType: "match_result", selectionKey: "home" };
-  }
-  if (q.includes(away) && /\b(win|winner|to win)\b/.test(q)) {
-    return { marketType: "match_result", selectionKey: "away" };
-  }
+  const homeTerms = fixtureTeamTerms(event, fixture.home);
+  const awayTerms = fixtureTeamTerms(event, fixture.away);
+  if (homeTerms.some((term) => q.includes(term)) && /\b(win|winner|to win)\b/.test(q)) return { marketType: "match_result", selectionKey: "home" };
+  if (awayTerms.some((term) => q.includes(term)) && /\b(win|winner|to win)\b/.test(q)) return { marketType: "match_result", selectionKey: "away" };
   return null;
 }
 
@@ -282,7 +288,7 @@ export function parseGammaMarkets(
     const yesIndex = outcomes.findIndex((item) => item.toLowerCase() === "yes");
     const noIndex = outcomes.findIndex((item) => item.toLowerCase() === "no");
     if (yesIndex !== 0 || noIndex !== 1) continue;
-    const classification = classifyMarket(question, fixture);
+    const classification = classifyMarket(question, fixture, event);
     if (!classification) continue;
     const active = bool(raw["active"], event.active);
     const closed = bool(raw["closed"], event.closed);
@@ -408,40 +414,42 @@ async function getJson<T>(url: string, fetcher: typeof fetch): Promise<T> {
 }
 
 export async function discoverGammaEvents(
-  options: { from: Date; to: Date; fetcher?: typeof fetch; maxPages?: number },
+  options: { from: Date; to: Date; fetcher?: typeof fetch; maxPages?: number; seriesIds?: readonly string[] },
 ): Promise<GammaEvent[]> {
   const fetcher = options.fetcher ?? fetch;
   const events: GammaEvent[] = [];
   const pageSize = 200;
   const maxPages = Math.min(25, Math.max(1, options.maxPages ?? 3));
-  for (let page = 0; page < maxPages; page += 1) {
-    const url = new URL("/events", POLYMARKET_GAMMA_URL);
-    url.searchParams.set("active", "true");
-    url.searchParams.set("closed", "false");
-    url.searchParams.set("archived", "false");
-    url.searchParams.set("tag_slug", "soccer");
-    url.searchParams.set("limit", String(pageSize));
-    url.searchParams.set("offset", String(page * pageSize));
-    // startDate is market/event metadata, not necessarily the scheduled kickoff.
-    // Filter on gameStartTime after parsing so older-created upcoming fixtures are retained.
-    url.searchParams.set("order", "startDate");
-    url.searchParams.set("ascending", "false");
-    const payload = await getJson<unknown>(url.toString(), fetcher);
-    if (!Array.isArray(payload)) break;
-    const parsed = payload
-      .map(parseGammaEvent)
-      .filter((item): item is GammaEvent => item !== null)
-      .filter((event) => {
-        if (!event.startsAt) return false;
-        const kickoff = Date.parse(event.startsAt);
-        return Number.isFinite(kickoff) &&
-          kickoff >= options.from.getTime() &&
-          kickoff <= options.to.getTime();
-      });
-    events.push(...parsed);
-    if (payload.length < pageSize) break;
+  const seriesIds = options.seriesIds?.length ? [...new Set(options.seriesIds)] : [null];
+  for (const seriesId of seriesIds) {
+    for (let page = 0; page < maxPages; page += 1) {
+      const url = new URL("/events", POLYMARKET_GAMMA_URL);
+      url.searchParams.set("active", "true");
+      url.searchParams.set("closed", "false");
+      url.searchParams.set("archived", "false");
+      if (seriesId) url.searchParams.set("series_id", seriesId);
+      else url.searchParams.set("tag_slug", "soccer");
+      url.searchParams.set("top_level", "true");
+      url.searchParams.set("limit", String(pageSize));
+      url.searchParams.set("offset", String(page * pageSize));
+      // Filter by scheduled kickoff, not event creation date.
+      url.searchParams.set("order", "startDate");
+      url.searchParams.set("ascending", "false");
+      const payload = await getJson<unknown>(url.toString(), fetcher);
+      if (!Array.isArray(payload)) break;
+      const parsed = payload
+        .map(parseGammaEvent)
+        .filter((item): item is GammaEvent => item !== null)
+        .filter((event) => {
+          if (!event.startsAt) return false;
+          const kickoff = Date.parse(event.startsAt);
+          return Number.isFinite(kickoff) && kickoff >= options.from.getTime() && kickoff <= options.to.getTime();
+        });
+      events.push(...parsed);
+      if (payload.length < pageSize) break;
+    }
   }
-  return events;
+  return [...new Map(events.map((event) => [event.id, event])).values()];
 }
 
 export async function fetchClobOrderBook(
