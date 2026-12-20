@@ -53,7 +53,7 @@
   "draw": "Draw",
   "formLabel": "Form",
   "matches": "matches",
-  "xgSummary": "Recent xG averages — {{home}} for {{homeSample}} matches; {{away}} for {{awaySample}} matches.",
+  "xgSummary": "Recent xG averages — {{homeTeam}}: {{home}} for / {{homeAgainst}} against; {{awayTeam}}: {{away}} for / {{awayAgainst}} against ({{homeSample}} / {{awaySample}} matches).",
   "availability": "Injuries and availability",
   "lineups": "Line-ups",
   "formationPending": "formation not reported",
@@ -95,6 +95,6 @@
   "shotsOnTarget": "Shots on target",
   "possession": "Possession",
   "bigChances": "Big chances",
-  "strengthIndex": "Strength index",
+  "strengthIndex": "Strength index (1.00 = league average)",
   "h2hSummary": "Last {{played}} meetings: {{homeTeam}} {{homeWins}} wins · {{draws}} draws · {{awayTeam}} {{awayWins}} wins."
 }
