@@ -86,6 +86,7 @@ export const getMatchModel = createServerFn({ method: "GET" })
         lineups: numeric(confidenceComponents["lineups"]),
         headToHead: numeric(confidenceComponents["headToHead"]),
         consensus: numeric(confidenceComponents["consensus"]),
+        puntPicks: numeric(confidenceComponents["puntPicks"]),
         market: numeric(confidenceComponents["market"]),
         tactics: numeric(confidenceComponents["tactics"]),
         total: numeric(feature.coverage_score),
@@ -118,15 +119,20 @@ export const getMatchModel = createServerFn({ method: "GET" })
         consensus: record(modelFeatures["consensus"])
           ? modelFeatures["consensus"] as MatchModelV2["features"]["consensus"]
           : null,
+        puntPicks: record(modelFeatures["puntPicks"])
+          ? modelFeatures["puntPicks"] as unknown as MatchModelV2["features"]["puntPicks"]
+          : null,
         market: record(modelFeatures["market"])
           ? modelFeatures["market"] as MatchModelV2["features"]["market"]
           : null,
         sourceCount: sources.length,
-        sources: sources.map((source) => ({
-          title: String(source["title"] ?? source["domain"] ?? "Source"),
-          url: String(source["url"]),
-          domain: String(source["domain"] ?? ""),
-        })),
+        sources: Array.isArray(modelFeatures["sources"])
+          ? modelFeatures["sources"] as MatchModelV2["features"]["sources"]
+          : sources.map((source) => ({
+              title: String(source["title"] ?? source["domain"] ?? "Source"),
+              url: String(source["url"]),
+              domain: String(source["domain"] ?? ""),
+            })),
         researchedAt: typeof research["researchedAt"] === "string" ? research["researchedAt"] : null,
       },
       generatedAt: String(metadata["generated_at"] ?? prediction.predicted_at),
