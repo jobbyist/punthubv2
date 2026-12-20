@@ -17,7 +17,7 @@
   },
   "algoRead": "Algoritmiese lesing",
   "preview": "Word in Diep ontleding gewys",
-  "notEnough": "Die model benodig minstens 3 geverifieerde vorige uitslae vir elke span. Dit sal nie ontbrekende data uitdink nie.",
+  "notEnough": "Nog geen modelmomentopname beskikbaar nie. PFIE benodig minstens 3 geverifieerde vorige uitslae vir elke span; ontbrekende inligting word nooit uitgedink nie.",
   "outOf": "{{score}} / 100",
   "confidenceMeans": "Hoe sterk aangetekende uitslae in een rigting wys. Nie die kans om reg te wees nie.",
   "leans": "Neig na {{team}}",
