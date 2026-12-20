@@ -413,7 +413,7 @@ export async function discoverGammaEvents(
   const fetcher = options.fetcher ?? fetch;
   const events: GammaEvent[] = [];
   const pageSize = 200;
-  const maxPages = Math.min(5, Math.max(1, options.maxPages ?? 3));
+  const maxPages = Math.min(25, Math.max(1, options.maxPages ?? 3));
   for (let page = 0; page < maxPages; page += 1) {
     const url = new URL("/events", POLYMARKET_GAMMA_URL);
     url.searchParams.set("active", "true");
