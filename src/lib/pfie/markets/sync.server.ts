@@ -18,12 +18,6 @@ function asRows(value: unknown): LooseRow[] {
   return Array.isArray(value) ? value.filter((item): item is LooseRow => !!item && typeof item === "object") : [];
 }
 
-function iso(value: unknown): string | null {
-  if (typeof value !== "string" || !value) return null;
-  const parsed = new Date(value);
-  return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
-}
-
 async function providerGate(): Promise<{ enabled: boolean; reason?: string }> {
   const { data, error } = await db
     .from("pfie_market_providers")
@@ -145,7 +139,7 @@ async function persistMarkets(eventId: string, markets: readonly PolymarketMarke
   return outcomeCount;
 }
 
-async function runDiscovery(runId: string): Promise<{ events: number; markets: number; outcomes: number; requests: number; errors: string[] }> {
+async function runDiscovery(): Promise<{ events: number; markets: number; outcomes: number; requests: number; errors: string[] }> {
   const fixtures = await loadFixtures();
   const events = await discoverGammaEvents({
     from: new Date(Date.now() - 3 * 60 * 60 * 1000),
@@ -188,7 +182,7 @@ async function runDiscovery(runId: string): Promise<{ events: number; markets: n
       errors.push(error instanceof Error ? error.message : "market_persist_failed");
     }
   }
-  return { events: matchedEvents, markets: marketCount, outcomes: outcomeCount, requests: 1 + Math.ceil(events.length / 100), errors };
+  return { events: matchedEvents, markets: marketCount, outcomes: outcomeCount, requests: Math.max(1, Math.ceil(events.length / 100)), errors };
 }
 
 async function runOrderbooks(): Promise<{ outcomes: number; observations: number; requests: number; rejected: number; errors: string[] }> {
@@ -287,7 +281,7 @@ export async function runPolymarketSync(kind: SyncKind): Promise<Record<string, 
   const runId = await startRun(kind);
   try {
     if (kind === "discovery") {
-      const result = await runDiscovery(runId);
+      const result = await runDiscovery();
       await finishRun(runId, result.errors.length ? "partial" : "succeeded", {
         events: result.events, markets: result.markets, outcomes: result.outcomes, requests: result.requests,
       }, result.errors);
