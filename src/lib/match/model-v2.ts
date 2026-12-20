@@ -142,6 +142,7 @@ export interface MatchModelV2 {
     consensus: (ConsensusSignal & { percentages: { home: number; draw: number; away: number } }) | null;
     market: { home: number; draw: number; away: number } | null;
     sourceCount: number;
+    sources: { title: string; url: string; domain: string }[];
     researchedAt: string | null;
   };
   generatedAt: string;
@@ -426,6 +427,7 @@ export function buildMatchModel(input: MatchModelInput): MatchModelV2 | null {
       consensus,
       market,
       sourceCount: research?.sources.length ?? 0,
+      sources: research?.sources ?? [],
       researchedAt: research?.researchedAt ?? null,
     },
     generatedAt: now.toISOString(),
