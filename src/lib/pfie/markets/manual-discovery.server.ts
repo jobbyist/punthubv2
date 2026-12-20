@@ -53,7 +53,7 @@ async function candidateSet(selected: string[]) {
   const fixtures = await fixturesFor(selected);
   const from = new Date();
   const to = new Date(from.getTime() + 14 * 86400000);
-  const events = await discoverGammaEvents({from,to,maxPages:5});
+  const events = await discoverGammaEvents({from,to,maxPages:25});
   const matched = new Map<string,{fixture:PolymarketFixtureCandidate;event:typeof events[number];markets:ReturnType<typeof parseGammaMarkets>}>();
   for (const event of events) {
     const match = matchGammaEventToFixture(event,fixtures);
