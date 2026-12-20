@@ -53,7 +53,7 @@
   "draw": "Gelykop",
   "formLabel": "Vorm",
   "matches": "wedstryde",
-  "xgSummary": "Onlangse xG-gemiddeldes — {{home}} vir {{homeSample}} wedstryde; {{away}} vir {{awaySample}} wedstryde.",
+  "xgSummary": "Onlangse xG-gemiddeldes — {{homeTeam}}: {{home}} vir / {{homeAgainst}} teen; {{awayTeam}}: {{away}} vir / {{awayAgainst}} teen ({{homeSample}} / {{awaySample}} wedstryde).",
   "availability": "Beserings en beskikbaarheid",
   "lineups": "Spanne",
   "formationPending": "formasie nie gerapporteer nie",
@@ -95,6 +95,6 @@
   "shotsOnTarget": "Skote op teiken",
   "possession": "Bald besit",
   "bigChances": "Groot kanse",
-  "strengthIndex": "Sterkte-indeks",
+  "strengthIndex": "Sterkte-indeks (1.00 = liga-gemiddeld)",
   "h2hSummary": "Laaste {{played}} ontmoetings: {{homeTeam}} {{homeWins}} oorwinnings · {{draws}} gelykop · {{awayTeam}} {{awayWins}} oorwinnings."
 }
