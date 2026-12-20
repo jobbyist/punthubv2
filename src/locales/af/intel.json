@@ -96,5 +96,5 @@
   "possession": "Bald besit",
   "bigChances": "Groot kanse",
   "strengthIndex": "Sterkte-indeks",
-  "h2hSummary": "Laaste {{played}} ontmoetings: {{home}} {{home}} oorwinnings · {{draws}} gelykop · {{away}} {{away}} oorwinnings."
+  "h2hSummary": "Laaste {{played}} ontmoetings: {{homeTeam}} {{homeWins}} oorwinnings · {{draws}} gelykop · {{awayTeam}} {{awayWins}} oorwinnings."
 }
