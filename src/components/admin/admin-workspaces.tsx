@@ -146,9 +146,11 @@ export function GrowthWorkspace() {
 export function FootballWorkspace() {
   return (
     <AdminWorkspaceFrame title="Football Operations" description="Manage the verified football-data lifecycle: fixtures, PFIE ingestion, source review, standings and settlement.">
-      <section className="space-y-4"><div><h2 className="text-lg font-bold tracking-tight">Fixtures & source data</h2><p className="text-sm text-muted-foreground">Fixture management and import tools.</p></div><FixturesTab /></section>
-      <section className="space-y-4"><div><h2 className="text-lg font-bold tracking-tight">PFIE ingestion operations</h2><p className="text-sm text-muted-foreground">Job health, source observations and data refresh operations.</p></div><PfieOperationsTab /></section>
-      <section className="space-y-4"><div><h2 className="text-lg font-bold tracking-tight">Settlement</h2><p className="text-sm text-muted-foreground">Settlement queue, corrections and SLA visibility.</p></div><SettlementTab /></section>
+      <AdminWorkspaceTabs sections={[
+        { value: "fixtures", label: "Fixtures & data", content: <><div><h2 className="text-lg font-bold tracking-tight">Fixtures & source data</h2><p className="text-sm text-muted-foreground">Fixture management and import tools.</p></div><FixturesTab /></> },
+        { value: "pfie", label: "PFIE operations", content: <><div><h2 className="text-lg font-bold tracking-tight">PFIE ingestion operations</h2><p className="text-sm text-muted-foreground">Job health, source observations and data refresh operations.</p></div><PfieOperationsTab /></> },
+        { value: "settlement", label: "Settlement", content: <><div><h2 className="text-lg font-bold tracking-tight">Settlement</h2><p className="text-sm text-muted-foreground">Settlement queue, corrections and SLA visibility.</p></div><SettlementTab /></> },
+      ]} />
     </AdminWorkspaceFrame>
   );
 }
@@ -156,8 +158,10 @@ export function FootballWorkspace() {
 export function PuntAiWorkspace() {
   return (
     <AdminWorkspaceFrame title="PUNT AI" description="Operate the member-facing AI experience and inspect quality and learning governance without conflating AI behaviour with the underlying football-data pipeline.">
-      <PuntAiAdmin />
-      <section className="space-y-4"><div><h2 className="text-lg font-bold tracking-tight">Learning & evaluation governance</h2><p className="text-sm text-muted-foreground">Real, consented member activity remains the primary behavioural learning source. Synthetic QA and unverified forecast research remain isolated from training data.</p></div><PfieLearningTab /><SyntheticExperimentTab /></section>
+      <AdminWorkspaceTabs sections={[
+        { value: "product", label: "PUNT AI operations", content: <PuntAiAdmin /> },
+        { value: "learning", label: "Learning & evaluation", content: <><div><h2 className="text-lg font-bold tracking-tight">Learning & evaluation governance</h2><p className="text-sm text-muted-foreground">Real, consented member activity remains the primary behavioural learning source. Synthetic QA and unverified forecast research remain isolated from training data.</p></div><PfieLearningTab /><SyntheticExperimentTab /></> },
+      ]} />
     </AdminWorkspaceFrame>
   );
 }
