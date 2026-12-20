@@ -1,4 +1,4 @@
-import { Brain, Gauge, Target } from "lucide-react";
+import { Brain, Target } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { PolymarketOddsPanel, type PolymarketComparison } from "@/components/intel/polymarket-odds";
@@ -35,20 +35,23 @@ export function IntelPanel({
 
   return (
     <div className={["grid gap-2", compact ? "" : "sm:grid-cols-2", "text-xs"].join(" ")}>
-      <div className="flex items-center gap-3 border border-border p-2">
-        <Gauge className="size-4 shrink-0 text-primary" aria-hidden />
-        <div className="min-w-0 flex-1">
-          <p className="flex justify-between gap-2 font-semibold">
-            {t("confidence")}
-            {model && <span className="tnum">{t("outOf", { score: model.confidence })}</span>}
-          </p>
-          <div className="mt-1 h-1.5 w-full bg-muted" role="presentation">
-            <div
-              className="h-full bg-primary"
-              style={{ width: String(model?.confidence ?? 0) + "%" }}
-            />
+      <div className="flex items-center gap-3 border border-border p-3">
+        {model ? (
+          <ConfidenceDial value={model.confidence} label={t("confidence")} />
+        ) : (
+          <div
+            className="grid size-16 shrink-0 place-items-center rounded-full border-4 border-muted text-muted-foreground"
+            role="img"
+            aria-label={t("confidence")}
+          >
+            <span className="font-display text-lg font-bold" aria-hidden="true">–</span>
           </div>
-          <p className="mt-1 text-muted-foreground">{model ? t("confidenceMeans") : missing}</p>
+        )}
+        <div className="min-w-0 flex-1">
+          <p className="font-semibold">{t("confidence")}</p>
+          <p className="mt-1 leading-relaxed text-muted-foreground">
+            {model ? t("confidenceMeans") : missing}
+          </p>
         </div>
       </div>
 
@@ -101,6 +104,37 @@ export function IntelPanel({
           />
         </div>
       )}
+    </div>
+  );
+}
+
+function ConfidenceDial({ value, label }: { value: number; label: string }) {
+  const radius = 26;
+  const circumference = 2 * Math.PI * radius;
+  const progress = circumference * (1 - Math.max(0, Math.min(100, value)) / 100);
+
+  return (
+    <div className="relative size-16 shrink-0" role="img" aria-label={`${label}: ${value}%`}>
+      <svg viewBox="0 0 64 64" className="size-full -rotate-90" aria-hidden="true">
+        <circle cx="32" cy="32" r={radius} fill="none" className="stroke-muted" strokeWidth="5" />
+        <circle
+          cx="32"
+          cy="32"
+          r={radius}
+          fill="none"
+          className="stroke-primary"
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={progress}
+        />
+      </svg>
+      <span
+        className="absolute inset-0 grid place-items-center font-display text-sm font-extrabold tnum"
+        aria-hidden="true"
+      >
+        {value}%
+      </span>
     </div>
   );
 }
