@@ -43,6 +43,7 @@
     "attributionPreview": "Attribution preview:",
     "plannedAttribution": "Planned source:",
     "marketSource": "Market source:",
-    "method": "Decimal equivalent = 1 ÷ implied probability. Prediction-market prices are not bookmaker odds."
+    "method": "Decimal equivalent = 1 ÷ implied probability. Prediction-market prices are not bookmaker odds.",
+    "updatedAt": "Updated {{time}} SAST"
   }
 }

@@ -32,7 +32,9 @@ import {
 } from "@/lib/match/form";
 import { matchModel, type MatchModel } from "@/lib/match/model";
 import type { PuntAiMatch } from "@/lib/punt-ai-events";
+import type { PolymarketComparison } from "@/components/intel/polymarket-odds";
 import { fetchPicksForFixture, type PickRow } from "@/lib/pick-data";
+import { fetchPolymarketComparison } from "@/lib/pfie/markets/quotes.functions";
 
 export function puntAiMatchOf(f: DrawerFixture): PuntAiMatch {
   return {
@@ -78,6 +80,7 @@ export function AnalyticsDrawer({
   const [failed, setFailed] = useState(false);
   const { isSignedIn } = useSession();
   const [model, setModel] = useState<MatchModel | null | undefined>(undefined);
+  const [polymarketComparison, setPolymarketComparison] = useState<PolymarketComparison | null>(null);
   const modelled = fixture.sport === "soccer" && fixture.status === "scheduled";
 
   useEffect(() => {
@@ -91,6 +94,21 @@ export function AnalyticsDrawer({
       live = false;
     };
   }, [open, modelled, isSignedIn, fixture.home, fixture.away, fixture.kickoff_at]);
+
+  useEffect(() => {
+    setPolymarketComparison(null);
+    if (!open || !modelled) return;
+    let live = true;
+    fetchPolymarketComparison({ data: { fixtureId: fixture.id } })
+      .then((comparison) => live && setPolymarketComparison(comparison))
+      .catch((error: unknown) => {
+        console.warn("drawer Polymarket comparison unavailable", error);
+        if (live) setPolymarketComparison({ status: "unavailable", outcomes: { home: null, draw: null, away: null } });
+      });
+    return () => {
+      live = false;
+    };
+  }, [open, modelled, fixture.id]);
 
   useEffect(() => {
     if (!open) return;
@@ -260,6 +278,7 @@ export function AnalyticsDrawer({
                   model={model}
                   teams={{ home: fixture.home, away: fixture.away }}
                   competition={fixture.competition}
+                  polymarketComparison={polymarketComparison}
                 />
               </Blurred>
             </section>

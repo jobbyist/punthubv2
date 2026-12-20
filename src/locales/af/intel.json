@@ -43,6 +43,7 @@
     "attributionPreview": "Toeskrywingsvoorskou:",
     "plannedAttribution": "Beplande bron:",
     "marketSource": "Markbron:",
-    "method": "Desimale ekwivalent = 1 ÷ geïmpliseerde waarskynlikheid. Dit is voorspellingsmarkpryse, nie boekmakerkwotasies nie."
+    "method": "Desimale ekwivalent = 1 ÷ geïmpliseerde waarskynlikheid. Dit is voorspellingsmarkpryse, nie boekmakerkwotasies nie.",
+    "updatedAt": "Opgedateer {{time}} SAST"
   }
 }
