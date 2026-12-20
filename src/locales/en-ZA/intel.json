@@ -80,6 +80,14 @@
     "headToHead": "H2H",
     "consensus": "Consensus",
     "market": "Market",
-    "tactics": "Tactics"
+    "tactics": "Tactics",
+    "puntPicks": "PuntPicks"
+  },
+  "puntPicksResearch": "PuntPicks research consensus",
+  "researchLean": "Research lean: {{lean}} · strength {{strength}}/100",
+  "reads": {
+    "home": "Home",
+    "draw": "Draw",
+    "away": "Away"
   }
 }
