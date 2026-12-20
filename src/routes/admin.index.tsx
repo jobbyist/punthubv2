@@ -285,6 +285,9 @@ function Admin() {
                   <TabsContent value="newsroom" className="mt-0">
                     <NewsroomTab />
                   </TabsContent>
+                  <TabsContent value="socialMedia" className="mt-0">
+                    <SocialMediaAdminTab />
+                  </TabsContent>
                   <TabsContent value="notifications" className="mt-0">
                     <NotificationsHub />
                   </TabsContent>
