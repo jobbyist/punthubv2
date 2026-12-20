@@ -91,6 +91,7 @@ async function loadLatestSnapshots(fixtures: readonly OddsFixtureRef[]): Promise
     .eq("provider_key", "polymarket")
     .eq("is_active", true)
     .eq("is_closed", false)
+    .eq("is_archived", false)
     .in("fixture_id", fixtureIds);
   if (eventError) throw new Error(`Unable to load Polymarket fixture events: ${eventError.message}`);
   const events = asRows(eventData);
@@ -214,7 +215,22 @@ export class PolymarketOddsProvider implements OddsProvider {
 
   async getQuotes(fixtures: readonly OddsFixtureRef[]): Promise<OddsProviderQuote[]> {
     const snapshots = await loadLatestSnapshots(fixtures);
-    return snapshots.map(toQuote).filter((quote): quote is OddsProviderQuote => quote !== null);
+    const byFixture = new Map<string, Map<string, OddsProviderQuote>>();
+    for (const snapshot of snapshots) {
+      const quote = toQuote(snapshot);
+      if (!quote) continue;
+      const selections = byFixture.get(quote.fixtureId) ?? new Map<string, OddsProviderQuote>();
+      selections.set(quote.selectionKey, quote);
+      byFixture.set(quote.fixtureId, selections);
+    }
+    const complete: OddsProviderQuote[] = [];
+    for (const selections of byFixture.values()) {
+      const home = selections.get("home");
+      const draw = selections.get("draw");
+      const away = selections.get("away");
+      if (home && draw && away) complete.push(home, draw, away);
+    }
+    return complete;
   }
 
   async getComparison(fixture: OddsFixtureRef): Promise<PolymarketComparisonReadModel> {
