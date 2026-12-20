@@ -17,6 +17,23 @@ async function adminClient(context: Ctx) {
   return supabaseAdmin;
 }
 
+/** Read every page so large document categories are never silently truncated. */
+async function listAllStorageFiles(client: any, bucket: string, prefix: string) {
+  const pageSize = 200;
+  const all: any[] = [];
+  for (let offset = 0; ; offset += pageSize) {
+    const { data, error } = await client.storage.from(bucket).list(prefix, {
+      limit: pageSize,
+      offset,
+      sortBy: { column: "name", order: "asc" },
+    });
+    if (error) return { data: null, error };
+    const page = (data ?? []) as any[];
+    all.push(...page);
+    if (page.length < pageSize) return { data: all, error: null };
+  }
+}
+
 /** Lists public Fantasy Arena files and any legacy private files awaiting publication. */
 export const adminFantasyArenaDocumentsList = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -28,15 +45,13 @@ export const adminFantasyArenaDocumentsList = createServerFn({ method: "GET" })
       FANTASY_ARENA_DOCUMENT_CATEGORIES.map(async ({ id }) => {
         const pathPrefix = `${PREFIX}/${id}`;
         const [publicResult, privateResult] = await Promise.all([
-          client.storage.from(PUBLIC_BUCKET).list(pathPrefix, {
-            limit: 200,
-            sortBy: { column: "name", order: "asc" },
-          }),
-          client.storage.from(PRIVATE_BUCKET).list(pathPrefix, {
-            limit: 200,
-            sortBy: { column: "name", order: "asc" },
-          }),
+          listAllStorageFiles(client, PUBLIC_BUCKET, pathPrefix),
+          listAllStorageFiles(client, PRIVATE_BUCKET, pathPrefix),
         ]);
+
+        if (publicResult.error || privateResult.error) {
+          throw new Error("Could not list Fantasy Arena documents.");
+        }
 
         const publicFiles = await Promise.all(
           ((publicResult.data ?? []) as any[])
@@ -96,16 +111,17 @@ export const adminPublishExistingFantasyArenaDocuments = createServerFn({ method
 
     for (const { id } of FANTASY_ARENA_DOCUMENT_CATEGORIES) {
       const pathPrefix = `${PREFIX}/${id}`;
-      const { data: files, error } = await client.storage.from(PRIVATE_BUCKET).list(pathPrefix, {
-        limit: 200,
-        sortBy: { column: "name", order: "asc" },
-      });
+      const { data: files, error } = await listAllStorageFiles(client, PRIVATE_BUCKET, pathPrefix);
       if (error) {
         failed += 1;
         continue;
       }
 
-      const { data: existing } = await client.storage.from(PUBLIC_BUCKET).list(pathPrefix, { limit: 200 });
+      const { data: existing, error: existingError } = await listAllStorageFiles(client, PUBLIC_BUCKET, pathPrefix);
+      if (existingError) {
+        failed += 1;
+        continue;
+      }
       const existingNames = new Set((existing ?? []).map((file: any) => file.name));
 
       for (const file of (files ?? []) as any[]) {
@@ -140,14 +156,32 @@ export const adminDeleteFantasyArenaDocument = createServerFn({ method: "POST" }
     const bucket = input.bucket;
     const path = input.path;
     const allowedBuckets = [PUBLIC_BUCKET, PRIVATE_BUCKET];
-    const validCategory = FANTASY_ARENA_DOCUMENT_CATEGORIES.some(({ id }) =>
-      typeof path === "string" && path.startsWith(`${PREFIX}/${id}/`),
-    );
-    if (!allowedBuckets.includes(String(bucket)) || typeof path !== "string" ||
-        path.length > 500 || path.includes("..") || !validCategory) {
+    if (!allowedBuckets.includes(String(bucket)) || typeof path !== "string" || path.length > 500) {
       throw new Error("Invalid Fantasy Arena document path.");
     }
-    return { bucket: String(bucket), path };
+
+    let decodedPath = path;
+    try {
+      // Decode repeatedly to reject double-encoded traversal attempts as well.
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        const next = decodeURIComponent(decodedPath);
+        if (next === decodedPath) break;
+        decodedPath = next;
+      }
+    } catch {
+      throw new Error("Invalid Fantasy Arena document path.");
+    }
+
+    const segments = decodedPath.split("/");
+    const validCategory = FANTASY_ARENA_DOCUMENT_CATEGORIES.some(({ id }) =>
+      segments.length === 3 && segments[0] === PREFIX && segments[1] === id &&
+      Boolean(segments[2]) && segments[2] !== "." && segments[2] !== "..",
+    );
+    if (!validCategory || decodedPath.includes("\\") || decodedPath.includes("\0") ||
+        segments.some((segment) => segment === "." || segment === "..")) {
+      throw new Error("Invalid Fantasy Arena document path.");
+    }
+    return { bucket: String(bucket), path: decodedPath };
   })
   .handler(async ({ data, context }): Promise<DeleteResult> => {
     const client = await adminClient(context as Ctx);
