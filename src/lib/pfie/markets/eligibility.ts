@@ -75,13 +75,14 @@ export function evaluatePolymarketEligibility(
     input.bestBidPrice === null ||
     input.bestBidSize === null ||
     input.bestAskPrice === null ||
-    input.bestAskSize === null ||
-    input.midpointPrice === null ||
-    input.spread === null
+    input.bestAskSize === null
   ) {
     return reject("missing_two_sided_book");
   }
   if (input.bestBidPrice > input.bestAskPrice) return reject("crossed_book");
+  if (input.midpointPrice === null || input.spread === null) {
+    return reject("missing_two_sided_book");
+  }
 
   const sourceMs = Date.parse(input.sourceTimestamp);
   const observedMs = Date.parse(input.observedAt);
