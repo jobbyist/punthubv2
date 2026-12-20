@@ -84,6 +84,14 @@ export interface ConsensusSignal {
   away: number;
 }
 
+export interface PuntPicksSignal {
+  lean: "home" | "draw" | "away";
+  strength: number;
+  summary: string;
+  researchedAt: string;
+  sources: { title: string; url: string; domain: string }[];
+}
+
 export interface MatchModelInput {
   fixture: {
     id: string;
@@ -96,6 +104,7 @@ export interface MatchModelInput {
   standings: StandingsRow[];
   research: MatchResearch | null;
   consensus: ConsensusSignal | null;
+  puntPicks: PuntPicksSignal | null;
   polymarketQuotes: OddsProviderQuote[];
   now?: Date;
 }
@@ -117,6 +126,7 @@ export interface MatchModelCoverage {
   lineups: number;
   headToHead: number;
   consensus: number;
+  puntPicks: number;
   market: number;
   tactics: number;
   total: number;
@@ -140,6 +150,7 @@ export interface MatchModelV2 {
     tactics: ExtractedTactics | null;
     headToHead: { played: number; homeWins: number; draws: number; awayWins: number };
     consensus: (ConsensusSignal & { percentages: { home: number; draw: number; away: number } }) | null;
+    puntPicks: PuntPicksSignal | null;
     market: { home: number; draw: number; away: number } | null;
     sourceCount: number;
     sources: { title: string; url: string; domain: string }[];
@@ -297,6 +308,7 @@ function coverageScore(input: {
   research: MatchResearch | null;
   h2hPlayed: number;
   consensusCount: number;
+  puntPicksAvailable: boolean;
   market: ReturnType<typeof marketDistribution>;
   standingsAvailable: boolean;
 }) {
@@ -309,10 +321,11 @@ function coverageScore(input: {
     : 0;
   const headToHead = Math.min(input.h2hPlayed, 5) / 5 * 100;
   const consensus = Math.min(input.consensusCount, 30) / 30 * 100;
+  const puntPicks = input.puntPicksAvailable ? 100 : 0;
   const market = input.market ? 100 : 0;
   const tactics = input.research?.tactics && (input.research.tactics.homeStyle || input.research.tactics.awayStyle) ? 100 : 0;
-  const weights = { historical: 20, opponentStrength: 10, xg: 15, teamNews: 15, lineups: 10, headToHead: 5, consensus: 10, market: 10, tactics: 5 };
-  const parts = { historical, opponentStrength, xg, teamNews, lineups, headToHead, consensus, market, tactics };
+  const weights = { historical: 18, opponentStrength: 9, xg: 14, teamNews: 14, lineups: 9, headToHead: 5, consensus: 9, puntPicks: 8, market: 9, tactics: 5 };
+  const parts = { historical, opponentStrength, xg, teamNews, lineups, headToHead, consensus, puntPicks, market, tactics };
   const total = Object.entries(parts).reduce((sum, [key, value]) => sum + value * weights[key as keyof typeof weights] / 100, 0);
   return { ...Object.fromEntries(Object.entries(parts).map(([key, value]) => [key, Math.round(value)])), total: Math.round(total) } as MatchModelCoverage;
 }
@@ -371,6 +384,19 @@ export function buildMatchModel(input: MatchModelInput): MatchModelV2 | null {
       away: probs.away * 0.9 + consensus.percentages.away * 0.1,
     };
   }
+  if (input.puntPicks) {
+    const researchWeight = clamp(input.puntPicks.strength / 100, 0, 1) * 0.05;
+    const researchDistribution = {
+      home: input.puntPicks.lean === "home" ? 1 : 0,
+      draw: input.puntPicks.lean === "draw" ? 1 : 0,
+      away: input.puntPicks.lean === "away" ? 1 : 0,
+    };
+    probs = {
+      home: probs.home * (1 - researchWeight) + researchDistribution.home * researchWeight,
+      draw: probs.draw * (1 - researchWeight) + researchDistribution.draw * researchWeight,
+      away: probs.away * (1 - researchWeight) + researchDistribution.away * researchWeight,
+    };
+  }
   if (market) {
     probs = {
       home: probs.home * 0.85 + market.home * 0.15,
@@ -394,6 +420,7 @@ export function buildMatchModel(input: MatchModelInput): MatchModelV2 | null {
     research,
     h2hPlayed: h2h.played,
     consensusCount: input.consensus?.count ?? 0,
+    puntPicksAvailable: Boolean(input.puntPicks),
     market,
     standingsAvailable: home.strengthIndex !== null && away.strengthIndex !== null,
   });
@@ -425,6 +452,7 @@ export function buildMatchModel(input: MatchModelInput): MatchModelV2 | null {
       tactics: research?.tactics ?? null,
       headToHead: h2h,
       consensus,
+      puntPicks: input.puntPicks,
       market,
       sourceCount: research?.sources.length ?? 0,
       sources: research?.sources ?? [],
