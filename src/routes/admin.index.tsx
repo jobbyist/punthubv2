@@ -20,6 +20,7 @@ import { MobileAppsTab } from "@/components/admin/mobile-apps-admin";
 import { IdentityTab } from "@/components/admin/identity-admin";
 import { MembersTab } from "@/components/admin/members-admin";
 import { NewsroomTab } from "@/components/admin/newsroom-admin";
+import { SocialMediaAdminTab } from "@/components/admin/social-media-admin";
 import { EmailsAdmin } from "@/components/admin/emails-admin";
 import { NotificationsHub } from "@/components/admin/notifications-hub";
 import { ActionLogTab, AnalyticsTab, SystemTab } from "@/components/admin/system-admin";
@@ -91,6 +92,7 @@ const TAB_GROUPS = [
     label: "Growth & partnerships",
     items: [
       "newsroom",
+      "socialMedia",
       "npi",
       "campaigns",
       "marketing",
@@ -190,7 +192,9 @@ function Admin() {
                                   ? "Internal documents"
                                   : key === "responsiblePlay"
                                     ? "Responsible Play"
-                                    : t(`tabs.${key}`)}
+                                    : key === "socialMedia"
+                                      ? "Social Media"
+                                      : t(`tabs.${key}`)}
                           </option>
                         ))}
                       </optgroup>
@@ -230,7 +234,9 @@ function Admin() {
                                     ? "Internal documents"
                                     : key === "responsiblePlay"
                                       ? "Responsible Play"
-                                      : t(`tabs.${key}`)}
+                                      : key === "socialMedia"
+                                        ? "Social Media"
+                                        : t(`tabs.${key}`)}
                                 {key === "puntAi" && <PuntAiMark className="ml-auto size-4" />}
                               </TabsTrigger>
                             ))}
@@ -258,8 +264,10 @@ function Admin() {
                                 ? "Internal documents"
                                 : activeTab === "responsiblePlay"
                                   ? "Responsible Play"
-                                  : activeTab
-                                    ? t(`tabs.${activeTab}`)
+                                  : activeTab === "socialMedia"
+                                    ? "Social Media"
+                                    : activeTab
+                                      ? t(`tabs.${activeTab}`)
                                     : t("title")}
                       </h2>
                     </div>
@@ -282,6 +290,9 @@ function Admin() {
                   </TabsContent>
                   <TabsContent value="newsroom" className="mt-0">
                     <NewsroomTab />
+                  </TabsContent>
+                  <TabsContent value="socialMedia" className="mt-0">
+                    <SocialMediaAdminTab />
                   </TabsContent>
                   <TabsContent value="notifications" className="mt-0">
                     <NotificationsHub />
