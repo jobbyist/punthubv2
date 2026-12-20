@@ -373,10 +373,10 @@ export function buildMatchModel(input: MatchModelInput): MatchModelV2 | null {
 
   let expectedHome = (home.goalsFor + away.goalsAgainst) / 2;
   let expectedAway = (away.goalsFor + home.goalsAgainst) / 2;
-  if (xgHomeAvailable) {
+  if (xgHomeAvailable && xg) {
     expectedHome = expectedHome * 0.4 + ((xg.homeFor as number) + (xg.awayAgainst as number)) / 2 * 0.6;
   }
-  if (xgAwayAvailable) {
+  if (xgAwayAvailable && xg) {
     expectedAway = expectedAway * 0.4 + ((xg.awayFor as number) + (xg.homeAgainst as number)) / 2 * 0.6;
   }
   if (performance && performance.sampleSize >= 3) {
