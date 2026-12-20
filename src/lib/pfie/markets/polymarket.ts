@@ -24,6 +24,7 @@ export interface GammaEvent {
   id: string;
   slug: string | null;
   title: string;
+  parentEventId: string | null;
   startsAt: string | null;
   active: boolean;
   closed: boolean;
@@ -136,6 +137,7 @@ export function parseGammaEvent(value: unknown): GammaEvent | null {
     id,
     slug: text(raw["slug"]),
     title,
+    parentEventId: text(raw["parentEventId"]),
     startsAt:
       markets.map((market) => isoTimestamp(market["gameStartTime"])).find((value) => value !== null) ??
       isoTimestamp(raw["gameStartTime"]) ??
@@ -196,7 +198,9 @@ export function matchGammaEventToFixture(
   event: GammaEvent,
   fixtures: readonly PolymarketFixtureCandidate[],
 ): { fixture: PolymarketFixtureCandidate; competitionKey: string } | null {
-  if (!event.active || event.closed || event.archived) return null;
+  // Gamma publishes child collections (e.g. More Markets) and alternate half-time events.
+  // Only root fixture events may claim the unique provider/fixture relationship.
+  if (!event.active || event.closed || event.archived || event.parentEventId) return null;
   const title = normaliseTeam(event.title);
   const matches = fixtures.filter((fixture) => {
     if (fixture.sport !== "soccer") return false;
@@ -222,6 +226,8 @@ function classifyMarket(
   fixture: PolymarketFixtureCandidate,
 ): { marketType: PolymarketMarketType; selectionKey: string } | null {
   const q = normaliseTeam(question);
+  // PFIE's Match Card model consumes full-time 1X2 prices only; half-time markets are a different event.
+  if (/\\b(half[ -]?time|first half|1st half)\\b/i.test(question)) return null;
   if (/both teams to score|both teams score|btts/.test(q)) {
     return { marketType: "both_teams_to_score", selectionKey: "btts" };
   }
