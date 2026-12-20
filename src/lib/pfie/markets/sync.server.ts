@@ -189,7 +189,7 @@ async function runDiscovery(): Promise<{ events: number; markets: number; outcom
       errors.push(error instanceof Error ? error.message : "market_persist_failed");
     }
   }
-  return { events: matchedEvents, markets: marketCount, outcomes: outcomeCount, requests: Math.max(1, Math.ceil(events.length / 100)), errors };
+  return { events: matchedEvents, markets: marketCount, outcomes: outcomeCount, requests: Math.max(1, Math.ceil(events.length / 200)), errors };
 }
 
 async function runOrderbooks(): Promise<{ outcomes: number; observations: number; requests: number; rejected: number; errors: string[] }> {
@@ -201,7 +201,15 @@ async function runOrderbooks(): Promise<{ outcomes: number; observations: number
     .limit(100);
   if (marketError) throw new Error(`Unable to load active Polymarket markets: ${marketError.message}`);
   const markets = asRows(marketData);
-  if (!markets.length) return { outcomes: 0, observations: 0, requests: 0, rejected: 0, errors: [] };
+  if (!markets.length) {
+    return {
+      outcomes: 0,
+      observations: 0,
+      requests: 0,
+      rejected: 0,
+      errors: ["No active Polymarket order-book markets are available after discovery."],
+    };
+  }
   const marketIds = markets.map((row) => String(row["id"]));
   const { data: outcomeData, error: outcomeError } = await db
     .from("pfie_market_outcomes")
@@ -289,6 +297,31 @@ async function runOrderbooks(): Promise<{ outcomes: number; observations: number
   return { outcomes: outcomes.length, observations: written, requests, rejected, errors };
 }
 
+async function hasActiveOrderBookMarkets(): Promise<boolean> {
+  const { data, error } = await db
+    .from("pfie_markets")
+    .select("id")
+    .eq("status", "active")
+    .eq("enable_order_book", true)
+    .limit(1);
+  if (error) throw new Error(`Unable to check active Polymarket markets: ${error.message}`);
+  return (data ?? []).length > 0;
+}
+
+async function hasRecentDiscoveryRun(): Promise<boolean> {
+  const since = new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString();
+  const { data, error } = await db
+    .from("pfie_market_sync_runs")
+    .select("id")
+    .eq("provider_key", "polymarket")
+    .eq("run_kind", "discovery")
+    .in("status", ["succeeded", "partial"])
+    .gte("started_at", since)
+    .limit(1);
+  if (error) throw new Error(`Unable to inspect recent Polymarket discovery runs: ${error.message}`);
+  return (data ?? []).length > 0;
+}
+
 export async function runPolymarketSync(kind: SyncKind): Promise<Record<string, unknown>> {
   if (process.env["PFIE_POLYMARKET_INGESTION_ENABLED"] !== "true") {
     return { ok: true, disabled: true, reason: "ingestion_feature_flag_off" };
@@ -304,11 +337,51 @@ export async function runPolymarketSync(kind: SyncKind): Promise<Record<string, 
       }, result.errors);
       return { ok: result.errors.length === 0, runId, kind, ...result };
     }
+    let bootstrapDiscovery: {
+      runId: string;
+      events: number;
+      markets: number;
+      outcomes: number;
+      requests: number;
+      errors: string[];
+    } | null = null;
+
+    if (!(await hasActiveOrderBookMarkets()) && !(await hasRecentDiscoveryRun())) {
+      const discoveryRunId = await startRun("discovery");
+      try {
+        const discovery = await runDiscovery();
+        await finishRun(discoveryRunId, discovery.errors.length ? "partial" : "succeeded", {
+          events: discovery.events,
+          markets: discovery.markets,
+          outcomes: discovery.outcomes,
+          requests: discovery.requests,
+        }, discovery.errors);
+        bootstrapDiscovery = { runId: discoveryRunId, ...discovery };
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "polymarket_discovery_bootstrap_failed";
+        await finishRun(discoveryRunId, "failed", {}, [message]).catch(() => undefined);
+        throw error;
+      }
+    }
+
     const result = await runOrderbooks();
-    await finishRun(runId, result.errors.length ? "partial" : "succeeded", {
-      outcomes: result.outcomes, observations: result.observations, rejected: result.rejected, requests: result.requests,
-    }, result.errors);
-    return { ok: result.errors.length === 0, runId, kind, ...result };
+    const errors = [
+      ...result.errors,
+      ...(bootstrapDiscovery?.errors ?? []),
+    ];
+    await finishRun(runId, errors.length ? "partial" : "succeeded", {
+      outcomes: result.outcomes,
+      observations: result.observations,
+      rejected: result.rejected,
+      requests: result.requests + (bootstrapDiscovery?.requests ?? 0),
+    }, errors);
+    return {
+      ok: errors.length === 0,
+      runId,
+      kind,
+      ...result,
+      ...(bootstrapDiscovery ? { bootstrapDiscovery } : {}),
+    };
   } catch (error) {
     const message = error instanceof Error ? error.message : "polymarket_sync_failed";
     await finishRun(runId, "failed", {}, [message]).catch(() => undefined);
