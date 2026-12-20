@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { ADMIN_LEGACY_ROUTE, ADMIN_NAVIGATION } from "./admin-navigation";
 
 const routeFiles = [
+  "admin.tsx",
   "admin.index.tsx",
   "admin.members.tsx",
   "admin.growth.tsx",
