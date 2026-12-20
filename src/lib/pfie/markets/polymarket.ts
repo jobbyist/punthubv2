@@ -101,8 +101,8 @@ function marketVersion(value: unknown): PolymarketMarketVersion | null {
 
 function marketStatus(raw: Record<string, unknown>): PolymarketMarketStatus {
   if (bool(raw["archived"], false)) return "archived";
-  if (bool(raw["closed"], false)) return "closed";
   if (bool(raw["resolved"], false)) return "resolved";
+  if (bool(raw["closed"], false)) return "closed";
   if (bool(raw["active"], true) && bool(raw["acceptingOrders"], true)) return "active";
   return "suspended";
 }
@@ -200,7 +200,7 @@ function classifyMarket(
   if (/both teams to score|both teams score|btts/.test(q)) {
     return { marketType: "both_teams_to_score", selectionKey: "btts" };
   }
-  const total = q.match(/(?:over|under)\s*(\d+(?:\.\d+)?)/);
+  const total = question.toLowerCase().match(/(?:over|under)\s*(\d+(?:\.\d+)?)/);
   if (total) {
     const side = q.includes("under") ? "under" : "over";
     return {
