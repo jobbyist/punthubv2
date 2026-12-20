@@ -101,7 +101,9 @@
       "captainOnly": "Slegs die Mini-ligakaptein kan konsepinstellings verander.",
       "saving": "Stoor…",
       "save": "Stoor konsep-opstelling",
-      "saved": "Konsep-opstelling gestoor."
+      "saved": "Konsep-opstelling gestoor.",
+      "migrationPending": "Hierdie voorskou loop voor die hersiene databasis-migrasie. Jy kan die werklike ledelys en opstellingskontroles nagaan; stoor word ontsluit nadat die migrasie goedgekeur en ontplooi is.",
+      "migrationPendingButton": "Databasis-migrasie hangende"
     },
     "sports": {
       "soccer": "Sokker",
