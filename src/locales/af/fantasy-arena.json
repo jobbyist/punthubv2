@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "title": "Fantasy Arena 3.0 | Puntr",
+    "description": "Bou jou fantasie-identiteit en ding mee in sokker, rugby en basketbal in Puntr Fantasy Arena.",
+    "ogDescription": "Drie sportsoorte. Een mededingende wêreld. Fantasy Arena kom na Puntr."
+  },
+  "badge": "Fantasy Arena 3.0",
+  "hero": {
+    "title": "Voorspel wat volgende kom. Bewys jou waarde.",
+    "lead": "Bou jou fantasie-identiteit, bestuur jou span en ding mee in sokker, rugby en basketbal. Bring jou mense saam deur Puntr Mini-ligas.",
+    "notify": "Laat weet my",
+    "notified": "Jy is op die lys",
+    "leagues": "Verken Mini-ligas",
+    "note": "Fantasy Arena is in ontwikkeling. Dit is ontwerp as 'n gratis speletjie sonder toegangsgeld, geldelike inset of betaalde voordeel."
+  },
+  "sports": {
+    "eyebrow": "Drie sportsoorte in die Arena",
+    "title": "Kies jou arena.",
+    "caption": "Een Puntr-rekening. Verskeie kompetisies.",
+    "original": "Oorspronklike fiktiewe spanne, ligas en atlete wat vir Fantasy Arena geskep is.",
+    "soccer": {
+      "name": "Sokker",
+      "format": "Bou 'n span. Maak elke wedstryddag joune."
+    },
+    "rugby": {
+      "name": "Rugby",
+      "format": "Kies jou XV. Laat elke fase tel."
+    },
+    "basketball": {
+      "name": "Basketbal",
+      "format": "Stel jou span op. Beheer die baan."
+    }
+  },
+  "pillars": {
+    "label": "Fantasy Arena-beginsels",
+    "leagues": {
+      "title": "Jou Mini-ligas. Jou Arena.",
+      "body": "Gebruik die Puntr Mini-liga-gemeenskap wat jy reeds ken. Nooi vriende, sluit by 'n kompetisie aan en hou jou liga-identiteit op een plek."
+    },
+    "competition": {
+      "title": "Spanne, konsepte en tweestryde.",
+      "body": "Stel jou span saam, pak kop-aan-kop-uitdagings aan en volg jou vordering deur wedstryddae, seisoene en gemeenskapsranglyste."
+    },
+    "points": {
+      "title": "'n Afsonderlike Arena-puntestelsel.",
+      "body": "Arena-punte erken fantasieprestasie. Dit bly apart van PuntPoints en het geen kontantwaarde nie."
+    },
+    "integrity": {
+      "title": "Deursigtige reëls en geverifieerde telling.",
+      "body": "Telling is sportspesifiek en weergawebeheer. Punte bly voorlopig totdat die betrokke wedstrydresultaat en spelergebeure bevestig is."
+    }
+  },
+  "yahoo": {
+    "eyebrow": "Opsionele basketbalverbinding",
+    "title": "Bring jou Yahoo Fantasy-liga by die gesprek in.",
+    "body": "'n Leesalleen Yahoo Fantasy-verbinding word vir basketbal geëvalueer. Indien dit goedgekeur word, kan lede deur Yahoo OAuth koppel en gemagtigde liga-, span-, wedstryd- en ranglysdata sien sonder om hul Yahoo-spanne te verander.",
+    "note": "Yahoo-koppeling is nie beskikbaar nie. Skriftelike toestemming en regsbeoordeling is nodig voor vrystelling. Puntr sal nooit vir 'n Yahoo-wagwoord vra nie."
+  },
+  "closing": {
+    "eyebrow": "Kry die Arena-opdatering",
+    "title": "Wees gereed vir die eerste seisoen.",
+    "body": "Voeg Fantasy Arena by jou Puntr-belangstellings en ons deel 'n opdatering wanneer die volgende fase gereed is."
+  },
+  "footer": {
+    "status": "Fantasy Arena 3.0 is in ontwikkeling. Kenmerke en kompetisiereëls kan voor beta verander.",
+    "support": "Vrae? Kontak ondersteuning"
+  }
+}
