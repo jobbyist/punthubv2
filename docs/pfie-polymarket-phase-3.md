@@ -20,7 +20,7 @@ Markets are retained only when Gamma supplies an explicit supported version and 
 
 ## CLOB snapshots
 
-The CLOB `GET /book?token_id=...` response is normalised to best bid, best ask, sizes, midpoint, spread, last trade, source timestamp and book hash. Best bid is the maximum bid price; best ask is the minimum ask price. A midpoint exists only for a non-crossed two-sided book. Last trade is retained separately and never substitutes for a missing side.
+The CLOB `POST /books` batch endpoint (with a single-book `GET /book?token_id=...` adapter) is normalised to best bid, best ask, sizes, midpoint, spread, last trade, source timestamp and book hash. Best bid is the maximum bid price; best ask is the minimum ask price. A midpoint exists only for a non-crossed two-sided book. Last trade is retained separately and never substitutes for a missing side.
 
 Phase 3 deliberately writes observations as ineligible with `selected_price=null` and reason `phase_4_eligibility_thresholds_pending` (or a missing/crossed-book reason). Numeric freshness, spread and liquidity thresholds are Phase 4. Consequently no price is yet eligible for PUNT AI or Match Card display.
 
