@@ -413,6 +413,11 @@ export function buildMatchModel(input: MatchModelInput): MatchModelV2 | null {
   const ranked = (Object.entries(probs) as [Exclude<MatchRead, "even">, number][]).sort((a, b) => b[1] - a[1]);
   const gap = (ranked[0]?.[1] ?? 0) - (ranked[1]?.[1] ?? 0);
   const read: MatchRead = gap < EVEN_GAP ? "even" : ranked[0]?.[0] ?? "even";
+  const sourceMap = new Map<string, { title: string; url: string; domain: string }>();
+  for (const source of [...(research?.sources ?? []), ...(input.puntPicks?.sources ?? [])]) {
+    sourceMap.set(source.url, source);
+  }
+  const modelSources = [...sourceMap.values()];
   const coverage = coverageScore({
     home,
     away,
@@ -454,9 +459,9 @@ export function buildMatchModel(input: MatchModelInput): MatchModelV2 | null {
       consensus,
       puntPicks: input.puntPicks,
       market,
-      sourceCount: research?.sources.length ?? 0,
-      sources: research?.sources ?? [],
-      researchedAt: research?.researchedAt ?? null,
+      sourceCount: modelSources.length,
+      sources: modelSources,
+      researchedAt: research?.researchedAt ?? input.puntPicks?.researchedAt ?? null,
     },
     generatedAt: now.toISOString(),
   };
