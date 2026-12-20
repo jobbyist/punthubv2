@@ -47,6 +47,7 @@ export function startPolymarketMarketStream(options: PolymarketStreamOptions): (
     if (stopped || reconnectScheduled) return;
     reconnectScheduled = true;
     clearTimers();
+    socket?.close();
     const delay = nextWebSocketReconnectDelay(reconnectAttempt);
     reconnectAttempt += 1;
     reconnectTimer = setTimeout(() => {
