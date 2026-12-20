@@ -56,19 +56,23 @@ export function NotifyMeButton({
 
   const ask = async () => {
     setBusy(true);
-    const { error } = await db().from("feature_interest").insert({ user_id: userId, feature });
-    if (error && error.code !== "23505") {
-      setBusy(false);
+    try {
+      const { error } = await db().from("feature_interest").insert({ user_id: userId, feature });
+      if (error && error.code !== "23505") {
+        toast.error(t("notifyMe.error"));
+        return;
+      }
+      setAsked(true);
+      trackEvent("feature_interest", { feature });
+      toast.success(t("notifyMe.saved"));
+      // The tap is the member's request, so the browser may ask about push now. Email and in-app work without it.
+      if (supportsWebPush() && Notification.permission === "default")
+        await enablePushNotifications("pwa_prompt").catch(() => undefined);
+    } catch {
       toast.error(t("notifyMe.error"));
-      return;
+    } finally {
+      setBusy(false);
     }
-    setAsked(true);
-    trackEvent("feature_interest", { feature });
-    toast.success(t("notifyMe.saved"));
-    // The tap is the member's request, so the browser may ask about push now. Email and in-app work without it.
-    if (supportsWebPush() && Notification.permission === "default")
-      await enablePushNotifications("pwa_prompt").catch(() => undefined);
-    setBusy(false);
   };
 
   return (
