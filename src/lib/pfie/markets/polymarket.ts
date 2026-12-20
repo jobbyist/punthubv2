@@ -240,7 +240,7 @@ export function parseGammaMarkets(
     if (outcomes.length !== 2 || ids.length !== 2) continue;
     const yesIndex = outcomes.findIndex((item) => item.toLowerCase() === "yes");
     const noIndex = outcomes.findIndex((item) => item.toLowerCase() === "no");
-    if (yesIndex < 0 || noIndex < 0 || yesIndex === noIndex) continue;
+    if (yesIndex !== 0 || noIndex !== 1) continue;
     const classification = classifyMarket(question, fixture);
     if (!classification) continue;
     const active = bool(raw["active"], event.active);
