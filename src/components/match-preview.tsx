@@ -33,6 +33,7 @@ import {
   roadmapWeek,
 } from "@/lib/marquee-matchups";
 import { cn } from "@/lib/utils";
+import { LiveMatchdayMarquee } from "@/components/live-matchday-marquee";
 
 const DEFAULT_INDEX = Math.max(
   0,
@@ -49,6 +50,16 @@ const BAR_SPRING = { type: "spring", stiffness: 120, damping: 14 } as const;
  * with prefers-reduced-motion, and stops for good once the visitor picks a rivalry or an outcome.
  */
 export function MatchPreview() {
+  const { isSignedIn, loading } = useSession();
+  const [sessionMounted, setSessionMounted] = useState(false);
+  useEffect(() => setSessionMounted(true), []);
+  if (sessionMounted && !loading && isSignedIn) {
+    return <LiveMatchdayMarquee />;
+  }
+  return <GuestMatchPreview />;
+}
+
+function GuestMatchPreview() {
   const { t } = useTranslation("home");
   const { t: tc } = useTranslation("common");
   const { isSignedIn, loading } = useSession();
