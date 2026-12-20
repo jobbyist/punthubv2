@@ -55,8 +55,9 @@ function FantasyArenaPage() {
                     feature="fantasy_arena"
                     ctaLabel={t("hero.notify")}
                     doneLabel={t("hero.notified")}
+                    className="bg-[#16A34A] text-white hover:bg-[#15803D] disabled:bg-[#16A34A]/70 disabled:text-white"
                   />
-                  <Button asChild size="lg" variant="outline">
+                  <Button asChild size="lg" variant="outline" className="border-white/25 bg-transparent text-white hover:border-white/50 hover:bg-white/10 hover:text-white">
                     <Link to="/leagues">
                       {t("hero.leagues")}
                       <ArrowUpRight className="ml-2 size-4" aria-hidden />
@@ -124,18 +125,6 @@ function FantasyArenaPage() {
                 <h3 className="mt-4 text-lg font-extrabold">{t("pillars.integrity.title")}</h3>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">{t("pillars.integrity.body")}</p>
               </article>
-            </section>
-
-            <section className="relative overflow-hidden rounded-2xl border border-border bg-muted/30 p-5 sm:p-7">
-              <div className="flex flex-wrap items-center gap-2 text-primary">
-                <ShieldCheck className="size-4" aria-hidden />
-                <span className="text-xs font-extrabold uppercase tracking-[0.18em]">
-                  {t("yahoo.eyebrow")}
-                </span>
-              </div>
-              <h2 className="mt-3 text-xl font-black sm:text-2xl">{t("yahoo.title")}</h2>
-              <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">{t("yahoo.body")}</p>
-              <p className="mt-3 text-xs text-muted-foreground">{t("yahoo.note")}</p>
             </section>
 
             <section className="rounded-2xl border border-primary/25 bg-card p-5 sm:p-7">
