@@ -42,6 +42,7 @@ function input(overrides: Partial<MatchModelInput> = {}): MatchModelInput {
     ],
     research: null,
     consensus: null,
+    puntPicks: null,
     polymarketQuotes: [],
     now: new Date("2026-12-20T18:00:00Z"),
     ...overrides,
@@ -88,6 +89,25 @@ describe("buildMatchModel", () => {
     expect(enriched.expectedGoals.away).toBeGreaterThan(baseline.expectedGoals.away);
     expect(enriched.features.injuries).toHaveLength(1);
     expect(enriched.coverage.xg).toBe(100);
+  });
+
+  it("blends a fresh source-backed PuntPicks research lean at a capped weight", () => {
+    const baseline = buildMatchModel(input())!;
+    const researched = buildMatchModel(input({
+      puntPicks: {
+        lean: "away",
+        strength: 100,
+        summary: "Two-source research leans away.",
+        researchedAt: "2026-12-20T17:00:00Z",
+        sources: [
+          { title: "BBC", url: "https://www.bbc.com/sport/football", domain: "bbc.com" },
+          { title: "ESPN", url: "https://www.espn.com/soccer/", domain: "espn.com" },
+        ],
+      },
+    }))!;
+    expect(researched.probabilities.away).toBeGreaterThan(baseline.probabilities.away);
+    expect(researched.coverage.puntPicks).toBe(100);
+    expect(researched.features.puntPicks?.sources).toHaveLength(2);
   });
 
   it("blends only aggregated consensus and complete Polymarket 1X2 quotes", () => {
