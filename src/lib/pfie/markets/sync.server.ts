@@ -15,6 +15,19 @@ type SyncKind = "discovery" | "orderbook";
 type LooseRow = Record<string, unknown>;
 const db = supabaseAdmin as unknown as import("@supabase/supabase-js").SupabaseClient;
 
+const TARGETED_COMPETITIONS: Record<string, string[]> = {
+  "Premier League": ["premier league", "english premier league", "epl"],
+  "La Liga": ["la liga", "laliga"],
+  "Saudi Pro League": ["saudi pro league", "saudi-pro", "saudi pro"],
+};
+function normaliseCompetition(value: string): string {
+  return value.trim().toLocaleLowerCase("en-ZA").replace(/[_]+/g, " ").replace(/\s+/g, " ");
+}
+function selectedCompetition(value: string, selected: readonly string[]): boolean {
+  const key = normaliseCompetition(value);
+  return selected.some((name) => (TARGETED_COMPETITIONS[name] ?? []).includes(key));
+}
+
 function asRows(value: unknown): LooseRow[] {
   return Array.isArray(value) ? value.filter((item): item is LooseRow => !!item && typeof item === "object") : [];
 }
@@ -80,9 +93,10 @@ async function finishRun(
   if (error) throw new Error(`Unable to finish Polymarket sync run: ${error.message}`);
 }
 
-async function loadFixtures(): Promise<PolymarketFixtureCandidate[]> {
-  const from = new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString();
-  const to = new Date(Date.now() + 21 * 86_400_000).toISOString();
+async function loadFixtures(selected?: readonly string[]): Promise<PolymarketFixtureCandidate[]> {
+  const targeted = Boolean(selected?.length);
+  const from = new Date(Date.now() - (targeted ? 0 : 3 * 60 * 60 * 1000)).toISOString();
+  const to = new Date(Date.now() + (targeted ? 14 : 21) * 86_400_000).toISOString();
   const { data, error } = await db
     .from("fixtures")
     .select("id,sport,competition,home,away,kickoff_at,status")
@@ -92,16 +106,12 @@ async function loadFixtures(): Promise<PolymarketFixtureCandidate[]> {
     .gte("kickoff_at", from)
     .lte("kickoff_at", to)
     .order("kickoff_at", { ascending: true })
-    .limit(500);
-  if (error) throw new Error(`Unable to load PFIE fixture candidates: ${error.message}`);
+    .limit(targeted ? 1000 : 500);
+  if (error) throw new Error("Unable to load PFIE fixture candidates: " + error.message);
   return asRows(data).map((row) => ({
-    id: String(row["id"]),
-    sport: String(row["sport"]),
-    competition: String(row["competition"]),
-    home: String(row["home"]),
-    away: String(row["away"]),
-    kickoffAt: String(row["kickoff_at"]),
-  }));
+    id: String(row["id"]), sport: String(row["sport"]), competition: String(row["competition"]),
+    home: String(row["home"]), away: String(row["away"]), kickoffAt: String(row["kickoff_at"]),
+  })).filter((fixture) => !selected?.length || selectedCompetition(fixture.competition, selected));
 }
 
 function eventMetadata(event: { title: string; startsAt: string | null; slug: string | null }): LooseRow {
@@ -146,12 +156,13 @@ async function persistMarkets(eventId: string, markets: readonly PolymarketMarke
   return outcomeCount;
 }
 
-async function runDiscovery(): Promise<{ events: number; markets: number; outcomes: number; requests: number; errors: string[] }> {
-  const fixtures = await loadFixtures();
+async function runDiscovery(selected?: readonly string[]): Promise<{ fixtures: number; fixtureIds: string[]; events: number; markets: number; outcomes: number; requests: number; errors: string[] }> {
+  const targeted = Boolean(selected?.length);
+  const fixtures = await loadFixtures(selected);
   const events = await discoverGammaEvents({
-    from: new Date(Date.now() - 3 * 60 * 60 * 1000),
-    to: new Date(Date.now() + 21 * 86_400_000),
-    maxPages: 3,
+    from: new Date(Date.now() - (targeted ? 0 : 3 * 60 * 60 * 1000)),
+    to: new Date(Date.now() + (targeted ? 14 : 21) * 86_400_000),
+    maxPages: targeted ? 25 : 3,
   });
   let matchedEvents = 0;
   let marketCount = 0;
@@ -189,7 +200,7 @@ async function runDiscovery(): Promise<{ events: number; markets: number; outcom
       errors.push(error instanceof Error ? error.message : "market_persist_failed");
     }
   }
-  return { events: matchedEvents, markets: marketCount, outcomes: outcomeCount, requests: Math.max(1, Math.ceil(events.length / 200)), errors };
+  return { fixtures: fixtures.length, fixtureIds: fixtures.map((fixture) => fixture.id), events: matchedEvents, markets: marketCount, outcomes: outcomeCount, requests: Math.max(1, Math.ceil(events.length / 200)), errors };
 }
 
 async function runOrderbooks(): Promise<{ outcomes: number; observations: number; requests: number; rejected: number; errors: string[] }> {
