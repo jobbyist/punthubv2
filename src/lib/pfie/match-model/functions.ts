@@ -109,6 +109,9 @@ export const getMatchModel = createServerFn({ method: "GET" })
       },
       features: {
         xg: record(modelFeatures["xg"]) ? modelFeatures["xg"] as unknown as MatchModelV2["features"]["xg"] : null,
+        performance: record(modelFeatures["performance"])
+          ? modelFeatures["performance"] as unknown as MatchModelV2["features"]["performance"]
+          : null,
         injuries: Array.isArray(modelFeatures["injuries"]) ? modelFeatures["injuries"] as MatchModelV2["features"]["injuries"] : [],
         lineups: Array.isArray(modelFeatures["lineups"]) ? modelFeatures["lineups"] as MatchModelV2["features"]["lineups"] : [],
         teamNews: Array.isArray(modelFeatures["teamNews"]) ? modelFeatures["teamNews"] as MatchModelV2["features"]["teamNews"] : [],
