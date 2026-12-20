@@ -121,7 +121,9 @@ export function parseGammaEvent(value: unknown): GammaEvent | null {
     slug: text(raw["slug"]),
     title,
     startsAt:
+      isoTimestamp(markets[0]?.["gameStartTime"]) ??
       isoTimestamp(raw["gameStartTime"]) ??
+      isoTimestamp(raw["eventStartTime"]) ??
       isoTimestamp(raw["startDate"]) ??
       isoTimestamp(raw["startTime"]),
     active: bool(raw["active"], true),
@@ -200,12 +202,11 @@ function classifyMarket(
   if (/both teams to score|both teams score|btts/.test(q)) {
     return { marketType: "both_teams_to_score", selectionKey: "btts" };
   }
-  const total = question.toLowerCase().match(/(?:over|under)\s*(\d+(?:\.\d+)?)/);
+  const total = question.toLowerCase().match(/\b(over|under)\s*(\d+(?:\.\d+)?)/);
   if (total) {
-    const side = q.includes("under") ? "under" : "over";
     return {
       marketType: "total_goals",
-      selectionKey: `${side}_${total[1]!.replace(".", "_")}`,
+      selectionKey: `${total[1]}_${total[2]!.replace(".", "_")}`,
     };
   }
   if (/\b(draw|tie)\b/.test(q)) return { marketType: "match_result", selectionKey: "draw" };
@@ -289,7 +290,9 @@ export function parseOrderBook(value: unknown): PolymarketOrderBookSnapshot | nu
   const rawTimestamp = numeric(raw["timestamp"]);
   if (!conditionId || !assetId || rawTimestamp === null) return null;
   const timestampMs = rawTimestamp < 10_000_000_000 ? rawTimestamp * 1000 : rawTimestamp;
-  const sourceTimestamp = new Date(timestampMs).toISOString();
+  const sourceDate = new Date(timestampMs);
+  if (Number.isNaN(sourceDate.getTime())) return null;
+  const sourceTimestamp = sourceDate.toISOString();
   const levels = (items: unknown): { price: number; size: number }[] =>
     Array.isArray(items)
       ? items
@@ -318,7 +321,10 @@ export function parseOrderBook(value: unknown): PolymarketOrderBookSnapshot | nu
     bookHash: text(raw["hash"]),
     bids,
     asks,
-    lastTradePrice: numeric(raw["last_trade_price"]),
+    lastTradePrice: (() => {
+      const price = numeric(raw["last_trade_price"]);
+      return price !== null && price >= 0 && price <= 1 ? price : null;
+    })(),
     volume24h: null,
     liquidity: null,
   };
@@ -371,6 +377,7 @@ export async function discoverGammaEvents(
     const url = new URL("/events", POLYMARKET_GAMMA_URL);
     url.searchParams.set("active", "true");
     url.searchParams.set("closed", "false");
+    url.searchParams.set("archived", "false");
     url.searchParams.set("limit", "100");
     url.searchParams.set("offset", String(page * 100));
     url.searchParams.set("order", "startDate");
@@ -396,6 +403,28 @@ export async function fetchClobOrderBook(
   const book = parseOrderBook(payload);
   if (!book) throw new Error("Polymarket returned an invalid order-book payload");
   return book;
+}
+
+export async function fetchClobOrderBooks(
+  assetIds: readonly string[],
+  fetcher: typeof fetch = fetch,
+): Promise<PolymarketOrderBookSnapshot[]> {
+  const uniqueIds = [...new Set(assetIds.map((id) => id.trim()).filter(Boolean))];
+  if (uniqueIds.length === 0) return [];
+  const response = await fetcher(new URL("/books", POLYMARKET_CLOB_URL), {
+    method: "POST",
+    headers: {
+      accept: "application/json",
+      "content-type": "application/json",
+      "user-agent": "Puntr-PFIE/1.0",
+    },
+    body: JSON.stringify(uniqueIds.map((token_id) => ({ token_id }))),
+    signal: AbortSignal.timeout(12_000),
+  });
+  if (!response.ok) throw new Error(`Polymarket CLOB batch API ${response.status}`);
+  const payload: unknown = await response.json();
+  if (!Array.isArray(payload)) throw new Error("Polymarket returned an invalid order-book batch");
+  return payload.map(parseOrderBook).filter((book): book is PolymarketOrderBookSnapshot => book !== null);
 }
 
 export function createMarketWebSocketSubscription(assetIds: readonly string[]): string {
