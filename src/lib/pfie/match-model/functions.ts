@@ -125,7 +125,7 @@ export const getMatchModel = createServerFn({ method: "GET" })
         market: record(modelFeatures["market"])
           ? modelFeatures["market"] as MatchModelV2["features"]["market"]
           : null,
-        sourceCount: sources.length,
+        sourceCount: numeric(modelFeatures["sourceCount"], sources.length),
         sources: Array.isArray(modelFeatures["sources"])
           ? modelFeatures["sources"] as MatchModelV2["features"]["sources"]
           : sources.map((source) => ({
@@ -133,7 +133,11 @@ export const getMatchModel = createServerFn({ method: "GET" })
               url: String(source["url"]),
               domain: String(source["domain"] ?? ""),
             })),
-        researchedAt: typeof research["researchedAt"] === "string" ? research["researchedAt"] : null,
+        researchedAt: typeof research["researchedAt"] === "string"
+          ? research["researchedAt"]
+          : typeof object(modelFeatures["puntPicks"])["researchedAt"] === "string"
+            ? String(object(modelFeatures["puntPicks"])["researchedAt"])
+            : null,
       },
       generatedAt: String(metadata["generated_at"] ?? prediction.predicted_at),
     };
