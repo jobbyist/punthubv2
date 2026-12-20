@@ -67,9 +67,48 @@ export const adminSocialMediaDelete = createServerFn({ method: "POST" }).middlew
   if (error) return { ok: false, code: "error", message: error.message };
   await audit(db, ctx.userId, "social_media.delete", data.id); return { ok: true };
 });
+
+export interface SocialMediaFixture {
+  id: string; sport: string; competition: string; home: string; away: string; kickoffAt: string;
+}
+
+/** Returns a verified Puntr fixture for the requested Johannesburg calendar day. */
+export const adminSocialMediaDailyFixture = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: unknown) => {
+    const o = obj(input); const day = text(o["day"], 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error("Invalid calendar day");
+    return { day };
+  })
+  .handler(async ({ data, context }): Promise<Result<{ fixture: SocialMediaFixture | null }>> => {
+    const ctx = context as Ctx; const db = await adminDb(ctx); if (!db) return { ok: false, code: "forbidden" };
+    const start = new Date(data.day + "T00:00:00+02:00");
+    const end = new Date(start.getTime() + 24 * 60 * 60 * 1000);
+    const { data: rows, error } = await db.from("fixtures")
+      .select("id,sport,competition,home,away,kickoff_at,status")
+      .eq("sport", "soccer").eq("status", "scheduled")
+      .gte("kickoff_at", start.toISOString()).lt("kickoff_at", end.toISOString())
+      .order("kickoff_at", { ascending: true }).limit(100);
+    if (error) return { ok: false, code: "error", message: "Could not verify fixtures for this date" };
+    const fixtures = (rows ?? []) as { id: string; sport: string; competition: string; home: string; away: string; kickoff_at: string; status: string }[];
+    const score = (f: typeof fixtures[number]) => {
+      const competition = f.competition.toLowerCase();
+      const teams = (f.home + " " + f.away).toLowerCase();
+      let value = 0;
+      if (/betway|premiership|psl|south african premier/.test(competition)) value += 1000;
+      if (/kaizer chiefs|orlando pirates|mamelodi sundowns/.test(teams)) value += 250;
+      if (/derby|cup final|final/.test(competition + " " + teams)) value += 100;
+      return value;
+    };
+    fixtures.sort((a,b) => score(b)-score(a) || Date.parse(a.kickoff_at)-Date.parse(b.kickoff_at));
+    const selected = fixtures[0];
+    await audit(db, ctx.userId, "social_media.daily_fixture_lookup", data.day, { fixtureId: selected?.id ?? null });
+    return { ok: true, data: { fixture: selected ? { id:selected.id, sport:selected.sport, competition:selected.competition, home:selected.home, away:selected.away, kickoffAt:selected.kickoff_at } : null } };
+  });
+
 export const adminSocialMediaGenerateCaption = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).validator((input: unknown) => {
   const o = obj(input); const platform = String(o["platform"]); if (!(PLATFORMS as readonly string[]).includes(platform)) throw new Error("Invalid platform");
-  return { topic: text(o["topic"], 500), platform, tone: typeof o["tone"] === "string" ? o["tone"].slice(0, 80) : "Confident, witty, distinctly South African",
+  return { topic: text(o["topic"], 500), fixtureId: typeof o["fixtureId"] === "string" ? uuid(o["fixtureId"]) : null, platform, tone: typeof o["tone"] === "string" ? o["tone"].slice(0, 80) : "Confident, witty, distinctly South African",
     objective: typeof o["objective"] === "string" ? o["objective"].slice(0, 120) : "Engagement and brand awareness" };
 }).handler(async ({ data, context }): Promise<Result<{ caption: string; hashtags: string[]; model: string }>> => {
   const ctx = context as Ctx; const db = await adminDb(ctx); if (!db) return { ok: false, code: "forbidden" };
@@ -78,7 +117,14 @@ export const adminSocialMediaGenerateCaption = createServerFn({ method: "POST" }
   const { DEFAULT_GEMINI_MODELS } = await import("@/lib/content/config");
   const schema = { type: "OBJECT", properties: { caption: { type: "STRING" }, hashtags: { type: "ARRAY", items: { type: "STRING" } } }, required: ["caption", "hashtags"] };
   const system = "You are Puntr's senior social media copywriter. Write accurate, high-energy South African sports/community brand copy. Never encourage betting, chasing losses, guaranteed wins, or risky gambling. Include 18+ and responsible-play framing where appropriate. Do not invent fixtures, odds, promotions, results, or product claims. Return only schema-compliant JSON.";
-  const prompt = `Create one original ${data.platform} post. Topic: ${data.topic}. Tone: ${data.tone}. Objective: ${data.objective}. Adapt length and CTA to the platform. Mention Puntr naturally. Hashtags should be relevant and limited to 3-7.`;
+  let verifiedFixture = "";
+  if (data.fixtureId) {
+    const { data: fixture } = await db.from("fixtures").select("id,sport,competition,home,away,kickoff_at,status").eq("id", data.fixtureId).maybeSingle();
+    if (!fixture || fixture.status !== "scheduled" || Date.parse(fixture.kickoff_at) <= Date.now()) return { ok: false, code: "invalid", message: "This fixture is no longer available for predictions. Refresh the daily fixture before generating content." };
+    verifiedFixture = ` Verified Puntr fixture: ${fixture.home} vs ${fixture.away}; ${fixture.competition}; kickoff ${new Date(fixture.kickoff_at).toLocaleString("en-ZA", { timeZone: "Africa/Johannesburg" })} SAST. Use only these details and do not predict a guaranteed outcome.`;
+  }
+  const giveaway = data.fixtureId ? " Include the monthly voucher giveaway accurately: individual members of qualifying Festive League and private mini-leagues earn entries; 4–7 members = 1 entry per member, 8–14 = 2, 15+ = 3; maximum 3 entries per person. The public PSL Season Mini League is excluded. Giveaway prizes up to R250; refer to full rules and Ts & Cs on Puntr's website. Do not say leagues themselves are entered." : "";
+  const prompt = `Create one original ${data.platform} post. Topic: ${data.topic}.${verifiedFixture}${giveaway} Tone: ${data.tone}. Objective: ${data.objective}. Adapt length and CTA to the platform. Mention the free PSL Score Predictor mini league and private mini-leagues where appropriate. Keep it engaging, accurate and compliant. Hashtags should be relevant and limited to 3-7.`;
   let last = "No Gemini model was available";
   for (const model of DEFAULT_GEMINI_MODELS) {
     try {
@@ -94,11 +140,17 @@ export const adminSocialMediaGenerateCaption = createServerFn({ method: "POST" }
 export const adminSocialMediaGenerateCreative = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).validator((input: unknown) => {
   const o = obj(input); const format = String(o["format"]); const platform = String(o["platform"]);
   if (!(FORMATS as readonly string[]).includes(format) || !(PLATFORMS as readonly string[]).includes(platform)) throw new Error("Invalid creative options");
-  return { title: text(o["title"], 100), topic: text(o["topic"], 500), platform, format };
+  return { title: text(o["title"], 100), topic: text(o["topic"], 500), fixtureId: typeof o["fixtureId"] === "string" ? uuid(o["fixtureId"]) : null, platform, format };
 }).handler(async ({ data, context }): Promise<Result<{ url: string; width: number; height: number }>> => {
   const ctx = context as Ctx; const db = await adminDb(ctx); if (!db) return { ok: false, code: "forbidden" };
   const dimensions = data.format === "story" || data.format === "portrait" ? [1080, 1350] : data.format === "landscape" ? [1200, 675] : [1080, 1080];
   const [width, height] = dimensions;
+  let fixture: { id: string; sport: string; competition: string; home: string; away: string; kickoff_at: string } | null = null;
+  if (data.fixtureId) {
+    const { data: current } = await db.from("fixtures").select("id,sport,competition,home,away,kickoff_at,status").eq("id", data.fixtureId).maybeSingle();
+    if (!current || current.status !== "scheduled" || Date.parse(current.kickoff_at) <= Date.now()) return { ok: false, code: "invalid", message: "The selected fixture is no longer upcoming. Refresh the fixture before creating the creative." };
+    fixture = current;
+  }
   const { coverAssets } = await import("@/lib/newsroom-cover-assets.server");
   const assets = coverAssets();
   const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -107,7 +159,8 @@ export const adminSocialMediaGenerateCreative = createServerFn({ method: "POST" 
   const fontSize = width === 1080 && height === 1350 ? 68 : 58;
   const startY = height * 0.48 - (lines.length - 1) * fontSize * 0.58;
   const titleSvg = lines.map((v, i) => `<text x="72" y="${Math.round(startY + i * fontSize * 1.2)}" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="${fontSize}" fill="#fff">${esc(v)}</text>`).join("");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111"/><stop offset="1" stop-color="#202820"/></linearGradient><style>@font-face{font-family:Montserrat;src:url(${assets.montserrat800}) format("woff2");font-weight:800}</style></defs><rect width="100%" height="100%" fill="url(#g)"/><path d="M0 ${height*.78} L${width} ${height*.52} V${height} H0Z" fill="#16A34A"/><rect x="0" y="0" width="14" height="100%" fill="#16A34A"/><image href="${assets.logo}" x="72" y="54" width="220" height="94" preserveAspectRatio="xMinYMid meet"/><text x="72" y="${height*.27}" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#16A34A">PUNTR / ${esc(data.platform.toUpperCase())}</text>${titleSvg}<text x="72" y="${height-70}" font-family="Arial,sans-serif" font-size="20" fill="#fff">18+  •  PLAY RESPONSIBLY  •  PUNTR.CO.ZA</text></svg>`;
+  const fixtureSvg = fixture ? `<rect x="64" y="${height*.60}" width="${width-128}" height="${height*.17}" rx="24" fill="#080D09" stroke="#16A34A" stroke-width="3"/><text x="${width/2}" y="${height*.65}" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#16A34A">${esc(fixture.competition.toUpperCase())}</text><text x="${width/2}" y="${height*.70}" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="34" font-weight="800" fill="#fff">${esc(fixture.home)}  VS  ${esc(fixture.away)}</text><text x="${width/2}" y="${height*.745}" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#fff">${esc(new Date(fixture.kickoff_at).toLocaleString("en-ZA",{timeZone:"Africa/Johannesburg",weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))} SAST</text><text x="${width/2}" y="${height*.80}" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="800" letter-spacing="2" fill="#fff">MAKE YOUR SCORE PREDICTION</text><text x="${width/2}" y="${height*.85}" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#16A34A">MONTHLY VOUCHER GIVEAWAY · UP TO R250</text>` : "";
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111"/><stop offset="1" stop-color="#202820"/></linearGradient><style>@font-face{font-family:Montserrat;src:url(${assets.montserrat800}) format("woff2");font-weight:800}</style></defs><rect width="100%" height="100%" fill="url(#g)"/><path d="M0 ${height*.78} L${width} ${height*.52} V${height} H0Z" fill="#16A34A"/><rect x="0" y="0" width="14" height="100%" fill="#16A34A"/><image href="${assets.logo}" x="72" y="54" width="220" height="94" preserveAspectRatio="xMinYMid meet"/><text x="72" y="${height*.27}" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#16A34A">PUNTR / ${esc(data.platform.toUpperCase())}</text>${titleSvg}${fixtureSvg}${fixtureCta}<text x="72" y="${height-70}" font-family="Arial,sans-serif" font-size="20" fill="#fff">18+  •  PLAY RESPONSIBLY  •  PUNTR.CO.ZA</text></svg>`;
   const path = `social/${new Date().toISOString().slice(0,10)}/${crypto.randomUUID()}.svg`;
   const { data: uploaded, error } = await db.storage.from("puntr-social-creatives").upload(path, new Blob([svg], { type: "image/svg+xml" }), { contentType: "image/svg+xml", upsert: false });
   if (error || !uploaded) return { ok: false, code: "error", message: error?.message ?? "Creative upload failed" };
