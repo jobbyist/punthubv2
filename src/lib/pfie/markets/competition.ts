@@ -51,6 +51,10 @@ const ELIGIBLE_COMPETITIONS = new Set([
   "dfb pokal",
   "coupe-de-france",
   "coupe de france",
+  "afcon",
+  "caf-cl",
+  "caf-cc",
+  "wcq-caf",
 ]);
 
 function normaliseCompetition(value: string): string {
