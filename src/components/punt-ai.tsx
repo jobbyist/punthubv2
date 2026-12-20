@@ -25,6 +25,7 @@ import type { TFunction } from "i18next";
 
 import { PuntAiFeedback } from "@/components/punt-ai-feedback";
 import { PuntAiLogo, PuntAiMark } from "@/components/punt-ai-logo";
+import { TeamLogo } from "@/components/team-logo";
 import { PuntAiRatingReply } from "@/components/punt-ai-rating-reply";
 import { PuntAiSponsor } from "@/components/punt-ai-sponsor";
 import { sponsorFollows } from "@/lib/punt-ai-actions";
@@ -551,8 +552,12 @@ export function PuntAI() {
         {match && (
           <div className="mt-2 flex items-center gap-2 rounded-xl border border-border bg-muted/60 py-2 pl-3 pr-1 text-xs">
             <span className="shrink-0 rounded-full bg-primary/10 px-2 py-1 font-bold text-primary">{match.competition}</span>
-            <span className="min-w-0 flex-1 truncate text-ink-foreground/70">
-              {match.home} vs {match.away}
+            <span className="flex min-w-0 flex-1 items-center justify-center gap-2 truncate text-foreground">
+              <TeamLogo team={match.home} size="sm" className="size-6" />
+              <span className="truncate">{match.home}</span>
+              <span className="shrink-0 text-[10px] font-bold uppercase text-muted-foreground">vs</span>
+              <span className="truncate">{match.away}</span>
+              <TeamLogo team={match.away} size="sm" className="size-6" />
             </span>
             <button
               type="button"
