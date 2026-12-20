@@ -82,6 +82,13 @@ export function evaluatePolymarketObservation(
   }
   if (quoteAgeMs > POLYMARKET_GUARDRAILS.maxQuoteAgeMs) return reject("stale_quote");
   if (
+    input.bestBidPrice !== null &&
+    input.bestAskPrice !== null &&
+    input.bestBidPrice > input.bestAskPrice
+  ) {
+    return reject("crossed_book");
+  }
+  if (
     input.bestBidPrice === null ||
     input.bestAskPrice === null ||
     input.bestBidSize === null ||
@@ -91,7 +98,6 @@ export function evaluatePolymarketObservation(
   ) {
     return reject("missing_two_sided_book");
   }
-  if (input.bestBidPrice > input.bestAskPrice) return reject("crossed_book");
   if (
     input.midpointPrice < POLYMARKET_GUARDRAILS.minProbability ||
     input.midpointPrice > POLYMARKET_GUARDRAILS.maxProbability
