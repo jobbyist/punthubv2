@@ -16,7 +16,7 @@ const localInput = (iso:string) => { const d=new Date(iso); const pad=(n:number)
 const blank = () => ({ id: undefined as string | undefined, title:"", topic:"", caption:"", platform:"instagram", format:"square", status:"draft", scheduledAt:"", campaign:"", hashtags:[] as string[], creativeUrl:"" });
 
 export function SocialMediaAdminTab() {
-  const [nonce,setNonce] = useState(0); const desk = useAsync(()=>adminSocialMediaDesk(),[nonce]); const [selected,setSelected] = useState<string|null>(null);
+  const [nonce,setNonce] = useState(0); const desk = useAsync(()=>adminSocialMediaDesk(),[nonce]);
   const [draft,setDraft] = useState(blank()); const [tone,setTone] = useState("Confident, witty, distinctly South African"); const [objective,setObjective] = useState("Engagement and brand awareness");
   const [busy,setBusy] = useState<"caption"|"creative"|"save"|null>(null); const posts = desk.data?.posts ?? [];
   const days = useMemo(()=>Array.from({length:30},(_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);return d;}),[]);
