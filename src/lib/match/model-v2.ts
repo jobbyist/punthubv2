@@ -220,10 +220,17 @@ function teamSummary(
     const isHome = norm(row.home) === key;
     const scored = (isHome ? row.home_score : row.away_score) as number;
     const conceded = (isHome ? row.away_score : row.home_score) as number;
+    const opponent = isHome ? row.away : row.home;
+    const opponentPpg = strength.byTeam.get(norm(opponent));
+    const opponentIndex = opponentPpg !== undefined && strength.averagePpg > 0
+      ? opponentPpg / strength.averagePpg
+      : 1;
+    const scoredAdjustment = clamp(1 + (opponentIndex - 1) * 0.08, 0.9, 1.1);
+    const concededAdjustment = clamp(1 - (opponentIndex - 1) * 0.08, 0.9, 1.1);
     const weight = Math.pow(0.9, index);
     weightTotal += weight;
-    goalsFor += scored * weight;
-    goalsAgainst += conceded * weight;
+    goalsFor += scored * scoredAdjustment * weight;
+    goalsAgainst += conceded * concededAdjustment * weight;
     form.push(scored > conceded ? "W" : scored < conceded ? "L" : "D");
   }
   const ppg = strength.byTeam.get(key);
