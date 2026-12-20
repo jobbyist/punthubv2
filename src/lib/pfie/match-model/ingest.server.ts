@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { CONSENT_NOTICE_VERSION } from "@/lib/consent";
 import {
   buildMatchModel,
   MATCH_MODEL_VERSION,
@@ -275,6 +276,7 @@ async function loadConsentedConsensus(
       .select("user_id")
       .eq("purpose", "pfie_learning")
       .eq("granted", true)
+      .eq("notice_version", CONSENT_NOTICE_VERSION)
       .in("user_id", userIds),
     db.from("profiles")
       .select("id,is_ai_participant")
