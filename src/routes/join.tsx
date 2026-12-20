@@ -190,6 +190,20 @@ function Join() {
     } catch {
       /* the celebration is optional */
     }
+    // Referral invitees are enrolled in the live Festive League after completing every onboarding step.
+    if (cleanRef) {
+      try {
+        const campaign = await loadFestiveCampaign();
+        if (campaign && !(await isInLeague(campaign.invite_code))) {
+          await joinLeague(campaign.invite_code, cleanRef);
+          trackEvent("league_joined", { via: "festive_referral_onboarding" });
+        }
+      } catch (error) {
+        // Do not strand a new member on the signup flow if the campaign is unavailable or temporarily full.
+        console.error("Festive League auto-join failed", error);
+        trackEvent("festive_referral_auto_join_failed", { reason: "join_error" });
+      }
+    }
     // A new member who came from a Mini-League invite is joined to it straight away, without a second tap.
     const pending = pendingLeague();
     if (pending) {
@@ -206,20 +220,6 @@ function Join() {
           void navigate({ to: "/l/$code", params: { code: pending }, replace: true });
         });
       return;
-    }
-    // Referral invitees are enrolled in the live Festive League after completing every onboarding step.
-    if (cleanRef) {
-      try {
-        const campaign = await loadFestiveCampaign();
-        if (campaign && !(await isInLeague(campaign.invite_code))) {
-          await joinLeague(campaign.invite_code, cleanRef);
-          trackEvent("league_joined", { via: "festive_referral_onboarding" });
-        }
-      } catch (error) {
-        // Do not strand a new member on the signup flow if the campaign is unavailable or temporarily full.
-        console.error("Festive League auto-join failed", error);
-        trackEvent("festive_referral_auto_join_failed", { reason: "join_error" });
-      }
     }
     // A new captain who started "Bring your pool" before signing up goes back to finish it.
     if (returnTo.startsWith("/pools")) {
