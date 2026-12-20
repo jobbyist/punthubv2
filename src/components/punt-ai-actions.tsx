@@ -1,10 +1,12 @@
 import { useNavigate } from "@tanstack/react-router";
+import { ChallengeDialog } from "@/components/duels/challenge-dialog";
 import { openTopUp } from "@/lib/topup";
 import {
   CalendarPlus,
   CircleDollarSign,
   Crown,
   Share2,
+  Swords,
   Star,
   Target,
   UserPlus,
@@ -151,10 +153,30 @@ export function PuntAiActions({
             </button>
           );
         })}
+        {match && Date.parse(match.kickoffAt) > Date.now() + 5 * 60_000 && (
+          <ChallengeDialog
+            fixtures={[{
+              id: match.id,
+              home: match.home,
+              away: match.away,
+              competition: match.competition,
+              kickoff_at: match.kickoffAt,
+            }]}
+            trigger={
+              <button
+                type="button"
+                className="inline-flex items-center gap-2 rounded-lg border border-primary/40 bg-primary/5 px-3 py-2 text-xs font-bold text-primary transition-colors hover:bg-primary/10"
+              >
+                <Swords className="size-3.5" aria-hidden="true" />
+                Challenge this match
+              </button>
+            }
+          />
+        )}
       </div>
       <button
         type="button"
-        onClick={() => setHidden(true)}
+        onClick={() => setHidden(true)
         aria-label={t("action.dismiss")}
         className="grid w-8 shrink-0 place-items-center text-muted-foreground hover:text-foreground"
       >
