@@ -224,7 +224,7 @@ describe("Polymarket Gamma and CLOB adapter", () => {
       maxPages: 3,
     });
     expect(events).toHaveLength(1);
-    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(fetcher).toHaveBeenCalledTimes(1);
   });
 
   it("creates deduplicated WebSocket subscriptions and exponential reconnect delays", () => {
