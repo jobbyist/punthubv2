@@ -49,8 +49,8 @@ export const Route = createFileRoute("/join")({
   validateSearch: (
     search: Record<string, unknown>,
   ): { ref?: string; next?: string; mode?: "signin" | "create" } => ({
-    ...(typeof search["ref"] === "string" && search["ref"]
-      ? { ref: search["ref"].slice(0, 32) }
+    ...(typeof search["ref"] === "string" && /^[A-Za-z0-9_-]{4,32}$/.test(search["ref"])
+      ? { ref: search["ref"] }
       : {}),
     ...(typeof search["next"] === "string" ? { next: search["next"].slice(0, 200) } : {}),
     ...(search["mode"] === "signin" || search["mode"] === "create" ? { mode: search["mode"] } : {}),
