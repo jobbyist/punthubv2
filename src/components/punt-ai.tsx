@@ -193,6 +193,7 @@ export function PuntAI() {
   const [queued, setQueued] = useState<string | null>(null);
   const [askFeedback, setAskFeedback] = useState(false);
   const [syncing, setSyncing] = useState(false);
+  const [copiedUsageId, setCopiedUsageId] = useState<string | null>(null);
   const answered = useRef(0);
   const endRef = useRef<HTMLDivElement>(null);
   const transcriptRef = useRef<HTMLDivElement>(null);
@@ -201,6 +202,12 @@ export function PuntAI() {
   const available = enabled || isAdmin;
   // Keeps the composer above the on-screen keyboard on phones and tablets (iOS does not resize the page for it).
   const viewport = useVisualViewport(open);
+  useEffect(() => {
+    const field = composerRef.current;
+    if (!field) return;
+    field.style.height = "44px";
+    if (input) field.style.height = `${Math.min(field.scrollHeight, 120)}px`;
+  }, [input]);
   useEffect(() => {
     if (!open) return;
     const transcript = transcriptRef.current;
@@ -637,7 +644,7 @@ export function PuntAI() {
                 <Reveal text={message.text} animate={message.fresh === true} />
                 {message.usageId && (
                   <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border pt-3">
-                    <button type="button" onClick={() => { void navigator.clipboard?.writeText(message.text); }} className="inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-muted"><Clipboard className="size-3.5" /> Copy Analysis</button>
+                    <button type="button" onClick={() => { void navigator.clipboard?.writeText(message.text).then(() => { setCopiedUsageId(message.usageId ?? null); window.setTimeout(() => setCopiedUsageId(null), 1600); }); }} className="inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted">{copiedUsageId === message.usageId ? <Check className="size-3.5 text-primary" /> : <Clipboard className="size-3.5" />} {copiedUsageId === message.usageId ? "Copied" : "Copy Analysis"}</button>
                   </div>
                 )}
                 {message.upgrade && (
