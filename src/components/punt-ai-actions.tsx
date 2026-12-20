@@ -177,7 +177,7 @@ export function PuntAiActions({
       </div>
       <button
         type="button"
-        onClick={() => setHidden(true)
+        onClick={() => setHidden(true)}
         aria-label={t("action.dismiss")}
         className="grid w-8 shrink-0 place-items-center text-muted-foreground hover:text-foreground"
       >
