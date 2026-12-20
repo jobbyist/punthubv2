@@ -130,3 +130,45 @@ export function probabilityToDecimalEquivalent(probability: number): number | nu
   if (!Number.isFinite(probability) || probability <= 0 || probability > 1) return null;
   return Number((1 / probability).toFixed(4));
 }
+
+
+/**
+ * Drawer-only research quote policy. This intentionally relaxes liquidity and spread
+ * gates while preserving market-state, two-sided-book, probability and 24-hour age checks.
+ * Strict eligibility above remains unchanged for PFIE/model ingestion.
+ */
+export const POLYMARKET_INDICATIVE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+
+export function evaluateIndicativePolymarketEligibility(
+  input: PolymarketEligibilityInput,
+): PolymarketEligibilityResult {
+  const nowMs = input.nowMs ?? Date.now();
+  if (input.marketStatus !== "active") return reject("market_not_active");
+  if (!input.acceptingOrders) return reject("market_not_accepting_orders");
+  if (!input.enableOrderBook) return reject("order_book_disabled");
+  if (
+    input.bestBidPrice === null || input.bestBidSize === null ||
+    input.bestAskPrice === null || input.bestAskSize === null ||
+    input.midpointPrice === null
+  ) return reject("missing_two_sided_book");
+  if (
+    !Number.isFinite(input.bestBidPrice) || !Number.isFinite(input.bestAskPrice) ||
+    !Number.isFinite(input.bestBidSize) || !Number.isFinite(input.bestAskSize) ||
+    input.bestBidPrice < 0 || input.bestAskPrice > 1 ||
+    input.bestBidSize <= 0 || input.bestAskSize <= 0
+  ) return reject("missing_two_sided_book");
+  if (input.bestBidPrice > input.bestAskPrice) return reject("crossed_book");
+  const sourceMs = Date.parse(input.sourceTimestamp);
+  const observedMs = Date.parse(input.observedAt);
+  if (!Number.isFinite(sourceMs) || !Number.isFinite(observedMs)) return reject("invalid_timestamp");
+  if (sourceMs - nowMs > 5 * 60 * 1000) return reject("future_source_timestamp");
+  if (observedMs - nowMs > 5 * 60 * 1000) return reject("future_observation_timestamp");
+  if (nowMs - sourceMs > POLYMARKET_INDICATIVE_MAX_AGE_MS) return reject("stale_source_timestamp");
+  if (nowMs - observedMs > POLYMARKET_INDICATIVE_MAX_AGE_MS) return reject("stale_observation");
+  if (
+    !Number.isFinite(input.midpointPrice) ||
+    input.midpointPrice < 0.01 ||
+    input.midpointPrice > 0.99
+  ) return reject("probability_out_of_range");
+  return { isEligible: true, selectedPrice: input.midpointPrice, ineligibleReason: null };
+}
