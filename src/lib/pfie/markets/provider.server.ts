@@ -188,6 +188,12 @@ export const polymarketOddsProvider = new PolymarketOddsProvider();
 export const oddsProviderRegistry = new OddsProviderRegistry();
 oddsProviderRegistry.register(polymarketOddsProvider);
 
+export async function getOddsQuotesForFixtures(
+  fixtures: readonly OddsFixtureRef[],
+): Promise<OddsProviderQuote[]> {
+  return oddsProviderRegistry.quotesForFixtures(fixtures);
+}
+
 export async function getPolymarketComparisonForFixture(fixtureId: string): Promise<{
   status: "available" | "stale" | "illiquid" | "unavailable";
   outcomes: {
