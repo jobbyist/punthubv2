@@ -69,6 +69,15 @@ export function FantasyArenaAdminTab() {
     }
   }
 
+  async function copyLink(url: string) {
+    try {
+      await navigator.clipboard.writeText(url);
+      toast.success("Temporary download link copied. It expires in five minutes.");
+    } catch {
+      toast.error("Could not copy the link. Open the download link and copy it from your browser.");
+    }
+  }
+
   async function remove(path: string) {
     if (!window.confirm("Permanently delete this Fantasy Arena file?")) return;
     const result = await adminDeleteInternalDocument({ data: { name: path } });
@@ -205,14 +214,19 @@ export function FantasyArenaAdminTab() {
                       </div>
                       <div className="flex items-center gap-3">
                         {file.url && (
-                          <a
-                            href={file.url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="text-sm font-semibold text-primary underline underline-offset-4"
-                          >
-                            Download
-                          </a>
+                          <>
+                            <a
+                              href={file.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-sm font-semibold text-primary underline underline-offset-4"
+                            >
+                              Download
+                            </a>
+                            <Button size="sm" variant="outline" onClick={() => void copyLink(file.url!)}>
+                              Copy link
+                            </Button>
+                          </>
                         )}
                         <Button size="sm" variant="destructive" onClick={() => void remove(file.path)}>
                           Delete
