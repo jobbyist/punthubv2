@@ -7,6 +7,7 @@ import { useSession } from "@/components/session";
 import type { useMemberWelcome } from "@/hooks/use-member-welcome";
 import { memberGreeting, welcomeBody } from "@/lib/member-greeting";
 import { KickoffPass } from "@/components/onboarding/kickoff-pass";
+import { FestiveJoinCard } from "@/components/growth/festive-join-card";
 import type { QuestCode } from "@/components/onboarding/kickoff-pass";
 import { LiveMatchCard } from "@/components/match/live-match-card";
 import type { DrawerFixture } from "@/components/match/analytics-drawer";
@@ -162,6 +163,10 @@ export function DiscoverFirstTimeWelcome({
 
       <div className="mt-5">
         <KickoffPass onProgressChange={handleProgressChange} />
+      </div>
+
+      <div className="mt-5">
+        <FestiveJoinCard placement="discover" showIfJoined />
       </div>
     </section>
   );
