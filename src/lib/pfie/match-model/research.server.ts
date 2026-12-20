@@ -31,6 +31,38 @@ const EXTRACTION_SCHEMA = {
       },
       required: ["homeFor", "homeAgainst", "awayFor", "awayAgainst", "homeSample", "awaySample", "sourceIndex"],
     },
+    performance: {
+      type: "OBJECT",
+      properties: {
+        home: {
+          type: "OBJECT",
+          properties: {
+            shotsFor: { type: "NUMBER" },
+            shotsAgainst: { type: "NUMBER" },
+            shotsOnTargetFor: { type: "NUMBER" },
+            shotsOnTargetAgainst: { type: "NUMBER" },
+            possession: { type: "NUMBER" },
+            bigChancesFor: { type: "NUMBER" },
+            bigChancesAgainst: { type: "NUMBER" },
+          },
+        },
+        away: {
+          type: "OBJECT",
+          properties: {
+            shotsFor: { type: "NUMBER" },
+            shotsAgainst: { type: "NUMBER" },
+            shotsOnTargetFor: { type: "NUMBER" },
+            shotsOnTargetAgainst: { type: "NUMBER" },
+            possession: { type: "NUMBER" },
+            bigChancesFor: { type: "NUMBER" },
+            bigChancesAgainst: { type: "NUMBER" },
+          },
+        },
+        sampleSize: { type: "INTEGER" },
+        sourceIndex: { type: "INTEGER" },
+      },
+      required: ["home", "away", "sampleSize", "sourceIndex"],
+    },
     injuries: {
       type: "ARRAY",
       items: {
@@ -145,6 +177,35 @@ function extractXg(value: unknown, sources: MatchResearch["sources"]): Extracted
   };
 }
 
+function extractTeamPerformance(value: unknown): ExtractedTeamPerformance {
+  if (!record(value)) {
+    return {
+      shotsFor: null, shotsAgainst: null, shotsOnTargetFor: null, shotsOnTargetAgainst: null,
+      possession: null, bigChancesFor: null, bigChancesAgainst: null,
+    };
+  }
+  return {
+    shotsFor: numberValue(value["shotsFor"], 0, 50),
+    shotsAgainst: numberValue(value["shotsAgainst"], 0, 50),
+    shotsOnTargetFor: numberValue(value["shotsOnTargetFor"], 0, 30),
+    shotsOnTargetAgainst: numberValue(value["shotsOnTargetAgainst"], 0, 30),
+    possession: numberValue(value["possession"], 0, 100),
+    bigChancesFor: numberValue(value["bigChancesFor"], 0, 20),
+    bigChancesAgainst: numberValue(value["bigChancesAgainst"], 0, 20),
+  };
+}
+
+function extractPerformance(value: unknown, sources: MatchResearch["sources"]): ExtractedPerformance | null {
+  if (!record(value) || !hasSource(value["sourceIndex"], sources)) return null;
+  const sampleSize = integerValue(value["sampleSize"], 3, 100);
+  if (sampleSize === null) return null;
+  const home = extractTeamPerformance(value["home"]);
+  const away = extractTeamPerformance(value["away"]);
+  const hasMetrics = (team: ExtractedTeamPerformance) => Object.values(team).some((metric) => metric !== null);
+  if (!hasMetrics(home) || !hasMetrics(away)) return null;
+  return { home, away, sampleSize, sourceIndex: value["sourceIndex"] as number };
+}
+
 function extractInjuries(value: unknown, sources: MatchResearch["sources"]): ExtractedInjury[] {
   if (!Array.isArray(value)) return [];
   return value.flatMap((item) => {
@@ -233,7 +294,7 @@ ${input.answer.slice(0, 12_000)}
 Rules:
 - This is extraction, not prediction. Never infer or invent a player, injury, suspension, lineup, xG value, sample size, formation or tactical edge.
 - Use the source index that directly supports each claim. If no source supports it, omit it.
-- xG values must be numeric per-match averages and include a sample size of at least 3 matches. If the write-up gives only one-match xG, omit the xG object.
+- xG values and performance metrics (shots, shots on target, possession and big chances) must be per-match averages with a sample size of at least 3 matches. If the write-up gives only one-match values, omit that feature object.
 - Mark a lineup confirmed only if the source explicitly says the official starting XI has been announced. Otherwise mark it projected.
 - Classify a player as key_starter or starter only if the source explicitly describes that role. Otherwise use unknown.
 - An explicit tactical edge may be returned only when a source directly states the matchup advantage; otherwise use unknown.
@@ -255,14 +316,16 @@ Rules:
     const parsed = cleanJson(result.text);
     if (!parsed) return null;
     const xg = extractXg(parsed["xg"], sources);
+    const performance = extractPerformance(parsed["performance"], sources);
     const injuries = extractInjuries(parsed["injuries"], sources);
     const lineups = extractLineups(parsed["lineups"], sources);
     const teamNews = extractTeamNews(parsed["teamNews"], sources);
     const tactics = extractTactics(parsed["tactics"], sources);
-    if (!xg && !injuries.length && !lineups.length && !teamNews.length && !tactics) return null;
+    if (!xg && !performance && !injuries.length && !lineups.length && !teamNews.length && !tactics) return null;
     return {
       researchedAt: input.researchedAt,
       xg,
+      performance,
       injuries,
       lineups,
       teamNews,
