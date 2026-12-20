@@ -2,7 +2,7 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
 import {
   discoverGammaEvents,
-  fetchClobOrderBook,
+  fetchClobOrderBooks,
   matchGammaEventToFixture,
   normaliseOrderBook,
   parseGammaMarkets,
@@ -214,18 +214,30 @@ async function runOrderbooks(): Promise<{ outcomes: number; observations: number
   let rejected = 0;
   let requests = 0;
   const errors: string[] = [];
-  for (let offset = 0; offset < outcomes.length; offset += 5) {
-    const batch = outcomes.slice(offset, offset + 5);
-    const results = await Promise.all(batch.map(async (outcome) => {
-      try {
-        const book = await fetchClobOrderBook(String(outcome["asset_id"]));
-        requests += 1;
+  for (let offset = 0; offset < outcomes.length; offset += 20) {
+    const batch = outcomes.slice(offset, offset + 20);
+    try {
+      const books = await fetchClobOrderBooks(batch.map((outcome) => String(outcome["asset_id"])));
+      requests += 1;
+      const booksByAsset = new Map(books.map((book) => [book.assetId, book]));
+      const rows: LooseRow[] = [];
+      for (const outcome of batch) {
+        const assetId = String(outcome["asset_id"]);
+        const book = booksByAsset.get(assetId);
+        if (!book) {
+          rejected += 1;
+          errors.push("No CLOB book returned for asset " + assetId.slice(0, 24));
+          continue;
+        }
         const normalised = normaliseOrderBook(book);
         const market = marketById.get(String(outcome["market_id"]));
         const hasTwoSidedBook = normalised.midpointPrice !== null;
-        const reason = hasTwoSidedBook ? "phase_4_eligibility_thresholds_pending" :
-          normalised.bestBidPrice !== null && normalised.bestAskPrice !== null ? "crossed_book" : "missing_two_sided_book";
-        return {
+        const reason = hasTwoSidedBook
+          ? "phase_4_eligibility_thresholds_pending"
+          : normalised.bestBidPrice !== null && normalised.bestAskPrice !== null
+            ? "crossed_book"
+            : "missing_two_sided_book";
+        rows.push({
           market_outcome_id: String(outcome["id"]),
           source_timestamp: normalised.sourceTimestamp,
           observed_at: new Date().toISOString(),
@@ -243,23 +255,20 @@ async function runOrderbooks(): Promise<{ outcomes: number; observations: number
           selected_price_basis: "midpoint",
           is_eligible: false,
           ineligible_reason: reason,
-          error: null as string | null,
-        };
-      } catch (error) {
-        requests += 1;
-        return { error: error instanceof Error ? error.message : "orderbook_fetch_failed" };
+        });
       }
-    }));
-    const rows = results.filter((item): item is Exclude<typeof item, { error: string }> => !("error" in item));
-    errors.push(...results.filter((item): item is { error: string } => "error" in item).map((item) => item.error));
-    rejected += results.length - rows.length;
-    if (rows.length) {
-      const { error } = await db.from("pfie_market_observations").upsert(
-        rows.map(({ error: _ignored, ...row }) => row),
-        { onConflict: "market_outcome_id,source_timestamp,book_hash", ignoreDuplicates: true },
-      );
-      if (error) errors.push(`observation write: ${error.message}`);
-      else written += rows.length;
+      if (rows.length) {
+        const { error } = await db.from("pfie_market_observations").upsert(
+          rows,
+          { onConflict: "market_outcome_id,source_timestamp,book_hash", ignoreDuplicates: true },
+        );
+        if (error) errors.push("observation write: " + error.message);
+        else written += rows.length;
+      }
+    } catch (error) {
+      requests += 1;
+      rejected += batch.length;
+      errors.push(error instanceof Error ? error.message : "orderbook_batch_fetch_failed");
     }
   }
   return { outcomes: outcomes.length, observations: written, requests, rejected, errors };
