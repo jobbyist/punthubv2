@@ -94,5 +94,7 @@
   "performanceMetrics": "Recent performance metrics",
   "shotsOnTarget": "Shots on target",
   "possession": "Possession",
-  "bigChances": "Big chances"
+  "bigChances": "Big chances",
+  "strengthIndex": "Strength index",
+  "h2hSummary": "Last {{played}} meetings: {{home}} {{home}} wins · {{draws}} draws · {{away}} {{away}} wins."
 }
