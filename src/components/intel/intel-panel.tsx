@@ -34,6 +34,7 @@ export function IntelPanel({
   const injuries = model?.features.injuries ?? [];
   const lineups = model?.features.lineups ?? [];
   const tactics = model?.features.tactics;
+  const puntPicks = model?.features.puntPicks;
 
   return (
     <div className={["grid gap-2", compact ? "" : "sm:grid-cols-2", "text-xs"].join(" ")}>
@@ -146,6 +147,19 @@ export function IntelPanel({
                   away: percent(model.features.consensus.percentages.away),
                 })}
               </p>
+            )}
+
+            {puntPicks && (
+              <div className="rounded-lg border border-border p-2">
+                <p className="font-semibold">{t("puntPicksResearch")}</p>
+                <p className="mt-1 text-muted-foreground">
+                  {t("researchLean", {
+                    lean: t(`reads.${puntPicks.lean}`),
+                    strength: puntPicks.strength,
+                  })}
+                </p>
+                <p className="mt-1 text-muted-foreground">{puntPicks.summary}</p>
+              </div>
             )}
 
             <div className="flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-muted-foreground">
