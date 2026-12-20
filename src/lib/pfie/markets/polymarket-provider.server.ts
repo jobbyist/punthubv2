@@ -225,14 +225,19 @@ export class PolymarketOddsProvider implements OddsProvider {
       const snapshot = bySelection.get(side);
       return snapshot ? toQuote(snapshot) : null;
     });
-    if (quotes.every((quote): quote is OddsProviderQuote => quote !== null)) {
-      const latest = Math.max(...quotes.map((quote) => Date.parse(quote.observedAt)));
+    const [homeQuote, drawQuote, awayQuote] = quotes;
+    if (homeQuote && drawQuote && awayQuote) {
+      const latest = Math.max(
+        Date.parse(homeQuote.observedAt),
+        Date.parse(drawQuote.observedAt),
+        Date.parse(awayQuote.observedAt),
+      );
       return {
         status: "available",
         outcomes: {
-          home: { decimalEquivalent: quotes[0].decimalEquivalent, impliedProbability: quotes[0].impliedProbability },
-          draw: { decimalEquivalent: quotes[1].decimalEquivalent, impliedProbability: quotes[1].impliedProbability },
-          away: { decimalEquivalent: quotes[2].decimalEquivalent, impliedProbability: quotes[2].impliedProbability },
+          home: { decimalEquivalent: homeQuote.decimalEquivalent, impliedProbability: homeQuote.impliedProbability },
+          draw: { decimalEquivalent: drawQuote.decimalEquivalent, impliedProbability: drawQuote.impliedProbability },
+          away: { decimalEquivalent: awayQuote.decimalEquivalent, impliedProbability: awayQuote.impliedProbability },
         },
         updatedAt: new Date(latest).toISOString(),
       };
