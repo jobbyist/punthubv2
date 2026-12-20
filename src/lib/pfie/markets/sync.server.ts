@@ -9,6 +9,7 @@ import {
   type PolymarketFixtureCandidate,
 } from "./polymarket";
 import type { PolymarketMarketRecord } from "./types";
+import { evaluatePolymarketEligibility } from "./eligibility";
 
 type SyncKind = "discovery" | "orderbook";
 type LooseRow = Record<string, unknown>;
@@ -188,7 +189,7 @@ async function runDiscovery(): Promise<{ events: number; markets: number; outcom
 async function runOrderbooks(): Promise<{ outcomes: number; observations: number; requests: number; rejected: number; errors: string[] }> {
   const { data: marketData, error: marketError } = await db
     .from("pfie_markets")
-    .select("id,condition_id,status,enable_order_book,volume_24h,liquidity")
+    .select("id,condition_id,status,accepting_orders,enable_order_book,volume_24h,liquidity")
     .eq("status", "active")
     .eq("enable_order_book", true)
     .limit(100);
@@ -229,16 +230,26 @@ async function runOrderbooks(): Promise<{ outcomes: number; observations: number
           normalised.bestBidPrice !== null &&
           normalised.bestAskPrice !== null &&
           normalised.bestBidPrice > normalised.bestAskPrice;
-        const hasTwoSidedBook = normalised.midpointPrice !== null;
-        const reason = crossedBook
-          ? "crossed_book"
-          : hasTwoSidedBook
-            ? "phase_4_eligibility_thresholds_pending"
-            : "missing_two_sided_book";
+        const observedAt = new Date().toISOString();
+        const eligibility = evaluatePolymarketEligibility({
+          marketStatus: market?.["status"] === "active" ? "active" : "suspended",
+          acceptingOrders: market?.["accepting_orders"] === true,
+          enableOrderBook: market?.["enable_order_book"] === true,
+          sourceTimestamp: normalised.sourceTimestamp,
+          observedAt,
+          bestBidPrice: normalised.bestBidPrice,
+          bestBidSize: normalised.bestBidSize,
+          bestAskPrice: normalised.bestAskPrice,
+          bestAskSize: normalised.bestAskSize,
+          midpointPrice: normalised.midpointPrice,
+          spread: normalised.spread,
+          volume24h: typeof market?.["volume_24h"] === "number" ? market["volume_24h"] : null,
+          liquidity: typeof market?.["liquidity"] === "number" ? market["liquidity"] : null,
+        });
         rows.push({
           market_outcome_id: String(outcome["id"]),
           source_timestamp: normalised.sourceTimestamp,
-          observed_at: new Date().toISOString(),
+          observed_at: observedAt,
           book_hash: normalised.bookHash,
           best_bid_price: crossedBook ? null : normalised.bestBidPrice,
           best_bid_size: crossedBook ? null : normalised.bestBidSize,
@@ -249,16 +260,16 @@ async function runOrderbooks(): Promise<{ outcomes: number; observations: number
           last_trade_price: normalised.lastTradePrice,
           volume_24h: market?.["volume_24h"] ?? null,
           liquidity: market?.["liquidity"] ?? null,
-          selected_price: null,
+          selected_price: eligibility.selectedPrice,
           selected_price_basis: "midpoint",
-          is_eligible: false,
-          ineligible_reason: reason,
+          is_eligible: eligibility.isEligible,
+          ineligible_reason: eligibility.ineligibleReason,
         });
       }
       if (rows.length) {
         const { error } = await db.from("pfie_market_observations").upsert(
           rows,
-          { onConflict: "market_outcome_id,source_timestamp,book_hash", ignoreDuplicates: true },
+          { onConflict: "market_outcome_id,source_timestamp,book_hash" },
         );
         if (error) errors.push("observation write: " + error.message);
         else written += rows.length;
