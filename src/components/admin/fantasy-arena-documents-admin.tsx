@@ -102,14 +102,21 @@ export function FantasyArenaAdminTab() {
   }
 
   async function remove(bucket: string, path: string) {
-    if (!window.confirm("Permanently delete this Fantasy Arena file?")) return;
-    const result = await adminDeleteFantasyArenaDocument({ data: { bucket, path } });
-    if (!result.ok) {
-      toast.error(result.message);
-      return;
+    if (busy || !window.confirm("Permanently delete this Fantasy Arena file?")) return;
+    setBusy(true);
+    try {
+      const result = await adminDeleteFantasyArenaDocument({ data: { bucket, path } });
+      if (!result.ok) {
+        toast.error(result.message);
+        return;
+      }
+      toast.success("File deleted.");
+      setTick((value) => value + 1);
+    } catch {
+      toast.error("Could not delete the file. Please try again.");
+    } finally {
+      setBusy(false);
     }
-    toast.success("File deleted.");
-    setTick((value) => value + 1);
   }
 
   const needle = query.trim().toLowerCase();
