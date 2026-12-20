@@ -1,0 +1,146 @@
+import { describe, expect, it, vi } from "vitest";
+
+import {
+  createMarketWebSocketSubscription,
+  discoverGammaEvents,
+  matchGammaEventToFixture,
+  normaliseOrderBook,
+  parseGammaEvent,
+  parseGammaMarkets,
+  parseOrderBook,
+  nextWebSocketReconnectDelay,
+} from "./polymarket";
+
+const fixture = {
+  id: "fixture-1",
+  sport: "soccer",
+  competition: "epl",
+  home: "Arsenal",
+  away: "Chelsea",
+  kickoffAt: "2026-12-21T17:30:00.000Z",
+};
+
+const gammaEvent = (markets: Record<string, unknown>[] = []) => ({
+  id: "event-1",
+  slug: "arsenal-chelsea",
+  title: "Arsenal vs Chelsea",
+  gameStartTime: "2026-12-21T17:30:00Z",
+  active: true,
+  closed: false,
+  archived: false,
+  markets,
+});
+
+describe("Polymarket Gamma and CLOB adapter", () => {
+  it("parses a Gamma event with embedded markets", () => {
+    const parsed = parseGammaEvent(gammaEvent());
+    expect(parsed?.title).toBe("Arsenal vs Chelsea");
+    expect(parsed?.startsAt).toBe("2026-12-21T17:30:00.000Z");
+  });
+
+  it("matches only a unique soccer fixture and rejects PSL", () => {
+    const event = parseGammaEvent(gammaEvent())!;
+    expect(matchGammaEventToFixture(event, [fixture])?.fixture.id).toBe("fixture-1");
+    expect(matchGammaEventToFixture(event, [{ ...fixture, competition: "Betway Premiership" }])).toBeNull();
+    expect(matchGammaEventToFixture(event, [fixture, { ...fixture, id: "fixture-2" }])).toBeNull();
+  });
+
+  it("maps a v1 YES/NO match-result market using token IDs", () => {
+    const event = parseGammaEvent(gammaEvent([{
+      id: "market-1",
+      conditionId: "condition-1",
+      question: "Will Arsenal win?",
+      version: 1,
+      outcomes: '["Yes","No"]',
+      clobTokenIds: '["yes-token","no-token"]',
+      active: true,
+      acceptingOrders: true,
+      enableOrderBook: true,
+    }]))!;
+    const [market] = parseGammaMarkets(event, fixture);
+    expect(market?.selectionKey).toBe("home");
+    expect(market?.outcomes[0]?.assetId).toBe("yes-token");
+    expect(market?.outcomes[0]?.assetIdKind).toBe("token_id");
+  });
+
+  it("maps v2 markets using position IDs rather than inferring from populated token IDs", () => {
+    const event = parseGammaEvent(gammaEvent([{
+      id: "market-2",
+      conditionId: "condition-2",
+      question: "Will Chelsea win?",
+      version: 2,
+      outcomes: ["Yes", "No"],
+      clobTokenIds: ["legacy-yes", "legacy-no"],
+      positionIds: ["position-yes", "position-no"],
+      active: true,
+      acceptingOrders: true,
+    }]))!;
+    const [market] = parseGammaMarkets(event, fixture);
+    expect(market?.marketVersion).toBe("v2");
+    expect(market?.outcomes[0]?.assetId).toBe("position-yes");
+    expect(market?.outcomes[0]?.assetIdKind).toBe("position_id");
+  });
+
+  it("rejects unsupported versions and non-binary or reversed outcomes", () => {
+    const event = parseGammaEvent(gammaEvent([
+      { id: "bad-1", conditionId: "c1", question: "Will Arsenal win?", version: 3, outcomes: ["Yes", "No"], clobTokenIds: ["a", "b"] },
+      { id: "bad-2", conditionId: "c2", question: "Will Arsenal win?", version: 1, outcomes: ["No", "Yes"], clobTokenIds: ["a", "b"] },
+    ]))!;
+    expect(parseGammaMarkets(event, fixture)).toHaveLength(0);
+  });
+
+  it("normalises the best bid/ask and preserves a valid midpoint", () => {
+    const parsed = parseOrderBook({
+      market: "condition-1",
+      asset_id: "yes-token",
+      timestamp: "1797874200",
+      hash: "book-hash",
+      bids: [{ price: "0.49", size: "10" }, { price: "0.51", size: "2" }],
+      asks: [{ price: "0.55", size: "8" }, { price: "0.53", size: "4" }],
+      last_trade_price: "0.52",
+    })!;
+    const book = normaliseOrderBook(parsed);
+    expect(book.bestBidPrice).toBe(0.51);
+    expect(book.bestAskPrice).toBe(0.53);
+    expect(book.midpointPrice).toBe(0.52);
+    expect(book.spread).toBe(0.02);
+  });
+
+  it("keeps crossed or one-sided books without inventing a midpoint", () => {
+    const crossed = parseOrderBook({
+      market: "condition-1", asset_id: "a", timestamp: "1797874200",
+      bids: [{ price: "0.60", size: "1" }], asks: [{ price: "0.50", size: "1" }],
+    })!;
+    expect(normaliseOrderBook(crossed).midpointPrice).toBeNull();
+    const oneSided = parseOrderBook({
+      market: "condition-1", asset_id: "a", timestamp: "1797874200",
+      bids: [{ price: "0.60", size: "1" }], asks: [],
+    })!;
+    expect(normaliseOrderBook(oneSided).midpointPrice).toBeNull();
+  });
+
+  it("paginates Gamma event discovery with bounded page count", async () => {
+    const fetcher = vi.fn(async (input: RequestInfo | URL) => {
+      const url = new URL(String(input));
+      const offset = Number(url.searchParams.get("offset"));
+      return new Response(JSON.stringify(offset === 0 ? [gammaEvent()] : []), { status: 200 });
+    });
+    const events = await discoverGammaEvents({
+      from: new Date("2026-12-20T00:00:00Z"),
+      to: new Date("2026-12-25T00:00:00Z"),
+      fetcher: fetcher as typeof fetch,
+      maxPages: 3,
+    });
+    expect(events).toHaveLength(1);
+    expect(fetcher).toHaveBeenCalledTimes(2);
+  });
+
+  it("creates deduplicated WebSocket subscriptions and exponential reconnect delays", () => {
+    expect(JSON.parse(createMarketWebSocketSubscription(["a", "b", "a"]))).toEqual({
+      assets_ids: ["a", "b"], type: "market",
+    });
+    expect(nextWebSocketReconnectDelay(0)).toBe(1_000);
+    expect(nextWebSocketReconnectDelay(5)).toBe(30_000);
+    expect(nextWebSocketReconnectDelay(99)).toBe(30_000);
+  });
+});
