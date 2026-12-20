@@ -203,13 +203,21 @@ async function runDiscovery(selected?: readonly string[]): Promise<{ fixtures: n
   return { fixtures: fixtures.length, fixtureIds: fixtures.map((fixture) => fixture.id), events: matchedEvents, markets: marketCount, outcomes: outcomeCount, requests: Math.max(1, Math.ceil(events.length / 200)), errors };
 }
 
-async function runOrderbooks(): Promise<{ outcomes: number; observations: number; requests: number; rejected: number; errors: string[] }> {
-  const { data: marketData, error: marketError } = await db
-    .from("pfie_markets")
-    .select("id,condition_id,status,accepting_orders,enable_order_book,volume_24h,liquidity")
-    .eq("status", "active")
-    .eq("enable_order_book", true)
-    .limit(100);
+async function runOrderbooks(fixtureIds?: readonly string[]): Promise<{ outcomes: number; observations: number; requests: number; rejected: number; errors: string[] }> {
+  let eventIds: string[] | null = null;
+  if (fixtureIds) {
+    if (!fixtureIds.length) return { outcomes: 0, observations: 0, requests: 0, rejected: 0, errors: [] };
+    const { data: eventRows, error: eventError } = await db.from("pfie_market_events")
+      .select("id").eq("provider_key", "polymarket").in("fixture_id", [...fixtureIds]);
+    if (eventError) throw new Error("Unable to load targeted Polymarket events: " + eventError.message);
+    eventIds = asRows(eventRows).map((row) => String(row["id"]));
+    if (!eventIds.length) return { outcomes: 0, observations: 0, requests: 0, rejected: 0, errors: [] };
+  }
+  let marketQuery = db.from("pfie_markets")
+    .select("id,condition_id,status,accepting_orders,enable_order_book,volume_24h,liquidity,event_id")
+    .eq("status", "active").eq("enable_order_book", true);
+  if (eventIds) marketQuery = marketQuery.in("event_id", eventIds);
+  const { data: marketData, error: marketError } = await marketQuery.limit(100);
   if (marketError) throw new Error(`Unable to load active Polymarket markets: ${marketError.message}`);
   const markets = asRows(marketData);
   if (!markets.length) {
@@ -333,7 +341,9 @@ async function hasRecentDiscoveryRun(): Promise<boolean> {
   return (data ?? []).length > 0;
 }
 
-export async function runPolymarketSync(kind: SyncKind): Promise<Record<string, unknown>> {
+export async function runPolymarketSync(kind: SyncKind, competitions?: string[]): Promise<Record<string, unknown>> {
+  const selected = competitions?.length ? [...new Set(competitions)] : undefined;
+  if (selected?.some((name) => !Object.hasOwn(TARGETED_COMPETITIONS, name))) throw new Error("Unsupported targeted Polymarket competition.");
   if (process.env["PFIE_POLYMARKET_INGESTION_ENABLED"] !== "true") {
     return { ok: true, disabled: true, reason: "ingestion_feature_flag_off" };
   }
@@ -342,11 +352,19 @@ export async function runPolymarketSync(kind: SyncKind): Promise<Record<string, 
   const runId = await startRun(kind);
   try {
     if (kind === "discovery") {
-      const result = await runDiscovery();
+      const result = await runDiscovery(selected);
       await finishRun(runId, result.errors.length ? "partial" : "succeeded", {
         events: result.events, markets: result.markets, outcomes: result.outcomes, requests: result.requests,
       }, result.errors);
-      return { ok: result.errors.length === 0, runId, kind, ...result };
+      return { ok: result.errors.length === 0, runId, kind, competitions: selected ?? null, windowDays: selected ? 14 : 21, ...result };
+    }
+    if (selected) {
+      const fixtures = await loadFixtures(selected);
+      const result = await runOrderbooks(fixtures.map((fixture) => fixture.id));
+      await finishRun(runId, result.errors.length ? "partial" : "succeeded", {
+        outcomes: result.outcomes, observations: result.observations, rejected: result.rejected, requests: result.requests,
+      }, result.errors);
+      return { ok: result.errors.length === 0, runId, kind, competitions: selected, windowDays: 14, fixtures: fixtures.length, ...result };
     }
     let bootstrapDiscovery: {
       runId: string;
