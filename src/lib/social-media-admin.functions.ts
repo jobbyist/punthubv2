@@ -35,8 +35,11 @@ function mapPost(r: Record<string, unknown>): SocialPost {
 export const adminSocialMediaDesk = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   const db = await adminDb(context as Ctx); if (!db) return null;
   const { data, error } = await db.from("social_media_posts").select("*").order("updated_at", { ascending: false }).limit(150);
-  if (error) throw new Error("Unable to load social calendar");
-  return { posts: ((data ?? []) as Record<string, unknown>[]).map(mapPost) };
+  if (error) {
+    if (error.code === "PGRST205" || error.code === "42P01") return { posts: [], migrationPending: true };
+    throw new Error("Unable to load social calendar");
+  }
+  return { posts: ((data ?? []) as Record<string, unknown>[]).map(mapPost), migrationPending: false };
 });
 export const adminSocialMediaSave = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).validator((input: unknown) => {
   const o = obj(input); const platform = String(o["platform"]); const format = String(o["format"]); const status = String(o["status"]);
