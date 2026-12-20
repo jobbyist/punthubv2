@@ -955,7 +955,7 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 ## 20 December 2026: Fantasy Arena 3.0 implementation sprint
 
 - [x] Create a reviewable implementation sprint with one focused branch and PR per stage; production merges require the owner's approval for each PR.
-- [ ] Sprint 01 — foundation: correct the Arena entry page to the three in-scope sports, apply the shared feature-page shell, and preserve the Notify me CTA.
+- [ ] Sprint 01 — foundation: PR #799 is open for owner review; Vercel preview is READY. Corrects the Arena entry page to the three in-scope sports, applies the shared feature-page shell, and preserves the Notify me CTA.
 - [ ] Sprint 02 — Mini-League participation: build discovery, invitation/code joining and create-league entry points by extending the existing Mini-Leagues identity, membership, privacy and permissions.
 - [ ] Sprint 03 — draft setup and draft room: configure snake/salary-cap formats, draft order and timing, queue/autopick and reconnect-safe draft state.
 - [ ] Sprint 04 — league rules and scoring: versioned sport-specific settings, transparent rule summaries, roster/position controls and rule freeze once a season starts.
