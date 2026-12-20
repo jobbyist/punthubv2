@@ -56,6 +56,24 @@ describe("Polymarket Gamma and CLOB adapter", () => {
     expect(parseGammaMarkets(parsed, fixture)[0]?.outcomes[0]?.assetId).toBe("yes-json");
   });
 
+  it("retains Gamma parent identity and excludes child event collections", () => {
+    const child = parseGammaEvent({ ...gammaEvent(), parentEventId: "parent-event" })!;
+    expect(child.parentEventId).toBe("parent-event");
+    expect(matchGammaEventToFixture(child, [fixture])).toBeNull();
+  });
+
+  it("excludes half-time result markets from full-time match-result signals", () => {
+    const event = parseGammaEvent(gammaEvent([{
+      id: "halftime-draw",
+      conditionId: "halftime-condition",
+      question: "Arsenal vs Chelsea: Draw at halftime?",
+      version: 2,
+      outcomes: '["Yes","No"]',
+      positionIds: '["yes-position","no-position"]',
+    }]))!;
+    expect(parseGammaMarkets(event, fixture)).toHaveLength(0);
+  });
+
   it("matches only a unique soccer fixture and rejects PSL", () => {
     const event = parseGammaEvent(gammaEvent())!;
     expect(matchGammaEventToFixture(event, [fixture])?.fixture.id).toBe("fixture-1");
