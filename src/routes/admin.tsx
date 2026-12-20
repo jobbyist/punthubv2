@@ -76,7 +76,9 @@ function AdminLayout() {
   return (
     <RequireMember>
       {() => (
-        !isAdmin ? (
+        pathname === "/admin/founding-hq" ? (
+          <Outlet />
+        ) : !isAdmin ? (
           <div className="mx-auto max-w-3xl px-4 py-16">
             <div className="rounded-2xl border border-border bg-card p-8 text-center">
               <ShieldCheck className="mx-auto size-9 text-muted-foreground" />
