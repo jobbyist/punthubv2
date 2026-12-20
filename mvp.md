@@ -955,9 +955,9 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 ## 20 December 2026: Fantasy Arena 3.0 implementation sprint
 
 - [x] Create a reviewable implementation sprint with one focused branch and PR per stage; production merges require the owner's approval for each PR.
-- [ ] Sprint 01 — foundation: PR #799 is open for owner review; Vercel preview is READY. Corrects the Arena entry page to the three in-scope sports, applies the shared feature-page shell, and preserves the Notify me CTA.
-- [ ] Sprint 02 — Mini-League participation: build discovery, invitation/code joining and create-league entry points by extending the existing Mini-Leagues identity, membership, privacy and permissions.
-- [ ] Sprint 03 — draft setup and draft room: configure snake/salary-cap formats, draft order and timing, queue/autopick and reconnect-safe draft state.
+- [x] Sprint 01 — foundation: PR #799 merged on 20 Dec 2026. Corrects the Arena entry page to the three in-scope sports, applies the shared feature-page shell, fixes hero CTA contrast, and removes all Yahoo-facing product copy until integration approval.
+- [x] Sprint 02 — Mini-League participation: PR #800 merged on 20 Dec 2026. Fantasy Arena now links to existing league discovery/create, invite-code joining and captain-owned draft setup entry points; no parallel league system or new live schema was introduced.
+- [ ] Sprint 03 — draft setup and draft room: in progress on PR #801. Adds secure server-side setup, snake/salary-cap format selection, member order and pick timing, plus member autopick preferences. Live picks and queue editing remain disabled until verified player data and sport-specific scoring are available; reconnect-safe live draft state follows after that provider gate.
 - [ ] Sprint 04 — league rules and scoring: versioned sport-specific settings, transparent rule summaries, roster/position controls and rule freeze once a season starts.
 - [ ] Sprint 05 — first squad and matchday loop: squad setup, lineup/captain, lock states, provisional/confirmed points and member guidance.
 - [ ] Phase 0 remains a release gate: free-to-play legal opinion, data/name/image rights and Yahoo written permission [attorney review]. Yahoo integration remains optional, read-only and disabled until written approval.
