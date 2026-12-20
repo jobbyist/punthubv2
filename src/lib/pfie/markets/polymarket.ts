@@ -408,42 +408,42 @@ async function getJson<T>(url: string, fetcher: typeof fetch): Promise<T> {
 }
 
 export async function discoverGammaEvents(
-  options: { from: Date; to: Date; fetcher?: typeof fetch; maxPages?: number },
+  options: { from: Date; to: Date; fetcher?: typeof fetch; maxPages?: number; seriesIds?: readonly string[] },
 ): Promise<GammaEvent[]> {
   const fetcher = options.fetcher ?? fetch;
   const events: GammaEvent[] = [];
   const pageSize = 200;
   const maxPages = Math.min(25, Math.max(1, options.maxPages ?? 3));
-  for (let page = 0; page < maxPages; page += 1) {
-    const url = new URL("/events", POLYMARKET_GAMMA_URL);
-    url.searchParams.set("active", "true");
-    url.searchParams.set("closed", "false");
-    url.searchParams.set("archived", "false");
-    url.searchParams.set("tag_slug", "soccer");
-    // Only root fixture events carry the complete 1X2 market set; child collections are excluded by the matcher.
-    url.searchParams.set("top_level", "true");
-    url.searchParams.set("limit", String(pageSize));
-    url.searchParams.set("offset", String(page * pageSize));
-    // startDate is market/event metadata, not necessarily the scheduled kickoff.
-    // Filter on gameStartTime after parsing so older-created upcoming fixtures are retained.
-    url.searchParams.set("order", "startDate");
-    url.searchParams.set("ascending", "false");
-    const payload = await getJson<unknown>(url.toString(), fetcher);
-    if (!Array.isArray(payload)) break;
-    const parsed = payload
-      .map(parseGammaEvent)
-      .filter((item): item is GammaEvent => item !== null)
-      .filter((event) => {
-        if (!event.startsAt) return false;
-        const kickoff = Date.parse(event.startsAt);
-        return Number.isFinite(kickoff) &&
-          kickoff >= options.from.getTime() &&
-          kickoff <= options.to.getTime();
-      });
-    events.push(...parsed);
-    if (payload.length < pageSize) break;
+  const seriesIds = options.seriesIds?.length ? [...new Set(options.seriesIds)] : [null];
+  for (const seriesId of seriesIds) {
+    for (let page = 0; page < maxPages; page += 1) {
+      const url = new URL("/events", POLYMARKET_GAMMA_URL);
+      url.searchParams.set("active", "true");
+      url.searchParams.set("closed", "false");
+      url.searchParams.set("archived", "false");
+      if (seriesId) url.searchParams.set("series_id", seriesId);
+      else url.searchParams.set("tag_slug", "soccer");
+      url.searchParams.set("top_level", "true");
+      url.searchParams.set("limit", String(pageSize));
+      url.searchParams.set("offset", String(page * pageSize));
+      // Filter by scheduled kickoff, not event creation date.
+      url.searchParams.set("order", "startDate");
+      url.searchParams.set("ascending", "false");
+      const payload = await getJson<unknown>(url.toString(), fetcher);
+      if (!Array.isArray(payload)) break;
+      const parsed = payload
+        .map(parseGammaEvent)
+        .filter((item): item is GammaEvent => item !== null)
+        .filter((event) => {
+          if (!event.startsAt) return false;
+          const kickoff = Date.parse(event.startsAt);
+          return Number.isFinite(kickoff) && kickoff >= options.from.getTime() && kickoff <= options.to.getTime();
+        });
+      events.push(...parsed);
+      if (payload.length < pageSize) break;
+    }
   }
-  return events;
+  return [...new Map(events.map((event) => [event.id, event])).values()];
 }
 
 export async function fetchClobOrderBook(
