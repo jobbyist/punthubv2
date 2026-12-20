@@ -421,16 +421,16 @@ function AuthStep({
 }) {
   const { t } = useTranslation("auth");
   const [mode, setMode] = useState<"create" | "signin">(initialMode);
+  // New members get the shortest path (no password to invent); returning members usually have a password.
+  const [method, setMethod] = useState<"password" | "code">(
+    initialMode === "create" ? "code" : "password",
+  );
   useEffect(() => {
     if (initialMode === "create") {
       setMode("create");
       setMethod("code");
     }
   }, [initialMode]);
-  // New members get the shortest path (no password to invent); returning members usually have a password.
-  const [method, setMethod] = useState<"password" | "code">(
-    initialMode === "create" ? "code" : "password",
-  );
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
