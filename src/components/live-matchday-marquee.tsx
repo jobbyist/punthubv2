@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier -- component uses compact JSX formatting for the marquee layout. */
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, BrainCircuit, Check, Clock3, MapPin, Swords } from "lucide-react";
