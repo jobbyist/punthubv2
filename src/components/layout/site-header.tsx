@@ -1,4 +1,5 @@
 import { miniLeaguesIsNew } from "@/lib/mini-leagues-new";
+import { PuntAiLink } from "@/components/punt-ai";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   Activity,
@@ -365,7 +366,7 @@ export function SiteHeader() {
             onClick={openMobileMenu}
             aria-label={t("header.openMenu")}
             aria-haspopup="dialog"
-            className="grid size-10 shrink-0 place-items-center rounded-lg border border-border text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary xl:hidden"
+            className="grid size-10 shrink-0 place-items-center rounded-lg border border-border text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <Menu className="size-5" />
           </button>
@@ -374,7 +375,7 @@ export function SiteHeader() {
 
         <nav
           aria-label={t("header.desktopNavigation")}
-          className="hidden min-w-0 flex-1 items-center justify-center-safe gap-0.5 xl:flex 2xl:gap-1"
+          className="hidden"
         >
           {directLinks.map(({ key, to }) => {
             const active = isActive(path, to);
@@ -407,6 +408,7 @@ export function SiteHeader() {
         <div className="flex shrink-0 items-center justify-end gap-2">
           <SearchTrigger />
           <SiteSearch />
+          <PuntAiLink className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-primary/40 bg-primary/10 px-2.5 text-[0px] font-bold text-primary transition-colors hover:bg-primary/15 sm:text-xs [&>svg]:size-4" />
           <ThemeToggle />
           {isSignedIn && profile && <NotificationBell />}
           {isSignedIn && profile ? (

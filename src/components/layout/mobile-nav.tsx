@@ -400,7 +400,7 @@ export function MobileNav() {
     <>
       {/* Full Screen Menu Overlay matching mockup */}
       {isMenuOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-background xl:hidden">
+        <div className="fixed inset-0 z-50 flex flex-col bg-background">
           {/* Header with logo + close */}
           <div className="flex items-center justify-between border-b border-border px-4 py-3">
             <Logo />
@@ -445,7 +445,7 @@ export function MobileNav() {
                   onNavigate={close}
                   to="/no-punt-intended"
                   icon={BookOpen}
-                  label={t("primary.npi")}
+                  label="Guides"
                   {...(npiIsNew()
                     ? { badge: tc("badge.new"), badgeColor: "bg-primary text-primary-foreground" }
                     : {})}
@@ -516,14 +516,21 @@ export function MobileNav() {
                 )}
               </div>
 
-              {/* Leagues and teams */}
+              {/* Bookmakers, leagues and teams */}
               <div className="mt-2 space-y-0.5 border-t border-border pt-3">
+                <NavLink
+                  path={path}
+                  onNavigate={close}
+                  to="/bookmakers"
+                  icon={Building2}
+                  label={t("mobile.tools.bookmakers")}
+                />
                 <NavLink
                   path={path}
                   onNavigate={close}
                   to="/competitions"
                   icon={LayoutList}
-                  label={t("mobile.tools.leagueDirectory")}
+                  label="Leagues"
                 />
                 <NavLink
                   path={path}
@@ -551,11 +558,10 @@ export function MobileNav() {
                 <NavLink
                   path={path}
                   onNavigate={close}
-                  to="/bookmakers"
-                  icon={Building2}
-                  label={t("mobile.tools.bookmakers")}
+                  to="/discover"
+                  icon={CalendarDays}
+                  label="Matchday Hub"
                 />
-
                 <NavLink
                   path={path}
                   onNavigate={close}
@@ -598,7 +604,7 @@ export function MobileNav() {
                   onNavigate={close}
                   to="/referrals"
                   icon={UserPlus}
-                  label={t("mobile.tools.referrals")}
+                  label="Referral programme"
                   right={
                     <span className="flex items-center gap-1 text-xs font-medium text-primary">
                       {t("mobile.invite")} <ChevronRight className="size-3.5" />
