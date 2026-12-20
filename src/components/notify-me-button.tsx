@@ -18,10 +18,12 @@ export function NotifyMeButton({
   feature,
   ctaLabel,
   doneLabel,
+  className,
 }: {
   feature: "fantasy_arena";
   ctaLabel?: string;
   doneLabel?: string;
+  className?: string;
 }) {
   const { t } = useTranslation("common");
   const { profile } = useSession();
@@ -76,7 +78,7 @@ export function NotifyMeButton({
   };
 
   return (
-    <Button size="lg" disabled={busy || asked} onClick={() => void ask()}>
+    <Button size="lg" className={className} disabled={busy || asked} onClick={() => void ask()}>
       {asked ? (
         <Check className="mr-2 size-4" aria-hidden />
       ) : (

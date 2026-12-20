@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "title": "Fantasy Arena 3.0 | Puntr",
+    "description": "Build your fantasy identity and compete across soccer, rugby and basketball in Puntr Fantasy Arena.",
+    "ogDescription": "Three sports. One competitive universe. Fantasy Arena is coming to Puntr."
+  },
+  "badge": "Fantasy Arena 3.0",
+  "hero": {
+    "title": "Predict what's next. Prove your worth.",
+    "lead": "Build your fantasy identity, manage your squad and compete across soccer, rugby and basketball. Bring your people with you through Puntr Mini-Leagues.",
+    "notify": "Notify me",
+    "notified": "You're on the list",
+    "leagues": "Explore Mini-Leagues",
+    "note": "Fantasy Arena is in development. It is designed as a free-to-play experience with no entry fee, no cash stake and no paid advantage."
+  },
+  "sports": {
+    "eyebrow": "Three sports in the Arena",
+    "title": "Choose your arena.",
+    "caption": "One Puntr account. Multiple competitions.",
+    "original": "Original fictional teams, leagues and athletes created for Fantasy Arena.",
+    "soccer": {
+      "name": "Soccer",
+      "format": "Build a squad. Own every matchday."
+    },
+    "rugby": {
+      "name": "Rugby",
+      "format": "Pick your XV. Make every phase count."
+    },
+    "basketball": {
+      "name": "Basketball",
+      "format": "Draft your lineup. Run the court."
+    }
+  },
+  "pillars": {
+    "label": "Fantasy Arena principles",
+    "leagues": {
+      "title": "Your Mini-Leagues. Your Arena.",
+      "body": "Use the Puntr Mini-Leagues community you already know. Invite friends, join a competition and keep your league identity in one place."
+    },
+    "competition": {
+      "title": "Squads, drafts and duels.",
+      "body": "Shape your squad, take on head-to-head challenges and follow your progress through matchdays, seasons and community rankings."
+    },
+    "points": {
+      "title": "A separate Arena Points system.",
+      "body": "Arena Points recognise fantasy performance. They remain distinct from PuntPoints and have no cash value."
+    },
+    "integrity": {
+      "title": "Transparent rules and verified scoring.",
+      "body": "Scoring is sport-specific and versioned. Points remain provisional until the relevant match result and player events are confirmed."
+    }
+  },
+  "closing": {
+    "eyebrow": "Get the Arena update",
+    "title": "Be ready for the first season.",
+    "body": "Add Fantasy Arena to your Puntr interests and we'll share an update when the next stage is ready."
+  },
+  "footer": {
+    "status": "Fantasy Arena 3.0 is in development. Features and competition rules may change before beta.",
+    "support": "Questions? Contact support"
+  }
+}

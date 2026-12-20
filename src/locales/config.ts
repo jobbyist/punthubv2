@@ -65,6 +65,7 @@ export const NAMESPACES = [
   "ambassador",
   "common",
   "sports",
+  "fantasy-arena",
   "intel",
   "nav",
   "home",
