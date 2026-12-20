@@ -50,12 +50,6 @@
       "body": "Scoring is sport-specific and versioned. Points remain provisional until the relevant match result and player events are confirmed."
     }
   },
-  "yahoo": {
-    "eyebrow": "Optional basketball connection",
-    "title": "Bring your Yahoo Fantasy league into the conversation.",
-    "body": "A read-only Yahoo Fantasy connection is being evaluated for basketball. If approved, members could connect through Yahoo OAuth and view authorised league, roster, matchup and standings data without changing their Yahoo teams.",
-    "note": "Yahoo connection is not available. Written permission and legal review are required before release. Puntr will never ask for a Yahoo password."
-  },
   "closing": {
     "eyebrow": "Get the Arena update",
     "title": "Be ready for the first season.",
