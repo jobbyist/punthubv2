@@ -11,11 +11,12 @@ import {
   safeDocumentName,
 } from "@/lib/internal-documents";
 import {
-  adminDeleteInternalDocument,
-} from "@/lib/responsible-play.functions";
-import { adminFantasyArenaDocumentsList } from "@/lib/fantasy-arena-admin.functions";
+  adminDeleteFantasyArenaDocument,
+  adminFantasyArenaDocumentsList,
+  adminPublishExistingFantasyArenaDocuments,
+} from "@/lib/fantasy-arena-admin.functions";
 
-const BUCKET = "puntr-internal-documents";
+const BUCKET = "puntr-fantasy-arena-public";
 const PREFIX = "fantasy-arena";
 const MAX_BYTES = 20 * 1024 * 1024;
 const panel = "card-surface p-5";
@@ -59,7 +60,7 @@ export function FantasyArenaAdminTab() {
         else uploaded += 1;
       }
       if (uploaded) {
-        toast.success(uploaded === 1 ? "Fantasy Arena file uploaded." : `${uploaded} files uploaded.`);
+        toast.success(uploaded === 1 ? "Fantasy Arena file published." : `${uploaded} files published.`);
         setTick((value) => value + 1);
       }
     } catch {
@@ -69,30 +70,57 @@ export function FantasyArenaAdminTab() {
     }
   }
 
+  async function publishExisting() {
+    setBusy(true);
+    try {
+      const result = await adminPublishExistingFantasyArenaDocuments();
+      if (!result.ok && !("published" in result)) {
+        toast.error(result.message);
+        return;
+      }
+      const details = result as { published: number; skipped: number; failed: number };
+      if (details.failed) {
+        toast.error(`Published ${details.published}; ${details.failed} failed. Retry after checking the affected files.`);
+      } else {
+        toast.success(`Published ${details.published} existing files; ${details.skipped} already existed.`);
+      }
+      setTick((value) => value + 1);
+    } catch {
+      toast.error("Could not publish the existing Fantasy Arena documents.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function copyLink(url: string) {
     try {
       await navigator.clipboard.writeText(url);
-      toast.success("Temporary download link copied. It expires in five minutes.");
+      toast.success("Public download link copied.");
     } catch {
       toast.error("Could not copy the link. Open the download link and copy it from your browser.");
     }
   }
 
-  async function remove(path: string) {
-    if (!window.confirm("Permanently delete this Fantasy Arena file?")) return;
-    const result = await adminDeleteInternalDocument({ data: { name: path } });
-    if (!result.ok) {
-      toast.error(result.message);
-      return;
+  async function remove(bucket: string, path: string) {
+    if (busy || !window.confirm("Permanently delete this Fantasy Arena file?")) return;
+    setBusy(true);
+    try {
+      const result = await adminDeleteFantasyArenaDocument({ data: { bucket, path } });
+      if (!result.ok) {
+        toast.error(result.message);
+        return;
+      }
+      toast.success("File deleted.");
+      setTick((value) => value + 1);
+    } catch {
+      toast.error("Could not delete the file. Please try again.");
+    } finally {
+      setBusy(false);
     }
-    toast.success("File deleted.");
-    setTick((value) => value + 1);
   }
 
   const needle = query.trim().toLowerCase();
-  const rows = (data ?? []).filter((file) =>
-    file.file.toLowerCase().includes(needle),
-  );
+  const rows = (data ?? []).filter((file) => file.file.toLowerCase().includes(needle));
   const selectClass = "block h-10 rounded-lg border border-input bg-background px-3 text-sm";
 
   return (
@@ -106,13 +134,19 @@ export function FantasyArenaAdminTab() {
             <h3 className="mt-1 text-xl font-bold">Project document library</h3>
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
               Upload the feature guide, product requirements, technical documents, brand assets,
-              UI mock-ups and launch creatives. Files are kept in private Supabase storage and
-              are accessible to Puntr administrators only.
+              UI mock-ups and launch creatives.
             </p>
           </div>
-          <span className="rounded-full border border-border bg-muted/40 px-3 py-1 text-xs text-muted-foreground">
-            Private · Admin only
+          <span className="rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-xs text-amber-700 dark:text-amber-300">
+            Public files · Admin uploads only
           </span>
+        </div>
+
+        <div role="alert" className="mt-4 rounded-lg border border-amber-500/40 bg-amber-500/5 p-3 text-sm">
+          <strong>Public access:</strong> anyone who has a file URL can download documents in this
+          library. Upload only material approved for public distribution. Do not upload confidential
+          commercial information, private partner documents, credentials or personal data. Keep those
+          in Admin → Internal Documents.
         </div>
 
         <div className="mt-5 grid gap-4 sm:grid-cols-[minmax(0,220px)_1fr] sm:items-end">
@@ -150,7 +184,15 @@ export function FantasyArenaAdminTab() {
           PDF, Office documents, PNG/JPG/WebP images, text, Markdown, CSV, JSON and ZIP files.
           Maximum 20 MB per file. Duplicate filenames are retained as separate uploads.
         </p>
-        {busy && <p role="status" className="mt-3 text-sm text-primary">Uploading files…</p>}
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <Button size="sm" variant="outline" disabled={busy} onClick={() => void publishExisting()}>
+            Publish existing Fantasy Arena files
+          </Button>
+          <span className="text-xs text-muted-foreground">
+            Copies existing private library files into the public bucket; the originals remain private.
+          </span>
+        </div>
+        {busy && <p role="status" className="mt-3 text-sm text-primary">Processing files…</p>}
       </section>
 
       <section className={panel}>
@@ -158,7 +200,7 @@ export function FantasyArenaAdminTab() {
           <div>
             <h3 className="text-lg font-semibold">Uploaded project files</h3>
             <p className="mt-1 text-xs text-muted-foreground">
-              Download links expire after five minutes. Upload a revised file as a new version.
+              Public links do not expire. Private legacy files retain five-minute signed links until published.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -200,15 +242,16 @@ export function FantasyArenaAdminTab() {
                 </div>
                 <ul className="mt-2 divide-y divide-border">
                   {files.map((file) => (
-                    <li key={file.path} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                    <li key={file.path + file.visibility} className="flex flex-wrap items-center justify-between gap-3 py-3">
                       <div className="min-w-0">
                         <p className="break-all text-sm font-medium">{file.file}</p>
                         <p className="mt-0.5 text-xs text-muted-foreground">
+                          {file.visibility === "public" ? "Public" : "Private · not yet published"}
                           {file.createdAt
-                            ? new Date(file.createdAt).toLocaleString("en-ZA", {
+                            ? ` · ${new Date(file.createdAt).toLocaleString("en-ZA", {
                                 timeZone: "Africa/Johannesburg",
-                              })
-                            : "Upload date unavailable"}
+                              })}`
+                            : ""}
                           {file.size ? ` · ${Math.max(1, Math.round(file.size / 1024))} KB` : ""}
                         </p>
                       </div>
@@ -228,7 +271,11 @@ export function FantasyArenaAdminTab() {
                             </Button>
                           </>
                         )}
-                        <Button size="sm" variant="destructive" onClick={() => void remove(file.path)}>
+                        <Button
+                          size="sm"
+                          variant="destructive"
+                          onClick={() => void remove(file.visibility === "public" ? BUCKET : "puntr-internal-documents", file.path)}
+                        >
                           Delete
                         </Button>
                       </div>

@@ -9,7 +9,11 @@
 | Newsroom | Review queue with check results, edit, publish, back to review, reject, sources and run log; generate (first run: 3 articles); engine settings; project-update feed |
 | Analytics | Members, activity, consented first-party events, top pages and sources, visitors per day |
 | Action log | Every admin change, newest first, append-only |
-| Fantasy Arena | Admin-only project library for the Fantasy Arena 3.0 feature guide, specifications, commercial documents, design references and marketing assets; private storage with five-minute signed download links |
+| Fantasy Arena | Admin-managed document library. Public bucket serves published files to anyone with a file URL; uploads, listing and deletion remain admin-only. Legacy files can be copied from private storage into the public bucket. Do not upload confidential or personal information. |
+ 
+## Fantasy Arena document library
+
+The tab uses the dedicated `puntr-fantasy-arena-public` bucket (20 MB per file). Object downloads are public by URL; bucket listing and all write operations are restricted by Storage RLS to authenticated admins via `is_admin()`. The existing `puntr-internal-documents` bucket remains private and unchanged. The library lists legacy Fantasy Arena objects from that private bucket with temporary signed links and provides an explicit publish/copy action; originals remain private after copying. Keep commercial, partner-confidential, credential and personal-data files in Admin → Internal Documents.
 
 ## Launch gate
 
