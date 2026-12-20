@@ -106,7 +106,7 @@ function DraftPage() {
   }
 
   async function saveSetup() {
-    if (!league || !isCaptain) return;
+    if (!league || !isCaptain || !room?.schemaReady) return;
     if (members.length < 4 || members.length > 20) {
       toast.error(t("draft.setup.memberCountError"));
       return;
@@ -191,6 +191,7 @@ function DraftPage() {
             <h2 id="draft-setup-title" className="text-lg font-extrabold">{t("draft.setup.title")}</h2>
           </div>
           <p className="mt-2 text-sm text-muted-foreground">{t("draft.setup.body")}</p>
+          {!room.schemaReady && <p className="mt-3 rounded-xl border border-primary/25 bg-primary/5 p-3 text-xs text-muted-foreground">{t("draft.setup.migrationPending")}</p>}
 
           <fieldset className="mt-5">
             <legend className="text-sm font-semibold">{t("draft.setup.sport")}</legend>
@@ -258,8 +259,8 @@ function DraftPage() {
           </div>
 
           {isCaptain ? (
-            <Button className="mt-6 w-full sm:w-auto" onClick={() => void saveSetup()} disabled={saving || members.length < 4 || members.length > 20 || (format === "snake" && !scheduledAt)}>
-              {saving ? t("draft.setup.saving") : t("draft.setup.save")}
+            <Button className="mt-6 w-full sm:w-auto" onClick={() => void saveSetup()} disabled={saving || !room.schemaReady || members.length < 4 || members.length > 20 || (format === "snake" && !scheduledAt)}>
+              {saving ? t("draft.setup.saving") : room.schemaReady ? t("draft.setup.save") : t("draft.setup.migrationPendingButton")}
             </Button>
           ) : (
             <p className="mt-5 text-xs text-muted-foreground">{t("draft.setup.captainOnly")}</p>
@@ -281,7 +282,7 @@ function DraftPage() {
               <div className="mt-5 rounded-xl border border-border p-4">
                 <label className="flex items-center justify-between gap-4 text-sm font-semibold">
                   <span>{t("draft.room.autopick")}</span>
-                  <input type="checkbox" checked={currentMember.autopick_enabled} disabled={preferenceSaving || draft.status !== "setup"} onChange={(event) => void toggleAutopick(event.target.checked)} className="size-5 accent-primary" />
+                  <input type="checkbox" checked={currentMember.autopick_enabled} disabled={preferenceSaving || !room.schemaReady || draft.status !== "setup"} onChange={(event) => void toggleAutopick(event.target.checked)} className="size-5 accent-primary" />
                 </label>
                 <p className="mt-2 text-xs text-muted-foreground">{t("draft.room.autopickHint")}</p>
                 <div className="mt-3 border-t border-border pt-3">
