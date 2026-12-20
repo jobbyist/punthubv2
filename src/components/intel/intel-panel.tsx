@@ -98,9 +98,11 @@ export function IntelPanel({
               <p className="text-muted-foreground">
                 {t("h2hSummary", {
                   played: model.features.headToHead.played,
-                  home: model.features.headToHead.homeWins,
+                  homeTeam: teams.home,
+                  homeWins: model.features.headToHead.homeWins,
                   draws: model.features.headToHead.draws,
-                  away: model.features.headToHead.awayWins,
+                  awayTeam: teams.away,
+                  awayWins: model.features.headToHead.awayWins,
                 })}
               </p>
             )}
