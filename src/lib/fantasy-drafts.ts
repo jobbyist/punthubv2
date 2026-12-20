@@ -30,13 +30,42 @@ export interface FantasyDraft {
 export interface FantasyDraftRoom {
   draft: FantasyDraft | null;
   members: FantasyDraftMember[];
+  schemaReady: boolean;
 }
 
 export async function fetchFantasyDraftRoom(leagueId: string): Promise<FantasyDraftRoom> {
   const client = supabase as any;
   const { data, error } = await client.rpc("get_fantasy_draft_room", { p_league: leagueId });
-  if (error) throw error;
-  return data as FantasyDraftRoom;
+  if (!error) return { ...(data as Omit<FantasyDraftRoom, "schemaReady">), schemaReady: true };
+
+  // Preview deployments can precede the separately reviewed Supabase migration.
+  // Fall back to real league membership IDs so the UI can be inspected without fabricating members.
+  const missingRpc = error.code === "PGRST202" || error.code === "42883" ||
+    /get_fantasy_draft_room.*(not found|schema cache)|function .* does not exist/i.test(error.message ?? "");
+  if (!missingRpc) throw error;
+
+  const { data: rows, error: membersError } = await client
+    .from("league_members")
+    .select("user_id, joined_at")
+    .eq("league_id", leagueId)
+    .is("left_at", null)
+    .order("joined_at", { ascending: true });
+  if (membersError) throw membersError;
+
+  return {
+    draft: null,
+    schemaReady: false,
+    members: (rows ?? []).map((row: { user_id: string }, index: number) => ({
+      user_id: row.user_id,
+      username: "",
+      display_name: `Member ${index + 1}`,
+      avatar_url: null,
+      draft_position: index + 1,
+      autopick_enabled: true,
+      queue_count: 0,
+      pick_queue: [],
+    })),
+  };
 }
 
 export async function saveFantasyDraftSetup(input: {
