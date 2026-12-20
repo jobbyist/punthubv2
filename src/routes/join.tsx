@@ -259,7 +259,7 @@ function Join() {
       <div key={step} className="puntr-rise card-surface mt-6 p-5 sm:p-6">
         {step === "email" && (
           <AuthStep
-            initialMode={cleanRef ? "create" : (mode ?? (hasAccountOnDevice() ? "signin" : "create"))}
+            initialMode={ref || cleanRef ? "create" : (mode ?? (hasAccountOnDevice() ? "signin" : "create"))}
             referralCode={cleanRef}
             redirectTo={returnTo}
             onNeedsCode={(e, kind) => {
