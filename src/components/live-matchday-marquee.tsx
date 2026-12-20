@@ -17,6 +17,8 @@ import { coverageKeyFor } from "@/lib/sports/coverage";
 import { competitionMeta } from "@/lib/match/competition-meta";
 import { fetchPicksForFixture, type PickRow } from "@/lib/pick-data";
 import { useReferenceOdds } from "@/lib/odds/use-reference-odds";
+import { useTeamForms } from "@/hooks/use-team-forms";
+import { useInsight } from "@/components/match/live-match-card";
 import { formatDate, formatTime } from "@/lib/format";
 import { triggerSuccessFeedback } from "@/lib/interaction-feedback";
 import { cn } from "@/lib/utils";
@@ -78,6 +80,8 @@ export function LiveMatchdayMarquee() {
     [ranked, filter],
   );
   const fixture = visible[0]?.fixture ?? null;
+  const { forms } = useTeamForms([fixture?.home ?? "", fixture?.away ?? ""]);
+  const formInsight = useInsight(fixture?.home ?? "", fixture?.away ?? "", forms);
   const odds = useReferenceOdds(fixture?.id ?? null, Boolean(user));
   const homeOdds = odds["1X2:home"]?.price;
   const drawOdds = odds["1X2:draw"]?.price;
@@ -209,10 +213,10 @@ export function LiveMatchdayMarquee() {
             <div className="border-t border-border px-4 py-4 sm:px-6">
               <div className="flex items-center justify-between gap-3"><p className="text-sm font-semibold">{t("matchdayMarquee.community")}</p><span className="text-xs text-muted-foreground">{t("matchdayMarquee.pickCount", { count: sentiment.total })}</span></div>
               <div className="mt-3 flex h-2 overflow-hidden rounded-full bg-muted" aria-label={t("matchdayMarquee.sentimentLabel", sentiment)}>
-                {(["home", "draw", "away"] as const).map((side) => <motion.span key={side} className="h-full bg-primary" style={{ width: sentiment.total ? sentiment[side] + "%" : "0%" }} transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 120, damping: 18 }} />)}
+                {(["home", "draw", "away"] as const).map((side) => <motion.span key={side} className={cn("h-full", side === "home" ? "bg-primary" : side === "draw" ? "bg-muted-foreground/50" : "bg-primary/35")} style={{ width: sentiment.total ? sentiment[side] + "%" : "0%" }} transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 120, damping: 18 }} />)}
               </div>
               <div className="mt-2 grid grid-cols-3 gap-2 text-center text-xs"><span>{t("matchdayMarquee.homePercent", { percent: sentiment.home })}</span><span>{t("matchdayMarquee.drawPercent", { percent: sentiment.draw })}</span><span>{t("matchdayMarquee.awayPercent", { percent: sentiment.away })}</span></div>
-              <p className="mt-3 rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs text-muted-foreground"><BrainCircuit className="mr-1 inline size-3.5 text-primary" />{t("matchdayMarquee.aiUnavailable")}</p>
+              <p className="mt-3 rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs text-muted-foreground"><BrainCircuit className="mr-1 inline size-3.5 text-primary" />{formInsight ?? t("matchdayMarquee.aiUnavailable")}</p>
             </div>
 
             <div className="border-t border-border px-4 py-4 sm:px-6">
