@@ -530,11 +530,22 @@ export function PuntAI() {
             {t("version", { version: puntAiVersion() })}
           </span>
           {home && (
-            <span className="tnum rounded-full border border-border bg-muted px-3 py-1 font-bold text-foreground">
-              {home.plan === "credits"
-                ? t("plan.credits", { count: home.balance })
-                : t(`plan.${home.plan}`)}
-            </span>
+            <button
+              type="button"
+              onClick={() => {
+                if (home.plan === "credits") {
+                  setOpen(false);
+                  openTopUp({ placement: "punt_ai", need: home.cost });
+                } else {
+                  setOpen(false);
+                  void navigate({ to: "/pricing" });
+                }
+              }}
+              className="tnum inline-flex items-center gap-1.5 rounded-full border border-border bg-muted px-3 py-1 font-bold text-foreground transition-colors hover:border-primary hover:text-primary"
+              aria-label={home.plan === "credits" ? "Top up PUNT AI credits" : "View PUNT AI plans"}
+            >
+              {home.plan === "credits" ? "⚡ " + t("plan.credits", { count: home.balance }) : "⭐ " + t(`plan.${home.plan}`)}
+            </button>
           )}
         </div>
         {match && (
