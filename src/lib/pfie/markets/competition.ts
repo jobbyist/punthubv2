@@ -52,9 +52,14 @@ const ELIGIBLE_COMPETITIONS = new Set([
   "coupe-de-france",
   "coupe de france",
   "afcon",
+  "africa cup of nations",
+  "african cup of nations",
   "caf-cl",
+  "caf champions league",
   "caf-cc",
+  "caf confederation cup",
   "wcq-caf",
+  "caf world cup qualifiers",
 ]);
 
 function normaliseCompetition(value: string): string {
