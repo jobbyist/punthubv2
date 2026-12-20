@@ -474,70 +474,69 @@ async function processFixture(
 }
 
 async function evaluateCompletedPredictions(): Promise<number> {
-  const { data: finished, error } = await db
-    .from("fixtures")
+  const { data: predictionData, error: predictionError } = await db
+    .from("pfie_match_model_predictions")
+    .select("id,fixture_id,probabilities")
+    .eq("model_version", MATCH_MODEL_VERSION)
+    .order("predicted_at", { ascending: false })
+    .limit(1_000);
+  if (predictionError) throw new Error(`PFIE model evaluation predictions: ${predictionError.message}`);
+  const predictions = rows(predictionData);
+  const fixtureIds = [...new Set(predictions.map((prediction) => text(prediction["fixture_id"])).filter((id): id is string => !!id))];
+  if (!fixtureIds.length) return 0;
+
+  const { data: resultData, error: resultError } = await db
+    .from("completed_matches")
     .select("id,home,away,kickoff_at,home_score,away_score")
-    .eq("sport", "soccer")
-    .eq("status", "finished")
-    .not("home_score", "is", null)
-    .not("away_score", "is", null)
-    .order("kickoff_at", { ascending: false })
-    .limit(200);
-  if (error) throw new Error(`PFIE finished-fixture evaluation scan: ${error.message}`);
+    .in("id", fixtureIds);
+  if (resultError) throw new Error(`PFIE verified-result label lookup: ${resultError.message}`);
+  const results = new Map(rows(resultData).map((result) => [String(result["id"]), result]));
+  const evaluations: Row[] = [];
 
-  let evaluated = 0;
-  for (const fixture of rows(finished)) {
-    const fixtureId = String(fixture["id"]);
-    const { data: verified, error: resultError } = await db
-      .from("completed_matches")
-      .select("id,home,away,kickoff_at,home_score,away_score")
-      .eq("id", fixtureId)
-      .maybeSingle();
-    if (resultError) throw new Error(`PFIE verified-result label lookup: ${resultError.message}`);
-    if (!verified || number(verified["home_score"]) === null || number(verified["away_score"]) === null) continue;
-
-    const { data: predictions, error: predictionError } = await db
-      .from("pfie_match_model_predictions")
-      .select("id,probabilities")
-      .eq("fixture_id", fixtureId)
-      .eq("model_version", MATCH_MODEL_VERSION)
-      .limit(20);
-    if (predictionError) throw new Error(`PFIE model evaluation predictions: ${predictionError.message}`);
+  for (const prediction of predictions) {
+    const fixtureId = text(prediction["fixture_id"]);
+    const verified = fixtureId ? results.get(fixtureId) : null;
+    if (!fixtureId || !verified || number(verified["home_score"]) === null || number(verified["away_score"]) === null) continue;
+    const probability = isRecord(prediction["probabilities"]) ? prediction["probabilities"] : {};
+    const home = number(probability["home"]);
+    const draw = number(probability["draw"]);
+    const away = number(probability["away"]);
+    if (home === null || draw === null || away === null) continue;
 
     const homeScore = number(verified["home_score"]) as number;
     const awayScore = number(verified["away_score"]) as number;
     const actual = homeScore > awayScore ? "home" : homeScore < awayScore ? "away" : "draw";
-    for (const prediction of rows(predictions)) {
-      const probability = isRecord(prediction["probabilities"]) ? prediction["probabilities"] : {};
-      const home = number(probability["home"]);
-      const draw = number(probability["draw"]);
-      const away = number(probability["away"]);
-      if (home === null || draw === null || away === null) continue;
-      const target = { home: actual === "home" ? 1 : 0, draw: actual === "draw" ? 1 : 0, away: actual === "away" ? 1 : 0 };
-      const brier = Math.pow(home - target.home, 2) + Math.pow(draw - target.draw, 2) + Math.pow(away - target.away, 2);
-      const actualProbability = actual === "home" ? home : actual === "draw" ? draw : away;
-      const logLoss = -Math.log(Math.max(0.000001, Math.min(1, actualProbability)));
-      const { error: insertError } = await db
-        .from("pfie_match_model_evaluations")
-        .upsert({
-          prediction_id: prediction["id"],
-          fixture_id: fixtureId,
-          actual_home_score: homeScore,
-          actual_away_score: awayScore,
-          actual_result: actual,
-          brier_score: Number(brier.toFixed(8)),
-          log_loss: Number(logLoss.toFixed(8)),
-          label_provenance: {
-            source: "completed_matches",
-            result_id: verified["id"],
-            verified_fixture_id: fixtureId,
-          },
-        }, { onConflict: "prediction_id" });
-      if (insertError) throw new Error(`PFIE model evaluation persistence: ${insertError.message}`);
-      evaluated += 1;
-    }
+    const target = {
+      home: actual === "home" ? 1 : 0,
+      draw: actual === "draw" ? 1 : 0,
+      away: actual === "away" ? 1 : 0,
+    };
+    const brier = Math.pow(home - target.home, 2) + Math.pow(draw - target.draw, 2) + Math.pow(away - target.away, 2);
+    const actualProbability = actual === "home" ? home : actual === "draw" ? draw : away;
+    const logLoss = -Math.log(Math.max(0.000001, Math.min(1, actualProbability)));
+    evaluations.push({
+      prediction_id: prediction["id"],
+      fixture_id: fixtureId,
+      actual_home_score: homeScore,
+      actual_away_score: awayScore,
+      actual_result: actual,
+      brier_score: Number(brier.toFixed(8)),
+      log_loss: Number(logLoss.toFixed(8)),
+      label_provenance: {
+        source: "completed_matches",
+        result_id: verified["id"],
+        verified_fixture_id: fixtureId,
+      },
+    });
   }
-  return evaluated;
+
+  for (let offset = 0; offset < evaluations.length; offset += 250) {
+    const { error } = await db
+      .from("pfie_match_model_evaluations")
+      .upsert(evaluations.slice(offset, offset + 250), { onConflict: "prediction_id" });
+    if (error) throw new Error(`PFIE model evaluation persistence: ${error.message}`);
+  }
+  return evaluations.length;
 }
 
 export async function runPfieMatchModelIngestion(): Promise<Record<string, unknown>> {
