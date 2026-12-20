@@ -331,7 +331,6 @@ function coverageScore(input: {
   consensusCount: number;
   puntPicksAvailable: boolean;
   market: ReturnType<typeof marketDistribution>;
-  standingsAvailable: boolean;
 }) {
   const historical = Math.min(input.home.played, input.away.played, MAX_HISTORY) / MAX_HISTORY * 100;
   const opponentStrength = input.home.strengthIndex !== null && input.away.strengthIndex !== null ? 100 : 0;
@@ -459,7 +458,6 @@ export function buildMatchModel(input: MatchModelInput): MatchModelV2 | null {
     consensusCount: input.consensus?.count ?? 0,
     puntPicksAvailable: Boolean(input.puntPicks),
     market,
-    standingsAvailable: home.strengthIndex !== null && away.strengthIndex !== null,
   });
   const separation = clamp(gap / 0.35, 0, 1) * 100;
   let confidence = Math.round(coverage.total * 0.65 + separation * 0.35);
