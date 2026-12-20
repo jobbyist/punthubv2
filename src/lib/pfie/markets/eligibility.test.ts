@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   evaluatePolymarketEligibility,
+  probabilityToDecimalEquivalent,
   POLYMARKET_ELIGIBILITY_THRESHOLDS,
   type PolymarketEligibilityInput,
 } from "./eligibility";
@@ -35,6 +36,13 @@ describe("evaluatePolymarketEligibility", () => {
       selectedPrice: 0.5,
       ineligibleReason: null,
     });
+  });
+
+  it("converts binary probabilities to reciprocal decimal equivalents", () => {
+    expect(probabilityToDecimalEquivalent(0.5)).toBe(2);
+    expect(probabilityToDecimalEquivalent(0.02)).toBe(50);
+    expect(probabilityToDecimalEquivalent(0)).toBeNull();
+    expect(probabilityToDecimalEquivalent(1.1)).toBeNull();
   });
 
   it("uses midpoint only and enforces the configured launch guardrails", () => {
