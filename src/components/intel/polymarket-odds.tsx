@@ -64,7 +64,8 @@ export function PolymarketOddsPanel({
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setDemoMode(
-      params.get("polymarketPreview") === "1" || window.location.hash === "#polymarket-preview",
+      import.meta.env.DEV &&
+        (params.get("polymarketPreview") === "1" || window.location.hash === "#polymarket-preview"),
     );
   }, []);
 
@@ -91,9 +92,7 @@ export function PolymarketOddsPanel({
       ? t("polymarket.attributionPreview")
       : marketAvailable
         ? t("polymarket.attribution")
-        : displayed
-          ? t("polymarket.marketSource")
-          : t("polymarket.plannedAttribution");
+        : t("polymarket.marketSource");
 
   return (
     <section
