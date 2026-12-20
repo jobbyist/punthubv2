@@ -17,7 +17,7 @@
   },
   "algoRead": "Algorithmic Read",
   "preview": "Shown in Deep Analytics",
-  "notEnough": "The model needs at least 3 verified prior results for each team. It will not invent missing data.",
+  "notEnough": "No model snapshot is available yet. PFIE needs at least 3 verified prior results for each team; missing information is never invented.",
   "outOf": "{{score}} / 100",
   "confidenceMeans": "How strongly recorded results point one way. Not the chance of being right.",
   "leans": "Leans {{team}}",
