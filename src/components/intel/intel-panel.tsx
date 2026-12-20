@@ -30,6 +30,7 @@ export function IntelPanel({
     : missing;
   const percent = (value: number) => `${Math.round(value * 100)}%`;
   const xg = model?.features.xg;
+  const performance = model?.features.performance;
   const news = model?.features.teamNews ?? [];
   const injuries = model?.features.injuries ?? [];
   const lineups = model?.features.lineups ?? [];
@@ -100,6 +101,18 @@ export function IntelPanel({
                   awaySample: xg.awaySample ?? "—",
                 })}
               </p>
+            )}
+
+            {performance && (
+              <div>
+                <p className="font-semibold">{t("performanceMetrics")}</p>
+                <div className="mt-1 grid grid-cols-2 gap-2 text-muted-foreground">
+                  <p>{teams.home}: {t("shotsOnTarget")} <b className="text-foreground">{performance.home.shotsOnTargetFor?.toFixed(1) ?? "—"}</b> · {t("possession")} <b className="text-foreground">{performance.home.possession?.toFixed(0) ?? "—"}%</b></p>
+                  <p>{teams.away}: {t("shotsOnTarget")} <b className="text-foreground">{performance.away.shotsOnTargetFor?.toFixed(1) ?? "—"}</b> · {t("possession")} <b className="text-foreground">{performance.away.possession?.toFixed(0) ?? "—"}%</b></p>
+                  <p>{teams.home}: {t("bigChances")} <b className="text-foreground">{performance.home.bigChancesFor?.toFixed(1) ?? "—"}</b></p>
+                  <p>{teams.away}: {t("bigChances")} <b className="text-foreground">{performance.away.bigChancesFor?.toFixed(1) ?? "—"}</b></p>
+                </div>
+              </div>
             )}
 
             {injuries.length > 0 && (
