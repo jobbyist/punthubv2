@@ -160,6 +160,7 @@ export class PolymarketOddsProvider implements OddsProvider {
       const probability = eligibility.selectedPrice;
       const decimalEquivalent = probability ? probabilityToDecimalEquivalent(probability) : null;
       if (
+        !fixtureId ||
         !fixture ||
         observation["is_eligible"] !== true ||
         !eligibility.isEligible ||
@@ -309,11 +310,13 @@ export async function getPolymarketComparisonForFixture(fixtureId: string): Prom
       nowMs - sourceMs > POLYMARKET_ELIGIBILITY_THRESHOLDS.maxSourceAgeMs ||
       nowMs - observedMs > POLYMARKET_ELIGIBILITY_THRESHOLDS.maxObservationAgeMs;
   });
-  if (anyStale || reasons.some((reason) => reason === "stale_source_timestamp" || reason === "stale_observation")) {
+  if (anyStale || reasons.some((reason) =>
+    ["stale_source_timestamp", "stale_observation", "future_source_timestamp", "future_observation_timestamp"].includes(reason),
+  )) {
     return { ...empty, status: "stale" };
   }
   if (reasons.some((reason) =>
-    ["spread_too_wide", "insufficient_liquidity", "insufficient_volume", "insufficient_top_of_book_depth", "missing_two_sided_book", "crossed_book"].includes(reason),
+    ["spread_too_wide", "insufficient_liquidity", "insufficient_volume", "insufficient_top_of_book_depth", "missing_two_sided_book", "crossed_book", "probability_out_of_range"].includes(reason),
   )) {
     return { ...empty, status: "illiquid" };
   }
