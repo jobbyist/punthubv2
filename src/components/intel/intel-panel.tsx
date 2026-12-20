@@ -110,8 +110,10 @@ export function IntelPanel({
             {xg && (
               <p className="text-muted-foreground">
                 {t("xgSummary", {
+                  homeTeam: teams.home,
                   home: xg.homeFor?.toFixed(2) ?? "—",
                   homeAgainst: xg.homeAgainst?.toFixed(2) ?? "—",
+                  awayTeam: teams.away,
                   away: xg.awayFor?.toFixed(2) ?? "—",
                   awayAgainst: xg.awayAgainst?.toFixed(2) ?? "—",
                   homeSample: xg.homeSample ?? "—",
