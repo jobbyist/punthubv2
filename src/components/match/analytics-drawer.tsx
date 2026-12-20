@@ -23,14 +23,9 @@ import {
 } from "@/components/ui/sheet";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { formatDate, formatTime } from "@/lib/format";
-import {
-  fetchFinishedFor,
-  headToHead,
-  perMatch,
-  type FinishedRow,
-  type TeamForm,
-} from "@/lib/match/form";
-import { matchModel, type MatchModel } from "@/lib/match/model";
+import { headToHead, perMatch, type FinishedRow, type TeamForm } from "@/lib/match/form";
+import { getMatchModel } from "@/lib/pfie/match-model/functions";
+import type { MatchModelV2 } from "@/lib/match/model-v2";
 import type { PuntAiMatch } from "@/lib/punt-ai-events";
 import type { PolymarketComparison } from "@/components/intel/polymarket-odds";
 import { fetchPicksForFixture, type PickRow } from "@/lib/pick-data";
@@ -79,7 +74,7 @@ export function AnalyticsDrawer({
   const [picks, setPicks] = useState<PickRow[] | null>(null);
   const [failed, setFailed] = useState(false);
   const { isSignedIn } = useSession();
-  const [model, setModel] = useState<MatchModel | null | undefined>(undefined);
+  const [model, setModel] = useState<MatchModelV2 | null | undefined>(undefined);
   const [polymarketComparison, setPolymarketComparison] = useState<PolymarketComparison | null>(null);
   const modelled = fixture.sport === "soccer" && fixture.status === "scheduled";
 
@@ -87,13 +82,16 @@ export function AnalyticsDrawer({
     setModel(undefined);
     if (!open || !modelled || !isSignedIn) return;
     let live = true;
-    fetchFinishedFor([fixture.home, fixture.away], 100)
-      .then((r) => live && setModel(matchModel(r, fixture.home, fixture.away, fixture.kickoff_at)))
-      .catch((e: unknown) => console.error("drawer model failed", e));
+    getMatchModel({ data: { fixtureId: fixture.id } })
+      .then((result) => live && setModel(result))
+      .catch((e: unknown) => {
+        console.error("drawer model failed", e);
+        if (live) setModel(null);
+      });
     return () => {
       live = false;
     };
-  }, [open, modelled, isSignedIn, fixture.home, fixture.away, fixture.kickoff_at]);
+  }, [open, modelled, isSignedIn, fixture.id]);
 
   useEffect(() => {
     setPolymarketComparison(null);
