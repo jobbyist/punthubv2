@@ -50,4 +50,26 @@ describe("OddsProviderRegistry", () => {
     ]);
 
     expect(polymarket.getQuotes).toHaveBeenCalledWith([fixture("epl-1", "Premier League")]);
-    expect(bookmaker.getQuotes).toHaveBeenCalledWith([fixture("psl¶»§q«^
+    expect(bookmaker.getQuotes).toHaveBeenCalledWith([fixture("psl-1", "Betway Premiership")]);
+  });
+
+  it("rejects duplicate provider keys", () => {
+    const registry = new OddsProviderRegistry();
+    registry.register(provider("polymarket", "prediction_market", () => true));
+
+    expect(() =>
+      registry.register(provider("polymarket", "prediction_market", () => true)),
+    ).toThrow("Odds provider already registered: polymarket");
+  });
+
+  it("keeps prediction-market and bookmaker provenance explicit", () => {
+    const registry = new OddsProviderRegistry();
+    registry.register(provider("polymarket", "prediction_market", () => true));
+    registry.register(provider("bookmaker", "bookmaker", () => true));
+
+    expect(registry.forCompetition("Premier League").map((item) => item.sourceKind)).toEqual([
+      "prediction_market",
+      "bookmaker",
+    ]);
+  });
+});

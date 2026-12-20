@@ -50,4 +50,12 @@ class OrderBookLevel(TypedDict):
 
 
 class PolymarketOrderBookSnapshot(TypedDict):
-    c¶»§q«^
+    conditionId: str
+    assetId: str
+    sourceTimestamp: str
+    bookHash: str | None
+    bids: list[OrderBookLevel]
+    asks: list[OrderBookLevel]
+    lastTradePrice: float | None
+    volume24h: float | None
+    liquidity: float | None

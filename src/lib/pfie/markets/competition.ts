@@ -67,4 +67,13 @@ export function isPolymarketCompetitionEligible(competition: string): boolean {
   const key = normaliseCompetition(competition);
   if (
     !key ||
-    /(^|[^a-z])(psl|betway[- ]premiership|premier[- ]soc¶»§q«^
+    /(^|[^a-z])(psl|betway[- ]premiership|premier[- ]soccer[- ]league)([^a-z]|$)/.test(key)
+  ) {
+    return false;
+  }
+  return ELIGIBLE_COMPETITIONS.has(key);
+}
+
+export function getPolymarketEligibleCompetitions(): readonly string[] {
+  return [...ELIGIBLE_COMPETITIONS];
+}

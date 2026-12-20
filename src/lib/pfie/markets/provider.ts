@@ -39,4 +39,9 @@ export class OddsProviderRegistry {
 
     const results = await Promise.all(
       [...grouped.entries()].map(([provider, supportedFixtures]) =>
-        provider.¶»§q«^
+        provider.getQuotes(supportedFixtures),
+      ),
+    );
+    return results.flat();
+  }
+}
