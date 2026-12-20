@@ -15,6 +15,11 @@ type SyncKind = "discovery" | "orderbook";
 type LooseRow = Record<string, unknown>;
 const db = supabaseAdmin as unknown as import("@supabase/supabase-js").SupabaseClient;
 
+const TARGETED_SERIES_IDS: Record<string, string> = {
+  "Premier League": "10188",
+  "La Liga": "10193",
+  "Saudi Pro League": "10361",
+};
 const TARGETED_COMPETITIONS: Record<string, string[]> = {
   "Premier League": ["premier league", "english premier league", "epl"],
   "La Liga": ["la liga", "laliga"],
@@ -162,7 +167,8 @@ async function runDiscovery(selected?: readonly string[]): Promise<{ fixtures: n
   const events = await discoverGammaEvents({
     from: new Date(Date.now() - (targeted ? 0 : 3 * 60 * 60 * 1000)),
     to: new Date(Date.now() + (targeted ? 14 : 21) * 86_400_000),
-    maxPages: targeted ? 25 : 3,
+    maxPages: targeted ? 5 : 3,
+    seriesIds: selected?.map((name) => TARGETED_SERIES_IDS[name]).filter((id): id is string => Boolean(id)),
   });
   let matchedEvents = 0;
   let marketCount = 0;
