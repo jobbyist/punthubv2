@@ -1,20 +1,45 @@
-import { readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const source = readFileSync(join(__dirname, "../routes/admin.index.tsx"), "utf8");
-const start = source.indexOf("const TAB_GROUPS");
-const end = source.indexOf("] as const;", start);
-if (start === -1 || end === -1) throw new Error("TAB_GROUPS not found in admin.index.tsx");
-const groups = source.slice(start, end);
-const tabs = [...groups.matchAll(/items: \[([^\]]*)\]/g)].flatMap((match) =>
-  [...match[1]!.matchAll(/"(\w+)"/g)].map((key) => key[1]),
-);
-const panels = [...source.matchAll(/<TabsContent value="(\w+)"/g)].map((match) => match[1]);
+import { ADMIN_LEGACY_ROUTE, ADMIN_NAVIGATION } from "./admin-navigation";
 
-describe("admin tabs", () => {
-  it("gives every tab in the navigation a panel, and no panel without a tab", () => {
-    expect(tabs.length).toBeGreaterThan(20);
-    expect([...panels].sort()).toEqual([...tabs].sort());
+const routeFiles = [
+  "admin.index.tsx",
+  "admin.members.tsx",
+  "admin.growth.tsx",
+  "admin.football.tsx",
+  "admin.punt-ai.tsx",
+  "admin.product.tsx",
+  "admin.platform.tsx",
+  "admin.security.tsx",
+];
+
+describe("Admin 2.0 navigation registry", () => {
+  it("defines the eight approved workspaces with unique destinations", () => {
+    expect(ADMIN_NAVIGATION).toHaveLength(8);
+    expect(new Set(ADMIN_NAVIGATION.map((item) => item.to)).size).toBe(8);
+    expect(ADMIN_NAVIGATION.map((item) => item.label)).toEqual([
+      "Dashboard",
+      "Members & Community",
+      "Marketing & Growth",
+      "Football Operations",
+      "PUNT AI",
+      "Product & Engagement",
+      "Platform & Integrations",
+      "Administration & Security",
+    ]);
+  });
+
+  it("maps every legacy admin destination to an existing workspace", () => {
+    const destinations = new Set(ADMIN_NAVIGATION.map((item) => item.to));
+    expect(Object.values(ADMIN_LEGACY_ROUTE).every((to) => destinations.has(to))).toBe(true);
+    expect(Object.keys(ADMIN_LEGACY_ROUTE).length).toBeGreaterThan(30);
+  });
+
+  it("has a route file for every primary workspace", () => {
+    for (const file of routeFiles) {
+      expect(existsSync(join(__dirname, "../routes", file)), file).toBe(true);
+    }
   });
 });
