@@ -24,6 +24,7 @@ export const Route = createFileRoute("/fantasy-arena")({
       meta: [
         { title: t("meta.title") },
         { name: "description", content: t("meta.description") },
+        { property: "og:title", content: t("meta.title") },
         { property: "og:description", content: t("meta.ogDescription") },
         { name: "robots", content: "noindex, nofollow" },
       ],
