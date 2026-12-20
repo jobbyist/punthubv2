@@ -952,6 +952,17 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - Discover: "You're all set" on the first visit, then "Welcome back" with a South African time-of-day line. Kickoff Quests redesigned for phones.
 - Follow-up: text and WhatsApp notifications are not built.
 
+## 20 December 2026: Fantasy Arena 3.0 implementation sprint
+
+- [x] Create a reviewable implementation sprint with one focused branch and PR per stage; production merges require the owner's approval for each PR.
+- [ ] Sprint 01 — foundation: correct the Arena entry page to the three in-scope sports, apply the shared feature-page shell, and preserve the Notify me CTA.
+- [ ] Sprint 02 — Mini-League participation: build discovery, invitation/code joining and create-league entry points by extending the existing Mini-Leagues identity, membership, privacy and permissions.
+- [ ] Sprint 03 — draft setup and draft room: configure snake/salary-cap formats, draft order and timing, queue/autopick and reconnect-safe draft state.
+- [ ] Sprint 04 — league rules and scoring: versioned sport-specific settings, transparent rule summaries, roster/position controls and rule freeze once a season starts.
+- [ ] Sprint 05 — first squad and matchday loop: squad setup, lineup/captain, lock states, provisional/confirmed points and member guidance.
+- [ ] Phase 0 remains a release gate: free-to-play legal opinion, data/name/image rights and Yahoo written permission [attorney review]. Yahoo integration remains optional, read-only and disabled until written approval.
+- [ ] Each PR must include a Vercel preview for owner review. Do not merge to production until that PR is approved.
+
 ## 5 December 2026: Fantasy Arena 3.0 identity and feature guide (design only)
 
 - [x] Fantasy Arena wordmark, mark and visual system
