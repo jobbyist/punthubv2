@@ -13,7 +13,7 @@ export interface PolymarketOutcomePrice {
 }
 
 export interface PolymarketComparison {
-  status: "available" | "stale" | "illiquid" | "unavailable";
+  status: "available" | "stale" | "illiquid" | "unavailable" | "loading";
   outcomes: {
     home: PolymarketOutcomePrice | null;
     draw: PolymarketOutcomePrice | null;
@@ -79,13 +79,15 @@ export function PolymarketOddsPanel({
   const marketAvailable =
     displayed?.status === "available" && rows.every((row) => validPrice(row.value));
   const statusCopy =
-    displayed?.status === "stale"
-      ? t("polymarket.stale")
-      : displayed?.status === "illiquid"
-        ? t("polymarket.illiquid")
-        : marketAvailable
-          ? t("polymarket.available")
-          : t("polymarket.unavailable");
+    displayed?.status === "loading"
+      ? t("polymarket.loading")
+      : displayed?.status === "stale"
+        ? t("polymarket.stale")
+        : displayed?.status === "illiquid"
+          ? t("polymarket.illiquid")
+          : marketAvailable
+            ? t("polymarket.available")
+            : t("polymarket.unavailable");
   const attributionLabel =
     demoMode && !comparison
       ? t("polymarket.attributionPreview")
@@ -154,15 +156,28 @@ export function PolymarketOddsPanel({
       </p>
 
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
-        <p
+        <div className="min-w-0">
+          <p
           className={cn(
             "max-w-[18rem] text-[10px] leading-relaxed text-muted-foreground",
             displayed?.status === "stale" && "text-amber-600 dark:text-amber-400",
           )}
           role="status"
         >
-          {demoMode && !comparison ? t("polymarket.demoNotice") : statusCopy}
-        </p>
+            {demoMode && !comparison ? t("polymarket.demoNotice") : statusCopy}
+          </p>
+          {displayed?.updatedAt && Number.isFinite(Date.parse(displayed.updatedAt)) && (
+            <p className="mt-1 text-[10px] text-muted-foreground">
+              {t("polymarket.updated", {
+                time: new Intl.DateTimeFormat("en-ZA", {
+                  dateStyle: "medium",
+                  timeStyle: "short",
+                  timeZone: "Africa/Johannesburg",
+                }).format(new Date(displayed.updatedAt)),
+              })}
+            </p>
+          )}
+        </div>
         <div className="ml-auto flex shrink-0 items-center gap-1.5">
           <span className="text-[10px] text-muted-foreground">{attributionLabel}</span>
           <img
