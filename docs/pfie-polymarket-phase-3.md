@@ -38,8 +38,8 @@ After legal review, rights evidence, Phase 2 migration approval and owner activa
 
 ## Upstream references
 
-- Gamma events discovery: https://docs.polymarket.com/market-data/events
+- Gamma events discovery: https://docs.polymarket.com/api-reference/events/list-events
 - Market version and asset identifiers: https://docs.polymarket.com/market-data/market-details
-- CLOB order book: https://docs.polymarket.com/api-reference/market-data/get-order-book
+- CLOB order book: https://docs.polymarket.com/api-reference/market-data/get-order-book\n- CLOB batch order books: https://docs.polymarket.com/api-reference/market-data/get-order-books-request-body
 - Market WebSocket: https://docs.polymarket.com/api-reference/wss/market
 - Price and midpoint semantics: https://docs.polymarket.com/concepts/prices-orderbook
