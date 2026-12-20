@@ -214,7 +214,7 @@ async function loadPuntPicksResearch(
     if (!url || !isVerifiedSource(url)) return [];
     let domain = "";
     try {
-      domain = new URL(url).hostname.replace(/^www\\./, "");
+      domain = new URL(url).hostname.replace(/^www\./, "");
     } catch {
       return [];
     }
