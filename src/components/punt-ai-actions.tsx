@@ -1,10 +1,12 @@
 import { useNavigate } from "@tanstack/react-router";
+import { ChallengeDialog } from "@/components/duels/challenge-dialog";
 import { openTopUp } from "@/lib/topup";
 import {
   CalendarPlus,
   CircleDollarSign,
   Crown,
   Share2,
+  Swords,
   Star,
   Target,
   UserPlus,
@@ -77,13 +79,14 @@ export function PuntAiActions({
       })
     : [];
   const shown = hidden ? "" : actions.join(",");
+  const canChallenge = Boolean(match && Date.parse(match.kickoffAt) > Date.now() + 5 * 60_000);
 
   useEffect(() => {
     for (const action of shown ? (shown.split(",") as PuntAiAction[]) : [])
       void trackPuntAiAction({ data: { action, kind: "cta_shown" } }).catch(() => undefined);
   }, [shown]);
 
-  if (!shown) return null;
+  if (hidden || (!shown && !canChallenge)) return null;
 
   const run = async (action: PuntAiAction) => {
     void trackPuntAiAction({ data: { action, kind: "cta_click" } }).catch(() => undefined);
@@ -151,6 +154,26 @@ export function PuntAiActions({
             </button>
           );
         })}
+        {canChallenge && match && (
+          <ChallengeDialog
+            fixtures={[{
+              id: match.id,
+              home: match.home,
+              away: match.away,
+              competition: match.competition,
+              kickoff_at: match.kickoffAt,
+            }]}
+            trigger={
+              <button
+                type="button"
+                className="inline-flex items-center gap-2 rounded-lg border border-primary/40 bg-primary/5 px-3 py-2 text-xs font-bold text-primary transition-colors hover:bg-primary/10"
+              >
+                <Swords className="size-3.5" aria-hidden="true" />
+                Challenge this match
+              </button>
+            }
+          />
+        )}
       </div>
       <button
         type="button"
