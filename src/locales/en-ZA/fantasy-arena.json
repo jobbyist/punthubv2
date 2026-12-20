@@ -58,5 +58,16 @@
   "footer": {
     "status": "Fantasy Arena 3.0 is in development. Features and competition rules may change before beta.",
     "support": "Questions? Contact support"
+  },
+  "participation": {
+    "eyebrow": "Your people, your Mini-Leagues",
+    "title": "Start with your community.",
+    "body": "Create a Puntr Mini-League, explore leagues you can join, or enter an invite code from a friend. Fantasy Arena uses your existing Puntr league membership.",
+    "explore": "Explore and create leagues",
+    "codeLabel": "Have an invite code?",
+    "codePlaceholder": "7-character code",
+    "join": "Join",
+    "codeError": "Enter a valid 7-character Mini-League code.",
+    "codeHint": "Invite codes are not case-sensitive. Joining uses your existing Puntr account."
   }
 }
