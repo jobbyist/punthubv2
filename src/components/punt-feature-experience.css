@@ -48,3 +48,11 @@
   border-color: hsl(var(--primary) / .5);
   box-shadow: 0 22px 60px -34px rgba(0, 220, 110, .55);
 }
+
+/* Mobile Safari: keep form controls at the no-zoom threshold and suppress gesture zoom. */
+.punt-ai-experience, .punt-ai-experience * { -webkit-text-size-adjust: 100%; }
+.punt-ai-experience { touch-action: manipulation; }
+.punt-ai-experience .punt-ai-composer textarea,
+.punt-ai-experience .punt-ai-composer input { font-size: 16px !important; touch-action: manipulation; }
+.punt-ai-experience .punt-ai-tactical-chips { scroll-snap-type: x mandatory; scrollbar-width: none; }
+.punt-ai-experience .punt-ai-tactical-chips::-webkit-scrollbar { display: none; }
