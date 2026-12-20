@@ -12,7 +12,7 @@ export function ManualPolymarketDiscovery() {
   const [preview,setPreview]=useState<Preview|null>(null);
   const [report,setReport]=useState<Report|null>(null);
   const [busy,setBusy]=useState<"preview"|"run"|null>(null);
-  const toggle=(name:Competition)=>setSelected(old=>old.includes(name)?old.filter(x=>x!==name):[...old,name]);
+  const toggle=(name:Competition)=>{setPreview(null);setReport(null);setSelected(old=>old.includes(name)?old.filter(x=>x!==name):[...old,name]);};
   async function loadPreview(){
     setBusy("preview");setReport(null);
     try{const result=await adminPolymarketDiscoveryPreview({data:{competitions:selected}});setPreview(result as Preview);}
@@ -22,7 +22,7 @@ export function ManualPolymarketDiscovery() {
   async function run(){
     if(!preview)return;
     setBusy("run");
-    try{const result=await adminPolymarketDiscoveryRun({data:{competitions:selected}});setReport(result as Report);toast.success("Manual Polymarket discovery completed.");}
+    try{const result=await adminPolymarketDiscoveryRun({data:{competitions:selected}});setReport(result as Report);if((result as Report).errors.length)toast.warning("Discovery completed with some errors; review the run report.");else toast.success("Manual Polymarket discovery completed.");}
     catch(e){toast.error(e instanceof Error?e.message:"Manual discovery failed.");}
     finally{setBusy(null);}
   }
