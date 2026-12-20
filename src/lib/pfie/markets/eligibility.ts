@@ -124,3 +124,9 @@ export function evaluatePolymarketEligibility(
 
   return { isEligible: true, selectedPrice: input.midpointPrice, ineligibleReason: null };
 }
+
+/** Reciprocal conversion for an eligible binary-market probability; null for invalid inputs. */
+export function probabilityToDecimalEquivalent(probability: number): number | null {
+  if (!Number.isFinite(probability) || probability <= 0 || probability > 1) return null;
+  return Number((1 / probability).toFixed(4));
+}
