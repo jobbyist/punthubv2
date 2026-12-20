@@ -6,6 +6,7 @@ import { adminPfieOperations, adminPfieRunNow } from "@/lib/admin-pfie-operation
 import { formatDateTime } from "@/lib/format";
 import { PfieBudgetPanel } from "./pfie-budget-panel";
 import { SettlementTimePanel } from "./settlement-time-panel";
+import { ManualPolymarketDiscovery } from "./manual-polymarket-discovery";
 
 const panel = "card-surface p-5";
 const label = (value: string) => value.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
@@ -37,6 +38,7 @@ export function PfieOperationsTab() {
   const rejected = data.provenance.filter((row) => !row.accepted).length;
   return (
     <div className="space-y-5">
+      <ManualPolymarketDiscovery />
       <SettlementTimePanel />
       <PfieBudgetPanel />
       <section className={panel}>
