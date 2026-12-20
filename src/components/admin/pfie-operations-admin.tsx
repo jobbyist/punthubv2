@@ -48,7 +48,12 @@ export function PfieOperationsTab() {
       <p className="text-sm text-destructive">Admin verification failed for PFIE operations. Confirm this account has the admin role and complete MFA if a verified factor is enrolled.</p>
     </div>
   );
-  if (!data) return <p className="text-sm text-muted-foreground">Admin access required.</p>;
+  if (!data) return (
+    <div className="space-y-5">
+      <ManualPolymarketDiscovery />
+      <p className="text-sm text-muted-foreground">PFIE operations snapshot is unavailable. Manual Polymarket discovery remains available to verified admins.</p>
+    </div>
+  );
   const failed = data.runs.filter((row) => row.failures > 0).sort((a, b) => b.consecutiveFailures - a.consecutiveFailures);
   const accepted = data.provenance.filter((row) => row.accepted).length;
   const rejected = data.provenance.filter((row) => !row.accepted).length;
