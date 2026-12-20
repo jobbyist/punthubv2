@@ -81,7 +81,8 @@
     "consensus": "Consensus",
     "market": "Market",
     "tactics": "Tactics",
-    "puntPicks": "PuntPicks"
+    "puntPicks": "PuntPicks",
+    "performance": "Performance"
   },
   "puntPicksResearch": "PuntPicks research consensus",
   "researchLean": "Research lean: {{lean}} · strength {{strength}}/100",
@@ -89,5 +90,9 @@
     "home": "Home",
     "draw": "Draw",
     "away": "Away"
-  }
+  },
+  "performanceMetrics": "Recent performance metrics",
+  "shotsOnTarget": "Shots on target",
+  "possession": "Possession",
+  "bigChances": "Big chances"
 }
