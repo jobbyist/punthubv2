@@ -17,6 +17,11 @@ describe("Polymarket competition allowlist", () => {
       "EFL Championship",
       "EFL League One",
       "EFL League Two",
+      "Ligue 1",
+      "Liga Portugal",
+      "AFCON",
+      "CAF Champions League",
+      "CAF Confederation Cup",
     ]) {
       expect(isPolymarketCompetitionEligible(competition), competition).toBe(true);
     }
