@@ -17,7 +17,7 @@
   },
   "algoRead": "Algorithmic Read",
   "preview": "Shown in Deep Analytics",
-  "notEnough": "Needs at least 5 recorded results for each side",
+  "notEnough": "The model needs at least 3 verified prior results for each team. It will not invent missing data.",
   "outOf": "{{score}} / 100",
   "confidenceMeans": "How strongly recorded results point one way. Not the chance of being right.",
   "leans": "Leans {{team}}",
@@ -45,5 +45,41 @@
     "marketSource": "Market source:",
     "method": "Decimal equivalent = 1 ÷ implied probability. Prediction-market prices are not bookmaker odds.",
     "updatedAt": "Updated {{time}} SAST"
+  },
+  "loading": "Loading the latest PFIE model snapshot…",
+  "confidenceEvidence": "Evidence strength: {{coverage}}% coverage. This score is not the probability of a team winning.",
+  "expectedGoals": "Expected goals",
+  "outcomeProbabilities": "Model outcome probabilities",
+  "draw": "Draw",
+  "formLabel": "Form",
+  "matches": "matches",
+  "xgSummary": "Recent xG averages — {{home}} for {{homeSample}} matches; {{away}} for {{awaySample}} matches.",
+  "availability": "Injuries and availability",
+  "lineups": "Line-ups",
+  "formationPending": "formation not reported",
+  "tactics": "Game plan and tactics",
+  "teamNews": "Team news",
+  "consensusSummary": "Consented member consensus ({{count}} picks): {{home}} home · {{draw}} draw · {{away}} away.",
+  "sources": "Research sources",
+  "modelDisclaimer": "Model {{generated}} SAST · Confidence measures evidence coverage and separation, not certainty. Not betting advice.",
+  "injuryStatus": {
+    "out": "out",
+    "doubtful": "doubtful",
+    "available": "available"
+  },
+  "lineupStatus": {
+    "confirmed": "confirmed",
+    "projected": "projected"
+  },
+  "coverageLabels": {
+    "historical": "Results",
+    "opponentStrength": "Opponent strength",
+    "xg": "xG",
+    "teamNews": "Team news",
+    "lineups": "Line-ups",
+    "headToHead": "H2H",
+    "consensus": "Consensus",
+    "market": "Market",
+    "tactics": "Tactics"
   }
 }
