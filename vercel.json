@@ -40,6 +40,10 @@
     {
       "path": "/api/cron/pfie-polymarket-sync?kind=orderbook",
       "schedule": "*/15 * * * *"
+    },
+    {
+      "path": "/api/cron/pfie-match-model-ingest",
+      "schedule": "0 * * * *"
     }
   ]
 }

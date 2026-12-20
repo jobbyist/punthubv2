@@ -1,6 +1,6 @@
 /**
  * Afrikaans translation of /privacy. The English route file is the version that applies; keep this in step with
- * it (Admin > Translations marks the review stale when either file changes). Version shown: 2026-12-19-google-ads.
+ * it (Admin > Translations marks the review stale when either file changes). Version shown: 2026-12-20-pfie-match-model.
  */
 import { Link } from "@tanstack/react-router";
 
@@ -103,6 +103,12 @@ const PURPOSES: [string, string, string, string][] = [
     "Dieselfde as Mini-Ligas. 'n Openbare liga se gerangskikte tabel (jou gebruikersnaam, avatar, aantal korrekte voorspellings, akkuraatheid en ligapunte) word aan enigiemand op sy Puntr-bladsy gewys, ook besoekers wat nie aangemeld is nie. Jou voorspellings bly tot afskop versteek",
     "Kontrak (om die openbare liga te verskaf waarby jy kies om aan te sluit)",
     "Terwyl jou rekening oop is en die liga bestaan. Verlaat die liga om van sy tabel af te kom; by skrapping word jou lidmaatskap verwyder [attorney review]",
+  ],
+  [
+    "PFIE-leerdata (opsioneel)",
+    "As jy inteken: gepseudonimiseerde kenmerk- en wedstrydbetrokkenheid, gekose sportsoorte, kompetisies en markte, spanne wat jy volg of ophou volg, en jou gepubliseerde keuses (mark, keuse, prys en vertroue). Ons sluit e-pos, vertoonnaam, private boodskappe, betalingsbesonderhede, insetbedrae, IP-adresse en toestelvingerafdrukke uit. Slegs die jongste openbare 1X2-keuse per toestemmende lid word saamgevoeg om Match Card-konsensuskenmerke te bereken; die modelmomentopname stoor slegs tellings en persentasies, nie lid-ID's nie. Private keuses en sintetiese profiele word uitgesluit. Keuses word nooit as geverifieerde wedstryd-uitslae behandel nie.",
+    "Jou afsonderlike, uitdruklike toestemming. Af by verstek; as jy dit terugtrek, stop nuwe insameling en word rou gebeure en afgeleide leerdata wat aan jou gepseudonimiseerde leerrekord gekoppel is, geskrap.",
+    "Tot 12 maande vir gebeurtenisvlak-leerrekords, daarna geskrap of onomkeerbaar saamgevoeg. Jou openbare keuserekord volg sy eie behoudsreëls.",
   ],
   [
     "Tipsterondersteuning (vanaf bekendstelling)",

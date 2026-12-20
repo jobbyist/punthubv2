@@ -1,5 +1,10 @@
 [
  {
+  "title": "20 December 2026: PFIE multi-source Match Card model (Privacy 2026-12-20-pfie-match-model)",
+  "detail": "Review: (1) use of opt-in public 1X2 picks as aggregate Match Card consensus after fresh, separate PFIE-learning consent; (2) no member identifiers, private picks, stake data, synthetic activity or PUNT AI chat content in the model snapshot; (3) use of shared Match Write-ups, PuntPicks research and public Polymarket odds as sourced football information; (4) Afrikaans privacy and consent wording.",
+  "priority": "high"
+ },
+ {
   "title": "13 December 2026: optional live goal and full-time alerts (Privacy 2026-12-13-live-alerts)",
   "detail": "Review: (1) whether the Privacy row is enough for push of live scores, or Terms should also say alerts are not results or offers to bet; (2) retention of the consent record and alerts; (3) ESPN feed licence (unchanged open item from the live-scores entry); (4) Afrikaans in-app copy (no Afrikaans Privacy page exists).",
   "priority": "high"

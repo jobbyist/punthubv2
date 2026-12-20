@@ -1,3 +1,10 @@
+## 20 December 2026: Multi-source PUNTR MODEL and PFIE match intelligence
+
+- **What changed:** the Match Card model now combines PFIE verified results and standings with public, source-cited football information from shared PUNT AI Match Write-ups and PuntPicks research. It can also use eligible Polymarket 1X2 market signals and aggregated public member 1X2 picks.
+- **Member-data boundary:** the only member-derived signal is aggregate public 1X2 pick consensus from genuine members who have actively granted `pfie_learning` under notice version `2026-12-20-pfie-match-model`. One latest pick per consenting member is counted; user identifiers, pick reasoning, odds, stake and private picks are not stored in the model snapshot. Synthetic profiles are excluded.
+- **PUNT AI boundary:** the ingestion reads only shared match write-ups and shared fixture-level PuntPicks research. It does not read PUNT AI chat messages, private prompts or member history. Write-up extraction is quota-guarded and only uses cited sources from the verified-domain allowlist.
+- **Pages and consent:** the Privacy page and consent banner now describe aggregate public 1X2 pick consensus as a Match Card model signal. Consent notice version `2026-12-20-pfie-match-model` requires members to make a fresh, separate PFIE-learning choice before their picks can contribute. Old consent records are not carried forward for this signal. The pipeline remains off until the feature flag is enabled after migration and release approval.
+
 ## 20 December 2026: Public prediction-market data source disclosure and PFIE ingestion activation
 
 - **What changed:** Puntr may display publicly accessible Polymarket market prices and probability indicators for informational comparison. Market data is attributed to Polymarket and is distinguished from bookmaker odds. The integration is read-only: no wallet connection, order placement, trade execution or transaction processing.
