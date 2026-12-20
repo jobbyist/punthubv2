@@ -82,6 +82,7 @@ export const getMatchModel = createServerFn({ method: "GET" })
         historical: numeric(confidenceComponents["historical"]),
         opponentStrength: numeric(confidenceComponents["opponentStrength"]),
         xg: numeric(confidenceComponents["xg"]),
+        performance: numeric(confidenceComponents["performance"]),
         teamNews: numeric(confidenceComponents["teamNews"]),
         lineups: numeric(confidenceComponents["lineups"]),
         headToHead: numeric(confidenceComponents["headToHead"]),
