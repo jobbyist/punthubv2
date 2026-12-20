@@ -1,7 +1,7 @@
 {
   "confidence": "Vertrouetelling",
   "consensus": "Konsensuskeuse",
-  "odds": "Pryse-vergelyking",
+  "odds": "Prysvergelyking (Polymarket)",
   "oddsSoon": "Polymarket-markpryse verskyn wanneer 'n geverifieerde voer beskikbaar is.",
   "analysis": "Modelontleding",
   "gate": {
@@ -24,4 +24,25 @@
   "leansDraw": "Neig na gelykop",
   "even": "Te na om te sÃª",
   "sideLine": "{{team}}: {{scored}} aangeteken en {{conceded}} afgestaan per wedstryd (laaste {{played}}).",
-  "stale": "Ouer uitslae: 'n span het in 60 dae geen wedstryd aangeteke¶»§q«^
+  "stale": "Ouer uitslae: 'n span het in 60 dae geen wedstryd aangeteken nie, daarom is die telling verlaag.",
+  "method": "Puntr se doelmetode, slegs uit aangetekende uitslae, met 'n klein tuisaanpassing. Dit ignoreer beserings, spanne en teenstanders se sterkte. Nie weddenskapadvies nie.",
+  "polymarket": {
+    "title": "Prysvergelyking (Polymarket)",
+    "subtitle": "Voorwedstrydmark Â· Wedstrydsuitslag (1X2)",
+    "draw": "Gelykop",
+    "outcome": "Uitslag",
+    "decimal": "Desimale ekw.",
+    "probability": "GeÃ¯mpliseer",
+    "available": "Markpryse beskikbaar",
+    "unavailable": "Geen geverifieerde Polymarket-mark is vir hierdie wedstryd beskikbaar nie.",
+    "stale": "Markdata is verouderd. Pryse word weerhou totdat 'n vars opdatering geverifieer is.",
+    "illiquid": "Marklikiditeit is te laag. Pryse word weerhou.",
+    "demo": "Voorbeelddata",
+    "demoNotice": "Slegs illustratiewe waardes â€” nie lewendige markdata nie.",
+    "attribution": "Prysdata verskaf deur",
+    "attributionPreview": "Toeskrywingsvoorskou:",
+    "plannedAttribution": "Beplande bron:",
+    "marketSource": "Markbron:",
+    "method": "Desimale ekwivalent = 1 Ã· geÃ¯mpliseerde waarskynlikheid. Dit is voorspellingsmarkpryse, nie boekmakerkwotasies nie."
+  }
+}

@@ -1,7 +1,7 @@
 {
   "confidence": "Confidence Score",
   "consensus": "Consensus Pick",
-  "odds": "Odds comparison",
+  "odds": "Odds comparison (Polymarket)",
   "oddsSoon": "Polymarket market prices are shown when a verified feed is available.",
   "analysis": "Model analysis",
   "gate": {
@@ -25,4 +25,24 @@
   "even": "Too close to call",
   "sideLine": "{{team}}: {{scored}} scored and {{conceded}} conceded per match (last {{played}}).",
   "stale": "Older results: a side has not recorded a match in 60 days, so the score is lowered.",
-  "method": "Puntr's goals method, from recorded results only, with a small h¶»§q«^
+  "method": "Puntr's goals method, from recorded results only, with a small home adjustment. It ignores injuries, line-ups and opponent strength. Not betting advice.",
+  "polymarket": {
+    "title": "Odds comparison (Polymarket)",
+    "subtitle": "Pre-match market Â· Match result (1X2)",
+    "draw": "Draw",
+    "outcome": "Outcome",
+    "decimal": "Decimal eq.",
+    "probability": "Implied",
+    "available": "Market prices available",
+    "unavailable": "No verified Polymarket market is available for this fixture.",
+    "stale": "Market data is stale. Prices are withheld until a fresh update is verified.",
+    "illiquid": "Market liquidity is too low. Prices are withheld.",
+    "demo": "Sample data",
+    "demoNotice": "Illustrative values only â€” not live market data.",
+    "attribution": "Odds data supplied by",
+    "attributionPreview": "Attribution preview:",
+    "plannedAttribution": "Planned source:",
+    "marketSource": "Market source:",
+    "method": "Decimal equivalent = 1 Ã· implied probability. Prediction-market prices are not bookmaker odds."
+  }
+}
