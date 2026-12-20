@@ -20,6 +20,7 @@ import { MobileAppsTab } from "@/components/admin/mobile-apps-admin";
 import { IdentityTab } from "@/components/admin/identity-admin";
 import { MembersTab } from "@/components/admin/members-admin";
 import { NewsroomTab } from "@/components/admin/newsroom-admin";
+import { SocialMediaAdminTab } from "@/components/admin/social-media-admin";
 import { EmailsAdmin } from "@/components/admin/emails-admin";
 import { NotificationsHub } from "@/components/admin/notifications-hub";
 import { ActionLogTab, AnalyticsTab, SystemTab } from "@/components/admin/system-admin";
@@ -91,6 +92,7 @@ const TAB_GROUPS = [
     label: "Growth & partnerships",
     items: [
       "newsroom",
+      "socialMedia",
       "npi",
       "campaigns",
       "marketing",
