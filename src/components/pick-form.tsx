@@ -164,6 +164,7 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
     setMarket(next as Market);
     setSelection(null);
     setLine("");
+    setOdds("");
     setError(null);
   };
 
@@ -391,7 +392,7 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
             <div className="flex flex-wrap items-center gap-2">
               <Label htmlFor="p-odds">{t("form.odds")}</Label>
               <span className="rounded-full border border-input bg-muted px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-foreground">
-                {t("form.userSubmitted")}
+                {polymarketQuote ? t("form.polymarketAutomated") : t("form.userSubmitted")}
               </span>
             </div>
             <Input
@@ -400,10 +401,21 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
               placeholder="2.10"
               value={odds}
               onChange={(e) => setOdds(e.target.value)}
+              readOnly={Boolean(polymarketQuote) || polymarketLoading}
               className="tnum"
             />
-            <p className="text-xs text-muted-foreground">{t("form.oddsHint")}</p>
-            {selection ? (
+            <p className="text-xs text-muted-foreground">
+              {polymarketQuote
+                ? t("form.polymarketOddsHint", {
+                    time: polymarketComparison?.updatedAt
+                      ? formatTime(polymarketComparison.updatedAt)
+                      : "",
+                  })
+                : polymarketLoading
+                  ? t("form.polymarketLoading")
+                  : t("form.oddsHint")}
+            </p>
+            {selection && !polymarketQuote && !polymarketLoading ? (
               reference ? (
                 <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
                   <span>
