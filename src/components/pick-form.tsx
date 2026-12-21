@@ -62,8 +62,8 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
   const [polymarketComparison, setPolymarketComparison] = useState<PolymarketComparison | null>(null);
   const [polymarketLoading, setPolymarketLoading] = useState(fixture.sport === "soccer" && fixture.status === "scheduled");
 
-  // Market reference price (pre-match, 18+ members not on a break only; the database enforces both). It is a hint:
-  // the member's own odds are what gets saved. Odds more than 25% above it mark the pick "odds unverified".
+  // Bookmaker reference price (pre-match, 18+ members not on a break only; the database enforces both).
+  // Polymarket is the default for supported 1X2 selections; bookmaker/member-entered prices remain fallback references.
   const quotes = useReferenceOdds(fixture.id, Boolean(user));
   const reference = selection ? (quotes[`${market}:${selection}`] ?? null) : null;
   const polymarketQuote =
