@@ -245,7 +245,7 @@ returns table(
   id uuid, display_name text, sport text, position text, club_id uuid,
   club_name text, overall_rating smallint, salary integer, attributes jsonb
 )
-language plpgsql volatile security definer set search_path = public as $
+language plpgsql volatile security definer set search_path = public as $search$
 begin
   if auth.uid() is null then raise exception 'Sign in first'; end if;
   if not exists (
@@ -270,6 +270,49 @@ $$;
 
 revoke all on function public.search_fantasy_players(text,text,text,integer) from public,anon;
 grant execute on function public.search_fantasy_players(text,text,text,integer) to authenticated;
+
+create or replace function public.save_fantasy_league_rules(p_league uuid, p_sport text)
+returns jsonb
+language plpgsql security definer set search_path = public as $rules$
+declare
+  v_profile public.profiles;
+  v_league public.leagues;
+  v_draft public.fantasy_drafts;
+  v_rules jsonb;
+  v_version text;
+begin
+  if auth.uid() is null then raise exception 'Sign in first'; end if;
+  select * into v_profile from public.profiles where id = auth.uid();
+  if v_profile.id is null or not coalesce(v_profile.is_18_attested, false) then raise exception 'Confirm you are 18+ first'; end if;
+  if coalesce(v_profile.is_ai_participant, false) then raise exception 'AI profiles cannot configure rules'; end if;
+  if coalesce(v_profile.responsible_play_locked, false) then raise exception 'Your account is on a break'; end if;
+  select * into v_league from public.leagues where id=p_league and owner_id=auth.uid() and archived_at is null;
+  if v_league.id is null then raise exception 'Only the Mini-League captain can configure rules'; end if;
+  if v_league.starts_at <= now() then raise exception 'League rules are frozen once the season starts'; end if;
+  select * into v_draft from public.fantasy_drafts where league_id=p_league and status='setup';
+  if v_draft.id is null then raise exception 'Complete draft setup before configuring rules'; end if;
+  if p_sport is distinct from v_draft.sport then raise exception 'Rules sport must match the draft sport'; end if;
+  if exists(select 1 from public.fantasy_league_rules where league_id=p_league and locked_at is not null) then raise exception 'League rules are locked'; end if;
+
+  if p_sport='soccer' then
+    v_version := 'soccer-2026.1';
+    v_rules := jsonb_build_object('roster_size',15,'starters',11,'bench',4,'max_per_club',3,'captain_multiplier',2,'vice_captain',true,'free_transfers_per_gameweek',1,'transfer_bank_limit',2,'scoring_status','simulation_pending');
+  elsif p_sport='rugby' then
+    v_version := 'rugby-2026.1';
+    v_rules := jsonb_build_object('roster_size',23,'starters',15,'bench',8,'scoring_status','simulation_pending','positions_status','simulation_pending');
+  elsif p_sport='basketball' then
+    v_version := 'basketball-2026.1';
+    v_rules := jsonb_build_object('roster_size',13,'active',10,'bench',3,'positions',jsonb_build_array('PG','SG','G','SF','PF','F','C','C','UTIL','UTIL'),'scoring_status','simulation_pending');
+  else
+    raise exception 'Choose a supported sport';
+  end if;
+
+  insert into public.fantasy_league_rules(league_id,draft_id,sport,rules_version,rules,locked_at,created_by,updated_at)
+  values(p_league,v_draft.id,p_sport,v_version,v_rules,null,auth.uid(),now())
+  on conflict(league_id) do update set draft_id=excluded.draft_id,sport=excluded.sport,rules_version=excluded.rules_version,rules=excluded.rules,updated_at=now();
+  return jsonb_build_object('version',v_version,'rules',v_rules,'locked',false);
+end;
+$rules$;
 
 -- Rules are powered by Puntr's own simulation engine, not a third-party match feed.
 update public.fantasy_league_rules
