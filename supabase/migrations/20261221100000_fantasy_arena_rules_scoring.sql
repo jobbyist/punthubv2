@@ -18,10 +18,11 @@ drop policy if exists fantasy_league_rules_member_read on public.fantasy_league_
 create policy fantasy_league_rules_member_read on public.fantasy_league_rules
   for select to authenticated using (public.is_league_member(league_id));
 revoke all on public.fantasy_league_rules from anon, authenticated;
+grant select on public.fantasy_league_rules to authenticated;
 
 create or replace function public.get_fantasy_league_rules(p_league uuid)
 returns jsonb
-language plpgsql stable security definer set search_path = public as $$
+language plpgsql volatile security definer set search_path = public as $
 declare
   v_league public.leagues;
   v_rules public.fantasy_league_rules;
@@ -65,6 +66,9 @@ begin
   select * into v_draft from public.fantasy_drafts where league_id = p_league and status = 'setup';
   if v_draft.id is null then raise exception 'Complete draft setup before configuring rules'; end if;
   if p_sport is distinct from v_draft.sport then raise exception 'Rules sport must match the draft sport'; end if;
+  if exists (select 1 from public.fantasy_league_rules where league_id = p_league and locked_at is not null) then
+    raise exception 'League rules are locked';
+  end if;
 
   if p_sport = 'soccer' then
     v_version := 'soccer-2026.1';
@@ -100,10 +104,7 @@ begin
     sport = excluded.sport,
     rules_version = excluded.rules_version,
     rules = excluded.rules,
-    updated_at = now()
-  where public.fantasy_league_rules.locked_at is null;
-
-  if not found then raise exception 'League rules are locked'; end if;
+    updated_at = now();
   return jsonb_build_object('version', v_version, 'rules', v_rules, 'locked', false);
 end;
 $$;
