@@ -9,14 +9,7 @@ create table if not exists public.stacked_picks (
   pricing_snapshot jsonb not null,
   combined_probability numeric(12, 10) not null check (combined_probability > 0 and combined_probability < 1),
   combined_odds numeric(10, 2) not null check (combined_odds between 1.01 and 1000),
-  result text check (result in ('won', 'lost', 'void')),
-  units numeric(12, 2),
   created_at timestamptz not null default now(),
-  settled_at timestamptz,
-  constraint stacked_picks_settlement_pair check (
-    (result is null and units is null and settled_at is null)
-    or (result is not null and units is not null and settled_at is not null)
-  ),
   constraint stacked_picks_once_per_combo unique (user_id, fixture_id, legs)
 );
 
@@ -32,6 +25,45 @@ create policy stacked_picks_select_own on public.stacked_picks
 revoke all on public.stacked_picks from anon, authenticated;
 grant select on public.stacked_picks to authenticated;
 grant all on public.stacked_picks to service_role;
+
+-- Settlement is a separate append-only ledger, matching the integrity model used by ordinary picks.
+create table if not exists public.stacked_pick_settlement_events (
+  id uuid primary key default gen_random_uuid(),
+  stacked_pick_id uuid not null references public.stacked_picks(id) on delete restrict,
+  result text not null check (result in ('won', 'lost', 'void')),
+  units numeric(12, 2) not null,
+  source text not null default 'auto' check (source = 'auto'),
+  settled_at timestamptz not null default now(),
+  constraint stacked_pick_settlement_once unique (stacked_pick_id),
+  constraint stacked_pick_settlement_units check (
+    (result = 'won' and units > 0) or (result = 'lost' and units = -1) or (result = 'void' and units = 0)
+  )
+);
+create index if not exists stacked_pick_settlement_recent_idx
+  on public.stacked_pick_settlement_events(stacked_pick_id, settled_at desc);
+alter table public.stacked_pick_settlement_events enable row level security;
+drop policy if exists stacked_pick_settlement_select_own on public.stacked_pick_settlement_events;
+create policy stacked_pick_settlement_select_own on public.stacked_pick_settlement_events
+  for select to authenticated using (
+    exists (
+      select 1 from public.stacked_picks sp
+      where sp.id = stacked_pick_id and sp.user_id = (select auth.uid())
+    )
+  );
+revoke all on public.stacked_pick_settlement_events from anon, authenticated;
+grant select on public.stacked_pick_settlement_events to authenticated;
+grant all on public.stacked_pick_settlement_events to service_role;
+create trigger stacked_pick_settlement_append_only
+  before update or delete on public.stacked_pick_settlement_events
+  for each row execute function public.forbid_mutation();
+
+create or replace view public.stacked_pick_history with (security_invoker = true) as
+  select sp.id, sp.user_id, sp.fixture_id, sp.legs, sp.model_version,
+         sp.pricing_snapshot, sp.combined_probability, sp.combined_odds, sp.created_at,
+         se.result, se.units, se.settled_at
+  from public.stacked_picks sp
+  left join public.stacked_pick_settlement_events se on se.stacked_pick_id = sp.id;
+grant select on public.stacked_pick_history to authenticated;
 
 -- This function is the single pricing source used by both the quote and lock RPCs.
 -- It sums the joint scoreline probability for all selected outcomes; it never
@@ -398,5 +430,142 @@ create trigger fixtures_settle_stacked_picks
   for each row execute function public.settle_stacked_picks_after_fixture();
 
 revoke all on function public.settle_stacked_picks_after_fixture() from public, anon, authenticated;
+
+create or replace function public.settle_stacked_pick_fixture(p_fixture_id uuid)
+returns integer
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $function$
+declare
+  v_fixture public.fixtures;
+  v_inserted integer;
+begin
+  select * into v_fixture from public.fixtures where id = p_fixture_id;
+  if not found then return 0; end if;
+  -- Match the regular picks' 72-hour postponement window so an event that is rescheduled
+  -- is not prematurely voided.
+  if v_fixture.status = 'postponed'
+     and v_fixture.kickoff_at > clock_timestamp() - interval '72 hours' then
+    return 0;
+  end if;
+  if v_fixture.status = 'finished'
+     and (v_fixture.home_score is null or v_fixture.away_score is null) then
+    return 0;
+  end if;
+  if v_fixture.status not in ('finished', 'postponed', 'abandoned', 'cancelled') then
+    return 0;
+  end if;
+
+  insert into public.stacked_pick_settlement_events (stacked_pick_id, result, units, source)
+  select
+    sp.id,
+    case
+      when v_fixture.status in ('postponed', 'abandoned', 'cancelled') then 'void'
+      when not exists (
+        select 1
+        from jsonb_array_elements(sp.legs) leg(value)
+        where case upper(leg.value ->> 'market')
+          when '1X2' then case lower(leg.value ->> 'selection')
+            when 'home' then v_fixture.home_score > v_fixture.away_score
+            when 'draw' then v_fixture.home_score = v_fixture.away_score
+            when 'away' then v_fixture.home_score < v_fixture.away_score
+            else false end
+          when 'BTTS' then case lower(leg.value ->> 'selection')
+            when 'yes' then v_fixture.home_score > 0 and v_fixture.away_score > 0
+            when 'no' then v_fixture.home_score = 0 or v_fixture.away_score = 0
+            else false end
+          when 'OU25' then case lower(leg.value ->> 'selection')
+            when 'over' then v_fixture.home_score + v_fixture.away_score >= 3
+            when 'under' then v_fixture.home_score + v_fixture.away_score <= 2
+            else false end
+          else false
+        end is not true
+      ) then 'won'
+      else 'lost'
+    end,
+    case
+      when v_fixture.status in ('postponed', 'abandoned', 'cancelled') then 0
+      when not exists (
+        select 1
+        from jsonb_array_elements(sp.legs) leg(value)
+        where case upper(leg.value ->> 'market')
+          when '1X2' then case lower(leg.value ->> 'selection')
+            when 'home' then v_fixture.home_score > v_fixture.away_score
+            when 'draw' then v_fixture.home_score = v_fixture.away_score
+            when 'away' then v_fixture.home_score < v_fixture.away_score
+            else false end
+          when 'BTTS' then case lower(leg.value ->> 'selection')
+            when 'yes' then v_fixture.home_score > 0 and v_fixture.away_score > 0
+            when 'no' then v_fixture.home_score = 0 or v_fixture.away_score = 0
+            else false end
+          when 'OU25' then case lower(leg.value ->> 'selection')
+            when 'over' then v_fixture.home_score + v_fixture.away_score >= 3
+            when 'under' then v_fixture.home_score + v_fixture.away_score <= 2
+            else false end
+          else false
+        end is not true
+      ) then sp.combined_odds - 1
+      else -1
+    end,
+    'auto'
+  from public.stacked_picks sp
+  where sp.fixture_id = p_fixture_id
+    and not exists (
+      select 1 from public.stacked_pick_settlement_events se
+      where se.stacked_pick_id = sp.id
+    )
+  on conflict (stacked_pick_id) do nothing;
+
+  get diagnostics v_inserted = row_count;
+  return v_inserted;
+end;
+$function$;
+
+revoke all on function public.settle_stacked_pick_fixture(uuid) from public, anon, authenticated;
+
+create or replace function public.settle_pending_stacked_picks()
+returns integer
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $function$
+declare
+  v_total integer := 0;
+  v_id uuid;
+begin
+  for v_id in
+    select id from public.fixtures
+    where status in ('finished', 'abandoned', 'cancelled')
+       or (status = 'postponed' and kickoff_at <= clock_timestamp() - interval '72 hours')
+  loop
+    v_total := v_total + public.settle_stacked_pick_fixture(v_id);
+  end loop;
+  return v_total;
+end;
+$function$;
+revoke all on function public.settle_pending_stacked_picks() from public, anon, authenticated;
+
+create or replace function public.settle_stacked_picks_after_fixture()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $function$
+begin
+  perform public.settle_stacked_pick_fixture(new.id);
+  return new;
+end;
+$function$;
+revoke all on function public.settle_stacked_picks_after_fixture() from public, anon, authenticated;
+
+drop trigger if exists fixtures_settle_stacked_picks on public.fixtures;
+create trigger fixtures_settle_stacked_picks
+  after update of status, home_score, away_score, kickoff_at on public.fixtures
+  for each row execute function public.settle_stacked_picks_after_fixture();
+
+-- Also catches postponements once their 72-hour reschedule window expires.
+select cron.schedule('settle-stacked-picks', '10,40 * * * *',
+  $$select public.settle_pending_stacked_picks()$$);
 
 notify pgrst, 'reload schema';
