@@ -266,7 +266,7 @@ begin
   order by pl.overall_rating desc, pl.display_name
   limit greatest(1,least(coalesce(p_limit,30),100));
 end;
-$$;
+$search$;
 
 revoke all on function public.search_fantasy_players(text,text,text,integer) from public,anon;
 grant execute on function public.search_fantasy_players(text,text,text,integer) to authenticated;
