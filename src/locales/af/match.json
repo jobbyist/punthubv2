@@ -127,7 +127,7 @@
     "units": "{{units}} eenhede",
     "loadError": "Ons kon nie die keuses laai nie. Herlaai asseblief die bladsy.",
     "submittedAt": "Ingedien {{date}} om {{time}}",
-    "userSubmitted": "Deur gebruiker ingedien",
+    "userSubmitted": "Aangetekende pryse",
     "puntpicks": "PuntPicks"
   },
   "crowd": {
