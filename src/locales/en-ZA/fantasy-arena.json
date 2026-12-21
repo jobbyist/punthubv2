@@ -69,5 +69,79 @@
     "join": "Join",
     "codeError": "Enter a valid 7-character Mini-League code.",
     "codeHint": "Invite codes are not case-sensitive. Joining uses your existing Puntr account."
+  },
+  "draft": {
+    "metaTitle": "Fantasy Arena Draft Setup | Puntr",
+    "eyebrow": "Fantasy Arena draft room",
+    "lead": "Configure a draft for this existing Puntr Mini-League. The league captain controls the setup and order.",
+    "back": "Back to Fantasy Arena",
+    "missing": {
+      "title": "Mini-League unavailable",
+      "body": "You may need to join this league before opening its draft room."
+    },
+    "shortcut": {
+      "title": "Set up a fantasy draft",
+      "body": "Choose one of the Mini-Leagues you captain to configure its Fantasy Arena draft.",
+      "empty": "Create a Mini-League or become a league captain to configure a draft."
+    },
+    "setup": {
+      "title": "Draft setup",
+      "body": "Choose the sport and format, set the pick window and arrange every active member. Draft setup is saved to your existing Mini-League.",
+      "sport": "Sport",
+      "format": "Draft format",
+      "pickTime": "Time per pick",
+      "seconds": "{{count}} seconds",
+      "scheduledAt": "Draft date and time",
+      "timezone": "Times are shown in South African Standard Time (SAST).",
+      "order": "Draft order",
+      "memberCount": "{{count}} members",
+      "moveUp": "Move member up",
+      "moveDown": "Move member down",
+      "memberCountError": "A draft requires 4 to 20 active Mini-League members.",
+      "captainOnly": "Only the Mini-League captain can change draft settings.",
+      "saving": "Saving…",
+      "save": "Save draft setup",
+      "saved": "Draft setup saved.",
+      "migrationPending": "This preview is ahead of the reviewed database migration. You can inspect the real member list and setup controls; saving will unlock after the migration is approved and deployed.",
+      "migrationPendingButton": "Database migration pending"
+    },
+    "sports": {
+      "soccer": "Soccer",
+      "rugby": "Rugby",
+      "basketball": "Basketball"
+    },
+    "formats": {
+      "snake": {
+        "title": "Snake draft",
+        "body": "Members take turns in a reversing order. Each pick has a time limit."
+      },
+      "salary_cap": {
+        "title": "Salary-cap squad",
+        "body": "Members build a squad within a virtual budget. No money is involved."
+      }
+    },
+    "room": {
+      "title": "Draft room",
+      "sport": "Sport",
+      "format": "Format",
+      "status": "Status",
+      "autopick": "Enable autopick",
+      "autopickHint": "If a future live draft reaches your turn, autopick can make a selection using your saved queue and the verified player pool.",
+      "queue": "Your pick queue · {{count}} saved",
+      "queueLocked": "Player search and queue editing will open when a verified player catalogue is available for this sport.",
+      "notLiveTitle": "Draft activation is not available yet.",
+      "notLiveBody": "The setup is saved, but live picks remain disabled until player data and sport-specific scoring have been verified. No player pool or draft result will be fabricated."
+    },
+    "status": {
+      "setup": "Setup saved",
+      "scheduled": "Scheduled",
+      "live": "Live",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "errors": {
+      "save": "Could not save draft setup.",
+      "preferences": "Could not save your draft preferences."
+    }
   }
 }

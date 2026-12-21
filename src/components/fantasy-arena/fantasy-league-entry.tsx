@@ -1,14 +1,25 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowUpRight, KeyRound, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { LEAGUE_CODE } from "@/lib/leagues-data";
+import { fetchMyLeagues, LEAGUE_CODE, type LeagueSummary } from "@/lib/leagues-data";
+import { useSession } from "@/components/session";
 
 export function FantasyLeagueEntry() {
   const { t } = useTranslation("fantasy-arena");
+  const { user } = useSession();
+  const [ownedLeagues, setOwnedLeagues] = useState<LeagueSummary[] | null>(null);
+
+  useEffect(() => {
+    let live = true;
+    fetchMyLeagues()
+      .then((list) => live && setOwnedLeagues(list.filter((league) => league.owner_id === user?.id)))
+      .catch(() => live && setOwnedLeagues([]));
+    return () => { live = false; };
+  }, [user?.id]);
   const navigate = useNavigate();
   const [code, setCode] = useState("");
   const [invalid, setInvalid] = useState(false);
@@ -65,6 +76,25 @@ export function FantasyLeagueEntry() {
           {invalid && <p id="arena-code-error" role="alert" className="mt-2 text-xs text-destructive">{t("participation.codeError")}</p>}
           <p className="mt-2 text-xs text-muted-foreground">{t("participation.codeHint")}</p>
         </form>
+      </div>
+      <div className="mt-6 border-t border-border pt-5">
+        <h3 className="text-sm font-semibold">{t("draft.shortcut.title")}</h3>
+        <p className="mt-1 text-xs text-muted-foreground">{t("draft.shortcut.body")}</p>
+        {ownedLeagues === null ? (
+          <div className="mt-3 h-10 animate-pulse rounded-xl bg-muted" />
+        ) : ownedLeagues.length === 0 ? (
+          <p className="mt-3 text-xs text-muted-foreground">{t("draft.shortcut.empty")}</p>
+        ) : (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {ownedLeagues.map((league) => (
+              <Button key={league.id} asChild size="sm" variant="outline">
+                <Link to="/fantasy-arena/draft/$leagueId" params={{ leagueId: league.id }}>
+                  {league.name}
+                </Link>
+              </Button>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
