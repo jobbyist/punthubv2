@@ -414,7 +414,7 @@ async function getJson<T>(url: string, fetcher: typeof fetch): Promise<T> {
 }
 
 export async function discoverGammaEvents(
-  options: { from: Date; to: Date; fetcher?: typeof fetch; maxPages?: number; seriesIds?: readonly string[] },
+  options: { from: Date; to: Date; fetcher?: typeof fetch; maxPages?: number; seriesIds?: readonly (string | null)[] },
 ): Promise<GammaEvent[]> {
   const fetcher = options.fetcher ?? fetch;
   const events: GammaEvent[] = [];

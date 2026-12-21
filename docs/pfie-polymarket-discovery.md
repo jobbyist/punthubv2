@@ -13,3 +13,8 @@ When Gamma omits `version`, the adapter infers a version only if exactly one ass
 The first order-book cron checks whether any active order-book markets exist. If none exist and no discovery run has completed in the prior six hours, it starts and records a discovery run before retrying the CLOB snapshot. This prevents a first-deployment order-book run from being reported as a successful empty refresh simply because the six-hour discovery schedule has not fired yet.
 
 A run with no active markets after discovery is recorded as partial with a diagnostic message. It does not create synthetic observations or placeholder odds.
+
+
+## Targeted 14-day coverage audit
+
+Manual admin discovery uses the confirmed Gamma series IDs for Premier League (`10188`), La Liga (`10193`) and Saudi Professional League (`10361`). Competitions without a confirmed series mapping retain the soccer-tag feed fallback. The preview reports root-level Gamma events scanned, matched fixture events, events that lack supported full-time 1X2 markets, and fixtures for which no matching active Gamma event was found in the selected series/feed and kickoff window. “No Gamma event” is a current discovery result, not a permanent assertion that Polymarket will never list that fixture. Discovery never creates placeholder odds.
