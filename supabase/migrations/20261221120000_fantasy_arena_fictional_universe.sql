@@ -197,17 +197,22 @@ begin
       end loop;
     end loop;
 
-    -- A compact round-robin opening schedule for the fictional universe.
-    for v_i in 1..5 loop
-      insert into public.fantasy_fixtures(competition_id,round_number,home_club_id,away_club_id,scheduled_at,simulation_seed)
-      select v_competition,v_i,a.id,b.id,
-        now() + ((v_i * 2 + row_number() over(order by a.slug,b.slug))::text || ' days')::interval,
-        md5(v_competition::text || ':' || v_i::text || ':' || a.id::text || ':' || b.id::text)
+    -- A deterministic five-round round robin: all 15 club pairs appear exactly once.
+    with pairs as (
+      select a.id as home_id, b.id as away_id,
+        row_number() over(order by a.slug,b.slug)::integer as pair_number
       from public.fantasy_clubs a
       join public.fantasy_clubs b on a.sport=b.sport and a.slug < b.slug
-      where a.sport=v_sport and mod(abs(hashtext(a.slug || b.slug || v_i::text))::bigint,5)::integer = v_i - 1
-      on conflict do nothing;
-    end loop;
+      where a.sport=v_sport
+    )
+    insert into public.fantasy_fixtures(competition_id,round_number,home_club_id,away_club_id,scheduled_at,simulation_seed)
+    select v_competition,
+      ((pair_number - 1) % 5 + 1)::smallint,
+      home_id, away_id,
+      now() + ((((pair_number - 1) % 5 + 1) * 2 + pair_number)::text || ' days')::interval,
+      md5(v_competition::text || ':' || pair_number::text || ':' || home_id::text || ':' || away_id::text)
+    from pairs
+    on conflict do nothing;
   end loop;
 end;
 $migration$;
