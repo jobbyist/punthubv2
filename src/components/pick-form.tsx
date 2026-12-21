@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
@@ -17,6 +17,8 @@ import { getOnboardingVariant } from "@/lib/ab-testing";
 import { formatTime, odds as formatOdds } from "@/lib/format";
 import { isOddsUnverified } from "@/lib/odds/reference";
 import { useReferenceOdds } from "@/lib/odds/use-reference-odds";
+import type { PolymarketComparison } from "@/components/intel/polymarket-odds";
+import { fetchPolymarketComparison } from "@/lib/pfie/markets/quotes.functions";
 import { selectionLabel } from "@/lib/pick-labels";
 import { shareText } from "@/lib/referral";
 import { whatsappUrl } from "@/lib/referral";
@@ -57,11 +59,18 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [shared, setShared] = useState<string | null>(null);
+  const [polymarketComparison, setPolymarketComparison] = useState<PolymarketComparison | null>(null);
+  const [polymarketLoading, setPolymarketLoading] = useState(fixture.sport === "soccer" && fixture.status === "scheduled");
 
-  // Market reference price (pre-match, 18+ members not on a break only; the database enforces both). It is a hint:
-  // the member's own odds are what gets saved. Odds more than 25% above it mark the pick "odds unverified".
+  // Bookmaker reference price (pre-match, 18+ members not on a break only; the database enforces both).
+  // Polymarket is the default for supported 1X2 selections; bookmaker/member-entered prices remain fallback references.
   const quotes = useReferenceOdds(fixture.id, Boolean(user));
   const reference = selection ? (quotes[`${market}:${selection}`] ?? null) : null;
+  const polymarketQuote =
+    market === "1X2" && selection &&
+    (polymarketComparison?.status === "available" || polymarketComparison?.status === "indicative")
+      ? polymarketComparison.outcomes[selection as "home" | "draw" | "away"]
+      : null;
   const typedOdds = parseOdds(odds);
   const typedStake = parseStake(stake);
   const estimatedReturn = typedOdds !== null && typedStake !== null ? typedOdds * typedStake : null;
@@ -73,6 +82,32 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
     reference && typedOdds !== null && isOddsUnverified(typedOdds, reference.price);
 
   const teams = { home: fixture.home, away: fixture.away };
+
+  useEffect(() => {
+    if (fixture.sport !== "soccer" || fixture.status !== "scheduled") {
+      setPolymarketComparison(null);
+      setPolymarketLoading(false);
+      return;
+    }
+    let active = true;
+    setPolymarketLoading(true);
+    fetchPolymarketComparison({ data: { fixtureId: fixture.id } })
+      .then((comparison) => {
+        if (active) setPolymarketComparison(comparison);
+      })
+      .catch((error: unknown) => {
+        console.warn("Pick form Polymarket quote unavailable", error);
+        if (active) setPolymarketComparison(null);
+      })
+      .finally(() => {
+        if (active) setPolymarketLoading(false);
+      });
+    return () => { active = false; };
+  }, [fixture.id, fixture.sport, fixture.status]);
+
+  useEffect(() => {
+    if (polymarketQuote) setOdds(formatOdds(polymarketQuote.decimalEquivalent));
+  }, [polymarketQuote?.decimalEquivalent]);
   const countdown = now ? countdownTo(fixture.kickoff_at, now) : null;
   const closed = fixture.status !== "scheduled" || countdown?.state === "locked";
 
@@ -129,6 +164,7 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
     setMarket(next as Market);
     setSelection(null);
     setLine("");
+    setOdds("");
     setError(null);
   };
 
@@ -356,7 +392,7 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
             <div className="flex flex-wrap items-center gap-2">
               <Label htmlFor="p-odds">{t("form.odds")}</Label>
               <span className="rounded-full border border-input bg-muted px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-foreground">
-                {t("form.userSubmitted")}
+                {polymarketQuote ? t("form.polymarketAutomated") : t("form.userSubmitted")}
               </span>
             </div>
             <Input
@@ -365,10 +401,21 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
               placeholder="2.10"
               value={odds}
               onChange={(e) => setOdds(e.target.value)}
+              readOnly={Boolean(polymarketQuote) || polymarketLoading}
               className="tnum"
             />
-            <p className="text-xs text-muted-foreground">{t("form.oddsHint")}</p>
-            {selection ? (
+            <p className="text-xs text-muted-foreground">
+              {polymarketQuote
+                ? t("form.polymarketOddsHint", {
+                    time: polymarketComparison?.updatedAt
+                      ? formatTime(polymarketComparison.updatedAt)
+                      : "",
+                  })
+                : polymarketLoading
+                  ? t("form.polymarketLoading")
+                  : t("form.oddsHint")}
+            </p>
+            {selection && !polymarketQuote && !polymarketLoading ? (
               reference ? (
                 <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
                   <span>
@@ -391,7 +438,7 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
                 </p>
               )
             ) : null}
-            {reference && unverified ? (
+            {reference && unverified && !polymarketQuote ? (
               <p className="text-xs font-medium text-destructive" role="status">
                 {t("form.oddsUnverifiedWarning", { price: formatOdds(reference.price) })}
               </p>
