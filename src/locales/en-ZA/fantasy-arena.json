@@ -159,7 +159,8 @@
       "save": "Save rules",
       "saving": "Saving…",
       "saved": "League rules saved.",
-      "error": "Could not save league rules."
+      "error": "Could not save league rules.",
+      "migrationPending": "The rules migration is not deployed yet. You can review this preset, but saving is disabled in this preview."
     }
   }
 }
