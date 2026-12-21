@@ -15,7 +15,7 @@ export function FantasyRulesPanel({ leagueId, sport, isCaptain }: { leagueId: st
     let active = true;
     fetchFantasyLeagueRules(leagueId).then((value) => active && setState(value)).catch(() => active && setState({ rules: null, locked: false, can_edit: false, schemaReady: false }));
     return () => { active = false; };
-  }, [leagueId]);
+  }, [leagueId, sport]);
 
   async function save() {
     setSaving(true);
@@ -51,7 +51,7 @@ export function FantasyRulesPanel({ leagueId, sport, isCaptain }: { leagueId: st
         <div className="rounded-xl bg-muted/50 p-3"><p className="text-xs text-muted-foreground">{t("draft.rules.bench")}</p><p className="mt-1 text-xl font-black">{value("bench", preset.bench)}</p></div>
         <div className="rounded-xl bg-muted/50 p-3"><p className="text-xs text-muted-foreground">{t("draft.rules.maxClub")}</p><p className="mt-1 text-xl font-black">{value("max_per_club", preset.maxPerClub ?? "—")}</p></div>
       </div>
-      {sport === "basketball" && <p className="mt-3 text-xs text-muted-foreground">{t("draft.rules.positions", { positions: (values.positions as string[] | undefined)?.join(" · ") ?? preset.positions?.join(" · ") })}</p>}
+      {sport === "basketball" && <p className="mt-3 text-xs text-muted-foreground">{t("draft.rules.positions", { positions: (Array.isArray(values.positions) ? (values.positions as string[]) : undefined)?.join(" · ") ?? preset.positions?.join(" · ") })}</p>}
       {sport === "soccer" && <p className="mt-3 text-xs text-muted-foreground">{t("draft.rules.soccerExtras", { captain: value("captain_multiplier", 2), transfers: value("free_transfers_per_gameweek", 1), bank: value("transfer_bank_limit", 2) })}</p>}
       <div className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/5 p-3">
         <p className="text-sm font-semibold">{t("draft.rules.scoringPending")}</p>
