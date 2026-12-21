@@ -45,6 +45,7 @@ export async function fetchFantasyLeagueRules(leagueId: string): Promise<Fantasy
   const client = supabase as any;
   const { data, error } = await client.rpc("get_fantasy_league_rules", { p_league: leagueId });
   if (error) throw error;
+  if (!data) throw new Error("Empty response from get_fantasy_league_rules");
   return { ...(data as Omit<FantasyLeagueRulesState, "schemaReady">), schemaReady: true };
 }
 
