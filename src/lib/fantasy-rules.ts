@@ -13,24 +13,24 @@ export interface FantasyRulePreset {
   transferBankLimit?: number;
   active?: number;
   positions?: string[];
-  scoringStatus: "provider_pending";
-  positionsStatus?: "provider_pending";
+  scoringStatus: "simulation_pending";
+  positionsStatus?: "simulation_pending";
 }
 
 export const FANTASY_RULE_PRESETS: Record<FantasySport, FantasyRulePreset> = {
   soccer: {
     version: "soccer-2026.1", rosterSize: 15, starters: 11, bench: 4,
     maxPerClub: 3, captainMultiplier: 2, viceCaptain: true,
-    freeTransfers: 1, transferBankLimit: 2, scoringStatus: "provider_pending",
+    freeTransfers: 1, transferBankLimit: 2, scoringStatus: "simulation_pending",
   },
   rugby: {
     version: "rugby-2026.1", rosterSize: 23, starters: 15, bench: 8,
-    scoringStatus: "provider_pending", positionsStatus: "provider_pending",
+    scoringStatus: "simulation_pending", positionsStatus: "simulation_pending",
   },
   basketball: {
     version: "basketball-2026.1", rosterSize: 13, starters: 10, bench: 3, active: 10,
     positions: ["PG", "SG", "G", "SF", "PF", "F", "C", "C", "UTIL", "UTIL"],
-    scoringStatus: "provider_pending",
+    scoringStatus: "simulation_pending",
   },
 };
 
