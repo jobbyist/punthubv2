@@ -59,7 +59,7 @@ async function candidateSet(selected: string[]) {
   if (selected.some(name => !SERIES_IDS[name])) selectedSeries.push("__soccer_fallback__");
   const seriesIds = selectedSeries.map(id => id === "__soccer_fallback__" ? null : id);
   const events = await discoverGammaEvents({from,to,maxPages:25,seriesIds});
-  const matched = new Map<string,{fixture:PolymarketFixtureCandidate;event:typeof events[number];markets:ReturnType<typeof parseGammaMarkets>}>();
+  const matched = new Map<string,{fixture:PolymarketFixtureCandidate;event:typeof events[number];competitionKey:string;markets:ReturnType<typeof parseGammaMarkets>}>();
   for (const event of events) {
     const match = matchGammaEventToFixture(event,fixtures);
     if (!match || !competitionAllowed(match.fixture.competition,selected)) continue;
@@ -67,7 +67,7 @@ async function candidateSet(selected: string[]) {
     // Retain event-only matches so the audit distinguishes missing 1X2 data from
     // fixtures for which no matching active Gamma event was found.
     const prior = matched.get(match.fixture.id);
-    if (!prior || markets.length > prior.markets.length) matched.set(match.fixture.id,{fixture:match.fixture,event,markets});
+    if (!prior || markets.length > prior.markets.length) matched.set(match.fixture.id,{fixture:match.fixture,event,competitionKey:match.competitionKey,markets});
   }
   return {fixtures,matched,eventsScanned:events.length,from:from.toISOString(),to:to.toISOString()};
 }
@@ -86,10 +86,10 @@ export async function runManualPolymarketDiscovery(selected: string[], adminId: 
   let eventsWritten=0, marketsWritten=0, outcomesWritten=0, observationsWritten=0, rejected=0, requests=0;
   const errors:string[]=[];
   const fixtureIds:string[]=[];
-  for (const {fixture,event,markets} of matched.values()) {
+  for (const {fixture,event,competitionKey,markets} of matched.values()) {
     const {data,error}=await db.from("pfie_market_events").upsert({
       provider_key:"polymarket",provider_event_id:event.id,slug:event.slug,event_name:event.title.slice(0,500),
-      competition_key:fixture.competition,fixture_id:fixture.id,starts_at:event.startsAt ?? fixture.kickoffAt,
+      competition_key:competitionKey,fixture_id:fixture.id,starts_at:event.startsAt ?? fixture.kickoffAt,
       is_active:event.active,is_closed:event.closed,is_archived:event.archived,source_updated_at:event.updatedAt,
       last_seen_at:new Date().toISOString(),metadata:{title:event.title,starts_at:event.startsAt,slug:event.slug,manual_discovery:true},
     },{onConflict:"provider_key,provider_event_id"}).select("id").single();
