@@ -54,7 +54,7 @@ export function ProfileSnapshotCard({ data, svgRef }: {
         <linearGradient id="record-panel" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#172d22"/><stop offset="1" stopColor="#0c1711"/></linearGradient>
         <radialGradient id="record-glow"><stop stopColor="#0b9c59" stopOpacity=".28"/><stop offset="1" stopColor="#0b9c59" stopOpacity="0"/></radialGradient>
         <pattern id="record-grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#a6d4bb" strokeOpacity=".08"/></pattern>
-        <clipPath id="record-avatar"><circle r="72"/></clipPath>
+        <clipPath id="record-avatar" clipPathUnits="userSpaceOnUse"><circle r="72"/></clipPath>
       </defs>
       <rect width="1200" height="1500" rx="56" fill="url(#record-bg)"/>
       <rect width="1200" height="1500" rx="56" fill="url(#record-grid)"/>
