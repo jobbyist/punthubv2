@@ -21,6 +21,7 @@ import {
   type FantasySport,
 } from "@/lib/fantasy-drafts";
 import { headT } from "@/lib/i18n/head";
+import { FantasyRulesPanel } from "@/components/fantasy-arena/fantasy-rules-panel";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -266,6 +267,8 @@ function DraftPage() {
             <p className="mt-5 text-xs text-muted-foreground">{t("draft.setup.captainOnly")}</p>
           )}
         </section>
+
+        {draft && <FantasyRulesPanel leagueId={league.id} sport={draft.sport} isCaptain={isCaptain} />}
 
         {draft && (
           <section className="card-surface p-5 sm:p-7" aria-labelledby="draft-room-title">
