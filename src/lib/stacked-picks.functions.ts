@@ -107,10 +107,10 @@ export const createStackedPick = createServerFn({ method: "POST" })
         legs: row["legs"] as StackedLeg[],
         combined_odds: Number(row["combined_odds"]),
         combined_probability: Number(row["combined_probability"]),
-        result: (row["result"] as StackedPickRecord["result"]) ?? null,
-        units: row["units"] === null ? null : Number(row["units"]),
+        result: null,
+        units: null,
         created_at: String(row["created_at"]),
-        settled_at: typeof row["settled_at"] === "string" ? row["settled_at"] : null,
+        settled_at: null,
       },
     };
   });
