@@ -22,7 +22,7 @@ grant select on public.fantasy_league_rules to authenticated;
 
 create or replace function public.get_fantasy_league_rules(p_league uuid)
 returns jsonb
-language plpgsql volatile security definer set search_path = public as $
+language plpgsql volatile security definer set search_path = public as $func$
 declare
   v_league public.leagues;
   v_rules public.fantasy_league_rules;
@@ -38,7 +38,7 @@ begin
     'can_edit', v_league.owner_id = auth.uid() and v_league.starts_at > now()
   );
 end;
-$$;
+$func$;
 
 create or replace function public.save_fantasy_league_rules(p_league uuid, p_sport text)
 returns jsonb
