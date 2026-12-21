@@ -159,7 +159,8 @@
       "save": "Stoor reëls",
       "saving": "Stoor…",
       "saved": "Ligareëls gestoor.",
-      "error": "Kon nie ligareëls stoor nie."
+      "error": "Kon nie ligareëls stoor nie.",
+      "migrationPending": "Die reëlmigrasie is nog nie ontplooi nie. Jy kan hierdie voorkeur nagaan, maar stoor is in hierdie voorskou gedeaktiveer."
     }
   }
 }
