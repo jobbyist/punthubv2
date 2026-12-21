@@ -38,16 +38,19 @@ export interface FantasyLeagueRulesState {
   rules: { rules_version: string; rules: Record<string, unknown>; locked_at: string | null } | null;
   locked: boolean;
   can_edit: boolean;
+  schemaReady: boolean;
 }
 
 export async function fetchFantasyLeagueRules(leagueId: string): Promise<FantasyLeagueRulesState> {
-  const { data, error } = await supabase.rpc("get_fantasy_league_rules", { p_league: leagueId });
+  const client = supabase as any;
+  const { data, error } = await client.rpc("get_fantasy_league_rules", { p_league: leagueId });
   if (error) throw error;
-  return data as FantasyLeagueRulesState;
+  return { ...(data as Omit<FantasyLeagueRulesState, "schemaReady">), schemaReady: true };
 }
 
 export async function saveFantasyLeagueRules(leagueId: string, sport: FantasySport) {
-  const { data, error } = await supabase.rpc("save_fantasy_league_rules", {
+  const client = supabase as any;
+  const { data, error } = await client.rpc("save_fantasy_league_rules", {
     p_league: leagueId,
     p_sport: sport,
   });
