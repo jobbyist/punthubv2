@@ -958,8 +958,8 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [x] Sprint 01 — foundation: PR #799 merged on 20 Dec 2026. Corrects the Arena entry page to the three in-scope sports, applies the shared feature-page shell, fixes hero CTA contrast, and removes all Yahoo-facing product copy until integration approval.
 - [x] Sprint 02 — Mini-League participation: PR #800 merged on 20 Dec 2026. Fantasy Arena now links to existing league discovery/create, invite-code joining and captain-owned draft setup entry points; no parallel league system or new live schema was introduced.
 - [x] Sprint 03 — draft setup and room foundation: PR #801 merged 21 Dec 2026; migration `20261220110000_fantasy_arena_draft_setup.sql` applied and verified. Secure server-side setup, snake/salary-cap format selection, member order and pick timing, plus member autopick preferences are live. Live picks and queue editing remain gated on verified player data and sport-specific scoring.
-- [ ] Sprint 04 — league rules and scoring: in progress on `feat/fantasy-arena-sprint-04-rules-scoring`; adds versioned sport roster presets, transparent rule summaries and a server-side freeze at league season start. Point scoring remains provider-pending.
-- [ ] Sprint 05 — first squad and matchday loop: squad setup, lineup/captain, lock states, provisional/confirmed points and member guidance.
+- [x] Sprint 04 — league rules and roster presets: PR #824 merged 21 Dec 2026; migration `20261221100000_fantasy_arena_rules_scoring.sql` applied and verified. PR #825 corrected the PL/pgSQL delimiter before application. Versioned soccer, rugby and basketball roster presets and captain-only configuration are stored in `fantasy_league_rules` with member-gated reads and server-side season locks. The product model is a fictional sports universe; no third-party player feed is required.
+- [ ] Sprint 05 — fictional universe and simulation foundation: in progress on `feat/fantasy-arena-sprint-05-fictional-universe`. Seeds original fictional clubs, athletes, competitions and fixtures for all three sports; introduces a deterministic, versioned match simulator and an authenticated player search RPC. Matchday scoring and live draft picks follow in Sprint 06.
 - [ ] Phase 0 remains a release gate: free-to-play legal opinion, data/name/image rights and Yahoo written permission [attorney review]. Yahoo integration remains optional, read-only and disabled until written approval.
 - [ ] Each PR must include a Vercel preview for owner review. Do not merge to production until that PR is approved.
 
@@ -1166,3 +1166,10 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - public.market_odds remains exclusively for approved bookmaker reference prices. Polymarket is kept in a separate source class and cannot enter bookmaker odds verification or pick settlement.
 - Adds the OddsProvider contract, explicit football competition allowlist, PSL exclusion at application and database layers, TypeScript contracts and Python TypedDict mirror for offline validation tooling.
 - The provider remains disabled pending documented collection, storage, display, attribution, retention and redistribution rights approval. No live feed or user-data collection is enabled in this phase.
+
+
+## 21 December 2026: Fantasy Arena fictional universe correction
+
+- Owner clarified that Fantasy Arena uses fictional players, clubs, competitions and match outcomes. Third-party sports-data licensing is not a technical dependency for the core game.
+- The Arena is being built as a self-contained, free-to-play sports simulation. Player attributes, match events and fantasy points must be generated internally using versioned deterministic logic, with reproducible fixture seeds and auditable result records. Real-world team/athlete names, likenesses, fixtures and match data are not imported.
+- Any external data use is optional and must be explicitly scoped; it is not required for player search, drafting, match simulation or scoring.
