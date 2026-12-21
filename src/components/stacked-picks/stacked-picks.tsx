@@ -368,7 +368,7 @@ export function StackedPicks({ fixture }: { fixture: FixtureRow }) {
                         </p>
                       ) : (
                         <p className="mt-1 text-sm font-semibold text-muted-foreground">
-                          {quoteErrorCopy[quote?.reason ?? ""] ?? "Price unavailable"}
+                          {quote && !quote.ok ? (quoteErrorCopy[quote.reason] ?? "Price unavailable") : "Price unavailable"}
                         </p>
                       )}
                     </div>
