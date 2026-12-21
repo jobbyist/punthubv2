@@ -154,7 +154,7 @@
       "positions": "Posisies: {{positions}}",
       "soccerExtras": "Kapteinvermenigvuldiger: {{captain}}× · Gratis oordragte: {{transfers}} per wedstrydweek · Banklimiet: {{bank}}",
       "scoringPending": "Puntetoekenning is nog nie aktief nie",
-      "scoringPendingBody": "Puntwaardes en regstreekse telling bly gedeaktiveer totdat gelisensieerde speler-/wedstrydd data en die sportspesifieke puntmodel geverifieer is.",
+      "scoringPendingBody": "Spelersgraderings, wedstrydgebeure en fantasiepunte word deur Puntr se eie fiktiewe sportsimulasie gegenereer. Uitslae is herhaalbaar en weergawebeheer.",
       "locked": "Hierdie reëls is gevries omdat die ligaseisoen begin het.",
       "save": "Stoor reëls",
       "saving": "Stoor…",
