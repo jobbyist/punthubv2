@@ -7,6 +7,7 @@ import { evaluatePolymarketEligibility } from "./eligibility";
 
 const db = supabaseAdmin as unknown as import("@supabase/supabase-js").SupabaseClient;
 type Row = Record<string, unknown>;
+const SERIES_IDS: Record<string, string> = { "Premier League": "10188", "La Liga": "10193", "Saudi Pro League": "10361" };
 const COMPETITIONS: Record<string, string[]> = {
   "Premier League": ["epl", "premier league", "english premier league"],
   Bundesliga: ["bundesliga"],
@@ -53,28 +54,35 @@ async function candidateSet(selected: string[]) {
   const fixtures = await fixturesFor(selected);
   const from = new Date();
   const to = new Date(from.getTime() + 14 * 86400000);
-  const events = await discoverGammaEvents({from,to,maxPages:25});
+  const selectedSeries = selected.map(name => SERIES_IDS[name]).filter((id): id is string => Boolean(id));
+  // Keep the soccer-tag fallback for competitions without a confirmed series mapping.
+  if (selected.some(name => !SERIES_IDS[name])) selectedSeries.push("__soccer_fallback__");
+  const seriesIds = selectedSeries.map(id => id === "__soccer_fallback__" ? null : id);
+  const events = await discoverGammaEvents({from,to,maxPages:25,seriesIds});
   const matched = new Map<string,{fixture:PolymarketFixtureCandidate;event:typeof events[number];markets:ReturnType<typeof parseGammaMarkets>}>();
   for (const event of events) {
     const match = matchGammaEventToFixture(event,fixtures);
     if (!match || !competitionAllowed(match.fixture.competition,selected)) continue;
     const markets = parseGammaMarkets(event,match.fixture).filter(m => m.marketType === "match_result");
-    if (!markets.length) continue;
-    matched.set(match.fixture.id,{fixture:match.fixture,event,markets});
+    // Retain event-only matches so the audit distinguishes missing 1X2 data from
+    // fixtures for which no matching active Gamma event was found.
+    const prior = matched.get(match.fixture.id);
+    if (!prior || markets.length > prior.markets.length) matched.set(match.fixture.id,{fixture:match.fixture,event,markets});
   }
-  return {fixtures,matched,from:from.toISOString(),to:to.toISOString()};
+  return {fixtures,matched,eventsScanned:events.length,from:from.toISOString(),to:to.toISOString()};
 }
 export async function previewManualPolymarketDiscovery(selected: string[]) {
-  const {fixtures,matched,from,to} = await candidateSet(selected);
+  const {fixtures,matched,eventsScanned,from,to} = await candidateSet(selected);
   return {
-    windowDays:14, from, to, selected,
-    fixtures:fixtures.map(f=>({id:f.id,competition:f.competition,home:f.home,away:f.away,kickoffAt:f.kickoffAt,marketFound:matched.has(f.id),markets:matched.get(f.id)?.markets.length ?? 0})),
+    windowDays:14, from, to, selected, eventsScanned,
+    fixtures:fixtures.map(f=>{const entry=matched.get(f.id);const markets=entry?.markets.length ?? 0;return {id:f.id,competition:f.competition,home:f.home,away:f.away,kickoffAt:f.kickoffAt,eventFound:Boolean(entry),marketFound:markets>0,coverageStatus:!entry?"no_gamma_event":markets?"matched":"event_without_supported_1x2",markets};}),
     totals:{fixtures:fixtures.length,events:matched.size,markets:[...matched.values()].reduce((n,x)=>n+x.markets.length,0),
-      withoutMarkets:fixtures.filter(f=>!matched.has(f.id)).length},
+      eventsWithoutMarkets:[...matched.values()].filter(x=>!x.markets.length).length,
+      withoutMarkets:fixtures.filter(f=>!(matched.get(f.id)?.markets.length)).length},
   };
 }
 export async function runManualPolymarketDiscovery(selected: string[], adminId: string) {
-  const {fixtures,matched,from,to} = await candidateSet(selected);
+  const {fixtures,matched,eventsScanned,from,to} = await candidateSet(selected);
   let eventsWritten=0, marketsWritten=0, outcomesWritten=0, observationsWritten=0, rejected=0, requests=0;
   const errors:string[]=[];
   const fixtureIds:string[]=[];
@@ -155,7 +163,8 @@ export async function runManualPolymarketDiscovery(selected: string[], adminId: 
       markets:marketsWritten,outcomes:outcomesWritten,observations:observationsWritten,rejected,requests,errors:errors.slice(0,30),status},
   });
   if(auditError) errors.push("Audit log write failed: "+auditError.message);
-  return {ok:errors.length===0,status,windowDays:14,from,to,selected,
+  return {ok:errors.length===0,status,windowDays:14,from,to,selected,eventsScanned,
     fixtures:fixtures.length,events:eventsWritten,markets:marketsWritten,outcomes:outcomesWritten,
-    observations:observationsWritten,rejected,requests,withoutMarkets:fixtures.length-eventsWritten,errors:errors.slice(0,30)};
+    observations:observationsWritten,rejected,requests,eventsWithoutMarkets:[...matched.values()].filter(x=>!x.markets.length).length,
+    withoutMarkets:fixtures.filter(f=>!(matched.get(f.id)?.markets.length)).length,errors:errors.slice(0,30)};
 }
