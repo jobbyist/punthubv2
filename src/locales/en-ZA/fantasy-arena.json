@@ -142,6 +142,25 @@
     "errors": {
       "save": "Could not save draft setup.",
       "preferences": "Could not save your draft preferences."
+    },
+    "rules": {
+      "eyebrow": "League rules",
+      "title": "Roster & scoring rules",
+      "body": "Versioned roster presets are saved to this Mini-League. Rules freeze when the league season starts.",
+      "roster": "Squad size",
+      "starters": "Starting",
+      "bench": "Bench",
+      "maxClub": "Club limit",
+      "positions": "Positions: {{positions}}",
+      "soccerExtras": "Captain multiplier: {{captain}}× · Free transfers: {{transfers}} per gameweek · Bank limit: {{bank}}",
+      "scoringPending": "Scoring is not active yet",
+      "scoringPendingBody": "Point values and live scoring stay disabled until licensed player/event data and the sport-specific scoring model are verified.",
+      "locked": "These rules are frozen because the league season has started.",
+      "save": "Save rules",
+      "saving": "Saving…",
+      "saved": "League rules saved.",
+      "error": "Could not save league rules.",
+      "migrationPending": "The rules migration is not deployed yet. You can review this preset, but saving is disabled in this preview."
     }
   }
 }

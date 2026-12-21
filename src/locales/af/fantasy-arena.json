@@ -142,6 +142,25 @@
     "errors": {
       "save": "Kon nie die konsep-opstelling stoor nie.",
       "preferences": "Kon nie jou konsepvoorkeure stoor nie."
+    },
+    "rules": {
+      "eyebrow": "Ligareëls",
+      "title": "Span- en puntreëls",
+      "body": "Weergawe-beheerde spanvoorkeure word by hierdie Mini-liga gestoor. Reëls vries wanneer die ligaseisoen begin.",
+      "roster": "Spangrootte",
+      "starters": "Beginners",
+      "bench": "Reserwe",
+      "maxClub": "Klublimiet",
+      "positions": "Posisies: {{positions}}",
+      "soccerExtras": "Kapteinvermenigvuldiger: {{captain}}× · Gratis oordragte: {{transfers}} per wedstrydweek · Banklimiet: {{bank}}",
+      "scoringPending": "Puntetoekenning is nog nie aktief nie",
+      "scoringPendingBody": "Puntwaardes en regstreekse telling bly gedeaktiveer totdat gelisensieerde speler-/wedstrydd data en die sportspesifieke puntmodel geverifieer is.",
+      "locked": "Hierdie reëls is gevries omdat die ligaseisoen begin het.",
+      "save": "Stoor reëls",
+      "saving": "Stoor…",
+      "saved": "Ligareëls gestoor.",
+      "error": "Kon nie ligareëls stoor nie.",
+      "migrationPending": "Die reëlmigrasie is nog nie ontplooi nie. Jy kan hierdie voorkeur nagaan, maar stoor is in hierdie voorskou gedeaktiveer."
     }
   }
 }
