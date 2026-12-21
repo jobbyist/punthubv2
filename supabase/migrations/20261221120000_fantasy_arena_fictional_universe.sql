@@ -247,7 +247,7 @@ create or replace function public.search_fantasy_players(
   p_limit integer default 30
 )
 returns table(
-  id uuid, display_name text, sport text, position text, club_id uuid,
+  id uuid, display_name text, sport text, "position" text, club_id uuid,
   club_name text, overall_rating smallint, salary integer, attributes jsonb
 )
 language plpgsql volatile security definer set search_path = public as $search$
