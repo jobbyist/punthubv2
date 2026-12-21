@@ -122,7 +122,7 @@ export const getMyStackedPicks = createServerFn({ method: "GET" })
   .handler(async ({ data, context }): Promise<StackedPickRecord[]> => {
     const db = context.supabase as unknown as SupabaseClient;
     const { data: rows, error } = await db
-      .from("stacked_picks")
+      .from("stacked_pick_history")
       .select("id,fixture_id,legs,combined_odds,combined_probability,result,units,created_at,settled_at")
       .eq("fixture_id", data.fixtureId)
       .order("created_at", { ascending: false })
