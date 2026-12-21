@@ -25,6 +25,12 @@ create policy stacked_picks_select_own on public.stacked_picks
 revoke all on public.stacked_picks from anon, authenticated;
 grant select on public.stacked_picks to authenticated;
 grant all on public.stacked_picks to service_role;
+create trigger stacked_picks_append_only
+  before update or delete on public.stacked_picks
+  for each row execute function public.forbid_mutation();
+create trigger stacked_picks_no_truncate
+  before truncate on public.stacked_picks
+  for each statement execute function public.forbid_mutation();
 
 -- Settlement is a separate append-only ledger, matching the integrity model used by ordinary picks.
 create table if not exists public.stacked_pick_settlement_events (
@@ -354,83 +360,6 @@ grant execute on function public.create_stacked_pick(uuid, jsonb) to authenticat
 
 -- A stacked pick is won only when every selected outcome wins. All supported
 -- markets are full-time soccer markets and settle from the canonical fixture score.
-create or replace function public.settle_stacked_picks_after_fixture()
-returns trigger
-language plpgsql
-security definer
-set search_path = public, pg_temp
-as $function$
-begin
-  if new.status = 'finished' and (new.home_score is null or new.away_score is null) then
-    return new;
-  end if;
-  if new.status not in ('finished', 'postponed', 'abandoned', 'cancelled') then
-    return new;
-  end if;
-
-  update public.stacked_picks sp
-  set result = case
-        when new.status in ('postponed', 'abandoned', 'cancelled') then 'void'
-        when not exists (
-          select 1
-          from jsonb_array_elements(sp.legs) leg(value)
-          where case upper(leg.value ->> 'market')
-            when '1X2' then case lower(leg.value ->> 'selection')
-              when 'home' then new.home_score > new.away_score
-              when 'draw' then new.home_score = new.away_score
-              when 'away' then new.home_score < new.away_score
-              else false end
-            when 'BTTS' then case lower(leg.value ->> 'selection')
-              when 'yes' then new.home_score > 0 and new.away_score > 0
-              when 'no' then new.home_score = 0 or new.away_score = 0
-              else false end
-            when 'OU25' then case lower(leg.value ->> 'selection')
-              when 'over' then new.home_score + new.away_score >= 3
-              when 'under' then new.home_score + new.away_score <= 2
-              else false end
-            else false
-          end is not true
-        ) then 'won'
-        else 'lost'
-      end,
-      units = case
-        when new.status in ('postponed', 'abandoned', 'cancelled') then 0
-        when not exists (
-          select 1
-          from jsonb_array_elements(sp.legs) leg(value)
-          where case upper(leg.value ->> 'market')
-            when '1X2' then case lower(leg.value ->> 'selection')
-              when 'home' then new.home_score > new.away_score
-              when 'draw' then new.home_score = new.away_score
-              when 'away' then new.home_score < new.away_score
-              else false end
-            when 'BTTS' then case lower(leg.value ->> 'selection')
-              when 'yes' then new.home_score > 0 and new.away_score > 0
-              when 'no' then new.home_score = 0 or new.away_score = 0
-              else false end
-            when 'OU25' then case lower(leg.value ->> 'selection')
-              when 'over' then new.home_score + new.away_score >= 3
-              when 'under' then new.home_score + new.away_score <= 2
-              else false end
-            else false
-          end is not true
-        ) then sp.combined_odds - 1
-        else -1
-      end,
-      settled_at = clock_timestamp()
-  where sp.fixture_id = new.id and sp.result is null;
-
-  return new;
-end;
-$function$;
-
-drop trigger if exists fixtures_settle_stacked_picks on public.fixtures;
-create trigger fixtures_settle_stacked_picks
-  after update of status, home_score, away_score on public.fixtures
-  for each row execute function public.settle_stacked_picks_after_fixture();
-
-revoke all on function public.settle_stacked_picks_after_fixture() from public, anon, authenticated;
-
 create or replace function public.settle_stacked_pick_fixture(p_fixture_id uuid)
 returns integer
 language plpgsql
