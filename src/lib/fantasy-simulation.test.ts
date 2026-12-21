@@ -20,6 +20,17 @@ describe("Fantasy Arena fictional match simulation", () => {
     expect(result.playerLines.every((line) => Number.isFinite(line.fantasyPoints))).toBe(true);
   });
 
+  it("simulates rugby and basketball with finite player scores", () => {
+    const rugbyPlayers = players.map((p) => ({ ...p, sport: "rugby" as const, position: "CENTRE" }));
+    const basketballPlayers = players.map((p) => ({ ...p, sport: "basketball" as const, position: "G" }));
+    for (const [sport, roster] of [["rugby", rugbyPlayers], ["basketball", basketballPlayers]] as const) {
+      const result = simulateFantasyFixture({ fixtureId: `fixture-${sport}`, seed: "shared-seed", sport, homeClubId: "home", awayClubId: "away", players: roster });
+      expect(result.playerLines.every((line) => Number.isFinite(line.fantasyPoints))).toBe(true);
+      expect(result.homeScore).toBeGreaterThanOrEqual(0);
+      expect(result.awayScore).toBeGreaterThanOrEqual(0);
+    }
+  });
+
   it("rejects fixtures with a missing club roster", () => {
     expect(() => simulateFantasyFixture({ fixtureId: "fixture-03", seed: "seed-03", sport: "soccer", homeClubId: "home", awayClubId: "missing", players })).toThrow("Both fictional clubs");
   });
