@@ -132,7 +132,7 @@ begin
       ('rugby','rugby-stormforge','Stormforge','STF','Storm Reach','#3E6DA8','#D5E3F4'),
       ('rugby','rugby-goldcrest','Goldcrest RFC','GLD','Goldcrest Plains','#C69A36','#272727'),
       ('rugby','rugby-tidal-rfc','Tidal RFC','TID','Tidal Point','#267B87','#D6F0ED'),
-      ('rugby','rugby-highland- XV','Highland XV','HIX','Highland March','#56714D','#E8E0CE'),
+      ('rugby','rugby-highland-xv','Highland XV','HIX','Highland March','#56714D','#E8E0CE'),
       ('basketball','basketball-neon-comets','Neon Comets','NCO','Neon District','#A54FE0','#1A1230'),
       ('basketball','basketball-cobalt-foxes','Cobalt Foxes','CBF','Cobalt Quarter','#3765C8','#E7EDFA'),
       ('basketball','basketball-sunset-crew','Sunset Crew','SUN','Sunset Strip','#E56F46','#281C2B'),
@@ -220,13 +220,13 @@ alter table public.fantasy_fixtures enable row level security;
 alter table public.fantasy_fixture_events enable row level security;
 alter table public.fantasy_player_match_stats enable row level security;
 
-create policy fantasy_clubs_read on public.fantasy_clubs for select to authenticated using (true);
-create policy fantasy_players_read on public.fantasy_players for select to authenticated using (is_active);
-create policy fantasy_competitions_read on public.fantasy_competitions for select to authenticated using (status <> 'archived');
-create policy fantasy_competition_clubs_read on public.fantasy_competition_clubs for select to authenticated using (true);
-create policy fantasy_fixtures_read on public.fantasy_fixtures for select to authenticated using (true);
-create policy fantasy_fixture_events_read on public.fantasy_fixture_events for select to authenticated using (true);
-create policy fantasy_player_match_stats_read on public.fantasy_player_match_stats for select to authenticated using (true);
+create policy fantasy_clubs_read on public.fantasy_clubs for select to authenticated using (exists (select 1 from public.profiles p where p.id=auth.uid() and coalesce(p.is_18_attested,false) and not coalesce(p.is_ai_participant,false) and not coalesce(p.responsible_play_locked,false)));
+create policy fantasy_players_read on public.fantasy_players for select to authenticated using (is_active and exists (select 1 from public.profiles p where p.id=auth.uid() and coalesce(p.is_18_attested,false) and not coalesce(p.is_ai_participant,false) and not coalesce(p.responsible_play_locked,false)));
+create policy fantasy_competitions_read on public.fantasy_competitions for select to authenticated using (status <> 'archived' and exists (select 1 from public.profiles p where p.id=auth.uid() and coalesce(p.is_18_attested,false) and not coalesce(p.is_ai_participant,false) and not coalesce(p.responsible_play_locked,false)));
+create policy fantasy_competition_clubs_read on public.fantasy_competition_clubs for select to authenticated using (exists (select 1 from public.profiles p where p.id=auth.uid() and coalesce(p.is_18_attested,false) and not coalesce(p.is_ai_participant,false) and not coalesce(p.responsible_play_locked,false)));
+create policy fantasy_fixtures_read on public.fantasy_fixtures for select to authenticated using (exists (select 1 from public.profiles p where p.id=auth.uid() and coalesce(p.is_18_attested,false) and not coalesce(p.is_ai_participant,false) and not coalesce(p.responsible_play_locked,false)));
+create policy fantasy_fixture_events_read on public.fantasy_fixture_events for select to authenticated using (exists (select 1 from public.profiles p where p.id=auth.uid() and coalesce(p.is_18_attested,false) and not coalesce(p.is_ai_participant,false) and not coalesce(p.responsible_play_locked,false)));
+create policy fantasy_player_match_stats_read on public.fantasy_player_match_stats for select to authenticated using (exists (select 1 from public.profiles p where p.id=auth.uid() and coalesce(p.is_18_attested,false) and not coalesce(p.is_ai_participant,false) and not coalesce(p.responsible_play_locked,false)));
 
 revoke all on public.fantasy_clubs, public.fantasy_players, public.fantasy_competitions,
   public.fantasy_competition_clubs, public.fantasy_fixtures,
@@ -245,7 +245,7 @@ returns table(
   id uuid, display_name text, sport text, position text, club_id uuid,
   club_name text, overall_rating smallint, salary integer, attributes jsonb
 )
-language plpgsql stable security definer set search_path = public as $$
+language plpgsql volatile security definer set search_path = public as $
 begin
   if auth.uid() is null then raise exception 'Sign in first'; end if;
   if not exists (
