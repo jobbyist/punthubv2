@@ -244,6 +244,25 @@ describe("Polymarket Gamma and CLOB adapter", () => {
     expect(fetcher).toHaveBeenCalledTimes(1);
   });
 
+  it("queries confirmed Gamma series IDs as root-level event feeds", async () => {
+    const fetcher = vi.fn(async (input: RequestInfo | URL) => {
+      const url = new URL(String(input));
+      expect(url.searchParams.get("series_id")).toBe("10188");
+      expect(url.searchParams.get("top_level")).toBe("true");
+      expect(url.searchParams.has("tag_slug")).toBe(false);
+      return new Response(JSON.stringify([gammaEvent()]), { status: 200 });
+    });
+    const events = await discoverGammaEvents({
+      from: new Date("2026-12-20T00:00:00Z"),
+      to: new Date("2026-12-25T00:00:00Z"),
+      fetcher: fetcher as typeof fetch,
+      maxPages: 25,
+      seriesIds: ["10188"],
+    });
+    expect(events).toHaveLength(1);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+
   it("creates deduplicated WebSocket subscriptions and exponential reconnect delays", () => {
     expect(JSON.parse(createMarketWebSocketSubscription(["a", "b", "a"]))).toEqual({
       assets_ids: ["a", "b"], type: "market",
