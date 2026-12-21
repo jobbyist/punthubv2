@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { AuthBottomSheet } from "@/components/auth-bottom-sheet";
 import { PslHubBanner } from "@/components/competitions/psl-hub-banner";
 import { PslPreviewCard } from "@/components/competitions/psl-preview";
 import { AppShell } from "@/components/layout/app-shell";
@@ -30,6 +32,7 @@ export function PublicFixture({
 }) {
   const { t } = useTranslation("match");
   const { t: tc } = useTranslation("common");
+  const [authOpen, setAuthOpen] = useState(false);
   const done = fixture.status === "finished";
   const rows = split
     ? ([
@@ -127,13 +130,13 @@ export function PublicFixture({
       )}
 
       <section className="mt-6 flex flex-wrap items-center gap-3">
-        <Link
-          to="/join"
-          search={{ mode: "create", next: `/match/${fixture.id}` }}
+        <button
+          type="button"
+          onClick={() => setAuthOpen(true)}
           className="inline-flex h-11 items-center bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
         >
           {done ? t("public.ctaFinished") : t("public.cta")}
-        </Link>
+        </button>
         <Link
           to="/tables"
           search={{ league: "psl" }}
@@ -143,6 +146,7 @@ export function PublicFixture({
         </Link>
       </section>
       <p className="mt-3 text-xs text-muted-foreground">{t("public.freeNote")}</p>
+      <AuthBottomSheet open={authOpen} next={`/match/${fixture.id}`} onClose={() => setAuthOpen(false)} />
       <RgNotice className="mt-6" />
     </AppShell>
   );
