@@ -12,7 +12,7 @@ export interface SimulationPlayer {
 export interface SimulatedPlayerLine {
   playerId: string;
   clubId: string;
-  stats: Record<string, number>;
+  stats: Record<string, number | boolean>;
   fantasyPoints: number;
 }
 
@@ -60,21 +60,22 @@ function ratingFactor(player: SimulationPlayer): number {
   return Math.max(0.55, Math.min(1.35, player.overallRating / 75));
 }
 
-function pointsFor(sport: FantasySimulationSport, stats: Record<string, number>, position: string): number {
+function pointsFor(sport: FantasySimulationSport, stats: Record<string, number | boolean>, position: string): number {
+  const n = (key: string) => typeof stats[key] === "number" ? stats[key] as number : 0;
   if (sport === "soccer") {
-    return stats.goals * 5 + stats.assists * 3 + stats.shots * 0.5 +
-      stats.key_passes + stats.tackles * 0.5 + stats.saves * 1.5 +
-      (stats.clean_sheet && ["GK", "DEF"].includes(position) ? 4 : 0) -
-      stats.yellow_cards - stats.red_cards * 3;
+    return n("goals") * 5 + n("assists") * 3 + n("shots") * 0.5 +
+      n("key_passes") + n("tackles") * 0.5 + n("saves") * 1.5 +
+      (stats.clean_sheet === true && ["GK", "DEF"].includes(position) ? 4 : 0) -
+      n("yellow_cards") - n("red_cards") * 3;
   }
   if (sport === "rugby") {
-    return stats.tries * 5 + stats.conversions * 2 + stats.penalties * 3 +
-      stats.tackles * 0.5 + stats.metres * 0.1 + stats.turnovers * 2 -
-      stats.yellow_cards - stats.red_cards * 3;
+    return n("tries") * 5 + n("conversions") * 2 + n("penalties") * 3 +
+      n("tackles") * 0.5 + n("metres") * 0.1 + n("turnovers") * 2 -
+      n("yellow_cards") - n("red_cards") * 3;
   }
-  return stats.points + stats.rebounds * 1.2 + stats.assists * 1.5 +
-    stats.steals * 3 + stats.blocks * 3 + stats.three_pointers * 0.5 -
-    stats.turnovers;
+  return n("points") + n("rebounds") * 1.2 + n("assists") * 1.5 +
+    n("steals") * 3 + n("blocks") * 3 + n("three_pointers") * 0.5 -
+    n("turnovers");
 }
 
 export function simulateFantasyFixture(input: {
@@ -85,6 +86,8 @@ export function simulateFantasyFixture(input: {
   awayClubId: string;
   players: SimulationPlayer[];
 }): SimulatedFixtureResult {
+  if (input.players.some((player) => player.sport !== input.sport)) throw new Error("All players must match the fixture sport.");
+  if (new Set(input.players.map((player) => player.id)).size !== input.players.length) throw new Error("A player can only appear once in a fixture.");
   const random = seededRandom(input.seed + ":" + input.fixtureId + ":" + VERSION);
   const home = input.players.filter((p) => p.clubId === input.homeClubId);
   const away = input.players.filter((p) => p.clubId === input.awayClubId);
