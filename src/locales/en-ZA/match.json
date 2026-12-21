@@ -127,7 +127,7 @@
     "units": "{{units}} units",
     "loadError": "We couldn't load the picks. Please refresh the page.",
     "submittedAt": "Submitted {{date}} at {{time}}",
-    "userSubmitted": "User-submitted",
+    "userSubmitted": "Recorded odds",
     "puntpicks": "PuntPicks"
   },
   "crowd": {
