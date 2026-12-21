@@ -13,7 +13,7 @@ export function FantasyRulesPanel({ leagueId, sport, isCaptain }: { leagueId: st
 
   useEffect(() => {
     let active = true;
-    fetchFantasyLeagueRules(leagueId).then((value) => active && setState(value)).catch(() => active && setState(null));
+    fetchFantasyLeagueRules(leagueId).then((value) => active && setState(value)).catch(() => active && setState({ rules: null, locked: false, can_edit: false, schemaReady: false }));
     return () => { active = false; };
   }, [leagueId]);
 
@@ -31,6 +31,7 @@ export function FantasyRulesPanel({ leagueId, sport, isCaptain }: { leagueId: st
   }
 
   const locked = state?.locked ?? false;
+  const schemaReady = state?.schemaReady ?? false;
   const values = state?.rules?.rules ?? {};
   const value = (key: string, fallback: string | number) => String(values[key] ?? fallback);
 
@@ -56,8 +57,9 @@ export function FantasyRulesPanel({ leagueId, sport, isCaptain }: { leagueId: st
         <p className="text-sm font-semibold">{t("draft.rules.scoringPending")}</p>
         <p className="mt-1 text-xs text-muted-foreground">{t("draft.rules.scoringPendingBody")}</p>
       </div>
+      {!schemaReady && <p className="mt-3 text-xs text-muted-foreground">{t("draft.rules.migrationPending")}</p>}
       {locked && <p className="mt-3 text-xs font-semibold text-muted-foreground">{t("draft.rules.locked")}</p>}
-      {isCaptain && !locked && (
+      {isCaptain && schemaReady && !locked && (
         <Button className="mt-4" size="sm" onClick={() => void save()} disabled={saving}>
           {saving ? t("draft.rules.saving") : t("draft.rules.save")}
         </Button>
