@@ -2,7 +2,7 @@
 -- Set test.amb (an ambassador's user id not in the league) and test.friend (another member not in the league) first.
 do $$
 declare v_amb uuid := current_setting('test.amb')::uuid; v_friend uuid := current_setting('test.friend')::uuid;
-  v_a public.marketing_ambassadors%rowtype; v_l public.leagues%rowtype; v_p jsonb;
+  v_a public.marketing_ambassadors%rowtype; v_l public.leagues%rowtype; v_p jsonb; v_by uuid;
 begin
   select * into v_a from public.marketing_ambassadors where user_id = v_amb;
   select * into v_l from public.leagues where public_key = 'festive-2026';
@@ -49,6 +49,15 @@ begin
   assert private.start_ambassador_festive(v_a.id, current_date, current_date + 29) = 'queued';
   assert (select role from public.league_members where league_id = v_l.id and user_id = v_amb) = 'co_captain';
   assert (select count(*) from public.ambassador_messages where ambassador_id = v_a.id and event = 'festive_voucher') = 1;
+  -- Recruiting pays once, and only from 5 active players.
+  insert into public.marketing_ambassadors (full_name, status) values ('Recruiter', 'trial') returning id into v_by;
+  update public.marketing_ambassadors set recruited_by = v_by where id = v_a.id;
+  perform private.accrue_ambassador_recruits();
+  assert not exists (select 1 from public.marketing_ambassador_commissions where ambassador_id = v_by), 'paid too early';
+  create or replace function private.ambassador_festive_progress(p_id uuid) returns jsonb language sql stable as 'select ''{"active":5}''::jsonb';
+  perform private.accrue_ambassador_recruits();
+  perform private.accrue_ambassador_recruits();
+  assert (select count(*) = 1 and sum(commission_amount) = 50 and min(status) = 'pending' from public.marketing_ambassador_commissions where ambassador_id = v_by);
   assert v_p::text not like '%' || v_friend || '%';
   raise exception 'AMBASSADOR_FESTIVE_TESTS_PASSED %', v_p;
 end $$;

@@ -59,11 +59,12 @@
     "converted": "Pro"
   },
   "earnings": {
-    "explain": "Kommissie is {{pro}}% van kwalifiserende Puntr Pro-betalings, hernuwings ingesluit, en {{payg}}% van Betaal-soos-jy-gaan-aankope. Gratis registrasies verdien geen kommissie nie. Elke bedrag begin as hangend en word deur Puntr nagegaan. Terugbetaalde of teruggedraaide betalings tel nie.",
+    "explain": "Kommissie is {{pro}}% van kwalifiserende Puntr Pro-betalings, hernuwings ingesluit, en {{payg}}% van Betaal-soos-jy-gaan-aankope. Jy kry ook R50, een keer, vir elke ambassadeur wat jy voorstel sodra hulle 5 aktiewe spelers ingebring het. Gratis registrasies verdien geen kommissie nie. Elke bedrag begin as hangend en word deur Puntr nagegaan. Terugbetaalde of teruggedraaide betalings tel nie.",
     "payout": "'n Uitbetalingskedule is nog nie bevestig nie.",
     "type": {
       "pro_recurring": "Puntr Pro",
       "payg_credit": "Betaal-soos-jy-gaan",
+      "ambassador_referral": "Ambassadeur voorgestel",
       "other": "Aanpassing"
     },
     "status": {

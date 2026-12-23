@@ -58,7 +58,7 @@ function festiveBrief(m: AmbassadorMessage): Content | null {
       "**2. Join the Festive League**",
       "It is one public league for every Puntr member, from 26 December to 7 January. It's free to play and picks lock at kick-off.",
       `Join here: ${join}`,
-      `When you join, you become **co-captain** of the league.${voucher ? ` We'll also email you the **R${Number(voucher)} OTT voucher** we promised, shortly after you join.` : ""}`,
+      `When you join, you become **co-captain** of the league.${typeof voucher === "number" ? ` We'll also email you the **${voucher ? `R${voucher} ` : ""}OTT voucher** we promised, shortly after you join.` : ""}`,
       "You can take part in all Mini-League rewards too: weekly PuntPoints bonuses and the monthly R250 voucher giveaway. For the January giveaway you need an approved identity check and 15 settled picks in January, in a league where at least 4 members do the same.",
       `![Your own Mini-League: name it for your followers, share it on WhatsApp](${IMG}/ambassador-private-league.png)`,
       "**3. Start your own private league**",
@@ -87,7 +87,7 @@ function festiveBrief(m: AmbassadorMessage): Content | null {
       title: "What happens after 30 days",
       lines: [
         `We'll go through your results with you after ${longDay(to)}. If they're strong, we'll offer you a paid monthly commission of up to R1 000 to start. The amount depends on your performance and the offer isn't automatic.`,
-        "Know someone who would make a good ambassador? Introduce them to us. You'll receive a small commission for each person we approve, and we'll confirm the amount with you in writing first.",
+        "Know someone who would make a good ambassador? Introduce them to us. For each one we approve, you'll receive R50 once they've brought in 5 active players.",
       ],
       link: { label: "Join the Festive League", url: join },
     },

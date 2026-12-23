@@ -473,14 +473,15 @@ function AmbassadorDashboard() {
                 <span>
                   {day(c.createdAt)} ·{" "}
                   {t(
-                    `earnings.type.${c.type === "pro_recurring" || c.type === "payg_credit" ? c.type : "other"}`,
+                    `earnings.type.${["pro_recurring", "payg_credit", "ambassador_referral"].includes(c.type) ? c.type : "other"}`,
                   )}
                   {c.referral ? ` · ${c.referral}` : ""}
                   <span className="block text-xs text-muted-foreground">
-                    {t("earnings.line", {
-                      rate: Number(c.rate),
-                      revenue: money(Number(c.revenue)),
-                    })}
+                    {Number(c.rate) > 0 &&
+                      t("earnings.line", {
+                        rate: Number(c.rate),
+                        revenue: money(Number(c.revenue)),
+                      })}
                   </span>
                 </span>
                 <span className="text-right tabular-nums">

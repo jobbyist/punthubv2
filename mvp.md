@@ -1179,6 +1179,8 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] Ambassadors become co-captain (a title) when they join the public Festive League; badge in the standings.
 - [x] Joining voucher: an admin saves the code (Admin > Marketing > Ambassadors > Save joining voucher) and it is emailed after the ambassador joins, whichever happens first.
 - [x] Reusable per ambassador: "Start Festive campaign" sets the targets (25 joins, 15 active, 10 in a private league, 12 posts), extends the trial and discount code to the end date, and emails the brief. Emails now run 07:00 to 23:45 SAST.
+- [x] Recruiting commission: R50, once, per introduced ambassador who brings in 5 active players (Admin > Set recruiter; checked daily, starts as pending).
 - [x] Links with an ambassador's code credit joins by existing members too. Migration `20261223200000_ambassador_festive_campaign.sql`. Terms and Privacy `2026-12-23-ambassador-festive` `[attorney review]`.
-- [ ] Queen of Boom: owner approves the brief and voucher email screenshots, then the campaign is started. Voucher code to be supplied by the owner.
+- [x] Queen of Boom: owner approved both emails and the merge on 23 Dec 2026 (merged with lint, typecheck and Polymarket test failures that were already on main).
+- [ ] Voucher code for Queen of Boom to be supplied by the owner.
 - Release comms: none (ambassadors only; no change for other members).

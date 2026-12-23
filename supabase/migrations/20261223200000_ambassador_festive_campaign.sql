@@ -251,6 +251,53 @@ revoke all on function public.admin_set_ambassador_voucher(uuid, text, integer, 
 grant execute on function public.admin_start_ambassador_festive(uuid, date, date, integer) to authenticated;
 grant execute on function public.admin_set_ambassador_voucher(uuid, text, integer, text) to authenticated;
 
+-- Recruiting: R50, once, when an ambassador someone introduced has brought in 5 active players (owner delegated the
+-- amount, 23 Dec 2026). It starts as pending and is approved and paid like every other commission.
+alter table public.marketing_ambassadors add column recruited_by uuid references public.marketing_ambassadors(id) on delete set null;
+alter table public.marketing_ambassadors add constraint marketing_ambassadors_recruiter_check check (recruited_by is distinct from id);
+alter table public.marketing_ambassador_commissions drop constraint marketing_ambassador_commissions_commission_type_check;
+alter table public.marketing_ambassador_commissions add constraint marketing_ambassador_commissions_commission_type_check
+  check (commission_type in ('pro_recurring', 'payg_credit', 'ambassador_referral', 'adjustment'));
+
+create or replace function private.accrue_ambassador_recruits()
+returns void language plpgsql security definer set search_path to 'public', 'pg_temp' as $function$
+declare r record; v_day date := (now() at time zone 'Africa/Johannesburg')::date;
+begin
+  for r in
+    select n.id, n.recruited_by from public.marketing_ambassadors n join public.marketing_ambassadors b on b.id = n.recruited_by
+    where n.status in ('invited','trial','active') and b.status in ('invited','trial','active') and not n.is_demo and not b.is_demo
+      and n.goals ? 'festive_from'
+      and not exists (select 1 from public.marketing_ambassador_commissions c where c.source = 'ambassador_referral' and c.transaction_id = n.id::text)
+  loop
+    if coalesce((private.ambassador_festive_progress(r.id) ->> 'active')::integer, 0) >= 5 then
+      insert into public.marketing_ambassador_commissions (ambassador_id, commission_type, period_start, period_end,
+        qualifying_revenue, commission_rate, commission_amount, currency, status, source, transaction_id, notes)
+      values (r.recruited_by, 'ambassador_referral', v_day, v_day, 0, 0, 50, 'ZAR', 'pending', 'ambassador_referral', r.id::text,
+        'Introduced an ambassador who has brought in 5 active players')
+      on conflict (source, transaction_id) where transaction_id is not null do nothing;
+    end if;
+  end loop;
+end $function$;
+revoke all on function private.accrue_ambassador_recruits() from public, anon, authenticated;
+select cron.schedule('ambassador-recruits', '20 4 * * *', $$select private.accrue_ambassador_recruits()$$);
+
+create or replace function public.admin_set_ambassador_recruiter(p_id uuid, p_username text)
+returns text language plpgsql security definer set search_path to 'public', 'pg_temp' as $function$
+declare v_by uuid;
+begin
+  if not coalesce(public.is_admin(), false) then raise exception 'Administrators only'; end if;
+  select a.id into v_by from public.marketing_ambassadors a join public.profiles p on p.id = a.user_id
+    where lower(p.username::text) = lower(ltrim(trim(coalesce(p_username, '')), '@')) and not a.is_demo;
+  if v_by is null or v_by = p_id then return 'recruiter_not_found'; end if;
+  if exists (select 1 from public.marketing_ambassador_commissions where source = 'ambassador_referral' and transaction_id = p_id::text) then
+    return 'recruit_recorded';
+  end if;
+  update public.marketing_ambassadors set recruited_by = v_by where id = p_id;
+  return 'ok';
+end $function$;
+revoke all on function public.admin_set_ambassador_recruiter(uuid, text) from public, anon;
+grant execute on function public.admin_set_ambassador_recruiter(uuid, text) to authenticated;
+
 -- Ready-made Festive League creatives already served by puntr.co.za, shared with every ambassador.
 insert into public.marketing_assets (name, asset_type, channel, external_url, mime_type, usage_instructions, ambassador_visible)
 select v.name, 'creative', 'all', v.url, v.mime, v.how, true from (values

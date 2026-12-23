@@ -215,7 +215,7 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Ambassadeurprogram (goedgekeurde ambassadeurs)",
-    "Jou gekoppelde lidrekening, naam, e-pos, kodes, proeftydperk, teikens, veldtogdatums en -resultate, enige geskenkbewys en kode wat ons jou gee, geverifieerde aktiwiteit, kommissies, uitbetalingsbedrae en betalingsverwysings, 'n log van administratiewe veranderinge, en aanboordboodskappe met hul afleweringstatus. Programe-posse gaan deur Resend of Brevo. Jou eie naam, kodes en proefdatums word in jou kopie van programdokumente geskryf",
+    "Jou gekoppelde lidrekening, naam, e-pos, kodes, proeftydperk, teikens, veldtogdatums en -resultate, enige geskenkbewys en kode wat ons jou gee, watter ambassadeur jou voorgestel het, geverifieerde aktiwiteit, kommissies, uitbetalingsbedrae en betalingsverwysings, 'n log van administratiewe veranderinge, en aanboordboodskappe met hul afleweringstatus. Programe-posse gaan deur Resend of Brevo. Jou eie naam, kodes en proefdatums word in jou kopie van programdokumente geskryf",
     "Stappe vir, en uitvoering van, jou ambassadeurreëling; ons belang om bedrog te voorkom [attorney review]",
     "Terwyl jy deelneem, en daarna soos nodig vir rekeningkunde en geskille [attorney review]",
   ],

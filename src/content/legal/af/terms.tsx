@@ -325,7 +325,7 @@ export function TermsAf() {
               vir kontant omgeruil word nie. Handelaars wat hier genoem word, borg of onderskryf nie
               die weggee nie. Ons kan inskrywings deur vals, dubbele of gedeelde rekeninge uitsluit,
               en ons publiseer &apos;n wenner se gebruikersnaam net met hul toestemming.
-              Handelsmerkambassadeurs is onafhanklike promotors, nie Puntr-personeel nie, en kan dus
+              Handelsmerkambassadeurs is onafhanklike kontrakteurs, nie Puntr-werknemers nie, en kan dus
               volgens dieselfde reëls as enige lid deelneem. [attorney review] Mede-kaptein (vanaf
               23 Desember 2026): Puntr kan &apos;n handelsmerkambassadeur die titel van mede-kaptein
               in &apos;n openbare liga gee. Dit is net &apos;n titel: dit gee geen ekstra punte,

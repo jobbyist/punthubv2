@@ -315,8 +315,8 @@ function Terms() {
               be swapped for cash. Retailers named here do not sponsor or endorse the giveaway. We
               may exclude entries made through fake, duplicate or shared accounts, and we only
               publish a winner&apos;s username with their consent. Brand ambassadors are independent
-              promoters, not Puntr staff, so they can take part on the same rules as any member.
-              [attorney review] Co-captain (from 23 December 2026): Puntr may give a brand
+              contractors, not Puntr employees, so they can take part on the same rules as any
+              member. [attorney review] Co-captain (from 23 December 2026): Puntr may give a brand
               ambassador the title of co-captain in a public league. It is a title only: it gives no
               extra points, giveaway entries or control over the league or its members. [attorney
               review]

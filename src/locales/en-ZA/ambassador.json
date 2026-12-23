@@ -59,11 +59,12 @@
     "converted": "Pro"
   },
   "earnings": {
-    "explain": "Commission is {{pro}}% of qualifying Puntr Pro payments, including renewals, and {{payg}}% of Pay-As-You-Go purchases. Free registrations earn no commission. Each amount starts as pending and is reviewed by Puntr. Refunded or reversed payments do not count.",
+    "explain": "Commission is {{pro}}% of qualifying Puntr Pro payments, including renewals, and {{payg}}% of Pay-As-You-Go purchases. You also receive R50, once, for each ambassador you introduce when they have brought in 5 active players. Free registrations earn no commission. Each amount starts as pending and is reviewed by Puntr. Refunded or reversed payments do not count.",
     "payout": "A payout schedule has not been confirmed yet.",
     "type": {
       "pro_recurring": "Puntr Pro",
       "payg_credit": "Pay-As-You-Go",
+      "ambassador_referral": "Ambassador introduced",
       "other": "Adjustment"
     },
     "status": {

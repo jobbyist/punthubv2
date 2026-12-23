@@ -47,6 +47,7 @@ AD = "Ad. 18+. T&amp;Cs apply. Gambling help: 0800 006 008."
 COMMISSION = table(["Payment by a referred member", "Your commission"],
     ["Puntr Pro, including each renewal", "15% of the amount actually paid"],
     ["Pay-As-You-Go credit pack", "10% of the amount actually paid"],
+    ["Each ambassador you introduce, once they have brought in 5 active players", "R50, once"],
     ["Free registration", "None"])
 PRO = ul("10 AI betslip reads a day, by paste or photo", "Advanced tipster analytics", "PUNT AI, Puntr&rsquo;s football research assistant",
     "Ad-free browsing and a Pro badge", "Tipster Support extras: back up to 10 tipsters and no platform fee on support received")
@@ -143,7 +144,7 @@ DOCS = [
   + h("2. Trial and review") + p("The trial runs for the dates shown on the dashboard. Puntr reviews conduct, activity and results and may continue, extend or end the arrangement.")
   + h("3. Responsibilities") + TARGETS + MISS
   + h("4. Referral attribution") + ATTR
-  + h("5. Commission eligibility") + COMMISSION + p("Commission arises only from payments Puntr has verified. It is never paid on bets, bookmaker deposits, stakes, winnings or free registrations. Ambassador commission is separate from the member referral programme, and one payment never earns two commissions.")
+  + h("5. Commission eligibility") + COMMISSION + p("Commission arises only from payments Puntr has verified, apart from the once-off amount for introducing an ambassador. It is never paid on bets, bookmaker deposits, stakes, winnings or free registrations. Ambassador commission is separate from the member referral programme, and one payment never earns two commissions.")
   + h("6. Recurring and Pay-As-You-Go commission") + p("Puntr Pro commission recurs with each verified renewal by an attributed member while the ambassador is in the programme. Pay-As-You-Go commission is calculated per verified purchase.")
   + h("7. Approval, payment, refunds and reversals") + p("Each commission starts as pending and is reviewed. Puntr records a reason when it rejects or reverses one. Commission on refunded, reversed, cancelled-after-payment or charged-back payments does not count.") + PAYOUT
   + h("8. Fraud") + p("Self-referral, fake or duplicate accounts, bought or incentivised sign-ups, misleading claims, and attempts to manipulate attribution or codes are not allowed. Puntr may hold commission while it investigates.")
@@ -181,7 +182,7 @@ DOCS = [
   "".join(h3(q) + p(a) for q, a in [
    ("How do I open my dashboard?", "Sign in with the Puntr account linked to your ambassador profile and open puntr.co.za/partners/dashboard."),
    ("Where is my referral link?", "In the Referrals section, with copy and share buttons."),
-   ("How does commission work?", "15% of verified Puntr Pro payments including renewals, and 10% of verified Pay-As-You-Go purchases."),
+   ("How does commission work?", "15% of verified Puntr Pro payments including renewals, and 10% of verified Pay-As-You-Go purchases. You also receive R50, once, for each ambassador you introduce when they have brought in 5 active players: people who made at least 3 picks in a week."),
    ("When does a referral qualify?", "When the referred member has posted at least one pick."),
    ("Why can&rsquo;t I see a referral?", "They may have had an account already, used another browser, signed up after 30 days, or been attributed first to someone else."),
    ("Where are the promotional assets?", "In the Marketing Toolkit and Documentation sections."),

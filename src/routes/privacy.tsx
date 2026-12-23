@@ -238,7 +238,7 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Ambassador programme (approved ambassadors)",
-    "Your linked member account, name, email, codes, trial dates, targets, campaign dates and results, any voucher and code we give you, verified activity, commissions, payout amounts and payment references, a log of administrative changes, and onboarding messages with their delivery status. Programme emails go through Resend or Brevo. Your own name, codes and trial dates are written into your copy of programme documents",
+    "Your linked member account, name, email, codes, trial dates, targets, campaign dates and results, any voucher and code we give you, which ambassador introduced you, verified activity, commissions, payout amounts and payment references, a log of administrative changes, and onboarding messages with their delivery status. Programme emails go through Resend or Brevo. Your own name, codes and trial dates are written into your copy of programme documents",
     "Steps taken for, and performance of, your ambassador arrangement; our interest in preventing fraud [attorney review]",
     "While you take part, then as needed for accounting and disputes [attorney review]",
   ],

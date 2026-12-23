@@ -59,6 +59,18 @@ describe("ambassador messages", () => {
       expect(mail?.text).toContain(part);
     expect(mail?.html.match(/newsroom\/sections\/ambassador-/g)).toHaveLength(3);
     expect(mail?.text).not.toMatch(/no prize/i);
+    const open = ambassadorEmail({
+      ...base,
+      data: { ...base.data, voucher: 0 },
+      event: "festive_brief",
+    });
+    expect(open?.text).toContain("email you the OTT voucher we promised");
+    const none = ambassadorEmail({
+      ...base,
+      data: { ...base.data, voucher: null },
+      event: "festive_brief",
+    });
+    expect(none?.text).not.toContain("voucher we promised");
     expect(ambassadorEmail({ ...base, data: {}, event: "festive_brief" })).toBeNull();
   });
   it("sends a voucher only with a code, and keeps the code out of the subject", () => {
