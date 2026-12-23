@@ -1,5 +1,10 @@
 [
  {
+  "title": "23 December 2026: Picks void as soon as a match is postponed (Terms 2026-12-23-void-rule)",
+  "detail": "Review: section 9 of the Terms now voids a pick as soon as a postponement, cancellation or abandonment is confirmed, even if the match is played later (before: after 72 hours). Confirm the wording and that it can apply to picks locked before 23 Dec 2026.",
+  "priority": "medium"
+ },
+ {
   "title": "23 December 2026: Pick before you join and compact privacy bar (Privacy choices 2026-12-23-pick-first)",
   "detail": "Review: treating the browser storage puntr:pending-picks (results tapped before sign-up, kept on the device for up to 24 hours) as strictly necessary, so it is not behind consent. The owner reported counsel's approval of the shorter privacy bar on 23 Dec 2026; the full notice stays behind What this means.",
   "priority": "medium"

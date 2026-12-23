@@ -47,7 +47,7 @@
     "q14": "Why is my pick locked?",
     "a14": "A pick locks when the fixture reaches kick-off. This prevents selections being changed after the event has started.",
     "q15": "What happens if a fixture is postponed or cancelled?",
-    "a15": "Puntr waits for the fixture status to be verified. A cancelled or abandoned event may be voided under the applicable grading rules; a postponed event is not automatically voided immediately.",
+    "a15": "If a match is postponed, cancelled or abandoned, your pick on it is void as soon as that's confirmed, even if the match is played later. A void pick doesn't count for or against your record.",
     "q16": "How quickly are picks settled?",
     "a16": "Puntr aims to settle picks within minutes after a verified final result becomes available. Eligible fixtures are checked every five minutes for up to four hours after kick-off, then every fifteen minutes for older unresolved matches. The settlement process runs every two minutes. Provider delays or conflicting reports can still extend the wait.",
     "q17": "Why is my pick or duel still awaiting settlement?",

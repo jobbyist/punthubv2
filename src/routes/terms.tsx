@@ -35,7 +35,7 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 23 December 2026 (version 2026-12-23-ambassador-festive).
+            <strong>Last Updated:</strong> 23 December 2026 (version 2026-12-23-void-rule).
             Draft pending attorney review for provisions outside this market-data disclosure.
           </p>
 
@@ -466,9 +466,10 @@ function Terms() {
               To post a prediction your email address must be confirmed. A prediction is locked at
               kick-off and cannot be edited or deleted. It is published with your username and
               chained to the one before it so a change can be detected; anyone can check this on the
-              verify page. Results are filled in automatically from sports data. Abandoned and
-              cancelled matches, and postponed matches that are not replayed within 72 hours, are
-              void. If a result is wrong we correct it by adding a new entry with a reason; earlier
+              verify page. Results are filled in automatically from sports data. If a match is
+              postponed, cancelled or abandoned, predictions on it are void as soon as that is
+              confirmed, even if the match is played later. A void prediction does not count for or
+              against your record. If a result is wrong we correct it by adding a new entry with a reason; earlier
               entries stay on the record.
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">

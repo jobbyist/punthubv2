@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { espnFinalObservations } from "./espn";
+import { espnFinalObservations, espnNotPlayed } from "./espn";
 import { createPfieProvider } from "./provider";
 import type { KnownFixture, PfieSource, PfieStore } from "./types";
 import type { LlmProvider, SearchProvider } from "@/lib/content/types";
@@ -116,6 +116,40 @@ describe("ESPN feed finals", () => {
       awayScore: 0,
     });
     expect(store.runs).toEqual([{ ok: true, kind: "results", model: "espn-feed-final" }]);
+  });
+
+  const offBoard = {
+    ...BOARD,
+    text: BOARD.text.replace("Bayern Munich 2-0 Werder Bremen | Full time (FT)", "Bayern Munich vs Werder Bremen | Postponed"),
+  };
+  const offAt = async (now: string) => {
+    const provider = createPfieProvider({
+      search,
+      extract: null,
+      llm,
+      store: memory(KNOWN),
+      now: () => new Date(now),
+      scoreboard: async () => offBoard,
+    });
+    return provider.listFeedFinals!(new Date("2026-12-18T19:30:00Z"), new Date(now), { only: ["bundesliga"] });
+  };
+
+  it("marks a match postponed from the scoreboard once it is three hours past kick-off", async () => {
+    expect((await offAt("2026-12-18T21:00:00Z")).fixtures).toEqual([]);
+    const out = await offAt("2026-12-18T22:31:00Z");
+    expect(out.fixtures).toHaveLength(1);
+    expect(out.fixtures[0]).toMatchObject({
+      providerRef: "bundesliga:2026:bayern-munich:werder-bremen",
+      kickoffAt: "2026-12-18T19:30:00.000Z",
+      status: "postponed",
+      homeScore: null,
+    });
+  });
+
+  it("ignores a postponed line when the same board also prints a final", () => {
+    const text = `${BOARD.text}\n2026-12-18 19:30 UTC | Bayern Munich vs Werder Bremen | Postponed`;
+    expect(espnNotPlayed({ text })).toEqual([]);
+    expect(espnNotPlayed(offBoard)).toHaveLength(1);
   });
 
   it("publishes nothing when the scoreboard has no final yet", async () => {

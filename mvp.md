@@ -52,6 +52,15 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 23 December 2026: Voids, alerts, points history and reward prices (Platform Updates "Owner fixes")
+
+- [x] Picks (single and stacked) are void as soon as a match is postponed, cancelled or abandoned; the 72-hour wait is gone. The free scoreboard feed now also reads "postponed" lines: three hours after the scheduled kick-off it can mark a match as not played on its own (`espnNotPlayed`). Before that, two sources are still needed.
+- [x] Stellenbosch v Mamelodi Sundowns (20 Dec) marked postponed.
+- [x] Personal alerts skip AI profiles, which used about three quarters of alert emails in the last two weeks. Reminders are dropped at kick-off and other alert emails after 24 hours. Past 60 alert emails a day (`app_settings.email_alert_daily_room`) alerts go out in the app and as push only.
+- [x] Points history: the member's own entries only (admins saw everyone's), a label for every kind of entry, "Show more".
+- [x] Reward prices at 1.5 times the standard rate; the automatic return to 1x on 31 December is removed. Move to 1x when three things hold for 4 weeks: 100 or more weekly active predictors, three months of rewards funded by sponsors, and voucher codes loaded for every live reward.
+- [ ] Next: open a postponed match for new picks once its new date is confirmed.
+
 ### 23 December 2026: UX upgrades, batch 1: pick first (Platform Updates "UX upgrades")
 
 Owner approved six designs on 23 Dec 2026; 1, 2 and 4 are built first.

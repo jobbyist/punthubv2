@@ -25,7 +25,7 @@ export function TermsAf() {
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
             <strong>Laas bygewerk:</strong> 23 Desember 2026 (weergawe
-            2026-12-23-ambassador-festive). Bepalings buite hierdie markdatabekendmaking wag nog op
+            2026-12-23-void-rule). Bepalings buite hierdie markdatabekendmaking wag nog op
             hersiening deur 'n prokureur.
           </p>
 
@@ -486,8 +486,9 @@ export function TermsAf() {
               met die afskop gesluit en kan nie gewysig of geskrap word nie. Dit word met jou
               gebruikersnaam gepubliseer en aan die vorige een geketting sodat 'n verandering
               opgespoor kan word; enigiemand kan dit op die verifieer-bladsy nagaan. Uitslae word
-              outomaties uit sportdata ingevul. Gestaakte en gekanselleerde wedstryde, en
-              uitgestelde wedstryde wat nie binne 72 uur oorgespeel word nie, is nietig. As 'n
+              outomaties uit sportdata ingevul. As 'n wedstryd uitgestel, gekanselleer of gestaak word,
+              is voorspellings daarop nietig sodra dit bevestig is, selfs al word die wedstryd later
+              gespeel. 'n Nietige voorspelling tel nie vir of teen jou rekord nie. As 'n
               uitslag verkeerd is, stel ons dit reg deur 'n nuwe inskrywing met 'n rede by te voeg;
               vorige inskrywings bly op die rekord.
             </p>

@@ -24,6 +24,7 @@ import {
 } from "@/lib/sports/competitions";
 import type { ListOptions, ListResult, SportsProvider } from "@/lib/sports/provider";
 import type { NormalisedFixture } from "@/lib/sports/types";
+import { normaliseTeam } from "./teams";
 
 import { corroborate } from "./corroborate";
 import {
@@ -994,14 +995,49 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
       .catch(() => null);
     if (!board) return { fixtures: [], skipped: "scoreboard unavailable" };
     const source: PfieSource = { ...board, index: 1 };
-    const { espnFinalObservations } = await import("./espn");
+    const { espnFinalObservations, espnNotPlayed, FEED_OFF_AFTER_HOURS } = await import("./espn");
     const raw = espnFinalObservations(source);
-    if (raw.length === 0) return { fixtures: [], skipped: "no final on the scoreboard yet" };
+    const offLines = espnNotPlayed(source);
+    if (raw.length === 0 && offLines.length === 0)
+      return { fixtures: [], skipped: "no final on the scoreboard yet" };
     const known = await deps.store.knownFixtures(
       competition.name,
       new Date(from.getTime() - 3 * 86_400_000),
       new Date(to.getTime() + 3 * 86_400_000),
     );
+    // A match the feed calls off, hours after it should have started, was not played on that date: its picks are void
+    // (owner, 23 Dec 2026). Before that, a postponement still needs the usual two sources.
+    const latest = now().getTime() - FEED_OFF_AFTER_HOURS * 3_600_000;
+    const notPlayed = known.flatMap((k): NormalisedFixture[] => {
+      const kickoff = Date.parse(k.kickoffAt);
+      if ((k.status !== "scheduled" && k.status !== "live") || !(kickoff <= latest)) return [];
+      const off = offLines.find(
+        (o) =>
+          normaliseTeam(o.home) === normaliseTeam(k.home) &&
+          normaliseTeam(o.away) === normaliseTeam(k.away) &&
+          Math.abs(Date.parse(`${o.date}T12:00:00Z`) - kickoff) <= 36 * 3_600_000,
+      );
+      return off
+        ? [
+            {
+              provider: PFIE_PROVIDER,
+              providerRef: k.providerRef,
+              sport: "soccer",
+              competition: competition.name,
+              home: k.home,
+              away: k.away,
+              kickoffAt: k.kickoffAt,
+              status: off.status,
+              homeScore: null,
+              awayScore: null,
+            },
+          ]
+        : [];
+    });
+    if (raw.length === 0)
+      return notPlayed.length
+        ? { fixtures: notPlayed }
+        : { fixtures: [], skipped: "no final on the scoreboard yet" };
     const { accepted, rejected } = validateObservations(raw, [source], {
       from,
       to,
@@ -1011,7 +1047,10 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
     });
     // Only finals that the feed itself prints, checked line by line, may settle here.
     const finals = accepted.filter((o) => o.feedFinal === true);
-    if (finals.length === 0) return { fixtures: [], skipped: "no checkable final" };
+    if (finals.length === 0)
+      return notPlayed.length
+        ? { fixtures: notPlayed }
+        : { fixtures: [], skipped: "no checkable final" };
     const { decisions, ambiguous } = corroborate({
       competitionKey: competition.key,
       season: seasonFor(competition.seasonRule, from),
@@ -1035,7 +1074,7 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
         decisions,
       })
       .catch((e: unknown) => console.error("pfie: could not record feed-final run", e));
-    return { fixtures: publishable.map((d) => toFixture(d, competition)) };
+    return { fixtures: [...publishable.map((d) => toFixture(d, competition)), ...notPlayed] };
   }
 
   return {
