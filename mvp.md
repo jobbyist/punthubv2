@@ -1239,6 +1239,11 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [ ] Exact scores: waiting for the owner to confirm the market.
 - Release comms: pop-up, email and Newsroom article to be drafted for owner approval.
 
+## 24 December 2026: Belgian fixtures corrected (Platform Updates "Check Belgian Pro League fixture")
+- [x] Club Brugge v Charleroi (was Cercle Brugge), Standard Liege v Union St.-Gilloise added, seven kick-offs moved one hour later. Migration `20261224020000_fix_belgian_round_16.sql`. No member picks affected.
+- [ ] Check January kick-off times for La Liga, Serie A and Ligue 1, and fix the time zone reading in the fixture import.
+- Release comms: none.
+
 ### 24 December 2026: Betslip Builder upgrade, Betslip Converter rename
 
 | Task | Status | Notes |
