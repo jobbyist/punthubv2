@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/fantasy-arena/play/how")({ component: HowPage });
 
 const h2 = "font-display text-xl font-extrabold tracking-tight";
-export const HOW_STEPS = ["squad", "captain", "lock", "watch", "table", "sprint"] as const;
+export const HOW_STEPS = ["squad", "captain", "lock", "watch", "table", "league", "sprint", "cup"] as const;
 
 function HowPage() {
   const { t } = useTranslation("fantasy-arena");

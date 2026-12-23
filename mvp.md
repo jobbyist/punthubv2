@@ -72,8 +72,9 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 ### 24 December 2026: Fantasy Arena early access build (Platform Updates "Fantasy Arena: public landing with notify-me, then the game")
 - [x] Part 1: public landing page at `/fantasy-arena` (approved boards), early-access list and open switch (off) in Admin > Fantasy Arena, enforced in the database (`private.fantasy_can_play`). Migration `20261224010000_fantasy_arena_access.sql` applied. The unused draft set-up screen is removed.
 - [x] Part 2: 6 clubs, 66 players, build your five, captain, daily round at 19:00, hourly Arena Sprints, live matches and points, season table, how to play, feedback button. Migration `20261224020000_fantasy_arena_game.sql` applied. No scheduled job: rounds move forward when somebody opens the Arena.
-- [ ] Part 3: Mini-League tables and head to head, Kasi Knockout Cup.
-- [ ] Part 4: badges.
+- [x] Part 3: Fantasy Arena in private Mini-Leagues (captain switches it on), head to head every round and a table; Kasi Knockout Cup at 20:00 (eight squads, three rounds). Migration `20261224030000_fantasy_arena_leagues_cup_badges.sql` applied.
+- [x] Part 4: 12 badges from the owner's sheet (11 can be earned now).
+- [ ] Later: rugby and basketball, admin tools for corrections, portraits for the other 60 players.
 - [ ] Opens to everyone only after 250 weekly active predictors (owner, 23 Dec 2026). No announcement until then.
 
 ### 23 December 2026: Product redesign, designs waiting for approval (Platform Updates "Designs for approval" tasks)

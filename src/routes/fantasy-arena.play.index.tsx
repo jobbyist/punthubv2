@@ -27,6 +27,7 @@ import {
   readArena,
   surname,
   useArena,
+  type ArenaExtras,
   type ArenaHome,
 } from "@/lib/fantasy-arena";
 import { cn } from "@/lib/utils";
@@ -36,8 +37,8 @@ export const Route = createFileRoute("/fantasy-arena/play/")({ component: ArenaH
 const h2 = "font-display text-xl font-extrabold tracking-tight";
 
 /** Reads again at the next kick-off, and every half minute while something is live. */
-const refresh = ([home]: [ArenaHome, unknown]) => {
-  if (home.live.length) return 30_000;
+const refresh = ([home, , extras]: readonly [ArenaHome, unknown, ArenaExtras]) => {
+  if (home.live.length || extras.cup.live) return 30_000;
   const next = [home.next?.locks_at, home.sprint.entered ? home.sprint.locks_at : null]
     .filter((x): x is string => Boolean(x))
     .map((x) => new Date(x).getTime() - new Date(home.now).getTime());
@@ -52,16 +53,20 @@ function ArenaHomePage() {
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
   const { data, failed, stale, reload } = useArena(
-    () => Promise.all([readArena<ArenaHome>("fantasy_home"), fetchMarket()]),
+    async () => {
+      const [home, market] = await Promise.all([readArena<ArenaHome>("fantasy_home"), fetchMarket()]);
+      return [home, market, await arenaRpc<ArenaExtras>("fantasy_home_extras")] as const;
+    },
     "home",
     refresh,
   );
   if (failed) return <ArenaFailed onRetry={reload} />;
   if (!data) return <ArenaLoading />;
-  const [home, market] = data;
+  const [home, market, extras] = data;
   const look = lookup(market);
   const captain = home.squad ? look.players.get(home.squad.captain) : undefined;
 
+  /** Joins or starts something, says so and shows the new state. No squad yet: off to the builder. */
   async function act(fn: string, done: string) {
     setBusy(true);
     try {
@@ -95,6 +100,19 @@ function ArenaHomePage() {
           </span>
         </Link>
       ))}
+
+      {extras.cup.live && (
+        <Link
+          to="/fantasy-arena/play/cup"
+          search={{ id: extras.cup.live }}
+          className="arena-in flex items-center justify-between gap-3 rounded-3xl border border-[var(--arena-gold)]/50 bg-card p-5"
+        >
+          <span className="font-display text-lg font-extrabold">{t("cup.playing")}</span>
+          <span className="flex items-center gap-1 text-sm font-bold text-primary">
+            {t("home.watch")} <ChevronRight className="size-4" aria-hidden />
+          </span>
+        </Link>
+      )}
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[440px_1fr] lg:items-start">
         <section aria-labelledby="arena-five" className="space-y-3">
@@ -178,6 +196,34 @@ function ArenaHomePage() {
               {isAdmin && (
                 <button type="button" disabled={busy} className={cn(quietButton, "w-full")} onClick={() => void act("fantasy_admin_quick_sprint", t("sprint.quickDone"))}>
                   {t("sprint.quick")}
+                </button>
+              )}
+            </div>
+          </section>
+
+          <section className={cn(panel, "grid grid-cols-1 gap-4 sm:grid-cols-[170px_1fr] sm:items-center")} aria-labelledby="arena-cup">
+            <img src="/fantasy/cup-kasi-knockout.webp" alt="" width={460} height={380} className="mx-auto h-auto w-[200px] sm:w-full" />
+            <div className="space-y-3">
+              <h2 id="arena-cup" className={h2}>
+                Kasi Knockout Cup
+              </h2>
+              <p className="text-[15px] text-muted-foreground">{t("cup.body")}</p>
+              <p className="text-sm font-semibold">
+                {t("cup.starts", { when: when(extras.cup.starts_at) })}
+                {extras.cup.entries > 0 && <span className="text-muted-foreground"> · {t("cup.entries", { count: extras.cup.entries })}</span>}
+              </p>
+              {extras.cup.entered && extras.cup.id ? (
+                <Link to="/fantasy-arena/play/cup" search={{ id: extras.cup.id }} className={quietButton}>
+                  {t("cup.in")}
+                </Link>
+              ) : (
+                <button type="button" disabled={busy} className={bigButton} onClick={() => void act("fantasy_join_cup", t("cup.joined"))}>
+                  {t("cup.join")}
+                </button>
+              )}
+              {isAdmin && (
+                <button type="button" disabled={busy} className={cn(quietButton, "w-full")} onClick={() => void act("fantasy_admin_quick_cup", t("cup.quickDone"))}>
+                  {t("cup.quick")}
                 </button>
               )}
             </div>

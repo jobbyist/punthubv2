@@ -147,6 +147,8 @@ export const ARENA_ERRORS = [
   "squad_budget",
   "squad_captain",
   "no_squad",
+  "not_captain",
+  "league_not_found",
   "fantasy_no_access",
 ] as const;
 export function arenaErrorKey(error: unknown): string {
@@ -212,3 +214,84 @@ export function roundRefresh(r: Pick<ArenaRound, "status" | "locks_at" | "now" |
   const wait = new Date(r.locks_at).getTime() - new Date(r.now).getTime();
   return Math.min(Math.max(wait + 1_500, 2_000), 10 * 60_000);
 }
+
+export interface ArenaExtras {
+  cup: { id: string | null; starts_at: string; entered: boolean; entries: number; live: string | null };
+  badges: number;
+}
+export interface CupSide {
+  name: string;
+  house: string | null;
+  me: boolean;
+  points: number | null;
+}
+export interface CupTie {
+  stage: number;
+  slot: number;
+  a: CupSide;
+  b: CupSide;
+  winner: "a" | "b" | null;
+}
+export interface CupState {
+  needs_engine: boolean;
+  now: string;
+  next_at: string;
+  cup: {
+    id: string;
+    number: number;
+    starts_at: string;
+    status: "open" | "playing" | "final";
+    entered: boolean;
+    entries: number;
+    names: string[] | null;
+    stages: { stage: number; round_id: string; locks_at: string; status: RoundBrief["status"]; minute: number | null }[] | null;
+    ties: CupTie[];
+  } | null;
+}
+export interface MyLeague {
+  id: string;
+  name: string;
+  captain: boolean;
+  on: boolean;
+  members: number;
+  ready: number;
+}
+export interface LeagueState {
+  needs_engine: boolean;
+  now: string;
+  season: number;
+  name: string;
+  captain: boolean;
+  next_at: string | null;
+  round: { id: string; number: number; status: RoundBrief["status"]; minute: number | null } | null;
+  matchups: {
+    a: string;
+    b: string | null;
+    mine: boolean;
+    a_me: boolean;
+    b_me: boolean;
+    a_points: number | null;
+    b_points: number | null;
+  }[];
+  table: { rank: number; name: string; me: boolean; w: number; d: number; l: number; points: number; score: number }[];
+}
+export interface MyBadges {
+  total: number;
+  earned: Record<string, string>;
+}
+
+/** The owner's milestone badges, in the order of his sheet. `later` ones need a sport that is not built yet. */
+export const ARENA_BADGES = [
+  { key: "debut" },
+  { key: "squad_goals" },
+  { key: "centurion", target: 100 },
+  { key: "ton_up" },
+  { key: "half_century", target: 500 },
+  { key: "grand_master", target: 1000 },
+  { key: "streak_master" },
+  { key: "tactician" },
+  { key: "captains_call" },
+  { key: "survivor" },
+  { key: "arena_legend" },
+  { key: "triple_threat", later: true },
+] as const satisfies readonly { key: string; target?: number; later?: boolean }[];

@@ -1,5 +1,6 @@
-import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { Trophy } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import "@/components/fantasy-arena/arena.css";
@@ -24,6 +25,9 @@ const TABS = [
   { key: "home", to: "/fantasy-arena/play" },
   { key: "squad", to: "/fantasy-arena/play/squad" },
   { key: "table", to: "/fantasy-arena/play/table" },
+  { key: "leagues", to: "/fantasy-arena/play/leagues" },
+  { key: "cup", to: "/fantasy-arena/play/cup" },
+  { key: "badges", to: "/fantasy-arena/play/badges" },
   { key: "how", to: "/fantasy-arena/play/how" },
 ] as const;
 
@@ -31,6 +35,14 @@ const TABS = [
 function ArenaFrame() {
   const { t } = useTranslation("fantasy-arena");
   const access = useArenaAccess();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const tabs = useRef<HTMLUListElement>(null);
+  // On a phone the tabs scroll sideways: keep the current one in view.
+  useEffect(() => {
+    const strip = tabs.current?.parentElement;
+    const active = tabs.current?.querySelector<HTMLElement>('[data-status="active"]');
+    if (strip && active) strip.scrollLeft = active.offsetLeft - strip.clientWidth / 2 + active.clientWidth / 2;
+  }, [pathname, access]);
   if (access === "guest" || access === "closed") return <ArenaLanding />;
   return (
     <main className="stage arena min-h-[80vh]">
@@ -43,8 +55,8 @@ function ArenaFrame() {
             {t("early")}
           </span>
         </header>
-        <nav aria-label={t("tabs.label")} className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
-          <ul className="flex w-max gap-2">
+        <nav aria-label={t("tabs.label")} className="relative -mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
+          <ul ref={tabs} className="flex w-max gap-2">
             {TABS.map(({ key, to }) => (
               <li key={key}>
                 <Link

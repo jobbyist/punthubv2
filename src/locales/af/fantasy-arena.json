@@ -45,7 +45,10 @@
     "home": "Arena",
     "squad": "My vyf",
     "table": "Tabel",
-    "how": "Hoe om te speel"
+    "how": "Hoe om te speel",
+    "leagues": "Ligas",
+    "cup": "Beker",
+    "badges": "Kentekens"
   },
   "captain": {
     "short": "K",
@@ -78,7 +81,9 @@
     "squad_captain": "Kies 'n kaptein uit jou vyf.",
     "no_squad": "Bou eers jou vyf en sluit dan aan.",
     "fantasy_no_access": "Jy het nie nou toegang tot Fantasy Arena nie.",
-    "other": "Dit het nie gewerk nie. Probeer weer."
+    "other": "Dit het nie gewerk nie. Probeer weer.",
+    "not_captain": "Net die liga se kaptein kan dit doen.",
+    "league_not_found": "Daardie liga is nie in die Arena nie."
   },
   "problem": {
     "size": "Kies vyf spelers: een doelwagter en vier veldspelers.",
@@ -141,7 +146,7 @@
     "name": {
       "league": "Ronde {{number}}",
       "sprint": "Arena Sprint {{number}}",
-      "cup": "Kasi Knockout Cup"
+      "cup": "Kasi Knockout Cup {{number}}"
     },
     "live": "Regstreeks, {{minute}}'",
     "versus": "v",
@@ -228,6 +233,14 @@
       "sprint": {
         "title": "Kan jy nie wag nie? Sprint",
         "body": "Elke uur van 07:00 tot 22:00 is daar 'n vinnige ronde waarby jy kan aansluit. Arena-spanne, wat deur die speletjie bestuur word, vul die plekke."
+      },
+      "cup": {
+        "title": "Wen die beker",
+        "body": "Die Kasi Knockout Cup begin om 20:00. Agt spanne, en een vyf vir al drie rondes."
+      },
+      "league": {
+        "title": "Klop jou maats",
+        "body": "Skakel Fantasy Arena aan vir jou private Mini-Liga. Jy ontmoet elke ronde een ligamaat."
       }
     },
     "score": {
@@ -242,6 +255,114 @@
       "own_goal": "Eie doel",
       "captain": "Kaptein",
       "cleanNote": "'n Skoon doel vereis 60 minute of meer op die veld."
+    }
+  },
+  "cup": {
+    "title": "Kasi Knockout Cup {{number}}",
+    "body": "Wen of gaan huis toe. Agt spanne, drie rondes, een aand.",
+    "starts": "Skop af {{when}}",
+    "entries_one": "{{count}} span in",
+    "entries_other": "{{count}} spanne in",
+    "join": "Skryf in vir die beker",
+    "joined": "Jy is in die beker. Jou vyf speel wanneer dit afskop.",
+    "in": "Jy is in. Sien die beker",
+    "quick": "Admin: begin 'n toetsbeker oor 2 minute",
+    "quickDone": "'n Beker skop oor twee minute af. Skryf nou in.",
+    "playing": "Die Kasi Knockout Cup is aan die gang",
+    "rules": "Jou vyf speel die hele beker. Geen veranderinge nadat dit begin het nie. Gelykop? Die goedkoper vyf gaan deur.",
+    "status": {
+      "open": "Skop af {{when}}",
+      "playing": "Die volgende ronde kom nou",
+      "final": "Klaar"
+    },
+    "youWon": "Jy het die beker gewen!",
+    "won": "{{name}} wen die beker",
+    "places": "{{count}} van 8 plekke gevat",
+    "fill": "Arena-spanne, wat deur die speletjie bestuur word, vul die plekke wat oorbly. Die loting is by die afskop.",
+    "offTitle": "Dié beker het nie voortgegaan nie",
+    "offBody": "Niemand was by die afskop daarin nie. Skryf in vir die volgende een.",
+    "emptyTitle": "Agt spanne, een beker",
+    "emptyBody": "Die volgende Kasi Knockout Cup skop af {{when}}. Drie rondes, tien minute uitmekaar.",
+    "stage": {
+      "1": "Kwarteindrondte",
+      "2": "Halfeindrondte",
+      "3": "Eindstryd"
+    },
+    "matches": "Sien die wedstryde",
+    "waiting": "Wag vir wenners",
+    "through": "Deur",
+    "winner": "Kampioen",
+    "nextOne": "Die volgende beker skop af {{when}}."
+  },
+  "leagues": {
+    "title": "Mini-Ligas",
+    "lead": "Speel teen jou eie Mini-Liga. Elke ronde ontmoet jy een ligamaat kop aan kop.",
+    "emptyTitle": "Nog geen private Mini-Liga nie",
+    "emptyBody": "Begin een en nooi jou mense, en skakel Fantasy Arena dan hier aan.",
+    "start": "Gaan na Mini-Ligas",
+    "ready": "{{ready}} van {{members}} lede het 'n vyf gereed",
+    "open": "Maak oop",
+    "on": "Skakel Fantasy Arena aan",
+    "off": "Skakel af",
+    "onDone": "Fantasy Arena is aan vir {{name}}.",
+    "offDone": "Fantasy Arena is af vir {{name}}. Die uitslae word gehou.",
+    "offConfirm": "Skakel Fantasy Arena af vir {{name}}? Uitslae tot nou word gehou.",
+    "askCaptain": "Jou kaptein kan Fantasy Arena aanskakel.",
+    "back": "Sien my ligas",
+    "missingTitle": "Dié liga is nie in die Arena nie",
+    "missingBody": "Jy moet 'n lid wees, en die kaptein moet Fantasy Arena aanskakel.",
+    "firstTitle": "Jou eerste ontmoeting kom",
+    "firstBody": "By die afskop {{when}} paar ons almal in die liga wat 'n vyf gestoor het.",
+    "h2h": "Ronde {{number}}, kop aan kop",
+    "rest": "het geen teenstander dié ronde nie",
+    "seeRound": "Sien die hele ronde",
+    "tableEmpty": "Die tabel begin ná die eerste ronde.",
+    "w": "W",
+    "d": "G",
+    "l": "V",
+    "wLong": "Gewen",
+    "dLong": "Gelykop",
+    "lLong": "Verloor",
+    "scored": "Behaal",
+    "score": "Pte",
+    "rules": "'n Wen is 3, gelykop is 1. Gelyk? Die span wat meer punte behaal het, is hoër. Net jou liga sien dit."
+  },
+  "badges": {
+    "title": "My kentekens",
+    "lead": "Klein trofeë vir groot oomblikke.",
+    "count": "verdien",
+    "earned": "Verdien {{date}}",
+    "notYet": "Nog nie",
+    "later": "Kom saam met rugby en basketbal",
+    "progress": "{{now}} van {{target}}",
+    "note": "Kentekens leef in die Arena. Dit het geen waarde daarbuite nie en word nooit uit 'n private liga verdien nie.",
+    "name": {
+      "debut": "Debuut",
+      "squad_goals": "Spandoelwitte",
+      "centurion": "Honderdtal",
+      "ton_up": "Ton-Up",
+      "half_century": "Vyfhonderd",
+      "grand_master": "Grootmeester",
+      "streak_master": "Reeksmeester",
+      "tactician": "Taktikus",
+      "captains_call": "Kapteinskeuse",
+      "survivor": "Oorlewer",
+      "arena_legend": "Arena-legende",
+      "triple_threat": "Drievoudige bedreiging"
+    },
+    "how": {
+      "debut": "Speel jou eerste ronde.",
+      "squad_goals": "Al vyf spelers kry 2 of meer punte in een ronde.",
+      "centurion": "Kry 100 punte in daaglikse rondes.",
+      "ton_up": "Kry 100 punte in een week van daaglikse rondes.",
+      "half_century": "Kry 500 punte in daaglikse rondes.",
+      "grand_master": "Kry 1 000 punte in daaglikse rondes.",
+      "streak_master": "Klop die gemiddelde span drie rondes ná mekaar.",
+      "tactician": "Eindig in die top 10% van 'n ronde met tien of meer lede.",
+      "captains_call": "Jou kaptein bring 20 punte of meer in.",
+      "survivor": "Haal die eindstryd van die Kasi Knockout Cup.",
+      "arena_legend": "Eindig 'n seisoen boaan die tabel, met vier of meer lede daarin.",
+      "triple_threat": "Speel al drie sportsoorte."
     }
   }
 }
