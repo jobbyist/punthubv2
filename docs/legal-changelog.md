@@ -1,3 +1,11 @@
+## 23 December 2026: Picks are void as soon as a match is postponed, cancelled or abandoned (Terms 2026-12-23-void-rule) `[attorney review]`
+
+- **What changed (owner request, 23 Dec 2026):** a pick on a postponed match is void as soon as the postponement is confirmed. Before, Puntr waited 72 hours in case the match was replayed. Single and stacked picks follow the same rule. A void pick earns no result points and does not count for or against the record; points already earned for locking the pick stay. Members get an alert that names what happened. Alerts are no longer sent to Puntr's AI profiles, and a match reminder is not sent once the match has started.
+- **Also:** reward prices are 1.5 times the standard rate (were 3 times). The rate shown on the Rewards page is the price charged; the Terms state no rate.
+- **Data:** nothing new is collected. Migration `20261223220000_void_not_played_and_timely_alerts.sql`.
+- **Pages:** `/terms` section 9 (English and Afrikaans) and the Support centre answer on postponed matches; `notice_versions` row terms `2026-12-23-void-rule`. `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** applying the new rule to picks locked before today: one member pick (Stellenbosch v Mamelodi Sundowns, 20 December 2026) is voided under it, which the 72-hour rule would also have voided by now.
+
 ## 23 December 2026: Pick before you join, picks kept through sign-up, and a compact privacy bar (Privacy choices 2026-12-23-pick-first) `[attorney review]`
 
 - **What changed (owner approved the designs, 23 Dec 2026):** (1) a visitor can tap a match result on the homepage or in Matchday Hub before signing up; the pick waits on their device and is offered for locking in the last sign-up step. (2) The first-visit privacy bar now opens with one sentence ("Analytics, affiliate tracking and PFIE learning stay off unless you accept") and shows the full notice behind "What this means". The full notice text, the three separate purposes, the equal Reject and Accept buttons and the "off until you accept" default are unchanged. The owner reported that legal counsel approves the shorter wording (23 Dec 2026).

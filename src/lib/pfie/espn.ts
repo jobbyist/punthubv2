@@ -241,3 +241,37 @@ export function espnFinalObservations(source: PfieSource): RawObservation[] {
   }
   return out;
 }
+
+/** Hours after the scheduled kick-off before the feed alone may call a match off (owner, 23 Dec 2026). */
+export const FEED_OFF_AFTER_HOURS = 3;
+
+export interface FeedNotPlayed {
+  home: string;
+  away: string;
+  date: string;
+  status: "postponed" | "cancelled" | "abandoned";
+}
+
+/**
+ * Matches the scoreboard prints as postponed, cancelled or abandoned. Read in code, line by line, like the finals.
+ * A pairing the same board also prints as a final is left out: that is a contradiction, not a postponement.
+ */
+export function espnNotPlayed(source: Pick<PfieSource, "text">): FeedNotPlayed[] {
+  const line = /^(\d{4}-\d{2}-\d{2}) \d{2}:\d{2} UTC \| (.+?) vs (.+?) \| (Postponed|Cancelled|Abandoned)$/;
+  const key = (home: string, away: string) => `${normaliseTeam(home)}|${normaliseTeam(away)}`;
+  const played = new Set(
+    espnFinalObservations({ ...source, index: 0 } as PfieSource).map((o) => key(o.home, o.away)),
+  );
+  const out: FeedNotPlayed[] = [];
+  for (const row of source.text.split("\n")) {
+    const m = line.exec(row.trim());
+    if (!m || played.has(key(m[2]!, m[3]!))) continue;
+    out.push({
+      date: m[1]!,
+      home: m[2]!,
+      away: m[3]!,
+      status: m[4]!.toLowerCase() as FeedNotPlayed["status"],
+    });
+  }
+  return out;
+}

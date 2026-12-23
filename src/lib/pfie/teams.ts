@@ -51,6 +51,11 @@ const ALIASES: Record<string, string> = {
   "bayern munchen": "bayern munich",
   "1o de agosto": "primeiro de agosto",
   sfaxien: "cs sfaxien",
+  // Stored twice in December 2026, which left picks open on the row that never got the result.
+  "cs sfaxien tunisia": "cs sfaxien",
+  "erzurum bb": "erzurumspor",
+  "mas de fes": "maghreb fes",
+  "mas fes": "maghreb fes",
   // The women's national team is listed as "Banyana Banyana"; international sites print "South Africa Women" or
   // "South Africa W". Plain "South Africa" stays the men's team.
   "south africa women": "banyana banyana",
