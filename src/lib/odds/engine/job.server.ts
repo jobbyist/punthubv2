@@ -21,10 +21,12 @@ import {
   boardPrices,
   expectedGoals,
   fitRatings,
+  RATING,
   scoreGrid,
   type Grid,
   type Ratings,
   type ResultRow,
+  type TableRow,
 } from "./scorelines";
 
 const db = supabaseAdmin as unknown as SupabaseClient;
@@ -80,6 +82,41 @@ async function loadResults(): Promise<ResultRow[]> {
   }
 }
 
+/** Domestic league tables. Continental ones are left out: opponents there are too uneven to call average. */
+async function loadTables(): Promise<TableRow[]> {
+  const { data, error } = await db
+    .from("league_standings")
+    .select("competition,season,team,played,goals_for,goals_against")
+    .limit(PAGE);
+  if (error) {
+    // Ratings from results alone are still usable.
+    console.error("odds: league tables unavailable", error.message);
+    return [];
+  }
+  const rows = (data ?? []) as Row[];
+  const latest = new Map<string, string>();
+  for (const r of rows) {
+    const c = String(r["competition"]);
+    if (String(r["season"]) > (latest.get(c) ?? "")) latest.set(c, String(r["season"]));
+  }
+  return rows
+    .filter(
+      (r) =>
+        !/^(UEFA|CAF)\b/.test(String(r["competition"])) &&
+        String(r["season"]) === latest.get(String(r["competition"])) &&
+        Number(r["played"]) > 0 &&
+        r["goals_for"] !== null &&
+        r["goals_against"] !== null,
+    )
+    .map((r) => ({
+      competition: String(r["competition"]),
+      team: String(r["team"]),
+      played: Number(r["played"]),
+      goalsFor: Number(r["goals_for"]),
+      goalsAgainst: Number(r["goals_against"]),
+    }));
+}
+
 async function loadRatings(now: number): Promise<{ ratings: Ratings; at: string }> {
   const { data } = await db
     .from("odds_ratings")
@@ -101,7 +138,8 @@ async function loadRatings(now: number): Promise<{ ratings: Ratings; at: string 
         average: stored.average,
       },
     };
-  const ratings = fitRatings(await loadResults(), now);
+  const [results, tables] = await Promise.all([loadResults(), loadTables()]);
+  const ratings = fitRatings(results, now, RATING, tables);
   const at = new Date(now).toISOString();
   const body: StoredRatings = {
     version: ODDS_VERSION,
@@ -152,6 +190,8 @@ export interface PricingReport {
   own: number;
   market: number;
   written: number;
+  /** Matches where a club has almost no results or table behind it: usually a cup side, or a spelling to join. */
+  thin: string[];
 }
 
 export async function priceFixtures(now = Date.now()): Promise<PricingReport> {
@@ -166,7 +206,13 @@ export async function priceFixtures(now = Date.now()): Promise<PricingReport> {
     .limit(PAGE);
   if (fixtureError) throw new Error("Fixtures: " + fixtureError.message);
   const fixtures = (fixtureData ?? []) as Row[];
-  const report: PricingReport = { fixtures: fixtures.length, own: 0, market: 0, written: 0 };
+  const report: PricingReport = {
+    fixtures: fixtures.length,
+    own: 0,
+    market: 0,
+    written: 0,
+    thin: [],
+  };
   if (!fixtures.length) return report;
   const ids = fixtures.map((f) => String(f["id"]));
 
@@ -206,6 +252,7 @@ export async function priceFixtures(now = Date.now()): Promise<PricingReport> {
         home: String(f["home"]),
         away: String(f["away"]),
       });
+      if (goals.sample < 4) report.thin.push(`${String(f["home"])} v ${String(f["away"])}`);
       grid = compact(scoreGrid(goals.home, goals.away));
       own.push({
         fixture_id: id,

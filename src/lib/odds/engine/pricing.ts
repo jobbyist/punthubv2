@@ -4,7 +4,7 @@
  */
 import { boardPrices, chance, fitGrid, type Grid, type Targets } from "./scorelines";
 
-export const ODDS_VERSION = "puntr-odds-1";
+export const ODDS_VERSION = "puntr-odds-2";
 
 /** What a Polymarket price needs before it may set a pick's odds. */
 export const MARKET_RULES = {

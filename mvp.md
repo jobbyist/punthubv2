@@ -1235,5 +1235,6 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] New match picker in the approved dark look: single picks, separate or stacked picks, Betslip Converter, Betslip Builder and PuntPicks in one place.
 - [x] Mini-League upset point fixed for new picks (the reference odds it needs were always empty).
 - [x] Terms and Privacy `2026-12-24-puntr-odds`, English and Afrikaans `[attorney review]`.
+- [x] Clubs with few results are rated from their league table, and 12 clubs with two spellings are joined for ratings (ratings only, not settlement).
 - [ ] Exact scores: waiting for the owner to confirm the market.
 - Release comms: pop-up, email and Newsroom article to be drafted for owner approval.
