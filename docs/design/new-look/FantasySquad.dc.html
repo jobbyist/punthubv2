@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fantasy squad (tap to change captain)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
+<style>
+body{margin:0}
+a{color:#00702F}a:hover{color:#005A25}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid #16A34A;outline-offset:2px}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 900px; box-sizing: border-box; background: #101A14; color: #ffffff; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<header style="padding: 20px 20px 16px; display: flex; justify-content: space-between; align-items: flex-end"><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #C4CEC6">Round 1, live</span><h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-weight: 900; font-size: 28px; letter-spacing: -1px">Thabo's Five</h1></div><div style="display: flex; flex-direction: column; align-items: flex-end"><span style="font-family: Montserrat, sans-serif; font-weight: 800; font-weight: 900; font-size: 46px; line-height: .95; letter-spacing: -2px; color: #4ADE80">{{ total }}</span><span style="font-size: 13px; color: #C4CEC6">points</span></div></header>
+<main style="position: relative; height: 570px; margin: 0; background: #1C6B3A; overflow: hidden"><svg aria-hidden="true" viewBox="0 0 390 570" style="position: absolute; inset: 0; width: 100%; height: 100%"><g fill="#1F7540"><path d="M0 0h390v95H0zM0 190h390v95H0zM0 380h390v95H0z"></path></g><g fill="none" stroke="#5FA878" stroke-width="2"><path d="M14 14h362v542H14zM14 285h362M105 14v80h180v-80M105 556v-80h180v80"></path><circle cx="195" cy="285" r="56"></circle></g></svg><button type="button" onClick="{{ c0 }}" aria-label="Make Van Wyk captain" style="position: absolute; left: 150px; top: 18px; width: 90px; background: transparent; border: 0; padding: 0; color: #ffffff; display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="width: 84px; height: 104px; box-sizing: border-box; border-radius: 18px; overflow: hidden; border: 4px solid {{ b0 }}; display: block; transition: border-color .25s"><img src="/_blob/9080392f1a90e356dff4cddb3444379f" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; transform: scale(1.16); transform-origin: 50% 100%"></span><span style="background: #0C100D; border-radius: 12px; padding: 4px 10px; font-size: 13px; font-weight: 700; white-space: nowrap">Van Wyk {{ p0 }}</span></button><button type="button" onClick="{{ c1 }}" aria-label="Make Naidoo captain" style="position: absolute; left: 18px; top: 146px; width: 90px; background: transparent; border: 0; padding: 0; color: #ffffff; display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="width: 84px; height: 104px; box-sizing: border-box; border-radius: 18px; overflow: hidden; border: 4px solid {{ b1 }}; display: block; transition: border-color .25s"><img src="/_blob/2dfbff44c8887a19b2852de07ccea5dd" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; transform: scale(1.16); transform-origin: 50% 100%"></span><span style="background: #0C100D; border-radius: 12px; padding: 4px 10px; font-size: 13px; font-weight: 700; white-space: nowrap">Naidoo {{ p1 }}</span></button><button type="button" onClick="{{ c2 }}" aria-label="Make Mahlaba captain" style="position: absolute; left: 282px; top: 146px; width: 90px; background: transparent; border: 0; padding: 0; color: #ffffff; display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="width: 84px; height: 104px; box-sizing: border-box; border-radius: 18px; overflow: hidden; border: 4px solid {{ b2 }}; display: block; transition: border-color .25s"><img src="/_blob/2a5e456f968f9f079c299794e75f8df8" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; transform: scale(1.16); transform-origin: 50% 100%"></span><span style="background: #0C100D; border-radius: 12px; padding: 4px 10px; font-size: 13px; font-weight: 700; white-space: nowrap">Mahlaba {{ p2 }}</span></button><button type="button" onClick="{{ c3 }}" aria-label="Make Mokoena captain" style="position: absolute; left: 150px; top: 220px; width: 90px; background: transparent; border: 0; padding: 0; color: #ffffff; display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="width: 84px; height: 104px; box-sizing: border-box; border-radius: 18px; overflow: hidden; border: 4px solid {{ b3 }}; display: block; transition: border-color .25s"><img src="/_blob/d83a79d16c1b85122eadf2a18a05b524" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; transform: scale(1.16); transform-origin: 50% 100%"></span><span style="background: #0C100D; border-radius: 12px; padding: 4px 10px; font-size: 13px; font-weight: 700; white-space: nowrap">Mokoena {{ p3 }}</span></button><button type="button" onClick="{{ c4 }}" aria-label="Make Botha captain" style="position: absolute; left: 150px; top: 414px; width: 90px; background: transparent; border: 0; padding: 0; color: #ffffff; display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="width: 84px; height: 104px; box-sizing: border-box; border-radius: 18px; overflow: hidden; border: 4px solid {{ b4 }}; display: block; transition: border-color .25s"><img src="/_blob/a1aeb1b65ae158dc78a96c2b0e47a471" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; transform: scale(1.16); transform-origin: 50% 100%"></span><span style="background: #0C100D; border-radius: 12px; padding: 4px 10px; font-size: 13px; font-weight: 700; white-space: nowrap">Botha {{ p4 }}</span></button></main>
+<section style="padding: 18px 20px; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 16px; font-weight: 600">{{ cap }} is captain.<br>Counts double.</span><span style="font-size: 14px; color: #C4CEC6">Tap to change</span></div><button type="button" style="height: 56px; border-radius: 16px; border: 0; background: #4ADE80; color: #06240F; font-size: 16px; font-weight: 700; padding: 0 20px; ">See who you're playing</button></section>
+<span style="margin-top: auto; padding: 0 20px 18px; font-size: 12px; color: #B4BFB6; text-align: center">All players are invented. 18+. Free to play. Gambling helpline 0800 006 008</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":900}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { c: 2 }; }
+renderVals() {
+const N = ['Van Wyk', 'Naidoo', 'Mahlaba', 'Mokoena', 'Botha'], P = [12, 9, 15, 7, 6], c = this.state.c, v = { cap: N[c], total: P.reduce((a, b) => a + b, 0) + P[c] };
+P.forEach((p, i) => { v['c' + i] = () => this.setState({ c: i }); v['b' + i] = i === c ? '#FFD54A' : '#ffffff'; v['p' + i] = i === c ? p * 2 : p; });
+return v;
+}
+}
+</script>
+</body>
+</html>

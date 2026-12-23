@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guest and member views (tap to switch)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
+<style>
+body{margin:0}
+a{color:#00702F}a:hover{color:#005A25}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid #16A34A;outline-offset:2px}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 830px; box-sizing: border-box; background: #F1F5F1; color: #0D0D0D; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div role="group" aria-label="View as" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #DDE4DD; border-radius: 26px; padding: 4px; margin: 18px 16px 0"><sc-for list="{{ who }}" as="w" hint-placeholder-count="2"><button type="button" onClick="{{ w.go }}" aria-pressed="{{ w.on }}" style="height: 44px; border: 0; border-radius: 22px; background: {{ w.bg }}; color: #0D0D0D; font-size: 15px; font-weight: 700">{{ w.label }}</button></sc-for></div>
+<header style="padding: 26px 20px 18px; display: flex; flex-direction: column; gap: 10px"><h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-weight: 900; font-size: 34px; line-height: 1.04; letter-spacing: -1.3px">{{ h }}</h1><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #33383F">{{ p }}</p></header>
+<main style="padding: 0 12px; display: flex; flex-direction: column; gap: 12px"><section style="background: #ffffff; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 16px"><div style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center"><span style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 64px; height: 64px; border-radius: 32px; background: #F1F5F1; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><img src="/_blob/b2ae2ad8320e6d6214f93503bb2494da" alt="" style="height: 46px; width: auto; max-width: 50px; object-fit: contain"></span><span style="font-weight: 600; font-size: 15px">Aston Villa</span></span><span style="font-size: 14px; color: #4D5561">{{ mid }}</span><span style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 64px; height: 64px; border-radius: 32px; background: #F1F5F1; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><img src="/_blob/e76319ad9da48e1b584e5dbc82920aa2" alt="" style="height: 46px; width: auto; max-width: 50px; object-fit: contain"></span><span style="font-weight: 600; font-size: 15px">Leeds</span></span></div><div style="background: {{ sbg }}; border-radius: 16px; padding: 14px 16px; font-size: 15px; line-height: 1.45; color: #0D0D0D">{{ s }}</div><button type="button" style="height: 52px; border-radius: 16px; border: 0; background: #00702F; color: #ffffff; font-size: 16px; font-weight: 700; padding: 0 20px; ">{{ cta }}</button></section>
+<section style="background: #ffffff; border-radius: 24px; padding: 6px 18px"><ul style="margin: 0; padding: 0; list-style: none"><sc-for list="{{ items }}" as="i" hint-placeholder-count="3"><li style="padding: 14px 0; display: flex; flex-direction: column; gap: 3px; border-bottom: 1px solid #E4E8E4"><span style="font-size: 16px; font-weight: 700">{{ i.a }}</span><span style="font-size: 14px; line-height: 1.45; color: #4D5561">{{ i.b }}</span></li></sc-for></ul></section></main>
+<span style="margin-top: auto; padding: 18px 20px; font-size: 12px; color: #4D5561; text-align: center">18+. Free to play. Gambling helpline 0800 006 008</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":830}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { m: 0 }; }
+renderVals() {
+const V = [
+{ h: 'Think Villa have this?', p: 'Say so now. Sign up only when you want to keep it.', mid: 'Sunday, 16:00', s: 'Most people here think Villa will win.', sbg: '#F1F5F1', cta: 'Pick a winner', items: [{ a: 'Rewards', b: 'See what points get you, and how long it takes' }, { a: 'Mini-Leagues', b: 'Open a friend\u2019s link and see the table first' }, { a: 'PUNT AI', b: 'Read a sample answer about this match' }] },
+{ h: 'Villa are about to start, Thabo.', p: 'Your pick is in. Two of your leagues are watching this one.', mid: 'In 12 minutes', s: 'You picked Villa. A win takes you to 2nd in The Office XI.', sbg: '#C9F2D6', cta: 'Open the match room', items: [{ a: 'Rewards', b: '375 points until your first one' }, { a: 'Mini-Leagues', b: 'Lerato still hasn\u2019t picked. Nudge her' }, { a: 'PUNT AI', b: 'Team news landed since you picked' }] }];
+const v = V[this.state.m];
+return Object.assign({}, v, { who: ['Guest', 'Member'].map((l, i) => ({ label: l, on: i === this.state.m, go: () => this.setState({ m: i }), bg: i === this.state.m ? '#ffffff' : 'transparent' })) });
+}
+}
+</script>
+</body>
+</html>
