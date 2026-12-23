@@ -99,6 +99,12 @@ const PURPOSES: [string, string, string, string][] = [
     "Terwyl die liga bestaan; die uitnodigingskode op jou toestel word uitgevee sodra jy aansluit of ná 24 uur [attorney review]",
   ],
   [
+    "Vroeë toegang tot Fantasy Arena (vanaf 24 Desember 2026)",
+    "As ons jou nooi om Fantasy Arena te probeer voordat dit oopmaak: dat jy vroeë toegang het, wie in ons span jou bygevoeg het en wanneer. Net jy en Puntr-admins kan dit sien",
+    "Regmatige belang (om 'n funksie te toets saam met lede wat instem om dit te probeer)",
+    "Totdat jou vroeë toegang eindig of jy jou rekening skrap [attorney review]",
+  ],
+  [
     "Openbare ligas, soos die PSL-Seisoenliga (vanaf 19 Desember 2026)",
     "Dieselfde as Mini-Ligas. 'n Openbare liga se gerangskikte tabel (jou gebruikersnaam, avatar, aantal korrekte voorspellings, akkuraatheid en ligapunte) word aan enigiemand op sy Puntr-bladsy gewys, ook besoekers wat nie aangemeld is nie. Jou voorspellings bly tot afskop versteek",
     "Kontrak (om die openbare liga te verskaf waarby jy kies om aan te sluit)",
@@ -304,7 +310,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 23 Desember 2026 (weergawe 2026-12-23-ambassador-festive).
+          <strong>Laas bygewerk:</strong> 24 Desember 2026 (weergawe 2026-12-24-fantasy-early-access).
           Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 

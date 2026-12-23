@@ -38,6 +38,7 @@ import { PlatformUpdatesTab } from "@/components/admin/platform-updates-admin";
 import { ProjectRulesTab } from "@/components/admin/project-rules-admin";
 import { MarketingCommandCentreTab } from "@/components/admin/marketing-command-centre";
 import { AdminInternalDocumentsTab } from "@/components/admin/internal-documents-admin";
+import { FantasyArenaAccessAdmin } from "@/components/admin/fantasy-arena-access-admin";
 import { FantasyArenaAdminTab } from "@/components/admin/fantasy-arena-documents-admin";
 import { AdminResponsiblePlayTab } from "@/components/responsible-play-controls";
 import { EndorsementsTab } from "@/components/admin/endorsements-admin";
@@ -318,7 +319,10 @@ function Admin() {
                     <AdminInternalDocumentsTab />
                   </TabsContent>
                   <TabsContent value="fantasyArena" className="mt-0">
-                    <FantasyArenaAdminTab />
+                    <div className="space-y-5">
+                      <FantasyArenaAccessAdmin />
+                      <FantasyArenaAdminTab />
+                    </div>
                   </TabsContent>
                   <TabsContent value="responsiblePlay" className="mt-0">
                     <AdminResponsiblePlayTab />

@@ -49,9 +49,9 @@ export function NotifyMeButton({
 
   if (!userId)
     return (
-      <Button asChild size="lg">
-        <Link to="/join">
-          {t("notifyMe.join")} <ArrowRight className="ml-2 size-4" aria-hidden />
+      <Button asChild size="lg" className={className}>
+        <Link to="/join" search={{ next: "/fantasy-arena" }}>
+          {ctaLabel ?? t("notifyMe.join")} <ArrowRight className="ml-2 size-4" aria-hidden />
         </Link>
       </Button>
     );
