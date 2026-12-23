@@ -32,7 +32,7 @@ export function LeagueRail({ fixtures }: { fixtures: UpcomingFixture[] }) {
               <CompetitionBadge name={name} showName={false} />
               <span className="whitespace-nowrap">{name}</span>
               {isNewCompetition(competitionMeta(name).key) && (
-                <span className="bg-primary px-1.5 text-[10px] font-bold uppercase tracking-wide text-primary-foreground">
+                <span className="rounded-2xl bg-primary px-1.5 text-xs font-bold text-primary-foreground">
                   {t("discover.leagues.new")}
                 </span>
               )}

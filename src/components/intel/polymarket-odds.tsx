@@ -79,7 +79,8 @@ export function PolymarketOddsPanel({
     { key: "away", label: awayTeam, value: displayed?.outcomes.away },
   ] as const;
   const marketAvailable =
-    (displayed?.status === "available" || displayed?.status === "indicative") && rows.every((row) => validPrice(row.value));
+    (displayed?.status === "available" || displayed?.status === "indicative") &&
+    rows.every((row) => validPrice(row.value));
   const statusCopy =
     displayed?.status === "stale"
       ? t("polymarket.stale")
@@ -87,9 +88,9 @@ export function PolymarketOddsPanel({
         ? t("polymarket.indicative")
         : displayed?.status === "illiquid"
           ? t("polymarket.illiquid")
-        : marketAvailable
-          ? t("polymarket.available")
-          : t("polymarket.unavailable");
+          : marketAvailable
+            ? t("polymarket.available")
+            : t("polymarket.unavailable");
   const attributionLabel =
     demoMode && !comparison
       ? t("polymarket.attributionPreview")
@@ -113,7 +114,7 @@ export function PolymarketOddsPanel({
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <h4 className="text-sm font-bold">{t("polymarket.title")}</h4>
-            <span className="rounded-md bg-muted px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
+            <span className="rounded-md bg-muted px-2 py-0.5 text-xs font-bold text-muted-foreground">
               1X2
             </span>
           </div>
@@ -127,13 +128,13 @@ export function PolymarketOddsPanel({
       </div>
 
       <div className="mt-3 grid grid-cols-[minmax(0,1fr)_4.5rem_5rem] items-center gap-x-2">
-        <span className="pb-2 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+        <span className="pb-2 text-xs font-semibold text-muted-foreground">
           {t("polymarket.outcome")}
         </span>
-        <span className="pb-2 text-right text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+        <span className="pb-2 text-right text-xs font-semibold text-muted-foreground">
           {t("polymarket.decimal")}
         </span>
-        <span className="pb-2 text-right text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+        <span className="pb-2 text-right text-xs font-semibold text-muted-foreground">
           {t("polymarket.probability")}
         </span>
         {rows.map((row) => {
@@ -148,7 +149,10 @@ export function PolymarketOddsPanel({
                 {row.label}
                 {validPrice(row.value) && row.value.bidAskRange && (
                   <span className="mt-0.5 block text-[9px] font-normal text-muted-foreground">
-                    {t("polymarket.bidAskRange", { bid: pct(row.value.bidAskRange.bid, 1), ask: pct(row.value.bidAskRange.ask, 1) })}
+                    {t("polymarket.bidAskRange", {
+                      bid: pct(row.value.bidAskRange.bid, 1),
+                      ask: pct(row.value.bidAskRange.ask, 1),
+                    })}
                   </span>
                 )}
               </span>
@@ -164,19 +168,24 @@ export function PolymarketOddsPanel({
       </div>
 
       <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">
-        {displayed?.status === "indicative" ? t("polymarket.indicativeMethod") : t("polymarket.method")}
+        {displayed?.status === "indicative"
+          ? t("polymarket.indicativeMethod")
+          : t("polymarket.method")}
       </p>
 
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
         <p
           className={cn(
             "max-w-[18rem] text-[10px] leading-relaxed text-muted-foreground",
-            (displayed?.status === "stale" || displayed?.status === "indicative") && "text-amber-600 dark:text-amber-400",
+            (displayed?.status === "stale" || displayed?.status === "indicative") &&
+              "text-amber-600 dark:text-amber-400",
           )}
           role="status"
         >
           {demoMode && !comparison ? t("polymarket.demoNotice") : statusCopy}
-          {updatedAt && <span className="mt-1 block">{t("polymarket.updatedAt", { time: updatedAt })}</span>}
+          {updatedAt && (
+            <span className="mt-1 block">{t("polymarket.updatedAt", { time: updatedAt })}</span>
+          )}
         </p>
         <div className="ml-auto flex shrink-0 items-center gap-1.5">
           <span className="text-[10px] text-muted-foreground">{attributionLabel}</span>

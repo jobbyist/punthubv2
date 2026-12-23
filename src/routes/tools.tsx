@@ -90,7 +90,7 @@ function ToolsPage() {
       <div className="mx-auto max-w-[1100px] py-4 sm:py-8">
         <div className="flex items-center gap-8">
           <div className="puntr-rise min-w-0 max-w-2xl flex-1">
-            <span className="inline-flex items-center gap-2 border border-primary/30 bg-primary-soft px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
+            <span className="rounded-full inline-flex items-center gap-2 border border-primary/30 bg-primary-soft px-3 py-1 text-xs font-bold text-primary">
               <Wrench className="size-3.5" /> {t("tools.eyebrow")}
             </span>
             <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl">
@@ -112,10 +112,10 @@ function ToolsPage() {
               className="card-surface card-interactive flex h-full flex-col p-5 sm:p-6"
             >
               <div className="flex items-start justify-between gap-3">
-                <span className="grid size-11 place-items-center bg-primary-soft text-primary">
+                <span className="rounded-xl grid size-11 place-items-center bg-primary-soft text-primary">
                   <tool.icon className="size-5" />
                 </span>
-                <span className="border border-primary/30 bg-primary-soft px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-primary">
+                <span className="rounded-full border border-primary/30 bg-primary-soft px-2 py-1 text-xs font-bold text-primary">
                   {t(`tools.access.${tool.key === "builder" && released ? "paid" : tool.access}`)}
                 </span>
               </div>
@@ -139,9 +139,9 @@ function ToolsPage() {
             </article>
           ))}
         </div>
-        <section className="mt-7 flex flex-col gap-4 border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <section className="rounded-2xl mt-7 flex flex-col gap-4 border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div className="flex items-start gap-3">
-            <span className="grid size-10 shrink-0 place-items-center bg-primary-soft text-primary">
+            <span className="rounded-xl grid size-10 shrink-0 place-items-center bg-primary-soft text-primary">
               <Newspaper className="size-5" aria-hidden />
             </span>
             <div>
@@ -155,7 +155,7 @@ function ToolsPage() {
             </Link>
           </Button>
         </section>
-        <section className="mt-4 flex flex-col gap-4 border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <section className="rounded-2xl mt-4 flex flex-col gap-4 border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div>
             <h2 className="font-bold">{t("tools.pro.title")}</h2>
             <p className="mt-1 text-sm text-muted-foreground">{t("tools.pro.body")}</p>

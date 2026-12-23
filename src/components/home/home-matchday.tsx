@@ -43,7 +43,7 @@ function HomeFixture({ f }: { f: UpcomingFixture }) {
         vsLabel={tc("vs")}
         pill={
           phase === "upcoming" ? (
-            <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
+            <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-xs font-bold text-muted-foreground">
               {t("matchday.upcoming")}
             </span>
           ) : undefined
@@ -80,9 +80,7 @@ export function HomeMatchday({
     <section aria-labelledby="home-matchday-title" className="mt-12 sm:mt-16">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">
-            {t("matchday.eyebrow")}
-          </p>
+          <p className="text-xs font-bold text-primary">{t("matchday.eyebrow")}</p>
           <h2 id="home-matchday-title" className="mt-1 text-xl sm:text-2xl">
             {t("next.title")}
           </h2>

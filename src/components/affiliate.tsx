@@ -41,9 +41,7 @@ export function AffiliateBanner({ label = "homepage" }: { label?: string }) {
         <div className="flex items-start gap-3">
           <ShieldCheck className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
           <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-primary">
-              {t("placement.eyebrow")}
-            </p>
+            <p className="text-xs font-extrabold text-primary">{t("placement.eyebrow")}</p>
             <h2 className="mt-1 text-lg font-bold">{t("placement.title")}</h2>
             <p className="mt-1 max-w-2xl text-xs leading-relaxed text-muted-foreground">
               {t("placement.description")}

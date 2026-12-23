@@ -45,7 +45,7 @@ function FantasyArenaPage() {
             <FeatureHero
               logo={<FeatureLogo Icon={Trophy} lead="Fantasy " accent="Arena" onInk />}
               badge={
-                <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.16em] text-primary">
+                <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-extrabold text-primary">
                   {t("badge")}
                 </span>
               }
@@ -59,7 +59,12 @@ function FantasyArenaPage() {
                     doneLabel={t("hero.notified")}
                     className="bg-[#16A34A] text-white hover:bg-[#15803D] disabled:bg-[#16A34A]/70 disabled:text-white"
                   />
-                  <Button asChild size="lg" variant="outline" className="border-white/25 bg-transparent text-white hover:border-white/50 hover:bg-white/10 hover:text-white">
+                  <Button
+                    asChild
+                    size="lg"
+                    variant="outline"
+                    className="border-white/25 bg-transparent text-white hover:border-white/50 hover:bg-white/10 hover:text-white"
+                  >
                     <Link to="/leagues">
                       {t("hero.leagues")}
                       <ArrowUpRight className="ml-2 size-4" aria-hidden />
@@ -76,25 +81,35 @@ function FantasyArenaPage() {
             <section aria-labelledby="fantasy-sports-title">
               <div className="mb-4 flex items-end justify-between gap-3">
                 <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-primary">
-                    {t("sports.eyebrow")}
-                  </p>
-                  <h2 id="fantasy-sports-title" className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">
+                  <p className="text-xs font-extrabold text-primary">{t("sports.eyebrow")}</p>
+                  <h2
+                    id="fantasy-sports-title"
+                    className="mt-1 text-2xl font-black tracking-tight sm:text-3xl"
+                  >
                     {t("sports.title")}
                   </h2>
                 </div>
-                <span className="hidden text-xs text-muted-foreground sm:block">{t("sports.caption")}</span>
+                <span className="hidden text-xs text-muted-foreground sm:block">
+                  {t("sports.caption")}
+                </span>
               </div>
               <div className="grid gap-3 sm:grid-cols-3">
                 {SPORTS.map(({ key, code, Icon }) => (
-                  <article key={key} className="card-surface group relative overflow-hidden p-5 sm:p-6">
+                  <article
+                    key={key}
+                    className="card-surface group relative overflow-hidden p-5 sm:p-6"
+                  >
                     <span className="absolute right-4 top-3 text-4xl font-black tracking-tighter text-foreground/[0.06]">
                       {code}
                     </span>
                     <Icon className="size-5 text-primary" aria-hidden />
                     <h3 className="mt-4 text-xl font-extrabold">{t(`sports.${key}.name`)}</h3>
-                    <p className="mt-1 text-sm text-muted-foreground">{t(`sports.${key}.format`)}</p>
-                    <p className="mt-4 text-xs leading-5 text-muted-foreground">{t("sports.original")}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {t(`sports.${key}.format`)}
+                    </p>
+                    <p className="mt-4 text-xs leading-5 text-muted-foreground">
+                      {t("sports.original")}
+                    </p>
                   </article>
                 ))}
               </div>
@@ -106,37 +121,43 @@ function FantasyArenaPage() {
                   <Users className="size-5" aria-hidden />
                 </div>
                 <h3 className="mt-4 text-lg font-extrabold">{t("pillars.leagues.title")}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">{t("pillars.leagues.body")}</p>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {t("pillars.leagues.body")}
+                </p>
               </article>
               <article className="card-surface p-5 sm:p-6">
                 <div className="flex size-10 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
                   <Swords className="size-5" aria-hidden />
                 </div>
                 <h3 className="mt-4 text-lg font-extrabold">{t("pillars.competition.title")}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">{t("pillars.competition.body")}</p>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {t("pillars.competition.body")}
+                </p>
               </article>
               <article className="card-surface p-5 sm:p-6">
                 <div className="flex size-10 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
                   <Trophy className="size-5" aria-hidden />
                 </div>
                 <h3 className="mt-4 text-lg font-extrabold">{t("pillars.points.title")}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">{t("pillars.points.body")}</p>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {t("pillars.points.body")}
+                </p>
               </article>
               <article className="card-surface p-5 sm:p-6">
                 <div className="flex size-10 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
                   <ShieldCheck className="size-5" aria-hidden />
                 </div>
                 <h3 className="mt-4 text-lg font-extrabold">{t("pillars.integrity.title")}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">{t("pillars.integrity.body")}</p>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {t("pillars.integrity.body")}
+                </p>
               </article>
             </section>
 
             <section className="rounded-2xl border border-primary/25 bg-card p-5 sm:p-7">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-primary">
-                    {t("closing.eyebrow")}
-                  </p>
+                  <p className="text-xs font-extrabold text-primary">{t("closing.eyebrow")}</p>
                   <h2 className="mt-1 text-2xl font-black">{t("closing.title")}</h2>
                   <p className="mt-2 max-w-xl text-sm text-muted-foreground">{t("closing.body")}</p>
                 </div>
@@ -150,7 +171,10 @@ function FantasyArenaPage() {
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5 text-xs text-muted-foreground">
               <span>{t("footer.status")}</span>
-              <Link to="/support" className="font-semibold text-foreground underline-offset-4 hover:underline">
+              <Link
+                to="/support"
+                className="font-semibold text-foreground underline-offset-4 hover:underline"
+              >
                 {t("footer.support")}
               </Link>
             </div>

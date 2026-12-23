@@ -61,7 +61,7 @@ function Pricing() {
         aria-labelledby="annual-pass-pricing"
       >
         <div>
-          <span className="w-fit bg-primary-soft px-2 py-1 text-[11px] font-bold uppercase tracking-wide text-primary">
+          <span className="rounded-full w-fit bg-primary-soft px-2 py-1 text-xs font-bold text-primary">
             {t("annualPass.badge")}
           </span>
           <h2 id="annual-pass-pricing" className="mt-3 text-2xl">
@@ -80,7 +80,10 @@ function Pricing() {
           <p className="mt-2 text-xs text-muted-foreground">{t("annualPass.fine")}</p>
         </div>
         <Button asChild size="lg" className="w-full md:w-auto">
-          <a href="#annual-pass" onClick={() => trackEvent("annual_pass_cta_clicked", { surface: "pricing" })}>
+          <a
+            href="#annual-pass"
+            onClick={() => trackEvent("annual_pass_cta_clicked", { surface: "pricing" })}
+          >
             {t("annualPass.cta")}
           </a>
         </Button>
@@ -91,7 +94,7 @@ function Pricing() {
             className="card-surface card-interactive flex h-full flex-col p-6"
             aria-labelledby="payg-title"
           >
-            <span className="w-fit bg-muted px-2 py-1 text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
+            <span className="rounded-full w-fit bg-muted px-2 py-1 text-xs font-bold text-muted-foreground">
               {t("payg.badge")}
             </span>
             <h2 id="payg-title" className="mt-3 text-2xl">
@@ -100,9 +103,7 @@ function Pricing() {
             <p className="mt-1 text-sm text-muted-foreground">{t("payg.tagline")}</p>
             <p className="mt-1 text-xs text-muted-foreground">{t("payg.note")}</p>
 
-            <p className="mt-5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-              {t("payg.packs")}
-            </p>
+            <p className="mt-5 text-xs font-semibold text-muted-foreground">{t("payg.packs")}</p>
             <ul className="mt-2 divide-y divide-border border border-border">
               {PACKS.map(([name, price, cr]) => (
                 <li key={name} className="flex items-center justify-between px-3 py-2 text-sm">
@@ -114,9 +115,7 @@ function Pricing() {
               ))}
             </ul>
 
-            <p className="mt-5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-              {t("payg.uses")}
-            </p>
+            <p className="mt-5 text-xs font-semibold text-muted-foreground">{t("payg.uses")}</p>
             <PlanFeatures plan="payg" />
             <p className="mt-5 text-sm font-semibold">{t("payg.alwaysFree")}</p>
             <BuyLink off={off} label={t("payg.cta")} offLabel={t("pro.ctaOff")} />
@@ -128,7 +127,7 @@ function Pricing() {
             className="card-surface card-interactive flex h-full flex-col border-primary p-6"
             aria-labelledby="pro-title"
           >
-            <span className="w-fit bg-muted px-2 py-1 text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
+            <span className="rounded-full w-fit bg-muted px-2 py-1 text-xs font-bold text-muted-foreground">
               {t("pro.badge")}
             </span>
             <h2 id="pro-title" className="mt-3 text-2xl">
@@ -150,15 +149,13 @@ function Pricing() {
 
       <AnnualPassClaim />
 
-      <p className="mt-6 border border-border bg-primary-soft/50 p-4 text-sm font-semibold">
+      <p className="rounded-2xl mt-6 border border-border bg-primary-soft/50 p-4 text-sm font-semibold">
         {t("never")}
       </p>
 
       <section className="mt-5 flex flex-wrap items-center gap-4 border border-border p-5 sm:p-6">
-        <div className="min-w-0 flex-1">
-          <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-primary">
-            {t("referral.eyebrow")}
-          </p>
+        <div className="min-w-[min(100%,14rem)] flex-1">
+          <p className="text-xs font-extrabold text-primary">{t("referral.eyebrow")}</p>
           <h2 className="mt-1 text-lg font-bold">{t("referral.title")}</h2>
           <p className="mt-1 text-sm text-muted-foreground">{t("referral.body")}</p>
         </div>

@@ -287,7 +287,7 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
         <section className="card-surface mb-6 border-primary p-5" aria-live="polite">
           <h2 className="text-lg">{t("share.title")}</h2>
           <p className="mt-1 text-sm text-muted-foreground">{t("share.body")}</p>
-          <p className="mt-3 border border-border bg-muted/40 p-3 text-sm">{shared}</p>
+          <p className="rounded-2xl mt-3 border border-border bg-muted/40 p-3 text-sm">{shared}</p>
           <div className="mt-3 flex flex-wrap gap-3">
             <Button asChild variant="outline">
               <a
@@ -398,7 +398,7 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <Label htmlFor="p-odds">{t("form.odds")}</Label>
-              <span className="rounded-full border border-input bg-muted px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-foreground">
+              <span className="rounded-full border border-input bg-muted px-2 py-0.5 text-xs font-bold text-foreground">
                 {polymarketQuote ? t("form.polymarketAutomated") : t("form.userSubmitted")}
               </span>
             </div>
@@ -501,7 +501,7 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
             className="rounded-lg border border-primary/30 bg-primary/5 p-4"
             aria-live="polite"
           >
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <p className="text-xs font-semibold text-muted-foreground">
               {t("form.estimatedReturn")}
             </p>
             <p className="mt-1 text-2xl font-bold tnum">{formatCurrency(estimatedReturn)}</p>

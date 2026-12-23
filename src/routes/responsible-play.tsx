@@ -49,7 +49,7 @@ function ResponsiblePlayPage() {
           <div className="flex items-start gap-3">
             <ShieldCheck className="mt-1 size-6 shrink-0 text-primary" />
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-primary">
+              <p className="text-xs font-extrabold text-primary">
                 18+ only · Your wellbeing comes first
               </p>
               <h2 className="mt-2 text-2xl font-bold">Gambling is never a way to make money.</h2>
@@ -119,12 +119,15 @@ function ResponsiblePlayPage() {
 
         <section className="card-surface p-5 sm:p-7" aria-labelledby="puntr-controls-title">
           <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="min-w-0 flex-1">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Puntr account tools</p>
-              <h2 id="puntr-controls-title" className="mt-2 text-xl font-bold">Take control of your Puntr account</h2>
+            <div className="min-w-[min(100%,14rem)] flex-1">
+              <p className="text-xs font-bold text-primary">Puntr account tools</p>
+              <h2 id="puntr-controls-title" className="mt-2 text-xl font-bold">
+                Take control of your Puntr account
+              </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Signed-in members can use the Responsible Play controls to pause or restrict access to Puntr.
-                These controls take effect immediately and apply to your Puntr account only.
+                Signed-in members can use the Responsible Play controls to pause or restrict access
+                to Puntr. These controls take effect immediately and apply to your Puntr account
+                only.
               </p>
             </div>
             <ShieldCheck className="size-8 shrink-0 text-primary" />
@@ -140,47 +143,54 @@ function ResponsiblePlayPage() {
             <div className="rounded-xl border border-border p-4">
               <h3 className="font-semibold">Take A Break</h3>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                Choose a 24-hour, 7-day or 30-day break. Your account stays restricted for the selected period.
+                Choose a 24-hour, 7-day or 30-day break. Your account stays restricted for the
+                selected period.
               </p>
             </div>
             <div className="rounded-xl border border-border p-4">
               <h3 className="font-semibold">Reinstatement is not automatic</h3>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                When your eligibility date has passed, sign in and submit a reinstatement request from the same
-                controls page. Your account remains locked until a Puntr administrator manually reviews and
-                approves the request. A request can be denied, in which case the restriction remains active.
+                When your eligibility date has passed, sign in and submit a reinstatement request
+                from the same controls page. Your account remains locked until a Puntr administrator
+                manually reviews and approves the request. A request can be denied, in which case
+                the restriction remains active.
               </p>
             </div>
             <div className="rounded-xl border border-border p-4">
               <h3 className="font-semibold">Counselling and referrals</h3>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                Submit a confidential contact request to Puntr support for onward referral. Puntr is not a
-                counselling provider. For direct confidential support, use the South African Responsible
-                Gambling Foundation details below.
+                Submit a confidential contact request to Puntr support for onward referral. Puntr is
+                not a counselling provider. For direct confidential support, use the South African
+                Responsible Gambling Foundation details below.
               </p>
             </div>
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-3">
-            <a href="/account/responsible-play" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-5 py-3 text-sm font-bold text-primary-foreground hover:opacity-90">
+            <a
+              href="/account/responsible-play"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-5 py-3 text-sm font-bold text-primary-foreground hover:opacity-90"
+            >
               Open Responsible Play controls
             </a>
-            <a href="/login?redirect=%2Faccount%2Fresponsible-play" className="text-sm font-semibold text-primary underline underline-offset-4">
+            <a
+              href="/login?redirect=%2Faccount%2Fresponsible-play"
+              className="text-sm font-semibold text-primary underline underline-offset-4"
+            >
               Sign in to manage your account
             </a>
           </div>
           <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-            Important: Puntr restrictions do not automatically exclude you from independent bookmakers.
-            Contact each bookmaker directly to request operator-level self-exclusion. Puntr controls are
-            not a substitute for formal exclusion through the relevant gambling operator or regulator.
+            Important: Puntr restrictions do not automatically exclude you from independent
+            bookmakers. Contact each bookmaker directly to request operator-level self-exclusion.
+            Puntr controls are not a substitute for formal exclusion through the relevant gambling
+            operator or regulator.
           </p>
         </section>
 
         <section className="card-surface p-5 sm:p-7" aria-labelledby="support-title">
           <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="min-w-0 flex-1">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
-                Free · Confidential · 24 hours a day
-              </p>
+            <div className="min-w-[min(100%,14rem)] flex-1">
+              <p className="text-xs font-bold text-primary">Free · Confidential · 24 hours a day</p>
               <h2 id="support-title" className="mt-2 text-2xl font-bold">
                 Talk to someone. You are not on your own.
               </h2>

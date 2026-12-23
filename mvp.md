@@ -61,6 +61,14 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [x] Reward prices at 1.5 times the standard rate; the automatic return to 1x on 31 December is removed. Move to 1x when three things hold for 4 weeks: 100 or more weekly active predictors, three months of rewards funded by sponsors, and voucher codes loaded for every live reward.
 - [ ] Next: open a postponed match for new picks once its new date is confirmed.
 
+### 24 December 2026: The new look, built (owner approved the 13 boards on 23 December)
+- [x] Design system on every page: colours, type, corners, buttons, cards, tabs, sheets, page headings and feature heroes. Recorded in `CLAUDE.md` and Admin > Project Rules.
+- [x] New header, full menu, floating bottom navigation with a Pick button, and footer, all reading from `src/lib/nav.ts`.
+- [ ] Betslip Converter rename, Betslip Builder upgrade, logos and landing pages.
+- [ ] Rewards, account, match cards, match drawer, match room, PUNT AI.
+- [ ] Mini-Leagues home, league table with what-if, guest and member views.
+- [ ] Exact scores and Puntr estimates.
+
 ### 23 December 2026: Product redesign, designs waiting for approval (Platform Updates "Designs for approval" tasks)
 - [ ] 13 boards on the design canvas: match drawer, match cards, match room, PUNT AI, rewards with brand logos, account, guest and member views, Mini-Leagues home, league table, weekly league email, Fantasy Arena landing (phone and desktop) and squad. Nothing is built until the owner approves.
 - [ ] Exact scores, and Puntr estimates where Polymarket has no odds. Overlaps with "Polymarket as the default automated odds": one session should own both.

@@ -14,7 +14,7 @@ export function ActionDock({ children }: { children: ReactNode }) {
       {mounted &&
         createPortal(
           <div className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]">
-            <div className="mx-auto max-w-xl border border-border bg-background/75 p-3 shadow-2xl backdrop-blur-md">
+            <div className="rounded-2xl mx-auto max-w-xl border border-border bg-background/75 p-3 shadow-2xl backdrop-blur-md">
               {children}
             </div>
           </div>,

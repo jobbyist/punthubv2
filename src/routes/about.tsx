@@ -270,9 +270,7 @@ function About() {
             transition={{ duration: 0.7 }}
             className="mx-auto max-w-4xl text-center"
           >
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#4ADE80]">
-              {t("hero.eyebrow")}
-            </p>
+            <p className="text-xs font-bold text-[#4ADE80]">{t("hero.eyebrow")}</p>
             <h1 className="mt-4 text-[clamp(2.4rem,7vw,5rem)] font-extrabold leading-[1.05] tracking-tight">
               {t("hero.title1")} <br />
               {t("hero.title3")} <span className="text-[#16A34A]">{t("hero.title2")}</span>.
@@ -287,7 +285,7 @@ function About() {
             <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
               <Button
                 size="lg"
-                className="h-12 bg-[#16A34A] px-8 text-base hover:bg-[#16A34A]/90"
+                className="rounded-2xl h-12 bg-[#16A34A] px-8 text-base hover:bg-[#16A34A]/90"
                 onClick={() => navigate({ to: "/join" })}
               >
                 {t("hero.cta")}
@@ -392,9 +390,7 @@ function About() {
                 P
               </div>
               <div className="relative">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-[#16A34A]">
-                  {t("mission.title")}
-                </h3>
+                <h3 className="text-sm font-bold text-[#16A34A]">{t("mission.title")}</h3>
                 <p className="mt-4 text-xl font-semibold leading-relaxed lg:text-2xl">
                   <Trans
                     t={t}
@@ -405,9 +401,7 @@ function About() {
               </div>
             </div>
             <div>
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#16A34A]">
-                {t("mission.visionTitle")}
-              </h3>
+              <h3 className="text-sm font-bold text-[#16A34A]">{t("mission.visionTitle")}</h3>
               <p className="mt-4 text-xl font-semibold leading-relaxed lg:text-2xl">
                 {t("mission.vision")}
               </p>
@@ -444,7 +438,7 @@ function About() {
                     <h3 className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold group-hover:text-primary">
                       {t(`ecosystem.${key}.title`)}
                       {badge && (
-                        <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                        <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-bold text-muted-foreground">
                           {t(`ecosystem.${badge}`)}
                         </span>
                       )}
@@ -475,9 +469,7 @@ function About() {
       <motion.section {...fade} className="bg-[#111111] text-white">
         <div className="mx-auto grid max-w-[1400px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.3fr] lg:items-center lg:py-24">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#4ADE80]">
-              {t("pfie.eyebrow")}
-            </p>
+            <p className="text-xs font-bold text-[#4ADE80]">{t("pfie.eyebrow")}</p>
             <h2 className="mt-3 text-[clamp(1.9rem,4vw,2.8rem)] font-bold leading-tight">
               {t("pfie.title")}
             </h2>
@@ -520,7 +512,7 @@ function About() {
             <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-lg font-bold">{t("sports.footballTitle")}</h3>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary">
                   <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
                   {t("sports.fromLaunch")}
                 </span>
@@ -543,9 +535,7 @@ function About() {
                     className="inline-flex items-center gap-1.5 rounded-full border border-primary bg-background px-3 py-1.5 text-xs font-semibold"
                   >
                     {c.name}
-                    <span className="text-[10px] font-bold uppercase tracking-wide text-primary">
-                      {t("sports.newLabel")}
-                    </span>
+                    <span className="text-xs font-bold text-primary">{t("sports.newLabel")}</span>
                   </li>
                 ))}
                 {POST_LAUNCH_COUNT > 0 && (
@@ -633,7 +623,7 @@ function About() {
             <div className="rounded-xl border border-border bg-card p-6 shadow-lg">
               <div className="flex items-center justify-between border-b border-border pb-3">
                 <h3 className="font-semibold">{t("knowledge.board")}</h3>
-                <span className="bg-muted px-2 py-1 text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
+                <span className="rounded-full bg-muted px-2 py-1 text-xs font-bold text-muted-foreground">
                   {tc("badge.example")}
                 </span>
               </div>
@@ -688,9 +678,7 @@ function About() {
                 <HandCoins className="size-6" strokeWidth={1.75} aria-hidden="true" />
               </span>
               <div className="flex-1">
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
-                  {t("refer.eyebrow")}
-                </p>
+                <p className="text-xs font-bold text-primary">{t("refer.eyebrow")}</p>
                 <h3 className="mt-1 text-lg font-bold">{t("refer.title")}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                   {t("refer.body")}
@@ -787,9 +775,7 @@ function About() {
       {/* Launch and the Annual Pass */}
       <section className="puntr-reveal border-t border-border bg-background">
         <div className="mx-auto max-w-[900px] px-4 py-16 text-center sm:px-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-            {t("launch.eyebrow")}
-          </p>
+          <p className="text-xs font-semibold text-primary">{t("launch.eyebrow")}</p>
           <h2 className="mt-3 text-[clamp(1.8rem,4vw,2.6rem)] font-bold">{t("launch.title")}</h2>
           <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
             {t("launch.body", {
@@ -839,7 +825,7 @@ function About() {
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <Button
                 size="lg"
-                className="h-13 bg-[#16A34A] px-8 text-base hover:bg-[#16A34A]/90"
+                className="rounded-2xl h-13 bg-[#16A34A] px-8 text-base hover:bg-[#16A34A]/90"
                 onClick={() => navigate({ to: "/join" })}
               >
                 {t("cta.join")}

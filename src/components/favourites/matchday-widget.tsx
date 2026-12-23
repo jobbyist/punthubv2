@@ -112,7 +112,7 @@ export function MatchdayWidget({ userId }: { userId: string }) {
                     <span className="flex items-center gap-2">
                       <CompetitionBadge name={f.competition} showName={false} />
                       {reason && (
-                        <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">
+                        <span className="rounded-full bg-primary-soft px-2 py-0.5 text-xs font-bold text-primary">
                           {t(`matchday.${reason}`)}
                         </span>
                       )}
@@ -125,7 +125,13 @@ export function MatchdayWidget({ userId }: { userId: string }) {
                       <TeamLogo team={f.away} sport={f.sport} size="sm" className="size-6" />
                     </span>
                   </span>
-                  <KickoffPill kickoff={f.kickoff_at} status={f.status} fixtureId={f.id} home={f.home} away={f.away} />
+                  <KickoffPill
+                    kickoff={f.kickoff_at}
+                    status={f.status}
+                    fixtureId={f.id}
+                    home={f.home}
+                    away={f.away}
+                  />
                 </Link>
               </li>
             ))}

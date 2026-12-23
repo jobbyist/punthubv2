@@ -26,7 +26,7 @@ export function PuntAiFeedback({ onDone }: { onDone: () => void }) {
   };
 
   return (
-    <div className="border-2 border-primary bg-background p-4 text-sm">
+    <div className="rounded-2xl border-2 border-primary bg-background p-4 text-sm">
       {state === "sent" ? (
         <div className="flex items-center justify-between gap-3">
           <p className="font-semibold">{t("feedback.thanks")}</p>
@@ -62,7 +62,7 @@ export function PuntAiFeedback({ onDone }: { onDone: () => void }) {
               rows={2}
               placeholder={t("feedback.placeholder")}
               aria-label={t("feedback.placeholder")}
-              className="mt-3 w-full border border-border bg-background p-2 text-base sm:text-sm"
+              className="rounded-2xl mt-3 w-full border border-border bg-background p-2 text-base sm:text-sm"
             />
           )}
           {state === "failed" && <p className="mt-2 text-xs">{t("feedback.failed")}</p>}
@@ -71,7 +71,7 @@ export function PuntAiFeedback({ onDone }: { onDone: () => void }) {
               type="button"
               disabled={!score || state === "sending"}
               onClick={() => void submit()}
-              className="bg-primary px-4 py-2 text-xs font-bold text-primary-foreground disabled:opacity-40"
+              className="rounded-2xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground disabled:opacity-40"
             >
               {t("feedback.send")}
             </button>

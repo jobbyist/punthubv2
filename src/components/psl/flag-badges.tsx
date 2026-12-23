@@ -28,7 +28,7 @@ export function PslFlagBadges({
         <span
           key={f}
           className={cn(
-            "px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide",
+            "px-2 py-0.5 text-xs font-bold",
             f === "soweto-derby" || f === "derby-week"
               ? "bg-ink text-ink-foreground"
               : "bg-primary-soft text-primary",

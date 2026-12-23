@@ -43,10 +43,10 @@ export function SlipCard({
   };
 
   return (
-    <article className="border border-border bg-card p-4">
+    <article className="rounded-2xl border border-border bg-card p-4">
       <header className="mb-3 flex flex-wrap items-center gap-2 text-sm">
         {draft ? (
-          <span className="inline-flex items-center gap-1 bg-muted px-2 py-0.5 text-xs font-semibold">
+          <span className="rounded-full inline-flex items-center gap-1 bg-muted px-2 py-0.5 text-xs font-semibold">
             <Lock className="size-3" aria-hidden /> {t("card.draft")}
           </span>
         ) : (

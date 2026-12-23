@@ -16,7 +16,7 @@ export function DuelStatusPill({ status, open }: { status: string; open?: boolea
   return (
     <span
       className={cn(
-        "shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide",
+        "shrink-0 rounded-full px-2.5 py-1 text-xs font-bold",
         status === "active" && "bg-primary text-primary-foreground",
         status === "pending" && "bg-primary-soft text-primary",
         status === "settled" && "bg-ink text-ink-foreground",
@@ -32,7 +32,7 @@ export function DuelStatusPill({ status, open }: { status: string; open?: boolea
 export function StakePill({ stake }: { stake: number }) {
   const { t } = useTranslation("duels");
   return (
-    <span className="shrink-0 rounded-full border border-border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide tnum">
+    <span className="shrink-0 rounded-full border border-border px-2.5 py-1 text-xs font-bold tnum">
       {stake > 0 ? t("stake.points", { points: stake }) : t("stake.friendly")}
     </span>
   );

@@ -70,7 +70,7 @@ export function LogoShuffle() {
 
   return (
     <div className="mx-auto max-w-[1400px] px-4 pb-8 sm:px-6">
-      <p className="text-center text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+      <p className="text-center text-xs font-semibold text-muted-foreground">
         {t("footer.partnersLabel")}
       </p>
       {count > 0 && (

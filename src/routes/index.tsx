@@ -160,7 +160,7 @@ function Landing() {
           <HeroBackdrop />
           <div className="puntr-rise min-w-0">
             {member && (
-              <span className="mb-5 inline-block max-w-full rounded-md bg-primary-soft px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-primary">
+              <span className="mb-5 inline-block max-w-full rounded-md bg-primary-soft px-3 py-1.5 text-xs font-bold text-primary">
                 {t("hero.eyebrow")}
               </span>
             )}
@@ -262,9 +262,7 @@ function Landing() {
             className="relative mt-4 flex flex-col gap-4 overflow-hidden rounded-2xl border border-primary/25 bg-primary/[0.06] p-4 pr-12 sm:mt-5 sm:flex-row sm:items-center sm:justify-between sm:p-5 sm:pr-14"
           >
             <div className="min-w-0">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-primary">
-                {t("voucher.eyebrow")}
-              </p>
+              <p className="text-xs font-extrabold text-primary">{t("voucher.eyebrow")}</p>
               <h2 id="home-voucher-title" className="mt-1 text-lg font-bold sm:text-xl">
                 {t("voucher.title")}
               </h2>
@@ -297,15 +295,13 @@ function Landing() {
             className="card-surface relative isolate mt-4 overflow-hidden p-6 sm:mt-6 sm:p-8"
             aria-labelledby="home-steps-title"
           >
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">
-              {t("join.eyebrow")}
-            </p>
+            <p className="text-xs font-bold text-primary">{t("join.eyebrow")}</p>
             <h2 id="home-steps-title" className="mt-2 text-2xl sm:text-3xl">
               {t("join.title")}
             </h2>
             <ol className="mt-6 grid gap-4 md:grid-cols-3">
               <li className="rounded-xl border border-border p-4">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-primary">
+                <span className="text-xs font-extrabold text-primary">
                   {t("join.stepLabel", { n: 1 })}
                 </span>
                 <h3 className="mt-2 text-base font-bold">{t("join.steps.one.title")}</h3>
@@ -314,7 +310,7 @@ function Landing() {
                 </p>
               </li>
               <li className="rounded-xl border border-border p-4">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-primary">
+                <span className="text-xs font-extrabold text-primary">
                   {t("join.stepLabel", { n: 2 })}
                 </span>
                 <h3 className="mt-2 text-base font-bold">{t("join.steps.two.title")}</h3>
@@ -323,7 +319,7 @@ function Landing() {
                 </p>
               </li>
               <li className="rounded-xl border border-border p-4">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-primary">
+                <span className="text-xs font-extrabold text-primary">
                   {t("join.stepLabel", { n: 3 })}
                 </span>
                 <h3 className="mt-2 text-base font-bold">{t("join.steps.three.title")}</h3>
@@ -355,9 +351,7 @@ function Landing() {
         </div>
         <section aria-labelledby="home-toolkit-title" className="mt-10 sm:mt-12">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">
-              {t("toolkit.eyebrow")}
-            </p>
+            <p className="text-xs font-bold text-primary">{t("toolkit.eyebrow")}</p>
             <h2 id="home-toolkit-title" className="mt-1 text-2xl sm:text-3xl">
               {t("toolkit.title")}
             </h2>
@@ -387,9 +381,7 @@ function Landing() {
             >
               <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">
-                    {t("proof.eyebrow")}
-                  </p>
+                  <p className="text-xs font-bold text-primary">{t("proof.eyebrow")}</p>
                   <h2 id="proof-demo-title" className="mt-2 text-2xl">
                     {t("proof.title")}
                   </h2>

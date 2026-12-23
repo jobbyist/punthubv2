@@ -8,7 +8,10 @@ import { wrapLines } from "@/lib/punt-ai-extras";
 
 export function ResearchSkeleton() {
   return (
-    <div className="ml-9 space-y-2 border border-border bg-background p-4" aria-hidden="true">
+    <div
+      className="rounded-2xl ml-9 space-y-2 border border-border bg-background p-4"
+      aria-hidden="true"
+    >
       <Skeleton className="h-3 w-1/3" />
       <Skeleton className="h-3 w-full" />
       <Skeleton className="h-3 w-5/6" />
@@ -48,7 +51,7 @@ export function MatchThreads({
           key={match.id}
           type="button"
           onClick={() => onOpen(match)}
-          className="flex shrink-0 items-center gap-2 border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary"
+          className="rounded-2xl flex shrink-0 items-center gap-2 border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary"
         >
           <CalendarClock className="size-3.5 text-primary" aria-hidden="true" />
           {match.home} vs {match.away}
@@ -73,7 +76,7 @@ export function Walkthrough() {
   }, []);
   if (!show) return null;
   return (
-    <section className="border-2 border-ink bg-background p-4 text-sm">
+    <section className="rounded-2xl border-2 border-ink bg-background p-4 text-sm">
       <h3 className="font-display font-extrabold">{t("walkthrough.title")}</h3>
       <ol className="mt-2 list-decimal space-y-1 pl-5 leading-relaxed">
         <li>{t("walkthrough.ask")}</li>
@@ -90,7 +93,7 @@ export function Walkthrough() {
             // Storage can be blocked; it then shows again next time.
           }
         }}
-        className="mt-3 bg-primary px-4 py-2 text-xs font-bold text-primary-foreground"
+        className="rounded-2xl mt-3 bg-primary px-4 py-2 text-xs font-bold text-primary-foreground"
       >
         {t("walkthrough.done")}
       </button>

@@ -1,5 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BadgeCheck, Ban, Gift, Scale, ShieldCheck, Swords, Ticket, Trophy, Wallet, Zap } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  Ban,
+  Gift,
+  Scale,
+  ShieldCheck,
+  Swords,
+  Ticket,
+  Trophy,
+  Wallet,
+  Zap,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -35,8 +47,13 @@ export const Route = createFileRoute("/puntpoints")({
   component: PuntPointsPage,
 });
 
-
-const SPEND_ICONS = { ott: Ticket, credits: Wallet, pro: BadgeCheck, tickets: Trophy, tipster: Gift } as const;
+const SPEND_ICONS = {
+  ott: Ticket,
+  credits: Wallet,
+  pro: BadgeCheck,
+  tickets: Trophy,
+  tipster: Gift,
+} as const;
 const RULE_ICONS = { cash: Ban, sale: Scale, rank: ShieldCheck, duels: Swords } as const;
 
 function PuntPointsPage() {
@@ -46,9 +63,7 @@ function PuntPointsPage() {
 
   const balancePanel = (
     <div className="rounded-2xl bg-card p-5 text-card-foreground shadow-lift sm:p-6">
-      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-        {t("puntpoints.balance.title")}
-      </p>
+      <p className="text-xs font-bold text-muted-foreground">{t("puntpoints.balance.title")}</p>
       {profile ? (
         enabled ? (
           <>
@@ -67,7 +82,9 @@ function PuntPointsPage() {
         )
       ) : (
         <>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("puntpoints.balance.signedOut")}</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            {t("puntpoints.balance.signedOut")}
+          </p>
           <Link
             to="/join"
             className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
@@ -134,14 +151,20 @@ function PuntPointsPage() {
         </p>
       </section>
 
-      <section aria-labelledby="pts-spend" className="mt-10 space-y-4 rounded-2xl bg-surface p-5 sm:p-8">
+      <section
+        aria-labelledby="pts-spend"
+        className="mt-10 space-y-4 rounded-2xl bg-surface p-5 sm:p-8"
+      >
         <div className="flex flex-wrap items-end justify-between gap-3">
           <FeatureSectionHeading
             id="pts-spend"
             eyebrow={t("puntpoints.spend.eyebrow")}
             title={t("puntpoints.spend.title")}
           />
-          <Link to="/rewards" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+          <Link
+            to="/rewards"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+          >
             {t("puntpoints.spend.all")} <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
@@ -150,11 +173,16 @@ function PuntPointsPage() {
             const Icon = SPEND_ICONS[k];
             return (
               <li key={k} className="card-surface p-4">
-                <span className="grid size-9 place-items-center rounded-xl bg-ink text-ink-foreground" aria-hidden="true">
+                <span
+                  className="grid size-9 place-items-center rounded-xl bg-ink text-ink-foreground"
+                  aria-hidden="true"
+                >
                   <Icon className="size-4" />
                 </span>
                 <p className="mt-3 text-sm font-bold">{t(`puntpoints.spend.items.${k}.title`)}</p>
-                <p className="mt-1 text-xs text-muted-foreground">{t(`puntpoints.spend.items.${k}.body`)}</p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {t(`puntpoints.spend.items.${k}.body`)}
+                </p>
               </li>
             );
           })}
@@ -174,7 +202,9 @@ function PuntPointsPage() {
                 <Icon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
                 <div>
                   <p className="text-sm font-bold">{t(`puntpoints.rules.${k}.title`)}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{t(`puntpoints.rules.${k}.body`)}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                    {t(`puntpoints.rules.${k}.body`)}
+                  </p>
                 </div>
               </li>
             );

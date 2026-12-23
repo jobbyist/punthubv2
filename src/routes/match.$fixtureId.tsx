@@ -225,7 +225,7 @@ function Match() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="flex min-w-0 items-center gap-2">
             <CompetitionBadge name={fixture.competition} />
-            <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">
+            <span className="rounded-full bg-primary-soft px-2 py-0.5 text-xs font-bold text-primary">
               {tc(`sport.${fixture.sport}`)}
             </span>
             <PslFlagBadges fixture={fixture} />
@@ -260,9 +260,7 @@ function Match() {
                 {fixture.home_score} – {fixture.away_score}
               </span>
             ) : (
-              <span className="block text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
-                {tc("vs")}
-              </span>
+              <span className="block text-xs font-bold text-muted-foreground">{tc("vs")}</span>
             )}
           </span>
           <span

@@ -104,7 +104,7 @@ function Leaderboards() {
 
       <div className="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[.2em] text-primary">
+          <p className="text-xs font-bold text-primary">
             {t("weekly.kicker", { count: ranked.length })}
           </p>
           <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
@@ -121,7 +121,7 @@ function Leaderboards() {
         />
       </div>
 
-      <div className="mb-6 border border-primary/30 bg-primary-soft p-4">
+      <div className="rounded-2xl mb-6 border border-primary/30 bg-primary-soft p-4">
         <p className="text-sm font-bold">{t("weekly.bonus.title")}</p>
         <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm tnum">
           {WEEKLY_TOP_TIERS.map((tier) => (
@@ -176,7 +176,7 @@ function Leaderboards() {
         {!loading && !failed && (data ?? []).length === 0 && (
           <EmptyState
             art="podium"
-            className="rounded-none border-0 shadow-none"
+            className="rounded-xl border-0 shadow-none"
             title={t("emptyTitle")}
             body={t("empty")}
           />

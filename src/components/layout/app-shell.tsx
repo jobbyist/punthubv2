@@ -98,17 +98,17 @@ function LeftRail() {
             <Icon className="size-[18px] shrink-0 text-muted-foreground transition-transform group-hover:scale-110 group-hover:text-primary" />
             {!collapsed && <span className="flex-1">{t(`side.${key}`)}</span>}
             {!collapsed && key === "npi" && npiIsNew() && (
-              <span className="bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
+              <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-extrabold text-primary-foreground">
                 {t("side.new")}
               </span>
             )}
             {!collapsed && key === "leagues" && miniLeaguesIsNew() && (
-              <span className="bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
+              <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-extrabold text-primary-foreground">
                 {t("side.new")}
               </span>
             )}
             {!collapsed && key === "puntPicks" && puntPicksIsNew() && (
-              <span className="bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
+              <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-extrabold text-primary-foreground">
                 {t("side.new")}
               </span>
             )}
@@ -117,7 +117,7 @@ function LeftRail() {
       </nav>
       {!collapsed && (
         <>
-          <p className="mt-7 px-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="mt-7 px-3 text-xs font-semibold text-muted-foreground">
             {t("side.sports")}
           </p>
           <ul className="mt-2 space-y-0.5">
@@ -139,9 +139,7 @@ function LeftRail() {
                     className="flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                   >
                     <span>{sportName(s.name)}</span>
-                    <span className="text-[10px] font-semibold uppercase tracking-wide">
-                      {tc("badge.comingSoon")}
-                    </span>
+                    <span className="text-xs font-semibold">{tc("badge.comingSoon")}</span>
                   </Link>
                 )}
               </li>
@@ -223,7 +221,7 @@ export function RightRail() {
                     <p className="truncate text-sm">{e.home}</p>
                     <p className="truncate text-sm">{e.away}</p>
                   </div>
-                  <span className="bg-muted px-2 py-0.5 text-[10px] font-semibold uppercase text-muted-foreground">
+                  <span className="bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">
                     {t("side.inPlay")}
                   </span>
                 </Link>
@@ -257,39 +255,23 @@ export function PageHeading({
   if (!art) {
     return (
       <div className="mb-8 puntr-rise">
-        {eyebrow && (
-          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
-            {eyebrow}
-          </p>
-        )}
-        <h1 className="text-3xl sm:text-[34px]">{title}</h1>
-        <span className="puntr-grow-x mt-3 block h-1 w-14 rounded-full bg-primary" />
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">{subtitle}</p>
+        {eyebrow && <p className="mb-2 text-sm font-semibold text-primary">{eyebrow}</p>}
+        <h1 className="text-[36px] leading-[1.02] sm:text-[52px]">{title}</h1>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">{subtitle}</p>
       </div>
     );
   }
   return (
-    <div className="relative isolate mb-8 overflow-hidden rounded-2xl border border-border bg-surface">
-      <div
-        className="dot-grid absolute inset-0 -z-10 opacity-70"
-        style={{
-          maskImage: "linear-gradient(100deg, transparent 20%, black 85%)",
-          WebkitMaskImage: "linear-gradient(100deg, transparent 20%, black 85%)",
-        }}
-        aria-hidden="true"
-      />
-      <div className="flex items-center gap-4 p-5 sm:gap-8 sm:p-7">
+    <div className="relative isolate mb-6">
+      <div className="flex items-center gap-4 py-1 sm:gap-8">
         <div className="min-w-0 flex-1 puntr-rise">
-          {eyebrow && (
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
-              {eyebrow}
-            </p>
-          )}
-          <h1 className="pr-24 text-[28px] leading-tight min-[480px]:pr-0 sm:text-[34px]">
+          {eyebrow && <p className="mb-2 text-sm font-semibold text-primary">{eyebrow}</p>}
+          <h1 className="pr-24 text-[36px] leading-[1.02] min-[480px]:pr-0 sm:text-[52px]">
             {title}
           </h1>
-          <span className="puntr-grow-x mt-3 block h-1 w-14 rounded-full bg-primary" />
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">{subtitle}</p>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
+            {subtitle}
+          </p>
         </div>
         <PageArt
           kind={art}

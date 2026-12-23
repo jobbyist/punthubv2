@@ -53,7 +53,7 @@ export function AskPuntAi({ match, onAsk }: { match: PuntAiMatch; onAsk: () => v
             type="submit"
             aria-label={t("send")}
             disabled={!question.trim()}
-            className="grid size-9 shrink-0 place-items-center bg-primary text-primary-foreground disabled:opacity-40"
+            className="rounded-xl grid size-9 shrink-0 place-items-center bg-primary text-primary-foreground disabled:opacity-40"
           >
             <ArrowUp className="size-4" />
           </button>

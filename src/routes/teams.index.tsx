@@ -169,7 +169,7 @@ function TeamsDirectory() {
 
       <header className="relative isolate -mx-4 overflow-hidden border-b border-border px-4 pb-8 pt-4 sm:-mx-6 sm:px-6">
         <HeroBackdrop variant="grid" />
-        <p className="inline-flex items-center gap-2 border border-primary/30 bg-primary-soft px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary">
+        <p className="rounded-full inline-flex items-center gap-2 border border-primary/30 bg-primary-soft px-3 py-1 text-xs font-bold text-primary">
           <Users className="size-3.5" aria-hidden="true" />
           {t("eyebrow")}
         </p>
@@ -301,7 +301,7 @@ function TeamsDirectory() {
             });
         }}
       >
-        <DialogContent className="max-h-[92dvh] overflow-y-auto p-5 max-sm:bottom-0 max-sm:top-auto max-sm:max-w-full max-sm:translate-y-0 max-sm:rounded-none max-sm:border-x-0 max-sm:border-b-0 sm:max-w-lg">
+        <DialogContent className="max-h-[92dvh] overflow-y-auto p-5 max-sm:bottom-0 max-sm:top-auto max-sm:max-w-full max-sm:translate-y-0 max-sm:rounded-xl max-sm:border-x-0 max-sm:border-b-0 sm:max-w-lg">
           {selected && (
             <>
               <DialogTitle className="sr-only">{selected.name}</DialogTitle>

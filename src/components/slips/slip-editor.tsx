@@ -32,7 +32,7 @@ import { cn } from "@/lib/utils";
 
 const MARKETS: SlipMarket[] = ["1X2", "OU25", "BTTS", "DC"];
 const FIELD =
-  "h-10 w-full border border-input bg-background px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring";
+  "rounded-2xl h-10 w-full border border-input bg-background px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring";
 
 const emptyLeg = (): SlipLegDraft => ({
   home: "",
@@ -228,7 +228,7 @@ export function SlipEditor({
               key={key}
               type="button"
               onClick={go}
-              className="flex flex-col items-start gap-2 border border-border bg-card p-4 text-left transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-ring"
+              className="rounded-2xl flex flex-col items-start gap-2 border border-border bg-card p-4 text-left transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-ring"
             >
               <Icon className="size-5 text-primary" aria-hidden />
               <span className="font-semibold">{t(`source.${key}`)}</span>
@@ -268,7 +268,7 @@ export function SlipEditor({
   if (step === "photo") {
     return (
       <section className="space-y-4">
-        <p className="flex gap-2 border border-border bg-muted p-3 text-sm">
+        <p className="rounded-2xl flex gap-2 border border-border bg-muted p-3 text-sm">
           <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
           {t("photo.privacy")}
         </p>

@@ -121,7 +121,7 @@ export function BuilderPrompt({
           ref={card}
           className={cn("card-surface flex items-start gap-3 border-primary/40 p-4", className)}
         >
-          <span className="grid size-10 shrink-0 place-items-center bg-primary text-primary-foreground">
+          <span className="rounded-xl grid size-10 shrink-0 place-items-center bg-primary text-primary-foreground">
             <ListChecks className="size-5" aria-hidden />
           </span>
           <div className="min-w-0 flex-1">
