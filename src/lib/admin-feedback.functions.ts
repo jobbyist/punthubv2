@@ -355,17 +355,15 @@ export const adminUpdateFeedback = createServerFn({ method: "POST" })
         console.error("feedback user notification failed", e);
       }
     }
-    await db
-      .from("admin_actions")
-      .insert({
-        action: "feedback_updated",
-        target: data.id,
-        detail: {
-          status: data.status ?? before.status,
-          priority: data.priority ?? before.priority,
-          notify_user: data.notifyUser,
-        },
-      });
+    await db.from("admin_actions").insert({
+      action: "feedback_updated",
+      target: data.id,
+      detail: {
+        status: data.status ?? before.status,
+        priority: data.priority ?? before.priority,
+        notify_user: data.notifyUser,
+      },
+    });
     return { ok: true as const };
   });
 
@@ -418,16 +416,14 @@ export const adminUpdateFeedbackRoadmap = createServerFn({ method: "POST" })
       .select("submission_id")
       .single();
     if (error) throw error;
-    await db
-      .from("feedback_updates")
-      .insert({
-        submission_id: row.submission_id,
-        actor_id: (context as Ctx).userId,
-        event_type: "roadmap_updated",
-        new_value: data.status ?? "roadmap item updated",
-        public_message: data.publicUpdate ?? null,
-        notify_user: false,
-      });
+    await db.from("feedback_updates").insert({
+      submission_id: row.submission_id,
+      actor_id: (context as Ctx).userId,
+      event_type: "roadmap_updated",
+      new_value: data.status ?? "roadmap item updated",
+      public_message: data.publicUpdate ?? null,
+      notify_user: false,
+    });
     await db
       .from("admin_actions")
       .insert({ action: "feedback_roadmap_updated", target: data.id, detail: patch });

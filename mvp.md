@@ -1,6 +1,6 @@
 # Puntr MVP — Launch Scope & Change Log
 
-Last updated: 23 December 2026
+Last updated: 24 December 2026
 
 ## Pre-launch release priorities
 
@@ -1021,7 +1021,7 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - Partner strip: logo images were checked one by one and the labels match the pictures (only the stored file names looked swapped). The strip now shows only technology Puntr uses today (Supabase, Vercel, Parallel, Gemini), never a bookmaker, and no "Logo n" placeholders. Anthropic, OpenAI, OpenRouter, Cloudflare and ElevenLabs are off the About placement until the owner confirms they are live; the footer placement is untouched. Heading shortened to "Built on a world-class foundation".
 - "Coming next" reads from `src/lib/roadmap.ts` (`src/lib/about-page.ts`). The roadmap now follows the owner schedule: basketball and rugby week 2, horse racing week 4, combat sports weeks 6 to 8, cricket week 10, tennis week 12; athletics removed (sports pages, sitemap, sidebar, mobile list, Terms section 4).
 - Founding wording: Practice Mode card and its "Founding Members" tag removed from the About list; no prospect-facing Founding copy remains on the page (test added).
-- Layers list now includes PUNT AI, tools (Betting Slip Converter), credits and, only once switched on, PuntPicks.
+- Layers list now includes PUNT AI, tools (Betslip Converter), credits and, only once switched on, PuntPicks.
 - Duplicate badge text ("Puntr ProPuntr Pro") fixed, hero heading reads with a space, page and share titles aligned ("Sports intelligence, on the record").
 - Faded "Puntr is live" section: `overflow-hidden` on the page root made it the scroll container for the scroll-reveal timeline, so the reveal never completed. Now `overflow-x-clip`. The PUNT AI tab no longer shows on `/about`.
 - Legal: Terms section 4 sports list (EN and AF), terms notice version `2026-12-13-sports-list`, `docs/legal-changelog.md`. No release comms (owner decision).
@@ -1244,3 +1244,11 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] Club Brugge v Charleroi (was Cercle Brugge), Standard Liege v Union St.-Gilloise added, seven kick-offs moved one hour later. Migration `20261224020000_fix_belgian_round_16.sql`. No member picks affected.
 - [ ] Check January kick-off times for La Liga, Serie A and Ligue 1, and fix the time zone reading in the fixture import.
 - Release comms: none.
+
+### 24 December 2026: Betslip Builder upgrade, Betslip Converter rename
+
+| Task | Status | Notes |
+|---|---|---|
+| Betting Slip Converter renamed Betslip Converter everywhere | Done | English and Afrikaans copy, search, tools, tour, menus |
+| Logos and landing pages | Done | `/betslip-builder` and `/betslip-converter`, own logo and own motion graphic each, in the sitemap, menu and search |
+| Betslip Builder upgrade | Done | Odds on every pick, day and league filters, combined odds and chance, slip kept on the device, save privately or lock as picks, new PUNT AI read layout |

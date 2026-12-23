@@ -94,7 +94,12 @@ export const adminDeleteProjectRule = createServerFn({ method: "POST" })
   .handler(async ({ context, data }): Promise<{ ok: true } | Fail> => {
     const db = await adminDb(context as Ctx);
     if (!db) return FORBIDDEN;
-    const { data: gone, error } = await db.from("project_rules").delete().eq("id", data.id).select("title").single();
+    const { data: gone, error } = await db
+      .from("project_rules")
+      .delete()
+      .eq("id", data.id)
+      .select("title")
+      .single();
     if (error) return { ok: false, message: error.message };
     await db.from("admin_audit_log").insert({
       actor_id: (context as Ctx).userId,

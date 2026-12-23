@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { PROFILE_SECTIONS } from "@/lib/profile-nav";
 
-
 /** Sticky jump links under the site header. Scrolls sideways on the narrowest phones; no JavaScript state. */
 export function ProfileNav() {
   const { t } = useTranslation("account");

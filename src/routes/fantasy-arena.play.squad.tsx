@@ -29,7 +29,13 @@ import {
   type ArenaMarket,
   type ArenaPlayer,
 } from "@/lib/fantasy-arena";
-import { addProblem, ARENA_POSITIONS, SQUAD_BUDGET, squadProblem, type ArenaPosition } from "@/lib/fantasy-rules";
+import {
+  addProblem,
+  ARENA_POSITIONS,
+  SQUAD_BUDGET,
+  squadProblem,
+  type ArenaPosition,
+} from "@/lib/fantasy-rules";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/fantasy-arena/play/squad")({ component: SquadPage });
@@ -55,7 +61,10 @@ function surprise(all: ArenaPlayer[]): Spots {
     for (const p of shuffled) if (picked.length < 5 && !addProblem(picked, p)) picked.push(p);
     const cost = picked.reduce((s, p) => s + p.price, 0);
     if (picked.length === 5 && cost >= 90 && !squadProblem(picked, picked[0]!.slug))
-      return [...picked.filter((p) => p.position !== "GK"), picked.find((p) => p.position === "GK")!];
+      return [
+        ...picked.filter((p) => p.position !== "GK"),
+        picked.find((p) => p.position === "GK")!,
+      ];
   }
   return [null, null, null, null, null];
 }
@@ -70,7 +79,10 @@ function Builder({ home, market }: { home: ArenaHome; market: ArenaMarket }) {
   const [position, setPosition] = useState<ArenaPosition | "all">("all");
   const [club, setClub] = useState("all");
   const [saving, setSaving] = useState(false);
-  const saved = useRef({ players: [...(home.squad?.players ?? [])].sort().join(), captain: home.squad?.captain ?? null });
+  const saved = useRef({
+    players: [...(home.squad?.players ?? [])].sort().join(),
+    captain: home.squad?.captain ?? null,
+  });
   const list = useRef<HTMLDivElement>(null);
 
   const squad = inSquad(spots);
@@ -78,14 +90,19 @@ function Builder({ home, market }: { home: ArenaHome; market: ArenaMarket }) {
   const problem = squadProblem(squad, captain);
   const dirty =
     squad.length > 0 &&
-    (squad.map((p) => p.slug).sort().join() !== saved.current.players || captain !== saved.current.captain);
+    (squad
+      .map((p) => p.slug)
+      .sort()
+      .join() !== saved.current.players ||
+      captain !== saved.current.captain);
   useBlocker({
     shouldBlockFn: () => dirty && !saving && !window.confirm(t("builder.leave")),
     enableBeforeUnload: () => dirty && !saving,
   });
 
   function add(p: ArenaPlayer) {
-    const spot = p.position === "GK" ? KEEPER_SPOT : spots.findIndex((s, i) => !s && i !== KEEPER_SPOT);
+    const spot =
+      p.position === "GK" ? KEEPER_SPOT : spots.findIndex((s, i) => !s && i !== KEEPER_SPOT);
     if (spot < 0) return;
     setSpots((s) => s.map((x, i) => (i === spot ? p : x)));
     if (!captain && p.position !== "GK") setCaptain(p.slug);
@@ -108,8 +125,17 @@ function Builder({ home, market }: { home: ArenaHome; market: ArenaMarket }) {
   async function save() {
     setSaving(true);
     try {
-      await arenaRpc("fantasy_save_squad", { p_players: squad.map((p) => p.slug), p_captain: captain });
-      saved.current = { players: squad.map((p) => p.slug).sort().join(), captain };
+      await arenaRpc("fantasy_save_squad", {
+        p_players: squad.map((p) => p.slug),
+        p_captain: captain,
+      });
+      saved.current = {
+        players: squad
+          .map((p) => p.slug)
+          .sort()
+          .join(),
+        captain,
+      };
       toast.success(t("builder.saved"));
       await navigate({ to: "/fantasy-arena/play", ignoreBlocker: true });
     } catch (e) {
@@ -130,14 +156,24 @@ function Builder({ home, market }: { home: ArenaHome; market: ArenaMarket }) {
         <div className="flex items-end justify-between gap-3">
           <div>
             <p className="text-sm text-muted-foreground">
-              {home.next ? t("builder.for", { number: home.next.number, when: when(home.next.locks_at) }) : null}
+              {home.next
+                ? t("builder.for", { number: home.next.number, when: when(home.next.locks_at) })
+                : null}
             </p>
-            <h1 id="builder-title" className="font-display text-[28px] font-black tracking-[-0.03em]">
+            <h1
+              id="builder-title"
+              className="font-display text-[28px] font-black tracking-[-0.03em]"
+            >
               {t("builder.title")}
             </h1>
           </div>
           <p className="text-right leading-none" aria-live="polite">
-            <span className={cn("block font-display text-4xl font-black tracking-tight tnum", spent > SQUAD_BUDGET ? "text-destructive" : "text-primary")}>
+            <span
+              className={cn(
+                "block font-display text-4xl font-black tracking-tight tnum",
+                spent > SQUAD_BUDGET ? "text-destructive" : "text-primary",
+              )}
+            >
               {SQUAD_BUDGET - spent}
             </span>
             <span className="text-[13px] text-muted-foreground">{t("builder.left")}</span>
@@ -171,21 +207,38 @@ function Builder({ home, market }: { home: ArenaHome; market: ArenaMarket }) {
               <span className="text-muted-foreground">{t("builder.tapCaptain")}</span>
             </>
           ) : (
-            <span className="text-muted-foreground">{t(squad.length ? "builder.needCaptain" : "builder.tapPlus")}</span>
+            <span className="text-muted-foreground">
+              {t(squad.length ? "builder.needCaptain" : "builder.tapPlus")}
+            </span>
           )}
         </p>
         <div className="flex gap-2">
-          <button type="button" className={cn(bigButton, "flex-1")} disabled={Boolean(problem) || saving || !dirty} onClick={() => void save()}>
-            {saving ? t("builder.saving") : !dirty && !problem ? t("builder.isSaved") : t("builder.save")}
+          <button
+            type="button"
+            className={cn(bigButton, "flex-1")}
+            disabled={Boolean(problem) || saving || !dirty}
+            onClick={() => void save()}
+          >
+            {saving
+              ? t("builder.saving")
+              : !dirty && !problem
+                ? t("builder.isSaved")
+                : t("builder.save")}
           </button>
           <button type="button" className={cn(quietButton, "min-h-[52px]")} onClick={fill}>
             <Shuffle className="size-4" aria-hidden /> {t("builder.surprise")}
           </button>
         </div>
-        {problem && squad.length > 0 && <p className="text-center text-sm text-muted-foreground">{t(`problem.${problem}`)}</p>}
+        {problem && squad.length > 0 && (
+          <p className="text-center text-sm text-muted-foreground">{t(`problem.${problem}`)}</p>
+        )}
       </section>
 
-      <section ref={list} className={cn(panel, "scroll-mt-24 space-y-4")} aria-labelledby="builder-list">
+      <section
+        ref={list}
+        className={cn(panel, "scroll-mt-24 space-y-4")}
+        aria-labelledby="builder-list"
+      >
         <h2 id="builder-list" className="font-display text-xl font-extrabold tracking-tight">
           {t(keepersOnly ? "builder.pickKeeper" : "builder.pick")}
         </h2>
@@ -196,7 +249,10 @@ function Builder({ home, market }: { home: ArenaHome; market: ArenaMarket }) {
               type="button"
               aria-pressed={position === x}
               onClick={() => setPosition(x)}
-              className={cn("min-h-11 rounded-full px-4 text-sm font-semibold", position === x ? "bg-primary text-primary-foreground" : "bg-muted")}
+              className={cn(
+                "min-h-11 rounded-full px-4 text-sm font-semibold",
+                position === x ? "bg-primary text-primary-foreground" : "bg-muted",
+              )}
             >
               {t(`position.${x}`)}
             </button>
@@ -231,7 +287,11 @@ function Builder({ home, market }: { home: ArenaHome; market: ArenaMarket }) {
                     <Crest club={c} className="h-5" /> {t(`position.${p.position}`)}
                     {p.average !== null && <> · {t("builder.average", { points: p.average })}</>}
                   </span>
-                  {why && squad.length > 0 && <span className="block text-xs text-[var(--arena-gold)]">{t(`cannot.${why}`)}</span>}
+                  {why && squad.length > 0 && (
+                    <span className="block text-xs text-[var(--arena-gold)]">
+                      {t(`cannot.${why}`)}
+                    </span>
+                  )}
                 </span>
                 <span className="font-display text-lg font-black tnum">{p.price}</span>
                 <button
@@ -245,7 +305,11 @@ function Builder({ home, market }: { home: ArenaHome; market: ArenaMarket }) {
                     picked ? "bg-primary text-primary-foreground" : "bg-muted",
                   )}
                 >
-                  {picked ? <Check className="size-5" aria-hidden /> : <Plus className="size-5" aria-hidden />}
+                  {picked ? (
+                    <Check className="size-5" aria-hidden />
+                  ) : (
+                    <Plus className="size-5" aria-hidden />
+                  )}
                 </button>
               </li>
             );

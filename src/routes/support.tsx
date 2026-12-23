@@ -60,7 +60,17 @@ function Support() {
   return (
     <AppShell>
       <PageHeading art="chat" title={t("title")} subtitle={t("subtitle")} />
-      <div className="card-surface mb-5 flex flex-wrap items-center justify-between gap-3 p-4"><div><p className="text-sm font-semibold">Check platform availability</p><p className="text-xs text-muted-foreground">See live service status and planned maintenance before reporting a technical issue.</p></div><Link to="/status" className="text-sm font-semibold text-primary hover:underline">System Status →</Link></div>
+      <div className="card-surface mb-5 flex flex-wrap items-center justify-between gap-3 p-4">
+        <div>
+          <p className="text-sm font-semibold">Check platform availability</p>
+          <p className="text-xs text-muted-foreground">
+            See live service status and planned maintenance before reporting a technical issue.
+          </p>
+        </div>
+        <Link to="/status" className="text-sm font-semibold text-primary hover:underline">
+          System Status →
+        </Link>
+      </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="card-surface p-5 text-center">

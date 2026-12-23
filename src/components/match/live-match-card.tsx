@@ -67,7 +67,15 @@ export function LiveMatchCard({
         competition={fixture.competition}
         status={fixture.status === "live" ? "live" : "upcoming"}
         vsLabel={t("vs")}
-        pill={<KickoffPill kickoff={fixture.kickoff_at} status={fixture.status} fixtureId={fixture.id} home={fixture.home} away={fixture.away} />}
+        pill={
+          <KickoffPill
+            kickoff={fixture.kickoff_at}
+            status={fixture.status}
+            fixtureId={fixture.id}
+            home={fixture.home}
+            away={fixture.away}
+          />
+        }
         form={{
           home: forms[fixture.home]?.entries ?? null,
           away: forms[fixture.away]?.entries ?? null,

@@ -44,8 +44,16 @@ export function stepsStrip(): string {
 
 const COMMUNITY = [
   ["forum", "Sports discussions", "Talk football with the community in the forum."],
-  ["duels", "Head-to-head duels", "Challenge another member on a match and let the result settle it."],
-  ["tipster-support", "Tipster Support", "Win 10 in a row (5 with Puntr Pro) and verify your ID to unlock it, or back a proven tipster with PuntPoints. Points, not cash."],
+  [
+    "duels",
+    "Head-to-head duels",
+    "Challenge another member on a match and let the result settle it.",
+  ],
+  [
+    "tipster-support",
+    "Tipster Support",
+    "Win 10 in a row (5 with Puntr Pro) and verify your ID to unlock it, or back a proven tipster with PuntPoints. Points, not cash.",
+  ],
 ] as const;
 
 const communityUrl = (path: string) =>

@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "Betting slips: record, share and track your picks | Puntr",
-    "description": "Add a betting slip by typing it, pasting it or uploading a photo. Review it, then publish its legs as time-stamped Puntr picks."
+    "title": "Betslips: record, share and track your picks | Puntr",
+    "description": "Add a betslip by typing it, pasting it or uploading a photo. Review it, then publish its legs as time-stamped Puntr picks."
   },
-  "title": "Betting slips",
-  "subtitle": "Record a slip you placed with a bookmaker. Check every detail, then publish its legs as time-stamped picks on your record.",
+  "title": "Betslips",
+  "subtitle": "Record a slip you placed with a bookmaker. Review every detail, then publish its legs as time-stamped picks that count on your record.",
   "tabs": {
     "label": "Slips",
     "community": "Community",
@@ -158,7 +158,7 @@
   },
   "creditsUsed": "{{count}} credits used for this AI read.",
   "builder": {
-    "open": "Build a slip",
+    "open": "Open the Betslip Builder",
     "title": "Betslip Builder",
     "lead": "Pick up to 10 football matches and get a PUNT AI read of the whole slip and each pick. Puntr never places bets.",
     "loading": "Loading fixtures…",
@@ -177,7 +177,8 @@
     "confidence": {
       "low": "Low evidence support",
       "medium": "Medium evidence support",
-      "high": "High evidence support"
+      "high": "High evidence support",
+      "ask": "How confident are you, 1 to 5?"
     },
     "errors": {
       "not_released": "The Betslip Builder opens on 7 December.",
@@ -189,7 +190,51 @@
       "monthly_limit": "You have used your 30 Puntr Pro analyses for the last 30 days.",
       "match_started": "A match on your slip has started or changed. Remove it and try again.",
       "unavailable": "We couldn't complete the analysis. Nothing was used. Try again later."
-    }
+    },
+    "boardTitle": "Choose your matches",
+    "markets": "Market",
+    "days": "Day",
+    "allDays": "All days",
+    "leagues": "League",
+    "allLeagues": "All leagues",
+    "draw": "Draw",
+    "noMatch": "No matches for that day and league. Try another.",
+    "more": "Show more matches",
+    "yourSlip": "Your slip",
+    "empty": "Tap a pick on any match to start.",
+    "clear": "Clear slip",
+    "combined": "Combined odds",
+    "chance": "Chance they all come off",
+    "chanceHint": "Every pick has to come off. Each match you add makes that less likely.",
+    "noPrice": "No odds yet",
+    "partial": "Combined odds show once every pick has odds.",
+    "view": "View slip",
+    "full": "A slip holds up to {{max}} matches. Remove one to add another.",
+    "save": "Save to my betslips",
+    "saved": "Saved to My betslips. Only you can see it.",
+    "lock": "Lock as my picks",
+    "lockTitle": "Lock these as picks",
+    "lockBody": "Each match becomes its own time-stamped pick on your record. Picks can't be changed or deleted.",
+    "lockGo_one": "Lock {{count}} pick",
+    "lockGo_other": "Lock {{count}} picks",
+    "lockNeedsOdds": "A pick without odds can't be locked. You can still save the slip.",
+    "join": "Join free to save this slip",
+    "joinHint": "Your slip stays on this device while you sign up.",
+    "analyseCost": "{{cost}} credits, or part of Puntr Pro",
+    "costMore": "How credits and data work",
+    "back": "Back",
+    "lockedDone_one": "{{count}} pick locked on your record.",
+    "lockedDone_other": "{{count}} picks locked on your record.",
+    "dc": {
+      "orDraw": "{{team}} or draw",
+      "either": "Either team wins"
+    },
+    "goals": {
+      "over": "Over 2.5 goals",
+      "under": "Under 2.5 goals"
+    },
+    "yourPick": "Your pick: {{pick}}",
+    "fullPage": "Open the full builder"
   },
   "prompt": {
     "dismiss": "Hide for today",
@@ -218,6 +263,112 @@
       "credits_one": "You have {{count}} credit. An analysis uses {{cost}}.",
       "credits_other": "You have {{count}} credits. An analysis uses {{cost}}.",
       "general": "An analysis uses {{cost}} credits or your Puntr Pro allowance. 18+."
+    }
+  },
+  "odds": {
+    "polymarket": "Odds from Polymarket",
+    "puntr": "Puntr's odds",
+    "note": "Odds from Polymarket where it covers the match, and Puntr's own everywhere else. For information only: your bookmaker's odds will differ. 18+."
+  },
+  "builderPage": {
+    "metaTitle": "Betslip Builder: build and check a football slip | Puntr",
+    "metaDesc": "Build a football betslip from upcoming matches, see odds and chances for every pick, and get a PUNT AI read before you decide. Puntr never places bets. 18+.",
+    "title": "See your whole slip before you decide",
+    "lead": "Pick from upcoming football matches, see how the picks add up, and let PUNT AI check each one against public sources.",
+    "start": "Start building",
+    "how": "How it works",
+    "f1v": "10",
+    "f1": "matches on a slip",
+    "f2v": "4",
+    "f2": "markets per match",
+    "f3v": "Free",
+    "f3": "to build and save",
+    "faqTitle": "Good to know",
+    "other": "Already have a slip?",
+    "otherBody": "The Betslip Converter turns a photo, pasted text or typed slip into tracked picks.",
+    "otherCta": "Open the Betslip Converter",
+    "steps": {
+      "1": {
+        "title": "Pick your matches",
+        "body": "Filter by day and league, then tap a result, goals or double chance."
+      },
+      "2": {
+        "title": "See how it adds up",
+        "body": "Combined odds and the chance that every pick comes off, updated as you tap."
+      },
+      "3": {
+        "title": "Check it, then choose",
+        "body": "Get a PUNT AI read, save the slip, or lock your picks on your record."
+      }
+    },
+    "faq": {
+      "1": {
+        "q": "Does Puntr place my bet?",
+        "a": "No. Puntr never places bets or takes stakes. The slip is for planning, and for building a record of your picks."
+      },
+      "2": {
+        "q": "Where do the odds come from?",
+        "a": "Polymarket, where it covers the match. Everywhere else you see Puntr's own odds, worked out from past results. Your bookmaker's odds will be different."
+      },
+      "3": {
+        "q": "What does it cost?",
+        "a": "Building, saving and locking picks is free. A PUNT AI read uses {{cost}} credits, or your Puntr Pro allowance. Nothing is used if the read fails."
+      },
+      "4": {
+        "q": "Do more picks make a better slip?",
+        "a": "No. Every pick has to come off, so each match you add makes the whole slip less likely. The builder shows you by how much."
+      }
+    }
+  },
+  "converterPage": {
+    "metaTitle": "Betslip Converter: turn a bookmaker slip into tracked picks | Puntr",
+    "metaDesc": "Add a football betslip by photo, pasted text or typing. Check it, then publish its legs as time-stamped Puntr picks. Your picks can keep the slip's own odds. 18+.",
+    "title": "Turn any slip into tracked picks",
+    "lead": "Snap it, paste it or type it. Check the details, then add the picks to your Puntr record.",
+    "start": "Add a slip",
+    "mine": "My betslips",
+    "how": "How it works",
+    "f1v": "3",
+    "f1": "ways to add a slip",
+    "f2v": "Private",
+    "f2": "photos never go to an AI service",
+    "f3v": "Free",
+    "f3": "to type a slip in",
+    "faqTitle": "Good to know",
+    "other": "Starting from scratch?",
+    "otherBody": "The Betslip Builder helps you put a slip together, with odds and a PUNT AI read.",
+    "otherCta": "Open the Betslip Builder",
+    "steps": {
+      "1": {
+        "title": "Add your slip",
+        "body": "Take a photo, paste the text from your bookmaker, or type it in."
+      },
+      "2": {
+        "title": "Check the details",
+        "body": "Fix anything that was read wrongly. You're always in control."
+      },
+      "3": {
+        "title": "Track every pick",
+        "body": "Football legs on Puntr matches become time-stamped picks. A photo can keep the slip's own odds. Other legs stay on the slip."
+      }
+    },
+    "faq": {
+      "1": {
+        "q": "Is my photo safe?",
+        "a": "Your photo is read on Puntr's own server, never by an AI service, and that copy is deleted straight away. If you save the slip, a private copy is kept for 30 days. Cover your account name, balance and ID first."
+      },
+      "2": {
+        "q": "Which bookmakers work?",
+        "a": "Any slip with readable text. If something can't be read, you can type it in."
+      },
+      "3": {
+        "q": "What does it cost?",
+        "a": "Typing a slip in is free. An AI read of a pasted or photographed slip uses {{cost}} credits, or your Puntr Pro allowance."
+      },
+      "4": {
+        "q": "Can other people see my stake?",
+        "a": "Only if you choose to show it. Your bookmaker is never shown to anyone else."
+      }
     }
   }
 }

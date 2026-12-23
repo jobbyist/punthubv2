@@ -35,7 +35,8 @@ function text(value: unknown): string | null {
 }
 
 function number(value: unknown): number | null {
-  const parsed = typeof value === "number" ? value : typeof value === "string" ? Number(value) : NaN;
+  const parsed =
+    typeof value === "number" ? value : typeof value === "string" ? Number(value) : NaN;
   return Number.isFinite(parsed) ? parsed : null;
 }
 
@@ -57,7 +58,8 @@ async function startRun(): Promise<string> {
     .insert({ model_version: MATCH_MODEL_VERSION, status: "running" })
     .select("id")
     .single();
-  if (error || !data) throw new Error(`Unable to start PFIE match-model run: ${error?.message ?? "missing_run"}`);
+  if (error || !data)
+    throw new Error(`Unable to start PFIE match-model run: ${error?.message ?? "missing_run"}`);
   return String(data.id);
 }
 
@@ -67,16 +69,23 @@ async function finishRun(
   metadata: Record<string, unknown>,
   errors: string[],
 ): Promise<void> {
-  const { error } = await db.from("pfie_match_model_runs").update({
-    status,
-    finished_at: new Date().toISOString(),
-    metadata,
-    errors: errors.slice(0, 30).map((item) => item.slice(0, 500)),
-  }).eq("id", id);
+  const { error } = await db
+    .from("pfie_match_model_runs")
+    .update({
+      status,
+      finished_at: new Date().toISOString(),
+      metadata,
+      errors: errors.slice(0, 30).map((item) => item.slice(0, 500)),
+    })
+    .eq("id", id);
   if (error) throw new Error(`Unable to finish PFIE match-model run: ${error.message}`);
 }
 
-async function loadHistory(home: string, away: string, kickoffAt: string): Promise<MatchResultRow[]> {
+async function loadHistory(
+  home: string,
+  away: string,
+  kickoffAt: string,
+): Promise<MatchResultRow[]> {
   const names = quoteList([home, away]);
   const { data, error } = await db
     .from("completed_matches")
@@ -101,19 +110,28 @@ function relevantHistory(rows: MatchResultRow[], home: string, away: string): Ma
   const h = home.trim().toLocaleLowerCase();
   const a = away.trim().toLocaleLowerCase();
   const byId = new Map<string, MatchResultRow>();
-  const homeRows = rows.filter((row) =>
-    row.home.trim().toLocaleLowerCase() === h || row.away.trim().toLocaleLowerCase() === h,
-  ).slice(0, 10);
-  const awayRows = rows.filter((row) =>
-    row.home.trim().toLocaleLowerCase() === a || row.away.trim().toLocaleLowerCase() === a,
-  ).slice(0, 10);
-  const meetings = rows.filter((row) =>
-    (row.home.trim().toLocaleLowerCase() === h && row.away.trim().toLocaleLowerCase() === a) ||
-    (row.home.trim().toLocaleLowerCase() === a && row.away.trim().toLocaleLowerCase() === h),
-  ).slice(0, 5);
+  const homeRows = rows
+    .filter(
+      (row) =>
+        row.home.trim().toLocaleLowerCase() === h || row.away.trim().toLocaleLowerCase() === h,
+    )
+    .slice(0, 10);
+  const awayRows = rows
+    .filter(
+      (row) =>
+        row.home.trim().toLocaleLowerCase() === a || row.away.trim().toLocaleLowerCase() === a,
+    )
+    .slice(0, 10);
+  const meetings = rows
+    .filter(
+      (row) =>
+        (row.home.trim().toLocaleLowerCase() === h && row.away.trim().toLocaleLowerCase() === a) ||
+        (row.home.trim().toLocaleLowerCase() === a && row.away.trim().toLocaleLowerCase() === h),
+    )
+    .slice(0, 5);
   for (const row of [...homeRows, ...awayRows, ...meetings]) byId.set(row.id, row);
-  return [...byId.values()].sort((left, right) =>
-    Date.parse(right.kickoff_at) - Date.parse(left.kickoff_at),
+  return [...byId.values()].sort(
+    (left, right) => Date.parse(right.kickoff_at) - Date.parse(left.kickoff_at),
   );
 }
 
@@ -149,7 +167,8 @@ async function loadWriteup(fixtureId: string): Promise<{
     .eq("language", "en")
     .maybeSingle();
   if (error) throw new Error(`PUNT AI match write-up: ${error.message}`);
-  if (!data || typeof data.answer !== "string" || typeof data.researched_at !== "string") return null;
+  if (!data || typeof data.answer !== "string" || typeof data.researched_at !== "string")
+    return null;
   const age = Date.now() - Date.parse(data.researched_at);
   if (!Number.isFinite(age) || age < -30_000 || age > MAX_RESEARCH_AGE_MS) return null;
   return { answer: data.answer, sources: data.sources, researchedAt: data.researched_at };
@@ -175,7 +194,7 @@ async function loadPreviousResearch(
   const research = data.features["research"];
   return {
     found: true,
-    research: isRecord(research) ? research as unknown as MatchResearch : null,
+    research: isRecord(research) ? (research as unknown as MatchResearch) : null,
   };
 }
 
@@ -203,11 +222,17 @@ async function loadResearch(
   return { research, deferred: false };
 }
 
-function selectionSide(selection: string, home: string, away: string): "home" | "draw" | "away" | null {
+function selectionSide(
+  selection: string,
+  home: string,
+  away: string,
+): "home" | "draw" | "away" | null {
   const value = selection.trim().toLocaleLowerCase();
-  if (["home", "1", "1x2_home"].includes(value) || value === home.trim().toLocaleLowerCase()) return "home";
+  if (["home", "1", "1x2_home"].includes(value) || value === home.trim().toLocaleLowerCase())
+    return "home";
   if (["draw", "x", "tie"].includes(value)) return "draw";
-  if (["away", "2", "1x2_away"].includes(value) || value === away.trim().toLocaleLowerCase()) return "away";
+  if (["away", "2", "1x2_away"].includes(value) || value === away.trim().toLocaleLowerCase())
+    return "away";
   return null;
 }
 
@@ -227,8 +252,17 @@ async function loadPuntPicksResearch(
   const strength = number(data.strength);
   const summary = text(data.summary);
   const age = researchedAt ? Date.now() - Date.parse(researchedAt) : Infinity;
-  if (!researchedAt || !Number.isFinite(age) || age < -30_000 || age > MAX_RESEARCH_AGE_MS ||
-      strength === null || strength < 0 || strength > 100 || !summary) return null;
+  if (
+    !researchedAt ||
+    !Number.isFinite(age) ||
+    age < -30_000 ||
+    age > MAX_RESEARCH_AGE_MS ||
+    strength === null ||
+    strength < 0 ||
+    strength > 100 ||
+    !summary
+  )
+    return null;
 
   const sources = rows(data.sources).flatMap((source) => {
     const url = text(source["url"]);
@@ -264,21 +298,27 @@ async function loadConsentedConsensus(
     .limit(500);
   if (error) throw new Error(`Visible match-pick consensus: ${error.message}`);
   const picks = rows(data).filter((pick) => {
-    const market = String(pick["market"] ?? "").toLocaleLowerCase().replace(/[^a-z0-9]/g, "");
+    const market = String(pick["market"] ?? "")
+      .toLocaleLowerCase()
+      .replace(/[^a-z0-9]/g, "");
     return ["1x2", "matchresult", "matchwinner", "fulltimeresult"].includes(market);
   });
   if (!picks.length) return null;
-  const userIds = [...new Set(picks.map((pick) => text(pick["user_id"])).filter((id): id is string => !!id))];
+  const userIds = [
+    ...new Set(picks.map((pick) => text(pick["user_id"])).filter((id): id is string => !!id)),
+  ];
   if (!userIds.length) return null;
 
   const [consents, profiles] = await Promise.all([
-    db.from("current_consents")
+    db
+      .from("current_consents")
       .select("user_id")
       .eq("purpose", "pfie_learning")
       .eq("granted", true)
       .eq("notice_version", CONSENT_NOTICE_VERSION)
       .in("user_id", userIds),
-    db.from("profiles")
+    db
+      .from("profiles")
       .select("id,is_ai_participant")
       .eq("is_ai_participant", false)
       .in("id", userIds),
@@ -291,7 +331,14 @@ async function loadConsentedConsensus(
   for (const pick of picks) {
     const userId = text(pick["user_id"]);
     const selection = text(pick["selection"]);
-    if (!userId || !selection || !consented.has(userId) || !genuine.has(userId) || latestByUser.has(userId)) continue;
+    if (
+      !userId ||
+      !selection ||
+      !consented.has(userId) ||
+      !genuine.has(userId) ||
+      latestByUser.has(userId)
+    )
+      continue;
     const side = selectionSide(selection, home, away);
     if (side) latestByUser.set(userId, side);
   }
@@ -332,7 +379,12 @@ function evidenceFor(input: {
     evidence.push({
       source_kind: "pfie_standings",
       feature_key: "opponent_strength",
-      observed_at: input.standings.map((row) => row.synced_at).filter(Boolean).sort().at(-1) ?? null,
+      observed_at:
+        input.standings
+          .map((row) => row.synced_at)
+          .filter(Boolean)
+          .sort()
+          .at(-1) ?? null,
       records: input.standings.length,
     });
   }
@@ -381,18 +433,22 @@ async function processFixture(
     loadPuntPicksResearch(id, kickoffAt),
   ]);
   const history = relevantHistory(allHistory, home, away);
-  const homeHistoryCount = history.filter((row) =>
-    row.home.trim().toLocaleLowerCase() === home.trim().toLocaleLowerCase() ||
-    row.away.trim().toLocaleLowerCase() === home.trim().toLocaleLowerCase(),
+  const homeHistoryCount = history.filter(
+    (row) =>
+      row.home.trim().toLocaleLowerCase() === home.trim().toLocaleLowerCase() ||
+      row.away.trim().toLocaleLowerCase() === home.trim().toLocaleLowerCase(),
   ).length;
-  const awayHistoryCount = history.filter((row) =>
-    row.home.trim().toLocaleLowerCase() === away.trim().toLocaleLowerCase() ||
-    row.away.trim().toLocaleLowerCase() === away.trim().toLocaleLowerCase(),
+  const awayHistoryCount = history.filter(
+    (row) =>
+      row.home.trim().toLocaleLowerCase() === away.trim().toLocaleLowerCase() ||
+      row.away.trim().toLocaleLowerCase() === away.trim().toLocaleLowerCase(),
   ).length;
   if (homeHistoryCount < 3 || awayHistoryCount < 3) {
     return { stored: false, reason: "insufficient_verified_history" };
   }
-  const writeupHash = writeup ? hash({ answer: writeup.answer, sources: writeup.sources, researchedAt: writeup.researchedAt }) : null;
+  const writeupHash = writeup
+    ? hash({ answer: writeup.answer, sources: writeup.sources, researchedAt: writeup.researchedAt })
+    : null;
   const researchResult = await loadResearch(fixture, writeup, writeupHash, extractionBudget);
   const research = researchResult.research;
   const persistedWriteupHash = researchResult.deferred ? null : writeupHash;
@@ -405,7 +461,10 @@ async function processFixture(
     kickoffAt,
   };
   const quotes = await getOddsQuotesForFixtures([fixtureRef]).catch((error: unknown) => {
-    console.warn("PFIE match model Polymarket signal unavailable", error instanceof Error ? error.message : "unknown_error");
+    console.warn(
+      "PFIE match model Polymarket signal unavailable",
+      error instanceof Error ? error.message : "unknown_error",
+    );
     return [];
   });
   const modelInput: MatchModelInput = {
@@ -434,28 +493,42 @@ async function processFixture(
   const featureHash = hash(features);
   const { data: featureRow, error: featureError } = await db
     .from("pfie_match_model_features")
-    .upsert({
-      fixture_id: id,
-      model_version: MATCH_MODEL_VERSION,
-      feature_hash: featureHash,
-      writeup_hash: persistedWriteupHash,
-      features,
-      evidence,
-      coverage_score: model.coverage.total,
-      source_observed_at: {
-        writeup: research?.researchedAt ?? null,
-        latest_result: history[0]?.kickoff_at ?? null,
-        standings: standings.map((row) => row.synced_at).filter(Boolean).sort().at(-1) ?? null,
-        market: quotes.map((quote) => quote.sourceTimestamp).sort().at(-1) ?? null,
+    .upsert(
+      {
+        fixture_id: id,
+        model_version: MATCH_MODEL_VERSION,
+        feature_hash: featureHash,
+        writeup_hash: persistedWriteupHash,
+        features,
+        evidence,
+        coverage_score: model.coverage.total,
+        source_observed_at: {
+          writeup: research?.researchedAt ?? null,
+          latest_result: history[0]?.kickoff_at ?? null,
+          standings:
+            standings
+              .map((row) => row.synced_at)
+              .filter(Boolean)
+              .sort()
+              .at(-1) ?? null,
+          market:
+            quotes
+              .map((quote) => quote.sourceTimestamp)
+              .sort()
+              .at(-1) ?? null,
+        },
       },
-    }, { onConflict: "fixture_id,model_version,feature_hash" })
+      { onConflict: "fixture_id,model_version,feature_hash" },
+    )
     .select("id")
     .single();
-  if (featureError || !featureRow) throw new Error(`PFIE match-model feature persistence: ${featureError?.message ?? "missing_feature_row"}`);
+  if (featureError || !featureRow)
+    throw new Error(
+      `PFIE match-model feature persistence: ${featureError?.message ?? "missing_feature_row"}`,
+    );
 
-  const { error: predictionError } = await db
-    .from("pfie_match_model_predictions")
-    .upsert({
+  const { error: predictionError } = await db.from("pfie_match_model_predictions").upsert(
+    {
       fixture_id: id,
       feature_id: featureRow.id,
       model_version: MATCH_MODEL_VERSION,
@@ -470,8 +543,11 @@ async function processFixture(
         generated_at: model.generatedAt,
       },
       predicted_at: model.generatedAt,
-    }, { onConflict: "fixture_id,model_version,feature_id" });
-  if (predictionError) throw new Error(`PFIE match-model prediction persistence: ${predictionError.message}`);
+    },
+    { onConflict: "fixture_id,model_version,feature_id" },
+  );
+  if (predictionError)
+    throw new Error(`PFIE match-model prediction persistence: ${predictionError.message}`);
   return { stored: true };
 }
 
@@ -482,9 +558,16 @@ async function evaluateCompletedPredictions(): Promise<number> {
     .eq("model_version", MATCH_MODEL_VERSION)
     .order("predicted_at", { ascending: false })
     .limit(1_000);
-  if (predictionError) throw new Error(`PFIE model evaluation predictions: ${predictionError.message}`);
+  if (predictionError)
+    throw new Error(`PFIE model evaluation predictions: ${predictionError.message}`);
   const predictions = rows(predictionData);
-  const fixtureIds = [...new Set(predictions.map((prediction) => text(prediction["fixture_id"])).filter((id): id is string => !!id))];
+  const fixtureIds = [
+    ...new Set(
+      predictions
+        .map((prediction) => text(prediction["fixture_id"]))
+        .filter((id): id is string => !!id),
+    ),
+  ];
   if (!fixtureIds.length) return 0;
 
   const { data: resultData, error: resultError } = await db
@@ -498,7 +581,13 @@ async function evaluateCompletedPredictions(): Promise<number> {
   for (const prediction of predictions) {
     const fixtureId = text(prediction["fixture_id"]);
     const verified = fixtureId ? results.get(fixtureId) : null;
-    if (!fixtureId || !verified || number(verified["home_score"]) === null || number(verified["away_score"]) === null) continue;
+    if (
+      !fixtureId ||
+      !verified ||
+      number(verified["home_score"]) === null ||
+      number(verified["away_score"]) === null
+    )
+      continue;
     const probability = isRecord(prediction["probabilities"]) ? prediction["probabilities"] : {};
     const home = number(probability["home"]);
     const draw = number(probability["draw"]);
@@ -513,7 +602,10 @@ async function evaluateCompletedPredictions(): Promise<number> {
       draw: actual === "draw" ? 1 : 0,
       away: actual === "away" ? 1 : 0,
     };
-    const brier = Math.pow(home - target.home, 2) + Math.pow(draw - target.draw, 2) + Math.pow(away - target.away, 2);
+    const brier =
+      Math.pow(home - target.home, 2) +
+      Math.pow(draw - target.draw, 2) +
+      Math.pow(away - target.away, 2);
     const actualProbability = actual === "home" ? home : actual === "draw" ? draw : away;
     const logLoss = -Math.log(Math.max(0.000001, Math.min(1, actualProbability)));
     evaluations.push({
@@ -571,7 +663,9 @@ export async function runPfieMatchModelIngestion(): Promise<Record<string, unkno
         .limit(2_000)
     : { data: [], error: null };
   if (previousError) {
-    await finishRun(runId, "failed", { fixture_count: candidates.length, stored: 0 }, [previousError.message]);
+    await finishRun(runId, "failed", { fixture_count: candidates.length, stored: 0 }, [
+      previousError.message,
+    ]);
     throw previousError;
   }
   const latestByFixture = new Map<string, number>();
@@ -604,7 +698,9 @@ export async function runPfieMatchModelIngestion(): Promise<Record<string, unkno
       if (result.stored) stored += 1;
       else skipped += 1;
     } catch (cause) {
-      errors.push(`${String(fixture["id"])}: ${cause instanceof Error ? cause.message : "unknown_error"}`);
+      errors.push(
+        `${String(fixture["id"])}: ${cause instanceof Error ? cause.message : "unknown_error"}`,
+      );
     }
   }
 
@@ -631,7 +727,8 @@ export async function runPfieMatchModelIngestion(): Promise<Record<string, unkno
       standings: "PFIE league_standings, max age 7 days",
       research: "existing PUNT AI match write-ups only, max age 36 hours, verified source URLs",
       human_consensus: "public match-result picks from opted-in genuine members only; aggregated",
-      puntpicks: "shared research signal with two or more verified source domains; max age 36 hours",
+      puntpicks:
+        "shared research signal with two or more verified source domains; max age 36 hours",
       synthetic_users: "excluded",
       chat_messages: "excluded",
       polymarket: "eligible prediction-market quotes only; separate from bookmaker odds",

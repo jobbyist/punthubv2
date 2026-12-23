@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { createFreshParallelExtract, createParallelResponses, parallelJsonSchema } from "./providers.server";
+import {
+  createFreshParallelExtract,
+  createParallelResponses,
+  parallelJsonSchema,
+} from "./providers.server";
 
 describe("parallelJsonSchema", () => {
   it("converts nullable PFIE fields into JSON Schema type unions while preserving required keys", () => {
@@ -68,7 +72,9 @@ describe("createParallelResponses", () => {
 
 describe("createFreshParallelExtract", () => {
   const page = (text: string) =>
-    new Response(JSON.stringify({ results: [{ full_content: text, excerpts: [] }] }), { status: 200 });
+    new Response(JSON.stringify({ results: [{ full_content: text, excerpts: [] }] }), {
+      status: 200,
+    });
 
   it("asks for a copy at most ten minutes old and refuses cached fallbacks", async () => {
     const bodies: Array<Record<string, unknown>> = [];

@@ -21,7 +21,8 @@ export const Route = createFileRoute("/api/cron/auto-topup")({
         if (denied) return denied;
         const { payfastConfig, chargeAdhoc } = await import("@/lib/payfast.server");
         const cfg = payfastConfig();
-        if (!cfg) return Response.json({ ok: false, error: "payfast_not_configured" }, { status: 503 });
+        if (!cfg)
+          return Response.json({ ok: false, error: "payfast_not_configured" }, { status: 503 });
         const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
         const rpc = db.rpc.bind(db) as unknown as (
           fn: string,

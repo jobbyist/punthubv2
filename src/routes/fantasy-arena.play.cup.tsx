@@ -16,12 +16,21 @@ import {
   useWhen,
 } from "@/components/fantasy-arena/arena-parts";
 import { arenaRpc } from "@/lib/fantasy-access";
-import { arenaErrorKey, readArena, useArena, type CupSide, type CupState, type CupTie } from "@/lib/fantasy-arena";
+import {
+  arenaErrorKey,
+  readArena,
+  useArena,
+  type CupSide,
+  type CupState,
+  type CupTie,
+} from "@/lib/fantasy-arena";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/fantasy-arena/play/cup")({
   validateSearch: (search: Record<string, unknown>): { id?: string } =>
-    typeof search["id"] === "string" && /^[0-9a-f-]{36}$/i.test(search["id"]) ? { id: search["id"] } : {},
+    typeof search["id"] === "string" && /^[0-9a-f-]{36}$/i.test(search["id"])
+      ? { id: search["id"] }
+      : {},
   component: CupPage,
 });
 
@@ -63,7 +72,8 @@ function CupPage() {
       reload();
     } catch (e) {
       toast.error(t(arenaErrorKey(e)));
-      if ((e as { message?: string }).message === "no_squad") void navigate({ to: "/fantasy-arena/play/squad" });
+      if ((e as { message?: string }).message === "no_squad")
+        void navigate({ to: "/fantasy-arena/play/squad" });
     } finally {
       setBusy(false);
     }
@@ -74,7 +84,13 @@ function CupPage() {
     </button>
   );
   if (!cup)
-    return <ArenaMessage title={t("cup.emptyTitle")} body={t("cup.emptyBody", { when: when(data.next_at) })} action={joinButton} />;
+    return (
+      <ArenaMessage
+        title={t("cup.emptyTitle")}
+        body={t("cup.emptyBody", { when: when(data.next_at) })}
+        action={joinButton}
+      />
+    );
 
   const final = cup.ties.find((x) => x.stage === 3);
   const champion = final?.winner ? final[final.winner] : null;
@@ -83,11 +99,30 @@ function CupPage() {
   return (
     <div className="space-y-5">
       {stale && <StaleNote />}
-      <header className={cn(panel, "flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left")}>
-        <img src="/fantasy/cup-kasi-knockout.webp" alt="" width={460} height={380} className="h-auto w-[190px]" />
+      <header
+        className={cn(
+          panel,
+          "flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left",
+        )}
+      >
+        <img
+          src="/fantasy/cup-kasi-knockout.webp"
+          alt=""
+          width={460}
+          height={380}
+          className="h-auto w-[190px]"
+        />
         <div className="space-y-2">
-          {live ? <LiveTag minute={live.minute ?? 0} /> : <p className="text-sm text-muted-foreground">{t(`cup.status.${cup.status}`, { when: when(cup.starts_at) })}</p>}
-          <h1 className="font-display text-[28px] font-black tracking-[-0.03em]">{t("cup.title", { number: cup.number })}</h1>
+          {live ? (
+            <LiveTag minute={live.minute ?? 0} />
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              {t(`cup.status.${cup.status}`, { when: when(cup.starts_at) })}
+            </p>
+          )}
+          <h1 className="font-display text-[28px] font-black tracking-[-0.03em]">
+            {t("cup.title", { number: cup.number })}
+          </h1>
           <p className="max-w-md text-[15px] text-muted-foreground">{t("cup.rules")}</p>
           {cup.status === "open" && !cup.entered && joinButton}
           {cup.status === "open" && cup.entered && (
@@ -107,7 +142,9 @@ function CupPage() {
 
       {cup.status === "open" ? (
         <section className={cn(panel, "space-y-3")}>
-          <h2 className="font-display text-xl font-extrabold">{t("cup.places", { count: cup.entries })}</h2>
+          <h2 className="font-display text-xl font-extrabold">
+            {t("cup.places", { count: cup.entries })}
+          </h2>
           <ul className="flex flex-wrap gap-2">
             {(cup.names ?? []).map((name, i) => (
               <li key={i} className="rounded-full bg-muted px-4 py-2 text-sm font-semibold">
@@ -125,24 +162,37 @@ function CupPage() {
             const info = cup.stages?.find((x) => x.stage === stage);
             const ties = cup.ties.filter((x) => x.stage === stage);
             return (
-              <section key={stage} aria-labelledby={`cup-stage-${stage}`} className="flex flex-col gap-3">
+              <section
+                key={stage}
+                aria-labelledby={`cup-stage-${stage}`}
+                className="flex flex-col gap-3"
+              >
                 <div className="flex items-center justify-between gap-2">
                   <h2 id={`cup-stage-${stage}`} className="font-display text-lg font-extrabold">
                     {t(`cup.stage.${stage}`)}
                   </h2>
                   {info && info.minute !== null ? (
-                    <Link to="/fantasy-arena/play/round/$roundId" params={{ roundId: info.round_id }} className="inline-flex min-h-11 items-center text-sm font-bold text-primary">
+                    <Link
+                      to="/fantasy-arena/play/round/$roundId"
+                      params={{ roundId: info.round_id }}
+                      className="inline-flex min-h-11 items-center text-sm font-bold text-primary"
+                    >
                       {t("cup.matches")}
                     </Link>
                   ) : (
-                    info && <span className="text-sm text-muted-foreground">{when(info.locks_at)}</span>
+                    info && (
+                      <span className="text-sm text-muted-foreground">{when(info.locks_at)}</span>
+                    )
                   )}
                 </div>
                 <ul className="flex flex-1 flex-col justify-around gap-3">
                   {ties.length > 0
                     ? ties.map((tie) => <Tie key={tie.slot} tie={tie} />)
                     : Array.from({ length: 8 / 2 ** stage }, (_, i) => (
-                        <li key={i} className="rounded-3xl border-2 border-dashed border-border p-5 text-center text-sm text-muted-foreground">
+                        <li
+                          key={i}
+                          className="rounded-3xl border-2 border-dashed border-border p-5 text-center text-sm text-muted-foreground"
+                        >
                           {t("cup.waiting")}
                         </li>
                       ))}
@@ -155,7 +205,9 @@ function CupPage() {
 
       {cup.status === "final" && cup.ties.length > 0 && (
         <div className="flex flex-wrap items-center justify-center gap-4 text-center">
-          <p className="text-[15px] text-muted-foreground">{t("cup.nextOne", { when: when(data.next_at) })}</p>
+          <p className="text-[15px] text-muted-foreground">
+            {t("cup.nextOne", { when: when(data.next_at) })}
+          </p>
           {joinButton}
         </div>
       )}
@@ -172,19 +224,42 @@ function Tie({ tie }: { tie: CupTie }) {
   const { t } = useTranslation("fantasy-arena");
   const sideName = useSideName();
   return (
-    <li className={cn("arena-in overflow-hidden rounded-3xl bg-card", (tie.a.me || tie.b.me) && "ring-2 ring-primary")}>
+    <li
+      className={cn(
+        "arena-in overflow-hidden rounded-3xl bg-card",
+        (tie.a.me || tie.b.me) && "ring-2 ring-primary",
+      )}
+    >
       {(["a", "b"] as const).map((k) => {
         const s = tie[k];
         const out = tie.winner !== null && tie.winner !== k;
         return (
-          <div key={k} className={cn("flex min-h-14 items-center gap-3 px-4 py-2", k === "b" && "border-t border-border", out && "opacity-55")}>
+          <div
+            key={k}
+            className={cn(
+              "flex min-h-14 items-center gap-3 px-4 py-2",
+              k === "b" && "border-t border-border",
+              out && "opacity-55",
+            )}
+          >
             <span className="min-w-0 flex-1">
               <span className="block truncate text-[15px] font-semibold">{sideName(s)}</span>
               {(s.me || s.house) && (
-                <span className={cn("block text-xs", s.me ? "font-bold text-primary" : "text-muted-foreground")}>{t(s.me ? "round.you" : "round.house")}</span>
+                <span
+                  className={cn(
+                    "block text-xs",
+                    s.me ? "font-bold text-primary" : "text-muted-foreground",
+                  )}
+                >
+                  {t(s.me ? "round.you" : "round.house")}
+                </span>
               )}
             </span>
-            {tie.winner === k && <span className="text-xs font-bold text-primary">{t(tie.stage === 3 ? "cup.winner" : "cup.through")}</span>}
+            {tie.winner === k && (
+              <span className="text-xs font-bold text-primary">
+                {t(tie.stage === 3 ? "cup.winner" : "cup.through")}
+              </span>
+            )}
             <span className="font-display text-xl font-black tnum">{s.points ?? "-"}</span>
           </div>
         );

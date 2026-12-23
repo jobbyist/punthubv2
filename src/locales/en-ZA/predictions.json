@@ -32,7 +32,7 @@
   },
   "pick": "Make a pick",
   "converter": {
-    "eyebrow": "New: Betslip Converter",
+    "eyebrow": "Betslip Converter",
     "title": "Turn your bookmaker slip into tracked picks",
     "body": "Snap a photo, paste the text or type it in. Puntr reads each leg, you check it, and every eligible leg becomes a pick on your public record, win or lose.",
     "ways": {

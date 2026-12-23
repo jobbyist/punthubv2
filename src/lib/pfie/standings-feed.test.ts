@@ -212,9 +212,16 @@ describe("feed table check against Puntr's verified results", () => {
       row("Hearts", 1, [17, 12, 3, 2, 33, 14, 39]),
       row("Celtic", 2, [17, 11, 2, 4, 36, 18, 35]),
     ];
-    expect(crossCheckFeedTable({ feed, previous, matches: older }).reason).toMatch(/results_disagree_Celtic/);
+    expect(crossCheckFeedTable({ feed, previous, matches: older }).reason).toMatch(
+      /results_disagree_Celtic/,
+    );
     expect(
-      crossCheckFeedTable({ feed, previous, matches: older, previousAt: "2026-12-01T02:00:00+00:00" }),
+      crossCheckFeedTable({
+        feed,
+        previous,
+        matches: older,
+        previousAt: "2026-12-01T02:00:00+00:00",
+      }),
     ).toMatchObject({ ok: true, changed: 2, confirmed: 1, unconfirmed: ["Celtic"] });
   });
 
@@ -223,7 +230,12 @@ describe("feed table check against Puntr's verified results", () => {
       row("Hearts", 1, [17, 11, 4, 2, 32, 14, 37]),
       row("Celtic", 2, [17, 11, 3, 3, 36, 16, 36]),
     ];
-    const check = crossCheckFeedTable({ feed, previous, matches, previousAt: "2026-12-01T02:00:00Z" });
+    const check = crossCheckFeedTable({
+      feed,
+      previous,
+      matches,
+      previousAt: "2026-12-01T02:00:00Z",
+    });
     expect(check.ok).toBe(false);
     expect(check.reason).toMatch(/results_disagree_Hearts/);
   });
@@ -327,7 +339,10 @@ describe("standings job with the feed", () => {
   it("checks a feed-only table as a first table when the last one was read from web pages", async () => {
     // A November table read from pages: Club A's record is ahead of the feed's, so it can't be a baseline.
     const stale = [row("Club A", 1, [18, 13, 0, 5, 26, 5, 39])];
-    const fromPages = makeDeps(scotland([]), stale, { at: "2026-11-18T02:30:00Z", domain: "spfl.co.uk" });
+    const fromPages = makeDeps(scotland([]), stale, {
+      at: "2026-11-18T02:30:00Z",
+      domain: "spfl.co.uk",
+    });
     const pages = await runTablesSync(fromPages.deps as never, {
       job: "standings",
       only: ["scottish-prem"],
@@ -336,7 +351,10 @@ describe("standings job with the feed", () => {
     expect(pages.ran[0]?.ok).toBe(true);
     expect(fromPages.records.at(-1)?.meta["verdict"]).toBe("feed_first_table");
 
-    const fromFeed = makeDeps(scotland([]), stale, { at: "2026-12-18T02:30:00Z", domain: "espn.com" });
+    const fromFeed = makeDeps(scotland([]), stale, {
+      at: "2026-12-18T02:30:00Z",
+      domain: "espn.com",
+    });
     const feed = await runTablesSync(fromFeed.deps as never, {
       job: "standings",
       only: ["scottish-prem"],

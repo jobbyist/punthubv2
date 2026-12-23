@@ -75,32 +75,50 @@ describe("evaluatePolymarketEligibility", () => {
   });
 });
 
-
 describe("evaluateIndicativePolymarketEligibility", () => {
   it("allows wider spreads and lower liquidity for clearly labelled research display", () => {
-    expect(evaluateIndicativePolymarketEligibility(input({
-      spread: 0.25,
-      liquidity: 10,
-      volume24h: null,
-      bestBidPrice: 0.46,
-      bestAskPrice: 0.71,
-      midpointPrice: 0.585,
-    }))).toEqual({ isEligible: true, selectedPrice: 0.585, ineligibleReason: null });
+    expect(
+      evaluateIndicativePolymarketEligibility(
+        input({
+          spread: 0.25,
+          liquidity: 10,
+          volume24h: null,
+          bestBidPrice: 0.46,
+          bestAskPrice: 0.71,
+          midpointPrice: 0.585,
+        }),
+      ),
+    ).toEqual({ isEligible: true, selectedPrice: 0.585, ineligibleReason: null });
   });
 
   it("allows snapshots up to 24 hours old but rejects older data", () => {
     expect(POLYMARKET_INDICATIVE_MAX_AGE_MS).toBe(24 * 60 * 60 * 1000);
-    expect(evaluateIndicativePolymarketEligibility(input({
-      sourceTimestamp: new Date(NOW - 23 * 60 * 60 * 1000).toISOString(),
-    })).isEligible).toBe(true);
-    expect(evaluateIndicativePolymarketEligibility(input({
-      sourceTimestamp: new Date(NOW - 25 * 60 * 60 * 1000).toISOString(),
-    })).ineligibleReason).toBe("stale_source_timestamp");
+    expect(
+      evaluateIndicativePolymarketEligibility(
+        input({
+          sourceTimestamp: new Date(NOW - 23 * 60 * 60 * 1000).toISOString(),
+        }),
+      ).isEligible,
+    ).toBe(true);
+    expect(
+      evaluateIndicativePolymarketEligibility(
+        input({
+          sourceTimestamp: new Date(NOW - 25 * 60 * 60 * 1000).toISOString(),
+        }),
+      ).ineligibleReason,
+    ).toBe("stale_source_timestamp");
   });
 
   it("still rejects crossed books, missing sides and invalid probability estimates", () => {
-    expect(evaluateIndicativePolymarketEligibility(input({ bestBidPrice: 0.6, bestAskPrice: 0.5 })).ineligibleReason).toBe("crossed_book");
-    expect(evaluateIndicativePolymarketEligibility(input({ bestAskPrice: null })).ineligibleReason).toBe("missing_two_sided_book");
-    expect(evaluateIndicativePolymarketEligibility(input({ midpointPrice: 0.995 })).ineligibleReason).toBe("probability_out_of_range");
+    expect(
+      evaluateIndicativePolymarketEligibility(input({ bestBidPrice: 0.6, bestAskPrice: 0.5 }))
+        .ineligibleReason,
+    ).toBe("crossed_book");
+    expect(
+      evaluateIndicativePolymarketEligibility(input({ bestAskPrice: null })).ineligibleReason,
+    ).toBe("missing_two_sided_book");
+    expect(
+      evaluateIndicativePolymarketEligibility(input({ midpointPrice: 0.995 })).ineligibleReason,
+    ).toBe("probability_out_of_range");
   });
 });

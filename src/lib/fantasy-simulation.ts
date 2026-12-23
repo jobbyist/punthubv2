@@ -105,7 +105,8 @@ export function simulateMatch(input: {
     return pool[pool.length - 1]!;
   };
 
-  const strength = (squad: SimPlayer[]) => squad.reduce((sum, p) => sum + p.rating, 0) / squad.length;
+  const strength = (squad: SimPlayer[]) =>
+    squad.reduce((sum, p) => sum + p.rating, 0) / squad.length;
   const edge = (strength(home) - strength(away)) / 9;
   const attack = (squad: SimPlayer[], other: SimPlayer[], mean: number) => {
     let scored = 0;
@@ -124,7 +125,11 @@ export function simulateMatch(input: {
       add(minute, "goal", scorer, SCORING.goal[scorer.position]);
       scored += 1;
       if (random() < 0.76) {
-        const helper = choose(squad.filter((p) => p.slug !== scorer.slug), ASSIST_SHARE, minute);
+        const helper = choose(
+          squad.filter((p) => p.slug !== scorer.slug),
+          ASSIST_SHARE,
+          minute,
+        );
         if (helper) add(minute, "assist", helper, SCORING.assist);
       }
     }
@@ -132,7 +137,8 @@ export function simulateMatch(input: {
       const saves = poisson(2.4 + mean + (keeper.rating - 72) / 12);
       const minutes = Array.from({ length: saves }, () => between(3, 90)).sort((a, b) => a - b);
       minutes.forEach((minute, i) => {
-        if (i % 3 === 2 && leaves.get(keeper.slug)! > minute) add(minute, "saves", keeper, SCORING.saves);
+        if (i % 3 === 2 && leaves.get(keeper.slug)! > minute)
+          add(minute, "saves", keeper, SCORING.saves);
       });
     }
     return scored;

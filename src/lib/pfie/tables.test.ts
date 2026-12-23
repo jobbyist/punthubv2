@@ -65,7 +65,13 @@ describe("PFIE deterministic standings extraction", () => {
       lost: 3,
       points: 31,
     });
-    const validation = validateTables(parsed ?? [], [source], 4, [], new Date("2026-11-28T09:00:00Z"));
+    const validation = validateTables(
+      parsed ?? [],
+      [source],
+      4,
+      [],
+      new Date("2026-11-28T09:00:00Z"),
+    );
     expect(validation.tables).toHaveLength(1);
     expect(validation.rejected).toHaveLength(0);
   });
@@ -83,7 +89,9 @@ describe("PFIE standings source selection", () => {
   });
 
   it("rejects pages that mention fixtures but do not contain a standings table", () => {
-    expect(hasStandingsTableEvidence("PSL Match Centre\nFixtures\nResults\nNext matches")).toBe(false);
+    expect(hasStandingsTableEvidence("PSL Match Centre\nFixtures\nResults\nNext matches")).toBe(
+      false,
+    );
     expect(
       hasStandingsTableEvidence(
         "# PSL log table 2026/27\n| # | Team | P | W | D | L | GF | GA | GD | Pts |\n| 1 | Orlando Pirates | 10 | 9 | 1 | 0 | 23 | 2 | +21 | 28 |",
@@ -93,49 +101,93 @@ describe("PFIE standings source selection", () => {
 
   it("recognises complete native-language standings headers without weakening table evidence", () => {
     expect(
-      hasStandingsTableEvidence([
-        "Bundesliga Tabelle",
-        "| | | Club | | Sp | Siege-Unentschieden-Niederlagen | Pkt |",
-        "| | 1 | | Borussia Dortmund | | 11 | 7-3-1 | 24 |",
-      ].join("\n")),
-    ).toBe(true);
-    expect(hasStandingsTableEvidence(["Bundesliga Tabelle", "Platz", "Verein", "Sp", "Pkt"].join("\n"))).toBe(true);
-    expect(
-      hasStandingsTableEvidence([
-        "Bundesliga Tabelle 2026/27",
-        "Platz | Mannschaft | SP | S | U | N | Tore | Diff | Pkt",
-        "1 | Borussia Dortmund | 11 | 7 | 3 | 1 | 18:9 | 9 | 24",
-      ].join("\n")),
+      hasStandingsTableEvidence(
+        [
+          "Bundesliga Tabelle",
+          "| | | Club | | Sp | Siege-Unentschieden-Niederlagen | Pkt |",
+          "| | 1 | | Borussia Dortmund | | 11 | 7-3-1 | 24 |",
+        ].join("\n"),
+      ),
     ).toBe(true);
     expect(
-      hasStandingsTableEvidence(["Premier League table", "Pos | Team", "Played: 11", "Points: 24"].join("\n")),
+      hasStandingsTableEvidence(["Bundesliga Tabelle", "Platz", "Verein", "Sp", "Pkt"].join("\n")),
     ).toBe(true);
     expect(
-      hasStandingsTableEvidence([
-        "Bundesliga Tabelle 2026/27",
-        "Platz | Verein | Sp | S | U | N | Tore | Diff | Pkt",
-        "1 | Borussia Dortmund | 11 | 7 | 3 | 1 | 18:9 | 9 | 24",
-      ].join("\n")),
+      hasStandingsTableEvidence(
+        [
+          "Bundesliga Tabelle 2026/27",
+          "Platz | Mannschaft | SP | S | U | N | Tore | Diff | Pkt",
+          "1 | Borussia Dortmund | 11 | 7 | 3 | 1 | 18:9 | 9 | 24",
+        ].join("\n"),
+      ),
     ).toBe(true);
     expect(
-      hasStandingsTableEvidence(["Ligue 1 classement", "Pos | Équipe | Pts | J | G | N | P | BP | BC", "1 | Paris SG | 12 | 9 | 2 | 1 | 27 | 12"].join("\n")),
+      hasStandingsTableEvidence(
+        ["Premier League table", "Pos | Team", "Played: 11", "Points: 24"].join("\n"),
+      ),
     ).toBe(true);
     expect(
-      hasStandingsTableEvidence(["Serie A classifica", "Pos | Squadra | Pti | PG | V | N | P | GF | GS", "1 | Lazio | 13 | 11 | 2 | 0 | 30 | 10"].join("\n")),
+      hasStandingsTableEvidence(
+        [
+          "Bundesliga Tabelle 2026/27",
+          "Platz | Verein | Sp | S | U | N | Tore | Diff | Pkt",
+          "1 | Borussia Dortmund | 11 | 7 | 3 | 1 | 18:9 | 9 | 24",
+        ].join("\n"),
+      ),
     ).toBe(true);
     expect(
-      hasStandingsTableEvidence(["La Liga clasificación", "Pos | Equipo | Pts | PJ | G | E | P | GF | GC", "1 | Real Madrid | 13 | 10 | 2 | 1 | 30 | 10"].join("\n")),
+      hasStandingsTableEvidence(
+        [
+          "Ligue 1 classement",
+          "Pos | Équipe | Pts | J | G | N | P | BP | BC",
+          "1 | Paris SG | 12 | 9 | 2 | 1 | 27 | 12",
+        ].join("\n"),
+      ),
     ).toBe(true);
     expect(
-      hasStandingsTableEvidence(["Liga tabela", "Pos | Equipa | Pts | J | V | E | D | GM | GS", "1 | Porto | 13 | 10 | 2 | 1 | 30 | 10"].join("\n")),
+      hasStandingsTableEvidence(
+        [
+          "Serie A classifica",
+          "Pos | Squadra | Pti | PG | V | N | P | GF | GS",
+          "1 | Lazio | 13 | 11 | 2 | 0 | 30 | 10",
+        ].join("\n"),
+      ),
     ).toBe(true);
     expect(
-      hasStandingsTableEvidence(["Bundesliga Tabelle", "Platz | Mannschaft | Tore | Diff", "1 | Borussia Dortmund | 18:9 | 9"].join("\n")),
+      hasStandingsTableEvidence(
+        [
+          "La Liga clasificación",
+          "Pos | Equipo | Pts | PJ | G | E | P | GF | GC",
+          "1 | Real Madrid | 13 | 10 | 2 | 1 | 30 | 10",
+        ].join("\n"),
+      ),
+    ).toBe(true);
+    expect(
+      hasStandingsTableEvidence(
+        [
+          "Liga tabela",
+          "Pos | Equipa | Pts | J | V | E | D | GM | GS",
+          "1 | Porto | 13 | 10 | 2 | 1 | 30 | 10",
+        ].join("\n"),
+      ),
+    ).toBe(true);
+    expect(
+      hasStandingsTableEvidence(
+        [
+          "Bundesliga Tabelle",
+          "Platz | Mannschaft | Tore | Diff",
+          "1 | Borussia Dortmund | 18:9 | 9",
+        ].join("\n"),
+      ),
     ).toBe(false);
   });
   it("finds native standings headers after long page navigation", () => {
-    const navigation = Array.from({ length: 100 }, (_, index) => "Navigation item " + index).join("\n");
-    const laLigaTable = navigation + "\nLa Liga clasificación\nPos | Equipo | Pts | PJ | G | E | P | GF | GC\n1 | Real Madrid | 13 | 10 | 2 | 1 | 30 | 10";
+    const navigation = Array.from({ length: 100 }, (_, index) => "Navigation item " + index).join(
+      "\n",
+    );
+    const laLigaTable =
+      navigation +
+      "\nLa Liga clasificación\nPos | Equipo | Pts | PJ | G | E | P | GF | GC\n1 | Real Madrid | 13 | 10 | 2 | 1 | 30 | 10";
     expect(hasStandingsTableEvidence(laLigaTable)).toBe(true);
     const bundesligaTable = [
       "Bundesliga Tabelle",
@@ -219,18 +271,30 @@ describe("PFIE historical season windows", () => {
     const ligue1 = seasonArchiveUrls("Ligue 1", "2026-10-15");
 
     expect(ucl).toContain("https://www.bbc.com/sport/football/champions-league/scores-fixtures");
-    expect(ucl).toContain("https://fbref.com/en/comps/8/schedule/Champions-League-Scores-and-Fixtures");
-    expect(uecl).toContain("https://www.bbc.com/sport/football/europa-conference-league/scores-fixtures");
+    expect(ucl).toContain(
+      "https://fbref.com/en/comps/8/schedule/Champions-League-Scores-and-Fixtures",
+    );
+    expect(uecl).toContain(
+      "https://www.bbc.com/sport/football/europa-conference-league/scores-fixtures",
+    );
     expect(uecl).toContain("https://www.espn.com/soccer/scoreboard/_/league/uefa.europa.conf");
     expect(uecl).toContain("https://www.skysports.com/europa-conference-league-scores-fixtures");
     expect(uecl).toContain("https://www.flashscore.com/football/europe/conference-league/results/");
     expect(caf).toContain("https://www.vavel.com/en-us/data/caf-confederation-cup/results");
-    expect(caf).toContain("https://foot-africa.com/en/leagues/international/caf-confederations-cup/");
+    expect(caf).toContain(
+      "https://foot-africa.com/en/leagues/international/caf-confederations-cup/",
+    );
     expect(ucl).toContain("https://www.flashscore.com/football/europe/champions-league/results/");
-    expect(caf).toContain("https://www.flashscore.com/football/africa/caf-confederation-cup/results/");
-    expect(psl).toContain("https://www.flashscore.com/football/south-africa/betway-premiership/results/");
+    expect(caf).toContain(
+      "https://www.flashscore.com/football/africa/caf-confederation-cup/results/",
+    );
+    expect(psl).toContain(
+      "https://www.flashscore.com/football/south-africa/betway-premiership/results/",
+    );
     expect(epl).toContain("https://www.flashscore.com/football/england/premier-league/results/");
-    expect(championship).toContain("https://www.flashscore.com/football/england/championship/results/");
+    expect(championship).toContain(
+      "https://www.flashscore.com/football/england/championship/results/",
+    );
     expect(laliga).toContain("https://www.flashscore.com/football/spain/laliga/results/");
     expect(seriea).toContain("https://www.flashscore.com/football/italy/serie-a/results/");
     expect(bundesliga).toContain("https://www.flashscore.com/football/germany/bundesliga/results/");
@@ -260,31 +324,76 @@ describe("PFIE rolling history refresh cadence", () => {
     expect(historyRefreshDue(undefined, now)).toBe(true);
   });
   it("waits 72 hours after a successful rolling refresh", () => {
-    expect(historyRefreshDue({ job: "history", scope: "epl", lastAttemptAt: now.toISOString(), lastSuccessAt: new Date(now.getTime() - 48 * 3600000).toISOString(), consecutiveFailures: 0 }, now)).toBe(false);
-    expect(historyRefreshDue({ job: "history", scope: "epl", lastAttemptAt: now.toISOString(), lastSuccessAt: new Date(now.getTime() - 73 * 3600000).toISOString(), consecutiveFailures: 0 }, now)).toBe(true);
+    expect(
+      historyRefreshDue(
+        {
+          job: "history",
+          scope: "epl",
+          lastAttemptAt: now.toISOString(),
+          lastSuccessAt: new Date(now.getTime() - 48 * 3600000).toISOString(),
+          consecutiveFailures: 0,
+        },
+        now,
+      ),
+    ).toBe(false);
+    expect(
+      historyRefreshDue(
+        {
+          job: "history",
+          scope: "epl",
+          lastAttemptAt: now.toISOString(),
+          lastSuccessAt: new Date(now.getTime() - 73 * 3600000).toISOString(),
+          consecutiveFailures: 0,
+        },
+        now,
+      ),
+    ).toBe(true);
   });
   it("honours failure back-off even after the refresh interval", () => {
-    expect(historyRefreshDue({ job: "history", scope: "epl", lastAttemptAt: new Date(now.getTime() - 5 * 60000).toISOString(), lastSuccessAt: new Date(now.getTime() - 100 * 3600000).toISOString(), consecutiveFailures: 1 }, now)).toBe(false);
+    expect(
+      historyRefreshDue(
+        {
+          job: "history",
+          scope: "epl",
+          lastAttemptAt: new Date(now.getTime() - 5 * 60000).toISOString(),
+          lastSuccessAt: new Date(now.getTime() - 100 * 3600000).toISOString(),
+          consecutiveFailures: 1,
+        },
+        now,
+      ),
+    ).toBe(false);
   });
 });
 
 describe("PFIE standings baseline freshness", () => {
   const now = new Date("2026-11-28T12:00:00.000Z");
   it("ignores snapshots older than 72 hours", () => {
-    expect(isStandingsBaselineFresh(new Date(now.getTime() - 10 * 86400000).toISOString(), now)).toBe(false);
+    expect(
+      isStandingsBaselineFresh(new Date(now.getTime() - 10 * 86400000).toISOString(), now),
+    ).toBe(false);
   });
   it("uses a recent successful snapshot as the regression baseline", () => {
-    expect(isStandingsBaselineFresh(new Date(now.getTime() - 24 * 3600000).toISOString(), now)).toBe(true);
+    expect(
+      isStandingsBaselineFresh(new Date(now.getTime() - 24 * 3600000).toISOString(), now),
+    ).toBe(true);
   });
   it("does not trust missing or future-dated success timestamps", () => {
     expect(isStandingsBaselineFresh(null, now)).toBe(false);
-    expect(isStandingsBaselineFresh(new Date(now.getTime() + 60000).toISOString(), now)).toBe(false);
+    expect(isStandingsBaselineFresh(new Date(now.getTime() + 60000).toISOString(), now)).toBe(
+      false,
+    );
   });
 });
 
 describe("manual history refresh cooldown", () => {
   it("requires the 72-hour refresh interval unless force is explicitly enabled", () => {
-    const recent = { job: "history" as const, scope: "epl", lastSuccessAt: "2026-11-28T10:00:00.000Z", lastAttemptAt: "2026-11-28T10:00:00.000Z", consecutiveFailures: 0 };
+    const recent = {
+      job: "history" as const,
+      scope: "epl",
+      lastSuccessAt: "2026-11-28T10:00:00.000Z",
+      lastAttemptAt: "2026-11-28T10:00:00.000Z",
+      consecutiveFailures: 0,
+    };
     const now = new Date("2026-11-28T12:00:00.000Z");
     expect(historyRefreshDue(recent, now)).toBe(false);
     expect(retryDue(recent, now)).toBe(true);
@@ -294,10 +403,14 @@ describe("manual history refresh cooldown", () => {
 describe("rolling history source coverage", () => {
   it("uses two independent archive sources for Serie A and other domestic launch leagues", () => {
     const serieA = seasonArchiveUrls("Serie A", "2026-10-17");
-    expect(serieA).toContain("https://fbref.com/en/comps/11/2026-2027/schedule/2026-2027-Serie-A-Scores-and-Fixtures");
+    expect(serieA).toContain(
+      "https://fbref.com/en/comps/11/2026-2027/schedule/2026-2027-Serie-A-Scores-and-Fixtures",
+    );
     expect(serieA).toContain("https://www.skysports.com/serie-a-scores-fixtures");
     expect(serieA.some((url) => url.startsWith("https://en.wikipedia.org/wiki/"))).toBe(true);
-    expect(seasonArchiveUrls("EFL Championship", "2026-10-17")).toContain("https://www.skysports.com/championship-scores-fixtures");
+    expect(seasonArchiveUrls("EFL Championship", "2026-10-17")).toContain(
+      "https://www.skysports.com/championship-scores-fixtures",
+    );
   });
 
   it("does not add archive URLs for competitions outside the pre-launch allowlist", () => {
@@ -340,8 +453,18 @@ describe("flattened Stat-Football Championship extraction", () => {
     ].join(" ");
     const parsed = parseStandingsMarkdown(text, 3);
     expect(parsed).toHaveLength(24);
-    expect(parsed?.[0]).toMatchObject({ team: "Middlesbrough", goalsFor: 34, goalsAgainst: 22, points: 35 });
-    expect(parsed?.[23]).toMatchObject({ team: "Derby County", goalsFor: 14, goalsAgainst: 35, points: 10 });
+    expect(parsed?.[0]).toMatchObject({
+      team: "Middlesbrough",
+      goalsFor: 34,
+      goalsAgainst: 22,
+      points: 35,
+    });
+    expect(parsed?.[23]).toMatchObject({
+      team: "Derby County",
+      goalsFor: 14,
+      goalsAgainst: 35,
+      points: 10,
+    });
   });
 });
 
@@ -367,7 +490,9 @@ describe("history source candidate ordering", () => {
       { url: "https://www.vavel.com/en/data/premier-league/results" },
     ];
     const configured = [{ url: "https://www.premierleague.com/en/tables/premier-league" }];
-    const ranked = rankSyncSourceCandidates(true, preferred, hits, configured, ["premierleague.com"]);
+    const ranked = rankSyncSourceCandidates(true, preferred, hits, configured, [
+      "premierleague.com",
+    ]);
     expect(ranked.slice(0, 2)).toEqual(preferred);
     expect(ranked).not.toContain(configured[0]);
   });
@@ -375,21 +500,31 @@ describe("history source candidate ordering", () => {
   it("retains configured official standings pages for standings syncs", () => {
     const configured = [{ url: "https://www.premierleague.com/en/tables/premier-league" }];
     const hits = [{ url: "https://www.skysports.com/premier-league-scores-fixtures" }];
-    expect(rankSyncSourceCandidates(false, [], hits, configured, ["premierleague.com"])[0]).toEqual(configured[0]);
+    expect(rankSyncSourceCandidates(false, [], hits, configured, ["premierleague.com"])[0]).toEqual(
+      configured[0],
+    );
   });
 });
 
 describe("history result evidence precision", () => {
   it("accepts named scorelines and full-time result pages", () => {
     expect(hasHistoryResultEvidence("Middlesbrough 2-1 Stoke City")).toBe(true);
-    expect(hasHistoryResultEvidence("Scores & Fixtures Nottingham Forest 3 8:00pm 2 Chelsea Full time")).toBe(true);
+    expect(
+      hasHistoryResultEvidence("Scores & Fixtures Nottingham Forest 3 8:00pm 2 Chelsea Full time"),
+    ).toBe(true);
     expect(hasHistoryResultEvidence("Match Result Nottingham Forest 3 - 2 Chelsea FT")).toBe(true);
   });
   it("does not mistake standings goal difference and points for match scores", () => {
     expect(
-      hasHistoryResultEvidence("Team P GD PTS 14 Wrexham 17 -1 22 15 Charlton Athletic 18 -7 21 Full Table Championship League One"),
+      hasHistoryResultEvidence(
+        "Team P GD PTS 14 Wrexham 17 -1 22 15 Charlton Athletic 18 -7 21 Full Table Championship League One",
+      ),
     ).toBe(false);
-    expect(hasHistoryResultEvidence("Premier League 2026/27 Table Pos Team Pl W D L GF GA GD Pts Form Next")).toBe(false);
+    expect(
+      hasHistoryResultEvidence(
+        "Premier League 2026/27 Table Pos Team Pl W D L GF GA GD Pts Form Next",
+      ),
+    ).toBe(false);
   });
 });
 
@@ -409,14 +544,17 @@ describe("history page truncation", () => {
 describe("Flashscore history result evidence", () => {
   it("recognises round/date/time pages with separate home and away score cells", () => {
     expect(
-      hasHistoryResultEvidence("Results Round 4 26.11. 20:00 Ajax Ajax Thun Thun 4 0 26.11. 20:00 Braga Braga KuPS KuPS 4 0"),
+      hasHistoryResultEvidence(
+        "Results Round 4 26.11. 20:00 Ajax Ajax Thun Thun 4 0 26.11. 20:00 Braga Braga KuPS KuPS 4 0",
+      ),
     ).toBe(true);
   });
   it("still rejects standings goal-difference rows without dated result rounds", () => {
-    expect(hasHistoryResultEvidence("Premier League Table Wrexham 17 -1 22 Pts 35 Form")).toBe(false);
+    expect(hasHistoryResultEvidence("Premier League Table Wrexham 17 -1 22 Pts 35 Form")).toBe(
+      false,
+    );
   });
 });
-
 
 describe("fixture-aware season verification", () => {
   it("records empty fixture windows as successful skips without spending extraction credits", async () => {

@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AffiliateDisclosureRouteImport } from './routes/affiliate-disclosure'
+import { Route as BetslipBuilderRouteImport } from './routes/betslip-builder'
+import { Route as BetslipConverterRouteImport } from './routes/betslip-converter'
 import { Route as BookmakersRouteImport } from './routes/bookmakers'
 import { Route as BrandAmbassadorsRouteImport } from './routes/brand-ambassadors'
 import { Route as ComingSoonRouteImport } from './routes/coming-soon'
@@ -166,6 +168,16 @@ const AboutRoute = AboutRouteImport.update({
 const AffiliateDisclosureRoute = AffiliateDisclosureRouteImport.update({
   id: '/affiliate-disclosure',
   path: '/affiliate-disclosure',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BetslipBuilderRoute = BetslipBuilderRouteImport.update({
+  id: '/betslip-builder',
+  path: '/betslip-builder',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BetslipConverterRoute = BetslipConverterRouteImport.update({
+  id: '/betslip-converter',
+  path: '/betslip-converter',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BookmakersRoute = BookmakersRouteImport.update({
@@ -888,6 +900,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/affiliate-disclosure': typeof AffiliateDisclosureRoute
+  '/betslip-builder': typeof BetslipBuilderRoute
+  '/betslip-converter': typeof BetslipConverterRoute
   '/bookmakers': typeof BookmakersRoute
   '/brand-ambassadors': typeof BrandAmbassadorsRoute
   '/coming-soon': typeof ComingSoonRoute
@@ -1033,6 +1047,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/affiliate-disclosure': typeof AffiliateDisclosureRoute
+  '/betslip-builder': typeof BetslipBuilderRoute
+  '/betslip-converter': typeof BetslipConverterRoute
   '/bookmakers': typeof BookmakersRoute
   '/brand-ambassadors': typeof BrandAmbassadorsRoute
   '/coming-soon': typeof ComingSoonRoute
@@ -1178,6 +1194,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/affiliate-disclosure': typeof AffiliateDisclosureRoute
+  '/betslip-builder': typeof BetslipBuilderRoute
+  '/betslip-converter': typeof BetslipConverterRoute
   '/bookmakers': typeof BookmakersRoute
   '/brand-ambassadors': typeof BrandAmbassadorsRoute
   '/coming-soon': typeof ComingSoonRoute
@@ -1325,6 +1343,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/affiliate-disclosure'
+    | '/betslip-builder'
+    | '/betslip-converter'
     | '/bookmakers'
     | '/brand-ambassadors'
     | '/coming-soon'
@@ -1470,6 +1490,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/affiliate-disclosure'
+    | '/betslip-builder'
+    | '/betslip-converter'
     | '/bookmakers'
     | '/brand-ambassadors'
     | '/coming-soon'
@@ -1614,6 +1636,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/affiliate-disclosure'
+    | '/betslip-builder'
+    | '/betslip-converter'
     | '/bookmakers'
     | '/brand-ambassadors'
     | '/coming-soon'
@@ -1760,6 +1784,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AffiliateDisclosureRoute: typeof AffiliateDisclosureRoute
+  BetslipBuilderRoute: typeof BetslipBuilderRoute
+  BetslipConverterRoute: typeof BetslipConverterRoute
   BookmakersRoute: typeof BookmakersRoute
   BrandAmbassadorsRoute: typeof BrandAmbassadorsRoute
   ComingSoonRoute: typeof ComingSoonRoute
@@ -1913,6 +1939,20 @@ declare module '@tanstack/react-router' {
       path: '/affiliate-disclosure'
       fullPath: '/affiliate-disclosure'
       preLoaderRoute: typeof AffiliateDisclosureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/betslip-builder': {
+      id: '/betslip-builder'
+      path: '/betslip-builder'
+      fullPath: '/betslip-builder'
+      preLoaderRoute: typeof BetslipBuilderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/betslip-converter': {
+      id: '/betslip-converter'
+      path: '/betslip-converter'
+      fullPath: '/betslip-converter'
+      preLoaderRoute: typeof BetslipConverterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bookmakers': {
@@ -2941,6 +2981,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AffiliateDisclosureRoute: AffiliateDisclosureRoute,
+  BetslipBuilderRoute: BetslipBuilderRoute,
+  BetslipConverterRoute: BetslipConverterRoute,
   BookmakersRoute: BookmakersRoute,
   BrandAmbassadorsRoute: BrandAmbassadorsRoute,
   ComingSoonRoute: ComingSoonRoute,

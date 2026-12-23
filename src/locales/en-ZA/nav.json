@@ -36,7 +36,7 @@
     "signIn": "Sign in",
     "wallet": "Wallet",
     "balance": "PuntPoints balance",
-    "mySlips": "My betting slips",
+    "mySlips": "My betslips",
     "myDuels": "My duels",
     "security": "Security",
     "admin": "Admin dashboard",
@@ -346,7 +346,7 @@
         "sub": "Try picks with virtual points"
       },
       "slips": {
-        "title": "Betting slips",
+        "title": "Betslips",
         "sub": "Turn a slip into tracked predictions"
       },
       "community": {
@@ -412,6 +412,14 @@
       "pricing": {
         "title": "Pricing and the Annual Pass",
         "sub": "Free to join, Pay-As-You-Go credits and Puntr Pro"
+      },
+      "betslipBuilder": {
+        "title": "Betslip Builder",
+        "sub": "Build a slip and see how it adds up"
+      },
+      "betslipConverter": {
+        "title": "Betslip Converter",
+        "sub": "Turn a slip into tracked picks"
       }
     }
   },
@@ -471,7 +479,9 @@
       "privacy": "Privacy",
       "cookies": "Cookies",
       "disclosures": "Affiliate disclosure",
-      "refunds": "Refunds"
+      "refunds": "Refunds",
+      "betslipBuilder": "Betslip Builder",
+      "betslipConverter": "Betslip Converter"
     }
   }
 }

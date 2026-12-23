@@ -12,7 +12,7 @@ export const GUIDE_TOOLKIT = [
   { key: "picks", to: "/fixtures" },
   { key: "puntAi", to: "/punt-ai" },
   { key: "puntPicks", to: "/puntpicks" },
-  { key: "slips", to: "/slips" },
+  { key: "slips", to: "/betslip-converter" },
   { key: "leagues", to: "/leagues" },
   { key: "duels", to: "/duels" },
   { key: "tipster", to: "/tipster-support" },

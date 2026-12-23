@@ -283,7 +283,6 @@ export const cancelProSubscription = createServerFn({ method: "POST" })
 
 /* ───────────── Auto top-up (A6): opt-in, card only, capped, cancellable. Off until the owner switches it on. ───────────── */
 
-
 export interface AutoTopupStatus {
   /** True only when payments and auto top-up are both switched on. The panel is hidden otherwise. */
   available: boolean;
@@ -310,13 +309,19 @@ async function autoTopupOn(): Promise<boolean> {
 type AdminLoose = {
   from: (t: string) => {
     select: (c: string) => {
-      eq: (c: string, v: unknown) => {
+      eq: (
+        c: string,
+        v: unknown,
+      ) => {
         maybeSingle: () => Promise<{ data: Record<string, unknown> | null }>;
         eq: (
           c: string,
           v: unknown,
         ) => {
-          in: (c: string, v: string[]) => {
+          in: (
+            c: string,
+            v: string[],
+          ) => {
             gte: (c: string, v: string) => Promise<{ data: { amount_cents: number }[] | null }>;
           };
         };
@@ -345,9 +350,7 @@ export const getAutoTopupStatus = createServerFn({ method: "GET" })
     const db = supabaseAdmin as never as AdminLoose;
     const { data: row } = await db
       .from("auto_topup_settings")
-      .select(
-        "status, pack, threshold_credits, monthly_cap_cents, pause_reason, last_charge_at",
-      )
+      .select("status, pack, threshold_credits, monthly_cap_cents, pause_reason, last_charge_at")
       .eq("user_id", ctx.userId)
       .maybeSingle();
     if (!row || row["status"] === "cancelled") {
@@ -385,17 +388,22 @@ function autoTopupInput(input: unknown) {
 
 export type StartAutoTopupResult =
   | { ok: true; action: string; fields: [string, string][] }
-  | { ok: false; error: "disabled" | "invalid" | "not_member" | "not_eligible" | "cap_too_low" | "error" };
+  | {
+      ok: false;
+      error: "disabled" | "invalid" | "not_member" | "not_eligible" | "cap_too_low" | "error";
+    };
 
 /** Saves the member's choices and sends them to PayFast to save a card; the first pack is bought in the same step. */
 export const startAutoTopup = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator(autoTopupInput)
   .handler(async ({ data, context }): Promise<StartAutoTopupResult> => {
-    const { findPack, payfastConfig, buildTopupSetupCheckout } = await import("@/lib/payfast.server");
+    const { findPack, payfastConfig, buildTopupSetupCheckout } =
+      await import("@/lib/payfast.server");
     const cfg = payfastConfig();
     if (!cfg || !(await autoTopupOn())) return { ok: false, error: "disabled" };
-    if (!data.pack || !data.threshold || !data.cap || !data.agreed) return { ok: false, error: "invalid" };
+    if (!data.pack || !data.threshold || !data.cap || !data.agreed)
+      return { ok: false, error: "invalid" };
     const pack = findPack(data.pack);
     if (!pack) return { ok: false, error: "invalid" };
     if (data.cap < pack.price) return { ok: false, error: "cap_too_low" };
@@ -408,7 +416,10 @@ export const startAutoTopup = createServerFn({ method: "POST" })
       .maybeSingle();
     if (!profile || profile.role === "admin") return { ok: false, error: "not_member" };
     if (!(await canBuy(ctx.userId))) return { ok: false, error: "not_eligible" };
-    const { data: block } = await db.rpc("auto_topup_block_reason" as never, { p_user: ctx.userId } as never);
+    const { data: block } = await db.rpc(
+      "auto_topup_block_reason" as never,
+      { p_user: ctx.userId } as never,
+    );
     if (block) return { ok: false, error: "not_eligible" };
     const loose = db as never as AdminLoose;
     const { error: saveError } = await loose.from("auto_topup_settings").upsert(
@@ -472,7 +483,10 @@ export const setAutoTopupPaused = createServerFn({ method: "POST" })
     if (!row || !row["pf_token"] || row["status"] === "cancelled" || row["status"] === "pending")
       return { ok: false, error: "none" };
     if (!data.paused) {
-      const { data: block } = await db.rpc("auto_topup_block_reason" as never, { p_user: ctx.userId } as never);
+      const { data: block } = await db.rpc(
+        "auto_topup_block_reason" as never,
+        { p_user: ctx.userId } as never,
+      );
       if (block) return { ok: false, error: "not_eligible" };
     }
     await (
@@ -521,7 +535,12 @@ export const cancelAutoTopup = createServerFn({ method: "POST" })
       }
     )
       .from("auto_topup_settings")
-      .update({ status: "cancelled", pf_token: null, pause_reason: "member", updated_at: new Date().toISOString() })
+      .update({
+        status: "cancelled",
+        pf_token: null,
+        pause_reason: "member",
+        updated_at: new Date().toISOString(),
+      })
       .eq("user_id", ctx.userId);
     return { ok: true };
   });

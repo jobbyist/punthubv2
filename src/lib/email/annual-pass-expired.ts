@@ -72,8 +72,7 @@ export function renderAnnualPassExpiredEmail({
 
   return buildEmail({
     subject: "Your Puntr Annual Pass reservation has expired",
-    preheader:
-      "The Annual Pass offer has now closed. Your Puntr account is not affected.",
+    preheader: "The Annual Pass offer has now closed. Your Puntr account is not affected.",
     heading: "Your Annual Pass reservation has expired",
     greeting,
     paragraphs: [

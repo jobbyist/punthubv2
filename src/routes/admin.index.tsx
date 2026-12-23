@@ -274,7 +274,7 @@ function Admin() {
                                     ? "Social Media"
                                     : activeTab
                                       ? t(`tabs.${activeTab}`)
-                                    : t("title")}
+                                      : t("title")}
                       </h2>
                     </div>
                     <span className="hidden rounded-full border border-border bg-muted/40 px-3 py-1 text-[11px] font-medium text-muted-foreground sm:inline-flex">

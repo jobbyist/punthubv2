@@ -346,9 +346,9 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 24 December 2026 (versions 2026-12-24-puntr-odds and 2026-12-24-fantasy-arena-leagues; live
-          alerts row version 2026-12-13-live-alerts). Draft pending attorney review for provisions
-          outside this data-source disclosure.
+          <strong>Last updated:</strong> 24 December 2026 (versions 2026-12-24-puntr-odds and
+          2026-12-24-fantasy-arena-leagues; live alerts row version 2026-12-13-live-alerts). Draft
+          pending attorney review for provisions outside this data-source disclosure.
         </p>
 
         <section>

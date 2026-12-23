@@ -190,7 +190,8 @@
       "builder": {
         "name": "Betslip Builder",
         "description": "Build a slip and get a PUNT AI read of the whole slip and each pick. Not available yet. Puntr never places bets.",
-        "descriptionLive": "Build a slip from upcoming football matches and get a PUNT AI read of the whole slip and each pick: {{builderCost}} credits or your Pro allowance. Puntr never places bets."
+        "descriptionLive": "Build a slip from upcoming football matches and get a PUNT AI read of the whole slip and each pick: {{builderCost}} credits or your Pro allowance. Puntr never places bets.",
+        "cta": "Open the builder"
       },
       "puntpicks": {
         "name": "PuntPicks",

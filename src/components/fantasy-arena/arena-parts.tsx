@@ -43,9 +43,23 @@ export function PlayerFace({ player, club }: { player: ArenaPlayer; club: ArenaC
       <rect width="84" height="104" fill="#0c100d" />
       <rect width="84" height="104" fill={main} opacity=".38" />
       <path d="M42 0 60 104H24zM0 22l84 46v22L0 44z" fill={trim} opacity=".1" />
-      <path d="M27 26 8 37l7 22 10-4v41h34V55l10 4 7-22-19-11c-3 5-8 8-15 8s-12-3-15-8z" fill={main} stroke={trim} strokeWidth="2.5" strokeLinejoin="round" />
+      <path
+        d="M27 26 8 37l7 22 10-4v41h34V55l10 4 7-22-19-11c-3 5-8 8-15 8s-12-3-15-8z"
+        fill={main}
+        stroke={trim}
+        strokeWidth="2.5"
+        strokeLinejoin="round"
+      />
       <path d="M27 26c3 5 8 8 15 8s12-3 15-8" fill="none" stroke={trim} strokeWidth="5" />
-      <text x="42" y="76" textAnchor="middle" fill="#fff" fontFamily="Montserrat, sans-serif" fontWeight="900" fontSize="28">
+      <text
+        x="42"
+        y="76"
+        textAnchor="middle"
+        fill="#fff"
+        fontFamily="Montserrat, sans-serif"
+        fontWeight="900"
+        fontSize="28"
+      >
         {player.shirt}
       </text>
     </svg>
@@ -66,7 +80,9 @@ export const KEEPER_SPOT = 4;
 export function toSpots(slugs: string[], look: Lookup): (ArenaPlayer | null)[] {
   const players = slugs.map((s) => look.players.get(s)).filter((p): p is ArenaPlayer => Boolean(p));
   const outfield = players.filter((p) => p.position !== "GK");
-  return [0, 1, 2, 3].map((i) => outfield[i] ?? null).concat(players.find((p) => p.position === "GK") ?? null);
+  return [0, 1, 2, 3]
+    .map((i) => outfield[i] ?? null)
+    .concat(players.find((p) => p.position === "GK") ?? null);
 }
 
 export function Pitch({
@@ -135,11 +151,22 @@ export function Pitch({
         return (
           <div key={i} className="absolute w-[21.6%] -translate-x-1/2" style={spot}>
             {p && onPlayer ? (
-              <button type="button" className={cls} onClick={() => onPlayer(p)} aria-label={playerLabel?.(p)} aria-pressed={isCaptain}>
+              <button
+                type="button"
+                className={cls}
+                onClick={() => onPlayer(p)}
+                aria-label={playerLabel?.(p)}
+                aria-pressed={isCaptain}
+              >
                 {body}
               </button>
             ) : !p && onEmpty ? (
-              <button type="button" className={cls} onClick={() => onEmpty(i)} aria-label={t(i === KEEPER_SPOT ? "builder.addKeeper" : "builder.addOutfield")}>
+              <button
+                type="button"
+                className={cls}
+                onClick={() => onEmpty(i)}
+                aria-label={t(i === KEEPER_SPOT ? "builder.addKeeper" : "builder.addOutfield")}
+              >
                 {body}
               </button>
             ) : (
@@ -167,7 +194,8 @@ export function useWhen() {
 
 export function useRoundName() {
   const { t } = useTranslation("fantasy-arena");
-  return (r: Pick<RoundBrief, "kind" | "number">) => t(`round.name.${r.kind}`, { number: r.number });
+  return (r: Pick<RoundBrief, "kind" | "number">) =>
+    t(`round.name.${r.kind}`, { number: r.number });
 }
 
 export function LiveTag({ minute }: { minute: number }) {
@@ -190,7 +218,15 @@ export function ArenaLoading() {
   );
 }
 
-export function ArenaMessage({ title, body, action }: { title: string; body: string; action?: React.ReactNode }) {
+export function ArenaMessage({
+  title,
+  body,
+  action,
+}: {
+  title: string;
+  body: string;
+  action?: React.ReactNode;
+}) {
   return (
     <div className={cn(panel, "space-y-3 py-10 text-center")}>
       <h2 className="font-display text-xl font-extrabold">{title}</h2>

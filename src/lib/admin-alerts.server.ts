@@ -35,7 +35,9 @@ export async function raiseAdminAlert(a: AdminAlert): Promise<boolean> {
   if (error?.code === "23505") {
     // Same key raised before. If the system cleared it (nobody dismissed it) and the problem is back, re-open it;
     // an alert an admin dismissed by hand stays dismissed.
-    const { data } = await (await db())
+    const { data } = await (
+      await db()
+    )
       .from("admin_notifications")
       .update({ done_at: null, title: a.title, body: a.body, severity: a.severity ?? "warning" })
       .eq("dedupe_key", a.key)

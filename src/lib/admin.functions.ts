@@ -164,7 +164,10 @@ export const adminSettlementOverview = createServerFn({ method: "GET" })
     if (awaitingError && awaitingError.code !== "PGRST202") throw awaitingError;
     const readAt = new Date().toISOString();
     const awaitingIds = (awaiting ?? []).map((f) => f.fixture_id);
-    const feed = new Map<string, { home_score: number | null; away_score: number | null; state: string | null }>();
+    const feed = new Map<
+      string,
+      { home_score: number | null; away_score: number | null; state: string | null }
+    >();
     if (awaitingIds.length) {
       const { data: live } = await supabaseAdmin
         .from("live_scores")

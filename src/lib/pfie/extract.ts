@@ -151,7 +151,7 @@ export function extractionRequest(input: {
       "7. `quote` is 10 to 200 characters copied word for word from that source showing the match and score. " +
       "Prefer the exact single match row; never paraphrase a score.\n" +
       "8. Only matches of the named competition, with a date inside the given range. A source that starts with " +
-      "\"# ESPN scoreboard\" is a structured feed already limited to this competition's own feeds (for " +
+      '"# ESPN scoreboard" is a structured feed already limited to this competition\'s own feeds (for ' +
       "\"Bafana Bafana friendlies\" that includes the women's team's qualifiers): every line of it belongs to the named " +
       "competition, so extract each line with a date in range.\n" +
       "9. If a page separates Fixtures from Results, extract completed matches only from Results. Ignore fixture-only " +
@@ -224,10 +224,7 @@ function matchEvidenceOnPage(
     const index = page.indexOf(h, from);
     if (index < 0) return false;
     const excerptStart = Math.max(0, index - 120);
-    const excerpt = page.slice(
-      excerptStart,
-      Math.min(page.length, index + h.length + 360),
-    );
+    const excerpt = page.slice(excerptStart, Math.min(page.length, index + h.length + 360));
     if (excerpt.includes(a) && scoreVariants.some((variant) => excerpt.includes(variant)))
       return true;
 
@@ -348,7 +345,9 @@ export function validateObservations(
       }
       if (
         !independentlyVisibleMatch &&
-        (!quote.includes(String(h)) || !quote.includes(String(a)) || quoteScoreContradicts(quote, h, a))
+        (!quote.includes(String(h)) ||
+          !quote.includes(String(a)) ||
+          quoteScoreContradicts(quote, h, a))
       ) {
         reject("score_not_in_quote");
         continue;

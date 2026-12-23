@@ -1,9 +1,27 @@
 import { describe, expect, it } from "vitest";
 
-import { addProblem, SCORING, squadProblem, type ArenaPosition, type SquadPlayer } from "./fantasy-rules";
+import {
+  addProblem,
+  SCORING,
+  squadProblem,
+  type ArenaPosition,
+  type SquadPlayer,
+} from "./fantasy-rules";
 import { simulateMatch, type SimPlayer } from "./fantasy-simulation";
 
-const LINE: ArenaPosition[] = ["GK", "DEF", "DEF", "DEF", "DEF", "MID", "MID", "MID", "FWD", "FWD", "FWD"];
+const LINE: ArenaPosition[] = [
+  "GK",
+  "DEF",
+  "DEF",
+  "DEF",
+  "DEF",
+  "MID",
+  "MID",
+  "MID",
+  "FWD",
+  "FWD",
+  "FWD",
+];
 const side = (club: string, rating: number): SimPlayer[] =>
   LINE.map((position, i) => ({ slug: `${club}-${i}`, club, position, rating: rating + (i % 5) }));
 const players = [...side("home", 72), ...side("away", 72)];
@@ -51,13 +69,26 @@ describe("Arena match engine", () => {
   });
 
   it("needs two clubs with players", () => {
-    expect(() => simulateMatch({ seed: "x", home: "home", away: "none", players })).toThrow("Both clubs");
+    expect(() => simulateMatch({ seed: "x", home: "home", away: "none", players })).toThrow(
+      "Both clubs",
+    );
   });
 });
 
 describe("squad rules", () => {
-  const p = (slug: string, club: string, position: ArenaPosition, price = 20): SquadPlayer => ({ slug, club, position, price });
-  const five = [p("k", "a", "GK"), p("1", "a", "DEF"), p("2", "b", "MID"), p("3", "b", "FWD"), p("4", "c", "FWD")];
+  const p = (slug: string, club: string, position: ArenaPosition, price = 20): SquadPlayer => ({
+    slug,
+    club,
+    position,
+    price,
+  });
+  const five = [
+    p("k", "a", "GK"),
+    p("1", "a", "DEF"),
+    p("2", "b", "MID"),
+    p("3", "b", "FWD"),
+    p("4", "c", "FWD"),
+  ];
   it("accepts one keeper and four outfield inside the budget", () => {
     expect(squadProblem(five, "4")).toBeNull();
   });

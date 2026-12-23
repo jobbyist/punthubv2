@@ -41,7 +41,8 @@ function ArenaFrame() {
   useEffect(() => {
     const strip = tabs.current?.parentElement;
     const active = tabs.current?.querySelector<HTMLElement>('[data-status="active"]');
-    if (strip && active) strip.scrollLeft = active.offsetLeft - strip.clientWidth / 2 + active.clientWidth / 2;
+    if (strip && active)
+      strip.scrollLeft = active.offsetLeft - strip.clientWidth / 2 + active.clientWidth / 2;
   }, [pathname, access]);
   if (access === "guest" || access === "closed") return <ArenaLanding />;
   return (
@@ -55,7 +56,10 @@ function ArenaFrame() {
             {t("early")}
           </span>
         </header>
-        <nav aria-label={t("tabs.label")} className="relative -mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
+        <nav
+          aria-label={t("tabs.label")}
+          className="relative -mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0"
+        >
           <ul ref={tabs} className="flex w-max gap-2">
             {TABS.map(({ key, to }) => (
               <li key={key}>

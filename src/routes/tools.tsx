@@ -1,7 +1,7 @@
 import { PageArt } from "@/components/motion/page-art";
 import { useTranslation } from "react-i18next";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Bot, FileText, Newspaper, PenLine, Wrench, ListChecks } from "lucide-react";
+import { ArrowRight, Bot, Newspaper, PenLine, Wrench } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
@@ -9,7 +9,7 @@ import { usePuntPicksPublic } from "@/hooks/use-puntpicks-public";
 import { headT } from "@/lib/i18n/head";
 import { getPuntAiStatus } from "@/lib/punt-ai-member.functions";
 import { SLIP_AI_CREDITS } from "@/lib/slips/limits";
-import { BetslipBuilder } from "@/components/slips/betslip-builder";
+import { BetslipBuilderMark, BetslipConverterMark } from "@/components/feature/feature-logo";
 import { BUILDER, builderReleased } from "@/lib/slips/builder";
 import { useEffect, useState } from "react";
 
@@ -33,10 +33,10 @@ export const Route = createFileRoute("/tools")({
 });
 
 const TOOLS = [
-  { key: "converter", icon: FileText, access: "freeAndPaid" },
+  { key: "converter", icon: BetslipConverterMark, access: "freeAndPaid" },
   { key: "chat", icon: Bot, access: "paid" },
   { key: "puntpicks", icon: PenLine, access: "paid" },
-  { key: "builder", icon: ListChecks, access: "soon" },
+  { key: "builder", icon: BetslipBuilderMark, access: "soon" },
 ] as const;
 
 type ToolKey = (typeof TOOLS)[number]["key"];
@@ -51,7 +51,14 @@ function ToolAction({
   builderOn: boolean;
 }) {
   const { t } = useTranslation("pages");
-  if (tool === "builder") return builderOn ? <BetslipBuilder /> : null;
+  if (tool === "builder")
+    return builderOn ? (
+      <Button asChild size="sm">
+        <Link to="/betslip-builder">
+          {t("tools.items.builder.cta")} <ArrowRight className="size-4" />
+        </Link>
+      </Button>
+    ) : null;
   if (tool === "puntpicks")
     return (
       <Button asChild size="sm">
@@ -64,7 +71,7 @@ function ToolAction({
   return (
     <Button asChild size="sm">
       {tool === "converter" ? (
-        <Link to="/slips" search={{ tab: "new" }}>
+        <Link to="/betslip-converter">
           {t("tools.items.converter.cta")} <ArrowRight className="size-4" />
         </Link>
       ) : (

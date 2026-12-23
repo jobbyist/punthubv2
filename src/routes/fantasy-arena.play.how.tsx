@@ -2,13 +2,28 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
 import { bigButton, panel } from "@/components/fantasy-arena/arena-parts";
-import { ARENA_POSITIONS, CAPTAIN_MULTIPLIER, MAX_PER_CLUB, SCORING, SQUAD_BUDGET } from "@/lib/fantasy-rules";
+import {
+  ARENA_POSITIONS,
+  CAPTAIN_MULTIPLIER,
+  MAX_PER_CLUB,
+  SCORING,
+  SQUAD_BUDGET,
+} from "@/lib/fantasy-rules";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/fantasy-arena/play/how")({ component: HowPage });
 
 const h2 = "font-display text-xl font-extrabold tracking-tight";
-export const HOW_STEPS = ["squad", "captain", "lock", "watch", "table", "league", "sprint", "cup"] as const;
+export const HOW_STEPS = [
+  "squad",
+  "captain",
+  "lock",
+  "watch",
+  "table",
+  "league",
+  "sprint",
+  "cup",
+] as const;
 
 function HowPage() {
   const { t } = useTranslation("fantasy-arena");
@@ -31,7 +46,9 @@ function HowPage() {
             <li key={step} className="grid grid-cols-[36px_1fr] gap-2.5">
               <span className="font-display text-3xl font-black leading-none">{i + 1}</span>
               <span>
-                <span className="block font-display text-lg font-extrabold">{t(`how.steps.${step}.title`)}</span>
+                <span className="block font-display text-lg font-extrabold">
+                  {t(`how.steps.${step}.title`)}
+                </span>
                 <span className="mt-1 block text-[15px] leading-snug">
                   {t(`how.steps.${step}.body`, { budget: SQUAD_BUDGET, club: MAX_PER_CLUB })}
                 </span>
@@ -58,7 +75,9 @@ function HowPage() {
               <tbody>
                 {(["goal", "clean_sheet"] as const).map((k) => (
                   <tr key={k} className="border-t border-border">
-                    <th scope="row" className="py-3 text-left font-semibold">{t(`how.score.${k}`)}</th>
+                    <th scope="row" className="py-3 text-left font-semibold">
+                      {t(`how.score.${k}`)}
+                    </th>
                     {ARENA_POSITIONS.map((p) => (
                       <td key={p} className="p-2 text-right font-display font-black tnum">
                         {SCORING[k][p] ? plus(SCORING[k][p]) : "0"}

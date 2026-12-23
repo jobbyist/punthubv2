@@ -20,7 +20,10 @@ export function FantasyArenaAccessAdmin() {
   const [tick, setTick] = useState(0);
   const [username, setUsername] = useState("");
   const [busy, setBusy] = useState(false);
-  const { data, failed } = useAsync(() => arenaRpc<ArenaAccessAdmin>("fantasy_admin_access"), [tick]);
+  const { data, failed } = useAsync(
+    () => arenaRpc<ArenaAccessAdmin>("fantasy_admin_access"),
+    [tick],
+  );
 
   async function run(fn: string, args: Record<string, unknown>, done: string) {
     setBusy(true);
@@ -41,7 +44,13 @@ export function FantasyArenaAccessAdmin() {
     event.preventDefault();
     const name = username.trim().replace(/^@/, "");
     if (!name) return;
-    if (await run("fantasy_admin_add_member", { p_username: name }, `@${name} can now play Fantasy Arena.`))
+    if (
+      await run(
+        "fantasy_admin_add_member",
+        { p_username: name },
+        `@${name} can now play Fantasy Arena.`,
+      )
+    )
       setUsername("");
   }
 
@@ -51,7 +60,11 @@ export function FantasyArenaAccessAdmin() {
       ? "Close Fantasy Arena to everyone except admins and early-access members?"
       : `Open Fantasy Arena to EVERY member? Your rule is to wait for ${ARENA_LAUNCH_TARGET} weekly active predictors. There are ${data.weekly_predictors} now.`;
     if (window.confirm(warning))
-      void run("fantasy_admin_set_open", { p_open: !data.open }, data.open ? "Closed again." : "Fantasy Arena is open to everyone.");
+      void run(
+        "fantasy_admin_set_open",
+        { p_open: !data.open },
+        data.open ? "Closed again." : "Fantasy Arena is open to everyone.",
+      );
   }
 
   if (failed)
@@ -70,10 +83,14 @@ export function FantasyArenaAccessAdmin() {
             Who can play
           </h3>
           <p className="mt-1 max-w-xl text-sm text-muted-foreground">
-            Admins always can. Add a member to give them early access. Everyone else sees only the landing page.
+            Admins always can. Add a member to give them early access. Everyone else sees only the
+            landing page.
           </p>
         </div>
-        <a href="/fantasy-arena" className="text-sm font-semibold text-primary underline underline-offset-4">
+        <a
+          href="/fantasy-arena"
+          className="text-sm font-semibold text-primary underline underline-offset-4"
+        >
           Go to Fantasy Arena
         </a>
       </div>
@@ -94,7 +111,13 @@ export function FantasyArenaAccessAdmin() {
       <form onSubmit={(e) => void add(e)} className="flex flex-wrap items-end gap-2">
         <label className="min-w-0 flex-1 text-sm font-medium sm:max-w-xs">
           Username
-          <Input value={username} onChange={(e) => setUsername(e.target.value)} placeholder="@username" className="mt-1" autoComplete="off" />
+          <Input
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            placeholder="@username"
+            className="mt-1"
+            autoComplete="off"
+          />
         </label>
         <Button type="submit" disabled={busy || !username.trim()}>
           Give early access
@@ -111,10 +134,14 @@ export function FantasyArenaAccessAdmin() {
             <li key={m.user_id} className="flex flex-wrap items-center justify-between gap-3 py-3">
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold">
-                  {m.display_name} <span className="font-normal text-muted-foreground">@{m.username}</span>
+                  {m.display_name}{" "}
+                  <span className="font-normal text-muted-foreground">@{m.username}</span>
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  Added {new Date(m.added_at).toLocaleDateString("en-ZA", { timeZone: "Africa/Johannesburg" })}
+                  Added{" "}
+                  {new Date(m.added_at).toLocaleDateString("en-ZA", {
+                    timeZone: "Africa/Johannesburg",
+                  })}
                   {!m.can_play && " · Cannot play right now (on a break or suspended)"}
                 </p>
               </div>
@@ -122,7 +149,13 @@ export function FantasyArenaAccessAdmin() {
                 size="sm"
                 variant="outline"
                 disabled={busy}
-                onClick={() => void run("fantasy_admin_remove_member", { p_user: m.user_id }, `@${m.username} no longer has early access.`)}
+                onClick={() =>
+                  void run(
+                    "fantasy_admin_remove_member",
+                    { p_user: m.user_id },
+                    `@${m.username} no longer has early access.`,
+                  )
+                }
               >
                 Remove
               </Button>
@@ -138,7 +171,12 @@ export function FantasyArenaAccessAdmin() {
             Leave this off until launch. Turning it on tells nobody; announcements are separate.
           </p>
         </div>
-        <Button size="sm" variant={data.open ? "destructive" : "outline"} disabled={busy} onClick={toggle}>
+        <Button
+          size="sm"
+          variant={data.open ? "destructive" : "outline"}
+          disabled={busy}
+          onClick={toggle}
+        >
           {data.open ? "Close it again" : "Open to everyone"}
         </Button>
       </div>

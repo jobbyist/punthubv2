@@ -24,9 +24,7 @@ export interface StackedQuote {
   pricingMethod: "pfie_joint_scoreline_probability";
 }
 
-export type StackedQuoteResult =
-  | StackedQuote
-  | { ok: false; reason: string };
+export type StackedQuoteResult = StackedQuote | { ok: false; reason: string };
 
 export interface StackedPickRecord {
   id: string;
@@ -87,33 +85,35 @@ export const quoteStackedPick = createServerFn({ method: "POST" })
 export const createStackedPick = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((input: unknown) => quoteInput.parse(input))
-  .handler(async ({ data, context }): Promise<
-    | { ok: true; pick: StackedPickRecord }
-    | { ok: false; reason: string }
-  > => {
-    const db = context.supabase as unknown as SupabaseClient;
-    const { data: raw, error } = await db.rpc("create_stacked_pick", {
-      p_fixture_id: data.fixtureId,
-      p_legs: data.legs,
-    });
-    if (error) return { ok: false, reason: reasonFromError(error.message) };
-    if (!raw || typeof raw !== "object") return { ok: false, reason: "unavailable" };
-    const row = raw as Record<string, unknown>;
-    return {
-      ok: true,
-      pick: {
-        id: String(row["id"]),
-        fixture_id: String(row["fixture_id"]),
-        legs: row["legs"] as StackedLeg[],
-        combined_odds: Number(row["combined_odds"]),
-        combined_probability: Number(row["combined_probability"]),
-        result: null,
-        units: null,
-        created_at: String(row["created_at"]),
-        settled_at: null,
-      },
-    };
-  });
+  .handler(
+    async ({
+      data,
+      context,
+    }): Promise<{ ok: true; pick: StackedPickRecord } | { ok: false; reason: string }> => {
+      const db = context.supabase as unknown as SupabaseClient;
+      const { data: raw, error } = await db.rpc("create_stacked_pick", {
+        p_fixture_id: data.fixtureId,
+        p_legs: data.legs,
+      });
+      if (error) return { ok: false, reason: reasonFromError(error.message) };
+      if (!raw || typeof raw !== "object") return { ok: false, reason: "unavailable" };
+      const row = raw as Record<string, unknown>;
+      return {
+        ok: true,
+        pick: {
+          id: String(row["id"]),
+          fixture_id: String(row["fixture_id"]),
+          legs: row["legs"] as StackedLeg[],
+          combined_odds: Number(row["combined_odds"]),
+          combined_probability: Number(row["combined_probability"]),
+          result: null,
+          units: null,
+          created_at: String(row["created_at"]),
+          settled_at: null,
+        },
+      };
+    },
+  );
 
 /** The member's own recent combinations for this fixture, used to keep the match-room view persistent. */
 export const getMyStackedPicks = createServerFn({ method: "GET" })
@@ -123,7 +123,9 @@ export const getMyStackedPicks = createServerFn({ method: "GET" })
     const db = context.supabase as unknown as SupabaseClient;
     const { data: rows, error } = await db
       .from("stacked_pick_history")
-      .select("id,fixture_id,legs,combined_odds,combined_probability,result,units,created_at,settled_at")
+      .select(
+        "id,fixture_id,legs,combined_odds,combined_probability,result,units,created_at,settled_at",
+      )
       .eq("fixture_id", data.fixtureId)
       .order("created_at", { ascending: false })
       .limit(10);

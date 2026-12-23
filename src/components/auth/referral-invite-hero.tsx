@@ -2,13 +2,7 @@ import { Gift, Sparkles, Trophy } from "lucide-react";
 
 import type { ReferralPreview } from "@/lib/referral-preview.functions";
 
-export function ReferralInviteHero({
-  code,
-}: {
-  code: string;
-  preview: ReferralPreview | null;
-}) {
-
+export function ReferralInviteHero({ code }: { code: string; preview: ReferralPreview | null }) {
   return (
     <section
       aria-label="Referral invitation"
@@ -22,7 +16,9 @@ export function ReferralInviteHero({
         You have been invited to join the Festive League
       </h2>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-        Join South Africa's premier sports intelligence and prediction community. Lock in your predictions, prove your sports knowledge on an unalterable record, and climb the leaderboards.
+        Join South Africa's premier sports intelligence and prediction community. Lock in your
+        predictions, prove your sports knowledge on an unalterable record, and climb the
+        leaderboards.
       </p>
 
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
