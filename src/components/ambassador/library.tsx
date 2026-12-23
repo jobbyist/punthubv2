@@ -66,6 +66,7 @@ export function AmbassadorLibrary({
   discount,
   link,
   festiveLink,
+  privateLink,
 }: {
   section: "toolkit" | "documentation";
   preview: string | undefined;
@@ -74,6 +75,8 @@ export function AmbassadorLibrary({
   link: string;
   /** The ambassador's Festive League link, or empty when the campaign isn't running for them. */
   festiveLink: string;
+  /** The invite link of the ambassador's own Mini-League, or empty until they start one. */
+  privateLink: string;
 }) {
   const { t } = useTranslation("ambassador");
   const list = useServerFn(ambassadorLibraryList);
@@ -162,7 +165,11 @@ export function AmbassadorLibrary({
       ? LIBRARY_CATEGORIES.filter((c) => MATERIAL_CATEGORIES.includes(c)).reverse()
       : LIBRARY_CATEGORIES.filter((c) => !MATERIAL_CATEGORIES.includes(c));
   const linkFor = (item: LibraryItem) =>
-    item.id.startsWith("festive") && festiveLink ? festiveLink : link;
+    item.id === "privateLeague"
+      ? privateLink
+      : item.id.startsWith("festive") && festiveLink
+        ? festiveLink
+        : link;
 
   return (
     <div className="space-y-4">
@@ -199,7 +206,7 @@ export function AmbassadorLibrary({
                         {busy === item.id ? t("library.working") : t(`library.${how}`)}
                       </Button>
                     ))}
-                    {section === "toolkit" && link && (
+                    {section === "toolkit" && linkFor(item) && (
                       <Button size="sm" variant="ghost" onClick={() => copy(linkFor(item))}>
                         {t("link.copy")}
                       </Button>

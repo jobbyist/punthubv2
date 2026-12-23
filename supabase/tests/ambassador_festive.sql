@@ -27,6 +27,28 @@ begin
   assert (select role from public.league_members where league_id = v_l.id and user_id = v_friend) = 'member';
   v_p := private.ambassador_festive_progress(v_a.id);
   assert (v_p ->> 'joins')::int = 1 and (v_p ->> 'joined')::boolean, v_p::text;
+  -- A league that is not part of the campaign never adds active players.
+  update public.league_members set left_at = now() where league_id = v_l.id and user_id = v_friend;
+  insert into public.leagues (name, slug, owner_id, invite_code, season_key) values ('Other league', 'other-league-test', v_friend, 'TESTAAA', 'ongoing');
+  insert into public.league_members (league_id, user_id, role) select id, v_friend, 'captain' from public.leagues where invite_code = 'TESTAAA';
+  assert (private.ambassador_festive_progress(v_a.id) ->> 'active')::int = 0, 'unrelated league counted';
+  update public.league_members set left_at = null where league_id = v_l.id and user_id = v_friend;
+  -- The ambassador's own league supplies the link for the private-league graphic.
+  insert into public.leagues (name, slug, owner_id, invite_code, season_key) values ('Own league', 'own-league-test', v_amb, 'TESTBBB', 'ongoing');
+  insert into public.league_members (league_id, user_id, role) select id, v_amb, 'captain' from public.leagues where invite_code = 'TESTBBB';
+  assert private.ambassador_festive_progress(v_a.id) ->> 'privateInviteCode' = 'TESTBBB';
+  -- Totals survive the league being archived; its link does not.
+  update public.leagues set archived_at = now() where id = v_l.id;
+  assert (private.ambassador_festive_progress(v_a.id) ->> 'joins')::int = 1;
+  assert private.ambassador_festive_progress(v_a.id) ->> 'inviteCode' is null;
+  -- Joined before the campaign started: promoted, and the voucher released, when it starts.
+  update public.leagues set archived_at = null where id = v_l.id;
+  update public.league_members set role = 'member' where league_id = v_l.id and user_id = v_amb;
+  delete from public.ambassador_messages where ambassador_id = v_a.id and event like 'festive%';
+  update public.ambassador_vouchers set released_at = null where ambassador_id = v_a.id;
+  assert private.start_ambassador_festive(v_a.id, current_date, current_date + 29) = 'queued';
+  assert (select role from public.league_members where league_id = v_l.id and user_id = v_amb) = 'co_captain';
+  assert (select count(*) from public.ambassador_messages where ambassador_id = v_a.id and event = 'festive_voucher') = 1;
   assert v_p::text not like '%' || v_friend || '%';
   raise exception 'AMBASSADOR_FESTIVE_TESTS_PASSED %', v_p;
 end $$;

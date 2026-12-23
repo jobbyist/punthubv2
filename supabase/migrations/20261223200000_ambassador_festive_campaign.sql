@@ -145,23 +145,25 @@ end $function$;
 create or replace function private.ambassador_festive_progress(p_id uuid)
 returns jsonb language plpgsql stable security definer set search_path to 'public', 'pg_temp' as $function$
 declare a public.marketing_ambassadors%rowtype; v_league public.leagues%rowtype; v_from date; v_to date;
-  v_start timestamptz; v_end timestamptz; v_joins integer; v_active integer; v_private integer;
+  v_start timestamptz; v_end timestamptz; v_joins integer; v_active integer; v_private integer; v_private_code text;
 begin
   select * into a from public.marketing_ambassadors where id = p_id;
   if not found or not (a.goals ? 'festive_from') then return null; end if;
   v_from := (a.goals ->> 'festive_from')::date; v_to := (a.goals ->> 'festive_to')::date;
   v_start := v_from::timestamp at time zone 'Africa/Johannesburg';
   v_end := (v_to + 1)::timestamp at time zone 'Africa/Johannesburg';
-  select * into v_league from public.leagues where public_key = 'festive-2026' and archived_at is null;
+  select * into v_league from public.leagues where public_key = 'festive-2026';
   with mine as (
     select referred_user_id as uid from public.ambassador_referrals where ambassador_id = p_id
     union select e.user_id from public.league_join_events e where a.user_id is not null and e.referrer_id = a.user_id
   ), members as (
     select m.user_id as uid, m.league_id, m.joined_at from public.league_members m
       join public.leagues l on l.id = m.league_id join public.profiles p on p.id = m.user_id
-    where m.left_at is null and l.archived_at is null and m.user_id is distinct from a.user_id
+    where m.left_at is null and m.user_id is distinct from a.user_id
       and p.role is distinct from 'admin' and not coalesce(p.is_ai_participant, false)
-      and (m.user_id in (select uid from mine) or (l.owner_id = a.user_id and l.public_key is null))
+      -- Only the campaign's own leagues count. The Festive League still counts if it is archived after it ends.
+      and ((l.id = v_league.id and m.user_id in (select uid from mine))
+        or (l.owner_id = a.user_id and l.public_key is null and l.archived_at is null))
   )
   select
     (select count(*) from members where league_id = v_league.id and joined_at >= v_start and joined_at < v_end),
@@ -169,12 +171,14 @@ begin
       select 1 from public.predictions x where x.user_id = u.uid and x.created_at >= v_start and x.created_at < v_end
       group by date_trunc('week', x.created_at at time zone 'Africa/Johannesburg') having count(*) >= 3))
   into v_joins, v_active;
-  select coalesce(max(n), 0) into v_private from (
-    select count(m.user_id) as n from public.leagues l join public.league_members m on m.league_id = l.id and m.left_at is null
-    where l.owner_id = a.user_id and l.public_key is null and l.archived_at is null group by l.id) q;
-  return jsonb_build_object('from', v_from, 'to', v_to, 'inviteCode', v_league.invite_code,
+  select count(m.user_id), l.invite_code into v_private, v_private_code
+    from public.leagues l join public.league_members m on m.league_id = l.id and m.left_at is null
+    where l.owner_id = a.user_id and l.public_key is null and l.archived_at is null
+    group by l.id order by count(m.user_id) desc, l.created_at limit 1;
+  return jsonb_build_object('from', v_from, 'to', v_to, 'inviteCode', case when v_league.archived_at is null then v_league.invite_code end,
+    'privateInviteCode', v_private_code,
     'joined', exists (select 1 from public.league_members where league_id = v_league.id and user_id = a.user_id and left_at is null),
-    'joins', v_joins, 'active', v_active, 'privateMembers', v_private,
+    'joins', v_joins, 'active', v_active, 'privateMembers', coalesce(v_private, 0),
     'targets', jsonb_build_object('joins', a.goals -> 'festive_joins', 'active', a.goals -> 'festive_active',
       'privateMembers', a.goals -> 'festive_private_members', 'posts', a.goals -> 'posts_per_month'));
 end $function$;
@@ -210,6 +214,10 @@ begin
   select coalesce(raw_app_meta_data -> 'providers' ? 'google', false) into v_google from auth.users where id = a.user_id;
   perform public.ambassador_enqueue(p_id, 'festive_brief', 'festive_brief:' || p_id,
     jsonb_build_object('google', v_google, 'voucher', p_voucher) || private.ambassador_festive_progress(p_id));
+  -- An ambassador who joined before they were approved gets the title, and any saved voucher, now.
+  update public.league_members m set role = 'co_captain' from public.leagues l
+    where l.id = m.league_id and l.public_key = 'festive-2026' and m.user_id = a.user_id and m.left_at is null and m.role = 'member';
+  perform private.ambassador_release_voucher(p_id);
   return 'queued';
 end $function$;
 revoke all on function private.start_ambassador_festive(uuid, date, date, integer) from public, anon, authenticated;

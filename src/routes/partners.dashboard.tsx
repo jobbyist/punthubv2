@@ -75,6 +75,7 @@ type Dashboard = {
     from: string;
     to: string;
     inviteCode: string | null;
+    privateInviteCode: string | null;
     joined: boolean;
     joins: number;
     active: number;
@@ -195,6 +196,9 @@ function AmbassadorDashboard() {
     festive?.inviteCode && code
       ? `https://puntr.co.za/l/${festive.inviteCode}?ref=${encodeURIComponent(code)}`
       : "";
+  const privateLink = festive?.privateInviteCode
+    ? `https://puntr.co.za/l/${festive.privateInviteCode}`
+    : "";
   const festiveText = t("festive.shareText", {
     link: festiveLink,
     interpolation: { escapeValue: false },
@@ -528,6 +532,7 @@ function AmbassadorDashboard() {
             discount={profile.discountCode}
             link={link}
             festiveLink={festiveLink}
+            privateLink={privateLink}
           />
         </Section>
         <Section id="documentation" title={t("nav.documentation")}>
@@ -538,6 +543,7 @@ function AmbassadorDashboard() {
             discount={profile.discountCode}
             link={link}
             festiveLink={festiveLink}
+            privateLink={privateLink}
           />
         </Section>
         <Section id="support" title={t("nav.support")}>
