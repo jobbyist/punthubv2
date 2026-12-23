@@ -70,7 +70,8 @@ function ArenaHomePage() {
       reload();
     } catch (e) {
       toast.error(t(arenaErrorKey(e)));
-      if ((e as { message?: string }).message === "no_squad") void navigate({ to: "/fantasy-arena/play/squad" });
+      if ((e as { message?: string }).message === "no_squad")
+        void navigate({ to: "/fantasy-arena/play/squad" });
     } finally {
       setBusy(false);
     }
@@ -104,20 +105,30 @@ function ArenaHomePage() {
             </h1>
             {home.season && (
               <p className="text-right leading-none">
-                <span className="block font-display text-4xl font-black tracking-tight text-primary tnum">{home.season.points}</span>
+                <span className="block font-display text-4xl font-black tracking-tight text-primary tnum">
+                  {home.season.points}
+                </span>
                 <span className="text-[13px] text-muted-foreground">{t("home.seasonPoints")}</span>
               </p>
             )}
           </div>
-          {!home.squad && <p className="text-[15px] text-muted-foreground">{t("home.startBody")}</p>}
+          {!home.squad && (
+            <p className="text-[15px] text-muted-foreground">{t("home.startBody")}</p>
+          )}
           <Pitch
             spots={toSpots(home.squad?.players ?? [], look)}
             captain={home.squad?.captain ?? null}
             look={look}
             tag={(p) => p.last ?? ""}
-            onEmpty={home.squad ? undefined : () => void navigate({ to: "/fantasy-arena/play/squad" })}
+            onEmpty={
+              home.squad ? undefined : () => void navigate({ to: "/fantasy-arena/play/squad" })
+            }
           />
-          {captain && <p className="text-center text-sm text-muted-foreground">{t("home.captainLine", { player: surname(captain) })}</p>}
+          {captain && (
+            <p className="text-center text-sm text-muted-foreground">
+              {t("home.captainLine", { player: surname(captain) })}
+            </p>
+          )}
           <Link to="/fantasy-arena/play/squad" className={cn(bigButton, "!w-full")}>
             {home.squad ? t("home.change") : t("home.build")}
           </Link>
@@ -131,18 +142,25 @@ function ArenaHomePage() {
                   {t("home.next", { number: home.next.number })}
                 </h2>
                 <p className="mt-1 text-[15px] text-muted-foreground">
-                  {t(home.squad ? "home.locks" : "home.locksNoSquad", { when: when(home.next.locks_at) })}
+                  {t(home.squad ? "home.locks" : "home.locksNoSquad", {
+                    when: when(home.next.locks_at),
+                  })}
                 </p>
               </div>
               <ul className="space-y-2">
                 {home.next.fixtures.map((f) => (
-                  <li key={f.home} className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-2xl bg-muted px-3 py-2 text-sm font-semibold">
+                  <li
+                    key={f.home}
+                    className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-2xl bg-muted px-3 py-2 text-sm font-semibold"
+                  >
                     <span className="flex items-center justify-end gap-2 text-right">
-                      {look.clubs.get(f.home)?.name} <Crest club={look.clubs.get(f.home)} className="h-10" />
+                      {look.clubs.get(f.home)?.name}{" "}
+                      <Crest club={look.clubs.get(f.home)} className="h-10" />
                     </span>
                     <span className="text-xs text-muted-foreground">{t("round.versus")}</span>
                     <span className="flex items-center gap-2">
-                      <Crest club={look.clubs.get(f.away)} className="h-10" /> {look.clubs.get(f.away)?.name}
+                      <Crest club={look.clubs.get(f.away)} className="h-10" />{" "}
+                      {look.clubs.get(f.away)?.name}
                     </span>
                   </li>
                 ))}
@@ -155,8 +173,17 @@ function ArenaHomePage() {
             </section>
           )}
 
-          <section className={cn(panel, "grid grid-cols-1 gap-4 sm:grid-cols-[170px_1fr] sm:items-center")} aria-labelledby="arena-sprint">
-            <img src="/fantasy/contest-arena-sprints.webp" alt="" width={485} height={365} className="mx-auto h-auto w-[200px] sm:w-full" />
+          <section
+            className={cn(panel, "grid grid-cols-1 gap-4 sm:grid-cols-[170px_1fr] sm:items-center")}
+            aria-labelledby="arena-sprint"
+          >
+            <img
+              src="/fantasy/contest-arena-sprints.webp"
+              alt=""
+              width={485}
+              height={365}
+              className="mx-auto h-auto w-[200px] sm:w-full"
+            />
             <div className="space-y-3">
               <h2 id="arena-sprint" className={h2}>
                 {t("sprint.title")}
@@ -164,19 +191,38 @@ function ArenaHomePage() {
               <p className="text-[15px] text-muted-foreground">{t("sprint.body")}</p>
               <p className="text-sm font-semibold">
                 {t("sprint.next", { when: when(home.sprint.locks_at) })}
-                {home.sprint.entries > 0 && <span className="text-muted-foreground"> · {t("sprint.entries", { count: home.sprint.entries })}</span>}
+                {home.sprint.entries > 0 && (
+                  <span className="text-muted-foreground">
+                    {" "}
+                    · {t("sprint.entries", { count: home.sprint.entries })}
+                  </span>
+                )}
               </p>
               {home.sprint.entered && home.sprint.id ? (
-                <Link to="/fantasy-arena/play/round/$roundId" params={{ roundId: home.sprint.id }} className={quietButton}>
+                <Link
+                  to="/fantasy-arena/play/round/$roundId"
+                  params={{ roundId: home.sprint.id }}
+                  className={quietButton}
+                >
                   {t("sprint.in")}
                 </Link>
               ) : (
-                <button type="button" disabled={busy} className={bigButton} onClick={() => void act("fantasy_join_sprint", t("sprint.joined"))}>
+                <button
+                  type="button"
+                  disabled={busy}
+                  className={bigButton}
+                  onClick={() => void act("fantasy_join_sprint", t("sprint.joined"))}
+                >
                   {t("sprint.join")}
                 </button>
               )}
               {isAdmin && (
-                <button type="button" disabled={busy} className={cn(quietButton, "w-full")} onClick={() => void act("fantasy_admin_quick_sprint", t("sprint.quickDone"))}>
+                <button
+                  type="button"
+                  disabled={busy}
+                  className={cn(quietButton, "w-full")}
+                  onClick={() => void act("fantasy_admin_quick_sprint", t("sprint.quickDone"))}
+                >
                   {t("sprint.quick")}
                 </button>
               )}
@@ -191,11 +237,19 @@ function ArenaHomePage() {
               <ul className="divide-y divide-border">
                 {home.recent.map((r) => (
                   <li key={r.id}>
-                    <Link to="/fantasy-arena/play/round/$roundId" params={{ roundId: r.id }} className="flex min-h-12 items-center justify-between gap-3 py-2 text-[15px]">
+                    <Link
+                      to="/fantasy-arena/play/round/$roundId"
+                      params={{ roundId: r.id }}
+                      className="flex min-h-12 items-center justify-between gap-3 py-2 text-[15px]"
+                    >
                       <span className="font-semibold">{roundName(r)}</span>
                       <span className="flex items-center gap-3">
-                        <span className="text-sm text-muted-foreground">{t("home.placed", { rank: r.rank, count: r.of })}</span>
-                        <span className="font-display text-lg font-black text-primary tnum">{r.points}</span>
+                        <span className="text-sm text-muted-foreground">
+                          {t("home.placed", { rank: r.rank, count: r.of })}
+                        </span>
+                        <span className="font-display text-lg font-black text-primary tnum">
+                          {r.points}
+                        </span>
                       </span>
                     </Link>
                   </li>

@@ -36,7 +36,9 @@ export function PuntAiLogo({
         } ${onInk ? "text-ink-foreground" : "text-foreground"}`}
       >
         Punt
-        <span className={`rounded-md bg-primary text-primary-foreground ${lg ? "px-1.5 leading-tight" : "px-1 leading-5"}`}>
+        <span
+          className={`rounded-md bg-primary text-primary-foreground ${lg ? "px-1.5 leading-tight" : "px-1 leading-5"}`}
+        >
           AI
         </span>
       </span>

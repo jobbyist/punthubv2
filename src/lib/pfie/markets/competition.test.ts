@@ -51,7 +51,6 @@ describe("Polymarket competition allowlist", () => {
   });
 });
 
-
 describe("Polymarket fixture matching", () => {
   it("matches provider aliases and parses all three 1X2 selections", () => {
     const fixture = {
@@ -79,12 +78,46 @@ describe("Polymarket fixture matching", () => {
         ],
       },
       markets: [
-        { id: "m-home", conditionId: "c-home", question: "Will Manchester United FC win on 2026-12-27?", outcomes: ["Yes", "No"], version: "v2", positionIds: ["h-yes", "h-no"], active: true, acceptingOrders: true, enableOrderBook: true },
-        { id: "m-draw", conditionId: "c-draw", question: "Will Manchester United FC vs. Nottingham Forest FC end in a draw?", outcomes: ["Yes", "No"], version: "v2", positionIds: ["d-yes", "d-no"], active: true, acceptingOrders: true, enableOrderBook: true },
-        { id: "m-away", conditionId: "c-away", question: "Will Nottingham Forest FC win on 2026-12-27?", outcomes: ["Yes", "No"], version: "v2", positionIds: ["a-yes", "a-no"], active: true, acceptingOrders: true, enableOrderBook: true },
+        {
+          id: "m-home",
+          conditionId: "c-home",
+          question: "Will Manchester United FC win on 2026-12-27?",
+          outcomes: ["Yes", "No"],
+          version: "v2",
+          positionIds: ["h-yes", "h-no"],
+          active: true,
+          acceptingOrders: true,
+          enableOrderBook: true,
+        },
+        {
+          id: "m-draw",
+          conditionId: "c-draw",
+          question: "Will Manchester United FC vs. Nottingham Forest FC end in a draw?",
+          outcomes: ["Yes", "No"],
+          version: "v2",
+          positionIds: ["d-yes", "d-no"],
+          active: true,
+          acceptingOrders: true,
+          enableOrderBook: true,
+        },
+        {
+          id: "m-away",
+          conditionId: "c-away",
+          question: "Will Nottingham Forest FC win on 2026-12-27?",
+          outcomes: ["Yes", "No"],
+          version: "v2",
+          positionIds: ["a-yes", "a-no"],
+          active: true,
+          acceptingOrders: true,
+          enableOrderBook: true,
+        },
       ],
     };
     expect(matchGammaEventToFixture(event, [fixture])?.fixture.id).toBe(fixture.id);
-    expect(parseGammaMarkets(event, fixture).map((market) => market.selectionKey)).toEqual(["home", "draw", "away"]);
+    expect(parseGammaMarkets(event, fixture).map((market) => market.selectionKey)).toEqual([
+      "home",
+      "draw",
+      "away",
+    ]);
   });
 });

@@ -1,7 +1,7 @@
 {
   "title": "Planne en limiete",
-  "introLive": "Die plak- en foto-lees van die strokie-omskakelaar benodig Puntr Pro of betaal-soos-jy-gaan-krediete. Om 'n strokie in te tik bly gratis.",
-  "introSoon": "Tot {{date}} kan elke lid die strokie-omskakelaar gebruik, met tot {{count}} KI-lesings per dag. Die planne hieronder geld vanaf {{date}}.",
+  "introLive": "Die plak- en foto-lees van die Betslip Converter benodig Puntr Pro of betaal-soos-jy-gaan-krediete. Om 'n strokie in te tik bly gratis.",
+  "introSoon": "Tot {{date}} kan elke lid die Betslip Converter gebruik, met tot {{count}} KI-lesings per dag. Die planne hieronder geld vanaf {{date}}.",
   "col": {
     "feature": "Funksie",
     "free": "Gratis",
@@ -56,7 +56,7 @@
       "pro": "Ingesluit. Billike gebruik: {{proDay}} in 24 uur."
     },
     "builder": {
-      "name": "Wedstrokiebouer-ontleding",
+      "name": "Betslip Builder-ontleding",
       "payg": "{{cost}} krediete per suksesvolle ontleding. Billike gebruik: {{paygDay}} in 24 uur.",
       "pro": "Ingesluit. Billike gebruik: {{proDay}} in 24 uur, {{proMonth}} in 30 dae."
     },

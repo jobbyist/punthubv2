@@ -1,3 +1,10 @@
+## 24 December 2026: The Betslip Builder keeps your slip on your device (Privacy choices 2026-12-24-betslip) `[attorney review]`
+
+- **What changed (owner request, 23 Dec 2026):** the Betslip Builder has its own page with Puntr's odds, combined odds and the chance that every pick comes off; a slip can be saved privately or locked as separate picks. The Betting Slip Converter is now called the Betslip Converter and has its own page. Prices, credits and the data sent to the research provider are unchanged.
+- **Data:** new browser storage `puntr:betslip` (match, chosen market and selection, team and competition names, kick-off time), at most 10 picks. Nothing is sent until the member analyses, saves or locks the slip. No new table, tracker or processor.
+- **Pages:** `/cookies`, English and Afrikaans; `notice_versions` row tracking `2026-12-24-betslip` (migration `20261224021000_betslip_notice.sql`). `/terms`, `/privacy`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** treating `puntr:betslip` as strictly necessary storage; Afrikaans.
+
 ## 24 December 2026: Fantasy Arena game for early access (Terms and Privacy 2026-12-24-fantasy-arena) `[attorney review]`
 
 - **What changed (owner request, 23 Dec 2026):** admins and invited members can play Fantasy Arena: a squad of five invented players within a virtual budget, a captain who counts double, one simulated round a day and optional hourly sprints. Arena Points rank squads and do nothing else. No PuntPoints are awarded. Squads run by the game are marked "Arena squad".

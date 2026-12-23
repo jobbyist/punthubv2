@@ -76,9 +76,11 @@ export const adminFantasyArenaDocumentsList = createServerFn({ method: "GET" })
             .filter((file) => file.id)
             .map(async (file) => {
               const path = `${pathPrefix}/${file.name}`;
-              const { data: signed } = await client.storage.from(PRIVATE_BUCKET).createSignedUrl(path, 300, {
-                download: file.name,
-              });
+              const { data: signed } = await client.storage
+                .from(PRIVATE_BUCKET)
+                .createSignedUrl(path, 300, {
+                  download: file.name,
+                });
               return {
                 category: id,
                 path,
@@ -117,7 +119,11 @@ export const adminPublishExistingFantasyArenaDocuments = createServerFn({ method
         continue;
       }
 
-      const { data: existing, error: existingError } = await listAllStorageFiles(client, PUBLIC_BUCKET, pathPrefix);
+      const { data: existing, error: existingError } = await listAllStorageFiles(
+        client,
+        PUBLIC_BUCKET,
+        pathPrefix,
+      );
       if (existingError) {
         failed += 1;
         continue;
@@ -131,7 +137,9 @@ export const adminPublishExistingFantasyArenaDocuments = createServerFn({ method
           continue;
         }
         const path = `${pathPrefix}/${file.name}`;
-        const { data: blob, error: downloadError } = await client.storage.from(PRIVATE_BUCKET).download(path);
+        const { data: blob, error: downloadError } = await client.storage
+          .from(PRIVATE_BUCKET)
+          .download(path);
         if (downloadError || !blob) {
           failed += 1;
           continue;
@@ -173,12 +181,21 @@ export const adminDeleteFantasyArenaDocument = createServerFn({ method: "POST" }
     }
 
     const segments = decodedPath.split("/");
-    const validCategory = FANTASY_ARENA_DOCUMENT_CATEGORIES.some(({ id }) =>
-      segments.length === 3 && segments[0] === PREFIX && segments[1] === id &&
-      Boolean(segments[2]) && segments[2] !== "." && segments[2] !== "..",
+    const validCategory = FANTASY_ARENA_DOCUMENT_CATEGORIES.some(
+      ({ id }) =>
+        segments.length === 3 &&
+        segments[0] === PREFIX &&
+        segments[1] === id &&
+        Boolean(segments[2]) &&
+        segments[2] !== "." &&
+        segments[2] !== "..",
     );
-    if (!validCategory || decodedPath.includes("\\") || decodedPath.includes("\0") ||
-        segments.some((segment) => segment === "." || segment === "..")) {
+    if (
+      !validCategory ||
+      decodedPath.includes("\\") ||
+      decodedPath.includes("\0") ||
+      segments.some((segment) => segment === "." || segment === "..")
+    ) {
       throw new Error("Invalid Fantasy Arena document path.");
     }
     return { bucket: String(bucket), path: decodedPath };

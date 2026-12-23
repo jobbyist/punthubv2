@@ -157,7 +157,6 @@ function Account() {
   );
 }
 
-
 /**
  * The account route is member-gated and hydrates asynchronously. Native fragment scrolling can
  * happen before this section exists, so repeat the scroll once the gated section has mounted.

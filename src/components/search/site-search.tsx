@@ -92,7 +92,17 @@ export const SEARCH_PAGES: {
   },
   { key: "duels", to: "/duels", keywords: ["head to head", "h2h", "challenge", "versus"] },
   { key: "practice", to: "/practice", keywords: ["practice mode", "demo", "virtual", "arena"] },
-  { key: "slips", to: "/slips", keywords: ["betting slip", "upload", "convert", "bet slip"] },
+  { key: "slips", to: "/slips", keywords: ["betting slip", "betslip", "bet slip", "my slips"] },
+  {
+    key: "betslipBuilder",
+    to: "/betslip-builder",
+    keywords: ["betslip", "build a slip", "multi", "accumulator", "odds"],
+  },
+  {
+    key: "betslipConverter",
+    to: "/betslip-converter",
+    keywords: ["betslip", "upload", "convert", "photo", "betting slip converter"],
+  },
   { key: "community", to: "/forum", keywords: ["forum", "discuss", "chat", "community"] },
   { key: "newsroom", to: "/newsroom", keywords: ["news", "articles", "previews", "blog"] },
   { key: "rewards", to: "/rewards", keywords: ["puntpoints", "vouchers", "perks", "points"] },

@@ -188,7 +188,7 @@ export function HeroFixtureRail() {
             <div className="flex items-center justify-between gap-2">
               <CompetitionBadge name={fixture.competition} />
               <span className="shrink-0 rounded-full bg-muted px-2 py-1 text-[9px] font-semibold text-muted-foreground">
-                {formatDate(fixture.kickoff_at)} · {formatTime(fixture.kickoff_at)} SAST
+                {formatDate(fixture.kickoff_at)} · {formatTime(fixture.kickoff_at)}
               </span>
             </div>
             <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2">

@@ -67,7 +67,6 @@ export function verifyHistory(
   return { rows, unverified };
 }
 
-
 export interface CompletedMatchEvidence {
   matchDate: string;
   home: string;
@@ -90,7 +89,10 @@ export function dedupeCompletedMatches(
     if (resolved === "ambiguous") return null;
     return normaliseTeam(resolved ?? name);
   };
-  const grouped = new Map<string, { row: CompletedMatchEvidence; score: string; conflict: boolean }>();
+  const grouped = new Map<
+    string,
+    { row: CompletedMatchEvidence; score: string; conflict: boolean }
+  >();
   for (const row of matches) {
     const home = identity(row.home);
     const away = identity(row.away);

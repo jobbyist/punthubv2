@@ -8,7 +8,14 @@ import { ARENA_POSITIONS, FEED_EVENTS } from "./fantasy-rules";
 import { flattenStrings } from "./translations";
 
 const read = (locale: string) =>
-  flattenStrings(JSON.parse(readFileSync(join(import.meta.dirname, "..", "locales", locale, "fantasy-arena.json"), "utf8")));
+  flattenStrings(
+    JSON.parse(
+      readFileSync(
+        join(import.meta.dirname, "..", "locales", locale, "fantasy-arena.json"),
+        "utf8",
+      ),
+    ),
+  );
 const PROBLEMS = ["size", "keeper", "club", "budget", "captain"];
 const KEYS = [
   ...ARENA_ERRORS.map((k) => `errors.${k}`),
@@ -19,8 +26,22 @@ const KEYS = [
   ...PROBLEMS.filter((k) => k !== "captain").map((k) => `cannot.${k}`),
   ...["league", "sprint", "cup"].map((k) => `round.name.${k}`),
   ...["home", "squad", "table", "how"].map((k) => `tabs.${k}`),
-  ...["squad", "captain", "lock", "watch", "table", "sprint"].flatMap((k) => [`how.steps.${k}.title`, `how.steps.${k}.body`]),
-  ...["goal", "clean_sheet", "start", "sixty", "assist", "saves", "yellow", "red", "own_goal", "captain"].map((k) => `how.score.${k}`),
+  ...["squad", "captain", "lock", "watch", "table", "sprint"].flatMap((k) => [
+    `how.steps.${k}.title`,
+    `how.steps.${k}.body`,
+  ]),
+  ...[
+    "goal",
+    "clean_sheet",
+    "start",
+    "sixty",
+    "assist",
+    "saves",
+    "yellow",
+    "red",
+    "own_goal",
+    "captain",
+  ].map((k) => `how.score.${k}`),
 ];
 
 describe("Fantasy Arena copy", () => {

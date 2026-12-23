@@ -25,11 +25,19 @@ export const Route = createFileRoute("/api/cron/pfie-polymarket-sync")({
         try {
           const { runPolymarketSync } = await import("@/lib/pfie/markets/sync.server");
           const competitionsParam = url.searchParams.get("competitions");
-          const competitions = competitionsParam ? competitionsParam.split(",").map((value) => value.trim()).filter(Boolean) : undefined;
+          const competitions = competitionsParam
+            ? competitionsParam
+                .split(",")
+                .map((value) => value.trim())
+                .filter(Boolean)
+            : undefined;
           const report = await runPolymarketSync(requestedKind, competitions);
           return Response.json(report);
         } catch (error) {
-          console.error("pfie-polymarket-sync failed", error instanceof Error ? error.message : error);
+          console.error(
+            "pfie-polymarket-sync failed",
+            error instanceof Error ? error.message : error,
+          );
           return Response.json({ ok: false, error: "polymarket_sync_failed" }, { status: 500 });
         }
       },

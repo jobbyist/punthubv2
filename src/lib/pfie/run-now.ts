@@ -9,7 +9,16 @@ export type RunNowJob = (typeof RUN_NOW_JOBS)[number];
 
 /** Standings and history exist for the launch competitions only (same list as the scheduled jobs). */
 export const RUN_NOW_TABLE_KEYS = [
-  "psl", "epl", "championship", "laliga", "ucl", "uecl", "bundesliga", "seriea", "ligue1", "caf-cc",
+  "psl",
+  "epl",
+  "championship",
+  "laliga",
+  "ucl",
+  "uecl",
+  "bundesliga",
+  "seriea",
+  "ligue1",
+  "caf-cc",
 ] as const;
 
 /** Minutes before the same job and competition can be run by hand again. */
@@ -29,7 +38,11 @@ export const RUN_NOW_ACTION = "pfie_run_now";
  * The cron path for a manual run, or null when the job/competition pair is not allowed. `competitionKeys` is the list
  * of soccer competition keys PFIE reads.
  */
-export function runNowPath(job: string, key: string, competitionKeys: readonly string[]): string | null {
+export function runNowPath(
+  job: string,
+  key: string,
+  competitionKeys: readonly string[],
+): string | null {
   if (!(RUN_NOW_JOBS as readonly string[]).includes(job)) return null;
   if (!/^[a-z0-9-]{2,40}$/.test(key) || !competitionKeys.includes(key)) return null;
   const only = encodeURIComponent(key);
@@ -48,7 +61,11 @@ export function runNowPath(job: string, key: string, competitionKeys: readonly s
 }
 
 /** Milliseconds still to wait before this job may be run again by hand (0 when it may run now). */
-export function cooldownRemainingMs(job: RunNowJob, lastRunAt: string | null, nowMs: number): number {
+export function cooldownRemainingMs(
+  job: RunNowJob,
+  lastRunAt: string | null,
+  nowMs: number,
+): number {
   if (!lastRunAt) return 0;
   const last = Date.parse(lastRunAt);
   if (Number.isNaN(last)) return 0;
@@ -63,6 +80,9 @@ export function budgetAllowsRun(parallel: { spentUsd: number; limitUsd: number }
 
 /** The fixture id carried by an overdue-settlement alert key ("settlement-overdue:<uuid>"). */
 export function fixtureIdFromOverdueKey(key: string): string | null {
-  const m = /^settlement-overdue:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i.exec(key);
+  const m =
+    /^settlement-overdue:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i.exec(
+      key,
+    );
   return m ? m[1]!.toLowerCase() : null;
 }

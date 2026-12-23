@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { POLYMARKET_LOGO } from "@/components/odds/odds-source";
 import { pct, odds } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { isPolymarketCompetitionEligible } from "@/lib/polymarket";
@@ -22,9 +23,6 @@ export interface PolymarketComparison {
   };
   updatedAt?: string | null;
 }
-
-const POLYMARKET_LOGO =
-  "https://hucjuekhitjuygcoomhw.supabase.co/storage/v1/object/public/puntr-fantasy-arena-public/fantasy-arena/commercial/IMG_3257.webp";
 
 const DEMO_COMPARISON: PolymarketComparison = {
   status: "available",

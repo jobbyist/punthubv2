@@ -45,7 +45,11 @@ export function LiveScoresPanel() {
       supabase.from("live_scores" as never).select("fixture_id", { count: "exact", head: true }),
     ]);
     setSettings(
-      (s.data as typeof settings) ?? { enabled: false, apisports_display_enabled: false, alerts_enabled: false },
+      (s.data as typeof settings) ?? {
+        enabled: false,
+        apisports_display_enabled: false,
+        alerts_enabled: false,
+      },
     );
     setHealth((h.data ?? []) as unknown as Health[]);
     setRows(r.count ?? 0);

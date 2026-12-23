@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { adminOnboardingInsights, type OnboardingInsightRow } from "@/lib/onboarding-insights.functions";
+import {
+  adminOnboardingInsights,
+  type OnboardingInsightRow,
+} from "@/lib/onboarding-insights.functions";
 
 export function OnboardingInsights({ days }: { days: number }) {
   const { t } = useTranslation("admin");

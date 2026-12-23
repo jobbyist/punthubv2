@@ -6,7 +6,12 @@
 import { randomUUID } from "node:crypto";
 
 import { AllModelsFailed, createModelRouter } from "@/lib/content/model-router";
-import { withExtractCache, withSearchCache, type CacheEvent, type CacheStore } from "@/lib/parallel/cached";
+import {
+  withExtractCache,
+  withSearchCache,
+  type CacheEvent,
+  type CacheStore,
+} from "@/lib/parallel/cached";
 import { cleanText, domainOf, isBlockedDomain } from "@/lib/content/research";
 import type { ExtractProvider, LlmProvider, SearchProvider } from "@/lib/content/types";
 import { sastDate } from "@/lib/sast";
@@ -89,7 +94,10 @@ export interface TablesStore {
   verifiedMatches?(competition: string, since?: string): Promise<CompletedMatchEvidence[]>;
   currentStandings(key: CompetitionKey, season: string): Promise<StandingRow[]>;
   /** When and from which domain the current table for this season was published, or null when there is none. */
-  standingsPublished?(key: CompetitionKey, season: string): Promise<{ at: string; domain: string } | null>;
+  standingsPublished?(
+    key: CompetitionKey,
+    season: string,
+  ): Promise<{ at: string; domain: string } | null>;
   replaceStandings(input: {
     key: CompetitionKey;
     competition: string;
@@ -222,7 +230,10 @@ export interface TablesDeps {
   }) => Promise<void>;
   now?: () => Date;
   /** Fetch used for the free standings feed (tests pass a stub). */
-  feedFetch?: (url: string, init?: { headers?: Record<string, string>; signal?: AbortSignal }) => Promise<{
+  feedFetch?: (
+    url: string,
+    init?: { headers?: Record<string, string>; signal?: AbortSignal },
+  ) => Promise<{
     ok: boolean;
     status?: number;
     json(): Promise<unknown>;
@@ -262,7 +273,9 @@ export function cleanHistoryText(text: string, maxChars = MAX_CHARS): string {
 export function hasHistoryResultEvidence(text: string): boolean {
   const clean = text.replace(/\\/g, "").replace(/&nbsp;/gi, " ");
   const namedScoreline =
-    /\b[\p{L}][\p{L}\p{M}.'’ -]{1,40}\s+\d{1,2}\s*[-–:]\s*\d{1,2}\s+[\p{L}][\p{L}\p{M}.'’ -]{1,40}\b/u.test(clean);
+    /\b[\p{L}][\p{L}\p{M}.'’ -]{1,40}\s+\d{1,2}\s*[-–:]\s*\d{1,2}\s+[\p{L}][\p{L}\p{M}.'’ -]{1,40}\b/u.test(
+      clean,
+    );
   const finalMarker = /\b(?:FT|full\s*time|final|finished)\b/i.test(clean);
   const resultsContext = /\b(?:results?|scores?|fixtures|scoreboard|match result)\b/i.test(clean);
   const datedRoundResults =
@@ -273,7 +286,6 @@ export function hasHistoryResultEvidence(text: string): boolean {
   // Do not mistake goal difference / points columns (e.g. "Wrexham 17 -1 22") for match scores.
   return namedScoreline || (finalMarker && resultsContext) || datedRoundResults;
 }
-
 
 /** Preserve Markdown table structure for deterministic standings parsing and model evidence. */
 export function cleanStandingsMarkdown(markdown: string, maxChars = MAX_CHARS): string {
@@ -295,22 +307,35 @@ export function hasStandingsTableEvidence(text: string): boolean {
   const clean = text.replace(/\\/g, "").replace(/&nbsp;/gi, " ");
   if (parseStandingsMarkdown(clean, 1)?.length) return true;
   const hasStandingsContext =
-    /\b(?:standings|league table|log table|live table|table|tabelle|classement|classifica|clasificación|clasificacion|tabela)\b/i.test(clean);
+    /\b(?:standings|league table|log table|live table|table|tabelle|classement|classifica|clasificación|clasificacion|tabela)\b/i.test(
+      clean,
+    );
   // Extractors can place the real table after long navigation, competition menus and page chrome.
   // Scan the complete bounded extraction rather than only its first 80 lines.
   const headerWindow = clean.replace(/\r?\n/g, " ");
-  const hasPosition = /\b(?:#|pos(?:ition)?|platz|pl|rang|posizione|posición|posicion|posição|posicao)\b/i.test(headerWindow);
+  const hasPosition =
+    /\b(?:#|pos(?:ition)?|platz|pl|rang|posizione|posición|posicion|posição|posicao)\b/i.test(
+      headerWindow,
+    );
   const hasRankedRows = /(?:^|\n)\s*\|(?:\s*\|)*\s*\d{1,2}\s*\|/m.test(clean);
-  const hasTeam = /(?:\bteam\b|\bclub\b|\bmannschaft\b|\bverein\b|équipe|equipe|\bsquadra\b|\bequipo\b|\bequipa\b|\btime\b|\bclube\b)/i.test(headerWindow);
+  const hasTeam =
+    /(?:\bteam\b|\bclub\b|\bmannschaft\b|\bverein\b|équipe|equipe|\bsquadra\b|\bequipo\b|\bequipa\b|\btime\b|\bclube\b)/i.test(
+      headerWindow,
+    );
   const hasPoints = /\b(?:pts|points|pkt|punkte|puntos|punti|pti|pontos)\b/i.test(headerWindow);
-  const hasPlayed = /\b(?:played|pld|mp|pl|p|sp|spiele|j|joués|jouees|pg|partite|pj|partidos|jogos)\b/i.test(headerWindow);
+  const hasPlayed =
+    /\b(?:played|pld|mp|pl|p|sp|spiele|j|joués|jouees|pg|partite|pj|partidos|jogos)\b/i.test(
+      headerWindow,
+    );
   // Some official tables omit a position-column label but still include numbered rows.
   return hasStandingsContext && (hasPosition || hasRankedRows) && hasTeam && hasPoints && hasPlayed;
 }
 function historySourceDiagnostics(sources: PfieSource[]): Record<string, unknown>[] {
   return sources.map((source) => {
     const text = source.text ?? "";
-    const marker = /\b(?:FT|full[- ]?time|final|finished)\b|\b\d{1,2}\s*[–-]\s*\d{1,2}\b/i.exec(text);
+    const marker = /\b(?:FT|full[- ]?time|final|finished)\b|\b\d{1,2}\s*[–-]\s*\d{1,2}\b/i.exec(
+      text,
+    );
     const center = marker?.index ?? 0;
     return {
       domain: source.domain,
@@ -322,7 +347,6 @@ function historySourceDiagnostics(sources: PfieSource[]): Record<string, unknown
     };
   });
 }
-
 
 /** An empty extraction is not proof that a date window had no matches. */
 export function isConfirmedNoMatchesInWindow(result: {
@@ -373,9 +397,13 @@ export function seasonArchiveUrls(name: string, start: string): string[] {
   if (name === "UEFA Champions League") {
     const official =
       seasonStart === 2026
-        ? ["https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-and-results/"]
+        ? [
+            "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-and-results/",
+          ]
         : seasonStart === 2025
-          ? ["https://www.uefa.com/uefachampionsleague/news/029c-1e9a2f63fe2d-ebf9ad643892-1000--2025-26-champions-league-all-the-results/"]
+          ? [
+              "https://www.uefa.com/uefachampionsleague/news/029c-1e9a2f63fe2d-ebf9ad643892-1000--2025-26-champions-league-all-the-results/",
+            ]
           : [];
     return [
       ...official,
@@ -388,9 +416,13 @@ export function seasonArchiveUrls(name: string, start: string): string[] {
   if (name === "UEFA Conference League") {
     const official =
       seasonStart === 2026
-        ? ["https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-league-phase-fixtures/"]
+        ? [
+            "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-league-phase-fixtures/",
+          ]
         : seasonStart === 2025
-          ? ["https://www.uefa.com/uefaconferenceleague/news/029c-1e9ad66c8169-aaecb38941a7-1000--2025-26-conference-league-all-the-league-phase-results/"]
+          ? [
+              "https://www.uefa.com/uefaconferenceleague/news/029c-1e9ad66c8169-aaecb38941a7-1000--2025-26-conference-league-all-the-league-phase-results/",
+            ]
           : [];
     return [
       ...official,
@@ -424,9 +456,10 @@ export function seasonArchiveUrls(name: string, start: string): string[] {
     ];
   }
   const competition = competitions.find((item) => item.name === name);
-  const archiveSource = competition && isPfieLaunchCompetition(competition.key)
-    ? ARCHIVE_SOURCES[competition.key]
-    : undefined;
+  const archiveSource =
+    competition && isPfieLaunchCompetition(competition.key)
+      ? ARCHIVE_SOURCES[competition.key]
+      : undefined;
   if (archiveSource && competition) {
     const archiveKey = competition.key;
     const month = Number(start.slice(5, 7));
@@ -660,13 +693,15 @@ async function runTrackedTableJob(
     };
   }
   if (deps.recordRun) {
-    await deps.recordRun({
-      jobRunId,
-      competition,
-      kind: job,
-      ok: result.ok,
-      ...(!result.ok ? { error: result.detail } : {}),
-    }).catch((error) => console.error("pfie: could not persist table job run", jobRunId, error));
+    await deps
+      .recordRun({
+        jobRunId,
+        competition,
+        kind: job,
+        ok: result.ok,
+        ...(!result.ok ? { error: result.detail } : {}),
+      })
+      .catch((error) => console.error("pfie: could not persist table job run", jobRunId, error));
   }
   return result;
 }
@@ -682,7 +717,9 @@ export async function runTablesSync(
     const jobs = archiveJobsDue(deps, statuses, opts.only).slice(0, maxJobs);
     const ran: { job: TableJob; key: string; ok: boolean; detail: string }[] = [];
     for (const j of jobs) {
-      const result = await runTrackedTableJob(deps, "archive", j.key, () => runArchiveJob(deps, j.key, j.year));
+      const result = await runTrackedTableJob(deps, "archive", j.key, () =>
+        runArchiveJob(deps, j.key, j.year),
+      );
       ran.push({ job: "archive", key: `${j.key}:${j.year}`, ...result });
     }
     return { due: jobs.length, seasonDue: 0, ran };
@@ -718,7 +755,8 @@ export async function runTablesSync(
   for (const key of keys) {
     if (opts.job === "standings") continue;
     const s = status("history", key);
-    const isDue = opts.job === "history" && opts.force ? retryDue(s, now()) : historyRefreshDue(s, now());
+    const isDue =
+      opts.job === "history" && opts.force ? retryDue(s, now()) : historyRefreshDue(s, now());
     if (isDue) due.push({ job: "history", key });
   }
 
@@ -772,7 +810,6 @@ export async function runTablesSync(
   }
   return { due: due.length, seasonDue: season.length, ran: report };
 }
-
 
 /** Prefer result-specific archive URLs over configured standings pages for rolling history and season backfills. */
 export function rankSyncSourceCandidates<T extends { url: string }>(
@@ -844,7 +881,10 @@ async function gatherSources(
   const candidates = [] as typeof ranked;
   const extract = extractProvider;
   if (!extract) {
-    console.warn("pfie-standings-extract-provider-unavailable", JSON.stringify({ competition: key }));
+    console.warn(
+      "pfie-standings-extract-provider-unavailable",
+      JSON.stringify({ competition: key }),
+    );
     return [];
   }
   // Search is discovery only. Current tables require a freshly extracted full page from each independent domain.
@@ -852,40 +892,49 @@ async function gatherSources(
     const domain = domainOf(hit.url);
     const sourceKey = independentSourceKey(domain);
     const tier = tierOf(domain, official);
-    if (
-      tier === "other" ||
-      isBlockedDomain(domain) ||
-      seenDomains.has(sourceKey)
-    )
-      continue;
+    if (tier === "other" || isBlockedDomain(domain) || seenDomains.has(sourceKey)) continue;
     seenDomains.add(sourceKey);
     candidates.push(hit);
     // History pages vary in quality (some extractors return a cookie wall or a standings-only page).
     // Read two bounded fallbacks, then keep only pages that visibly contain result evidence.
-    const candidateLimit = preferSearchResults ? Math.min(8, maxSources + 2) : Math.min(8, maxSources + 1);
+    const candidateLimit = preferSearchResults
+      ? Math.min(8, maxSources + 2)
+      : Math.min(8, maxSources + 1);
     if (candidates.length >= candidateLimit) break;
   }
   // Parallelise the small, bounded set of full-page reads to stay inside the serverless request window.
-  console.info("pfie-standings-source-candidates", JSON.stringify({
-    competition: key,
-    sourcePoolCount: sourcePool.length,
-    candidates: candidates.map((hit) => ({ domain: domainOf(hit.url), url: hit.url })),
-  }));
+  console.info(
+    "pfie-standings-source-candidates",
+    JSON.stringify({
+      competition: key,
+      sourcePoolCount: sourcePool.length,
+      candidates: candidates.map((hit) => ({ domain: domainOf(hit.url), url: hit.url })),
+    }),
+  );
   const fetched = await Promise.all(
     candidates.map(async (hit) => ({
       hit,
       page: await extract.extract(hit.url).catch((error) => {
-        console.warn("pfie-standings-source-extract-error", JSON.stringify({
-          competition: key,
-          domain: domainOf(hit.url),
-          url: hit.url,
-          error: error instanceof Error ? error.message : String(error),
-        }));
+        console.warn(
+          "pfie-standings-source-extract-error",
+          JSON.stringify({
+            competition: key,
+            domain: domainOf(hit.url),
+            url: hit.url,
+            error: error instanceof Error ? error.message : String(error),
+          }),
+        );
         return null;
       }),
     })),
   );
-  const rejected: Array<{ domain: string; url: string; reason: string; textLength?: number; excerpt?: string }> = [];
+  const rejected: Array<{
+    domain: string;
+    url: string;
+    reason: string;
+    textLength?: number;
+    excerpt?: string;
+  }> = [];
   for (const { hit, page } of fetched) {
     const domain = domainOf(hit.url);
     if (!page?.markdown) {
@@ -907,11 +956,21 @@ async function gatherSources(
       ? cleanHistoryText(page.markdown, MAX_CHARS)
       : cleanStandingsMarkdown(page.markdown, STANDINGS_MAX_CHARS);
     if (clean.length < 300) {
-      rejected.push({ domain, url: hit.url, reason: "extracted_text_too_short", textLength: clean.length });
+      rejected.push({
+        domain,
+        url: hit.url,
+        reason: "extracted_text_too_short",
+        textLength: clean.length,
+      });
       continue;
     }
     if (preferSearchResults && !hasHistoryResultEvidence(clean)) {
-      rejected.push({ domain, url: hit.url, reason: "missing_result_evidence", textLength: clean.length });
+      rejected.push({
+        domain,
+        url: hit.url,
+        reason: "missing_result_evidence",
+        textLength: clean.length,
+      });
       continue;
     }
     sources.push({
@@ -926,15 +985,24 @@ async function gatherSources(
     });
     if (sources.length >= maxSources) break;
   }
-  console.info("pfie-standings-source-outcome", JSON.stringify({
-    competition: key,
-    acceptedSources: sources.map((source) => ({ domain: source.domain, url: source.url, textLength: source.text.length })),
-    rejectedSources: rejected,
-  }));
+  console.info(
+    "pfie-standings-source-outcome",
+    JSON.stringify({
+      competition: key,
+      acceptedSources: sources.map((source) => ({
+        domain: source.domain,
+        url: source.url,
+        textLength: source.text.length,
+      })),
+      rejectedSources: rejected,
+    }),
+  );
   if (sources.length === 0) {
     const rejectionSummary = rejected
       .slice(0, 8)
-      .map((item) => `${item.domain}:${item.reason}${item.textLength ? `(${item.textLength})` : ""}`)
+      .map(
+        (item) => `${item.domain}:${item.reason}${item.textLength ? `(${item.textLength})` : ""}`,
+      )
       .join("; ");
     throw new Error(
       `no usable source (pool=${sourcePool.length}, candidates=${candidates.length}; ${rejectionSummary || "no trusted candidates"})`,
@@ -961,7 +1029,6 @@ const message = (e: unknown) =>
 export function shouldIncludeSecondaryStandingsSources(key: CompetitionKey): boolean {
   return STANDINGS_LAUNCH_KEYS.some((launchKey) => launchKey === key);
 }
-
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -1010,7 +1077,8 @@ async function fetchEspnStandingsSource(
     if (entries.length !== expectedTeams) return null;
     const rows: RawStandingRow[] = [];
     for (const [rowIndex, entry] of entries.entries()) {
-      if (!isObject(entry) || !isObject(entry["team"]) || !Array.isArray(entry["stats"])) return null;
+      if (!isObject(entry) || !isObject(entry["team"]) || !Array.isArray(entry["stats"]))
+        return null;
       const team = entry["team"]["displayName"] ?? entry["team"]["name"];
       if (typeof team !== "string" || !team.trim()) return null;
       const stats = entry["stats"];
@@ -1030,7 +1098,8 @@ async function fetchEspnStandingsSource(
         goalsFor === null ||
         goalsAgainst === null ||
         points === null
-      ) return null;
+      )
+        return null;
       const quote = `${team} ${played} ${won} ${drawn} ${lost} ${goalsFor} ${goalsAgainst} ${points}`;
       rows.push({
         source: index,
@@ -1054,8 +1123,9 @@ async function fetchEspnStandingsSource(
     const text = [
       `# ESPN standings — ${seasonLabel}`,
       "POS | TEAM | P | W | D | L | GF | GA | PTS",
-      ...rows.map((row) =>
-        `${row.position} | ${row.team} | ${row.played} | ${row.won} | ${row.drawn} | ${row.lost} | ${row.goalsFor} | ${row.goalsAgainst} | ${row.points}`,
+      ...rows.map(
+        (row) =>
+          `${row.position} | ${row.team} | ${row.played} | ${row.won} | ${row.drawn} | ${row.lost} | ${row.goalsFor} | ${row.goalsAgainst} | ${row.points}`,
       ),
     ].join("\n");
 
@@ -1134,9 +1204,10 @@ async function syncStandingsFromFeed(
         (m) => (m.kickoffAt ?? m.matchDate) >= seasonStart,
       )
     : [];
-  const published = previous.length && deps.store.standingsPublished
-    ? await deps.store.standingsPublished(key, season).catch(() => null)
-    : null;
+  const published =
+    previous.length && deps.store.standingsPublished
+      ? await deps.store.standingsPublished(key, season).catch(() => null)
+      : null;
   // A feed-only table is checked against the feed's own earlier table. An older table read from web pages
   // (before the feed; its domain names the pages, e.g. "goal.com + tntsports.co.uk") is not a reliable
   // baseline, so the feed table is checked as a first table instead. A table of unknown source stays the baseline.
@@ -1180,13 +1251,17 @@ async function syncStandingsFromFeed(
 async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => Date) {
   const c = competitions.find((x) => x.key === key)!;
   const cfg = STANDINGS_COMPETITIONS[key]!;
-  const feed = await syncStandingsFromFeed(deps, key, now).catch(
-    (error: unknown) => ({ ok: false as const, reason: `feed_error:${message(error)}` }),
-  );
+  const feed = await syncStandingsFromFeed(deps, key, now).catch((error: unknown) => ({
+    ok: false as const,
+    reason: `feed_error:${message(error)}`,
+  }));
   if (feed.ok) return feed;
   if (isFeedOnlyStandings(key)) {
     await deps.store
-      .record("standings", key, false, `feed table not published (${feed.reason})`, { domain: "espn.com", models: [] })
+      .record("standings", key, false, `feed table not published (${feed.reason})`, {
+        domain: "espn.com",
+        models: [],
+      })
       .catch(() => undefined);
     return { ok: false, detail: feed.reason };
   }
@@ -1242,10 +1317,9 @@ async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => D
     // retry only that source in a second concurrent wave; this keeps one competition inside the cron timeout.
     const initial = await Promise.all(
       sources.map(async (source) => {
-        const deterministic =
-          !cfg.groups?.length
-            ? stampPageDate(parseStandingsMarkdown(source.text, source.index, known), source)
-            : null;
+        const deterministic = !cfg.groups?.length
+          ? stampPageDate(parseStandingsMarkdown(source.text, source.index, known), source)
+          : null;
         if (deterministic) {
           const validation = validateTables(
             deterministic,
@@ -1296,13 +1370,21 @@ async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => D
                 cfg.teamsPerGroup ?? cfg.teams,
                 cfg.groupTeamRanges,
               ),
-              rejected: [{ source: source.index, reason: `invalid_json:${describeStandingsParseFailure(answer.text)}` }],
+              rejected: [
+                {
+                  source: source.index,
+                  reason: `invalid_json:${describeStandingsParseFailure(answer.text)}`,
+                },
+              ],
             };
         return { source, parsed, validation };
       }),
     );
     const hasInitialConsensus = Boolean(
-      chooseTables(initial.flatMap((result) => result.validation.tables), cfg.groups),
+      chooseTables(
+        initial.flatMap((result) => result.validation.tables),
+        cfg.groups,
+      ),
     );
     // Once two independent source tables already agree, a failed extra source adds no value and is not retried.
     const retryCandidates = hasInitialConsensus
@@ -1334,7 +1416,10 @@ async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => D
         // (team count, arithmetic, identity or freshness) instead of mislabelling it as invalid JSON.
         const deterministicRetry =
           !cfg.groups?.length && result.source.via === "extract"
-            ? stampPageDate(parseStandingsMarkdown(result.source.text, result.source.index, known), result.source)
+            ? stampPageDate(
+                parseStandingsMarkdown(result.source.text, result.source.index, known),
+                result.source,
+              )
             : null;
         const parsed =
           stampPageDate(parseStandings(answer.text), result.source) ?? deterministicRetry;
@@ -1363,7 +1448,10 @@ async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => D
                 cfg.groupTeamRanges,
               ),
               rejected: [
-                { source: result.source.index, reason: `invalid_json_on_retry:${describeStandingsParseFailure(answer.text)}` },
+                {
+                  source: result.source.index,
+                  reason: `invalid_json_on_retry:${describeStandingsParseFailure(answer.text)}`,
+                },
               ],
             };
         return { source: result.source, parsed, validation };
@@ -1602,16 +1690,27 @@ async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => D
     if (!chosenTables) {
       // A missing official page must not prevent a bounded trusted-source fallback.
       // Exclude publishers already attempted, using canonical identity rather than raw hostnames.
-      const attemptedPublishers = new Set(sources.map((source) => independentSourceKey(source.domain)));
+      const attemptedPublishers = new Set(
+        sources.map((source) => independentSourceKey(source.domain)),
+      );
       const secondary = (
         await gatherSources(
-          deps, key, objective, queries, false, [], true, cfg.sourceLimit ?? MAX_STANDINGS_SOURCE_LIMIT,
+          deps,
+          key,
+          objective,
+          queries,
+          false,
+          [],
+          true,
+          cfg.sourceLimit ?? MAX_STANDINGS_SOURCE_LIMIT,
         )
       )
         .filter((source) => source.tier !== "official")
         .filter((source) => !attemptedPublishers.has(independentSourceKey(source.domain)))
         .slice(0, Math.max(2, (cfg.sourceLimit ?? MAX_STANDINGS_SOURCE_LIMIT) - 1));
-      const secondaryDomains = new Set(secondary.map((source) => independentSourceKey(source.domain)));
+      const secondaryDomains = new Set(
+        secondary.map((source) => independentSourceKey(source.domain)),
+      );
       if (secondaryDomains.size >= 2) {
         usedSecondaryFallback = true;
         sources = secondary;
@@ -1659,7 +1758,10 @@ async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => D
           }),
         );
         const hasSecondaryConsensus = Boolean(
-          chooseTables(secondaryInitial.flatMap((result) => result.result.tables), cfg.groups),
+          chooseTables(
+            secondaryInitial.flatMap((result) => result.result.tables),
+            cfg.groups,
+          ),
         );
         const secondaryRetryCandidates = hasSecondaryConsensus
           ? []
@@ -1769,7 +1871,9 @@ async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => D
       if (groupResults.length > 0) {
         const derivedRows = buildCafGroupStandings(groupResults);
         const standingsStatuses = await deps.store.statuses();
-        const previousStatus = standingsStatuses.find((row) => row.job === "standings" && row.scope === key);
+        const previousStatus = standingsStatuses.find(
+          (row) => row.job === "standings" && row.scope === key,
+        );
         const previousDerived = isStandingsBaselineFresh(previousStatus?.lastSuccessAt, now())
           ? await deps.store.currentStandings(key, season)
           : [];
@@ -1826,7 +1930,9 @@ async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => D
       );
     }
     const standingsStatuses = await deps.store.statuses();
-    const previousStatus = standingsStatuses.find((row) => row.job === "standings" && row.scope === key);
+    const previousStatus = standingsStatuses.find(
+      (row) => row.job === "standings" && row.scope === key,
+    );
     const previous = isStandingsBaselineFresh(previousStatus?.lastSuccessAt, now())
       ? await deps.store.currentStandings(key, season)
       : [];
@@ -1961,11 +2067,18 @@ async function syncStandings(deps: TablesDeps, key: CompetitionKey, now: () => D
                 return {
                   domain: source.domain,
                   length: text.length,
-                  format: /^\s*</.test(text) ? "html" : text.includes("|") ? "markdown-or-pipes" : "plain-text",
+                  format: /^\s*</.test(text)
+                    ? "html"
+                    : text.includes("|")
+                      ? "markdown-or-pipes"
+                      : "plain-text",
                   deterministicRows: parsed?.length ?? 0,
                   firstTeam: parsed?.[0]?.team ?? null,
                   lastTeam: parsed?.at(-1)?.team ?? null,
-                  excerpt: text.slice(Math.max(0, center - 350), Math.min(text.length, center + 1_200)),
+                  excerpt: text.slice(
+                    Math.max(0, center - 350),
+                    Math.min(text.length, center + 1_200),
+                  ),
                 };
               }),
             }
@@ -2181,7 +2294,12 @@ async function syncHistory(deps: TablesDeps, key: CompetitionKey, now: () => Dat
     const sources = await gatherSources(
       deps,
       key,
-      c.name + " results with final scores for every match played from " + sastDate(from) + " to " + sastDate(to) + ". " +
+      c.name +
+        " results with final scores for every match played from " +
+        sastDate(from) +
+        " to " +
+        sastDate(to) +
+        ". " +
         "Prefer the official competition site and established sports news sites.",
       [c.name + " results", c.name + " scores last matchdays"],
       true,
@@ -2228,10 +2346,13 @@ async function syncHistory(deps: TablesDeps, key: CompetitionKey, now: () => Dat
       retryUsed = true;
       const retryHint = !raw
         ? "The first response was not valid JSON. Re-read every source independently and return its completed matches with explicit final scores as compact valid JSON."
-        : "The first response produced " + raw.length + " observations but zero independently verified finished results. " +
+        : "The first response produced " +
+          raw.length +
+          " observations but zero independently verified finished results. " +
           "Re-scan each source independently for completed matches in the requested date window. Do not omit score rows. " +
           "Keep source indices exact. Prior validation rejections: " +
-          ([...new Set(rejectedReasons)].slice(0, 8).join(", ") || "none") + ".";
+          ([...new Set(rejectedReasons)].slice(0, 8).join(", ") || "none") +
+          ".";
       const retryAnswer = await generate(
         deps,
         extractionRequest({
@@ -2267,21 +2388,32 @@ async function syncHistory(deps: TablesDeps, key: CompetitionKey, now: () => Dat
       return { ok: false, detail: "extraction answer was not valid JSON; not marked successful" };
     }
     if (rows.length === 0) {
-      await deps.store.record("history", key, false, "no independently verified results in rolling window", {
-        extracted: raw.length,
-        accepted: accepted.length,
-        unverified,
-        rejectedReasons: [...new Set(rejectedReasons)].slice(0, 12),
-        sourceCount: sources.length,
-        sourceDomains: sources.map((source) => source.domain),
-        retryUsed,
-        model: answer.model,
-        sourceDiagnostics: historySourceDiagnostics(sources),
-      });
-      return { ok: false, detail: "no independently verified results in rolling window; not marked successful" };
+      await deps.store.record(
+        "history",
+        key,
+        false,
+        "no independently verified results in rolling window",
+        {
+          extracted: raw.length,
+          accepted: accepted.length,
+          unverified,
+          rejectedReasons: [...new Set(rejectedReasons)].slice(0, 12),
+          sourceCount: sources.length,
+          sourceDomains: sources.map((source) => source.domain),
+          retryUsed,
+          model: answer.model,
+          sourceDiagnostics: historySourceDiagnostics(sources),
+        },
+      );
+      return {
+        ok: false,
+        detail: "no independently verified results in rolling window; not marked successful",
+      };
     }
     // insert_team_results performs a natural-key upsert, so corrected scores replace stale values.
-    const inserted = await deps.store.insertHistory(rows.map((r) => ({ ...r, competition: c.name })));
+    const inserted = await deps.store.insertHistory(
+      rows.map((r) => ({ ...r, competition: c.name })),
+    );
     const dates = rows.map((row) => row.matchDate).sort();
     await deps.store.record("history", key, true, null, {
       verified: rows.length,
@@ -2296,11 +2428,11 @@ async function syncHistory(deps: TablesDeps, key: CompetitionKey, now: () => Dat
     });
     return {
       ok: true,
-      detail: inserted + " new results (" + rows.length + " verified, " + unverified + " unconfirmed)",
+      detail:
+        inserted + " new results (" + rows.length + " verified, " + unverified + " unconfirmed)",
     };
   } catch (e) {
     await deps.store.record("history", key, false, message(e), {}).catch(() => undefined);
     return { ok: false, detail: message(e) };
   }
 }
-

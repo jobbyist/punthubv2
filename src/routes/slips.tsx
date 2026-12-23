@@ -1,4 +1,4 @@
-import { BuilderPrompt } from "@/components/slips/builder-prompt";
+import { BetslipBuilderLogo, BetslipConverterLogo } from "@/components/feature/feature-logo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -108,7 +108,26 @@ function SlipsPage() {
           <BettingSlipGraphic compact />
         </div>
       </section>
-      <BuilderPrompt placement="slips" className="mb-5" />
+      <nav aria-label={t("tabs.label")} className="mb-6 grid gap-3 sm:grid-cols-2">
+        <Link
+          to="/betslip-builder"
+          className="rounded-2xl bg-card p-5 transition-colors hover:bg-primary-soft"
+        >
+          <BetslipBuilderLogo />
+          <span className="mt-2 block text-sm text-muted-foreground">
+            {t("converterPage.otherBody")}
+          </span>
+        </Link>
+        <Link
+          to="/betslip-converter"
+          className="rounded-2xl bg-card p-5 transition-colors hover:bg-primary-soft"
+        >
+          <BetslipConverterLogo />
+          <span className="mt-2 block text-sm text-muted-foreground">
+            {t("builderPage.otherBody")}
+          </span>
+        </Link>
+      </nav>
       <FilterChips
         id="slip-tabs"
         className="mb-5"

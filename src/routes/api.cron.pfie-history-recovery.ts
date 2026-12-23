@@ -13,15 +13,18 @@ export const Route = createFileRoute("/api/cron/pfie-history-recovery")({
           const { createSportsProvider } = await import("@/lib/sports/select.server");
           const provider = await createSportsProvider();
           if (!provider || provider.name !== "pfie") {
-            return Response.json({ ok: false, error: "pfie_provider_not_configured" }, { status: 503 });
+            return Response.json(
+              { ok: false, error: "pfie_provider_not_configured" },
+              { status: 503 },
+            );
           }
 
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const now = new Date();
-          const { data, error } = await supabaseAdmin.rpc(
-            "pfie_unreconciled_finished_fixtures",
-            { p_lookback_days: 42, p_limit: 2 },
-          );
+          const { data, error } = await supabaseAdmin.rpc("pfie_unreconciled_finished_fixtures", {
+            p_lookback_days: 42,
+            p_limit: 2,
+          });
           if (error) throw error;
 
           type Candidate = {
@@ -72,7 +75,9 @@ export const Route = createFileRoute("/api/cron/pfie-history-recovery")({
             let providerError: string | null = null;
 
             try {
-              const from = new Date(Math.min(...fixtures.map((fixture) => Date.parse(fixture.kickoff_at))));
+              const from = new Date(
+                Math.min(...fixtures.map((fixture) => Date.parse(fixture.kickoff_at))),
+              );
               const result = await provider.listResults(from, now, {
                 only: [key],
                 fixtures: fixtures.map((fixture) => ({
@@ -99,7 +104,8 @@ export const Route = createFileRoute("/api/cron/pfie-history-recovery")({
               { p_competition_key: key },
             );
             const ingestCount = ingestError ? 0 : Number(ingested ?? 0);
-            if (ingestError) console.error("pfie history recovery ingestion failed", key, ingestError);
+            if (ingestError)
+              console.error("pfie history recovery ingestion failed", key, ingestError);
 
             const lastError = providerError ?? ingestError?.message ?? null;
             for (const fixture of fixtures) {
@@ -116,7 +122,12 @@ export const Route = createFileRoute("/api/cron/pfie-history-recovery")({
                   },
                   { onConflict: "fixture_id" },
                 );
-              if (attemptError) console.error("pfie history recovery attempt audit failed", fixture.fixture_id, attemptError);
+              if (attemptError)
+                console.error(
+                  "pfie history recovery attempt audit failed",
+                  fixture.fixture_id,
+                  attemptError,
+                );
             }
 
             providerCalls += calls;

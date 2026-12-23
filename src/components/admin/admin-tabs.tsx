@@ -115,7 +115,12 @@ function NotPlayedForm({ fixtureId, onDone }: { fixtureId: string; onDone: () =>
     });
     setSaving(false);
     if (err) {
-      const known = ["reason_required", "sources_invalid", "two_sources_required", "fixture_finished"];
+      const known = [
+        "reason_required",
+        "sources_invalid",
+        "two_sources_required",
+        "fixture_finished",
+      ];
       const key = known.find((k) => err.message.includes(k)) ?? "generic";
       setMsg(t(`settle.notPlayed.error.${key}`));
       return;
@@ -295,20 +300,19 @@ export function SettlementTab() {
                           })}
                         </span>
                       )}
-                      {Date.now() - Date.parse(f.kickoffAt) > (110 + SETTLEMENT_TARGET_MIN) * 60_000 && (
+                      {Date.now() - Date.parse(f.kickoffAt) >
+                        (110 + SETTLEMENT_TARGET_MIN) * 60_000 && (
                         <span className="text-xs text-destructive">
                           {t("settle.overdue", {
-                            minutes: Math.round((Date.now() - Date.parse(f.kickoffAt)) / 60_000) - 110,
+                            minutes:
+                              Math.round((Date.now() - Date.parse(f.kickoffAt)) / 60_000) - 110,
                           })}
                         </span>
                       )}
                       <span className="ml-auto text-xs text-muted-foreground">
                         {f.pending} pending picks
                       </span>
-                      <NotPlayedForm
-                        fixtureId={f.fixtureId}
-                        onDone={() => setTick((n) => n + 1)}
-                      />
+                      <NotPlayedForm fixtureId={f.fixtureId} onDone={() => setTick((n) => n + 1)} />
                     </li>
                   ))}
                 </ul>

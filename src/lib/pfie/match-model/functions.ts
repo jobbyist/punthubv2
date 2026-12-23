@@ -29,11 +29,14 @@ export const getMatchModel = createServerFn({ method: "GET" })
       .select("id,sport,status")
       .eq("id", data.fixtureId)
       .maybeSingle();
-    if (fixtureError || !fixture || fixture.sport !== "soccer" || fixture.status !== "scheduled") return null;
+    if (fixtureError || !fixture || fixture.sport !== "soccer" || fixture.status !== "scheduled")
+      return null;
 
     const { data: prediction, error: predictionError } = await db
       .from("pfie_match_model_predictions")
-      .select("id,fixture_id,feature_id,model_version,probabilities,expected_goals,algorithmic_read,confidence_score,confidence_components,prediction_metadata,predicted_at")
+      .select(
+        "id,fixture_id,feature_id,model_version,probabilities,expected_goals,algorithmic_read,confidence_score,confidence_components,prediction_metadata,predicted_at",
+      )
       .eq("fixture_id", data.fixtureId)
       .eq("model_version", MATCH_MODEL_VERSION)
       .order("predicted_at", { ascending: false })
@@ -62,7 +65,9 @@ export const getMatchModel = createServerFn({ method: "GET" })
     if (read !== "home" && read !== "draw" && read !== "away" && read !== "even") return null;
 
     const sources = Array.isArray(research["sources"])
-      ? research["sources"].filter((source): source is Row => record(source) && typeof source["url"] === "string")
+      ? research["sources"].filter(
+          (source): source is Row => record(source) && typeof source["url"] === "string",
+        )
       : [];
     const result: MatchModelV2 = {
       version: String(metadata["model_version"] ?? prediction.model_version),
@@ -109,39 +114,50 @@ export const getMatchModel = createServerFn({ method: "GET" })
         latestResultAt: typeof away["latestResultAt"] === "string" ? away["latestResultAt"] : null,
       },
       features: {
-        xg: record(modelFeatures["xg"]) ? modelFeatures["xg"] as unknown as MatchModelV2["features"]["xg"] : null,
-        performance: record(modelFeatures["performance"])
-          ? modelFeatures["performance"] as unknown as MatchModelV2["features"]["performance"]
+        xg: record(modelFeatures["xg"])
+          ? (modelFeatures["xg"] as unknown as MatchModelV2["features"]["xg"])
           : null,
-        injuries: Array.isArray(modelFeatures["injuries"]) ? modelFeatures["injuries"] as MatchModelV2["features"]["injuries"] : [],
-        lineups: Array.isArray(modelFeatures["lineups"]) ? modelFeatures["lineups"] as MatchModelV2["features"]["lineups"] : [],
-        teamNews: Array.isArray(modelFeatures["teamNews"]) ? modelFeatures["teamNews"] as MatchModelV2["features"]["teamNews"] : [],
-        tactics: record(modelFeatures["tactics"]) ? modelFeatures["tactics"] as unknown as MatchModelV2["features"]["tactics"] : null,
+        performance: record(modelFeatures["performance"])
+          ? (modelFeatures["performance"] as unknown as MatchModelV2["features"]["performance"])
+          : null,
+        injuries: Array.isArray(modelFeatures["injuries"])
+          ? (modelFeatures["injuries"] as MatchModelV2["features"]["injuries"])
+          : [],
+        lineups: Array.isArray(modelFeatures["lineups"])
+          ? (modelFeatures["lineups"] as MatchModelV2["features"]["lineups"])
+          : [],
+        teamNews: Array.isArray(modelFeatures["teamNews"])
+          ? (modelFeatures["teamNews"] as MatchModelV2["features"]["teamNews"])
+          : [],
+        tactics: record(modelFeatures["tactics"])
+          ? (modelFeatures["tactics"] as unknown as MatchModelV2["features"]["tactics"])
+          : null,
         headToHead: record(modelFeatures["headToHead"])
-          ? modelFeatures["headToHead"] as MatchModelV2["features"]["headToHead"]
+          ? (modelFeatures["headToHead"] as MatchModelV2["features"]["headToHead"])
           : { played: 0, homeWins: 0, draws: 0, awayWins: 0 },
         consensus: record(modelFeatures["consensus"])
-          ? modelFeatures["consensus"] as unknown as MatchModelV2["features"]["consensus"]
+          ? (modelFeatures["consensus"] as unknown as MatchModelV2["features"]["consensus"])
           : null,
         puntPicks: record(modelFeatures["puntPicks"])
-          ? modelFeatures["puntPicks"] as unknown as MatchModelV2["features"]["puntPicks"]
+          ? (modelFeatures["puntPicks"] as unknown as MatchModelV2["features"]["puntPicks"])
           : null,
         market: record(modelFeatures["market"])
-          ? modelFeatures["market"] as MatchModelV2["features"]["market"]
+          ? (modelFeatures["market"] as MatchModelV2["features"]["market"])
           : null,
         sourceCount: numeric(modelFeatures["sourceCount"], sources.length),
         sources: Array.isArray(modelFeatures["sources"])
-          ? modelFeatures["sources"] as MatchModelV2["features"]["sources"]
+          ? (modelFeatures["sources"] as MatchModelV2["features"]["sources"])
           : sources.map((source) => ({
               title: String(source["title"] ?? source["domain"] ?? "Source"),
               url: String(source["url"]),
               domain: String(source["domain"] ?? ""),
             })),
-        researchedAt: typeof research["researchedAt"] === "string"
-          ? research["researchedAt"]
-          : typeof object(modelFeatures["puntPicks"])["researchedAt"] === "string"
-            ? String(object(modelFeatures["puntPicks"])["researchedAt"])
-            : null,
+        researchedAt:
+          typeof research["researchedAt"] === "string"
+            ? research["researchedAt"]
+            : typeof object(modelFeatures["puntPicks"])["researchedAt"] === "string"
+              ? String(object(modelFeatures["puntPicks"])["researchedAt"])
+              : null,
       },
       generatedAt: String(metadata["generated_at"] ?? prediction.predicted_at),
     };

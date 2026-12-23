@@ -27,7 +27,10 @@ export interface ProjectRule {
   updatedAt: string;
 }
 
-export type ProjectRuleInput = Pick<ProjectRule, "title" | "body" | "category" | "severity" | "active">;
+export type ProjectRuleInput = Pick<
+  ProjectRule,
+  "title" | "body" | "category" | "severity" | "active"
+>;
 
 export const CATEGORY_LABELS: Record<ProjectRuleCategory, string> = {
   brand: "Brand and design",

@@ -8,7 +8,9 @@ import { flattenStrings } from "./translations";
 
 const load = (code: string, file: string) =>
   flattenStrings(
-    JSON.parse(readFileSync(join(import.meta.dirname, "..", "locales", code, `${file}.json`), "utf8")),
+    JSON.parse(
+      readFileSync(join(import.meta.dirname, "..", "locales", code, `${file}.json`), "utf8"),
+    ),
   );
 
 describe("About page", () => {
@@ -26,7 +28,8 @@ describe("About page", () => {
       expect(about[`ecosystem.${key}.body`], key).toBeTruthy();
     }
     const roadmap = load(code, "roadmap");
-    for (const { sport } of SPORT_ROADMAP) expect(roadmap[`sport.${sport}.name`], sport).toBeTruthy();
+    for (const { sport } of SPORT_ROADMAP)
+      expect(roadmap[`sport.${sport}.name`], sport).toBeTruthy();
   });
 
   it("keeps the page and share titles the same, and the partner heading short", () => {

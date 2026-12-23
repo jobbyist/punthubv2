@@ -2,7 +2,14 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { ArenaFailed, ArenaLoading, ArenaMessage, bigButton, panel, quietButton } from "@/components/fantasy-arena/arena-parts";
+import {
+  ArenaFailed,
+  ArenaLoading,
+  ArenaMessage,
+  bigButton,
+  panel,
+  quietButton,
+} from "@/components/fantasy-arena/arena-parts";
 import { arenaRpc } from "@/lib/fantasy-access";
 import { useArena, type SeasonTable } from "@/lib/fantasy-arena";
 import { cn } from "@/lib/utils";
@@ -22,17 +29,29 @@ function TablePage() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-sm text-muted-foreground">{t("table.progress", { played: data.played, rounds: data.rounds })}</p>
-          <h1 className="font-display text-[28px] font-black tracking-[-0.03em]">{t("table.title", { number: data.season })}</h1>
+          <p className="text-sm text-muted-foreground">
+            {t("table.progress", { played: data.played, rounds: data.rounds })}
+          </p>
+          <h1 className="font-display text-[28px] font-black tracking-[-0.03em]">
+            {t("table.title", { number: data.season })}
+          </h1>
         </div>
         <div className="flex gap-2">
           {data.season > 1 && (
-            <button type="button" className={quietButton} onClick={() => setSeason(data.season - 1)}>
+            <button
+              type="button"
+              className={quietButton}
+              onClick={() => setSeason(data.season - 1)}
+            >
               {t("table.title", { number: data.season - 1 })}
             </button>
           )}
           {data.season < data.latest && (
-            <button type="button" className={quietButton} onClick={() => setSeason(data.season + 1)}>
+            <button
+              type="button"
+              className={quietButton}
+              onClick={() => setSeason(data.season + 1)}
+            >
               {t("table.title", { number: data.season + 1 })}
             </button>
           )}
@@ -53,11 +72,21 @@ function TablePage() {
           <table className="w-full text-[15px]">
             <thead>
               <tr className="text-left text-xs text-muted-foreground">
-                <th scope="col" className="w-12 p-3">{t("table.rank")}</th>
-                <th scope="col" className="p-3">{t("table.squad")}</th>
-                <th scope="col" className="p-3 text-right">{t("table.played")}</th>
-                <th scope="col" className="hidden p-3 text-right sm:table-cell">{t("table.best")}</th>
-                <th scope="col" className="p-3 text-right">{t("table.points")}</th>
+                <th scope="col" className="w-12 p-3">
+                  {t("table.rank")}
+                </th>
+                <th scope="col" className="p-3">
+                  {t("table.squad")}
+                </th>
+                <th scope="col" className="p-3 text-right">
+                  {t("table.played")}
+                </th>
+                <th scope="col" className="hidden p-3 text-right sm:table-cell">
+                  {t("table.best")}
+                </th>
+                <th scope="col" className="p-3 text-right">
+                  {t("table.points")}
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -66,11 +95,15 @@ function TablePage() {
                   <td className="p-3 font-display font-black tnum">{r.rank}</td>
                   <th scope="row" className="max-w-[180px] truncate p-3 text-left font-semibold">
                     {t("home.five", { name: r.name })}
-                    {r.me && <span className="ml-2 text-xs font-bold text-primary">{t("round.you")}</span>}
+                    {r.me && (
+                      <span className="ml-2 text-xs font-bold text-primary">{t("round.you")}</span>
+                    )}
                   </th>
                   <td className="p-3 text-right tnum">{r.played}</td>
                   <td className="hidden p-3 text-right tnum sm:table-cell">{r.best}</td>
-                  <td className="p-3 text-right font-display text-lg font-black tnum">{r.points}</td>
+                  <td className="p-3 text-right font-display text-lg font-black tnum">
+                    {r.points}
+                  </td>
                 </tr>
               ))}
             </tbody>

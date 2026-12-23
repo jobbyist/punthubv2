@@ -34,7 +34,7 @@ const STEPS: Step[] = [
   { key: "welcome", icon: PartyPopper },
   { key: "pick", icon: Target, to: "/fixtures" },
   { key: "duels", icon: Swords, to: "/duels" },
-  { key: "slips", icon: ReceiptText, to: "/slips" },
+  { key: "slips", icon: ReceiptText, to: "/betslip-converter" },
   { key: "rank", icon: Award, to: "/leaderboards" },
   { key: "teams", icon: Heart, to: "/teams" },
 ];

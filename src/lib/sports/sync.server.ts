@@ -116,7 +116,10 @@ export const RESULTS_TARGET_FIXTURE_LIMIT = 12;
  */
 export const STALE_RESULT_AFTER_HOURS = 72;
 export const STALE_RESULT_EVERY_HOURS = 6;
-export function dueStandardResultFixtures<T extends { kickoffAt: string }>(open: readonly T[], now: Date): T[] {
+export function dueStandardResultFixtures<T extends { kickoffAt: string }>(
+  open: readonly T[],
+  now: Date,
+): T[] {
   const staleSlot = Math.floor(now.getTime() / (60 * 60 * 1000)) % STALE_RESULT_EVERY_HOURS === 0;
   if (staleSlot) return [...open];
   const cutoff = now.getTime() - STALE_RESULT_AFTER_HOURS * 60 * 60 * 1000;
@@ -250,7 +253,10 @@ export async function syncResults(
       ...(options.priority ? { priority: true } : {}),
     };
     if (options.feedOnly && !worker.listFeedFinals) {
-      skipped.push({ key, reason: "no structured scoreboard feed; left for the usual results run" });
+      skipped.push({
+        key,
+        reason: "no structured scoreboard feed; left for the usual results run",
+      });
       return;
     }
     const r =

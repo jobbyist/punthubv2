@@ -24,7 +24,10 @@ export const joinNpiWaitlist = createServerFn({ method: "POST" })
     // A repeat sign-up is ignored, so the answer never reveals whether an address is already listed.
     const { data: added, error } = await (supabaseAdmin as unknown as SupabaseClient)
       .from("npi_waitlist")
-      .upsert({ email: data.email, source: data.source }, { onConflict: "email", ignoreDuplicates: true })
+      .upsert(
+        { email: data.email, source: data.source },
+        { onConflict: "email", ignoreDuplicates: true },
+      )
       .select("id");
     if (error) {
       console.error("npi waitlist failed", error.message);

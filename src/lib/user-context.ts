@@ -82,7 +82,8 @@ export function nextBestAction(input: ContextInput): NextAction {
     return { key: "signIn", to: "/join", search: { mode: "signin" } };
   if (segment === "guest-first") return { key: "learn", to: "/how-it-works" };
   if (segment === "guest-returning") return { key: "join", to: "/join" };
-  if (segment === "member-onboarding") return { key: "firstPick", to: "/discover", hash: "quick-picks" };
+  if (segment === "member-onboarding")
+    return { key: "firstPick", to: "/discover", hash: "quick-picks" };
   if (!input.hasFavourites) return { key: "favourites", to: "/account", hash: "favourites" };
   if (input.local.lastMatchId)
     return {

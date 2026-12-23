@@ -36,7 +36,8 @@ const CONTESTS = [
 const h2 = "font-display text-[32px] font-black leading-none tracking-[-0.04em] lg:text-[46px]";
 const shot = "h-auto w-full rounded-[20px] object-cover";
 
-const ctaClass = "h-[58px] w-full rounded-2xl px-7 text-base font-bold disabled:opacity-80 sm:w-auto";
+const ctaClass =
+  "h-[58px] w-full rounded-2xl px-7 text-base font-bold disabled:opacity-80 sm:w-auto";
 
 /** "Tell me when it opens" for everyone, or the way in for admins and early-access members. */
 function Cta({ open }: { open: boolean }) {
@@ -50,7 +51,12 @@ function Cta({ open }: { open: boolean }) {
       </Button>
     );
   return (
-    <NotifyMeButton feature="fantasy_arena" ctaLabel={t("landing.notify")} doneLabel={t("landing.notified")} className={ctaClass} />
+    <NotifyMeButton
+      feature="fantasy_arena"
+      ctaLabel={t("landing.notify")}
+      doneLabel={t("landing.notified")}
+      className={ctaClass}
+    />
   );
 }
 
@@ -81,11 +87,29 @@ export function ArenaLanding() {
             </div>
           </div>
           <div className="relative mx-auto h-[250px] w-full max-w-[350px] lg:h-[400px] lg:max-w-[540px]">
-            <div className="arena-in absolute left-0 top-10 w-[42%] lg:top-16" style={{ animationDelay: ".15s" }}>
-              <img src="/fantasy/player-naidoo.webp" alt="" width={220} height={270} className={`${shot} -rotate-[7deg]`} />
+            <div
+              className="arena-in absolute left-0 top-10 w-[42%] lg:top-16"
+              style={{ animationDelay: ".15s" }}
+            >
+              <img
+                src="/fantasy/player-naidoo.webp"
+                alt=""
+                width={220}
+                height={270}
+                className={`${shot} -rotate-[7deg]`}
+              />
             </div>
-            <div className="arena-in absolute right-0 top-10 w-[42%] lg:top-16" style={{ animationDelay: ".3s" }}>
-              <img src="/fantasy/player-mokoena.webp" alt="" width={220} height={270} className={`${shot} rotate-[7deg]`} />
+            <div
+              className="arena-in absolute right-0 top-10 w-[42%] lg:top-16"
+              style={{ animationDelay: ".3s" }}
+            >
+              <img
+                src="/fantasy/player-mokoena.webp"
+                alt=""
+                width={220}
+                height={270}
+                className={`${shot} rotate-[7deg]`}
+              />
             </div>
             <div className="arena-bob absolute left-1/4 top-0 w-1/2">
               <img
@@ -127,8 +151,19 @@ export function ArenaLanding() {
           <div className="arena-marquee -mr-5 overflow-hidden lg:-mr-10">
             <ul className="arena-slide flex w-max">
               {[...PLAYERS, ...PLAYERS].map(([slug, name, club], i) => (
-                <li key={`${slug}-${i}`} aria-hidden={i >= PLAYERS.length} className="mr-3.5 w-[168px] lg:w-[200px]">
-                  <img src={`/fantasy/player-${slug}.webp`} alt="" width={220} height={270} loading="lazy" className={shot} />
+                <li
+                  key={`${slug}-${i}`}
+                  aria-hidden={i >= PLAYERS.length}
+                  className="mr-3.5 w-[168px] lg:w-[200px]"
+                >
+                  <img
+                    src={`/fantasy/player-${slug}.webp`}
+                    alt=""
+                    width={220}
+                    height={270}
+                    loading="lazy"
+                    className={shot}
+                  />
                   <p className="mt-2 font-display text-[17px] font-extrabold">{name}</p>
                   <p className="text-[13px] text-muted-foreground">{club}</p>
                 </li>
@@ -144,8 +179,12 @@ export function ArenaLanding() {
               <li key={step} className="grid grid-cols-[36px_1fr] gap-2.5">
                 <span className="font-display text-3xl font-black leading-none">{i + 1}</span>
                 <span>
-                  <span className="block font-display text-lg font-extrabold">{t(`landing.steps.${step}.title`)}</span>
-                  <span className="mt-1 block text-[15px] leading-snug">{t(`landing.steps.${step}.body`)}</span>
+                  <span className="block font-display text-lg font-extrabold">
+                    {t(`landing.steps.${step}.title`)}
+                  </span>
+                  <span className="mt-1 block text-[15px] leading-snug">
+                    {t(`landing.steps.${step}.body`)}
+                  </span>
                 </span>
               </li>
             ))}
@@ -156,9 +195,21 @@ export function ArenaLanding() {
           <h2 className={h2}>{t("landing.contests")}</h2>
           <div className="grid gap-3.5 md:grid-cols-2">
             {CONTESTS.map(([key, file, name, w, h]) => (
-              <article key={key} className="flex flex-col items-center gap-3 rounded-3xl bg-card p-5 text-center">
-                <img src={`/fantasy/${file}.webp`} alt={name} width={w} height={h} loading="lazy" className="h-auto w-[250px] lg:w-[320px]" />
-                <p className="text-[15px] leading-normal text-muted-foreground">{t(`landing.${key}`)}</p>
+              <article
+                key={key}
+                className="flex flex-col items-center gap-3 rounded-3xl bg-card p-5 text-center"
+              >
+                <img
+                  src={`/fantasy/${file}.webp`}
+                  alt={name}
+                  width={w}
+                  height={h}
+                  loading="lazy"
+                  className="h-auto w-[250px] lg:w-[320px]"
+                />
+                <p className="text-[15px] leading-normal text-muted-foreground">
+                  {t(`landing.${key}`)}
+                </p>
               </article>
             ))}
           </div>

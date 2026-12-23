@@ -29,7 +29,10 @@ export function sastDayStart(now = new Date()): string {
   return new Date(`${day}T00:00:00+02:00`).toISOString();
 }
 
-export async function modelFor(db: SupabaseClient, f: { home: string; away: string; kickoffAt: string }) {
+export async function modelFor(
+  db: SupabaseClient,
+  f: { home: string; away: string; kickoffAt: string },
+) {
   const { quotedList } = await import("@/lib/match/form");
   const { matchModel } = await import("@/lib/match/model");
   const list = quotedList([f.home, f.away]);
@@ -39,15 +42,15 @@ export async function modelFor(db: SupabaseClient, f: { home: string; away: stri
     .or(`home.in.(${list}),away.in.(${list})`)
     .order("kickoff_at", { ascending: false })
     .limit(60);
-  return matchModel(
-    (data ?? []) as Parameters<typeof matchModel>[0],
-    f.home,
-    f.away,
-    f.kickoffAt,
-  );
+  return matchModel((data ?? []) as Parameters<typeof matchModel>[0], f.home, f.away, f.kickoffAt);
 }
 
-export async function cachedResearch(db: SupabaseClient, fixtureId: string, kickoffAt: string, now: Date): Promise<ResearchSignal | null> {
+export async function cachedResearch(
+  db: SupabaseClient,
+  fixtureId: string,
+  kickoffAt: string,
+  now: Date,
+): Promise<ResearchSignal | null> {
   const { data } = await db
     .from("puntpicks_research")
     .select("lean, strength, summary, sources, researched_at")
@@ -88,7 +91,12 @@ export async function freshResearch(
   try {
     const { createParallelTask } = await import("@/lib/parallel/task");
     const result = await createParallelTask(key).run<Record<string, unknown>>({
-      input: researchInput({ home: f.home, away: f.away, competition: f.competition, kickoff_at: f.kickoffAt }),
+      input: researchInput({
+        home: f.home,
+        away: f.away,
+        competition: f.competition,
+        kickoff_at: f.kickoffAt,
+      }),
       processor: "core",
       outputSchema: PUNTPICKS_RESEARCH_SCHEMA as unknown as Record<string, unknown>,
       waitSeconds: 120,
@@ -136,4 +144,3 @@ export async function makeClaim() {
   const { createQuotaClaim } = await import("@/lib/quota.server");
   return createQuotaClaim("puntpicks:deep");
 }
-

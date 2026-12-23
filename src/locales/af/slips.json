@@ -158,8 +158,8 @@
   },
   "creditsUsed": "{{count}} krediete is vir hierdie KI-lesing gebruik.",
   "builder": {
-    "open": "Bou 'n strokie",
-    "title": "Wedstrokie-bouer",
+    "open": "Maak die Betslip Builder oop",
+    "title": "Betslip Builder",
     "lead": "Kies tot 10 sokkerwedstryde en kry 'n PUNT AI-lesing van die hele strokie en elke keuse. Puntr plaas nooit weddenskappe nie.",
     "loading": "Wedstryde laai…",
     "noFixtures": "Daar is nou geen komende wedstryde nie.",
@@ -177,10 +177,11 @@
     "confidence": {
       "low": "Lae bewyssteun",
       "medium": "Matige bewyssteun",
-      "high": "Sterk bewyssteun"
+      "high": "Sterk bewyssteun",
+      "ask": "Hoe seker is jy, 1 tot 5?"
     },
     "errors": {
-      "not_released": "Die Wedstrokie-bouer open op 7 Desember.",
+      "not_released": "Die Betslip Builder open op 7 Desember.",
       "invalid": "Kontroleer jou strokie: een keuse per wedstryd, tot 10 wedstryde.",
       "account_restricted": "Die bouer is toe terwyl 'n blaaskans of beperking op jou rekening aktief is.",
       "upgrade_required": "Jy benodig Puntr Pro of {{cost}} krediete om 'n strokie te ontleed.",
@@ -189,7 +190,51 @@
       "monthly_limit": "Jy het jou 30 Puntr Pro-ontledings vir die afgelope 30 dae gebruik.",
       "match_started": "'n Wedstryd op jou strokie het begin of verander. Verwyder dit en probeer weer.",
       "unavailable": "Ons kon nie die ontleding voltooi nie. Niks is gebruik nie. Probeer later weer."
-    }
+    },
+    "boardTitle": "Kies jou wedstryde",
+    "markets": "Mark",
+    "days": "Dag",
+    "allDays": "Alle dae",
+    "leagues": "Liga",
+    "allLeagues": "Alle ligas",
+    "draw": "Gelykop",
+    "noMatch": "Geen wedstryde vir daardie dag en liga nie. Probeer 'n ander.",
+    "more": "Wys meer wedstryde",
+    "yourSlip": "Jou strokie",
+    "empty": "Tik op 'n keuse by enige wedstryd om te begin.",
+    "clear": "Maak strokie skoon",
+    "combined": "Gekombineerde pryse",
+    "chance": "Kans dat almal slaag",
+    "chanceHint": "Elke keuse moet slaag. Elke wedstryd wat jy byvoeg, maak dit minder waarskynlik.",
+    "noPrice": "Nog geen pryse nie",
+    "partial": "Gekombineerde pryse wys sodra elke keuse 'n prys het.",
+    "view": "Sien strokie",
+    "full": "'n Strokie hou tot {{max}} wedstryde. Verwyder een om nog een by te voeg.",
+    "save": "Stoor by my wedstrokies",
+    "saved": "Gestoor by My wedstrokies. Net jy kan dit sien.",
+    "lock": "Sluit as my keuses",
+    "lockTitle": "Sluit hierdie as keuses",
+    "lockBody": "Elke wedstryd word sy eie keuse met 'n tydstempel op jou rekord. Keuses kan nie verander of geskrap word nie.",
+    "lockGo_one": "Sluit {{count}} keuse",
+    "lockGo_other": "Sluit {{count}} keuses",
+    "lockNeedsOdds": "'n Keuse sonder 'n prys kan nie gesluit word nie. Jy kan steeds die strokie stoor.",
+    "join": "Sluit gratis aan om te stoor",
+    "joinHint": "Jou strokie bly op hierdie toestel terwyl jy aansluit.",
+    "analyseCost": "{{cost}} krediete, of deel van Puntr Pro",
+    "costMore": "Hoe krediete en data werk",
+    "back": "Terug",
+    "lockedDone_one": "{{count}} keuse op jou rekord gesluit.",
+    "lockedDone_other": "{{count}} keuses op jou rekord gesluit.",
+    "dc": {
+      "orDraw": "{{team}} of gelykop",
+      "either": "Een van die spanne wen"
+    },
+    "goals": {
+      "over": "Meer as 2.5 doele",
+      "under": "Minder as 2.5 doele"
+    },
+    "yourPick": "Jou keuse: {{pick}}",
+    "fullPage": "Maak die volle bouer oop"
   },
   "prompt": {
     "dismiss": "Versteek vir vandag",
@@ -218,6 +263,112 @@
       "credits_one": "Jy het {{count}} krediet. 'n Ontleding gebruik {{cost}}.",
       "credits_other": "Jy het {{count}} krediete. 'n Ontleding gebruik {{cost}}.",
       "general": "'n Ontleding gebruik {{cost}} krediete of jou Puntr Pro-toelaag. 18+."
+    }
+  },
+  "odds": {
+    "polymarket": "Pryse van Polymarket",
+    "puntr": "Puntr se pryse",
+    "note": "Pryse van Polymarket waar dit die wedstryd dek, en Puntr se eie oral anders. Slegs vir inligting: jou boekmaker se pryse sal verskil. 18+."
+  },
+  "builderPage": {
+    "metaTitle": "Betslip Builder: bou en toets 'n sokkerstrokie | Puntr",
+    "metaDesc": "Bou 'n sokkerstrokie uit komende wedstryde, sien pryse en kanse vir elke keuse, en kry 'n PUNT AI-lesing voor jy besluit. Puntr plaas nooit weddenskappe nie. 18+.",
+    "title": "Sien jou hele strokie voor jy besluit",
+    "lead": "Kies uit komende sokkerwedstryde, sien hoe die keuses bymekaar tel, en laat PUNT AI elkeen teen openbare bronne nagaan.",
+    "start": "Begin bou",
+    "how": "Hoe dit werk",
+    "f1v": "10",
+    "f1": "wedstryde op 'n strokie",
+    "f2v": "4",
+    "f2": "markte per wedstryd",
+    "f3v": "Gratis",
+    "f3": "om te bou en te stoor",
+    "faqTitle": "Goed om te weet",
+    "other": "Het jy reeds 'n strokie?",
+    "otherBody": "Die Betslip Converter maak van 'n foto, geplakte teks of ingetikte strokie opgespoorde keuses.",
+    "otherCta": "Maak die Betslip Converter oop",
+    "steps": {
+      "1": {
+        "title": "Kies jou wedstryde",
+        "body": "Filter volgens dag en liga, en tik dan op 'n uitslag, doele of dubbele kans."
+      },
+      "2": {
+        "title": "Sien hoe dit optel",
+        "body": "Gekombineerde pryse en die kans dat elke keuse slaag, bygewerk terwyl jy tik."
+      },
+      "3": {
+        "title": "Gaan dit na en kies dan",
+        "body": "Kry 'n PUNT AI-lesing, stoor die strokie, of sluit jou keuses op jou rekord."
+      }
+    },
+    "faq": {
+      "1": {
+        "q": "Plaas Puntr my weddenskap?",
+        "a": "Nee. Puntr plaas nooit weddenskappe en neem nooit insette nie. Die strokie is om te beplan en om 'n rekord van jou keuses te bou."
+      },
+      "2": {
+        "q": "Waar kom die pryse vandaan?",
+        "a": "Polymarket, waar dit die wedstryd dek. Oral anders sien jy Puntr se eie pryse, uitgewerk uit vorige uitslae. Jou boekmaker se pryse sal verskil."
+      },
+      "3": {
+        "q": "Wat kos dit?",
+        "a": "Om te bou, te stoor en keuses te sluit is gratis. 'n PUNT AI-lesing gebruik {{cost}} krediete, of jou Puntr Pro-toelae. Niks word gebruik as die lesing misluk nie."
+      },
+      "4": {
+        "q": "Maak meer keuses 'n beter strokie?",
+        "a": "Nee. Elke keuse moet slaag, so elke wedstryd wat jy byvoeg, maak die hele strokie minder waarskynlik. Die bouer wys jou met hoeveel."
+      }
+    }
+  },
+  "converterPage": {
+    "metaTitle": "Betslip Converter: maak van 'n strokie opgespoorde keuses | Puntr",
+    "metaDesc": "Voeg 'n sokkerstrokie by met 'n foto, geplakte teks of deur te tik. Gaan dit na en publiseer dan die bene as Puntr-keuses. Jou keuses kan die strokie se eie pryse behou. 18+.",
+    "title": "Maak van enige strokie opgespoorde keuses",
+    "lead": "Neem 'n foto, plak dit of tik dit in. Gaan die besonderhede na en voeg dan die keuses by jou Puntr-rekord.",
+    "start": "Voeg 'n strokie by",
+    "mine": "My wedstrokies",
+    "how": "Hoe dit werk",
+    "f1v": "3",
+    "f1": "maniere om by te voeg",
+    "f2v": "Privaat",
+    "f2": "foto's gaan nooit na 'n KI-diens nie",
+    "f3v": "Gratis",
+    "f3": "om 'n strokie in te tik",
+    "faqTitle": "Goed om te weet",
+    "other": "Begin jy van voor af?",
+    "otherBody": "Die Betslip Builder help jou om 'n strokie saam te stel, met pryse en 'n PUNT AI-lesing.",
+    "otherCta": "Maak die Betslip Builder oop",
+    "steps": {
+      "1": {
+        "title": "Voeg jou strokie by",
+        "body": "Neem 'n foto, plak die teks van jou boekmaker, of tik dit in."
+      },
+      "2": {
+        "title": "Gaan die besonderhede na",
+        "body": "Maak enigiets reg wat verkeerd gelees is. Jy bly in beheer."
+      },
+      "3": {
+        "title": "Volg elke keuse",
+        "body": "Sokkerbene op Puntr-wedstryde word keuses met 'n tydstempel. 'n Foto kan die strokie se eie pryse behou. Ander bene bly op die strokie."
+      }
+    },
+    "faq": {
+      "1": {
+        "q": "Is my foto veilig?",
+        "a": "Jou foto word op Puntr se eie bediener gelees, nooit deur 'n KI-diens nie, en daardie kopie word dadelik geskrap. As jy die strokie stoor, word 'n privaat kopie 30 dae lank gehou. Bedek eers jou rekeningnaam, saldo en ID."
+      },
+      "2": {
+        "q": "Watter boekmakers werk?",
+        "a": "Enige strokie met leesbare teks. As iets nie gelees kan word nie, kan jy dit intik."
+      },
+      "3": {
+        "q": "Wat kos dit?",
+        "a": "Om 'n strokie in te tik is gratis. 'n KI-lesing van 'n geplakte of gefotografeerde strokie gebruik {{cost}} krediete, of jou Puntr Pro-toelae."
+      },
+      "4": {
+        "q": "Kan ander mense my inset sien?",
+        "a": "Net as jy kies om dit te wys. Jou boekmaker word nooit vir iemand anders gewys nie."
+      }
     }
   }
 }

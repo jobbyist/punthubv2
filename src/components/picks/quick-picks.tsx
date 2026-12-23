@@ -255,15 +255,7 @@ export function QuickPicks({
       </ul>
 
       {selected.length > 0 && !loading && (
-        <div
-          className={cn(
-            "sticky z-20 mt-4 flex items-center justify-between gap-4 rounded-2xl bg-[#0c100d] p-3 pl-4 text-white shadow-lift lg:bottom-4",
-            // Clears the mobile dock, which carries an extra "Join free" row for guests.
-            user
-              ? "bottom-[calc(6rem+env(safe-area-inset-bottom))]"
-              : "bottom-[calc(8.75rem+env(safe-area-inset-bottom))]",
-          )}
-        >
+        <div className="sticky bottom-[calc(6.25rem+env(safe-area-inset-bottom))] z-20 mt-4 flex items-center justify-between gap-4 rounded-2xl bg-[#0c100d] p-3 pl-4 text-white shadow-lift lg:bottom-4">
           <div className="min-w-0" aria-live="polite">
             <p className="font-display text-base font-extrabold leading-tight sm:text-lg">
               {t("quick.ready", { count: selected.length })}

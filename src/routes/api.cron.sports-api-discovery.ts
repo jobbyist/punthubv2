@@ -115,12 +115,14 @@ export const Route = createFileRoute("/api/cron/sports-api-discovery")({
                 errors: status.errors,
                 subscription: {
                   plan: typeof subscription["plan"] === "string" ? subscription["plan"] : null,
-                  active: typeof subscription["active"] === "boolean" ? subscription["active"] : null,
+                  active:
+                    typeof subscription["active"] === "boolean" ? subscription["active"] : null,
                   end: typeof subscription["end"] === "string" ? subscription["end"] : null,
                 },
                 requests: {
                   current: typeof requests["current"] === "number" ? requests["current"] : null,
-                  dailyLimit: typeof requests["limit_day"] === "number" ? requests["limit_day"] : null,
+                  dailyLimit:
+                    typeof requests["limit_day"] === "number" ? requests["limit_day"] : null,
                 },
               },
               configuredLeagueIds: parseLeagueIds(process.env["SPORTS_LEAGUE_IDS"]),

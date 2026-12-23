@@ -36,8 +36,8 @@ function Terms() {
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
             <strong>Last Updated:</strong> 24 December 2026 (versions 2026-12-24-puntr-odds and
-            2026-12-24-fantasy-arena). Draft
-            pending attorney review for provisions outside this market-data disclosure.
+            2026-12-24-fantasy-arena). Draft pending attorney review for provisions outside this
+            market-data disclosure.
           </p>
 
           <Separator className="my-6" />

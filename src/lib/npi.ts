@@ -23,7 +23,13 @@ export interface NpiState {
   joined: boolean;
 }
 
-export const EMPTY_NPI_STATE: NpiState = { visits: 0, visitAt: 0, shows: 0, lastAt: 0, joined: false };
+export const EMPTY_NPI_STATE: NpiState = {
+  visits: 0,
+  visitAt: 0,
+  shows: 0,
+  lastAt: 0,
+  joined: false,
+};
 
 export function parseNpiState(raw: string | null): NpiState {
   try {

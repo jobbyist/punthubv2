@@ -43,7 +43,10 @@ function ArenaFrame() {
             {t("early")}
           </span>
         </header>
-        <nav aria-label={t("tabs.label")} className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
+        <nav
+          aria-label={t("tabs.label")}
+          className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0"
+        >
           <ul className="flex w-max gap-2">
             {TABS.map(({ key, to }) => (
               <li key={key}>

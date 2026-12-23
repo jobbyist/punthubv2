@@ -72,7 +72,8 @@ function bool(value: unknown, fallback: boolean): boolean {
 }
 
 function numeric(value: unknown): number | null {
-  const parsed = typeof value === "number" ? value : typeof value === "string" ? Number(value) : NaN;
+  const parsed =
+    typeof value === "number" ? value : typeof value === "string" ? Number(value) : NaN;
   return Number.isFinite(parsed) ? parsed : null;
 }
 
@@ -139,13 +140,16 @@ export function parseGammaEvent(value: unknown): GammaEvent | null {
     id,
     slug: text(raw["slug"]),
     title,
-    parentEventId: typeof raw["parentEventId"] === "string"
-      ? text(raw["parentEventId"])
-      : typeof raw["parentEventId"] === "number" && Number.isFinite(raw["parentEventId"])
-        ? String(raw["parentEventId"])
-        : null,
+    parentEventId:
+      typeof raw["parentEventId"] === "string"
+        ? text(raw["parentEventId"])
+        : typeof raw["parentEventId"] === "number" && Number.isFinite(raw["parentEventId"])
+          ? String(raw["parentEventId"])
+          : null,
     startsAt:
-      markets.map((market) => isoTimestamp(market["gameStartTime"])).find((value) => value !== null) ??
+      markets
+        .map((market) => isoTimestamp(market["gameStartTime"]))
+        .find((value) => value !== null) ??
       isoTimestamp(raw["gameStartTime"]) ??
       isoTimestamp(raw["eventStartTime"]) ??
       isoTimestamp(raw["startTime"]),
@@ -170,7 +174,10 @@ function normaliseTeam(value: string): string {
 }
 
 function canonicalCompetition(value: string): string | null {
-  const key = value.trim().toLowerCase().replace(/[_\s]+/g, "-");
+  const key = value
+    .trim()
+    .toLowerCase()
+    .replace(/[_\s]+/g, "-");
   const aliases: Record<string, string> = {
     "premier-league": "epl",
     "english-premier-league": "epl",
@@ -183,7 +190,7 @@ function canonicalCompetition(value: string): string | null {
     "liga-portugal": "primeira",
     "turkish-super-lig": "super-lig",
     "africa-cup-of-nations": "afcon",
-    "afcon": "afcon",
+    afcon: "afcon",
     "caf-champions-league": "caf-cl",
     "caf-confederation-cup": "caf-cc",
     "caf-world-cup-qualifiers": "wcq-caf",
@@ -201,13 +208,20 @@ function canonicalCompetition(value: string): string | null {
 }
 
 function eventTeamCandidates(event: GammaEvent): string[][] {
-  return recordArray(event.raw["teams"]).map((team) =>
-    [text(team["name"]), text(team["alias"]), text(team["abbreviation"])].filter((value): value is string => Boolean(value)),
-  ).filter((candidates) => candidates.length > 0);
+  return recordArray(event.raw["teams"])
+    .map((team) =>
+      [text(team["name"]), text(team["alias"]), text(team["abbreviation"])].filter(
+        (value): value is string => Boolean(value),
+      ),
+    )
+    .filter((candidates) => candidates.length > 0);
 }
 function teamNamesMatch(left: string, right: string): boolean {
-  const a = normaliseTeam(left), b = normaliseTeam(right);
-  return Boolean(a && b && (a === b || (a.length >= 4 && b.includes(a)) || (b.length >= 4 && a.includes(b))));
+  const a = normaliseTeam(left),
+    b = normaliseTeam(right);
+  return Boolean(
+    a && b && (a === b || (a.length >= 4 && b.includes(a)) || (b.length >= 4 && a.includes(b))),
+  );
 }
 /** The two names in "Home vs. Away", for providers that spell clubs differently from the fixture list. */
 function titleSides(title: string): [string, string] | null {
@@ -225,14 +239,25 @@ function titleNamesFixture(event: GammaEvent, fixture: PolymarketFixtureCandidat
 }
 function fixtureTeamMatches(event: GammaEvent, fixtureTeam: string, title: string): boolean {
   const candidates = eventTeamCandidates(event);
-  const matchingTeam = candidates.find((team) => team.some((candidate) => teamNamesMatch(fixtureTeam, candidate)));
-  if (matchingTeam) return matchingTeam.some((candidate) => title.includes(normaliseTeam(candidate)));
+  const matchingTeam = candidates.find((team) =>
+    team.some((candidate) => teamNamesMatch(fixtureTeam, candidate)),
+  );
+  if (matchingTeam)
+    return matchingTeam.some((candidate) => title.includes(normaliseTeam(candidate)));
   return title.includes(normaliseTeam(fixtureTeam));
 }
 function fixtureTeamTerms(event: GammaEvent, fixtureTeam: string): string[] {
-  const matchingTeam = eventTeamCandidates(event).find((team) => team.some((candidate) => teamNamesMatch(fixtureTeam, candidate)));
+  const matchingTeam = eventTeamCandidates(event).find((team) =>
+    team.some((candidate) => teamNamesMatch(fixtureTeam, candidate)),
+  );
   const side = titleSides(event.title)?.find((name) => sameClub(name, fixtureTeam));
-  return [...new Set([fixtureTeam, ...(side ? [side] : []), ...(matchingTeam ?? [])].map(normaliseTeam).filter(Boolean))];
+  return [
+    ...new Set(
+      [fixtureTeam, ...(side ? [side] : []), ...(matchingTeam ?? [])]
+        .map(normaliseTeam)
+        .filter(Boolean),
+    ),
+  ];
 }
 export function matchGammaEventToFixture(
   event: GammaEvent,
@@ -248,10 +273,14 @@ export function matchGammaEventToFixture(
     if (!competitionKey) return false;
     if (
       !titleNamesFixture(event, fixture) &&
-      (!fixtureTeamMatches(event, fixture.home, title) || !fixtureTeamMatches(event, fixture.away, title))
-    ) return false;
+      (!fixtureTeamMatches(event, fixture.home, title) ||
+        !fixtureTeamMatches(event, fixture.away, title))
+    )
+      return false;
     if (event.startsAt) {
-      const delta = Math.abs(new Date(event.startsAt).getTime() - new Date(fixture.kickoffAt).getTime());
+      const delta = Math.abs(
+        new Date(event.startsAt).getTime() - new Date(fixture.kickoffAt).getTime(),
+      );
       if (!Number.isFinite(delta) || delta > 18 * 60 * 60 * 1000) return false;
     }
     return true;
@@ -273,7 +302,12 @@ function classifyDeclared(
   const names = outcomes.map((o) => o.toLowerCase());
   if (type === "both_teams_to_score" && names[0] === "yes" && names[1] === "no")
     return { marketType: "both_teams_to_score", selectionKey: "btts" };
-  if (type === "totals" && numeric(raw["line"]) === 2.5 && names[0] === "over" && names[1] === "under")
+  if (
+    type === "totals" &&
+    numeric(raw["line"]) === 2.5 &&
+    names[0] === "over" &&
+    names[1] === "under"
+  )
     return { marketType: "total_goals", selectionKey: "over_2_5" };
   return null;
 }
@@ -285,14 +319,21 @@ function classifyMarket(
   const q = normaliseTeam(question);
   // PFIE Match Card consumes full-time 1X2 prices only; half-time markets are a different event.
   if (/\b(half[ -]?time|first half|1st half)\b/i.test(question)) return null;
-  if (/both teams to score|both teams score|btts/.test(q)) return { marketType: "both_teams_to_score", selectionKey: "btts" };
+  if (/both teams to score|both teams score|btts/.test(q))
+    return { marketType: "both_teams_to_score", selectionKey: "btts" };
   const total = question.toLowerCase().match(/\b(over|under)\s*(\d+(?:\.\d+)?)/);
-  if (total) return { marketType: "total_goals", selectionKey: `${total[1]}_${total[2]!.replace(".", "_")}` };
+  if (total)
+    return {
+      marketType: "total_goals",
+      selectionKey: `${total[1]}_${total[2]!.replace(".", "_")}`,
+    };
   if (/\b(draw|tie)\b/.test(q)) return { marketType: "match_result", selectionKey: "draw" };
   const homeTerms = fixtureTeamTerms(event, fixture.home);
   const awayTerms = fixtureTeamTerms(event, fixture.away);
-  if (homeTerms.some((term) => q.includes(term)) && /\b(win|winner|to win)\b/.test(q)) return { marketType: "match_result", selectionKey: "home" };
-  if (awayTerms.some((term) => q.includes(term)) && /\b(win|winner|to win)\b/.test(q)) return { marketType: "match_result", selectionKey: "away" };
+  if (homeTerms.some((term) => q.includes(term)) && /\b(win|winner|to win)\b/.test(q))
+    return { marketType: "match_result", selectionKey: "home" };
+  if (awayTerms.some((term) => q.includes(term)) && /\b(win|winner|to win)\b/.test(q))
+    return { marketType: "match_result", selectionKey: "away" };
   return null;
 }
 
@@ -309,25 +350,27 @@ export function parseGammaMarkets(
     // if both families exist, require the explicit version to avoid choosing the wrong asset IDs.
     // A version that is present but not one we support is rejected, never guessed.
     const versionMissing = raw["version"] === undefined || raw["version"] === null;
-    const version = declaredVersion ?? (
-      !versionMissing ? null : hasV1Ids && !hasV2Ids ? "v1" : hasV2Ids && !hasV1Ids ? "v2" : null
-    );
+    const version =
+      declaredVersion ??
+      (!versionMissing ? null : hasV1Ids && !hasV2Ids ? "v1" : hasV2Ids && !hasV1Ids ? "v2" : null);
     const providerMarketId = text(raw["id"]);
     const conditionId = text(raw["conditionId"]) ?? text(raw["condition_id"]);
     const question = text(raw["question"]);
     const outcomes = stringArray(raw["outcomes"]);
-    const ids = version === "v2"
-      ? stringArray(raw["positionIds"] ?? raw["position_ids"])
-      : version === "v1"
-        ? stringArray(raw["clobTokenIds"] ?? raw["clob_token_ids"])
-        : [];
+    const ids =
+      version === "v2"
+        ? stringArray(raw["positionIds"] ?? raw["position_ids"])
+        : version === "v1"
+          ? stringArray(raw["clobTokenIds"] ?? raw["clob_token_ids"])
+          : [];
     if (!version || !providerMarketId || !conditionId || !question) continue;
     if (outcomes.length !== 2 || ids.length !== 2) continue;
     const declared = classifyDeclared(raw, outcomes);
     const yesNo = outcomes[0]!.toLowerCase() === "yes" && outcomes[1]!.toLowerCase() === "no";
     if (!declared && !yesNo) continue;
     // A companion event also holds half-time and team-goal markets; only declared types are taken from it.
-    const classification = declared ?? (event.parentEventId ? null : classifyMarket(question, fixture, event));
+    const classification =
+      declared ?? (event.parentEventId ? null : classifyMarket(question, fixture, event));
     if (!classification) continue;
     // "Over" is stored in the "yes" position and "Under" in the "no" position.
     const yesIndex = 0;
@@ -419,16 +462,13 @@ export function parseOrderBook(value: unknown): PolymarketOrderBookSnapshot | nu
 }
 
 export function normaliseOrderBook(book: PolymarketOrderBookSnapshot): NormalisedBook {
-  const bestBid = book.bids.length
-    ? book.bids.reduce((a, b) => (b.price > a.price ? b : a))
-    : null;
-  const bestAsk = book.asks.length
-    ? book.asks.reduce((a, b) => (b.price < a.price ? b : a))
-    : null;
+  const bestBid = book.bids.length ? book.bids.reduce((a, b) => (b.price > a.price ? b : a)) : null;
+  const bestAsk = book.asks.length ? book.asks.reduce((a, b) => (b.price < a.price ? b : a)) : null;
   const crossed = Boolean(bestBid && bestAsk && bestBid.price > bestAsk.price);
-  const midpoint = bestBid && bestAsk && !crossed
-    ? Number(((bestBid.price + bestAsk.price) / 2).toFixed(8))
-    : null;
+  const midpoint =
+    bestBid && bestAsk && !crossed
+      ? Number(((bestBid.price + bestAsk.price) / 2).toFixed(8))
+      : null;
   return {
     conditionId: book.conditionId,
     assetId: book.assetId,
@@ -439,9 +479,8 @@ export function normaliseOrderBook(book: PolymarketOrderBookSnapshot): Normalise
     bestAskPrice: bestAsk?.price ?? null,
     bestAskSize: bestAsk?.size ?? null,
     midpointPrice: midpoint,
-    spread: bestBid && bestAsk && !crossed
-      ? Number((bestAsk.price - bestBid.price).toFixed(8))
-      : null,
+    spread:
+      bestBid && bestAsk && !crossed ? Number((bestAsk.price - bestBid.price).toFixed(8)) : null,
     lastTradePrice: book.lastTradePrice,
   };
 }
@@ -451,13 +490,18 @@ async function getJson<T>(url: string, fetcher: typeof fetch): Promise<T> {
     headers: { accept: "application/json", "user-agent": "Puntr-PFIE/1.0" },
     signal: AbortSignal.timeout(12_000),
   });
-  if (!response.ok) throw new Error(`Polymarket API ${response.status} for ${new URL(url).pathname}`);
+  if (!response.ok)
+    throw new Error(`Polymarket API ${response.status} for ${new URL(url).pathname}`);
   return (await response.json()) as T;
 }
 
-export async function discoverGammaEvents(
-  options: { from: Date; to: Date; fetcher?: typeof fetch; maxPages?: number; seriesIds?: readonly (string | null)[] },
-): Promise<GammaEvent[]> {
+export async function discoverGammaEvents(options: {
+  from: Date;
+  to: Date;
+  fetcher?: typeof fetch;
+  maxPages?: number;
+  seriesIds?: readonly (string | null)[];
+}): Promise<GammaEvent[]> {
   const fetcher = options.fetcher ?? fetch;
   const events: GammaEvent[] = [];
   const pageSize = 200;
@@ -485,7 +529,11 @@ export async function discoverGammaEvents(
         .filter((event) => {
           if (!event.startsAt) return false;
           const kickoff = Date.parse(event.startsAt);
-          return Number.isFinite(kickoff) && kickoff >= options.from.getTime() && kickoff <= options.to.getTime();
+          return (
+            Number.isFinite(kickoff) &&
+            kickoff >= options.from.getTime() &&
+            kickoff <= options.to.getTime()
+          );
         });
       events.push(...parsed);
       if (payload.length < pageSize) break;
@@ -504,7 +552,8 @@ export async function fetchMoreMarkets(
   // Each of these events is about 300 KB, so they are asked for a few at a time.
   for (let i = 0; i < wanted.length; i += 5) {
     const url = new URL("/events", POLYMARKET_GAMMA_URL);
-    for (const slug of wanted.slice(i, i + 5)) url.searchParams.append("slug", `${slug}-more-markets`);
+    for (const slug of wanted.slice(i, i + 5))
+      url.searchParams.append("slug", `${slug}-more-markets`);
     url.searchParams.set("limit", "5");
     const payload = await getJson<unknown>(url.toString(), fetcher);
     if (!Array.isArray(payload)) continue;
@@ -548,7 +597,9 @@ export async function fetchClobOrderBooks(
   if (!response.ok) throw new Error(`Polymarket CLOB batch API ${response.status}`);
   const payload: unknown = await response.json();
   if (!Array.isArray(payload)) throw new Error("Polymarket returned an invalid order-book batch");
-  return payload.map(parseOrderBook).filter((book): book is PolymarketOrderBookSnapshot => book !== null);
+  return payload
+    .map(parseOrderBook)
+    .filter((book): book is PolymarketOrderBookSnapshot => book !== null);
 }
 
 export function createMarketWebSocketSubscription(assetIds: readonly string[]): string {

@@ -57,32 +57,48 @@ export async function cachedCall<T>(
     ? input.endpoint.slice("responses:".length)
     : "";
   const responseProvider =
-    responseModel === "parallel-low" ? "parallel-chat:low"
-      : responseModel === "parallel-medium" ? "parallel-chat:medium"
+    responseModel === "parallel-low"
+      ? "parallel-chat:low"
+      : responseModel === "parallel-medium"
+        ? "parallel-chat:medium"
         : null;
   const estimatedCostAvoidedUsd = input.endpoint.startsWith("search:")
-    ? costUsd("parallel") ?? undefined
+    ? (costUsd("parallel") ?? undefined)
     : input.endpoint.startsWith("extract:")
-      ? costUsd("parallel-extract") ?? undefined
+      ? (costUsd("parallel-extract") ?? undefined)
       : responseProvider
-        ? costUsd(responseProvider) ?? undefined
+        ? (costUsd(responseProvider) ?? undefined)
         : undefined;
   if (store) {
     try {
       const hit = await store.get(key);
       if (hit && isFresh(hit.expiresAt, now)) {
-        notify(input.onEvent, { endpoint: input.endpoint, purpose: input.purpose, outcome: "hit", ...(estimatedCostAvoidedUsd !== undefined ? { estimatedCostAvoidedUsd } : {}) });
+        notify(input.onEvent, {
+          endpoint: input.endpoint,
+          purpose: input.purpose,
+          outcome: "hit",
+          ...(estimatedCostAvoidedUsd !== undefined ? { estimatedCostAvoidedUsd } : {}),
+        });
         return { value: hit.response as T, cached: true };
       }
     } catch (error) {
-      notify(input.onEvent, { endpoint: input.endpoint, purpose: input.purpose, outcome: "read_error" });
+      notify(input.onEvent, {
+        endpoint: input.endpoint,
+        purpose: input.purpose,
+        outcome: "read_error",
+      });
       console.error("parallel-cache: read failed, calling the provider", (error as Error).message);
     }
   }
 
   const pending = inFlight.get(key);
   if (pending) {
-    notify(input.onEvent, { endpoint: input.endpoint, purpose: input.purpose, outcome: "deduplicated", ...(estimatedCostAvoidedUsd !== undefined ? { estimatedCostAvoidedUsd } : {}) });
+    notify(input.onEvent, {
+      endpoint: input.endpoint,
+      purpose: input.purpose,
+      outcome: "deduplicated",
+      ...(estimatedCostAvoidedUsd !== undefined ? { estimatedCostAvoidedUsd } : {}),
+    });
     return { value: (await pending) as T, cached: true, deduplicated: true };
   }
 
@@ -99,7 +115,11 @@ export async function cachedCall<T>(
           expiresAt: expiresAt(input.purpose, now),
         });
       } catch (error) {
-        notify(input.onEvent, { endpoint: input.endpoint, purpose: input.purpose, outcome: "write_error" });
+        notify(input.onEvent, {
+          endpoint: input.endpoint,
+          purpose: input.purpose,
+          outcome: "write_error",
+        });
         console.error("parallel-cache: write failed", (error as Error).message);
       }
     }
@@ -150,7 +170,12 @@ export function withExtractCache(
     async extract(url) {
       const { value } = await cachedCall(
         store,
-        { endpoint: `extract:${inner.name}`, body: { url }, purpose, ...(onEvent ? { onEvent } : {}) },
+        {
+          endpoint: `extract:${inner.name}`,
+          body: { url },
+          purpose,
+          ...(onEvent ? { onEvent } : {}),
+        },
         () => inner.extract(url),
         (page) => Boolean(page?.markdown),
       );
@@ -158,7 +183,6 @@ export function withExtractCache(
     },
   };
 }
-
 
 /** Cache only valid structured Parallel Responses JSON; changed prompts/source text naturally get new keys. */
 export function withLlmCache(
@@ -172,7 +196,12 @@ export function withLlmCache(
     async generate(model, request) {
       const { value } = await cachedCall(
         store,
-        { endpoint: `responses:${model}`, body: { model, request }, purpose, ...(onEvent ? { onEvent } : {}) },
+        {
+          endpoint: `responses:${model}`,
+          body: { model, request },
+          purpose,
+          ...(onEvent ? { onEvent } : {}),
+        },
         () => inner.generate(model, request),
         (result) => {
           if (!result.text.trim()) return false;

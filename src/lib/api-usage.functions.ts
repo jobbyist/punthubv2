@@ -43,7 +43,13 @@ export interface ApiUsageSnapshot {
     metadata: Record<string, Json>;
   }[];
   runRate: SpendRunRate | null;
-  giphyQuota: { limit: number; used: number; remaining: number; resetAt: string | null; oldestCallAt: string | null };
+  giphyQuota: {
+    limit: number;
+    used: number;
+    remaining: number;
+    resetAt: string | null;
+    oldestCallAt: string | null;
+  };
   generatedAt: string;
 }
 
@@ -137,8 +143,12 @@ export const adminApiUsage = createServerFn({ method: "GET" })
       (row) => row["family"] === "parallel",
     );
     let runRate: SpendRunRate | null = null;
-    const periodStart = String(parallelPeriod?.["period_start"] ?? fallbackParallelPeriod?.["period_start"] ?? "");
-    const periodEnd = String(parallelPeriod?.["period_end"] ?? fallbackParallelPeriod?.["period_end"] ?? "");
+    const periodStart = String(
+      parallelPeriod?.["period_start"] ?? fallbackParallelPeriod?.["period_start"] ?? "",
+    );
+    const periodEnd = String(
+      parallelPeriod?.["period_end"] ?? fallbackParallelPeriod?.["period_end"] ?? "",
+    );
     if (periodStart && periodEnd) {
       const periodUsage = await db
         .from("content_api_usage")
@@ -146,7 +156,8 @@ export const adminApiUsage = createServerFn({ method: "GET" })
         .like("provider", "parallel%")
         .gte("day", periodStart)
         .lte("day", today);
-      if (periodUsage.error) throw new Error("Parallel run-rate data unavailable: " + periodUsage.error.message);
+      if (periodUsage.error)
+        throw new Error("Parallel run-rate data unavailable: " + periodUsage.error.message);
 
       const dailySpend = new Map<string, number>();
       for (const row of periodUsage.data ?? []) {
@@ -156,9 +167,12 @@ export const adminApiUsage = createServerFn({ method: "GET" })
         dailySpend.set(day, (dailySpend.get(day) ?? 0) + Number(row.calls ?? 0) * price);
       }
       const spentUsd = Number(
-        parallelPeriod?.["spent_usd"] ?? [...dailySpend.values()].reduce((sum, value) => sum + value, 0),
+        parallelPeriod?.["spent_usd"] ??
+          [...dailySpend.values()].reduce((sum, value) => sum + value, 0),
       );
-      const limitUsd = Number(parallelPeriod?.["limit_usd"] ?? fallbackParallelPeriod?.["limit_usd"] ?? 0);
+      const limitUsd = Number(
+        parallelPeriod?.["limit_usd"] ?? fallbackParallelPeriod?.["limit_usd"] ?? 0,
+      );
       runRate = calculateSpendRunRate({
         periodStart,
         periodEnd,

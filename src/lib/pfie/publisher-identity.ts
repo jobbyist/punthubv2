@@ -23,22 +23,47 @@ const ROOTS: Array<[string, readonly string[]]> = [
 ];
 
 const MULTI_LABEL_SUFFIXES = new Set([
-  "co.uk", "org.uk", "ac.uk", "gov.uk",
-  "com.au", "net.au", "org.au",
-  "co.za", "org.za", "net.za",
-  "com.ng", "org.ng", "com.gh", "com.ke",
-  "com.br", "com.mx", "com.tr", "com.ar",
-  "co.in", "firm.in", "net.in", "org.in",
-  "com.sg", "com.my", "com.ph", "com.hk",
-  "com.tw", "co.jp", "co.kr", "com.cn",
-  "com.eg", "org.eg", "com.sa",
+  "co.uk",
+  "org.uk",
+  "ac.uk",
+  "gov.uk",
+  "com.au",
+  "net.au",
+  "org.au",
+  "co.za",
+  "org.za",
+  "net.za",
+  "com.ng",
+  "org.ng",
+  "com.gh",
+  "com.ke",
+  "com.br",
+  "com.mx",
+  "com.tr",
+  "com.ar",
+  "co.in",
+  "firm.in",
+  "net.in",
+  "org.in",
+  "com.sg",
+  "com.my",
+  "com.ph",
+  "com.hk",
+  "com.tw",
+  "co.jp",
+  "co.kr",
+  "com.cn",
+  "com.eg",
+  "org.eg",
+  "com.sa",
 ]);
 
 function hostname(value: string): string {
   const input = value.trim().toLowerCase();
   try {
-    return new URL(input.includes("://") ? input : `https://${input}`)
-      .hostname.replace(/^www\./, "").replace(/\.$/, "");
+    return new URL(input.includes("://") ? input : `https://${input}`).hostname
+      .replace(/^www\./, "")
+      .replace(/\.$/, "");
   } catch {
     return input.replace(/^www\./, "").split("/")[0] ?? "";
   }

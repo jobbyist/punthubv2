@@ -37,29 +37,56 @@ export function ProfileHero(props: ProfileHeroProps) {
         </div>
         <div className="px-4 pb-5 sm:px-6">
           <div className="-mt-10 flex items-end justify-between gap-3 sm:-mt-12">
-            <UserAvatar username={props.username} url={props.avatarUrl}
+            <UserAvatar
+              username={props.username}
+              url={props.avatarUrl}
               alt={t("avatar.alt", { username: props.username })}
-              className="puntr-pop size-20 rounded-full text-2xl ring-4 ring-background sm:size-24" />
-            <Button variant="outline" size="sm" className="rounded-xl" onClick={() => setShareOpen(true)} disabled={!props.stats}>
+              className="puntr-pop size-20 rounded-full text-2xl ring-4 ring-background sm:size-24"
+            />
+            <Button
+              variant="outline"
+              size="sm"
+              className="rounded-xl"
+              onClick={() => setShareOpen(true)}
+              disabled={!props.stats}
+            >
               <Share2 className="size-4" aria-hidden /> {t("record.profile.share")}
             </Button>
           </div>
           <h1 className="mt-3 break-words text-2xl sm:text-3xl">{props.username}</h1>
           <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
-            <span>{props.foundingNumber ? t("record.founding", { number: props.foundingNumber }) : t("record.member")}</span>
+            <span>
+              {props.foundingNumber
+                ? t("record.founding", { number: props.foundingNumber })
+                : t("record.member")}
+            </span>
             {props.isPro && !props.isAi && <ProBadge />}
             {props.isAi && <ProBadge aiParticipant />}
-            {props.createdAt && <span>· {t("record.joined", { date: formatDate(props.createdAt) })}</span>}
+            {props.createdAt && (
+              <span>· {t("record.joined", { date: formatDate(props.createdAt) })}</span>
+            )}
           </p>
           <ProfileBadgeSlot className="mt-3" />
           <FollowControls profileId={props.profileId} username={props.username} className="mt-4" />
         </div>
       </section>
-      {props.stats && <ProfileShareModal open={shareOpen} onOpenChange={setShareOpen} data={{
-        username: props.username, avatarUrl: props.avatarUrl, foundingNumber: props.foundingNumber,
-        createdAt: props.createdAt, isPro: props.isPro, isAi: props.isAi,
-        followers: props.followers, following: props.following, stats: props.stats,
-      }} />}
+      {props.stats && (
+        <ProfileShareModal
+          open={shareOpen}
+          onOpenChange={setShareOpen}
+          data={{
+            username: props.username,
+            avatarUrl: props.avatarUrl,
+            foundingNumber: props.foundingNumber,
+            createdAt: props.createdAt,
+            isPro: props.isPro,
+            isAi: props.isAi,
+            followers: props.followers,
+            following: props.following,
+            stats: props.stats,
+          }}
+        />
+      )}
     </>
   );
 }
