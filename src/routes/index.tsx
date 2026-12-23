@@ -51,9 +51,7 @@ async function pickHeroFixtures(rows: UpcomingFixture[]): Promise<UpcomingFixtur
   );
   if (candidates.length === 0) return [];
   const prices = await Promise.race([
-    fetchPrices(candidates.map((f) => f.id)).catch(
-      () => ({}) as Record<string, FixturePriceBoard>,
-    ),
+    fetchPrices(candidates.map((f) => f.id)).catch(() => ({}) as Record<string, FixturePriceBoard>),
     new Promise<Record<string, never>>((resolve) =>
       setTimeout(() => resolve({}), HERO_PRICE_WAIT_MS),
     ),

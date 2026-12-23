@@ -24,9 +24,8 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 23 Desember 2026 (weergawe
-            2026-12-23-void-rule). Bepalings buite hierdie markdatabekendmaking wag nog op
-            hersiening deur 'n prokureur.
+            <strong>Laas bygewerk:</strong> 24 Desember 2026 (weergawe 2026-12-24-puntr-odds).
+            Bepalings buite hierdie markdatabekendmaking wag nog op hersiening deur 'n prokureur.
           </p>
 
           <Separator className="my-6" />
@@ -162,17 +161,20 @@ export function TermsAf() {
               plaas, is jy onderhewig aan daardie platform se bepalings en voorwaardes.
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              <strong>Pryse op voorspellings:</strong> Die pryse op 'n voorspelling is die pryse wat
-              jy invoer: dit bly presies so op jou openbare rekord. Voor afskop kan Puntr vir
-              sommige markte 'n markverwysingsprys wys, outomaties ingesamel van openbare bladsye
-              van gelisensieerde Suid-Afrikaanse boekmakers. Dit is slegs 'n aanduiding, kan
-              verouderd wees, is nie 'n aanbod van Puntr of enige boekmaker nie, en word nooit
-              ingesamel of gewys sodra 'n wedstryd begin het nie. As die pryse wat jy invoer meer as
-              25% bo die markverwysing is wanneer jy plaas, word die voorspelling met jou pryse
-              gestoor en as &quot;pryse ongeverifieer&quot; gemerk, en die eenhede en kwalifikasie
-              vir die ranglys (die minimum van 1.50) gebruik die laagste van die twee pryse. Punte
-              vir korrekte voorspellings hang nie van pryse af nie. Puntr kan die merk hersien en
-              regstel as die verwysing verkeerd was [attorney review].
+              <strong>Pryse op voorspellings:</strong> Puntr bepaal die prys van elke
+              sokkervoorspelling, en jy kan nie jou eie prys intik nie. Die pryse kom van openbare
+              Polymarket-pryse waar 'n wedstryd genoeg aktiwiteit daar het, en andersins van Puntr
+              se eie model, wat vorige uitslae gebruik. Betway Premiership-wedstryde gebruik altyd
+              Puntr se eie model. Die prys staan vas wanneer jy die voorspelling sluit. As jy 'n
+              foto van jou boekmakerstrokie oplaai en Puntr die pryse daarop lees, word daardie
+              pryse gebruik, tensy hulle meer as 15% bo Puntr se prys is; dan word Puntr se prys
+              gebruik. As 'n mark nog geen prys het nie, kan jy nie daardie voorspelling maak nie.
+              Die pryse is net om jou rekord by te hou. Dit is 'n skatting, kan van 'n boekmaker s'n
+              verskil, en is nie 'n aanbod van Puntr, Polymarket of enige boekmaker nie.
+              Voorspellings van voor hierdie verandering behou die pryse wat die lid ingevoer het,
+              en sommige is as &quot;pryse ongeverifieer&quot; gemerk. Moenie 'n strokie oplaai wat
+              verander is nie: ons kan die voorspelling van ranglyste verwyder en ingevolge afdeling
+              11 optree [attorney review].
             </p>
           </section>
 
@@ -325,11 +327,12 @@ export function TermsAf() {
               vir kontant omgeruil word nie. Handelaars wat hier genoem word, borg of onderskryf nie
               die weggee nie. Ons kan inskrywings deur vals, dubbele of gedeelde rekeninge uitsluit,
               en ons publiseer &apos;n wenner se gebruikersnaam net met hul toestemming.
-              Handelsmerkambassadeurs is onafhanklike kontrakteurs, nie Puntr-werknemers nie, en kan dus
-              volgens dieselfde reëls as enige lid deelneem. [attorney review] Mede-kaptein (vanaf
-              23 Desember 2026): Puntr kan &apos;n handelsmerkambassadeur die titel van mede-kaptein
-              in &apos;n openbare liga gee. Dit is net &apos;n titel: dit gee geen ekstra punte,
-              weggee-inskrywings of beheer oor die liga of sy lede nie. [attorney review]
+              Handelsmerkambassadeurs is onafhanklike kontrakteurs, nie Puntr-werknemers nie, en kan
+              dus volgens dieselfde reëls as enige lid deelneem. [attorney review] Mede-kaptein
+              (vanaf 23 Desember 2026): Puntr kan &apos;n handelsmerkambassadeur die titel van
+              mede-kaptein in &apos;n openbare liga gee. Dit is net &apos;n titel: dit gee geen
+              ekstra punte, weggee-inskrywings of beheer oor die liga of sy lede nie. [attorney
+              review]
             </p>
             <p className={P}>
               Tipsterondersteuning (vanaf bekendstelling): 'n lid wat identiteitsverifikasie geslaag
@@ -390,7 +393,8 @@ export function TermsAf() {
               KI-ondersteunde lesings in 24 uur ingesluit, wat nie teen ander Pro-limiete tel nie)
               of betaal-soos-jy-gaan-krediete (3 krediete vir elke suksesvolle KI-ondersteunde
               lesing; geen krediete wanneer ons eie leser voldoende is of die lesing misluk nie). Om
-              'n strokie in te tik bly gratis. [attorney review]
+              'n strokie in te tik bly gratis. Die pryse op elke been word bepaal soos onder
+              &quot;Pryse op voorspellings&quot; in afdeling 4 beskryf. [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Wedstrokie-bouer (vanaf 14 Desember 2026): kies tot 10 sokkerwedstryde en PUNT AI
@@ -486,9 +490,9 @@ export function TermsAf() {
               met die afskop gesluit en kan nie gewysig of geskrap word nie. Dit word met jou
               gebruikersnaam gepubliseer en aan die vorige een geketting sodat 'n verandering
               opgespoor kan word; enigiemand kan dit op die verifieer-bladsy nagaan. Uitslae word
-              outomaties uit sportdata ingevul. As 'n wedstryd uitgestel, gekanselleer of gestaak word,
-              is voorspellings daarop nietig sodra dit bevestig is, selfs al word die wedstryd later
-              gespeel. 'n Nietige voorspelling tel nie vir of teen jou rekord nie. As 'n
+              outomaties uit sportdata ingevul. As 'n wedstryd uitgestel, gekanselleer of gestaak
+              word, is voorspellings daarop nietig sodra dit bevestig is, selfs al word die wedstryd
+              later gespeel. 'n Nietige voorspelling tel nie vir of teen jou rekord nie. As 'n
               uitslag verkeerd is, stel ons dit reg deur 'n nuwe inskrywing met 'n rede by te voeg;
               vorige inskrywings bly op die rekord.
             </p>
@@ -560,11 +564,11 @@ export function TermsAf() {
               wanneer jou konsepte afgelewer is, nooit vir &apos;n mislukte lopie nie. Vir Puntr
               Pro-lede tel elke wedstryd wat opgestel word teen die billike-gebruik-limiet vir
               KI-aksies (40 per maand en 15 per dag); daarna word krediete gebruik. &apos;n Konsep
-              is nie &apos;n keuse nie: niks word geplaas tensy jy dit hersien, jou eie kanse invoer
-              en dit sluit nie, en &apos;n gesluite keuse volg dieselfde reëls, afskopafsnypunt en
-              permanente keuselogboek as enige ander keuse. Gesluite keuses dra &apos;n klein
-              &quot;PuntPicks&quot;-etiket, tel op die ranglyste soos ander keuses, en is nie
-              wedwenke of advies nie. Puntr plaas nooit weddenskappe nie. PuntPicks is tydens
+              is nie &apos;n keuse nie: niks word geplaas tensy jy dit hersien, en dit teen die prys
+              wat gewys word, sluit nie, en &apos;n gesluite keuse volg dieselfde reëls,
+              afskopafsnypunt en permanente keuselogboek as enige ander keuse. Gesluite keuses dra
+              &apos;n klein &quot;PuntPicks&quot;-etiket, tel op die ranglyste soos ander keuses, en
+              is nie wedwenke of advies nie. Puntr plaas nooit weddenskappe nie. PuntPicks is tydens
               &apos;n breek of selfuitsluiting gesluit en is vir lede wat bevestig het hulle is 18
               of ouer. [attorney review]
             </p>

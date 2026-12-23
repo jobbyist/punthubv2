@@ -18,7 +18,9 @@ export interface FixturePriceBoard {
 
 const MAX_IDS = 100;
 
-export async function fetchPrices(fixtureIds: string[]): Promise<Record<string, FixturePriceBoard>> {
+export async function fetchPrices(
+  fixtureIds: string[],
+): Promise<Record<string, FixturePriceBoard>> {
   const ids = [...new Set(fixtureIds)].slice(0, MAX_IDS);
   if (!ids.length) return {};
   const { data, error } = await supabase.rpc("fixture_prices", { p_fixture_ids: ids });
@@ -46,6 +48,17 @@ export const priceOf = (
 
 export const sourceOf = (board: FixturePriceBoard, market: string): PriceSource =>
   board.covers.includes(market) ? "market" : "puntr";
+
+/** Home, draw and away chances in whole percentages that add up to 100, from the match-result prices. */
+export function resultChances(board: FixturePriceBoard): [number, number, number] | null {
+  const odds = (["home", "draw", "away"] as const).map((o) => priceOf(board, "1X2", o));
+  if (odds.some((o) => o === null)) return null;
+  const raw = odds.map((o) => 1 / (o as number));
+  const total = raw.reduce((s, x) => s + x, 0);
+  const home = Math.round((raw[0]! / total) * 100);
+  const away = Math.round((raw[2]! / total) * 100);
+  return [home, 100 - home - away, away];
+}
 
 /** Prices for some fixtures. `null` while loading; `{}` when they could not be read. */
 export function usePrices(fixtureIds: string[]): {

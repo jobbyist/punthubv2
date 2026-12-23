@@ -36,7 +36,8 @@ export function quoteChance(q: MarketQuote, now: number): number | null {
   const age = now - Date.parse(q.observedAt);
   if (!Number.isFinite(age) || age > MARKET_RULES.maxAgeMs || age < -5 * 60_000) return null;
   if (bid > ask || ask - bid > MARKET_RULES.maxSpread + 1e-9) return null;
-  if (bid * bidSize < MARKET_RULES.minBookUsd || ask * askSize < MARKET_RULES.minBookUsd) return null;
+  if (bid * bidSize < MARKET_RULES.minBookUsd || ask * askSize < MARKET_RULES.minBookUsd)
+    return null;
   const mid = (bid + ask) / 2;
   return mid >= MARKET_RULES.minChance && mid <= MARKET_RULES.maxChance ? mid : null;
 }
@@ -78,7 +79,8 @@ export function marketBoard(own: Grid, targets: Targets): MarketBoard {
     for (const [market, wanted] of Object.entries(t)) {
       const total = Object.values(wanted).reduce((s, x) => s + x, 0);
       for (const [selection, p] of Object.entries(wanted))
-        if (Math.abs(chance(grid, [{ market, selection }]) - p / total) > FIT_TOLERANCE) return null;
+        if (Math.abs(chance(grid, [{ market, selection }]) - p / total) > FIT_TOLERANCE)
+          return null;
     }
     return {
       grid,

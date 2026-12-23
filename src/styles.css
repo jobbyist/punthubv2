@@ -1022,3 +1022,23 @@ html.theme-vt .puntr-dock {
     border-radius: var(--radius-lg);
   }
 }
+
+/* The approved dark panel (new look, 23 Dec 2026): the usual colour tokens, turned to night. Everything inside keeps
+   using bg-card, text-muted-foreground, bg-primary and so on. */
+.puntr-night {
+  --background: #0c100d;
+  --foreground: #ffffff;
+  --card: #161c18;
+  --card-foreground: #ffffff;
+  --muted: #212a24;
+  --muted-foreground: #b4bfb6;
+  --border: #39443c;
+  --input: #39443c;
+  --primary: #4ade80;
+  --primary-foreground: #06240f;
+  --primary-soft: #143321;
+  --accent-foreground: #86efac;
+  --destructive: #ffb4b6;
+  --ring: #4ade80;
+  color-scheme: dark;
+}

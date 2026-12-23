@@ -1,3 +1,4 @@
+/// <reference path="./tesseract-core.d.ts" />
 /**
  * Reads the text on a slip photo on Puntr's own server. No AI service sees the photo. Reading it here, and not on
  * the member's device, is what lets the odds count: the member never has a chance to change what was read.
@@ -19,6 +20,10 @@ interface Core {
 let ready: Promise<{ core: Core; api: Api }> | null = null;
 
 async function load(assetOrigin: string) {
+  // The reader is a CommonJS file that looks up its own folder; the bundled server has no such value. Its program is
+  // built in, so the folder is never read.
+  const scope = globalThis as { __dirname?: string };
+  scope.__dirname ??= "/";
   const [{ default: factory }, res] = await Promise.all([
     import("tesseract.js-core/tesseract-core-simd-lstm.wasm.js") as Promise<{
       default: (options: object) => Promise<Core>;
@@ -42,12 +47,12 @@ export async function readSlipPhoto(image: Uint8Array, assetOrigin: string): Pro
     throw error;
   });
   const { core, api } = await ready;
-  core.FS.writeFile("/slip", image);
+  core.FS.writeFile("/input", image);
   try {
     if (api.SetImageFile(1, 0) !== 0) throw new Error("ocr could not open the photo");
     api.Recognize(null);
     return api.GetUTF8Text() ?? "";
   } finally {
-    core.FS.unlink("/slip");
+    core.FS.unlink("/input");
   }
 }

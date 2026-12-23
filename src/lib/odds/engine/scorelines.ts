@@ -213,10 +213,7 @@ export function hits(market: string, selection: string, h: number, a: number): b
 }
 
 /** Chance that every leg comes in. */
-export function chance(
-  grid: Grid,
-  legs: readonly { market: string; selection: string }[],
-): number {
+export function chance(grid: Grid, legs: readonly { market: string; selection: string }[]): number {
   let sum = 0;
   for (let h = 0; h < SIZE; h += 1)
     for (let a = 0; a < SIZE; a += 1)

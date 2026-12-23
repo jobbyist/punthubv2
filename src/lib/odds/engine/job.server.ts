@@ -62,7 +62,9 @@ async function loadResults(): Promise<ResultRow[]> {
       .range(from, from + PAGE - 1);
     if (error) throw new Error("Past results: " + error.message);
     for (const r of (data ?? []) as Row[]) {
-      const key = [r["home"], r["away"], String(r["kickoff_at"]).slice(0, 10)].join("|").toLowerCase();
+      const key = [r["home"], r["away"], String(r["kickoff_at"]).slice(0, 10)]
+        .join("|")
+        .toLowerCase();
       if (seen.has(key)) continue;
       seen.add(key);
       out.push({
@@ -79,7 +81,11 @@ async function loadResults(): Promise<ResultRow[]> {
 }
 
 async function loadRatings(now: number): Promise<{ ratings: Ratings; at: string }> {
-  const { data } = await db.from("odds_ratings").select("ratings,computed_at").eq("id", 1).maybeSingle();
+  const { data } = await db
+    .from("odds_ratings")
+    .select("ratings,computed_at")
+    .eq("id", 1)
+    .maybeSingle();
   const stored = data?.ratings as StoredRatings | undefined;
   if (
     stored?.version === ODDS_VERSION &&
@@ -189,7 +195,12 @@ export async function priceFixtures(now = Date.now()): Promise<PricingReport> {
     const before = stored.get(id);
     const teams = `${String(f["home"])}|${String(f["away"])}`;
     let grid = (before?.["own_grid"] as Grid | null) ?? null;
-    if (!grid || before?.["own_at"] === null || Date.parse(String(before?.["own_at"])) !== Date.parse(at) || before?.["teams"] !== teams) {
+    if (
+      !grid ||
+      before?.["own_at"] === null ||
+      Date.parse(String(before?.["own_at"])) !== Date.parse(at) ||
+      before?.["teams"] !== teams
+    ) {
       const goals = expectedGoals(ratings, {
         competition: String(f["competition"]),
         home: String(f["home"]),
@@ -214,7 +225,10 @@ export async function priceFixtures(now = Date.now()): Promise<PricingReport> {
     const board = marketBoard(grid, targets);
     if (!board.covers.length) continue;
     report.market += 1;
-    const moved = !samePrices(before?.["market_prices"] as Record<string, number> | null, board.prices);
+    const moved = !samePrices(
+      before?.["market_prices"] as Record<string, number> | null,
+      board.prices,
+    );
     const old = now - Date.parse(String(before?.["market_at"] ?? 0)) > MARKET_REWRITE_MS;
     if (moved || old || !before?.["market_at"])
       market.push({

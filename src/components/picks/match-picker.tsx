@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Camera, Check, ChevronDown, Layers3, ListChecks, Lock } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -21,13 +21,18 @@ import { getOnboardingVariant } from "@/lib/ab-testing";
 import { analytics, trackEvent } from "@/lib/analytics";
 import { formatTime, money, odds as formatOdds } from "@/lib/format";
 import { triggerSuccessFeedback } from "@/lib/interaction-feedback";
-import { priceOf, sourceOf, usePrices } from "@/lib/odds/prices";
+import {
+  priceOf,
+  resultChances,
+  sourceOf,
+  usePrices,
+  type FixturePriceBoard,
+} from "@/lib/odds/prices";
 import type { FixtureRow } from "@/lib/pick-data";
 import { selectionLabel } from "@/lib/pick-labels";
 import {
   canStack,
   legsOf,
-
   TICKET_ORDER,
   toggleLeg,
   type Ticket,
@@ -72,6 +77,7 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
   const board = boards?.[fixture.id] ?? null;
 
   const [ticket, setTicket] = useState<Ticket>({});
+  const [tab, setTab] = useState<Market>("1X2");
   const [mode, setMode] = useState<Mode>("separate");
   const [quote, setQuote] = useState<StackedQuoteResult | null>(null);
   const [confidence, setConfidence] = useState(DEFAULT_CONFIDENCE);
@@ -150,7 +156,8 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
       <div className="space-y-4">
         <section className="card-surface p-5" aria-live="polite">
           <p className="flex items-center gap-2 text-sm font-semibold">
-            <Lock className="size-4" aria-hidden /> {t(key, { time: formatTime(fixture.kickoff_at) })}
+            <Lock className="size-4" aria-hidden />{" "}
+            {t(key, { time: formatTime(fixture.kickoff_at) })}
           </p>
           <p className="mt-2 text-xs text-muted-foreground">{t("form.permanent")}</p>
         </section>
@@ -164,6 +171,7 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
   if (!loading && user && profile && !emailConfirmed)
     return gate(t("form.needEmailWhy"), { to: "/account/security", text: t("form.needEmailCta") });
 
+  const own = mine.find((m) => m.market === tab);
   const singles = legs.map((l) => ({ ...l, odds: priceOf(board, l.market, l.selection) }));
   const stackPrice = quote?.ok ? quote.decimalOdds : null;
   const ready =
@@ -203,7 +211,9 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
       () => ({ ok: false as const, reason: "unavailable" }),
     );
     if (!result.ok) {
-      setError(t(`picker.stackError.${STACK_ERRORS.has(result.reason) ? result.reason : "unavailable"}`));
+      setError(
+        t(`picker.stackError.${STACK_ERRORS.has(result.reason) ? result.reason : "unavailable"}`),
+      );
       return;
     }
     trackEvent("stacked_pick_locked", {
@@ -252,7 +262,9 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
         const name = label(leg);
         share = shareText({
           label:
-            leg.market === "1X2" && leg.selection !== "draw" ? t("share.toWin", { team: name }) : name,
+            leg.market === "1X2" && leg.selection !== "draw"
+              ? t("share.toWin", { team: name })
+              : name,
           odds: formatOdds(Number(row.odds)),
           lockedBefore: lockedBefore(row.created_at, fixture.kickoff_at),
           fixtureId: fixture.id,
@@ -313,7 +325,7 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
       <section
         id="match-picker"
         aria-labelledby="match-picker-title"
-        className="card-surface scroll-mt-24 overflow-hidden rounded-2xl"
+        className="puntr-night scroll-mt-24 overflow-hidden rounded-[1.75rem] bg-background text-foreground"
       >
         <header className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 p-5 pb-3">
           <div>
@@ -332,72 +344,100 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
           </p>
         </header>
 
-        <div className="space-y-5 px-5 pb-5">
-          {TICKET_ORDER.map((market) => {
-            const own = mine.find((m) => m.market === market);
-            return (
-              <fieldset key={market} disabled={busy}>
-                <legend className="mb-2 flex w-full items-center justify-between gap-3 text-sm font-bold">
-                  {t(`market.${market}`)}
-                  {board && !own && (
-                    <span className="text-[11px] font-medium text-muted-foreground">
-                      {t(`picker.source.${sourceOf(board, market)}`)}
-                    </span>
+        <div className="space-y-4 px-3 pb-5">
+          {board && <WhoWins board={board} teams={teams} calm={Boolean(calm)} />}
+          <div role="tablist" aria-label={t("picker.markets")} className="flex gap-1.5">
+            {TICKET_ORDER.map((market) => {
+              const on = tab === market;
+              const chosen = ticket[market] || mine.some((m) => m.market === market);
+              return (
+                <button
+                  key={market}
+                  type="button"
+                  role="tab"
+                  id={`mp-tab-${market}`}
+                  aria-selected={on}
+                  aria-controls="mp-panel"
+                  onClick={() => setTab(market)}
+                  className={cn(
+                    "flex min-h-11 flex-auto items-center justify-center gap-1.5 rounded-full px-2 text-[13px] font-semibold transition-colors",
+                    on
+                      ? "bg-foreground text-background"
+                      : "bg-muted text-foreground hover:bg-border",
                   )}
-                </legend>
-                {own ? (
-                  <p className="flex min-h-14 items-center gap-2 rounded-xl bg-primary-soft px-4 text-sm font-semibold text-accent-foreground">
-                    <Check className="size-4 shrink-0" aria-hidden />
-                    {t("picker.yours", { pick: label(own), odds: formatOdds(Number(own.odds)) })}
-                  </p>
-                ) : (
-                  <div
-                    className={cn(
-                      "grid gap-2",
-                      SELECTIONS[market].length === 3 ? "grid-cols-3" : "grid-cols-2",
-                    )}
-                  >
-                    {SELECTIONS[market].map((selection) => {
-                      const active = ticket[market] === selection;
-                      const price = priceOf(board, market, selection);
-                      return (
-                        <motion.button
-                          key={selection}
-                          type="button"
-                          aria-pressed={active}
-                          disabled={boards !== null && price === null}
-                          onClick={() => tap(market, selection)}
-                          {...(calm ? {} : { whileTap: { scale: 0.97 } })}
-                          className={cn(
-                            "flex min-h-[4.25rem] flex-col items-center justify-center gap-1 rounded-xl border-2 px-2 py-2 text-center transition-colors disabled:opacity-50",
-                            active
-                              ? "border-primary bg-primary text-primary-foreground"
-                              : "border-border bg-background hover:border-primary/50",
-                          )}
-                        >
-                          <span className="text-[13px] font-semibold leading-tight">
-                            {selectionLabel(t, { market, selection, line: null }, teams)}
-                          </span>
-                          {boards === null ? (
-                            <span className="h-5 w-10 animate-pulse rounded bg-muted" aria-hidden />
-                          ) : (
-                            <span className="font-display text-lg font-extrabold leading-none tnum">
-                              {price === null ? "–" : formatOdds(price)}
-                            </span>
-                          )}
-                        </motion.button>
-                      );
-                    })}
-                  </div>
+                >
+                  {t(`picker.tab.${market}`)}
+                  {chosen && (
+                    <span
+                      className={cn("size-2 rounded-full", on ? "bg-background" : "bg-primary")}
+                      aria-hidden
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+          <div id="mp-panel" role="tabpanel" aria-labelledby={`mp-tab-${tab}`}>
+            {own ? (
+              <p className="flex min-h-[5.5rem] items-center gap-2 rounded-2xl bg-primary-soft px-4 text-sm font-semibold">
+                <Check className="size-4 shrink-0 text-primary" aria-hidden />
+                {t("picker.yours", { pick: label(own), odds: formatOdds(Number(own.odds)) })}
+              </p>
+            ) : (
+              <div
+                className={cn(
+                  "grid gap-2",
+                  SELECTIONS[tab].length === 3 ? "grid-cols-3" : "grid-cols-2",
                 )}
-              </fieldset>
-            );
-          })}
-          {boards !== null && !board && (
-            <p role="status" className="rounded-xl bg-muted p-3 text-sm">
-              {t("error.no_price")}
-            </p>
-          )}
+              >
+                {SELECTIONS[tab].map((selection, i) => {
+                  const active = ticket[tab] === selection;
+                  const price = priceOf(board, tab, selection);
+                  return (
+                    <motion.button
+                      key={`${tab}:${selection}`}
+                      type="button"
+                      aria-pressed={active}
+                      disabled={busy || (boards !== null && price === null)}
+                      onClick={() => tap(tab, selection)}
+                      {...(calm
+                        ? {}
+                        : {
+                            initial: { opacity: 0, y: 8 },
+                            animate: { opacity: 1, y: 0 },
+                            transition: { duration: 0.25, delay: i * 0.04 },
+                            whileTap: { scale: 0.97 },
+                          })}
+                      className={cn(
+                        "flex min-h-[5.5rem] flex-col items-center justify-center gap-1.5 rounded-2xl border-2 px-1.5 py-2 text-center transition-colors disabled:opacity-50",
+                        active
+                          ? "border-primary bg-primary-soft"
+                          : "border-border bg-card hover:border-primary/60",
+                      )}
+                    >
+                      <span className="text-[13px] font-semibold leading-tight">
+                        {selectionLabel(t, { market: tab, selection, line: null }, teams)}
+                      </span>
+                      {boards === null ? (
+                        <span className="h-6 w-12 animate-pulse rounded bg-muted" aria-hidden />
+                      ) : (
+                        <span className="font-display text-2xl font-extrabold leading-none tnum">
+                          {price === null ? "–" : formatOdds(price)}
+                        </span>
+                      )}
+                    </motion.button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+          <p role="status" className="min-h-5 px-1.5 text-[13px] text-muted-foreground">
+            {board
+              ? t(`picker.source.${sourceOf(board, tab)}`)
+              : boards !== null
+                ? t("error.no_price")
+                : null}
+          </p>
         </div>
 
         <AnimatePresence initial={false}>
@@ -408,11 +448,15 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
               animate={calm ? { opacity: 1 } : { opacity: 1, height: "auto" }}
               exit={calm ? { opacity: 0 } : { opacity: 0, height: 0 }}
               transition={{ duration: calm ? 0 : 0.22 }}
-              className="overflow-hidden border-t border-border bg-muted/40"
+              className="overflow-hidden bg-card"
             >
               <div className="space-y-4 p-5">
                 {legs.length > 1 && (
-                  <div role="radiogroup" aria-label={t("picker.modeLabel")} className="grid grid-cols-2 gap-2">
+                  <div
+                    role="radiogroup"
+                    aria-label={t("picker.modeLabel")}
+                    className="grid grid-cols-2 gap-2"
+                  >
                     {(["separate", "stacked"] as const).map((m) => {
                       const on = m === (stacked ? "stacked" : "separate");
                       return (
@@ -429,7 +473,9 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
                           )}
                         >
                           <span className="flex items-center gap-1.5 text-sm font-bold">
-                            {m === "stacked" && <Layers3 className="size-4 text-primary" aria-hidden />}
+                            {m === "stacked" && (
+                              <Layers3 className="size-4 text-primary" aria-hidden />
+                            )}
                             {t(`picker.mode.${m}`, { count: legs.length })}
                           </span>
                           <span className="mt-1 block text-xs text-muted-foreground">
@@ -445,7 +491,10 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
 
                 <ul className="space-y-1.5">
                   {singles.map((l) => (
-                    <li key={l.market} className="flex items-baseline justify-between gap-3 text-sm">
+                    <li
+                      key={l.market}
+                      className="flex items-baseline justify-between gap-3 text-sm"
+                    >
                       <span className="font-semibold">{label(l)}</span>
                       <span className="tnum text-muted-foreground">
                         {l.odds === null ? "–" : formatOdds(l.odds)}
@@ -460,7 +509,11 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
                       <span className="text-sm font-bold">{t("picker.together")}</span>
                       <span className="font-display text-2xl font-extrabold tnum">
                         {stackPrice === null ? (
-                          quote ? "–" : <span className="inline-block h-6 w-14 animate-pulse rounded bg-muted" />
+                          quote ? (
+                            "–"
+                          ) : (
+                            <span className="inline-block h-6 w-14 animate-pulse rounded bg-muted" />
+                          )
                         ) : (
                           <TickNumber value={stackPrice} format={formatOdds} />
                         )}
@@ -470,7 +523,9 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
                 </ul>
                 {stacked && quote && !quote.ok && (
                   <p role="status" className="text-sm text-destructive">
-                    {t(`picker.stackError.${STACK_ERRORS.has(quote.reason) ? quote.reason : "unavailable"}`)}
+                    {t(
+                      `picker.stackError.${STACK_ERRORS.has(quote.reason) ? quote.reason : "unavailable"}`,
+                    )}
                   </p>
                 )}
                 {stacked && <p className="text-xs text-muted-foreground">{t("picker.stackWhy")}</p>}
@@ -509,7 +564,10 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
                   className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary"
                 >
                   {t("picker.extras")}
-                  <ChevronDown className={cn("size-4 transition-transform", extras && "rotate-180")} aria-hidden />
+                  <ChevronDown
+                    className={cn("size-4 transition-transform", extras && "rotate-180")}
+                    aria-hidden
+                  />
                 </button>
                 {extras && (
                   <div className="space-y-4">
@@ -545,10 +603,13 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
                         )}
                         {estimate ? (
                           <p className="text-sm" aria-live="polite">
-                            {t("form.estimatedReturn")}: <strong className="tnum">{money(estimate)}</strong>
+                            {t("form.estimatedReturn")}:{" "}
+                            <strong className="tnum">{money(estimate)}</strong>
                           </p>
                         ) : null}
-                        <p className="text-xs text-muted-foreground">{t("form.estimateDisclaimer")}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {t("form.estimateDisclaimer")}
+                        </p>
                       </div>
                     )}
                   </div>
@@ -563,7 +624,7 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
                   type="button"
                   disabled={!ready || busy}
                   onClick={() => void lock()}
-                  className="h-12 w-full rounded-xl text-base font-bold"
+                  className="h-14 w-full rounded-2xl text-base font-bold"
                 >
                   <Lock className="size-4" aria-hidden />
                   {busy
@@ -592,10 +653,10 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
                 <Camera className="size-6" aria-hidden />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block font-display text-base font-extrabold leading-tight text-accent-foreground">
+                <span className="block font-display text-base font-extrabold leading-tight">
                   {t("picker.slip.title")}
                 </span>
-                <span className="mt-1 block text-xs leading-relaxed text-foreground/80">
+                <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
                   {t("picker.slip.body")}
                 </span>
               </span>
@@ -612,10 +673,12 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
               />
               <Link
                 to="/puntpicks"
-                onClick={() => trackEvent("match_picker_puntpicks_opened", { fixture_id: fixture.id })}
+                onClick={() =>
+                  trackEvent("match_picker_puntpicks_opened", { fixture_id: fixture.id })
+                }
                 className={TOOL}
               >
-                <PuntPicksLogo className="h-5" />
+                <PuntPicksLogo onInk className="h-5" />
                 <span className="mt-2 block text-xs leading-snug text-muted-foreground">
                   {t("picker.puntpicks")}
                 </span>
@@ -676,8 +739,67 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
   );
 }
 
+/** The chances behind the match-result odds, so the numbers mean something at a glance. */
+function WhoWins({
+  board,
+  teams,
+  calm,
+}: {
+  board: FixturePriceBoard;
+  teams: { home: string; away: string };
+  calm: boolean;
+}) {
+  const { t } = useTranslation("match");
+  const chances = resultChances(board);
+  if (!chances) return null;
+  const [home, draw, away] = chances;
+  const lead = home >= away ? "home" : "away";
+  const best = Math.max(home, away);
+  const gap = Math.abs(home - away);
+  const headline = gap < 6 ? "close" : best >= 55 ? "clear" : "slight";
+  const parts = [
+    { key: "home", value: home, name: teams.home },
+    { key: "draw", value: draw, name: t("selection.draw") },
+    { key: "away", value: away, name: teams.away },
+  ];
+  return (
+    <div className="rounded-3xl bg-card p-4">
+      <h3 className="font-display text-xl font-extrabold leading-tight">
+        {t(`picker.who.${headline}`, { team: teams[lead] })}
+      </h3>
+      <ul className="mt-3 flex gap-1">
+        {parts.map((p, i) => (
+          <li key={p.key} className="min-w-14" style={{ flex: `${p.value} 1 0%` }}>
+            <motion.span
+              {...(calm
+                ? {}
+                : {
+                    initial: { scaleX: 0 },
+                    animate: { scaleX: 1 },
+                    transition: { duration: 0.7, delay: i * 0.1, ease: [0.2, 0.8, 0.2, 1] },
+                  })}
+              style={{ transformOrigin: "left" }}
+              className={cn(
+                "flex h-12 items-center justify-center rounded-md font-display text-lg font-extrabold tnum",
+                i === 0 && "rounded-l-2xl",
+                i === 2 && "rounded-r-2xl",
+                p.key === lead ? "bg-primary text-primary-foreground" : "bg-border text-foreground",
+              )}
+            >
+              {p.value}%
+            </motion.span>
+            <span className="mt-1.5 block text-center text-xs leading-tight text-muted-foreground">
+              {p.name}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 const TOOL =
-  "rounded-2xl border border-border bg-background p-3 text-left transition-colors hover:border-primary/50";
+  "rounded-2xl border border-border bg-card p-3 text-left transition-colors hover:border-primary/50";
 
 function Tool(p: { onClick: () => void; icon: ReactNode; title: string; body: string }) {
   return (
@@ -744,5 +866,3 @@ function StackRecord({
     </section>
   );
 }
-
-

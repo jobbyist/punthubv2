@@ -77,7 +77,10 @@ export const parseSlip = createServerFn({ method: "POST" })
   .handler(async ({ data, context }): Promise<ParseSlipResult> => {
     const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
     const photo = data.source === "image" ? data.imagePath : null;
-    if (data.source === "image" && (!photo || !photo.startsWith(`${context.userId}/`) || photo.includes("..")))
+    if (
+      data.source === "image" &&
+      (!photo || !photo.startsWith(`${context.userId}/`) || photo.includes(".."))
+    )
       return { ok: false, error: "empty" };
     // The uploaded copy is only for reading; the slip keeps its own copy if the member saves it.
     const dropPhoto = async () => {
@@ -127,12 +130,16 @@ export const parseSlip = createServerFn({ method: "POST" })
         );
         ({ text, removed } = scrubSlipText(raw));
       } catch (error) {
-        console.error("slip photo could not be read", error instanceof Error ? error.message : error);
+        console.error(
+          "slip photo could not be read",
+          error instanceof Error ? error.message : error,
+        );
         return { ok: false, error: "unreadable" };
       } finally {
         await dropPhoto();
       }
-      if (text.replace(/\[removed\]/g, "").trim().length < 5) return { ok: false, error: "unreadable" };
+      if (text.replace(/\[removed\]/g, "").trim().length < 5)
+        return { ok: false, error: "unreadable" };
     }
 
     let draft = parseSlipText(text);
@@ -178,10 +185,20 @@ export const parseSlip = createServerFn({ method: "POST" })
   });
 
 /** Keeps the odds exactly as read, so the odds a member may use are never the ones in the form. */
-async function saveReading(db: Db, userId: string, draft: SlipDraft, text: string): Promise<string | null> {
+async function saveReading(
+  db: Db,
+  userId: string,
+  draft: SlipDraft,
+  text: string,
+): Promise<string | null> {
   const legs = draft.legs
     .filter((l) => l.fixtureId && l.market && l.selection && l.odds)
-    .map((l) => ({ fixtureId: l.fixtureId, market: l.market, selection: l.selection, odds: l.odds }));
+    .map((l) => ({
+      fixtureId: l.fixtureId,
+      market: l.market,
+      selection: l.selection,
+      odds: l.odds,
+    }));
   if (!legs.length) return null;
   const { createHash } = await import("node:crypto");
   const { data, error } = await db
@@ -189,7 +206,9 @@ async function saveReading(db: Db, userId: string, draft: SlipDraft, text: strin
     .insert({
       user_id: userId,
       legs,
-      content_hash: createHash("sha256").update(text.toLowerCase().replace(/\s+/g, "")).digest("hex"),
+      content_hash: createHash("sha256")
+        .update(text.toLowerCase().replace(/\s+/g, ""))
+        .digest("hex"),
     })
     .select("id")
     .single();

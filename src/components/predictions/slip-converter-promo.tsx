@@ -13,7 +13,7 @@ import {
 import { useTranslation } from "react-i18next";
 
 /**
- * Betting Slip Converter spotlight for the Predictions hub. Its own motion graphic: a paper slip whose legs are
+ * Betslip Converter spotlight for the Predictions hub. Its own motion graphic: a paper slip whose legs are
  * scanned line by line and drop out as structured pick chips. CSS/motion only, off with reduced motion.
  */
 export function SlipConverterPromo() {

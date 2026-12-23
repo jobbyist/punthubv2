@@ -41,12 +41,7 @@
         "Ligue 1",
         "CAF Confederation Cup"
       ],
-      "markets": [
-        "Match result (1X2)",
-        "Double chance",
-        "Over/Under 2.5",
-        "Both teams to score"
-      ]
+      "markets": ["Match result (1X2)", "Double chance", "Over/Under 2.5", "Both teams to score"]
     },
     "basketball": {
       "name": "Basketball",
@@ -61,11 +56,7 @@
         "Basketball National League (BNL)",
         "FIBA international fixtures"
       ],
-      "markets": [
-        "Match winner",
-        "Points handicap",
-        "Total points over and under"
-      ]
+      "markets": ["Match winner", "Points handicap", "Total points over and under"]
     },
     "rugby": {
       "name": "Rugby",
@@ -80,11 +71,7 @@
         "Rugby Championship",
         "Currie Cup"
       ],
-      "markets": [
-        "Match winner",
-        "Winning margin",
-        "Total points over and under"
-      ]
+      "markets": ["Match winner", "Winning margin", "Total points over and under"]
     },
     "racing": {
       "name": "Horse racing",
@@ -99,10 +86,7 @@
         "Summer Cup",
         "Major race days at Turffontein, Kenilworth and Greyville"
       ],
-      "markets": [
-        "Winner",
-        "Place (top finishers)"
-      ]
+      "markets": ["Winner", "Place (top finishers)"]
     },
     "combat": {
       "name": "Combat sports",
@@ -117,11 +101,7 @@
         "World title boxing",
         "South African boxing bills"
       ],
-      "markets": [
-        "Fight winner",
-        "Method of victory",
-        "Goes the distance (yes or no)"
-      ]
+      "markets": ["Fight winner", "Method of victory", "Goes the distance (yes or no)"]
     },
     "athletics": {
       "name": "Athletics",
@@ -136,11 +116,7 @@
         "Comrades Marathon",
         "Two Oceans Marathon"
       ],
-      "markets": [
-        "Event winner",
-        "Podium finish",
-        "Head-to-head between athletes"
-      ]
+      "markets": ["Event winner", "Podium finish", "Head-to-head between athletes"]
     },
     "cricket": {
       "name": "Cricket",
@@ -149,16 +125,8 @@
       "intro": "Cricket is planned for week 10 after launch, just in time for the summer season.",
       "sa": "The Proteas play Tests, ODIs and T20 internationals, and the SA20 franchise league has become a highlight of the South African summer. Cricket's long formats and changing conditions make it a sport where analysis really matters.",
       "engine": "Cricket outcomes depend on format, venue, toss and weather, so Puntr's engine will model each format separately. Picks lock before the first ball and are graded from the official result, including draws and no-results.",
-      "competitions": [
-        "Proteas Tests, ODIs and T20Is",
-        "SA20",
-        "ICC tournaments"
-      ],
-      "markets": [
-        "Match result",
-        "Top batter",
-        "Total runs over and under"
-      ]
+      "competitions": ["Proteas Tests, ODIs and T20Is", "SA20", "ICC tournaments"],
+      "markets": ["Match result", "Top batter", "Total runs over and under"]
     },
     "tennis": {
       "name": "Tennis",
@@ -172,11 +140,7 @@
         "ATP Tour",
         "WTA Tour"
       ],
-      "markets": [
-        "Match winner",
-        "Number of sets",
-        "Total games over and under"
-      ]
+      "markets": ["Match winner", "Number of sets", "Total games over and under"]
     }
   },
   "stats": {
@@ -265,9 +229,9 @@
       "title": "How odds work",
       "items": [
         "Pre-match only. Picks lock at kick-off, so there are no in-play prices.",
-        "You enter the price you took. Puntr never sells or places bets.",
-        "Where Puntr holds a pre-match reference price for Match result, Over/Under 2.5 or Both teams to score, a pick priced more than 25% above it is marked \"odds unverified\" and counts at the reference price.",
-        "Reference prices come only from licensed South African bookmakers that have approved automated access."
+        "Puntr sets the odds, so every record is measured the same way. Puntr never sells or places bets.",
+        "The odds follow public Polymarket prices where a match has enough activity. Every other match, and all Betway Premiership matches, use Puntr's own odds, worked out from past results.",
+        "Placed a bet elsewhere? Upload a photo of the slip and Puntr uses the odds on it, up to 15% above its own."
       ]
     },
     "engine": {

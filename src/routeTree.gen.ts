@@ -119,6 +119,7 @@ import { Route as ApiCronPfiePolymarketSyncRouteImport } from './routes/api.cron
 import { Route as ApiCronPfieSyntheticSettlementSlaRouteImport } from './routes/api.cron.pfie-synthetic-settlement-sla'
 import { Route as ApiCronPodcastPremiereRouteImport } from './routes/api.cron.podcast-premiere'
 import { Route as ApiCronPracticeTickRouteImport } from './routes/api.cron.practice-tick'
+import { Route as ApiCronPriceFixturesRouteImport } from './routes/api.cron.price-fixtures'
 import { Route as ApiCronPslNewsRouteImport } from './routes/api.cron.psl-news'
 import { Route as ApiCronPslPreviewsRouteImport } from './routes/api.cron.psl-previews'
 import { Route as ApiCronPuntpicksWorkerRouteImport } from './routes/api.cron.puntpicks-worker'
@@ -702,6 +703,11 @@ const ApiCronPracticeTickRoute = ApiCronPracticeTickRouteImport.update({
   path: '/api/cron/practice-tick',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCronPriceFixturesRoute = ApiCronPriceFixturesRouteImport.update({
+  id: '/api/cron/price-fixtures',
+  path: '/api/cron/price-fixtures',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCronPslNewsRoute = ApiCronPslNewsRouteImport.update({
   id: '/api/cron/psl-news',
   path: '/api/cron/psl-news',
@@ -933,6 +939,7 @@ export interface FileRoutesByFullPath {
   '/api/cron/pfie-synthetic-settlement-sla': typeof ApiCronPfieSyntheticSettlementSlaRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
+  '/api/cron/price-fixtures': typeof ApiCronPriceFixturesRoute
   '/api/cron/psl-news': typeof ApiCronPslNewsRoute
   '/api/cron/psl-previews': typeof ApiCronPslPreviewsRoute
   '/api/cron/puntpicks-worker': typeof ApiCronPuntpicksWorkerRoute
@@ -1068,6 +1075,7 @@ export interface FileRoutesByTo {
   '/api/cron/pfie-synthetic-settlement-sla': typeof ApiCronPfieSyntheticSettlementSlaRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
+  '/api/cron/price-fixtures': typeof ApiCronPriceFixturesRoute
   '/api/cron/psl-news': typeof ApiCronPslNewsRoute
   '/api/cron/psl-previews': typeof ApiCronPslPreviewsRoute
   '/api/cron/puntpicks-worker': typeof ApiCronPuntpicksWorkerRoute
@@ -1204,6 +1212,7 @@ export interface FileRoutesById {
   '/api/cron/pfie-synthetic-settlement-sla': typeof ApiCronPfieSyntheticSettlementSlaRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
+  '/api/cron/price-fixtures': typeof ApiCronPriceFixturesRoute
   '/api/cron/psl-news': typeof ApiCronPslNewsRoute
   '/api/cron/psl-previews': typeof ApiCronPslPreviewsRoute
   '/api/cron/puntpicks-worker': typeof ApiCronPuntpicksWorkerRoute
@@ -1341,6 +1350,7 @@ export interface FileRouteTypes {
     | '/api/cron/pfie-synthetic-settlement-sla'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
+    | '/api/cron/price-fixtures'
     | '/api/cron/psl-news'
     | '/api/cron/psl-previews'
     | '/api/cron/puntpicks-worker'
@@ -1476,6 +1486,7 @@ export interface FileRouteTypes {
     | '/api/cron/pfie-synthetic-settlement-sla'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
+    | '/api/cron/price-fixtures'
     | '/api/cron/psl-news'
     | '/api/cron/psl-previews'
     | '/api/cron/puntpicks-worker'
@@ -1611,6 +1622,7 @@ export interface FileRouteTypes {
     | '/api/cron/pfie-synthetic-settlement-sla'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
+    | '/api/cron/price-fixtures'
     | '/api/cron/psl-news'
     | '/api/cron/psl-previews'
     | '/api/cron/puntpicks-worker'
@@ -1746,6 +1758,7 @@ export interface RootRouteChildren {
   ApiCronPfieSyntheticSettlementSlaRoute: typeof ApiCronPfieSyntheticSettlementSlaRoute
   ApiCronPodcastPremiereRoute: typeof ApiCronPodcastPremiereRoute
   ApiCronPracticeTickRoute: typeof ApiCronPracticeTickRoute
+  ApiCronPriceFixturesRoute: typeof ApiCronPriceFixturesRoute
   ApiCronPslNewsRoute: typeof ApiCronPslNewsRoute
   ApiCronPslPreviewsRoute: typeof ApiCronPslPreviewsRoute
   ApiCronPuntpicksWorkerRoute: typeof ApiCronPuntpicksWorkerRoute
@@ -2542,6 +2555,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCronPracticeTickRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/cron/price-fixtures': {
+      id: '/api/cron/price-fixtures'
+      path: '/api/cron/price-fixtures'
+      fullPath: '/api/cron/price-fixtures'
+      preLoaderRoute: typeof ApiCronPriceFixturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/cron/psl-news': {
       id: '/api/cron/psl-news'
       path: '/api/cron/psl-news'
@@ -2841,6 +2861,7 @@ const rootRouteChildren: RootRouteChildren = {
     ApiCronPfieSyntheticSettlementSlaRoute,
   ApiCronPodcastPremiereRoute: ApiCronPodcastPremiereRoute,
   ApiCronPracticeTickRoute: ApiCronPracticeTickRoute,
+  ApiCronPriceFixturesRoute: ApiCronPriceFixturesRoute,
   ApiCronPslNewsRoute: ApiCronPslNewsRoute,
   ApiCronPslPreviewsRoute: ApiCronPslPreviewsRoute,
   ApiCronPuntpicksWorkerRoute: ApiCronPuntpicksWorkerRoute,

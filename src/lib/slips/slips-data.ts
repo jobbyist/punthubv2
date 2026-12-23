@@ -67,7 +67,9 @@ export interface SaveOptions {
 /** Uploads a photo for the server to read. It is deleted once read. */
 export async function uploadForReading(userId: string, image: Blob): Promise<string> {
   const path = `${userId}/reading-${crypto.randomUUID()}.webp`;
-  const { error } = await db.storage.from("slips").upload(path, image, { contentType: "image/webp", upsert: false });
+  const { error } = await db.storage
+    .from("slips")
+    .upload(path, image, { contentType: "image/webp", upsert: false });
   if (error) throw error;
   return path;
 }

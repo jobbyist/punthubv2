@@ -124,7 +124,11 @@ function PuntPicksPage() {
               </a>
             </>
           }
-          facts={PUNTPICKS_FACT_KEYS.map((k) => ({ key: k, value: factValue(k), label: t(`hero.facts.${k}`) }))}
+          facts={PUNTPICKS_FACT_KEYS.map((k) => ({
+            key: k,
+            value: factValue(k),
+            label: t(`hero.facts.${k}`),
+          }))}
           aside={<ExampleDraft />}
         />
         <nav
@@ -134,7 +138,10 @@ function PuntPicksPage() {
           <a href="#studio" className="shrink-0 rounded-full bg-ink px-4 py-2 text-ink-foreground">
             {t("nav.studio")}
           </a>
-          <a href="#how" className="shrink-0 rounded-full border border-border px-4 py-2 hover:border-primary">
+          <a
+            href="#how"
+            className="shrink-0 rounded-full border border-border px-4 py-2 hover:border-primary"
+          >
             {t("nav.how")}
           </a>
         </nav>
@@ -186,7 +193,9 @@ function PuntPicksPage() {
                   {String(i + 1).padStart(2, "0")}
                 </p>
                 <h3 className="mt-2 text-base">{t(`how.${k}Title`)}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`how.${k}`)}</p>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  {t(`how.${k}`)}
+                </p>
               </li>
             ))}
           </ol>
@@ -201,7 +210,10 @@ function PuntPicksPage() {
 function ExampleDraft() {
   const { t } = useTranslation("puntpicks");
   return (
-    <figure className="rounded-2xl bg-card p-5 text-card-foreground shadow-lift" aria-label={t("example.label")}>
+    <figure
+      className="rounded-2xl bg-card p-5 text-card-foreground shadow-lift"
+      aria-label={t("example.label")}
+    >
       <div className="flex items-center justify-between gap-2">
         <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
           {t("example.label")}
@@ -220,10 +232,15 @@ function ExampleDraft() {
         <ConfidenceBar value={3} />
       </div>
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t("example.reason")}</p>
-      <div className="mt-4 flex flex-wrap items-end gap-2 border-t border-border pt-4" aria-hidden="true">
+      <div
+        className="mt-4 flex flex-wrap items-end gap-2 border-t border-border pt-4"
+        aria-hidden="true"
+      >
         <span className="flex flex-col gap-1 text-xs font-semibold">
           {t("example.odds")}
-          <span className="flex h-10 w-20 items-center rounded-lg border border-input px-3 text-sm font-normal">2.10</span>
+          <span className="flex h-10 w-20 items-center rounded-lg border border-input px-3 text-sm font-normal">
+            2.10
+          </span>
         </span>
         <span className="inline-flex h-10 items-center rounded-lg bg-primary px-4 text-sm font-bold text-primary-foreground">
           {t("review.lock")}
@@ -232,7 +249,9 @@ function ExampleDraft() {
           {t("review.skip")}
         </span>
       </div>
-      <figcaption className="mt-3 text-[11px] text-muted-foreground">{t("example.note")}</figcaption>
+      <figcaption className="mt-3 text-[11px] text-muted-foreground">
+        {t("example.note")}
+      </figcaption>
     </figure>
   );
 }
@@ -259,7 +278,9 @@ function Start({
   onRun: (runId: string) => void;
 }) {
   const { t } = useTranslation("puntpicks");
-  const [mode, setMode] = useState<PuntPicksMode>(initialFixture ? "selected" : (initialMode ?? "top5"));
+  const [mode, setMode] = useState<PuntPicksMode>(
+    initialFixture ? "selected" : (initialMode ?? "top5"),
+  );
   const [tier, setTier] = useState<PuntPicksTier>("quick");
   const [fixtures, setFixtures] = useState<SlateFixture[] | null>(null);
   const [chosen, setChosen] = useState<string[]>(initialFixture ? [initialFixture] : []);
@@ -286,7 +307,9 @@ function Start({
   const short = !status.pro && status.balance < total;
 
   const toggle = (id: string) =>
-    setChosen((c) => (c.includes(id) ? c.filter((x) => x !== id) : c.length < status.maxPerRun ? [...c, id] : c));
+    setChosen((c) =>
+      c.includes(id) ? c.filter((x) => x !== id) : c.length < status.maxPerRun ? [...c, id] : c,
+    );
 
   const run = async () => {
     setBusy(true);
@@ -298,7 +321,8 @@ function Start({
       if (!res.ok) {
         trackEvent("puntpicks_run_failed", { error_code: res.code });
         setError(res.code);
-        if (res.code === "insufficient_credits") openTopUp({ placement: "puntpicks", need: Math.max(1, total - status.balance) });
+        if (res.code === "insufficient_credits")
+          openTopUp({ placement: "puntpicks", need: Math.max(1, total - status.balance) });
         return;
       }
       trackEvent("puntpicks_run_created", props);
@@ -315,25 +339,46 @@ function Start({
   const tile = (on: boolean) =>
     cn(
       "rounded-xl border p-4 text-left text-sm transition-colors",
-      on ? "border-primary bg-primary-soft ring-1 ring-primary" : "border-border bg-card hover:border-primary",
+      on
+        ? "border-primary bg-primary-soft ring-1 ring-primary"
+        : "border-border bg-card hover:border-primary",
     );
 
   return (
-    <section aria-labelledby="pp-start" className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+    <section
+      aria-labelledby="pp-start"
+      className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start"
+    >
       <h2 id="pp-start" className="sr-only">
         {t("start.title")}
       </h2>
       <div className="min-w-0 space-y-6">
         <div className="space-y-3">
           <FeatureSectionHeading eyebrow={t("steps.one")} title={t("start.modeLabel")} />
-          <div role="radiogroup" aria-label={t("start.modeLabel")} className="grid gap-3 sm:grid-cols-3">
+          <div
+            role="radiogroup"
+            aria-label={t("start.modeLabel")}
+            className="grid gap-3 sm:grid-cols-3"
+          >
             {(["selected", "top5", "surprise"] as const).map((m) => {
               const Icon = MODE_ICONS[m];
               return (
-                <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)} className={tile(mode === m)}>
-                  <Icon className={cn("size-5", mode === m ? "text-primary" : "text-foreground")} aria-hidden="true" />
+                <button
+                  key={m}
+                  type="button"
+                  role="radio"
+                  aria-checked={mode === m}
+                  onClick={() => setMode(m)}
+                  className={tile(mode === m)}
+                >
+                  <Icon
+                    className={cn("size-5", mode === m ? "text-primary" : "text-foreground")}
+                    aria-hidden="true"
+                  />
                   <span className="mt-2 block font-bold">{t(`mode.${m}.title`)}</span>
-                  <span className="mt-1 block text-xs text-muted-foreground">{t(`mode.${m}.body`)}</span>
+                  <span className="mt-1 block text-xs text-muted-foreground">
+                    {t(`mode.${m}.body`)}
+                  </span>
                 </button>
               );
             })}
@@ -343,18 +388,33 @@ function Start({
         <div className="space-y-3">
           <FeatureSectionHeading eyebrow={t("steps.two")} title={t("steps.tierTitle")} />
           {mode !== "surprise" ? (
-            <div role="radiogroup" aria-label={t("start.tierLabel")} className="grid gap-3 sm:grid-cols-2">
+            <div
+              role="radiogroup"
+              aria-label={t("start.tierLabel")}
+              className="grid gap-3 sm:grid-cols-2"
+            >
               {PUNTPICKS_TIERS.map((k) => (
-                <button key={k} type="button" role="radio" aria-checked={tier === k} onClick={() => setTier(k)} className={tile(tier === k)}>
+                <button
+                  key={k}
+                  type="button"
+                  role="radio"
+                  aria-checked={tier === k}
+                  onClick={() => setTier(k)}
+                  className={tile(tier === k)}
+                >
                   <span className="block font-bold">
                     {t(`tier.${k}.title`)} · {t("price.each", { count: status.prices[k] })}
                   </span>
-                  <span className="mt-1 block text-xs text-muted-foreground">{t(`tier.${k}.body`)}</span>
+                  <span className="mt-1 block text-xs text-muted-foreground">
+                    {t(`tier.${k}.body`)}
+                  </span>
                 </button>
               ))}
             </div>
           ) : (
-            <p className="rounded-xl bg-muted p-3 text-xs text-muted-foreground">{t("mode.surprise.note")}</p>
+            <p className="rounded-xl bg-muted p-3 text-xs text-muted-foreground">
+              {t("mode.surprise.note")}
+            </p>
           )}
         </div>
 
@@ -366,7 +426,9 @@ function Start({
               title={t("start.pick", { max: status.maxPerRun })}
             />
             {fixtures === null && <p className="text-sm text-muted-foreground">{t("loading")}</p>}
-            {fixtures?.length === 0 && <p className="text-sm text-muted-foreground">{t("start.noFixtures")}</p>}
+            {fixtures?.length === 0 && (
+              <p className="text-sm text-muted-foreground">{t("start.noFixtures")}</p>
+            )}
             {fixtures && fixtures.length > 0 && (
               <ul className="max-h-96 divide-y divide-border overflow-y-auto rounded-xl border border-border">
                 {fixtures.map((f) => (
@@ -410,7 +472,9 @@ function Start({
               min={1}
               max={status.maxPerRun}
               value={count}
-              onChange={(e) => setCount(Math.min(status.maxPerRun, Math.max(1, Number(e.target.value) || 1)))}
+              onChange={(e) =>
+                setCount(Math.min(status.maxPerRun, Math.max(1, Number(e.target.value) || 1)))
+              }
               className="w-24"
             />
           </div>
@@ -434,23 +498,39 @@ function Start({
           </div>
         </dl>
         <p className="border-t border-border pt-3 text-sm font-bold">
-          {status.pro ? t("price.pro", { count: n2 }) : t("price.total", { count: total, fixtures: n2 })}
+          {status.pro
+            ? t("price.pro", { count: n2 })
+            : t("price.total", { count: total, fixtures: n2 })}
         </p>
         <p className="text-xs text-muted-foreground">
-          {t("price.balance", { count: status.balance })} · {t("price.left", { count: status.leftToday })}
+          {t("price.balance", { count: status.balance })} ·{" "}
+          {t("price.left", { count: status.leftToday })}
         </p>
         <p className="text-xs text-muted-foreground">{t("price.onDelivery")}</p>
         {short && (
-          <Button type="button" variant="outline" size="sm" onClick={() => openTopUp({ placement: "puntpicks", need: total - status.balance })}>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => openTopUp({ placement: "puntpicks", need: total - status.balance })}
+          >
             {t("price.topUp")}
           </Button>
         )}
         {error && (
-          <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm">
+          <p
+            role="alert"
+            className="rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm"
+          >
             {t(`error.${error}`)}
           </p>
         )}
-        <Button type="button" className="h-12 w-full" disabled={busy || n2 === 0 || short} onClick={run}>
+        <Button
+          type="button"
+          className="h-12 w-full"
+          disabled={busy || n2 === 0 || short}
+          onClick={run}
+        >
           {busy ? t("start.working") : t("start.run")}
         </Button>
         <p className="text-xs text-muted-foreground">{t("start.background")}</p>
@@ -499,7 +579,10 @@ function Review({ runId, onDone }: { runId: string; onDone: () => void }) {
     return () => window.clearInterval(timer);
   }, [working, load]);
 
-  const lockOne = async (d: PuntPicksDraft, method: "single" | "all" = "single"): Promise<boolean> => {
+  const lockOne = async (
+    d: PuntPicksDraft,
+    method: "single" | "all" = "single",
+  ): Promise<boolean> => {
     setBusy(d.id);
     try {
       const res = await lockPuntPick({ data: { draftId: d.id } });
@@ -535,7 +618,9 @@ function Review({ runId, onDone }: { runId: string; onDone: () => void }) {
   };
 
   return (
-    <section className="space-y-4" aria-labelledby="pp-review">      <div className="flex flex-wrap items-center justify-between gap-3">
+    <section className="space-y-4" aria-labelledby="pp-review">
+      {" "}
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="pp-review" className="text-lg">
           {t("review.title")}
         </h2>
@@ -566,7 +651,12 @@ function Review({ runId, onDone }: { runId: string; onDone: () => void }) {
       <p className="text-xs text-muted-foreground">{t("review.note")}</p>
       {drafts === null && <p className="text-sm text-muted-foreground">{t("loading")}</p>}
       {drafts?.map((d) => {
-        const sel = d.selection === "home" ? d.fixture.home : d.selection === "away" ? d.fixture.away : t("review.draw");
+        const sel =
+          d.selection === "home"
+            ? d.fixture.home
+            : d.selection === "away"
+              ? d.fixture.away
+              : t("review.draw");
         const f = d.facts;
         return (
           <article key={d.id} className="card-surface space-y-3 p-4">
@@ -584,7 +674,8 @@ function Review({ runId, onDone }: { runId: string; onDone: () => void }) {
               </span>
             </div>
             <p className="text-sm">
-              <span className="font-bold">{t("review.draft")}:</span> {t("review.result", { team: sel })} ·{" "}
+              <span className="font-bold">{t("review.draft")}:</span>{" "}
+              {t("review.result", { team: sel })} ·{" "}
               {t("review.confidence", { count: d.confidence })}
             </p>
             <ConfidenceBar value={d.confidence} />
@@ -607,20 +698,33 @@ function Review({ runId, onDone }: { runId: string; onDone: () => void }) {
                 {d.sources.map((s, i) => (
                   <span key={s.url}>
                     {i > 0 && ", "}
-                    <a href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="underline">
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      className="underline"
+                    >
                       {s.domain ?? s.title}
                     </a>
                   </span>
                 ))}
               </p>
             )}
-            {d.status === "locked" && <p className="text-sm font-bold text-primary">{t("review.locked")}</p>}
-            {d.status === "skipped" && <p className="text-sm text-muted-foreground">{t("review.skipped")}</p>}
-            {d.status === "ready" && !d.fixture.open && <p className="text-sm text-muted-foreground">{t("review.closed")}</p>}
+            {d.status === "locked" && (
+              <p className="text-sm font-bold text-primary">{t("review.locked")}</p>
+            )}
+            {d.status === "skipped" && (
+              <p className="text-sm text-muted-foreground">{t("review.skipped")}</p>
+            )}
+            {d.status === "ready" && !d.fixture.open && (
+              <p className="text-sm text-muted-foreground">{t("review.closed")}</p>
+            )}
             {d.status === "ready" && d.fixture.open && (
               <div className="flex flex-wrap items-end gap-3 border-t border-border pt-3">
                 <div>
-                  <p className="text-xs font-semibold text-muted-foreground">{t("review.oddsLabel")}</p>
+                  <p className="text-xs font-semibold text-muted-foreground">
+                    {t("review.oddsLabel")}
+                  </p>
                   <p className="mt-1 font-display text-xl font-extrabold tnum">
                     {oddsFor(d) === null ? "–" : formatOdds(oddsFor(d)!)}
                   </p>
@@ -664,7 +768,9 @@ function Review({ runId, onDone }: { runId: string; onDone: () => void }) {
           <Button disabled={!lockable} onClick={() => setConfirmAll(true)}>
             {t("review.lockAll", { count: open.length })}
           </Button>
-          {!lockable && <p className="mt-2 text-xs text-muted-foreground">{t("review.lockAllHint")}</p>}
+          {!lockable && (
+            <p className="mt-2 text-xs text-muted-foreground">{t("review.lockAllHint")}</p>
+          )}
         </div>
       )}
       <AlertDialog open={confirmAll} onOpenChange={setConfirmAll}>
