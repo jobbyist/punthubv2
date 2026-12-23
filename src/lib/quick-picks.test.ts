@@ -69,6 +69,8 @@ describe("quick picks", () => {
       [],
     );
     expect(parsePending(store([{ ...draft(1), selection: "win" }, null, 4]), now)).toEqual([]);
+    expect(parsePending(store([draft(1)], now.getTime() + 3600_000), now)).toEqual([]);
+    expect(parsePending(store([{ ...draft(1), fixtureId: "-".repeat(36) }]), now)).toEqual([]);
     expect(parsePending("not json", now)).toEqual([]);
     expect(parsePending(null, now)).toEqual([]);
   });

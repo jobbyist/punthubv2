@@ -78,7 +78,7 @@ function isDraft(v: unknown): v is PickDraft {
   const d = v as Record<string, unknown>;
   return (
     typeof d["fixtureId"] === "string" &&
-    /^[0-9a-f-]{36}$/i.test(d["fixtureId"]) &&
+    /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(d["fixtureId"]) &&
     OUTCOMES.includes(d["selection"] as Outcome) &&
     ["home", "away", "competition"].every(
       (k) => typeof d[k] === "string" && (d[k] as string).length <= 120,
@@ -93,7 +93,9 @@ export function parsePending(raw: string | null, now: Date): PickDraft[] {
   if (!raw) return [];
   try {
     const data = JSON.parse(raw) as { at?: unknown; picks?: unknown };
-    if (typeof data.at !== "number" || now.getTime() - data.at > TTL_MS) return [];
+    if (typeof data.at !== "number") return [];
+    const age = now.getTime() - data.at;
+    if (age < 0 || age > TTL_MS) return [];
     if (!Array.isArray(data.picks)) return [];
     return data.picks
       .filter(isDraft)
