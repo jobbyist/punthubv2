@@ -17,8 +17,7 @@ import { fetchFavourites, rankForMember, EMPTY_FAVOURITES, type Favourites } fro
 import { coverageKeyFor } from "@/lib/sports/coverage";
 import { competitionMeta } from "@/lib/match/competition-meta";
 import { fetchPicksForFixture, type PickRow } from "@/lib/pick-data";
-import { useReferenceOdds } from "@/lib/odds/use-reference-odds";
-import { fetchMatchResultPrices } from "@/lib/pfie/markets/quotes.functions";
+import { priceOf, usePrices } from "@/lib/odds/prices";
 import { useTeamForms } from "@/hooks/use-team-forms";
 import { useInsight } from "@/components/match/live-match-card";
 import { formatDate, formatTime } from "@/lib/format";
@@ -84,22 +83,11 @@ export function LiveMatchdayMarquee() {
   const fixture = visible[0]?.fixture ?? null;
   const { forms } = useTeamForms([fixture?.home ?? "", fixture?.away ?? ""]);
   const formInsight = useInsight(fixture?.home ?? "", fixture?.away ?? "", forms);
-  const odds = useReferenceOdds(fixture?.id ?? null, Boolean(user));
-  // The published market price first, then a verified bookmaker reference (same order as the pick form).
-  const [market, setMarket] = useState<Partial<Record<Outcome, { odds: number }>>>({});
-  const fixtureId = fixture?.id;
-  useEffect(() => {
-    setMarket({});
-    if (!fixtureId) return;
-    let active = true;
-    fetchMatchResultPrices({ data: { fixtureIds: [fixtureId] } })
-      .then((prices) => { if (active) setMarket(prices[fixtureId] ?? {}); })
-      .catch((error: unknown) => console.warn("marquee prices unavailable", error));
-    return () => { active = false; };
-  }, [fixtureId]);
-  const homeOdds = market.home?.odds ?? odds["1X2:home"]?.price;
-  const drawOdds = market.draw?.odds ?? odds["1X2:draw"]?.price;
-  const awayOdds = market.away?.odds ?? odds["1X2:away"]?.price;
+  const { boards } = usePrices(fixture ? [fixture.id] : []);
+  const board = fixture ? boards?.[fixture.id] : null;
+  const homeOdds = priceOf(board, "1X2", "home") ?? undefined;
+  const drawOdds = priceOf(board, "1X2", "draw") ?? undefined;
+  const awayOdds = priceOf(board, "1X2", "away") ?? undefined;
   const hasCompleteOdds = [homeOdds, drawOdds, awayOdds].every((price) => typeof price === "number" && price >= 1.01);
 
   useEffect(() => {

@@ -1,0 +1,76 @@
+/**
+ * The prices members see and pick at. One source for every screen: the database function that also sets the odds when
+ * a pick is locked, so the number on the button is the number on the record.
+ */
+import { useCallback, useEffect, useState } from "react";
+
+import { supabase } from "@/integrations/supabase/client";
+
+export type PriceSource = "market" | "puntr";
+
+export interface FixturePriceBoard {
+  /** Decimal odds keyed "1X2:home". */
+  prices: Record<string, number>;
+  /** Markets priced by Polymarket; everything else is Puntr's own price. */
+  covers: string[];
+  pricedAt: string;
+}
+
+const MAX_IDS = 100;
+
+export async function fetchPrices(fixtureIds: string[]): Promise<Record<string, FixturePriceBoard>> {
+  const ids = [...new Set(fixtureIds)].slice(0, MAX_IDS);
+  if (!ids.length) return {};
+  const { data, error } = await supabase.rpc("fixture_prices", { p_fixture_ids: ids });
+  if (error) throw error;
+  return Object.fromEntries(
+    (data ?? []).map((r) => [
+      r.fixture_id,
+      {
+        prices: (r.prices ?? {}) as Record<string, number>,
+        covers: r.covers ?? [],
+        pricedAt: r.priced_at,
+      },
+    ]),
+  );
+}
+
+export const priceOf = (
+  board: FixturePriceBoard | null | undefined,
+  market: string,
+  selection: string,
+): number | null => {
+  const n = board?.prices[`${market}:${selection}`];
+  return typeof n === "number" && n >= 1.01 ? n : null;
+};
+
+export const sourceOf = (board: FixturePriceBoard, market: string): PriceSource =>
+  board.covers.includes(market) ? "market" : "puntr";
+
+/** Prices for some fixtures. `null` while loading; `{}` when they could not be read. */
+export function usePrices(fixtureIds: string[]): {
+  boards: Record<string, FixturePriceBoard> | null;
+  refresh: () => Promise<Record<string, FixturePriceBoard>>;
+} {
+  const key = [...new Set(fixtureIds)].sort().join(",");
+  const [boards, setBoards] = useState<Record<string, FixturePriceBoard> | null>(null);
+  const refresh = useCallback(async () => {
+    const next = await fetchPrices(key ? key.split(",") : []).catch((error: unknown) => {
+      console.warn("prices unavailable", error);
+      return {} as Record<string, FixturePriceBoard>;
+    });
+    return next;
+  }, [key]);
+  useEffect(() => {
+    let live = true;
+    const load = () => void refresh().then((next) => live && setBoards(next));
+    load();
+    // Prices are rewritten every 15 minutes; a page left open keeps up.
+    const timer = window.setInterval(load, 5 * 60_000);
+    return () => {
+      live = false;
+      window.clearInterval(timer);
+    };
+  }, [refresh]);
+  return { boards, refresh };
+}

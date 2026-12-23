@@ -93,6 +93,7 @@ export function pickErrorKey(
     "invalid_odds",
     "invalid_confidence",
     "reasoning_too_long",
+    "no_price",
   ];
   return known.includes(message) ? message : "generic";
 }

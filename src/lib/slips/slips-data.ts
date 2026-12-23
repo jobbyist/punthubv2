@@ -60,6 +60,16 @@ export interface SaveOptions {
   showStake: boolean;
   note: string;
   image: Blob | null;
+  /** The server's reading of the photo, when there is one. */
+  readingId: string | null;
+}
+
+/** Uploads a photo for the server to read. It is deleted once read. */
+export async function uploadForReading(userId: string, image: Blob): Promise<string> {
+  const path = `${userId}/reading-${crypto.randomUUID()}.webp`;
+  const { error } = await db.storage.from("slips").upload(path, image, { contentType: "image/webp", upsert: false });
+  if (error) throw error;
+  return path;
 }
 
 /** Saves a reviewed draft (slip, legs, optional image). Returns the slip id. Nothing is public until published. */
@@ -85,6 +95,7 @@ export async function saveSlipDraft(draft: SlipDraft, o: SaveOptions): Promise<s
       potential_return: draft.potentialReturn,
       show_stake: o.showStake,
       note: o.note.trim() || null,
+      reading_id: o.readingId,
       image_path: imagePath,
       image_expires_at: imagePath
         ? new Date(Date.now() + IMAGE_DAYS * 86400_000).toISOString()
@@ -121,10 +132,10 @@ export async function saveSlipDraft(draft: SlipDraft, o: SaveOptions): Promise<s
 export async function publishSlip(
   id: string,
   confidence = 3,
-): Promise<{ picks: number; tracked_only: number }> {
+): Promise<{ picks: number; tracked_only: number; verified: number }> {
   const { data, error } = await db.rpc("publish_slip", { p_slip: id, p_confidence: confidence });
   if (error) throw error;
-  return data as { picks: number; tracked_only: number };
+  return data as { picks: number; tracked_only: number; verified: number };
 }
 
 export async function deleteSlip(id: string): Promise<void> {
@@ -162,6 +173,7 @@ export function slipErrorKey(e: unknown): string {
     "age_not_attested",
     "posting_paused",
     "banned",
+    "no_price",
   ]) {
     if (msg.includes(k)) return k;
   }

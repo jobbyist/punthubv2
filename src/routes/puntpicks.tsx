@@ -32,6 +32,7 @@ import { trackEvent } from "@/lib/analytics";
 import { PUNTPICKS_FACT_KEYS, PUNTPICKS_HOW_KEYS } from "@/lib/feature-pages";
 import { headT } from "@/lib/i18n/head";
 import { formatDateTime, odds as formatOdds } from "@/lib/format";
+import { priceOf, usePrices } from "@/lib/odds/prices";
 import { parseOdds } from "@/lib/picks";
 import {
   PUNTPICKS_TIERS,
@@ -469,7 +470,8 @@ function Review({ runId, onDone }: { runId: string; onDone: () => void }) {
     charged: number;
     downgraded: number;
   } | null>(null);
-  const [odds, setOdds] = useState<Record<string, string>>({});
+  const { boards } = usePrices((drafts ?? []).map((d) => d.fixture.id));
+  const oddsFor = (d: PuntPicksDraft) => priceOf(boards?.[d.fixture.id], "1X2", d.selection);
   const [errors, setErrors] = useState<Record<string, PuntPicksError>>({});
   const [busy, setBusy] = useState<string | null>(null);
   const [confirmAll, setConfirmAll] = useState(false);
@@ -498,14 +500,9 @@ function Review({ runId, onDone }: { runId: string; onDone: () => void }) {
   }, [working, load]);
 
   const lockOne = async (d: PuntPicksDraft, method: "single" | "all" = "single"): Promise<boolean> => {
-    if (parseOdds(odds[d.id] ?? "") === null) {
-      trackEvent("puntpicks_lock_failed", { error_code: "bad_odds" });
-      setErrors((e) => ({ ...e, [d.id]: "bad_odds" }));
-      return false;
-    }
     setBusy(d.id);
     try {
-      const res = await lockPuntPick({ data: { draftId: d.id, odds: odds[d.id] ?? "" } });
+      const res = await lockPuntPick({ data: { draftId: d.id } });
       if (!res.ok) {
         trackEvent("puntpicks_lock_failed", { error_code: res.code });
         setErrors((e) => ({ ...e, [d.id]: res.code }));
@@ -527,7 +524,7 @@ function Review({ runId, onDone }: { runId: string; onDone: () => void }) {
   };
 
   const open = (drafts ?? []).filter((d) => d.status === "ready" && d.fixture.open);
-  const lockable = open.every((d) => parseOdds(odds[d.id] ?? "") !== null);
+  const lockable = open.every((d) => oddsFor(d) !== null);
 
   const lockAll = async () => {
     setConfirmAll(false);
@@ -623,22 +620,14 @@ function Review({ runId, onDone }: { runId: string; onDone: () => void }) {
             {d.status === "ready" && d.fixture.open && (
               <div className="flex flex-wrap items-end gap-3 border-t border-border pt-3">
                 <div>
-                  <Label htmlFor={`odds-${d.id}`}>{t("review.oddsLabel")}</Label>
-                  <Input
-                    id={`odds-${d.id}`}
-                    inputMode="decimal"
-                    placeholder="2.10"
-                    value={odds[d.id] ?? ""}
-                    onChange={(e) => setOdds((o) => ({ ...o, [d.id]: e.target.value }))}
-                    className="mt-1 w-28"
-                  />
-                  {odds[d.id] && parseOdds(odds[d.id] ?? "") !== null && (
-                    <span className="sr-only">{formatOdds(parseOdds(odds[d.id] ?? "")!)}</span>
-                  )}
+                  <p className="text-xs font-semibold text-muted-foreground">{t("review.oddsLabel")}</p>
+                  <p className="mt-1 font-display text-xl font-extrabold tnum">
+                    {oddsFor(d) === null ? "–" : formatOdds(oddsFor(d)!)}
+                  </p>
                 </div>
                 <Button
                   size="sm"
-                  disabled={busy === d.id}
+                  disabled={busy === d.id || oddsFor(d) === null}
                   onClick={async () => {
                     if (await lockOne(d)) {
                       toast.success(t("review.lockedOne"));

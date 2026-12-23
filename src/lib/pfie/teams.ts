@@ -161,6 +161,17 @@ const ALIASES: Record<string, string> = {
   // had left Excelsior v AZ open next to the settled Excelsior v AZ Alkmaar, and settlement reported an ambiguous name.
   az: "alkmaar",
   "dundee utd": "dundee united",
+  // Belgian clubs: Polymarket prints the full names, the fixture list prints short ones (23 Dec 2026). "Club Brugge"
+  // and "Cercle Brugge" are two clubs and must never share an entry.
+  "oud heverlee leuven": "leuven",
+  "royal charleroi": "charleroi",
+  "sporting charleroi": "charleroi",
+  "waasland beveren": "beveren",
+  "racing genk": "genk",
+  "royal antwerp": "antwerp",
+  "st truidense": "sint truidense",
+  "st truidense vv": "sint truidense",
+  "cercle brugge ksv": "cercle brugge",
   // N.E.C. and N.E.C. Nijmegen: Ararat-Armenia v N.E.C. was stored twice (10 Dec 2026).
   "nec nijmegen": "nec",
 };

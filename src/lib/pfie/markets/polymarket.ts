@@ -5,6 +5,8 @@ import type {
   PolymarketMarketVersion,
   PolymarketOrderBookSnapshot,
 } from "./types";
+import { normaliseTeam as canonicalTeam } from "@/lib/pfie/teams";
+
 import { isPolymarketCompetitionEligible } from "./competition";
 
 export const POLYMARKET_GAMMA_URL = "https://gamma-api.polymarket.com";
@@ -207,6 +209,20 @@ function teamNamesMatch(left: string, right: string): boolean {
   const a = normaliseTeam(left), b = normaliseTeam(right);
   return Boolean(a && b && (a === b || (a.length >= 4 && b.includes(a)) || (b.length >= 4 && a.includes(b))));
 }
+/** The two names in "Home vs. Away", for providers that spell clubs differently from the fixture list. */
+function titleSides(title: string): [string, string] | null {
+  const parts = title.split(/\s+vs?\.?\s+/i);
+  return parts.length === 2 ? [parts[0]!.trim(), parts[1]!.trim()] : null;
+}
+function sameClub(left: string, right: string): boolean {
+  const a = canonicalTeam(left);
+  return a !== "" && a === canonicalTeam(right);
+}
+/** Both clubs, in order, by Puntr's canonical club names. */
+function titleNamesFixture(event: GammaEvent, fixture: PolymarketFixtureCandidate): boolean {
+  const sides = titleSides(event.title);
+  return Boolean(sides && sameClub(sides[0], fixture.home) && sameClub(sides[1], fixture.away));
+}
 function fixtureTeamMatches(event: GammaEvent, fixtureTeam: string, title: string): boolean {
   const candidates = eventTeamCandidates(event);
   const matchingTeam = candidates.find((team) => team.some((candidate) => teamNamesMatch(fixtureTeam, candidate)));
@@ -215,7 +231,8 @@ function fixtureTeamMatches(event: GammaEvent, fixtureTeam: string, title: strin
 }
 function fixtureTeamTerms(event: GammaEvent, fixtureTeam: string): string[] {
   const matchingTeam = eventTeamCandidates(event).find((team) => team.some((candidate) => teamNamesMatch(fixtureTeam, candidate)));
-  return [...new Set([fixtureTeam, ...(matchingTeam ?? [])].map(normaliseTeam).filter(Boolean))];
+  const side = titleSides(event.title)?.find((name) => sameClub(name, fixtureTeam));
+  return [...new Set([fixtureTeam, ...(side ? [side] : []), ...(matchingTeam ?? [])].map(normaliseTeam).filter(Boolean))];
 }
 export function matchGammaEventToFixture(
   event: GammaEvent,
@@ -229,7 +246,10 @@ export function matchGammaEventToFixture(
     if (fixture.sport !== "soccer") return false;
     const competitionKey = canonicalCompetition(fixture.competition);
     if (!competitionKey) return false;
-    if (!fixtureTeamMatches(event, fixture.home, title) || !fixtureTeamMatches(event, fixture.away, title)) return false;
+    if (
+      !titleNamesFixture(event, fixture) &&
+      (!fixtureTeamMatches(event, fixture.home, title) || !fixtureTeamMatches(event, fixture.away, title))
+    ) return false;
     if (event.startsAt) {
       const delta = Math.abs(new Date(event.startsAt).getTime() - new Date(fixture.kickoffAt).getTime());
       if (!Number.isFinite(delta) || delta > 18 * 60 * 60 * 1000) return false;
@@ -240,6 +260,22 @@ export function matchGammaEventToFixture(
   const fixture = matches[0]!;
   const competitionKey = canonicalCompetition(fixture.competition);
   return competitionKey ? { fixture, competitionKey } : null;
+}
+/**
+ * Goal markets sit in a companion event ("... - More Markets") and carry a declared type and line, so they are read
+ * from those fields and never guessed from the wording. Only the 2.5 line is a Puntr market.
+ */
+function classifyDeclared(
+  raw: Record<string, unknown>,
+  outcomes: readonly string[],
+): { marketType: PolymarketMarketType; selectionKey: string } | null {
+  const type = text(raw["sportsMarketType"]);
+  const names = outcomes.map((o) => o.toLowerCase());
+  if (type === "both_teams_to_score" && names[0] === "yes" && names[1] === "no")
+    return { marketType: "both_teams_to_score", selectionKey: "btts" };
+  if (type === "totals" && numeric(raw["line"]) === 2.5 && names[0] === "over" && names[1] === "under")
+    return { marketType: "total_goals", selectionKey: "over_2_5" };
+  return null;
 }
 function classifyMarket(
   question: string,
@@ -287,11 +323,15 @@ export function parseGammaMarkets(
         : [];
     if (!version || !providerMarketId || !conditionId || !question) continue;
     if (outcomes.length !== 2 || ids.length !== 2) continue;
-    const yesIndex = outcomes.findIndex((item) => item.toLowerCase() === "yes");
-    const noIndex = outcomes.findIndex((item) => item.toLowerCase() === "no");
-    if (yesIndex !== 0 || noIndex !== 1) continue;
-    const classification = classifyMarket(question, fixture, event);
+    const declared = classifyDeclared(raw, outcomes);
+    const yesNo = outcomes[0]!.toLowerCase() === "yes" && outcomes[1]!.toLowerCase() === "no";
+    if (!declared && !yesNo) continue;
+    // A companion event also holds half-time and team-goal markets; only declared types are taken from it.
+    const classification = declared ?? (event.parentEventId ? null : classifyMarket(question, fixture, event));
     if (!classification) continue;
+    // "Over" is stored in the "yes" position and "Under" in the "no" position.
+    const yesIndex = 0;
+    const noIndex = 1;
     const active = bool(raw["active"], event.active);
     const closed = bool(raw["closed"], event.closed);
     const archived = bool(raw["archived"], event.archived);
@@ -452,6 +492,29 @@ export async function discoverGammaEvents(
     }
   }
   return [...new Map(events.map((event) => [event.id, event])).values()];
+}
+
+/** The companion events that hold a match's goal markets, by the main event's slug. A match without one is left out. */
+export async function fetchMoreMarkets(
+  slugs: readonly string[],
+  fetcher: typeof fetch = fetch,
+): Promise<Map<string, GammaEvent>> {
+  const out = new Map<string, GammaEvent>();
+  const wanted = [...new Set(slugs.filter(Boolean))];
+  // Each of these events is about 300 KB, so they are asked for a few at a time.
+  for (let i = 0; i < wanted.length; i += 5) {
+    const url = new URL("/events", POLYMARKET_GAMMA_URL);
+    for (const slug of wanted.slice(i, i + 5)) url.searchParams.append("slug", `${slug}-more-markets`);
+    url.searchParams.set("limit", "5");
+    const payload = await getJson<unknown>(url.toString(), fetcher);
+    if (!Array.isArray(payload)) continue;
+    for (const item of payload) {
+      const event = parseGammaEvent(item);
+      const slug = event?.slug?.replace(/-more-markets$/, "");
+      if (event?.parentEventId && slug && wanted.includes(slug)) out.set(slug, event);
+    }
+  }
+  return out;
 }
 
 export async function fetchClobOrderBook(

@@ -460,17 +460,15 @@ export const getPuntPicksRun = createServerFn({ method: "POST" })
 
 /**
  * Locks one draft through the normal pick path (create_prediction, called as the member): same validation, same
- * kick-off cut-off, same hash-chained pick log. The member supplies their own odds. Puntr never places a bet.
+ * kick-off cut-off, same hash-chained pick log. The database sets the odds. Puntr never places a bet.
  */
 export const lockPuntPick = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((input: unknown) =>
-    z.object({ draftId: z.string().uuid(), odds: z.string().max(10) }).parse(input),
+    z.object({ draftId: z.string().uuid() }).parse(input),
   )
   .handler(async ({ data, context }): Promise<{ ok: true; predictionId: string } | { ok: false; code: PuntPicksError }> => {
     const { userId, supabase } = context as unknown as Ctx;
-    const odds = parseOdds(data.odds);
-    if (odds === null) return { ok: false, code: "bad_odds" };
     const db = await admin();
     const { data: draft } = await db
       .from("puntpicks_drafts")
@@ -484,7 +482,7 @@ export const lockPuntPick = createServerFn({ method: "POST" })
       p_market: "1X2",
       p_selection: String(draft.selection),
       p_line: null,
-      p_odds: odds,
+      p_odds: null,
       p_confidence: Number(draft.confidence),
       p_reasoning: null,
     });
