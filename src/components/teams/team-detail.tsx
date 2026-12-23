@@ -151,9 +151,7 @@ export function TeamDetail({
       </motion.div>
 
       <motion.section {...section(2)}>
-        <h3 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
-          {t("detail.competitions")}
-        </h3>
+        <h3 className="text-xs font-bold text-muted-foreground">{t("detail.competitions")}</h3>
         <ul className="mt-2 flex flex-wrap gap-2">
           {team.competitions.map((c) => (
             <li key={c.key} className="border border-border px-2 py-1">
@@ -186,9 +184,7 @@ export function TeamDetail({
               ] as const
             ).map(([k, v]) => (
               <div key={k} className={cn("py-1", k === "pts" && "bg-primary-soft")}>
-                <dt className="text-[10px] font-bold uppercase text-muted-foreground">
-                  {t(`detail.${k}`)}
-                </dt>
+                <dt className="text-xs font-bold text-muted-foreground">{t(`detail.${k}`)}</dt>
                 <dd className="font-display text-lg font-extrabold tnum">{v}</dd>
               </div>
             ))}
@@ -198,7 +194,7 @@ export function TeamDetail({
         )}
         {s && s.teams > 0 && (
           <div className="mt-3">
-            <div className="h-1.5 w-full bg-muted" aria-hidden="true">
+            <div className="rounded-full h-1.5 w-full bg-muted" aria-hidden="true">
               <motion.div
                 className="h-full bg-primary"
                 initial={reduce ? false : { width: 0 }}

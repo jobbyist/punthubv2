@@ -76,9 +76,7 @@ export function WhatsNewPopup() {
       <div className="flex items-start gap-3">
         <Megaphone className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
         <div className="min-w-0 flex-1">
-          <p className="text-[10px] font-bold uppercase tracking-wide text-primary">
-            {t("whatsNew.label")}
-          </p>
+          <p className="text-xs font-bold text-primary">{t("whatsNew.label")}</p>
           <p className="text-sm font-bold">{current.title}</p>
           <p className="mt-1 text-sm text-muted-foreground">{current.message}</p>
           {url && (
@@ -96,7 +94,12 @@ export function WhatsNewPopup() {
             </Button>
           )}
         </div>
-        <button type="button" onClick={() => next("close")} aria-label={t("whatsNew.close")} className="p-1">
+        <button
+          type="button"
+          onClick={() => next("close")}
+          aria-label={t("whatsNew.close")}
+          className="p-1"
+        >
           <X className="size-4" aria-hidden />
         </button>
       </div>

@@ -59,7 +59,7 @@ export function StepHeader({
   const { t } = useTranslation("auth");
   return (
     <div>
-      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
+      <p className="text-xs font-bold text-primary">
         {t("join.stepOf", { step, total: JOIN_STEPS.length })}
       </p>
       <h2 className="mt-2 text-xl">{title}</h2>

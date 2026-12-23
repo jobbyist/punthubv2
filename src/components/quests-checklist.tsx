@@ -117,7 +117,7 @@ export function QuestsChecklist() {
   return (
     <section className="card-surface mt-6 overflow-hidden" aria-labelledby="quests-title">
       <div className="border-b border-border bg-foreground p-5 text-background">
-        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-primary">
+        <p className="flex items-center gap-2 text-xs font-bold text-primary">
           <Gift className="size-4" aria-hidden="true" /> {t("eyebrow")}
         </p>
         <h2 id="quests-title" className="mt-1 text-xl text-background">
@@ -128,7 +128,7 @@ export function QuestsChecklist() {
         </p>
         <div className="mt-4 flex items-center gap-3">
           <div
-            className="h-2 flex-1 bg-background/20"
+            className="rounded-full h-2 flex-1 bg-background/20"
             role="progressbar"
             aria-valuenow={pct}
             aria-valuemin={0}
@@ -153,9 +153,7 @@ export function QuestsChecklist() {
       </ul>
       {visits.length > 0 && (
         <div className="border-t border-border p-4">
-          <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
-            {t("stayConnected")}
-          </p>
+          <p className="text-xs font-bold text-muted-foreground">{t("stayConnected")}</p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {visits.map((v) => {
               const key = SOCIAL[v.code];
@@ -288,7 +286,7 @@ function QuestItem({ row, onChange }: { row: QuestRow; onChange: () => void }) {
       <div className="min-w-0 flex-1">
         <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
           {title}
-          <span className="bg-foreground px-1.5 py-0.5 text-[11px] font-bold text-background tnum">
+          <span className="rounded-full bg-foreground px-1.5 py-0.5 text-[11px] font-bold text-background tnum">
             +{points(row.points)}
           </span>
           {row.coming_soon && (

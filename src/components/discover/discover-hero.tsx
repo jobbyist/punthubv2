@@ -82,7 +82,7 @@ export function DiscoverHero({
         animate={{ scale: [1, 1.12, 1], opacity: [0.7, 1, 0.7] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
       />
-      <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">{greeting}</p>
+      <p className="text-xs font-bold text-primary">{greeting}</p>
       <h1 id="discover-title" className="mt-2 max-w-2xl text-[28px] leading-tight sm:text-[36px]">
         {member ? tq(member.title, { name: welcome.name }) : t(`discover.hero.title.${copyKey}`)}
       </h1>
@@ -137,25 +137,25 @@ export function DiscoverHero({
       )}
 
       <ul className="mt-6 grid grid-cols-3 gap-2 sm:max-w-md">
-          {stats.map(({ key, icon: Icon, value, to }) => (
-            <li key={key}>
-              <Link
-                to={to}
-                className="group flex h-full flex-col rounded-xl border border-border bg-background/70 p-3 backdrop-blur transition-colors hover:border-primary/50"
-              >
-                <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                  <Icon
-                    className={`size-3.5 ${key === "live" && value > 0 ? "text-primary motion-safe:animate-pulse" : ""}`}
-                    aria-hidden
-                  />
-                  {t(`discover.hero.stats.${key}`)}
-                </span>
-                <span className="mt-1 font-display text-2xl font-extrabold tnum group-hover:text-primary">
-                  {value}
-                </span>
-              </Link>
-            </li>
-          ))}
+        {stats.map(({ key, icon: Icon, value, to }) => (
+          <li key={key}>
+            <Link
+              to={to}
+              className="group flex h-full flex-col rounded-xl border border-border bg-background/70 p-3 backdrop-blur transition-colors hover:border-primary/50"
+            >
+              <span className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                <Icon
+                  className={`size-3.5 ${key === "live" && value > 0 ? "text-primary motion-safe:animate-pulse" : ""}`}
+                  aria-hidden
+                />
+                {t(`discover.hero.stats.${key}`)}
+              </span>
+              <span className="mt-1 font-display text-2xl font-extrabold tnum group-hover:text-primary">
+                {value}
+              </span>
+            </Link>
+          </li>
+        ))}
       </ul>
     </section>
   );

@@ -12,7 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import type { UpcomingFixture } from "@/lib/fixtures";
-import { formatDate, formatTime } from "@/lib/format";
+import { formatDate, formatTime, odds as formatOdds } from "@/lib/format";
 import {
   combinedOdds,
   KNOWN_BOOKMAKERS,
@@ -27,12 +27,14 @@ import {
 } from "@/lib/slips/parse";
 import { scrubSlipText } from "@/lib/slips/scrub";
 import { parseSlip } from "@/lib/slips/slips.functions";
-import { publishSlip, saveSlipDraft, slipErrorKey } from "@/lib/slips/slips-data";
+import { publishSlip, saveSlipDraft, slipErrorKey, uploadForReading } from "@/lib/slips/slips-data";
+import { SLIP_ODDS_MARGIN } from "@/lib/slips/parse";
+import { priceOf, usePrices } from "@/lib/odds/prices";
 import { cn } from "@/lib/utils";
 
 const MARKETS: SlipMarket[] = ["1X2", "OU25", "BTTS", "DC"];
 const FIELD =
-  "h-10 w-full border border-input bg-background px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring";
+  "rounded-2xl h-10 w-full border border-input bg-background px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring";
 
 const emptyLeg = (): SlipLegDraft => ({
   home: "",
@@ -57,14 +59,17 @@ export function SlipEditor({
   userId,
   fixtures,
   onDone,
+  start = "source",
 }: {
   userId: string;
   fixtures: UpcomingFixture[];
   onDone: () => void;
+  /** Opens straight on the photo step, for example from the match picker. */
+  start?: "source" | "photo";
 }) {
   const { t } = useTranslation("slips");
-  const [step, setStep] = useState<Step>("source");
-  const [source, setSource] = useState<SlipSource>("manual");
+  const [step, setStep] = useState<Step>(start);
+  const [source, setSource] = useState<SlipSource>(start === "photo" ? "image" : "manual");
   const [draft, setDraft] = useState<SlipDraft>(emptyDraft);
   const [pasted, setPasted] = useState("");
   const [image, setImage] = useState<Blob | null>(null);
@@ -74,13 +79,18 @@ export function SlipEditor({
   const [note, setNote] = useState("");
   const [confidence, setConfidence] = useState(3);
   const [busy, setBusy] = useState(false);
+  /** The photo's reading on the server, and which legs it covers. Changing a leg away from it uses Puntr's odds. */
+  const [reading, setReading] = useState<{ id: string; legs: SlipLegDraft[] } | null>(null);
+  const { boards } = usePrices(draft.legs.flatMap((l) => (l.fixtureId ? [l.fixtureId] : [])));
   const fileRef = useRef<HTMLInputElement>(null);
 
   const fixtureById = useMemo(() => new Map(fixtures.map((f) => [f.id, f])), [fixtures]);
   const issues = validateDraft(draft);
 
   const reset = () => {
-    setStep("source");
+    setStep(start);
+    setSource(start === "photo" ? "image" : "manual");
+    setReading(null);
     setDraft(emptyDraft());
     setPasted("");
     setImage(null);
@@ -89,10 +99,15 @@ export function SlipEditor({
     setShowStake(false);
   };
 
-  async function readText(text: string, from: "text" | "image") {
-    // Scrubbed here first so the raw text never leaves the device; the server scrubs again.
-    const local = scrubSlipText(text);
-    const r = await parseSlip({ data: { text: local.text, source: from } });
+  async function read(input: { text: string } | { photo: string }) {
+    // Pasted text is scrubbed here first so the raw text never leaves the device; the server scrubs again.
+    const local = "text" in input ? scrubSlipText(input.text) : { text: "", removed: 0 };
+    const r = await parseSlip({
+      data:
+        "photo" in input
+          ? { text: "", source: "image", imagePath: input.photo }
+          : { text: local.text, source: "text" },
+    });
     if (!r.ok) {
       toast.error(
         t(`errors.${r.error}`),
@@ -117,6 +132,7 @@ export function SlipEditor({
         .filter(Boolean)
         .join(" "),
     );
+    setReading(r.readingId ? { id: r.readingId, legs: r.draft.legs } : null);
     setDraft(r.draft.legs.length ? r.draft : emptyDraft());
     setStep("review");
     return true;
@@ -125,7 +141,7 @@ export function SlipEditor({
   async function onPaste() {
     setBusy(true);
     try {
-      await readText(pasted, "text");
+      await read({ text: pasted });
     } catch {
       toast.error(t("errors.generic"));
     } finally {
@@ -137,7 +153,7 @@ export function SlipEditor({
     setBusy(true);
     setProgress(t("photo.preparing"));
     try {
-      const { prepareSlipImage, readSlipImage } = await import("@/lib/slips/image-browser");
+      const { prepareSlipImage } = await import("@/lib/slips/image-browser");
       let blob: Blob;
       try {
         blob = await prepareSlipImage(file);
@@ -147,17 +163,14 @@ export function SlipEditor({
         return;
       }
       setImage(blob);
-      let text = "";
+      setProgress(t("photo.reading"));
+      let ok = false;
       try {
-        text = await readSlipImage(blob, (pct) => setProgress(t("photo.reading", { pct })));
-      } catch {
+        ok = await read({ photo: await uploadForReading(userId, blob) });
+      } catch (e) {
+        console.error("slip photo failed", e);
         toast.error(t("errors.ocr"));
-        setDraft(emptyDraft());
-        setStep("review");
-        return;
       }
-      setProgress(null);
-      const ok = await readText(text, "image");
       if (!ok) {
         setDraft(emptyDraft());
         setStep("review");
@@ -183,13 +196,22 @@ export function SlipEditor({
     if (issues.length) return;
     setBusy(true);
     try {
-      const id = await saveSlipDraft(draft, { userId, source, showStake, note, image });
+      const id = await saveSlipDraft(draft, {
+        userId,
+        source,
+        showStake,
+        note,
+        image,
+        readingId: reading?.id ?? null,
+      });
       analytics.slipCreated(source);
       if (publish) {
         try {
           const r = await publishSlip(id, confidence);
           analytics.slipPublished(r.picks);
-          toast.success(t("done.published", { count: r.picks }));
+          toast.success(t("done.published", { count: r.picks }), {
+            ...(r.verified > 0 ? { description: t("done.verified", { count: r.verified }) } : {}),
+          });
         } catch (e) {
           // The slip is saved as a draft; the member can fix it and publish from "My slips".
           toast.error(t(`errors.${slipErrorKey(e)}`));
@@ -228,7 +250,7 @@ export function SlipEditor({
               key={key}
               type="button"
               onClick={go}
-              className="flex flex-col items-start gap-2 border border-border bg-card p-4 text-left transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-ring"
+              className="rounded-2xl flex flex-col items-start gap-2 border border-border bg-card p-4 text-left transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-ring"
             >
               <Icon className="size-5 text-primary" aria-hidden />
               <span className="font-semibold">{t(`source.${key}`)}</span>
@@ -268,7 +290,7 @@ export function SlipEditor({
   if (step === "photo") {
     return (
       <section className="space-y-4">
-        <p className="flex gap-2 border border-border bg-muted p-3 text-sm">
+        <p className="rounded-2xl flex gap-2 border border-border bg-muted p-3 text-sm">
           <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
           {t("photo.privacy")}
         </p>
@@ -482,17 +504,27 @@ export function SlipEditor({
                       ))}
                   </select>
                 </div>
-                <div className="space-y-1">
-                  <Label htmlFor={`leg-o-${i}`}>{t("review.odds")}</Label>
-                  <Input
-                    id={`leg-o-${i}`}
-                    inputMode="decimal"
-                    defaultValue={leg.odds ?? ""}
-                    onBlur={(e) =>
-                      setLeg(i, { odds: e.target.value ? (parseOdds(e.target.value) ?? 0) : null })
-                    }
+                {becomesPick ? (
+                  <LegOdds
+                    price={priceOf(boards?.[leg.fixtureId!], leg.market!, leg.selection!)}
+                    slip={readOdds(reading?.legs, leg)}
+                    loading={boards === null}
                   />
-                </div>
+                ) : (
+                  <div className="space-y-1">
+                    <Label htmlFor={`leg-o-${i}`}>{t("review.odds")}</Label>
+                    <Input
+                      id={`leg-o-${i}`}
+                      inputMode="decimal"
+                      defaultValue={leg.odds ?? ""}
+                      onBlur={(e) =>
+                        setLeg(i, {
+                          odds: e.target.value ? (parseOdds(e.target.value) ?? 0) : null,
+                        })
+                      }
+                    />
+                  </div>
+                )}
                 {(leg.rawMarket || leg.rawSelection) && (
                   <p className="self-end text-xs text-muted-foreground">
                     {t("review.bookmakerWording", {
@@ -587,5 +619,53 @@ export function SlipEditor({
         </Button>
       </div>
     </section>
+  );
+}
+
+/** What the photo said for exactly this match, market and outcome. */
+function readOdds(legs: SlipLegDraft[] | undefined, leg: SlipLegDraft): number | null {
+  return (
+    legs?.find(
+      (l) =>
+        l.fixtureId === leg.fixtureId && l.market === leg.market && l.selection === leg.selection,
+    )?.odds ?? null
+  );
+}
+
+/** The odds a leg's pick will carry: the slip's own when the photo proves them, otherwise Puntr's. */
+function LegOdds({
+  price,
+  slip,
+  loading,
+}: {
+  price: number | null;
+  slip: number | null;
+  loading: boolean;
+}) {
+  const { t } = useTranslation("slips");
+  const counts =
+    slip !== null && price !== null && slip <= Math.round(price * SLIP_ODDS_MARGIN * 100) / 100;
+  return (
+    <div className="space-y-1">
+      <p className="text-sm font-medium">{t("review.odds")}</p>
+      {loading ? (
+        <span className="block h-7 w-16 animate-pulse rounded bg-muted" aria-hidden />
+      ) : (
+        <p className="font-display text-xl font-extrabold tnum">
+          {counts ? formatOdds(slip) : price === null ? "–" : formatOdds(price)}
+        </p>
+      )}
+      {!loading && (
+        <p className="text-xs text-muted-foreground">
+          {price === null
+            ? t("review.oddsNone")
+            : counts
+              ? t("review.oddsYours")
+              : slip !== null
+                ? t("review.oddsTooHigh", { odds: formatOdds(slip) })
+                : t("review.oddsPuntr")}
+        </p>
+      )}
+    </div>
   );
 }

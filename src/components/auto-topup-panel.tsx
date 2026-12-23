@@ -21,7 +21,7 @@ import {
   startAutoTopup,
 } from "@/lib/payments.functions";
 
-const selectClass = "h-10 w-full border border-input bg-background px-3 text-sm";
+const selectClass = "rounded-2xl h-10 w-full border border-input bg-background px-3 text-sm";
 
 /** Auto top-up in the Wallet. Renders nothing until payments and auto top-up are both switched on server-side. */
 export function AutoTopupPanel({ onChanged }: { onChanged?: () => void }) {
@@ -115,13 +115,16 @@ export function AutoTopupPanel({ onChanged }: { onChanged?: () => void }) {
           {t("autoTopup.title")}
         </h2>
         {live ? (
-          <span className="bg-primary-soft px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-primary">
+          <span className="rounded-full bg-primary-soft px-2 py-0.5 text-xs font-semibold text-primary">
             {t(`autoTopup.${s.status}`)}
           </span>
         ) : null}
       </div>
       {returned ? (
-        <p role="status" className="mt-3 border border-primary/40 bg-primary-soft/50 p-3 text-sm">
+        <p
+          role="status"
+          className="rounded-2xl mt-3 border border-primary/40 bg-primary-soft/50 p-3 text-sm"
+        >
           {t(returned === "success" ? "autoTopup.returnSuccess" : "autoTopup.returnCancelled")}
         </p>
       ) : null}
@@ -149,7 +152,12 @@ export function AutoTopupPanel({ onChanged }: { onChanged?: () => void }) {
           <p className="text-xs text-muted-foreground">{t("autoTopup.notice")}</p>
           <div className="flex flex-wrap gap-2">
             {s.status === "active" ? (
-              <Button size="sm" variant="outline" disabled={busy} onClick={() => void togglePause(true)}>
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={busy}
+                onClick={() => void togglePause(true)}
+              >
                 {t("autoTopup.pauseButton")}
               </Button>
             ) : s.status === "paused" ? (
@@ -174,7 +182,8 @@ export function AutoTopupPanel({ onChanged }: { onChanged?: () => void }) {
             >
               {AUTO_TOPUP_PACKS.map((name) => (
                 <option key={name} value={name}>
-                  {t(`packs.${name}`, { count: packInfo(name).credits })} · {money(packInfo(name).price)}
+                  {t(`packs.${name}`, { count: packInfo(name).credits })} ·{" "}
+                  {money(packInfo(name).price)}
                 </option>
               ))}
             </select>
@@ -195,7 +204,11 @@ export function AutoTopupPanel({ onChanged }: { onChanged?: () => void }) {
           </label>
           <label className="block space-y-1">
             <span className="font-medium">{t("autoTopup.cap")}</span>
-            <select className={selectClass} value={cap} onChange={(e) => setCap(Number(e.target.value))}>
+            <select
+              className={selectClass}
+              value={cap}
+              onChange={(e) => setCap(Number(e.target.value))}
+            >
               {AUTO_TOPUP_CAPS_RAND.map((n) => (
                 <option key={n} value={n}>
                   {t("autoTopup.capOption", { amount: money(n) })}

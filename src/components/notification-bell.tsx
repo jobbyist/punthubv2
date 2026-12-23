@@ -38,7 +38,7 @@ export function NotificationBell() {
       <PopoverTrigger asChild>
         <button
           type="button"
-          className="relative grid size-9 shrink-0 place-items-center rounded-full border border-border text-foreground transition-colors hover:bg-muted"
+          className="relative grid size-11 shrink-0 place-items-center rounded-full bg-card text-foreground transition-colors hover:bg-muted"
           aria-label={
             unread > 0
               ? `${t("notifications.label")}, ${t("notifications.unread", { count: unread })}`
@@ -49,7 +49,7 @@ export function NotificationBell() {
           {unread > 0 && (
             <span
               key={unread}
-              className="puntr-pop absolute -right-1 -top-1 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-[10px] font-bold leading-4 text-primary-foreground tnum"
+              className="puntr-pop absolute right-0 top-0 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-[10px] font-bold leading-4 text-primary-foreground tnum"
             >
               {unread > 9 ? "9+" : unread}
             </span>
@@ -123,7 +123,7 @@ export function NotificationBell() {
                     />
                     <span className="min-w-0 flex-1">
                       {n.category && (
-                        <span className="block text-[10px] font-semibold uppercase tracking-wide text-primary">
+                        <span className="block text-xs font-semibold text-primary">
                           {n.category}
                         </span>
                       )}

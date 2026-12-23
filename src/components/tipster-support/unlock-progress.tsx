@@ -99,7 +99,7 @@ function UnlockCard({
           )}
         </div>
         <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-primary">
+          <p className="flex items-center gap-1.5 text-xs font-bold text-primary">
             <Flame className="size-3.5" aria-hidden="true" />
             {t("nudge.eyebrow")}
           </p>

@@ -172,7 +172,7 @@ function AffiliateCta({ item, partner }: { item: BookmakerListing; partner: Part
   return (
     <aside ref={ref} className="rounded-lg border border-primary/30 bg-primary-soft/20 p-3">
       <div className="flex items-center gap-2">
-        <span className="rounded border border-border bg-background px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide">
+        <span className="rounded border border-border bg-background px-1.5 py-0.5 text-xs font-extrabold">
           {t("detail.affiliate.ad")}
         </span>
         <p className="text-sm font-bold">{t("detail.affiliate.title", { name: item.name })}</p>

@@ -60,7 +60,7 @@ export function ArenaLanding() {
   const open = useArenaAccess() === "open";
   const note = t(open ? "enterNote" : "landing.free");
   return (
-    <main className="arena overflow-hidden">
+    <main className="stage arena overflow-hidden">
       <div className="mx-auto max-w-[1180px] px-5 pb-10 pt-7 lg:px-10 lg:pt-12">
         <section className="grid items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
           <div className="space-y-5 lg:space-y-7">

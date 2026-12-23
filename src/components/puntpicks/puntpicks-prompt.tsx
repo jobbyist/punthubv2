@@ -28,10 +28,17 @@ export function PuntPicksPrompt({
   const { t } = useTranslation("puntpicks");
   const status = usePuntPicksStatus();
   if (status?.state !== "ready") return null;
-  const to = fixtureId ? { fixture: fixtureId } : placement === "discover" ? { mode: "top5" as const } : {};
+  const to = fixtureId
+    ? { fixture: fixtureId }
+    : placement === "discover"
+      ? { mode: "top5" as const }
+      : {};
   return (
     <section
-      className={cn("card-surface flex flex-col gap-3 border-l-4 border-primary p-4 sm:flex-row sm:items-center sm:justify-between", className)}
+      className={cn(
+        "card-surface flex flex-col gap-3 border-l-4 border-primary p-4 sm:flex-row sm:items-center sm:justify-between",
+        className,
+      )}
       aria-label={t("prompt.aria")}
     >
       <div className="flex items-start gap-3">
@@ -39,7 +46,7 @@ export function PuntPicksPrompt({
           <div className="flex items-center gap-2">
             <PuntPicksLogo className="text-base" />
             {puntPicksIsNew() && (
-              <span className="bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
+              <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-extrabold text-primary-foreground">
                 {t("new")}
               </span>
             )}

@@ -11,7 +11,7 @@ export function PointsValue({ className }: { className?: string }) {
     <Link
       to="/rewards"
       className={cn(
-        "flex items-start gap-3 border border-primary/30 bg-primary-soft p-4 hover:border-primary",
+        "rounded-2xl flex items-start gap-3 border border-primary/30 bg-primary-soft p-4 hover:border-primary",
         className,
       )}
     >

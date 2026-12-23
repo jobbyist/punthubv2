@@ -16,7 +16,13 @@ import {
   type FestiveCampaign,
   giveawayCopyArgs,
 } from "@/lib/festive-campaign";
-import { fetchMyLeagues, joinLeague, leagueErrorKey, leagueInviteUrl, leagueShareText } from "@/lib/leagues-data";
+import {
+  fetchMyLeagues,
+  joinLeague,
+  leagueErrorKey,
+  leagueInviteUrl,
+  leagueShareText,
+} from "@/lib/leagues-data";
 import { getMemberSignals } from "@/lib/member-signals.functions";
 import { whatsappUrl } from "@/lib/referral";
 import { cn } from "@/lib/utils";
@@ -115,7 +121,7 @@ export function FestiveJoinCard({
     return (
       <aside
         aria-live="polite"
-        className={cn("border border-primary bg-primary-soft/60 p-4 sm:p-5", className)}
+        className={cn("rounded-2xl border border-primary bg-primary-soft/60 p-4 sm:p-5", className)}
       >
         <p className="flex items-center gap-2 text-sm font-extrabold">
           <Check className="size-4 text-primary" aria-hidden />
@@ -149,7 +155,7 @@ export function FestiveJoinCard({
   return (
     <aside
       aria-labelledby={`festive-join-${placement}`}
-      className={cn("relative border border-primary/40 bg-card p-4 sm:p-5", className)}
+      className={cn("rounded-2xl relative border border-primary/40 bg-card p-4 sm:p-5", className)}
     >
       <button
         type="button"
@@ -162,9 +168,7 @@ export function FestiveJoinCard({
       >
         <X className="size-4" aria-hidden />
       </button>
-      <p className="text-[10px] font-bold uppercase tracking-[.2em] text-primary">
-        {t("festive.join.kicker")}
-      </p>
+      <p className="text-xs font-bold text-primary">{t("festive.join.kicker")}</p>
       <h2
         id={`festive-join-${placement}`}
         className="mt-1 pr-8 font-display text-lg font-extrabold"
@@ -177,8 +181,8 @@ export function FestiveJoinCard({
         {t("festive.members", { count: campaign.members })}
       </p>
       {campaign.giveaway_open && (
-        <p className="mt-3 border border-primary/30 bg-primary-soft/50 p-2.5 text-xs leading-relaxed">
-          <span className="mr-1.5 border border-foreground/40 px-1 text-[9px] font-bold uppercase">
+        <p className="rounded-2xl mt-3 border border-primary/30 bg-primary-soft/50 p-2.5 text-xs leading-relaxed">
+          <span className="mr-1.5 border border-foreground/40 px-1 text-xs font-bold">
             {t("festive.ad")}
           </span>
           {t("festive.giveawayLine", giveawayCopyArgs(campaign, t, i18n.language))}
@@ -206,7 +210,7 @@ export function FestiveJoinCard({
           {t("festive.join.how")}
         </Link>
       </div>
-      <p className="mt-2 text-[10px] font-semibold uppercase tracking-[.12em] text-muted-foreground">
+      <p className="mt-2 text-xs font-semibold text-muted-foreground">
         {campaign.giveaway_open ? t("festive.promo.fineGiveaway") : t("festive.promo.fine")}
       </p>
       <RgNotice variant="compact" className="mt-1" />

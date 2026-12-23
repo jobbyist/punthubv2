@@ -180,7 +180,7 @@ function LeagueDirectory() {
 
       <header className="relative isolate -mx-4 overflow-hidden border-b border-border px-4 pb-8 pt-4 sm:-mx-6 sm:px-6">
         <HeroBackdrop variant="grid" />
-        <p className="inline-flex items-center gap-2 border border-primary/30 bg-primary-soft px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary">
+        <p className="rounded-full inline-flex items-center gap-2 border border-primary/30 bg-primary-soft px-3 py-1 text-xs font-bold text-primary">
           <Trophy className="size-3.5" aria-hidden="true" />
           {t("eyebrow")}
         </p>
@@ -310,10 +310,8 @@ function FeaturedLeague({
     >
       <div className="flex flex-wrap items-center gap-3 rounded-t-lg border-b-4 border-primary bg-ink p-4 text-ink-foreground sm:p-5">
         <CompetitionBadge name={league.name} showName={false} />
-        <div className="min-w-0 flex-1">
-          <p className="text-[10px] font-bold uppercase tracking-[.2em] text-primary">
-            {t("featured.kicker")}
-          </p>
+        <div className="min-w-[min(100%,14rem)] flex-1">
+          <p className="text-xs font-bold text-primary">{t("featured.kicker")}</p>
           <h2 id="featured-league" className="font-display text-xl font-extrabold sm:text-2xl">
             {league.name}
           </h2>
@@ -352,7 +350,7 @@ function FeaturedLeague({
         <Link
           to="/competitions/$slug"
           params={{ slug }}
-          className="inline-flex h-11 items-center justify-center gap-2 self-end bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+          className="rounded-2xl inline-flex h-11 items-center justify-center gap-2 self-end bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
         >
           {t("featured.cta")}
           <ArrowRight className="size-4" aria-hidden="true" />
@@ -382,9 +380,7 @@ function LeagueCard({
         >
           {league.name}
           {league.isNew && (
-            <span className="ml-1.5 align-middle text-[9px] font-bold uppercase tracking-wide text-primary">
-              {t("new")}
-            </span>
+            <span className="ml-1.5 align-middle text-xs font-bold text-primary">{t("new")}</span>
           )}
         </Link>
         <span className="block truncate text-[11px] text-muted-foreground">

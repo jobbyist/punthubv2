@@ -61,6 +61,14 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [x] Reward prices at 1.5 times the standard rate; the automatic return to 1x on 31 December is removed. Move to 1x when three things hold for 4 weeks: 100 or more weekly active predictors, three months of rewards funded by sponsors, and voucher codes loaded for every live reward.
 - [ ] Next: open a postponed match for new picks once its new date is confirmed.
 
+### 24 December 2026: The new look, built (owner approved the 13 boards on 23 December)
+- [x] Design system on every page: colours, type, corners, buttons, cards, tabs, sheets, page headings and feature heroes. Recorded in `CLAUDE.md` and Admin > Project Rules.
+- [x] New header, full menu, floating bottom navigation with a Pick button, and footer, all reading from `src/lib/nav.ts`.
+- [ ] Betslip Converter rename, Betslip Builder upgrade, logos and landing pages.
+- [ ] Rewards, account, match cards, match drawer, match room, PUNT AI.
+- [ ] Mini-Leagues home, league table with what-if, guest and member views.
+- [ ] Exact scores and Puntr estimates.
+
 ### 24 December 2026: Fantasy Arena early access build (Platform Updates "Fantasy Arena: public landing with notify-me, then the game")
 - [x] Part 1: public landing page at `/fantasy-arena` (approved boards), early-access list and open switch (off) in Admin > Fantasy Arena, enforced in the database (`private.fantasy_can_play`). Migration `20261224010000_fantasy_arena_access.sql` applied. The unused draft set-up screen is removed.
 - [x] Part 2: 6 clubs, 66 players, build your five, captain, daily round at 19:00, hourly Arena Sprints, live matches and points, season table, how to play, feedback button. Migration `20261224020000_fantasy_arena_game.sql` applied. No scheduled job: rounds move forward when somebody opens the Arena.
@@ -1223,5 +1231,9 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 
 ## 23 December 2026: Polymarket coverage (Platform Updates "Polymarket as the default automated odds")
 - [x] Belgian clubs matched by Puntr's club names (Club Brugge and Cercle Brugge stay separate). Over/under 2.5 and both teams to score collected. Price updates cover every open match, soonest first; they used to stop at 100 markets.
-- [ ] Next, on branch `feat/puntr-odds`: Puntr's own odds (Betway Premiership included), Stacked Picks on the shared prices, typed odds retired, slip-verified odds, new match picker.
-- Release comms: with the full release.
+- [x] Puntr sets the odds on every pick (`docs/ODDS.md`): Polymarket where its price is good enough, Puntr's own odds everywhere else and always for the Betway Premiership. Stacked Picks use the same prices. Typed odds retired; own odds only from a slip photo Puntr reads, at most 15% above Puntr's. Migrations `20261223230000_puntr_odds_prices.sql` and `20261223230500_puntr_odds_locking.sql`.
+- [x] New match picker in the approved dark look: single picks, separate or stacked picks, Betslip Converter, Betslip Builder and PuntPicks in one place.
+- [x] Mini-League upset point fixed for new picks (the reference odds it needs were always empty).
+- [x] Terms and Privacy `2026-12-24-puntr-odds`, English and Afrikaans `[attorney review]`.
+- [ ] Exact scores: waiting for the owner to confirm the market.
+- Release comms: pop-up, email and Newsroom article to be drafted for owner approval.

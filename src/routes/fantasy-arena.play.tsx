@@ -33,7 +33,7 @@ function ArenaFrame() {
   const access = useArenaAccess();
   if (access === "guest" || access === "closed") return <ArenaLanding />;
   return (
-    <main className="arena min-h-[80vh]">
+    <main className="stage arena min-h-[80vh]">
       <div className="mx-auto max-w-[1080px] space-y-5 px-4 pb-10 pt-5 sm:px-6 lg:pt-8">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <Link to="/fantasy-arena/play" className="rounded-xl">
@@ -50,7 +50,7 @@ function ArenaFrame() {
                 <Link
                   to={to}
                   activeOptions={{ exact: key === "home" }}
-                  className="inline-flex min-h-11 items-center rounded-full bg-muted px-4 text-sm font-semibold text-white transition-colors hover:bg-[#24352A]"
+                  className="inline-flex min-h-11 items-center rounded-full bg-muted px-4 text-sm font-semibold text-white transition-colors hover:brightness-125"
                   activeProps={{ className: "!bg-primary !text-primary-foreground" }}
                 >
                   {t(`tabs.${key}`)}

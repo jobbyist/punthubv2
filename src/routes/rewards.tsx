@@ -223,7 +223,7 @@ function Catalogue({
         return (
           <div key={g.category} className="mt-5">
             <h3 className="flex items-center gap-2 text-base">
-              <span className="grid size-7 place-items-center bg-primary-soft text-primary">
+              <span className="rounded-xl grid size-7 place-items-center bg-primary-soft text-primary">
                 <Icon className="size-4" aria-hidden="true" />
               </span>
               {t(`category.${g.category}`, {
@@ -251,7 +251,7 @@ function Catalogue({
                   <div className="flex items-start justify-between gap-2">
                     <p className="text-sm font-bold leading-snug">{r.title}</p>
                     {r.face_value_cents !== null && (
-                      <span className="shrink-0 bg-foreground px-2 py-0.5 text-xs font-bold text-background tnum">
+                      <span className="rounded-full shrink-0 bg-foreground px-2 py-0.5 text-xs font-bold text-background tnum">
                         {money(r.face_value_cents / 100)}
                       </span>
                     )}
@@ -346,7 +346,7 @@ function Redemptions({ tick, userId }: { tick: number; userId: string }) {
             </p>
             {r.status === "fulfilled" && r.voucher_code && (
               <p className="mt-2 flex flex-wrap items-center gap-2">
-                <code className="break-all border border-border bg-muted/40 px-2 py-1 text-xs">
+                <code className="rounded-full break-all border border-border bg-muted/40 px-2 py-1 text-xs">
                   {r.voucher_code}
                 </code>
                 <button
@@ -450,7 +450,7 @@ function BalanceCard({ value }: { value: number }) {
   return (
     <Spotlight className="card-surface p-5">
       <div aria-live="polite" className="relative">
-        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+        <p className="flex items-center gap-2 text-xs font-bold text-muted-foreground">
           <span className="grid size-6 place-items-center rounded-md bg-primary-soft text-primary">
             <Coins className="size-3.5" aria-hidden="true" />
           </span>

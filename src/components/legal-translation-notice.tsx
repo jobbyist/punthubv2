@@ -13,7 +13,7 @@ export function LegalTranslationNotice() {
       className="mb-6 flex flex-wrap items-start gap-3 rounded-xl border border-primary/30 bg-primary-soft/60 p-4 text-sm"
     >
       <Languages className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-      <p className="min-w-0 flex-1">{t("legal.translationNotice")}</p>
+      <p className="min-w-[min(100%,14rem)] flex-1">{t("legal.translationNotice")}</p>
       <button
         type="button"
         onClick={() => setLocale("en-ZA")}

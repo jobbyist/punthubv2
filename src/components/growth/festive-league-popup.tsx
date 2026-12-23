@@ -101,8 +101,10 @@ export function FestiveLeaguePopup() {
           >
             <X className="size-4" aria-hidden />
           </button>
-          <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.22em] text-[#4ADE80]">
-            <span className="bg-[#16A34A] px-1.5 py-0.5 text-white">{t("festive.promo.tag")}</span>
+          <p className="flex items-center gap-2 text-xs font-bold text-[#4ADE80]">
+            <span className="rounded-full bg-[#16A34A] px-1.5 py-0.5 text-white">
+              {t("festive.promo.tag")}
+            </span>
             {t("festive.promo.kicker")}
           </p>
           <DialogTitle className="mt-3 font-display text-4xl font-black leading-[.92] tracking-[-.05em]">
@@ -118,7 +120,7 @@ export function FestiveLeaguePopup() {
           </p>
           {campaign.giveaway_open && (
             <p className="mt-3 border border-[#4ADE80]/35 bg-[#16A34A]/10 p-3 text-xs leading-relaxed text-white/80">
-              <span className="mr-1.5 border border-white/30 px-1 text-[9px] font-bold uppercase">
+              <span className="mr-1.5 border border-white/30 px-1 text-xs font-bold">
                 {t("festive.ad")}
               </span>
               {t("festive.giveawayLine", giveawayCopyArgs(campaign, t, i18n.language))}
@@ -127,7 +129,7 @@ export function FestiveLeaguePopup() {
           <Link
             to={festiveHref(campaign.invite_code)}
             onClick={() => close("clicked")}
-            className="mt-5 inline-flex h-11 w-full items-center justify-center bg-[#16A34A] px-5 text-sm font-extrabold text-white hover:bg-[#1E9752]"
+            className="rounded-2xl mt-5 inline-flex h-11 w-full items-center justify-center bg-[#16A34A] px-5 text-sm font-extrabold text-white hover:bg-[#1E9752]"
           >
             {t("festive.cta")}
           </Link>
@@ -138,7 +140,7 @@ export function FestiveLeaguePopup() {
           >
             {t("festive.popup.later")}
           </button>
-          <p className="mt-3 text-[10px] font-semibold uppercase tracking-[.14em] text-white/40">
+          <p className="mt-3 text-xs font-semibold text-white/40">
             {campaign.giveaway_open ? t("festive.promo.fineGiveaway") : t("festive.promo.fine")}
           </p>
           <RgNotice variant="compact" className="mt-2 !text-white/50" />

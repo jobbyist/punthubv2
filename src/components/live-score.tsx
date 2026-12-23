@@ -61,7 +61,7 @@ export function LiveScoreLabel({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground",
+        "inline-flex items-center gap-0.5 text-xs font-semibold text-muted-foreground",
         className,
       )}
     >
@@ -127,7 +127,7 @@ export function LiveScoreBadge({
     return (
       <span
         className={cn(
-          "inline-flex shrink-0 items-center gap-1 rounded-full border border-border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground",
+          "inline-flex shrink-0 items-center gap-1 rounded-full border border-border px-2.5 py-1 text-xs font-bold text-muted-foreground",
           className,
         )}
       >
@@ -311,7 +311,7 @@ export function LiveNowStrip({ className }: { className?: string }) {
               }
             >
               <span className="flex items-center justify-between gap-2">
-                <span className="truncate text-[10px] uppercase tracking-wide text-muted-foreground">
+                <span className="truncate text-xs text-muted-foreground">
                   {fixture.competition}
                 </span>
                 <span className="shrink-0 rounded-full bg-primary-soft px-1.5 py-0.5 text-[10px] font-bold text-primary tnum">

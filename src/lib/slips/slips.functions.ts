@@ -16,12 +16,15 @@ export type ParseSlipResult =
       aiLeft: number;
       plan: SlipPlan;
       creditsCharged: number;
+      /** Set for a photo the server read itself: legs it found keep the slip's odds when published. */
+      readingId: string | null;
     }
   | { ok: false; error: "empty" | "slow_down" | "daily_limit" | "unreadable" | "upgrade_required" };
 
 interface ParseInput {
   text: string;
   source: "text" | "image";
+  imagePath: string | null;
 }
 
 const SYSTEM = [
@@ -58,9 +61,9 @@ const SCHEMA = {
 };
 
 /**
- * Reads slip text (pasted, or OCR'd on the member's device) into a draft for review. Text is scrubbed of personal
- * details again here; the deterministic parser runs first and Gemini is used only when it finds no legs, with the
- * scrubbed text only. Images never reach this function.
+ * Reads a slip (pasted text, or a photo the server reads itself) into a draft for review. Text is scrubbed of personal
+ * details here; the deterministic parser runs first and Gemini is used only when it finds no legs, with the scrubbed
+ * text only. No AI service ever sees the photo, and the uploaded copy is deleted as soon as it has been read.
  */
 export const parseSlip = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -68,14 +71,29 @@ export const parseSlip = createServerFn({ method: "POST" })
     const o = (input ?? {}) as Record<string, unknown>;
     const text = typeof o["text"] === "string" ? o["text"].slice(0, 20_000) : "";
     const source = o["source"] === "image" ? "image" : "text";
-    return { text, source };
+    const imagePath = typeof o["imagePath"] === "string" ? o["imagePath"].slice(0, 200) : null;
+    return { text, source, imagePath };
   })
   .handler(async ({ data, context }): Promise<ParseSlipResult> => {
-    const { text, removed } = scrubSlipText(data.text);
-    if (text.replace(/\[removed\]/g, "").trim().length < 5) return { ok: false, error: "empty" };
     const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
+    const photo = data.source === "image" ? data.imagePath : null;
+    if (
+      data.source === "image" &&
+      (!photo || !photo.startsWith(`${context.userId}/`) || photo.includes(".."))
+    )
+      return { ok: false, error: "empty" };
+    // The uploaded copy is only for reading; the slip keeps its own copy if the member saves it.
+    const dropPhoto = async () => {
+      if (photo) await db.storage.from("slips").remove([photo]);
+    };
+    const pasted = scrubSlipText(data.text);
+    if (!photo && pasted.text.replace(/\[removed\]/g, "").trim().length < 5)
+      return { ok: false, error: "empty" };
     const access = await readAccess(db, context.userId);
-    if (access.plan === "free") return { ok: false, error: "upgrade_required" };
+    if (access.plan === "free") {
+      await dropPhoto();
+      return { ok: false, error: "upgrade_required" };
+    }
 
     // Every conversion is claimed before any work, whether or not it ends up needing AI.
     const { data: claimed, error: claimError } = await db.rpc(
@@ -83,7 +101,7 @@ export const parseSlip = createServerFn({ method: "POST" })
       {
         p_user: context.userId,
         p_source: data.source,
-        p_chars: text.length,
+        p_chars: pasted.text.length,
         p_per_minute: SLIP_LIMITS.perMinute,
         p_per_day: Math.max(SLIP_LIMITS.perDay, access.aiCap),
       } as never,
@@ -94,8 +112,35 @@ export const parseSlip = createServerFn({ method: "POST" })
       reason: string | null;
       ai_used: number;
     };
-    if (claim.id === null)
+    if (claim.id === null) {
+      await dropPhoto();
       return { ok: false, error: claim.reason === "slow_down" ? "slow_down" : "daily_limit" };
+    }
+
+    let { text, removed } = pasted;
+    if (photo) {
+      try {
+        const { data: file, error: fileError } = await db.storage.from("slips").download(photo);
+        if (fileError || !file) throw fileError ?? new Error("photo missing");
+        const { readSlipPhoto } = await import("./ocr.server");
+        const { getRequest } = await import("@tanstack/react-start/server");
+        const raw = await readSlipPhoto(
+          new Uint8Array(await file.arrayBuffer()),
+          new URL(getRequest().url).origin,
+        );
+        ({ text, removed } = scrubSlipText(raw));
+      } catch (error) {
+        console.error(
+          "slip photo could not be read",
+          error instanceof Error ? error.message : error,
+        );
+        return { ok: false, error: "unreadable" };
+      } finally {
+        await dropPhoto();
+      }
+      if (text.replace(/\[removed\]/g, "").trim().length < 5)
+        return { ok: false, error: "unreadable" };
+    }
 
     let draft = parseSlipText(text);
     let usedAi = false;
@@ -126,9 +171,11 @@ export const parseSlip = createServerFn({ method: "POST" })
       }
     }
     draft = await matchFixtures(db, draft);
+    const readingId = photo ? await saveReading(db, context.userId, draft, text) : null;
     return {
       ok: true,
       draft,
+      readingId,
       removed,
       usedAi,
       aiLeft: Math.max(0, access.aiCap - claim.ai_used - (usedAi ? 1 : 0)),
@@ -136,6 +183,42 @@ export const parseSlip = createServerFn({ method: "POST" })
       creditsCharged,
     };
   });
+
+/** Keeps the odds exactly as read, so the odds a member may use are never the ones in the form. */
+async function saveReading(
+  db: Db,
+  userId: string,
+  draft: SlipDraft,
+  text: string,
+): Promise<string | null> {
+  const legs = draft.legs
+    .filter((l) => l.fixtureId && l.market && l.selection && l.odds)
+    .map((l) => ({
+      fixtureId: l.fixtureId,
+      market: l.market,
+      selection: l.selection,
+      odds: l.odds,
+    }));
+  if (!legs.length) return null;
+  const { createHash } = await import("node:crypto");
+  const { data, error } = await db
+    .from("slip_readings")
+    .insert({
+      user_id: userId,
+      legs,
+      content_hash: createHash("sha256")
+        .update(text.toLowerCase().replace(/\s+/g, ""))
+        .digest("hex"),
+    })
+    .select("id")
+    .single();
+  if (error) {
+    // The slip can still be used; its picks then take Puntr's odds.
+    console.error("slip reading not saved", error.message);
+    return null;
+  }
+  return data.id;
+}
 
 export interface SlipAccess {
   plan: SlipPlan;

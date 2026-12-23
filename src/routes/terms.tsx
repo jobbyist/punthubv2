@@ -35,8 +35,9 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 24 December 2026 (version 2026-12-24-fantasy-arena).
-            Draft pending attorney review for provisions outside this market-data disclosure.
+            <strong>Last Updated:</strong> 24 December 2026 (versions 2026-12-24-puntr-odds and
+            2026-12-24-fantasy-arena). Draft
+            pending attorney review for provisions outside this market-data disclosure.
           </p>
 
           <Separator className="my-6" />
@@ -161,16 +162,19 @@ function Terms() {
               and conditions.
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              <strong>Odds on predictions:</strong> The odds on a prediction are the odds you enter:
-              they stay on your public record exactly as entered. Before kick-off, Puntr may show a
-              market reference price for some markets, collected automatically from public pages of
-              licensed South African bookmakers. It is indicative only, may be out of date, is not
-              an offer from Puntr or any bookmaker, and is never collected or shown once a match has
-              started. If the odds you enter are more than 25% above the market reference when you
-              post, the prediction is saved with your odds and marked &quot;odds unverified&quot;,
-              and its units and leaderboard eligibility (the 1.50 minimum) use the lower of the two
-              prices. Points for correct predictions do not depend on odds. Puntr may review and
-              correct the mark if the reference was wrong [attorney review].
+              <strong>Odds on predictions:</strong> Puntr sets the odds on every football
+              prediction, and you cannot type your own. The odds come from public Polymarket prices
+              where a match has enough activity there, and otherwise from Puntr&apos;s own model,
+              which uses past results. Betway Premiership matches always use Puntr&apos;s own model.
+              The odds are fixed when you lock the prediction. If you upload a photo of your
+              bookmaker slip and Puntr reads the odds on it, those odds are used instead, unless
+              they are more than 15% above Puntr&apos;s odds, in which case Puntr&apos;s odds are
+              used. If a market has no odds yet, you cannot make that prediction. The odds are only
+              for keeping your record. They are an estimate, may differ from a bookmaker&apos;s, and
+              are not an offer from Puntr, Polymarket or any bookmaker. Predictions made before this
+              change keep the odds the member entered, and some of them are marked &quot;odds
+              unverified&quot;. Do not upload a slip that has been altered: we may remove the
+              prediction from rankings and act under section 11 [attorney review].
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               <strong>Fantasy Arena (early access from 24 December 2026):</strong> a free game with
@@ -385,7 +389,8 @@ function Terms() {
               photographed slips need Puntr Pro (up to 10 AI-assisted reads in 24 hours included,
               not counted towards other Pro limits) or Pay-As-You-Go credits (3 credits for each
               successful AI-assisted read; no credits when our own reader is enough or the read
-              fails). Typing a slip in stays free. [attorney review]
+              fails). Typing a slip in stays free. The odds on each leg are set as described under
+              &quot;Odds on predictions&quot; in section 4. [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Betslip Builder (from 7 December 2026): pick up to 10 football matches and PUNT AI
@@ -479,8 +484,8 @@ function Terms() {
               verify page. Results are filled in automatically from sports data. If a match is
               postponed, cancelled or abandoned, predictions on it are void as soon as that is
               confirmed, even if the match is played later. A void prediction does not count for or
-              against your record. If a result is wrong we correct it by adding a new entry with a reason; earlier
-              entries stay on the record.
+              against your record. If a result is wrong we correct it by adding a new entry with a
+              reason; earlier entries stay on the record.
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Units show how a prediction did against a stake of one unit. They are not money, and
@@ -548,7 +553,7 @@ function Terms() {
               Today&apos;s top 5, or random upcoming fixtures) from recorded results and, for Deep
               drafts, cited research. Its price per fixture is shown before you run it, and you are
               charged only when your drafts are delivered, never for a failed run. A draft is not a
-              pick: nothing is placed unless you review it, enter your own odds and lock it, and a
+              pick: nothing is placed unless you review it and lock it at the odds shown, and a
               locked pick follows the same rules, kick-off cut-off and permanent pick log as any
               other pick. Locked picks carry a small &quot;PuntPicks&quot; tag, count on the
               leaderboards like other picks, and are not betting tips or advice. Puntr never places

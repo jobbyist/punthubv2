@@ -133,10 +133,13 @@ function RoundPage() {
                         className="flex min-h-12 w-full items-center gap-3 rounded-2xl px-3 py-2 text-left"
                       >
                         <span className="w-6 text-center font-display font-black tnum">{r.rank}</span>
-                        <span className="min-w-0 flex-1 truncate text-[15px] font-semibold">
-                          {t(r.house ? "round.houseFive" : "home.five", { name: r.name })}
-                          {r.house && <span className="ml-2 text-xs font-normal text-muted-foreground">{t("round.house")}</span>}
-                          {r.me && <span className="ml-2 text-xs font-bold text-primary">{t("round.you")}</span>}
+                        <span className="min-w-0 flex-1 text-[15px] font-semibold">
+                          <span className="block truncate">{t(r.house ? "round.houseFive" : "home.five", { name: r.name })}</span>
+                          {(r.house || r.me) && (
+                            <span className={cn("block text-xs", r.me ? "font-bold text-primary" : "font-normal text-muted-foreground")}>
+                              {t(r.me ? "round.you" : "round.house")}
+                            </span>
+                          )}
                         </span>
                         <span className="font-display text-lg font-black tnum">{r.points}</span>
                         <ChevronDown className={cn("size-4 transition-transform motion-reduce:transition-none", expanded && "rotate-180")} aria-hidden />

@@ -195,7 +195,7 @@ export function KickoffPass({
     >
       {celebrating && expanded && doneCount === visibleQuests.length ? (
         <div className="rounded-2xl border border-primary/30 bg-primary/10 p-5">
-          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-primary">
+          <p className="flex items-center gap-2 text-xs font-bold text-primary">
             <Trophy className="size-4" /> {t("kickoff.completedEyebrow")}
           </p>
           <h2 className="mt-2 font-display text-xl font-extrabold">
@@ -216,9 +216,7 @@ export function KickoffPass({
               <Compass className="size-5 animate-pulse" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
-                {t("title")}
-              </p>
+              <p className="font-display text-xs font-bold text-muted-foreground">{t("title")}</p>
               <h2 id="kickoff-pass-title" className="mt-1 text-sm font-semibold">
                 {t("kickoff.intro", { total: points(totalPoints) })}
               </h2>
@@ -377,7 +375,7 @@ export function KickoffPass({
             setExpanded(true);
             sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
           }}
-          className="fixed bottom-24 right-4 z-[65] inline-flex items-center gap-3 rounded-full md:hidden border border-border bg-card/95 px-4 py-2.5 text-sm font-semibold text-card-foreground shadow-2xl backdrop-blur-md"
+          className="fixed bottom-[6.5rem] right-4 z-30 inline-flex items-center gap-3 rounded-full md:hidden border border-border bg-card/95 px-4 py-2.5 text-sm font-semibold text-card-foreground shadow-2xl backdrop-blur-md"
         >
           <span className="grid size-7 place-items-center rounded-full border-2 border-primary/40 text-[10px] font-bold text-primary">
             {doneCount}/{visibleQuests.length}

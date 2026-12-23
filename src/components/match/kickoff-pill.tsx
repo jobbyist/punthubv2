@@ -45,7 +45,7 @@ export function KickoffPill({
     return (
       <span
         className={cn(
-          "inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-primary-foreground",
+          "inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-2.5 py-1 text-xs font-bold text-primary-foreground",
           className,
         )}
       >
@@ -61,7 +61,7 @@ export function KickoffPill({
     return (
       <span
         className={cn(
-          "shrink-0 rounded-full border border-border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground",
+          "shrink-0 rounded-full border border-border px-2.5 py-1 text-xs font-bold text-muted-foreground",
           className,
         )}
       >

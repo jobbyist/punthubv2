@@ -183,7 +183,7 @@ export function ProductTour() {
         }}
       >
         <div className="flex items-center justify-between px-5 pt-4">
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
+          <p className="text-xs font-bold text-primary">
             {t("step", { current: index + 1, total: STEPS.length })}
           </p>
           <button

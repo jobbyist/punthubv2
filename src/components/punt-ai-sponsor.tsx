@@ -29,7 +29,7 @@ export function PuntAiSponsor({ turn }: { turn: number }) {
     <aside
       ref={ref}
       aria-label={t("sponsor.label")}
-      className="border border-dashed border-foreground/40 bg-muted/40 p-3 text-sm"
+      className="rounded-2xl border border-dashed border-foreground/40 bg-muted/40 p-3 text-sm"
     >
       <div className="flex items-center justify-between gap-2">
         <span className="flex items-center gap-2">
@@ -60,7 +60,7 @@ export function PuntAiSponsor({ turn }: { turn: number }) {
         onClick={() =>
           recordAdEvent(creative.partner_id, creative.id, PUNT_AI_SPONSOR_PLACEMENT, "click")
         }
-        className="mt-2 inline-flex items-center gap-2 border-2 border-ink bg-background px-3 py-2 text-xs font-bold hover:border-primary"
+        className="rounded-2xl mt-2 inline-flex items-center gap-2 border-2 border-ink bg-background px-3 py-2 text-xs font-bold hover:border-primary"
       >
         {creative.cta_label}
         <ExternalLink className="size-3.5" aria-hidden="true" />

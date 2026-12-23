@@ -24,16 +24,16 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 24 Desember 2026 (weergawe
-            2026-12-24-fantasy-arena). Bepalings buite hierdie markdatabekendmaking wag nog op
-            hersiening deur 'n prokureur.
+            <strong>Laas bygewerk:</strong> 24 Desember 2026 (weergawes 2026-12-24-puntr-odds
+            en 2026-12-24-fantasy-arena).
+            Bepalings buite hierdie markdatabekendmaking wag nog op hersiening deur 'n prokureur.
           </p>
 
           <Separator className="my-6" />
 
           <section className="mb-8">
             <h2 className={H}>1. Inleiding</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               Welkom by Puntr South Africa ("Puntr"), 'n platform wat deur Gravitas Industries (Pty)
               Ltd (CK No.: 2024/596436/07), 'n maatskappy wat in Suid-Afrika geregistreer is
               ("Gravitas"), bedryf word. In hierdie Bepalings verwys "ons" en "ons s'n" na Gravitas,
@@ -50,7 +50,7 @@ export function TermsAf() {
 
           <section className="mb-8">
             <h2 className={H}>2. Geskiktheid en ouderdomsbeperkings</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               Jy moet ten minste 18 jaar oud wees om Puntr te gebruik. Deur ons Diens te gebruik,
               verklaar en waarborg jy dat jy wettig oud genoeg is om 'n bindende kontrak met Puntr
               aan te gaan en aan alle geskiktheidsvereistes voldoen.
@@ -64,7 +64,7 @@ export function TermsAf() {
 
           <section className="mb-8">
             <h2 className={H}>3. Rekeningregistrasie</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               Om toegang tot sekere funksies van die Diens te kry, moet jy 'n rekening skep. Wanneer
               jy 'n rekening skep, stem jy in om:
             </p>
@@ -93,7 +93,7 @@ export function TermsAf() {
 
           <section className="mb-8">
             <h2 className={H}>4. Platformdienste</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               Puntr is 'n gemeenskapsplatform waar lede voorspellings oor sokkerwedstryde plaas.
               Basketbal, rugby, perdewedrenne, gevegsport (boks en MMA), atletiek, krieket en tennis
               word vir ná die bekendstelling beplan en is nie beskikbaar totdat dit op die webwerf
@@ -162,17 +162,20 @@ export function TermsAf() {
               plaas, is jy onderhewig aan daardie platform se bepalings en voorwaardes.
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              <strong>Pryse op voorspellings:</strong> Die pryse op 'n voorspelling is die pryse wat
-              jy invoer: dit bly presies so op jou openbare rekord. Voor afskop kan Puntr vir
-              sommige markte 'n markverwysingsprys wys, outomaties ingesamel van openbare bladsye
-              van gelisensieerde Suid-Afrikaanse boekmakers. Dit is slegs 'n aanduiding, kan
-              verouderd wees, is nie 'n aanbod van Puntr of enige boekmaker nie, en word nooit
-              ingesamel of gewys sodra 'n wedstryd begin het nie. As die pryse wat jy invoer meer as
-              25% bo die markverwysing is wanneer jy plaas, word die voorspelling met jou pryse
-              gestoor en as &quot;pryse ongeverifieer&quot; gemerk, en die eenhede en kwalifikasie
-              vir die ranglys (die minimum van 1.50) gebruik die laagste van die twee pryse. Punte
-              vir korrekte voorspellings hang nie van pryse af nie. Puntr kan die merk hersien en
-              regstel as die verwysing verkeerd was [attorney review].
+              <strong>Pryse op voorspellings:</strong> Puntr bepaal die prys van elke
+              sokkervoorspelling, en jy kan nie jou eie prys intik nie. Die pryse kom van openbare
+              Polymarket-pryse waar 'n wedstryd genoeg aktiwiteit daar het, en andersins van Puntr
+              se eie model, wat vorige uitslae gebruik. Betway Premiership-wedstryde gebruik altyd
+              Puntr se eie model. Die prys staan vas wanneer jy die voorspelling sluit. As jy 'n
+              foto van jou boekmakerstrokie oplaai en Puntr die pryse daarop lees, word daardie
+              pryse gebruik, tensy hulle meer as 15% bo Puntr se prys is; dan word Puntr se prys
+              gebruik. As 'n mark nog geen prys het nie, kan jy nie daardie voorspelling maak nie.
+              Die pryse is net om jou rekord by te hou. Dit is 'n skatting, kan van 'n boekmaker s'n
+              verskil, en is nie 'n aanbod van Puntr, Polymarket of enige boekmaker nie.
+              Voorspellings van voor hierdie verandering behou die pryse wat die lid ingevoer het,
+              en sommige is as &quot;pryse ongeverifieer&quot; gemerk. Moenie 'n strokie oplaai wat
+              verander is nie: ons kan die voorspelling van ranglyste verwyder en ingevolge afdeling
+              11 optree [attorney review].
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               <strong>Fantasy Arena (vroeë toegang vanaf 24 Desember 2026):</strong> &apos;n gratis
@@ -190,7 +193,7 @@ export function TermsAf() {
 
           <section className="mb-8">
             <h2 className={H}>5. Betalings en derdeparty-dienste</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               <strong>Betalingsverwerking:</strong> Betalings vir betaalde Puntr-funksies word tans
               deur PayFast by Network verwerk. Wanneer jy kies om te betaal, kan jy na PayFast se
               gehoste betaalblad herlei word. PayFast ontvang en verwerk jou betalingsbewyse direk.
@@ -202,14 +205,14 @@ export function TermsAf() {
               Jaarpas is 'n eenmalige R299-betaling; om dit op Puntr te bespreek is gratis en die
               veilige PayFast-skakel word per e-pos gestuur.
             </p>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               <strong>Betaalmetodes:</strong> PayFast by Network is die huidige betaalopsie. Ozow
               word beplan, maar is nog nie geïntegreer of by betaalpunt beskikbaar nie. Ons sal
               hierdie Voorwaardes en ons Privaatheidskennisgewing bywerk voordat Ozow geaktiveer
               word. PayFast se eie voorwaardes en privaatheidskennisgewing geld ook vir die
               betalingsverwerking wat dit uitvoer.
             </p>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               <strong>Derdepartydienste:</strong> As jy 'n skakel na 'n gelisensieerde boekmaker of
               kleinhandelaar volg, is jy onderhewig aan daardie maatskappy se bepalings,
               privaatheidsbeleid en betalingsvoorwaardes. Puntr is nie verantwoordelik vir hul
@@ -225,14 +228,14 @@ export function TermsAf() {
 
           <section className="mb-8">
             <h2 className={H}>6. PuntPoints en belonings</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               PuntPoints is 'n lojaliteitskema vir aktiewe lede. Jy verdien dit vir bedrywigheid,
               soos om jou e-pos te bevestig, voorspellings te plaas, 'n voorspelling wat afgehandel
               word en om vriende uit te nooi, nooit vir wen nie en nooit vir die spandeer van geld
               nie. Wat punte verdien, hoeveel en enige daaglikse of maandelikse limiete word op die
               Belonings-bladsy gewys en kan verander. [attorney review]
             </p>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               Begin-take op jou rekeningbladsy gee eenmalige PuntPoints vir stappe soos om jou e-pos
               te bevestig, tweestap-verifikasie aan te skakel, jou profiel te voltooi, jou
               identiteit te verifieer, by Puntr se WhatsApp- of Telegram-gemeenskap aan te sluit,
@@ -245,14 +248,14 @@ export function TermsAf() {
               vals gebruikersname, meer as een rekening of ander misbruik verkry is, weier of
               terugtrek, en ons kan die take en punte verander. [attorney review]
             </p>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               Oefenmodus, wat voor die bekendstelling vir stigterslede oop is, gebruik 'n fiktiewe
               liga met versinde spanne, uitslae en pryse. Oefenpunte en demo-belonings het geen
               waarde nie, is apart van jou PuntPoints en kan nie omgeskakel, vir iets werkliks
               ingeruil of vir geld omgeruil word nie. Oefenkeuses tel nooit vir jou openbare rekord
               nie. [attorney review]
             </p>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               Gemeenskapsduelle (vanaf bekendstelling): jy kan 'n ander lid uitdaag, of 'n oop
               uitdaging plaas, op 'n komende sokkerwedstryd met twee of drie voorspellings
               (Wedstrydresultaat, Albei spanne druk, Meer/Minder as 2.5). Voorspellings bly versteek
@@ -268,7 +271,7 @@ export function TermsAf() {
               PuntPoints het geen kontantwaarde nie. Ons kan duelle nietig verklaar en punte
               terugtrek waar lede saamspan of meer as een rekening gebruik. [attorney review]
             </p>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               Mini-Ligas (vanaf 14 Desember 2026): lede van 18 jaar en ouer kan gratis, private
               ligas van vriende begin of by aansluit. Vanaf 19 Desember 2026 kan jy in tot 10
               private ligas op 'n slag wees en van tot 5 kaptein wees, en 'n private liga het tot
@@ -337,13 +340,14 @@ export function TermsAf() {
               vir kontant omgeruil word nie. Handelaars wat hier genoem word, borg of onderskryf nie
               die weggee nie. Ons kan inskrywings deur vals, dubbele of gedeelde rekeninge uitsluit,
               en ons publiseer &apos;n wenner se gebruikersnaam net met hul toestemming.
-              Handelsmerkambassadeurs is onafhanklike kontrakteurs, nie Puntr-werknemers nie, en kan dus
-              volgens dieselfde reëls as enige lid deelneem. [attorney review] Mede-kaptein (vanaf
-              23 Desember 2026): Puntr kan &apos;n handelsmerkambassadeur die titel van mede-kaptein
-              in &apos;n openbare liga gee. Dit is net &apos;n titel: dit gee geen ekstra punte,
-              weggee-inskrywings of beheer oor die liga of sy lede nie. [attorney review]
+              Handelsmerkambassadeurs is onafhanklike kontrakteurs, nie Puntr-werknemers nie, en kan
+              dus volgens dieselfde reëls as enige lid deelneem. [attorney review] Mede-kaptein
+              (vanaf 23 Desember 2026): Puntr kan &apos;n handelsmerkambassadeur die titel van
+              mede-kaptein in &apos;n openbare liga gee. Dit is net &apos;n titel: dit gee geen
+              ekstra punte, weggee-inskrywings of beheer oor die liga of sy lede nie. [attorney
+              review]
             </p>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               Tipsterondersteuning (vanaf bekendstelling): 'n lid wat identiteitsverifikasie geslaag
               het en 10 voorspellings agtereenvolgens wen op wedstryde wat in die afgelope 30 dae
               gespeel is, ontsluit Tipsterondersteuning. 'n Lid wie se Puntr Pro aktief is wanneer
@@ -384,7 +388,7 @@ export function TermsAf() {
               tel nie by die skare se verdeling nie en is nooit meer as lede op die weeklikse
               ranglys nie. [prokureur moet nagaan]
             </p>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               Wedstrokies: jy kan 'n strokie wat jy by 'n boekmaker geplaas het, byvoeg deur dit in
               te tik, die teks te plak of 'n foto op te laai. Jy moet elke besonderheid nagaan
               voordat jy stoor; teks wat van 'n foto of deur ons assistent gelees word, kan verkeerd
@@ -402,7 +406,8 @@ export function TermsAf() {
               KI-ondersteunde lesings in 24 uur ingesluit, wat nie teen ander Pro-limiete tel nie)
               of betaal-soos-jy-gaan-krediete (3 krediete vir elke suksesvolle KI-ondersteunde
               lesing; geen krediete wanneer ons eie leser voldoende is of die lesing misluk nie). Om
-              'n strokie in te tik bly gratis. [attorney review]
+              'n strokie in te tik bly gratis. Die pryse op elke been word bepaal soos onder
+              &quot;Pryse op voorspellings&quot; in afdeling 4 beskryf. [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Wedstrokie-bouer (vanaf 14 Desember 2026): kies tot 10 sokkerwedstryde en PUNT AI
@@ -415,7 +420,7 @@ export function TermsAf() {
               tot 2 pogings per minuut en 20 in 24 uur. Dit is toe tydens &apos;n blaaskans of
               selfuitsluiting. [attorney review]
             </p>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               PuntPoints het geen kontantwaarde nie. Dit kan nie gekoop, verkoop of vir geld
               omgeruil word nie, en dit verander nooit posisies, die ranglys of kwalifikasie vir
               pryse nie. Vanaf die bekendstelling kan jy PuntPoints vanuit jou Beursie aan 'n ander
@@ -426,7 +431,7 @@ export function TermsAf() {
               rekeninge te skuif, word nie toegelaat nie, en ons kan oordragte terugtrek en
               rekeninge sluit wat hierdie reël oortree. [attorney review]
             </p>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               Jy kan PuntPoints inruil vir die koopbewyse, geborgde belonings en voordele wat op die
               Belonings-bladsy gelys word, so lank as die voorraad hou. Die katalogus kan
               OTT-koopbewyse, kredietpakke vir betaal soos jy gebruik, gratis Puntr Pro-passe,
@@ -455,7 +460,7 @@ export function TermsAf() {
 
           <section className="mb-8">
             <h2 className={H}>7. Uitnodigings</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               Lede kan 'n persoonlike uitnodigingskakel deel. Wanneer 'n vriend daardeur aansluit,
               18 of ouer is, hul e-pos bevestig en 'n eerste voorspelling plaas, verdien jy en jou
               vriend elk PuntPoints sodra 'n kort wagtydperk verby is (tans 7 dae). Ons kan ook
@@ -463,7 +468,7 @@ export function TermsAf() {
               of kommissie vir uitnodigings nie. Uitnodigings wat deur bedrog, gemorspos of vals
               rekeninge geskep is, kan gekanselleer en die rekeninge opgeskort word.
             </p>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               Van tyd tot tyd kan ons geselekteerde lede na 'n verwysingsaanbod met sy eie datums,
               teiken en beloning nooi, waaroor ons daardie lede direk inlig. Vir die Feesliga-aanbod
               (19 tot 21 Desember 2026) kan 'n genooide lid wat binne daardie datums 3 vriende kry
@@ -481,7 +486,7 @@ export function TermsAf() {
 
           <section className="mb-8">
             <h2 className={H}>8. Ranglyste en die maandelikse weggee</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               Die weeklikse ranglys is slegs vir erkenning. Geen pryse of kontant word vir posisies
               op die ranglys aangebied totdat afsonderlike kompetisiereëls gepubliseer word nie.
               Daardie reëls sal sê wie kan deelneem, hoe wenners gekies word en wat toegeken word.
@@ -493,18 +498,18 @@ export function TermsAf() {
 
           <section className="mb-8">
             <h2 className={H}>9. Voorspellings, gradering en die openbare rekord</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               Om 'n voorspelling te plaas, moet jou e-posadres bevestig wees. 'n Voorspelling word
               met die afskop gesluit en kan nie gewysig of geskrap word nie. Dit word met jou
               gebruikersnaam gepubliseer en aan die vorige een geketting sodat 'n verandering
               opgespoor kan word; enigiemand kan dit op die verifieer-bladsy nagaan. Uitslae word
-              outomaties uit sportdata ingevul. As 'n wedstryd uitgestel, gekanselleer of gestaak word,
-              is voorspellings daarop nietig sodra dit bevestig is, selfs al word die wedstryd later
-              gespeel. 'n Nietige voorspelling tel nie vir of teen jou rekord nie. As 'n
+              outomaties uit sportdata ingevul. As 'n wedstryd uitgestel, gekanselleer of gestaak
+              word, is voorspellings daarop nietig sodra dit bevestig is, selfs al word die wedstryd
+              later gespeel. 'n Nietige voorspelling tel nie vir of teen jou rekord nie. As 'n
               uitslag verkeerd is, stel ons dit reg deur 'n nuwe inskrywing met 'n rede by te voeg;
               vorige inskrywings bly op die rekord.
             </p>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               Eenhede wys hoe 'n voorspelling teen 'n inset van een eenheid gevaar het. Dit is nie
               geld nie, en niks op Puntr sê of suggereer dat enige voorspelling 'n wins sal maak
               nie. Ons kan 'n voorspelling vir die publiek verberg (byvoorbeeld weens misbruik of
@@ -572,11 +577,11 @@ export function TermsAf() {
               wanneer jou konsepte afgelewer is, nooit vir &apos;n mislukte lopie nie. Vir Puntr
               Pro-lede tel elke wedstryd wat opgestel word teen die billike-gebruik-limiet vir
               KI-aksies (40 per maand en 15 per dag); daarna word krediete gebruik. &apos;n Konsep
-              is nie &apos;n keuse nie: niks word geplaas tensy jy dit hersien, jou eie kanse invoer
-              en dit sluit nie, en &apos;n gesluite keuse volg dieselfde reëls, afskopafsnypunt en
-              permanente keuselogboek as enige ander keuse. Gesluite keuses dra &apos;n klein
-              &quot;PuntPicks&quot;-etiket, tel op die ranglyste soos ander keuses, en is nie
-              wedwenke of advies nie. Puntr plaas nooit weddenskappe nie. PuntPicks is tydens
+              is nie &apos;n keuse nie: niks word geplaas tensy jy dit hersien, en dit teen die prys
+              wat gewys word, sluit nie, en &apos;n gesluite keuse volg dieselfde reëls,
+              afskopafsnypunt en permanente keuselogboek as enige ander keuse. Gesluite keuses dra
+              &apos;n klein &quot;PuntPicks&quot;-etiket, tel op die ranglyste soos ander keuses, en
+              is nie wedwenke of advies nie. Puntr plaas nooit weddenskappe nie. PuntPicks is tydens
               &apos;n breek of selfuitsluiting gesluit en is vir lede wat bevestig het hulle is 18
               of ouer. [attorney review]
             </p>
@@ -584,7 +589,7 @@ export function TermsAf() {
 
           <section className="mb-8">
             <h2 className={H}>11. Gedrag van gebruikers en verbode bedrywighede</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">Jy stem in om nie:</p>
+            <p className={P}>Jy stem in om nie:</p>
             <ul className={UL}>
               <li>
                 Die Diens vir enige onwettige doel of in stryd met Suid-Afrikaanse wetgewing te
@@ -612,7 +617,7 @@ export function TermsAf() {
 
           <section className="mb-8">
             <h2 className={H}>12. Verantwoordelike dobbelary</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               Puntr is daartoe verbind om verantwoordelike dobbelary te bevorder. Ons moedig alle
               gebruikers aan om:
             </p>
@@ -630,7 +635,7 @@ export function TermsAf() {
 
           <section className="mb-8">
             <h2 className={H}>13. Intellektuele eiendom</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               Alle inhoud, funksies en funksionaliteit van die Diens, insluitend maar nie beperk nie
               tot teks, grafika, logo's, ikone, beelde, klankgrepe en sagteware, is die uitsluitlike
               eiendom van Gravitas Industries (Pty) Ltd en word deur Suid-Afrikaanse en
@@ -658,7 +663,7 @@ export function TermsAf() {
 
           <section className="mb-8">
             <h2 className={H}>14. Inhoud deur gebruikers geskep</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               Deur voorspellings, kommentaar of ander inhoud op Puntr te plaas, gee jy ons 'n
               nie-eksklusiewe, wêreldwye, tantièmevrye lisensie om sodanige inhoud in verband met
               die Diens te gebruik, te reproduseer, te wysig en te vertoon.
@@ -676,7 +681,7 @@ export function TermsAf() {
 
           <section className="mb-8">
             <h2 className={H}>15. Vrywaring van waarborge</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               DIE DIENS WORD VERSKAF "SOOS DIT IS" EN "SOOS BESKIKBAAR", SONDER WAARBORGE VAN ENIGE
               AARD, HETSY UITDRUKLIK OF STILSWYEND, INSLUITEND MAAR NIE BEPERK NIE TOT WAARBORGE VAN
               VERHANDELBAARHEID, GESKIKTHEID VIR 'N BEPAALDE DOEL OF NIE-INBREUK.
@@ -700,7 +705,7 @@ export function TermsAf() {
 
           <section className="mb-8">
             <h2 className={H}>16. Beperking van aanspreeklikheid</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               TOT DIE MAKSIMUM MATE WAT SUID-AFRIKAANSE WETGEWING TOELAAT, IS GRAVITAS INDUSTRIES
               (PTY) LTD NIE AANSPREEKLIK VIR ENIGE INDIREKTE, TOEVALLIGE, SPESIALE, GEVOLGLIKE OF
               STRAFSKADE NIE, INSLUITEND MAAR NIE BEPERK NIE TOT VERLIES AAN WINS, DATA OF ANDER
@@ -741,7 +746,7 @@ export function TermsAf() {
 
           <section className="mb-8">
             <h2 className={H}>19. Toepaslike reg en geskilbeslegting</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className={P}>
               Hierdie Bepalings word beheer deur en uitgelê volgens die wette van die Republiek van
               Suid-Afrika. Enige geskille wat uit hierdie Bepalings of jou gebruik van die Diens
               voortspruit, is onderhewig aan die uitsluitlike jurisdiksie van die howe van

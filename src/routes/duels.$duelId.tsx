@@ -278,11 +278,7 @@ function PlayerColumn({
       <p className={cn("truncate font-display text-base font-extrabold", won && "text-primary")}>
         {name}
         {isAi && <AiTag className="ml-1.5" />}
-        {you && (
-          <span className="ml-1.5 text-[10px] font-bold uppercase text-muted-foreground">
-            {t("you")}
-          </span>
-        )}
+        {you && <span className="ml-1.5 text-xs font-bold text-muted-foreground">{t("you")}</span>}
       </p>
       {correct !== null && (
         <p className="text-xs text-muted-foreground tnum">

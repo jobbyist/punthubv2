@@ -193,9 +193,7 @@ function LeaguePage() {
               alt={t("hub.logoAlt")}
             />
             <div className="min-w-0">
-              <p className="text-xs font-bold uppercase tracking-wide text-primary">
-                {t("hub.eyebrow")}
-              </p>
+              <p className="text-xs font-bold text-primary">{t("hub.eyebrow")}</p>
               <h1 className="mt-1 text-[clamp(2rem,5vw,3.2rem)] leading-[1.04]">
                 {t("hub.title")}
               </h1>
@@ -205,9 +203,7 @@ function LeaguePage() {
           <>
             <div className="flex flex-wrap items-center gap-3">
               <CompetitionBadge name={league.name} showName={false} />
-              <p className="text-xs font-bold uppercase tracking-wide text-primary">
-                {t(`region.${league.region}`)}
-              </p>
+              <p className="text-xs font-bold text-primary">{t(`region.${league.region}`)}</p>
             </div>
             <h1 className="mt-3 text-[clamp(2rem,5vw,3.2rem)] leading-[1.04]">{league.name}</h1>
           </>

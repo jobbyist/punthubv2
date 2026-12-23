@@ -75,7 +75,7 @@
     "charged_other": "{{count}} credits used.",
     "downgraded_one": "{{count}} fixture had no fresh research, so it was drafted as Quick and charged at the Quick price.",
     "downgraded_other": "{{count}} fixtures had no fresh research, so they were drafted as Quick and charged at the Quick price.",
-    "note": "These are drafts from recorded results and cited research, not tips. Enter the odds you see (your own entry, shown as user-submitted) and lock only the ones you want.",
+    "note": "These are drafts from recorded results and cited research, not tips. The odds are Puntr's. Lock only the ones you want.",
     "draft": "Draft",
     "result": "{{team}} to win in 90 minutes",
     "draw": "A draw",
@@ -85,7 +85,7 @@
     "locked": "Locked as your pick.",
     "skipped": "Skipped.",
     "closed": "Kick-off has passed, so this draft can no longer be locked.",
-    "oddsLabel": "Your odds (decimal)",
+    "oddsLabel": "Odds",
     "lock": "Lock this pick",
     "skip": "Skip",
     "lockedOne": "Pick locked.",
@@ -93,7 +93,7 @@
     "lockedMany_other": "{{count}} picks locked.",
     "lockAll_one": "Lock {{count}} pick",
     "lockAll_other": "Lock all {{count}} picks",
-    "lockAllHint": "Enter your odds on every draft to lock them together.",
+    "lockAllHint": "A match without odds can't be locked yet.",
     "working": {
       "title": "Your picks are being drafted",
       "body": "Drafting runs in the background and Deep drafts can take a few minutes. You can leave this page and do something else. We will send you a notification when your drafts are ready. You are only charged once they are delivered.",
@@ -109,7 +109,7 @@
   "confirm": {
     "title_one": "Lock {{count}} pick?",
     "title_other": "Lock {{count}} picks?",
-    "body": "Each pick is posted under your name with the odds you entered. Locked picks are final and cannot be edited or deleted.",
+    "body": "Each pick is posted under your name at the odds shown. Locked picks are final and cannot be edited or deleted.",
     "cancel": "Not yet",
     "go": "Lock them"
   },
@@ -123,11 +123,11 @@
     "daily_limit": "You have reached today's PuntPicks limit.",
     "insufficient_credits": "You do not have enough credits for this run.",
     "fair_use_reached": "You have reached your fair-use limit. Credits can be used instead.",
-    "bad_odds": "Enter your odds as a decimal, for example 2.10.",
     "kickoff_passed": "Kick-off has passed, so this pick can no longer be locked.",
     "duplicate": "You already have a pick on this match result.",
     "not_available": "This draft is no longer available.",
-    "not_signed_in": "Sign in to use PuntPicks."
+    "not_signed_in": "Sign in to use PuntPicks.",
+    "no_price": "There are no odds for this match yet, so it can't take picks. Try again a little later."
   },
   "prompt": {
     "aria": "PuntPicks",
@@ -216,7 +216,7 @@
     "pick": "Home side to win in 90 minutes",
     "confidence": "Confidence 3 of 5",
     "reason": "Every draft explains its reasoning from recorded results, and Deep drafts list their sources.",
-    "odds": "Your odds",
+    "odds": "Puntr's odds",
     "note": "An example of how a draft looks. It is not a tip."
   },
   "nav": {
