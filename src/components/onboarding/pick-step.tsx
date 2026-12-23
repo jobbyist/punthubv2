@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { PickReview } from "@/components/picks/pick-review";
@@ -18,21 +18,33 @@ export function PickStep({ onNext }: { onNext: () => void }) {
   const { t } = useTranslation("auth");
   const { user, profile } = useSession();
   const [drafts, setDrafts] = useState<PickDraft[]>(() => pendingPicks());
-  const saved = useRef(false);
+  const saving = useRef<Promise<void> | null>(null);
   const left = useRef(false);
+  const [leaving, setLeaving] = useState(false);
 
-  useEffect(() => {
-    if (saved.current || !user || !profile) return;
-    saved.current = true;
-    void (async () => {
-      if (await needsOnboardingFavourites(user.id, user.created_at))
-        await saveFavourites(profile.id, { sports: ["soccer"], competitions: [] });
-    })().catch((error: unknown) => console.error("onboarding preferences failed", error));
+  const save = useCallback(async () => {
+    if (!user || !profile) return;
+    if (await needsOnboardingFavourites(user.id, user.created_at))
+      await saveFavourites(profile.id, { sports: ["soccer"], competitions: [] });
   }, [user, profile]);
 
-  const leave = (action: "locked" | "later" | "removed") => {
+  useEffect(() => {
+    if (saving.current || !user || !profile) return;
+    saving.current = save();
+    // Handled in `leave`, which waits for this save and tries once more if it failed.
+    saving.current.catch(() => undefined);
+  }, [user, profile, save]);
+
+  const leave = async (action: "locked" | "later" | "removed") => {
     if (left.current) return;
     left.current = true;
+    setLeaving(true);
+    // The Matchday Hub sends members without a preferences row back to sign-up, so the row must exist first.
+    try {
+      await (saving.current ?? save());
+    } catch {
+      await save().catch((error: unknown) => console.error("onboarding preferences failed", error));
+    }
     trackEvent("onboarding_step", { step: "pick", action });
     onNext();
   };
@@ -52,12 +64,14 @@ export function PickStep({ onNext }: { onNext: () => void }) {
           setDrafts(next);
           rememberPendingPicks(next);
         }}
-        onDone={() => leave("locked")}
+        onDone={() => void leave("locked")}
       />
       <button
         type="button"
-        onClick={() => leave(drafts.length ? "later" : "removed")}
-        className="min-h-11 w-full text-sm font-semibold text-muted-foreground hover:text-foreground"
+        disabled={leaving}
+        aria-busy={leaving}
+        onClick={() => void leave(drafts.length ? "later" : "removed")}
+        className="min-h-11 w-full text-sm font-semibold text-muted-foreground hover:text-foreground disabled:opacity-60"
       >
         {t("join.pick.later")}
       </button>
