@@ -22,7 +22,12 @@ const choices: { value: Reaction; label: string; emoji: string }[] = [
   { value: "angry", label: "Angry", emoji: "😡" },
 ];
 
-export function ReactionBar({ targetType, targetId, compact = false, initialRows }: {
+export function ReactionBar({
+  targetType,
+  targetId,
+  compact = false,
+  initialRows,
+}: {
   targetType: Target;
   targetId: string;
   compact?: boolean;
@@ -55,10 +60,16 @@ export function ReactionBar({ targetType, targetId, compact = false, initialRows
     void load();
     const channel = supabase
       .channel(`social-reactions-${targetType}-${targetId}`)
-      .on("postgres_changes", {
-        event: "*", schema: "public", table: "social_reactions",
-        filter: `target_id=eq.${targetId}`,
-      }, () => void load())
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "social_reactions",
+          filter: `target_id=eq.${targetId}`,
+        },
+        () => void load(),
+      )
       .subscribe();
     return () => {
       active = false;
@@ -85,19 +96,42 @@ export function ReactionBar({ targetType, targetId, compact = false, initialRows
     if (existing?.reaction === value) {
       setRows((current) => current.filter((row) => row.user_id !== profile.id));
       const { error } = await db.from("social_reactions").delete().eq("id", existing.id);
-      if (error) { setRows(previous); toast.error("Reaction could not be removed."); }
+      if (error) {
+        setRows(previous);
+        toast.error("Reaction could not be removed.");
+      }
     } else if (existing) {
-      setRows((current) => current.map((row) => row.id === existing.id ? { ...row, reaction: value } : row));
-      const { error } = await db.from("social_reactions").update({ reaction: value }).eq("id", existing.id);
-      if (error) { setRows(previous); toast.error("Reaction could not be updated."); }
+      setRows((current) =>
+        current.map((row) => (row.id === existing.id ? { ...row, reaction: value } : row)),
+      );
+      const { error } = await db
+        .from("social_reactions")
+        .update({ reaction: value })
+        .eq("id", existing.id);
+      if (error) {
+        setRows(previous);
+        toast.error("Reaction could not be updated.");
+      }
     } else {
       const optimistic = { id: `pending-${profile.id}`, user_id: profile.id, reaction: value };
       setRows((current) => [...current, optimistic]);
-      const { data, error } = await db.from("social_reactions")
-        .insert({ target_type: targetType, target_id: targetId, user_id: profile.id, reaction: value })
-        .select("id,user_id,reaction").single();
-      if (error) { setRows(previous); toast.error("Reaction could not be saved."); }
-      else if (data) setRows((current) => current.map((row) => row.id === optimistic.id ? data as ReactionRow : row));
+      const { data, error } = await db
+        .from("social_reactions")
+        .insert({
+          target_type: targetType,
+          target_id: targetId,
+          user_id: profile.id,
+          reaction: value,
+        })
+        .select("id,user_id,reaction")
+        .single();
+      if (error) {
+        setRows(previous);
+        toast.error("Reaction could not be saved.");
+      } else if (data)
+        setRows((current) =>
+          current.map((row) => (row.id === optimistic.id ? (data as ReactionRow) : row)),
+        );
       else setRows(previous);
     }
     setBusy(false);
@@ -105,31 +139,74 @@ export function ReactionBar({ targetType, targetId, compact = false, initialRows
   }
 
   return (
-    <div className="relative flex flex-wrap items-center gap-2" onMouseLeave={() => setPickerOpen(false)}>
-      <button type="button" disabled={busy} onClick={() => mine ? void react(mine.reaction) : setPickerOpen((v) => !v)}
-        onContextMenu={(event) => { event.preventDefault(); setPickerOpen(true); }}
+    <div
+      className="relative flex flex-wrap items-center gap-2"
+      onMouseLeave={() => setPickerOpen(false)}
+    >
+      <button
+        type="button"
+        disabled={busy}
+        onClick={() => (mine ? void react(mine.reaction) : setPickerOpen((v) => !v))}
+        onContextMenu={(event) => {
+          event.preventDefault();
+          setPickerOpen(true);
+        }}
         aria-label={mine ? `Remove ${mine.reaction} reaction` : "React"}
-        className={cn("inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
-          mine ? "border-primary/40 bg-primary/10 text-primary" : "border-border text-muted-foreground hover:border-primary/40 hover:text-primary")}>
-        {mine ? <span>{choices.find((c) => c.value === mine.reaction)?.emoji}</span> : <ThumbsUp className="size-3.5" />}
+        className={cn(
+          "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
+          mine
+            ? "border-primary/40 bg-primary/10 text-primary"
+            : "border-border text-muted-foreground hover:border-primary/40 hover:text-primary",
+        )}
+      >
+        {mine ? (
+          <span>{choices.find((c) => c.value === mine.reaction)?.emoji}</span>
+        ) : (
+          <ThumbsUp className="size-3.5" />
+        )}
         {mine ? choices.find((c) => c.value === mine.reaction)?.label : "React"}
       </button>
-      <button type="button" onClick={() => setPickerOpen((v) => !v)} className="text-[11px] text-muted-foreground hover:text-foreground" aria-label="Choose reaction">
+      <button
+        type="button"
+        onClick={() => setPickerOpen((v) => !v)}
+        className="text-[11px] text-muted-foreground hover:text-foreground"
+        aria-label="Choose reaction"
+      >
         {counts.reduce((n, [, count]) => n + count, 0)} {compact ? "" : "reactions"}
       </button>
       {counts.length > 0 && (
-        <div className="flex items-center -space-x-1" aria-label={counts.map(([kind, count]) => `${kind}: ${count}`).join(", ")}>
+        <div
+          className="flex items-center -space-x-1"
+          aria-label={counts.map(([kind, count]) => `${kind}: ${count}`).join(", ")}
+        >
           {counts.slice(0, 3).map(([kind, count]) => (
-            <span key={kind} title={`${kind}: ${count}`} className="grid size-5 place-items-center rounded-full border border-background bg-muted text-[11px]">{choices.find((c) => c.value === kind)?.emoji}</span>
+            <span
+              key={kind}
+              title={`${kind}: ${count}`}
+              className="grid size-5 place-items-center rounded-full border border-background bg-muted text-[11px]"
+            >
+              {choices.find((c) => c.value === kind)?.emoji}
+            </span>
           ))}
         </div>
       )}
       {pickerOpen && (
-        <div className="absolute bottom-full left-0 z-30 mb-2 flex gap-1 rounded-full border border-border bg-card p-2 shadow-xl" role="group" aria-label="Choose a reaction">
+        <div
+          className="absolute bottom-full left-0 z-30 mb-2 flex gap-1 rounded-full border border-border bg-card p-2 shadow-xl"
+          role="group"
+          aria-label="Choose a reaction"
+        >
           {choices.map((choice) => (
-            <button key={choice.value} type="button" title={choice.label} aria-label={choice.label}
+            <button
+              key={choice.value}
+              type="button"
+              title={choice.label}
+              aria-label={choice.label}
               onClick={() => void react(choice.value)}
-              className="grid size-9 place-items-center rounded-full text-xl transition-transform hover:scale-125 hover:bg-muted">{choice.emoji}</button>
+              className="grid size-9 place-items-center rounded-full text-xl transition-transform hover:scale-125 hover:bg-muted"
+            >
+              {choice.emoji}
+            </button>
           ))}
         </div>
       )}

@@ -30,9 +30,9 @@ const PROSPECT_AF =
 
 describe("founding sign-ups are closed", () => {
   it("no en-ZA string invites visitors to become a Founding Member", () => {
-    expect(strings("en-ZA").filter(([k, v]) => PROSPECT_EN.test(v) && !k.startsWith("admin:"))).toEqual(
-      [],
-    );
+    expect(
+      strings("en-ZA").filter(([k, v]) => PROSPECT_EN.test(v) && !k.startsWith("admin:")),
+    ).toEqual([]);
   });
 
   it("no af string invites visitors to become a Founding Member", () => {
@@ -41,7 +41,9 @@ describe("founding sign-ups are closed", () => {
 
   it("every site-search page has a title and subtitle in en-ZA and af", () => {
     for (const locale of ["en-ZA", "af"]) {
-      const nav = flattenStrings(JSON.parse(readFileSync(join(LOCALES, locale, "nav.json"), "utf8")));
+      const nav = flattenStrings(
+        JSON.parse(readFileSync(join(LOCALES, locale, "nav.json"), "utf8")),
+      );
       for (const p of SEARCH_PAGES) {
         expect(nav[`search.pages.${p.key}.title`], `${locale} ${p.key}`).toBeTruthy();
         expect(nav[`search.pages.${p.key}.sub`], `${locale} ${p.key}`).toBeTruthy();

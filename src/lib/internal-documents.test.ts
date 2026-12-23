@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { documentMime, FANTASY_ARENA_DOCUMENT_CATEGORIES, safeDocumentName, zipEntries } from "./internal-documents";
+import {
+  documentMime,
+  FANTASY_ARENA_DOCUMENT_CATEGORIES,
+  safeDocumentName,
+  zipEntries,
+} from "./internal-documents";
 
 describe("internal documents", () => {
   it("defines unique Fantasy Arena project-library categories", () => {

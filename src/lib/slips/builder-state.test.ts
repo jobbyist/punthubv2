@@ -42,7 +42,10 @@ describe("the slip being built", () => {
   it("adds up only when every pick has odds, and never invents one", () => {
     const board = { prices: { "OU25:over": 2, "1X2:home": 2.5 }, covers: [], pricedAt: "" };
     const picks = [toPick(f(1), "OU25", "over"), toPick(f(2), "1X2", "home")];
-    expect(slipTotal(picks, { [f(1).id]: board, [f(2).id]: board })).toEqual({ odds: 5, chance: 0.2 });
+    expect(slipTotal(picks, { [f(1).id]: board, [f(2).id]: board })).toEqual({
+      odds: 5,
+      chance: 0.2,
+    });
     expect(slipTotal(picks, { [f(1).id]: board })).toBeNull();
     expect(slipTotal([], {})).toBeNull();
     const draft = toSlipDraft(picks, { [f(1).id]: board });

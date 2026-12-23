@@ -267,9 +267,7 @@ export function BuilderBoard({
             {t("builder.more")}
           </button>
         )}
-        <p className="text-xs leading-relaxed text-muted-foreground">
-          {t("odds.note")}
-        </p>
+        <p className="text-xs leading-relaxed text-muted-foreground">{t("odds.note")}</p>
       </div>
 
       <section

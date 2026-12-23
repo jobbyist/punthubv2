@@ -213,11 +213,15 @@ describe("syncResults lookback", () => {
     } as unknown as FixtureStore;
     const provider = {
       name: "pfie",
-      async listResults(_from: Date, _to: Date, options: {
-        fixtures?: { home: string; away: string; kickoffAt: string }[];
-      }) {
-        const refs = (options.fixtures ?? []).map((fixture) =>
-          open.find((item) => item.home === fixture.home)?.providerRef ?? "",
+      async listResults(
+        _from: Date,
+        _to: Date,
+        options: {
+          fixtures?: { home: string; away: string; kickoffAt: string }[];
+        },
+      ) {
+        const refs = (options.fixtures ?? []).map(
+          (fixture) => open.find((item) => item.home === fixture.home)?.providerRef ?? "",
         );
         batches.push(refs);
         return { fixtures: [], calls: 1, skipped: [] };
@@ -254,13 +258,36 @@ describe("syncResults lookback", () => {
   it("requests PFIE results for the wider ingestion list outside the main ten", async () => {
     const now = new Date("2026-11-28T06:00:00.000Z");
     const deferred = [
-      { provider: "pfie", providerRef: "saudi-1", competition: "Saudi Pro League", home: "Al Hilal", away: "Al Nassr", kickoffAt: "2026-11-27T18:00:00.000Z" },
-      { provider: "pfie", providerRef: "primeira-1", competition: "Liga Portugal", home: "Porto", away: "Benfica", kickoffAt: "2026-11-27T20:00:00.000Z" },
-      { provider: "pfie", providerRef: "eredivisie-1", competition: "Eredivisie", home: "Ajax", away: "PSV", kickoffAt: "2026-11-27T19:00:00.000Z" },
+      {
+        provider: "pfie",
+        providerRef: "saudi-1",
+        competition: "Saudi Pro League",
+        home: "Al Hilal",
+        away: "Al Nassr",
+        kickoffAt: "2026-11-27T18:00:00.000Z",
+      },
+      {
+        provider: "pfie",
+        providerRef: "primeira-1",
+        competition: "Liga Portugal",
+        home: "Porto",
+        away: "Benfica",
+        kickoffAt: "2026-11-27T20:00:00.000Z",
+      },
+      {
+        provider: "pfie",
+        providerRef: "eredivisie-1",
+        competition: "Eredivisie",
+        home: "Ajax",
+        away: "PSV",
+        kickoffAt: "2026-11-27T19:00:00.000Z",
+      },
     ];
     let providerCalls = 0;
     const store = {
-      async openSince() { return deferred; },
+      async openSince() {
+        return deferred;
+      },
     } as unknown as FixtureStore;
     const provider = {
       name: "pfie",
@@ -286,14 +313,16 @@ describe("syncResults lookback", () => {
       async openSince(since: Date, _now: Date, priority = false) {
         priorityRequested = priority;
         if (priority) prioritySince = since;
-        return [{
-          provider: "pfie",
-          providerRef: "championship:lincoln-wolves",
-          competition: "EFL Championship",
-          home: "Lincoln City",
-          away: "Wolves",
-          kickoffAt: "2026-11-28T12:30:00.000Z",
-        }];
+        return [
+          {
+            provider: "pfie",
+            providerRef: "championship:lincoln-wolves",
+            competition: "EFL Championship",
+            home: "Lincoln City",
+            away: "Wolves",
+            kickoffAt: "2026-11-28T12:30:00.000Z",
+          },
+        ];
       },
       async upsert() {},
     } as unknown as FixtureStore;
@@ -313,7 +342,6 @@ describe("syncResults lookback", () => {
     expect(received).toMatchObject({ only: ["championship"], priority: true });
     expect(received?.force).toBeUndefined();
   });
-
 });
 
 describe("dueStandardResultFixtures", () => {
@@ -321,10 +349,15 @@ describe("dueStandardResultFixtures", () => {
   const fresh = fx("2026-12-12T15:00:00Z");
   const stale = fx("2026-12-08T15:00:00Z");
   it("skips matches more than 72 hours old outside the six-hourly slot", () => {
-    expect(dueStandardResultFixtures([fresh, stale], new Date("2026-12-12T19:37:00Z"))).toEqual([fresh]);
+    expect(dueStandardResultFixtures([fresh, stale], new Date("2026-12-12T19:37:00Z"))).toEqual([
+      fresh,
+    ]);
   });
   it("includes them every six hours", () => {
-    expect(dueStandardResultFixtures([fresh, stale], new Date("2026-12-12T18:37:00Z"))).toEqual([fresh, stale]);
+    expect(dueStandardResultFixtures([fresh, stale], new Date("2026-12-12T18:37:00Z"))).toEqual([
+      fresh,
+      stale,
+    ]);
   });
   it("keeps a match exactly 72 hours old", () => {
     const edge = fx("2026-12-09T19:37:00Z");
@@ -361,7 +394,12 @@ describe("syncResults duplicate spellings", () => {
         kickoffAt: "2026-12-18T19:00:00.000Z",
       },
     ];
-    const saved: { providerRef: string; homeScore: number | null; awayScore: number | null; status: string }[] = [];
+    const saved: {
+      providerRef: string;
+      homeScore: number | null;
+      awayScore: number | null;
+      status: string;
+    }[] = [];
     const provider = {
       name: "pfie",
       async listFeedFinals() {
@@ -405,7 +443,9 @@ describe("syncResults duplicate spellings", () => {
       ["caf-cl:2026:tunis:petro-de-luanda", "finished", 4, 3],
     ]);
     // A different club at the same kick-off is never given another match's result.
-    expect(saved.some((r) => r.providerRef === "caf-cl:2026:pyramids:al-hilal-omdurman")).toBe(false);
+    expect(saved.some((r) => r.providerRef === "caf-cl:2026:pyramids:al-hilal-omdurman")).toBe(
+      false,
+    );
   });
 });
 
@@ -437,7 +477,10 @@ describe("syncResults feed-only mode", () => {
 
     expect(report.upserted).toBe(0);
     expect(report.skipped).toEqual([
-      { key: "bundesliga", reason: "no structured scoreboard feed; left for the usual results run" },
+      {
+        key: "bundesliga",
+        reason: "no structured scoreboard feed; left for the usual results run",
+      },
     ]);
   });
 });

@@ -50,7 +50,8 @@ function decide<T>(
   const stated = observations
     .map((o) => ({ value: pick(o), domain: o.domain, tier: o.tier, feed: o.feedFinal === true }))
     .filter(
-      (v): v is { value: T; domain: string; tier: Observation["tier"]; feed: boolean } => v.value !== null,
+      (v): v is { value: T; domain: string; tier: Observation["tier"]; feed: boolean } =>
+        v.value !== null,
     );
   // "Other" sources are useful for discovery and audit, but never count as verification.
   const eligible = stated.filter((v) => v.tier !== "other");
@@ -158,13 +159,18 @@ export function corroborate(input: {
       // between inferred instants is a dispute.
       const groups = new Map<string, Set<string>>();
       for (const o of inferredObs)
-        groups.set(o.kickoffUtc!, (groups.get(o.kickoffUtc!) ?? new Set()).add(publisherKey(o.domain)));
+        groups.set(
+          o.kickoffUtc!,
+          (groups.get(o.kickoffUtc!) ?? new Set()).add(publisherKey(o.domain)),
+        );
       const [value, domains] = [...groups.entries()][0]!;
       if (groups.size > 1) kickoff = { value, verdict: "disputed" };
       else {
         const confirmedByCandidate = c.observations.some(
           (o) =>
-            !domains.has(publisherKey(o.domain)) && !o.kickoffUtc && (o.kickoffCandidates ?? []).includes(value),
+            !domains.has(publisherKey(o.domain)) &&
+            !o.kickoffUtc &&
+            (o.kickoffCandidates ?? []).includes(value),
         );
         kickoff = {
           value,
@@ -245,7 +251,8 @@ export function corroborate(input: {
     // "Finished" carried over from the stored row, with no score verified in this run, must never be written
     // back: it would blank the stored score.
     if (status === "finished" && homeScore === null) publish = false;
-    if (status === "finished" && homeScore === null && reason === "ok") reason = "nothing new verified";
+    if (status === "finished" && homeScore === null && reason === "ok")
+      reason = "nothing new verified";
 
     decisions.push({
       home: c.home,

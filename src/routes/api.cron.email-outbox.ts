@@ -118,7 +118,8 @@ export const Route = createFileRoute("/api/cron/email-outbox")({
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const { sendViaResend, isEmailQuotaStop, REPLY_TO } =
           await import("@/lib/email/resend.server");
-        const { outboxEmail, UNFINISHED_SIGNUP_REASON, npiWaitlistLayout } = await import("@/lib/email/outbox");
+        const { outboxEmail, UNFINISHED_SIGNUP_REASON, npiWaitlistLayout } =
+          await import("@/lib/email/outbox");
         const db = supabaseAdmin as unknown as import("@supabase/supabase-js").SupabaseClient;
 
         const { data: batch, error } = await db.rpc("email_outbox_claim", { p_limit: BATCH });

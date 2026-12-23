@@ -39,9 +39,17 @@ const window = {
 
 describe("fixture ingestion", () => {
   it("keeps an unplayed fixture whose score fields were filled with 0-0", () => {
-    const result = validateObservations([observation({})], [source("Golden Arrows v Kruger United")], window);
+    const result = validateObservations(
+      [observation({})],
+      [source("Golden Arrows v Kruger United")],
+      window,
+    );
     expect(result.rejected).toEqual([]);
-    expect(result.accepted[0]).toMatchObject({ status: "scheduled", homeScore: null, awayScore: null });
+    expect(result.accepted[0]).toMatchObject({
+      status: "scheduled",
+      homeScore: null,
+      awayScore: null,
+    });
   });
 
   it("still rejects a real score on an unfinished match", () => {
@@ -85,7 +93,12 @@ describe("pipe standings tables", () => {
       points: 29 - 3 * i,
       quote: "",
     }));
-    const result = validateTables(rows, [{ ...source(text), domain: "espn.com", tier: "trusted" }], 2, names);
+    const result = validateTables(
+      rows,
+      [{ ...source(text), domain: "espn.com", tier: "trusted" }],
+      2,
+      names,
+    );
     expect(result.rejected).toEqual([]);
     expect(result.tables).toHaveLength(1);
   });
@@ -130,7 +143,15 @@ describe("settlement result polling", () => {
 describe("stored final scores", () => {
   it("is never blanked by a later run that verifies no score", () => {
     const accepted = validateObservations(
-      [observation({ date: "2026-12-04", time: "18:00", tz: "SAST", homeScore: null, awayScore: null })],
+      [
+        observation({
+          date: "2026-12-04",
+          time: "18:00",
+          tz: "SAST",
+          homeScore: null,
+          awayScore: null,
+        }),
+      ],
       [source("Golden Arrows v Kruger United 4 December 18:00 SAST")],
       { ...window, from: new Date("2026-12-01T00:00:00Z") },
     ).accepted;
@@ -154,11 +175,21 @@ describe("stored final scores", () => {
 });
 
 describe("result sources", () => {
-  const list = (tiers: Array<"official" | "trusted" | "other">) => tiers.map((tier, i) => ({ tier, i }));
+  const list = (tiers: Array<"official" | "trusted" | "other">) =>
+    tiers.map((tier, i) => ({ tier, i }));
 
   it("leaves room for other publishers beside the official site", () => {
     const picked = selectSources(
-      list(["official", "official", "official", "official", "official", "official", "trusted", "trusted"]),
+      list([
+        "official",
+        "official",
+        "official",
+        "official",
+        "official",
+        "official",
+        "trusted",
+        "trusted",
+      ]),
       "results",
     );
     expect(picked.map((s) => s.i)).toEqual([0, 1, 2, 3, 6, 7]);
@@ -187,15 +218,48 @@ describe("fast settlement from a scoreboard feed (owner, 12 Dec 2026)", () => {
     "2026-12-12 12:40 UTC | Neom SC 0-0 Al Taawoun | Full time (FT)",
     "2026-12-12 17:00 UTC | Lecce 0-1 Sassuolo | Full time (FT)",
   ].join("\n");
-  const feed: PfieSource = { index: 1, url: "https://site.api.espn.com/x", domain: "espn.com", tier: "trusted", text: feedText, via: "api" };
-  const page = (index: number, domain: string, tier: PfieSource["tier"], text: string): PfieSource => ({
-    index, url: `https://${domain}/r`, domain, tier, text,
+  const feed: PfieSource = {
+    index: 1,
+    url: "https://site.api.espn.com/x",
+    domain: "espn.com",
+    tier: "trusted",
+    text: feedText,
+    via: "api",
+  };
+  const page = (
+    index: number,
+    domain: string,
+    tier: PfieSource["tier"],
+    text: string,
+  ): PfieSource => ({
+    index,
+    url: `https://${domain}/r`,
+    domain,
+    tier,
+    text,
   });
   const raw = (o: Partial<RawObservation>): RawObservation => ({
-    source: 1, home: "Lecce", away: "Sassuolo", date: "2026-12-12", time: "17:00", tz: "UTC",
-    status: "finished", homeScore: 0, awayScore: 1, quote: "2026-12-12 17:00 UTC | Lecce 0-1 Sassuolo | Full time (FT)", ...o,
+    source: 1,
+    home: "Lecce",
+    away: "Sassuolo",
+    date: "2026-12-12",
+    time: "17:00",
+    tz: "UTC",
+    status: "finished",
+    homeScore: 0,
+    awayScore: 1,
+    quote: "2026-12-12 17:00 UTC | Lecce 0-1 Sassuolo | Full time (FT)",
+    ...o,
   });
-  const known = [{ providerRef: "seriea:2026:lecce:sassuolo", home: "Lecce", away: "Sassuolo", kickoffAt: "2026-12-12T17:00:00.000Z", status: "scheduled" as const }];
+  const known = [
+    {
+      providerRef: "seriea:2026:lecce:sassuolo",
+      home: "Lecce",
+      away: "Sassuolo",
+      kickoffAt: "2026-12-12T17:00:00.000Z",
+      status: "scheduled" as const,
+    },
+  ];
   const decideWith = (rawObs: RawObservation[], sources: PfieSource[]) =>
     corroborate({
       competitionKey: "seriea",
@@ -205,36 +269,87 @@ describe("fast settlement from a scoreboard feed (owner, 12 Dec 2026)", () => {
     }).decisions[0]!;
 
   it("settles a final the feed prints, with no second source", () => {
-    expect(decideWith([raw({})], [feed])).toMatchObject({ status: "finished", homeScore: 0, awayScore: 1, statusVerdict: "verified", publish: true });
+    expect(decideWith([raw({})], [feed])).toMatchObject({
+      status: "finished",
+      homeScore: 0,
+      awayScore: 1,
+      statusVerdict: "verified",
+      publish: true,
+    });
   });
 
   it("does not trust the model's reading of the feed: a swapped score is not a feed final", () => {
-    const accepted = validateObservations([raw({ homeScore: 1, awayScore: 0, quote: "Lecce 0-1 Sassuolo" })], [feed], win).accepted;
+    const accepted = validateObservations(
+      [raw({ homeScore: 1, awayScore: 0, quote: "Lecce 0-1 Sassuolo" })],
+      [feed],
+      win,
+    ).accepted;
     expect(accepted.every((o) => !o.feedFinal)).toBe(true);
   });
 
   it("is a dispute when a trusted publisher prints a different score", () => {
-    const bbc = page(2, "bbc.com", "trusted", "Lecce 1-1 Sassuolo full time Serie A 12 December 2026 17:00 UTC");
-    const d = decideWith([raw({}), raw({ source: 2, homeScore: 1, awayScore: 1, quote: "Lecce 1-1 Sassuolo full time" })], [feed, bbc]);
+    const bbc = page(
+      2,
+      "bbc.com",
+      "trusted",
+      "Lecce 1-1 Sassuolo full time Serie A 12 December 2026 17:00 UTC",
+    );
+    const d = decideWith(
+      [
+        raw({}),
+        raw({ source: 2, homeScore: 1, awayScore: 1, quote: "Lecce 1-1 Sassuolo full time" }),
+      ],
+      [feed, bbc],
+    );
     expect(d).toMatchObject({ status: "scheduled", statusVerdict: "disputed", homeScore: null });
   });
 
   it("gives way to the official site", () => {
-    const official = page(2, "legaseriea.it", "official", "Lecce 1-1 Sassuolo full time Serie A 12 December 2026 17:00 UTC");
-    const d = decideWith([raw({}), raw({ source: 2, homeScore: 1, awayScore: 1, quote: "Lecce 1-1 Sassuolo full time" })], [feed, official]);
+    const official = page(
+      2,
+      "legaseriea.it",
+      "official",
+      "Lecce 1-1 Sassuolo full time Serie A 12 December 2026 17:00 UTC",
+    );
+    const d = decideWith(
+      [
+        raw({}),
+        raw({ source: 2, homeScore: 1, awayScore: 1, quote: "Lecce 1-1 Sassuolo full time" }),
+      ],
+      [feed, official],
+    );
     expect(d).toMatchObject({ status: "finished", homeScore: 1, awayScore: 1 });
   });
 
   it("does not let an ordinary single trusted page settle", () => {
-    const sky = page(1, "skysports.com", "trusted", "Lecce 0-1 Sassuolo full time Serie A 12 December 2026 17:00 UTC");
+    const sky = page(
+      1,
+      "skysports.com",
+      "trusted",
+      "Lecce 0-1 Sassuolo full time Serie A 12 December 2026 17:00 UTC",
+    );
     const d = decideWith([raw({ quote: "Lecce 0-1 Sassuolo full time" })], [sky]);
     expect(d).toMatchObject({ statusVerdict: "single_source", status: "scheduled" });
   });
 
   it("is a dispute when another source reports the match postponed", () => {
-    const sky = page(2, "skysports.com", "trusted", "Lecce v Sassuolo postponed Serie A 12 December 2026 17:00 UTC");
+    const sky = page(
+      2,
+      "skysports.com",
+      "trusted",
+      "Lecce v Sassuolo postponed Serie A 12 December 2026 17:00 UTC",
+    );
     const d = decideWith(
-      [raw({}), raw({ source: 2, status: "postponed", homeScore: null, awayScore: null, quote: "Lecce v Sassuolo postponed" })],
+      [
+        raw({}),
+        raw({
+          source: 2,
+          status: "postponed",
+          homeScore: null,
+          awayScore: null,
+          quote: "Lecce v Sassuolo postponed",
+        }),
+      ],
       [feed, sky],
     );
     expect(d).toMatchObject({ statusVerdict: "disputed", status: "scheduled", homeScore: null });
@@ -242,7 +357,16 @@ describe("fast settlement from a scoreboard feed (owner, 12 Dec 2026)", () => {
 
   it("matches the feed's club names to stored ones (Neom SC / NEOM)", () => {
     const accepted = validateObservations(
-      [raw({ home: "NEOM", away: "Al Taawoun", homeScore: 0, awayScore: 0, time: "12:40", quote: "2026-12-12 12:40 UTC | Neom SC 0-0 Al Taawoun | Full time (FT)" })],
+      [
+        raw({
+          home: "NEOM",
+          away: "Al Taawoun",
+          homeScore: 0,
+          awayScore: 0,
+          time: "12:40",
+          quote: "2026-12-12 12:40 UTC | Neom SC 0-0 Al Taawoun | Full time (FT)",
+        }),
+      ],
       [feed],
       win,
     ).accepted;
@@ -254,11 +378,28 @@ describe("Banyana v Uzbekistan from the women's feed", () => {
   it("settles the stored fixture (Banyana Banyana®) from the feed final alone", () => {
     const now = new Date("2026-12-12T19:30:00Z");
     const feed: PfieSource = {
-      index: 1, url: "https://site.api.espn.com/x", domain: "espn.com", tier: "trusted", via: "api",
+      index: 1,
+      url: "https://site.api.espn.com/x",
+      domain: "espn.com",
+      tier: "trusted",
+      via: "api",
       text: "# ESPN scoreboard. Kick-off times are UTC.\nKick-off | Match | Status\n2026-12-05 17:00 UTC | Banyana Banyana 3-0 Uzbekistan | Full time (FT)",
     };
     const accepted = validateObservations(
-      [{ source: 1, home: "Banyana Banyana", away: "Uzbekistan", date: "2026-12-05", time: "17:00", tz: "UTC", status: "finished", homeScore: 3, awayScore: 0, quote: "2026-12-05 17:00 UTC | Banyana Banyana 3-0 Uzbekistan | Full time (FT)" }],
+      [
+        {
+          source: 1,
+          home: "Banyana Banyana",
+          away: "Uzbekistan",
+          date: "2026-12-05",
+          time: "17:00",
+          tz: "UTC",
+          status: "finished",
+          homeScore: 3,
+          awayScore: 0,
+          quote: "2026-12-05 17:00 UTC | Banyana Banyana 3-0 Uzbekistan | Full time (FT)",
+        },
+      ],
       [feed],
       { from: new Date("2026-12-01T00:00:00Z"), to: now, now },
     ).accepted;
@@ -266,8 +407,22 @@ describe("Banyana v Uzbekistan from the women's feed", () => {
       competitionKey: "bafana-friendlies",
       season: 2026,
       observations: accepted,
-      known: [{ providerRef: "bafana-friendlies:2026:banyana-banyana:uzbekistan", home: "Banyana Banyana®", away: "Uzbekistan", kickoffAt: "2026-12-05T17:00:00.000Z", status: "scheduled" }],
+      known: [
+        {
+          providerRef: "bafana-friendlies:2026:banyana-banyana:uzbekistan",
+          home: "Banyana Banyana®",
+          away: "Uzbekistan",
+          kickoffAt: "2026-12-05T17:00:00.000Z",
+          status: "scheduled",
+        },
+      ],
     }).decisions[0]!;
-    expect(d).toMatchObject({ providerRef: "bafana-friendlies:2026:banyana-banyana:uzbekistan", status: "finished", homeScore: 3, awayScore: 0, publish: true });
+    expect(d).toMatchObject({
+      providerRef: "bafana-friendlies:2026:banyana-banyana:uzbekistan",
+      status: "finished",
+      homeScore: 3,
+      awayScore: 0,
+      publish: true,
+    });
   });
 });

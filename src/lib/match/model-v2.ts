@@ -169,7 +169,8 @@ export interface MatchModelV2 {
     teamNews: ExtractedTeamNews[];
     tactics: ExtractedTactics | null;
     headToHead: { played: number; homeWins: number; draws: number; awayWins: number };
-    consensus: (ConsensusSignal & { percentages: { home: number; draw: number; away: number } }) | null;
+    consensus:
+      (ConsensusSignal & { percentages: { home: number; draw: number; away: number } }) | null;
     puntPicks: PuntPicksSignal | null;
     market: { home: number; draw: number; away: number } | null;
     sourceCount: number;
@@ -188,7 +189,13 @@ function dedupeHistory(rows: MatchResultRow[], kickoff: number): MatchResultRow[
   return rows
     .filter((row) => {
       const at = Date.parse(row.kickoff_at);
-      if (row.home_score === null || row.away_score === null || !Number.isFinite(at) || at >= kickoff) return false;
+      if (
+        row.home_score === null ||
+        row.away_score === null ||
+        !Number.isFinite(at) ||
+        at >= kickoff
+      )
+        return false;
       const key = [norm(row.home), norm(row.away), row.kickoff_at.slice(0, 10)].join("|");
       if (seen.has(key)) return false;
       seen.add(key);
@@ -211,7 +218,9 @@ function teamSummary(
   strength: ReturnType<typeof leagueStrength>,
 ): TeamModelSummary {
   const key = norm(team);
-  const matches = rows.filter((row) => norm(row.home) === key || norm(row.away) === key).slice(0, MAX_HISTORY);
+  const matches = rows
+    .filter((row) => norm(row.home) === key || norm(row.away) === key)
+    .slice(0, MAX_HISTORY);
   let weightTotal = 0;
   let goalsFor = 0;
   let goalsAgainst = 0;
@@ -222,9 +231,8 @@ function teamSummary(
     const conceded = (isHome ? row.away_score : row.home_score) as number;
     const opponent = isHome ? row.away : row.home;
     const opponentPpg = strength.byTeam.get(norm(opponent));
-    const opponentIndex = opponentPpg !== undefined && strength.averagePpg > 0
-      ? opponentPpg / strength.averagePpg
-      : 1;
+    const opponentIndex =
+      opponentPpg !== undefined && strength.averagePpg > 0 ? opponentPpg / strength.averagePpg : 1;
     const scoredAdjustment = clamp(1 + (opponentIndex - 1) * 0.08, 0.9, 1.1);
     const concededAdjustment = clamp(1 - (opponentIndex - 1) * 0.08, 0.9, 1.1);
     const weight = Math.pow(0.9, index);
@@ -239,9 +247,8 @@ function teamSummary(
     goalsFor: weightTotal ? round(goalsFor / weightTotal, 2) : 0,
     goalsAgainst: weightTotal ? round(goalsAgainst / weightTotal, 2) : 0,
     form: form.join(""),
-    strengthIndex: ppg !== undefined && strength.averagePpg > 0
-      ? round(ppg / strength.averagePpg, 2)
-      : null,
+    strengthIndex:
+      ppg !== undefined && strength.averagePpg > 0 ? round(ppg / strength.averagePpg, 2) : null,
     latestResultAt: matches[0]?.kickoff_at ?? null,
   };
 }
@@ -258,9 +265,12 @@ function probabilities(homeGoals: number, awayGoals: number) {
   const home = poisson(homeGoals);
   const away = poisson(awayGoals);
   const result = { home: 0, draw: 0, away: 0 };
-  home.forEach((homeP, homeScore) => away.forEach((awayP, awayScore) => {
-    result[homeScore > awayScore ? "home" : homeScore < awayScore ? "away" : "draw"] += homeP * awayP;
-  }));
+  home.forEach((homeP, homeScore) =>
+    away.forEach((awayP, awayScore) => {
+      result[homeScore > awayScore ? "home" : homeScore < awayScore ? "away" : "draw"] +=
+        homeP * awayP;
+    }),
+  );
   const total = result.home + result.draw + result.away;
   return {
     home: result.home / total,
@@ -272,11 +282,16 @@ function probabilities(homeGoals: number, awayGoals: number) {
 function h2hSummary(rows: MatchResultRow[], home: string, away: string) {
   const h = norm(home);
   const a = norm(away);
-  const meetings = rows.filter((row) =>
-    (norm(row.home) === h && norm(row.away) === a) ||
-    (norm(row.home) === a && norm(row.away) === h),
-  ).slice(0, 5);
-  let homeWins = 0, draws = 0, awayWins = 0;
+  const meetings = rows
+    .filter(
+      (row) =>
+        (norm(row.home) === h && norm(row.away) === a) ||
+        (norm(row.home) === a && norm(row.away) === h),
+    )
+    .slice(0, 5);
+  let homeWins = 0,
+    draws = 0,
+    awayWins = 0;
   for (const row of meetings) {
     const homeScore = row.home_score as number;
     const awayScore = row.away_score as number;
@@ -291,9 +306,11 @@ function h2hSummary(rows: MatchResultRow[], home: string, away: string) {
 }
 
 function marketDistribution(quotes: OddsProviderQuote[]) {
-  const bySelection = new Map(quotes
-    .filter((quote) => quote.providerKey === "polymarket" && quote.marketType === "match_result")
-    .map((quote) => [quote.selectionKey, quote.impliedProbability]));
+  const bySelection = new Map(
+    quotes
+      .filter((quote) => quote.providerKey === "polymarket" && quote.marketType === "match_result")
+      .map((quote) => [quote.selectionKey, quote.impliedProbability]),
+  );
   const home = bySelection.get("home");
   const draw = bySelection.get("draw");
   const away = bySelection.get("away");
@@ -318,14 +335,22 @@ function consensusDistribution(signal: ConsensusSignal | null) {
 }
 
 function injuryPenalty(injuries: ExtractedInjury[], side: MatchSide): number {
-  return Math.min(0.35, injuries
-    .filter((injury) => injury.team === side && injury.status !== "available")
-    .reduce((sum, injury) => {
-      const roleWeight = injury.role === "key_starter" ? 0.12
-        : injury.role === "starter" ? 0.07
-          : injury.role === "rotation" ? 0.025 : 0;
-      return sum + roleWeight * (injury.status === "doubtful" ? 0.5 : 1);
-    }, 0));
+  return Math.min(
+    0.35,
+    injuries
+      .filter((injury) => injury.team === side && injury.status !== "available")
+      .reduce((sum, injury) => {
+        const roleWeight =
+          injury.role === "key_starter"
+            ? 0.12
+            : injury.role === "starter"
+              ? 0.07
+              : injury.role === "rotation"
+                ? 0.025
+                : 0;
+        return sum + roleWeight * (injury.status === "doubtful" ? 0.5 : 1);
+      }, 0),
+  );
 }
 
 function coverageScore(input: {
@@ -339,23 +364,63 @@ function coverageScore(input: {
   puntPicksAvailable: boolean;
   market: ReturnType<typeof marketDistribution>;
 }) {
-  const historical = Math.min(input.home.played, input.away.played, MAX_HISTORY) / MAX_HISTORY * 100;
-  const opponentStrength = input.home.strengthIndex !== null && input.away.strengthIndex !== null ? 100 : 0;
-  const xg = input.xg && (input.xg.homeSample ?? 0) >= 3 && (input.xg.awaySample ?? 0) >= 3 ? 100 : 0;
+  const historical =
+    (Math.min(input.home.played, input.away.played, MAX_HISTORY) / MAX_HISTORY) * 100;
+  const opponentStrength =
+    input.home.strengthIndex !== null && input.away.strengthIndex !== null ? 100 : 0;
+  const xg =
+    input.xg && (input.xg.homeSample ?? 0) >= 3 && (input.xg.awaySample ?? 0) >= 3 ? 100 : 0;
   const performance = input.performance && input.performance.sampleSize >= 3 ? 100 : 0;
   const teamNews = input.research && input.research.teamNews.length > 0 ? 100 : 0;
   const lineups = input.research?.lineups.length
-    ? input.research.lineups.length >= 2 && input.research.lineups.every((lineup) => lineup.status === "confirmed") ? 100 : 60
+    ? input.research.lineups.length >= 2 &&
+      input.research.lineups.every((lineup) => lineup.status === "confirmed")
+      ? 100
+      : 60
     : 0;
-  const headToHead = Math.min(input.h2hPlayed, 5) / 5 * 100;
-  const consensus = Math.min(input.consensusCount, 30) / 30 * 100;
+  const headToHead = (Math.min(input.h2hPlayed, 5) / 5) * 100;
+  const consensus = (Math.min(input.consensusCount, 30) / 30) * 100;
   const puntPicks = input.puntPicksAvailable ? 100 : 0;
   const market = input.market ? 100 : 0;
-  const tactics = input.research?.tactics && (input.research.tactics.homeStyle || input.research.tactics.awayStyle) ? 100 : 0;
-  const weights = { historical: 16, opponentStrength: 8, xg: 13, performance: 8, teamNews: 13, lineups: 8, headToHead: 5, consensus: 8, puntPicks: 8, market: 8, tactics: 5 };
-  const parts = { historical, opponentStrength, xg, performance, teamNews, lineups, headToHead, consensus, puntPicks, market, tactics };
-  const total = Object.entries(parts).reduce((sum, [key, value]) => sum + value * weights[key as keyof typeof weights] / 100, 0);
-  return { ...Object.fromEntries(Object.entries(parts).map(([key, value]) => [key, Math.round(value)])), total: Math.round(total) } as MatchModelCoverage;
+  const tactics =
+    input.research?.tactics &&
+    (input.research.tactics.homeStyle || input.research.tactics.awayStyle)
+      ? 100
+      : 0;
+  const weights = {
+    historical: 16,
+    opponentStrength: 8,
+    xg: 13,
+    performance: 8,
+    teamNews: 13,
+    lineups: 8,
+    headToHead: 5,
+    consensus: 8,
+    puntPicks: 8,
+    market: 8,
+    tactics: 5,
+  };
+  const parts = {
+    historical,
+    opponentStrength,
+    xg,
+    performance,
+    teamNews,
+    lineups,
+    headToHead,
+    consensus,
+    puntPicks,
+    market,
+    tactics,
+  };
+  const total = Object.entries(parts).reduce(
+    (sum, [key, value]) => sum + (value * weights[key as keyof typeof weights]) / 100,
+    0,
+  );
+  return {
+    ...Object.fromEntries(Object.entries(parts).map(([key, value]) => [key, Math.round(value)])),
+    total: Math.round(total),
+  } as MatchModelCoverage;
 }
 
 export function buildMatchModel(input: MatchModelInput): MatchModelV2 | null {
@@ -363,8 +428,14 @@ export function buildMatchModel(input: MatchModelInput): MatchModelV2 | null {
   if (!Number.isFinite(kickoff)) return null;
   const history = dedupeHistory(input.history, kickoff);
   const strength = leagueStrength(input.standings);
-  const homeRows = history.filter((row) => norm(row.home) === norm(input.fixture.home) || norm(row.away) === norm(input.fixture.home));
-  const awayRows = history.filter((row) => norm(row.home) === norm(input.fixture.away) || norm(row.away) === norm(input.fixture.away));
+  const homeRows = history.filter(
+    (row) =>
+      norm(row.home) === norm(input.fixture.home) || norm(row.away) === norm(input.fixture.home),
+  );
+  const awayRows = history.filter(
+    (row) =>
+      norm(row.home) === norm(input.fixture.away) || norm(row.away) === norm(input.fixture.away),
+  );
   const home = teamSummary(homeRows, input.fixture.home, strength);
   const away = teamSummary(awayRows, input.fixture.away, strength);
   if (home.played < MATCH_MODEL_MIN_RESULTS || away.played < MATCH_MODEL_MIN_RESULTS) return null;
@@ -375,24 +446,36 @@ export function buildMatchModel(input: MatchModelInput): MatchModelV2 | null {
   const h2h = h2hSummary(history, input.fixture.home, input.fixture.away);
   const consensus = consensusDistribution(input.consensus);
   const market = marketDistribution(input.polymarketQuotes);
-  const xgHomeAvailable = xg && xg.homeFor !== null && xg.awayAgainst !== null && (xg.homeSample ?? 0) >= 3;
-  const xgAwayAvailable = xg && xg.awayFor !== null && xg.homeAgainst !== null && (xg.awaySample ?? 0) >= 3;
+  const xgHomeAvailable =
+    xg && xg.homeFor !== null && xg.awayAgainst !== null && (xg.homeSample ?? 0) >= 3;
+  const xgAwayAvailable =
+    xg && xg.awayFor !== null && xg.homeAgainst !== null && (xg.awaySample ?? 0) >= 3;
 
   let expectedHome = (home.goalsFor + away.goalsAgainst) / 2;
   let expectedAway = (away.goalsFor + home.goalsAgainst) / 2;
   if (xgHomeAvailable && xg) {
-    expectedHome = expectedHome * 0.4 + ((xg.homeFor as number) + (xg.awayAgainst as number)) / 2 * 0.6;
+    expectedHome =
+      expectedHome * 0.4 + (((xg.homeFor as number) + (xg.awayAgainst as number)) / 2) * 0.6;
   }
   if (xgAwayAvailable && xg) {
-    expectedAway = expectedAway * 0.4 + ((xg.awayFor as number) + (xg.homeAgainst as number)) / 2 * 0.6;
+    expectedAway =
+      expectedAway * 0.4 + (((xg.awayFor as number) + (xg.homeAgainst as number)) / 2) * 0.6;
   }
   if (performance && performance.sampleSize >= 3) {
-    const homeShotsOnTarget = ((performance.home.shotsOnTargetFor ?? 4) + (performance.away.shotsOnTargetAgainst ?? 4)) / 2;
-    const awayShotsOnTarget = ((performance.away.shotsOnTargetFor ?? 4) + (performance.home.shotsOnTargetAgainst ?? 4)) / 2;
-    const homeBigChances = ((performance.home.bigChancesFor ?? 1) + (performance.away.bigChancesAgainst ?? 1)) / 2;
-    const awayBigChances = ((performance.away.bigChancesFor ?? 1) + (performance.home.bigChancesAgainst ?? 1)) / 2;
-    expectedHome += clamp((homeShotsOnTarget - 4) * 0.025, -0.15, 0.15) + clamp((homeBigChances - 1) * 0.06, -0.12, 0.12);
-    expectedAway += clamp((awayShotsOnTarget - 4) * 0.025, -0.15, 0.15) + clamp((awayBigChances - 1) * 0.06, -0.12, 0.12);
+    const homeShotsOnTarget =
+      ((performance.home.shotsOnTargetFor ?? 4) + (performance.away.shotsOnTargetAgainst ?? 4)) / 2;
+    const awayShotsOnTarget =
+      ((performance.away.shotsOnTargetFor ?? 4) + (performance.home.shotsOnTargetAgainst ?? 4)) / 2;
+    const homeBigChances =
+      ((performance.home.bigChancesFor ?? 1) + (performance.away.bigChancesAgainst ?? 1)) / 2;
+    const awayBigChances =
+      ((performance.away.bigChancesFor ?? 1) + (performance.home.bigChancesAgainst ?? 1)) / 2;
+    expectedHome +=
+      clamp((homeShotsOnTarget - 4) * 0.025, -0.15, 0.15) +
+      clamp((homeBigChances - 1) * 0.06, -0.12, 0.12);
+    expectedAway +=
+      clamp((awayShotsOnTarget - 4) * 0.025, -0.15, 0.15) +
+      clamp((awayBigChances - 1) * 0.06, -0.12, 0.12);
   }
 
   const homeStrength = home.strengthIndex ?? 1;
@@ -447,9 +530,11 @@ export function buildMatchModel(input: MatchModelInput): MatchModelV2 | null {
     draw: round(probs.draw / total, 4),
     away: round(probs.away / total, 4),
   };
-  const ranked = (Object.entries(probs) as [Exclude<MatchRead, "even">, number][]).sort((a, b) => b[1] - a[1]);
+  const ranked = (Object.entries(probs) as [Exclude<MatchRead, "even">, number][]).sort(
+    (a, b) => b[1] - a[1],
+  );
   const gap = (ranked[0]?.[1] ?? 0) - (ranked[1]?.[1] ?? 0);
-  const read: MatchRead = gap < EVEN_GAP ? "even" : ranked[0]?.[0] ?? "even";
+  const read: MatchRead = gap < EVEN_GAP ? "even" : (ranked[0]?.[0] ?? "even");
   const sourceMap = new Map<string, { title: string; url: string; domain: string }>();
   for (const source of [...(research?.sources ?? []), ...(input.puntPicks?.sources ?? [])]) {
     sourceMap.set(source.url, source);
@@ -473,8 +558,10 @@ export function buildMatchModel(input: MatchModelInput): MatchModelV2 | null {
     home.latestResultAt ? Date.parse(home.latestResultAt) : 0,
     away.latestResultAt ? Date.parse(away.latestResultAt) : 0,
   );
-  if (oldestRecent && now.getTime() - oldestRecent > 60 * 86_400_000) confidence = Math.round(confidence * 0.8);
-  if (research?.researchedAt && now.getTime() - Date.parse(research.researchedAt) > 36 * 3_600_000) confidence = Math.round(confidence * 0.85);
+  if (oldestRecent && now.getTime() - oldestRecent > 60 * 86_400_000)
+    confidence = Math.round(confidence * 0.8);
+  if (research?.researchedAt && now.getTime() - Date.parse(research.researchedAt) > 36 * 3_600_000)
+    confidence = Math.round(confidence * 0.85);
 
   return {
     version: MATCH_MODEL_VERSION,

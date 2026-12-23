@@ -47,7 +47,11 @@ function AuthCallback() {
           const { data: existing, error: existingError } = await supabase.auth.getSession();
           if (existingError) throw existingError;
           if (!existing.session) {
-            await navigate({ to: "/join", search: { next: returnTo, ...(referral ? { ref: referral } : {}) }, replace: true });
+            await navigate({
+              to: "/join",
+              search: { next: returnTo, ...(referral ? { ref: referral } : {}) },
+              replace: true,
+            });
             return;
           }
         } else {
@@ -80,7 +84,11 @@ function AuthCallback() {
         if (profile) {
           await navigate({ to: returnTo as never, replace: true });
         } else {
-          await navigate({ to: "/join", search: { next: returnTo, ...(referral ? { ref: referral } : {}) }, replace: true });
+          await navigate({
+            to: "/join",
+            search: { next: returnTo, ...(referral ? { ref: referral } : {}) },
+            replace: true,
+          });
         }
       } catch (callbackError) {
         console.error("[Puntr] Google OAuth callback failed", callbackError);

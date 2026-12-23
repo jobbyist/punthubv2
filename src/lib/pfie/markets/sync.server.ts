@@ -38,7 +38,9 @@ function selectedCompetition(value: string, selected: readonly string[]): boolea
 }
 
 function asRows(value: unknown): LooseRow[] {
-  return Array.isArray(value) ? value.filter((item): item is LooseRow => !!item && typeof item === "object") : [];
+  return Array.isArray(value)
+    ? value.filter((item): item is LooseRow => !!item && typeof item === "object")
+    : [];
 }
 
 function nullableNumber(value: unknown): number | null {
@@ -50,10 +52,13 @@ function nullableNumber(value: unknown): number | null {
 async function providerGate(): Promise<{ enabled: boolean; reason?: string }> {
   const { data, error } = await db
     .from("pfie_market_providers")
-    .select("enabled,data_rights_status,collection_approved,storage_approved,display_approved,attribution_approved,retention_approved,redistribution_approved,rights_evidence_url,rights_reviewed_at,rights_reviewed_by")
+    .select(
+      "enabled,data_rights_status,collection_approved,storage_approved,display_approved,attribution_approved,retention_approved,redistribution_approved,rights_evidence_url,rights_reviewed_at,rights_reviewed_by",
+    )
     .eq("provider_key", "polymarket")
     .maybeSingle();
-  if (error) return { enabled: false, reason: "provider_registry_unavailable_or_migration_not_applied" };
+  if (error)
+    return { enabled: false, reason: "provider_registry_unavailable_or_migration_not_applied" };
   const row = data as LooseRow | null;
   if (!row) return { enabled: false, reason: "provider_registry_entry_missing" };
   const approved =
@@ -78,27 +83,38 @@ async function startRun(kind: SyncKind): Promise<string> {
     .insert({ provider_key: "polymarket", run_kind: kind, status: "running" })
     .select("id")
     .single();
-  if (error || !data) throw new Error(`Unable to create Polymarket sync run: ${error?.message ?? "no row returned"}`);
+  if (error || !data)
+    throw new Error(`Unable to create Polymarket sync run: ${error?.message ?? "no row returned"}`);
   return String((data as LooseRow)["id"]);
 }
 
 async function finishRun(
   id: string,
   status: "succeeded" | "partial" | "failed",
-  counts: { events?: number; markets?: number; outcomes?: number; observations?: number; rejected?: number; requests?: number },
+  counts: {
+    events?: number;
+    markets?: number;
+    outcomes?: number;
+    observations?: number;
+    rejected?: number;
+    requests?: number;
+  },
   errors: string[] = [],
 ): Promise<void> {
-  const { error } = await db.from("pfie_market_sync_runs").update({
-    status,
-    finished_at: new Date().toISOString(),
-    events_discovered: counts.events ?? 0,
-    markets_discovered: counts.markets ?? 0,
-    outcomes_observed: counts.outcomes ?? 0,
-    observations_written: counts.observations ?? 0,
-    observations_rejected: counts.rejected ?? 0,
-    request_count: counts.requests ?? 0,
-    errors: errors.slice(0, 30).map((item) => item.slice(0, 500)),
-  }).eq("id", id);
+  const { error } = await db
+    .from("pfie_market_sync_runs")
+    .update({
+      status,
+      finished_at: new Date().toISOString(),
+      events_discovered: counts.events ?? 0,
+      markets_discovered: counts.markets ?? 0,
+      outcomes_observed: counts.outcomes ?? 0,
+      observations_written: counts.observations ?? 0,
+      observations_rejected: counts.rejected ?? 0,
+      request_count: counts.requests ?? 0,
+      errors: errors.slice(0, 30).map((item) => item.slice(0, 500)),
+    })
+    .eq("id", id);
   if (error) throw new Error(`Unable to finish Polymarket sync run: ${error.message}`);
 }
 
@@ -117,36 +133,57 @@ async function loadFixtures(selected?: readonly string[]): Promise<PolymarketFix
     .order("kickoff_at", { ascending: true })
     .limit(targeted ? 1000 : 500);
   if (error) throw new Error("Unable to load PFIE fixture candidates: " + error.message);
-  return asRows(data).map((row) => ({
-    id: String(row["id"]), sport: String(row["sport"]), competition: String(row["competition"]),
-    home: String(row["home"]), away: String(row["away"]), kickoffAt: String(row["kickoff_at"]),
-  })).filter((fixture) => !selected?.length || selectedCompetition(fixture.competition, selected));
+  return asRows(data)
+    .map((row) => ({
+      id: String(row["id"]),
+      sport: String(row["sport"]),
+      competition: String(row["competition"]),
+      home: String(row["home"]),
+      away: String(row["away"]),
+      kickoffAt: String(row["kickoff_at"]),
+    }))
+    .filter((fixture) => !selected?.length || selectedCompetition(fixture.competition, selected));
 }
 
-function eventMetadata(event: { title: string; startsAt: string | null; slug: string | null }): LooseRow {
+function eventMetadata(event: {
+  title: string;
+  startsAt: string | null;
+  slug: string | null;
+}): LooseRow {
   return { title: event.title.slice(0, 500), starts_at: event.startsAt, slug: event.slug };
 }
 
-async function persistMarkets(eventId: string, markets: readonly PolymarketMarketRecord[]): Promise<number> {
+async function persistMarkets(
+  eventId: string,
+  markets: readonly PolymarketMarketRecord[],
+): Promise<number> {
   let outcomeCount = 0;
   for (const market of markets) {
-    const { data, error } = await db.from("pfie_markets").upsert({
-      event_id: eventId,
-      provider_market_id: market.providerMarketId,
-      condition_id: market.conditionId,
-      slug: market.slug,
-      question: market.question.slice(0, 1000),
-      market_type: market.marketType,
-      selection_key: market.selectionKey,
-      market_version: market.marketVersion,
-      status: market.status,
-      accepting_orders: market.acceptingOrders,
-      enable_order_book: market.enableOrderBook,
-      volume_24h: market.volume24h,
-      liquidity: market.liquidity,
-      metadata: {},
-    }, { onConflict: "event_id,provider_market_id" }).select("id").single();
-    if (error || !data) throw new Error(`Market upsert failed: ${error?.message ?? market.providerMarketId}`);
+    const { data, error } = await db
+      .from("pfie_markets")
+      .upsert(
+        {
+          event_id: eventId,
+          provider_market_id: market.providerMarketId,
+          condition_id: market.conditionId,
+          slug: market.slug,
+          question: market.question.slice(0, 1000),
+          market_type: market.marketType,
+          selection_key: market.selectionKey,
+          market_version: market.marketVersion,
+          status: market.status,
+          accepting_orders: market.acceptingOrders,
+          enable_order_book: market.enableOrderBook,
+          volume_24h: market.volume24h,
+          liquidity: market.liquidity,
+          metadata: {},
+        },
+        { onConflict: "event_id,provider_market_id" },
+      )
+      .select("id")
+      .single();
+    if (error || !data)
+      throw new Error(`Market upsert failed: ${error?.message ?? market.providerMarketId}`);
     const marketId = String((data as LooseRow)["id"]);
     const outcomes = market.outcomes.map((outcome) => ({
       market_id: marketId,
@@ -165,14 +202,24 @@ async function persistMarkets(eventId: string, markets: readonly PolymarketMarke
   return outcomeCount;
 }
 
-async function runDiscovery(selected?: readonly string[]): Promise<{ fixtures: number; fixtureIds: string[]; events: number; markets: number; outcomes: number; requests: number; errors: string[] }> {
+async function runDiscovery(selected?: readonly string[]): Promise<{
+  fixtures: number;
+  fixtureIds: string[];
+  events: number;
+  markets: number;
+  outcomes: number;
+  requests: number;
+  errors: string[];
+}> {
   const targeted = Boolean(selected?.length);
   const fixtures = await loadFixtures(selected);
   const events = await discoverGammaEvents({
     from: new Date(Date.now() - (targeted ? 0 : 3 * 60 * 60 * 1000)),
     to: new Date(Date.now() + (targeted ? 14 : 21) * 86_400_000),
     maxPages: targeted ? 5 : 3,
-    seriesIds: selected?.map((name) => TARGETED_SERIES_IDS[name]).filter((id): id is string => Boolean(id)),
+    seriesIds: selected
+      ?.map((name) => TARGETED_SERIES_IDS[name])
+      .filter((id): id is string => Boolean(id)),
   });
   let matchedEvents = 0;
   let marketCount = 0;
@@ -183,12 +230,12 @@ async function runDiscovery(selected?: readonly string[]): Promise<{ fixtures: n
     return match ? [{ event, match }] : [];
   });
   // Over/under 2.5 and both teams to score. A failure here must not cost the match results.
-  const more = await fetchMoreMarkets(matched.flatMap(({ event }) => (event.slug ? [event.slug] : []))).catch(
-    (error: unknown) => {
-      errors.push("goal markets: " + (error instanceof Error ? error.message : "unavailable"));
-      return new Map<string, never>();
-    },
-  );
+  const more = await fetchMoreMarkets(
+    matched.flatMap(({ event }) => (event.slug ? [event.slug] : [])),
+  ).catch((error: unknown) => {
+    errors.push("goal markets: " + (error instanceof Error ? error.message : "unavailable"));
+    return new Map<string, never>();
+  });
   for (const { event, match } of matched) {
     const extra = event.slug ? more.get(event.slug) : undefined;
     const markets = [
@@ -196,21 +243,28 @@ async function runDiscovery(selected?: readonly string[]): Promise<{ fixtures: n
       ...(extra ? parseGammaMarkets(extra, match.fixture) : []),
     ].filter((m) => m.marketType !== "total_goals" || m.selectionKey === "over_2_5");
     if (!markets.length) continue;
-    const { data, error } = await db.from("pfie_market_events").upsert({
-      provider_key: "polymarket",
-      provider_event_id: event.id,
-      slug: event.slug,
-      event_name: event.title.slice(0, 500),
-      competition_key: match.competitionKey,
-      fixture_id: match.fixture.id,
-      starts_at: event.startsAt ?? match.fixture.kickoffAt,
-      is_active: event.active,
-      is_closed: event.closed,
-      is_archived: event.archived,
-      source_updated_at: event.updatedAt,
-      last_seen_at: new Date().toISOString(),
-      metadata: eventMetadata(event),
-    }, { onConflict: "provider_key,provider_event_id" }).select("id").single();
+    const { data, error } = await db
+      .from("pfie_market_events")
+      .upsert(
+        {
+          provider_key: "polymarket",
+          provider_event_id: event.id,
+          slug: event.slug,
+          event_name: event.title.slice(0, 500),
+          competition_key: match.competitionKey,
+          fixture_id: match.fixture.id,
+          starts_at: event.startsAt ?? match.fixture.kickoffAt,
+          is_active: event.active,
+          is_closed: event.closed,
+          is_archived: event.archived,
+          source_updated_at: event.updatedAt,
+          last_seen_at: new Date().toISOString(),
+          metadata: eventMetadata(event),
+        },
+        { onConflict: "provider_key,provider_event_id" },
+      )
+      .select("id")
+      .single();
     if (error || !data) {
       errors.push(`event ${event.id}: ${error?.message ?? "upsert returned no row"}`);
       continue;
@@ -223,33 +277,62 @@ async function runDiscovery(selected?: readonly string[]): Promise<{ fixtures: n
       errors.push(error instanceof Error ? error.message : "market_persist_failed");
     }
   }
-  return { fixtures: fixtures.length, fixtureIds: fixtures.map((fixture) => fixture.id), events: matchedEvents, markets: marketCount, outcomes: outcomeCount, requests: Math.max(1, Math.ceil(events.length / 200)), errors };
+  return {
+    fixtures: fixtures.length,
+    fixtureIds: fixtures.map((fixture) => fixture.id),
+    events: matchedEvents,
+    markets: marketCount,
+    outcomes: outcomeCount,
+    requests: Math.max(1, Math.ceil(events.length / 200)),
+    errors,
+  };
 }
 
-async function runOrderbooks(fixtureIds?: readonly string[]): Promise<{ outcomes: number; observations: number; requests: number; rejected: number; errors: string[] }> {
+async function runOrderbooks(fixtureIds?: readonly string[]): Promise<{
+  outcomes: number;
+  observations: number;
+  requests: number;
+  rejected: number;
+  errors: string[];
+}> {
   let eventIds: string[] | null = null;
   if (fixtureIds) {
-    if (!fixtureIds.length) return { outcomes: 0, observations: 0, requests: 0, rejected: 0, errors: [] };
-    const { data: eventRows, error: eventError } = await db.from("pfie_market_events")
-      .select("id").eq("provider_key", "polymarket").in("fixture_id", [...fixtureIds]);
-    if (eventError) throw new Error("Unable to load targeted Polymarket events: " + eventError.message);
+    if (!fixtureIds.length)
+      return { outcomes: 0, observations: 0, requests: 0, rejected: 0, errors: [] };
+    const { data: eventRows, error: eventError } = await db
+      .from("pfie_market_events")
+      .select("id")
+      .eq("provider_key", "polymarket")
+      .in("fixture_id", [...fixtureIds]);
+    if (eventError)
+      throw new Error("Unable to load targeted Polymarket events: " + eventError.message);
     eventIds = asRows(eventRows).map((row) => String(row["id"]));
-    if (!eventIds.length) return { outcomes: 0, observations: 0, requests: 0, rejected: 0, errors: [] };
+    if (!eventIds.length)
+      return { outcomes: 0, observations: 0, requests: 0, rejected: 0, errors: [] };
   }
   if (!eventIds) {
     // Matches that have not kicked off, soonest first: started ones used to take up places in the list.
-    const { data: open, error: openError } = await db.from("pfie_market_events")
-      .select("id").eq("provider_key", "polymarket")
+    const { data: open, error: openError } = await db
+      .from("pfie_market_events")
+      .select("id")
+      .eq("provider_key", "polymarket")
       .gt("starts_at", new Date().toISOString())
-      .order("starts_at", { ascending: true }).limit(MAX_EVENTS_PER_RUN);
+      .order("starts_at", { ascending: true })
+      .limit(MAX_EVENTS_PER_RUN);
     if (openError) throw new Error("Unable to load open Polymarket events: " + openError.message);
     eventIds = asRows(open).map((row) => String(row["id"]));
   }
-  const { data: marketData, error: marketError } = await db.from("pfie_markets")
-    .select("id,condition_id,status,accepting_orders,enable_order_book,volume_24h,liquidity,event_id")
-    .eq("status", "active").eq("enable_order_book", true)
-    .in("event_id", eventIds).limit(MAX_EVENTS_PER_RUN * 5);
-  if (marketError) throw new Error(`Unable to load active Polymarket markets: ${marketError.message}`);
+  const { data: marketData, error: marketError } = await db
+    .from("pfie_markets")
+    .select(
+      "id,condition_id,status,accepting_orders,enable_order_book,volume_24h,liquidity,event_id",
+    )
+    .eq("status", "active")
+    .eq("enable_order_book", true)
+    .in("event_id", eventIds)
+    .limit(MAX_EVENTS_PER_RUN * 5);
+  if (marketError)
+    throw new Error(`Unable to load active Polymarket markets: ${marketError.message}`);
   const markets = asRows(marketData);
   if (!markets.length) {
     return {
@@ -333,10 +416,9 @@ async function runOrderbooks(fixtureIds?: readonly string[]): Promise<{ outcomes
         });
       }
       if (rows.length) {
-        const { error } = await db.from("pfie_market_observations").upsert(
-          rows,
-          { onConflict: "market_outcome_id,source_timestamp,book_hash" },
-        );
+        const { error } = await db
+          .from("pfie_market_observations")
+          .upsert(rows, { onConflict: "market_outcome_id,source_timestamp,book_hash" });
         if (error) errors.push("observation write: " + error.message);
         else written += rows.length;
       }
@@ -370,13 +452,18 @@ async function hasRecentDiscoveryRun(): Promise<boolean> {
     .in("status", ["succeeded", "partial"])
     .gte("started_at", since)
     .limit(1);
-  if (error) throw new Error(`Unable to inspect recent Polymarket discovery runs: ${error.message}`);
+  if (error)
+    throw new Error(`Unable to inspect recent Polymarket discovery runs: ${error.message}`);
   return (data ?? []).length > 0;
 }
 
-export async function runPolymarketSync(kind: SyncKind, competitions?: string[]): Promise<Record<string, unknown>> {
+export async function runPolymarketSync(
+  kind: SyncKind,
+  competitions?: string[],
+): Promise<Record<string, unknown>> {
   const selected = competitions?.length ? [...new Set(competitions)] : undefined;
-  if (selected?.some((name) => !Object.hasOwn(TARGETED_COMPETITIONS, name))) throw new Error("Unsupported targeted Polymarket competition.");
+  if (selected?.some((name) => !Object.hasOwn(TARGETED_COMPETITIONS, name)))
+    throw new Error("Unsupported targeted Polymarket competition.");
   if (process.env["PFIE_POLYMARKET_INGESTION_ENABLED"] !== "true") {
     return { ok: true, disabled: true, reason: "ingestion_feature_flag_off" };
   }
@@ -386,18 +473,49 @@ export async function runPolymarketSync(kind: SyncKind, competitions?: string[])
   try {
     if (kind === "discovery") {
       const result = await runDiscovery(selected);
-      await finishRun(runId, result.errors.length ? "partial" : "succeeded", {
-        events: result.events, markets: result.markets, outcomes: result.outcomes, requests: result.requests,
-      }, result.errors);
-      return { ok: result.errors.length === 0, runId, kind, competitions: selected ?? null, windowDays: selected ? 14 : 21, ...result };
+      await finishRun(
+        runId,
+        result.errors.length ? "partial" : "succeeded",
+        {
+          events: result.events,
+          markets: result.markets,
+          outcomes: result.outcomes,
+          requests: result.requests,
+        },
+        result.errors,
+      );
+      return {
+        ok: result.errors.length === 0,
+        runId,
+        kind,
+        competitions: selected ?? null,
+        windowDays: selected ? 14 : 21,
+        ...result,
+      };
     }
     if (selected) {
       const fixtures = await loadFixtures(selected);
       const result = await runOrderbooks(fixtures.map((fixture) => fixture.id));
-      await finishRun(runId, result.errors.length ? "partial" : "succeeded", {
-        outcomes: result.outcomes, observations: result.observations, rejected: result.rejected, requests: result.requests,
-      }, result.errors);
-      return { ok: result.errors.length === 0, runId, kind, competitions: selected, windowDays: 14, fixtures: fixtures.length, ...result };
+      await finishRun(
+        runId,
+        result.errors.length ? "partial" : "succeeded",
+        {
+          outcomes: result.outcomes,
+          observations: result.observations,
+          rejected: result.rejected,
+          requests: result.requests,
+        },
+        result.errors,
+      );
+      return {
+        ok: result.errors.length === 0,
+        runId,
+        kind,
+        competitions: selected,
+        windowDays: 14,
+        fixtures: fixtures.length,
+        ...result,
+      };
     }
     let bootstrapDiscovery: {
       runId: string;
@@ -412,31 +530,39 @@ export async function runPolymarketSync(kind: SyncKind, competitions?: string[])
       const discoveryRunId = await startRun("discovery");
       try {
         const discovery = await runDiscovery();
-        await finishRun(discoveryRunId, discovery.errors.length ? "partial" : "succeeded", {
-          events: discovery.events,
-          markets: discovery.markets,
-          outcomes: discovery.outcomes,
-          requests: discovery.requests,
-        }, discovery.errors);
+        await finishRun(
+          discoveryRunId,
+          discovery.errors.length ? "partial" : "succeeded",
+          {
+            events: discovery.events,
+            markets: discovery.markets,
+            outcomes: discovery.outcomes,
+            requests: discovery.requests,
+          },
+          discovery.errors,
+        );
         bootstrapDiscovery = { runId: discoveryRunId, ...discovery };
       } catch (error) {
-        const message = error instanceof Error ? error.message : "polymarket_discovery_bootstrap_failed";
+        const message =
+          error instanceof Error ? error.message : "polymarket_discovery_bootstrap_failed";
         await finishRun(discoveryRunId, "failed", {}, [message]).catch(() => undefined);
         throw error;
       }
     }
 
     const result = await runOrderbooks();
-    const errors = [
-      ...result.errors,
-      ...(bootstrapDiscovery?.errors ?? []),
-    ];
-    await finishRun(runId, errors.length ? "partial" : "succeeded", {
-      outcomes: result.outcomes,
-      observations: result.observations,
-      rejected: result.rejected,
-      requests: result.requests + (bootstrapDiscovery?.requests ?? 0),
-    }, errors);
+    const errors = [...result.errors, ...(bootstrapDiscovery?.errors ?? [])];
+    await finishRun(
+      runId,
+      errors.length ? "partial" : "succeeded",
+      {
+        outcomes: result.outcomes,
+        observations: result.observations,
+        rejected: result.rejected,
+        requests: result.requests + (bootstrapDiscovery?.requests ?? 0),
+      },
+      errors,
+    );
     return {
       ok: errors.length === 0,
       runId,

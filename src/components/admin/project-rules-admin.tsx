@@ -39,12 +39,17 @@ export function ProjectRulesTab() {
 
   const shown = useMemo(() => {
     const rules = data ?? [];
-    return rules.filter((r) => (filter === "all" ? true : filter === "active" ? r.active : !r.active));
+    return rules.filter((r) =>
+      filter === "all" ? true : filter === "active" ? r.active : !r.active,
+    );
   }, [data, filter]);
   const grouped = useMemo(() => {
     const map = new Map<string, ProjectRule[]>();
     for (const r of shown) map.set(r.category, [...(map.get(r.category) ?? []), r]);
-    return PROJECT_RULE_CATEGORIES.filter((c) => map.has(c)).map((c) => ({ category: c, rules: map.get(c)! }));
+    return PROJECT_RULE_CATEGORIES.filter((c) => map.has(c)).map((c) => ({
+      category: c,
+      rules: map.get(c)!,
+    }));
   }, [shown]);
 
   async function save(id: string | undefined, rule: ProjectRuleInput) {
@@ -64,7 +69,8 @@ export function ProjectRulesTab() {
   }
 
   async function remove(rule: ProjectRule) {
-    if (!window.confirm(`Delete "${rule.title}"? Switch it off instead if you may want it back.`)) return;
+    if (!window.confirm(`Delete "${rule.title}"? Switch it off instead if you may want it back.`))
+      return;
     setBusy(true);
     try {
       const result = await adminDeleteProjectRule({ data: { id: rule.id } });
@@ -78,9 +84,12 @@ export function ProjectRulesTab() {
     }
   }
 
-  if (loading && !data) return <p className="text-sm text-muted-foreground">Loading project rules…</p>;
+  if (loading && !data)
+    return <p className="text-sm text-muted-foreground">Loading project rules…</p>;
   if (failed || !data)
-    return <p className="text-sm text-destructive">Project rules could not be loaded. Admins only.</p>;
+    return (
+      <p className="text-sm text-destructive">Project rules could not be loaded. Admins only.</p>
+    );
 
   const activeCount = data.filter((r) => r.active).length;
 
@@ -89,9 +98,9 @@ export function ProjectRulesTab() {
       <div className="card-surface rounded-2xl p-5">
         <h2 className="font-display text-xl font-extrabold">Project Rules</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          The primary guardrail for every implementation task. Every session reads the active rules before it plans or
-          builds, and stops to ask you if a request conflicts with one. {activeCount} active, {data.length - activeCount}{" "}
-          proposed.
+          The primary guardrail for every implementation task. Every session reads the active rules
+          before it plans or builds, and stops to ask you if a request conflicts with one.{" "}
+          {activeCount} active, {data.length - activeCount} proposed.
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-2">
           {(["active", "proposed", "all"] as const).map((f) => (
@@ -105,7 +114,11 @@ export function ProjectRulesTab() {
               {f === "active" ? "Active" : f === "proposed" ? "Proposed" : "All"}
             </Button>
           ))}
-          <Button size="sm" className="ml-auto rounded-xl" onClick={() => setEditing({ rule: EMPTY })}>
+          <Button
+            size="sm"
+            className="ml-auto rounded-xl"
+            onClick={() => setEditing({ rule: EMPTY })}
+          >
             Add a rule
           </Button>
         </div>
@@ -119,19 +132,25 @@ export function ProjectRulesTab() {
             void save(editing.id, editing.rule);
           }}
         >
-          <h3 className="font-display text-lg font-bold">{editing.id ? "Edit rule" : "New rule"}</h3>
+          <h3 className="font-display text-lg font-bold">
+            {editing.id ? "Edit rule" : "New rule"}
+          </h3>
           <Input
             value={editing.rule.title}
             maxLength={160}
             placeholder="Short title, e.g. Rounded corners everywhere"
-            onChange={(e) => setEditing({ ...editing, rule: { ...editing.rule, title: e.target.value } })}
+            onChange={(e) =>
+              setEditing({ ...editing, rule: { ...editing.rule, title: e.target.value } })
+            }
           />
           <Textarea
             value={editing.rule.body}
             maxLength={4000}
             rows={5}
             placeholder="The rule, in plain words, with what to do and what never to do."
-            onChange={(e) => setEditing({ ...editing, rule: { ...editing.rule, body: e.target.value } })}
+            onChange={(e) =>
+              setEditing({ ...editing, rule: { ...editing.rule, body: e.target.value } })
+            }
           />
           <div className="grid gap-3 sm:grid-cols-3">
             <select
@@ -140,7 +159,10 @@ export function ProjectRulesTab() {
               onChange={(e) =>
                 setEditing({
                   ...editing,
-                  rule: { ...editing.rule, category: e.target.value as ProjectRuleInput["category"] },
+                  rule: {
+                    ...editing.rule,
+                    category: e.target.value as ProjectRuleInput["category"],
+                  },
                 })
               }
             >
@@ -156,13 +178,20 @@ export function ProjectRulesTab() {
               onChange={(e) =>
                 setEditing({
                   ...editing,
-                  rule: { ...editing.rule, severity: e.target.value as ProjectRuleInput["severity"] },
+                  rule: {
+                    ...editing.rule,
+                    severity: e.target.value as ProjectRuleInput["severity"],
+                  },
                 })
               }
             >
               {PROJECT_RULE_SEVERITIES.map((s) => (
                 <option key={s} value={s}>
-                  {s === "guardrail" ? "Guardrail (stop and ask)" : s === "standard" ? "Standard" : "Reminder"}
+                  {s === "guardrail"
+                    ? "Guardrail (stop and ask)"
+                    : s === "standard"
+                      ? "Standard"
+                      : "Reminder"}
                 </option>
               ))}
             </select>
@@ -171,7 +200,9 @@ export function ProjectRulesTab() {
                 type="checkbox"
                 className="size-4 rounded"
                 checked={editing.rule.active}
-                onChange={(e) => setEditing({ ...editing, rule: { ...editing.rule, active: e.target.checked } })}
+                onChange={(e) =>
+                  setEditing({ ...editing, rule: { ...editing.rule, active: e.target.checked } })
+                }
               />
               Active (binds every session)
             </label>
@@ -180,14 +211,21 @@ export function ProjectRulesTab() {
             <Button type="submit" disabled={busy} className="rounded-xl">
               Save rule
             </Button>
-            <Button type="button" variant="outline" className="rounded-xl" onClick={() => setEditing(null)}>
+            <Button
+              type="button"
+              variant="outline"
+              className="rounded-xl"
+              onClick={() => setEditing(null)}
+            >
               Cancel
             </Button>
           </div>
         </form>
       )}
 
-      {grouped.length === 0 && <p className="text-sm text-muted-foreground">No rules in this view.</p>}
+      {grouped.length === 0 && (
+        <p className="text-sm text-muted-foreground">No rules in this view.</p>
+      )}
       {grouped.map((group) => (
         <section key={group.category} className="space-y-2">
           <h3 className="font-display text-base font-bold">{CATEGORY_LABELS[group.category]}</h3>
@@ -205,9 +243,15 @@ export function ProjectRulesTab() {
                     {rule.active ? "Active" : "Proposed"}
                   </span>
                 </div>
-                <p className="mt-1 whitespace-pre-line text-sm text-muted-foreground">{rule.body}</p>
+                <p className="mt-1 whitespace-pre-line text-sm text-muted-foreground">
+                  {rule.body}
+                </p>
                 <p className="mt-2 text-xs text-muted-foreground">
-                  {rule.source === "owner" ? "Owner rule" : rule.source === "repo" ? "From CLAUDE.md" : "Recommended"}
+                  {rule.source === "owner"
+                    ? "Owner rule"
+                    : rule.source === "repo"
+                      ? "From CLAUDE.md"
+                      : "Recommended"}
                   {rule.decidedOn ? ` · ${rule.decidedOn}` : ""}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">

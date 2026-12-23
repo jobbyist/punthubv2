@@ -3,8 +3,18 @@ import { Check, Copy, Download, Share2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { ProfileSnapshotCard, snapshotSvgToPng, type ProfileSnapshotData } from "@/components/profile/profile-snapshot-card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  ProfileSnapshotCard,
+  snapshotSvgToPng,
+  type ProfileSnapshotData,
+} from "@/components/profile/profile-snapshot-card";
 
 async function avatarAsDataUrl(url: string | null): Promise<string | null> {
   if (!url || !/^https?:\/\//i.test(url)) return null;
@@ -42,8 +52,12 @@ export function ProfileShareModal({
   useEffect(() => {
     if (!open) return;
     let active = true;
-    void avatarAsDataUrl(data.avatarUrl).then((value) => { if (active) setAvatarDataUrl(value); });
-    return () => { active = false; };
+    void avatarAsDataUrl(data.avatarUrl).then((value) => {
+      if (active) setAvatarDataUrl(value);
+    });
+    return () => {
+      active = false;
+    };
   }, [open, data.avatarUrl]);
 
   async function createFile() {
@@ -75,7 +89,11 @@ export function ProfileShareModal({
     try {
       const file = await createFile();
       if (navigator.share && navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ title: `${data.username} | Puntr Record`, text: "My verified Puntr record.", files: [file] });
+        await navigator.share({
+          title: `${data.username} | Puntr Record`,
+          text: "My verified Puntr record.",
+          files: [file],
+        });
       } else {
         const url = URL.createObjectURL(file);
         const anchor = document.createElement("a");
@@ -109,7 +127,9 @@ export function ProfileShareModal({
       <DialogContent className="max-h-[92dvh] max-w-[min(94vw,560px)] overflow-y-auto rounded-2xl border-border bg-background p-4 sm:p-6">
         <DialogHeader className="pr-8">
           <DialogTitle>Share your Puntr record</DialogTitle>
-          <DialogDescription>Download your verified record card or share the image directly.</DialogDescription>
+          <DialogDescription>
+            Download your verified record card or share the image directly.
+          </DialogDescription>
         </DialogHeader>
         <div className="mx-auto w-full max-w-[420px] overflow-hidden rounded-xl border border-border bg-card shadow-2xl">
           <ProfileSnapshotCard svgRef={svgRef} data={snapshotData} />
@@ -118,11 +138,21 @@ export function ProfileShareModal({
           <Button onClick={() => void download()} disabled={busy !== null} className="rounded-xl">
             <Download className="size-4" /> {busy === "download" ? "Preparing…" : "Download Image"}
           </Button>
-          <Button onClick={() => void share()} disabled={busy !== null} variant="outline" className="rounded-xl">
+          <Button
+            onClick={() => void share()}
+            disabled={busy !== null}
+            variant="outline"
+            className="rounded-xl"
+          >
             <Share2 className="size-4" /> {busy === "share" ? "Preparing…" : "Share Image"}
           </Button>
         </div>
-        <Button onClick={() => void copyLink()} variant="ghost" size="sm" className="w-full rounded-xl text-muted-foreground">
+        <Button
+          onClick={() => void copyLink()}
+          variant="ghost"
+          size="sm"
+          className="w-full rounded-xl text-muted-foreground"
+        >
           {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
           {copied ? "Link copied" : "Copy profile link"}
         </Button>

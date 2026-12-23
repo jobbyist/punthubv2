@@ -99,7 +99,14 @@ export interface SeasonTable {
   latest: number;
   played: number;
   rounds: number;
-  table: { rank: number; name: string; me: boolean; played: number; points: number; best: number }[];
+  table: {
+    rank: number;
+    name: string;
+    me: boolean;
+    played: number;
+    points: number;
+    best: number;
+  }[];
 }
 
 /** Reads Arena state, first letting the match engine play anything that is waiting. */
@@ -151,14 +158,20 @@ export const ARENA_ERRORS = [
 ] as const;
 export function arenaErrorKey(error: unknown): string {
   const message = (error as { message?: string } | null)?.message ?? "";
-  return (ARENA_ERRORS as readonly string[]).includes(message) ? `errors.${message}` : "errors.other";
+  return (ARENA_ERRORS as readonly string[]).includes(message)
+    ? `errors.${message}`
+    : "errors.other";
 }
 
 /**
  * Loads on mount and again every `every(data)` milliseconds while the tab is visible; null stops the timer.
  * A failed refresh keeps the last good data on screen and says so through `stale`.
  */
-export function useArena<T>(load: () => Promise<T>, key: string, every?: (data: T) => number | null) {
+export function useArena<T>(
+  load: () => Promise<T>,
+  key: string,
+  every?: (data: T) => number | null,
+) {
   const [state, setState] = useState<{ key: string; data: T | null; failed: boolean }>({
     key,
     data: null,
@@ -206,7 +219,9 @@ export function useArena<T>(load: () => Promise<T>, key: string, every?: (data: 
 }
 
 /** How long to wait before reading a round again: often while it is live, once just after it starts, then never. */
-export function roundRefresh(r: Pick<ArenaRound, "status" | "locks_at" | "now" | "minute">): number | null {
+export function roundRefresh(
+  r: Pick<ArenaRound, "status" | "locks_at" | "now" | "minute">,
+): number | null {
   if (r.status === "final") return null;
   if (r.minute !== null) return 6_000;
   const wait = new Date(r.locks_at).getTime() - new Date(r.now).getTime();

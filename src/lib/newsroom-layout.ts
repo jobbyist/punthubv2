@@ -34,7 +34,9 @@ export type ArticleBlock =
 
 /** An image path served by puntr.co.za itself: one leading "/", no "//" or "..", a picture extension. */
 export function isSameOriginImage(src: string): boolean {
-  return /^\/[A-Za-z0-9_-][A-Za-z0-9/_.-]*\.(png|jpe?g|webp)$/i.test(src) && !/(\/\/|\.\.)/.test(src);
+  return (
+    /^\/[A-Za-z0-9_-][A-Za-z0-9/_.-]*\.(png|jpe?g|webp)$/i.test(src) && !/(\/\/|\.\.)/.test(src)
+  );
 }
 
 const IMAGE_BLOCK = /^!\[([^\]\n]*)\]\(([^)\s]+)\)$/;

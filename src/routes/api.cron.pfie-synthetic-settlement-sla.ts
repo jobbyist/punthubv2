@@ -38,11 +38,13 @@ export const Route = createFileRoute("/api/cron/pfie-synthetic-settlement-sla")(
         const batchSize = Number.isInteger(requestedBatchSize)
           ? Math.min(50, Math.max(1, requestedBatchSize))
           : 50;
-        const slug =
-          url.searchParams.get("experiment_slug") ?? "puntr-30-day-synthetic-2026-11-27";
+        const slug = url.searchParams.get("experiment_slug") ?? "puntr-30-day-synthetic-2026-11-27";
 
         if (!Number.isInteger(delayMinutes) || delayMinutes < 1 || delayMinutes > 60) {
-          return Response.json({ ok: false, error: "delay_minutes_must_be_1_to_60" }, { status: 400 });
+          return Response.json(
+            { ok: false, error: "delay_minutes_must_be_1_to_60" },
+            { status: 400 },
+          );
         }
 
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -75,7 +77,10 @@ export const Route = createFileRoute("/api/cron/pfie-synthetic-settlement-sla")(
           .limit(batchSize);
 
         if (personaError || !personaRows?.length) {
-          return Response.json({ ok: false, error: "no_active_synthetic_profiles" }, { status: 404 });
+          return Response.json(
+            { ok: false, error: "no_active_synthetic_profiles" },
+            { status: 404 },
+          );
         }
 
         const personas = personaRows as SyntheticPersona[];
@@ -127,8 +132,7 @@ export const Route = createFileRoute("/api/cron/pfie-synthetic-settlement-sla")(
           async apply(rows) {
             const settledAt = new Date();
             settledAtIso = settledAt.toISOString();
-            const latencyMinutes =
-              (settledAt.getTime() - estimatedFullTimeAt.getTime()) / 60_000;
+            const latencyMinutes = (settledAt.getTime() - estimatedFullTimeAt.getTime()) / 60_000;
             processingLatencyMs = settledAt.getTime() - startedAt.getTime();
             const sessions = rows.map((row) => {
               const persona = personaByPrediction.get(row.prediction_id);
@@ -182,7 +186,7 @@ export const Route = createFileRoute("/api/cron/pfie-synthetic-settlement-sla")(
 
         try {
           const report = await runSettlement(store);
-          
+
           return Response.json({
             ok: true,
             synthetic: true,

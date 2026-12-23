@@ -10,7 +10,10 @@ interface SocketLike {
   readyState: number;
   send(data: string): void;
   close(): void;
-  addEventListener(type: "open" | "close" | "error" | "message", listener: (event: Event) => void): void;
+  addEventListener(
+    type: "open" | "close" | "error" | "message",
+    listener: (event: Event) => void,
+  ): void;
 }
 
 export interface PolymarketStreamOptions {

@@ -54,7 +54,9 @@ export async function fetchUpcomingFixtures(opts: {
   const timeout = setTimeout(() => controller.abort(), 8_000);
   let q = supabase
     .from("fixtures")
-    .select("id, sport, competition, home, away, kickoff_at, status, home_score, away_score, pick_points")
+    .select(
+      "id, sport, competition, home, away, kickoff_at, status, home_score, away_score, pick_points",
+    )
     .in("status", ["scheduled", "live"])
     .gte("kickoff_at", from)
     .lte("kickoff_at", to)

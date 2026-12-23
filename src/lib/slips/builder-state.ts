@@ -92,10 +92,7 @@ export function slipTotal(
 }
 
 /** The slip in the shape "My betslips" stores. Unpriced picks keep empty odds, never a made-up number. */
-export function toSlipDraft(
-  picks: readonly SlipPick[],
-  boards: Boards,
-): SlipDraft {
+export function toSlipDraft(picks: readonly SlipPick[], boards: Boards): SlipDraft {
   return {
     bookmaker: null,
     betType: picks.length > 1 ? "multi" : "single",

@@ -38,7 +38,6 @@ describe("CAF team identity", () => {
   });
 });
 
-
 describe("German and CAF publisher aliases", () => {
   it("normalises numbered German club prefixes", () => {
     expect(normaliseTeam("1. FC Union Berlin")).toBe(normaliseTeam("Union Berlin"));
@@ -53,7 +52,6 @@ describe("German and CAF publisher aliases", () => {
   });
 });
 
-
 describe("Bundesliga publisher aliases", () => {
   it("normalises Hamburg and Cologne to their canonical Bundesliga clubs", () => {
     expect(normaliseTeam("Hamburg")).toBe("hamburger sv");
@@ -66,7 +64,14 @@ describe("Bundesliga publisher aliases", () => {
 describe("trade-mark and similar symbols", () => {
   it("ignores ®, ™, ℠ and © in team names", () => {
     const plain = normaliseTeam("Banyana Banyana");
-    for (const name of ["Banyana Banyana®", "Banyana Banyana™", "Banyana Banyana℠", "Banyana® Banyana", "Banyana Banyana ©", " Banyana Banyana ® "]) {
+    for (const name of [
+      "Banyana Banyana®",
+      "Banyana Banyana™",
+      "Banyana Banyana℠",
+      "Banyana® Banyana",
+      "Banyana Banyana ©",
+      " Banyana Banyana ® ",
+    ]) {
       expect(normaliseTeam(name)).toBe(plain);
     }
     expect(normaliseTeam("Uzbekistan™")).toBe("uzbekistan");

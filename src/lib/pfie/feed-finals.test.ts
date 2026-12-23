@@ -120,7 +120,10 @@ describe("ESPN feed finals", () => {
 
   const offBoard = {
     ...BOARD,
-    text: BOARD.text.replace("Bayern Munich 2-0 Werder Bremen | Full time (FT)", "Bayern Munich vs Werder Bremen | Postponed"),
+    text: BOARD.text.replace(
+      "Bayern Munich 2-0 Werder Bremen | Full time (FT)",
+      "Bayern Munich vs Werder Bremen | Postponed",
+    ),
   };
   const offAt = async (now: string, known = KNOWN) => {
     const provider = createPfieProvider({
@@ -131,7 +134,9 @@ describe("ESPN feed finals", () => {
       now: () => new Date(now),
       scoreboard: async () => offBoard,
     });
-    return provider.listFeedFinals!(new Date("2026-12-18T19:30:00Z"), new Date(now), { only: ["bundesliga"] });
+    return provider.listFeedFinals!(new Date("2026-12-18T19:30:00Z"), new Date(now), {
+      only: ["bundesliga"],
+    });
   };
 
   it("marks a match postponed from the scoreboard once it is three hours past kick-off", async () => {

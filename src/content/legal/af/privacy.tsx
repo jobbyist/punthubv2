@@ -310,8 +310,8 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 24 Desember 2026 (weergawes 2026-12-24-puntr-odds en 2026-12-24-fantasy-arena). Konsep
-          wat op hersiening deur 'n prokureur wag.
+          <strong>Laas bygewerk:</strong> 24 Desember 2026 (weergawes 2026-12-24-puntr-odds en
+          2026-12-24-fantasy-arena). Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 
         <section>

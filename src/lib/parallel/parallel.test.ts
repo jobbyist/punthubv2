@@ -2,7 +2,13 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 
 import { CACHE_TTL_SECONDS, cacheKey, expiresAt, isFresh, stableStringify } from "./cache";
-import { type CacheStore, cachedCall, withExtractCache, withLlmCache, withSearchCache } from "./cached";
+import {
+  type CacheStore,
+  cachedCall,
+  withExtractCache,
+  withLlmCache,
+  withSearchCache,
+} from "./cached";
 import { PARALLEL_UNIT_PRICES_USD, budgetFamily, costUsd } from "./pricing";
 import { createParallelChat, createParallelTask, extractOutputText, parseBasis } from "./task";
 import { createParallelDecisions } from "./decisions";
@@ -64,8 +70,12 @@ describe("cache keys", () => {
   it("normalises URL hosts without collapsing case-sensitive paths or query values", async () => {
     const hostCase = await cacheKey("extract", { url: "https://Example.com/Story/ABC?ref=Final" });
     const sameUrl = await cacheKey("extract", { url: "https://example.com/Story/ABC?ref=Final" });
-    const differentPath = await cacheKey("extract", { url: "https://example.com/story/abc?ref=Final" });
-    const differentQuery = await cacheKey("extract", { url: "https://example.com/Story/ABC?ref=final" });
+    const differentPath = await cacheKey("extract", {
+      url: "https://example.com/story/abc?ref=Final",
+    });
+    const differentQuery = await cacheKey("extract", {
+      url: "https://example.com/Story/ABC?ref=final",
+    });
     expect(hostCase).toBe(sameUrl);
     expect(hostCase).not.toBe(differentPath);
     expect(hostCase).not.toBe(differentQuery);
@@ -117,7 +127,10 @@ describe("cachedCall", () => {
 
   it("caches valid Parallel Responses JSON and reports avoided Low spend", async () => {
     const store = memoryStore();
-    const generate = vi.fn(async (model: string, _request: unknown) => ({ model, text: '{"rows":[]}' }));
+    const generate = vi.fn(async (model: string, _request: unknown) => ({
+      model,
+      text: '{"rows":[]}',
+    }));
     const events: Array<{ outcome: string; estimatedCostAvoidedUsd?: number }> = [];
     const cached = withLlmCache(
       { name: "parallel-responses", generate },
@@ -140,7 +153,10 @@ describe("cachedCall", () => {
 
   it("does not cache malformed Parallel Responses output", async () => {
     const store = memoryStore();
-    const generate = vi.fn(async (model: string, _request: unknown) => ({ model, text: "not-json" }));
+    const generate = vi.fn(async (model: string, _request: unknown) => ({
+      model,
+      text: "not-json",
+    }));
     const cached = withLlmCache({ name: "parallel-responses", generate }, store, "tables");
     const request = {
       system: "Copy tables from the supplied pages.",
@@ -157,12 +173,25 @@ describe("cachedCall", () => {
 
   it("reports estimated avoided provider spend on a persistent cache hit", async () => {
     const store = memoryStore();
-    const fetcher = vi.fn(async () => [{ url: "https://example.com", title: "x", excerpt: "y", publishedAt: null }]);
-    const input = { endpoint: "search:parallel", body: { q: "same" }, purpose: "fixtures" as const };
+    const fetcher = vi.fn(async () => [
+      { url: "https://example.com", title: "x", excerpt: "y", publishedAt: null },
+    ]);
+    const input = {
+      endpoint: "search:parallel",
+      body: { q: "same" },
+      purpose: "fixtures" as const,
+    };
     await cachedCall(store, input, fetcher);
     const events: { outcome: string; estimatedCostAvoidedUsd?: number }[] = [];
     await cachedCall(store, { ...input, onEvent: (event) => events.push(event) }, fetcher);
-    expect(events).toEqual([{ endpoint: "search:parallel", purpose: "fixtures", outcome: "hit", estimatedCostAvoidedUsd: 0.001 }]);
+    expect(events).toEqual([
+      {
+        endpoint: "search:parallel",
+        purpose: "fixtures",
+        outcome: "hit",
+        estimatedCostAvoidedUsd: 0.001,
+      },
+    ]);
     expect(fetcher).toHaveBeenCalledTimes(1);
   });
 
@@ -175,7 +204,11 @@ describe("cachedCall", () => {
           resolveFetch = resolve;
         }),
     );
-    const input = { endpoint: "search:parallel", body: { q: "same" }, purpose: "fixtures" as const };
+    const input = {
+      endpoint: "search:parallel",
+      body: { q: "same" },
+      purpose: "fixtures" as const,
+    };
     const first = cachedCall(store, input, fetcher);
     await vi.waitFor(() => expect(fetcher).toHaveBeenCalledTimes(1));
     // Release the provider only once the second caller has joined the in-flight request.

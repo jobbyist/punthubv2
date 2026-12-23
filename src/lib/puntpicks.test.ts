@@ -27,7 +27,10 @@ import {
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (...p: string[]) => readFileSync(join(ROOT, ...p), "utf8");
 const strings = (loc: string) =>
-  flattenStrings(JSON.parse(read("src", "locales", loc, "puntpicks.json"))) as Record<string, string>;
+  flattenStrings(JSON.parse(read("src", "locales", loc, "puntpicks.json"))) as Record<
+    string,
+    string
+  >;
 
 const model = (read: ModelSignal["read"], confidence: number): ModelSignal => ({
   read,
@@ -39,7 +42,10 @@ const research = (lean: ResearchSignal["lean"], strength: number, domains = 2): 
   lean,
   strength,
   summary: "Form and news point one way.",
-  sources: Array.from({ length: domains }, (_, i) => ({ title: `S${i}`, url: `https://site${i}.example/a` })),
+  sources: Array.from({ length: domains }, (_, i) => ({
+    title: `S${i}`,
+    url: `https://site${i}.example/a`,
+  })),
 });
 
 const ok = {
@@ -58,16 +64,37 @@ describe("eligibility gating", () => {
     expect(puntPicksEligibility(ok)).toEqual({ ok: true });
   });
   it("hides it while switched off, except for admins testing", () => {
-    expect(puntPicksEligibility({ ...ok, enabled: false })).toEqual({ ok: false, code: "switched_off" });
+    expect(puntPicksEligibility({ ...ok, enabled: false })).toEqual({
+      ok: false,
+      code: "switched_off",
+    });
     expect(puntPicksEligibility({ ...ok, enabled: false, isAdmin: true })).toEqual({ ok: true });
   });
   it("blocks members who have not attested 18+, are on a break, paused, banned or AI", () => {
-    expect(puntPicksEligibility({ ...ok, attested18: false })).toEqual({ ok: false, code: "age_not_attested" });
-    expect(puntPicksEligibility({ ...ok, restricted: true })).toEqual({ ok: false, code: "account_restricted" });
-    expect(puntPicksEligibility({ ...ok, paused: true })).toEqual({ ok: false, code: "account_restricted" });
-    expect(puntPicksEligibility({ ...ok, banned: true })).toEqual({ ok: false, code: "unavailable" });
-    expect(puntPicksEligibility({ ...ok, aiParticipant: true })).toEqual({ ok: false, code: "unavailable" });
-    expect(puntPicksEligibility({ ...ok, launched: false })).toEqual({ ok: false, code: "unavailable" });
+    expect(puntPicksEligibility({ ...ok, attested18: false })).toEqual({
+      ok: false,
+      code: "age_not_attested",
+    });
+    expect(puntPicksEligibility({ ...ok, restricted: true })).toEqual({
+      ok: false,
+      code: "account_restricted",
+    });
+    expect(puntPicksEligibility({ ...ok, paused: true })).toEqual({
+      ok: false,
+      code: "account_restricted",
+    });
+    expect(puntPicksEligibility({ ...ok, banned: true })).toEqual({
+      ok: false,
+      code: "unavailable",
+    });
+    expect(puntPicksEligibility({ ...ok, aiParticipant: true })).toEqual({
+      ok: false,
+      code: "unavailable",
+    });
+    expect(puntPicksEligibility({ ...ok, launched: false })).toEqual({
+      ok: false,
+      code: "unavailable",
+    });
   });
   it("even an admin cannot bypass the age attestation or a break", () => {
     expect(puntPicksEligibility({ ...ok, isAdmin: true, attested18: false }).ok).toBe(false);
@@ -79,8 +106,12 @@ describe("caps and pricing", () => {
   it("limits a run by the per-run cap and what is left today", () => {
     expect(allowedFixtureCount({ requested: 8, maxPerRun: 5, usedToday: 0, dailyCap: 10 })).toBe(5);
     expect(allowedFixtureCount({ requested: 5, maxPerRun: 5, usedToday: 8, dailyCap: 10 })).toBe(2);
-    expect(allowedFixtureCount({ requested: 5, maxPerRun: 5, usedToday: 10, dailyCap: 10 })).toBe(0);
-    expect(allowedFixtureCount({ requested: 3, maxPerRun: 5, usedToday: 12, dailyCap: 10 })).toBe(0);
+    expect(allowedFixtureCount({ requested: 5, maxPerRun: 5, usedToday: 10, dailyCap: 10 })).toBe(
+      0,
+    );
+    expect(allowedFixtureCount({ requested: 3, maxPerRun: 5, usedToday: 12, dailyCap: 10 })).toBe(
+      0,
+    );
   });
   it("quotes per fixture from the catalogue price, never a constant", () => {
     expect(quoteFor(3, 4)).toEqual({ perFixture: 3, fixtures: 4, total: 12 });
@@ -123,7 +154,9 @@ describe("drafting", () => {
     expect([0, 20, 21, 60, 100].map(confidenceStars)).toEqual([1, 1, 2, 3, 5]);
   });
   it("Quick follows the algorithmic read; an even read with no research drafts nothing (no charge)", () => {
-    expect(buildDraft({ tier: "quick", model: model("home", 60), research: null })?.selection).toBe("home");
+    expect(buildDraft({ tier: "quick", model: model("home", 60), research: null })?.selection).toBe(
+      "home",
+    );
     expect(buildDraft({ tier: "quick", model: model("even", 20), research: null })).toBeNull();
     expect(buildDraft({ tier: "quick", model: null, research: null })).toBeNull();
   });
@@ -134,13 +167,25 @@ describe("drafting", () => {
     expect(buildDraft({ tier: "deep", model: null, research: research("away", 70, 1) })).toBeNull();
   });
   it("Deep leads with research; they agree or disagree openly", () => {
-    const agree = buildDraft({ tier: "deep", model: model("home", 60), research: research("home", 70) });
+    const agree = buildDraft({
+      tier: "deep",
+      model: model("home", 60),
+      research: research("home", 70),
+    });
     expect(agree?.reasoningCode).toBe("agree");
-    const split = buildDraft({ tier: "deep", model: model("home", 60), research: research("away", 70) });
+    const split = buildDraft({
+      tier: "deep",
+      model: model("home", 60),
+      research: research("away", 70),
+    });
     expect(split?.reasoningCode).toBe("disagree");
     expect(split?.selection).toBe("away");
     expect(split!.confidence).toBeLessThanOrEqual(agree!.confidence);
-    const quickSplit = buildDraft({ tier: "quick", model: model("home", 60), research: research("away", 70) });
+    const quickSplit = buildDraft({
+      tier: "quick",
+      model: model("home", 60),
+      research: research("away", 70),
+    });
     expect(quickSplit?.selection).toBe("home");
   });
   it("parses research defensively", () => {
@@ -152,7 +197,9 @@ describe("drafting", () => {
   it("maps database errors to member-facing keys", () => {
     expect(puntPicksErrorKey("insufficient_credits")).toBe("insufficient_credits");
     expect(puntPicksErrorKey("kickoff_passed")).toBe("kickoff_passed");
-    expect(puntPicksErrorKey("duplicate key value violates predictions_user_id_fixture_id_market_key")).toBe("duplicate");
+    expect(
+      puntPicksErrorKey("duplicate key value violates predictions_user_id_fixture_id_market_key"),
+    ).toBe("duplicate");
     expect(puntPicksErrorKey("boom")).toBe("unavailable");
   });
 });
@@ -171,13 +218,19 @@ describe("charge on delivery, idempotency and safety (source guards)", () => {
     expect(worker).toContain("Promise.all");
     expect(worker).toMatch(/fail\("no_drafts"\)/);
     expect(bg).toContain("puntpicks_deliver_as");
-    expect(bg).toMatch(/grant execute on function public\.puntpicks_deliver_as\(uuid, uuid\) to service_role/);
-    expect(bg).toMatch(/revoke all on function public\.puntpicks_deliver_as\(uuid, uuid\) from public, anon, authenticated/);
+    expect(bg).toMatch(
+      /grant execute on function public\.puntpicks_deliver_as\(uuid, uuid\) to service_role/,
+    );
+    expect(bg).toMatch(
+      /revoke all on function public\.puntpicks_deliver_as\(uuid, uuid\) from public, anon, authenticated/,
+    );
     expect(bg).toContain("'/api/cron/puntpicks-worker'");
   });
   it("credits are taken in one function, per draft, through spend_credits (idempotent per ref)", () => {
     expect(sql).toContain("create or replace function public.puntpicks_deliver");
-    expect(sql).toMatch(/spend_credits\('puntpicks_' \|\| v_draft\.tier, 'puntpicks:' \|\| v_draft\.id::text\)/);
+    expect(sql).toMatch(
+      /spend_credits\('puntpicks_' \|\| v_draft\.tier, 'puntpicks:' \|\| v_draft\.id::text\)/,
+    );
     expect(sql).toContain("if v_run.status = 'delivered' then");
     expect(sql).toContain("pg_advisory_xact_lock");
   });
@@ -220,7 +273,11 @@ describe("translations", () => {
     ...PUNTPICKS_TIERS.flatMap((t) => [`tier.${t}.title`, `tier.${t}.body`, `price.each`]),
     ...PUNTPICKS_ERRORS.map((e) => `error.${e}`),
     ...PUNTPICKS_REASONING_CODES.map((c) => `reasoning.${c}`),
-    ...PUNTPICKS_PLACEMENTS.flatMap((p) => [`prompt.${p}.title`, `prompt.${p}.body`, `prompt.${p}.cta`]),
+    ...PUNTPICKS_PLACEMENTS.flatMap((p) => [
+      `prompt.${p}.title`,
+      `prompt.${p}.body`,
+      `prompt.${p}.cta`,
+    ]),
   ];
   it("every templated key has copy in en-ZA and af", () => {
     for (const k of keys) {
@@ -234,10 +291,12 @@ describe("translations", () => {
     for (const k of Object.keys(en)) expect(afBase.has(base(k)), `af ${k}`).toBe(true);
   });
   it("copy never implies profit or pressure", () => {
-    const banned = /earn more|win money|guarantee|\bsure\b|value bet|#1|hurry|last chance|don't miss|running out/i;
+    const banned =
+      /earn more|win money|guarantee|\bsure\b|value bet|#1|hurry|last chance|don't miss|running out/i;
     for (const [k, v] of Object.entries({ ...en })) expect(v, k).not.toMatch(banned);
   });
   it("prices are never in the copy: they come from the catalogue", () => {
-    for (const [k, v] of Object.entries(en)) if (!/\{\{/.test(v)) expect(v, k).not.toMatch(/\b\d+ credits?\b/);
+    for (const [k, v] of Object.entries(en))
+      if (!/\{\{/.test(v)) expect(v, k).not.toMatch(/\b\d+ credits?\b/);
   });
 });
