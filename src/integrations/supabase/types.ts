@@ -3348,6 +3348,40 @@ export type Database = {
         }
         Relationships: []
       }
+      fantasy_access: {
+        Row: {
+          added_by: string | null
+          created_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          added_by?: string | null
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          added_by?: string | null
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_access_added_by_fkey"
+            columns: ["added_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fantasy_access_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       fantasy_draft_members: {
         Row: {
           autopick_enabled: boolean
@@ -14578,6 +14612,17 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      fantasy_admin_access: { Args: Record<PropertyKey, never>; Returns: Json }
+      fantasy_admin_add_member: {
+        Args: { p_username: string }
+        Returns: undefined
+      }
+      fantasy_admin_remove_member: {
+        Args: { p_user: string }
+        Returns: undefined
+      }
+      fantasy_admin_set_open: { Args: { p_open: boolean }; Returns: undefined }
+      fantasy_my_access: { Args: Record<PropertyKey, never>; Returns: Json }
       festive_campaign_public: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -16020,4 +16065,3 @@ export const Constants = {
     Enums: {},
   },
 } as const
-

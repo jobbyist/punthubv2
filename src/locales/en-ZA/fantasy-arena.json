@@ -1,166 +1,38 @@
 {
   "meta": {
-    "title": "Fantasy Arena 3.0 | Puntr",
-    "description": "Build your fantasy identity and compete across soccer, rugby and basketball in Puntr Fantasy Arena.",
-    "ogDescription": "Three sports. One competitive universe. Fantasy Arena is coming to Puntr."
+    "title": "Fantasy Arena: build your five | Puntr",
+    "description": "Six made-up South African clubs, one five-a-side squad you build yourself, and mates to beat. Free to play. Ask to be told when Fantasy Arena opens."
   },
-  "badge": "Fantasy Arena 3.0",
-  "hero": {
-    "title": "Predict what's next. Prove your worth.",
-    "lead": "Build your fantasy identity, manage your squad and compete across soccer, rugby and basketball. Bring your people with you through Puntr Mini-Leagues.",
-    "notify": "Notify me",
-    "notified": "You're on the list",
-    "leagues": "Explore Mini-Leagues",
-    "note": "Fantasy Arena is in development. It is designed as a free-to-play experience with no entry fee, no cash stake and no paid advantage."
-  },
-  "sports": {
-    "eyebrow": "Three sports in the Arena",
-    "title": "Choose your arena.",
-    "caption": "One Puntr account. Multiple competitions.",
-    "original": "Original fictional teams, leagues and athletes created for Fantasy Arena.",
-    "soccer": {
-      "name": "Soccer",
-      "format": "Build a squad. Own every matchday."
+  "invented": "All clubs and players are invented. Free to play.",
+  "landing": {
+    "title": {
+      "five": "Your five.",
+      "rules": "Your rules.",
+      "city": "Your city."
     },
-    "rugby": {
-      "name": "Rugby",
-      "format": "Pick your XV. Make every phase count."
-    },
-    "basketball": {
-      "name": "Basketball",
-      "format": "Draft your lineup. Run the court."
-    }
-  },
-  "pillars": {
-    "label": "Fantasy Arena principles",
-    "leagues": {
-      "title": "Your Mini-Leagues. Your Arena.",
-      "body": "Use the Puntr Mini-Leagues community you already know. Invite friends, join a competition and keep your league identity in one place."
-    },
-    "competition": {
-      "title": "Squads, drafts and duels.",
-      "body": "Shape your squad, take on head-to-head challenges and follow your progress through matchdays, seasons and community rankings."
-    },
-    "points": {
-      "title": "A separate Arena Points system.",
-      "body": "Arena Points recognise fantasy performance. They remain distinct from PuntPoints and have no cash value."
-    },
-    "integrity": {
-      "title": "Transparent rules and verified scoring.",
-      "body": "Scoring is sport-specific and versioned. Points remain provisional until the relevant match result and player events are confirmed."
-    }
-  },
-  "closing": {
-    "eyebrow": "Get the Arena update",
-    "title": "Be ready for the first season.",
-    "body": "Add Fantasy Arena to your Puntr interests and we'll share an update when the next stage is ready."
-  },
-  "footer": {
-    "status": "Fantasy Arena 3.0 is in development. Features and competition rules may change before beta.",
-    "support": "Questions? Contact support"
-  },
-  "participation": {
-    "eyebrow": "Your people, your Mini-Leagues",
-    "title": "Start with your community.",
-    "body": "Create a Puntr Mini-League, explore leagues you can join, or enter an invite code from a friend. Fantasy Arena uses your existing Puntr league membership.",
-    "explore": "Explore and create leagues",
-    "codeLabel": "Have an invite code?",
-    "codePlaceholder": "7-character code",
-    "join": "Join",
-    "codeError": "Enter a valid 7-character Mini-League code.",
-    "codeHint": "Invite codes are not case-sensitive. Joining uses your existing Puntr account."
-  },
-  "draft": {
-    "metaTitle": "Fantasy Arena Draft Setup | Puntr",
-    "eyebrow": "Fantasy Arena draft room",
-    "lead": "Configure a draft for this existing Puntr Mini-League. The league captain controls the setup and order.",
-    "back": "Back to Fantasy Arena",
-    "missing": {
-      "title": "Mini-League unavailable",
-      "body": "You may need to join this league before opening its draft room."
-    },
-    "shortcut": {
-      "title": "Set up a fantasy draft",
-      "body": "Choose one of the Mini-Leagues you captain to configure its Fantasy Arena draft.",
-      "empty": "Create a Mini-League or become a league captain to configure a draft."
-    },
-    "setup": {
-      "title": "Draft setup",
-      "body": "Choose the sport and format, set the pick window and arrange every active member. Draft setup is saved to your existing Mini-League.",
-      "sport": "Sport",
-      "format": "Draft format",
-      "pickTime": "Time per pick",
-      "seconds": "{{count}} seconds",
-      "scheduledAt": "Draft date and time",
-      "timezone": "Times are shown in South African Standard Time (SAST).",
-      "order": "Draft order",
-      "memberCount": "{{count}} members",
-      "moveUp": "Move member up",
-      "moveDown": "Move member down",
-      "memberCountError": "A draft requires 4 to 20 active Mini-League members.",
-      "captainOnly": "Only the Mini-League captain can change draft settings.",
-      "saving": "Saving…",
-      "save": "Save draft setup",
-      "saved": "Draft setup saved.",
-      "migrationPending": "This preview is ahead of the reviewed database migration. You can inspect the real member list and setup controls; saving will unlock after the migration is approved and deployed.",
-      "migrationPendingButton": "Database migration pending"
-    },
-    "sports": {
-      "soccer": "Soccer",
-      "rugby": "Rugby",
-      "basketball": "Basketball"
-    },
-    "formats": {
-      "snake": {
-        "title": "Snake draft",
-        "body": "Members take turns in a reversing order. Each pick has a time limit."
+    "lead": "Six made-up South African clubs, one squad you build yourself, and mates to beat.",
+    "notify": "Tell me when it opens",
+    "notified": "We'll tell you when it opens",
+    "free": "Free to play. Members get in first.",
+    "clubs": "Pick a city to back",
+    "players": "Then sign the players",
+    "how": "How a round works",
+    "contests": "Two ways to take it all",
+    "cup": "Win or go home. Eight squads, three rounds, one cup.",
+    "sprints": "One quick round. Build, play and see who won tonight.",
+    "steps": {
+      "build": {
+        "title": "Build your five",
+        "body": "One keeper, four outfield. Every player is invented for the Arena."
       },
-      "salary_cap": {
-        "title": "Salary-cap squad",
-        "body": "Members build a squad within a virtual budget. No money is involved."
+      "captain": {
+        "title": "Set your captain",
+        "body": "Your captain counts double. Change your mind until kick-off."
+      },
+      "watch": {
+        "title": "Watch it play out",
+        "body": "Matches run in the Arena and points land live."
       }
-    },
-    "room": {
-      "title": "Draft room",
-      "sport": "Sport",
-      "format": "Format",
-      "status": "Status",
-      "autopick": "Enable autopick",
-      "autopickHint": "If a future live draft reaches your turn, autopick can make a selection using your saved queue and the verified player pool.",
-      "queue": "Your pick queue · {{count}} saved",
-      "queueLocked": "Player search and queue editing will open when a verified player catalogue is available for this sport.",
-      "notLiveTitle": "Draft activation is not available yet.",
-      "notLiveBody": "The setup is saved, but live picks remain disabled until player data and sport-specific scoring have been verified. No player pool or draft result will be fabricated."
-    },
-    "status": {
-      "setup": "Setup saved",
-      "scheduled": "Scheduled",
-      "live": "Live",
-      "completed": "Completed",
-      "cancelled": "Cancelled"
-    },
-    "errors": {
-      "save": "Could not save draft setup.",
-      "preferences": "Could not save your draft preferences."
-    },
-    "rules": {
-      "eyebrow": "League rules",
-      "title": "Roster & scoring rules",
-      "body": "Versioned roster presets are saved to this Mini-League. Rules freeze when the league season starts.",
-      "roster": "Squad size",
-      "starters": "Starting",
-      "bench": "Bench",
-      "maxClub": "Club limit",
-      "positions": "Positions: {{positions}}",
-      "soccerExtras": "Captain multiplier: {{captain}}× · Free transfers: {{transfers}} per gameweek · Bank limit: {{bank}}",
-      "scoringPending": "Scoring is not active yet",
-      "scoringPendingBody": "Player ratings, match events and fantasy points will be generated by Puntr's own fictional sports simulation. Results are reproducible and versioned.",
-      "locked": "These rules are frozen because the league season has started.",
-      "save": "Save rules",
-      "saving": "Saving…",
-      "saved": "League rules saved.",
-      "error": "Could not save league rules.",
-      "migrationPending": "The rules migration is not deployed yet. You can review this preset, but saving is disabled in this preview."
     }
   }
 }

@@ -5,6 +5,13 @@
 - **Pages:** `/terms` sections 4, 6 and 10, `/privacy` rows "Betting slips" and "Public pick record", the Polymarket and slip photo paragraphs (English and Afrikaans); Support centre and `/sports` answers on odds. `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
 - **Review `[attorney review]`:** (1) Polymarket prices now set the odds on picks, not only a comparison: please confirm Polymarket's terms allow this use in South Africa; (2) publishing Puntr's own odds while Puntr is not a bookmaker; (3) keeping what was read from a slip while the account is open; (4) Afrikaans.
 
+## 24 December 2026: Fantasy Arena public page and early access list (Privacy 2026-12-24-fantasy-early-access) `[attorney review]`
+
+- **What changed (owner request, 23 Dec 2026):** `/fantasy-arena` is a public page about a coming free game with invented clubs and players, with the existing "tell me when it opens" button. Admins can give chosen members early access by username. The unused draft set-up screen is removed.
+- **Data:** new table `fantasy_access` (member, admin who added them, time; readable by that member and admins). Migration `20261224010000_fantasy_arena_access.sql`.
+- **Pages:** `/privacy` new row "Fantasy Arena early access" (EN and AF); `notice_versions` row privacy `2026-12-24-fantasy-early-access`. `/terms`, `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** legitimate interest as the basis for the early access list.
+
 ## 23 December 2026: Picks are void as soon as a match is postponed, cancelled or abandoned (Terms 2026-12-23-void-rule) `[attorney review]`
 
 - **What changed (owner request, 23 Dec 2026):** a pick on a postponed match is void as soon as the postponement is confirmed. Before, Puntr waited 72 hours in case the match was replayed. Single and stacked picks follow the same rule. A void pick earns no result points and does not count for or against the record; points already earned for locking the pick stay. Members get an alert that names what happened. Alerts are no longer sent to Puntr's AI profiles, and a match reminder is not sent once the match has started.

@@ -19,7 +19,6 @@ import { Route as CommunityRouteImport } from './routes/community'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as DevRouteImport } from './routes/dev'
 import { Route as DiscoverRouteImport } from './routes/discover'
-import { Route as FantasyArenaRouteImport } from './routes/fantasy-arena'
 import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as FixturesRouteImport } from './routes/fixtures'
 import { Route as ForumRouteImport } from './routes/forum'
@@ -77,6 +76,7 @@ import { Route as CompetitionsIndexRouteImport } from './routes/competitions.ind
 import { Route as CompetitionsSlugRouteImport } from './routes/competitions.$slug'
 import { Route as DuelsIndexRouteImport } from './routes/duels.index'
 import { Route as DuelsDuelIdRouteImport } from './routes/duels.$duelId'
+import { Route as FantasyArenaIndexRouteImport } from './routes/fantasy-arena.index'
 import { Route as GoCodeRouteImport } from './routes/go.$code'
 import { Route as LCodeRouteImport } from './routes/l.$code'
 import { Route as LeaguesIndexRouteImport } from './routes/leagues.index'
@@ -141,7 +141,6 @@ import { Route as ApiCronTeamBadgesRouteImport } from './routes/api.cron.team-ba
 import { Route as ApiNewsroomCoverSlugRouteImport } from './routes/api.newsroom-cover.$slug'
 import { Route as ApiPartnerIngestRouteImport } from './routes/api.partner.ingest'
 import { Route as ApiPayfastItnRouteImport } from './routes/api.payfast.itn'
-import { Route as FantasyArenaDraftLeagueIdRouteImport } from './routes/fantasy-arena.draft.$leagueId'
 import { Route as ApiOgLeagueCodeRouteImport } from './routes/api.og.league.$code'
 
 const IndexRoute = IndexRouteImport.update({
@@ -192,11 +191,6 @@ const DevRoute = DevRouteImport.update({
 const DiscoverRoute = DiscoverRouteImport.update({
   id: '/discover',
   path: '/discover',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FantasyArenaRoute = FantasyArenaRouteImport.update({
-  id: '/fantasy-arena',
-  path: '/fantasy-arena',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FeedbackRoute = FeedbackRouteImport.update({
@@ -482,6 +476,11 @@ const DuelsIndexRoute = DuelsIndexRouteImport.update({
 const DuelsDuelIdRoute = DuelsDuelIdRouteImport.update({
   id: '/duels/$duelId',
   path: '/duels/$duelId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FantasyArenaIndexRoute = FantasyArenaIndexRouteImport.update({
+  id: '/fantasy-arena/',
+  path: '/fantasy-arena/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GoCodeRoute = GoCodeRouteImport.update({
@@ -816,12 +815,6 @@ const ApiPayfastItnRoute = ApiPayfastItnRouteImport.update({
   path: '/api/payfast/itn',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FantasyArenaDraftLeagueIdRoute =
-  FantasyArenaDraftLeagueIdRouteImport.update({
-    id: '/draft/$leagueId',
-    path: '/draft/$leagueId',
-    getParentRoute: () => FantasyArenaRoute,
-  } as any)
 const ApiOgLeagueCodeRoute = ApiOgLeagueCodeRouteImport.update({
   id: '/api/og/league/$code',
   path: '/api/og/league/$code',
@@ -839,7 +832,6 @@ export interface FileRoutesByFullPath {
   '/cookies': typeof CookiesRoute
   '/dev': typeof DevRoute
   '/discover': typeof DiscoverRoute
-  '/fantasy-arena': typeof FantasyArenaRouteWithChildren
   '/feedback': typeof FeedbackRoute
   '/fixtures': typeof FixturesRoute
   '/forum': typeof ForumRoute
@@ -910,6 +902,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AdminIndexRoute
   '/competitions/': typeof CompetitionsIndexRoute
   '/duels/': typeof DuelsIndexRoute
+  '/fantasy-arena/': typeof FantasyArenaIndexRoute
   '/leagues/': typeof LeaguesIndexRoute
   '/newsroom/': typeof NewsroomIndexRoute
   '/no-punt-intended/': typeof NoPuntIntendedIndexRoute
@@ -961,7 +954,6 @@ export interface FileRoutesByFullPath {
   '/api/newsroom-cover/$slug': typeof ApiNewsroomCoverSlugRoute
   '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
-  '/fantasy-arena/draft/$leagueId': typeof FantasyArenaDraftLeagueIdRoute
   '/api/og/league/$code': typeof ApiOgLeagueCodeRoute
 }
 export interface FileRoutesByTo {
@@ -975,7 +967,6 @@ export interface FileRoutesByTo {
   '/cookies': typeof CookiesRoute
   '/dev': typeof DevRoute
   '/discover': typeof DiscoverRoute
-  '/fantasy-arena': typeof FantasyArenaRouteWithChildren
   '/feedback': typeof FeedbackRoute
   '/fixtures': typeof FixturesRoute
   '/forum': typeof ForumRoute
@@ -1046,6 +1037,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminIndexRoute
   '/competitions': typeof CompetitionsIndexRoute
   '/duels': typeof DuelsIndexRoute
+  '/fantasy-arena': typeof FantasyArenaIndexRoute
   '/leagues': typeof LeaguesIndexRoute
   '/newsroom': typeof NewsroomIndexRoute
   '/no-punt-intended': typeof NoPuntIntendedIndexRoute
@@ -1097,7 +1089,6 @@ export interface FileRoutesByTo {
   '/api/newsroom-cover/$slug': typeof ApiNewsroomCoverSlugRoute
   '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
-  '/fantasy-arena/draft/$leagueId': typeof FantasyArenaDraftLeagueIdRoute
   '/api/og/league/$code': typeof ApiOgLeagueCodeRoute
 }
 export interface FileRoutesById {
@@ -1112,7 +1103,6 @@ export interface FileRoutesById {
   '/cookies': typeof CookiesRoute
   '/dev': typeof DevRoute
   '/discover': typeof DiscoverRoute
-  '/fantasy-arena': typeof FantasyArenaRouteWithChildren
   '/feedback': typeof FeedbackRoute
   '/fixtures': typeof FixturesRoute
   '/forum': typeof ForumRoute
@@ -1183,6 +1173,7 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/competitions/': typeof CompetitionsIndexRoute
   '/duels/': typeof DuelsIndexRoute
+  '/fantasy-arena/': typeof FantasyArenaIndexRoute
   '/leagues/': typeof LeaguesIndexRoute
   '/newsroom/': typeof NewsroomIndexRoute
   '/no-punt-intended/': typeof NoPuntIntendedIndexRoute
@@ -1234,7 +1225,6 @@ export interface FileRoutesById {
   '/api/newsroom-cover/$slug': typeof ApiNewsroomCoverSlugRoute
   '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
-  '/fantasy-arena/draft/$leagueId': typeof FantasyArenaDraftLeagueIdRoute
   '/api/og/league/$code': typeof ApiOgLeagueCodeRoute
 }
 export interface FileRouteTypes {
@@ -1250,7 +1240,6 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/dev'
     | '/discover'
-    | '/fantasy-arena'
     | '/feedback'
     | '/fixtures'
     | '/forum'
@@ -1321,6 +1310,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/competitions/'
     | '/duels/'
+    | '/fantasy-arena/'
     | '/leagues/'
     | '/newsroom/'
     | '/no-punt-intended/'
@@ -1372,7 +1362,6 @@ export interface FileRouteTypes {
     | '/api/newsroom-cover/$slug'
     | '/api/partner/ingest'
     | '/api/payfast/itn'
-    | '/fantasy-arena/draft/$leagueId'
     | '/api/og/league/$code'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -1386,7 +1375,6 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/dev'
     | '/discover'
-    | '/fantasy-arena'
     | '/feedback'
     | '/fixtures'
     | '/forum'
@@ -1457,6 +1445,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/competitions'
     | '/duels'
+    | '/fantasy-arena'
     | '/leagues'
     | '/newsroom'
     | '/no-punt-intended'
@@ -1508,7 +1497,6 @@ export interface FileRouteTypes {
     | '/api/newsroom-cover/$slug'
     | '/api/partner/ingest'
     | '/api/payfast/itn'
-    | '/fantasy-arena/draft/$leagueId'
     | '/api/og/league/$code'
   id:
     | '__root__'
@@ -1522,7 +1510,6 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/dev'
     | '/discover'
-    | '/fantasy-arena'
     | '/feedback'
     | '/fixtures'
     | '/forum'
@@ -1593,6 +1580,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/competitions/'
     | '/duels/'
+    | '/fantasy-arena/'
     | '/leagues/'
     | '/newsroom/'
     | '/no-punt-intended/'
@@ -1644,7 +1632,6 @@ export interface FileRouteTypes {
     | '/api/newsroom-cover/$slug'
     | '/api/partner/ingest'
     | '/api/payfast/itn'
-    | '/fantasy-arena/draft/$leagueId'
     | '/api/og/league/$code'
   fileRoutesById: FileRoutesById
 }
@@ -1659,7 +1646,6 @@ export interface RootRouteChildren {
   CookiesRoute: typeof CookiesRoute
   DevRoute: typeof DevRoute
   DiscoverRoute: typeof DiscoverRoute
-  FantasyArenaRoute: typeof FantasyArenaRouteWithChildren
   FeedbackRoute: typeof FeedbackRoute
   FixturesRoute: typeof FixturesRoute
   ForumRoute: typeof ForumRoute
@@ -1729,6 +1715,7 @@ export interface RootRouteChildren {
   AdminIndexRoute: typeof AdminIndexRoute
   CompetitionsIndexRoute: typeof CompetitionsIndexRoute
   DuelsIndexRoute: typeof DuelsIndexRoute
+  FantasyArenaIndexRoute: typeof FantasyArenaIndexRoute
   LeaguesIndexRoute: typeof LeaguesIndexRoute
   NewsroomIndexRoute: typeof NewsroomIndexRoute
   NoPuntIntendedIndexRoute: typeof NoPuntIntendedIndexRoute
@@ -1853,13 +1840,6 @@ declare module '@tanstack/react-router' {
       path: '/discover'
       fullPath: '/discover'
       preLoaderRoute: typeof DiscoverRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/fantasy-arena': {
-      id: '/fantasy-arena'
-      path: '/fantasy-arena'
-      fullPath: '/fantasy-arena'
-      preLoaderRoute: typeof FantasyArenaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/feedback': {
@@ -2259,6 +2239,13 @@ declare module '@tanstack/react-router' {
       path: '/duels/$duelId'
       fullPath: '/duels/$duelId'
       preLoaderRoute: typeof DuelsDuelIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fantasy-arena/': {
+      id: '/fantasy-arena/'
+      path: '/fantasy-arena'
+      fullPath: '/fantasy-arena/'
+      preLoaderRoute: typeof FantasyArenaIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/go/$code': {
@@ -2709,13 +2696,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPayfastItnRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/fantasy-arena/draft/$leagueId': {
-      id: '/fantasy-arena/draft/$leagueId'
-      path: '/draft/$leagueId'
-      fullPath: '/fantasy-arena/draft/$leagueId'
-      preLoaderRoute: typeof FantasyArenaDraftLeagueIdRouteImport
-      parentRoute: typeof FantasyArenaRoute
-    }
     '/api/og/league/$code': {
       id: '/api/og/league/$code'
       path: '/api/og/league/$code'
@@ -2725,18 +2705,6 @@ declare module '@tanstack/react-router' {
     }
   }
 }
-
-interface FantasyArenaRouteChildren {
-  FantasyArenaDraftLeagueIdRoute: typeof FantasyArenaDraftLeagueIdRoute
-}
-
-const FantasyArenaRouteChildren: FantasyArenaRouteChildren = {
-  FantasyArenaDraftLeagueIdRoute: FantasyArenaDraftLeagueIdRoute,
-}
-
-const FantasyArenaRouteWithChildren = FantasyArenaRoute._addFileChildren(
-  FantasyArenaRouteChildren,
-)
 
 interface TheGoodSportRouteChildren {
   TheGoodSportEpisode01Route: typeof TheGoodSportEpisode01Route
@@ -2761,7 +2729,6 @@ const rootRouteChildren: RootRouteChildren = {
   CookiesRoute: CookiesRoute,
   DevRoute: DevRoute,
   DiscoverRoute: DiscoverRoute,
-  FantasyArenaRoute: FantasyArenaRouteWithChildren,
   FeedbackRoute: FeedbackRoute,
   FixturesRoute: FixturesRoute,
   ForumRoute: ForumRoute,
@@ -2831,6 +2798,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminIndexRoute: AdminIndexRoute,
   CompetitionsIndexRoute: CompetitionsIndexRoute,
   DuelsIndexRoute: DuelsIndexRoute,
+  FantasyArenaIndexRoute: FantasyArenaIndexRoute,
   LeaguesIndexRoute: LeaguesIndexRoute,
   NewsroomIndexRoute: NewsroomIndexRoute,
   NoPuntIntendedIndexRoute: NoPuntIntendedIndexRoute,
