@@ -61,12 +61,12 @@ function HowPage() {
             {t("how.points")}
           </h2>
           <div className="overflow-x-auto">
-            <table className="w-full text-[15px]">
+            <table className="w-full text-sm sm:text-[15px]">
               <thead>
                 <tr className="text-left text-xs text-muted-foreground">
                   <th scope="col" className="py-2" />
                   {ARENA_POSITIONS.map((p) => (
-                    <th key={p} scope="col" className="p-2 text-right">
+                    <th key={p} scope="col" className="px-1 py-2 text-right">
                       {t(`position.${p}`)}
                     </th>
                   ))}
@@ -79,7 +79,7 @@ function HowPage() {
                       {t(`how.score.${k}`)}
                     </th>
                     {ARENA_POSITIONS.map((p) => (
-                      <td key={p} className="p-2 text-right font-display font-black tnum">
+                      <td key={p} className="px-1 py-2 text-right font-display font-black tnum">
                         {SCORING[k][p] ? plus(SCORING[k][p]) : "0"}
                       </td>
                     ))}
