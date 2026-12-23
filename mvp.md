@@ -61,6 +61,12 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [x] Reward prices at 1.5 times the standard rate; the automatic return to 1x on 31 December is removed. Move to 1x when three things hold for 4 weeks: 100 or more weekly active predictors, three months of rewards funded by sponsors, and voucher codes loaded for every live reward.
 - [ ] Next: open a postponed match for new picks once its new date is confirmed.
 
+### 23 December 2026: Product redesign, designs waiting for approval (Platform Updates "Designs for approval" tasks)
+- [ ] 13 boards on the design canvas: match drawer, match cards, match room, PUNT AI, rewards with brand logos, account, guest and member views, Mini-Leagues home, league table, weekly league email, Fantasy Arena landing (phone and desktop) and squad. Nothing is built until the owner approves.
+- [ ] Exact scores, and Puntr estimates where Polymarket has no odds. Overlaps with "Polymarket as the default automated odds": one session should own both.
+- [ ] Fantasy Arena game, email and push sequences, SMS (needs a provider and separate consent).
+- [x] New owner design rules (one graphic one place, motion, plain language) added to `CLAUDE.md` and Admin > Project Rules.
+
 ### 23 December 2026: UX upgrades, batch 1: pick first (Platform Updates "UX upgrades")
 
 Owner approved six designs on 23 Dec 2026; 1, 2 and 4 are built first.
