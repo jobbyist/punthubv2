@@ -35,8 +35,8 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 23 December 2026 (version 2026-12-23-void-rule).
-            Draft pending attorney review for provisions outside this market-data disclosure.
+            <strong>Last Updated:</strong> 23 December 2026 (version 2026-12-23-void-rule). Draft
+            pending attorney review for provisions outside this market-data disclosure.
           </p>
 
           <Separator className="my-6" />
@@ -469,8 +469,8 @@ function Terms() {
               verify page. Results are filled in automatically from sports data. If a match is
               postponed, cancelled or abandoned, predictions on it are void as soon as that is
               confirmed, even if the match is played later. A void prediction does not count for or
-              against your record. If a result is wrong we correct it by adding a new entry with a reason; earlier
-              entries stay on the record.
+              against your record. If a result is wrong we correct it by adding a new entry with a
+              reason; earlier entries stay on the record.
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Units show how a prediction did against a stake of one unit. They are not money, and
@@ -643,6 +643,14 @@ function Terms() {
               availability can change or be incomplete. Puntr does not execute trades, place orders,
               hold wallets or facilitate transactions on Polymarket. Polymarket is an independent
               third-party source and does not sponsor or endorse Puntr.
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              <strong>Puntr estimates:</strong> where Polymarket has no price for a match or market,
+              Puntr may show its own estimate, labelled &quot;Puntr estimate&quot;. It is worked out
+              from recent results and league tables and can be wrong. It is not a bookmaker quote,
+              an offer to place a bet, or advice, and your bookmaker&apos;s odds will differ. If you
+              lock a pick from the Betslip Builder, the odds shown at that moment are recorded with
+              it.
             </p>
           </section>
 

@@ -1,3 +1,10 @@
+## 24 December 2026: Puntr estimates and the Betslip Builder's saved slip (Terms and Privacy choices 2026-12-24-betslip) `[attorney review]`
+
+- **What changed (owner request, 23 Dec 2026):** (1) where Polymarket has no price, Puntr shows its own odds, always labelled "Puntr estimate", worked out from recent results and league tables, with no margin. (2) The Betslip Builder has its own page with odds, combined odds and the chance that every pick comes off; a slip can be saved privately or locked as separate picks at the odds shown. (3) The Betting Slip Converter is now called the Betslip Converter and has its own page. Prices, credits and data sent to the research provider are unchanged.
+- **Data:** new browser storage `puntr:betslip` (match, chosen market and selection, team and competition names, kick-off time), at most 10 picks. Nothing is sent until the member analyses, saves or locks the slip. No new table, tracker or processor.
+- **Pages:** `/terms` section 15 (Puntr estimates) and `/cookies` (new storage), English and Afrikaans; `notice_versions` rows terms and tracking `2026-12-24-betslip` (migration `20261224020000_betslip_notices.sql`). `/privacy`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** (1) the wording and prominence of "Puntr estimate"; (2) treating `puntr:betslip` as strictly necessary storage; (3) Afrikaans.
+
 ## 24 December 2026: Fantasy Arena public page and early access list (Privacy 2026-12-24-fantasy-early-access) `[attorney review]`
 
 - **What changed (owner request, 23 Dec 2026):** `/fantasy-arena` is a public page about a coming free game with invented clubs and players, with the existing "tell me when it opens" button. Admins can give chosen members early access by username. The unused draft set-up screen is removed.

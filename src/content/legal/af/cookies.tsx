@@ -73,8 +73,14 @@ export function CookiesAf({
             <li>
               Blaaierberging <code>puntr:pending-picks</code>: die uitslae wat jy voor registrasie
               gekies het (die wedstryd en jou keuse), sodat jy dit kan sluit sodra jy 'n rekening
-              het. Niks word gestuur voordat jy dit sluit nie. Uitgevee wanneer jy dit sluit, by
-              die afskop, of ná 24 uur.
+              het. Niks word gestuur voordat jy dit sluit nie. Uitgevee wanneer jy dit sluit, by die
+              afskop, of ná 24 uur.
+            </li>
+            <li>
+              Blaaierberging <code>puntr:betslip</code>: die keuses op die strokie wat jy in die
+              Betslip Builder saamstel (die wedstryd en jou keuse), sodat dit nog daar is wanneer jy
+              terugkom. Niks word gestuur voordat jy die strokie ontleed, stoor of sluit nie. Elke
+              keuse word by afskop verwyder, en almal wanneer jy die strokie skoonmaak of sluit.
             </li>
             <li>
               Blaaierberging <code>puntr:ambassador</code>: as jy 'n Puntr-ambassadeur se skakel

@@ -46,6 +46,8 @@ function staticEntries(today: string): SitemapEntry[] {
       priority: c.key === FEATURED_COMPETITION ? "0.9" : "0.6",
       lastmod: today,
     })),
+    { path: "/betslip-builder", changefreq: "daily", priority: "0.8", lastmod: today },
+    { path: "/betslip-converter", changefreq: "monthly", priority: "0.7", lastmod: today },
     { path: "/slips", changefreq: "daily", priority: "0.6", lastmod: today },
     { path: "/results", changefreq: "hourly", priority: "0.8", lastmod: today },
     { path: "/leaderboards", changefreq: "daily", priority: "0.85", lastmod: today },
@@ -124,7 +126,10 @@ export const Route = createFileRoute("/sitemap.xml")({
             priority: "0.6",
             lastmod: i.publishedAt.slice(0, 10),
             images: [
-              { loc: `https://puntr.co.za${i.cover}`, title: `NO PUNT INTENDED. Vol. ${i.volume}: ${i.title}` },
+              {
+                loc: `https://puntr.co.za${i.cover}`,
+                title: `NO PUNT INTENDED. Vol. ${i.volume}: ${i.title}`,
+              },
               { loc: `https://puntr.co.za${i.shareImage}`, title: i.title },
             ],
           }));

@@ -51,6 +51,8 @@ export const MENU_GROUPS = [
     key: "tools",
     items: [
       { key: "puntPicks", to: "/puntpicks" },
+      { key: "betslipBuilder", to: "/betslip-builder" },
+      { key: "betslipConverter", to: "/betslip-converter" },
       { key: "slips", to: "/slips" },
       { key: "bookmakers", to: "/bookmakers" },
       { key: "toolkit", to: "/tools" },

@@ -159,8 +159,8 @@
   "tools": {
     "meta": {
       "title": "Sports Tools | Puntr",
-      "description": "Puntr's toolkit: the Betting Slip Converter and the PUNT AI assistant for football.",
-      "descriptionLive": "Puntr's toolkit: the Betting Slip Converter, the PUNT AI assistant for football and the Betslip Builder."
+      "description": "Puntr's toolkit: the Betslip Converter and the PUNT AI assistant for football.",
+      "descriptionLive": "Puntr's toolkit: the Betslip Converter, the PUNT AI assistant for football and the Betslip Builder."
     },
     "eyebrow": "Puntr toolkit",
     "title1": "Practical tools.",
@@ -178,7 +178,7 @@
     },
     "items": {
       "converter": {
-        "name": "Betting Slip Converter",
+        "name": "Betslip Converter",
         "description": "Build or paste a slip and turn it into trackable Puntr picks. An AI read of a pasted or photographed slip uses {{cost}} credits or your Pro allowance.",
         "cta": "Open the converter"
       },
@@ -190,7 +190,8 @@
       "builder": {
         "name": "Betslip Builder",
         "description": "Build a slip and get a PUNT AI read of the whole slip and each pick. Not available yet. Puntr never places bets.",
-        "descriptionLive": "Build a slip from upcoming football matches and get a PUNT AI read of the whole slip and each pick: {{builderCost}} credits or your Pro allowance. Puntr never places bets."
+        "descriptionLive": "Build a slip from upcoming football matches and get a PUNT AI read of the whole slip and each pick: {{builderCost}} credits or your Pro allowance. Puntr never places bets.",
+        "cta": "Open the builder"
       },
       "puntpicks": {
         "name": "PuntPicks",

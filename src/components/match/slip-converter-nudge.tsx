@@ -1,13 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ReceiptText } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import { BetslipConverterMark } from "@/components/feature/feature-logo";
 import { PingRing, Spotlight } from "@/components/motion/kit";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 /**
- * A compact prompt that points members at the Betting Slip Converter from where they are making calls (the match
+ * A compact prompt that points members at the Betslip Converter from where they are making calls (the match
  * room, Discover). One line of value, one button; the button pulses gently until it is first noticed (never for
  * reduced motion). `source` goes to analytics so we can see which placement brings people to /slips.
  */
@@ -28,7 +29,7 @@ export function SlipConverterNudge({
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground">
-          <ReceiptText className="size-5" aria-hidden />
+          <BetslipConverterMark className="size-6" />
         </span>
         <div className="min-w-0 flex-1">
           <p className="text-xs font-bold text-primary">{t("slipNudge.eyebrow")}</p>
@@ -39,7 +40,7 @@ export function SlipConverterNudge({
         </div>
         <span className="relative shrink-0 self-stretch rounded-md sm:self-center">
           <Link
-            to="/slips"
+            to="/betslip-converter"
             onClick={() => trackEvent("slip_converter_nudge_clicked", { source })}
             className="group relative inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 sm:w-auto"
           >

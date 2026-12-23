@@ -346,7 +346,7 @@
         "sub": "Probeer keuses met virtuele punte"
       },
       "slips": {
-        "title": "Weddenskapstrokies",
+        "title": "Wedstrokies",
         "sub": "Maak van 'n strokie nagevolgde voorspellings"
       },
       "community": {
@@ -412,6 +412,14 @@
       "pricing": {
         "title": "Pryse en die Jaarpas",
         "sub": "Gratis om aan te sluit, betaal-soos-jy-gaan-krediete en Puntr Pro"
+      },
+      "betslipBuilder": {
+        "title": "Betslip Builder",
+        "sub": "Bou 'n strokie en sien hoe dit optel"
+      },
+      "betslipConverter": {
+        "title": "Betslip Converter",
+        "sub": "Maak van 'n strokie opgespoorde keuses"
       }
     }
   },
@@ -471,7 +479,9 @@
       "privacy": "Privaatheid",
       "cookies": "Koekies",
       "disclosures": "Geaffilieerde bekendmaking",
-      "refunds": "Terugbetalings"
+      "refunds": "Terugbetalings",
+      "betslipBuilder": "Betslip Builder",
+      "betslipConverter": "Betslip Converter"
     }
   }
 }

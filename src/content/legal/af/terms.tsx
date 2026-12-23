@@ -24,9 +24,8 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 23 Desember 2026 (weergawe
-            2026-12-23-void-rule). Bepalings buite hierdie markdatabekendmaking wag nog op
-            hersiening deur 'n prokureur.
+            <strong>Laas bygewerk:</strong> 23 Desember 2026 (weergawe 2026-12-23-void-rule).
+            Bepalings buite hierdie markdatabekendmaking wag nog op hersiening deur 'n prokureur.
           </p>
 
           <Separator className="my-6" />
@@ -325,11 +324,12 @@ export function TermsAf() {
               vir kontant omgeruil word nie. Handelaars wat hier genoem word, borg of onderskryf nie
               die weggee nie. Ons kan inskrywings deur vals, dubbele of gedeelde rekeninge uitsluit,
               en ons publiseer &apos;n wenner se gebruikersnaam net met hul toestemming.
-              Handelsmerkambassadeurs is onafhanklike kontrakteurs, nie Puntr-werknemers nie, en kan dus
-              volgens dieselfde reëls as enige lid deelneem. [attorney review] Mede-kaptein (vanaf
-              23 Desember 2026): Puntr kan &apos;n handelsmerkambassadeur die titel van mede-kaptein
-              in &apos;n openbare liga gee. Dit is net &apos;n titel: dit gee geen ekstra punte,
-              weggee-inskrywings of beheer oor die liga of sy lede nie. [attorney review]
+              Handelsmerkambassadeurs is onafhanklike kontrakteurs, nie Puntr-werknemers nie, en kan
+              dus volgens dieselfde reëls as enige lid deelneem. [attorney review] Mede-kaptein
+              (vanaf 23 Desember 2026): Puntr kan &apos;n handelsmerkambassadeur die titel van
+              mede-kaptein in &apos;n openbare liga gee. Dit is net &apos;n titel: dit gee geen
+              ekstra punte, weggee-inskrywings of beheer oor die liga of sy lede nie. [attorney
+              review]
             </p>
             <p className={P}>
               Tipsterondersteuning (vanaf bekendstelling): 'n lid wat identiteitsverifikasie geslaag
@@ -486,9 +486,9 @@ export function TermsAf() {
               met die afskop gesluit en kan nie gewysig of geskrap word nie. Dit word met jou
               gebruikersnaam gepubliseer en aan die vorige een geketting sodat 'n verandering
               opgespoor kan word; enigiemand kan dit op die verifieer-bladsy nagaan. Uitslae word
-              outomaties uit sportdata ingevul. As 'n wedstryd uitgestel, gekanselleer of gestaak word,
-              is voorspellings daarop nietig sodra dit bevestig is, selfs al word die wedstryd later
-              gespeel. 'n Nietige voorspelling tel nie vir of teen jou rekord nie. As 'n
+              outomaties uit sportdata ingevul. As 'n wedstryd uitgestel, gekanselleer of gestaak
+              word, is voorspellings daarop nietig sodra dit bevestig is, selfs al word die wedstryd
+              later gespeel. 'n Nietige voorspelling tel nie vir of teen jou rekord nie. As 'n
               uitslag verkeerd is, stel ons dit reg deur 'n nuwe inskrywing met 'n rede by te voeg;
               vorige inskrywings bly op die rekord.
             </p>
@@ -683,6 +683,14 @@ export function TermsAf() {
               transaksies uit nie, plaas nie bestellings nie, hou nie beursies nie en fasiliteer nie
               Polymarket-transaksies nie. Polymarket is 'n onafhanklike derdepartybron en borg of
               onderskryf nie Puntr nie.
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              <strong>Puntr-skattings:</strong> waar Polymarket nie &apos;n prys vir &apos;n
+              wedstryd of mark het nie, kan Puntr sy eie skatting wys, gemerk
+              &quot;Puntr-skatting&quot;. Dit word uit onlangse uitslae en ligatabelle uitgewerk en
+              kan verkeerd wees. Dit is nie &apos;n boekmakerkwotasie, &apos;n aanbod om te wed of
+              advies nie, en jou boekmaker se pryse sal verskil. As jy &apos;n keuse uit die Betslip
+              Builder sluit, word die pryse wat op daardie oomblik gewys is, daarmee aangeteken.
             </p>
           </section>
 
