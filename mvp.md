@@ -1194,3 +1194,7 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] Queen of Boom: owner approved both emails and the merge on 23 Dec 2026 (merged with lint, typecheck and Polymarket test failures that were already on main).
 - [ ] Voucher code for Queen of Boom to be supplied by the owner.
 - Release comms: none (ambassadors only; no change for other members).
+
+## 23 December 2026: Database types refreshed (Platform Updates "Refresh the generated database types")
+- [x] `src/integrations/supabase/types.ts` regenerated from production (adds ambassador vouchers, community badges, stacked picks, Fantasy Arena drafts, NO PUNT INTENDED. and PFIE market tables). Types only: no change to what the site does. Lint, typecheck, 1,561 tests and build pass; the failures noted on main earlier the same day are gone since PR #832.
+- Release comms: none.
