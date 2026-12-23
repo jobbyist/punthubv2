@@ -77,6 +77,7 @@ import { Route as CompetitionsIndexRouteImport } from './routes/competitions.ind
 import { Route as CompetitionsSlugRouteImport } from './routes/competitions.$slug'
 import { Route as DuelsIndexRouteImport } from './routes/duels.index'
 import { Route as DuelsDuelIdRouteImport } from './routes/duels.$duelId'
+import { Route as FantasyArenaIndexRouteImport } from './routes/fantasy-arena.index'
 import { Route as GoCodeRouteImport } from './routes/go.$code'
 import { Route as LCodeRouteImport } from './routes/l.$code'
 import { Route as LeaguesIndexRouteImport } from './routes/leagues.index'
@@ -482,6 +483,11 @@ const DuelsDuelIdRoute = DuelsDuelIdRouteImport.update({
   id: '/duels/$duelId',
   path: '/duels/$duelId',
   getParentRoute: () => rootRouteImport,
+} as any)
+const FantasyArenaIndexRoute = FantasyArenaIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => FantasyArenaRoute,
 } as any)
 const GoCodeRoute = GoCodeRouteImport.update({
   id: '/go/$code',
@@ -904,6 +910,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AdminIndexRoute
   '/competitions/': typeof CompetitionsIndexRoute
   '/duels/': typeof DuelsIndexRoute
+  '/fantasy-arena/': typeof FantasyArenaIndexRoute
   '/leagues/': typeof LeaguesIndexRoute
   '/newsroom/': typeof NewsroomIndexRoute
   '/no-punt-intended/': typeof NoPuntIntendedIndexRoute
@@ -968,7 +975,6 @@ export interface FileRoutesByTo {
   '/cookies': typeof CookiesRoute
   '/dev': typeof DevRoute
   '/discover': typeof DiscoverRoute
-  '/fantasy-arena': typeof FantasyArenaRouteWithChildren
   '/feedback': typeof FeedbackRoute
   '/fixtures': typeof FixturesRoute
   '/forum': typeof ForumRoute
@@ -1039,6 +1045,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminIndexRoute
   '/competitions': typeof CompetitionsIndexRoute
   '/duels': typeof DuelsIndexRoute
+  '/fantasy-arena': typeof FantasyArenaIndexRoute
   '/leagues': typeof LeaguesIndexRoute
   '/newsroom': typeof NewsroomIndexRoute
   '/no-punt-intended': typeof NoPuntIntendedIndexRoute
@@ -1175,6 +1182,7 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/competitions/': typeof CompetitionsIndexRoute
   '/duels/': typeof DuelsIndexRoute
+  '/fantasy-arena/': typeof FantasyArenaIndexRoute
   '/leagues/': typeof LeaguesIndexRoute
   '/newsroom/': typeof NewsroomIndexRoute
   '/no-punt-intended/': typeof NoPuntIntendedIndexRoute
@@ -1312,6 +1320,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/competitions/'
     | '/duels/'
+    | '/fantasy-arena/'
     | '/leagues/'
     | '/newsroom/'
     | '/no-punt-intended/'
@@ -1376,7 +1385,6 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/dev'
     | '/discover'
-    | '/fantasy-arena'
     | '/feedback'
     | '/fixtures'
     | '/forum'
@@ -1447,6 +1455,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/competitions'
     | '/duels'
+    | '/fantasy-arena'
     | '/leagues'
     | '/newsroom'
     | '/no-punt-intended'
@@ -1582,6 +1591,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/competitions/'
     | '/duels/'
+    | '/fantasy-arena/'
     | '/leagues/'
     | '/newsroom/'
     | '/no-punt-intended/'
@@ -2248,6 +2258,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DuelsDuelIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/fantasy-arena/': {
+      id: '/fantasy-arena/'
+      path: '/'
+      fullPath: '/fantasy-arena/'
+      preLoaderRoute: typeof FantasyArenaIndexRouteImport
+      parentRoute: typeof FantasyArenaRoute
+    }
     '/go/$code': {
       id: '/go/$code'
       path: '/go/$code'
@@ -2707,10 +2724,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface FantasyArenaRouteChildren {
+  FantasyArenaIndexRoute: typeof FantasyArenaIndexRoute
   FantasyArenaDraftLeagueIdRoute: typeof FantasyArenaDraftLeagueIdRoute
 }
 
 const FantasyArenaRouteChildren: FantasyArenaRouteChildren = {
+  FantasyArenaIndexRoute: FantasyArenaIndexRoute,
   FantasyArenaDraftLeagueIdRoute: FantasyArenaDraftLeagueIdRoute,
 }
 

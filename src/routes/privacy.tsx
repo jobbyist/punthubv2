@@ -115,6 +115,12 @@ const PURPOSES: [string, string, string, string][] = [
     "While the league exists; the invite code on your device is cleared once you join or after 24 hours [attorney review]",
   ],
   [
+    "Fantasy Arena early access (from 24 December 2026)",
+    "If we invite you to try Fantasy Arena before it opens: that you have early access, who on our team added you and when. Only you and Puntr admins can see it",
+    "Legitimate interest (testing a feature with members who agree to try it)",
+    "Until your early access ends or you delete your account [attorney review]",
+  ],
+  [
     "Public leagues, such as the PSL Season League (from 19 December 2026)",
     "The same as Mini-Leagues. A public league's ranked table (your username, avatar, correct-pick count, accuracy and league points) is shown to anyone on its Puntr page, including visitors who are not signed in. Your picks stay hidden until kick-off",
     "Contract (providing the public league you choose to join)",
@@ -340,7 +346,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 23 December 2026 (version 2026-12-23-ambassador-festive;
+          <strong>Last updated:</strong> 24 December 2026 (version 2026-12-24-fantasy-early-access;
           live alerts row version 2026-12-13-live-alerts). Draft pending attorney review for
           provisions outside this data-source disclosure.
         </p>

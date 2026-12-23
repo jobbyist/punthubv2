@@ -1,166 +1,38 @@
 {
   "meta": {
-    "title": "Fantasy Arena 3.0 | Puntr",
-    "description": "Bou jou fantasie-identiteit en ding mee in sokker, rugby en basketbal in Puntr Fantasy Arena.",
-    "ogDescription": "Drie sportsoorte. Een mededingende wêreld. Fantasy Arena kom na Puntr."
+    "title": "Fantasy Arena: bou jou vyf | Puntr",
+    "description": "Ses uitgedinkte Suid-Afrikaanse klubs, een vyfmanspan wat jy self bou, en maats om te klop. Gratis om te speel. Vra dat ons jou laat weet wanneer Fantasy Arena oopmaak."
   },
-  "badge": "Fantasy Arena 3.0",
-  "hero": {
-    "title": "Voorspel wat volgende kom. Bewys jou waarde.",
-    "lead": "Bou jou fantasie-identiteit, bestuur jou span en ding mee in sokker, rugby en basketbal. Bring jou mense saam deur Puntr Mini-ligas.",
-    "notify": "Laat weet my",
-    "notified": "Jy is op die lys",
-    "leagues": "Verken Mini-ligas",
-    "note": "Fantasy Arena is in ontwikkeling. Dit is ontwerp as 'n gratis speletjie sonder toegangsgeld, geldelike inset of betaalde voordeel."
-  },
-  "sports": {
-    "eyebrow": "Drie sportsoorte in die Arena",
-    "title": "Kies jou arena.",
-    "caption": "Een Puntr-rekening. Verskeie kompetisies.",
-    "original": "Oorspronklike fiktiewe spanne, ligas en atlete wat vir Fantasy Arena geskep is.",
-    "soccer": {
-      "name": "Sokker",
-      "format": "Bou 'n span. Maak elke wedstryddag joune."
+  "invented": "Alle klubs en spelers is uitgedink. Gratis om te speel.",
+  "landing": {
+    "title": {
+      "five": "Jou vyf.",
+      "rules": "Jou reëls.",
+      "city": "Jou stad."
     },
-    "rugby": {
-      "name": "Rugby",
-      "format": "Kies jou XV. Laat elke fase tel."
-    },
-    "basketball": {
-      "name": "Basketbal",
-      "format": "Stel jou span op. Beheer die baan."
-    }
-  },
-  "pillars": {
-    "label": "Fantasy Arena-beginsels",
-    "leagues": {
-      "title": "Jou Mini-ligas. Jou Arena.",
-      "body": "Gebruik die Puntr Mini-liga-gemeenskap wat jy reeds ken. Nooi vriende, sluit by 'n kompetisie aan en hou jou liga-identiteit op een plek."
-    },
-    "competition": {
-      "title": "Spanne, konsepte en tweestryde.",
-      "body": "Stel jou span saam, pak kop-aan-kop-uitdagings aan en volg jou vordering deur wedstryddae, seisoene en gemeenskapsranglyste."
-    },
-    "points": {
-      "title": "'n Afsonderlike Arena-puntestelsel.",
-      "body": "Arena-punte erken fantasieprestasie. Dit bly apart van PuntPoints en het geen kontantwaarde nie."
-    },
-    "integrity": {
-      "title": "Deursigtige reëls en geverifieerde telling.",
-      "body": "Telling is sportspesifiek en weergawebeheer. Punte bly voorlopig totdat die betrokke wedstrydresultaat en spelergebeure bevestig is."
-    }
-  },
-  "closing": {
-    "eyebrow": "Kry die Arena-opdatering",
-    "title": "Wees gereed vir die eerste seisoen.",
-    "body": "Voeg Fantasy Arena by jou Puntr-belangstellings en ons deel 'n opdatering wanneer die volgende fase gereed is."
-  },
-  "footer": {
-    "status": "Fantasy Arena 3.0 is in ontwikkeling. Kenmerke en kompetisiereëls kan voor beta verander.",
-    "support": "Vrae? Kontak ondersteuning"
-  },
-  "participation": {
-    "eyebrow": "Jou mense, jou Mini-ligas",
-    "title": "Begin by jou gemeenskap.",
-    "body": "Skep 'n Puntr Mini-liga, verken ligas waarby jy kan aansluit, of voer 'n uitnodigingskode van 'n vriend in. Fantasy Arena gebruik jou bestaande Puntr-lidmaatskap.",
-    "explore": "Verken en skep ligas",
-    "codeLabel": "Het jy 'n uitnodigingskode?",
-    "codePlaceholder": "7-karakter kode",
-    "join": "Sluit aan",
-    "codeError": "Voer 'n geldige 7-karakter Mini-liga-kode in.",
-    "codeHint": "Uitnodigingskodes is nie hooflettergevoelig nie. Aansluiting gebruik jou bestaande Puntr-rekening."
-  },
-  "draft": {
-    "metaTitle": "Fantasy Arena-konsep-opstelling | Puntr",
-    "eyebrow": "Fantasy Arena-konsepvertrek",
-    "lead": "Stel 'n konsep vir hierdie bestaande Puntr Mini-liga op. Die ligakaptein beheer die opstelling en volgorde.",
-    "back": "Terug na Fantasy Arena",
-    "missing": {
-      "title": "Mini-liga nie beskikbaar nie",
-      "body": "Jy moet moontlik by hierdie liga aansluit voordat jy sy konsepvertrek kan oopmaak."
-    },
-    "shortcut": {
-      "title": "Stel 'n fantasiekonsep op",
-      "body": "Kies een van die Mini-ligas waarvan jy die kaptein is om sy Fantasy Arena-konsep op te stel.",
-      "empty": "Skep 'n Mini-liga of word 'n ligakaptein om 'n konsep op te stel."
-    },
-    "setup": {
-      "title": "Konsep-opstelling",
-      "body": "Kies die sport en formaat, stel die kiestyd en rangskik elke aktiewe lid. Die konsep-opstelling word by jou bestaande Mini-liga gestoor.",
-      "sport": "Sport",
-      "format": "Konsepformaat",
-      "pickTime": "Tyd per keuse",
-      "seconds": "{{count}} sekondes",
-      "scheduledAt": "Konsepdatum en -tyd",
-      "timezone": "Tye word in Suid-Afrikaanse Standaardtyd (SAST) vertoon.",
-      "order": "Konsepvolgorde",
-      "memberCount": "{{count}} lede",
-      "moveUp": "Skuif lid op",
-      "moveDown": "Skuif lid af",
-      "memberCountError": "'n Konsep vereis 4 tot 20 aktiewe Mini-liga-lede.",
-      "captainOnly": "Slegs die Mini-ligakaptein kan konsepinstellings verander.",
-      "saving": "Stoor…",
-      "save": "Stoor konsep-opstelling",
-      "saved": "Konsep-opstelling gestoor.",
-      "migrationPending": "Hierdie voorskou loop voor die hersiene databasis-migrasie. Jy kan die werklike ledelys en opstellingskontroles nagaan; stoor word ontsluit nadat die migrasie goedgekeur en ontplooi is.",
-      "migrationPendingButton": "Databasis-migrasie hangende"
-    },
-    "sports": {
-      "soccer": "Sokker",
-      "rugby": "Rugby",
-      "basketball": "Basketbal"
-    },
-    "formats": {
-      "snake": {
-        "title": "Slangkonsep",
-        "body": "Lede kies beurte in 'n omkerende volgorde. Elke keuse het 'n tydsbeperking."
+    "lead": "Ses uitgedinkte Suid-Afrikaanse klubs, een span wat jy self bou, en maats om te klop.",
+    "notify": "Laat weet my wanneer dit oopmaak",
+    "notified": "Ons laat weet jou wanneer dit oopmaak",
+    "free": "Gratis om te speel. Lede kom eerste in.",
+    "clubs": "Kies 'n stad om te steun",
+    "players": "Teken dan die spelers",
+    "how": "Hoe 'n ronde werk",
+    "contests": "Twee maniere om alles te wen",
+    "cup": "Wen of gaan huis toe. Agt spanne, drie rondes, een beker.",
+    "sprints": "Een vinnige ronde. Bou, speel en kyk wie het vanaand gewen.",
+    "steps": {
+      "build": {
+        "title": "Bou jou vyf",
+        "body": "Een doelwagter, vier veldspelers. Elke speler is vir die Arena uitgedink."
       },
-      "salary_cap": {
-        "title": "Begrotingspan",
-        "body": "Lede stel 'n span binne 'n virtuele begroting saam. Geen geld is betrokke nie."
+      "captain": {
+        "title": "Kies jou kaptein",
+        "body": "Jou kaptein tel dubbel. Verander van plan tot die afskop."
+      },
+      "watch": {
+        "title": "Kyk hoe dit afspeel",
+        "body": "Wedstryde speel in die Arena en punte kom regstreeks in."
       }
-    },
-    "room": {
-      "title": "Konsepvertrek",
-      "sport": "Sport",
-      "format": "Formaat",
-      "status": "Status",
-      "autopick": "Aktiveer outomatiese keuse",
-      "autopickHint": "As 'n toekomstige regstreekse konsep jou beurt bereik, kan outomatiese keuse 'n speler volgens jou gestoorde lys en die geverifieerde spelerspoel kies.",
-      "queue": "Jou keuselys · {{count}} gestoor",
-      "queueLocked": "Spelersoektog en keuselysredigering sal beskikbaar wees wanneer 'n geverifieerde spelerskatalogus vir hierdie sport beskikbaar is.",
-      "notLiveTitle": "Konsepaktivering is nog nie beskikbaar nie.",
-      "notLiveBody": "Die opstelling is gestoor, maar regstreekse keuses bly gedeaktiveer totdat spelerdata en sportspesifieke telling geverifieer is. Geen spelerspoel of konsepresultaat sal versin word nie."
-    },
-    "status": {
-      "setup": "Opstelling gestoor",
-      "scheduled": "Geskeduleer",
-      "live": "Regstreeks",
-      "completed": "Voltooi",
-      "cancelled": "Gekanselleer"
-    },
-    "errors": {
-      "save": "Kon nie die konsep-opstelling stoor nie.",
-      "preferences": "Kon nie jou konsepvoorkeure stoor nie."
-    },
-    "rules": {
-      "eyebrow": "Ligareëls",
-      "title": "Span- en puntreëls",
-      "body": "Weergawe-beheerde spanvoorkeure word by hierdie Mini-liga gestoor. Reëls vries wanneer die ligaseisoen begin.",
-      "roster": "Spangrootte",
-      "starters": "Beginners",
-      "bench": "Reserwe",
-      "maxClub": "Klublimiet",
-      "positions": "Posisies: {{positions}}",
-      "soccerExtras": "Kapteinvermenigvuldiger: {{captain}}× · Gratis oordragte: {{transfers}} per wedstrydweek · Banklimiet: {{bank}}",
-      "scoringPending": "Puntetoekenning is nog nie aktief nie",
-      "scoringPendingBody": "Spelersgraderings, wedstrydgebeure en fantasiepunte word deur Puntr se eie fiktiewe sportsimulasie gegenereer. Uitslae is herhaalbaar en weergawebeheer.",
-      "locked": "Hierdie reëls is gevries omdat die ligaseisoen begin het.",
-      "save": "Stoor reëls",
-      "saving": "Stoor…",
-      "saved": "Ligareëls gestoor.",
-      "error": "Kon nie ligareëls stoor nie.",
-      "migrationPending": "Die reëlmigrasie is nog nie ontplooi nie. Jy kan hierdie voorkeur nagaan, maar stoor is in hierdie voorskou gedeaktiveer."
     }
   }
 }

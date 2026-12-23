@@ -69,10 +69,17 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [ ] Mini-Leagues home, league table with what-if, guest and member views.
 - [ ] Exact scores and Puntr estimates.
 
+### 24 December 2026: Fantasy Arena early access build (Platform Updates "Fantasy Arena: public landing with notify-me, then the game")
+- [x] Part 1: public landing page at `/fantasy-arena` (approved boards), early-access list and open switch (off) in Admin > Fantasy Arena, enforced in the database (`private.fantasy_can_play`). Migration `20261224010000_fantasy_arena_access.sql` applied. The unused draft set-up screen is removed.
+- [ ] Part 2: soccer clubs, players and fixtures; build your five, captain, lock, live matches and points, standings, how to play.
+- [ ] Part 3: Mini-League tables and head to head, Kasi Knockout Cup, The Arena Sprints.
+- [ ] Part 4: badges, feedback button.
+- [ ] Opens to everyone only after 250 weekly active predictors (owner, 23 Dec 2026). No announcement until then.
+
 ### 23 December 2026: Product redesign, designs waiting for approval (Platform Updates "Designs for approval" tasks)
 - [ ] 13 boards on the design canvas: match drawer, match cards, match room, PUNT AI, rewards with brand logos, account, guest and member views, Mini-Leagues home, league table, weekly league email, Fantasy Arena landing (phone and desktop) and squad. Nothing is built until the owner approves.
 - [ ] Exact scores, and Puntr estimates where Polymarket has no odds. Overlaps with "Polymarket as the default automated odds": one session should own both.
-- [ ] Fantasy Arena game, email and push sequences, SMS (needs a provider and separate consent).
+- [ ] Email and push sequences, SMS (needs a provider and separate consent).
 - [x] New owner design rules (one graphic one place, motion, plain language) added to `CLAUDE.md` and Admin > Project Rules.
 
 ### 23 December 2026: UX upgrades, batch 1: pick first (Platform Updates "UX upgrades")

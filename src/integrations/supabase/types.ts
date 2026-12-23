@@ -1652,6 +1652,7 @@ export type Database = {
           note: string | null
           potential_return: number | null
           published_at: string | null
+          reading_id: string | null
           show_stake: boolean
           source: string
           stake: number | null
@@ -1673,6 +1674,7 @@ export type Database = {
           note?: string | null
           potential_return?: number | null
           published_at?: string | null
+          reading_id?: string | null
           show_stake?: boolean
           source: string
           stake?: number | null
@@ -1693,6 +1695,7 @@ export type Database = {
           note?: string | null
           potential_return?: number | null
           published_at?: string | null
+          reading_id?: string | null
           show_stake?: boolean
           source?: string
           stake?: number | null
@@ -1702,6 +1705,13 @@ export type Database = {
           user_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "bet_slips_reading_id_fkey"
+            columns: ["reading_id"]
+            isOneToOne: false
+            referencedRelation: "slip_readings"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "bet_slips_user_id_fkey"
             columns: ["user_id"]
@@ -3338,6 +3348,40 @@ export type Database = {
         }
         Relationships: []
       }
+      fantasy_access: {
+        Row: {
+          added_by: string | null
+          created_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          added_by?: string | null
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          added_by?: string | null
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_access_added_by_fkey"
+            columns: ["added_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fantasy_access_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       fantasy_draft_members: {
         Row: {
           autopick_enabled: boolean
@@ -3624,6 +3668,63 @@ export type Database = {
             columns: ["submission_id"]
             isOneToOne: false
             referencedRelation: "form_submissions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fixture_odds: {
+        Row: {
+          away_goals: number | null
+          fixture_id: string
+          home_goals: number | null
+          market_at: string | null
+          market_covers: string[] | null
+          market_grid: number[] | null
+          market_prices: Json | null
+          own_at: string | null
+          own_grid: number[] | null
+          own_prices: Json | null
+          sample: number | null
+          teams: string | null
+          version: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          away_goals?: number | null
+          fixture_id: string
+          home_goals?: number | null
+          market_at?: string | null
+          market_covers?: string[] | null
+          market_grid?: number[] | null
+          market_prices?: Json | null
+          own_at?: string | null
+          own_grid?: number[] | null
+          own_prices?: Json | null
+          sample?: number | null
+          teams?: string | null
+          version?: string | null
+        }
+        Update: {
+          away_goals?: number | null
+          fixture_id?: string
+          home_goals?: number | null
+          market_at?: string | null
+          market_covers?: string[] | null
+          market_grid?: number[] | null
+          market_prices?: Json | null
+          own_at?: string | null
+          own_grid?: number[] | null
+          own_prices?: Json | null
+          sample?: number | null
+          teams?: string | null
+          version?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fixture_odds_fixture_id_fkey"
+            columns: ["fixture_id"]
+            isOneToOne: true
+            referencedRelation: "fixtures"
             referencedColumns: ["id"]
           },
         ]
@@ -6746,6 +6847,25 @@ export type Database = {
           email?: string
           id?: string
           source?: string
+        }
+        Relationships: []
+      }
+      odds_ratings: {
+        Row: {
+          computed_at: string
+          id: number
+          ratings: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          computed_at?: string
+          id: number
+          ratings: NonNullable<Json>
+        }
+        Update: {
+          computed_at?: string
+          id?: number
+          ratings?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -11464,6 +11584,39 @@ export type Database = {
           },
         ]
       }
+      slip_readings: {
+        Row: {
+          content_hash: string
+          created_at: string
+          id: string
+          legs: NonNullable<Json>
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          content_hash: string
+          created_at?: string
+          id?: string
+          legs: NonNullable<Json>
+          user_id: string
+        }
+        Update: {
+          content_hash?: string
+          created_at?: string
+          id?: string
+          legs?: NonNullable<Json>
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "slip_readings_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       social_media_posts: {
         Row: {
           campaign: string | null
@@ -14459,6 +14612,17 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      fantasy_admin_access: { Args: Record<PropertyKey, never>; Returns: Json }
+      fantasy_admin_add_member: {
+        Args: { p_username: string }
+        Returns: undefined
+      }
+      fantasy_admin_remove_member: {
+        Args: { p_user: string }
+        Returns: undefined
+      }
+      fantasy_admin_set_open: { Args: { p_open: boolean }; Returns: undefined }
+      fantasy_my_access: { Args: Record<PropertyKey, never>; Returns: Json }
       festive_campaign_public: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -14494,6 +14658,16 @@ export type Database = {
           p_sport: string
         }
         Returns: number
+      }
+      fixture_prices: {
+        Args: { p_fixture_ids: string[] }
+        Returns: {
+          covers: string[]
+          fixture_id: string
+          priced_at: string
+          prices: Json
+          source: string
+        }[]
       }
       follow_requires_approval: { Args: { p_user: string }; Returns: boolean }
       founding_campaign_recipients: {
@@ -14957,6 +15131,18 @@ export type Database = {
       notification_next_delivery_at: {
         Args: { p_requested_at?: string; p_user_id: string }
         Returns: string
+      }
+      odds_market_quotes: {
+        Args: { p_fixture_ids: string[] }
+        Returns: {
+          ask: number
+          ask_size: number
+          bid: number
+          bid_size: number
+          fixture_id: string
+          observed_at: string
+          selection_key: string
+        }[]
       }
       odds_unverified_threshold: {
         Args: Record<PropertyKey, never>
@@ -15879,4 +16065,3 @@ export const Constants = {
     Enums: {},
   },
 } as const
-
