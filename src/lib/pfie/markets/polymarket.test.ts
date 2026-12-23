@@ -273,3 +273,50 @@ describe("Polymarket Gamma and CLOB adapter", () => {
     expect(nextWebSocketReconnectDelay(99)).toBe(30_000);
   });
 });
+
+describe("coverage fixes (23 Dec 2026)", () => {
+  const fixture = {
+    id: "f1",
+    sport: "soccer",
+    competition: "Belgian Pro League",
+    home: "OH Leuven",
+    away: "KVC Westerlo",
+    kickoffAt: "2026-12-26T16:15:00Z",
+  };
+  const market = (over: Record<string, unknown>) => ({
+    id: "m1",
+    conditionId: "c1",
+    question: "O/U 2.5",
+    clobTokenIds: '["1","2"]',
+    outcomes: '["Over","Under"]',
+    active: true,
+    acceptingOrders: true,
+    enableOrderBook: true,
+    gameStartTime: "2026-12-26T16:15:00Z",
+    ...over,
+  });
+
+  it("matches clubs spelled differently, and never Club Brugge with Cercle Brugge", () => {
+    const event = parseGammaEvent({ id: "1", title: "Oud-Heverlee Leuven vs. KVC Westerlo", markets: [market({})] })!;
+    expect(matchGammaEventToFixture(event, [fixture])?.fixture.id).toBe("f1");
+    const club = parseGammaEvent({ id: "2", title: "Club Brugge vs. Royal Charleroi SC", markets: [market({})] })!;
+    expect(
+      matchGammaEventToFixture(club, [{ ...fixture, home: "Cercle Brugge KSV", away: "Sporting Charleroi" }]),
+    ).toBeNull();
+  });
+
+  it("reads only the 2.5 line and both teams to score from a companion event", () => {
+    const event = parseGammaEvent({
+      id: "3",
+      parentEventId: 1,
+      title: "Oud-Heverlee Leuven vs. KVC Westerlo - More Markets",
+      markets: [
+        market({ sportsMarketType: "totals", line: 2.5 }),
+        market({ id: "m2", conditionId: "c2", sportsMarketType: "totals", line: 3.5 }),
+        market({ id: "m3", conditionId: "c3", sportsMarketType: "both_teams_to_score", outcomes: '["Yes","No"]' }),
+        market({ id: "m4", conditionId: "c4", sportsMarketType: "first_half_totals", line: 2.5 }),
+      ],
+    })!;
+    expect(parseGammaMarkets(event, fixture).map((m) => m.selectionKey)).toEqual(["over_2_5", "btts"]);
+  });
+});

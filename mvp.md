@@ -1213,3 +1213,8 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 ## 23 December 2026: Database types refreshed (Platform Updates "Refresh the generated database types")
 - [x] `src/integrations/supabase/types.ts` regenerated from production (adds ambassador vouchers, community badges, stacked picks, Fantasy Arena drafts, NO PUNT INTENDED. and PFIE market tables). Types only: no change to what the site does. Lint, typecheck, 1,561 tests and build pass; the failures noted on main earlier the same day are gone since PR #832.
 - Release comms: none.
+
+## 23 December 2026: Polymarket coverage (Platform Updates "Polymarket as the default automated odds")
+- [x] Belgian clubs matched by Puntr's club names (Club Brugge and Cercle Brugge stay separate). Over/under 2.5 and both teams to score collected. Price updates cover every open match, soonest first; they used to stop at 100 markets.
+- [ ] Next, on branch `feat/puntr-odds`: Puntr's own odds (Betway Premiership included), Stacked Picks on the shared prices, typed odds retired, slip-verified odds, new match picker.
+- Release comms: with the full release.
