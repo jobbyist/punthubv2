@@ -68,6 +68,12 @@ const RESULTS: Record<string, string> = {
   duplicate_reference: "That payout reference is already recorded.",
   reference_required: "Enter the payment reference.",
   invalid_amount: "Enter a non-zero amount.",
+  recruiter_not_found: "No other ambassador has that username.",
+  recruit_recorded: "The recruiting commission for this ambassador is already recorded.",
+  already_started: "The Festive League campaign has already started for this ambassador.",
+  invalid_dates: "Check the dates.",
+  invalid_code: "Enter a voucher code of 4 to 64 characters.",
+  already_sent: "This ambassador's voucher has already been sent.",
   demo: "The demo ambassador is never paid.",
   already_queued_or_not_eligible: "The welcome is already queued, or this record is not eligible.",
 };
@@ -382,6 +388,77 @@ export function AmbassadorAdmin({ onChange }: { onChange: () => void }) {
                     }
                   >
                     Queue welcome
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={busy || a.is_demo || !a.user_id}
+                    onClick={() => {
+                      const to = new Date(Date.now() + 29 * 86_400_000).toLocaleDateString(
+                        "en-CA",
+                        {
+                          timeZone: "Africa/Johannesburg",
+                        },
+                      );
+                      const value = ask(
+                        "Joining voucher in the email: its value in rand, 0 to mention it without an amount, or none",
+                      );
+                      if (value === null || !/^(\d{1,4}|none)$/i.test(value)) return;
+                      if (
+                        window.confirm(
+                          `Start the Festive League campaign for ${a.full_name}, ${today} to ${to}? This sets the targets, extends the trial and emails the brief.`,
+                        )
+                      )
+                        void run(
+                          db.rpc("admin_start_ambassador_festive", {
+                            p_id: a.id,
+                            p_from: today,
+                            p_to: to,
+                            p_voucher: /^none$/i.test(value) ? null : Number(value),
+                          }),
+                          "Campaign started and brief queued",
+                        );
+                    }}
+                  >
+                    Start Festive campaign
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={busy || a.is_demo}
+                    onClick={() => {
+                      const u = ask("Puntr username of the ambassador who introduced them");
+                      if (u)
+                        void run(
+                          db.rpc("admin_set_ambassador_recruiter", { p_id: a.id, p_username: u }),
+                          "Recruiter saved",
+                        );
+                    }}
+                  >
+                    Set recruiter
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={busy || a.is_demo}
+                    onClick={() => {
+                      const code = ask(
+                        "OTT voucher code. It is emailed once the ambassador joins the Festive League.",
+                      );
+                      const value = code && ask("Voucher value in rand");
+                      if (code && value)
+                        void run(
+                          db.rpc("admin_set_ambassador_voucher", {
+                            p_id: a.id,
+                            p_code: code,
+                            p_value: Number(value),
+                            p_retailer: "ott",
+                          }),
+                          "Voucher saved",
+                        );
+                    }}
+                  >
+                    Save joining voucher
                   </Button>
                   <Button
                     size="sm"
