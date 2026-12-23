@@ -15,7 +15,15 @@ import {
   type MarketKey,
   type MarketQuote,
 } from "./pricing";
-import { BOARD, boardPrices, chance, scoreGrid } from "./scorelines";
+import {
+  BOARD,
+  boardPrices,
+  chance,
+  expectedGoals,
+  fitRatings,
+  scoreGrid,
+  teamKey,
+} from "./scorelines";
 
 const now = Date.parse("2026-12-24T00:00:00Z");
 const quote = (key: MarketKey, mid: number, over: Partial<MarketQuote> = {}): MarketQuote => ({
@@ -51,6 +59,56 @@ describe("Puntr's own odds", () => {
     ]);
     expect(both).toBeGreaterThan(home * over);
     expect(both).toBeLessThan(Math.min(home, over));
+  });
+});
+
+describe("clubs with few results", () => {
+  const row = (team: string, goalsFor: number, goalsAgainst: number) => ({
+    competition: "Scottish Premiership",
+    team,
+    played: 18,
+    goalsFor,
+    goalsAgainst,
+  });
+  const tables = [
+    row("Rangers", 37, 15),
+    row("Kilmarnock", 24, 38),
+    row("Falkirk", 26, 25),
+    row("Hibernian", 22, 31),
+  ];
+  const match = { competition: "Scottish Premiership", home: "Kilmarnock", away: "Rangers" };
+
+  it("are rated from their league table", () => {
+    const goals = expectedGoals(fitRatings([], now, undefined, tables), match);
+    expect(goals.away).toBeGreaterThan(goals.home * 1.5);
+    expect(goals.sample).toBeGreaterThan(8);
+  });
+
+  it("do not count a match twice when Puntr also holds its result", () => {
+    const result = { ...match, kickoffAt: now - 86_400_000, homeScore: 0, awayScore: 2 };
+    const one = fitRatings([result], now, undefined, tables).sample.get("rangers")!;
+    const none = fitRatings([], now, undefined, tables).sample.get("rangers")!;
+    expect(one - none).toBeLessThan(1);
+  });
+
+  it("are treated as lower-division sides when nothing is known, so a favourite is never overpriced", () => {
+    const goals = expectedGoals(fitRatings([], now, undefined, tables), {
+      ...match,
+      home: "Smalltown FC",
+    });
+    expect(goals.away).toBeGreaterThan(goals.home * 2);
+  });
+
+  it("are found under every spelling", () => {
+    for (const [a, b] of [
+      ["Hull", "Hull City"],
+      ["Leeds", "Leeds United"],
+      ["Olympique de Marseille", "Marseille"],
+      ["RC Strasbourg Alsace", "Strasbourg"],
+    ])
+      expect(teamKey(a!), a).toBe(teamKey(b!));
+    expect(teamKey("Club Brugge")).not.toBe(teamKey("Cercle Brugge KSV"));
+    expect(teamKey("Dundee")).not.toBe(teamKey("Dundee United"));
   });
 });
 

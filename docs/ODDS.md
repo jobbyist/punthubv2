@@ -27,5 +27,11 @@ pick (`no_price`). `predictions.reference_odds` holds Puntr's price and `odds_so
 **Backtest (2,360 matches the model had not seen; lower is better):** result 0.9817 against 1.0244 for the earlier model,
 over/under 2.5 goals 0.6703 against 0.6732, both teams to score 0.6792 against 0.6914.
 
+**Clubs with few results.** Puntr holds 6 Scottish and 9 Belgian top-flight results (24 Dec 2026), so league tables fill
+in the matches it has no result for, at 0.55 of a real result. Measured on 1,391 matches with that league's results
+removed: 1.0815 with nothing, 1.0243 with the table, 1.0124 with full results. A club with neither is treated as a
+lower-division cup side. The job reports such matches as `thin`; if a top-flight club appears there, its spelling needs
+adding to `SAME_CLUB` in `scorelines.ts`.
+
 **Limits.** A doctored slip photo can gain at most 15%. Exact scores are not a market yet: add them here once the owner
 confirms the market exists. Adding a sport needs its own prices first.

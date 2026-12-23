@@ -33,6 +33,8 @@ export const RATING = {
   totalWeight: 0.4,
   /** Matches' worth of the all-league average mixed into each competition's scoring rate. */
   leaguePrior: 30,
+  /** How much a match known only from the league table counts, next to one with a result (measured, see docs/ODDS.md). */
+  tableWeight: 0.55,
   iterations: 12,
   /** Dixon-Coles correction for low scores (more 0-0 and 1-1 than independent goals would give). */
   rho: -0.05,
@@ -41,11 +43,57 @@ export const RATING = {
 const DAY = 86_400_000;
 /** Clubs are compared by Puntr's one canonical name, so "Man Utd" and "Manchester United" share their results. */
 const keys = new Map<string, string>();
+/**
+ * The results, league tables and fixture lists spell some clubs differently. These spellings are joined for ratings
+ * only: settlement and duplicate checks keep their own, stricter list in `pfie/teams.ts`.
+ */
+const SAME_CLUB: Readonly<Record<string, string>> = {
+  "leeds united": "leeds",
+  "hull city": "hull",
+  "coventry city": "coventry",
+  "ipswich town": "ipswich",
+  "nacional madeira": "nacional",
+  "academico viseu": "academico",
+  "olympique marseille": "marseille",
+  "olympique de marseille": "marseille",
+  "olympique lyon": "lyon",
+  "estac troyes": "troyes",
+  "angers sco": "angers",
+  "strasbourg alsace": "strasbourg",
+};
 export function teamKey(name: string): string {
   let key = keys.get(name);
-  if (key === undefined) keys.set(name, (key = normaliseTeam(name)));
+  if (key === undefined) {
+    const plain = normaliseTeam(name);
+    keys.set(name, (key = SAME_CLUB[plain] ?? plain));
+  }
   return key;
 }
+
+/** One club's season so far in its domestic league. */
+export interface TableRow {
+  competition: string;
+  team: string;
+  played: number;
+  goalsFor: number;
+  goalsAgainst: number;
+}
+
+/**
+ * Stands in for the matches Puntr holds no result for: the league table says how many goals a club scored and let in,
+ * and over a season its opponents are about average.
+ */
+interface TableShare {
+  k: string;
+  /** Matches missing from the results, and goals per match against the league's usual rate. */
+  n: number;
+  f: number;
+  g: number;
+  usual: number;
+}
+
+/** Results from the last 200 days count as this season's when working out what is missing. */
+const SEASON_DAYS = 200;
 
 export interface Ratings {
   attack: Map<string, number>;
@@ -59,7 +107,14 @@ export interface Ratings {
 export function fitRatings(
   rows: readonly ResultRow[],
   asOf: number,
-  opts: { halfLifeDays: number; prior: number; leaguePrior: number; iterations: number } = RATING,
+  opts: {
+    halfLifeDays: number;
+    prior: number;
+    leaguePrior: number;
+    iterations: number;
+    tableWeight?: number;
+  } = RATING,
+  tables: readonly TableRow[] = [],
 ): Ratings {
   const used = rows
     .filter((r) => r.kickoffAt < asOf)
@@ -96,6 +151,43 @@ export function fitRatings(
       away: (a + p * average.away) / (n + p),
     });
   }
+  const held = new Map<string, number>();
+  for (const r of rows)
+    if (r.kickoffAt < asOf && asOf - r.kickoffAt < SEASON_DAYS * DAY)
+      for (const team of [r.home, r.away]) {
+        const id = `${r.competition}|${teamKey(team)}`;
+        held.set(id, (held.get(id) ?? 0) + 1);
+      }
+  const totals = new Map<string, { played: number; goals: number }>();
+  for (const t of tables) {
+    const x = totals.get(t.competition) ?? { played: 0, goals: 0 };
+    x.played += t.played;
+    x.goals += t.goalsFor;
+    totals.set(t.competition, x);
+  }
+  const shares: TableShare[] = [];
+  for (const t of tables) {
+    const total = totals.get(t.competition)!;
+    const k = teamKey(t.team);
+    const missing = t.played - (held.get(`${t.competition}|${k}`) ?? 0);
+    const n = missing * (opts.tableWeight ?? RATING.tableWeight);
+    if (missing < 1 || !total.goals) continue;
+    const usual = total.goals / total.played;
+    shares.push({ k, n, f: t.goalsFor / t.played, g: t.goalsAgainst / t.played, usual });
+  }
+  // A league with few results of its own takes its scoring rate from the table, split home and away as usual.
+  for (const [c, total] of totals) {
+    const n = Math.max(0, total.played / 2 - (sums.get(c)?.[0] ?? 0));
+    if (n < 1) continue;
+    const perMatch = (2 * total.goals) / total.played;
+    const homeShare = average.home / (average.home + average.away);
+    const l = league.get(c) ?? average;
+    const weight = (sums.get(c)?.[0] ?? 0) + opts.leaguePrior;
+    league.set(c, {
+      home: (l.home * weight + n * perMatch * homeShare) / (weight + n),
+      away: (l.away * weight + n * perMatch * (1 - homeShare)) / (weight + n),
+    });
+  }
   let attack = new Map<string, number>();
   let defence = new Map<string, number>();
   const sample = new Map<string, number>();
@@ -103,6 +195,7 @@ export function fitRatings(
     sample.set(r.h, (sample.get(r.h) ?? 0) + r.w);
     sample.set(r.a, (sample.get(r.a) ?? 0) + r.w);
   }
+  for (const t of shares) sample.set(t.k, (sample.get(t.k) ?? 0) + t.n);
   for (let i = 0; i < opts.iterations; i += 1) {
     const num = new Map<string, [number, number, number, number]>();
     const at = (k: string) => {
@@ -123,6 +216,13 @@ export function fitRatings(
       h[2] += r.w * r.as;
       h[3] += r.w * l.away * (attack.get(r.a) ?? 1);
     }
+    for (const t of shares) {
+      const v = at(t.k);
+      v[0] += t.n * t.f;
+      v[1] += t.n * t.usual;
+      v[2] += t.n * t.g;
+      v[3] += t.n * t.usual;
+    }
     const nextAttack = new Map<string, number>();
     const nextDefence = new Map<string, number>();
     for (const [k, [f, ef, g, eg]] of num) {
@@ -137,7 +237,13 @@ export function fitRatings(
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 
-/** Expected goals for one match. Unknown teams are average teams; an unknown league scores at the overall rate. */
+/**
+ * A club with no results and no league table is a lower-division side in a cup, not an average top-flight one. Without
+ * this, a big club at a small one would be offered at far too high a price.
+ */
+const UNKNOWN = { attack: 0.7, defence: 1.45 } as const;
+
+/** Expected goals for one match. An unknown league scores at the overall rate. */
 export function expectedGoals(
   r: Ratings,
   match: { competition: string; home: string; away: string },
@@ -146,8 +252,9 @@ export function expectedGoals(
   const l = r.league.get(match.competition) ?? r.average;
   const h = teamKey(match.home);
   const a = teamKey(match.away);
-  const home = l.home * (r.attack.get(h) ?? 1) * (r.defence.get(a) ?? 1);
-  const away = l.away * (r.attack.get(a) ?? 1) * (r.defence.get(h) ?? 1);
+  const rate = (team: string, side: "attack" | "defence") => r[side].get(team) ?? UNKNOWN[side];
+  const home = l.home * rate(h, "attack") * rate(a, "defence");
+  const away = l.away * rate(a, "attack") * rate(h, "defence");
   // Who is stronger is well measured by past goals; how many goals fall is much noisier, so the total is held closer
   // to the league's usual number while the balance between the teams is kept.
   const pull = Math.pow((l.home + l.away) / (home + away), 1 - totalWeight);
