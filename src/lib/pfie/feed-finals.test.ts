@@ -122,12 +122,12 @@ describe("ESPN feed finals", () => {
     ...BOARD,
     text: BOARD.text.replace("Bayern Munich 2-0 Werder Bremen | Full time (FT)", "Bayern Munich vs Werder Bremen | Postponed"),
   };
-  const offAt = async (now: string) => {
+  const offAt = async (now: string, known = KNOWN) => {
     const provider = createPfieProvider({
       search,
       extract: null,
       llm,
-      store: memory(KNOWN),
+      store: memory(known),
       now: () => new Date(now),
       scoreboard: async () => offBoard,
     });
@@ -144,6 +144,11 @@ describe("ESPN feed finals", () => {
       status: "postponed",
       homeScore: null,
     });
+  });
+
+  it("does not void a match replayed the next day because of yesterday's postponed line", async () => {
+    const replay = KNOWN.map((k) => ({ ...k, kickoffAt: "2026-12-19T14:30:00.000Z" }));
+    expect((await offAt("2026-12-19T18:00:00Z", replay)).fixtures).toEqual([]);
   });
 
   it("ignores a postponed line when the same board also prints a final", () => {

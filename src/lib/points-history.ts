@@ -49,6 +49,8 @@ export function historyLabelKey(entry: {
   rule_code: string | null;
   points: number;
 }): string {
+  // A clawback keeps the rule of the award it reverses, so its kind is checked first.
+  if (entry.kind === "reversal") return "history.kind.reversal";
   if (has(LEDGER_RULES, entry.rule_code)) return `history.rule.${entry.rule_code}`;
   if (has(LEDGER_KINDS, entry.kind)) return `history.kind.${entry.kind}`;
   return entry.points < 0 ? "history.used" : "history.kind.award";

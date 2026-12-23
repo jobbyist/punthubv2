@@ -25,6 +25,9 @@ describe("points history labels", () => {
     expect(historyLabelKey({ kind: "award", rule_code: "weekly_top_1", points: 100 })).toBe(
       "history.rule.weekly_top_1",
     );
+    expect(
+      historyLabelKey({ kind: "reversal", rule_code: "referral_referrer", points: -50 }),
+    ).toBe("history.kind.reversal");
     expect(historyLabelKey({ kind: "new_kind", rule_code: "new_rule", points: -5 })).toBe(
       "history.used",
     );

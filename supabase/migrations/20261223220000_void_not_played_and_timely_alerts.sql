@@ -30,7 +30,10 @@ declare
   v_id uuid;
 begin
   for v_id in
-    select id from public.fixtures where status in ('finished', 'abandoned', 'cancelled', 'postponed')
+    select distinct f.id
+    from public.stacked_picks sp join public.fixtures f on f.id = sp.fixture_id
+    where f.status in ('finished', 'abandoned', 'cancelled', 'postponed')
+      and not exists (select 1 from public.stacked_pick_settlement_events se where se.stacked_pick_id = sp.id)
   loop
     v_total := v_total + public.settle_stacked_pick_fixture(v_id);
   end loop;
@@ -140,7 +143,8 @@ begin
     into v_room;
   if (select count(*) from public.email_outbox
       where event_key like 'personalized:%'
-        and (status in ('queued', 'sending') or (status = 'sent' and sent_at >= v_day))) >= v_room then
+        and ((status in ('queued', 'sending') and created_at >= now() - interval '24 hours')
+          or (status = 'sent' and sent_at >= v_day))) >= v_room then
     new.status := 'skipped';
     new.last_error := 'daily_alert_room_used';
   end if;
@@ -180,6 +184,9 @@ begin
     and o.event_key = 'personalized:' || d.event_id::text and o.status in ('skipped', 'cancelled');
 end;
 $$;
+
+-- Clear today's backlog now, so it doesn't use up the new daily room.
+select private.expire_stale_alerts();
 
 create or replace function public.email_outbox_claim(p_limit integer)
 returns setof public.email_outbox

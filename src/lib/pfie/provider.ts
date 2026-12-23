@@ -1015,7 +1015,8 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
         (o) =>
           normaliseTeam(o.home) === normaliseTeam(k.home) &&
           normaliseTeam(o.away) === normaliseTeam(k.away) &&
-          Math.abs(Date.parse(`${o.date}T12:00:00Z`) - kickoff) <= 36 * 3_600_000,
+          // Same UTC day only: yesterday's postponed line must not void a match replayed today.
+          o.date === new Date(kickoff).toISOString().slice(0, 10),
       );
       return off
         ? [
