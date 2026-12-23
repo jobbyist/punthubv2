@@ -19,6 +19,7 @@ import { Spotlight, SparkBurst, Stagger, StaggerItem, TickNumber } from "@/compo
 import { RgNotice } from "@/components/rg-notice";
 import { ReferralCard } from "@/components/referral-card";
 import { useSession } from "@/components/session";
+import { historyLabelKey } from "@/lib/points-history";
 import { Button } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
 import { supabase } from "@/integrations/supabase/client";
@@ -225,7 +226,9 @@ function Catalogue({
               <span className="grid size-7 place-items-center bg-primary-soft text-primary">
                 <Icon className="size-4" aria-hidden="true" />
               </span>
-              {t(`category.${g.category}`, { defaultValue: g.category === "retail_voucher" ? "Retail vouchers" : g.category })}
+              {t(`category.${g.category}`, {
+                defaultValue: g.category === "retail_voucher" ? "Retail vouchers" : g.category,
+              })}
             </h3>
             <Stagger as="ul" className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {g.items.map((r) => (
@@ -326,9 +329,9 @@ function Catalogue({
   );
 }
 
-function Redemptions({ tick }: { tick: number }) {
+function Redemptions({ tick, userId }: { tick: number; userId: string }) {
   const { t } = useTranslation("rewards");
-  const { data } = useAsync(fetchRedemptions, [tick]);
+  const { data } = useAsync(() => fetchRedemptions(userId), [tick, userId]);
   if (!data || data.length === 0) return null;
   return (
     <section className="card-surface p-5">
@@ -372,31 +375,65 @@ function Redemptions({ tick }: { tick: number }) {
   );
 }
 
-function History({ tick }: { tick: number }) {
+const HISTORY_PAGE = 15;
+
+function History({ tick, userId }: { tick: number; userId: string }) {
   const { t } = useTranslation("rewards");
-  const { data } = useAsync(() => fetchHistory(20), [tick]);
-  if (!data || data.length === 0) return null;
+  const [limit, setLimit] = useState(HISTORY_PAGE);
+  const { data, failed } = useAsync(() => fetchHistory(userId, limit), [tick, userId, limit]);
+  // Keep the rows on screen while the next page loads.
+  const [shown, setShown] = useState<Awaited<ReturnType<typeof fetchHistory>> | null>(null);
+  useEffect(() => {
+    if (data) setShown(data);
+  }, [data]);
+  if (!shown && !failed) return null;
+  const rows = shown?.rows ?? [];
+  const total = shown?.total ?? 0;
   return (
-    <section className="card-surface p-5">
-      <h2 className="text-lg">{t("history.title")}</h2>
-      <ul className="mt-3 divide-y divide-border text-sm">
-        {data.map((h) => (
-          <li key={h.id} className="flex flex-wrap items-baseline justify-between gap-2 py-2">
-            <span>
-              {h.rule_code
-                ? t(`rule.${h.rule_code}`, { defaultValue: t(`history.kind.${h.kind}`) })
-                : t(`history.kind.${h.kind}`)}
-              <span className="ml-2 text-xs text-muted-foreground tnum">
-                {formatDate(h.created_at)}
+    <section className="card-surface p-5" id="points-history">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="text-lg">{t("history.title")}</h2>
+        {rows.length > 0 && (
+          <span className="text-xs text-muted-foreground tnum">
+            {t("history.count", { shown: rows.length, total })}
+          </span>
+        )}
+      </div>
+      {!shown ? (
+        <p className="mt-3 text-sm text-muted-foreground">{t("history.error")}</p>
+      ) : rows.length === 0 ? (
+        <p className="mt-3 text-sm text-muted-foreground">{t("history.empty")}</p>
+      ) : (
+        <ul className="mt-3 divide-y divide-border text-sm">
+          {rows.map((h) => (
+            <li key={h.id} className="flex items-center justify-between gap-3 py-2.5">
+              <span className="min-w-0">
+                <span className="block font-medium">{t(historyLabelKey(h))}</span>
+                <span className="block text-xs text-muted-foreground">
+                  {h.rule_code === "quest" && h.reason ? `${h.reason} · ` : ""}
+                  <span className="tnum">{formatDate(h.created_at)}</span>
+                </span>
               </span>
-            </span>
-            <span className={`font-semibold tnum ${h.points < 0 ? "" : "text-primary"}`}>
-              {h.points > 0 ? "+" : ""}
-              {points(h.points)}
-            </span>
-          </li>
-        ))}
-      </ul>
+              <span
+                className={`shrink-0 font-semibold tnum ${h.points < 0 ? "text-muted-foreground" : "text-primary"}`}
+              >
+                {h.points > 0 ? "+" : ""}
+                {points(h.points)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {rows.length < total && (
+        <Button
+          variant="outline"
+          size="sm"
+          className="mt-3 w-full"
+          onClick={() => setLimit((n) => n + HISTORY_PAGE)}
+        >
+          {t("history.more")}
+        </Button>
+      )}
     </section>
   );
 }
@@ -525,8 +562,8 @@ function Rewards() {
           <Earn />
           <div className="space-y-5">
             {profile && <ReferralCard />}
-            {profile && <Redemptions tick={tick} />}
-            {profile && <History tick={tick} />}
+            {profile && <Redemptions tick={tick} userId={profile.id} />}
+            {profile && <History tick={tick} userId={profile.id} />}
           </div>
         </div>
       )}

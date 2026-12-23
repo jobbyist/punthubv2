@@ -52,6 +52,21 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 23 December 2026: Voids, alerts, points history and reward prices (Platform Updates "Owner fixes")
+
+- [x] Picks (single and stacked) are void as soon as a match is postponed, cancelled or abandoned; the 72-hour wait is gone. The free scoreboard feed now also reads "postponed" lines: three hours after the scheduled kick-off it can mark a match as not played on its own (`espnNotPlayed`). Before that, two sources are still needed.
+- [x] Stellenbosch v Mamelodi Sundowns (20 Dec) marked postponed.
+- [x] Personal alerts skip AI profiles, which used about three quarters of alert emails in the last two weeks. Reminders are dropped at kick-off and other alert emails after 24 hours. Past 60 alert emails a day (`app_settings.email_alert_daily_room`) alerts go out in the app and as push only.
+- [x] Points history: the member's own entries only (admins saw everyone's), a label for every kind of entry, "Show more".
+- [x] Reward prices at 1.5 times the standard rate; the automatic return to 1x on 31 December is removed. Move to 1x when three things hold for 4 weeks: 100 or more weekly active predictors, three months of rewards funded by sponsors, and voucher codes loaded for every live reward.
+- [ ] Next: open a postponed match for new picks once its new date is confirmed.
+
+### 23 December 2026: Product redesign, designs waiting for approval (Platform Updates "Designs for approval" tasks)
+- [ ] 13 boards on the design canvas: match drawer, match cards, match room, PUNT AI, rewards with brand logos, account, guest and member views, Mini-Leagues home, league table, weekly league email, Fantasy Arena landing (phone and desktop) and squad. Nothing is built until the owner approves.
+- [ ] Exact scores, and Puntr estimates where Polymarket has no odds. Overlaps with "Polymarket as the default automated odds": one session should own both.
+- [ ] Fantasy Arena game, email and push sequences, SMS (needs a provider and separate consent).
+- [x] New owner design rules (one graphic one place, motion, plain language) added to `CLAUDE.md` and Admin > Project Rules.
+
 ### 23 December 2026: UX upgrades, batch 1: pick first (Platform Updates "UX upgrades")
 
 Owner approved six designs on 23 Dec 2026; 1, 2 and 4 are built first.
@@ -1198,3 +1213,8 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 ## 23 December 2026: Database types refreshed (Platform Updates "Refresh the generated database types")
 - [x] `src/integrations/supabase/types.ts` regenerated from production (adds ambassador vouchers, community badges, stacked picks, Fantasy Arena drafts, NO PUNT INTENDED. and PFIE market tables). Types only: no change to what the site does. Lint, typecheck, 1,561 tests and build pass; the failures noted on main earlier the same day are gone since PR #832.
 - Release comms: none.
+
+## 23 December 2026: Polymarket coverage (Platform Updates "Polymarket as the default automated odds")
+- [x] Belgian clubs matched by Puntr's club names (Club Brugge and Cercle Brugge stay separate). Over/under 2.5 and both teams to score collected. Price updates cover every open match, soonest first; they used to stop at 100 markets.
+- [ ] Next, on branch `feat/puntr-odds`: Puntr's own odds (Betway Premiership included), Stacked Picks on the shared prices, typed odds retired, slip-verified odds, new match picker.
+- Release comms: with the full release.
