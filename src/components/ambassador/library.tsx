@@ -13,8 +13,16 @@ import {
 } from "@/lib/ambassadors/library";
 import { ambassadorLibraryFile, ambassadorLibraryList } from "@/lib/ambassadors/library.functions";
 
-const MATERIAL_CATEGORIES = ["materials", "campaign"];
-const CAPTION_GROUPS = ["captions", "whatsapp", "video", "community", "conversion"] as const;
+/** Festive and campaign files come first: they are what ambassadors are promoting now. */
+const MATERIAL_CATEGORIES = ["campaign", "materials"];
+const CAPTION_GROUPS = [
+  "festive",
+  "captions",
+  "whatsapp",
+  "video",
+  "community",
+  "conversion",
+] as const;
 
 /** Writes the code into the dashed box of the 1080px referral campaign graphic. */
 async function withCode(blob: Blob, code: string) {
@@ -57,12 +65,15 @@ export function AmbassadorLibrary({
   code,
   discount,
   link,
+  festiveLink,
 }: {
   section: "toolkit" | "documentation";
   preview: string | undefined;
   code: string | null;
   discount: string | null;
   link: string;
+  /** The ambassador's Festive League link, or empty when the campaign isn't running for them. */
+  festiveLink: string;
 }) {
   const { t } = useTranslation("ambassador");
   const list = useServerFn(ambassadorLibraryList);
@@ -110,7 +121,7 @@ export function AmbassadorLibrary({
         navigator.canShare?.({ files: [new File([blob], file, { type: blob.type })] })
       )
         await navigator
-          .share({ files: [new File([blob], file, { type: blob.type })], text: link })
+          .share({ files: [new File([blob], file, { type: blob.type })], text: linkFor(item) })
           .catch(() => {});
       else {
         const a = document.createElement("a");
@@ -146,9 +157,12 @@ export function AmbassadorLibrary({
     }
   }
 
-  const categories = LIBRARY_CATEGORIES.filter(
-    (c) => MATERIAL_CATEGORIES.includes(c) === (section === "toolkit"),
-  );
+  const categories =
+    section === "toolkit"
+      ? LIBRARY_CATEGORIES.filter((c) => MATERIAL_CATEGORIES.includes(c)).reverse()
+      : LIBRARY_CATEGORIES.filter((c) => !MATERIAL_CATEGORIES.includes(c));
+  const linkFor = (item: LibraryItem) =>
+    item.id.startsWith("festive") && festiveLink ? festiveLink : link;
 
   return (
     <div className="space-y-4">
@@ -186,7 +200,7 @@ export function AmbassadorLibrary({
                       </Button>
                     ))}
                     {section === "toolkit" && link && (
-                      <Button size="sm" variant="ghost" onClick={() => copy(link)}>
+                      <Button size="sm" variant="ghost" onClick={() => copy(linkFor(item))}>
                         {t("link.copy")}
                       </Button>
                     )}
@@ -199,10 +213,10 @@ export function AmbassadorLibrary({
       ))}
       {section === "toolkit" && (
         <>
-          {CAPTION_GROUPS.map((group) => {
+          {CAPTION_GROUPS.filter((g) => g !== "festive" || festiveLink).map((group) => {
             const texts = t(`copy.${group}`, {
               returnObjects: true,
-              link: link || t("copy.noLink"),
+              link: (group === "festive" ? festiveLink : link) || t("copy.noLink"),
               code: discount ?? t("copy.noCode"),
               interpolation: { escapeValue: false },
             }) as unknown;

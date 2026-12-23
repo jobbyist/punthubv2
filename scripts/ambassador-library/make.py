@@ -10,7 +10,7 @@ LOGO_DARK = f"data:image/png;base64,{b64('public/brand/puntr-wordmark-dark.png')
 LINE = "Predict smarter. Prove it."
 RG = "18+ only. T&amp;Cs apply. National Responsible Gambling Programme helpline: 0800 006 008."
 CONTACT = "partners@puntr.co.za &middot; WhatsApp +27 68 020 0749"
-UPDATED = "5 December 2026"
+UPDATED = "23 December 2026"
 
 CSS = """
 @page{size:A4;margin:18mm 16mm 22mm}
@@ -172,7 +172,7 @@ DOCS = [
  doc("Puntr_Ambassador_Brand_Guidelines", "Brand Guidelines", "How Puntr looks and sounds.",
   h("Logo") + p(f'<img src="{LOGO}" style="width:45mm;border:1px solid #d4d4d4;padding:4mm"> &nbsp; <img src="{LOGO_DARK}" style="width:45mm;background:#0D0D0D;padding:4mm">') + ul("Use the supplied wordmark on white, or the dark-background version on ink.", "Keep clear space around it of at least the height of the letter P.", "Do not stretch, recolour, rotate, outline, add effects to or redraw it.")
   + h("Colour") + table(["Colour", "Value", "Use"], ["Ink", "#0D0D0D", "Text and dark backgrounds"], ["Primary green", "#16A34A", "Accents and calls to action"], ["Green hover", "#1E9752", "Interactive states"], ["White", "#FFFFFF", "Backgrounds"])
-  + h("Type and layout") + p("Montserrat (700&ndash;800) for headlines, Inter for body text. Square corners and spacing in steps of 8.")
+  + h("Type and layout") + p("Montserrat (700&ndash;800) for headlines, Inter for body text. Rounded corners and spacing in steps of 8.")
   + h("Images") + ul("Real football, real people with permission, or clean typography.", "No stock gambling imagery: no cash piles, chips, slot reels or &ldquo;big win&rdquo; scenes.", "No bookmaker branding. No club or league logos you are not licensed to use.", "No invented statistics, user numbers or testimonials.")
   + h("Voice") + p("Brand line: <b>" + LINE + "</b> Confident, plain, South African English, never hype.")
   + table(["Say", "Avoid"], ["Community sports predictions", "Betting site, bookmaker"], ["Public record", "Proven winner, #1"], ["Make your call", "Sure bet, guaranteed, value bet"], ["PuntPoints and rewards", "Cash prizes, win money, earn more"], ["PUNT AI researches football", "AI predicts the winner"])
@@ -208,13 +208,15 @@ DOCS = [
   + h("Short-form video") + copies("Concept", VIDEOS) + h("Community engagement") + copies("Prompt", PROMPTS)
   + h("Referral follow-up") + copies("Message", CONVERT) + h("Direct outreach") + p("Only contact people you know or who have invited contact. Follow up once at most.") + copies("Outreach", OUTREACH)
   + h("By platform") + table(["Platform", "Approach"], ["Instagram", "Story with a link sticker; square post with one clear line"], ["Facebook", "Start a match discussion, then share in a reply where group rules allow"], ["X", "One short line, one link, join the match conversation"], ["WhatsApp", "Personal messages or your own status; no unsolicited broadcasts"], ["Community groups", "Ask the admin first"]) + note(RG)),
- doc("Puntr_Ambassador_Campaign_Brief", "Campaign Brief", "Founding community campaign.",
-  h("Objectives") + ul("Bring new adult football fans into the Puntr community.", "Help them post a first pick.", "Introduce Puntr Pro to members who want deeper research.")
-  + h("Audience") + p("South African adults (18+) who follow the Betway Premiership and European football and like to talk about matches.")
-  + h("Key messages") + ul(LINE, "Picks lock before kick-off. Wins and losses stay on the record.", "Free to join. Pro is optional.")
-  + h("Channels") + p("Instagram, Facebook, X, WhatsApp and community groups where promotion is allowed.")
-  + h("Expectations and goals") + TARGETS + MISS + h("Tracking") + p("Use your referral link, and add a campaign name for each activity so you can compare them.")
-  + h("Reporting") + p("Your dashboard shows clicks, registrations, qualified registrations, conversions and activity. Send us links to your posts so we can verify them.")
+ doc("Puntr_Ambassador_Campaign_Brief", "Festive League Campaign Brief", "26 December 2026 to 7 January 2027, and the Mini-Leagues that follow.",
+  h("The campaign") + p("The Puntr Festive League is one big public Mini-League for every Puntr member aged 18 or over. It is free to play, with no entry fee and no money. Members make their football picks before kick-off and one table shows who reads the game best.")
+  + h("Objectives") + ul("Get adult football fans to join the Festive League through your link.", "Help them make their first picks and come back each week.", "Start a private Mini-League for your own audience that carries on after 7 January.")
+  + h("How it works") + ol("Join with your email or Google account and confirm you are 18 or older.", "Make picks before kick-off. They lock and settle from verified results.", "Score 3 points per correct pick, plus 1 for an upset at odds of 2.50 or more. You need 3 settled picks to rank.")
+  + h("Key messages") + ul("One league. Every member. 26 December to 7 January.", "Settle the group chat: let the table do the talking.", "Free to play. 18+. Puntr never takes bets.")
+  + h("Mini-League rewards") + p("Leagues with at least 4 ranked members unlock weekly PuntPoints bonuses. Verified members can also be entered into the monthly giveaway of one R250 OTT, Takealot or Mr D voucher. Entry is free; the January giveaway needs an approved identity check and at least 15 settled picks in January, in a league where at least 4 members reach 15. Full rules: puntr.co.za/terms#giveaway.")
+  + h("Your links") + p("Share the Festive League link from your dashboard. It carries your code, so new and existing members who join through it are counted for you. For your private league, share the league&rsquo;s own invite link.")
+  + h("Channels") + p("Instagram, Facebook, TikTok, X, WhatsApp and community groups where promotion is allowed.")
+  + h("Targets and reporting") + p("Your campaign targets and live results are on your dashboard. Send us links to your posts so we can verify them.") + MISS
   + h("Responsible promotion") + SAFE + SUPPORT + note(RG)),
 ]
 
@@ -224,13 +226,13 @@ def graphic(w, h_, kicker, head, body, cta, code_box=False):
     wide = w > h_ * 1.4
     u = w / (1600 if wide else 1080)
     pad = int(80 * u); fs = int((86 if wide else 96) * u)
-    box = f'<div style="border:{int(4*u)}px dashed #16A34A;height:{int(150*u)}px;width:{int(620*u)}px;display:flex;align-items:center;padding-left:{int(24*u)}px;font:600 {int(26*u)}px Inter;color:#9ca3af">YOUR CODE</div>' if code_box else ""
+    box = f'<div style="border-radius:{int(16*u)}px;border:{int(4*u)}px dashed #16A34A;height:{int(150*u)}px;width:{int(620*u)}px;display:flex;align-items:center;padding-left:{int(24*u)}px;font:600 {int(26*u)}px Inter;color:#9ca3af">YOUR CODE</div>' if code_box else ""
     return f"""<body style="margin:0;width:{w}px;height:{h_}px;background:#0D0D0D;color:#fff;font-family:Inter;display:flex;flex-direction:column;justify-content:space-between;padding:{pad}px;box-sizing:border-box;border-top:{int(18*u)}px solid #16A34A">
 <img src="{LOGO_DARK}" style="width:{int(300*u)}px;align-self:flex-start">
 <div><div style="color:#16A34A;font-weight:700;font-size:{int(30*u)}px;text-transform:uppercase;letter-spacing:2px">{kicker}</div>
 <h1 style="font:800 {fs}px/1.08 Montserrat;margin:{int(20*u)}px 0">{head}</h1>
 <p style="font-size:{int(34*u)}px;line-height:1.45;color:#e5e7eb;max-width:{int((1200 if wide else 900)*u)}px;margin:0 0 {int(32*u)}px">{body}</p>{box}
-<div style="display:inline-block;background:#16A34A;font:700 {int(34*u)}px Montserrat;padding:{int(22*u)}px {int(34*u)}px;margin-top:{int(24*u)}px">{cta}</div></div>
+<div style="display:inline-block;background:#16A34A;font:700 {int(34*u)}px Montserrat;padding:{int(22*u)}px {int(34*u)}px;margin-top:{int(24*u)}px;border-radius:{int(16*u)}px">{cta}</div></div>
 <div style="font-size:{int(22*u)}px;color:#d1d5db;border-top:1px solid #333;padding-top:{int(20*u)}px">Ad &middot; 18+ only &middot; T&amp;Cs apply &middot; Gambling help: 0800 006 008{'<br>' if not wide else ' &middot; '}Puntr is not a bookmaker.</div></body>"""
 
 GRAPHICS = [
@@ -240,6 +242,10 @@ GRAPHICS = [
  ("Puntr_X_Promo", 1600, 900, "Community sports predictions", "Make your call.<br>Keep the receipts.", "Locked picks, a public record and a weekly leaderboard.", "puntr.co.za"),
  ("Puntr_Community_Announcement", 1080, 1080, "Community announcement", "Join our<br>Puntr community", "Football talk with a public record behind it. Free to join.", "puntr.co.za"),
  ("Puntr_Pro_Promo", 1080, 1080, "Puntr Pro &middot; R99 a month", "Look deeper<br>before kick-off.", "PUNT AI football research with sources, advanced tipster analytics, 10 AI betslip reads a day and ad-free browsing.", "puntr.co.za/pricing"),
+ ("Puntr_Festive_League_Square", 1080, 1080, "Festive League &middot; 26 Dec &ndash; 7 Jan", "One league.<br>Every member.", "Make your picks before kick-off and see where you rank. Free to play.", "Join with my link"),
+ ("Puntr_Festive_League_Story", 1080, 1920, "Festive League &middot; 26 Dec &ndash; 7 Jan", "Your group chat<br>&ldquo;knows ball&rdquo;.<br>Settle it.", "One table for the whole festive season. Free to play, picks lock at kick-off.", "Tap to join free"),
+ ("Puntr_Festive_League_WhatsApp", 1080, 1080, "Starts Boxing Day", "Come play<br>the Festive League", "Join me on Puntr from 26 December. Free to play, one table, no arguments.", "Tap my link to join"),
+ ("Puntr_Private_League_Invite", 1080, 1080, "My Mini-League", "Think you can<br>beat me?", "Join my private league on Puntr. 3 points for every correct pick.", "Tap my link to join"),
  ("Puntr_Referral_Campaign", 1080, 1080, "25% off your first Pro month", "Join me<br>on Puntr", "New Pro subscribers: R74.25 for month one, then R99 a month. Limited to 100 redemptions.", "puntr.co.za", True),
 ]
 

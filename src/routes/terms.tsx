@@ -35,7 +35,7 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 20 December 2026 (version 2026-12-20-market-data).
+            <strong>Last Updated:</strong> 23 December 2026 (version 2026-12-23-ambassador-festive).
             Draft pending attorney review for provisions outside this market-data disclosure.
           </p>
 
@@ -314,7 +314,12 @@ function Terms() {
               are used under the retailer&apos;s own terms, have no cash value from Puntr and cannot
               be swapped for cash. Retailers named here do not sponsor or endorse the giveaway. We
               may exclude entries made through fake, duplicate or shared accounts, and we only
-              publish a winner&apos;s username with their consent. [attorney review]
+              publish a winner&apos;s username with their consent. Brand ambassadors are independent
+              promoters, not Puntr staff, so they can take part on the same rules as any member.
+              [attorney review] Co-captain (from 23 December 2026): Puntr may give a brand
+              ambassador the title of co-captain in a public league. It is a title only: it gives no
+              extra points, giveaway entries or control over the league or its members. [attorney
+              review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Tipster Support (from launch): a member who has passed identity verification and wins

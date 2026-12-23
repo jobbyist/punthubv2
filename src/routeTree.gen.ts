@@ -114,6 +114,8 @@ import { Route as ApiCronLiveScoresRouteImport } from './routes/api.cron.live-sc
 import { Route as ApiCronPersonalizedPushRouteImport } from './routes/api.cron.personalized-push'
 import { Route as ApiCronPfieHistoryRecoveryRouteImport } from './routes/api.cron.pfie-history-recovery'
 import { Route as ApiCronPfieLearningIngestRouteImport } from './routes/api.cron.pfie-learning-ingest'
+import { Route as ApiCronPfieMatchModelIngestRouteImport } from './routes/api.cron.pfie-match-model-ingest'
+import { Route as ApiCronPfiePolymarketSyncRouteImport } from './routes/api.cron.pfie-polymarket-sync'
 import { Route as ApiCronPfieSyntheticSettlementSlaRouteImport } from './routes/api.cron.pfie-synthetic-settlement-sla'
 import { Route as ApiCronPodcastPremiereRouteImport } from './routes/api.cron.podcast-premiere'
 import { Route as ApiCronPracticeTickRouteImport } from './routes/api.cron.practice-tick'
@@ -138,6 +140,7 @@ import { Route as ApiCronTeamBadgesRouteImport } from './routes/api.cron.team-ba
 import { Route as ApiNewsroomCoverSlugRouteImport } from './routes/api.newsroom-cover.$slug'
 import { Route as ApiPartnerIngestRouteImport } from './routes/api.partner.ingest'
 import { Route as ApiPayfastItnRouteImport } from './routes/api.payfast.itn'
+import { Route as FantasyArenaDraftLeagueIdRouteImport } from './routes/fantasy-arena.draft.$leagueId'
 import { Route as ApiOgLeagueCodeRouteImport } from './routes/api.og.league.$code'
 
 const IndexRoute = IndexRouteImport.update({
@@ -671,6 +674,18 @@ const ApiCronPfieLearningIngestRoute =
     path: '/api/cron/pfie-learning-ingest',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiCronPfieMatchModelIngestRoute =
+  ApiCronPfieMatchModelIngestRouteImport.update({
+    id: '/api/cron/pfie-match-model-ingest',
+    path: '/api/cron/pfie-match-model-ingest',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiCronPfiePolymarketSyncRoute =
+  ApiCronPfiePolymarketSyncRouteImport.update({
+    id: '/api/cron/pfie-polymarket-sync',
+    path: '/api/cron/pfie-polymarket-sync',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiCronPfieSyntheticSettlementSlaRoute =
   ApiCronPfieSyntheticSettlementSlaRouteImport.update({
     id: '/api/cron/pfie-synthetic-settlement-sla',
@@ -795,6 +810,12 @@ const ApiPayfastItnRoute = ApiPayfastItnRouteImport.update({
   path: '/api/payfast/itn',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FantasyArenaDraftLeagueIdRoute =
+  FantasyArenaDraftLeagueIdRouteImport.update({
+    id: '/draft/$leagueId',
+    path: '/draft/$leagueId',
+    getParentRoute: () => FantasyArenaRoute,
+  } as any)
 const ApiOgLeagueCodeRoute = ApiOgLeagueCodeRouteImport.update({
   id: '/api/og/league/$code',
   path: '/api/og/league/$code',
@@ -812,7 +833,7 @@ export interface FileRoutesByFullPath {
   '/cookies': typeof CookiesRoute
   '/dev': typeof DevRoute
   '/discover': typeof DiscoverRoute
-  '/fantasy-arena': typeof FantasyArenaRoute
+  '/fantasy-arena': typeof FantasyArenaRouteWithChildren
   '/feedback': typeof FeedbackRoute
   '/fixtures': typeof FixturesRoute
   '/forum': typeof ForumRoute
@@ -907,6 +928,8 @@ export interface FileRoutesByFullPath {
   '/api/cron/personalized-push': typeof ApiCronPersonalizedPushRoute
   '/api/cron/pfie-history-recovery': typeof ApiCronPfieHistoryRecoveryRoute
   '/api/cron/pfie-learning-ingest': typeof ApiCronPfieLearningIngestRoute
+  '/api/cron/pfie-match-model-ingest': typeof ApiCronPfieMatchModelIngestRoute
+  '/api/cron/pfie-polymarket-sync': typeof ApiCronPfiePolymarketSyncRoute
   '/api/cron/pfie-synthetic-settlement-sla': typeof ApiCronPfieSyntheticSettlementSlaRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
@@ -931,6 +954,7 @@ export interface FileRoutesByFullPath {
   '/api/newsroom-cover/$slug': typeof ApiNewsroomCoverSlugRoute
   '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
+  '/fantasy-arena/draft/$leagueId': typeof FantasyArenaDraftLeagueIdRoute
   '/api/og/league/$code': typeof ApiOgLeagueCodeRoute
 }
 export interface FileRoutesByTo {
@@ -944,7 +968,7 @@ export interface FileRoutesByTo {
   '/cookies': typeof CookiesRoute
   '/dev': typeof DevRoute
   '/discover': typeof DiscoverRoute
-  '/fantasy-arena': typeof FantasyArenaRoute
+  '/fantasy-arena': typeof FantasyArenaRouteWithChildren
   '/feedback': typeof FeedbackRoute
   '/fixtures': typeof FixturesRoute
   '/forum': typeof ForumRoute
@@ -1039,6 +1063,8 @@ export interface FileRoutesByTo {
   '/api/cron/personalized-push': typeof ApiCronPersonalizedPushRoute
   '/api/cron/pfie-history-recovery': typeof ApiCronPfieHistoryRecoveryRoute
   '/api/cron/pfie-learning-ingest': typeof ApiCronPfieLearningIngestRoute
+  '/api/cron/pfie-match-model-ingest': typeof ApiCronPfieMatchModelIngestRoute
+  '/api/cron/pfie-polymarket-sync': typeof ApiCronPfiePolymarketSyncRoute
   '/api/cron/pfie-synthetic-settlement-sla': typeof ApiCronPfieSyntheticSettlementSlaRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
@@ -1063,6 +1089,7 @@ export interface FileRoutesByTo {
   '/api/newsroom-cover/$slug': typeof ApiNewsroomCoverSlugRoute
   '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
+  '/fantasy-arena/draft/$leagueId': typeof FantasyArenaDraftLeagueIdRoute
   '/api/og/league/$code': typeof ApiOgLeagueCodeRoute
 }
 export interface FileRoutesById {
@@ -1077,7 +1104,7 @@ export interface FileRoutesById {
   '/cookies': typeof CookiesRoute
   '/dev': typeof DevRoute
   '/discover': typeof DiscoverRoute
-  '/fantasy-arena': typeof FantasyArenaRoute
+  '/fantasy-arena': typeof FantasyArenaRouteWithChildren
   '/feedback': typeof FeedbackRoute
   '/fixtures': typeof FixturesRoute
   '/forum': typeof ForumRoute
@@ -1172,6 +1199,8 @@ export interface FileRoutesById {
   '/api/cron/personalized-push': typeof ApiCronPersonalizedPushRoute
   '/api/cron/pfie-history-recovery': typeof ApiCronPfieHistoryRecoveryRoute
   '/api/cron/pfie-learning-ingest': typeof ApiCronPfieLearningIngestRoute
+  '/api/cron/pfie-match-model-ingest': typeof ApiCronPfieMatchModelIngestRoute
+  '/api/cron/pfie-polymarket-sync': typeof ApiCronPfiePolymarketSyncRoute
   '/api/cron/pfie-synthetic-settlement-sla': typeof ApiCronPfieSyntheticSettlementSlaRoute
   '/api/cron/podcast-premiere': typeof ApiCronPodcastPremiereRoute
   '/api/cron/practice-tick': typeof ApiCronPracticeTickRoute
@@ -1196,6 +1225,7 @@ export interface FileRoutesById {
   '/api/newsroom-cover/$slug': typeof ApiNewsroomCoverSlugRoute
   '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
+  '/fantasy-arena/draft/$leagueId': typeof FantasyArenaDraftLeagueIdRoute
   '/api/og/league/$code': typeof ApiOgLeagueCodeRoute
 }
 export interface FileRouteTypes {
@@ -1306,6 +1336,8 @@ export interface FileRouteTypes {
     | '/api/cron/personalized-push'
     | '/api/cron/pfie-history-recovery'
     | '/api/cron/pfie-learning-ingest'
+    | '/api/cron/pfie-match-model-ingest'
+    | '/api/cron/pfie-polymarket-sync'
     | '/api/cron/pfie-synthetic-settlement-sla'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
@@ -1330,6 +1362,7 @@ export interface FileRouteTypes {
     | '/api/newsroom-cover/$slug'
     | '/api/partner/ingest'
     | '/api/payfast/itn'
+    | '/fantasy-arena/draft/$leagueId'
     | '/api/og/league/$code'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -1438,6 +1471,8 @@ export interface FileRouteTypes {
     | '/api/cron/personalized-push'
     | '/api/cron/pfie-history-recovery'
     | '/api/cron/pfie-learning-ingest'
+    | '/api/cron/pfie-match-model-ingest'
+    | '/api/cron/pfie-polymarket-sync'
     | '/api/cron/pfie-synthetic-settlement-sla'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
@@ -1462,6 +1497,7 @@ export interface FileRouteTypes {
     | '/api/newsroom-cover/$slug'
     | '/api/partner/ingest'
     | '/api/payfast/itn'
+    | '/fantasy-arena/draft/$leagueId'
     | '/api/og/league/$code'
   id:
     | '__root__'
@@ -1570,6 +1606,8 @@ export interface FileRouteTypes {
     | '/api/cron/personalized-push'
     | '/api/cron/pfie-history-recovery'
     | '/api/cron/pfie-learning-ingest'
+    | '/api/cron/pfie-match-model-ingest'
+    | '/api/cron/pfie-polymarket-sync'
     | '/api/cron/pfie-synthetic-settlement-sla'
     | '/api/cron/podcast-premiere'
     | '/api/cron/practice-tick'
@@ -1594,6 +1632,7 @@ export interface FileRouteTypes {
     | '/api/newsroom-cover/$slug'
     | '/api/partner/ingest'
     | '/api/payfast/itn'
+    | '/fantasy-arena/draft/$leagueId'
     | '/api/og/league/$code'
   fileRoutesById: FileRoutesById
 }
@@ -1608,7 +1647,7 @@ export interface RootRouteChildren {
   CookiesRoute: typeof CookiesRoute
   DevRoute: typeof DevRoute
   DiscoverRoute: typeof DiscoverRoute
-  FantasyArenaRoute: typeof FantasyArenaRoute
+  FantasyArenaRoute: typeof FantasyArenaRouteWithChildren
   FeedbackRoute: typeof FeedbackRoute
   FixturesRoute: typeof FixturesRoute
   ForumRoute: typeof ForumRoute
@@ -1702,6 +1741,8 @@ export interface RootRouteChildren {
   ApiCronPersonalizedPushRoute: typeof ApiCronPersonalizedPushRoute
   ApiCronPfieHistoryRecoveryRoute: typeof ApiCronPfieHistoryRecoveryRoute
   ApiCronPfieLearningIngestRoute: typeof ApiCronPfieLearningIngestRoute
+  ApiCronPfieMatchModelIngestRoute: typeof ApiCronPfieMatchModelIngestRoute
+  ApiCronPfiePolymarketSyncRoute: typeof ApiCronPfiePolymarketSyncRoute
   ApiCronPfieSyntheticSettlementSlaRoute: typeof ApiCronPfieSyntheticSettlementSlaRoute
   ApiCronPodcastPremiereRoute: typeof ApiCronPodcastPremiereRoute
   ApiCronPracticeTickRoute: typeof ApiCronPracticeTickRoute
@@ -2466,6 +2507,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCronPfieLearningIngestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/cron/pfie-match-model-ingest': {
+      id: '/api/cron/pfie-match-model-ingest'
+      path: '/api/cron/pfie-match-model-ingest'
+      fullPath: '/api/cron/pfie-match-model-ingest'
+      preLoaderRoute: typeof ApiCronPfieMatchModelIngestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cron/pfie-polymarket-sync': {
+      id: '/api/cron/pfie-polymarket-sync'
+      path: '/api/cron/pfie-polymarket-sync'
+      fullPath: '/api/cron/pfie-polymarket-sync'
+      preLoaderRoute: typeof ApiCronPfiePolymarketSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/cron/pfie-synthetic-settlement-sla': {
       id: '/api/cron/pfie-synthetic-settlement-sla'
       path: '/api/cron/pfie-synthetic-settlement-sla'
@@ -2634,6 +2689,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPayfastItnRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/fantasy-arena/draft/$leagueId': {
+      id: '/fantasy-arena/draft/$leagueId'
+      path: '/draft/$leagueId'
+      fullPath: '/fantasy-arena/draft/$leagueId'
+      preLoaderRoute: typeof FantasyArenaDraftLeagueIdRouteImport
+      parentRoute: typeof FantasyArenaRoute
+    }
     '/api/og/league/$code': {
       id: '/api/og/league/$code'
       path: '/api/og/league/$code'
@@ -2643,6 +2705,18 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface FantasyArenaRouteChildren {
+  FantasyArenaDraftLeagueIdRoute: typeof FantasyArenaDraftLeagueIdRoute
+}
+
+const FantasyArenaRouteChildren: FantasyArenaRouteChildren = {
+  FantasyArenaDraftLeagueIdRoute: FantasyArenaDraftLeagueIdRoute,
+}
+
+const FantasyArenaRouteWithChildren = FantasyArenaRoute._addFileChildren(
+  FantasyArenaRouteChildren,
+)
 
 interface TheGoodSportRouteChildren {
   TheGoodSportEpisode01Route: typeof TheGoodSportEpisode01Route
@@ -2667,7 +2741,7 @@ const rootRouteChildren: RootRouteChildren = {
   CookiesRoute: CookiesRoute,
   DevRoute: DevRoute,
   DiscoverRoute: DiscoverRoute,
-  FantasyArenaRoute: FantasyArenaRoute,
+  FantasyArenaRoute: FantasyArenaRouteWithChildren,
   FeedbackRoute: FeedbackRoute,
   FixturesRoute: FixturesRoute,
   ForumRoute: ForumRoute,
@@ -2761,6 +2835,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCronPersonalizedPushRoute: ApiCronPersonalizedPushRoute,
   ApiCronPfieHistoryRecoveryRoute: ApiCronPfieHistoryRecoveryRoute,
   ApiCronPfieLearningIngestRoute: ApiCronPfieLearningIngestRoute,
+  ApiCronPfieMatchModelIngestRoute: ApiCronPfieMatchModelIngestRoute,
+  ApiCronPfiePolymarketSyncRoute: ApiCronPfiePolymarketSyncRoute,
   ApiCronPfieSyntheticSettlementSlaRoute:
     ApiCronPfieSyntheticSettlementSlaRoute,
   ApiCronPodcastPremiereRoute: ApiCronPodcastPremiereRoute,

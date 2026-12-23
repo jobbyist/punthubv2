@@ -10,6 +10,7 @@
   "notAmbassador": "This account is not linked to an approved ambassador. Contact partners@puntr.co.za.",
   "nav": {
     "label": "Dashboard sections",
+    "festive": "Festive League",
     "overview": "Overview",
     "referrals": "Referrals",
     "earnings": "Earnings",
@@ -192,8 +193,8 @@
         "about": "1600 × 900 for posts."
       },
       "campaignBrief": {
-        "name": "Campaign Brief",
-        "about": "The founding community campaign."
+        "name": "Festive League Campaign Brief",
+        "about": "How the campaign works, key messages and rewards."
       },
       "community": {
         "name": "Community announcement",
@@ -206,11 +207,28 @@
       "referralCampaign": {
         "name": "Referral campaign graphic",
         "about": "Your referral code is added when you download it."
+      },
+      "festiveSquare": {
+        "name": "Festive League square",
+        "about": "1080 × 1080 post."
+      },
+      "festiveStory": {
+        "name": "Festive League Story",
+        "about": "1080 × 1920 story. Add your link as a sticker."
+      },
+      "festiveWhatsapp": {
+        "name": "Festive League WhatsApp graphic",
+        "about": "1080 × 1080 for chats and status."
+      },
+      "privateLeague": {
+        "name": "Private league invite",
+        "about": "1080 × 1080. Share it with your own league's invite link."
       }
     }
   },
   "copy": {
     "title": {
+      "festive": "Festive League captions",
       "captions": "Social captions",
       "whatsapp": "WhatsApp messages",
       "video": "Video concepts",
@@ -259,6 +277,28 @@
       "Puntr Pro is optional. New subscribers get 25% off the first month with {{code}}, then R99 a month. Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
       "Happy to show you how picks and records work. Start here: {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
       "No pressure. If it isn't for you, that's fine. The link if you want it: {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008."
+    ],
+    "festive": [
+      "The Puntr Festive League starts on Boxing Day and I'm in. One table, every member, 26 Dec to 7 Jan. Free to play. I'm a Puntr ambassador and earn commission. Come take me on: {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
+      "Everyone in the group chat knows ball. Let the table decide. Join me in the Festive League: {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
+      "Boxing Day football is better with something to prove. Make your picks before kick-off and see where you rank: {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
+      "Hi! I'm playing in the Puntr Festive League from 26 December. It's free and your picks lock at kick-off. Join me here: {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
+      "Halfway through the festive fixtures and there's still time to climb the table. Join free: {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008."
     ]
+  },
+  "festive": {
+    "body": "One public league for every Puntr member, 26 December to 7 January. Free to play.",
+    "coCaptain": "You're in, and you're co-captain.",
+    "join": "Join the Festive League",
+    "link": "Your Festive League link",
+    "shareText": "Join me in the Puntr Festive League, 26 Dec to 7 Jan. Free to play, picks lock at kick-off. {{link}} Ad. 18+. T&Cs apply. Gambling help: 0800 006 008.",
+    "targets": "Your targets, {{from}} to {{to}}",
+    "joins": "Joined the Festive League through your link",
+    "active": "Active players (3 or more picks in a week)",
+    "privateMembers": "Members in your biggest private league",
+    "note": "Totals only, never names. People count when they join through your link or code.",
+    "privateTitle": "Your own private league",
+    "privateBody": "Start a league for your followers and share its invite link. Tell us its name and we'll prepare graphics and captions for it.",
+    "privateCta": "Start a private league"
   }
 }

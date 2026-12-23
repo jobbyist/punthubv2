@@ -24,8 +24,8 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 20 Desember 2026 (weergawe
-            2026-12-20-market-data). Bepalings buite hierdie markdatabekendmaking wag nog op
+            <strong>Laas bygewerk:</strong> 23 Desember 2026 (weergawe
+            2026-12-23-ambassador-festive). Bepalings buite hierdie markdatabekendmaking wag nog op
             hersiening deur 'n prokureur.
           </p>
 
@@ -324,8 +324,12 @@ export function TermsAf() {
               handelaar se eie bepalings gebruik, het geen kontantwaarde van Puntr nie en kan nie
               vir kontant omgeruil word nie. Handelaars wat hier genoem word, borg of onderskryf nie
               die weggee nie. Ons kan inskrywings deur vals, dubbele of gedeelde rekeninge uitsluit,
-              en ons publiseer &apos;n wenner se gebruikersnaam net met hul toestemming. [attorney
-              review]
+              en ons publiseer &apos;n wenner se gebruikersnaam net met hul toestemming.
+              Handelsmerkambassadeurs is onafhanklike promotors, nie Puntr-personeel nie, en kan dus
+              volgens dieselfde reëls as enige lid deelneem. [attorney review] Mede-kaptein (vanaf
+              23 Desember 2026): Puntr kan &apos;n handelsmerkambassadeur die titel van mede-kaptein
+              in &apos;n openbare liga gee. Dit is net &apos;n titel: dit gee geen ekstra punte,
+              weggee-inskrywings of beheer oor die liga of sy lede nie. [attorney review]
             </p>
             <p className={P}>
               Tipsterondersteuning (vanaf bekendstelling): 'n lid wat identiteitsverifikasie geslaag

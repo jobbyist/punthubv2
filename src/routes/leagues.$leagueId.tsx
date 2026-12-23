@@ -50,6 +50,7 @@ import {
   type ShareCardSpec,
 } from "@/lib/share-card";
 import { cn } from "@/lib/utils";
+import { supabase } from "@/integrations/supabase/client";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 type View = "week" | "season" | "scores";
@@ -109,6 +110,28 @@ function LeaguePage() {
   useEffect(() => {
     if (league) load();
   }, [league, load]);
+
+  // Co-captains carry the title beside their name. Members can already read their own league's member rows.
+  const [coCaptains, setCoCaptains] = useState<string[]>([]);
+  useEffect(() => {
+    let live = true;
+    void supabase
+      .from("league_members")
+      .select("user_id")
+      .eq("league_id", leagueId)
+      .eq("role", "co_captain")
+      .is("left_at", null)
+      .then(({ data }) => live && setCoCaptains((data ?? []).map((m) => m.user_id)));
+    return () => {
+      live = false;
+    };
+  }, [leagueId]);
+  const coCaptainTag = (id: string) =>
+    coCaptains.includes(id) && (
+      <span className="ml-2 rounded-md bg-primary/10 px-1.5 py-0.5 text-xs font-semibold text-primary">
+        {t("page.coCaptain")}
+      </span>
+    );
 
   const [bonusLeagues, setBonusLeagues] = useState(DEFAULT_LEAGUE_LIMITS.bonusMaxLeagues);
   useEffect(() => {
@@ -375,9 +398,14 @@ function LeaguePage() {
                 <tr key={r.user_id} className="border-b border-border last:border-0">
                   <td className="px-4 py-2 font-bold tnum">{i + 1}</td>
                   <td className="px-4 py-2">
-                    <Link to="/u/$username" params={{ username: r.username }} className="rounded-md hover:text-primary hover:underline">
+                    <Link
+                      to="/u/$username"
+                      params={{ username: r.username }}
+                      className="rounded-md hover:text-primary hover:underline"
+                    >
                       @{r.username}
                     </Link>
+                    {coCaptainTag(r.user_id)}
                   </td>
                   <td className="px-4 py-2 text-right tnum">
                     {isScore
@@ -395,9 +423,14 @@ function LeaguePage() {
                 >
                   <td className="px-4 py-2">-</td>
                   <td className="px-4 py-2">
-                    <Link to="/u/$username" params={{ username: r.username }} className="rounded-md hover:text-primary hover:underline">
+                    <Link
+                      to="/u/$username"
+                      params={{ username: r.username }}
+                      className="rounded-md hover:text-primary hover:underline"
+                    >
                       @{r.username}
                     </Link>
+                    {coCaptainTag(r.user_id)}
                   </td>
                   <td className="px-4 py-2 text-right tnum" colSpan={3}>
                     {t(isScore ? "table.buildingScores" : "table.building", {

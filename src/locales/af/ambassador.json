@@ -10,6 +10,7 @@
   "notAmbassador": "Hierdie rekening is nie aan 'n goedgekeurde ambassadeur gekoppel nie. Kontak partners@puntr.co.za.",
   "nav": {
     "label": "Paneelbord-afdelings",
+    "festive": "Feesliga",
     "overview": "Oorsig",
     "referrals": "Verwysings",
     "earnings": "Verdienste",
@@ -192,8 +193,8 @@
         "about": "1600 × 900 vir plasings."
       },
       "campaignBrief": {
-        "name": "Veldtogopdrag",
-        "about": "Die stigtersgemeenskap-veldtog."
+        "name": "Feesliga-veldtogopdrag",
+        "about": "Hoe die veldtog werk, kernboodskappe en belonings."
       },
       "community": {
         "name": "Gemeenskapsaankondiging",
@@ -206,11 +207,28 @@
       "referralCampaign": {
         "name": "Verwysingsveldtog-grafika",
         "about": "Jou verwysingskode word bygevoeg wanneer jy dit aflaai."
+      },
+      "festiveSquare": {
+        "name": "Feesliga-vierkant",
+        "about": "1080 × 1080-plasing."
+      },
+      "festiveStory": {
+        "name": "Feesliga-storie",
+        "about": "1080 × 1920-storie. Voeg jou skakel as 'n plakker by."
+      },
+      "festiveWhatsapp": {
+        "name": "Feesliga-WhatsApp-grafika",
+        "about": "1080 × 1080 vir geselsies en status."
+      },
+      "privateLeague": {
+        "name": "Private liga-uitnodiging",
+        "about": "1080 × 1080. Deel dit met jou eie liga se uitnodigingskakel."
       }
     }
   },
   "copy": {
     "title": {
+      "festive": "Feesliga-byskrifte",
       "captions": "Sosiale byskrifte",
       "whatsapp": "WhatsApp-boodskappe",
       "video": "Video-idees",
@@ -259,6 +277,28 @@
       "Puntr Pro is opsioneel. Nuwe intekenare kry 25% af op die eerste maand met {{code}}, daarna R99 per maand. Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
       "Ek wys jou graag hoe keuses en rekords werk. Begin hier: {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
       "Geen druk nie. As dit nie vir jou is nie, is dit reg. Die skakel as jy dit wil hê: {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008."
+    ],
+    "festive": [
+      "Die Puntr-Feesliga begin op Tweede Kersdag en ek is in. Een ranglys, elke lid, 26 Des tot 7 Jan. Gratis om te speel. Ek is 'n Puntr-ambassadeur en verdien kommissie. Kom daag my uit: {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
+      "Almal in die groep weet alles van sokker. Laat die ranglys besluit. Sluit by my aan in die Feesliga: {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
+      "Tweede Kersdag se sokker is beter met iets om te bewys. Maak jou keuses voor die afskop en kyk waar jy staan: {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
+      "Hallo! Ek speel van 26 Desember af in die Puntr-Feesliga. Dit is gratis en keuses sluit by die afskop. Sluit hier aan: {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
+      "Die feesseisoen is halfpad en daar is nog tyd om op die ranglys te klim. Sluit gratis aan: {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008."
     ]
+  },
+  "festive": {
+    "body": "Een openbare liga vir elke Puntr-lid, 26 Desember tot 7 Januarie. Gratis om te speel.",
+    "coCaptain": "Jy is in, en jy is mede-kaptein.",
+    "join": "Sluit by die Feesliga aan",
+    "link": "Jou Feesliga-skakel",
+    "shareText": "Sluit by my aan in die Puntr-Feesliga, 26 Des tot 7 Jan. Gratis om te speel, keuses sluit by die afskop. {{link}} Advertensie. 18+. B&V's geld. Dobbelhulp: 0800 006 008.",
+    "targets": "Jou teikens, {{from}} tot {{to}}",
+    "joins": "Deur jou skakel by die Feesliga aangesluit",
+    "active": "Aktiewe spelers (3 of meer keuses in 'n week)",
+    "privateMembers": "Lede in jou grootste private liga",
+    "note": "Slegs totale, nooit name nie. Mense tel wanneer hulle deur jou skakel of kode aansluit.",
+    "privateTitle": "Jou eie private liga",
+    "privateBody": "Begin 'n liga vir jou volgelinge en deel die uitnodigingskakel. Sê vir ons wat die naam is, dan berei ons grafika en byskrifte daarvoor voor.",
+    "privateCta": "Begin 'n private liga"
   }
 }

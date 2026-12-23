@@ -7,7 +7,17 @@ import { join } from "node:path";
 
 const base = {
   name: "Test Person",
-  data: {},
+  data: {
+    from: "2026-12-24",
+    to: "2027-01-22",
+    inviteCode: "P5QVUMR",
+    google: true,
+    voucher: 100,
+    targets: { joins: 25, active: 15, privateMembers: 10, posts: 12 },
+    code: "1234-5678",
+    value: 100,
+    retailer: "ott",
+  },
   referralCode: "CODE1",
   discountCode: "SAVE25",
   trialStart: "2026-12-07",
@@ -23,6 +33,8 @@ const EVENTS = [
   "weekly_summary",
   "trial_expiring",
   "milestone",
+  "festive_brief",
+  "festive_voucher",
 ];
 
 describe("ambassador messages", () => {
@@ -34,6 +46,26 @@ describe("ambassador messages", () => {
       expect(mail?.text).not.toMatch(/guaranteed|win money|earn more/i);
     }
     expect(ambassadorEmail({ ...base, event: "nope" })).toBeNull();
+  });
+  it("writes the Festive League brief from the ambassador's own campaign", () => {
+    const mail = ambassadorEmail({ ...base, event: "festive_brief" });
+    for (const part of [
+      "https://puntr.co.za/l/P5QVUMR",
+      "24 December to 22 January",
+      "25 people",
+      "R100 OTT voucher",
+      "up to R1 000",
+    ])
+      expect(mail?.text).toContain(part);
+    expect(mail?.html.match(/newsroom\/sections\/ambassador-/g)).toHaveLength(3);
+    expect(mail?.text).not.toMatch(/no prize/i);
+    expect(ambassadorEmail({ ...base, data: {}, event: "festive_brief" })).toBeNull();
+  });
+  it("sends a voucher only with a code, and keeps the code out of the subject", () => {
+    const mail = ambassadorEmail({ ...base, event: "festive_voucher" });
+    expect(mail?.text).toContain("Your code: 1234-5678");
+    expect(mail?.subject).not.toContain("1234");
+    expect(ambassadorEmail({ ...base, data: {}, event: "festive_voucher" })).toBeNull();
   });
   it("backs off between retries", () => {
     expect([1, 2, 3, 9].map(retryMinutes)).toEqual([15, 60, 240, 1440]);
