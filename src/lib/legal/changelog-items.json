@@ -1,5 +1,15 @@
 [
  {
+  "title": "23 December 2026: Pick before you join and compact privacy bar (Privacy choices 2026-12-23-pick-first)",
+  "detail": "Review: treating the browser storage puntr:pending-picks (results tapped before sign-up, kept on the device for up to 24 hours) as strictly necessary, so it is not behind consent. The owner reported counsel's approval of the shorter privacy bar on 23 Dec 2026; the full notice stays behind What this means.",
+  "priority": "normal"
+ },
+ {
+  "title": "23 December 2026: Ambassador Festive League campaign, co-captain title, joining voucher (Terms and Privacy 2026-12-23-ambassador-festive)",
+  "detail": "Review: (1) ambassadors entering the monthly giveaway although people who work for Puntr may not; (2) recording an existing member's league join against an ambassador; (3) the emailed statements on a possible monthly commission of up to R1 000 and a commission for introducing ambassadors, while the Programme Terms are a draft; (4) Afrikaans.",
+  "priority": "high"
+ },
+ {
   "title": "20 December 2026: PFIE multi-source Match Card model (Privacy 2026-12-20-pfie-match-model)",
   "detail": "Review: (1) use of opt-in public 1X2 picks as aggregate Match Card consensus after fresh, separate PFIE-learning consent; (2) no member identifiers, private picks, stake data, synthetic activity or PUNT AI chat content in the model snapshot; (3) use of shared Match Write-ups, PuntPicks research and public Polymarket odds as sourced football information; (4) Afrikaans privacy and consent wording.",
   "priority": "high"

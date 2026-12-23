@@ -232,13 +232,13 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Ambassador referrals",
-    "When you open an ambassador's link: the time, landing page and, only if you accept Analytics, a random browser ID. If you then create an account: which ambassador referred you (through their link or a discount code you enter at Pro checkout), the code, the discounted amount, whether you have posted a pick, and your qualifying payment amounts used to calculate commission. The ambassador sees a reference, dates, statuses and amounts, never your name, email or payment details",
+    "When you open an ambassador's link: the time, landing page and, only if you accept Analytics, a random browser ID. If you then create an account: which ambassador referred you (through their link or a discount code you enter at Pro checkout), the code, the discounted amount, whether you have posted a pick, and your qualifying payment amounts used to calculate commission. If you join a league through an ambassador's link, we record which ambassador's link you used, whether or not your account is new, and count you in totals of people who joined and who make picks. The ambassador sees a reference, dates, statuses, amounts and those totals, never your name, email or payment details",
     "Legitimate interest: crediting the ambassador whose link you used [attorney review]",
     "While your account is open; commission records as needed for accounting [attorney review]",
   ],
   [
     "Ambassador programme (approved ambassadors)",
-    "Your linked member account, name, email, codes, trial dates, targets, verified activity, commissions, payout amounts and payment references, a log of administrative changes, and onboarding messages with their delivery status. Programme emails go through Resend or Brevo. Your own name, codes and trial dates are written into your copy of programme documents",
+    "Your linked member account, name, email, codes, trial dates, targets, campaign dates and results, any voucher and code we give you, which ambassador introduced you, verified activity, commissions, payout amounts and payment references, a log of administrative changes, and onboarding messages with their delivery status. Programme emails go through Resend or Brevo. Your own name, codes and trial dates are written into your copy of programme documents",
     "Steps taken for, and performance of, your ambassador arrangement; our interest in preventing fraud [attorney review]",
     "While you take part, then as needed for accounting and disputes [attorney review]",
   ],
@@ -286,7 +286,7 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "NO PUNT INTENDED. magazine: PDF download and new-volume emails",
-    "Email address, which issue you downloaded, when, and whether you ticked the separate, optional box to get an email when a new volume is out (with the privacy notice version shown). If you are signed in, your email is filled in for you but not linked to your account. The PDF is sent through a link that expires after 10 minutes. \"Listen to this\" uses your own device's voice, so the text never leaves your device; if an issue has a recorded narration, it plays from Puntr",
+    'Email address, which issue you downloaded, when, and whether you ticked the separate, optional box to get an email when a new volume is out (with the privacy notice version shown). If you are signed in, your email is filled in for you but not linked to your account. The PDF is sent through a link that expires after 10 minutes. "Listen to this" uses your own device\'s voice, so the text never leaves your device; if an issue has a recorded narration, it plays from Puntr',
     "Your request (the download); your consent (new-volume emails, off by default; withdraw any time by contacting us or with the unsubscribe link in any such email)",
     "Download record 90 days; the new-volume choice up to 12 months from when you gave it, or until you withdraw; deletion on request",
   ],
@@ -340,9 +340,9 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 20 December 2026 (version 2026-12-20-market-data; live
-          alerts row version 2026-12-13-live-alerts). Draft pending attorney review for provisions
-          outside this data-source disclosure.
+          <strong>Last updated:</strong> 23 December 2026 (version 2026-12-23-ambassador-festive;
+          live alerts row version 2026-12-13-live-alerts). Draft pending attorney review for
+          provisions outside this data-source disclosure.
         </p>
 
         <section>
@@ -414,9 +414,9 @@ function Privacy() {
             and liquidity snapshots, which may be used to calculate implied probabilities and
             decimal equivalents. This feed concerns public markets and fixtures, not individual
             Puntr members. We do not send member names, account details, picks, messages, chat
-            history, payment information or other personal information to Polymarket. Puntr does
-            not connect wallets, place orders or execute trades through these APIs. Displayed
-            market data is attributed to Polymarket and may change, be delayed or be unavailable.
+            history, payment information or other personal information to Polymarket. Puntr does not
+            connect wallets, place orders or execute trades through these APIs. Displayed market
+            data is attributed to Polymarket and may change, be delayed or be unavailable.
           </p>
         </section>
 
@@ -512,28 +512,27 @@ function Privacy() {
             of Resend; whichever provider sends an email receives your email address, the name in
             the greeting and the content of that email. Google AdSense is a planned advertising
             provider; it is not switched on yet (see section 10). Ozow is a planned future payment
-            option; it
-            is not currently integrated and does not receive your personal or payment information
-            through Puntr. We will update this notice before enabling it. We also get match fixtures
-            and results from a sports-data provider; no personal information is sent to it. Reward
-            sponsors do not receive your personal information from us: vouchers come from bulk codes
-            the sponsor supplies, and a sponsor&apos;s own site collects data when you use a code.
-            Sending data outside South Africa is allowed under POPIA section 72 where the receiving
-            country or contract gives comparable protection. We never send your account details to
-            AI services. When you upload a slip photo, its text is read on your own device (the
-            photo is never sent to an AI service). Before slip text is used, we remove the personal
-            details we can detect (email addresses, phone numbers, long account, ID or card numbers,
-            and lines labelled with a name, username, balance, account or ID); if our own reader
-            cannot find the bet, that cleaned text alone may be sent to Google Gemini to read the
-            matches, markets and odds. We currently use Google&apos;s unpaid Gemini service, under
-            which Google may use what is sent to improve its products and people at Google may
-            review it. Our removal of personal details cannot be guaranteed to catch everything, so
-            please cover your account name and balance before uploading, and remove personal details
-            from text you paste. [attorney review] To write newsroom articles and to read football
-            fixtures and results from public web pages we use Parallel (web search), Firecrawl (page
-            reading) and Google Gemini (summarising those pages): they receive only public web pages
-            and Puntr&apos;s own approved project updates, never information about you. We do not
-            sell your data.
+            option; it is not currently integrated and does not receive your personal or payment
+            information through Puntr. We will update this notice before enabling it. We also get
+            match fixtures and results from a sports-data provider; no personal information is sent
+            to it. Reward sponsors do not receive your personal information from us: vouchers come
+            from bulk codes the sponsor supplies, and a sponsor&apos;s own site collects data when
+            you use a code. Sending data outside South Africa is allowed under POPIA section 72
+            where the receiving country or contract gives comparable protection. We never send your
+            account details to AI services. When you upload a slip photo, its text is read on your
+            own device (the photo is never sent to an AI service). Before slip text is used, we
+            remove the personal details we can detect (email addresses, phone numbers, long account,
+            ID or card numbers, and lines labelled with a name, username, balance, account or ID);
+            if our own reader cannot find the bet, that cleaned text alone may be sent to Google
+            Gemini to read the matches, markets and odds. We currently use Google&apos;s unpaid
+            Gemini service, under which Google may use what is sent to improve its products and
+            people at Google may review it. Our removal of personal details cannot be guaranteed to
+            catch everything, so please cover your account name and balance before uploading, and
+            remove personal details from text you paste. [attorney review] To write newsroom
+            articles and to read football fixtures and results from public web pages we use Parallel
+            (web search), Firecrawl (page reading) and Google Gemini (summarising those pages): they
+            receive only public web pages and Puntr&apos;s own approved project updates, never
+            information about you. We do not sell your data.
           </p>
           <p className="mt-3">
             <strong>PUNT AI</strong> (our football assistant). Before your first question we show
@@ -646,19 +645,35 @@ function Privacy() {
             prevent fraud. Google may use your visits to Puntr and to other websites to show you ads
             based on your interests. Google uses this information under its own privacy policy; see
             how Google uses information from sites that use its services at{" "}
-            <a className="underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">
+            <a
+              className="underline"
+              href="https://policies.google.com/technologies/partner-sites"
+              target="_blank"
+              rel="noreferrer"
+            >
               policies.google.com/technologies/partner-sites
-            </a>. You can turn off
-            personalised ads from Google at{" "}
-            <a className="underline" href="https://adssettings.google.com" target="_blank" rel="noreferrer">
+            </a>
+            . You can turn off personalised ads from Google at{" "}
+            <a
+              className="underline"
+              href="https://adssettings.google.com"
+              target="_blank"
+              rel="noreferrer"
+            >
               adssettings.google.com
-            </a>, and opt out of personalised ads from other ad
-            companies at{" "}
-            <a className="underline" href="https://www.aboutads.info" target="_blank" rel="noreferrer">
+            </a>
+            , and opt out of personalised ads from other ad companies at{" "}
+            <a
+              className="underline"
+              href="https://www.aboutads.info"
+              target="_blank"
+              rel="noreferrer"
+            >
               www.aboutads.info
-            </a>. Puntr Pro members will not see these ads, and pages
-            that carry Google ads will not carry bookmaker ads. We do not give Google your name,
-            email address or account details. [attorney review]
+            </a>
+            . Puntr Pro members will not see these ads, and pages that carry Google ads will not
+            carry bookmaker ads. We do not give Google your name, email address or account details.
+            [attorney review]
           </p>
         </section>
 

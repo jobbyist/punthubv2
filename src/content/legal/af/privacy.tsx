@@ -209,13 +209,13 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Ambassadeurverwysings",
-    "Wanneer jy 'n ambassadeur se skakel oopmaak: die tyd, landingsbladsy en, slegs as jy Ontledings aanvaar, 'n ewekansige blaaier-ID. As jy daarna 'n rekening skep: watter ambassadeur jou verwys het (deur hul skakel of 'n afslagkode wat jy by Pro-betaalpunt invoer), die kode, die verlaagde bedrag, of jy 'n keuse geplaas het, en jou kwalifiserende betalingsbedrae wat gebruik word om kommissie te bereken. Die ambassadeur sien 'n verwysing, datums, statusse en bedrae, nooit jou naam, e-pos of betaalbesonderhede nie",
+    "Wanneer jy 'n ambassadeur se skakel oopmaak: die tyd, landingsbladsy en, slegs as jy Ontledings aanvaar, 'n ewekansige blaaier-ID. As jy daarna 'n rekening skep: watter ambassadeur jou verwys het (deur hul skakel of 'n afslagkode wat jy by Pro-betaalpunt invoer), die kode, die verlaagde bedrag, of jy 'n keuse geplaas het, en jou kwalifiserende betalingsbedrae wat gebruik word om kommissie te bereken. As jy deur 'n ambassadeur se skakel by 'n liga aansluit, teken ons aan watter ambassadeur se skakel jy gebruik het, of jou rekening nuut is of nie, en tel ons jou in totale van mense wat aangesluit het en wat keuses maak. Die ambassadeur sien 'n verwysing, datums, statusse, bedrae en daardie totale, nooit jou naam, e-pos of betaalbesonderhede nie",
     "Regmatige belang: krediet aan die ambassadeur wie se skakel jy gebruik het [attorney review]",
     "Terwyl jou rekening oop is; kommissierekords soos nodig vir rekeningkunde [attorney review]",
   ],
   [
     "Ambassadeurprogram (goedgekeurde ambassadeurs)",
-    "Jou gekoppelde lidrekening, naam, e-pos, kodes, proeftydperk, teikens, geverifieerde aktiwiteit, kommissies, uitbetalingsbedrae en betalingsverwysings, 'n log van administratiewe veranderinge, en aanboordboodskappe met hul afleweringstatus. Programe-posse gaan deur Resend of Brevo. Jou eie naam, kodes en proefdatums word in jou kopie van programdokumente geskryf",
+    "Jou gekoppelde lidrekening, naam, e-pos, kodes, proeftydperk, teikens, veldtogdatums en -resultate, enige geskenkbewys en kode wat ons jou gee, watter ambassadeur jou voorgestel het, geverifieerde aktiwiteit, kommissies, uitbetalingsbedrae en betalingsverwysings, 'n log van administratiewe veranderinge, en aanboordboodskappe met hul afleweringstatus. Programe-posse gaan deur Resend of Brevo. Jou eie naam, kodes en proefdatums word in jou kopie van programdokumente geskryf",
     "Stappe vir, en uitvoering van, jou ambassadeurreëling; ons belang om bedrog te voorkom [attorney review]",
     "Terwyl jy deelneem, en daarna soos nodig vir rekeningkunde en geskille [attorney review]",
   ],
@@ -304,7 +304,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 20 Desember 2026 (weergawe 2026-12-20-market-data).
+          <strong>Laas bygewerk:</strong> 23 Desember 2026 (weergawe 2026-12-23-ambassador-festive).
           Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 
