@@ -1216,5 +1216,9 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 
 ## 23 December 2026: Polymarket coverage (Platform Updates "Polymarket as the default automated odds")
 - [x] Belgian clubs matched by Puntr's club names (Club Brugge and Cercle Brugge stay separate). Over/under 2.5 and both teams to score collected. Price updates cover every open match, soonest first; they used to stop at 100 markets.
-- [ ] Next, on branch `feat/puntr-odds`: Puntr's own odds (Betway Premiership included), Stacked Picks on the shared prices, typed odds retired, slip-verified odds, new match picker.
-- Release comms: with the full release.
+- [x] Puntr sets the odds on every pick (`docs/ODDS.md`): Polymarket where its price is good enough, Puntr's own odds everywhere else and always for the Betway Premiership. Stacked Picks use the same prices. Typed odds retired; own odds only from a slip photo Puntr reads, at most 15% above Puntr's. Migrations `20261223230000_puntr_odds_prices.sql` and `20261223230500_puntr_odds_locking.sql`.
+- [x] New match picker in the approved dark look: single picks, separate or stacked picks, Betslip Converter, Betslip Builder and PuntPicks in one place.
+- [x] Mini-League upset point fixed for new picks (the reference odds it needs were always empty).
+- [x] Terms and Privacy `2026-12-24-puntr-odds`, English and Afrikaans `[attorney review]`.
+- [ ] Exact scores: waiting for the owner to confirm the market.
+- Release comms: pop-up, email and Newsroom article to be drafted for owner approval.

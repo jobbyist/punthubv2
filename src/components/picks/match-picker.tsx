@@ -360,7 +360,7 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
                   aria-controls="mp-panel"
                   onClick={() => setTab(market)}
                   className={cn(
-                    "flex min-h-11 flex-auto items-center justify-center gap-1.5 rounded-full px-2 text-[13px] font-semibold transition-colors",
+                    "relative flex min-h-11 flex-auto items-center justify-center rounded-full px-2 text-[13px] font-semibold whitespace-nowrap transition-colors",
                     on
                       ? "bg-foreground text-background"
                       : "bg-muted text-foreground hover:bg-border",
@@ -369,7 +369,10 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
                   {t(`picker.tab.${market}`)}
                   {chosen && (
                     <span
-                      className={cn("size-2 rounded-full", on ? "bg-background" : "bg-primary")}
+                      className={cn(
+                        "absolute top-1 right-2.5 size-2 rounded-full",
+                        on ? "bg-background" : "bg-primary",
+                      )}
                       aria-hidden
                     />
                   )}
@@ -678,7 +681,7 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
                 }
                 className={TOOL}
               >
-                <PuntPicksLogo onInk className="h-5" />
+                <PuntPicksLogo onInk className="h-5 origin-left scale-85" />
                 <span className="mt-2 block text-xs leading-snug text-muted-foreground">
                   {t("picker.puntpicks")}
                 </span>
