@@ -2,7 +2,7 @@
  * The prices members see and pick at. One source for every screen: the database function that also sets the odds when
  * a pick is locked, so the number on the button is the number on the record.
  */
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { supabase } from "@/integrations/supabase/client";
 
@@ -67,23 +67,25 @@ export function usePrices(fixtureIds: string[]): {
 } {
   const key = [...new Set(fixtureIds)].sort().join(",");
   const [boards, setBoards] = useState<Record<string, FixturePriceBoard> | null>(null);
+  const current = useRef<string | null>(null);
   const refresh = useCallback(async () => {
     const next = await fetchPrices(key ? key.split(",") : []).catch((error: unknown) => {
       console.warn("prices unavailable", error);
       return {} as Record<string, FixturePriceBoard>;
     });
+    // The new odds replace the ones on screen, unless the page has moved on to other matches since.
+    if (current.current === key) setBoards(next);
     return next;
   }, [key]);
   useEffect(() => {
-    let live = true;
-    const load = () => void refresh().then((next) => live && setBoards(next));
-    load();
+    current.current = key;
+    void refresh();
     // Prices are rewritten every 15 minutes; a page left open keeps up.
-    const timer = window.setInterval(load, 5 * 60_000);
+    const timer = window.setInterval(() => void refresh(), 5 * 60_000);
     return () => {
-      live = false;
+      current.current = null;
       window.clearInterval(timer);
     };
-  }, [refresh]);
+  }, [key, refresh]);
   return { boards, refresh };
 }

@@ -84,7 +84,7 @@ const TOP_UNITS = Number(SAMPLE_LEADERS[0]!.units);
 
 function IllustrativeBadge({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary-soft px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-primary">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary">
       <span className="puntr-blink size-1.5 rounded-full bg-primary" aria-hidden="true" />
       {label}
     </span>

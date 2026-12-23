@@ -102,7 +102,7 @@ function PuntPicksPage() {
         <FeatureHero
           logo={<PuntPicksLogo onInk className="text-2xl sm:text-3xl" />}
           badge={
-            <span className="rounded-full border border-white/25 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-ink-foreground/80">
+            <span className="rounded-full border border-white/25 px-3 py-1 text-xs font-bold text-ink-foreground/80">
               {t("hero.badge")}
             </span>
           }
@@ -215,10 +215,8 @@ function ExampleDraft() {
       aria-label={t("example.label")}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-          {t("example.label")}
-        </span>
-        <span className="rounded-full bg-primary-soft px-2.5 py-1 text-[11px] font-bold uppercase text-primary">
+        <span className="text-xs font-bold text-muted-foreground">{t("example.label")}</span>
+        <span className="rounded-full bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary">
           {t("tier.deep.title")}
         </span>
       </div>
@@ -669,7 +667,7 @@ function Review({ runId, onDone }: { runId: string; onDone: () => void }) {
                   {d.fixture.competition} · {formatDateTime(d.fixture.kickoffAt)}
                 </p>
               </div>
-              <span className="rounded-full bg-primary-soft px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-primary">
+              <span className="rounded-full bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary">
                 {t(`tier.${d.tier}.title`)}
               </span>
             </div>

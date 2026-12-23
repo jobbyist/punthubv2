@@ -40,6 +40,17 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
+  --color-pitch: var(--pitch);
+  --color-pitch-raised: var(--pitch-raised);
+  --color-pitch-line: var(--pitch-line);
+  --color-pitch-foreground: #ffffff;
+  --color-pitch-muted: var(--pitch-muted);
+  --color-volt: var(--volt);
+  --color-volt-ink: var(--volt-ink);
+  --color-mint: var(--mint);
+  --color-mint-ink: var(--mint-ink);
+  --color-sun: var(--sun);
+  --color-sun-ink: var(--sun-ink);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
   --color-border: var(--border);
@@ -60,16 +71,31 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --shadow-soft: 0 1px 2px oklch(0.145 0 0 / 4%), 0 8px 24px oklch(0.145 0 0 / 5%);
+  --shadow-soft: 0 1px 2px oklch(0.145 0 0 / 3%);
   --shadow-lift: 0 2px 4px oklch(0.145 0 0 / 5%), 0 18px 40px oklch(0.145 0 0 / 9%);
   --shadow-glow:
     0 0 0 1px oklch(0.596 0.145 152.5 / 18%), 0 12px 32px oklch(0.596 0.145 152.5 / 22%);
 }
 
 :root {
-  --radius: 0.875rem;
+  /*
+   * The new look (owner approved, 23 Dec 2026): one design system for every page.
+   * pitch = the dark stage for the moment that matters (same in light and dark mode); volt = the bright green used
+   * only on pitch; mint = "this is about you"; sun = a second accent for leagues and rewards.
+   */
+  --pitch: #0c100d;
+  --pitch-raised: #161c18;
+  --pitch-line: #2c362f;
+  --pitch-muted: #b4bfb6;
+  --volt: #4ade80;
+  --volt-ink: #06240f;
+  --mint: #c9f2d6;
+  --mint-ink: #06240f;
+  --sun: #ffe08a;
+  --sun-ink: #2b1f00;
+  --radius: 1.125rem;
   --background: oklch(1 0 0);
-  --surface: oklch(0.983 0.006 150);
+  --surface: oklch(0.973 0.007 150);
   --foreground: oklch(0.16 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.16 0 0);
@@ -81,7 +107,7 @@
   --secondary: oklch(0.968 0.004 150);
   --secondary-foreground: oklch(0.16 0 0);
   --muted: oklch(0.972 0.003 150);
-  --muted-foreground: oklch(0.54 0.023 264.4);
+  --muted-foreground: oklch(0.45 0.014 155);
   --accent: oklch(0.958 0.032 152);
   --accent-foreground: oklch(0.45 0.13 152);
   --destructive: oklch(0.56 0.216 27.3);
@@ -118,7 +144,7 @@
   }
 
   body {
-    background-color: var(--color-background);
+    background-color: var(--color-surface);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     font-feature-settings: "cv02", "cv03", "cv04";
@@ -130,7 +156,12 @@
   h4 {
     font-family: var(--font-display);
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  h1 {
+    font-weight: 900;
+    letter-spacing: -0.04em;
   }
 
   :focus-visible {
@@ -225,7 +256,11 @@
 .dark {
   color-scheme: dark;
   --background: oklch(0.145 0 0);
-  --surface: oklch(0.18 0.004 150);
+  --surface: oklch(0.145 0.004 150);
+  --mint: #143321;
+  --mint-ink: #c9f2d6;
+  --sun: #3a2f0c;
+  --sun-ink: #ffe08a;
   --foreground: oklch(0.97 0 0);
   --card: oklch(0.185 0.003 150);
   --card-foreground: oklch(0.97 0 0);
@@ -1023,22 +1058,48 @@ html.theme-vt .puntr-dock {
   }
 }
 
-/* The approved dark panel (new look, 23 Dec 2026): the usual colour tokens, turned to night. Everything inside keeps
-   using bg-card, text-muted-foreground, bg-primary and so on. */
-.puntr-night {
-  --background: #0c100d;
-  --foreground: #ffffff;
-  --card: #161c18;
-  --card-foreground: #ffffff;
-  --muted: #212a24;
-  --muted-foreground: #b4bfb6;
-  --border: #39443c;
-  --input: #39443c;
-  --primary: #4ade80;
-  --primary-foreground: #06240f;
-  --primary-soft: #143321;
-  --accent-foreground: #86efac;
-  --destructive: #ffb4b6;
-  --ring: #4ade80;
+/* ---------------------------------------------------------------------------------------------------------------
+ * The new look, shared pieces (24 Dec 2026).
+ * ------------------------------------------------------------------------------------------------------------- */
+/* Dark stage: tokens flip inside it, so shared parts (buttons, borders, muted text) read correctly on pitch. */
+@utility stage {
   color-scheme: dark;
+  background-color: var(--pitch);
+  color: #ffffff;
+  --foreground: #ffffff;
+  --muted-foreground: var(--pitch-muted);
+  --card: var(--pitch-raised);
+  --card-foreground: #ffffff;
+  --background: var(--pitch-raised);
+  --muted: #212a24;
+  --secondary: #212a24;
+  --secondary-foreground: #ffffff;
+  --border: var(--pitch-line);
+  --input: #55605a;
+  --primary: var(--volt);
+  --primary-foreground: var(--volt-ink);
+  --primary-soft: #143321;
+  --accent: #212a24;
+  --accent-foreground: #ffffff;
+  --destructive: #ffb4b6;
+  --destructive-foreground: var(--pitch);
+  --ring: var(--volt);
+  --ink: var(--pitch);
+  --ink-foreground: #ffffff;
+}
+/* Halfway line and centre circle behind a stage: they open from the centre spot once. */
+@keyframes puntr-lines {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+.puntr-lines {
+  transform-origin: 82% 50%;
+  animation: puntr-lines 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .puntr-lines {
+    animation: none;
+  }
 }

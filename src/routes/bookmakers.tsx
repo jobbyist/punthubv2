@@ -208,7 +208,7 @@ function BookmakersPage() {
 
       <header className="relative isolate -mx-4 overflow-hidden border-b border-border px-4 pb-8 pt-4 sm:-mx-6 sm:px-6">
         <HeroBackdrop variant="grid" />
-        <p className="inline-flex items-center gap-2 border border-primary/30 bg-primary-soft px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary">
+        <p className="rounded-full inline-flex items-center gap-2 border border-primary/30 bg-primary-soft px-3 py-1 text-xs font-bold text-primary">
           <Building2 className="size-3.5" aria-hidden="true" />
           {t("list.eyebrow")}
         </p>
@@ -267,7 +267,7 @@ function BookmakersPage() {
             <select
               value={sort}
               onChange={(e) => setSearch({ sort: e.target.value === "az" ? "az" : undefined })}
-              className="h-11 w-full border border-input bg-background px-2 text-sm"
+              className="rounded-2xl h-11 w-full border border-input bg-background px-2 text-sm"
             >
               <option value="popular">{t("list.sort.popular")}</option>
               <option value="az">{t("list.sort.az")}</option>
@@ -347,7 +347,7 @@ function BookmakersPage() {
                       <p className="text-xs text-muted-foreground">{item.province}</p>
                     </div>
                     {isPartner(item) && (
-                      <span className="shrink-0 border border-primary/40 bg-primary-soft px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-primary">
+                      <span className="rounded-full shrink-0 border border-primary/40 bg-primary-soft px-1.5 py-0.5 text-xs font-extrabold text-primary">
                         {t("card.affiliate")}
                       </span>
                     )}
@@ -478,7 +478,7 @@ function BookmakersPage() {
             });
         }}
       >
-        <DialogContent className="max-h-[92dvh] overflow-y-auto p-5 max-sm:bottom-0 max-sm:top-auto max-sm:max-w-full max-sm:translate-y-0 max-sm:rounded-none max-sm:border-x-0 max-sm:border-b-0 sm:max-w-xl">
+        <DialogContent className="max-h-[92dvh] overflow-y-auto p-5 max-sm:bottom-0 max-sm:top-auto max-sm:max-w-full max-sm:translate-y-0 max-sm:rounded-xl max-sm:border-x-0 max-sm:border-b-0 sm:max-w-xl">
           {selected && (
             <>
               <DialogTitle className="sr-only">{selected.name}</DialogTitle>

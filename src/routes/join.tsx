@@ -131,7 +131,9 @@ function Join() {
       .catch(() => {
         if (active) setReferralPreview({ code: cleanRef, valid: false });
       });
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [cleanRef]);
   useEffect(() => {
     if (!cleanRef || referralViewTracked.current || !referralPreview) return;
@@ -302,7 +304,9 @@ function Join() {
       <div key={step} className="puntr-rise card-surface mt-6 p-5 sm:p-6">
         {step === "email" && (
           <AuthStep
-            initialMode={ref || cleanRef ? "create" : (mode ?? (hasAccountOnDevice() ? "signin" : "create"))}
+            initialMode={
+              ref || cleanRef ? "create" : (mode ?? (hasAccountOnDevice() ? "signin" : "create"))
+            }
             referralCode={cleanRef}
             redirectTo={returnTo}
             onNeedsCode={(e, kind) => {
@@ -363,7 +367,9 @@ function Join() {
         {step === "favourites" && <FavouritesStep onNext={() => setStep("plan")} />}
         {step === "plan" && (
           // Members joining a friend's league from an invite skip the Festive League offer and land in that league.
-          <PlanStep onNext={() => (pendingLeague() || cleanRef ? void finish() : setStep("festive"))} />
+          <PlanStep
+            onNext={() => (pendingLeague() || cleanRef ? void finish() : setStep("festive"))}
+          />
         )}
         {step === "festive" && <FestiveStep onNext={finish} />}
       </div>
@@ -375,21 +381,29 @@ function Join() {
               <span aria-hidden="true">🛡️</span>
             </div>
             <h3 className="text-sm font-bold">100% Free to Play</h3>
-            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">No credit card, no deposits, and no money needed. Puntr is purely a game of skill.</p>
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+              No credit card, no deposits, and no money needed. Puntr is purely a game of skill.
+            </p>
           </div>
           <div className="rounded-xl border border-border bg-card/60 p-4 text-center">
             <div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary">
               <span aria-hidden="true">🕒</span>
             </div>
             <h3 className="text-sm font-bold">Timestamped at Kick-off</h3>
-            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Every prediction is locked before the whistle and stored on a tamper-proof public record.</p>
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+              Every prediction is locked before the whistle and stored on a tamper-proof public
+              record.
+            </p>
           </div>
           <div className="rounded-xl border border-border bg-card/60 p-4 text-center">
             <div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary">
               <span aria-hidden="true">⚔️</span>
             </div>
             <h3 className="text-sm font-bold">Duels &amp; Mini-Leagues</h3>
-            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Compete 1-on-1 with your friends or join free monthly Mini-Leagues for real voucher prizes.</p>
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+              Compete 1-on-1 with your friends or join free monthly Mini-Leagues for real voucher
+              prizes.
+            </p>
           </div>
         </div>
       )}
@@ -631,13 +645,13 @@ function AuthStep({
       </div>
 
       {inApp ? (
-        <p className="border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
+        <p className="rounded-2xl border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
           {t("join.inAppNote")}
         </p>
       ) : (
         <>
           {referralCode && (
-            <p className="text-center text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
+            <p className="text-center text-xs font-semibold text-primary">
               Recommended · Instant 1-Tap Invite Activation
             </p>
           )}
@@ -1035,7 +1049,7 @@ function OnboardingStep({
           </Label>
         </div>
         {/* Two separate, unticked boxes. Marketing is never a condition of joining. */}
-        <p className="pt-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+        <p className="pt-2 text-xs font-bold text-muted-foreground">
           {t("join.onboarding.optional")}
         </p>
         <div className="flex items-start gap-3">
@@ -1060,7 +1074,7 @@ function OnboardingStep({
         </div>
       </div>
 
-      <p className="border border-border bg-muted/40 p-3 text-sm">
+      <p className="rounded-2xl border border-border bg-muted/40 p-3 text-sm">
         {t("join.onboarding.publicRecord")}
       </p>
 

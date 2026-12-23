@@ -94,7 +94,7 @@ export function PlanStep({ onNext }: { onNext: () => void }) {
             <Gift className="size-4 text-primary" aria-hidden />
             {t("join.plan.free.title")}
           </h3>
-          <span className="bg-primary-soft px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-primary">
+          <span className="rounded-full bg-primary-soft px-2 py-0.5 text-xs font-bold text-primary">
             {t("join.plan.free.badge")}
           </span>
         </div>
@@ -120,7 +120,7 @@ export function PlanStep({ onNext }: { onNext: () => void }) {
           className="relative rounded-xl border-2 border-primary p-4"
           aria-labelledby="plan-pro"
         >
-          <span className="absolute -top-2.5 right-4 bg-primary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary-foreground">
+          <span className="absolute -top-2.5 right-4 bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">
             {t("join.plan.pro.badge")}
           </span>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -178,7 +178,7 @@ export function PlanStep({ onNext }: { onNext: () => void }) {
                 className={`relative flex flex-col items-center gap-0.5 border p-2.5 text-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${on ? "border-primary bg-primary/5" : "border-border hover:border-primary/50"}`}
               >
                 {p.name === "matchday" && (
-                  <span className="absolute -top-2 bg-foreground px-1.5 text-[9px] font-bold uppercase tracking-wider text-background">
+                  <span className="absolute -top-2 bg-foreground px-1.5 text-xs font-bold text-background">
                     {t("join.plan.payg.popular")}
                   </span>
                 )}

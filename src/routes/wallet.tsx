@@ -84,7 +84,7 @@ function WalletBody() {
       <PaymentReturn onRefresh={refresh} />
       <div className="grid gap-4 sm:grid-cols-2">
         <Spotlight className="card-surface p-5">
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
             <span className="grid size-6 place-items-center rounded-md bg-primary-soft text-primary">
               <Crown className="size-3.5" aria-hidden />
             </span>
@@ -99,7 +99,7 @@ function WalletBody() {
           <p className="mt-3 text-xs text-muted-foreground">{t("points.note")}</p>
         </Spotlight>
         <Spotlight className="card-surface p-5">
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
             <span className="grid size-6 place-items-center rounded-md bg-primary-soft text-primary">
               <Coins className="size-3.5" aria-hidden />
             </span>
@@ -118,7 +118,7 @@ function WalletBody() {
           ) : (
             <>
               <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                <span className="bg-primary-soft px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-primary">
+                <span className="rounded-full bg-primary-soft px-2 py-0.5 text-xs font-semibold text-primary">
                   {t("credits.pendingBadge")}
                 </span>
                 {t("credits.pendingPlan", { date: formatDate(PAID_FEATURES_AT) })}
@@ -197,7 +197,10 @@ function PaymentReturn({ onRefresh }: { onRefresh: () => void }) {
 
   if (!state) return null;
   return (
-    <p role="status" className="border border-primary/40 bg-primary-soft/50 p-4 text-sm">
+    <p
+      role="status"
+      className="rounded-2xl border border-primary/40 bg-primary-soft/50 p-4 text-sm"
+    >
       {t(`return.${state}`)}
       {state === "success" && readReturn() ? (
         <a href={readReturn()!} className="ml-2 font-semibold text-primary underline">
@@ -446,9 +449,7 @@ function BuyCredits() {
 
   return (
     <div className="mt-3 space-y-2">
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-        {t("credits.packs")}
-      </p>
+      <p className="text-xs font-semibold text-muted-foreground">{t("credits.packs")}</p>
       <ul className="space-y-2">
         {PACKS.map((p) => (
           <li key={p.name} className="flex items-center justify-between gap-3 text-sm">

@@ -215,7 +215,7 @@ function Builder({ fixtureId }: { fixtureId?: string | undefined }) {
         })}
       </p>
       {error && (
-        <p role="alert" className="border border-border bg-muted p-3 text-sm">
+        <p role="alert" className="rounded-2xl border border-border bg-muted p-3 text-sm">
           {t(`builder.errors.${error}`, { cost: BUILDER.credits })}
         </p>
       )}
@@ -233,7 +233,7 @@ function Builder({ fixtureId }: { fixtureId?: string | undefined }) {
                     {name(r.fixtureId)}
                     {l && <span className="font-normal text-muted-foreground"> · {label(l)}</span>}
                   </p>
-                  <p className="text-xs font-semibold uppercase text-primary">
+                  <p className="text-xs font-semibold text-primary">
                     {t(`builder.confidence.${r.confidence}`)}
                   </p>
                   <p>{r.note}</p>

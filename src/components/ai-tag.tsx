@@ -14,7 +14,7 @@ export function AiTag({ className }: { className?: string }) {
       title={t("aiTagTitle")}
       aria-label={t("aiTagTitle")}
       className={cn(
-        "ml-0.5 inline-block align-super text-[9px] font-medium uppercase leading-none tracking-wide text-muted-foreground/60 no-underline",
+        "ml-0.5 inline-block align-super text-xs font-medium leading-none text-muted-foreground/60 no-underline",
         className,
       )}
     >

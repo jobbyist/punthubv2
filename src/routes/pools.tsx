@@ -53,9 +53,7 @@ function PoolsPage() {
       <PageHeading art="podium" title={t("hero.title")} subtitle={t("hero.body")} />
 
       <section className="card-surface mb-8 flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6">
-        <p className="text-[10px] font-bold uppercase tracking-[.22em] text-primary">
-          {t("kicker")}
-        </p>
+        <p className="text-xs font-bold text-primary">{t("kicker")}</p>
         <BringPoolButton surface="pools_page" size="lg">
           {user ? t("hero.cta") : t("hero.ctaSignedOut")}
         </BringPoolButton>
@@ -68,7 +66,7 @@ function PoolsPage() {
         <ol className="mt-4 grid gap-3 sm:grid-cols-2">
           {STEPS.map((k, i) => (
             <li key={k} className="flex gap-3 text-sm text-muted-foreground">
-              <span className="grid size-7 shrink-0 place-items-center bg-primary text-xs font-bold text-primary-foreground">
+              <span className="rounded-xl grid size-7 shrink-0 place-items-center bg-primary text-xs font-bold text-primary-foreground">
                 {i + 1}
               </span>
               <span>{t(`steps.${k}`)}</span>

@@ -68,9 +68,7 @@ function LiveScoresPage() {
         onClick={() => trackEvent("live_score_card_clicked", { surface: "live_page", kind })}
         className="block border border-border p-4 hover:border-primary"
       >
-        <span className="block text-[10px] uppercase tracking-wide text-muted-foreground">
-          {fixture.competition}
-        </span>
+        <span className="block text-xs text-muted-foreground">{fixture.competition}</span>
         <span className="mt-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-sm font-semibold">
           <span className="flex min-w-0 items-center gap-2">
             <TeamLogo team={fixture.home} sport="soccer" size="sm" className="size-6" />
@@ -95,7 +93,7 @@ function LiveScoresPage() {
       <PageHeading art="radar" title={t("liveScores.title")} subtitle={t("liveScores.subtitle")} />
       <section className="card-surface overflow-hidden">
         <div className="border-b border-border p-5 sm:p-6">
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-primary">
+          <span className="inline-flex items-center gap-2 text-xs font-bold text-primary">
             <Activity className="size-4" /> {t("liveScores.eyebrow")}
           </span>
           <h2 className="mt-3 flex flex-wrap items-center gap-2 text-xl font-bold">

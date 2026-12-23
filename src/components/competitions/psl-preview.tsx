@@ -56,9 +56,7 @@ export function PslPreviewCard({
       >
         <BrainCircuit className="size-4 text-primary" aria-hidden="true" />
         {t("preview.title")}
-        <span className="ml-auto text-[10px] font-bold uppercase tracking-[.16em] text-primary">
-          {t("preview.free")}
-        </span>
+        <span className="ml-auto text-xs font-bold text-primary">{t("preview.free")}</span>
       </h2>
       <div className="space-y-3 p-4 text-sm">
         {preview ? (

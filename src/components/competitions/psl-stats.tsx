@@ -72,7 +72,7 @@ function Highlight({
 }) {
   return (
     <div className="card-surface flex flex-col gap-1 p-4">
-      <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
+      <p className="flex items-center gap-1.5 text-xs font-bold text-muted-foreground">
         <Icon
           className={cn("size-3.5", tone === "good" ? "text-primary" : "text-muted-foreground")}
           aria-hidden="true"
@@ -154,7 +154,7 @@ export function PslGoalStats({
         <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold">
           {t("pslStats.goals.chart")}
           <span className="flex items-center gap-1.5 text-muted-foreground">
-            <span className="inline-block size-2.5 bg-primary" aria-hidden="true" />
+            <span className="rounded-xl inline-block size-2.5 bg-primary" aria-hidden="true" />
             {t("pslStats.goals.scored")}
           </span>
           <span className="flex items-center gap-1.5 text-muted-foreground">
@@ -201,7 +201,7 @@ export function PslGoalStats({
             {t("pslStats.goals.table")}
           </caption>
           <thead>
-            <tr className="border-b border-border text-left text-[11px] uppercase tracking-wide text-muted-foreground">
+            <tr className="border-b border-border text-left text-xs text-muted-foreground">
               <th scope="col" className="px-4 py-2">
                 {t("pslStats.col.team")}
               </th>
@@ -263,7 +263,7 @@ export function PslTopScorers() {
               <span className="block truncate font-semibold">{r.player}</span>
               <span className="block truncate text-xs text-muted-foreground">{r.club}</span>
               <span
-                className="mt-1 block h-1.5 bg-primary"
+                className="rounded-full mt-1 block h-1.5 bg-primary"
                 style={{ width: `${(r.goals / max) * 100}%` }}
                 aria-hidden="true"
               />
@@ -371,7 +371,7 @@ export function PslChampions() {
         <table className="w-full text-sm">
           <caption className="sr-only">{t("pslStats.champions.all")}</caption>
           <thead>
-            <tr className="border-y border-border text-left text-[11px] uppercase tracking-wide text-muted-foreground">
+            <tr className="border-y border-border text-left text-xs text-muted-foreground">
               <th scope="col" className="px-4 py-2">
                 {t("pslStats.col.season")}
               </th>

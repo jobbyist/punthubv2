@@ -133,7 +133,7 @@ export function StandingsTable({
         <table className={cn("w-full text-sm", wide && "min-w-[640px] lg:min-w-0")}>
           <caption className="sr-only">{caption}</caption>
           <thead>
-            <tr className="border-b border-border text-left text-[11px] uppercase tracking-wide text-muted-foreground">
+            <tr className="border-b border-border text-left text-xs text-muted-foreground">
               <th
                 scope="col"
                 className={cn("py-2 pl-3 pr-2 font-semibold", wide && "sticky left-0 z-10 bg-card")}
@@ -168,7 +168,7 @@ export function StandingsTable({
                     <th
                       scope="row"
                       colSpan={cols.length + 1}
-                      className="px-3 py-2 text-left text-xs font-bold uppercase tracking-wider text-foreground"
+                      className="px-3 py-2 text-left text-xs font-bold text-foreground"
                     >
                       {t("group", { group })}
                       {competitionKey === "caf-cc" && group === "C" && groupRows.length === 3 && (

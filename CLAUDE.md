@@ -25,7 +25,12 @@ Repo: jobbyist/punthubv2. TanStack Start + Vite (React 19, Tailwind v4, shadcn/u
 - Montserrat (display, 700-800) + Inter (body). Ink #0D0D0D, primary green #16A34A (hover #1E9752), white background, 8px spacing grid.
 - Rounded corners everywhere (owner rule, 19 Dec 2026: "Always use rounded corners as a design rule going forward"). Use the radius tokens (`rounded-lg`, `rounded-xl`, `rounded-2xl`, `card-surface`); never `rounded-none` or a square card, panel, banner or button. A bordered box without its own radius gets `--radius-lg` from `src/styles.css`.
 - Feature pages (PuntPicks, PuntPoints, PUNT AI, Mini-Leagues, Duels, Tipster Support and any new feature) open with `FeatureHero` (`src/components/feature/feature-hero.tsx`) carrying the feature's own logo (`FeatureLogo` family in `src/components/feature/feature-logo.tsx`, PUNT AI uses `PuntAiLogo`), so every feature page has the same branded look (owner rule, 19 Dec 2026).
-- Use the existing tokens in `src/styles.css`. No new colours.
+- **The new look is Puntr's visual design system for every page (owner, 23 Dec 2026).** Boards: `docs/design/new-look`. Build from the shared parts, never a one-off style:
+  - Page: `bg-surface` with white `bg-card` cards, corners from the radius tokens (18px base), almost no shadow or outline. One big plain headline per page (`PageHeading`, `FeatureHero`), sentence case, no all-caps labels, no text under 12px.
+  - `stage` (in `src/styles.css`) is the dark panel for the one moment that matters on a page: a live match, a score, the footer, the bottom navigation. It flips the tokens inside it, so shared parts work on it. `volt` (bright green) is used only on a stage. `mint` means "this is about you". `sun` marks leagues.
+  - Buttons are 44px or taller, full rounded corners, one main action per section. Phone panels are bottom sheets (`ui/drawer`).
+  - Navigation reads from `src/lib/nav.ts` only (header, menu, bottom navigation, footer). Add a page there once.
+- Use the tokens in `src/styles.css`. No colours outside them (club and partner colours excepted).
 - One graphic, one place (owner rule, 23 Dec 2026): don't use the same visual graphic on two unrelated pages. Logos and club crests are exempt.
 - Motion graphics are part of the design language (owner rule, 23 Dec 2026): new pages and components carry purposeful, high quality motion, and respect reduced-motion settings.
 - Plain language (owner rule, 23 Dec 2026): no overly technical wording on member-facing pages. Everything must be quick to read and understand.

@@ -38,15 +38,13 @@ export function PslHubBanner({
       params={{ slug: PSL_SLUG }}
       onClick={() => trackEvent("psl_hub_entry_clicked", { placement })}
       className={cn(
-        "group flex items-center gap-3 border border-primary/40 bg-primary-soft/40 p-3 transition-colors hover:border-primary hover:bg-primary-soft sm:p-4",
+        "rounded-2xl group flex items-center gap-3 border border-primary/40 bg-primary-soft/40 p-3 transition-colors hover:border-primary hover:bg-primary-soft sm:p-4",
         className,
       )}
     >
       <CompetitionBadge name={PSL_NAME} showName={false} />
       <span className="min-w-0 flex-1">
-        <span className="block text-[10px] font-bold uppercase tracking-[.18em] text-primary">
-          {t("banner.kicker")}
-        </span>
+        <span className="block text-xs font-bold text-primary">{t("banner.kicker")}</span>
         <span className="block font-display text-sm font-extrabold">
           {t(`banner.${placement}`)}
         </span>

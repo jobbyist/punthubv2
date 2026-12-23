@@ -19,7 +19,10 @@ function SlipUsage() {
   const a = access.data;
   if (!a) return null;
   return (
-    <p role="status" className="border border-border bg-primary-soft/50 p-3 text-sm tnum">
+    <p
+      role="status"
+      className="rounded-2xl border border-border bg-primary-soft/50 p-3 text-sm tnum"
+    >
       {a.plan === "payg"
         ? t("usage.payg", { balance: a.balance, cost: SLIP_AI_CREDITS })
         : a.plan === "free"
@@ -97,7 +100,7 @@ export function PlanLimits({
       )}
       <div className="mt-3 overflow-x-auto">
         <table className="w-full min-w-[20rem] border border-border text-left text-sm">
-          <thead className="bg-muted text-xs uppercase tracking-wide text-muted-foreground">
+          <thead className="bg-muted text-xs text-muted-foreground">
             <tr>
               <th scope="col" className="p-2">
                 {t("col.feature")}

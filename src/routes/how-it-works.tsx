@@ -132,9 +132,7 @@ function HowItWorks() {
           {t("grading.title")}
         </h2>
 
-        <h3 className="mt-5 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-          {t("grading.markets")}
-        </h3>
+        <h3 className="mt-5 text-sm font-semibold text-muted-foreground">{t("grading.markets")}</h3>
         <ul className="mt-2 divide-y divide-border border border-border">
           {MARKETS.map((m) => (
             <li key={m} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
@@ -144,9 +142,7 @@ function HowItWorks() {
           ))}
         </ul>
 
-        <h3 className="mt-5 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-          {t("grading.rules")}
-        </h3>
+        <h3 className="mt-5 text-sm font-semibold text-muted-foreground">{t("grading.rules")}</h3>
         <ul className="mt-2 space-y-2">
           {RULES.map((r) => (
             <li key={r} className="flex items-start gap-2 text-sm leading-relaxed">
@@ -156,8 +152,8 @@ function HowItWorks() {
         </ul>
       </section>
 
-      <section className="puntr-reveal card-surface mt-6 flex flex-wrap items-center gap-4 bg-primary-soft/50 p-5">
-        <div className="min-w-0 flex-1">
+      <section className="rounded-2xl puntr-reveal card-surface mt-6 flex flex-wrap items-center gap-4 bg-primary-soft/50 p-5">
+        <div className="min-w-[min(100%,14rem)] flex-1">
           <h3 className="text-lg">{t("cta.title")}</h3>
           <RgNotice variant="compact" className="mt-1" />
         </div>

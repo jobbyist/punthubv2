@@ -132,9 +132,7 @@ export function DiscoverFirstTimeWelcome({
 
   return (
     <section className="mb-7 rounded-2xl border border-border bg-card p-4 sm:p-6">
-      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
-        {t(greeting.eyebrow)}
-      </p>
+      <p className="text-xs font-bold text-primary">{t(greeting.eyebrow)}</p>
       <h1 className="mt-2 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
         {t(greeting.title, { name: welcome.name })}
       </h1>
@@ -146,9 +144,7 @@ export function DiscoverFirstTimeWelcome({
 
       {nextClubFixture && (
         <div className="mt-5 space-y-3">
-          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
-            {t("welcome.nextClash")}
-          </p>
+          <p className="text-xs font-bold text-primary">{t("welcome.nextClash")}</p>
           <LiveMatchCard fixture={nextClubFixture} forms={forms} rows={rows} />
         </div>
       )}

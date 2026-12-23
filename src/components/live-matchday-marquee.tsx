@@ -221,11 +221,11 @@ export function LiveMatchdayMarquee() {
       <div className="flex items-center justify-between gap-3 px-4 pb-3 pt-4 sm:px-6">
         <p
           id="matchday-marquee-title"
-          className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-primary"
+          className="flex items-center gap-2 text-xs font-bold text-primary"
         >
           <BrainCircuit className="size-4" aria-hidden /> {t("matchdayMarquee.eyebrow")}
         </p>
-        <span className="rounded-full bg-primary-soft px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-primary">
+        <span className="rounded-full bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary">
           {t("matchdayMarquee.liveData")}
         </span>
       </div>
@@ -291,12 +291,12 @@ export function LiveMatchdayMarquee() {
             <div className="px-4 pb-5 pt-4 sm:px-6">
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <CompetitionBadge name={fixture.competition} />
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-[11px] font-semibold text-foreground">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-foreground">
                   <Clock3 className="size-3.5" />
-                  {formatDate(fixture.kickoff_at)} · {formatTime(fixture.kickoff_at)} SAST
+                  {formatDate(fixture.kickoff_at)} · {formatTime(fixture.kickoff_at)}
                 </span>
                 {visible[0]?.reason && (
-                  <span className="rounded-full bg-primary-soft px-2 py-1 text-[10px] font-semibold text-primary">
+                  <span className="rounded-full bg-primary-soft px-2 py-1 text-xs font-semibold text-primary">
                     {t("matchdayMarquee.favouriteMatch")}
                   </span>
                 )}
@@ -312,9 +312,7 @@ export function LiveMatchdayMarquee() {
                   <span className="font-display text-sm font-bold leading-tight sm:text-base">
                     {fixture.home}
                   </span>
-                  <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    {t("matchdayMarquee.home")}
-                  </span>
+                  <span className="text-xs text-muted-foreground">{t("matchdayMarquee.home")}</span>
                 </div>
                 <span className="grid size-11 place-items-center rounded-full bg-ink text-xs font-extrabold tracking-wider text-ink-foreground shadow-[0_0_20px_color-mix(in_oklch,var(--primary)_35%,transparent)] ring-1 ring-primary/50">
                   VS
@@ -329,9 +327,7 @@ export function LiveMatchdayMarquee() {
                   <span className="font-display text-sm font-bold leading-tight sm:text-base">
                     {fixture.away}
                   </span>
-                  <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    {t("matchdayMarquee.away")}
-                  </span>
+                  <span className="text-xs text-muted-foreground">{t("matchdayMarquee.away")}</span>
                 </div>
               </div>
               <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
@@ -386,7 +382,7 @@ export function LiveMatchdayMarquee() {
               <div className="flex items-center justify-between gap-2">
                 <p className="text-sm font-semibold">{t("matchdayMarquee.quickPick")}</p>
                 {locked && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-primary-soft px-2 py-1 text-[10px] font-bold text-primary">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-primary-soft px-2 py-1 text-xs font-bold text-primary">
                     <Check className="size-3" />
                     {t("matchdayMarquee.locked", {
                       team: lockedLabel,
@@ -435,7 +431,7 @@ export function LiveMatchdayMarquee() {
                   {t("matchdayMarquee.profileRequired")}
                 </p>
               )}
-              <p className="mt-3 text-[11px] text-muted-foreground">
+              <p className="mt-3 text-xs text-muted-foreground">
                 {t("matchdayMarquee.quickPickNote")}
               </p>
             </div>
@@ -463,7 +459,7 @@ export function LiveMatchdayMarquee() {
           )}
         </div>
       )}
-      <p className="px-4 pb-4 text-[11px] text-muted-foreground sm:px-6">
+      <p className="px-4 pb-4 text-xs text-muted-foreground sm:px-6">
         {t("matchdayMarquee.responsibleGaming")}
       </p>
     </section>

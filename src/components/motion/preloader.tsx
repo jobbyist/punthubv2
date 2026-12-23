@@ -106,7 +106,7 @@ export function Preloader() {
         <div className="track mt-5 h-[3px] w-40 overflow-hidden bg-muted">
           <div className="bar h-full bg-primary" />
         </div>
-        <p className="tag mt-4 text-[10px] uppercase tracking-[0.22em] text-muted-foreground sm:text-[11px]">
+        <p className="tag mt-4 text-xs text-muted-foreground sm:text-[11px]">
           {t("preloader.tag")}
         </p>
       </div>

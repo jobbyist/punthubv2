@@ -64,7 +64,7 @@ export function TipsterSupportCard({ username, isSelf }: { username: string; isS
         <ul className="mt-4 grid gap-2 sm:grid-cols-3">
           {plans.map(({ plan, price }) => (
             <li key={plan} className="border border-border p-3">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <p className="text-xs font-semibold text-muted-foreground">
                 {t(`card.plan.${plan}`)}
               </p>
               <p className="mt-1 font-display text-xl font-extrabold tnum">{points(price)}</p>

@@ -32,7 +32,7 @@ export function SlipConverterPromo() {
       />
       <div className="relative grid items-center gap-6 md:grid-cols-[1.25fr_1fr]">
         <div>
-          <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-primary px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-primary-foreground">
+          <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-primary px-2.5 py-1 text-xs font-bold text-primary-foreground">
             {t("converter.eyebrow")}
           </p>
           <h2 id="slip-converter-title" className="text-2xl sm:text-[28px]">
@@ -96,9 +96,7 @@ export function FantasyArenaPromo() {
       aria-labelledby="fantasy-arena-title"
     >
       <div className="min-w-0 flex-1">
-        <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.15em] text-primary">
-          {t("fantasy.eyebrow")}
-        </p>
+        <p className="mb-1 text-xs font-bold text-primary">{t("fantasy.eyebrow")}</p>
         <h2 id="fantasy-arena-title" className="text-lg font-extrabold sm:text-xl">
           {t("fantasy.title")}
         </h2>

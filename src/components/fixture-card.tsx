@@ -122,7 +122,7 @@ export function FixtureCard({
         <span className="flex min-w-0 items-center gap-2">
           <CompetitionBadge name={competition} />
           {sportLabel && !pill && (
-            <span className="hidden shrink-0 rounded-full bg-primary-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary sm:inline">
+            <span className="hidden shrink-0 rounded-full bg-primary-soft px-2 py-0.5 text-xs font-bold text-primary sm:inline">
               {sportLabel}
             </span>
           )}
@@ -130,13 +130,13 @@ export function FixtureCard({
         {pill ?? (
           <>
             {status === "live" && (
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary-foreground">
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">
                 <span className="puntr-blink size-1.5 rounded-full bg-primary-foreground" />
                 {statusLabel}
               </span>
             )}
             {status === "final" && statusLabel && (
-              <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
+              <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-xs font-bold text-muted-foreground">
                 {statusLabel}
               </span>
             )}
@@ -162,9 +162,7 @@ export function FixtureCard({
             </p>
           ) : (
             <>
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground/70">
-                {vsLabel}
-              </p>
+              <p className="text-xs font-bold text-muted-foreground/70">{vsLabel}</p>
               {time && (
                 <p className="mt-1.5 inline-flex items-center rounded-lg bg-ink px-2.5 py-1 font-display text-sm font-extrabold text-ink-foreground tnum">
                   {time}

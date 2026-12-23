@@ -50,7 +50,7 @@ export function DuelBoard({ className }: { className?: string }) {
       ) : (
         <table className="mt-4 w-full text-sm">
           <thead>
-            <tr className="text-left text-[11px] uppercase tracking-wide text-muted-foreground">
+            <tr className="text-left text-xs text-muted-foreground">
               <th className="pb-2 font-semibold">{t("board.rank")}</th>
               <th className="pb-2 font-semibold">{t("board.member")}</th>
               <th className="pb-2 text-right font-semibold" title={t("board.wins")}>

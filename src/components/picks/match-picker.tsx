@@ -325,7 +325,7 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
       <section
         id="match-picker"
         aria-labelledby="match-picker-title"
-        className="puntr-night scroll-mt-24 overflow-hidden rounded-[1.75rem] bg-background text-foreground"
+        className="stage scroll-mt-24 overflow-hidden rounded-[1.75rem]"
       >
         <header className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 p-5 pb-3">
           <div>
@@ -471,7 +471,7 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
                           disabled={m === "stacked" && !stackable}
                           onClick={() => setMode(m)}
                           className={cn(
-                            "rounded-xl border-2 bg-background p-3 text-left transition-colors disabled:opacity-50",
+                            "rounded-xl border-2 bg-pitch p-3 text-left transition-colors disabled:opacity-50",
                             on ? "border-primary" : "border-border hover:border-primary/50",
                           )}
                         >
@@ -547,7 +547,7 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
                           aria-label={t("quick.review.confidenceOf", { n })}
                           onClick={() => setConfidence(n)}
                           className={cn(
-                            "size-11 rounded-lg border bg-background text-sm font-semibold tnum transition-colors",
+                            "size-11 rounded-lg border bg-pitch text-sm font-semibold tnum transition-colors",
                             confidence === n
                               ? "border-primary bg-primary text-primary-foreground"
                               : "border-border hover:border-primary/50",
@@ -583,7 +583,7 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
                           maxLength={REASONING_MAX}
                           value={note}
                           onChange={(e) => setNote(e.target.value)}
-                          className="bg-background"
+                          className="bg-pitch"
                         />
                         <p className="text-xs text-muted-foreground">{t("form.reasoningHint")}</p>
                       </div>
@@ -597,7 +597,7 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
                           placeholder="100"
                           value={stake}
                           onChange={(e) => setStake(e.target.value)}
-                          className="max-w-40 bg-background tnum"
+                          className="max-w-40 bg-pitch tnum"
                         />
                         {stake.trim() && typedStake === null && (
                           <p role="status" className="text-xs text-destructive">
@@ -634,7 +634,9 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
                     ? t("form.submitting")
                     : shownOdds !== null
                       ? t("picker.lockAt", { odds: formatOdds(shownOdds) })
-                      : t("quick.review.lock", { count: legs.length })}
+                      : stacked
+                        ? t("picker.mode.stacked")
+                        : t("quick.review.lock", { count: legs.length })}
                 </Button>
                 <p className="text-xs text-muted-foreground">{t("form.permanent")}</p>
               </div>

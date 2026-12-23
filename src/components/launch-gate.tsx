@@ -9,7 +9,7 @@ export function OpensAtLaunch({ feature }: { feature: string }) {
   const { t } = useTranslation("common");
   return (
     <div className="card-surface p-6 text-center">
-      <p className="text-xs font-bold uppercase tracking-wide text-primary">{t("gate.badge")}</p>
+      <p className="text-xs font-bold text-primary">{t("gate.badge")}</p>
       <h2 className="mt-2 font-display text-2xl font-bold">{t("gate.title", { feature })}</h2>
       <p className="mt-2 text-sm text-muted-foreground">{t("gate.body")}</p>
       <div className="mt-4 flex flex-wrap justify-center gap-3 text-sm font-semibold">

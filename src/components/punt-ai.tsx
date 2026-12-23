@@ -561,9 +561,7 @@ export function PuntAI() {
             <span className="flex min-w-0 flex-1 items-center justify-center gap-2 truncate text-foreground">
               <TeamLogo team={match.home} size="sm" className="size-6" />
               <span className="truncate">{match.home}</span>
-              <span className="shrink-0 text-[10px] font-bold uppercase text-muted-foreground">
-                vs
-              </span>
+              <span className="shrink-0 text-xs font-bold text-muted-foreground">vs</span>
               <span className="truncate">{match.away}</span>
               <TeamLogo team={match.away} size="sm" className="size-6" />
             </span>
@@ -653,7 +651,7 @@ export function PuntAI() {
               <PuntAiMark className="mt-1 size-7 shrink-0" />
               <div className="min-w-0 flex-1 rounded-2xl border border-border bg-card p-4 text-sm leading-relaxed text-card-foreground shadow-sm">
                 {(message.mode || message.own) && (
-                  <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-primary">
+                  <p className="mb-2 text-xs font-bold text-primary">
                     {message.own
                       ? t("mode.own")
                       : t(message.mode === "live_web" ? "mode.live" : "mode.internal")}
@@ -663,7 +661,7 @@ export function PuntAI() {
                   </p>
                 )}
                 {message.notice && (
-                  <p className="mb-2 border border-border bg-muted px-3 py-2 text-xs text-muted-foreground">
+                  <p className="rounded-2xl mb-2 border border-border bg-muted px-3 py-2 text-xs text-muted-foreground">
                     {message.notice}
                   </p>
                 )}
@@ -710,7 +708,7 @@ export function PuntAI() {
                 {message.upgrade && (
                   <button
                     type="button"
-                    className="mt-3 bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90"
+                    className="rounded-2xl mt-3 bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90"
                     onClick={() => {
                       void trackPuntAiUpgradeClick();
                       setOpen(false);
@@ -819,7 +817,7 @@ export function PuntAI() {
                 <span
                   key={delay}
                   style={{ animationDelay: `${delay}ms` }}
-                  className="size-2 animate-pulse bg-primary"
+                  className="rounded-xl size-2 animate-pulse bg-primary"
                 />
               ))}
             </span>
@@ -832,12 +830,12 @@ export function PuntAI() {
         )}
         {typing && <ResearchSkeleton />}
         {pending && (
-          <div className="border-2 border-primary bg-background p-4 text-sm">
+          <div className="rounded-2xl border-2 border-primary bg-background p-4 text-sm">
             <p>{t("confirm.body", { cost: pending.cost, balance: pending.balance })}</p>
             <div className="mt-3 flex gap-2">
               <button
                 type="button"
-                className="bg-primary px-4 py-2 text-xs font-bold text-primary-foreground"
+                className="rounded-2xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground"
                 onClick={() => void send(pending.text, true)}
               >
                 {t("confirm.yes")}
@@ -861,7 +859,7 @@ export function PuntAI() {
           />
         )}
         {needsNotice && (
-          <div className="border-2 border-ink bg-background p-4 text-sm">
+          <div className="rounded-2xl border-2 border-ink bg-background p-4 text-sm">
             <p className="flex items-center gap-2 font-display font-extrabold">
               <ShieldCheck className="size-4 text-primary" />
               {t("data.title")}
@@ -877,7 +875,7 @@ export function PuntAI() {
               type="button"
               disabled={accepting}
               onClick={() => void accept()}
-              className="mt-3 w-full bg-primary px-4 py-3 text-sm font-bold text-primary-foreground disabled:opacity-50"
+              className="rounded-2xl mt-3 w-full bg-primary px-4 py-3 text-sm font-bold text-primary-foreground disabled:opacity-50"
             >
               {t("data.accept")}
             </button>
@@ -1134,7 +1132,7 @@ function PromptList({
         if (!group.length) return null;
         return (
           <section key={kind}>
-            <h3 className="mb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">
+            <h3 className="mb-2 text-xs font-bold text-muted-foreground">
               {t(kind === "ask" ? "group.ask" : "group.insight")}
             </h3>
             <div className="space-y-2">
@@ -1146,9 +1144,9 @@ function PromptList({
                     type="button"
                     disabled={disabled}
                     onClick={() => onChoose(prompt)}
-                    className="group flex w-full items-center gap-3 border border-border bg-background p-3 text-left transition-colors hover:border-primary disabled:opacity-50"
+                    className="rounded-2xl group flex w-full items-center gap-3 border border-border bg-background p-3 text-left transition-colors hover:border-primary disabled:opacity-50"
                   >
-                    <span className="grid size-9 shrink-0 place-items-center bg-ink text-ink-foreground group-hover:bg-primary">
+                    <span className="rounded-xl grid size-9 shrink-0 place-items-center bg-ink text-ink-foreground group-hover:bg-primary">
                       <Icon className="size-4" />
                     </span>
                     <span className="min-w-0 text-sm font-semibold leading-snug">

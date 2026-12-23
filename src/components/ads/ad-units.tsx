@@ -35,7 +35,7 @@ export function SponsoredLabel({
   const { t } = useTranslation("affiliate");
   return (
     <span
-      className={`inline-flex items-center border border-foreground/70 px-1.5 py-0.5 text-[9px] font-extrabold uppercase leading-none tracking-[0.18em] text-foreground ${className}`}
+      className={`inline-flex items-center border border-foreground/70 px-1.5 py-0.5 text-xs font-extrabold leading-none text-foreground ${className}`}
     >
       {t(kind === "sponsored" ? "ads.sponsored" : "ads.advertisement")}
     </span>
@@ -135,7 +135,7 @@ function AgeGateSlot({ compact }: { compact?: boolean }) {
       <button
         type="button"
         onClick={confirmAge}
-        className="bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground transition hover:opacity-90"
+        className="rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground transition hover:opacity-90"
       >
         {t("placement.confirm")}
       </button>
@@ -232,7 +232,7 @@ export function AdSlot({
           </div>
           <a
             {...linkProps}
-            className="group inline-flex shrink-0 items-center justify-center gap-1.5 bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:opacity-90"
+            className="rounded-2xl group inline-flex shrink-0 items-center justify-center gap-1.5 bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:opacity-90"
           >
             {cta}
             <ArrowUpRight
@@ -270,7 +270,7 @@ export function AdSlot({
       <p className="mt-2 flex-1 text-xs leading-relaxed text-muted-foreground">{body}</p>
       <a
         {...linkProps}
-        className="group mt-3 inline-flex items-center justify-center gap-1.5 bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground transition hover:opacity-90"
+        className="rounded-2xl group mt-3 inline-flex items-center justify-center gap-1.5 bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground transition hover:opacity-90"
       >
         {cta}
         <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -431,7 +431,7 @@ export function AdOverlay() {
               onAdClick(unit, "interstitial");
               setUnit(null);
             }}
-            className="group mt-5 inline-flex w-full items-center justify-center gap-1.5 bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:opacity-90"
+            className="rounded-2xl group mt-5 inline-flex w-full items-center justify-center gap-1.5 bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:opacity-90"
           >
             {cta}
             <ArrowUpRight className="size-4" aria-hidden="true" />

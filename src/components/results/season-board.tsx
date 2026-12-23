@@ -11,7 +11,11 @@ import { CountUp } from "@/components/motion/count-up";
 import { CompetitionBadge } from "@/components/match/competition-badge";
 import { FilterChips } from "@/components/match/filter-chips";
 import { Button } from "@/components/ui/button";
-import { EMPTY_REACTION_ROWS, ReactionBar, type ReactionRow } from "@/components/community/reaction-bar";
+import {
+  EMPTY_REACTION_ROWS,
+  ReactionBar,
+  type ReactionRow,
+} from "@/components/community/reaction-bar";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { useAsync } from "@/hooks/use-async";
@@ -38,9 +42,7 @@ function Split({ rows }: { rows: SeasonResult[] }) {
   return (
     <div className="card-surface p-4">
       <div className="flex items-baseline justify-between gap-3">
-        <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
-          {t("board.split.title")}
-        </p>
+        <p className="text-xs font-bold text-muted-foreground">{t("board.split.title")}</p>
         <p className="text-xs text-muted-foreground">{t("board.split.basis", { count: s.n })}</p>
       </div>
       <div className="mt-3 flex h-3 overflow-hidden rounded-full bg-muted" aria-hidden>
@@ -98,7 +100,9 @@ function ScoreRow({ r, reactions }: { r: SeasonResult; reactions: ReactionRow[] 
       >
         {r.away}
       </span>
-      <div className="col-span-3 flex justify-center pt-1"><ReactionBar targetType="fixture_result" targetId={r.id} compact initialRows={reactions} /></div>
+      <div className="col-span-3 flex justify-center pt-1">
+        <ReactionBar targetType="fixture_result" targetId={r.id} compact initialRows={reactions} />
+      </div>
       <span className="col-span-3 -mt-1 flex min-w-0 items-center justify-center gap-1.5 text-[11px] text-muted-foreground">
         <BadgeCheck className="size-3.5 shrink-0 text-primary" aria-hidden />
         <span className="truncate" title={r.sources.join(", ")}>
@@ -115,7 +119,9 @@ export function SeasonBoard() {
   const [limit, setLimit] = useState(PAGE);
   const [draft, setDraft] = useState("");
   const [team, setTeam] = useState("");
-  const [reactionRowsByFixture, setReactionRowsByFixture] = useState<Record<string, ReactionRow[]>>({});
+  const [reactionRowsByFixture, setReactionRowsByFixture] = useState<Record<string, ReactionRow[]>>(
+    {},
+  );
   const { data: comps } = useAsync(() => fetchSeasonResultCompetitions(), []);
   const { data, failed, loading } = useAsync(
     () => fetchSeasonResults(competition, limit, team || null),
@@ -128,21 +134,43 @@ export function SeasonBoard() {
     const db = supabase as unknown as SupabaseClient;
     const loadReactions = async () => {
       const ids = rows.map((row) => row.id);
-      if (!ids.length) { if (active) setReactionRowsByFixture({}); return; }
-      const { data, error } = await db.from("social_reactions")
+      if (!ids.length) {
+        if (active) setReactionRowsByFixture({});
+        return;
+      }
+      const { data, error } = await db
+        .from("social_reactions")
         .select("id,target_id,user_id,reaction")
-        .eq("target_type", "fixture_result").in("target_id", ids);
+        .eq("target_type", "fixture_result")
+        .in("target_id", ids);
       if (!active) return;
-      if (error) { console.error("result reactions failed to load", error); return; }
+      if (error) {
+        console.error("result reactions failed to load", error);
+        return;
+      }
       const grouped: Record<string, ReactionRow[]> = {};
-      for (const row of data ?? []) grouped[row.target_id] = [...(grouped[row.target_id] ?? []), row as ReactionRow];
+      for (const row of data ?? [])
+        grouped[row.target_id] = [...(grouped[row.target_id] ?? []), row as ReactionRow];
       setReactionRowsByFixture(grouped);
     };
     void loadReactions();
-    const channel = db.channel("puntr-season-result-reactions")
-      .on("postgres_changes", { event: "*", schema: "public", table: "social_reactions", filter: "target_type=eq.fixture_result" }, () => void loadReactions())
+    const channel = db
+      .channel("puntr-season-result-reactions")
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "social_reactions",
+          filter: "target_type=eq.fixture_result",
+        },
+        () => void loadReactions(),
+      )
       .subscribe();
-    return () => { active = false; void db.removeChannel(channel); };
+    return () => {
+      active = false;
+      void db.removeChannel(channel);
+    };
   }, [rows]);
   const days = useMemo(() => {
     const out: { date: string; items: SeasonResult[] }[] = [];
@@ -274,9 +302,7 @@ export function SeasonBoard() {
                   aria-label={formatDate(d.date)}
                 >
                   <header className="flex items-center justify-between gap-3 border-b border-border bg-muted/40 px-4 py-2">
-                    <span className="text-xs font-bold uppercase tracking-wide">
-                      {formatDate(d.date)}
-                    </span>
+                    <span className="text-xs font-bold">{formatDate(d.date)}</span>
                     <span className="text-[11px] text-muted-foreground tnum">
                       {t("season.count", { count: d.items.length })}
                     </span>
@@ -289,7 +315,10 @@ export function SeasonBoard() {
                       <ul className="divide-y divide-border">
                         {items.map((r) => (
                           <li key={r.id}>
-                            <ScoreRow r={r} reactions={reactionRowsByFixture[r.id] ?? EMPTY_REACTION_ROWS} />
+                            <ScoreRow
+                              r={r}
+                              reactions={reactionRowsByFixture[r.id] ?? EMPTY_REACTION_ROWS}
+                            />
                           </li>
                         ))}
                       </ul>

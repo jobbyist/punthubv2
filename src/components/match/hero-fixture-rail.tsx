@@ -118,9 +118,7 @@ export function HeroFixtureRail() {
             <BrainCircuit className="size-4" />
           </span>
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
-              Matchday Intelligence
-            </p>
+            <p className="text-xs font-bold text-primary">Matchday Intelligence</p>
             <p className="text-xs text-muted-foreground">The fixtures worth watching next</p>
           </div>
           {isFallback && (

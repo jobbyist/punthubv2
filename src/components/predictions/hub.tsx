@@ -141,7 +141,7 @@ export function LatestResults() {
               >
                 <div className="mb-1.5 flex items-center justify-between gap-2 px-1">
                   <CompetitionBadge name={r.competition} className="min-w-0" />
-                  <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                  <span className="shrink-0 text-xs font-semibold text-muted-foreground">
                     {t("hub.results.fullTime")} · {formatShortDay(r.kickoff_at)}
                   </span>
                 </div>

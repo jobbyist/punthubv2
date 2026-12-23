@@ -129,9 +129,9 @@ export function FixtureTickerBar() {
   if (path === "/join" || path.startsWith("/admin")) return null;
 
   return (
-    <div className="relative z-30 block h-12 overflow-hidden border-b border-border/70 bg-background lg:hidden sm:h-[52px]">
+    <div className="relative z-30 block h-12 overflow-hidden bg-surface pt-1 lg:hidden sm:h-[52px]">
       <div className="flex h-full items-center">
-        <span className="z-10 flex h-full shrink-0 items-center gap-1.5 border-r border-border/70 bg-muted/80 px-2.5 text-[9px] font-extrabold uppercase tracking-[0.12em] text-muted-foreground sm:px-3 sm:text-[10px]">
+        <span className="z-10 flex h-full shrink-0 items-center gap-1.5 bg-surface pl-4 pr-3 text-xs font-bold">
           <span className="size-1.5 rounded-full bg-emerald-500" />
           Matchday
         </span>
@@ -196,15 +196,13 @@ export function FixtureTickerBar() {
                   </span>
                 );
               const pill = (
-                <span className="inline-flex h-9 shrink-0 items-center gap-2 rounded-xl border border-border/80 bg-card px-2.5 shadow-sm sm:h-10 sm:gap-2.5 sm:px-3">
+                <span className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full bg-card px-2.5 sm:h-10 sm:gap-2.5 sm:px-3">
                   {home}
                   <span className="text-[10px] font-bold text-muted-foreground">-</span>
                   {away}
                   {status}
                   {isFallback && (
-                    <span className="text-[8px] font-semibold uppercase tracking-wide text-muted-foreground">
-                      Preview
-                    </span>
+                    <span className="text-[8px] font-semibold text-muted-foreground">Preview</span>
                   )}
                 </span>
               );

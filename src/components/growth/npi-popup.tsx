@@ -102,17 +102,15 @@ export function NpiPopup() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="z-[80] max-h-[90dvh] max-w-md gap-0 overflow-hidden overflow-y-auto p-0">
-        <div className="bg-ink px-6 py-7 text-ink-foreground">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em]">
-            {t("npi.eyebrow")}
-          </p>
-          <DialogTitle className="mt-3 font-display text-4xl font-extrabold uppercase leading-[0.95]">
+        <div className="rounded-2xl bg-ink px-6 py-7 text-ink-foreground">
+          <p className="text-xs font-semibold">{t("npi.eyebrow")}</p>
+          <DialogTitle className="mt-3 font-display text-4xl font-extrabold leading-[0.95]">
             No
             <br />
             Punt
             <br />
             Intended
-            <span aria-hidden className="ml-1 inline-block size-2.5 bg-primary" />
+            <span aria-hidden className="rounded-xl ml-1 inline-block size-2.5 bg-primary" />
           </DialogTitle>
         </div>
         <div className="space-y-3 p-6">

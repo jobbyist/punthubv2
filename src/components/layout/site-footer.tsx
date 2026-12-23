@@ -1,193 +1,120 @@
-import { miniLeaguesIsNew } from "@/lib/mini-leagues-new";
-import { PuntAiLink } from "@/components/punt-ai";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Logo } from "@/components/brand";
+import { PitchLines } from "@/components/feature/feature-hero";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { LogoShuffle } from "@/components/logo-shuffle";
-import { SocialLinks } from "@/components/social-links";
-import { HELPLINE_DISPLAY, RgNotice } from "@/components/rg-notice";
+import { HELPLINE_DISPLAY, HELPLINE_TEL, RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
-import { formatDateTime } from "@/lib/format";
+import { SocialLinks } from "@/components/social-links";
+import { FOOTER_GROUPS } from "@/lib/nav";
 
-const columns = [
-  {
-    key: "platform",
-    links: [
-      ["fixtures", "/fixtures"],
-      ["results", "/results"],
-      ["tables", "/tables"],
-      ["competitionsDirectory", "/competitions"],
-      ["teams", "/teams"],
-      ["roadmap", "/roadmap"],
-      ["pricing", "/pricing"],
-      ["systemStatus", "/status"],
-    ],
-  },
-  {
-    key: "communityCol",
-    links: [
-      ["discussions", "/forum"],
-      ["duels", "/duels"],
-      ["leagues", "/leagues"],
-      ["pools", "/pools"],
-      ["leaderboards", "/leaderboards"],
-      ["howItWorks", "/how-it-works"],
-      ["puntPoints", "/puntpoints"],
-      ["support", "/support"],
-      ["bookmakers", "/bookmakers"],
-    ],
-  },
-  {
-    key: "company",
-    links: [
-      ["about", "/about"],
-      ["brandAmbassadors", "/brand-ambassadors"],
-      ["terms", "/terms"],
-      ["privacy", "/privacy"],
-      ["cookies", "/cookies"],
-      ["disclosures", "/affiliate-disclosure"],
-      ["refunds", "/refunds"],
-      ["responsiblePlay", "/responsible-play"],
-    ],
-  },
-] as const;
+const linkClass =
+  "inline-flex min-h-11 items-center text-[15px] text-pitch-muted transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-volt lg:min-h-9";
 
-function ComingSoonBadge({ store }: { store: "apple" | "google" }) {
-  const { t } = useTranslation("nav");
-  return (
-    <div className="flex h-12 items-center gap-2.5 rounded-lg bg-ink px-3.5 text-ink-foreground">
-      {store === "apple" ? (
-        <svg viewBox="0 0 24 24" className="size-6" fill="currentColor" aria-hidden="true">
-          <path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.2 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.2-2.6 0 0-2.4-.9-2.4-3.5ZM14.2 5.8c.6-.8 1-1.9.9-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.9 1 .1 2-.5 2.7-1.3Z" />
-        </svg>
-      ) : (
-        <svg viewBox="0 0 24 24" className="size-6" fill="currentColor" aria-hidden="true">
-          <path d="M3.6 2.3 13.4 12 3.6 21.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1Zm11.2 10.5 2.6 2.6-9.6 5.5 7-8.1Zm0-1.6-7-8.1 9.6 5.5-2.6 2.6Zm3.9-1.6 2.4 1.4c.7.4.7 1.6 0 2l-2.4 1.4L15.9 12l2.8-2.4Z" />
-        </svg>
-      )}
-      <span className="leading-tight">
-        <span className="block text-[9px] uppercase tracking-wide opacity-80">
-          {t("footer.store.comingSoonTo")}
-        </span>
-        <span className="block text-[13px] font-semibold">
-          {store === "apple" ? t("footer.store.appStore") : t("footer.store.googlePlay")}
-        </span>
-      </span>
-    </div>
-  );
-}
-
+/** One dark close to every page: the brand line and the next step, then every page, then the legal lines. */
 export function SiteFooter() {
   const { t } = useTranslation("nav");
   const { t: tRg } = useTranslation("rg");
   const { isSignedIn } = useSession();
   const path = useRouterState({ select: (s) => s.location.pathname });
-  const { t: tc } = useTranslation("common");
-  const [currentDateTime, setCurrentDateTime] = useState<string>("");
-
-  useEffect(() => {
-    const update = () => setCurrentDateTime(formatDateTime(new Date()));
-    update();
-    const interval = setInterval(update, 1_000);
-    return () => clearInterval(interval);
-  }, []);
-
-  // Mirrors MobileNav: the dock shows for everyone except guests on /join and /admin; guests also get the join row.
+  // The bottom navigation floats over the page, so the footer leaves room for it on phones.
   const dockVisible = isSignedIn || (path !== "/join" && !path.startsWith("/admin"));
-  const guestBarVisible = !isSignedIn && !path.startsWith("/admin") && path !== "/join";
 
   return (
-    <footer
-      className={`mt-10 bg-surface ${
-        dockVisible ? (guestBarVisible ? "pb-40 lg:pb-6" : "pb-28 lg:pb-0") : "pb-6"
-      }`}
-    >
-      <div className="px-4 pb-8 sm:px-6">
+    <footer className="mt-10">
+      <div className="px-4 pb-6 sm:px-6">
         <RgNotice />
       </div>
-
-      <div className="mx-auto max-w-[1400px] px-4 pb-8 text-center text-xs leading-relaxed text-muted-foreground sm:px-6">
-        <p>{tRg("footer.promote")}</p>
-        <p>
-          {tRg("footer.helpline")}{" "}
-          <span className="font-semibold text-foreground tnum">{HELPLINE_DISPLAY}</span>
-        </p>
-      </div>
-
-      <div className="border-t border-border pt-8">
+      <div className="pb-6">
         <LogoShuffle />
       </div>
 
-      <div className="border-t border-border">
-        <div className="mx-auto grid max-w-[1400px] gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.3fr_repeat(3,1fr)_1.2fr]">
-          <div>
-            <Logo />
-            <p className="mt-3 text-sm text-muted-foreground">{tc("brand.tagline")}</p>
-            <div className="mt-5 rounded-xl border border-border bg-card p-4">
-              <p className="text-sm font-bold">Help shape what Puntr becomes.</p>
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                Report issues, share ideas or tell us about your experience.
-              </p>
-              <Link
-                to="/feedback"
-                className="mt-3 inline-flex text-sm font-semibold text-primary hover:underline"
-              >
-                Send feedback{" "}
-                <span aria-hidden="true" className="ml-1">
-                  →
-                </span>
-              </Link>
-            </div>
-            <PuntAiLink className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold hover:text-primary" />
+      <div
+        className={`stage relative isolate overflow-hidden rounded-t-[2rem] ${dockVisible ? "pb-28 lg:pb-8" : "pb-8"}`}
+      >
+        <PitchLines className="opacity-70" />
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-6">
+          <div className="flex flex-col gap-6 py-12 lg:flex-row lg:items-end lg:justify-between lg:py-16">
+            <p className="max-w-[16ch] text-balance font-display text-[40px] font-black leading-[0.98] tracking-[-0.045em] text-white sm:text-[72px]">
+              {t("footer.closing.line")}
+            </p>
+            <Link
+              to={isSignedIn ? "/discover" : "/join"}
+              className="inline-flex min-h-14 w-fit items-center gap-2 rounded-2xl bg-volt px-7 text-base font-bold text-volt-ink transition-transform active:scale-[0.98]"
+            >
+              {t(isSignedIn ? "footer.closing.pick" : "footer.closing.join")}
+              <ArrowUpRight className="size-5" aria-hidden />
+            </Link>
           </div>
 
-          {columns.map((col) => (
-            <div key={col.key}>
-              <h4 className="font-display text-sm font-extrabold">{t(`footer.${col.key}`)}</h4>
-              <ul className="mt-3 space-y-2">
-                {col.links.map(([label, to]) => (
-                  <li key={label}>
-                    <Link
-                      to={to}
-                      className="text-sm text-muted-foreground transition-colors hover:text-primary"
-                    >
-                      {label === "systemStatus"
-                        ? "System"
-                        : label === "competitionsDirectory" || label === "leagues"
-                          ? "Leagues"
-                          : t(`footer.link.${label}`)}
-                      {label === "leagues" && miniLeaguesIsNew() && (
-                        <span className="ml-2 bg-primary px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-foreground">
-                          {t("desktop.new")}
-                        </span>
-                      )}
+          <div className="grid border-t border-pitch-line lg:grid-cols-[repeat(4,1fr)_1.2fr] lg:gap-8 lg:py-10">
+            {FOOTER_GROUPS.map((group) => (
+              <FooterGroup key={group.key} title={t(`menu.group.${group.key}`)}>
+                {group.items.map(({ key, to }) => (
+                  <li key={key}>
+                    <Link to={to} className={linkClass}>
+                      {t(`menu.item.${key}`)}
                     </Link>
                   </li>
                 ))}
-              </ul>
-            </div>
-          ))}
-
-          <div>
-            <h4 className="font-display text-sm font-extrabold">{t("footer.followUs")}</h4>
-            <SocialLinks className="mt-3" />
-            <LanguageSwitcher className="mt-4" />
-            <div className="mt-4 flex flex-wrap gap-2">
-              <ComingSoonBadge store="apple" />
-              <ComingSoonBadge store="google" />
+              </FooterGroup>
+            ))}
+            <div className="flex flex-col gap-4 py-6 lg:py-0">
+              <SocialLinks
+                className="flex-wrap"
+                iconClassName="size-4"
+                itemClassName="grid size-11 place-items-center rounded-full bg-pitch-raised text-white transition-colors hover:bg-volt hover:text-volt-ink"
+              />
+              <LanguageSwitcher />
+              <Link
+                to="/feedback"
+                className="w-fit text-[15px] font-bold text-volt underline-offset-4 hover:underline"
+              >
+                {t("footer.closing.feedback")}
+              </Link>
+              <p className="max-w-xs text-sm leading-relaxed text-pitch-muted">
+                {t("footer.closing.apps")}
+              </p>
             </div>
           </div>
-        </div>
 
-        <p className="border-t border-border py-5 text-center text-xs text-muted-foreground">
-          <span className="mx-auto mb-2 block max-w-3xl px-4 sm:px-6">{t("footer.trademark")}</span>
-          <span className="block">{t("footer.copyright")}</span>
-          {currentDateTime && <span className="mt-2 block">{currentDateTime}</span>}
-        </p>
+          <div className="space-y-3 border-t border-pitch-line pt-6 text-sm leading-relaxed text-pitch-muted">
+            <p>
+              {tRg("footer.promote")} {tRg("footer.helpline")}{" "}
+              <a href={HELPLINE_TEL} className="font-bold text-white tnum">
+                {HELPLINE_DISPLAY}
+              </a>
+            </p>
+            <p className="max-w-4xl text-[13px]">{t("footer.trademark")}</p>
+            <p>{t("footer.copyright")}</p>
+          </div>
+        </div>
       </div>
     </footer>
+  );
+}
+
+/** Open columns on wide screens; on phones each group folds, so the footer stays short. */
+function FooterGroup({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <>
+      <details className="group border-b border-pitch-line lg:hidden">
+        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between font-display text-base font-extrabold text-white [&::-webkit-details-marker]:hidden">
+          {title}
+          <ChevronDown
+            className="size-5 text-pitch-muted transition-transform group-open:rotate-180"
+            aria-hidden
+          />
+        </summary>
+        <ul className="grid grid-cols-2 gap-x-4 pb-4">{children}</ul>
+      </details>
+      <div className="hidden lg:block">
+        <h2 className="text-base text-white">{title}</h2>
+        <ul className="mt-3">{children}</ul>
+      </div>
+    </>
   );
 }

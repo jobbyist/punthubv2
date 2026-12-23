@@ -58,13 +58,11 @@ function Countdown() {
   return (
     <div role="timer" className="grid grid-cols-4 gap-2 text-center">
       {(["days", "hours", "minutes", "seconds"] as const).map((unit) => (
-        <div key={unit} className="bg-ink py-2 text-ink-foreground">
+        <div key={unit} className="rounded-2xl bg-ink py-2 text-ink-foreground">
           <p className="font-display text-2xl font-extrabold tnum">
             {String(left[unit]).padStart(2, "0")}
           </p>
-          <p className="text-[10px] uppercase tracking-wide opacity-80">
-            {t(`promo.unit.${unit}`)}
-          </p>
+          <p className="text-xs opacity-80">{t(`promo.unit.${unit}`)}</p>
         </div>
       ))}
     </div>
@@ -200,9 +198,7 @@ export function ExitPromos() {
   return (
     <Dialog open onOpenChange={(open) => !open && close()}>
       <DialogContent className="z-[80] max-h-[90dvh] max-w-md gap-4 overflow-y-auto">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
-          {t(`promo.${promo}.eyebrow`)}
-        </p>
+        <p className="text-xs font-bold text-primary">{t(`promo.${promo}.eyebrow`)}</p>
         <DialogTitle className="font-display text-2xl font-extrabold">
           {t(`promo.${promo}.title`)}
         </DialogTitle>
