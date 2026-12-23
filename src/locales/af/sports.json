@@ -61,11 +61,7 @@
         "Basketball National League (BNL)",
         "FIBA se internasionale wedstryde"
       ],
-      "markets": [
-        "Wedstrydwenner",
-        "Puntevoorgee",
-        "Totale punte meer of minder"
-      ]
+      "markets": ["Wedstrydwenner", "Puntevoorgee", "Totale punte meer of minder"]
     },
     "rugby": {
       "name": "Rugby",
@@ -80,11 +76,7 @@
         "Rugbykampioenskap",
         "Curriebeker"
       ],
-      "markets": [
-        "Wedstrydwenner",
-        "Wenmarge",
-        "Totale punte meer of minder"
-      ]
+      "markets": ["Wedstrydwenner", "Wenmarge", "Totale punte meer of minder"]
     },
     "racing": {
       "name": "Perdewedrenne",
@@ -99,10 +91,7 @@
         "Summer Cup",
         "Groot rendae by Turffontein, Kenilworth en Greyville"
       ],
-      "markets": [
-        "Wenner",
-        "Plek (top-eindigers)"
-      ]
+      "markets": ["Wenner", "Plek (top-eindigers)"]
     },
     "combat": {
       "name": "Gevegsport",
@@ -117,11 +106,7 @@
         "Wêreldtitelboks",
         "Suid-Afrikaanse boksprogramme"
       ],
-      "markets": [
-        "Gevegwenner",
-        "Wyse van oorwinning",
-        "Gaan die volle afstand (ja of nee)"
-      ]
+      "markets": ["Gevegwenner", "Wyse van oorwinning", "Gaan die volle afstand (ja of nee)"]
     },
     "athletics": {
       "name": "Atletiek",
@@ -136,11 +121,7 @@
         "Comrades-marathon",
         "Two Oceans-marathon"
       ],
-      "markets": [
-        "Wenner van die nommer",
-        "Podiumplek",
-        "Kop-aan-kop tussen atlete"
-      ]
+      "markets": ["Wenner van die nommer", "Podiumplek", "Kop-aan-kop tussen atlete"]
     },
     "cricket": {
       "name": "Krieket",
@@ -149,16 +130,8 @@
       "intro": "Krieket word vir week 10 ná die bekendstelling beplan, net betyds vir die someroeisoen.",
       "sa": "Die Proteas speel toetse, eendagwedstryde en internasionale T20-wedstryde, en die SA20-franchiseliga het 'n hoogtepunt van die Suid-Afrikaanse somer geword. Krieket se lang formate en veranderende toestande maak dit 'n sport waar ontleding werklik saak maak.",
       "engine": "Krieketuitslae hang af van formaat, veld, die opskiet en die weer, daarom sal Puntr se enjin elke formaat afsonderlik modelleer. Keuses sluit voor die eerste bal en word volgens die amptelike uitslag gegradeer, insluitend gelykopuitslae en geen-uitslae.",
-      "competitions": [
-        "Proteas se toetse, eendagwedstryde en T20I's",
-        "SA20",
-        "ICC-toernooie"
-      ],
-      "markets": [
-        "Wedstrydsuitslag",
-        "Topkolwer",
-        "Totale lopies meer of minder"
-      ]
+      "competitions": ["Proteas se toetse, eendagwedstryde en T20I's", "SA20", "ICC-toernooie"],
+      "markets": ["Wedstrydsuitslag", "Topkolwer", "Totale lopies meer of minder"]
     },
     "tennis": {
       "name": "Tennis",
@@ -172,11 +145,7 @@
         "ATP-toer",
         "WTA-toer"
       ],
-      "markets": [
-        "Wedstrydwenner",
-        "Aantal stelle",
-        "Totale spelle meer of minder"
-      ]
+      "markets": ["Wedstrydwenner", "Aantal stelle", "Totale spelle meer of minder"]
     }
   },
   "stats": {
@@ -265,9 +234,9 @@
       "title": "Hoe kanse werk",
       "items": [
         "Slegs voor die wedstryd. Keuses sluit met die afskop, dus is daar geen pryse tydens die wedstryd nie.",
-        "Jy voer die prys in wat jy geneem het. Puntr verkoop of plaas nooit weddenskappe nie.",
-        "Waar Puntr 'n verwysingsprys voor die wedstryd vir Wedstryduitslag, Meer as 2.5 doele of Albei spanne score, word 'n keuse wat meer as 25% bo dit geprys is as \"kanse ongeverifieer\" gemerk en tel dit teen die verwysingsprys.",
-        "Verwysingspryse kom slegs van gelisensieerde Suid-Afrikaanse boekmakers wat outomatiese toegang goedgekeur het."
+        "Puntr bepaal die kanse, so elke rekord word op dieselfde manier gemeet. Puntr verkoop of plaas nooit weddenskappe nie.",
+        "Die kanse volg openbare Polymarket-pryse waar 'n wedstryd genoeg aktiwiteit het. Elke ander wedstryd, en alle Betway Premiership-wedstryde, gebruik Puntr se eie kanse, uitgewerk uit vorige uitslae.",
+        "Elders gewed? Laai 'n foto van die strokie op en Puntr gebruik die kanse daarop, tot 15% bo sy eie."
       ]
     },
     "engine": {

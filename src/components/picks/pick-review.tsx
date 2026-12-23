@@ -4,52 +4,20 @@ import { useTranslation } from "react-i18next";
 
 import { useSession } from "@/components/session";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { getOnboardingVariant } from "@/lib/ab-testing";
 import { analytics, trackEvent } from "@/lib/analytics";
 import { formatShortDay, formatTime, odds as formatOdds } from "@/lib/format";
 import { triggerSuccessFeedback } from "@/lib/interaction-feedback";
-import { fetchMatchResultPrices } from "@/lib/pfie/markets/quotes.functions";
-import { parseOdds, pickErrorKey } from "@/lib/picks";
+import { priceOf, sourceOf, usePrices } from "@/lib/odds/prices";
+import { pickErrorKey } from "@/lib/picks";
 import { DEFAULT_CONFIDENCE, type PickDraft } from "@/lib/quick-picks";
 import { cn } from "@/lib/utils";
 
-type Price = { odds: number; source: "market" | "bookmaker"; updatedAt: string };
-
-/** Latest price for each drafted result: the market price first, then a verified bookmaker reference. */
-async function loadPrices(drafts: PickDraft[]): Promise<Record<string, Price>> {
-  const ids = drafts.map((d) => d.fixtureId);
-  const [market, reference] = await Promise.all([
-    fetchMatchResultPrices({ data: { fixtureIds: ids } }).catch((error: unknown) => {
-      console.warn("quick pick prices unavailable", error);
-      return {} as Awaited<ReturnType<typeof fetchMatchResultPrices>>;
-    }),
-    supabase
-      .rpc("reference_odds", { p_fixture_ids: ids })
-      .then(({ data, error }) => (error ? [] : (data ?? []))),
-  ]);
-  const out: Record<string, Price> = {};
-  for (const d of drafts) {
-    const live = market[d.fixtureId]?.[d.selection];
-    const book = reference.find(
-      (r) => r.fixture_id === d.fixtureId && r.market === "1X2" && r.selection === d.selection,
-    );
-    if (live) out[d.fixtureId] = { odds: live.odds, source: "market", updatedAt: live.updatedAt };
-    else if (book)
-      out[d.fixtureId] = {
-        odds: Number(book.price),
-        source: "bookmaker",
-        updatedAt: book.captured_at,
-      };
-  }
-  return out;
-}
-
 /**
- * Check, then lock. Odds and confidence are filled in so most members only press one button. A published market price
- * is used as it is (the same rule as the full pick form, so records stay comparable); without one the member types the
- * odds. Each pick goes through `create_prediction`; one that fails stays in the list with the reason.
+ * Check, then lock. Odds and confidence are filled in so most members only press one button. The odds are Puntr's, the
+ * same as on the match page, and are never typed. Each pick goes through `create_prediction`; one that fails stays in
+ * the list with the reason.
  */
 export function PickReview({
   drafts,
@@ -62,39 +30,17 @@ export function PickReview({
 }) {
   const { t } = useTranslation("match");
   const { user } = useSession();
-  const [prices, setPrices] = useState<Record<string, Price> | null>(null);
-  const [typed, setTyped] = useState<Record<string, string>>({});
+  const { boards } = usePrices(drafts.map((d) => d.fixtureId));
   const [confidence, setConfidence] = useState<Record<string, number>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const locked = useRef(0);
 
-  // Asked again when a pick is changed; removing one needs no new prices.
-  const key = drafts
-    .map((d) => `${d.fixtureId}:${d.selection}`)
-    .sort()
-    .join("|");
-  const loadedFor = useRef("");
-  useEffect(() => {
-    const wanted = key.split("|").filter(Boolean);
-    const have = new Set(loadedFor.current.split("|"));
-    if (wanted.every((k) => have.has(k))) return;
-    let active = true;
-    setPrices(null);
-    void loadPrices(drafts).then((next) => {
-      if (!active) return;
-      loadedFor.current = key;
-      setPrices(next);
-    });
-    return () => {
-      active = false;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
-
   const oddsFor = (d: PickDraft): number | null =>
-    prices?.[d.fixtureId]?.odds ?? parseOdds(typed[d.fixtureId] ?? "");
-  const ready = prices !== null && drafts.length > 0 && drafts.every((d) => oddsFor(d) !== null);
+    priceOf(boards?.[d.fixtureId], "1X2", d.selection);
+  // A match without a price stays in the list with a note and does not hold up the others.
+  const priced = drafts.filter((d) => oddsFor(d) !== null);
+  const ready = boards !== null && priced.length > 0;
   const label = (d: PickDraft) =>
     d.selection === "draw" ? t("selection.draw") : t("share.toWin", { team: d[d.selection] });
 
@@ -104,7 +50,7 @@ export function PickReview({
     setErrors({});
     const failed: Record<string, string> = {};
     let done = 0;
-    for (const d of drafts) {
+    for (const d of priced) {
       const { error } = await supabase.rpc("create_prediction", {
         p_fixture_id: d.fixtureId,
         p_market: "1X2",
@@ -122,7 +68,7 @@ export function PickReview({
       done += 1;
       analytics.pickPosted("1X2", "soccer");
     }
-    const left = drafts.filter((d) => failed[d.fixtureId]);
+    const left = drafts.filter((d) => failed[d.fixtureId] || !priced.includes(d));
     if (done > 0) {
       locked.current += done;
       triggerSuccessFeedback();
@@ -157,7 +103,8 @@ export function PickReview({
     <div className="space-y-4">
       <ul className="space-y-3">
         {drafts.map((d) => {
-          const price = prices?.[d.fixtureId];
+          const board = boards?.[d.fixtureId];
+          const price = oddsFor(d);
           const value = confidence[d.fixtureId] ?? DEFAULT_CONFIDENCE;
           return (
             <li
@@ -183,33 +130,18 @@ export function PickReview({
               </div>
               <div className="mt-3 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
                 <div>
-                  <label
-                    htmlFor={`qp-odds-${d.fixtureId}`}
-                    className="block text-xs font-semibold text-muted-foreground"
-                  >
+                  <p className="text-xs font-semibold text-muted-foreground">
                     {t("quick.review.odds")}
-                  </label>
-                  {prices === null ? (
+                  </p>
+                  {boards === null ? (
                     <span
                       className="mt-1 block h-11 w-24 animate-pulse rounded-lg bg-muted"
                       aria-hidden
                     />
-                  ) : price ? (
-                    <output
-                      id={`qp-odds-${d.fixtureId}`}
-                      className="mt-1 flex h-11 items-center font-display text-xl font-extrabold tnum"
-                    >
-                      {formatOdds(price.odds)}
-                    </output>
                   ) : (
-                    <Input
-                      id={`qp-odds-${d.fixtureId}`}
-                      inputMode="decimal"
-                      placeholder="2.10"
-                      value={typed[d.fixtureId] ?? ""}
-                      onChange={(e) => setTyped((x) => ({ ...x, [d.fixtureId]: e.target.value }))}
-                      className="mt-1 h-11 w-24 text-base tnum"
-                    />
+                    <p className="mt-1 flex h-11 items-center font-display text-xl font-extrabold tnum">
+                      {price === null ? "–" : formatOdds(price)}
+                    </p>
                   )}
                 </div>
                 <fieldset>
@@ -237,19 +169,11 @@ export function PickReview({
                   </div>
                 </fieldset>
               </div>
-              {prices !== null && (
+              {boards !== null && (
                 <p className="mt-2 text-xs text-muted-foreground">
-                  {price
-                    ? t(
-                        price.source === "market"
-                          ? "quick.review.oddsMarket"
-                          : "quick.review.oddsBook",
-                        {
-                          day: formatShortDay(price.updatedAt),
-                          time: formatTime(price.updatedAt),
-                        },
-                      )
-                    : t("quick.review.oddsManual")}
+                  {board && price !== null
+                    ? t(`picker.source.${sourceOf(board, "1X2")}`)
+                    : t("error.no_price")}
                 </p>
               )}
               {errors[d.fixtureId] && (
@@ -268,7 +192,7 @@ export function PickReview({
         disabled={!ready || busy}
         onClick={() => void lockAll()}
       >
-        {busy ? t("form.submitting") : t("quick.review.lock", { count: drafts.length })}
+        {busy ? t("form.submitting") : t("quick.review.lock", { count: priced.length })}
       </Button>
     </div>
   );

@@ -1081,6 +1081,8 @@ html.theme-vt .puntr-dock {
   --primary-soft: #143321;
   --accent: #212a24;
   --accent-foreground: #ffffff;
+  --destructive: #ffb4b6;
+  --destructive-foreground: var(--pitch);
   --ring: var(--volt);
   --ink: var(--pitch);
   --ink-foreground: #ffffff;

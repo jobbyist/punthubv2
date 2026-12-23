@@ -360,7 +360,7 @@ export const SUPERBRU_COMPARISON: ComparisonRow[] = [
   },
   {
     area: "Bookmaker slips",
-    puntr: "Betting Slip Converter turns a slip into tracked picks.",
+    puntr: "Betslip Converter turns a slip into tracked picks.",
     superbru: "None.",
     edge: "puntr",
   },
@@ -389,7 +389,7 @@ export const PUNTR_STRENGTHS = [
   "Picks are scored at real odds in units and ROI, so a record shows skill against the market, not just guessing scores.",
   "PUNT AI research, Deep Analytics and PuntPicks sit next to the pick, where Superbru offers editorial previews.",
   "Duels and Tipster Support add one-on-one rivalry and recognition that Superbru doesn't have.",
-  "The Betting Slip Converter brings in what members already bet elsewhere.",
+  "The Betslip Converter brings in what members already bet elsewhere.",
   "South Africa first: Betway Premiership coverage, rands, local language work and responsible-play tools.",
 ];
 

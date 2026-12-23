@@ -1,3 +1,10 @@
+## 24 December 2026: Puntr sets the odds on every pick; own odds only from a slip photo (Terms and Privacy 2026-12-24-puntr-odds) `[attorney review]`
+
+- **What changed (owner request, 23 Dec 2026):** members can no longer type the odds on a pick. Puntr sets them: from public Polymarket prices where a match has enough activity, otherwise from Puntr's own model of past results. Betway Premiership matches always use Puntr's own model. Stacked Picks use the same odds. The only exception is a bookmaker slip photo that Puntr reads: the odds on it are used when they are no more than 15% above Puntr's. Picks made before this change keep the odds the member entered.
+- **Data:** a slip photo is now read on Puntr's own server instead of on the member's device, and that copy is deleted straight after reading. New table `slip_readings` (matches, markets, odds, and a hash of the cleaned slip text to spot reuse; no name, account number or image). `predictions.odds_source` records where the odds came from. No new processor; the photo never goes to an AI service. The existing fallback (cleaned text only, to Google Gemini) is unchanged.
+- **Pages:** `/terms` sections 4, 6 and 10, `/privacy` rows "Betting slips" and "Public pick record", the Polymarket and slip photo paragraphs (English and Afrikaans); Support centre and `/sports` answers on odds. `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** (1) Polymarket prices now set the odds on picks, not only a comparison: please confirm Polymarket's terms allow this use in South Africa; (2) publishing Puntr's own odds while Puntr is not a bookmaker; (3) keeping what was read from a slip while the account is open; (4) Afrikaans.
+
 ## 24 December 2026: Fantasy Arena public page and early access list (Privacy 2026-12-24-fantasy-early-access) `[attorney review]`
 
 - **What changed (owner request, 23 Dec 2026):** `/fantasy-arena` is a public page about a coming free game with invented clubs and players, with the existing "tell me when it opens" button. Admins can give chosen members early access by username. The unused draft set-up screen is removed.

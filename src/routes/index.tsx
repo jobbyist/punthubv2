@@ -30,7 +30,7 @@ import { useTranslation } from "react-i18next";
 
 import { headT } from "@/lib/i18n/head";
 import { fetchUpcomingFixtures, type UpcomingFixture } from "@/lib/fixtures";
-import { fetchMatchResultPrices } from "@/lib/pfie/markets/quotes.functions";
+import { fetchPrices, priceOf, type FixturePriceBoard } from "@/lib/odds/prices";
 import { heroFixtures, openFixtures } from "@/lib/quick-picks";
 import { pinPslFirst } from "@/lib/psl/flags";
 import { trackEvent } from "@/lib/analytics";
@@ -51,14 +51,14 @@ async function pickHeroFixtures(rows: UpcomingFixture[]): Promise<UpcomingFixtur
   );
   if (candidates.length === 0) return [];
   const prices = await Promise.race([
-    fetchMatchResultPrices({ data: { fixtureIds: candidates.map((f) => f.id) } }).catch(() => ({})),
+    fetchPrices(candidates.map((f) => f.id)).catch(() => ({}) as Record<string, FixturePriceBoard>),
     new Promise<Record<string, never>>((resolve) =>
       setTimeout(() => resolve({}), HERO_PRICE_WAIT_MS),
     ),
   ]);
   const priced = new Set(
     Object.entries(prices)
-      .filter(([, p]) => p.home && p.draw && p.away)
+      .filter(([, p]) => ["home", "draw", "away"].every((o) => priceOf(p, "1X2", o) !== null))
       .map(([id]) => id),
   );
   return heroFixtures(candidates, priced);
