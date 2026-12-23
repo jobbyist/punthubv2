@@ -12,10 +12,10 @@ export function IntelPanel({
   polymarketComparison,
 }: {
   compact?: boolean;
-  model?: MatchModelV2 | null;
+  model?: MatchModelV2 | null | undefined;
   teams?: { home: string; away: string };
   competition?: string;
-  polymarketComparison?: PolymarketComparison | null;
+  polymarketComparison?: PolymarketComparison | null | undefined;
 }) {
   const { t } = useTranslation("intel");
   const missing = model === null ? t("notEnough") : t("loading");

@@ -44,6 +44,7 @@ describe("Polymarket Gamma and CLOB adapter", () => {
       ...gammaEvent(),
       markets: JSON.stringify([{
         id: "market-json",
+        conditionId: "condition-json",
         gameStartTime: "2026-12-21T17:30:00Z",
         question: "Will Arsenal win?",
         version: 1,

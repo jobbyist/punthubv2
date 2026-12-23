@@ -10,6 +10,9 @@
       "analytics": "Analytics",
       "affiliate_tracking": "Affiliate tracking",
       "pfie_learning": "PFIE learning"
-    }
+    },
+    "short": "Analytics, affiliate tracking and PFIE learning stay off unless you accept.",
+    "more": "What this means",
+    "less": "Show less"
   }
 }

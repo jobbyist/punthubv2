@@ -9,6 +9,9 @@ import { MfaChallenge } from "@/components/mfa-challenge";
 import { attributionPayload } from "@/lib/signup-attribution";
 import { RgNotice } from "@/components/rg-notice";
 import { FestiveStep } from "@/components/onboarding/festive-step";
+import { PickStep } from "@/components/onboarding/pick-step";
+import { PendingTicket } from "@/components/picks/pending-ticket";
+import { pendingPicks, type PickDraft } from "@/lib/quick-picks";
 import { LeagueStep } from "@/components/onboarding/league-step";
 import { FavouritesStep } from "@/components/onboarding/favourites-step";
 import { JoinProgress } from "@/components/onboarding/join-progress";
@@ -76,6 +79,7 @@ type Step =
   | "mfa"
   | "onboarding"
   | "league"
+  | "pick"
   | "favourites"
   | "plan"
   | "festive"
@@ -103,6 +107,9 @@ function Join() {
   const [foundingNumber, setFoundingNumber] = useState<number | null>(null);
   // A brand-new member sees the welcome screen with their first moves; a returning member goes straight back.
   const [justJoined, setJustJoined] = useState(false);
+  // Picks tapped before signing up (homepage or Matchday Hub). They wait on this device and are locked in the last step.
+  const [waiting, setWaiting] = useState<PickDraft[]>([]);
+  useEffect(() => setWaiting(pendingPicks()), []);
   const [cleanRef, setCleanRef] = useState<string | null>(null);
   const [referralPreview, setReferralPreview] = useState<ReferralPreview | null>(null);
   const referralViewTracked = useRef(false);
@@ -138,7 +145,7 @@ function Join() {
   // Have the personalised feed ready before the last step is finished.
   const router = useRouter();
   useEffect(() => {
-    if (step === "plan" || step === "league")
+    if (step === "plan" || step === "league" || step === "pick")
       void router.preloadRoute({ to: "/discover" }).catch(() => {});
   }, [step, router]);
 
@@ -158,14 +165,20 @@ function Join() {
         // Favourites are a required step: a new member who left before saving them is brought back to it.
         if (!justJoined && user && (await needsOnboardingFavourites(user.id, user.created_at))) {
           if (!active) return;
-          setStep((s) => (s === "plan" || s === "festive" || s === "league" ? s : "favourites"));
+          // Someone who left before locking the pick they signed up with goes back to that pick.
+          const resume: Step = pendingPicks().length > 0 ? "pick" : "favourites";
+          setStep((s) =>
+            s === "plan" || s === "festive" || s === "league" || s === "pick" ? s : resume,
+          );
           setJustJoined(true);
           return;
         }
         if (!active) return;
         // A member who has just created their profile carries on through the favourites and plan steps.
         setStep((s) =>
-          s === "favourites" || s === "plan" || s === "festive" || s === "league" ? s : "done",
+          s === "favourites" || s === "plan" || s === "festive" || s === "league" || s === "pick"
+            ? s
+            : "done",
         );
         rememberAccount();
         if (!justJoined) void navigate({ to: returnTo as never });
@@ -241,7 +254,7 @@ function Join() {
         ? 1
         : step === "onboarding"
           ? 2
-          : step === "favourites" || step === "league"
+          : step === "favourites" || step === "league" || step === "pick"
             ? 3
             : step === "plan" || step === "festive"
               ? 4
@@ -253,6 +266,7 @@ function Join() {
     step === "plan" ||
     step === "festive" ||
     step === "league" ||
+    step === "pick" ||
     (step === "email" && mode !== "signin");
 
   return (
@@ -264,7 +278,22 @@ function Join() {
       <h1 className="puntr-rise text-3xl">{t("join.title")}</h1>
       <p className="puntr-rise mt-1 text-sm text-muted-foreground">{t("join.subtitle")}</p>
 
-      {showProgress && <JoinProgress current={stepIndex} league={!!leagueCode && !leagueFailed} />}
+      {showProgress && (
+        <JoinProgress
+          current={stepIndex}
+          path={
+            leagueCode && !leagueFailed
+              ? "league"
+              : waiting.length > 0 && !leagueFailed
+                ? "pick"
+                : "full"
+          }
+        />
+      )}
+
+      {(step === "email" || step === "code") && (
+        <PendingTicket picks={waiting} className="puntr-rise mt-6" />
+      )}
 
       {step === "email" && cleanRef && (
         <ReferralInviteHero code={cleanRef} preview={referralPreview} />
@@ -318,14 +347,19 @@ function Join() {
               setJustJoined(true);
               setFoundingNumber(n);
               // Set before the profile arrives, so the session effect keeps the member on the next step.
-              setStep(leagueCode ? "league" : "favourites");
+              setStep(leagueCode ? "league" : pendingPicks().length > 0 ? "pick" : "favourites");
               await refreshProfile();
             }}
           />
         )}
         {step === "league" && leagueCode && (
-          <LeagueStep code={leagueCode} onNext={finish} onFallback={toFavourites} />
+          <LeagueStep
+            code={leagueCode}
+            onNext={() => (pendingPicks().length > 0 ? setStep("pick") : void finish())}
+            onFallback={toFavourites}
+          />
         )}
+        {step === "pick" && <PickStep onNext={() => void finish()} />}
         {step === "favourites" && <FavouritesStep onNext={() => setStep("plan")} />}
         {step === "plan" && (
           // Members joining a friend's league from an invite skip the Festive League offer and land in that league.

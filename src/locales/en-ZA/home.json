@@ -12,8 +12,6 @@
     "body": "Puntr is a sports prediction community for South African fans, live now and starting with football. Join free and back your call before kick-off. Every pick is <1>timestamped and locked</1>, graded automatically and kept in your <1>public record</1> — wins and losses included.",
     "watch": "Watch the video",
     "eyebrow": "South Africa’s home for accountable sports predictions",
-    "headlineA1": "Predict smarter.",
-    "headlineA2": "Prove it.",
     "free": "Free to join. No card needed.",
     "lede": "Puntr is a free sports prediction community for South African fans. Make your call before kick-off, see it graded automatically and build a public record that can’t be edited. Climb the leaderboards and collect PuntPoints, our non-cash loyalty points.",
     "notBookie": "Not a bookmaker. No real-money betting. Just locked picks, fair grading and a record that speaks for itself.",
@@ -34,7 +32,10 @@
     },
     "secondary": {
       "discover": "Explore Matchday"
-    }
+    },
+    "guestLede": "Pick a result. We lock it, grade it and keep your record. Nothing to stake.",
+    "guestFine": "18+. Puntr is not a bookmaker and takes no bets.",
+    "haveAccount": "Already a member?"
   },
   "pillars": {
     "locked": {
@@ -334,5 +335,14 @@
     "loadError": "Upcoming fixtures are temporarily unavailable.",
     "emptyTitle": "No marquee fixtures in this competition",
     "emptyBody": "Try another league or check back when the next verified fixtures are published."
+  },
+  "heroPick": {
+    "label": "Pick a match result",
+    "hint": "Tap who wins. You can save it with your email afterwards.",
+    "notSaved": "Not saved yet",
+    "more_one": "and {{count}} more",
+    "more_other": "and {{count}} more",
+    "emptyTitle": "New fixtures are on the way",
+    "emptyBody": "Join free and be ready to pick when the next matches go up."
   }
 }

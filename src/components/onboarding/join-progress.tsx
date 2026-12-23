@@ -4,15 +4,22 @@ import { useTranslation } from "react-i18next";
 export const JOIN_STEPS = ["account", "confirm", "profile", "favourites", "plan"] as const;
 /** The shorter path for sign-ups that started on a league invite: the league is joined instead of teams and plan. */
 export const JOIN_STEPS_LEAGUE = ["account", "confirm", "profile", "league"] as const;
-export type JoinStepKey = (typeof JOIN_STEPS)[number] | (typeof JOIN_STEPS_LEAGUE)[number];
+/** The shorter path for a visitor who made a pick before signing up: it is locked instead of teams and plan. */
+export const JOIN_STEPS_PICK = ["account", "confirm", "profile", "pick"] as const;
+export type JoinStepKey =
+  | (typeof JOIN_STEPS)[number]
+  | (typeof JOIN_STEPS_LEAGUE)[number]
+  | (typeof JOIN_STEPS_PICK)[number];
+export type JoinPath = "full" | "league" | "pick";
 
 /** Short steps, so new members always know how far along they are. */
-export function JoinProgress({ current, league = false }: { current: number; league?: boolean }) {
+export function JoinProgress({ current, path = "full" }: { current: number; path?: JoinPath }) {
   const { t } = useTranslation("auth");
-  const steps: readonly JoinStepKey[] = league ? JOIN_STEPS_LEAGUE : JOIN_STEPS;
+  const steps: readonly JoinStepKey[] =
+    path === "league" ? JOIN_STEPS_LEAGUE : path === "pick" ? JOIN_STEPS_PICK : JOIN_STEPS;
   return (
     <ol
-      className={`mt-6 grid ${league ? "grid-cols-4" : "grid-cols-5"} gap-1.5 sm:gap-2`}
+      className={`mt-6 grid ${steps.length === 4 ? "grid-cols-4" : "grid-cols-5"} gap-1.5 sm:gap-2`}
       aria-label={t("join.progress.label")}
     >
       {steps.map((key, i) => {

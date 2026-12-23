@@ -200,5 +200,42 @@
     "title": "Nie gespeel nie",
     "picksVoid": "Voorspellings vir hierdie wedstryd is nietig.",
     "sources": "Bronne"
+  },
+  "quick": {
+    "title": "Vinnige keuses",
+    "sub": "Een tik per wedstryd. Gaan dit na en sluit dit dan.",
+    "all": "Alle wedstryde",
+    "days": "Kies 'n dag",
+    "insight": "Vorm en ontleding",
+    "locked": "{{pick}} is gesluit vir {{match}}",
+    "ready_one": "{{count}} keuse gereed",
+    "ready_other": "{{count}} keuses gereed",
+    "weekLeft_one": "Nog {{count}} vir jou weeklikse drie",
+    "weekLeft_other": "Nog {{count}} vir jou weeklikse drie",
+    "weekDone": "Dis jou drie vir die week",
+    "save_one": "Stoor my keuse",
+    "save_other": "Stoor {{count}} keuses",
+    "done_one": "Keuse gesluit. Dit is op jou openbare rekord.",
+    "done_other": "{{count}} keuses gesluit. Hulle is op jou openbare rekord.",
+    "ticket": {
+      "title_one": "Jou keuse",
+      "title_other": "Jou keuses"
+    },
+    "review": {
+      "open_one": "Gaan na",
+      "open_other": "Gaan {{count}} na",
+      "title_one": "Gaan jou keuse na",
+      "title_other": "Gaan jou keuses na",
+      "body": "Kyk na die kanse, stel jou vertroue en sluit dan.",
+      "odds": "Kanse",
+      "confidence": "Vertroue, 1 tot 5",
+      "confidenceOf": "Vertroue {{n}} uit 5",
+      "remove": "Verwyder {{match}}",
+      "oddsMarket": "Polymarket-prys voor die wedstryd, bygewerk {{day}} om {{time}}.",
+      "oddsBook": "Boekmakerverwysing, bygewerk {{day}} om {{time}}.",
+      "oddsManual": "Nog geen prys vir hierdie keuse nie. Voer desimale kanse van 1.01 tot 50 in.",
+      "lock_one": "Sluit my keuse",
+      "lock_other": "Sluit my {{count}} keuses"
+    }
   }
 }

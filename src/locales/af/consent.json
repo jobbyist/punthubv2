@@ -10,6 +10,9 @@
       "analytics": "Ontledings",
       "affiliate_tracking": "Geaffilieerde opsporing",
       "pfie_learning": "PFIE-leerdata"
-    }
+    },
+    "short": "Ontleding, geaffilieerde-opsporing en PFIE-leer bly af tensy jy aanvaar.",
+    "more": "Wat dit beteken",
+    "less": "Wys minder"
   }
 }

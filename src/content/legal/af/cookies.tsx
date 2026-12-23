@@ -71,6 +71,12 @@ export function CookiesAf({
               word wanneer registrasie klaar is. Uitgevee sodra jy aansluit, of ná 24 uur.
             </li>
             <li>
+              Blaaierberging <code>puntr:pending-picks</code>: die uitslae wat jy voor registrasie
+              gekies het (die wedstryd en jou keuse), sodat jy dit kan sluit sodra jy 'n rekening
+              het. Niks word gestuur voordat jy dit sluit nie. Uitgevee wanneer jy dit sluit, by
+              die afskop, of ná 24 uur.
+            </li>
+            <li>
               Blaaierberging <code>puntr:ambassador</code>: as jy 'n Puntr-ambassadeur se skakel
               oopmaak, die kode en 'n verwysing vir daardie besoek, vir hoogstens 30 dae of totdat
               jy 'n rekening skep.

@@ -286,7 +286,8 @@ export async function getPolymarketComparisonForFixture(fixtureId: string): Prom
   const observationByOutcome = new Map(rows(observationData).map((observation) => [
     String(observation["market_outcome_id"]), observation,
   ]));
-  const result: Record<string, { decimalEquivalent: number; impliedProbability: number; bidAskRange: { bid: number; ask: number } } | null> = {
+  type Outcome = { decimalEquivalent: number; impliedProbability: number; bidAskRange: { bid: number; ask: number } } | null;
+  const result: { home: Outcome; draw: Outcome; away: Outcome } = {
     home: null, draw: null, away: null,
   };
   const sourceTimestamps: string[] = [];
@@ -343,4 +344,102 @@ export async function getPolymarketComparisonForFixture(fixtureId: string): Prom
     outcomes: result,
     updatedAt: sourceTimestamps.sort().at(-1) ?? null,
   };
+}
+
+export type FixturePrice = { odds: number; updatedAt: string };
+export type FixturePrices = Partial<Record<"home" | "draw" | "away", FixturePrice>>;
+
+/**
+ * Match-result prices for a short list of fixtures in one pass (quick picks and the homepage hero). Same rights gate
+ * and indicative rules as getPolymarketComparisonForFixture, but each result stands on its own: one stale price does
+ * not hide the other two. Fixtures without a usable price are left out.
+ */
+export async function getMatchResultPrices(
+  fixtureIds: readonly string[],
+): Promise<Record<string, FixturePrices>> {
+  const ids = [...new Set(fixtureIds)].filter((id) => /^[0-9a-f-]{36}$/i.test(id)).slice(0, 20);
+  if (!ids.length || !(await providerEnabled())) return {};
+  const { data: fixtureData, error: fixtureError } = await db
+    .from("fixtures")
+    .select("id,competition")
+    .in("id", ids)
+    .eq("sport", "soccer")
+    .eq("status", "scheduled")
+    .gt("kickoff_at", new Date().toISOString());
+  if (fixtureError) throw new Error("Unable to load fixtures: " + fixtureError.message);
+  const eligible = rows(fixtureData)
+    .filter((f) => isPolymarketCompetitionEligible(String(f["competition"] ?? "")))
+    .map((f) => String(f["id"]));
+  if (!eligible.length) return {};
+
+  const { data: eventData, error: eventError } = await db
+    .from("pfie_market_events")
+    .select("id,fixture_id")
+    .eq("provider_key", "polymarket")
+    .in("fixture_id", eligible)
+    .eq("is_active", true)
+    .eq("is_closed", false)
+    .eq("is_archived", false);
+  if (eventError) throw new Error("Unable to load price events: " + eventError.message);
+  const fixtureOf = new Map(rows(eventData).map((e) => [String(e["id"]), String(e["fixture_id"])]));
+  if (!fixtureOf.size) return {};
+
+  const { data: marketData, error: marketError } = await db
+    .from("pfie_markets")
+    .select("id,event_id,selection_key,status,accepting_orders,enable_order_book")
+    .in("event_id", [...fixtureOf.keys()])
+    .eq("market_type", "match_result")
+    .in("selection_key", ["home", "draw", "away"]);
+  if (marketError) throw new Error("Unable to load price markets: " + marketError.message);
+  const marketById = new Map(rows(marketData).map((m) => [String(m["id"]), m]));
+  if (!marketById.size) return {};
+
+  const { data: outcomeData, error: outcomeError } = await db
+    .from("pfie_market_outcomes")
+    .select("id,market_id")
+    .in("market_id", [...marketById.keys()])
+    .eq("outcome_key", "yes");
+  if (outcomeError) throw new Error("Unable to load price outcomes: " + outcomeError.message);
+  const marketOf = new Map(rows(outcomeData).map((o) => [String(o["id"]), String(o["market_id"])]));
+  if (!marketOf.size) return {};
+
+  const { data: observationData, error: observationError } = await db
+    .from("pfie_latest_market_observations")
+    .select("market_outcome_id,source_timestamp,observed_at,best_bid_price,best_bid_size,best_ask_price,best_ask_size,midpoint_price")
+    .in("market_outcome_id", [...marketOf.keys()]);
+  if (observationError) throw new Error("Unable to load prices: " + observationError.message);
+
+  const out: Record<string, FixturePrices> = {};
+  for (const o of rows(observationData)) {
+    const market = marketById.get(marketOf.get(String(o["market_outcome_id"])) ?? "");
+    const fixtureId = market ? fixtureOf.get(String(market["event_id"])) : undefined;
+    const selection = String(market?.["selection_key"] ?? "");
+    if (!market || !fixtureId || (selection !== "home" && selection !== "draw" && selection !== "away")) continue;
+    const check = evaluateIndicativePolymarketEligibility({
+      marketStatus: market["status"] === "active" ? "active" : "suspended",
+      acceptingOrders: market["accepting_orders"] === true,
+      enableOrderBook: market["enable_order_book"] === true,
+      sourceTimestamp: String(o["source_timestamp"] ?? ""),
+      observedAt: String(o["observed_at"] ?? ""),
+      bestBidPrice: number(o["best_bid_price"]),
+      bestBidSize: number(o["best_bid_size"]),
+      bestAskPrice: number(o["best_ask_price"]),
+      bestAskSize: number(o["best_ask_size"]),
+      midpointPrice: number(o["midpoint_price"]),
+      spread: null,
+      volume24h: null,
+      liquidity: null,
+    });
+    const decimal =
+      check.isEligible && check.selectedPrice !== null
+        ? probabilityToDecimalEquivalent(check.selectedPrice)
+        : null;
+    // Picks accept 1.01 to 50 with two decimals.
+    if (decimal === null || decimal < 1.01 || decimal > 50) continue;
+    (out[fixtureId] ??= {})[selection] = {
+      odds: Math.round(decimal * 100) / 100,
+      updatedAt: String(o["source_timestamp"]),
+    };
+  }
+  return out;
 }
