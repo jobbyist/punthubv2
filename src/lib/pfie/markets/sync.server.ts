@@ -2,6 +2,7 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
 import {
   discoverGammaEvents,
+  fetchMoreMarkets,
   fetchClobOrderBooks,
   matchGammaEventToFixture,
   normaliseOrderBook,
@@ -14,6 +15,9 @@ import { evaluatePolymarketEligibility } from "./eligibility";
 type SyncKind = "discovery" | "orderbook";
 type LooseRow = Record<string, unknown>;
 const db = supabaseAdmin as unknown as import("@supabase/supabase-js").SupabaseClient;
+
+/** Five markets a match (three results, over 2.5, both teams to score). */
+const MAX_EVENTS_PER_RUN = 100;
 
 const TARGETED_SERIES_IDS: Record<string, string> = {
   "Premier League": "10188",
@@ -174,12 +178,23 @@ async function runDiscovery(selected?: readonly string[]): Promise<{ fixtures: n
   let marketCount = 0;
   let outcomeCount = 0;
   const errors: string[] = [];
-  for (const event of events) {
+  const matched = events.flatMap((event) => {
     const match = matchGammaEventToFixture(event, fixtures);
-    if (!match) continue;
-    // Goal-line markets are recognised but not collected: nothing shows them yet and each one adds a price snapshot
-    // every 15 minutes (disk IO).
-    const markets = parseGammaMarkets(event, match.fixture).filter((m) => m.marketType !== "total_goals");
+    return match ? [{ event, match }] : [];
+  });
+  // Over/under 2.5 and both teams to score. A failure here must not cost the match results.
+  const more = await fetchMoreMarkets(matched.flatMap(({ event }) => (event.slug ? [event.slug] : []))).catch(
+    (error: unknown) => {
+      errors.push("goal markets: " + (error instanceof Error ? error.message : "unavailable"));
+      return new Map<string, never>();
+    },
+  );
+  for (const { event, match } of matched) {
+    const extra = event.slug ? more.get(event.slug) : undefined;
+    const markets = [
+      ...parseGammaMarkets(event, match.fixture),
+      ...(extra ? parseGammaMarkets(extra, match.fixture) : []),
+    ].filter((m) => m.marketType !== "total_goals" || m.selectionKey === "over_2_5");
     if (!markets.length) continue;
     const { data, error } = await db.from("pfie_market_events").upsert({
       provider_key: "polymarket",
@@ -221,11 +236,19 @@ async function runOrderbooks(fixtureIds?: readonly string[]): Promise<{ outcomes
     eventIds = asRows(eventRows).map((row) => String(row["id"]));
     if (!eventIds.length) return { outcomes: 0, observations: 0, requests: 0, rejected: 0, errors: [] };
   }
-  let marketQuery = db.from("pfie_markets")
+  if (!eventIds) {
+    // Matches that have not kicked off, soonest first: started ones used to take up places in the list.
+    const { data: open, error: openError } = await db.from("pfie_market_events")
+      .select("id").eq("provider_key", "polymarket")
+      .gt("starts_at", new Date().toISOString())
+      .order("starts_at", { ascending: true }).limit(MAX_EVENTS_PER_RUN);
+    if (openError) throw new Error("Unable to load open Polymarket events: " + openError.message);
+    eventIds = asRows(open).map((row) => String(row["id"]));
+  }
+  const { data: marketData, error: marketError } = await db.from("pfie_markets")
     .select("id,condition_id,status,accepting_orders,enable_order_book,volume_24h,liquidity,event_id")
-    .eq("status", "active").eq("enable_order_book", true);
-  if (eventIds) marketQuery = marketQuery.in("event_id", eventIds);
-  const { data: marketData, error: marketError } = await marketQuery.limit(100);
+    .eq("status", "active").eq("enable_order_book", true)
+    .in("event_id", eventIds).limit(MAX_EVENTS_PER_RUN * 5);
   if (marketError) throw new Error(`Unable to load active Polymarket markets: ${marketError.message}`);
   const markets = asRows(marketData);
   if (!markets.length) {
@@ -242,7 +265,9 @@ async function runOrderbooks(fixtureIds?: readonly string[]): Promise<{ outcomes
     .from("pfie_market_outcomes")
     .select("id,market_id,asset_id,asset_id_kind")
     .in("market_id", marketIds)
-    .limit(200);
+    // The other side of a two-way market is one minus this one, so reading it would only double the work.
+    .eq("outcome_key", "yes")
+    .limit(marketIds.length);
   if (outcomeError) throw new Error(`Unable to load Polymarket outcomes: ${outcomeError.message}`);
   const outcomes = asRows(outcomeData);
   const marketById = new Map(markets.map((row) => [String(row["id"]), row]));
@@ -250,8 +275,8 @@ async function runOrderbooks(fixtureIds?: readonly string[]): Promise<{ outcomes
   let rejected = 0;
   let requests = 0;
   const errors: string[] = [];
-  for (let offset = 0; offset < outcomes.length; offset += 20) {
-    const batch = outcomes.slice(offset, offset + 20);
+  for (let offset = 0; offset < outcomes.length; offset += 50) {
+    const batch = outcomes.slice(offset, offset + 50);
     try {
       const books = await fetchClobOrderBooks(batch.map((outcome) => String(outcome["asset_id"])));
       requests += 1;
