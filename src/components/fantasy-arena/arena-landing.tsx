@@ -1,10 +1,13 @@
-import { Trophy } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, Trophy } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import "./arena.css";
 import { FeatureLogo } from "@/components/feature/feature-logo";
 import { NotifyMeButton } from "@/components/notify-me-button";
 import { RgNotice } from "@/components/rg-notice";
+import { Button } from "@/components/ui/button";
+import { useArenaAccess } from "@/lib/fantasy-access";
 
 const CLUBS = [
   ["soweto-sparks", "Soweto Sparks"],
@@ -33,21 +36,29 @@ const CONTESTS = [
 const h2 = "font-display text-[32px] font-black leading-none tracking-[-0.04em] lg:text-[46px]";
 const shot = "h-auto w-full rounded-[20px] object-cover";
 
-function Cta() {
+const ctaClass = "h-[58px] w-full rounded-2xl px-7 text-base font-bold disabled:opacity-80 sm:w-auto";
+
+/** "Tell me when it opens" for everyone, or the way in for admins and early-access members. */
+function Cta({ open }: { open: boolean }) {
   const { t } = useTranslation("fantasy-arena");
+  if (open)
+    return (
+      <Button asChild size="lg" className={ctaClass}>
+        <Link to="/fantasy-arena/play">
+          {t("enter")} <ArrowRight className="ml-2 size-4" aria-hidden />
+        </Link>
+      </Button>
+    );
   return (
-    <NotifyMeButton
-      feature="fantasy_arena"
-      ctaLabel={t("landing.notify")}
-      doneLabel={t("landing.notified")}
-      className="h-[58px] w-full rounded-2xl px-7 text-base font-bold disabled:opacity-80 sm:w-auto"
-    />
+    <NotifyMeButton feature="fantasy_arena" ctaLabel={t("landing.notify")} doneLabel={t("landing.notified")} className={ctaClass} />
   );
 }
 
 /** The public page. Guests and members without early access never see more of the Arena than this. */
 export function ArenaLanding() {
   const { t } = useTranslation("fantasy-arena");
+  const open = useArenaAccess() === "open";
+  const note = t(open ? "enterNote" : "landing.free");
   return (
     <main className="arena overflow-hidden">
       <div className="mx-auto max-w-[1180px] px-5 pb-10 pt-7 lg:px-10 lg:pt-12">
@@ -65,8 +76,8 @@ export function ArenaLanding() {
               {t("landing.lead")}
             </p>
             <div className="hidden items-center gap-5 lg:flex">
-              <Cta />
-              <span className="text-[15px] text-muted-foreground">{t("landing.free")}</span>
+              <Cta open={open} />
+              <span className="text-[15px] text-muted-foreground">{note}</span>
             </div>
           </div>
           <div className="relative mx-auto h-[250px] w-full max-w-[350px] lg:h-[400px] lg:max-w-[540px]">
@@ -88,8 +99,8 @@ export function ArenaLanding() {
             </div>
           </div>
           <div className="flex flex-col gap-2.5 text-center lg:hidden">
-            <Cta />
-            <span className="text-sm text-muted-foreground">{t("landing.free")}</span>
+            <Cta open={open} />
+            <span className="text-sm text-muted-foreground">{note}</span>
           </div>
         </section>
 

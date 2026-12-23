@@ -1,0 +1,214 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+
+import { arenaRpc } from "@/lib/fantasy-access";
+import { runArenaEngine } from "@/lib/fantasy-engine.functions";
+import type { ArenaEventType, ArenaPosition } from "@/lib/fantasy-rules";
+
+export interface ArenaClub {
+  slug: string;
+  name: string;
+  code: string;
+  color: string;
+  color2: string;
+}
+export interface ArenaPlayer {
+  slug: string;
+  club: string;
+  name: string;
+  position: ArenaPosition;
+  price: number;
+  shirt: number;
+  portrait: string | null;
+  last: number | null;
+  average: number | null;
+}
+export interface ArenaMarket {
+  clubs: ArenaClub[];
+  players: ArenaPlayer[];
+}
+export interface ArenaSquad {
+  players: string[];
+  captain: string;
+}
+export type RoundKind = "league" | "sprint" | "cup";
+export interface RoundBrief {
+  id: string;
+  kind: RoundKind;
+  season: number | null;
+  number: number;
+  locks_at: string;
+  ends_at: string;
+  status: "open" | "locked" | "final";
+  /** Null before kick-off, 90 when the matches are over. */
+  minute: number | null;
+  entered: boolean;
+  entries: number;
+  fixtures: { home: string; away: string }[];
+}
+export interface ArenaHome {
+  needs_engine: boolean;
+  now: string;
+  name: string;
+  squad: ArenaSquad | null;
+  next: RoundBrief | null;
+  live: RoundBrief[];
+  recent: {
+    id: string;
+    kind: RoundKind;
+    number: number;
+    locks_at: string;
+    points: number;
+    rank: number;
+    of: number;
+  }[];
+  sprint: { id: string | null; locks_at: string; entered: boolean; entries: number };
+  season: { number: number; rank: number; points: number; of: number } | null;
+}
+export interface FeedEvent {
+  m: number;
+  t: ArenaEventType;
+  c: string;
+  p: string;
+  v: number;
+}
+export interface RoundFixture {
+  home: string;
+  away: string;
+  home_score: number | null;
+  away_score: number | null;
+  events: FeedEvent[] | null;
+}
+export interface RoundRow {
+  rank: number;
+  name: string;
+  house: string | null;
+  me: boolean;
+  players: string[];
+  captain: string;
+  points: number;
+}
+export interface ArenaRound extends Omit<RoundBrief, "fixtures"> {
+  needs_engine: boolean;
+  now: string;
+  fixtures: RoundFixture[];
+  table: RoundRow[];
+  player_points: Record<string, number>;
+}
+export interface SeasonTable {
+  season: number;
+  latest: number;
+  played: number;
+  rounds: number;
+  table: { rank: number; name: string; me: boolean; played: number; points: number; best: number }[];
+}
+
+/** Reads Arena state, first letting the match engine play anything that is waiting. */
+export async function readArena<T extends { needs_engine: boolean }>(
+  fn: string,
+  args?: Record<string, unknown>,
+): Promise<T> {
+  let state = await arenaRpc<T>(fn, args);
+  for (let i = 0; i < 4 && state.needs_engine; i += 1) {
+    await runArenaEngine();
+    state = await arenaRpc<T>(fn, args);
+  }
+  return state;
+}
+
+let market: Promise<ArenaMarket> | null = null;
+/** Clubs and players. Shared by the Arena pages; `fresh` re-reads the scoring averages. */
+export function fetchMarket(fresh = false): Promise<ArenaMarket> {
+  if (!market || fresh) {
+    market = arenaRpc<ArenaMarket>("fantasy_market");
+    market.catch(() => {
+      market = null;
+    });
+  }
+  return market;
+}
+
+export interface Lookup {
+  clubs: Map<string, ArenaClub>;
+  players: Map<string, ArenaPlayer>;
+}
+export const lookup = (m: ArenaMarket): Lookup => ({
+  clubs: new Map(m.clubs.map((c) => [c.slug, c])),
+  players: new Map(m.players.map((p) => [p.slug, p])),
+});
+
+/** Surname only: "T. Radebe" becomes "Radebe". */
+export const surname = (p: Pick<ArenaPlayer, "name">) => p.name.replace(/^\S+\.\s+/, "");
+
+/** Known problems get their own words; anything else is "try again". */
+export const ARENA_ERRORS = [
+  "squad_size",
+  "squad_keeper",
+  "squad_club",
+  "squad_budget",
+  "squad_captain",
+  "no_squad",
+  "fantasy_no_access",
+] as const;
+export function arenaErrorKey(error: unknown): string {
+  const message = (error as { message?: string } | null)?.message ?? "";
+  return (ARENA_ERRORS as readonly string[]).includes(message) ? `errors.${message}` : "errors.other";
+}
+
+/**
+ * Loads on mount and again every `every(data)` milliseconds while the tab is visible; null stops the timer.
+ * A failed refresh keeps the last good data on screen and says so through `stale`.
+ */
+export function useArena<T>(load: () => Promise<T>, key: string, every?: (data: T) => number | null) {
+  const [state, setState] = useState<{ key: string; data: T | null; failed: boolean }>({
+    key,
+    data: null,
+    failed: false,
+  });
+  const loadRef = useRef(load);
+  const everyRef = useRef(every);
+  loadRef.current = load;
+  everyRef.current = every;
+  const [tick, setTick] = useState(0);
+  const reload = useCallback(() => setTick((n) => n + 1), []);
+
+  useEffect(() => {
+    let live = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const run = async () => {
+      let wait: number | null = null;
+      try {
+        const data = await loadRef.current();
+        if (!live) return;
+        setState({ key, data, failed: false });
+        wait = everyRef.current?.(data) ?? null;
+      } catch (error) {
+        console.error("Arena load failed", error);
+        if (!live) return;
+        setState((s) => ({ key, data: s.key === key ? s.data : null, failed: true }));
+        wait = everyRef.current ? 15_000 : null;
+      }
+      if (wait !== null) timer = setTimeout(next, wait);
+    };
+    const next = () => {
+      if (document.visibilityState === "visible") void run();
+      else document.addEventListener("visibilitychange", next, { once: true });
+    };
+    void run();
+    return () => {
+      live = false;
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", next);
+    };
+  }, [key, tick]);
+
+  const data = state.key === key ? state.data : null;
+  return { data, failed: state.failed && !data, stale: state.failed && Boolean(data), reload };
+}
+
+/** How long to wait before reading a round again: often while it is live, once just after it starts, then never. */
+export function roundRefresh(r: Pick<ArenaRound, "status" | "locks_at" | "now" | "minute">): number | null {
+  if (r.status === "final") return null;
+  if (r.minute !== null) return 6_000;
+  const wait = new Date(r.locks_at).getTime() - new Date(r.now).getTime();
+  return Math.min(Math.max(wait + 1_500, 2_000), 10 * 60_000);
+}

@@ -1,7 +1,8 @@
 {
   "meta": {
     "title": "Fantasy Arena: bou jou vyf | Puntr",
-    "description": "Ses uitgedinkte Suid-Afrikaanse klubs, een vyfmanspan wat jy self bou, en maats om te klop. Gratis om te speel. Vra dat ons jou laat weet wanneer Fantasy Arena oopmaak."
+    "description": "Ses uitgedinkte Suid-Afrikaanse klubs, een vyfmanspan wat jy self bou, en maats om te klop. Gratis om te speel. Vra dat ons jou laat weet wanneer Fantasy Arena oopmaak.",
+    "play": "Speel Fantasy Arena | Puntr"
   },
   "invented": "Alle klubs en spelers is uitgedink. Gratis om te speel.",
   "landing": {
@@ -33,6 +34,214 @@
         "title": "Kyk hoe dit afspeel",
         "body": "Wedstryde speel in die Arena en punte kom regstreeks in."
       }
+    }
+  },
+  "early": "Vroeë toegang",
+  "feedback": "Sê vir ons wat jy dink",
+  "enter": "Maak die Arena oop",
+  "enterNote": "Jy het vroeë toegang.",
+  "tabs": {
+    "label": "Fantasy Arena-bladsye",
+    "home": "Arena",
+    "squad": "My vyf",
+    "table": "Tabel",
+    "how": "Hoe om te speel"
+  },
+  "captain": {
+    "short": "K",
+    "long": "Kaptein"
+  },
+  "position": {
+    "all": "Almal",
+    "GK": "Doelwagter",
+    "DEF": "Verdediger",
+    "MID": "Middelveld",
+    "FWD": "Aanvaller"
+  },
+  "when": {
+    "today": "vandag om {{time}}",
+    "tomorrow": "môre om {{time}}",
+    "day": "{{day}} om {{time}}"
+  },
+  "states": {
+    "loading": "Arena laai",
+    "failedTitle": "Die Arena het nie gelaai nie",
+    "failedBody": "Kyk na jou verbinding en probeer weer. Jou vyf is veilig.",
+    "retry": "Probeer weer",
+    "stale": "Ons kon nie nou verfris nie. Jy sien die laaste opdatering; ons hou aan probeer."
+  },
+  "errors": {
+    "squad_size": "Kies vyf verskillende spelers.",
+    "squad_keeper": "Jy het presies een doelwagter nodig.",
+    "squad_club": "Nie meer as twee spelers van een klub nie.",
+    "squad_budget": "Daardie vyf kos meer as jou begroting.",
+    "squad_captain": "Kies 'n kaptein uit jou vyf.",
+    "no_squad": "Bou eers jou vyf en sluit dan aan.",
+    "fantasy_no_access": "Jy het nie nou toegang tot Fantasy Arena nie.",
+    "other": "Dit het nie gewerk nie. Probeer weer."
+  },
+  "problem": {
+    "size": "Kies vyf spelers: een doelwagter en vier veldspelers.",
+    "keeper": "Jy het een doelwagter nodig.",
+    "club": "Nie meer as twee spelers van een klub nie.",
+    "budget": "Jy is oor jou begroting. Ruil iemand uit.",
+    "captain": "Tik 'n speler om hom kaptein te maak."
+  },
+  "cannot": {
+    "size": "Jou veldspelers is vol",
+    "keeper": "Jy het 'n doelwagter",
+    "club": "Reeds twee van dié klub",
+    "budget": "Nie genoeg begroting nie"
+  },
+  "home": {
+    "start": "Bou jou vyf",
+    "startBody": "Een doelwagter, vier veldspelers. Jou vyf speel elke ronde totdat jy dit verander.",
+    "five": "{{name}} se vyf",
+    "build": "Bou jou vyf",
+    "change": "Verander my vyf",
+    "captainLine": "{{player}} is kaptein en tel dubbel.",
+    "seasonPoints": "seisoenpunte",
+    "next": "Ronde {{number}} is volgende",
+    "locks": "Jou vyf sluit {{when}}. Verander dit so dikwels jy wil tot dan.",
+    "locksNoSquad": "Afskop is {{when}}. Stoor jou vyf voor dan om te speel.",
+    "rank": "Jy is {{rank}} van {{count}} dié seisoen",
+    "seeTable": "Sien die seisoentabel",
+    "watch": "Kyk",
+    "recent": "Jou laaste rondes",
+    "placed": "{{rank}} van {{count}}"
+  },
+  "builder": {
+    "title": "My vyf",
+    "for": "Ronde {{number}} sluit {{when}}",
+    "left": "begroting oor",
+    "outfield": "Veldspeler",
+    "addKeeper": "Voeg 'n doelwagter by",
+    "addOutfield": "Voeg 'n veldspeler by",
+    "makeCaptain": "Maak {{player}} kaptein",
+    "remove": "Verwyder {{player}}",
+    "add": "Voeg {{player}} by",
+    "captainIs": "{{player}} is kaptein. Tel dubbel.",
+    "tapCaptain": "Tik 'n speler om te verander.",
+    "needCaptain": "Tik 'n speler om hom kaptein te maak.",
+    "tapPlus": "Tik 'n plus om te begin, of laat ons jou verras.",
+    "save": "Stoor my vyf",
+    "saving": "Stoor",
+    "isSaved": "Gestoor",
+    "saved": "Jou vyf is gestoor.",
+    "surprise": "Verras my",
+    "leave": "Jy het nie jou vyf gestoor nie. Gaan tog weg?",
+    "pick": "Kies jou spelers",
+    "pickKeeper": "Nog een doelwagter",
+    "positions": "Posisie",
+    "club": "Klub",
+    "allClubs": "Alle klubs",
+    "average": "gemiddeld {{points}}"
+  },
+  "round": {
+    "name": {
+      "league": "Ronde {{number}}",
+      "sprint": "Arena Sprint {{number}}",
+      "cup": "Kasi Knockout Cup"
+    },
+    "live": "Regstreeks, {{minute}}'",
+    "versus": "v",
+    "starts": "Skop af {{when}}",
+    "final": "Klaar",
+    "yourPoints": "punte",
+    "pointsSoFar": "punte tot nou",
+    "lockedUntil": "Spanne is versteek tot die afskop",
+    "lockedUntilBody": "Wanneer dit begin, sien jy elke vyf, die tellings en jou punte soos dit inkom.",
+    "entries_one": "{{count}} lid is in",
+    "entries_other": "{{count}} lede is in",
+    "yourFive": "Jou vyf",
+    "notIn": "Jy het nie dié ronde gespeel nie. Jy kan steeds kyk.",
+    "provisional": "Punte kan verander tot die eindfluitjie.",
+    "table": "Wie is voor",
+    "houseFive": "{{name}} se vyf",
+    "house": "Arena-span",
+    "you": "Jy",
+    "feed": "Wat het gebeur",
+    "onlyMine": "My spelers",
+    "quiet": "Nog niks nie. Gee dit 'n minuut."
+  },
+  "event": {
+    "goal": "Doel deur {{player}}",
+    "assist": "{{player}} berei voor",
+    "own_goal": "Eie doel deur {{player}}",
+    "saves": "Drie reddings deur {{player}}",
+    "yellow": "Geel kaart vir {{player}}",
+    "red": "Rooi kaart vir {{player}}",
+    "off": "{{player}} kom af",
+    "clean_sheet": "{{player}} hou 'n skoon doel"
+  },
+  "sprint": {
+    "title": "The Arena Sprints",
+    "body": "Een vinnige ronde, klaar in vyf minute. Dit gebruik jou vyf.",
+    "next": "Volgende een {{when}}",
+    "entries_one": "{{count}} span in",
+    "entries_other": "{{count}} spanne in",
+    "join": "Sluit by die sprint aan",
+    "joined": "Jy is in. Jou vyf speel wanneer dit afskop.",
+    "in": "Jy is in. Sien die sprint",
+    "quick": "Admin: begin 'n toetssprint oor 2 minute",
+    "quickDone": "'n Sprint skop oor twee minute af. Sluit nou aan."
+  },
+  "table": {
+    "title": "Seisoen {{number}}",
+    "progress": "{{played}} van {{rounds}} rondes gespeel",
+    "rank": "Plek",
+    "squad": "Span",
+    "played": "Gespeel",
+    "best": "Beste",
+    "points": "Punte",
+    "emptyTitle": "Nog geen rondes gespeel nie",
+    "emptyBody": "Die tabel word vol ná die eerste ronde. Stoor jou vyf om daarin te wees.",
+    "note": "Net volle rondes tel hier. Sprints en die beker tel nie."
+  },
+  "how": {
+    "title": "Hoe om te speel",
+    "points": "Hoe jy punte kry",
+    "fairTitle": "Is dit regverdig?",
+    "fair": "Elke wedstryd word deur die Arena se wedstrydenjin gespeel. Beter spelers kry meer dikwels punte, maar enigiets kan gebeur. 'n Wedstryd kom van 'n geheime getal wat vasgestel word wanneer die ronde gemaak word, so jou span, en almal anders s'n, maak geen verskil aan die uitslag nie.",
+    "arenaPoints": "Jy kry Arena Points. Dit is net vir die Arena-tabelle. Dit is nie PuntPoints nie en het geen kontantwaarde nie.",
+    "steps": {
+      "squad": {
+        "title": "Bou jou vyf",
+        "body": "Een doelwagter en vier veldspelers binne 'n begroting van {{budget}}. Nie meer as {{club}} van een klub nie."
+      },
+      "captain": {
+        "title": "Kies jou kaptein",
+        "body": "Jou kaptein se punte tel dubbel, goed of sleg."
+      },
+      "lock": {
+        "title": "Wees betyds",
+        "body": "Daar is elke dag om 19:00 'n ronde. Verander jou vyf so dikwels jy wil tot dan. Daarna speel dit elke ronde totdat jy dit verander."
+      },
+      "watch": {
+        "title": "Kyk hoe dit afspeel",
+        "body": "Al ses klubs speel. 'n Wedstryd duur 15 minute en punte kom in soos dinge gebeur."
+      },
+      "table": {
+        "title": "Klim die tabel",
+        "body": "'n Seisoen is tien rondes. Jou punte van elke ronde tel op."
+      },
+      "sprint": {
+        "title": "Kan jy nie wag nie? Sprint",
+        "body": "Elke uur van 07:00 tot 22:00 is daar 'n vinnige ronde waarby jy kan aansluit. Arena-spanne, wat deur die speletjie bestuur word, vul die plekke."
+      }
+    },
+    "score": {
+      "goal": "Doel",
+      "clean_sheet": "Skoon doel",
+      "start": "Begin die wedstryd",
+      "sixty": "Speel 60 minute",
+      "assist": "Doelhulp",
+      "saves": "Elke drie reddings",
+      "yellow": "Geel kaart",
+      "red": "Rooi kaart",
+      "own_goal": "Eie doel",
+      "captain": "Kaptein",
+      "cleanNote": "'n Skoon doel vereis 60 minute of meer op die veld."
     }
   }
 }

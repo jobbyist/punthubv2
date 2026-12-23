@@ -63,9 +63,9 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ### 24 December 2026: Fantasy Arena early access build (Platform Updates "Fantasy Arena: public landing with notify-me, then the game")
 - [x] Part 1: public landing page at `/fantasy-arena` (approved boards), early-access list and open switch (off) in Admin > Fantasy Arena, enforced in the database (`private.fantasy_can_play`). Migration `20261224010000_fantasy_arena_access.sql` applied. The unused draft set-up screen is removed.
-- [ ] Part 2: soccer clubs, players and fixtures; build your five, captain, lock, live matches and points, standings, how to play.
-- [ ] Part 3: Mini-League tables and head to head, Kasi Knockout Cup, The Arena Sprints.
-- [ ] Part 4: badges, feedback button.
+- [x] Part 2: 6 clubs, 66 players, build your five, captain, daily round at 19:00, hourly Arena Sprints, live matches and points, season table, how to play, feedback button. Migration `20261224020000_fantasy_arena_game.sql` applied. No scheduled job: rounds move forward when somebody opens the Arena.
+- [ ] Part 3: Mini-League tables and head to head, Kasi Knockout Cup.
+- [ ] Part 4: badges.
 - [ ] Opens to everyone only after 250 weekly active predictors (owner, 23 Dec 2026). No announcement until then.
 
 ### 23 December 2026: Product redesign, designs waiting for approval (Platform Updates "Designs for approval" tasks)
@@ -991,7 +991,7 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [x] Sprint 02 — Mini-League participation: PR #800 merged on 20 Dec 2026. Fantasy Arena now links to existing league discovery/create, invite-code joining and captain-owned draft setup entry points; no parallel league system or new live schema was introduced.
 - [x] Sprint 03 — draft setup and room foundation: PR #801 merged 21 Dec 2026; migration `20261220110000_fantasy_arena_draft_setup.sql` applied and verified. Secure server-side setup, snake/salary-cap format selection, member order and pick timing, plus member autopick preferences are live. Live picks and queue editing remain gated on verified player data and sport-specific scoring.
 - [x] Sprint 04 — league rules and roster presets: PR #824 merged 21 Dec 2026; migration `20261221100000_fantasy_arena_rules_scoring.sql` applied and verified. PR #825 corrected the PL/pgSQL delimiter before application. Versioned soccer, rugby and basketball roster presets and captain-only configuration are stored in `fantasy_league_rules` with member-gated reads and server-side season locks. The product model is a fictional sports universe; no third-party player feed is required.
-- [ ] Sprint 05 — fictional universe and simulation foundation: in progress on `feat/fantasy-arena-sprint-05-fictional-universe`. Seeds original fictional clubs, athletes, competitions and fixtures for all three sports; introduces a deterministic, versioned match simulator and an authenticated player search RPC. Matchday scoring and live draft picks follow in Sprint 06.
+- [x] Sprint 05 — replaced on 24 Dec 2026 by `20261224020000_fantasy_arena_game.sql` (the owner's clubs and players). Earlier note: in progress on `feat/fantasy-arena-sprint-05-fictional-universe`. Seeds original fictional clubs, athletes, competitions and fixtures for all three sports; introduces a deterministic, versioned match simulator and an authenticated player search RPC. Matchday scoring and live draft picks follow in Sprint 06.
 - [ ] Phase 0 remains a release gate: free-to-play legal opinion, data/name/image rights and Yahoo written permission [attorney review]. Yahoo integration remains optional, read-only and disabled until written approval.
 - [ ] Each PR must include a Vercel preview for owner review. Do not merge to production until that PR is approved.
 

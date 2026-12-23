@@ -3382,6 +3382,37 @@ export type Database = {
           },
         ]
       }
+      fantasy_clubs: {
+        Row: {
+          city: string
+          color: string
+          color_2: string
+          name: string
+          short_code: string
+          slug: string
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          city: string
+          color: string
+          color_2: string
+          name: string
+          short_code: string
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          city?: string
+          color?: string
+          color_2?: string
+          name?: string
+          short_code?: string
+          slug?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
       fantasy_draft_members: {
         Row: {
           autopick_enabled: boolean
@@ -3480,6 +3511,120 @@ export type Database = {
           },
         ]
       }
+      fantasy_entries: {
+        Row: {
+          captain: string
+          created_at: string
+          house: string | null
+          id: string
+          players: string[]
+          points: number | null
+          rank: number | null
+          round_id: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          captain: string
+          created_at?: string
+          house?: string | null
+          id?: string
+          players: string[]
+          points?: number | null
+          rank?: number | null
+          round_id: string
+          user_id?: string | null
+        }
+        Update: {
+          captain?: string
+          created_at?: string
+          house?: string | null
+          id?: string
+          players?: string[]
+          points?: number | null
+          rank?: number | null
+          round_id?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_entries_round_id_fkey"
+            columns: ["round_id"]
+            isOneToOne: false
+            referencedRelation: "fantasy_rounds"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fantasy_entries_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fantasy_fixtures: {
+        Row: {
+          away: string
+          away_score: number | null
+          engine: string | null
+          events: Json | null
+          home: string
+          home_score: number | null
+          id: string
+          round_id: string
+          seed: string
+          simulated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          away: string
+          away_score?: number | null
+          engine?: string | null
+          events?: Json | null
+          home: string
+          home_score?: number | null
+          id?: string
+          round_id: string
+          seed?: string
+          simulated_at?: string | null
+        }
+        Update: {
+          away?: string
+          away_score?: number | null
+          engine?: string | null
+          events?: Json | null
+          home?: string
+          home_score?: number | null
+          id?: string
+          round_id?: string
+          seed?: string
+          simulated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_fixtures_away_fkey"
+            columns: ["away"]
+            isOneToOne: false
+            referencedRelation: "fantasy_clubs"
+            referencedColumns: ["slug"]
+          },
+          {
+            foreignKeyName: "fantasy_fixtures_home_fkey"
+            columns: ["home"]
+            isOneToOne: false
+            referencedRelation: "fantasy_clubs"
+            referencedColumns: ["slug"]
+          },
+          {
+            foreignKeyName: "fantasy_fixtures_round_id_fkey"
+            columns: ["round_id"]
+            isOneToOne: false
+            referencedRelation: "fantasy_rounds"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       fantasy_league_rules: {
         Row: {
           created_at: string
@@ -3535,6 +3680,121 @@ export type Database = {
             columns: ["league_id"]
             isOneToOne: true
             referencedRelation: "leagues"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fantasy_players: {
+        Row: {
+          active: boolean
+          club: string
+          name: string
+          portrait: string | null
+          position: string
+          price: number
+          rating: number
+          shirt: number
+          slug: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          club: string
+          name: string
+          portrait?: string | null
+          position: string
+          price: number
+          rating: number
+          shirt: number
+          slug: string
+        }
+        Update: {
+          active?: boolean
+          club?: string
+          name?: string
+          portrait?: string | null
+          position?: string
+          price?: number
+          rating?: number
+          shirt?: number
+          slug?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_players_club_fkey"
+            columns: ["club"]
+            isOneToOne: false
+            referencedRelation: "fantasy_clubs"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
+      fantasy_rounds: {
+        Row: {
+          created_at: string
+          final_at: string | null
+          id: string
+          kind: string
+          locks_at: string
+          match_seconds: number
+          number: number
+          player_points: Json | null
+          season: number | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          final_at?: string | null
+          id?: string
+          kind: string
+          locks_at: string
+          match_seconds: number
+          number: number
+          player_points?: Json | null
+          season?: number | null
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          final_at?: string | null
+          id?: string
+          kind?: string
+          locks_at?: string
+          match_seconds?: number
+          number?: number
+          player_points?: Json | null
+          season?: number | null
+          status?: string
+        }
+        Relationships: []
+      }
+      fantasy_squads: {
+        Row: {
+          captain: string
+          players: string[]
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          captain: string
+          players: string[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          captain?: string
+          players?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_squads_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -9266,6 +9526,7 @@ export type Database = {
           line: number | null
           market: string
           odds: number
+          odds_source: string | null
           odds_unverified: boolean
           prev_hash: string
           reasoning: string | null
@@ -9284,6 +9545,7 @@ export type Database = {
           line?: number | null
           market: string
           odds: number
+          odds_source?: string | null
           odds_unverified?: boolean
           prev_hash: string
           reasoning?: string | null
@@ -9301,6 +9563,7 @@ export type Database = {
           line?: number | null
           market?: string
           odds?: number
+          odds_source?: string | null
           odds_unverified?: boolean
           prev_hash?: string
           reasoning?: string | null
@@ -14458,6 +14721,7 @@ export type Database = {
           line: number | null
           market: string
           odds: number
+          odds_source: string | null
           odds_unverified: boolean
           prev_hash: string
           reasoning: string | null
@@ -14617,12 +14881,39 @@ export type Database = {
         Args: { p_username: string }
         Returns: undefined
       }
+      fantasy_admin_quick_sprint: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       fantasy_admin_remove_member: {
         Args: { p_user: string }
         Returns: undefined
       }
       fantasy_admin_set_open: { Args: { p_open: boolean }; Returns: undefined }
+      fantasy_engine_pending: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      fantasy_engine_store: {
+        Args: {
+          p_away: number
+          p_engine: string
+          p_events: Json
+          p_fixture: string
+          p_home: number
+        }
+        Returns: undefined
+      }
+      fantasy_home: { Args: Record<PropertyKey, never>; Returns: Json }
+      fantasy_join_sprint: { Args: Record<PropertyKey, never>; Returns: string }
+      fantasy_market: { Args: Record<PropertyKey, never>; Returns: Json }
       fantasy_my_access: { Args: Record<PropertyKey, never>; Returns: Json }
+      fantasy_round: { Args: { p_round: string }; Returns: Json }
+      fantasy_save_squad: {
+        Args: { p_captain: string; p_players: string[] }
+        Returns: undefined
+      }
+      fantasy_season_table: { Args: { p_season?: number }; Returns: Json }
       festive_campaign_public: {
         Args: Record<PropertyKey, never>
         Returns: {

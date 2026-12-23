@@ -1,0 +1,77 @@
+import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
+import { Trophy } from "lucide-react";
+import { useTranslation } from "react-i18next";
+
+import "@/components/fantasy-arena/arena.css";
+import { ArenaLanding } from "@/components/fantasy-arena/arena-landing";
+import { ArenaLoading } from "@/components/fantasy-arena/arena-parts";
+import { FeatureLogo } from "@/components/feature/feature-logo";
+import { RgNotice } from "@/components/rg-notice";
+import { useArenaAccess } from "@/lib/fantasy-access";
+import { headT } from "@/lib/i18n/head";
+
+export const Route = createFileRoute("/fantasy-arena/play")({
+  head: ({ match }) => {
+    const t = headT(match.context.locale, "fantasy-arena");
+    return {
+      meta: [{ title: t("meta.play") }, { name: "robots", content: "noindex, nofollow" }],
+    };
+  },
+  component: ArenaFrame,
+});
+
+const TABS = [
+  { key: "home", to: "/fantasy-arena/play" },
+  { key: "squad", to: "/fantasy-arena/play/squad" },
+  { key: "table", to: "/fantasy-arena/play/table" },
+  { key: "how", to: "/fantasy-arena/play/how" },
+] as const;
+
+/** Everything inside the Arena. Anyone without access gets the landing page here too, and the database refuses them. */
+function ArenaFrame() {
+  const { t } = useTranslation("fantasy-arena");
+  const access = useArenaAccess();
+  if (access === "guest" || access === "closed") return <ArenaLanding />;
+  return (
+    <main className="arena min-h-[80vh]">
+      <div className="mx-auto max-w-[1080px] space-y-5 px-4 pb-10 pt-5 sm:px-6 lg:pt-8">
+        <header className="flex flex-wrap items-center justify-between gap-3">
+          <Link to="/fantasy-arena/play" className="rounded-xl">
+            <FeatureLogo Icon={Trophy} lead="Fantasy " accent="Arena" onInk />
+          </Link>
+          <span className="rounded-full border border-input px-3 py-1 text-xs font-semibold text-muted-foreground">
+            {t("early")}
+          </span>
+        </header>
+        <nav aria-label={t("tabs.label")} className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
+          <ul className="flex w-max gap-2">
+            {TABS.map(({ key, to }) => (
+              <li key={key}>
+                <Link
+                  to={to}
+                  activeOptions={{ exact: key === "home" }}
+                  className="inline-flex min-h-11 items-center rounded-full bg-muted px-4 text-sm font-semibold text-white transition-colors hover:bg-[#24352A]"
+                  activeProps={{ className: "!bg-primary !text-primary-foreground" }}
+                >
+                  {t(`tabs.${key}`)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        {access === "loading" ? <ArenaLoading /> : <Outlet />}
+        <footer className="space-y-2 pt-4 text-center">
+          <Link
+            to="/feedback"
+            search={{ page: "Fantasy Arena" }}
+            className="inline-flex min-h-11 items-center rounded-2xl border border-input px-4 text-sm font-semibold hover:bg-muted"
+          >
+            {t("feedback")}
+          </Link>
+          <p className="text-xs text-muted-foreground">{t("invented")}</p>
+          <RgNotice variant="compact" />
+        </footer>
+      </div>
+    </main>
+  );
+}

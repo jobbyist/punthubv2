@@ -1,3 +1,10 @@
+## 24 December 2026: Fantasy Arena game for early access (Terms and Privacy 2026-12-24-fantasy-arena) `[attorney review]`
+
+- **What changed (owner request, 23 Dec 2026):** admins and invited members can play Fantasy Arena: a squad of five invented players within a virtual budget, a captain who counts double, one simulated round a day and optional hourly sprints. Arena Points rank squads and do nothing else. No PuntPoints are awarded. Squads run by the game are marked "Arena squad".
+- **Data:** new tables `fantasy_squads` and `fantasy_entries` (member, five players, captain, points, place) and game tables without personal data (`fantasy_clubs`, `fantasy_players`, `fantasy_rounds`, `fantasy_fixtures`). Members cannot read the tables directly. Deleting an account removes the squad, access and rounds not yet started; played rounds stay as "Deleted user". The data export includes Fantasy Arena. Migration `20261224020000_fantasy_arena_game.sql`.
+- **Pages:** `/terms` section 4 (new Fantasy Arena paragraph) and `/privacy` row "Fantasy Arena" (EN and AF); `notice_versions` rows terms and privacy `2026-12-24-fantasy-arena`. `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** (1) that a free simulated game with no prize needs no licence; (2) changing rules or resetting results during testing; (3) display name, squad, points and place shown to other players; (4) keeping nameless played rounds after deletion; (5) Afrikaans.
+
 ## 24 December 2026: Fantasy Arena public page and early access list (Privacy 2026-12-24-fantasy-early-access) `[attorney review]`
 
 - **What changed (owner request, 23 Dec 2026):** `/fantasy-arena` is a public page about a coming free game with invented clubs and players, with the existing "tell me when it opens" button. Admins can give chosen members early access by username. The unused draft set-up screen is removed.
