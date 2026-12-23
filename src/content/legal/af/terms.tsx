@@ -24,7 +24,8 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 24 Desember 2026 (weergawe 2026-12-24-puntr-odds).
+            <strong>Laas bygewerk:</strong> 24 Desember 2026 (weergawes 2026-12-24-puntr-odds
+            en 2026-12-24-fantasy-arena).
             Bepalings buite hierdie markdatabekendmaking wag nog op hersiening deur 'n prokureur.
           </p>
 
@@ -175,6 +176,18 @@ export function TermsAf() {
               en sommige is as &quot;pryse ongeverifieer&quot; gemerk. Moenie 'n strokie oplaai wat
               verander is nie: ons kan die voorspelling van ranglyste verwyder en ingevolge afdeling
               11 optree [attorney review].
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              <strong>Fantasy Arena (vroeë toegang vanaf 24 Desember 2026):</strong> &apos;n gratis
+              speletjie met uitgedinkte klubs en spelers, vir eers oop vir mense wat ons nooi. Daar
+              is geen toegangsgeld, inset, kontant of prys nie, en niks waarvoor jy op Puntr betaal,
+              gee &apos;n voordeel nie. Wedstryde word deur Puntr se eie sagteware gesimuleer en is
+              nie werklike gebeure nie. Die begroting is &apos;n spelgetal, nie geld nie. Arena
+              Points rangskik net spanne binne Fantasy Arena: dit is nie PuntPoints nie, het geen
+              kontantwaarde nie en kan nie omgeruil word nie. Plekke kan gevul word deur spanne wat
+              die speletjie self bestuur, altyd gemerk as &quot;Arena-span&quot;. Terwyl ons dit
+              toets, kan ons die reëls verander, uitslae regstel of terugstel, of dit sluit
+              [attorney review].
             </p>
           </section>
 

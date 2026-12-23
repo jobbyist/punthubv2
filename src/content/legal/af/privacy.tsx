@@ -99,10 +99,10 @@ const PURPOSES: [string, string, string, string][] = [
     "Terwyl die liga bestaan; die uitnodigingskode op jou toestel word uitgevee sodra jy aansluit of ná 24 uur [attorney review]",
   ],
   [
-    "Vroeë toegang tot Fantasy Arena (vanaf 24 Desember 2026)",
-    "As ons jou nooi om Fantasy Arena te probeer voordat dit oopmaak: dat jy vroeë toegang het, wie in ons span jou bygevoeg het en wanneer. Net jy en Puntr-admins kan dit sien",
-    "Regmatige belang (om 'n funksie te toets saam met lede wat instem om dit te probeer)",
-    "Totdat jou vroeë toegang eindig of jy jou rekening skrap [attorney review]",
+    "Fantasy Arena (vroeë toegang vanaf 24 Desember 2026)",
+    "Of jy vroeë toegang het, wie in ons span jou bygevoeg het en wanneer (net jy en Puntr-admins kan dit sien). Jou span van vyf uitgedinkte spelers, jou kaptein, die rondes en sprints wat jy speel, en jou Arena Points en plek. Ander mense wat Fantasy Arena speel, sien jou vertoonnaam, span, punte en plek sodra 'n ronde afgeskop het; tot dan is jou span vir hulle versteek",
+    "Kontrak (om die speletjie te verskaf wat jy kies om te speel); regmatige belang vir die lys van vroeë toegang",
+    "Terwyl jou rekening oop is. By skrapping word jou span en toegang geskrap en rondes wat reeds gespeel is, bly sonder jou naam in die tabelle. Fantasy Arena-data is in jou data-uitvoer [attorney review]",
   ],
   [
     "Openbare ligas, soos die PSL-Seisoenliga (vanaf 19 Desember 2026)",
@@ -310,7 +310,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 24 Desember 2026 (weergawe 2026-12-24-puntr-odds). Konsep
+          <strong>Laas bygewerk:</strong> 24 Desember 2026 (weergawes 2026-12-24-puntr-odds en 2026-12-24-fantasy-arena). Konsep
           wat op hersiening deur 'n prokureur wag.
         </p>
 

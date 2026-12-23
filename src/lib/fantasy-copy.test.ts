@@ -1,0 +1,36 @@
+/** Fantasy Arena builds some keys from lists. Every entry needs words in English and Afrikaans. */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+
+import { ARENA_ERRORS } from "./fantasy-arena";
+import { ARENA_POSITIONS, FEED_EVENTS } from "./fantasy-rules";
+import { flattenStrings } from "./translations";
+
+const read = (locale: string) =>
+  flattenStrings(JSON.parse(readFileSync(join(import.meta.dirname, "..", "locales", locale, "fantasy-arena.json"), "utf8")));
+const PROBLEMS = ["size", "keeper", "club", "budget", "captain"];
+const KEYS = [
+  ...ARENA_ERRORS.map((k) => `errors.${k}`),
+  "errors.other",
+  ...["all", ...ARENA_POSITIONS].map((k) => `position.${k}`),
+  ...FEED_EVENTS.map((k) => `event.${k}`),
+  ...PROBLEMS.map((k) => `problem.${k}`),
+  ...PROBLEMS.filter((k) => k !== "captain").map((k) => `cannot.${k}`),
+  ...["league", "sprint", "cup"].map((k) => `round.name.${k}`),
+  ...["home", "squad", "table", "how"].map((k) => `tabs.${k}`),
+  ...["squad", "captain", "lock", "watch", "table", "sprint"].flatMap((k) => [`how.steps.${k}.title`, `how.steps.${k}.body`]),
+  ...["goal", "clean_sheet", "start", "sixty", "assist", "saves", "yellow", "red", "own_goal", "captain"].map((k) => `how.score.${k}`),
+];
+
+describe("Fantasy Arena copy", () => {
+  const en = read("en-ZA");
+  const af = read("af");
+  it("has words for every listed key in both languages", () => {
+    expect(KEYS.filter((k) => !en[k])).toEqual([]);
+    expect(KEYS.filter((k) => !af[k])).toEqual([]);
+  });
+  it("has the same keys in both languages", () => {
+    expect(Object.keys(af).sort()).toEqual(Object.keys(en).sort());
+  });
+});

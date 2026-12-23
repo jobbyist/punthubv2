@@ -35,7 +35,8 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 24 December 2026 (version 2026-12-24-puntr-odds). Draft
+            <strong>Last Updated:</strong> 24 December 2026 (versions 2026-12-24-puntr-odds and
+            2026-12-24-fantasy-arena). Draft
             pending attorney review for provisions outside this market-data disclosure.
           </p>
 
@@ -174,6 +175,16 @@ function Terms() {
               change keep the odds the member entered, and some of them are marked &quot;odds
               unverified&quot;. Do not upload a slip that has been altered: we may remove the
               prediction from rankings and act under section 11 [attorney review].
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              <strong>Fantasy Arena (early access from 24 December 2026):</strong> a free game with
+              invented clubs and players, open for now to people we invite. There is no entry fee,
+              stake, cash or prize, and nothing you pay for on Puntr gives an advantage. Matches are
+              simulated by Puntr&apos;s own software and are not real events. The budget is a game
+              number, not money. Arena Points only rank squads inside Fantasy Arena: they are not
+              PuntPoints, have no cash value and cannot be exchanged. Places may be filled by squads
+              the game runs itself, always marked &quot;Arena squad&quot;. While we test it we may
+              change the rules, correct or reset results, or close it [attorney review].
             </p>
           </section>
 

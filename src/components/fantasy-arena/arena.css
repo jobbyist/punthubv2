@@ -1,31 +1,14 @@
 /*
- * Fantasy Arena surface (owner-approved boards 11 to 13, docs/design/new-look/Fantasy*.dc.html).
- * The Arena is a dark world of its own, so it re-points the shared tokens inside .arena and shared parts
- * (RgNotice, buttons, inputs) follow without knowing about it.
+ * Fantasy Arena on the shared dark stage (owner-approved boards 11 to 13, docs/design/new-look/Fantasy*.dc.html).
+ * Always used as "stage arena": the stage sets the colours; this keeps the boards' green-black page, the
+ * near-black panel the owner's crests are drawn on, the captain's gold and the Arena's own motion.
  */
 .arena {
-  --arena-panel: #0e0e0e;
-  --arena-raised: #1a271f;
   --arena-gold: #ffd54a;
   --background: #101a14;
-  --foreground: #ffffff;
   --card: #0e0e0e;
-  --card-foreground: #ffffff;
   --muted: #1a271f;
-  --muted-foreground: #c4cec6;
-  --border: #2c3b32;
-  --input: #55705f;
-  --primary: #4ade80;
-  --primary-foreground: #06240f;
-  --accent: #1a271f;
-  --accent-foreground: #ffffff;
-  --ring: #4ade80;
-  background: var(--background);
-  color: var(--foreground);
-}
-.arena :is(a, button, input, select):focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
+  background-color: var(--background);
 }
 @keyframes arena-in {
   from {
