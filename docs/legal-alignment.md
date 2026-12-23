@@ -38,7 +38,7 @@ legal pages in the same PR. The owner and counsel approve afterwards, so each ch
 ## Browser storage in use (keep `/cookies` in step)
 
 - Cookies: `puntr_consent` (180 days), `puntr_lang` (1 year).
-- localStorage: Supabase session (`sb-…-auth-token`), `puntr:ref`, `puntr:security-prompt` (3-day snooze).
+- localStorage: Supabase session (`sb-…-auth-token`), `puntr:ref`, `puntr:pending-picks` (24 hours or kick-off), `puntr:security-prompt` (3-day snooze).
 - sessionStorage: `puntr:claim:<user id>`.
 - Optional, behind consent: analytics events and affiliate click tracking.
 

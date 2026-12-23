@@ -250,7 +250,7 @@ function classifyMarket(
   // PFIE Match Card consumes full-time 1X2 prices only; half-time markets are a different event.
   if (/\b(half[ -]?time|first half|1st half)\b/i.test(question)) return null;
   if (/both teams to score|both teams score|btts/.test(q)) return { marketType: "both_teams_to_score", selectionKey: "btts" };
-  const total = question.toLowerCase().match(/\b(over|under)\s*(\\d+(?:\.\\d+)?)/);
+  const total = question.toLowerCase().match(/\b(over|under)\s*(\d+(?:\.\d+)?)/);
   if (total) return { marketType: "total_goals", selectionKey: `${total[1]}_${total[2]!.replace(".", "_")}` };
   if (/\b(draw|tie)\b/.test(q)) return { marketType: "match_result", selectionKey: "draw" };
   const homeTerms = fixtureTeamTerms(event, fixture.home);
@@ -271,8 +271,10 @@ export function parseGammaMarkets(
     const hasV2Ids = raw["positionIds"] !== undefined || raw["position_ids"] !== undefined;
     // Some CTF/v1 Gamma records omit version. Infer only when one ID family is present;
     // if both families exist, require the explicit version to avoid choosing the wrong asset IDs.
+    // A version that is present but not one we support is rejected, never guessed.
+    const versionMissing = raw["version"] === undefined || raw["version"] === null;
     const version = declaredVersion ?? (
-      hasV1Ids && !hasV2Ids ? "v1" : hasV2Ids && !hasV1Ids ? "v2" : null
+      !versionMissing ? null : hasV1Ids && !hasV2Ids ? "v1" : hasV2Ids && !hasV1Ids ? "v2" : null
     );
     const providerMarketId = text(raw["id"]);
     const conditionId = text(raw["conditionId"]) ?? text(raw["condition_id"]);

@@ -126,6 +126,12 @@ function Cookies() {
               finishes. Cleared once you join, or after 24 hours.
             </li>
             <li>
+              Browser storage <code>puntr:pending-picks</code>: the match results you tapped before
+              signing up (the match and your choice), so you can lock them once you have an account.
+              Nothing is sent until you lock them. Cleared when you do, at kick-off, or after 24
+              hours.
+            </li>
+            <li>
               Browser storage <code>puntr:ambassador</code>: if you open a Puntr ambassador&apos;s
               link, the code and a reference for that visit, for up to 30 days or until you create
               an account.

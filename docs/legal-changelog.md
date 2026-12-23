@@ -1,3 +1,10 @@
+## 23 December 2026: Pick before you join, picks kept through sign-up, and a compact privacy bar (Privacy choices 2026-12-23-pick-first) `[attorney review]`
+
+- **What changed (owner approved the designs, 23 Dec 2026):** (1) a visitor can tap a match result on the homepage or in Matchday Hub before signing up; the pick waits on their device and is offered for locking in the last sign-up step. (2) The first-visit privacy bar now opens with one sentence ("Analytics, affiliate tracking and PFIE learning stay off unless you accept") and shows the full notice behind "What this means". The full notice text, the three separate purposes, the equal Reject and Accept buttons and the "off until you accept" default are unchanged. The owner reported that legal counsel approves the shorter wording (23 Dec 2026).
+- **Data:** new browser storage `puntr:pending-picks` (match, chosen result, team and competition names, kick-off time), at most 10 picks, cleared when locked, at kick-off or after 24 hours. Nothing is sent to Puntr until the member locks the pick with the existing `create_prediction` call. No new tracker, cookie, processor or table.
+- **Pages:** `/cookies` lists the new storage (English and Afrikaans); `notice_versions` row tracking `2026-12-23-pick-first` (migration `20261223200000_tracking_notice_pick_first.sql`). `CONSENT_NOTICE_VERSION` is unchanged because the purposes and the full notice are unchanged, so nobody is asked again. `/terms`, `/privacy`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** treating `puntr:pending-picks` as strictly necessary storage (the visitor asked for the pick to be kept), so it is not behind consent.
+
 ## 20 December 2026: Multi-source PUNTR MODEL and PFIE match intelligence
 
 - **What changed:** the Match Card model now combines PFIE verified results and standings with public, source-cited football information from shared PUNT AI Match Write-ups and PuntPicks research. It can also use eligible Polymarket 1X2 market signals and aggregated public member 1X2 picks.

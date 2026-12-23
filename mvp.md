@@ -1,6 +1,6 @@
 # Puntr MVP — Launch Scope & Change Log
 
-Last updated: 19 December 2026
+Last updated: 23 December 2026
 
 ## Pre-launch release priorities
 
@@ -51,6 +51,16 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - Do not increase provider budgets or daily quotas without a separate, evidence-based approval.
 
 ## Change log
+
+### 23 December 2026: UX upgrades, batch 1: pick first (Platform Updates "UX upgrades")
+
+Owner approved six designs on 23 Dec 2026; 1, 2 and 4 are built first.
+- [x] 1. Pick before you join: signed-out visitors tap a result in the homepage hero (`src/components/home/hero-pick.tsx`); the privacy bar is compact, with the full notice behind "What this means"; one fixed headline (the A/B copy test is retired). The member homepage quick pick now reads published market prices; before, it stayed disabled.
+- [x] 2. Sign-up that keeps the pick: picks tapped before joining wait on the device (`puntr:pending-picks`, `src/lib/quick-picks.ts`) and are locked in the last step (`pick-step.tsx`). That path has 4 steps (email, confirm, profile, lock pick); other sign-ups are unchanged.
+- [x] 4. Quick picks in Matchday Hub (`src/components/picks/quick-picks.tsx`): one tap per match, a review sheet with odds and confidence, and a weekly goal of three picks. A published market price is used as is; the member types odds only where there is no price. Confidence starts at 3 and is always editable.
+- [x] Fixed on the way: Polymarket over/under parsing, three type errors, four lint errors and three failing tests already on `main`.
+- [ ] 3. Mini-League invite with an open spot, 5. member home "your week", 6. results are in: planned, batch 2.
+- [ ] Release pop-up, Newsroom article and email: waiting for the owner's approval of the email.
 
 ### 18 December 2026: Job 7, PSL coverage enhancement (Platform Updates sort 1170)
 

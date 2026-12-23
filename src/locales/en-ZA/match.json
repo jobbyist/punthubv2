@@ -200,5 +200,42 @@
     "title": "Not played",
     "picksVoid": "Picks on this match are void.",
     "sources": "Sources"
+  },
+  "quick": {
+    "title": "Quick picks",
+    "sub": "One tap per match. Check them, then lock.",
+    "all": "All fixtures",
+    "days": "Choose a day",
+    "insight": "Form and analysis",
+    "locked": "{{pick}} is locked for {{match}}",
+    "ready_one": "{{count}} pick ready",
+    "ready_other": "{{count}} picks ready",
+    "weekLeft_one": "{{count}} more for your weekly three",
+    "weekLeft_other": "{{count}} more for your weekly three",
+    "weekDone": "That's your three for the week",
+    "save_one": "Save my pick",
+    "save_other": "Save {{count}} picks",
+    "done_one": "Pick locked. It is on your public record.",
+    "done_other": "{{count}} picks locked. They are on your public record.",
+    "ticket": {
+      "title_one": "Your pick",
+      "title_other": "Your picks"
+    },
+    "review": {
+      "open_one": "Review",
+      "open_other": "Review {{count}}",
+      "title_one": "Check your pick",
+      "title_other": "Check your picks",
+      "body": "Check the odds, set your confidence, then lock.",
+      "odds": "Odds",
+      "confidence": "Confidence, 1 to 5",
+      "confidenceOf": "Confidence {{n}} of 5",
+      "remove": "Remove {{match}}",
+      "oddsMarket": "Polymarket pre-match price, updated {{day}} at {{time}}.",
+      "oddsBook": "Bookmaker reference, updated {{day}} at {{time}}.",
+      "oddsManual": "No price for this pick yet. Enter decimal odds from 1.01 to 50.",
+      "lock_one": "Lock my pick",
+      "lock_other": "Lock my {{count}} picks"
+    }
   }
 }

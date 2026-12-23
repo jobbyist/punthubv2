@@ -177,7 +177,9 @@ async function runDiscovery(selected?: readonly string[]): Promise<{ fixtures: n
   for (const event of events) {
     const match = matchGammaEventToFixture(event, fixtures);
     if (!match) continue;
-    const markets = parseGammaMarkets(event, match.fixture);
+    // Goal-line markets are recognised but not collected: nothing shows them yet and each one adds a price snapshot
+    // every 15 minutes (disk IO).
+    const markets = parseGammaMarkets(event, match.fixture).filter((m) => m.marketType !== "total_goals");
     if (!markets.length) continue;
     const { data, error } = await db.from("pfie_market_events").upsert({
       provider_key: "polymarket",

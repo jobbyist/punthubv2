@@ -121,7 +121,7 @@ export const getMatchModel = createServerFn({ method: "GET" })
           ? modelFeatures["headToHead"] as MatchModelV2["features"]["headToHead"]
           : { played: 0, homeWins: 0, draws: 0, awayWins: 0 },
         consensus: record(modelFeatures["consensus"])
-          ? modelFeatures["consensus"] as MatchModelV2["features"]["consensus"]
+          ? modelFeatures["consensus"] as unknown as MatchModelV2["features"]["consensus"]
           : null,
         puntPicks: record(modelFeatures["puntPicks"])
           ? modelFeatures["puntPicks"] as unknown as MatchModelV2["features"]["puntPicks"]

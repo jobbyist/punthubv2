@@ -59,15 +59,20 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [shared, setShared] = useState<string | null>(null);
-  const [polymarketComparison, setPolymarketComparison] = useState<PolymarketComparison | null>(null);
-  const [polymarketLoading, setPolymarketLoading] = useState(fixture.sport === "soccer" && fixture.status === "scheduled");
+  const [polymarketComparison, setPolymarketComparison] = useState<PolymarketComparison | null>(
+    null,
+  );
+  const [polymarketLoading, setPolymarketLoading] = useState(
+    fixture.sport === "soccer" && fixture.status === "scheduled",
+  );
 
   // Bookmaker reference price (pre-match, 18+ members not on a break only; the database enforces both).
   // Polymarket is the default for supported 1X2 selections; bookmaker/member-entered prices remain fallback references.
   const quotes = useReferenceOdds(fixture.id, Boolean(user));
   const reference = selection ? (quotes[`${market}:${selection}`] ?? null) : null;
   const polymarketQuote =
-    market === "1X2" && selection &&
+    market === "1X2" &&
+    selection &&
     (polymarketComparison?.status === "available" || polymarketComparison?.status === "indicative")
       ? polymarketComparison.outcomes[selection as "home" | "draw" | "away"]
       : null;
@@ -102,7 +107,9 @@ export function PickForm({ fixture, onPosted }: { fixture: FixtureRow; onPosted:
       .finally(() => {
         if (active) setPolymarketLoading(false);
       });
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [fixture.id, fixture.sport, fixture.status]);
 
   useEffect(() => {
