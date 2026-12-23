@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Match room, live</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
+<style>
+body{margin:0}
+a{color:#00702F}a:hover{color:#005A25}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid #16A34A;outline-offset:2px}
+@keyframes grow{from{transform:scaleX(0)}}@keyframes beat{50%{opacity:.3}}@keyframes pop{from{transform:scale(.6)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 1040px; box-sizing: border-box; background: #0C100D; color: #ffffff; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<header style="background: #14301F; padding: 18px 20px 24px; display: flex; flex-direction: column; gap: 18px; position: relative; overflow: hidden">
+<svg aria-hidden="true" viewBox="0 0 390 260" style="position: absolute; inset: 0; width: 100%; height: 100%" fill="none" stroke="#2E6B45" stroke-width="2"><circle cx="195" cy="150" r="70"></circle><path d="M195 0v80M195 220v40"></path></svg>
+<div style="position: relative; display: flex; justify-content: space-between; align-items: center; font-size: 14px"><a href="MatchCards.dc.html" style="color: #ffffff; text-decoration: none; min-height: 44px; display: flex; align-items: center; font-weight: 600">Back</a><span style="display: flex; align-items: center; gap: 8px; font-weight: 700"><span style="width: 9px; height: 9px; border-radius: 5px; background: #FF5A5F; animation: beat 1.4s infinite"></span>Live, 64'</span></div>
+<div style="position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 68px; height: 68px; border-radius: 34px; background: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><img src="/_blob/b2ae2ad8320e6d6214f93503bb2494da" alt="Aston Villa" style="height: 48px; width: auto; max-width: 52px; object-fit: contain"></span><span style="font-size: 15px; font-weight: 600">Aston Villa</span></div>
+<div style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 54px; letter-spacing: -2px; animation: pop .6s cubic-bezier(.2,1.4,.4,1)">2-1</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 68px; height: 68px; border-radius: 34px; background: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><img src="/_blob/e76319ad9da48e1b584e5dbc82920aa2" alt="Leeds" style="height: 48px; width: auto; max-width: 52px; object-fit: contain"></span><span style="font-size: 15px; font-weight: 600">Leeds</span></div></div>
+</header>
+<main style="padding: 14px 12px 0; display: flex; flex-direction: column; gap: 12px">
+<section style="background: #4ADE80; color: #06240F; border-radius: 22px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px"><div style="display: flex; flex-direction: column; gap: 3px"><span style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 19px">Villa to win. Winning.</span><span style="font-size: 14px">Hold on and you go 2nd in The Office XI</span></div><svg width="52" height="52" viewBox="0 0 52 52" role="img" aria-label="71 percent of the match played"><circle cx="26" cy="26" r="21" fill="none" stroke="#2AA457" stroke-width="7"></circle><circle cx="26" cy="26" r="21" fill="none" stroke="#06240F" stroke-width="7" stroke-linecap="round" stroke-dasharray="94 132" transform="rotate(-90 26 26)"></circle></svg></section>
+<section style="background: #161C18; border-radius: 22px; padding: 18px 16px; display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 17px">What happened</h2><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px"><li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: start"><span style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 16px; color: #4ADE80">58'</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Villa goal, 2-1</span><span style="font-size: 13px; color: #B4BFB6">Your pick is back in front</span></span></li><li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: start"><span style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 16px; color: #FFB4B6">41'</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Leeds goal, 1-1</span><span style="font-size: 13px; color: #B4BFB6">Six members in the room picked Leeds</span></span></li><li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: start"><span style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 16px; color: #4ADE80">12'</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Villa goal, 1-0</span><span style="font-size: 13px; color: #B4BFB6">First goal of the match</span></span></li></ul></section>
+<section style="background: #161C18; border-radius: 22px; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 17px">How the room picked</h2><span style="font-size: 13px; color: #B4BFB6">41 members</span></div>
+<div style="display: grid; grid-template-columns: 26fr 9fr 6fr; gap: 4px; height: 44px; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 16px"><span style="background: #ffffff; color: #0C100D; border-radius: 12px 4px 4px 12px; display: flex; align-items: center; justify-content: center; transform-origin: left; animation: grow .8s">26</span><span style="background: #39443C; border-radius: 4px; display: flex; align-items: center; justify-content: center">9</span><span style="background: #1D428A; border-radius: 4px 12px 12px 4px; display: flex; align-items: center; justify-content: center">6</span></div>
+<div style="display: grid; grid-template-columns: 26fr 9fr 6fr; gap: 4px; font-size: 13px; color: #D5DDD7; text-align: center"><span>Villa</span><span>Draw</span><span>Leeds</span></div></section>
+<section style="background: #161C18; border-radius: 22px; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 17px">Room chat</h2><div style="display: flex; gap: 10px; align-items: flex-end; flex-direction: row"><span style="width: 34px; height: 34px; border-radius: 17px; background: #FFD166; color: #0C100D; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0">LE</span><span style="background: #212A24; border-radius: 16px; padding: 10px 14px; font-size: 14px; line-height: 1.45; max-width: 236px">Told you Villa at home is a different team</span></div><div style="display: flex; gap: 10px; align-items: flex-end; flex-direction: row"><span style="width: 34px; height: 34px; border-radius: 17px; background: #9BD1FF; color: #0C100D; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0">SI</span><span style="background: #212A24; border-radius: 16px; padding: 10px 14px; font-size: 14px; line-height: 1.45; max-width: 236px">Still 26 minutes. I'm not worried yet</span></div><div style="display: flex; gap: 10px; align-items: flex-end; flex-direction: row-reverse"><span style="width: 34px; height: 34px; border-radius: 17px; background: #4ADE80; color: #0C100D; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0">YO</span><span style="background: #1E5B36; border-radius: 16px; padding: 10px 14px; font-size: 14px; line-height: 1.45; max-width: 236px">Worry a bit</span></div>
+<div style="display: flex; gap: 8px"><button type="button" style="flex: 1 1 0; text-align: left; height: 48px; border-radius: 24px; border: 1px solid #3A433C; background: transparent; color: #B4BFB6; font-size: 14px; padding: 0 18px">Say something</button><button type="button" style="width: 48px; height: 48px; border-radius: 24px; border: 0; background: #4ADE80; display: flex; align-items: center; justify-content: center" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06240F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div></section>
+</main><span style="margin-top: auto; padding: 16px; font-size: 12px; color: #B4BFB6; text-align: center">18+. Free to play. Gambling helpline 0800 006 008</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1040}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
