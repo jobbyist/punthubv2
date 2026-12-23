@@ -173,10 +173,10 @@ export function LiveMatchdayMarquee() {
     <section className="card-surface relative isolate overflow-hidden rounded-2xl" aria-labelledby="matchday-marquee-title">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-primary to-transparent" />
       <div className="flex items-center justify-between gap-3 px-4 pb-3 pt-4 sm:px-6">
-        <p id="matchday-marquee-title" className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
+        <p id="matchday-marquee-title" className="flex items-center gap-2 text-xs font-bold text-primary">
           <BrainCircuit className="size-4" aria-hidden /> {t("matchdayMarquee.eyebrow")}
         </p>
-        <span className="rounded-full bg-primary-soft px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-primary">{t("matchdayMarquee.liveData")}</span>
+        <span className="rounded-full bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary">{t("matchdayMarquee.liveData")}</span>
       </div>
 
       <div role="tablist" aria-label={t("matchdayMarquee.filters")} className="flex gap-2 overflow-x-auto px-4 pb-3 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden">
@@ -205,20 +205,20 @@ export function LiveMatchdayMarquee() {
             <div className="px-4 pb-5 pt-4 sm:px-6">
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <CompetitionBadge name={fixture.competition} />
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-[11px] font-semibold text-foreground"><Clock3 className="size-3.5" />{formatDate(fixture.kickoff_at)} · {formatTime(fixture.kickoff_at)} SAST</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-[11px] font-semibold text-foreground"><Clock3 className="size-3.5" />{formatDate(fixture.kickoff_at)} · {formatTime(fixture.kickoff_at)}</span>
                 {visible[0]?.reason && <span className="rounded-full bg-primary-soft px-2 py-1 text-[10px] font-semibold text-primary">{t("matchdayMarquee.favouriteMatch")}</span>}
               </div>
               <div className="mt-6 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-4">
                 <div className="flex min-w-0 flex-col items-center gap-2 text-center">
                   <TeamLogo team={fixture.home} sport="soccer" size="lg" className="size-14 sm:size-16" />
                   <span className="font-display text-sm font-bold leading-tight sm:text-base">{fixture.home}</span>
-                  <span className="text-[10px] uppercase tracking-wider text-muted-foreground">{t("matchdayMarquee.home")}</span>
+                  <span className="text-xs text-muted-foreground">{t("matchdayMarquee.home")}</span>
                 </div>
                 <span className="grid size-11 place-items-center rounded-full bg-ink text-xs font-extrabold tracking-wider text-ink-foreground shadow-[0_0_20px_color-mix(in_oklch,var(--primary)_35%,transparent)] ring-1 ring-primary/50">VS</span>
                 <div className="flex min-w-0 flex-col items-center gap-2 text-center">
                   <TeamLogo team={fixture.away} sport="soccer" size="lg" className="size-14 sm:size-16" />
                   <span className="font-display text-sm font-bold leading-tight sm:text-base">{fixture.away}</span>
-                  <span className="text-[10px] uppercase tracking-wider text-muted-foreground">{t("matchdayMarquee.away")}</span>
+                  <span className="text-xs text-muted-foreground">{t("matchdayMarquee.away")}</span>
                 </div>
               </div>
               <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-muted-foreground"><MapPin className="size-3.5" />{t("matchdayMarquee.venueUnavailable")}</p>

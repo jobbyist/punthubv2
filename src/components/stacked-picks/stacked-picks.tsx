@@ -29,7 +29,10 @@ import { cn } from "@/lib/utils";
 
 const MARKET_ORDER: StackedMarket[] = ["1X2", "BTTS", "OU25"];
 
-const MARKET_OPTIONS: Record<StackedMarket, { title: string; options: { value: string; label: string }[] }> = {
+const MARKET_OPTIONS: Record<
+  StackedMarket,
+  { title: string; options: { value: string; label: string }[] }
+> = {
   "1X2": {
     title: "Match Result (1X2)",
     options: [
@@ -90,7 +93,9 @@ function statusLabel(pick: StackedPickRecord) {
 export function StackedPicks({ fixture }: { fixture: FixtureRow }) {
   const { isSignedIn } = useSession();
   const [open, setOpen] = useState(false);
-  const [selectionByMarket, setSelectionByMarket] = useState<Partial<Record<StackedMarket, string>>>({});
+  const [selectionByMarket, setSelectionByMarket] = useState<
+    Partial<Record<StackedMarket, string>>
+  >({});
   const [quote, setQuote] = useState<StackedQuoteResult | null>(null);
   const [quoteLoading, setQuoteLoading] = useState(false);
   const [locking, setLocking] = useState(false);
@@ -187,7 +192,9 @@ export function StackedPicks({ fixture }: { fixture: FixtureRow }) {
       return;
     }
 
-    setHistory((current) => [result.pick, ...current.filter((pick) => pick.id !== result.pick.id)].slice(0, 10));
+    setHistory((current) =>
+      [result.pick, ...current.filter((pick) => pick.id !== result.pick.id)].slice(0, 10),
+    );
     trackEvent("stacked_pick_locked", {
       fixture_id: fixture.id,
       leg_count: legs.length,
@@ -215,7 +222,7 @@ export function StackedPicks({ fixture }: { fixture: FixtureRow }) {
             Combine two or three markets from this match into one linked prediction.
           </p>
         </div>
-        <span className="rounded-full bg-muted px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
+        <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-bold text-muted-foreground">
           Soccer
         </span>
       </div>
@@ -226,16 +233,21 @@ export function StackedPicks({ fixture }: { fixture: FixtureRow }) {
 
       {history.length > 0 && (
         <div className="space-y-2" aria-label="Your stacked picks for this fixture">
-          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-            Your locked combinations
-          </p>
+          <p className="text-xs font-bold text-muted-foreground">Your locked combinations</p>
           {history.slice(0, 3).map((pick) => (
-            <div key={pick.id} className="flex items-center justify-between gap-3 rounded-xl border border-border bg-muted/20 px-3 py-2.5">
+            <div
+              key={pick.id}
+              className="flex items-center justify-between gap-3 rounded-xl border border-border bg-muted/20 px-3 py-2.5"
+            >
               <div className="min-w-0">
-                <p className="truncate text-xs font-semibold">{pick.legs.map((leg) => labelFor(leg.market, leg.selection)).join(" · ")}</p>
+                <p className="truncate text-xs font-semibold">
+                  {pick.legs.map((leg) => labelFor(leg.market, leg.selection)).join(" · ")}
+                </p>
                 <p className="mt-0.5 text-[11px] text-muted-foreground">{statusLabel(pick)}</p>
               </div>
-              <span className="shrink-0 font-display text-sm font-extrabold tabular-nums">{formatOdds(pick.combined_odds)}x</span>
+              <span className="shrink-0 font-display text-sm font-extrabold tabular-nums">
+                {formatOdds(pick.combined_odds)}x
+              </span>
             </div>
           ))}
         </div>
@@ -249,7 +261,7 @@ export function StackedPicks({ fixture }: { fixture: FixtureRow }) {
           <DrawerHeader className="mx-auto w-full max-w-xl px-4 pb-3 pt-5 text-left">
             <div className="flex items-center gap-2 text-primary">
               <Layers3 className="size-5" aria-hidden="true" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.18em]">Stacked Picks</span>
+              <span className="text-xs font-bold">Stacked Picks</span>
               <span className="ml-auto rounded-full bg-muted px-2.5 py-1 text-[10px] font-bold text-muted-foreground">
                 {legs.length}/3 markets
               </span>
@@ -267,7 +279,8 @@ export function StackedPicks({ fixture }: { fixture: FixtureRow }) {
               {fixture.home} vs {fixture.away}
             </DrawerTitle>
             <DrawerDescription className="text-sm leading-relaxed">
-              Choose one outcome from each market. Select at least two markets to price the combination.
+              Choose one outcome from each market. Select at least two markets to price the
+              combination.
             </DrawerDescription>
           </DrawerHeader>
 
@@ -286,7 +299,9 @@ export function StackedPicks({ fixture }: { fixture: FixtureRow }) {
                         </span>
                       )}
                     </div>
-                    <div className={cn("grid gap-2", market === "1X2" ? "grid-cols-3" : "grid-cols-2")}>
+                    <div
+                      className={cn("grid gap-2", market === "1X2" ? "grid-cols-3" : "grid-cols-2")}
+                    >
                       {MARKET_OPTIONS[market].options.map((option) => {
                         const active = picked === option.value;
                         return (
@@ -314,10 +329,14 @@ export function StackedPicks({ fixture }: { fixture: FixtureRow }) {
               <section className="rounded-2xl border border-border bg-muted/20 p-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-sm font-bold">Your stacked pick</h3>
-                  <span className="text-[10px] text-muted-foreground">{legs.length} selections</span>
+                  <span className="text-[10px] text-muted-foreground">
+                    {legs.length} selections
+                  </span>
                 </div>
                 {legs.length === 0 ? (
-                  <p className="mt-2 text-xs text-muted-foreground">Your selected markets will appear here.</p>
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    Your selected markets will appear here.
+                  </p>
                 ) : (
                   <ul className="mt-2 space-y-2">
                     {legs.map((leg) => {
@@ -325,13 +344,20 @@ export function StackedPicks({ fixture }: { fixture: FixtureRow }) {
                         (item) => item.market === leg.market && item.selection === leg.selection,
                       );
                       return (
-                        <li key={leg.market} className="flex items-center gap-3 rounded-xl border border-border bg-background px-3 py-2.5">
+                        <li
+                          key={leg.market}
+                          className="flex items-center gap-3 rounded-xl border border-border bg-background px-3 py-2.5"
+                        >
                           <span className="grid size-8 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground">
                             <span className="text-[10px] font-bold">{leg.market}</span>
                           </span>
                           <div className="min-w-0 flex-1">
-                            <p className="text-[11px] text-muted-foreground">{marketTitle(leg.market)}</p>
-                            <p className="truncate text-sm font-semibold">{labelFor(leg.market, leg.selection)}</p>
+                            <p className="text-[11px] text-muted-foreground">
+                              {marketTitle(leg.market)}
+                            </p>
+                            <p className="truncate text-sm font-semibold">
+                              {labelFor(leg.market, leg.selection)}
+                            </p>
                           </div>
                           {legQuote && (
                             <span className="shrink-0 font-display text-sm font-bold tabular-nums">
@@ -354,21 +380,28 @@ export function StackedPicks({ fixture }: { fixture: FixtureRow }) {
               </section>
 
               {legs.length >= 2 && (
-                <section aria-live="polite" className="rounded-2xl border border-primary/30 bg-primary/[0.04] p-4">
+                <section
+                  aria-live="polite"
+                  className="rounded-2xl border border-primary/30 bg-primary/[0.04] p-4"
+                >
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                      <p className="text-xs font-bold text-muted-foreground">
                         Combined decimal odds
                       </p>
                       {quoteLoading ? (
-                        <p className="mt-1 text-xs text-muted-foreground">Calculating joint price…</p>
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          Calculating joint price…
+                        </p>
                       ) : currentQuote ? (
                         <p className="mt-1 font-display text-3xl font-extrabold tabular-nums text-primary">
                           {formatOdds(currentQuote.decimalOdds)}x
                         </p>
                       ) : (
                         <p className="mt-1 text-sm font-semibold text-muted-foreground">
-                          {quote && !quote.ok ? (quoteErrorCopy[quote.reason] ?? "Price unavailable") : "Price unavailable"}
+                          {quote && !quote.ok
+                            ? (quoteErrorCopy[quote.reason] ?? "Price unavailable")
+                            : "Price unavailable"}
                         </p>
                       )}
                     </div>
@@ -389,13 +422,15 @@ export function StackedPicks({ fixture }: { fixture: FixtureRow }) {
                       <div>
                         <p className="text-muted-foreground">Expected goals</p>
                         <p className="mt-0.5 font-semibold tabular-nums">
-                          {currentQuote.expectedGoals.home.toFixed(2)} – {currentQuote.expectedGoals.away.toFixed(2)}
+                          {currentQuote.expectedGoals.home.toFixed(2)} –{" "}
+                          {currentQuote.expectedGoals.away.toFixed(2)}
                         </p>
                       </div>
                     </div>
                   )}
                   <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
-                    Price calculated from the shared PFIE scoreline distribution. The combined probability is evaluated directly; individual leg odds are not multiplied.
+                    Price calculated from the shared PFIE scoreline distribution. The combined
+                    probability is evaluated directly; individual leg odds are not multiplied.
                   </p>
                   {!currentQuote && quote && !quote.ok && (
                     <p role="alert" className="mt-2 text-xs font-medium text-destructive">
@@ -409,7 +444,11 @@ export function StackedPicks({ fixture }: { fixture: FixtureRow }) {
 
           <DrawerFooter className="border-t border-border bg-background px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
             <div className="mx-auto w-full max-w-xl">
-              <Button className="h-12 w-full" disabled={!currentQuote || quoteLoading || locking} onClick={() => void lockPick()}>
+              <Button
+                className="h-12 w-full"
+                disabled={!currentQuote || quoteLoading || locking}
+                onClick={() => void lockPick()}
+              >
                 {locking ? (
                   <Loader2 className="size-4 animate-spin" aria-hidden="true" />
                 ) : (
@@ -418,7 +457,8 @@ export function StackedPicks({ fixture }: { fixture: FixtureRow }) {
                 {locking ? "Locking stacked pick…" : "Lock stacked pick"}
               </Button>
               <p className="mt-2 text-center text-[10px] leading-relaxed text-muted-foreground">
-                All selections must win for the combination to win. This is a prediction record, not a wager. 18+.
+                All selections must win for the combination to win. This is a prediction record, not
+                a wager. 18+.
               </p>
             </div>
           </DrawerFooter>

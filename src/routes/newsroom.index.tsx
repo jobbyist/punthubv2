@@ -136,9 +136,7 @@ function Newsroom() {
       <div className="mx-auto max-w-[1100px] py-4 sm:py-8">
         <div className="flex items-center gap-8">
           <div className="puntr-rise min-w-0 flex-1">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-              {t("eyebrow")}
-            </p>
+            <p className="text-xs font-semibold text-primary">{t("eyebrow")}</p>
             <h1 className="mt-3 text-[clamp(2.2rem,6vw,3.6rem)] leading-[1.05]">{t("title")}</h1>
             <p className="mt-4 max-w-[640px] text-muted-foreground">{t("lead")}</p>
           </div>
@@ -179,7 +177,7 @@ function Newsroom() {
           <article className="mt-10 border border-border">
             <Cover article={featured} eager />
             <div className="p-6 sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+              <p className="text-xs font-semibold text-primary">
                 {featured.pinned_at ? t("pinned") : t("featured")} · {t(`cat.${featured.category}`)}
               </p>
               <h2 className="mt-3 text-2xl sm:text-3xl">
@@ -193,7 +191,8 @@ function Newsroom() {
               </h2>
               <p className="mt-3 max-w-[680px] text-muted-foreground">{featured.excerpt}</p>
               <p className="mt-4 text-xs text-muted-foreground tnum">
-                {formatDate(featured.published_at)} · {t(featured.origin === "ai" ? "byAi" : "by", { author: featured.author_name })}
+                {formatDate(featured.published_at)} ·{" "}
+                {t(featured.origin === "ai" ? "byAi" : "by", { author: featured.author_name })}
               </p>
               <Link
                 to="/newsroom/$slug"
@@ -226,9 +225,7 @@ function Newsroom() {
                 <article key={a.id} className="flex flex-col border border-border">
                   <Cover article={a} />
                   <div className="flex flex-1 flex-col p-5">
-                    <p className="text-[11px] font-semibold uppercase tracking-wide text-primary">
-                      {t(`cat.${a.category}`)}
-                    </p>
+                    <p className="text-xs font-semibold text-primary">{t(`cat.${a.category}`)}</p>
                     <h3 className="mt-2 text-lg leading-snug">
                       <Link
                         to="/newsroom/$slug"

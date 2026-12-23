@@ -75,7 +75,9 @@ export function AnalyticsDrawer({
   const [failed, setFailed] = useState(false);
   const { isSignedIn } = useSession();
   const [model, setModel] = useState<MatchModelV2 | null | undefined>(undefined);
-  const [polymarketComparison, setPolymarketComparison] = useState<PolymarketComparison | null>(null);
+  const [polymarketComparison, setPolymarketComparison] = useState<PolymarketComparison | null>(
+    null,
+  );
   const modelled = fixture.sport === "soccer" && fixture.status === "scheduled";
 
   useEffect(() => {
@@ -101,7 +103,11 @@ export function AnalyticsDrawer({
       .then((comparison) => live && setPolymarketComparison(comparison))
       .catch((error: unknown) => {
         console.warn("drawer Polymarket comparison unavailable", error);
-        if (live) setPolymarketComparison({ status: "unavailable", outcomes: { home: null, draw: null, away: null } });
+        if (live)
+          setPolymarketComparison({
+            status: "unavailable",
+            outcomes: { home: null, draw: null, away: null },
+          });
       });
     return () => {
       live = false;
@@ -156,9 +162,7 @@ export function AnalyticsDrawer({
               <TeamLogo team={fixture.home} sport={fixture.sport} size="lg" />
               <span className="line-clamp-2">{fixture.home}</span>
             </span>
-            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
-              {t("vs")}
-            </span>
+            <span className="text-xs font-bold text-muted-foreground">{t("vs")}</span>
             <span className="flex min-w-0 flex-col items-center gap-1.5 text-center">
               <TeamLogo team={fixture.away} sport={fixture.sport} size="lg" />
               <span className="line-clamp-2">{fixture.away}</span>
@@ -179,7 +183,7 @@ export function AnalyticsDrawer({
           {open && fixture.sport === "soccer" && <MatchWriteupCard fixtureId={fixture.id} />}
 
           <section>
-            <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+            <h3 className="mb-3 text-xs font-bold text-muted-foreground">
               {t("drawer.formTitle")}
             </h3>
             <ul className="space-y-2">
@@ -193,7 +197,7 @@ export function AnalyticsDrawer({
           </section>
 
           <section>
-            <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+            <h3 className="mb-3 text-xs font-bold text-muted-foreground">
               {t("drawer.goalsTitle")}
             </h3>
             <div className="grid grid-cols-2 gap-2">
@@ -225,9 +229,7 @@ export function AnalyticsDrawer({
           </section>
 
           <section>
-            <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-              {t("drawer.h2hTitle")}
-            </h3>
+            <h3 className="mb-3 text-xs font-bold text-muted-foreground">{t("drawer.h2hTitle")}</h3>
             {h2h.length === 0 ? (
               <p className="text-sm text-muted-foreground">{t("drawer.h2hNone")}</p>
             ) : (
@@ -251,7 +253,7 @@ export function AnalyticsDrawer({
           </section>
 
           <section>
-            <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+            <h3 className="mb-3 text-xs font-bold text-muted-foreground">
               {t("drawer.crowdTitle")}
             </h3>
             {failed ? (
@@ -267,7 +269,7 @@ export function AnalyticsDrawer({
 
           {modelled && (
             <section>
-              <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+              <h3 className="mb-3 text-xs font-bold text-muted-foreground">
                 {t("drawer.modelTitle")}
               </h3>
               <Blurred gated={!isSignedIn}>

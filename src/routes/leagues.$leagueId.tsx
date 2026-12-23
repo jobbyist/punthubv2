@@ -383,7 +383,7 @@ function LeaguePage() {
         <div className="card-surface overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-border text-left text-xs uppercase text-muted-foreground">
+              <tr className="border-b border-border text-left text-xs text-muted-foreground">
                 <th className="px-4 py-2">{t("table.rank")}</th>
                 <th className="px-4 py-2">{t("table.member")}</th>
                 <th className="px-4 py-2 text-right">

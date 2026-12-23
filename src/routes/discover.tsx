@@ -238,7 +238,7 @@ function Predictions() {
             <div className="space-y-8">
               {days.map((day) => (
                 <motion.section key={day.label} layout aria-label={day.label}>
-                  <h2 className="mb-3 flex items-center gap-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                  <h2 className="mb-3 flex items-center gap-3 text-sm font-semibold text-muted-foreground">
                     <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
                     {day.label}
                     <span className="h-px flex-1 bg-border" aria-hidden="true" />

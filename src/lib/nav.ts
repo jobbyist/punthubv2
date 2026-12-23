@@ -1,0 +1,177 @@
+import { CalendarDays, Gift, Medal, Trophy, type LucideIcon } from "lucide-react";
+
+/**
+ * The site's destinations in one place: header, menu, bottom navigation and footer all read from here, so a page is
+ * never listed under two names. Copy lives in the `nav` namespace (`menu.tile`, `menu.group`, `menu.item`).
+ */
+export type NavLink = { key: string; to: string };
+
+export const HEADER_LINKS = [
+  { key: "matchday", to: "/discover" },
+  { key: "leagues", to: "/leagues" },
+  { key: "leaderboards", to: "/leaderboards" },
+  { key: "rewards", to: "/rewards" },
+  { key: "newsroom", to: "/newsroom" },
+] as const satisfies readonly NavLink[];
+
+export const MENU_TILES = [
+  { key: "matchday", to: "/discover", icon: CalendarDays, look: "pitch" },
+  { key: "leagues", to: "/leagues", icon: Medal, look: "sun" },
+  { key: "leaderboards", to: "/leaderboards", icon: Trophy, look: "card" },
+  { key: "rewards", to: "/rewards", icon: Gift, look: "mint" },
+] as const satisfies readonly (NavLink & {
+  icon: LucideIcon;
+  look: "pitch" | "mint" | "sun" | "card";
+})[];
+
+export const MENU_GROUPS = [
+  {
+    key: "matches",
+    items: [
+      { key: "fixtures", to: "/fixtures" },
+      { key: "liveScores", to: "/live-scores" },
+      { key: "results", to: "/results" },
+      { key: "tables", to: "/tables" },
+      { key: "teams", to: "/teams" },
+      { key: "competitions", to: "/competitions" },
+    ],
+  },
+  {
+    key: "community",
+    items: [
+      { key: "discussions", to: "/forum" },
+      { key: "duels", to: "/duels" },
+      { key: "tipsterSupport", to: "/tipster-support" },
+      { key: "pools", to: "/pools" },
+      { key: "newsroom", to: "/newsroom" },
+      { key: "npi", to: "/no-punt-intended" },
+    ],
+  },
+  {
+    key: "tools",
+    items: [
+      { key: "puntPicks", to: "/puntpicks" },
+      { key: "slips", to: "/slips" },
+      { key: "bookmakers", to: "/bookmakers" },
+      { key: "toolkit", to: "/tools" },
+      { key: "fantasyArena", to: "/fantasy-arena" },
+    ],
+  },
+  {
+    key: "plans",
+    items: [
+      { key: "puntPoints", to: "/puntpoints" },
+      { key: "pricing", to: "/pricing" },
+      { key: "referrals", to: "/referrals" },
+    ],
+  },
+  {
+    key: "puntr",
+    items: [
+      { key: "howItWorks", to: "/how-it-works" },
+      { key: "about", to: "/about" },
+      { key: "brandAmbassadors", to: "/brand-ambassadors" },
+      { key: "roadmap", to: "/roadmap" },
+      { key: "support", to: "/support" },
+      { key: "feedback", to: "/feedback" },
+      { key: "responsiblePlay", to: "/responsible-play" },
+    ],
+  },
+] as const satisfies readonly { key: string; items: readonly NavLink[] }[];
+
+/** Sheets that open from the bottom navigation. `match` lists the paths that light up the tab. */
+export const DOCK_SHEETS = {
+  matchday: {
+    items: [
+      { key: "matchday", to: "/discover" },
+      { key: "liveScores", to: "/live-scores" },
+      { key: "fixtures", to: "/fixtures" },
+      { key: "results", to: "/results" },
+      { key: "tables", to: "/tables" },
+      { key: "teams", to: "/teams" },
+    ],
+    match: [
+      "/discover",
+      "/fixtures",
+      "/live-scores",
+      "/results",
+      "/tables",
+      "/match",
+      "/teams",
+      "/competitions",
+    ],
+  },
+  community: {
+    items: [
+      { key: "leagues", to: "/leagues" },
+      { key: "leaderboards", to: "/leaderboards" },
+      { key: "duels", to: "/duels" },
+      { key: "discussions", to: "/forum" },
+      { key: "tipsterSupport", to: "/tipster-support" },
+      { key: "newsroom", to: "/newsroom" },
+    ],
+    match: [
+      "/leaderboards",
+      "/leaderboard",
+      "/forum",
+      "/duels",
+      "/leagues",
+      "/l",
+      "/tipster-support",
+      "/newsroom",
+      "/no-punt-intended",
+      "/pools",
+      "/u",
+    ],
+  },
+} as const satisfies Record<string, { items: readonly NavLink[]; match: readonly string[] }>;
+
+export type DockSheetKey = keyof typeof DOCK_SHEETS;
+
+export const FOOTER_GROUPS = [
+  { key: "matches", items: MENU_GROUPS[0].items },
+  {
+    key: "community",
+    items: [
+      { key: "leagues", to: "/leagues" },
+      { key: "leaderboards", to: "/leaderboards" },
+      ...MENU_GROUPS[1].items,
+    ],
+  },
+  {
+    key: "puntr",
+    items: [
+      { key: "about", to: "/about" },
+      { key: "howItWorks", to: "/how-it-works" },
+      { key: "pricing", to: "/pricing" },
+      { key: "puntPoints", to: "/puntpoints" },
+      { key: "bookmakers", to: "/bookmakers" },
+      { key: "brandAmbassadors", to: "/brand-ambassadors" },
+      { key: "roadmap", to: "/roadmap" },
+      { key: "status", to: "/status" },
+      { key: "support", to: "/support" },
+    ],
+  },
+  {
+    key: "legal",
+    items: [
+      { key: "terms", to: "/terms" },
+      { key: "privacy", to: "/privacy" },
+      { key: "cookies", to: "/cookies" },
+      { key: "disclosures", to: "/affiliate-disclosure" },
+      { key: "refunds", to: "/refunds" },
+      { key: "responsiblePlay", to: "/responsible-play" },
+    ],
+  },
+] as const satisfies readonly { key: string; items: readonly NavLink[] }[];
+
+/** Soccer is live; the rest say "coming soon" on their own page. */
+export const ROADMAP_SPORT_KEYS = [
+  "soccer",
+  "rugby",
+  "basketball",
+  "tennis",
+  "cricket",
+  "combat",
+  "racing",
+] as const;

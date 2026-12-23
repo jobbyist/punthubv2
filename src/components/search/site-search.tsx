@@ -327,7 +327,7 @@ export function SiteSearch() {
           event.preventDefault();
           inputRef.current?.focus();
         }}
-        className="left-0 top-0 flex h-[100dvh] max-h-[100dvh] w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-none border-0 p-0 sm:left-[50%] sm:top-[12vh] sm:h-auto sm:max-h-[76vh] sm:max-w-2xl sm:translate-x-[-50%] sm:rounded-2xl sm:border [&>button:last-child]:hidden"
+        className="left-0 top-0 flex h-[100dvh] max-h-[100dvh] w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-xl border-0 p-0 sm:left-[50%] sm:top-[12vh] sm:h-auto sm:max-h-[76vh] sm:max-w-2xl sm:translate-x-[-50%] sm:rounded-2xl sm:border [&>button:last-child]:hidden"
       >
         <DialogTitle className="sr-only">{t("search.title")}</DialogTitle>
         <DialogDescription className="sr-only">{t("search.description")}</DialogDescription>

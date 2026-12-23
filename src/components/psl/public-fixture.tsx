@@ -61,7 +61,7 @@ export function PublicFixture({
             />
             <span className="break-words">{fixture.home}</span>
           </span>
-          <span className="text-center font-display text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
+          <span className="text-center font-display text-xs font-bold text-muted-foreground">
             {done && fixture.home_score !== null && fixture.away_score !== null ? (
               <span className="block text-3xl font-extrabold text-foreground tnum">
                 {fixture.home_score} – {fixture.away_score}
@@ -106,8 +106,8 @@ export function PublicFixture({
                     <span className="min-w-0 truncate font-semibold">{r.label}</span>
                     <span className="font-display font-extrabold tnum">{r.pct}%</span>
                   </div>
-                  <div className="mt-1 h-2 bg-muted" role="presentation">
-                    <div className="h-2 bg-primary" style={{ width: `${r.pct}%` }} />
+                  <div className="rounded-full mt-1 h-2 bg-muted" role="presentation">
+                    <div className="rounded-full h-2 bg-primary" style={{ width: `${r.pct}%` }} />
                   </div>
                 </li>
               ))}
@@ -133,7 +133,7 @@ export function PublicFixture({
         <button
           type="button"
           onClick={() => setAuthOpen(true)}
-          className="inline-flex h-11 items-center bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
+          className="rounded-2xl inline-flex h-11 items-center bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
         >
           {done ? t("public.ctaFinished") : t("public.cta")}
         </button>
@@ -146,7 +146,11 @@ export function PublicFixture({
         </Link>
       </section>
       <p className="mt-3 text-xs text-muted-foreground">{t("public.freeNote")}</p>
-      <AuthBottomSheet open={authOpen} next={`/match/${fixture.id}`} onClose={() => setAuthOpen(false)} />
+      <AuthBottomSheet
+        open={authOpen}
+        next={`/match/${fixture.id}`}
+        onClose={() => setAuthOpen(false)}
+      />
       <RgNotice className="mt-6" />
     </AppShell>
   );

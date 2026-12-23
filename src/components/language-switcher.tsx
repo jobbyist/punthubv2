@@ -77,7 +77,7 @@ export function LanguageSwitcher({
               <span className="flex items-center gap-2">
                 {l.nativeName}
                 {isPreview(l.code) && (
-                  <span className="rounded-full bg-muted px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-muted-foreground">
+                  <span className="rounded-full bg-muted px-1.5 py-0.5 text-xs font-bold text-muted-foreground">
                     {t("language.inReview")}
                   </span>
                 )}
@@ -88,7 +88,7 @@ export function LanguageSwitcher({
             <SelectItem key={l.code} value={l.code} lang={l.code} disabled>
               <span className="flex items-center gap-2">
                 {l.nativeName}
-                <span className="rounded-full bg-primary-soft px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-primary">
+                <span className="rounded-full bg-primary-soft px-1.5 py-0.5 text-xs font-bold text-primary">
                   {t("language.comingSoon")}
                 </span>
               </span>

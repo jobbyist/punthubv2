@@ -149,7 +149,7 @@ function Results() {
                 {t("example.description")}
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary-soft px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-primary">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary">
               <span className="puntr-blink size-1.5 rounded-full bg-primary" aria-hidden="true" />
               {t("example.badge")}
             </span>
@@ -255,7 +255,7 @@ function Results() {
                             }
                           >
                             <Blurred gated={isGated}>
-                              <p className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
+                              <p className="text-xs font-bold text-muted-foreground">
                                 {t("col.leaders")}
                               </p>
                               {r.leaders.length === 0 ? (

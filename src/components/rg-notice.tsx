@@ -41,13 +41,13 @@ export function RgNotice({
   return (
     <section
       aria-label={t("aria")}
-      className={`mx-auto grid max-w-[1400px] gap-5 border border-border bg-card px-6 py-6 md:grid-cols-[1.4fr_1fr] md:items-center ${className}`}
+      className={`mx-auto grid max-w-[1400px] gap-5 rounded-[1.375rem] bg-card px-6 py-6 md:grid-cols-[1.4fr_1fr] md:items-center ${className}`}
     >
       <div className="flex items-start gap-4">
         <ShieldCheck className="mt-0.5 size-8 shrink-0 text-ink" strokeWidth={1.6} />
         <div>
           <h3 className="text-lg">
-            <span className="mr-2 border border-foreground px-1.5 py-0.5 text-sm font-extrabold">
+            <span className="mr-2 inline-block rounded-lg border-2 border-foreground px-1.5 py-0.5 text-sm font-extrabold">
               18+
             </span>
             {t("title")}

@@ -76,7 +76,7 @@ function PrivacyRequest() {
                 id="pr-kind"
                 value={kind}
                 onChange={(e) => setKind(e.target.value)}
-                className="mt-1 w-full border border-input bg-background px-3 py-2 text-sm"
+                className="rounded-2xl mt-1 w-full border border-input bg-background px-3 py-2 text-sm"
               >
                 {c.kinds.map(([v, l]) => (
                   <option key={v} value={v}>
@@ -92,7 +92,7 @@ function PrivacyRequest() {
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
                 maxLength={1000}
-                className="mt-1 w-full border border-input bg-background px-3 py-2 text-sm"
+                className="rounded-2xl mt-1 w-full border border-input bg-background px-3 py-2 text-sm"
                 rows={4}
               />
             </div>

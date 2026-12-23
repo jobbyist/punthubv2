@@ -103,9 +103,7 @@ export function PslSeasonLeagueCard({
     >
       <div className="flex flex-wrap items-start justify-between gap-3 rounded-t-lg border-b-4 border-primary bg-ink p-4 text-ink-foreground">
         <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase tracking-[.2em] text-primary">
-            {t("season.kicker")}
-          </p>
+          <p className="text-xs font-bold text-primary">{t("season.kicker")}</p>
           <h2 id={`psl-season-${placement}`} className="mt-1 font-display text-lg font-extrabold">
             {league.name}
           </h2>

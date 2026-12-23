@@ -31,9 +31,7 @@ export function SlipConverterNudge({
           <ReceiptText className="size-5" aria-hidden />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
-            {t("slipNudge.eyebrow")}
-          </p>
+          <p className="text-xs font-bold text-primary">{t("slipNudge.eyebrow")}</p>
           <h2 className="mt-0.5 text-base font-bold sm:text-lg">{t("slipNudge.title")}</h2>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
             {t("slipNudge.body")}

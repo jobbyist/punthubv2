@@ -63,7 +63,7 @@ export function FavouritesEditor({ userId }: { userId: string }) {
       <p className="mt-1 text-sm text-muted-foreground">{t("editor.body")}</p>
 
       <fieldset className="mt-5">
-        <legend className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+        <legend className="mb-2 text-xs font-bold text-muted-foreground">
           {t("editor.sports")}
         </legend>
         <div className="flex flex-wrap gap-2">
@@ -77,7 +77,7 @@ export function FavouritesEditor({ userId }: { userId: string }) {
             >
               {tc(`sport.${favouriteSportLabel(s)}`)}
               {!LIVE_SPORTS.has(s) && (
-                <span className="ml-1.5 text-[10px] uppercase opacity-60">{t("editor.soon")}</span>
+                <span className="ml-1.5 text-xs opacity-60">{t("editor.soon")}</span>
               )}
             </button>
           ))}
@@ -85,7 +85,7 @@ export function FavouritesEditor({ userId }: { userId: string }) {
       </fieldset>
 
       <fieldset className="mt-5">
-        <legend className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+        <legend className="mb-2 text-xs font-bold text-muted-foreground">
           {t("editor.competitions")} <span className="normal-case">· {t("editor.limit")}</span>
         </legend>
         <div className="flex flex-wrap gap-2">

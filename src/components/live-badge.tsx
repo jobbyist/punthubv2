@@ -5,7 +5,7 @@ export function LiveBadge({ className = "" }: { className?: string }) {
   const { t } = useTranslation("common");
   return (
     <span
-      className={`inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-primary ${className}`}
+      className={`inline-flex items-center gap-1.5 text-xs font-bold text-primary ${className}`}
     >
       <span
         aria-hidden

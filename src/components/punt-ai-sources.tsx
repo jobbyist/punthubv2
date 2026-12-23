@@ -17,7 +17,7 @@ export function PuntAiSources({
       <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2 text-xs font-bold [&::-webkit-details-marker]:hidden">
         <Layers className="size-3.5 text-primary" aria-hidden="true" />
         {t(numbered ? "sourcesCited" : "sources")}
-        <span className="ml-auto bg-primary/10 px-2 py-0.5 text-[11px] text-primary">
+        <span className="rounded-full ml-auto bg-primary/10 px-2 py-0.5 text-[11px] text-primary">
           {t("sourceCount", { count: sources.length })}
         </span>
         <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" />

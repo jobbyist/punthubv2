@@ -24,9 +24,7 @@ export function IllustrativeInsights() {
   return (
     <section className="mb-8 space-y-5" aria-labelledby="illustrative-insights-title">
       <div>
-        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
-          {t("illustrative.badge")}
-        </p>
+        <p className="text-xs font-bold text-primary">{t("illustrative.badge")}</p>
         <h2 id="illustrative-insights-title" className="mt-1 text-xl">
           {t("illustrative.insights.title")}
         </h2>
@@ -40,7 +38,7 @@ export function IllustrativeInsights() {
           { label: t("illustrative.insights.form"), value: "61%", icon: Clock3 },
         ].map(({ label, value, icon: Icon }) => (
           <div className="card-surface flex items-center gap-3 p-4" key={label}>
-            <span className="grid size-10 shrink-0 place-items-center bg-primary-soft text-primary">
+            <span className="rounded-xl grid size-10 shrink-0 place-items-center bg-primary-soft text-primary">
               <Icon className="size-5" />
             </span>
             <div>
@@ -55,7 +53,7 @@ export function IllustrativeInsights() {
         <div className="card-surface min-w-0 p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-base">{t("illustrative.insights.chartTitle")}</h3>
-            <span className="bg-primary-soft px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-primary">
+            <span className="rounded-full bg-primary-soft px-2 py-1 text-xs font-bold text-primary">
               {t("illustrative.badge")}
             </span>
           </div>
@@ -110,7 +108,7 @@ export function IllustrativeInsights() {
               <li key={story.source} className="py-3 first:pt-0 last:pb-0">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold">{story.source}</span>
-                  <span className="text-[9px] font-bold uppercase tracking-wide text-primary">
+                  <span className="text-xs font-bold text-primary">
                     {t("illustrative.insights.sourcePreview")}
                   </span>
                 </div>
