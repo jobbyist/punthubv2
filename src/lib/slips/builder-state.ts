@@ -1,6 +1,6 @@
 /** The slip being built, kept on this device so it survives a reload or signing in. Pure helpers, tested. */
 import type { UpcomingFixture } from "@/lib/fixtures";
-import type { FixtureOdds, Price } from "@/lib/odds/fair";
+import { priceOf, type FixturePriceBoard } from "@/lib/odds/prices";
 
 import { BUILDER, type BuilderLeg } from "./builder";
 import { SELECTIONS, type SlipDraft, type SlipMarket } from "./parse";
@@ -67,20 +67,40 @@ export function readPicks(raw: string | null, now: number): SlipPick[] {
   }
 }
 
-export const priceOf = (odds: FixtureOdds | undefined, p: BuilderLeg): Price | null =>
-  odds?.markets[p.market]?.prices[p.selection] ?? null;
+type Boards = Record<string, FixturePriceBoard> | null;
+
+/** Puntr's current odds for a pick, the same number the database records when it is locked. */
+export const oddsOf = (boards: Boards, p: BuilderLeg): number | null =>
+  priceOf(boards?.[p.fixtureId], p.market, p.selection);
+
+/**
+ * How the slip adds up. The picks are on different matches, so odds and chances multiply. Puntr's odds carry no
+ * margin, which makes the chance simply one divided by the odds. Null until every pick has odds.
+ */
+export function slipTotal(
+  picks: readonly BuilderLeg[],
+  boards: Boards,
+): { odds: number; chance: number } | null {
+  if (!picks.length) return null;
+  let odds = 1;
+  for (const p of picks) {
+    const own = oddsOf(boards, p);
+    if (own === null) return null;
+    odds *= own;
+  }
+  return { odds: Math.round(odds * 100) / 100, chance: 1 / odds };
+}
 
 /** The slip in the shape "My betslips" stores. Unpriced picks keep empty odds, never a made-up number. */
 export function toSlipDraft(
   picks: readonly SlipPick[],
-  price: (p: SlipPick) => Price | null,
-  total: number | null,
+  boards: Boards,
 ): SlipDraft {
   return {
     bookmaker: null,
     betType: picks.length > 1 ? "multi" : "single",
     stake: null,
-    totalOdds: total,
+    totalOdds: slipTotal(picks, boards)?.odds ?? null,
     potentialReturn: null,
     legs: picks.map((p) => ({
       home: p.home,
@@ -88,7 +108,7 @@ export function toSlipDraft(
       competition: p.competition,
       market: p.market,
       selection: p.selection,
-      odds: price(p)?.odds ?? null,
+      odds: oddsOf(boards, p),
       fixtureId: p.fixtureId,
     })),
   };

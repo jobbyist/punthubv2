@@ -4,7 +4,7 @@
     "description": "Voeg 'n wedstrokie by deur dit in te tik, te plak of 'n foto op te laai. Gaan dit na en publiseer dan die bene as Puntr-voorspellings met 'n tydstempel."
   },
   "title": "Wedstrokies",
-  "subtitle": "Teken 'n strokie aan wat jy by 'n boekmaker geplaas het. Gaan elke besonderheid na en publiseer dan die bene as voorspellings met 'n tydstempel wat op jou rekord tel.",
+  "subtitle": "Teken 'n strokie aan wat jy by 'n boekmaker geplaas het. Gaan alles na en publiseer dan die bene as keuses met 'n tydstempel op jou rekord.",
   "tabs": {
     "label": "Strokies",
     "community": "Gemeenskap",
@@ -19,11 +19,11 @@
   "source": {
     "title": "Hoe wil jy dit byvoeg?",
     "manual": "Tik dit in",
-    "manualHint": "Voer self die wedstryde en keuses in.",
+    "manualHint": "Voer self die wedstryde in. Keuses gebruik Puntr se kanse.",
     "text": "Plak teks",
-    "textHint": "Kopieer die strokie uit jou boekmaker se toep of webwerf.",
+    "textHint": "Kopieer dit uit jou boekmaker se toep of webwerf. Keuses gebruik Puntr se kanse.",
     "image": "Laai 'n foto op",
-    "imageHint": "'n Skermskoot of foto. Dit word op jou toestel gelees."
+    "imageHint": "'n Skermskoot of foto. Jou keuses behou die strokie se eie kanse."
   },
   "paste": {
     "label": "Strokieteks",
@@ -33,15 +33,15 @@
   "photo": {
     "choose": "Kies 'n foto",
     "preparing": "Berei foto voor…",
-    "reading": "Lees teks op jou toestel… {{pct}}%",
-    "privacy": "Jou foto word op hierdie toestel gelees. Net die teks, sonder persoonlike besonderhede, word gebruik om die vorm in te vul. Bedek jou rekeningnaam, saldo en ID voor jy oplaai. Foto's is privaat en word ná 30 dae geskrap."
+    "reading": "Lees jou strokie…",
+    "privacy": "Jou foto word op Puntr se eie bediener gelees, nooit deur 'n KI-diens nie, en daardie kopie word dadelik geskrap. As jy die strokie stoor, word 'n privaat kopie 30 dae lank gehou. Bedek eers jou rekeningnaam, saldo en ID."
   },
   "removed_one": "Ons het {{count}} persoonlike besonderheid verwyder voordat ons die strokie gelees het.",
   "removed_other": "Ons het {{count}} persoonlike besonderhede verwyder voordat ons die strokie gelees het.",
   "aiLeft": "KI-gesteunde lesings oor vandag: {{count}}",
   "review": {
     "title": "Gaan jou strokie na",
-    "hint": "Maak enigiets reg wat verkeerd gelees is. Bene wat aan 'n Puntr-wedstryd met 'n ondersteunde mark gekoppel is, word voorspellings wanneer jy publiseer; ander bene word net op die strokie gevolg.",
+    "hint": "Maak enigiets reg wat verkeerd gelees is. Bene op 'n Puntr-wedstryd word keuses wanneer jy publiseer; die res bly net op die strokie.",
     "bookmaker": "Boekmaker",
     "bookmakerNone": "Nie gewys nie",
     "bookmakerPrivate": "Net jy kan die boekmaker sien.",
@@ -69,7 +69,11 @@
     "becomesPick": "Word 'n voorspelling",
     "saveDraft": "Stoor as konsep",
     "publish": "Stoor en publiseer",
-    "cancel": "Begin weer"
+    "cancel": "Begin weer",
+    "oddsYours": "Jou boekmaker se kanse, uit die foto gelees.",
+    "oddsPuntr": "Puntr se kanse. Laai 'n foto van die strokie op om jou eie te gebruik.",
+    "oddsTooHigh": "Die strokie sê {{odds}}, meer as 15% bo ons prys, so Puntr se kanse word gebruik.",
+    "oddsNone": "Nog geen kanse vir hierdie wedstryd nie, so dit kan nie 'n keuse word nie."
   },
   "markets": {
     "1X2": "Wedstryduitslag",
@@ -124,7 +128,9 @@
     "draft": "As konsep gestoor. Net jy kan dit sien.",
     "published_one": "Gepubliseer. {{count}} voorspelling is by jou rekord gevoeg.",
     "published_other": "Gepubliseer. {{count}} voorspellings is by jou rekord gevoeg.",
-    "deleted": "Strokie geskrap."
+    "deleted": "Strokie geskrap.",
+    "verified_one": "{{count}} keuse behou jou boekmaker se kanse.",
+    "verified_other": "{{count}} keuses behou jou boekmaker se kanse."
   },
   "errors": {
     "generic": "Iets het verkeerd geloop. Probeer asseblief weer.",
@@ -133,7 +139,7 @@
     "image_type": "Gebruik 'n PNG-, JPEG- of WebP-beeld.",
     "image_size": "Daardie beeld is te groot. Probeer eerder 'n skermskoot.",
     "image_decode": "Ons kon nie daardie beeld oopmaak nie.",
-    "ocr": "Ons kon nie die foto op hierdie toestel lees nie. Plak die teks of tik die strokie in.",
+    "ocr": "Ons kon nie die foto lees nie. Plak die teks of tik die strokie in.",
     "daily_limit": "Jy het vandag se limiet bereik. Probeer môre weer.",
     "slip_empty": "Voeg ten minste een been by voordat jy publiseer.",
     "slip_unavailable": "Hierdie strokie kan nie gepubliseer word nie.",
@@ -147,7 +153,8 @@
     "banned": "Jou rekening kan nie voorspellings publiseer nie.",
     "duplicate": "Jy het reeds 'n voorspelling op een van hierdie wedstryde en markte.",
     "slow_down": "Te veel omskakelings gelyk. Wag 'n minuut en probeer weer.",
-    "upgrade_required": "Jy benodig Puntr Pro of ten minste 3 Betaal-soos-jy-gaan-krediete op 'n bevestigde 18+-rekening om 'n geplakte of gefotografeerde strokie te lees. Jy kan dit steeds gratis intik."
+    "upgrade_required": "Jy benodig Puntr Pro of ten minste 3 Betaal-soos-jy-gaan-krediete op 'n bevestigde 18+-rekening om 'n geplakte of gefotografeerde strokie te lees. Jy kan dit steeds gratis intik.",
+    "no_price": "Nog geen kanse vir hierdie wedstryd nie, so dit kan nie 'n keuse word nie."
   },
   "creditsUsed": "{{count}} krediete is vir hierdie KI-lesing gebruik.",
   "builder": {
@@ -260,10 +267,8 @@
   },
   "odds": {
     "polymarket": "Pryse van Polymarket",
-    "puntr": "Puntr-skatting",
-    "mixed": "Pryse van Polymarket. Waar dit nie een het nie, sien jy 'n Puntr-skatting.",
-    "estimateOnly": "Puntr-skattings, uitgewerk uit onlangse uitslae.",
-    "note": "Slegs vir inligting. Jou boekmaker se pryse sal verskil. 18+."
+    "puntr": "Puntr se pryse",
+    "note": "Pryse van Polymarket waar dit die wedstryd dek, en Puntr se eie oral anders. Slegs vir inligting: jou boekmaker se pryse sal verskil. 18+."
   },
   "builderPage": {
     "metaTitle": "Betslip Builder: bou en toets 'n sokkerstrokie | Puntr",
@@ -303,7 +308,7 @@
       },
       "2": {
         "q": "Waar kom die pryse vandaan?",
-        "a": "Polymarket, waar dit die wedstryd dek. Oral anders sien jy 'n Puntr-skatting, uitgewerk uit onlangse uitslae. Jou boekmaker se pryse sal verskil."
+        "a": "Polymarket, waar dit die wedstryd dek. Oral anders sien jy Puntr se eie pryse, uitgewerk uit vorige uitslae. Jou boekmaker se pryse sal verskil."
       },
       "3": {
         "q": "Wat kos dit?",
@@ -317,7 +322,7 @@
   },
   "converterPage": {
     "metaTitle": "Betslip Converter: maak van 'n strokie opgespoorde keuses | Puntr",
-    "metaDesc": "Voeg 'n sokkerstrokie by met 'n foto, geplakte teks of deur te tik. Gaan dit na en publiseer dan die bene as Puntr-keuses. Foto's word op jou toestel gelees. 18+.",
+    "metaDesc": "Voeg 'n sokkerstrokie by met 'n foto, geplakte teks of deur te tik. Gaan dit na en publiseer dan die bene as Puntr-keuses. Jou keuses kan die strokie se eie pryse behou. 18+.",
     "title": "Maak van enige strokie opgespoorde keuses",
     "lead": "Neem 'n foto, plak dit of tik dit in. Gaan die besonderhede na en voeg dan die keuses by jou Puntr-rekord.",
     "start": "Voeg 'n strokie by",
@@ -326,7 +331,7 @@
     "f1v": "3",
     "f1": "maniere om by te voeg",
     "f2v": "Privaat",
-    "f2": "foto's word op jou foon gelees",
+    "f2": "foto's gaan nooit na 'n KI-diens nie",
     "f3v": "Gratis",
     "f3": "om 'n strokie in te tik",
     "faqTitle": "Goed om te weet",
@@ -344,13 +349,13 @@
       },
       "3": {
         "title": "Volg elke keuse",
-        "body": "Sokkerbene op Puntr-wedstryde word keuses met 'n tydstempel. Ander bene bly op die strokie."
+        "body": "Sokkerbene op Puntr-wedstryde word keuses met 'n tydstempel. 'n Foto kan die strokie se eie pryse behou. Ander bene bly op die strokie."
       }
     },
     "faq": {
       "1": {
         "q": "Is my foto veilig?",
-        "a": "Jou foto word op jou eie toestel gelees. Net die teks, sonder persoonlike besonderhede, word gebruik om die vorm in te vul. Foto's is privaat en word ná 30 dae geskrap."
+        "a": "Jou foto word op Puntr se eie bediener gelees, nooit deur 'n KI-diens nie, en daardie kopie word dadelik geskrap. As jy die strokie stoor, word 'n privaat kopie 30 dae lank gehou. Bedek eers jou rekeningnaam, saldo en ID."
       },
       "2": {
         "q": "Watter boekmakers werk?",

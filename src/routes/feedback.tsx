@@ -13,6 +13,9 @@ import { submitForm } from "@/lib/forms.functions";
 import { headT } from "@/lib/i18n/head";
 
 export const Route = createFileRoute("/feedback")({
+  // A feature can open this form with its own name filled in, for example ?page=Fantasy%20Arena.
+  validateSearch: (search: Record<string, unknown>): { page?: string } =>
+    typeof search["page"] === "string" ? { page: search["page"].slice(0, 180) } : {},
   head: ({ match }) => {
     const t = headT(match.context.locale, "feedback");
     return {
@@ -72,7 +75,8 @@ function Feedback() {
   const [type, setType] = useState<FeedbackType>("general");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
-  const [page, setPage] = useState("");
+  const search = Route.useSearch();
+  const [page, setPage] = useState(search.page ?? "");
   const [severity, setSeverity] = useState("normal");
   const [name, setName] = useState(profile?.display_name ?? profile?.username ?? "");
   const [email, setEmail] = useState(user?.email ?? "");

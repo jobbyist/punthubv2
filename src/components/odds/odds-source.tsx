@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import type { OddsSource } from "@/lib/odds/fair";
+import type { PriceSource } from "@/lib/odds/prices";
 import { cn } from "@/lib/utils";
 
 export const POLYMARKET_LOGO =
@@ -28,10 +28,10 @@ export function PolymarketMark({ className }: { className?: string }) {
   );
 }
 
-/** Says where the odds on screen come from: Polymarket's logo, or "Puntr estimate". Never left out. */
-export function OddsSourceTag({ source, className }: { source: OddsSource; className?: string }) {
+/** Says where the odds on screen come from: Polymarket's logo, or "Puntr's odds". Never left out. */
+export function OddsSourceTag({ source, className }: { source: PriceSource; className?: string }) {
   const { t } = useTranslation("slips");
-  if (source === "polymarket") return <PolymarketMark {...(className ? { className } : {})} />;
+  if (source === "market") return <PolymarketMark {...(className ? { className } : {})} />;
   return (
     <span
       className={cn(

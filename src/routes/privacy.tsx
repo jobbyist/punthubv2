@@ -80,9 +80,9 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Betting slips (optional)",
-    "Slips you add: matches, markets, odds, and if you enter them the bookmaker, stake and potential return; an optional photo or screenshot of the slip. The bookmaker is shown only to you; your stake and return are shown on a published slip only if you switch that on. Published legs become normal picks shown with your username",
+    "Slips you add: matches, markets, odds, and if you enter them the bookmaker, stake and potential return; an optional photo or screenshot of the slip, and the matches, markets and odds Puntr read from it. The bookmaker is shown only to you; your stake and return are shown on a published slip only if you switch that on. Published legs become normal picks shown with your username",
     "Your consent (you choose to add a slip) and contract (publishing picks you ask us to publish)",
-    "Slip photos: deleted 30 days after upload, or when you delete the slip or your account. Slip details: while your account is open; on deletion drafts are deleted and the bookmaker, stake, return and note are cleared, while picks already published stay with the anonymous account like every other pick. A log of conversion attempts (time, whether it came from text or a photo, text length and whether AI was used; no slip text) is kept to apply rate limits and deleted with your account [attorney review]",
+    "The copy of a photo sent to be read is deleted as soon as it has been read. A photo you save with a slip is deleted 30 days after upload, or when you delete the slip or your account. What Puntr read from a photo (matches, markets, odds and a code that identifies the same slip text, no name or account number) is kept while your account is open. Slip details: while your account is open; on deletion drafts are deleted and the bookmaker, stake, return and note are cleared, while picks already published stay with the anonymous account like every other pick. A log of conversion attempts (time, whether it came from text or a photo, text length and whether AI was used; no slip text) is kept to apply rate limits and deleted with your account [attorney review]",
   ],
   [
     "Betslip Builder (optional, from 7 December 2026)",
@@ -115,10 +115,10 @@ const PURPOSES: [string, string, string, string][] = [
     "While the league exists; the invite code on your device is cleared once you join or after 24 hours [attorney review]",
   ],
   [
-    "Fantasy Arena early access (from 24 December 2026)",
-    "If we invite you to try Fantasy Arena before it opens: that you have early access, who on our team added you and when. Only you and Puntr admins can see it",
-    "Legitimate interest (testing a feature with members who agree to try it)",
-    "Until your early access ends or you delete your account [attorney review]",
+    "Fantasy Arena (early access from 24 December 2026)",
+    "Whether you have early access, who on our team added you and when (only you and Puntr admins can see it). Your squad of five invented players, your captain, the rounds and sprints you play, and your Arena Points and place. Other people playing Fantasy Arena see your display name, squad, points and place once a round has kicked off; your squad is hidden from them until then",
+    "Contract (providing the game you choose to play); legitimate interest for the early access list",
+    "While your account is open. On deletion your squad and access are deleted and rounds already played stay in the tables without your name. Fantasy Arena data is in your data export [attorney review]",
   ],
   [
     "Public leagues, such as the PSL Season League (from 19 December 2026)",
@@ -214,7 +214,7 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Public pick record",
-    "Your picks, odds, results, a hash of each pick, any correction made to a result with the reason, and, where one existed, the market reference price when you posted and whether your odds were marked unverified (shown with the pick)",
+    "Your picks, odds, results, a hash of each pick, any correction made to a result with the reason, and, where one existed, the reference price when you posted, where the odds came from (Polymarket prices, Puntr's model or your slip photo) and, on older picks, whether your odds were marked unverified",
     "Legitimate interest: a verifiable, permanent track record",
     "Kept permanently, linked only to an anonymous id after deletion",
   ],
@@ -346,9 +346,9 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 24 December 2026 (version 2026-12-24-fantasy-early-access;
-          live alerts row version 2026-12-13-live-alerts). Draft pending attorney review for
-          provisions outside this data-source disclosure.
+          <strong>Last updated:</strong> 24 December 2026 (versions 2026-12-24-puntr-odds and 2026-12-24-fantasy-arena; live
+          alerts row version 2026-12-13-live-alerts). Draft pending attorney review for provisions
+          outside this data-source disclosure.
         </p>
 
         <section>
@@ -414,15 +414,16 @@ function Privacy() {
             the data is not sent to any AI service. [attorney review]
           </p>
           <p className="mt-3">
-            <strong>Public prediction-market data:</strong> To provide informational odds
-            comparisons, we retrieve publicly accessible event metadata and order-book prices from
-            Polymarket&apos;s read-only APIs. We store market metadata and time-stamped market-price
-            and liquidity snapshots, which may be used to calculate implied probabilities and
-            decimal equivalents. This feed concerns public markets and fixtures, not individual
-            Puntr members. We do not send member names, account details, picks, messages, chat
-            history, payment information or other personal information to Polymarket. Puntr does not
-            connect wallets, place orders or execute trades through these APIs. Displayed market
-            data is attributed to Polymarket and may change, be delayed or be unavailable.
+            <strong>Public prediction-market data:</strong> To set the odds on predictions and show
+            informational comparisons, we retrieve publicly accessible event metadata and order-book
+            prices from Polymarket&apos;s read-only APIs. We store market metadata and time-stamped
+            market-price and liquidity snapshots, which may be used to calculate implied
+            probabilities and decimal equivalents. This feed concerns public markets and fixtures,
+            not individual Puntr members. We do not send member names, account details, picks,
+            messages, chat history, payment information or other personal information to Polymarket.
+            Puntr does not connect wallets, place orders or execute trades through these APIs.
+            Displayed market data is attributed to Polymarket and may change, be delayed or be
+            unavailable.
           </p>
         </section>
 
@@ -525,20 +526,20 @@ function Privacy() {
             from bulk codes the sponsor supplies, and a sponsor&apos;s own site collects data when
             you use a code. Sending data outside South Africa is allowed under POPIA section 72
             where the receiving country or contract gives comparable protection. We never send your
-            account details to AI services. When you upload a slip photo, its text is read on your
-            own device (the photo is never sent to an AI service). Before slip text is used, we
-            remove the personal details we can detect (email addresses, phone numbers, long account,
-            ID or card numbers, and lines labelled with a name, username, balance, account or ID);
-            if our own reader cannot find the bet, that cleaned text alone may be sent to Google
-            Gemini to read the matches, markets and odds. We currently use Google&apos;s unpaid
-            Gemini service, under which Google may use what is sent to improve its products and
-            people at Google may review it. Our removal of personal details cannot be guaranteed to
-            catch everything, so please cover your account name and balance before uploading, and
-            remove personal details from text you paste. [attorney review] To write newsroom
-            articles and to read football fixtures and results from public web pages we use Parallel
-            (web search), Firecrawl (page reading) and Google Gemini (summarising those pages): they
-            receive only public web pages and Puntr&apos;s own approved project updates, never
-            information about you. We do not sell your data.
+            account details to AI services. When you upload a slip photo, Puntr&apos;s own server
+            reads its text and then deletes that copy (the photo is never sent to an AI service).
+            Before slip text is used, we remove the personal details we can detect (email addresses,
+            phone numbers, long account, ID or card numbers, and lines labelled with a name,
+            username, balance, account or ID); if our own reader cannot find the bet, that cleaned
+            text alone may be sent to Google Gemini to read the matches, markets and odds. We
+            currently use Google&apos;s unpaid Gemini service, under which Google may use what is
+            sent to improve its products and people at Google may review it. Our removal of personal
+            details cannot be guaranteed to catch everything, so please cover your account name and
+            balance before uploading, and remove personal details from text you paste. [attorney
+            review] To write newsroom articles and to read football fixtures and results from public
+            web pages we use Parallel (web search), Firecrawl (page reading) and Google Gemini
+            (summarising those pages): they receive only public web pages and Puntr&apos;s own
+            approved project updates, never information about you. We do not sell your data.
           </p>
           <p className="mt-3">
             <strong>PUNT AI</strong> (our football assistant). Before your first question we show

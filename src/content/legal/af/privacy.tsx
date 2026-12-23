@@ -64,9 +64,9 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Wedstrokies (opsioneel)",
-    "Strokies wat jy byvoeg: wedstryde, markte, pryse, en as jy dit invoer die boekmaker, inset en moontlike opbrengs; 'n opsionele foto of skermskoot van die strokie. Die boekmaker word net aan jou gewys; jou inset en opbrengs word net op 'n gepubliseerde strokie gewys as jy dit aanskakel. Gepubliseerde bene word gewone voorspellings wat met jou gebruikersnaam gewys word",
+    "Strokies wat jy byvoeg: wedstryde, markte, pryse, en as jy dit invoer die boekmaker, inset en moontlike opbrengs; 'n opsionele foto of skermskoot van die strokie, en die wedstryde, markte en pryse wat Puntr daarop gelees het. Die boekmaker word net aan jou gewys; jou inset en opbrengs word net op 'n gepubliseerde strokie gewys as jy dit aanskakel. Gepubliseerde bene word gewone voorspellings wat met jou gebruikersnaam gewys word",
     "Jou toestemming (jy kies om 'n strokie by te voeg) en kontrak (die publisering van voorspellings wat jy vra dat ons publiseer)",
-    "Strokiefoto's: 30 dae ná oplaai geskrap, of wanneer jy die strokie of jou rekening skrap. Strokiebesonderhede: solank jou rekening oop is; met skrapping word konsepte geskrap en die boekmaker, inset, opbrengs en nota uitgevee, terwyl voorspellings wat reeds gepubliseer is by die anonieme rekening bly soos elke ander voorspelling. 'n Logboek van omskakelpogings (tyd, of dit van teks of 'n foto kom, tekslengte en of KI gebruik is; geen strokieteks nie) word gehou om tempolimiete toe te pas en saam met jou rekening geskrap [attorney review]",
+    "Die kopie van 'n foto wat gestuur word om gelees te word, word geskrap sodra dit gelees is. 'n Foto wat jy saam met 'n strokie stoor, word 30 dae ná oplaai geskrap, of wanneer jy die strokie of jou rekening skrap. Wat Puntr van 'n foto gelees het (wedstryde, markte, pryse en 'n kode wat dieselfde strokieteks herken, geen naam of rekeningnommer nie) word gehou solank jou rekening oop is. Strokiebesonderhede: solank jou rekening oop is; met skrapping word konsepte geskrap en die boekmaker, inset, opbrengs en nota uitgevee, terwyl voorspellings wat reeds gepubliseer is by die anonieme rekening bly soos elke ander voorspelling. 'n Logboek van omskakelpogings (tyd, of dit van teks of 'n foto kom, tekslengte en of KI gebruik is; geen strokieteks nie) word gehou om tempolimiete toe te pas en saam met jou rekening geskrap [attorney review]",
   ],
   [
     "Wedstrokie-bouer (opsioneel, vanaf 14 Desember 2026)",
@@ -99,10 +99,10 @@ const PURPOSES: [string, string, string, string][] = [
     "Terwyl die liga bestaan; die uitnodigingskode op jou toestel word uitgevee sodra jy aansluit of ná 24 uur [attorney review]",
   ],
   [
-    "Vroeë toegang tot Fantasy Arena (vanaf 24 Desember 2026)",
-    "As ons jou nooi om Fantasy Arena te probeer voordat dit oopmaak: dat jy vroeë toegang het, wie in ons span jou bygevoeg het en wanneer. Net jy en Puntr-admins kan dit sien",
-    "Regmatige belang (om 'n funksie te toets saam met lede wat instem om dit te probeer)",
-    "Totdat jou vroeë toegang eindig of jy jou rekening skrap [attorney review]",
+    "Fantasy Arena (vroeë toegang vanaf 24 Desember 2026)",
+    "Of jy vroeë toegang het, wie in ons span jou bygevoeg het en wanneer (net jy en Puntr-admins kan dit sien). Jou span van vyf uitgedinkte spelers, jou kaptein, die rondes en sprints wat jy speel, en jou Arena Points en plek. Ander mense wat Fantasy Arena speel, sien jou vertoonnaam, span, punte en plek sodra 'n ronde afgeskop het; tot dan is jou span vir hulle versteek",
+    "Kontrak (om die speletjie te verskaf wat jy kies om te speel); regmatige belang vir die lys van vroeë toegang",
+    "Terwyl jou rekening oop is. By skrapping word jou span en toegang geskrap en rondes wat reeds gespeel is, bly sonder jou naam in die tabelle. Fantasy Arena-data is in jou data-uitvoer [attorney review]",
   ],
   [
     "Openbare ligas, soos die PSL-Seisoenliga (vanaf 19 Desember 2026)",
@@ -191,7 +191,7 @@ const PURPOSES: [string, string, string, string][] = [
 
   [
     "Openbare keuserekord",
-    "Jou keuses, pryse, uitslae, 'n hash van elke keuse, enige regstelling van 'n uitslag met die rede, en, waar daar een was, die markverwysingsprys toe jy geplaas het en of jou pryse as ongeverifieer gemerk is (saam met die keuse gewys)",
+    "Jou keuses, pryse, uitslae, 'n hash van elke keuse, enige regstelling van 'n uitslag met die rede, en, waar daar een was, die verwysingsprys toe jy geplaas het, waar die prys vandaan kom (Polymarket-pryse, Puntr se model of jou strokiefoto) en, by ouer keuses, of jou pryse as ongeverifieer gemerk is",
     "Regmatige belang: 'n verifieerbare, permanente rekord",
     "Permanent gehou, ná skrapping slegs aan 'n anonieme ID gekoppel",
   ],
@@ -310,8 +310,8 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 24 Desember 2026 (weergawe 2026-12-24-fantasy-early-access).
-          Konsep wat op hersiening deur 'n prokureur wag.
+          <strong>Laas bygewerk:</strong> 24 Desember 2026 (weergawes 2026-12-24-puntr-odds en 2026-12-24-fantasy-arena). Konsep
+          wat op hersiening deur 'n prokureur wag.
         </p>
 
         <section>
@@ -379,12 +379,12 @@ export function PrivacyAf() {
           </p>
 
           <p className="mt-3">
-            <strong>Openbare voorspellingsmarkdata:</strong> Om inligtingsvergelykings van kans te
-            bied, haal ons publiek toeganklike gebeurtenisbesonderhede en orderboekpryse uit
-            Polymarket se leesalleen-API's. Ons stoor markbesonderhede en tydgestempelde
-            markprys- en likiditeitsopnames, wat gebruik kan word om geïmpliseerde waarskynlikhede
-            en desimale ekwivalente te bereken. Hierdie toevoer handel oor openbare markte en
-            wedstryde, nie individuele Puntr-lede nie. Ons stuur nie lede se name,
+            <strong>Openbare voorspellingsmarkdata:</strong> Om die pryse op voorspellings te bepaal
+            en inligtingsvergelykings te wys, haal ons publiek toeganklike gebeurtenisbesonderhede
+            en orderboekpryse uit Polymarket se leesalleen-API's. Ons stoor markbesonderhede en
+            tydgestempelde markprys- en likiditeitsopnames, wat gebruik kan word om geïmpliseerde
+            waarskynlikhede en desimale ekwivalente te bereken. Hierdie toevoer handel oor openbare
+            markte en wedstryde, nie individuele Puntr-lede nie. Ons stuur nie lede se name,
             rekeningbesonderhede, keuses, boodskappe, kletsgeskiedenis, betalingsinligting of ander
             persoonlike inligting aan Polymarket nie. Puntr koppel nie beursies nie, plaas nie
             bestellings nie en voer nie transaksies deur hierdie API's uit nie. Vertoonde markdata
@@ -490,30 +490,30 @@ export function PrivacyAf() {
             van Resend stuur; die verskaffer wat 'n e-pos stuur, ontvang jou e-posadres, die naam in
             die aanhef en die inhoud van daardie e-pos. Google AdSense is &apos;n beplande
             advertensieverskaffer; dit is nog nie aangeskakel nie (sien afdeling 10). Ozow is 'n
-            beplande toekomstige betaalopsie;
-            dit is nog nie geïntegreer nie en ontvang tans geen persoonlike of betalingsinligting
-            deur Puntr nie. Ons sal hierdie kennisgewing bywerk voordat dit geaktiveer word. Ons kry
-            ook wedstryde en uitslae van 'n sportdataverskaffer; geen persoonlike inligting word
-            daarheen gestuur nie. Borge van belonings ontvang nie jou persoonlike inligting van ons
-            nie: koopbewyse kom uit grootmaatkodes wat die borg verskaf, en 'n borg se eie webwerf
-            samel data in wanneer jy 'n kode gebruik. Om data buite Suid-Afrika te stuur, word
-            ingevolge artikel 72 van POPIA toegelaat waar die ontvangende land of kontrak
-            vergelykbare beskerming bied. Ons stuur nooit jou rekeningbesonderhede na KI-dienste
-            nie. Wanneer jy 'n strokiefoto oplaai, word die teks op jou eie toestel gelees (die foto
-            word nooit na 'n KI-diens gestuur nie). Voordat strokieteks gebruik word, verwyder ons
-            die persoonlike besonderhede wat ons kan opspoor (e-posadresse, telefoonnommers, lang
-            rekening-, ID- of kaartnommers, en reëls met 'n naam, gebruikersnaam, saldo, rekening of
-            ID); as ons eie leser nie die weddenskap kan vind nie, kan net daardie skoongemaakte
-            teks na Google Gemini gestuur word om die wedstryde, markte en pryse te lees. Ons
-            gebruik tans Google se onbetaalde Gemini-diens, waaronder Google dit wat gestuur word
-            mag gebruik om sy produkte te verbeter en mense by Google dit mag nagaan. Ons kan nie
-            waarborg dat ons verwydering van persoonlike besonderhede alles vang nie, so bedek
-            asseblief jou rekeningnaam en saldo voordat jy oplaai, en verwyder persoonlike
-            besonderhede uit teks wat jy plak. [attorney review] Om nuuskamerartikels te skryf en
-            sokkerwedstryde en -uitslae van openbare webblaaie te lees, gebruik ons Parallel
-            (soektogte op die web), Firecrawl (lees van bladsye) en Google Gemini (opsomming van
-            daardie bladsye): hulle ontvang slegs openbare webblaaie en Puntr se eie goedgekeurde
-            projekopdaterings, nooit inligting oor jou nie. Ons verkoop nie jou data nie.
+            beplande toekomstige betaalopsie; dit is nog nie geïntegreer nie en ontvang tans geen
+            persoonlike of betalingsinligting deur Puntr nie. Ons sal hierdie kennisgewing bywerk
+            voordat dit geaktiveer word. Ons kry ook wedstryde en uitslae van 'n
+            sportdataverskaffer; geen persoonlike inligting word daarheen gestuur nie. Borge van
+            belonings ontvang nie jou persoonlike inligting van ons nie: koopbewyse kom uit
+            grootmaatkodes wat die borg verskaf, en 'n borg se eie webwerf samel data in wanneer jy
+            'n kode gebruik. Om data buite Suid-Afrika te stuur, word ingevolge artikel 72 van POPIA
+            toegelaat waar die ontvangende land of kontrak vergelykbare beskerming bied. Ons stuur
+            nooit jou rekeningbesonderhede na KI-dienste nie. Wanneer jy 'n strokiefoto oplaai, lees
+            Puntr se eie bediener die teks en skrap dan daardie kopie (die foto word nooit na 'n
+            KI-diens gestuur nie). Voordat strokieteks gebruik word, verwyder ons die persoonlike
+            besonderhede wat ons kan opspoor (e-posadresse, telefoonnommers, lang rekening-, ID- of
+            kaartnommers, en reëls met 'n naam, gebruikersnaam, saldo, rekening of ID); as ons eie
+            leser nie die weddenskap kan vind nie, kan net daardie skoongemaakte teks na Google
+            Gemini gestuur word om die wedstryde, markte en pryse te lees. Ons gebruik tans Google
+            se onbetaalde Gemini-diens, waaronder Google dit wat gestuur word mag gebruik om sy
+            produkte te verbeter en mense by Google dit mag nagaan. Ons kan nie waarborg dat ons
+            verwydering van persoonlike besonderhede alles vang nie, so bedek asseblief jou
+            rekeningnaam en saldo voordat jy oplaai, en verwyder persoonlike besonderhede uit teks
+            wat jy plak. [attorney review] Om nuuskamerartikels te skryf en sokkerwedstryde en
+            -uitslae van openbare webblaaie te lees, gebruik ons Parallel (soektogte op die web),
+            Firecrawl (lees van bladsye) en Google Gemini (opsomming van daardie bladsye): hulle
+            ontvang slegs openbare webblaaie en Puntr se eie goedgekeurde projekopdaterings, nooit
+            inligting oor jou nie. Ons verkoop nie jou data nie.
           </p>
           <p className="mt-3">
             <strong>PUNT AI</strong> (ons sokkerassistent). Voor jou eerste vraag wys ons hoe PUNT
@@ -619,30 +619,45 @@ export function PrivacyAf() {
             <strong>Advertensies deur Google.</strong> Ons beplan om advertensies wat Google AdSense
             bedien op sommige redaksionele bladsye te wys (die Nuuskamer, ligatabelle, en span- en
             ligabladsye). Hierdie advertensies is nog nie aangeskakel nie. Voordat hulle aangeskakel
-            word, voeg ons &apos;n &quot;Advertensies&quot;-keuse by Privaatheidskeuses, en
-            Google se advertensiekode laai eers in jou blaaier nadat jy dit aanskakel. Tot dan, of as
-            jy dit afgeskakel laat, wys Puntr jou nie Google-advertensies nie en laat Puntr Google
-            nie toe om advertensiekoekies deur Puntr te stel nie. Wanneer dit aan is, kan derde
-            partye, insluitend Google, koekies in jou blaaier plaas en lees (of soortgelyke
-            identifiseerders en webbakens gebruik) om advertensies te wys, te beperk hoe gereeld jy
-            dieselfde advertensie sien, advertensies te meet en bedrog te voorkom. Google kan jou
-            besoeke aan Puntr en ander webwerwe gebruik om jou advertensies volgens jou belangstellings
-            te wys. Google gebruik hierdie inligting onder sy eie privaatheidsbeleid; sien hoe
-            Google inligting gebruik van werwe wat sy dienste gebruik by{" "}
-            <a className="underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">
+            word, voeg ons &apos;n &quot;Advertensies&quot;-keuse by Privaatheidskeuses, en Google
+            se advertensiekode laai eers in jou blaaier nadat jy dit aanskakel. Tot dan, of as jy
+            dit afgeskakel laat, wys Puntr jou nie Google-advertensies nie en laat Puntr Google nie
+            toe om advertensiekoekies deur Puntr te stel nie. Wanneer dit aan is, kan derde partye,
+            insluitend Google, koekies in jou blaaier plaas en lees (of soortgelyke identifiseerders
+            en webbakens gebruik) om advertensies te wys, te beperk hoe gereeld jy dieselfde
+            advertensie sien, advertensies te meet en bedrog te voorkom. Google kan jou besoeke aan
+            Puntr en ander webwerwe gebruik om jou advertensies volgens jou belangstellings te wys.
+            Google gebruik hierdie inligting onder sy eie privaatheidsbeleid; sien hoe Google
+            inligting gebruik van werwe wat sy dienste gebruik by{" "}
+            <a
+              className="underline"
+              href="https://policies.google.com/technologies/partner-sites"
+              target="_blank"
+              rel="noreferrer"
+            >
               policies.google.com/technologies/partner-sites
-            </a>. Jy kan
-            gepersonaliseerde advertensies van Google afskakel by{" "}
-            <a className="underline" href="https://adssettings.google.com" target="_blank" rel="noreferrer">
+            </a>
+            . Jy kan gepersonaliseerde advertensies van Google afskakel by{" "}
+            <a
+              className="underline"
+              href="https://adssettings.google.com"
+              target="_blank"
+              rel="noreferrer"
+            >
               adssettings.google.com
-            </a>, en gepersonaliseerde advertensies van ander
-            advertensiemaatskappye by{" "}
-            <a className="underline" href="https://www.aboutads.info" target="_blank" rel="noreferrer">
+            </a>
+            , en gepersonaliseerde advertensies van ander advertensiemaatskappye by{" "}
+            <a
+              className="underline"
+              href="https://www.aboutads.info"
+              target="_blank"
+              rel="noreferrer"
+            >
               www.aboutads.info
-            </a>. Puntr Pro-lede sal nie hierdie
-            advertensies sien nie, en bladsye met Google-advertensies sal nie bookmaker-advertensies
-            hê nie. Ons gee nie jou naam, e-posadres of rekeningbesonderhede aan Google nie.
-            [attorney review]
+            </a>
+            . Puntr Pro-lede sal nie hierdie advertensies sien nie, en bladsye met
+            Google-advertensies sal nie bookmaker-advertensies hê nie. Ons gee nie jou naam,
+            e-posadres of rekeningbesonderhede aan Google nie. [attorney review]
           </p>
         </section>
 

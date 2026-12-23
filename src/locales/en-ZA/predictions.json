@@ -42,7 +42,7 @@
     },
     "cta": "Convert a slip",
     "more": "About the toolkit",
-    "privacy": "Photos are read on your device and personal details are removed before anything is saved."
+    "privacy": "Puntr's own server reads the photo, never an AI service, and removes personal details before anything is saved."
   },
   "hub": {
     "navLabel": "Matchday Hub",

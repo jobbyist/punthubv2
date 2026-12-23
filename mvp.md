@@ -71,9 +71,9 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ### 24 December 2026: Fantasy Arena early access build (Platform Updates "Fantasy Arena: public landing with notify-me, then the game")
 - [x] Part 1: public landing page at `/fantasy-arena` (approved boards), early-access list and open switch (off) in Admin > Fantasy Arena, enforced in the database (`private.fantasy_can_play`). Migration `20261224010000_fantasy_arena_access.sql` applied. The unused draft set-up screen is removed.
-- [ ] Part 2: soccer clubs, players and fixtures; build your five, captain, lock, live matches and points, standings, how to play.
-- [ ] Part 3: Mini-League tables and head to head, Kasi Knockout Cup, The Arena Sprints.
-- [ ] Part 4: badges, feedback button.
+- [x] Part 2: 6 clubs, 66 players, build your five, captain, daily round at 19:00, hourly Arena Sprints, live matches and points, season table, how to play, feedback button. Migration `20261224020000_fantasy_arena_game.sql` applied. No scheduled job: rounds move forward when somebody opens the Arena.
+- [ ] Part 3: Mini-League tables and head to head, Kasi Knockout Cup.
+- [ ] Part 4: badges.
 - [ ] Opens to everyone only after 250 weekly active predictors (owner, 23 Dec 2026). No announcement until then.
 
 ### 23 December 2026: Product redesign, designs waiting for approval (Platform Updates "Designs for approval" tasks)
@@ -999,7 +999,7 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [x] Sprint 02 — Mini-League participation: PR #800 merged on 20 Dec 2026. Fantasy Arena now links to existing league discovery/create, invite-code joining and captain-owned draft setup entry points; no parallel league system or new live schema was introduced.
 - [x] Sprint 03 — draft setup and room foundation: PR #801 merged 21 Dec 2026; migration `20261220110000_fantasy_arena_draft_setup.sql` applied and verified. Secure server-side setup, snake/salary-cap format selection, member order and pick timing, plus member autopick preferences are live. Live picks and queue editing remain gated on verified player data and sport-specific scoring.
 - [x] Sprint 04 — league rules and roster presets: PR #824 merged 21 Dec 2026; migration `20261221100000_fantasy_arena_rules_scoring.sql` applied and verified. PR #825 corrected the PL/pgSQL delimiter before application. Versioned soccer, rugby and basketball roster presets and captain-only configuration are stored in `fantasy_league_rules` with member-gated reads and server-side season locks. The product model is a fictional sports universe; no third-party player feed is required.
-- [ ] Sprint 05 — fictional universe and simulation foundation: in progress on `feat/fantasy-arena-sprint-05-fictional-universe`. Seeds original fictional clubs, athletes, competitions and fixtures for all three sports; introduces a deterministic, versioned match simulator and an authenticated player search RPC. Matchday scoring and live draft picks follow in Sprint 06.
+- [x] Sprint 05 — replaced on 24 Dec 2026 by `20261224020000_fantasy_arena_game.sql` (the owner's clubs and players). Earlier note: in progress on `feat/fantasy-arena-sprint-05-fictional-universe`. Seeds original fictional clubs, athletes, competitions and fixtures for all three sports; introduces a deterministic, versioned match simulator and an authenticated player search RPC. Matchday scoring and live draft picks follow in Sprint 06.
 - [ ] Phase 0 remains a release gate: free-to-play legal opinion, data/name/image rights and Yahoo written permission [attorney review]. Yahoo integration remains optional, read-only and disabled until written approval.
 - [ ] Each PR must include a Vercel preview for owner review. Do not merge to production until that PR is approved.
 
@@ -1231,14 +1231,18 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 
 ## 23 December 2026: Polymarket coverage (Platform Updates "Polymarket as the default automated odds")
 - [x] Belgian clubs matched by Puntr's club names (Club Brugge and Cercle Brugge stay separate). Over/under 2.5 and both teams to score collected. Price updates cover every open match, soonest first; they used to stop at 100 markets.
-- [ ] Next, on branch `feat/puntr-odds`: Puntr's own odds (Betway Premiership included), Stacked Picks on the shared prices, typed odds retired, slip-verified odds, new match picker.
-- Release comms: with the full release.
+- [x] Puntr sets the odds on every pick (`docs/ODDS.md`): Polymarket where its price is good enough, Puntr's own odds everywhere else and always for the Betway Premiership. Stacked Picks use the same prices. Typed odds retired; own odds only from a slip photo Puntr reads, at most 15% above Puntr's. Migrations `20261223230000_puntr_odds_prices.sql` and `20261223230500_puntr_odds_locking.sql`.
+- [x] New match picker in the approved dark look: single picks, separate or stacked picks, Betslip Converter, Betslip Builder and PuntPicks in one place.
+- [x] Mini-League upset point fixed for new picks (the reference odds it needs were always empty).
+- [x] Terms and Privacy `2026-12-24-puntr-odds`, English and Afrikaans `[attorney review]`.
+- [x] Clubs with few results are rated from their league table, and 12 clubs with two spellings are joined for ratings (ratings only, not settlement).
+- [ ] Exact scores: waiting for the owner to confirm the market.
+- Release comms: pop-up, email and Newsroom article to be drafted for owner approval.
 
-### 24 December 2026: Betslip Builder upgrade, Betslip Converter rename, Puntr estimates
+### 24 December 2026: Betslip Builder upgrade, Betslip Converter rename
 
 | Task | Status | Notes |
 |---|---|---|
 | Betting Slip Converter renamed Betslip Converter everywhere | Done | English and Afrikaans copy, search, tools, tour, menus |
 | Logos and landing pages | Done | `/betslip-builder` and `/betslip-converter`, own logo and own motion graphic each, in the sitemap, menu and search |
 | Betslip Builder upgrade | Done | Odds on every pick, day and league filters, combined odds and chance, slip kept on the device, save privately or lock as picks, new PUNT AI read layout |
-| Puntr estimates (`src/lib/odds/fair.ts`) | Done | Polymarket first; Puntr's own odds for match result, double chance, goals, both teams to score and exact score. Tuned against 47 Polymarket matches: 7 points off on average for a win, 2 for a draw |

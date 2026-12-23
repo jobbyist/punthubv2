@@ -18,15 +18,14 @@ import {
 } from "@/components/ui/drawer";
 import { useAsync } from "@/hooks/use-async";
 import { useBetslip } from "@/hooks/use-betslip";
-import { useFixtureOdds } from "@/hooks/use-fixture-odds";
 import { fetchUpcomingFixtures, type UpcomingFixture } from "@/lib/fixtures";
 import { formatShortDay, formatTime, odds as formatOdds, saDayKey } from "@/lib/format";
-import { combine } from "@/lib/odds/fair";
+import { priceOf, sourceOf, usePrices } from "@/lib/odds/prices";
 import { isPslCompetition } from "@/lib/psl/flags";
 import { BUILDER } from "@/lib/slips/builder";
 import {
   BUILDER_MARKETS,
-  priceOf,
+  slipTotal,
   togglePick,
   toPick,
   type SlipPick,
@@ -85,9 +84,8 @@ export function BuilderBoard({
   );
   const first = open.find((f) => f.id === fixtureId);
   const rows = [...(first ? [first] : []), ...matching.slice(0, shown)];
-  const odds = useFixtureOdds([
-    ...new Set([...picks.map((p) => p.fixtureId), ...rows.map((f) => f.id)]),
-  ]);
+  // Picked matches first: they count towards the total even when filtered out of view.
+  const { boards } = usePrices([...picks.map((p) => p.fixtureId), ...rows.map((f) => f.id)]);
   const label = (p: Pick<SlipPick, "market" | "selection" | "home" | "away">) =>
     p.market === "1X2"
       ? p.selection === "draw"
@@ -113,8 +111,8 @@ export function BuilderBoard({
     setPicks(next);
   }
 
-  const total = combine(picks.map((p) => priceOf(odds[p.fixtureId], p)));
-  const panel = <SlipPanel picks={picks} odds={odds} onChange={setPicks} label={label} />;
+  const total = slipTotal(picks, boards);
+  const panel = <SlipPanel picks={picks} boards={boards} onChange={setPicks} label={label} />;
   const heading = t("builder.slip", { count: picks.length, max: BUILDER.maxLegs });
 
   return (
@@ -177,7 +175,7 @@ export function BuilderBoard({
 
         <ul className="space-y-3">
           {rows.map((f) => {
-            const own = odds[f.id]?.markets[market];
+            const board = boards?.[f.id];
             const mine = picks.find((p) => p.fixtureId === f.id);
             return (
               <li
@@ -215,7 +213,7 @@ export function BuilderBoard({
                 >
                   {SELECTIONS[market].map((s) => {
                     const on = mine?.market === market && mine.selection === s;
-                    const price = own?.prices[s];
+                    const price = priceOf(board, market, s);
                     return (
                       <button
                         key={s}
@@ -240,15 +238,15 @@ export function BuilderBoard({
                             price ? "text-lg" : "text-xs font-semibold opacity-60",
                           )}
                         >
-                          {price ? formatOdds(price.odds) : t("builder.noPrice")}
+                          {price ? formatOdds(price) : boards ? t("builder.noPrice") : "…"}
                         </span>
                       </button>
                     );
                   })}
                 </div>
-                {(own || mine) && (
+                {(board || mine) && (
                   <div className="mt-3 flex items-center justify-between gap-2">
-                    {own ? <OddsSourceTag source={own.source} /> : <span />}
+                    {board ? <OddsSourceTag source={sourceOf(board, market)} /> : <span />}
                     {mine && mine.market !== market && (
                       <span className="text-right text-[13px] font-semibold text-primary">
                         {t("builder.yourPick", { pick: label(mine) })}
@@ -270,7 +268,7 @@ export function BuilderBoard({
           </button>
         )}
         <p className="text-xs leading-relaxed text-muted-foreground">
-          {t("odds.mixed")} {t("odds.note")}
+          {t("odds.note")}
         </p>
       </div>
 
@@ -302,7 +300,7 @@ export function BuilderBoard({
                   animate={{ y: 0, opacity: 1 }}
                   exit={{ y: 80, opacity: 0 }}
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  className="stage fixed inset-x-4 bottom-[calc(6.25rem+env(safe-area-inset-bottom))] z-40 flex min-h-16 items-center justify-between gap-3 rounded-2xl px-4 py-2 text-left shadow-lift lg:hidden"
+                  className="stage fixed inset-x-4 bottom-[calc(6.25rem+env(safe-area-inset-bottom))] z-40 flex min-h-16 items-center justify-between gap-3 rounded-2xl px-4 py-2 text-left shadow-lift ring-1 ring-pitch-line lg:hidden"
                 >
                   <span className="min-w-0">
                     <span className="block font-display text-base font-extrabold">{heading}</span>

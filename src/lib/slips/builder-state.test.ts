@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { fixtureOdds } from "@/lib/odds/fair";
-
 import { BUILDER } from "./builder";
 import {
-  priceOf,
+  slipTotal,
   readPicks,
   togglePick,
   toPick,
@@ -41,13 +39,16 @@ describe("the slip being built", () => {
     expect(readPicks("not json", now)).toEqual([]);
   });
 
-  it("saves with the shown odds, and leaves unpriced picks empty", () => {
-    const o = fixtureOdds({ table: { home: 1.6, away: 1 } })!;
+  it("adds up only when every pick has odds, and never invents one", () => {
+    const board = { prices: { "OU25:over": 2, "1X2:home": 2.5 }, covers: [], pricedAt: "" };
     const picks = [toPick(f(1), "OU25", "over"), toPick(f(2), "1X2", "home")];
-    const draft = toSlipDraft(picks, (p) => (p.fixtureId === f(1).id ? priceOf(o, p) : null), null);
+    expect(slipTotal(picks, { [f(1).id]: board, [f(2).id]: board })).toEqual({ odds: 5, chance: 0.2 });
+    expect(slipTotal(picks, { [f(1).id]: board })).toBeNull();
+    expect(slipTotal([], {})).toBeNull();
+    const draft = toSlipDraft(picks, { [f(1).id]: board });
     expect(draft.betType).toBe("multi");
-    expect(draft.legs[0]!.odds).toBeGreaterThan(1);
-    expect(draft.legs[1]!.odds).toBeNull();
+    expect(draft.legs.map((l) => l.odds)).toEqual([2, null]);
+    expect(draft.totalOdds).toBeNull();
     expect(validateDraft(draft)).toEqual([]);
   });
 });

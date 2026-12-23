@@ -16,12 +16,9 @@ import { CrowdSplit } from "@/components/crowd-split";
 import { AffiliateBanner } from "@/components/affiliate";
 import { AppShell } from "@/components/layout/app-shell";
 import { PickCard } from "@/components/pick-card";
-import { PickForm } from "@/components/pick-form";
-import { StackedPicks } from "@/components/stacked-picks/stacked-picks";
+import { MatchPicker } from "@/components/picks/match-picker";
 import { MatchScoreBox } from "@/components/leagues/match-score-box";
-import { PuntPicksPrompt } from "@/components/puntpicks/puntpicks-prompt";
 import { getPuntPicksAssisted } from "@/lib/puntpicks.functions";
-import { BuilderPrompt } from "@/components/slips/builder-prompt";
 import { FirstPickCoach } from "@/components/first-pick-coach";
 import { FestiveJoinCard } from "@/components/growth/festive-join-card";
 import { MatchDuels } from "@/components/duels/match-duels";
@@ -29,7 +26,6 @@ import { AnalyticsDrawer, puntAiMatchOf } from "@/components/match/analytics-dra
 import { CompetitionBadge } from "@/components/match/competition-badge";
 import { FormGuide } from "@/components/match/form-guide";
 import { KickoffPill } from "@/components/match/kickoff-pill";
-import { SlipConverterNudge } from "@/components/match/slip-converter-nudge";
 import { useInsight } from "@/components/match/live-match-card";
 import { TeamLogo } from "@/components/team-logo";
 import { useNow } from "@/hooks/use-now";
@@ -330,6 +326,10 @@ function Match() {
       />
 
       <div className="mt-8 space-y-8">
+        <FirstPickCoach
+          open={fixture.status === "scheduled" && Date.parse(fixture.kickoff_at) > Date.now()}
+        />
+        <MatchPicker fixture={fixture} onPosted={() => void load()} />
         <MatchDuels
           fixture={fixture}
           open={
@@ -338,9 +338,6 @@ function Match() {
           }
         />
         <FestiveJoinCard placement="match" className="mb-4" />
-        <FirstPickCoach
-          open={fixture.status === "scheduled" && Date.parse(fixture.kickoff_at) > Date.now()}
-        />
         {fixture.sport === "soccer" && fixture.competition === PSL_NAME && (
           <>
             <PslPreviewCard fixtureId={fixture.id} initial={preview} />
@@ -350,20 +347,7 @@ function Match() {
         {fixture.sport === "soccer" && fixture.competition !== PSL_NAME && (
           <MatchWriteupCard fixtureId={fixture.id} />
         )}
-        {fixture.sport === "soccer" &&
-          fixture.status === "scheduled" &&
-          Date.parse(fixture.kickoff_at) > Date.now() && (
-            <PuntPicksPrompt placement="match" fixtureId={fixture.id} />
-          )}
-        <StackedPicks fixture={fixture} />
-        <PickForm fixture={fixture} onPosted={() => void load()} />
         <MatchScoreBox fixture={fixture} />
-        {fixture.sport === "soccer" &&
-          fixture.status === "scheduled" &&
-          Date.parse(fixture.kickoff_at) > Date.now() && (
-            <BuilderPrompt placement="match" fixtureId={fixture.id} />
-          )}
-        <SlipConverterNudge source="match_room" />
         <DiscoverCta placement="match_room" />
 
         {picks && <CrowdSplit picks={picks} teams={teams} />}

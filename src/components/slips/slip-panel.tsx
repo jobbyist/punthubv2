@@ -11,10 +11,10 @@ import { SlipAnalysisView } from "@/components/slips/slip-analysis";
 import { Button } from "@/components/ui/button";
 import { analytics, trackEvent } from "@/lib/analytics";
 import { formatShortDay, formatTime, odds as formatOdds, pct } from "@/lib/format";
-import { combine, type FixtureOdds } from "@/lib/odds/fair";
+import type { FixturePriceBoard } from "@/lib/odds/prices";
 import { BUILDER, type SlipAnalysis } from "@/lib/slips/builder";
 import { analyseSlip } from "@/lib/slips/builder.functions";
-import { priceOf, toSlipDraft, type SlipPick } from "@/lib/slips/builder-state";
+import { oddsOf, slipTotal, toSlipDraft, type SlipPick } from "@/lib/slips/builder-state";
 import { publishSlip, saveSlipDraft, slipErrorKey } from "@/lib/slips/slips-data";
 import { openTopUp } from "@/lib/topup";
 import { cn } from "@/lib/utils";
@@ -22,12 +22,12 @@ import { cn } from "@/lib/utils";
 /** The slip itself: picks, how they add up, and what to do next. Shown beside the matches or in a bottom sheet. */
 export function SlipPanel({
   picks,
-  odds,
+  boards,
   onChange,
   label,
 }: {
   picks: SlipPick[];
-  odds: Record<string, FixtureOdds>;
+  boards: Record<string, FixturePriceBoard> | null;
   onChange: (next: SlipPick[]) => void;
   label: (p: SlipPick) => string;
 }) {
@@ -40,8 +40,7 @@ export function SlipPanel({
   const [result, setResult] = useState<{ key: string; analysis: SlipAnalysis } | null>(null);
 
   const key = picks.map((p) => `${p.fixtureId}:${p.market}:${p.selection}`).join("|");
-  const price = (p: SlipPick) => priceOf(odds[p.fixtureId], p);
-  const total = combine(picks.map(price));
+  const total = slipTotal(picks, boards);
   const analysis = result?.key === key ? result.analysis : null;
 
   async function analyse() {
@@ -74,12 +73,13 @@ export function SlipPanel({
     setBusy(lock ? "lock" : "save");
     setError(null);
     try {
-      const id = await saveSlipDraft(toSlipDraft(picks, price, total?.odds ?? null), {
+      const id = await saveSlipDraft(toSlipDraft(picks, boards), {
         userId: user.id,
         source: "manual",
         showStake: false,
         note: "",
         image: null,
+        readingId: null,
       });
       analytics.slipCreated("manual");
       if (lock) {
@@ -111,7 +111,7 @@ export function SlipPanel({
         <ul className="space-y-2">
           <AnimatePresence initial={false}>
             {picks.map((p) => {
-              const own = price(p);
+              const own = oddsOf(boards, p);
               return (
                 <motion.li
                   key={p.fixtureId}
@@ -129,7 +129,7 @@ export function SlipPanel({
                     </p>
                   </div>
                   <span className="font-display text-lg font-extrabold tnum text-ink-foreground">
-                    {own ? formatOdds(own.odds) : "–"}
+                    {own ? formatOdds(own) : "–"}
                   </span>
                   <button
                     type="button"
@@ -158,12 +158,12 @@ export function SlipPanel({
           <div className="rounded-2xl bg-pitch-raised px-4 py-3">
             <dt className="text-[13px] text-pitch-muted">{t("builder.chance")}</dt>
             <dd className="font-display text-3xl font-extrabold tnum text-volt">
-              {total.p < 0.01 ? "<1%" : pct(total.p)}
+              {total.chance < 0.01 ? "<1%" : pct(total.chance)}
             </dd>
             <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-pitch-line">
               <span
                 className="block h-full rounded-full bg-volt transition-[width] duration-500"
-                style={{ width: `${Math.max(2, total.p * 100)}%` }}
+                style={{ width: `${Math.max(2, total.chance * 100)}%` }}
               />
             </span>
           </div>

@@ -1,8 +1,13 @@
 [
  {
-  "title": "24 December 2026: Puntr estimates and the Betslip Builder's saved slip (Terms and Privacy choices 2026-12-24-betslip)",
-  "detail": "Review: (1) the wording and prominence of the label Puntr estimate, shown where Polymarket has no price; (2) treating the browser storage puntr:betslip (the slip being built, kept on the device until kick-off) as strictly necessary; (3) Afrikaans.",
+  "title": "24 December 2026: The Betslip Builder keeps your slip on your device (Privacy choices 2026-12-24-betslip)",
+  "detail": "Review: treating the browser storage puntr:betslip (the slip being built, kept on the device until kick-off) as strictly necessary, so it is not behind consent; Afrikaans.",
   "priority": "medium"
+ },
+ {
+  "title": "24 December 2026: Fantasy Arena game, early access (Terms and Privacy 2026-12-24-fantasy-arena)",
+  "detail": "Review: (1) free-to-play simulated matches with invented clubs and players, no entry fee, stake or prize: confirm no gambling or promotional competition licence is needed; (2) the right to change rules or reset results during testing; (3) showing display name, squad, points and place to other players; (4) keeping played rounds without a name after account deletion; (5) Afrikaans.",
+  "priority": "high"
  },
  {
   "title": "24 December 2026: Fantasy Arena early access list (Privacy 2026-12-24-fantasy-early-access)",
@@ -582,6 +587,11 @@
  {
   "title": "19 December 2026: monthly Mini-League giveaway rules published; winner picks a R250 OTT, Takealot or Mr D voucher (Terms and Privacy 2026-12-19-giveaway-vouchers)",
   "detail": "Pages: /terms section 7 giveaway rules (#giveaway), Mini-League clauses without \"no prizes\", section 8 renamed; /privacy row \"Monthly Mini-League giveaway\"; English and Afrikaans. | Review: CPA s36 rules wording, prize description and winner notice; defaults (code within 5 working days of the pick, redraw after 30 days); naming retailers without endorsement; whether OTT should stay; whether Simple score leagues count; Privacy basis and 3-year draw records.",
+  "priority": "high"
+ },
+ {
+  "title": "24 December 2026: Puntr sets the odds on every pick; own odds only from a slip photo (Terms and Privacy 2026-12-24-puntr-odds)",
+  "detail": "Pages: /terms sections 4, 6 and 10; /privacy slip, pick record, Polymarket and slip photo wording; English and Afrikaans. | Review: whether Polymarket's terms allow its prices to set pick odds in South Africa; publishing Puntr's own odds while not a bookmaker; how long slip readings are kept; Afrikaans.",
   "priority": "high"
  }
 ]

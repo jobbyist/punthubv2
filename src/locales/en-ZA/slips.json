@@ -19,11 +19,11 @@
   "source": {
     "title": "How do you want to add it?",
     "manual": "Type it",
-    "manualHint": "Enter the matches and selections yourself.",
+    "manualHint": "Enter the matches yourself. Picks use Puntr's odds.",
     "text": "Paste text",
-    "textHint": "Copy the slip from your bookmaker's app or site.",
+    "textHint": "Copy it from your bookmaker's app or site. Picks use Puntr's odds.",
     "image": "Upload a photo",
-    "imageHint": "A screenshot or photo. It's read on your device."
+    "imageHint": "A screenshot or photo. Your picks keep the slip's own odds."
   },
   "paste": {
     "label": "Slip text",
@@ -33,15 +33,15 @@
   "photo": {
     "choose": "Choose a photo",
     "preparing": "Preparing photo…",
-    "reading": "Reading text on your device… {{pct}}%",
-    "privacy": "Your photo is read on this device. Only the text, with personal details removed, is used to fill in the form. Cover your account name, balance and ID before uploading. Photos are private to you and deleted after 30 days."
+    "reading": "Reading your slip…",
+    "privacy": "Your photo is read on Puntr's own server, never by an AI service, and that copy is deleted straight away. If you save the slip, a private copy is kept for 30 days. Cover your account name, balance and ID first."
   },
   "removed_one": "We removed {{count}} personal detail before reading the slip.",
   "removed_other": "We removed {{count}} personal details before reading the slip.",
   "aiLeft": "AI-assisted reads left today: {{count}}",
   "review": {
     "title": "Check your slip",
-    "hint": "Fix anything that was read wrongly. Legs linked to a Puntr fixture with a supported market become picks when you publish; other legs are tracked on the slip only.",
+    "hint": "Fix anything that was read wrongly. Legs on a Puntr match become picks when you publish; the rest stay on the slip only.",
     "bookmaker": "Bookmaker",
     "bookmakerNone": "Not shown",
     "bookmakerPrivate": "Only you can see the bookmaker.",
@@ -69,7 +69,11 @@
     "becomesPick": "Becomes a pick",
     "saveDraft": "Save as draft",
     "publish": "Save and publish",
-    "cancel": "Start again"
+    "cancel": "Start again",
+    "oddsYours": "Your bookmaker's odds, read from the photo.",
+    "oddsPuntr": "Puntr's odds. Upload a photo of the slip to use your own.",
+    "oddsTooHigh": "The slip says {{odds}}, which is more than 15% above our price, so Puntr's odds are used.",
+    "oddsNone": "No odds for this match yet, so it can't become a pick."
   },
   "markets": {
     "1X2": "Match result",
@@ -124,7 +128,9 @@
     "draft": "Saved as a draft. Only you can see it.",
     "published_one": "Published. {{count}} pick was added to your record.",
     "published_other": "Published. {{count}} picks were added to your record.",
-    "deleted": "Slip deleted."
+    "deleted": "Slip deleted.",
+    "verified_one": "{{count}} pick keeps your bookmaker's odds.",
+    "verified_other": "{{count}} picks keep your bookmaker's odds."
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -133,7 +139,7 @@
     "image_type": "Use a PNG, JPEG or WebP image.",
     "image_size": "That image is too large. Try a screenshot instead.",
     "image_decode": "We couldn't open that image.",
-    "ocr": "We couldn't read the photo on this device. Paste the text or type the slip instead.",
+    "ocr": "We couldn't read the photo. Paste the text or type the slip instead.",
     "daily_limit": "You've reached today's limit. Try again tomorrow.",
     "slip_empty": "Add at least one leg before publishing.",
     "slip_unavailable": "This slip can't be published.",
@@ -147,7 +153,8 @@
     "banned": "Your account can't publish picks.",
     "duplicate": "You already have a pick on one of these matches and markets.",
     "slow_down": "Too many conversions at once. Wait a minute and try again.",
-    "upgrade_required": "You need Puntr Pro or at least 3 Pay-As-You-Go credits on a confirmed 18+ account to read a pasted or photographed slip. You can still type it in for free."
+    "upgrade_required": "You need Puntr Pro or at least 3 Pay-As-You-Go credits on a confirmed 18+ account to read a pasted or photographed slip. You can still type it in for free.",
+    "no_price": "No odds for this match yet, so it can't become a pick."
   },
   "creditsUsed": "{{count}} credits used for this AI read.",
   "builder": {
@@ -260,10 +267,8 @@
   },
   "odds": {
     "polymarket": "Odds from Polymarket",
-    "puntr": "Puntr estimate",
-    "mixed": "Odds from Polymarket. Where it has none, you see a Puntr estimate.",
-    "estimateOnly": "Puntr estimates, worked out from recent results.",
-    "note": "For information only. Your bookmaker's odds will differ. 18+."
+    "puntr": "Puntr's odds",
+    "note": "Odds from Polymarket where it covers the match, and Puntr's own everywhere else. For information only: your bookmaker's odds will differ. 18+."
   },
   "builderPage": {
     "metaTitle": "Betslip Builder: build and check a football slip | Puntr",
@@ -303,7 +308,7 @@
       },
       "2": {
         "q": "Where do the odds come from?",
-        "a": "Polymarket, where it covers the match. Everywhere else you see a Puntr estimate, worked out from recent results. Your bookmaker's odds will be different."
+        "a": "Polymarket, where it covers the match. Everywhere else you see Puntr's own odds, worked out from past results. Your bookmaker's odds will be different."
       },
       "3": {
         "q": "What does it cost?",
@@ -317,7 +322,7 @@
   },
   "converterPage": {
     "metaTitle": "Betslip Converter: turn a bookmaker slip into tracked picks | Puntr",
-    "metaDesc": "Add a football betslip by photo, pasted text or typing. Check it, then publish its legs as time-stamped Puntr picks. Photos are read on your device. 18+.",
+    "metaDesc": "Add a football betslip by photo, pasted text or typing. Check it, then publish its legs as time-stamped Puntr picks. Your picks can keep the slip's own odds. 18+.",
     "title": "Turn any slip into tracked picks",
     "lead": "Snap it, paste it or type it. Check the details, then add the picks to your Puntr record.",
     "start": "Add a slip",
@@ -326,7 +331,7 @@
     "f1v": "3",
     "f1": "ways to add a slip",
     "f2v": "Private",
-    "f2": "photos are read on your phone",
+    "f2": "photos never go to an AI service",
     "f3v": "Free",
     "f3": "to type a slip in",
     "faqTitle": "Good to know",
@@ -344,13 +349,13 @@
       },
       "3": {
         "title": "Track every pick",
-        "body": "Football legs on Puntr matches become time-stamped picks. Other legs stay on the slip."
+        "body": "Football legs on Puntr matches become time-stamped picks. A photo can keep the slip's own odds. Other legs stay on the slip."
       }
     },
     "faq": {
       "1": {
         "q": "Is my photo safe?",
-        "a": "Your photo is read on your own device. Only the text, with personal details removed, is used to fill in the form. Photos are private to you and deleted after 30 days."
+        "a": "Your photo is read on Puntr's own server, never by an AI service, and that copy is deleted straight away. If you save the slip, a private copy is kept for 30 days. Cover your account name, balance and ID first."
       },
       "2": {
         "q": "Which bookmakers work?",

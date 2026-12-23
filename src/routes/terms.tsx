@@ -35,7 +35,8 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 23 December 2026 (version 2026-12-23-void-rule). Draft
+            <strong>Last Updated:</strong> 24 December 2026 (versions 2026-12-24-puntr-odds and
+            2026-12-24-fantasy-arena). Draft
             pending attorney review for provisions outside this market-data disclosure.
           </p>
 
@@ -161,16 +162,29 @@ function Terms() {
               and conditions.
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              <strong>Odds on predictions:</strong> The odds on a prediction are the odds you enter:
-              they stay on your public record exactly as entered. Before kick-off, Puntr may show a
-              market reference price for some markets, collected automatically from public pages of
-              licensed South African bookmakers. It is indicative only, may be out of date, is not
-              an offer from Puntr or any bookmaker, and is never collected or shown once a match has
-              started. If the odds you enter are more than 25% above the market reference when you
-              post, the prediction is saved with your odds and marked &quot;odds unverified&quot;,
-              and its units and leaderboard eligibility (the 1.50 minimum) use the lower of the two
-              prices. Points for correct predictions do not depend on odds. Puntr may review and
-              correct the mark if the reference was wrong [attorney review].
+              <strong>Odds on predictions:</strong> Puntr sets the odds on every football
+              prediction, and you cannot type your own. The odds come from public Polymarket prices
+              where a match has enough activity there, and otherwise from Puntr&apos;s own model,
+              which uses past results. Betway Premiership matches always use Puntr&apos;s own model.
+              The odds are fixed when you lock the prediction. If you upload a photo of your
+              bookmaker slip and Puntr reads the odds on it, those odds are used instead, unless
+              they are more than 15% above Puntr&apos;s odds, in which case Puntr&apos;s odds are
+              used. If a market has no odds yet, you cannot make that prediction. The odds are only
+              for keeping your record. They are an estimate, may differ from a bookmaker&apos;s, and
+              are not an offer from Puntr, Polymarket or any bookmaker. Predictions made before this
+              change keep the odds the member entered, and some of them are marked &quot;odds
+              unverified&quot;. Do not upload a slip that has been altered: we may remove the
+              prediction from rankings and act under section 11 [attorney review].
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              <strong>Fantasy Arena (early access from 24 December 2026):</strong> a free game with
+              invented clubs and players, open for now to people we invite. There is no entry fee,
+              stake, cash or prize, and nothing you pay for on Puntr gives an advantage. Matches are
+              simulated by Puntr&apos;s own software and are not real events. The budget is a game
+              number, not money. Arena Points only rank squads inside Fantasy Arena: they are not
+              PuntPoints, have no cash value and cannot be exchanged. Places may be filled by squads
+              the game runs itself, always marked &quot;Arena squad&quot;. While we test it we may
+              change the rules, correct or reset results, or close it [attorney review].
             </p>
           </section>
 
@@ -375,7 +389,8 @@ function Terms() {
               photographed slips need Puntr Pro (up to 10 AI-assisted reads in 24 hours included,
               not counted towards other Pro limits) or Pay-As-You-Go credits (3 credits for each
               successful AI-assisted read; no credits when our own reader is enough or the read
-              fails). Typing a slip in stays free. [attorney review]
+              fails). Typing a slip in stays free. The odds on each leg are set as described under
+              &quot;Odds on predictions&quot; in section 4. [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Betslip Builder (from 7 December 2026): pick up to 10 football matches and PUNT AI
@@ -538,7 +553,7 @@ function Terms() {
               Today&apos;s top 5, or random upcoming fixtures) from recorded results and, for Deep
               drafts, cited research. Its price per fixture is shown before you run it, and you are
               charged only when your drafts are delivered, never for a failed run. A draft is not a
-              pick: nothing is placed unless you review it, enter your own odds and lock it, and a
+              pick: nothing is placed unless you review it and lock it at the odds shown, and a
               locked pick follows the same rules, kick-off cut-off and permanent pick log as any
               other pick. Locked picks carry a small &quot;PuntPicks&quot; tag, count on the
               leaderboards like other picks, and are not betting tips or advice. Puntr never places
@@ -643,14 +658,6 @@ function Terms() {
               availability can change or be incomplete. Puntr does not execute trades, place orders,
               hold wallets or facilitate transactions on Polymarket. Polymarket is an independent
               third-party source and does not sponsor or endorse Puntr.
-            </p>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
-              <strong>Puntr estimates:</strong> where Polymarket has no price for a match or market,
-              Puntr may show its own estimate, labelled &quot;Puntr estimate&quot;. It is worked out
-              from recent results and league tables and can be wrong. It is not a bookmaker quote,
-              an offer to place a bet, or advice, and your bookmaker&apos;s odds will differ. If you
-              lock a pick from the Betslip Builder, the odds shown at that moment are recorded with
-              it.
             </p>
           </section>
 
