@@ -45,7 +45,10 @@
     "home": "Arena",
     "squad": "My five",
     "table": "Table",
-    "how": "How to play"
+    "how": "How to play",
+    "leagues": "Leagues",
+    "cup": "Cup",
+    "badges": "Badges"
   },
   "captain": {
     "short": "C",
@@ -78,7 +81,9 @@
     "squad_captain": "Choose a captain from your five.",
     "no_squad": "Build your five first, then join.",
     "fantasy_no_access": "You do not have access to Fantasy Arena right now.",
-    "other": "That did not work. Try again."
+    "other": "That did not work. Try again.",
+    "not_captain": "Only the league's captain can do that.",
+    "league_not_found": "That league is not in the Arena."
   },
   "problem": {
     "size": "Pick five players: one keeper and four outfield.",
@@ -141,7 +146,7 @@
     "name": {
       "league": "Round {{number}}",
       "sprint": "Arena Sprint {{number}}",
-      "cup": "Kasi Knockout Cup"
+      "cup": "Kasi Knockout Cup {{number}}"
     },
     "live": "Live, {{minute}}'",
     "versus": "v",
@@ -228,6 +233,14 @@
       "sprint": {
         "title": "Can't wait? Sprint",
         "body": "Every hour from 07:00 to 22:00 there is a quick round you can join. Arena squads, run by the game, fill the places."
+      },
+      "cup": {
+        "title": "Win the cup",
+        "body": "The Kasi Knockout Cup starts at 20:00. Eight squads, and one five for all three rounds."
+      },
+      "league": {
+        "title": "Beat your mates",
+        "body": "Switch Fantasy Arena on for your private Mini-League. You meet one league mate every round."
       }
     },
     "score": {
@@ -242,6 +255,114 @@
       "own_goal": "Own goal",
       "captain": "Captain",
       "cleanNote": "A clean sheet needs 60 minutes or more on the pitch."
+    }
+  },
+  "cup": {
+    "title": "Kasi Knockout Cup {{number}}",
+    "body": "Win or go home. Eight squads, three rounds, one night.",
+    "starts": "Kicks off {{when}}",
+    "entries_one": "{{count}} squad in",
+    "entries_other": "{{count}} squads in",
+    "join": "Enter the cup",
+    "joined": "You are in the cup. Your five plays when it kicks off.",
+    "in": "You are in. See the cup",
+    "quick": "Admin: start a test cup in 2 minutes",
+    "quickDone": "A cup kicks off in two minutes. Enter it now.",
+    "playing": "The Kasi Knockout Cup is on",
+    "rules": "Your five plays the whole cup. No changes once it starts. Level on points? The cheaper five goes through.",
+    "status": {
+      "open": "Kicks off {{when}}",
+      "playing": "The next round is coming up",
+      "final": "Finished"
+    },
+    "youWon": "You won the cup!",
+    "won": "{{name}} wins the cup",
+    "places": "{{count}} of 8 places taken",
+    "fill": "Arena squads, run by the game, fill any places left. The draw is made at kick-off.",
+    "offTitle": "This cup did not go ahead",
+    "offBody": "Nobody was in it at kick-off. Enter the next one.",
+    "emptyTitle": "Eight squads, one cup",
+    "emptyBody": "The next Kasi Knockout Cup kicks off {{when}}. Three rounds, ten minutes apart.",
+    "stage": {
+      "1": "Quarter-finals",
+      "2": "Semi-finals",
+      "3": "Final"
+    },
+    "matches": "See the matches",
+    "waiting": "Waiting for winners",
+    "through": "Through",
+    "winner": "Champion",
+    "nextOne": "The next cup kicks off {{when}}."
+  },
+  "leagues": {
+    "title": "Mini-Leagues",
+    "lead": "Take on your own Mini-League. Every round you meet one league mate head to head.",
+    "emptyTitle": "No private Mini-League yet",
+    "emptyBody": "Start one and invite your people, then switch Fantasy Arena on here.",
+    "start": "Go to Mini-Leagues",
+    "ready": "{{ready}} of {{members}} members have a five ready",
+    "open": "Open",
+    "on": "Switch Fantasy Arena on",
+    "off": "Switch off",
+    "onDone": "Fantasy Arena is on for {{name}}.",
+    "offDone": "Fantasy Arena is off for {{name}}. Its results are kept.",
+    "offConfirm": "Switch Fantasy Arena off for {{name}}? Results so far are kept.",
+    "askCaptain": "Your captain can switch Fantasy Arena on.",
+    "back": "See my leagues",
+    "missingTitle": "This league is not in the Arena",
+    "missingBody": "You need to be a member, and the captain needs to switch Fantasy Arena on.",
+    "firstTitle": "Your first matchup is coming",
+    "firstBody": "At kick-off {{when}} we pair everyone in the league who has a five saved.",
+    "h2h": "Round {{number}}, head to head",
+    "rest": "has no opponent this round",
+    "seeRound": "See the whole round",
+    "tableEmpty": "The table starts after the first round.",
+    "w": "W",
+    "d": "D",
+    "l": "L",
+    "wLong": "Won",
+    "dLong": "Drawn",
+    "lLong": "Lost",
+    "scored": "Scored",
+    "score": "Pts",
+    "rules": "A win is 3, a draw is 1. Level? The squad that scored more is higher. Only your league sees this."
+  },
+  "badges": {
+    "title": "My badges",
+    "lead": "Little trophies for big moments.",
+    "count": "earned",
+    "earned": "Earned {{date}}",
+    "notYet": "Not yet",
+    "later": "Coming with rugby and basketball",
+    "progress": "{{now}} of {{target}}",
+    "note": "Badges live in the Arena. They have no value outside it and are never earned from a private league.",
+    "name": {
+      "debut": "Debut",
+      "squad_goals": "Squad Goals",
+      "centurion": "Centurion",
+      "ton_up": "Ton-Up",
+      "half_century": "Half Century",
+      "grand_master": "Grand Master",
+      "streak_master": "Streak Master",
+      "tactician": "Tactician",
+      "captains_call": "Captain's Call",
+      "survivor": "Survivor",
+      "arena_legend": "Arena Legend",
+      "triple_threat": "Triple Threat"
+    },
+    "how": {
+      "debut": "Play your first round.",
+      "squad_goals": "All five players score 2 or more in one round.",
+      "centurion": "Score 100 points in daily rounds.",
+      "ton_up": "Score 100 points in one week of daily rounds.",
+      "half_century": "Score 500 points in daily rounds.",
+      "grand_master": "Score 1,000 points in daily rounds.",
+      "streak_master": "Beat the average squad three rounds in a row.",
+      "tactician": "Finish in the top 10% of a round with ten or more members.",
+      "captains_call": "Your captain brings in 20 points or more.",
+      "survivor": "Reach the final of the Kasi Knockout Cup.",
+      "arena_legend": "Finish a season top of the table, with four or more members in it.",
+      "triple_threat": "Play all three sports."
     }
   }
 }
