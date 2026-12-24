@@ -3,6 +3,12 @@
 - **What changed (owner request, 23 Dec 2026):** voucher rewards show the OTT, Takealot and Mr D logos supplied by the owner. Under them: the names and logos belong to their owners, are shown only to say which voucher it is, and those companies do not sponsor, endorse or run Puntr's rewards. "Rewards are provided by our partners and subject to their terms" is replaced by "Rewards depend on stock, and we check every request before sending it", because the brands are not partners.
 - **Data and legal pages:** nothing changed.
 - **Review `[attorney review]`:** using the three logos without a written licence; the wording of the notice.
+## 24 December 2026: Fantasy Arena in Mini-Leagues, Kasi Knockout Cup and badges (Privacy 2026-12-24-fantasy-arena-leagues) `[attorney review]`
+
+- **What changed (owner request, 23 Dec 2026):** early-access members can enter an eight-squad knockout cup, earn badges that stay inside the Arena, and play head to head in a private Mini-League once its captain switches Fantasy Arena on. Nothing can be won but the badge or the place in the table.
+- **Data:** new tables `fantasy_leagues` (league, who switched it on), `fantasy_matchups` (who met whom, points), `fantasy_cups`, `fantasy_cup_entries`, `fantasy_cup_ties` and `fantasy_badges`. Members cannot read them directly; league results show only to that league. Account deletion and the data export cover them. Migration `20261224030000_fantasy_arena_leagues_cup_badges.sql`.
+- **Pages:** `/privacy` row "Fantasy Arena" (EN and AF); `notice_versions` row privacy `2026-12-24-fantasy-arena-leagues`. `/terms`, `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** a free knockout contest with no prize; Afrikaans.
 
 ## 24 December 2026: The Betslip Builder keeps your slip on your device (Privacy choices 2026-12-24-betslip) `[attorney review]`
 

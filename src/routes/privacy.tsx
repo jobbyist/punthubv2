@@ -116,9 +116,9 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Fantasy Arena (early access from 24 December 2026)",
-    "Whether you have early access, who on our team added you and when (only you and Puntr admins can see it). Your squad of five invented players, your captain, the rounds and sprints you play, and your Arena Points and place. Other people playing Fantasy Arena see your display name, squad, points and place once a round has kicked off; your squad is hidden from them until then",
+    "Whether you have early access, who on our team added you and when (only you and Puntr admins can see it). Your squad of five invented players, your captain, the rounds, sprints and cups you play, your Arena Points and place, the badges you earn, and your head to head results in a Mini-League whose captain switched Fantasy Arena on (only that league sees those). Other people playing Fantasy Arena see your display name, squad, points and place once a round has kicked off; your squad is hidden from them until then",
     "Contract (providing the game you choose to play); legitimate interest for the early access list",
-    "While your account is open. On deletion your squad and access are deleted and rounds already played stay in the tables without your name. Fantasy Arena data is in your data export [attorney review]",
+    "While your account is open. On deletion your squad, badges and access are deleted and rounds already played stay in the tables without your name. Fantasy Arena data is in your data export [attorney review]",
   ],
   [
     "Public leagues, such as the PSL Season League (from 19 December 2026)",
@@ -347,8 +347,8 @@ function Privacy() {
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
           <strong>Last updated:</strong> 24 December 2026 (versions 2026-12-24-puntr-odds and
-          2026-12-24-fantasy-arena; live alerts row version 2026-12-13-live-alerts). Draft pending
-          attorney review for provisions outside this data-source disclosure.
+          2026-12-24-fantasy-arena-leagues; live alerts row version 2026-12-13-live-alerts). Draft
+          pending attorney review for provisions outside this data-source disclosure.
         </p>
 
         <section>

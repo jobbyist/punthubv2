@@ -1,9 +1,9 @@
 /** Fantasy Arena builds some keys from lists. Every entry needs words in English and Afrikaans. */
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { ARENA_ERRORS } from "./fantasy-arena";
+import { ARENA_BADGES, ARENA_ERRORS } from "./fantasy-arena";
 import { ARENA_POSITIONS, FEED_EVENTS } from "./fantasy-rules";
 import { flattenStrings } from "./translations";
 
@@ -25,11 +25,15 @@ const KEYS = [
   ...PROBLEMS.map((k) => `problem.${k}`),
   ...PROBLEMS.filter((k) => k !== "captain").map((k) => `cannot.${k}`),
   ...["league", "sprint", "cup"].map((k) => `round.name.${k}`),
-  ...["home", "squad", "table", "how"].map((k) => `tabs.${k}`),
-  ...["squad", "captain", "lock", "watch", "table", "sprint"].flatMap((k) => [
+  ...["home", "squad", "table", "leagues", "cup", "badges", "how"].map((k) => `tabs.${k}`),
+  ...["squad", "captain", "lock", "watch", "table", "league", "sprint", "cup"].flatMap((k) => [
     `how.steps.${k}.title`,
     `how.steps.${k}.body`,
   ]),
+  ...ARENA_BADGES.flatMap(({ key }) => [`badges.name.${key}`, `badges.how.${key}`]),
+  ...["1", "2", "3"].map((k) => `cup.stage.${k}`),
+  ...["open", "playing", "final"].map((k) => `cup.status.${k}`),
+  ...["w", "d", "l", "wLong", "dLong", "lLong"].map((k) => `leagues.${k}`),
   ...[
     "goal",
     "clean_sheet",
@@ -50,6 +54,12 @@ describe("Fantasy Arena copy", () => {
   it("has words for every listed key in both languages", () => {
     expect(KEYS.filter((k) => !en[k])).toEqual([]);
     expect(KEYS.filter((k) => !af[k])).toEqual([]);
+  });
+  it("has artwork for every badge", () => {
+    const files = readdirSync(join(import.meta.dirname, "..", "..", "public", "fantasy"));
+    expect(
+      ARENA_BADGES.filter(({ key }) => !files.includes(`badge-${key.replaceAll("_", "-")}.webp`)),
+    ).toEqual([]);
   });
   it("has the same keys in both languages", () => {
     expect(Object.keys(af).sort()).toEqual(Object.keys(en).sort());

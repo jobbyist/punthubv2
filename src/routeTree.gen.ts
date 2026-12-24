@@ -145,10 +145,14 @@ import { Route as ApiNewsroomCoverSlugRouteImport } from './routes/api.newsroom-
 import { Route as ApiPartnerIngestRouteImport } from './routes/api.partner.ingest'
 import { Route as ApiPayfastItnRouteImport } from './routes/api.payfast.itn'
 import { Route as FantasyArenaPlayIndexRouteImport } from './routes/fantasy-arena.play.index'
+import { Route as FantasyArenaPlayBadgesRouteImport } from './routes/fantasy-arena.play.badges'
+import { Route as FantasyArenaPlayCupRouteImport } from './routes/fantasy-arena.play.cup'
 import { Route as FantasyArenaPlayHowRouteImport } from './routes/fantasy-arena.play.how'
 import { Route as FantasyArenaPlaySquadRouteImport } from './routes/fantasy-arena.play.squad'
 import { Route as FantasyArenaPlayTableRouteImport } from './routes/fantasy-arena.play.table'
 import { Route as ApiOgLeagueCodeRouteImport } from './routes/api.og.league.$code'
+import { Route as FantasyArenaPlayLeaguesIndexRouteImport } from './routes/fantasy-arena.play.leagues.index'
+import { Route as FantasyArenaPlayLeaguesLeagueIdRouteImport } from './routes/fantasy-arena.play.leagues.$leagueId'
 import { Route as FantasyArenaPlayRoundRoundIdRouteImport } from './routes/fantasy-arena.play.round.$roundId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -843,6 +847,16 @@ const FantasyArenaPlayIndexRoute = FantasyArenaPlayIndexRouteImport.update({
   path: '/',
   getParentRoute: () => FantasyArenaPlayRoute,
 } as any)
+const FantasyArenaPlayBadgesRoute = FantasyArenaPlayBadgesRouteImport.update({
+  id: '/badges',
+  path: '/badges',
+  getParentRoute: () => FantasyArenaPlayRoute,
+} as any)
+const FantasyArenaPlayCupRoute = FantasyArenaPlayCupRouteImport.update({
+  id: '/cup',
+  path: '/cup',
+  getParentRoute: () => FantasyArenaPlayRoute,
+} as any)
 const FantasyArenaPlayHowRoute = FantasyArenaPlayHowRouteImport.update({
   id: '/how',
   path: '/how',
@@ -863,6 +877,18 @@ const ApiOgLeagueCodeRoute = ApiOgLeagueCodeRouteImport.update({
   path: '/api/og/league/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FantasyArenaPlayLeaguesIndexRoute =
+  FantasyArenaPlayLeaguesIndexRouteImport.update({
+    id: '/leagues/',
+    path: '/leagues/',
+    getParentRoute: () => FantasyArenaPlayRoute,
+  } as any)
+const FantasyArenaPlayLeaguesLeagueIdRoute =
+  FantasyArenaPlayLeaguesLeagueIdRouteImport.update({
+    id: '/leagues/$leagueId',
+    path: '/leagues/$leagueId',
+    getParentRoute: () => FantasyArenaPlayRoute,
+  } as any)
 const FantasyArenaPlayRoundRoundIdRoute =
   FantasyArenaPlayRoundRoundIdRouteImport.update({
     id: '/round/$roundId',
@@ -1006,12 +1032,16 @@ export interface FileRoutesByFullPath {
   '/api/newsroom-cover/$slug': typeof ApiNewsroomCoverSlugRoute
   '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
+  '/fantasy-arena/play/badges': typeof FantasyArenaPlayBadgesRoute
+  '/fantasy-arena/play/cup': typeof FantasyArenaPlayCupRoute
   '/fantasy-arena/play/how': typeof FantasyArenaPlayHowRoute
   '/fantasy-arena/play/squad': typeof FantasyArenaPlaySquadRoute
   '/fantasy-arena/play/table': typeof FantasyArenaPlayTableRoute
   '/fantasy-arena/play/': typeof FantasyArenaPlayIndexRoute
   '/api/og/league/$code': typeof ApiOgLeagueCodeRoute
+  '/fantasy-arena/play/leagues/$leagueId': typeof FantasyArenaPlayLeaguesLeagueIdRoute
   '/fantasy-arena/play/round/$roundId': typeof FantasyArenaPlayRoundRoundIdRoute
+  '/fantasy-arena/play/leagues/': typeof FantasyArenaPlayLeaguesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -1148,12 +1178,16 @@ export interface FileRoutesByTo {
   '/api/newsroom-cover/$slug': typeof ApiNewsroomCoverSlugRoute
   '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
+  '/fantasy-arena/play/badges': typeof FantasyArenaPlayBadgesRoute
+  '/fantasy-arena/play/cup': typeof FantasyArenaPlayCupRoute
   '/fantasy-arena/play/how': typeof FantasyArenaPlayHowRoute
   '/fantasy-arena/play/squad': typeof FantasyArenaPlaySquadRoute
   '/fantasy-arena/play/table': typeof FantasyArenaPlayTableRoute
   '/fantasy-arena/play': typeof FantasyArenaPlayIndexRoute
   '/api/og/league/$code': typeof ApiOgLeagueCodeRoute
+  '/fantasy-arena/play/leagues/$leagueId': typeof FantasyArenaPlayLeaguesLeagueIdRoute
   '/fantasy-arena/play/round/$roundId': typeof FantasyArenaPlayRoundRoundIdRoute
+  '/fantasy-arena/play/leagues': typeof FantasyArenaPlayLeaguesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -1292,12 +1326,16 @@ export interface FileRoutesById {
   '/api/newsroom-cover/$slug': typeof ApiNewsroomCoverSlugRoute
   '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
+  '/fantasy-arena/play/badges': typeof FantasyArenaPlayBadgesRoute
+  '/fantasy-arena/play/cup': typeof FantasyArenaPlayCupRoute
   '/fantasy-arena/play/how': typeof FantasyArenaPlayHowRoute
   '/fantasy-arena/play/squad': typeof FantasyArenaPlaySquadRoute
   '/fantasy-arena/play/table': typeof FantasyArenaPlayTableRoute
   '/fantasy-arena/play/': typeof FantasyArenaPlayIndexRoute
   '/api/og/league/$code': typeof ApiOgLeagueCodeRoute
+  '/fantasy-arena/play/leagues/$leagueId': typeof FantasyArenaPlayLeaguesLeagueIdRoute
   '/fantasy-arena/play/round/$roundId': typeof FantasyArenaPlayRoundRoundIdRoute
+  '/fantasy-arena/play/leagues/': typeof FantasyArenaPlayLeaguesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -1437,12 +1475,16 @@ export interface FileRouteTypes {
     | '/api/newsroom-cover/$slug'
     | '/api/partner/ingest'
     | '/api/payfast/itn'
+    | '/fantasy-arena/play/badges'
+    | '/fantasy-arena/play/cup'
     | '/fantasy-arena/play/how'
     | '/fantasy-arena/play/squad'
     | '/fantasy-arena/play/table'
     | '/fantasy-arena/play/'
     | '/api/og/league/$code'
+    | '/fantasy-arena/play/leagues/$leagueId'
     | '/fantasy-arena/play/round/$roundId'
+    | '/fantasy-arena/play/leagues/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -1579,12 +1621,16 @@ export interface FileRouteTypes {
     | '/api/newsroom-cover/$slug'
     | '/api/partner/ingest'
     | '/api/payfast/itn'
+    | '/fantasy-arena/play/badges'
+    | '/fantasy-arena/play/cup'
     | '/fantasy-arena/play/how'
     | '/fantasy-arena/play/squad'
     | '/fantasy-arena/play/table'
     | '/fantasy-arena/play'
     | '/api/og/league/$code'
+    | '/fantasy-arena/play/leagues/$leagueId'
     | '/fantasy-arena/play/round/$roundId'
+    | '/fantasy-arena/play/leagues'
   id:
     | '__root__'
     | '/'
@@ -1722,12 +1768,16 @@ export interface FileRouteTypes {
     | '/api/newsroom-cover/$slug'
     | '/api/partner/ingest'
     | '/api/payfast/itn'
+    | '/fantasy-arena/play/badges'
+    | '/fantasy-arena/play/cup'
     | '/fantasy-arena/play/how'
     | '/fantasy-arena/play/squad'
     | '/fantasy-arena/play/table'
     | '/fantasy-arena/play/'
     | '/api/og/league/$code'
+    | '/fantasy-arena/play/leagues/$leagueId'
     | '/fantasy-arena/play/round/$roundId'
+    | '/fantasy-arena/play/leagues/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -2822,6 +2872,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FantasyArenaPlayIndexRouteImport
       parentRoute: typeof FantasyArenaPlayRoute
     }
+    '/fantasy-arena/play/badges': {
+      id: '/fantasy-arena/play/badges'
+      path: '/badges'
+      fullPath: '/fantasy-arena/play/badges'
+      preLoaderRoute: typeof FantasyArenaPlayBadgesRouteImport
+      parentRoute: typeof FantasyArenaPlayRoute
+    }
+    '/fantasy-arena/play/cup': {
+      id: '/fantasy-arena/play/cup'
+      path: '/cup'
+      fullPath: '/fantasy-arena/play/cup'
+      preLoaderRoute: typeof FantasyArenaPlayCupRouteImport
+      parentRoute: typeof FantasyArenaPlayRoute
+    }
     '/fantasy-arena/play/how': {
       id: '/fantasy-arena/play/how'
       path: '/how'
@@ -2850,6 +2914,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiOgLeagueCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/fantasy-arena/play/leagues/': {
+      id: '/fantasy-arena/play/leagues/'
+      path: '/leagues'
+      fullPath: '/fantasy-arena/play/leagues/'
+      preLoaderRoute: typeof FantasyArenaPlayLeaguesIndexRouteImport
+      parentRoute: typeof FantasyArenaPlayRoute
+    }
+    '/fantasy-arena/play/leagues/$leagueId': {
+      id: '/fantasy-arena/play/leagues/$leagueId'
+      path: '/leagues/$leagueId'
+      fullPath: '/fantasy-arena/play/leagues/$leagueId'
+      preLoaderRoute: typeof FantasyArenaPlayLeaguesLeagueIdRouteImport
+      parentRoute: typeof FantasyArenaPlayRoute
+    }
     '/fantasy-arena/play/round/$roundId': {
       id: '/fantasy-arena/play/round/$roundId'
       path: '/round/$roundId'
@@ -2873,19 +2951,27 @@ const TheGoodSportRouteWithChildren = TheGoodSportRoute._addFileChildren(
 )
 
 interface FantasyArenaPlayRouteChildren {
+  FantasyArenaPlayBadgesRoute: typeof FantasyArenaPlayBadgesRoute
+  FantasyArenaPlayCupRoute: typeof FantasyArenaPlayCupRoute
   FantasyArenaPlayHowRoute: typeof FantasyArenaPlayHowRoute
   FantasyArenaPlaySquadRoute: typeof FantasyArenaPlaySquadRoute
   FantasyArenaPlayTableRoute: typeof FantasyArenaPlayTableRoute
   FantasyArenaPlayIndexRoute: typeof FantasyArenaPlayIndexRoute
+  FantasyArenaPlayLeaguesLeagueIdRoute: typeof FantasyArenaPlayLeaguesLeagueIdRoute
   FantasyArenaPlayRoundRoundIdRoute: typeof FantasyArenaPlayRoundRoundIdRoute
+  FantasyArenaPlayLeaguesIndexRoute: typeof FantasyArenaPlayLeaguesIndexRoute
 }
 
 const FantasyArenaPlayRouteChildren: FantasyArenaPlayRouteChildren = {
+  FantasyArenaPlayBadgesRoute: FantasyArenaPlayBadgesRoute,
+  FantasyArenaPlayCupRoute: FantasyArenaPlayCupRoute,
   FantasyArenaPlayHowRoute: FantasyArenaPlayHowRoute,
   FantasyArenaPlaySquadRoute: FantasyArenaPlaySquadRoute,
   FantasyArenaPlayTableRoute: FantasyArenaPlayTableRoute,
   FantasyArenaPlayIndexRoute: FantasyArenaPlayIndexRoute,
+  FantasyArenaPlayLeaguesLeagueIdRoute: FantasyArenaPlayLeaguesLeagueIdRoute,
   FantasyArenaPlayRoundRoundIdRoute: FantasyArenaPlayRoundRoundIdRoute,
+  FantasyArenaPlayLeaguesIndexRoute: FantasyArenaPlayLeaguesIndexRoute,
 }
 
 const FantasyArenaPlayRouteWithChildren =
