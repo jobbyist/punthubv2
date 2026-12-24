@@ -42,6 +42,9 @@ describe("past meetings", () => {
       "9th Mar 2025",
       "March 9, 2025",
       "Mar 09 2025",
+      "9 mars 2025",
+      "9 de marzo de 2025",
+      "9 maart 2025",
     ])
       expect(datePositions(`Played ${d}.`, "2025-03-09"), d).not.toHaveLength(0);
     expect(datePositions("Played 19 March 2025", "2025-03-09")).toHaveLength(0);
