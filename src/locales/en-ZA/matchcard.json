@@ -28,7 +28,7 @@
     "title": "Match intelligence",
     "description": "Form, goals and community picks for {{home}} vs {{away}}.",
     "kickoff": "Kick-off",
-    "formTitle": "Form (last 5)",
+    "formTitle": "Last five matches",
     "goalsTitle": "Goals per game (last 5)",
     "scored": "Scored",
     "conceded": "Conceded",
@@ -37,18 +37,42 @@
     "h2hNone": "No earlier meetings recorded on Puntr yet.",
     "crowdTitle": "Community picks",
     "crowdNone": "No picks yet. Be the first to call it.",
-    "modelTitle": "Puntr model",
-    "openRoom": "Open match room",
+    "modelTitle": "The numbers behind it",
+    "openRoom": "Open the match room",
     "makePick": "Make your pick",
     "loading": "Loading match intelligence…",
     "error": "Could not load this right now. Try again in a moment.",
     "source": "From final scores Puntr has recorded. No expected-goals (xG) or third-party stats are shown.",
     "home": "H",
-    "away": "A"
+    "away": "A",
+    "toLock": "to lock your pick",
+    "goalsLine": "{{gf}} scored, {{ga}} let in per match"
   },
   "filter": {
     "label": "Filter matches",
     "all": "All",
     "today": "Today"
+  },
+  "versus": "v",
+  "card": {
+    "who": "Who wins, {{home}} or {{away}}?",
+    "more": "More ways to pick",
+    "facts": "Form and facts",
+    "called": "You called {{pick}} at {{odds}}",
+    "voidWhy": "It doesn't count for or against your record.",
+    "state": {
+      "in": "Your pick is in",
+      "winning": "Your pick is winning",
+      "behind": "Your pick is behind",
+      "won": "You got it right",
+      "lost": "Not this time",
+      "void": "Your pick is void"
+    }
+  },
+  "reach": {
+    "title_one": "One pick, one league",
+    "title_other": "One pick, {{count}} leagues",
+    "members_one": "{{count}} member",
+    "members_other": "{{count}} members"
   }
 }

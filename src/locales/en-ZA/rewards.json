@@ -147,7 +147,7 @@
     "error": "Couldn't load your points history. Please try again."
   },
   "rules": {
-    "note": "PuntPoints have no cash value, cannot be bought or exchanged for money, and never change rankings or leaderboard results. PuntPoints move between members only through features with published rules, such as Duels and Tipster Support. We may reverse points earned through fraud or abuse. Rewards are provided by our partners and subject to their terms."
+    "note": "PuntPoints have no cash value, cannot be bought or exchanged for money, and never change rankings or leaderboard results. PuntPoints move between members only through features with published rules, such as Duels and Tipster Support. We may reverse points earned through fraud or abuse. Rewards depend on stock, and we check every request before sending it."
   },
   "tipSupport": {
     "title": "Support standout Tipsters",
@@ -213,5 +213,41 @@
         "body": "Participation and correct picks count. Every reward follows the published rules."
       }
     }
-  }
+  },
+  "page": {
+    "balance": "Your PuntPoints",
+    "history": "History",
+    "tabs": {
+      "label": "Kind of reward",
+      "vouchers": "Vouchers",
+      "perks": "Puntr perks",
+      "matchday": "Match day"
+    },
+    "next": "{{short}} more and your next reward opens: {{title}}.",
+    "first": "{{short}} more and your first reward opens: {{title}}.",
+    "open_one": "{{count}} reward is open to you now.",
+    "open_other": "{{count}} rewards are open to you now.",
+    "all": "Every reward is open to you.",
+    "guest": "Points for good calls. Real rewards.",
+    "guestLead": "Earn PuntPoints when you call matches, win duels and bring friends. Swap them for vouchers, credits and match tickets. Free to play.",
+    "join": "Join free",
+    "credits_one": "{{count}} credit",
+    "credits_other": "{{count}} credits",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "values": "Choose a value",
+    "points": "{{points}} points",
+    "toGo": "{{points}} to go",
+    "progress": "{{percent}} percent of the way",
+    "faster": "Get there faster",
+    "friend": "Bring a friend who makes a pick",
+    "friendCta": "Invite",
+    "call": "Call a match right",
+    "callCta": "Make a pick",
+    "duel": "Win a duel with another member",
+    "duelCta": "Find a duel",
+    "rules": "Every way to earn",
+    "more": "How PuntPoints work"
+  },
+  "trademarks": "Takealot, Mr D and OTT are trademarks of their owners, shown only to say which voucher you get. These companies don't sponsor, endorse or run Puntr's rewards. Each voucher follows its own brand's terms."
 }

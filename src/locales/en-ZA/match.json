@@ -271,5 +271,12 @@
       "duplicate_stacked_pick": "You've already locked these outcomes for this match.",
       "unavailable": "We couldn't lock your stacked pick. Please try again."
     }
+  },
+  "timeline": {
+    "title": "What happened",
+    "goal": "{{team}} goal",
+    "ahead": "Your pick went in front",
+    "behind": "Your pick fell behind",
+    "note": "From live, unofficial scores. Your pick is settled on the final result only."
   }
 }

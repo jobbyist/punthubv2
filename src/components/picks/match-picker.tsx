@@ -7,6 +7,7 @@ import { toast } from "sonner";
 
 import { FestiveJoinCard } from "@/components/growth/festive-join-card";
 import { TickNumber } from "@/components/motion/kit";
+import { PolymarketMark } from "@/components/odds/odds-source";
 import { SlipDrawer } from "@/components/picks/slip-drawer";
 import { PuntPicksLogo } from "@/components/puntpicks/puntpicks-logo";
 import { useSession } from "@/components/session";
@@ -68,7 +69,19 @@ type Mine = { market: string; selection: string; odds: number };
  * member's own bookmaker odds from a slip photo. Prices come from Puntr and are set again by the database when a pick
  * is locked, so nothing here is typed. A pick is final once locked: there is no edit or delete control.
  */
-export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPosted: () => void }) {
+export function MatchPicker({
+  fixture,
+  onPosted,
+  start = null,
+  bare = false,
+}: {
+  fixture: FixtureRow;
+  onPosted: () => void;
+  /** A result already tapped elsewhere, chosen when the picker opens. */
+  start?: "home" | "draw" | "away" | null;
+  /** Inside a dark panel that already shows the match: no box, no countdown. */
+  bare?: boolean;
+}) {
   const { t } = useTranslation("match");
   const { loading, profile, user, emailConfirmed } = useSession();
   const now = useNow();
@@ -76,7 +89,10 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
   const { boards, refresh } = usePrices(fixture.sport === "soccer" ? [fixture.id] : []);
   const board = boards?.[fixture.id] ?? null;
 
-  const [ticket, setTicket] = useState<Ticket>({});
+  const [ticket, setTicket] = useState<Ticket>(() => (start ? { "1X2": start } : {}));
+  useEffect(() => {
+    if (start) setTicket((current) => ({ ...current, "1X2": start }));
+  }, [start]);
   const [tab, setTab] = useState<Market>("1X2");
   const [mode, setMode] = useState<Mode>("separate");
   const [quote, setQuote] = useState<StackedQuoteResult | null>(null);
@@ -325,7 +341,7 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
       <section
         id="match-picker"
         aria-labelledby="match-picker-title"
-        className="stage scroll-mt-24 overflow-hidden rounded-[1.75rem]"
+        className={cn("stage scroll-mt-24 overflow-hidden", !bare && "rounded-[1.75rem]")}
       >
         <header className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 p-5 pb-3">
           <div>
@@ -335,7 +351,7 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
             <p className="mt-1 text-sm text-muted-foreground">{t("picker.sub")}</p>
           </div>
           <p className="text-sm font-semibold text-primary tnum">
-            {countdown && t("countdown.locksIn", { span: formatSpan(countdown) })}
+            {!bare && countdown && t("countdown.locksIn", { span: formatSpan(countdown) })}
             {fixture.pick_points ? (
               <span className="ml-2 font-normal text-muted-foreground">
                 {t("pickPoints", { count: fixture.pick_points })}
@@ -434,12 +450,19 @@ export function MatchPicker({ fixture, onPosted }: { fixture: FixtureRow; onPost
               </div>
             )}
           </div>
-          <p role="status" className="min-h-5 px-1.5 text-[13px] text-muted-foreground">
-            {board
-              ? t(`picker.source.${sourceOf(board, tab)}`)
-              : boards !== null
-                ? t("error.no_price")
-                : null}
+          <p
+            role="status"
+            className="flex min-h-7 items-center px-1.5 text-[13px] text-muted-foreground"
+          >
+            {board ? (
+              sourceOf(board, tab) === "market" ? (
+                <PolymarketMark />
+              ) : (
+                t("picker.source.puntr")
+              )
+            ) : boards !== null ? (
+              t("error.no_price")
+            ) : null}
           </p>
         </div>
 

@@ -33,12 +33,12 @@ export function CrowdSplit({
   const split = crowdSplit(picks.filter((p) => !p.is_ai_participant));
   if (!split) return null;
   const rows = [
-    { key: "home", label: teams.home, pct: split.home, color: "bg-emerald-500" },
-    { key: "draw", label: t("crowd.draw"), pct: split.draw, color: "bg-amber-400" },
-    { key: "away", label: teams.away, pct: split.away, color: "bg-sky-500" },
+    { key: "home", label: teams.home, pct: split.home, color: "bg-primary" },
+    { key: "draw", label: t("crowd.draw"), pct: split.draw, color: "bg-sun" },
+    { key: "away", label: teams.away, pct: split.away, color: "bg-foreground" },
   ] as const;
   return (
-    <section className="card-surface p-5" aria-labelledby="crowd-title">
+    <section className="rounded-2xl bg-card p-5" aria-labelledby="crowd-title">
       <div className="flex items-end justify-between gap-3">
         <h2 id="crowd-title" className="text-lg">
           {t("crowd.title")}

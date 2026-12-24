@@ -317,5 +317,70 @@
     "save": "Stoor voorkeure",
     "saved": "Kennisgewingvoorkeure gestoor.",
     "saveError": "Ons kon nie jou voorkeure stoor nie. Jou veranderinge is nog hier, so probeer asseblief weer."
+  },
+  "me": {
+    "since": "Voorspel wedstryde sedert {{when}}",
+    "share": "Deel",
+    "shareCopied": "Skakel na jou rekord gekopieer.",
+    "callsTitle": "{{right}} van jou laaste {{decided}} keuses was reg",
+    "callsEmpty": "Jou keuses wys hier sodra 'n wedstryd beslis is.",
+    "callsNone": "Nog geen wedstryd beslis nie",
+    "oldest": "Oudste",
+    "newest": "Nuutste",
+    "right": "Reg",
+    "wrong": "Nie hierdie keer nie",
+    "void": "Ongeldig",
+    "record": "Sien my volle rekord",
+    "points": "Puntegeskiedenis",
+    "pointsAll": "Sien al {{count}}",
+    "pointsLink": "Belonings",
+    "settings": "Instellings",
+    "back": "Terug na my rekening",
+    "sections": {
+      "profile": {
+        "title": "Profiel",
+        "body": "Foto, gebruikersnaam en jou besonderhede"
+      },
+      "teams": {
+        "title": "Spanne en gunstelinge",
+        "body": "Klubs, ligas en boekmaker"
+      },
+      "alerts": {
+        "title": "Kennisgewings",
+        "body": "Toep, stoot en e-pos"
+      },
+      "plan": {
+        "title": "Plan en krediete",
+        "body_one": "{{plan}}, {{count}} krediet",
+        "body_other": "{{plan}}, {{count}} krediete",
+        "bodyShort": "Jou plan en betalings"
+      },
+      "identity": {
+        "title": "Identiteitskontrole",
+        "body": "Nodig voordat jy belonings inruil"
+      }
+    },
+    "links": {
+      "security": {
+        "title": "Aanmelding en sekuriteit",
+        "body": "E-pos, tweestap-aanmelding en wagwoord"
+      },
+      "privacy": {
+        "title": "Privaatheid en data",
+        "body": "Laai jou data af of skrap jou rekening"
+      },
+      "break": {
+        "title": "Neem 'n blaaskans",
+        "body": "Onderbreek jou rekening of kry gratis, private hulp"
+      },
+      "feedback": {
+        "title": "My terugvoer en versoeke",
+        "body": "Volg op wat jy ons vertel het"
+      }
+    },
+    "free": "Gratis",
+    "pro": "Puntr Pro",
+    "language": "Taal",
+    "shareText": "My keuses op Puntr, reg en verkeerd: {{url}}"
   }
 }

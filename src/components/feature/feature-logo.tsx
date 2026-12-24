@@ -18,8 +18,8 @@ export function FeatureLogo({
   Icon: ComponentType<{ className?: string }>;
   lead: string;
   accent: string;
-  onInk?: boolean;
-  className?: string;
+  onInk?: boolean | undefined;
+  className?: string | undefined;
 }) {
   return (
     <span

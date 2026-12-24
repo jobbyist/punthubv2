@@ -1,3 +1,8 @@
+## 24 December 2026: Voucher logos and a trademark notice on the Rewards page `[attorney review]`
+
+- **What changed (owner request, 23 Dec 2026):** voucher rewards show the OTT, Takealot and Mr D logos supplied by the owner. Under them: the names and logos belong to their owners, are shown only to say which voucher it is, and those companies do not sponsor, endorse or run Puntr's rewards. "Rewards are provided by our partners and subject to their terms" is replaced by "Rewards depend on stock, and we check every request before sending it", because the brands are not partners.
+- **Data and legal pages:** nothing changed.
+- **Review `[attorney review]`:** using the three logos without a written licence; the wording of the notice.
 ## 24 December 2026: Fantasy Arena in Mini-Leagues, Kasi Knockout Cup and badges (Privacy 2026-12-24-fantasy-arena-leagues) `[attorney review]`
 
 - **What changed (owner request, 23 Dec 2026):** early-access members can enter an eight-squad knockout cup, earn badges that stay inside the Arena, and play head to head in a private Mini-League once its captain switches Fantasy Arena on. Nothing can be won but the badge or the place in the table.

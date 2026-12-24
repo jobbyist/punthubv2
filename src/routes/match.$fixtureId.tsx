@@ -1,4 +1,3 @@
-import { PuntAiLink } from "@/components/punt-ai";
 import { PslHubBanner } from "@/components/competitions/psl-hub-banner";
 import { PslPreviewCard } from "@/components/competitions/psl-preview";
 import { PSL_NAME } from "@/lib/competitions/directory";
@@ -10,7 +9,6 @@ import { EmptyState } from "@/components/empty-state";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BrainCircuit } from "lucide-react";
 
 import { CrowdSplit } from "@/components/crowd-split";
 import { AffiliateBanner } from "@/components/affiliate";
@@ -23,25 +21,20 @@ import { FirstPickCoach } from "@/components/first-pick-coach";
 import { FestiveJoinCard } from "@/components/growth/festive-join-card";
 import { MatchDuels } from "@/components/duels/match-duels";
 import { AnalyticsDrawer, puntAiMatchOf } from "@/components/match/analytics-drawer";
-import { CompetitionBadge } from "@/components/match/competition-badge";
-import { FormGuide } from "@/components/match/form-guide";
-import { KickoffPill } from "@/components/match/kickoff-pill";
+import { MatchScoreboard } from "@/components/match/match-scoreboard";
+import { MatchTimeline } from "@/components/match/match-timeline";
+import { PickReach } from "@/components/match/pick-reach";
 import { useInsight } from "@/components/match/live-match-card";
-import { TeamLogo } from "@/components/team-logo";
 import { useNow } from "@/hooks/use-now";
 import { useTeamForms } from "@/hooks/use-team-forms";
 import { rememberRef } from "@/lib/ref-store";
 import { useSession } from "@/components/session";
-import { PslFlagBadges } from "@/components/psl/flag-badges";
-import { NotPlayedNote } from "@/components/match/not-played-note";
 import { PublicFixture } from "@/components/psl/public-fixture";
 import { getPublicFixtureSplit } from "@/lib/psl/public-fixture.functions";
 import { getPslPreviews } from "@/lib/competitions/psl-previews.functions";
-import { formatDate, formatTime } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
 import { trackEvent } from "@/lib/analytics";
 import { fetchFixture, fetchPicksForFixture, type PickRow } from "@/lib/pick-data";
-import { countdownTo, formatSpan } from "@/lib/picks";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -133,8 +126,6 @@ function MatchNotFound() {
 
 function Match() {
   const { t } = useTranslation("match");
-  const { t: tc } = useTranslation("common");
-  const { t: tm } = useTranslation("matchcard");
   const { fixture, preview } = Route.useLoaderData();
   const [drawer, setDrawer] = useState(false);
   const { forms, rows } = useTeamForms([fixture.home, fixture.away]);
@@ -185,138 +176,22 @@ function Match() {
   }, [load]);
 
   const teams = { home: fixture.home, away: fixture.away };
-  const countdown = now ? countdownTo(fixture.kickoff_at, now) : null;
-  const statusLabel =
-    fixture.status === "live"
-      ? t("header.live")
-      : fixture.status === "finished"
-        ? t("header.finished")
-        : fixture.status === "postponed" ||
-            fixture.status === "abandoned" ||
-            fixture.status === "cancelled"
-          ? t(`header.${fixture.status}`)
-          : null;
+  const started = now !== null && Date.parse(fixture.kickoff_at) <= now.getTime();
+  const openFacts = () => {
+    setDrawer(true);
+    trackEvent("pfie_insight_opened", {
+      fixture_id: fixture.id,
+      sport: fixture.sport,
+      competition: fixture.competition,
+    });
+  };
 
   return (
     <AppShell showAffiliateBanner={false}>
-      <Link to="/discover" className="text-sm text-muted-foreground hover:text-foreground">
-        ← {t("back")}
-      </Link>
-      {fixture.sport === "soccer" && (
-        <PuntAiLink
-          match={puntAiMatchOf(fixture)}
-          className="float-right inline-flex items-center gap-1.5 border border-border px-3 py-1.5 text-xs font-bold hover:border-primary"
-        />
+      <MatchScoreboard fixture={fixture} onFacts={openFacts} />
+      {insight && fixture.status === "scheduled" && (
+        <p className="mt-3 px-1 text-sm text-muted-foreground">{insight}</p>
       )}
-
-      <header className="card-surface relative isolate mt-4 overflow-hidden p-5 sm:p-7">
-        <div
-          className="dot-grid absolute inset-0 -z-10 opacity-50"
-          style={{
-            maskImage: "radial-gradient(ellipse at top, black 10%, transparent 70%)",
-            WebkitMaskImage: "radial-gradient(ellipse at top, black 10%, transparent 70%)",
-          }}
-          aria-hidden="true"
-        />
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="flex min-w-0 items-center gap-2">
-            <CompetitionBadge name={fixture.competition} />
-            <span className="rounded-full bg-primary-soft px-2 py-0.5 text-xs font-bold text-primary">
-              {tc(`sport.${fixture.sport}`)}
-            </span>
-            <PslFlagBadges fixture={fixture} />
-          </span>
-          <KickoffPill
-            kickoff={fixture.kickoff_at}
-            status={fixture.status}
-            fixtureId={fixture.id}
-            home={fixture.home}
-            away={fixture.away}
-          />
-        </div>
-        {/* One heading for the page; the two team names are parts of it. */}
-        <h1 className="mt-5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 text-base leading-tight sm:text-2xl">
-          <span className="puntr-rise flex min-w-0 flex-col items-center gap-2 text-center">
-            <span className="grid size-16 place-items-center rounded-full bg-gradient-to-b from-muted to-transparent ring-1 ring-border sm:size-20">
-              <TeamLogo
-                team={fixture.home}
-                sport={fixture.sport}
-                size="lg"
-                className="size-11 sm:size-14"
-              />
-            </span>
-            <span className="break-words">{fixture.home}</span>
-            <FormGuide team={fixture.home} entries={forms[fixture.home]?.entries} size="md" />
-          </span>
-          <span className="text-center">
-            {fixture.status === "finished" &&
-            fixture.home_score !== null &&
-            fixture.away_score !== null ? (
-              <span className="puntr-pop block font-display text-3xl font-extrabold tnum sm:text-4xl">
-                {fixture.home_score} – {fixture.away_score}
-              </span>
-            ) : (
-              <span className="block text-xs font-bold text-muted-foreground">{tc("vs")}</span>
-            )}
-          </span>
-          <span
-            className="puntr-rise flex min-w-0 flex-col items-center gap-2 text-center"
-            style={{ ["--i" as string]: 1 }}
-          >
-            <span className="grid size-16 place-items-center rounded-full bg-gradient-to-b from-muted to-transparent ring-1 ring-border sm:size-20">
-              <TeamLogo
-                team={fixture.away}
-                sport={fixture.sport}
-                size="lg"
-                className="size-11 sm:size-14"
-              />
-            </span>
-            <span className="break-words">{fixture.away}</span>
-            <FormGuide team={fixture.away} entries={forms[fixture.away]?.entries} size="md" />
-          </span>
-        </h1>
-        {insight && (
-          <p className="mx-auto mt-5 max-w-xl rounded-lg bg-muted/60 px-3 py-2 text-center text-xs text-muted-foreground">
-            {insight}
-          </p>
-        )}
-        <div className="mt-5 flex justify-center">
-          <button
-            type="button"
-            onClick={() => {
-              setDrawer(true);
-              trackEvent("pfie_insight_opened", {
-                fixture_id: fixture.id,
-                sport: fixture.sport,
-                competition: fixture.competition,
-              });
-            }}
-            aria-haspopup="dialog"
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-semibold transition-colors hover:border-primary hover:text-primary"
-          >
-            <BrainCircuit className="size-4 text-primary" aria-hidden="true" />
-            {tm("actions.analytics")}
-          </button>
-        </div>
-        <p className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4 text-sm">
-          <span className="tnum">
-            {t("header.kickoff")}: {formatDate(fixture.kickoff_at)} ·{" "}
-            {formatTime(fixture.kickoff_at)}
-          </span>
-          {statusLabel ? (
-            <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-semibold">
-              {statusLabel}
-            </span>
-          ) : (
-            countdown?.state === "open" && (
-              <span className="font-semibold text-primary tnum">
-                {t("countdown.locksIn", { span: formatSpan(countdown) })}
-              </span>
-            )
-          )}
-        </p>
-        <NotPlayedNote reason={fixture.status_reason} sources={fixture.status_sources} />
-      </header>
       <AnalyticsDrawer
         fixture={fixture}
         open={drawer}
@@ -325,11 +200,14 @@ function Match() {
         rows={rows}
       />
 
-      <div className="mt-8 space-y-8">
+      <div className="mt-4 space-y-4 sm:space-y-6">
         <FirstPickCoach
           open={fixture.status === "scheduled" && Date.parse(fixture.kickoff_at) > Date.now()}
         />
+        {started && picks && picks.length > 0 && <CrowdSplit picks={picks} teams={teams} />}
+        {started && <MatchTimeline fixture={fixture} />}
         <MatchPicker fixture={fixture} onPosted={() => void load()} />
+        {!started && fixture.status === "scheduled" && <PickReach />}
         <MatchDuels
           fixture={fixture}
           open={
@@ -350,7 +228,7 @@ function Match() {
         <MatchScoreBox fixture={fixture} />
         <DiscoverCta placement="match_room" />
 
-        {picks && <CrowdSplit picks={picks} teams={teams} />}
+        {!started && picks && <CrowdSplit picks={picks} teams={teams} />}
 
         <section aria-labelledby="picks-title">
           <h2 id="picks-title" className="mb-3 text-lg">

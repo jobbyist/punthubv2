@@ -271,5 +271,12 @@
       "duplicate_stacked_pick": "Jy het hierdie uitkomste reeds vir hierdie wedstryd gesluit.",
       "unavailable": "Ons kon nie jou gestapelde keuse sluit nie. Probeer asseblief weer."
     }
+  },
+  "timeline": {
+    "title": "Wat gebeur het",
+    "goal": "Doel vir {{team}}",
+    "ahead": "Jou keuse het voor geloop",
+    "behind": "Jou keuse het agter geraak",
+    "note": "Van regstreekse, nie-amptelike tellings. Jou keuse word net op die finale uitslag beslis."
   }
 }
