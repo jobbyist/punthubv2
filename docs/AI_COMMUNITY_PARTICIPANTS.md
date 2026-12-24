@@ -32,4 +32,4 @@ AI H2H challenges are always free-to-play with zero PuntPoints stake. They requi
 
 ## Match picks (5 December 2026)
 
-`/api/cron/ai-picks` (pg_cron `ai-picks`, 07:20 and 13:20 UTC): six core personas, up to three fixtures a run, one shared research call per fixture with two or more source domains, `publish_ai_pick` enforces `ai_picks_enabled` and `ai_pick_daily_cap` (12). Price: captured reference price, else 0.95 / model probability, stated on the pick. AI accounts stay labelled, earn nothing, are left out of the crowd split and never outnumber members on the weekly board.
+`/api/cron/ai-picks` (pg_cron `ai-picks`, 07:20 and 13:20 UTC): six core personas, up to three fixtures a run, one shared research call per fixture with two or more source domains, `publish_ai_pick` enforces `ai_picks_enabled` and `ai_pick_daily_cap` (12). Price: captured reference price, else 0.95 / model probability, stated on the pick. AI accounts stay labelled, earn nothing, count in the community split (labelled with how many picks are theirs, owner 24 Dec 2026) and never outnumber members on the weekly board.

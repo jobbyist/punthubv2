@@ -17,6 +17,17 @@ describe("communitySplit", () => {
       p("away"),
       { market: "OU", selection: "over" },
     ]);
-    expect(s).toEqual({ total: 5, home: 60, draw: 20, away: 20 });
+    expect(s).toEqual({ total: 5, home: 60, draw: 20, away: 20, members: 5, ai: 0 });
+  });
+  it("counts AI tipsters and says how many there are", () => {
+    const ai = (selection: string) => ({ ...p(selection), is_ai_participant: true });
+    expect(communitySplit([p("home"), ai("home"), ai("home"), ai("draw"), ai("away")])).toEqual({
+      total: 5,
+      home: 60,
+      draw: 20,
+      away: 20,
+      members: 1,
+      ai: 4,
+    });
   });
 });

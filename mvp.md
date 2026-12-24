@@ -66,7 +66,8 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [x] New header, full menu, floating bottom navigation with a Pick button, and footer, all reading from `src/lib/nav.ts`.
 - [ ] Betslip Converter rename, Betslip Builder upgrade, logos and landing pages.
 - [ ] Rewards, account, match cards, match drawer, match room, PUNT AI.
-- [ ] Mini-Leagues home, league table with what-if, guest and member views.
+- [x] Mini-Leagues home and league table with what-if (24 Dec 2026).
+- [ ] Guest and member views.
 - [ ] Exact scores and Puntr estimates.
 
 ### 24 December 2026: Fantasy Arena early access build (Platform Updates "Fantasy Arena: public landing with notify-me, then the game")
@@ -1259,6 +1260,13 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 
 - [x] Rewards: points and the way to the next reward up top, one ticket per brand (OTT, Takealot, Mr D logos) with its values as buttons, trademark notice, "Get there faster", own guest view.
 - [x] Account: last ten calls, points history, then settings as a list. Each group opens its own view (`/account?section=...`); older links such as `/account#identity` open the right one.
+
+### 24 December 2026: Mini-Leagues in the new look, and the community split counts AI tipsters (Platform Updates "New look: Mini-Leagues, league table and weekly email")
+- [x] Mini-Leagues home leads with your leagues, your place and how it moved; "Start a league" and "I have a code".
+- [x] League table with "What if": tap an ending and the table re-sorts. Other members' calls count only after kick-off.
+- [x] Community split counts members and Puntr's AI tipsters and says how many came from each. AI tipsters share Match result picks out like the researched chances, five a match first.
+- [x] Project rules added: AI features pay for themselves, designs before building, PUNT AI guide with every version.
+- [ ] Weekly league email: design approved, template and screenshot still to do.
 
 ### 24 December 2026: New look, match cards, drawer and match room (Platform Updates "New look: match drawer, match cards, match room, PUNT AI")
 

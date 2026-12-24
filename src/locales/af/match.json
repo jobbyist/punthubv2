@@ -100,10 +100,15 @@
     "puntpicks": "PuntPicks"
   },
   "crowd": {
-    "title": "Skareverdeling (wedstrydsuitslag)",
+    "title": "Gemeenskapsverdeling",
     "sample": "{{percent}}% {{team}} - {{count}} keuses",
     "draw": "Gelykop",
-    "note": "Gebaseer op {{count}} keuses vir die wedstrydsuitslag. Steekproefgrootte maak saak: 'n klein steekproef sê min."
+    "from": "Wedstryduitslagkeuses van {{members}} en {{ai}}.",
+    "members_one": "{{count}} lid",
+    "members_other": "{{count}} lede",
+    "ai_one": "{{count}} Puntr KI-wenkgewer",
+    "ai_other": "{{count}} Puntr KI-wenkgewers",
+    "early": "Dis nog vroeg, so dit kan nog swaai."
   },
   "report": {
     "cta": "Rapporteer",
@@ -152,8 +157,7 @@
   "public": {
     "intro": "{{home}} v {{away}} in die {{competition}}. Plaas jou keuse voor die afskop, gratis, en sien hoe die gemeenskap dit roep.",
     "splitTitle": "Hoe die gemeenskap dit roep",
-    "splitNote": "Gebaseer op {{count}} Wedstryduitslag-keuses van Puntr-lede. 'n Klein steekproef sê min.",
-    "splitPending": "Gemeenskapspersentasies verskyn sodra vyf lede hierdie wedstryd gekies het.",
+    "splitPending": "Die verdeling wys sodra vyf keuses in is, van lede en Puntr se KI-wenkgewers.",
     "cta": "Plaas jou keuse",
     "ctaFinished": "Sluit by Puntr aan en sien die volgende wedstryde",
     "tableLink": "Sien die Betway Premiership-tabel",

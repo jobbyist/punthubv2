@@ -4,6 +4,10 @@ Repo: jobbyist/punthubv2. TanStack Start + Vite (React 19, Tailwind v4, shadcn/u
 
 ## Project Rules (primary guardrail)
 - Before planning or building any task, read every active rule in Admin > Project Rules (`project_rules` table, `active = true`). Where a request conflicts with a rule, stop and ask the owner. Rules marked `guardrail` are never worked around. Add each new owner rule there as well as here (owner, 19 Dec 2026).
+- Every AI feature pays for itself (owner rule, 24 Dec 2026): a feature that uses paid AI or data, or changes what Puntr Pro includes, goes through the platform economics first (real cost at a weak rand, price in credits, what it takes from the Pro allowance). Limits are enforced on the server from one shared allowance, never a separate cap per feature. At the limit, offer Pay-As-You-Go credits in the same place, price shown, no pressure.
+- Show the owner the relevant designs and wait for approval before building them (owner rule, 24 Dec 2026).
+- PUNT AI feature guide (owner rule, 24 Dec 2026): every PUNT AI release updates the versioned PDF guide in the same release and files it in Admin > Internal documents, earlier versions kept. Never commit the PDF: this repository is public.
+- The community split counts members and Puntr's AI tipsters and always shows how many came from each (owner rule, 24 Dec 2026). AI picks stay off member leaderboards.
 - Track every task in Admin > Platform Updates and keep `mvp.md` in step.
 - Design for the whole platform (owner rule, 23 Dec 2026): plan every feature or screen against everything Puntr already does, so related features appear where members need them and the experience is one cohesive whole.
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, animate, useReducedMotion } from "motion/react";
 import { useTranslation } from "react-i18next";
-import { crowdSplit } from "@/lib/picks";
+import { communitySplit } from "@/lib/psl/community-split";
 
 function CountUp({ value }: { value: number }) {
   const [count, setCount] = useState(0);
@@ -21,7 +21,7 @@ function CountUp({ value }: { value: number }) {
   return <>{count}%</>;
 }
 
-/** Community 1X2 split, using only recorded picks. */
+/** Community Match result split: recorded picks from members and from Puntr's AI tipsters, counted and named. */
 export function CrowdSplit({
   picks,
   teams,
@@ -30,7 +30,7 @@ export function CrowdSplit({
   teams: { home: string; away: string };
 }) {
   const { t } = useTranslation("match");
-  const split = crowdSplit(picks.filter((p) => !p.is_ai_participant));
+  const split = communitySplit(picks, 1);
   if (!split) return null;
   const rows = [
     { key: "home", label: teams.home, pct: split.home, color: "bg-primary" },
@@ -39,14 +39,9 @@ export function CrowdSplit({
   ] as const;
   return (
     <section className="rounded-2xl bg-card p-5" aria-labelledby="crowd-title">
-      <div className="flex items-end justify-between gap-3">
-        <h2 id="crowd-title" className="text-lg">
-          {t("crowd.title")}
-        </h2>
-        <span className="text-xs text-muted-foreground">
-          {t("crowd.note", { count: split.total })}
-        </span>
-      </div>
+      <h2 id="crowd-title" className="text-lg">
+        {t("crowd.title")}
+      </h2>
       <div
         className="mt-4 flex h-4 overflow-hidden rounded-full bg-muted"
         role="img"
@@ -75,6 +70,13 @@ export function CrowdSplit({
           </div>
         ))}
       </div>
+      <p className="mt-4 text-[13px] leading-snug text-muted-foreground">
+        {t("crowd.from", {
+          members: t("crowd.members", { count: split.members }),
+          ai: t("crowd.ai", { count: split.ai }),
+        })}
+        {split.total < 5 ? ` ${t("crowd.early")}` : ""}
+      </p>
     </section>
   );
 }

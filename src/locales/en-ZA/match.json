@@ -100,10 +100,15 @@
     "puntpicks": "PuntPicks"
   },
   "crowd": {
-    "title": "Crowd split (Match result)",
+    "title": "Community split",
     "sample": "{{percent}}% {{team}} - {{count}} picks",
     "draw": "Draw",
-    "note": "Based on {{count}} Match result picks. Sample size matters: a small sample says little."
+    "from": "Match result picks from {{members}} and {{ai}}.",
+    "members_one": "{{count}} member",
+    "members_other": "{{count}} members",
+    "ai_one": "{{count}} Puntr AI tipster",
+    "ai_other": "{{count}} Puntr AI tipsters",
+    "early": "It's early, so this can still swing."
   },
   "report": {
     "cta": "Report",
@@ -152,8 +157,7 @@
   "public": {
     "intro": "{{home}} v {{away}} in the {{competition}}. Make your pick before kick-off, for free, and see how the community is calling it.",
     "splitTitle": "How the community is calling it",
-    "splitNote": "Based on {{count}} Match result picks from Puntr members. A small sample says little.",
-    "splitPending": "Community percentages show once five members have picked this match.",
+    "splitPending": "The split shows once five picks are in, from members and Puntr's AI tipsters.",
     "cta": "Make your pick",
     "ctaFinished": "Join Puntr and see the next fixtures",
     "tableLink": "See the Betway Premiership table",

@@ -11,6 +11,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
 import { ShareCardButton } from "@/components/growth/share-card-button";
+import { LeagueTable } from "@/components/leagues/league-table";
 import { PoolCaptainPanel } from "@/components/leagues/pool-captain-panel";
 import { HELPLINE_DISPLAY } from "@/components/rg-notice";
 import { Button } from "@/components/ui/button";
@@ -31,7 +32,6 @@ import {
   leaveLeague,
   regenerateInvite,
   LEAGUE_BONUS_MIN_MEMBERS,
-  MIN_PICKS_TO_RANK,
   type LeagueRow,
   type LeagueSummary,
 } from "@/lib/leagues-data";
@@ -128,7 +128,7 @@ function LeaguePage() {
   }, [leagueId]);
   const coCaptainTag = (id: string) =>
     coCaptains.includes(id) && (
-      <span className="ml-2 rounded-md bg-primary/10 px-1.5 py-0.5 text-xs font-semibold text-primary">
+      <span className="rounded-full bg-sun px-2 py-0.5 text-xs font-semibold text-sun-ink">
         {t("page.coCaptain")}
       </span>
     );
@@ -179,7 +179,6 @@ function LeaguePage() {
   const url = leagueInviteUrl(league.invite_code);
   const isCaptain = user?.id === league.owner_id;
   const ranked = (rows ?? []).filter((r) => r.ranked);
-  const building = (rows ?? []).filter((r) => !r.ranked);
 
   async function copy() {
     try {
@@ -272,34 +271,91 @@ function LeaguePage() {
 
   return (
     <AppShell>
-      <Link
-        to="/leagues"
-        className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
-      >
-        <ArrowLeft className="size-4" aria-hidden /> {t("page.back")}
-      </Link>
-      <header className="mb-6">
-        <h1 className="text-2xl sm:text-3xl">{league.name}</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
+      <header className="mb-5">
+        <div className="flex items-center justify-between gap-3">
+          <Link
+            to="/leagues"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground"
+          >
+            <ArrowLeft className="size-4" aria-hidden /> {t("page.back")}
+          </Link>
+          <a
+            href="#invite-title"
+            className="inline-flex h-11 items-center rounded-full bg-sun px-5 text-sm font-bold text-sun-ink hover:brightness-95"
+          >
+            {t("page.invite")}
+          </a>
+        </div>
+        <h1 className="mt-3 text-4xl leading-none sm:text-6xl">{league.name}</h1>
+        <p className="mt-3 text-base text-muted-foreground">
           {t("page.sub", { count: league.members, max: league.max_members })}
           {isScore
-            ? ` · ${t("mode.badge")}${league.competitions?.length ? `: ${league.competitions.join(", ")}` : ""}`
+            ? `. ${t("mode.badge")}${league.competitions?.length ? `: ${league.competitions.join(", ")}` : ""}`
             : ""}
-        </p>
-        <p className="mt-2 text-sm">
-          {league.members >= LEAGUE_BONUS_MIN_MEMBERS
-            ? t("page.bonusOn")
-            : t("page.bonusInvite", { count: LEAGUE_BONUS_MIN_MEMBERS - league.members })}
-        </p>
-        <p className="mt-1 text-xs text-muted-foreground">
-          {t("page.bonusCap", { count: bonusLeagues })} {t("page.privacy")}
         </p>
       </header>
 
+      <div className="mb-3 flex gap-2" role="tablist" aria-label={t("page.view")}>
+        {(isScore ? (["scores", "week", "season"] as const) : (["week", "season"] as const)).map(
+          (v) => (
+            <button
+              key={v}
+              type="button"
+              role="tab"
+              aria-selected={view === v}
+              onClick={() => setView(v)}
+              className={cn(
+                "h-11 rounded-full px-5 text-sm font-semibold transition-colors",
+                view === v ? "bg-foreground text-background" : "bg-card hover:bg-primary-soft",
+              )}
+            >
+              {v === "scores" ? t("scores.tab") : t(`page.${v}`)}
+            </button>
+          ),
+        )}
+      </div>
+
+      {view === "scores" ? (
+        <ScorePicks leagueId={league.id} initialWeek={currentWeekStart()} />
+      ) : rows === null ? (
+        <div className="h-40 animate-pulse rounded-xl bg-muted" />
+      ) : (
+        <LeagueTable
+          league={league}
+          rows={rows}
+          breakdown={breakdown}
+          userId={user?.id}
+          tag={coCaptainTag}
+        />
+      )}
+      {view !== "scores" && rows !== null && ranked.length > 0 && (
+        <div className="mt-4">
+          <ShareCardButton
+            build={buildStandingsCard}
+            label={t("card.label")}
+            text={leagueStandingsShareText(league.name, league.invite_code)}
+            fileName={shareCardFileName("standings", league.name)}
+            onShared={(method) =>
+              trackEvent("league_invite_shared", {
+                channel: method === "native" ? "standings_card" : "standings_card_saved",
+              })
+            }
+          >
+            {t("page.shareStandingsCard")}
+          </ShareCardButton>
+        </div>
+      )}
+      {view !== "scores" && (
+        <p className="mt-3 text-xs text-muted-foreground">
+          {isScore ? t("scores.rules") : t("page.rules")}
+        </p>
+      )}
+
+      <div className="mt-8" />
       <ReferralOfferCard leagueId={league.id} className="mb-6" />
 
-      <section className="card-surface mb-6 p-5" aria-labelledby="invite-title">
-        <h2 id="invite-title" className="text-base">
+      <section className="mb-6 rounded-[1.375rem] bg-card p-5" aria-labelledby="invite-title">
+        <h2 id="invite-title" className="scroll-mt-28 text-xl">
           {t("page.invite")}
         </h2>
         <p className="mt-1 break-all text-sm text-muted-foreground tnum">{url}</p>
@@ -344,6 +400,13 @@ function LeaguePage() {
         </div>
       </section>
 
+      <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
+        {league.members >= LEAGUE_BONUS_MIN_MEMBERS
+          ? t("page.bonusOn")
+          : t("page.bonusInvite", { count: LEAGUE_BONUS_MIN_MEMBERS - league.members })}{" "}
+        {t("page.bonusCap", { count: bonusLeagues })} {t("page.privacy")}
+      </p>
+
       {isCaptain && (
         <PoolCaptainPanel
           leagueId={league.id}
@@ -351,120 +414,6 @@ function LeaguePage() {
           inviteCode={league.invite_code}
           maxMembers={league.max_members}
         />
-      )}
-
-      <div className="mb-3 flex gap-2" role="tablist" aria-label={t("page.view")}>
-        {(isScore ? (["scores", "week", "season"] as const) : (["week", "season"] as const)).map(
-          (v) => (
-            <button
-              key={v}
-              type="button"
-              role="tab"
-              aria-selected={view === v}
-              onClick={() => setView(v)}
-              className={cn(
-                "border px-3 py-1.5 text-sm font-semibold",
-                view === v
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {v === "scores" ? t("scores.tab") : t(`page.${v}`)}
-            </button>
-          ),
-        )}
-      </div>
-
-      {view === "scores" ? (
-        <ScorePicks leagueId={league.id} initialWeek={currentWeekStart()} />
-      ) : rows === null ? (
-        <div className="h-40 animate-pulse rounded-xl bg-muted" />
-      ) : (
-        <div className="card-surface overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-border text-left text-xs text-muted-foreground">
-                <th className="px-4 py-2">{t("table.rank")}</th>
-                <th className="px-4 py-2">{t("table.member")}</th>
-                <th className="px-4 py-2 text-right">
-                  {isScore ? t("table.exactResult") : t("table.correct")}
-                </th>
-                <th className="px-4 py-2 text-right">{t("table.accuracy")}</th>
-                <th className="px-4 py-2 text-right">{t("table.points")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {ranked.map((r, i) => (
-                <tr key={r.user_id} className="border-b border-border last:border-0">
-                  <td className="px-4 py-2 font-bold tnum">{i + 1}</td>
-                  <td className="px-4 py-2">
-                    <Link
-                      to="/u/$username"
-                      params={{ username: r.username }}
-                      className="rounded-md hover:text-primary hover:underline"
-                    >
-                      @{r.username}
-                    </Link>
-                    {coCaptainTag(r.user_id)}
-                  </td>
-                  <td className="px-4 py-2 text-right tnum">
-                    {isScore
-                      ? `${breakdown[r.user_id]?.exact ?? 0} / ${r.correct}`
-                      : `${r.correct}/${r.picks_settled}`}
-                  </td>
-                  <td className="px-4 py-2 text-right tnum">{r.accuracy}%</td>
-                  <td className="px-4 py-2 text-right font-bold tnum">{r.points}</td>
-                </tr>
-              ))}
-              {building.map((r) => (
-                <tr
-                  key={r.user_id}
-                  className="border-b border-border text-muted-foreground last:border-0"
-                >
-                  <td className="px-4 py-2">-</td>
-                  <td className="px-4 py-2">
-                    <Link
-                      to="/u/$username"
-                      params={{ username: r.username }}
-                      className="rounded-md hover:text-primary hover:underline"
-                    >
-                      @{r.username}
-                    </Link>
-                    {coCaptainTag(r.user_id)}
-                  </td>
-                  <td className="px-4 py-2 text-right tnum" colSpan={3}>
-                    {t(isScore ? "table.buildingScores" : "table.building", {
-                      count: r.picks_settled,
-                      min: MIN_PICKS_TO_RANK,
-                    })}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-      {view !== "scores" && rows !== null && ranked.length > 0 && (
-        <div className="mt-4">
-          <ShareCardButton
-            build={buildStandingsCard}
-            label={t("card.label")}
-            text={leagueStandingsShareText(league.name, league.invite_code)}
-            fileName={shareCardFileName("standings", league.name)}
-            onShared={(method) =>
-              trackEvent("league_invite_shared", {
-                channel: method === "native" ? "standings_card" : "standings_card_saved",
-              })
-            }
-          >
-            {t("page.shareStandingsCard")}
-          </ShareCardButton>
-        </div>
-      )}
-      {view !== "scores" && (
-        <p className="mt-3 text-xs text-muted-foreground">
-          {isScore ? t("scores.rules") : t("page.rules")}
-        </p>
       )}
 
       {isCaptain && league.starts_at && (isScore || scoreModeOpen(isAdmin)) && (
