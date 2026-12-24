@@ -58,7 +58,6 @@
   "price": {
     "each_one": "{{count}} credit a fixture",
     "each_other": "{{count}} credits a fixture",
-    "pro": "Included in your Puntr Pro fair use for {{count}} fixtures.",
     "total_one": "{{count}} credit for {{fixtures}} fixtures",
     "total_other": "{{count}} credits for {{fixtures}} fixtures",
     "balance_one": "You have {{count}} credit",
@@ -66,7 +65,11 @@
     "left_one": "{{count}} fixture left today",
     "left_other": "{{count}} fixtures left today",
     "onDelivery": "You are charged only when the drafts are delivered.",
-    "topUp": "Top up credits"
+    "topUp": "Top up credits",
+    "pro_one": "{{fixtures}} drafts, {{count}} of your monthly credits",
+    "pro_other": "{{fixtures}} drafts, {{count}} of your monthly credits",
+    "allowance_one": "{{count}} monthly credit left",
+    "allowance_other": "{{count}} monthly credits left"
   },
   "review": {
     "title": "Your drafts",
@@ -122,7 +125,7 @@
     "no_drafts": "There was not enough data to draft a pick. You were not charged.",
     "daily_limit": "You have reached today's PuntPicks limit.",
     "insufficient_credits": "You do not have enough credits for this run.",
-    "fair_use_reached": "You have reached your fair-use limit. Credits can be used instead.",
+    "fair_use_reached": "You've used this month's credits. Top up to carry on.",
     "kickoff_passed": "Kick-off has passed, so this pick can no longer be locked.",
     "duplicate": "You already have a pick on this match result.",
     "not_available": "This draft is no longer available.",
@@ -205,7 +208,7 @@
     "facts": {
       "quick": "Quick draft, from recorded results",
       "deep": "Deep draft, with fresh cited research",
-      "pro": "Included in Puntr Pro, within fair use",
+      "pro": "Uses your monthly credits",
       "proValue": "Pro"
     }
   },

@@ -35,9 +35,9 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 24 December 2026 (versions 2026-12-24-puntr-odds and
-            2026-12-24-fantasy-arena). Draft pending attorney review for provisions outside this
-            market-data disclosure.
+            <strong>Last Updated:</strong> 24 December 2026 (versions 2026-12-24-punt-ai-140,
+            2026-12-24-puntr-odds and 2026-12-24-fantasy-arena). Draft pending attorney review for
+            provisions outside this market-data disclosure.
           </p>
 
           <Separator className="my-6" />
@@ -123,28 +123,28 @@ function Terms() {
                 at no extra cost), with no automatic renewal. Reserving is free on Puntr. We email a
                 secure PayFast payment link; payment must be completed within 48 hours or the
                 reservation expires and the place is released. The Annual Pass is confirmed only
-                after payment is received. Like monthly Puntr Pro, the Annual Pass includes AI
-                actions up to a fair-use limit of 40 a month and 15 a day; past the limit an AI
-                action uses Pay-As-You-Go credits. Betslip AI reads have their own daily limit (see
-                Betting slips). All other Pro features are not limited [attorney review]. Refunds
-                are covered on the Refunds page. Successful referrals may earn 10–30% recurring
-                commission on eligible Puntr Pro subscription revenue under the separate referral
-                programme terms. Commission is not based on bookmaker deposits, stakes, losses or
-                winnings.
+                after payment is received. An Annual Pass reserved from 25 December 2026 includes 50
+                credits a month for PUNT AI features; after that a use takes Pay-As-You-Go credits.
+                Passes created before that date keep the higher PUNT AI limits they were sold with.
+                All other Pro features are not limited [attorney review]. Refunds are covered on the
+                Refunds page. Successful referrals may earn 10–30% recurring commission on eligible
+                Puntr Pro subscription revenue under the separate referral programme terms.
+                Commission is not based on bookmaker deposits, stakes, losses or winnings.
               </li>
               <li>
                 Pay-As-You-Go credit packs and monthly Puntr Pro are on sale through PayFast. From 4
                 December 2026 credits can be used as soon as PayFast confirms payment: 3 credits for
                 a successful AI betslip read, or 2 credits to open one tipster&apos;s advanced
                 analytics until midnight (South African time). Puntr Pro is billed from the day you
-                subscribe and includes 10 AI betslip reads in 24 hours, advanced tipster analytics,
-                ad-free browsing, a Pro badge on your public profile and Tipster Support extras.
-                Analytics describe past picks only. Credits and Pro are sold only to confirmed 18+
-                accounts with no active ban, suspension or break [attorney review]. Founding Members
-                receive 30 Pay-As-You-Go credits on the 1st of every month at 00:00 SAST, starting 1
-                December 2026. Granted credits are not purchases, have no cash value, cannot be sent
-                to other members and can be used on the same features as purchased credits [attorney
-                review: expiry and the end date of the monthly grant are not set].
+                subscribe and includes 150 credits a month for PUNT AI features (see section 10),
+                advanced tipster analytics, ad-free browsing, a Pro badge on your public profile and
+                Tipster Support extras. Analytics describe past picks only. Credits and Pro are sold
+                only to confirmed 18+ accounts with no active ban, suspension or break [attorney
+                review]. Founding Members receive 30 Pay-As-You-Go credits on the 1st of every month
+                at 00:00 SAST, starting 1 December 2026. Granted credits are not purchases, have no
+                cash value, cannot be sent to other members and can be used on the same features as
+                purchased credits [attorney review: expiry and the end date of the monthly grant are
+                not set].
               </li>
               <li>
                 A R500 OTT voucher prize draw (three winners) that closed at 23:59 SAST on 14
@@ -385,22 +385,21 @@ function Terms() {
               but do not count on your record. Puntr does not check that a bet was placed, does not
               take bets and does not link slips to bookmakers. You can publish up to 20 slips a day.
               We may remove slips that break these Terms. Reading a pasted or photographed slip is
-              limited to 3 conversions a minute and 20 in 24 hours. From 4 December 2026, pasted and
-              photographed slips need Puntr Pro (up to 10 AI-assisted reads in 24 hours included,
-              not counted towards other Pro limits) or Pay-As-You-Go credits (3 credits for each
-              successful AI-assisted read; no credits when our own reader is enough or the read
-              fails). Typing a slip in stays free. The odds on each leg are set as described under
-              &quot;Odds on predictions&quot; in section 4. [attorney review]
+              limited to 3 conversions a minute and 20 in 24 hours. Pasted and photographed slips
+              use 3 credits for each successful AI-assisted read, from the monthly credits in Puntr
+              Pro first and then from Pay-As-You-Go credits; no credits when our own reader is
+              enough or the read fails. Typing a slip in stays free. The odds on each leg are set as
+              described under &quot;Odds on predictions&quot; in section 4. [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Betslip Builder (from 7 December 2026): pick up to 10 football matches and PUNT AI
               writes a read of the slip and each pick from public sources. It may be wrong, is not
               betting advice or a prediction that a pick will come off, and Puntr never places bets.
-              An analysis uses 4 Pay-As-You-Go credits (up to 10 analyses in 24 hours) or your Puntr
-              Pro allowance (2 in 24 hours and 30 in 30 days). Nothing is used if an analysis fails.
-              Running the same slip again within 30 minutes shows your earlier analysis at no cost.
-              Everyone is limited to 2 attempts a minute and 20 in 24 hours. It is closed during a
-              break or self-exclusion. [attorney review]
+              An analysis uses 4 credits, from the monthly credits in Puntr Pro first and then from
+              Pay-As-You-Go credits. Nothing is used if an analysis fails. Running the same slip
+              again within 30 minutes shows your earlier analysis at no cost. Everyone is limited to
+              2 attempts a minute and 20 in 24 hours. It is closed during a break or self-exclusion.
+              [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               PuntPoints have no cash value. They cannot be bought, sold or exchanged for money, and
@@ -528,27 +527,34 @@ function Terms() {
             <p className="mt-3 leading-relaxed text-muted-foreground">
               PUNT AI, our football-only assistant, may be switched off at any time. Using it
               requires you to accept that your questions and its answers are stored and used to
-              improve Puntr&apos;s services, including PUNT AI and PFIE (see the Privacy Policy). It
-              is included with Puntr Pro within fair-use limits (currently 40 questions a day and
-              600 a month). Without Pro, each answer costs 2 credits, shown for you to confirm
-              first, and you are charged only when an answer is delivered. There are no free
-              answers. Free Founding Member monthly credits are used before other credits, and paid
-              from them a PUNT AI answer or match write-up costs 3 credits. Answers are generated by
-              AI, can be wrong or out of date, and are not betting tips, staking advice or financial
-              advice. PUNT AI is closed during a break or self-exclusion. A match write-up is a
-              researched AI summary of one upcoming football match. Unlocking it costs 2 credits, or
-              is included with Puntr Pro and counts towards fair use (past that limit it costs 2
-              credits). You are charged only when there is a write-up to show, and it stays unlocked
-              for you for that match. One write-up is shared by everyone who unlocks it, may be
-              refreshed before kick-off, and shows when it was researched. [attorney review] From 19
-              December 2026, the write-up for every Betway Premiership match is a free PUNT AI
-              preview: anyone can read it on the match page, it costs no credits and does not count
-              towards Pro fair use. Puntr writes it ahead of kick-off from the teams, competition
-              and date only. [attorney review] In a match&apos;s Deep Analytics, signed-in members
-              also see a Confidence Score, an Algorithmic Read and a short model analysis for
-              upcoming football matches. Puntr calculates them from recorded results with a fixed
-              method, not AI. The score shows how strongly those results point one way, not the
-              chance of being right. They are not betting tips or advice. [attorney review]
+              improve Puntr&apos;s services, including PUNT AI and PFIE (see the Privacy Policy).
+              Each answer uses 2 credits, taken only when an answer is delivered. Puntr Pro includes
+              150 credits a month and the Annual Pass 50, for every PUNT AI feature: answers, match
+              write-ups, past meetings, PuntPicks drafts, slip photos and slip analysis. Monthly
+              credits are used first, renew on your plan date and do not carry over. When they run
+              out, or without Pro, Pay-As-You-Go credits are used and the price is shown for you to
+              confirm first. Up to 100 PUNT AI requests a day are allowed, to stop automated use.
+              From 24 December 2026, confirmed 18+ members get 6 credits (3 answers) once, after
+              their first pick; they have no cash value. [attorney review] Free Founding Member
+              monthly credits are used before other credits, and paid from them a PUNT AI answer or
+              match write-up costs 3 credits. Answers are generated by AI, can be wrong or out of
+              date, and are not betting tips, staking advice or financial advice. PUNT AI is closed
+              during a break or self-exclusion. A match write-up is a researched AI summary of one
+              upcoming football match. Unlocking it uses 2 credits. You are charged only when there
+              is a write-up to show, and it stays unlocked for you for that match. Where Puntr has
+              no recorded meeting between two teams, PUNT AI can look up to their last five past
+              meetings for 2 credits. A score is shown only when two different publications print it
+              with its date; if none is confirmed, nothing is charged. Past meetings are information
+              only: they are never used to settle a pick, and they can be incomplete. One write-up
+              is shared by everyone who unlocks it, may be refreshed before kick-off, and shows when
+              it was researched. [attorney review] From 19 December 2026, the write-up for every
+              Betway Premiership match is a free PUNT AI preview: anyone can read it on the match
+              page, it costs no credits. Puntr writes it ahead of kick-off from the teams,
+              competition and date only. [attorney review] In a match&apos;s Deep Analytics,
+              signed-in members also see a Confidence Score, an Algorithmic Read and a short model
+              analysis for upcoming football matches. Puntr calculates them from recorded results
+              with a fixed method, not AI. The score shows how strongly those results point one way,
+              not the chance of being right. They are not betting tips or advice. [attorney review]
               PuntPicks is a PUNT AI feature that drafts a football pick for fixtures you choose (or
               Today&apos;s top 5, or random upcoming fixtures) from recorded results and, for Deep
               drafts, cited research. Its price per fixture is shown before you run it, and you are

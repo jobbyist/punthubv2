@@ -101,7 +101,6 @@ export interface ProStatus {
   } | null;
   /** True when the member has Pro access now (subscription, Annual Pass or a granted pass). */
   hasPro: boolean;
-  usage: { month: number; cap: number };
 }
 
 type Db = {
@@ -164,12 +163,6 @@ export const getProStatus = createServerFn({ method: "GET" })
       p_user: ctx.userId,
       p_entitlement: "pro",
     });
-    const { data: cap } = await db.rpc("pro_cap", { p_user: ctx.userId });
-    const { count } = await db
-      .from("pro_usage")
-      .select("ref_id", { count: "exact", head: true })
-      .eq("user_id", ctx.userId)
-      .gte("used_at", new Date(Date.now() - 30 * 86_400_000).toISOString());
     return {
       available: await paymentsOn(),
       price: PRO_MONTHLY_PRICE,
@@ -181,7 +174,6 @@ export const getProStatus = createServerFn({ method: "GET" })
           }
         : null,
       hasPro: hasPro === true,
-      usage: { month: count ?? 0, cap: typeof cap === "number" ? cap : 90 },
     };
   });
 

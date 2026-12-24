@@ -19,7 +19,16 @@ export type ParseSlipResult =
       /** Set for a photo the server read itself: legs it found keep the slip's odds when published. */
       readingId: string | null;
     }
-  | { ok: false; error: "empty" | "slow_down" | "daily_limit" | "unreadable" | "upgrade_required" };
+  | {
+      ok: false;
+      error:
+        | "empty"
+        | "slow_down"
+        | "daily_limit"
+        | "unreadable"
+        | "upgrade_required"
+        | "fair_use_reached";
+    };
 
 interface ParseInput {
   text: string;
@@ -92,7 +101,7 @@ export const parseSlip = createServerFn({ method: "POST" })
     const access = await readAccess(db, context.userId);
     if (access.plan === "free") {
       await dropPhoto();
-      return { ok: false, error: "upgrade_required" };
+      return { ok: false, error: access.pro ? "fair_use_reached" : "upgrade_required" };
     }
 
     // Every conversion is claimed before any work, whether or not it ends up needing AI.
@@ -159,15 +168,17 @@ export const parseSlip = createServerFn({ method: "POST" })
         .update({ ok: draft.legs.length > 0 } as never)
         .eq("id", claim.id);
       if (!draft.legs.length) return { ok: false, error: "unreadable" };
-      if (access.plan === "payg") {
-        // Charged only after a successful read.
+      if (access.plan !== "open") {
+        // Taken only after a successful read: the Pro allowance first, then credits.
         const { data: paid, error: chargeError } = await db.rpc(
           "charge_slip_ai_read" as never,
           { p_user: context.userId, p_id: claim.id } as never,
         );
         if (chargeError) throw chargeError;
-        if (!(paid as unknown as boolean)) return { ok: false, error: "upgrade_required" };
-        creditsCharged = access.price;
+        const taken = paid as unknown as number;
+        if (taken < 0)
+          return { ok: false, error: access.pro ? "fair_use_reached" : "upgrade_required" };
+        creditsCharged = taken;
       }
     }
     draft = await matchFixtures(db, draft);
@@ -224,6 +235,11 @@ export interface SlipAccess {
   plan: SlipPlan;
   balance: number;
   price: number;
+  /** On Puntr Pro or a pass, whether or not anything is left of the allowance. */
+  pro: boolean;
+  left: number;
+  allowance: number;
+  resetsAt: string | null;
   aiUsed: number;
   aiCap: number;
 }
@@ -244,7 +260,13 @@ async function readAccess(
   };
   const paidLive = phaseAt(Date.now()).paidLive;
   // A member who may not transact cannot spend credits.
-  const plan = slipPlan({ paidLive, pro: row.pro, balance: row.problem ? 0 : row.balance });
+  const { readCreditAccess } = await import("@/lib/credit-access");
+  const credit = await readCreditAccess(db as never, userId, "slip_analysis");
+  const plan = slipPlan({
+    paidLive,
+    pro: credit.plan === "pro" || credit.plan === "admin",
+    balance: row.problem ? 0 : row.balance,
+  });
   const { data: unlimited } = await db.rpc("has_entitlement", {
     p_user: userId,
     p_entitlement: "unlimited_ai",
@@ -253,6 +275,10 @@ async function readAccess(
     plan,
     balance: row.balance,
     price: row.price,
+    pro: credit.pro,
+    left: credit.left,
+    allowance: credit.allowance,
+    resetsAt: credit.resetsAt,
     aiUsed: row.ai_used,
     aiCap: unlimited === true && !row.problem ? SLIP_LIMITS.unlimitedAiPerDay : aiCapFor(plan),
   };

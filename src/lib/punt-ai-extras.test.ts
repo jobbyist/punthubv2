@@ -25,9 +25,8 @@ describe("PUNT AI extras", () => {
       "three …",
     ]);
   });
-  it("changes the version number at 12:00 SAST on 11 December", () => {
-    expect(puntAiVersion(Date.parse("2026-12-11T09:59:59Z"))).toBe("1.3.0 (beta)");
-    expect(puntAiVersion(Date.parse("2026-12-11T10:00:00Z"))).toBe("1.3.1 (beta)");
+  it("shows the released version", () => {
+    expect(puntAiVersion()).toBe("1.4.0");
   });
   it("keeps Afrikaans in step with English", () => {
     const read = (lang: string) =>

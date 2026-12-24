@@ -1,6 +1,6 @@
 {
   "title": "Planne en limiete",
-  "introLive": "Die plak- en foto-lees van die Betslip Converter benodig Puntr Pro of betaal-soos-jy-gaan-krediete. Om 'n strokie in te tik bly gratis.",
+  "introLive": "Elke PUNT AI-funksie gebruik krediete. Puntr Pro sluit {{allowance}} krediete per maand in; enigiemand kan meer koop. Om ’n strokie self in te tik bly gratis.",
   "introSoon": "Tot {{date}} kan elke lid die Betslip Converter gebruik, met tot {{count}} KI-lesings per dag. Die planne hieronder geld vanaf {{date}}.",
   "col": {
     "feature": "Funksie",
@@ -13,28 +13,27 @@
     "slip": "Plak- of foto-strokielesing",
     "puntAi": "PUNT AI-antwoord",
     "deepStats": "Gevorderde tipster-ontledings",
-    "builder": "PUNT AI-strokie-ontleding (vanaf 7 Desember)",
-    "builderLive": "PUNT AI-strokie-ontleding"
+    "builderLive": "PUNT AI-strokie-ontleding",
+    "pastMeetings": "Soek vorige ontmoetings"
   },
   "cell": {
     "included": "Ingesluit",
     "none": "Nie ingesluit nie",
     "credits_one": "{{count}} krediet",
     "credits_other": "{{count}} krediete",
-    "perDay": "{{count}} KI-lesings per dag",
-    "fairUse": "Billike-gebruik-limiet",
     "perDayUnlock": "{{count}} krediete per tipster per dag",
-    "perDayMonth": "{{day}} per dag, {{month}} per maand"
+    "fromAllowance_one": "{{count}} maandelikse krediet",
+    "fromAllowance_other": "{{count}} maandelikse krediete"
   },
   "pack": {
     "starter": "Starter",
     "matchday": "Standaard",
     "season": "Season"
   },
-  "fine": "Omskakelaarlimiete vir almal: {{minute}} per minuut en {{day}} in 24 uur. Krediete word slegs gebruik wanneer KI nodig is en die lesing slaag. Krediete het geen kontantwaarde nie. Pro koop nooit 'n hoër rang nie. Pakke en Pro word deur PayFast betaal. 18+. T's en V's geld.",
+  "fine": "Strokielesings is vir almal beperk tot {{minute}} per minuut en {{day}} in 24 uur. Krediete word net gebruik wanneer PUNT AI iets lewer. Maandelikse krediete dra nie oor nie; krediete wat jy koop wel. Krediete het geen kontantwaarde nie. Pro koop nooit ’n hoër ranglysposisie nie. Pakkette en Pro word deur PayFast betaal. 18+. Bepalings en voorwaardes geld.",
   "usage": {
     "open": "KI-lesings in die laaste 24 uur: {{used}} van {{cap}}.",
-    "pro": "Puntr Pro: {{used}} van {{cap}} KI-lesings in die laaste 24 uur gebruik.",
+    "pro": "{{left}} van jou {{allowance}} maandelikse krediete oor. ’n Lesing gebruik {{cost}}.",
     "payg": "Betaal-soos-jy-gaan: jy het {{balance}} krediete. 'n KI-lesing gebruik {{cost}}.",
     "free": "Jy benodig Puntr Pro of minstens {{cost}} krediete om 'n strokie te plak of te fotografeer."
   },
@@ -42,23 +41,23 @@
   "catalog": {
     "puntAi": {
       "name": "PUNT AI-antwoorde",
-      "payg": "{{cost}} krediete per antwoord ({{founding}} uit gratis Stigterskrediete). Billike gebruik: {{paygDay}} per dag, {{paygMonth}} per maand.",
-      "pro": "Ingesluit. Billike gebruik: {{proDay}} per dag, {{proMonth}} per maand, gedeel met wedstrydbesprekings."
+      "payg": "{{cost}} krediete per antwoord ({{founding}} uit gratis Stigterskrediete). Jou eerste 3 is gratis ná jou eerste keuse.",
+      "pro": "{{cost}} uit jou {{allowance}} maandelikse krediete per antwoord."
     },
     "writeup": {
       "name": "PUNT AI-wedstrydbesprekings",
-      "payg": "{{cost}} krediete per wedstryd ({{founding}} uit gratis Stigterskrediete), behou vir daardie wedstryd. Tel by die PUNT AI-limiet vir billike gebruik.",
-      "pro": "Ingesluit. Tel by jou PUNT AI-limiet vir billike gebruik van {{proDay}} per dag, {{proMonth}} per maand."
+      "payg": "{{cost}} krediete per wedstryd ({{founding}} uit gratis Stigterskrediete), joune vir daardie wedstryd.",
+      "pro": "{{cost}} uit jou {{allowance}} maandelikse krediete per wedstryd. Voorskoue vir die Betway Premiership is gratis."
     },
     "slipRead": {
       "name": "KI-wedstrokielesings (plak of foto)",
-      "payg": "{{cost}} krediete per suksesvolle lesing. Billike gebruik: {{paygDay}} in 24 uur.",
-      "pro": "Ingesluit. Billike gebruik: {{proDay}} in 24 uur."
+      "payg": "{{cost}} krediete per suksesvolle lesing.",
+      "pro": "{{cost}} uit jou {{allowance}} maandelikse krediete per suksesvolle lesing."
     },
     "builder": {
       "name": "Betslip Builder-ontleding",
-      "payg": "{{cost}} krediete per suksesvolle ontleding. Billike gebruik: {{paygDay}} in 24 uur.",
-      "pro": "Ingesluit. Billike gebruik: {{proDay}} in 24 uur, {{proMonth}} in 30 dae."
+      "payg": "{{cost}} krediete per suksesvolle ontleding.",
+      "pro": "{{cost}} uit jou {{allowance}} maandelikse krediete per suksesvolle ontleding."
     },
     "analytics": {
       "name": "Gevorderde tipsterontledings: eenhede, ROI en wenkoers volgens mark, sport en kansreeks",
@@ -88,8 +87,48 @@
     "newTag": "Nuut",
     "puntPicks": {
       "name": "PuntPicks-konsepte (sokker)",
-      "payg": "{{quick}} krediet per wedstryd vir 'n Vinnige konsep, {{deep}} krediete vir 'n Diep konsep. Gehef net wanneer konsepte afgelewer word. Billike gebruik: {{day}} wedstryde per dag.",
-      "pro": "Ingesluit. Billike gebruik: {{day}} wedstryde per dag."
+      "payg": "{{quick}} krediet per wedstryd vir ’n Quick-konsep, {{deep}} krediete vir ’n Deep-konsep. Jy betaal net wanneer konsepte gelewer word. Tot {{day}} wedstryde per dag.",
+      "pro": "{{quick}} of {{deep}} uit jou {{allowance}} maandelikse krediete per wedstryd. Tot {{day}} wedstryde per dag."
+    },
+    "pastMeetings": {
+      "name": "Vorige ontmoetings, deur PUNT AI opgesoek",
+      "payg": "{{cost}} krediete per wedstryd, net wanneer Puntr geen rekord het nie en PUNT AI een vind.",
+      "pro": "{{cost}} uit jou {{allowance}} maandelikse krediete per wedstryd, net wanneer iets gevind word."
     }
+  },
+  "use": {
+    "punt_ai_live_one": "{{count}} PUNT AI-antwoord",
+    "punt_ai_live_other": "{{count}} PUNT AI-antwoorde",
+    "punt_ai_writeup_one": "{{count}} wedstrydontleding",
+    "punt_ai_writeup_other": "{{count}} wedstrydontledings",
+    "past_meetings_one": "{{count}} soektog na vorige ontmoetings",
+    "past_meetings_other": "{{count}} soektogte na vorige ontmoetings",
+    "puntpicks_quick_one": "{{count}} PuntPicks Quick-konsep",
+    "puntpicks_quick_other": "{{count}} PuntPicks Quick-konsepte",
+    "puntpicks_deep_one": "{{count}} PuntPicks Deep-konsep",
+    "puntpicks_deep_other": "{{count}} PuntPicks Deep-konsepte",
+    "betslip_analysis_one": "{{count}} strokieontleding",
+    "betslip_analysis_other": "{{count}} strokieontledings",
+    "slip_analysis_one": "{{count}} strokiefoto gelees",
+    "slip_analysis_other": "{{count}} strokiefoto's gelees"
+  },
+  "panel": {
+    "name": {
+      "pro": "Puntr Pro",
+      "annual_pass": "Jaarpas"
+    },
+    "price": "{{price}} per maand",
+    "left": "van {{count}} krediete oor tot {{date}}",
+    "bar": "{{left}} van {{count}} krediete oor",
+    "extra_one": "Plus {{count}} aangevulde krediet, gehou vir wanneer dié op is.",
+    "extra_other": "Plus {{count}} aangevulde krediete, gehou vir wanneer dié op is.",
+    "went_one": "Waarheen {{count}} krediet is",
+    "went_other": "Waarheen {{count}} krediete is",
+    "worth": "Om {{count}} krediete in pakkette te koop sou ten minste {{price}} kos.",
+    "also": "Pro skakel ook advertensies af, maak elke tipster se volledige statistiek oop en gee jou jou Pro-kenteken.",
+    "topUp": "Vul krediete aan",
+    "from": "Vanaf {{price}}",
+    "low": "Lae-krediet-herinnering in PUNT AI",
+    "lowAt": "By {{count}} oor"
   }
 }

@@ -1,31 +1,4 @@
 /* Shared PUNT AI / PuntPicks visual language. Scoped to feature surfaces; no global component overrides. */
-.punt-ai-experience .punt-ai-header {
-  box-shadow: 0 12px 34px -24px rgba(0, 220, 110, 0.55);
-}
-.punt-ai-experience .punt-ai-transcript {
-  background:
-    radial-gradient(ellipse at 92% 0%, rgba(0, 220, 110, 0.075), transparent 38%),
-    hsl(var(--muted) / 0.38);
-  scrollbar-color: hsl(var(--primary) / 0.35) transparent;
-}
-.punt-ai-experience .punt-ai-composer {
-  border-radius: 1rem;
-  border-color: hsl(var(--border));
-  background: hsl(var(--card));
-  box-shadow: 0 12px 34px -28px rgba(0, 220, 110, 0.6);
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-.punt-ai-experience .punt-ai-composer:focus-within {
-  border-color: hsl(var(--primary) / 0.75);
-  box-shadow:
-    0 0 0 3px hsl(var(--primary) / 0.1),
-    0 12px 34px -24px rgba(0, 220, 110, 0.55);
-}
-.punt-ai-experience .punt-ai-composer button {
-  border-radius: 0.75rem;
-}
 .punt-ai-experience button:focus-visible,
 .puntpicks-experience button:focus-visible,
 .puntpicks-experience a:focus-visible,

@@ -15,7 +15,7 @@ describe("betslip converter plans", () => {
     expect(slipPlan({ paidLive: true, pro: false, balance: 2 })).toBe("free");
     expect(slipPlan({ paidLive: true, pro: false, balance: 3 })).toBe("payg");
     expect(slipPlan({ paidLive: true, pro: true, balance: 0 })).toBe("pro");
-    expect(aiCapFor("pro")).toBe(10);
+    expect(aiCapFor("pro")).toBe(aiCapFor("payg"));
     expect(aiCapFor("free")).toBe(0);
   });
 

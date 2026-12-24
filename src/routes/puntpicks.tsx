@@ -302,7 +302,9 @@ function Start({
   const n2 = Math.min(n, status.leftToday);
   const unit = status.prices[effective];
   const total = unit * n2;
-  const short = !status.pro && status.balance < total;
+  // Whole drafts come out of the month's credits first, the rest out of the member's own.
+  const covered = Math.min(n2, Math.floor(status.left / unit)) * unit;
+  const short = status.balance < total - covered;
 
   const toggle = (id: string) =>
     setChosen((c) =>
@@ -319,8 +321,8 @@ function Start({
       if (!res.ok) {
         trackEvent("puntpicks_run_failed", { error_code: res.code });
         setError(res.code);
-        if (res.code === "insufficient_credits")
-          openTopUp({ placement: "puntpicks", need: Math.max(1, total - status.balance) });
+        if (res.code === "insufficient_credits" || res.code === "fair_use_reached")
+          openTopUp({ placement: "puntpicks", use: "drafts", need: Math.max(1, total - covered) });
         return;
       }
       trackEvent("puntpicks_run_created", props);
@@ -497,12 +499,14 @@ function Start({
         </dl>
         <p className="border-t border-border pt-3 text-sm font-bold">
           {status.pro
-            ? t("price.pro", { count: n2 })
+            ? t("price.pro", { count: total, fixtures: n2 })
             : t("price.total", { count: total, fixtures: n2 })}
         </p>
         <p className="text-xs text-muted-foreground">
-          {t("price.balance", { count: status.balance })} ·{" "}
-          {t("price.left", { count: status.leftToday })}
+          {t(status.pro ? "price.allowance" : "price.balance", {
+            count: status.pro ? status.left : status.balance,
+          })}{" "}
+          · {t("price.left", { count: status.leftToday })}
         </p>
         <p className="text-xs text-muted-foreground">{t("price.onDelivery")}</p>
         {short && (
@@ -510,7 +514,13 @@ function Start({
             type="button"
             variant="outline"
             size="sm"
-            onClick={() => openTopUp({ placement: "puntpicks", need: total - status.balance })}
+            onClick={() =>
+              openTopUp({
+                placement: "puntpicks",
+                use: "drafts",
+                need: total - covered - status.balance,
+              })
+            }
           >
             {t("price.topUp")}
           </Button>

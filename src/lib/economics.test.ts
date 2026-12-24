@@ -1,20 +1,22 @@
 import { describe, expect, it } from "vitest";
 import {
   PACKS,
-  PRO_FAIR_USE,
+  PAID_USES,
+  PRO_MONTHLY_CREDITS,
+  PRO_MONTHLY_PRICE,
   USD_ZAR,
   USD_ZAR_STRESS,
-  maxProCap,
   minPackPrice,
   packEconomics,
   payfastFee,
-  proEconomics,
+  proWorstMargin,
   worstAiCostPerCredit,
 } from "./economics";
+import { PRO_CREDITS } from "./plan-catalog";
 
 /** Floors the owner set: modest margins are fine, margins eaten by usage or fees are not. */
 const PACK_MARGIN_FLOOR = 0.6; // after PayFast, VAT on fees, payout share and worst-case AI on every credit
-const PRO_WORST_MARGIN_FLOOR = 0.4; // Pro payment, after fees, if the member uses the whole fair-use cap on the dearest model
+const PRO_WORST_MARGIN_FLOOR = 0.4; // Pro payment, after fees, if the member spends every included credit
 
 describe("PAYG packs", () => {
   for (const method of ["card", "eft"] as const) {
@@ -50,19 +52,24 @@ describe("PAYG packs", () => {
 });
 
 describe("Puntr Pro", () => {
-  it("fair-use cap keeps the worst-case margin above the floor", () => {
-    const e = proEconomics(PRO_FAIR_USE.monthlyAiActions);
-    expect(e.worstMargin).toBeGreaterThanOrEqual(PRO_WORST_MARGIN_FLOOR);
-    expect(
-      proEconomics(PRO_FAIR_USE.monthlyAiActions, USD_ZAR_STRESS).worstMargin,
-    ).toBeGreaterThanOrEqual(PRO_WORST_MARGIN_FLOOR - 0.1);
+  it("still covers its costs when every included credit goes on the dearest feature at a weak rand", () => {
+    expect(PRO_MONTHLY_CREDITS).toBe(PRO_CREDITS);
+    expect(proWorstMargin()).toBeGreaterThanOrEqual(PRO_WORST_MARGIN_FLOOR);
   });
 
-  it("the recommended cap is not above the largest cap the floor allows", () => {
-    expect(PRO_FAIR_USE.monthlyAiActions).toBeLessThanOrEqual(maxProCap(0.5));
+  it("costs less per credit than any pack, so moving up to Pro is always an honest saving", () => {
+    const pro = PRO_MONTHLY_PRICE / PRO_MONTHLY_CREDITS;
+    for (const p of PACKS) expect(pro).toBeLessThan(p.price / p.credits);
   });
+});
 
-  it("the daily burst limit is below the monthly cap; the monthly cap is what bounds cost", () => {
-    expect(PRO_FAIR_USE.dailyAiActions).toBeLessThan(PRO_FAIR_USE.monthlyAiActions);
+describe("paid PUNT AI features", () => {
+  it("each keeps the pack margin floor on the cheapest credit", () => {
+    const pack = PACKS[PACKS.length - 1]!;
+    const net = (pack.price - payfastFee(pack.price, "card")) / pack.credits;
+    for (const [name, f] of Object.entries(PAID_USES)) {
+      const cost = (f.usd * USD_ZAR_STRESS) / f.credits;
+      expect((net - cost) / net, name).toBeGreaterThanOrEqual(PACK_MARGIN_FLOOR);
+    }
   });
 });

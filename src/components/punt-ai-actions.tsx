@@ -95,7 +95,7 @@ export function PuntAiActions({
       void navigate({ to: "/match/$fixtureId", params: { fixtureId: match.id } });
     } else if (action === "topUp") {
       onLeave();
-      openTopUp({ placement: "punt_ai_actions" });
+      openTopUp({ placement: "punt_ai_actions", use: "answer" });
     } else if (action === "comparePro") {
       onLeave();
       void navigate({ to: "/pricing" });
@@ -134,54 +134,52 @@ export function PuntAiActions({
   };
 
   return (
-    <div className="flex items-stretch gap-2 pl-9">
-      <div className="flex min-w-0 flex-1 flex-wrap gap-2">
-        {actions.map((action, index) => {
-          const Icon = ICON[action];
-          return (
+    <div className="flex flex-wrap items-center gap-2">
+      {actions.map((action, index) => {
+        const Icon = ICON[action];
+        return (
+          <button
+            key={action}
+            type="button"
+            onClick={() => void run(action)}
+            className={`inline-flex items-center justify-center gap-2 rounded-2xl px-4 text-sm font-bold ${
+              index === 0
+                ? "h-13 w-full bg-primary text-base text-primary-foreground hover:bg-primary/90"
+                : "min-h-11 bg-card hover:text-primary"
+            }`}
+          >
+            <Icon className="size-3.5" aria-hidden="true" />
+            {t(`action.${action}`, { team: match?.home ?? "" })}
+          </button>
+        );
+      })}
+      {canChallenge && match && (
+        <ChallengeDialog
+          fixtures={[
+            {
+              id: match.id,
+              home: match.home,
+              away: match.away,
+              competition: match.competition,
+              kickoff_at: match.kickoffAt,
+            },
+          ]}
+          trigger={
             <button
-              key={action}
               type="button"
-              onClick={() => void run(action)}
-              className={`inline-flex items-center gap-2 px-3 py-2 text-xs font-bold ${
-                index === 0
-                  ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                  : "border border-border bg-background hover:border-primary hover:text-primary"
-              }`}
+              className="inline-flex items-center min-h-11 gap-2 rounded-2xl bg-card px-4 text-sm font-bold transition-colors hover:text-primary"
             >
-              <Icon className="size-3.5" aria-hidden="true" />
-              {t(`action.${action}`, { team: match?.home ?? "" })}
+              <Swords className="size-3.5" aria-hidden="true" />
+              {t("action.challenge")}
             </button>
-          );
-        })}
-        {canChallenge && match && (
-          <ChallengeDialog
-            fixtures={[
-              {
-                id: match.id,
-                home: match.home,
-                away: match.away,
-                competition: match.competition,
-                kickoff_at: match.kickoffAt,
-              },
-            ]}
-            trigger={
-              <button
-                type="button"
-                className="inline-flex items-center gap-2 rounded-lg border border-primary/40 bg-primary/5 px-3 py-2 text-xs font-bold text-primary transition-colors hover:bg-primary/10"
-              >
-                <Swords className="size-3.5" aria-hidden="true" />
-                Challenge this match
-              </button>
-            }
-          />
-        )}
-      </div>
+          }
+        />
+      )}
       <button
         type="button"
         onClick={() => setHidden(true)}
         aria-label={t("action.dismiss")}
-        className="grid w-8 shrink-0 place-items-center text-muted-foreground hover:text-foreground"
+        className="ml-auto grid size-11 shrink-0 place-items-center text-muted-foreground hover:text-foreground"
       >
         <X className="size-3.5" />
       </button>

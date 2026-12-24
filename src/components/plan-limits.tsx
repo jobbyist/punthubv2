@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
 import { PACKS, PRO_MONTHLY_PRICE } from "@/lib/economics";
 import { formatDate, money } from "@/lib/format";
-import { PUNT_AI_CAPS } from "@/lib/plan-catalog";
+import { PAST_MEETINGS_CREDITS, PRO_CREDITS } from "@/lib/plan-catalog";
 import { PUNT_AI_LIVE_CREDIT_COST } from "@/lib/punt-ai.logic";
 import { PAID_FEATURES_AT, usePhase } from "@/lib/phase";
 import { BUILDER, builderReleased } from "@/lib/slips/builder";
@@ -27,7 +27,9 @@ function SlipUsage() {
         ? t("usage.payg", { balance: a.balance, cost: SLIP_AI_CREDITS })
         : a.plan === "free"
           ? t("usage.free", { cost: SLIP_AI_CREDITS })
-          : t(`usage.${a.plan}`, { used: a.aiUsed, cap: a.aiCap })}
+          : a.plan === "pro"
+            ? t("usage.pro", { left: a.left, allowance: a.allowance, cost: SLIP_AI_CREDITS })
+            : t("usage.open", { used: a.aiUsed, cap: a.aiCap })}
     </p>
   );
 }
@@ -39,10 +41,13 @@ function SlipUsage() {
 export function PlanLimits({
   full = false,
   usage = false,
+  link = true,
   className = "",
 }: {
   full?: boolean;
   usage?: boolean;
+  /** The link to /pricing, off on that page itself. */
+  link?: boolean;
   className?: string;
 }) {
   const { t } = useTranslation("plans");
@@ -59,7 +64,7 @@ export function PlanLimits({
       key: "slip",
       free: t("cell.none"),
       payg: t("cell.credits", { count: SLIP_AI_CREDITS }),
-      pro: t("cell.perDay", { count: SLIP_LIMITS.proAiPerDay }),
+      pro: t("cell.fromAllowance", { count: SLIP_AI_CREDITS }),
     },
     ...(builderReleased(Date.now())
       ? [
@@ -67,7 +72,7 @@ export function PlanLimits({
             key: "builderLive" as const,
             free: t("cell.none"),
             payg: t("cell.credits", { count: BUILDER.credits }),
-            pro: t("cell.perDayMonth", { day: BUILDER.proPerDay, month: BUILDER.proPerMonth }),
+            pro: t("cell.fromAllowance", { count: BUILDER.credits }),
           },
         ]
       : []),
@@ -75,7 +80,13 @@ export function PlanLimits({
       key: "puntAi" as const,
       free: t("cell.none"),
       payg: t("cell.credits", { count: PUNT_AI_LIVE_CREDIT_COST }),
-      pro: t("cell.perDayMonth", { day: PUNT_AI_CAPS.pro.day, month: PUNT_AI_CAPS.pro.month }),
+      pro: t("cell.fromAllowance", { count: PUNT_AI_LIVE_CREDIT_COST }),
+    },
+    {
+      key: "pastMeetings" as const,
+      free: t("cell.none"),
+      payg: t("cell.credits", { count: PAST_MEETINGS_CREDITS }),
+      pro: t("cell.fromAllowance", { count: PAST_MEETINGS_CREDITS }),
     },
     {
       key: "deepStats",
@@ -91,7 +102,9 @@ export function PlanLimits({
         {t("title")}
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        {paidLive ? t("introLive") : t("introSoon", { date, count: SLIP_LIMITS.aiPerDay })}
+        {paidLive
+          ? t("introLive", { allowance: PRO_CREDITS })
+          : t("introSoon", { date, count: SLIP_LIMITS.aiPerDay })}
       </p>
       {usage && (
         <div className="mt-3">
@@ -99,7 +112,7 @@ export function PlanLimits({
         </div>
       )}
       <div className="mt-3 overflow-x-auto">
-        <table className="w-full min-w-[20rem] border border-border text-left text-sm">
+        <table className="w-full min-w-[20rem] text-left text-sm">
           <thead className="bg-muted text-xs text-muted-foreground">
             <tr>
               <th scope="col" className="p-2">
@@ -145,7 +158,7 @@ export function PlanLimits({
       <p className="mt-3 text-xs text-muted-foreground">
         {t("fine", { minute: SLIP_LIMITS.perMinute, day: SLIP_LIMITS.perDay })}
       </p>
-      {!full && (
+      {!full && link && (
         <Button asChild variant="outline" size="sm" className="mt-3">
           <Link to="/pricing">{t("seePricing")}</Link>
         </Button>

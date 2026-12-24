@@ -154,7 +154,8 @@
     "duplicate": "You already have a pick on one of these matches and markets.",
     "slow_down": "Too many conversions at once. Wait a minute and try again.",
     "upgrade_required": "You need Puntr Pro or at least 3 Pay-As-You-Go credits on a confirmed 18+ account to read a pasted or photographed slip. You can still type it in for free.",
-    "no_price": "No odds for this match yet, so it can't become a pick."
+    "no_price": "No odds for this match yet, so it can't become a pick.",
+    "fair_use_reached": "You've used this month's credits. Top up, or type the slip in for free."
   },
   "creditsUsed": "{{count}} credits used for this AI read.",
   "builder": {
@@ -168,7 +169,7 @@
     "analyse": "Analyse my slip",
     "working": "Reading the sources…",
     "signIn": "Sign in to analyse",
-    "cost": "An analysis uses {{cost}} Pay-As-You-Go credits (up to {{payg}} in 24 hours) or your Puntr Pro allowance ({{day}} in 24 hours, {{month}} in 30 days). Nothing is used if it fails. Only match names, dates and your picks are sent to the research provider. We keep analyses for 90 days.",
+    "cost": "An analysis uses {{cost}} credits, only when it succeeds. Puntr Pro includes {{allowance}} credits a month.",
     "result": "PUNT AI slip read",
     "correlation": "How the picks connect",
     "risks": "What could change",
@@ -187,9 +188,9 @@
       "upgrade_required": "You need Puntr Pro or {{cost}} credits to analyse a slip.",
       "slow_down": "Please wait a minute before the next analysis.",
       "daily_limit": "You have reached today's limit. Try again in 24 hours.",
-      "monthly_limit": "You have used your 30 Puntr Pro analyses for the last 30 days.",
       "match_started": "A match on your slip has started or changed. Remove it and try again.",
-      "unavailable": "We couldn't complete the analysis. Nothing was used. Try again later."
+      "unavailable": "We couldn't complete the analysis. Nothing was used. Try again later.",
+      "fair_use_reached": "You've used this month's credits."
     },
     "boardTitle": "Choose your matches",
     "markets": "Market",

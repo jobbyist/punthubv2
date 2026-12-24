@@ -34,7 +34,7 @@
     "conceded": "Deurgelaat",
     "notEnough": "Gemiddeldes wys ná 3 aangetekende uitslae.",
     "h2hTitle": "Kop teen kop",
-    "h2hNone": "Nog geen vorige ontmoetings op Puntr aangeteken nie.",
+    "h2hNone": "Puntr het nog nie ’n ontmoeting tussen dié twee aangeteken nie.",
     "crowdTitle": "Gemeenskapskeuses",
     "crowdNone": "Nog geen keuses nie. Wees die eerste.",
     "modelTitle": "Die syfers daaragter",
@@ -74,5 +74,32 @@
     "title_other": "Een keuse, {{count}} ligas",
     "members_one": "{{count}} lid",
     "members_other": "{{count}} lede"
+  },
+  "meetings": {
+    "offer": "PUNT AI kan dit gaan soek.",
+    "offerBody": "Tot hul laaste vyf ontmoetings: wie gewen het, die telling, en waar elkeen vandaan kom.",
+    "find_one": "Soek vorige ontmoetings: {{count}} krediet",
+    "find_other": "Soek vorige ontmoetings: {{count}} krediete",
+    "have": "Jy het {{count}}. Niks gevind nie, niks betaal nie.",
+    "free": "Gratis op jou rekening.",
+    "join": "Sluit gratis aan om dit te soek",
+    "busy": "Besig om die rekordboeke na te gaan…",
+    "rule": "Elke telling het twee bronne nodig wat saamstem.",
+    "nothing": "PUNT AI het gesoek, maar geen telling gevind waaroor twee bronne saamstem nie. Niks is gehef nie.",
+    "lead": {
+      "home": "{{home}} het onlangs die voordeel.",
+      "away": "{{away}} het onlangs die voordeel.",
+      "level": "Niks tussen hulle onlangs nie.",
+      "few": "Hoe dit laas gegaan het."
+    },
+    "won": "{{team}} het gewen",
+    "drawn": "Gelykop",
+    "pair": "{{home}} teen {{away}}",
+    "foundBy": "Op {{date}} deur PUNT AI gevind. Joune vir hierdie wedstryd.",
+    "error": {
+      "unavailable": "Dit het nie dié keer gewerk nie, en niks is gehef nie. Probeer netnou weer.",
+      "account_restricted": "PUNT AI is gesluit op dié rekening terwyl ’n pouse of beperking aktief is.",
+      "rate_limited": "Jy het vandag se PUNT AI-limiet bereik. Probeer môre weer."
+    }
   }
 }

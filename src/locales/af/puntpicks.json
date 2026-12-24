@@ -58,7 +58,6 @@
   "price": {
     "each_one": "{{count}} krediet per wedstryd",
     "each_other": "{{count}} krediete per wedstryd",
-    "pro": "Ingesluit in jou Puntr Pro billike gebruik vir {{count}} wedstryde.",
     "total_one": "{{count}} krediet vir {{fixtures}} wedstryde",
     "total_other": "{{count}} krediete vir {{fixtures}} wedstryde",
     "balance_one": "Jy het {{count}} krediet",
@@ -66,7 +65,11 @@
     "left_one": "{{count}} wedstryd oor vandag",
     "left_other": "{{count}} wedstryde oor vandag",
     "onDelivery": "Jy word eers gehef wanneer die konsepte afgelewer is.",
-    "topUp": "Laai krediete aan"
+    "topUp": "Laai krediete aan",
+    "pro_one": "{{fixtures}} konsepte, {{count}} van jou maandelikse krediete",
+    "pro_other": "{{fixtures}} konsepte, {{count}} van jou maandelikse krediete",
+    "allowance_one": "{{count}} maandelikse krediet oor",
+    "allowance_other": "{{count}} maandelikse krediete oor"
   },
   "review": {
     "title": "Jou konsepte",
@@ -122,7 +125,7 @@
     "no_drafts": "Daar was nie genoeg data om 'n keuse op te stel nie. Jy is nie gehef nie.",
     "daily_limit": "Jy het vandag se PuntPicks-limiet bereik.",
     "insufficient_credits": "Jy het nie genoeg krediete vir hierdie lopie nie.",
-    "fair_use_reached": "Jy het jou billike-gebruik-limiet bereik. Krediete kan eerder gebruik word.",
+    "fair_use_reached": "Jy het hierdie maand se krediete gebruik. Vul aan om voort te gaan.",
     "kickoff_passed": "Afskop het verby gegaan, so hierdie keuse kan nie meer gesluit word nie.",
     "duplicate": "Jy het reeds 'n keuse op hierdie wedstryduitslag.",
     "not_available": "Hierdie konsep is nie meer beskikbaar nie.",
@@ -205,7 +208,7 @@
     "facts": {
       "quick": "Vinnige konsep, uit aangetekende uitslae",
       "deep": "Diep konsep, met vars navorsing en bronne",
-      "pro": "Ingesluit by Puntr Pro, binne billike gebruik",
+      "pro": "Gebruik jou maandelikse krediete",
       "proValue": "Pro"
     }
   },

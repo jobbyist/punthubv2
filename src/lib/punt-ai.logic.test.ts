@@ -1,3 +1,4 @@
+import type { CreditPlan } from "./credit-access";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -36,23 +37,16 @@ describe("PUNT AI request safety", () => {
 });
 
 describe("PUNT AI v1 access and safety", () => {
-  it("gives no free answers and asks before charging", () => {
-    expect(puntAiAccess({ pro: true, balance: 0, confirmed: false })).toEqual({
-      ok: true,
-      charge: 0,
-    });
-    expect(puntAiAccess({ pro: false, balance: 1, confirmed: true })).toEqual({
-      ok: false,
-      code: "upgrade_required",
-    });
-    expect(puntAiAccess({ pro: false, balance: 30, confirmed: false })).toEqual({
-      ok: false,
-      code: "confirm_required",
-    });
-    expect(puntAiAccess({ pro: false, balance: 30, confirmed: true })).toEqual({
-      ok: true,
-      charge: 2,
-    });
+  it("uses the allowance at once, confirms credits first and says why when neither is left", () => {
+    const access = (plan: CreditPlan, pro: boolean, confirmed = false) =>
+      puntAiAccess({ plan, pro, confirmed });
+    expect(access("pro", true)).toEqual({ ok: true });
+    expect(access("admin", false)).toEqual({ ok: true });
+    // Pro with the month's credits gone but credits bought: asked before those are used.
+    expect(access("credits", true)).toEqual({ ok: false, code: "confirm_required" });
+    expect(access("credits", false, true)).toEqual({ ok: true });
+    expect(access("none", false, true)).toEqual({ ok: false, code: "upgrade_required" });
+    expect(access("none", true, true)).toEqual({ ok: false, code: "fair_use_reached" });
   });
 
   it("spots signs of gambling harm in English and Afrikaans", () => {

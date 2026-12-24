@@ -10,6 +10,7 @@ import { useSession } from "@/components/session";
 import { AskPuntAi } from "@/components/match/ask-punt-ai";
 import { CompetitionBadge } from "@/components/match/competition-badge";
 import { FormGuide } from "@/components/match/form-guide";
+import { PastMeetingsCard } from "@/components/match/past-meetings-card";
 import { MatchWriteupCard } from "@/components/match/match-writeup";
 import { KickoffPill } from "@/components/match/kickoff-pill";
 import { PickReach } from "@/components/match/pick-reach";
@@ -27,7 +28,7 @@ import {
 } from "@/components/ui/sheet";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useNow } from "@/hooks/use-now";
-import { formatDate, formatShortDay, formatTime } from "@/lib/format";
+import { formatShortDay, formatTime } from "@/lib/format";
 import { headToHead, perMatch, type FinishedRow, type TeamForm } from "@/lib/match/form";
 import { getMatchModel } from "@/lib/pfie/match-model/functions";
 import type { MatchModelV2 } from "@/lib/match/model-v2";
@@ -188,29 +189,9 @@ export function AnalyticsDrawer({
           {short && <p className="text-[13px] text-muted-foreground">{t("drawer.notEnough")}</p>}
         </section>
 
-        <section className="rounded-2xl bg-card p-5">
-          <h3 className="text-lg font-extrabold">{t("drawer.h2hTitle")}</h3>
-          {h2h.length === 0 ? (
-            <p className="mt-2 text-sm text-muted-foreground">{t("drawer.h2hNone")}</p>
-          ) : (
-            <ul className="mt-2 divide-y divide-border">
-              {h2h.map((r) => (
-                <li key={r.id} className="py-3">
-                  <span className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 text-sm font-semibold">
-                    <span className="truncate text-right">{r.home}</span>
-                    <b className="rounded-lg bg-muted px-2.5 py-1 font-display text-base font-extrabold tnum">
-                      {r.home_score}-{r.away_score}
-                    </b>
-                    <span className="truncate">{r.away}</span>
-                  </span>
-                  <span className="mt-1 block text-center text-[13px] text-muted-foreground tnum">
-                    {formatDate(r.kickoff_at)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+        {open && (
+          <PastMeetingsCard fixture={fixture} recorded={h2h} onLeave={() => onOpenChange(false)} />
+        )}
 
         {failed ? (
           <p className="text-sm text-muted-foreground">{t("drawer.error")}</p>

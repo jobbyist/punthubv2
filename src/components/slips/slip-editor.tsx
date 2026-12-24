@@ -111,11 +111,11 @@ export function SlipEditor({
     if (!r.ok) {
       toast.error(
         t(`errors.${r.error}`),
-        r.error === "upgrade_required"
+        r.error === "upgrade_required" || r.error === "fair_use_reached"
           ? {
               action: {
                 label: t("topUp.open", { ns: "wallet" }),
-                onClick: () => openTopUp({ placement: "slip_converter" }),
+                onClick: () => openTopUp({ placement: "slip_converter", use: "slip" }),
               },
             }
           : undefined,
@@ -127,7 +127,7 @@ export function SlipEditor({
       [
         removed > 0 ? t("removed", { count: removed }) : null,
         r.creditsCharged > 0 ? t("creditsUsed", { count: r.creditsCharged }) : null,
-        r.usedAi && r.plan !== "payg" ? t("aiLeft", { count: r.aiLeft }) : null,
+        r.usedAi && r.plan === "open" ? t("aiLeft", { count: r.aiLeft }) : null,
       ]
         .filter(Boolean)
         .join(" "),

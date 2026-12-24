@@ -1,3 +1,5 @@
+import type { CreditPlan } from "@/lib/credit-access";
+
 export const PUNT_AI_MAX_MESSAGE_CHARS = 1_000;
 export const PUNT_AI_LIVE_CREDIT_COST = 2;
 /** The price when paid from free Founding Member credits. Mirrors credit_prices.founding_credits. */
@@ -8,10 +10,9 @@ export function quotedCost(quote: unknown): number {
   const value = (quote as { credits?: unknown } | null)?.credits;
   return typeof value === "number" && value > 0 ? value : PUNT_AI_LIVE_CREDIT_COST;
 }
-/** The data notice a member accepts before their first PUNT AI question. */
-/** 1.3.1 is announced on Friday 11 December 2026 at 12:00 SAST; the number changes then. */
-export function puntAiVersion(now = Date.now()): string {
-  return now >= Date.parse("2026-12-11T10:00:00Z") ? "1.3.1 (beta)" : "1.3.0 (beta)";
+/** The version members see. Every new one also gets a new edition of the PUNT AI feature guide. */
+export function puntAiVersion(): string {
+  return "1.4.0";
 }
 export const PUNT_AI_GUIDANCE_KEY = "punt_ai_guidance";
 export const PUNT_AI_GUIDANCE_MAX = 1500;
@@ -79,19 +80,21 @@ export function puntAiVoice(language: PuntAiLanguage): string {
 }
 
 export type PuntAiAccess =
-  { ok: true; charge: number } | { ok: false; code: "upgrade_required" | "confirm_required" };
+  { ok: true } | { ok: false; code: "upgrade_required" | "fair_use_reached" | "confirm_required" };
 
-/** No free allowance: Pro is included; everyone else sees the price and confirms before a paid answer. */
+/**
+ * The Pro allowance answers at once. Paying with credits is shown and confirmed first. With neither, a Pro member is
+ * told the allowance is used up and everyone else sees the ways to carry on.
+ */
 export function puntAiAccess(input: {
+  plan: CreditPlan;
   pro: boolean;
-  balance: number;
   confirmed: boolean;
-  cost?: number;
 }): PuntAiAccess {
-  const cost = input.cost ?? PUNT_AI_LIVE_CREDIT_COST;
-  if (input.pro) return { ok: true, charge: 0 };
-  if (input.balance < cost) return { ok: false, code: "upgrade_required" };
-  return input.confirmed ? { ok: true, charge: cost } : { ok: false, code: "confirm_required" };
+  if (input.plan === "admin" || input.plan === "pro") return { ok: true };
+  if (input.plan === "none")
+    return { ok: false, code: input.pro ? "fair_use_reached" : "upgrade_required" };
+  return input.confirmed ? { ok: true } : { ok: false, code: "confirm_required" };
 }
 
 /** An active self-exclusion or break closes PUNT AI. A lapsed timed break does not. */

@@ -114,6 +114,7 @@ import { Route as ApiCronFoundingWelcomeRouteImport } from './routes/api.cron.fo
 import { Route as ApiCronIdentityRetentionRouteImport } from './routes/api.cron.identity-retention'
 import { Route as ApiCronLeagueLogosRouteImport } from './routes/api.cron.league-logos'
 import { Route as ApiCronLiveScoresRouteImport } from './routes/api.cron.live-scores'
+import { Route as ApiCronPastMeetingsRouteImport } from './routes/api.cron.past-meetings'
 import { Route as ApiCronPersonalizedPushRouteImport } from './routes/api.cron.personalized-push'
 import { Route as ApiCronPfieHistoryRecoveryRouteImport } from './routes/api.cron.pfie-history-recovery'
 import { Route as ApiCronPfieLearningIngestRouteImport } from './routes/api.cron.pfie-learning-ingest'
@@ -684,6 +685,11 @@ const ApiCronLiveScoresRoute = ApiCronLiveScoresRouteImport.update({
   path: '/api/cron/live-scores',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCronPastMeetingsRoute = ApiCronPastMeetingsRouteImport.update({
+  id: '/api/cron/past-meetings',
+  path: '/api/cron/past-meetings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCronPersonalizedPushRoute = ApiCronPersonalizedPushRouteImport.update({
   id: '/api/cron/personalized-push',
   path: '/api/cron/personalized-push',
@@ -1002,6 +1008,7 @@ export interface FileRoutesByFullPath {
   '/api/cron/identity-retention': typeof ApiCronIdentityRetentionRoute
   '/api/cron/league-logos': typeof ApiCronLeagueLogosRoute
   '/api/cron/live-scores': typeof ApiCronLiveScoresRoute
+  '/api/cron/past-meetings': typeof ApiCronPastMeetingsRoute
   '/api/cron/personalized-push': typeof ApiCronPersonalizedPushRoute
   '/api/cron/pfie-history-recovery': typeof ApiCronPfieHistoryRecoveryRoute
   '/api/cron/pfie-learning-ingest': typeof ApiCronPfieLearningIngestRoute
@@ -1148,6 +1155,7 @@ export interface FileRoutesByTo {
   '/api/cron/identity-retention': typeof ApiCronIdentityRetentionRoute
   '/api/cron/league-logos': typeof ApiCronLeagueLogosRoute
   '/api/cron/live-scores': typeof ApiCronLiveScoresRoute
+  '/api/cron/past-meetings': typeof ApiCronPastMeetingsRoute
   '/api/cron/personalized-push': typeof ApiCronPersonalizedPushRoute
   '/api/cron/pfie-history-recovery': typeof ApiCronPfieHistoryRecoveryRoute
   '/api/cron/pfie-learning-ingest': typeof ApiCronPfieLearningIngestRoute
@@ -1296,6 +1304,7 @@ export interface FileRoutesById {
   '/api/cron/identity-retention': typeof ApiCronIdentityRetentionRoute
   '/api/cron/league-logos': typeof ApiCronLeagueLogosRoute
   '/api/cron/live-scores': typeof ApiCronLiveScoresRoute
+  '/api/cron/past-meetings': typeof ApiCronPastMeetingsRoute
   '/api/cron/personalized-push': typeof ApiCronPersonalizedPushRoute
   '/api/cron/pfie-history-recovery': typeof ApiCronPfieHistoryRecoveryRoute
   '/api/cron/pfie-learning-ingest': typeof ApiCronPfieLearningIngestRoute
@@ -1445,6 +1454,7 @@ export interface FileRouteTypes {
     | '/api/cron/identity-retention'
     | '/api/cron/league-logos'
     | '/api/cron/live-scores'
+    | '/api/cron/past-meetings'
     | '/api/cron/personalized-push'
     | '/api/cron/pfie-history-recovery'
     | '/api/cron/pfie-learning-ingest'
@@ -1591,6 +1601,7 @@ export interface FileRouteTypes {
     | '/api/cron/identity-retention'
     | '/api/cron/league-logos'
     | '/api/cron/live-scores'
+    | '/api/cron/past-meetings'
     | '/api/cron/personalized-push'
     | '/api/cron/pfie-history-recovery'
     | '/api/cron/pfie-learning-ingest'
@@ -1738,6 +1749,7 @@ export interface FileRouteTypes {
     | '/api/cron/identity-retention'
     | '/api/cron/league-logos'
     | '/api/cron/live-scores'
+    | '/api/cron/past-meetings'
     | '/api/cron/personalized-push'
     | '/api/cron/pfie-history-recovery'
     | '/api/cron/pfie-learning-ingest'
@@ -1885,6 +1897,7 @@ export interface RootRouteChildren {
   ApiCronIdentityRetentionRoute: typeof ApiCronIdentityRetentionRoute
   ApiCronLeagueLogosRoute: typeof ApiCronLeagueLogosRoute
   ApiCronLiveScoresRoute: typeof ApiCronLiveScoresRoute
+  ApiCronPastMeetingsRoute: typeof ApiCronPastMeetingsRoute
   ApiCronPersonalizedPushRoute: typeof ApiCronPersonalizedPushRoute
   ApiCronPfieHistoryRecoveryRoute: typeof ApiCronPfieHistoryRecoveryRoute
   ApiCronPfieLearningIngestRoute: typeof ApiCronPfieLearningIngestRoute
@@ -2655,6 +2668,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCronLiveScoresRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/cron/past-meetings': {
+      id: '/api/cron/past-meetings'
+      path: '/api/cron/past-meetings'
+      fullPath: '/api/cron/past-meetings'
+      preLoaderRoute: typeof ApiCronPastMeetingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/cron/personalized-push': {
       id: '/api/cron/personalized-push'
       path: '/api/cron/personalized-push'
@@ -3082,6 +3102,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCronIdentityRetentionRoute: ApiCronIdentityRetentionRoute,
   ApiCronLeagueLogosRoute: ApiCronLeagueLogosRoute,
   ApiCronLiveScoresRoute: ApiCronLiveScoresRoute,
+  ApiCronPastMeetingsRoute: ApiCronPastMeetingsRoute,
   ApiCronPersonalizedPushRoute: ApiCronPersonalizedPushRoute,
   ApiCronPfieHistoryRecoveryRoute: ApiCronPfieHistoryRecoveryRoute,
   ApiCronPfieLearningIngestRoute: ApiCronPfieLearningIngestRoute,

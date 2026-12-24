@@ -55,6 +55,8 @@ export function MatchWriteupCard({ fixtureId }: { fixtureId: string }) {
     try {
       const result = await load(true);
       if (result.ok) setData(result);
+      else if (result.code === "insufficient_credits" || result.code === "fair_use_reached")
+        openTopUp({ placement: "writeup", use: "writeup" });
       else setProblem(t(`writeup.error.${result.code}`));
     } catch {
       setProblem(t("writeup.error.unavailable"));
@@ -62,7 +64,7 @@ export function MatchWriteupCard({ fixtureId }: { fixtureId: string }) {
     setBusy(false);
   };
 
-  const short = data.plan === "credits" && data.balance < data.cost;
+  const short = data.plan === "none";
 
   return (
     <section className="rounded-2xl bg-card">
@@ -87,20 +89,30 @@ export function MatchWriteupCard({ fixtureId }: { fixtureId: string }) {
             <p className="text-muted-foreground">{t("writeup.lead")}</p>
             <p className="tnum text-xs">
               {data.plan === "pro"
-                ? t("writeup.pro", { cost: PUNT_AI_LIVE_CREDIT_COST })
+                ? t("writeup.pro", { cost: data.cost || PUNT_AI_LIVE_CREDIT_COST, left: data.left })
                 : t("writeup.cost", { cost: data.cost, balance: data.balance })}
             </p>
             {short ? (
               <Button
                 className="w-full"
-                onClick={() => openTopUp({ placement: "writeup", need: data.cost - data.balance })}
+                onClick={() =>
+                  openTopUp({
+                    placement: "writeup",
+                    use: "writeup",
+                    need: data.cost - data.balance,
+                  })
+                }
               >
-                {t("action.topUp")}
+                {t("writeup.unlockFor", { count: data.cost })}
               </Button>
             ) : (
               <Button className="w-full" disabled={busy} onClick={() => void unlockNow()}>
                 <Lock className="size-4" aria-hidden="true" />
-                {t(busy ? "writeup.working" : "writeup.unlock")}
+                {busy
+                  ? t("writeup.working")
+                  : data.cost > 0
+                    ? t("writeup.unlockFor", { count: data.cost })
+                    : t("writeup.unlock")}
               </Button>
             )}
           </>
