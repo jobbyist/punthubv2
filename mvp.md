@@ -1261,6 +1261,11 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] Rewards: points and the way to the next reward up top, one ticket per brand (OTT, Takealot, Mr D logos) with its values as buttons, trademark notice, "Get there faster", own guest view.
 - [x] Account: last ten calls, points history, then settings as a list. Each group opens its own view (`/account?section=...`); older links such as `/account#identity` open the right one.
 
+### 24 December 2026: PUNT AI 1.4.0 plan (waiting for the owner's approval)
+- [ ] Past meetings from outside sources when Puntr has none: 2 credits, two agreeing sources, nothing found nothing charged.
+- [ ] One Pro allowance for every PUNT AI feature, top-ups in place, AI budget linked to sales.
+- [ ] PUNT AI feature guide: version 1.3.1 written; file it in Admin > Internal documents, then file each version automatically.
+
 ### 24 December 2026: Mini-Leagues in the new look, and the community split counts AI tipsters (Platform Updates "New look: Mini-Leagues, league table and weekly email")
 - [x] Mini-Leagues home leads with your leagues, your place and how it moved; "Start a league" and "I have a code".
 - [x] League table with "What if": tap an ending and the table re-sorts. Other members' calls count only after kick-off.
