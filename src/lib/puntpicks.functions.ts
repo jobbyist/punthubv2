@@ -8,6 +8,8 @@ import { createServerFn } from "@tanstack/react-start";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 
+import { readCreditAccess, type CreditAccess } from "@/lib/credit-access";
+import { PUNTPICKS_CREDITS } from "@/lib/plan-catalog";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { hasActivePlayRestriction } from "@/lib/punt-ai.logic";
 import { parseOdds } from "@/lib/picks";
@@ -70,32 +72,27 @@ async function loadSettings(db: SupabaseClient) {
 }
 
 async function loadMember(db: SupabaseClient, supabase: SupabaseClient, userId: string, now: Date) {
-  const [profile, restrictions, launched, isAdmin, balance, quickQuote, deepQuote, pro] =
-    await Promise.all([
-      db
-        .from("profiles")
-        .select(
-          "is_banned, is_ai_participant, is_18_attested, posting_paused_until, suspended_until, account_type",
-        )
-        .eq("id", userId)
-        .maybeSingle(),
-      db
-        .from("responsible_play_restrictions")
-        .select("kind, ends_at")
-        .eq("user_id", userId)
-        .in("status", ["active", "reinstatement_requested"]),
-      supabase.rpc("mvp_open"),
-      supabase.rpc("is_admin"),
-      db.rpc("credit_balance", { p_user: userId }),
-      db.rpc("credit_quote", { p_user: userId, p_feature: PUNTPICKS_FEATURE.quick }),
-      db.rpc("credit_quote", { p_user: userId, p_feature: PUNTPICKS_FEATURE.deep }),
-      supabase.rpc("has_entitlement", { p_user: userId, p_entitlement: "pro" }),
-    ]);
+  const [profile, restrictions, launched, isAdmin, quick, deep] = await Promise.all([
+    db
+      .from("profiles")
+      .select(
+        "is_banned, is_ai_participant, is_18_attested, posting_paused_until, suspended_until, account_type",
+      )
+      .eq("id", userId)
+      .maybeSingle(),
+    db
+      .from("responsible_play_restrictions")
+      .select("kind, ends_at")
+      .eq("user_id", userId)
+      .in("status", ["active", "reinstatement_requested"]),
+    supabase.rpc("mvp_open"),
+    supabase.rpc("is_admin"),
+    readCreditAccess(db, userId, "puntpicks_quick"),
+    readCreditAccess(db, userId, "puntpicks_deep"),
+  ]);
   const p = profile.data;
-  const price = (q: { data: unknown }) => {
-    const c = (q.data as { credits?: unknown } | null)?.credits;
-    return typeof c === "number" && c > 0 ? c : null;
-  };
+  // An owner account pays nothing, so it is shown the usual price.
+  const price = (a: CreditAccess, usual: number) => (a.cost > 0 ? a.cost : usual);
   const settings = await loadSettings(db);
   const paused = Boolean(
     (p?.posting_paused_until && Date.parse(p.posting_paused_until) > now.getTime()) ||
@@ -118,12 +115,14 @@ async function loadMember(db: SupabaseClient, supabase: SupabaseClient, userId: 
     eligibility,
     settings,
     isAdmin: isAdmin.data === true,
-    pro: pro.data === true || p?.account_type === "pro",
-    balance: typeof balance.data === "number" ? balance.data : 0,
-    prices: { quick: price(quickQuote), deep: price(deepQuote) } as Record<
-      PuntPicksTier,
-      number | null
-    >,
+    pro: quick.pro,
+    /** What is left of the monthly allowance. Each draft takes from it first, then from the member's credits. */
+    left: quick.left,
+    balance: quick.balance,
+    prices: {
+      quick: price(quick, PUNTPICKS_CREDITS.quick),
+      deep: price(deep, PUNTPICKS_CREDITS.deep),
+    } as Record<PuntPicksTier, number | null>,
   };
 }
 
@@ -133,6 +132,7 @@ export type PuntPicksStatus =
       state: "ready";
       balance: number;
       pro: boolean;
+      left: number;
       prices: Record<PuntPicksTier, number>;
       maxPerRun: number;
       leftToday: number;
@@ -197,6 +197,7 @@ export const getPuntPicksStatus = createServerFn({ method: "POST" })
         resumableDrafts: readyCount.count ?? 0,
         balance: m.balance,
         pro: m.pro,
+        left: m.left,
         prices: { quick: m.prices.quick, deep: m.prices.deep },
         maxPerRun: m.settings.maxPerRun,
         leftToday: Math.max(0, m.settings.dailyCap - (used.count ?? 0)),
@@ -383,8 +384,10 @@ export const runPuntPicks = createServerFn({ method: "POST" })
 
     // The price is known before anything runs; stop here when the balance cannot cover it.
     const worst = unit * chosen.length;
-    if (!m.isAdmin && !m.pro && m.balance < worst)
-      return { ok: false, code: "insufficient_credits" };
+    // Drafts are paid one by one, so the allowance covers as many whole drafts as it can and credits the rest.
+    const covered = Math.min(chosen.length, Math.floor(m.left / unit)) * unit;
+    if (!m.isAdmin && m.balance < worst - covered)
+      return { ok: false, code: m.pro ? "fair_use_reached" : "insufficient_credits" };
 
     const { data: run, error: runError } = await db
       .from("puntpicks_runs")

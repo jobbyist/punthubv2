@@ -1,3 +1,10 @@
+## 24 December 2026: PUNT AI 1.4.0, one monthly credit allowance and past meetings (Terms and Privacy 2026-12-24-punt-ai-140) `[attorney review]`
+
+- **What changed (owner approval, 24 Dec 2026):** Puntr Pro includes 150 credits a month for every PUNT AI feature, in place of separate daily and monthly limits. Annual Passes reserved from 25 December 2026 include 50 a month; passes created before then keep their earlier limits. Monthly credits are used first and do not carry over; bought credits are used after them, with the price confirmed first. Confirmed 18+ members get 6 credits once, after their first pick. PUNT AI can look up past meetings of two teams for 2 credits, charged only when two publications print the same score with its date.
+- **Data:** `team_meeting_unlocks` records which match a member unlocked and when; `team_meetings` holds shared results with no member data. Only team names and the competition go to Parallel. A question waiting during checkout is kept in the browser tab only (`puntr:topup:question`) and removed when used. The data export now lists matches opened in PUNT AI.
+- **Pages:** `/terms` (Annual Pass, credits and Pro, betting slips, PUNT AI), `/privacy` (PUNT AI), `/refunds` (monthly credits), English and Afrikaans; `notice_versions` rows for terms and privacy (migration `20261224120000_punt_ai_140_release.sql`). `/cookies` and `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** changing what a monthly Pro subscription includes during a paid month; the older-pass protection; whether 6 free credits after a first pick count as an incentive to predict; the tab-only storage as strictly necessary; Afrikaans.
+
 ## 24 December 2026: AI tipsters count in the community split (Terms 2026-12-24-community-split) `[attorney review]`
 
 - **What changed (owner request, 24 Dec 2026):** the community split on a match counts Match result picks from members and from Puntr's own AI tipsters. The split always says how many picks came from each. AI tipsters share their Match result picks out like the researched chances for that match. AI picks stay off member leaderboards.

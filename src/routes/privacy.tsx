@@ -346,9 +346,10 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 24 December 2026 (versions 2026-12-24-puntr-odds and
-          2026-12-24-fantasy-arena-leagues; live alerts row version 2026-12-13-live-alerts). Draft
-          pending attorney review for provisions outside this data-source disclosure.
+          <strong>Last updated:</strong> 24 December 2026 (versions 2026-12-24-punt-ai-140,
+          2026-12-24-puntr-odds and 2026-12-24-fantasy-arena-leagues; live alerts row version
+          2026-12-13-live-alerts). Draft pending attorney review for provisions outside this
+          data-source disclosure.
         </p>
 
         <section>
@@ -568,22 +569,24 @@ function Privacy() {
             thumbs down you can also pick a reason and add a comment, kept the same way. Our
             administrators review marked-down answers, with the question but without your name, to
             improve PUNT AI. We record that you asked, when, the language, which model answered, how
-            long it took, credits charged, whether it worked, any rating you give, and when you open
-            a &quot;your numbers&quot; card, see or press an upgrade prompt, see a gambling-harm
-            message or delete your history. We also count which next-step buttons under answers
-            (such as &quot;Make your pick&quot; or &quot;Top up credits&quot;) are shown and
-            pressed; those counts are stored without your account, question or match. Which buttons
-            appear is set by fixed rules on your plan, balance, picks, followed teams and our record
-            of credits used, not by an AI. If you unlock a match write-up we record which match you
-            unlocked and when; to write it we send only the teams, competition and date to Parallel
-            (or the backup writer), nothing about you. If you use PuntPicks we record each run
-            (which fixtures, Quick or Deep, and the credits used), each draft and whether you locked
-            or skipped it; a locked draft is linked to the pick you made, which is how the small
-            PuntPicks tag is shown. Deep drafts send only the teams, competition and date to
-            Parallel, and the research for a fixture is stored once and shared between members.
-            [attorney review] A copy of the chat is also kept in your browser. We check for words
-            that suggest gambling harm and reply with the helpline instead of an AI answer.
-            [attorney review]
+            long it took, credits used and from which allowance, whether it worked, any rating you
+            give, and when you open a &quot;your numbers&quot; card, see or press an upgrade prompt,
+            see a gambling-harm message or delete your history. We also count which next-step
+            buttons under answers (such as &quot;Make your pick&quot; or &quot;Top up credits&quot;)
+            are shown and pressed; those counts are stored without your account, question or match.
+            Which buttons appear is set by fixed rules on your plan, balance, picks, followed teams
+            and our record of credits used, not by an AI. If you unlock a match write-up we record
+            which match you unlocked and when; to write it we send only the teams, competition and
+            date to Parallel (or the backup writer), nothing about you. If you ask PUNT AI for the
+            past meetings of two teams we record which match you unlocked and when, and send
+            Parallel only the team names and the competition; what is found is stored once and
+            shared between members. If you use PuntPicks we record each run (which fixtures, Quick
+            or Deep, and the credits used), each draft and whether you locked or skipped it; a
+            locked draft is linked to the pick you made, which is how the small PuntPicks tag is
+            shown. Deep drafts send only the teams, competition and date to Parallel, and the
+            research for a fixture is stored once and shared between members. [attorney review] A
+            copy of the chat is also kept in your browser. We check for words that suggest gambling
+            harm and reply with the helpline instead of an AI answer. [attorney review]
           </p>
         </section>
 

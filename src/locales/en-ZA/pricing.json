@@ -5,59 +5,61 @@
     "ogTitle": "Puntr pricing: free to join",
     "ogDescription": "Posting, voting and the leaderboard are always free."
   },
-  "title": "Pricing",
-  "subtitle": "Start free. Add Pay-As-You-Go credits or Puntr Pro when you want more.",
+  "title": "Picks are free. Homework costs a little.",
+  "subtitle": "Pay only when PUNT AI does the digging for you.",
   "never": "Paying never buys points, a higher ranking or prize eligibility. Verified Tipsters who unlock Tipster Support may receive PuntPoints from members who back them.",
   "faq": {
     "title": "Pricing questions",
     "q1": "Is Puntr free?",
     "a1": "Yes. Joining is free. Posting, voting and the leaderboard are always free.",
     "q2": "Can I buy Pay-As-You-Go credits or Puntr Pro now?",
-    "a2": "Yes, both are on sale through PayFast and work as soon as PayFast confirms your payment. AI betslip reads use credits or your Pro allowance. You need a confirmed 18+ account in good standing.",
+    "a2": "Yes, both are on sale through PayFast and work as soon as PayFast confirms your payment. You need a confirmed 18+ account in good standing.",
     "q3": "What is the difference between Pay-As-You-Go and Puntr Pro?",
-    "a3": "Pay-As-You-Go is once-off credit packs for PUNT AI answers and match write-ups (2 credits), AI betslip reads (3 credits) and a tipster's advanced analytics for the day (2 credits). Puntr Pro is monthly and includes up to 40 PUNT AI answers a day (600 a month), 10 AI betslip reads a day, advanced analytics, ad-free browsing, a Pro badge and Tipster Support extras. Match write-ups for Betway Premiership matches are free PUNT AI previews.",
+    "a3": "Credits pay for what PUNT AI does: an answer, a match write-up or a past meetings lookup uses 2, a slip photo 3 and a slip analysis 4. Pay-As-You-Go is a once-off pack. Puntr Pro includes 150 credits every month for the same things, plus advanced tipster stats, no ads, a Pro badge and Tipster Support extras. Monthly credits don't carry over; credits you buy do. Betway Premiership previews are free for everyone.",
     "q4": "Can paying improve my ranking?",
     "a4": "No. Payment does not buy points, improve your position on the leaderboard or change prize eligibility. Rankings are based on recorded performance.",
     "q5": "Is Puntr a bookmaker?",
     "a5": "No. Puntr does not take bets, set odds or hold betting funds."
   },
   "payg": {
-    "badge": "On sale now",
     "title": "Pay-As-You-Go",
     "tagline": "Buy credits only when you need them. No subscription.",
-    "note": "Paid once through PayFast. Credits are ready to use once the payment is confirmed.",
     "packs": "Credit packs",
-    "uses": "Everything credits unlock",
     "pack": {
       "starter": "Starter",
       "matchday": "Standard",
       "season": "Season",
       "credits": "{{count}} credits"
     },
-    "use": {
-      "cost": "{{count}} credits"
-    },
     "alwaysFree": "Posting, voting and the leaderboard are always free.",
     "cta": "Buy credits",
-    "foundingRate": "Paid from free Founding Member credits, a PUNT AI answer or match write-up costs {{count}} credits. Free credits are used first."
+    "or": "Or buy credits when you need them",
+    "prices": "What each one uses: answer {{answer}}, write-up {{answer}}, past meetings {{meetings}}, slip photo {{photo}}, slip analysis {{analysis}}, PuntPicks {{quick}} or {{deep}}. Credits you buy don't expire."
   },
   "pro": {
-    "badge": "On sale now",
     "title": "Puntr Pro",
     "tagline": "For sports fans and Tipsters who want deeper analysis, stronger tools and recognition for a consistent track record.",
     "price": "{{price}} per month",
     "note": "Tipster Support is open to every verified member who wins 10 picks in a row; Pro unlocks it at 5 in a row, adds capacity and removes the 10% platform fee. Support is paid in PuntPoints, not cash; points cannot be withdrawn and never affect rankings.",
-    "cta": "Get Puntr Pro",
+    "cta": "Start Pro",
     "fine": "Puntr Pro does not buy a higher ranking or prize eligibility. Tipster Support is unlocked by verified performance, never by payment.",
-    "ctaOff": "Unavailable right now"
+    "ctaOff": "Unavailable right now",
+    "month": "a month",
+    "all": "Everything in Puntr Pro",
+    "gets": {
+      "credits": "{{count}} credits every month, for anything PUNT AI does",
+      "stats": "Every tipster's full stats",
+      "ads": "No ads, and a Pro badge",
+      "support": "Tipster Support from 5 wins in a row"
+    }
   },
   "annualPass": {
     "badge": "Limited offer · 20 places",
     "title": "Annual Pass",
-    "description": "12 months of Puntr Pro. One payment, no automatic renewal. Your 12 months are counted from 14 December 2026, with Pro already on once you have paid.",
+    "description": "12 months of Puntr Pro with 50 credits a month. One payment, no automatic renewal. Your 12 months are counted from 14 December 2026, with Pro already on once you have paid.",
     "price": "R299",
-    "was": "R1,188 at R99/month",
-    "saving": "Save R889 · 75% less",
+    "was": "R99 a month for Pro, with 150 credits",
+    "saving": "About R25 a month",
     "fine": "Reserving is free on Puntr. We then email you a secure PayFast link: pay the R299 within 48 hours to confirm your place, or the reservation lapses and the place is released.",
     "cta": "Reserve your Annual Pass"
   },
@@ -66,5 +68,18 @@
     "title": "Earn 10–30% recurring commission on eligible Puntr Pro referrals.",
     "body": "Share Puntr with your community. When an eligible referral becomes a paying Pro subscriber, you can earn recurring commission under the programme terms.",
     "cta": "Explore the referral programme"
+  },
+  "fit": {
+    "title": "How many matches do you research a week?",
+    "label": "Matches a week",
+    "need_one": "That's about {{count}} credit a month: one answer and one write-up a match.",
+    "need_other": "That's about {{count}} credits a month: one answer and one write-up a match.",
+    "best": "Best fit for you",
+    "pack": "{{count}} credits for {{price}}",
+    "pro": "Puntr Pro, {{price}} a month",
+    "lasts_one": "Lasts about {{count}} week.",
+    "lasts_other": "Lasts about {{count}} weeks.",
+    "covers": "{{count}} credits covers it with room to spare, plus no ads and every tipster's full stats. The credits alone would be about {{price}} in our biggest pack.",
+    "nearly": "{{count}} credits covers nearly all of it. In our biggest pack the same credits would be about {{price}}."
   }
 }

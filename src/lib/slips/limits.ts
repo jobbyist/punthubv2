@@ -4,8 +4,6 @@ export const SLIP_LIMITS = {
   perDay: 20,
   /** AI reads per 24 h before paid features open. */
   aiPerDay: 5,
-  /** AI reads per 24 h included in Puntr Pro. */
-  proAiPerDay: 10,
   /** Owner admin accounts with the unlimited_ai entitlement. */
   unlimitedAiPerDay: 1000,
 } as const;
@@ -20,7 +18,7 @@ export const DEEP_STATS_CREDITS = 2;
 
 export type SlipPlan = "open" | "pro" | "payg" | "free";
 
-/** Which converter plan applies. Pro members get their allowance at once; others are open until paid features start. */
+/** Which converter plan applies. `pro` means the monthly allowance covers a read. Open to all until paid features start. */
 export function slipPlan(input: { paidLive: boolean; pro: boolean; balance: number }): SlipPlan {
   if (input.pro) return "pro";
   if (!input.paidLive) return "open";
@@ -28,7 +26,6 @@ export function slipPlan(input: { paidLive: boolean; pro: boolean; balance: numb
 }
 
 export function aiCapFor(plan: SlipPlan): number {
-  if (plan === "pro") return SLIP_LIMITS.proAiPerDay;
-  if (plan === "payg") return SLIP_LIMITS.perDay;
+  if (plan === "pro" || plan === "payg") return SLIP_LIMITS.perDay;
   return plan === "open" ? SLIP_LIMITS.aiPerDay : 0;
 }

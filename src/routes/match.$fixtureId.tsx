@@ -3,6 +3,8 @@ import { PslPreviewCard } from "@/components/competitions/psl-preview";
 import { PSL_NAME } from "@/lib/competitions/directory";
 import { RequireAuth } from "@/components/require-auth";
 import { DiscoverCta } from "@/components/growth/discover-cta";
+import { PastMeetingsCard } from "@/components/match/past-meetings-card";
+import { headToHead } from "@/lib/match/form";
 import { MatchWriteupCard } from "@/components/match/match-writeup";
 import { setPuntAiPageMatch } from "@/lib/punt-ai-events";
 import { EmptyState } from "@/components/empty-state";
@@ -222,8 +224,18 @@ function Match() {
             <PslHubBanner placement="match" />
           </>
         )}
+        {fixture.sport === "soccer" && (
+          <div id="meetings" className="scroll-mt-24">
+            <PastMeetingsCard
+              fixture={fixture}
+              recorded={headToHead(rows, fixture.home, fixture.away)}
+            />
+          </div>
+        )}
         {fixture.sport === "soccer" && fixture.competition !== PSL_NAME && (
-          <MatchWriteupCard fixtureId={fixture.id} />
+          <div id="writeup" className="scroll-mt-24">
+            <MatchWriteupCard fixtureId={fixture.id} />
+          </div>
         )}
         <MatchScoreBox fixture={fixture} />
         <DiscoverCta placement="match_room" />

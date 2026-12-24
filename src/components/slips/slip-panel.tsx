@@ -16,6 +16,7 @@ import { BUILDER, type SlipAnalysis } from "@/lib/slips/builder";
 import { analyseSlip } from "@/lib/slips/builder.functions";
 import { oddsOf, slipTotal, toSlipDraft, type SlipPick } from "@/lib/slips/builder-state";
 import { publishSlip, saveSlipDraft, slipErrorKey } from "@/lib/slips/slips-data";
+import { PRO_CREDITS } from "@/lib/plan-catalog";
 import { openTopUp } from "@/lib/topup";
 import { cn } from "@/lib/utils";
 
@@ -57,8 +58,8 @@ export function SlipPanel({
       if (r.ok) setResult({ key, analysis: r.analysis });
       else {
         setError(t(`builder.errors.${r.error}`, { cost: BUILDER.credits }));
-        if (r.error === "upgrade_required")
-          openTopUp({ placement: "betslip_builder", need: BUILDER.credits });
+        if (r.error === "upgrade_required" || r.error === "fair_use_reached")
+          openTopUp({ placement: "betslip_builder", use: "analysis" });
       }
     } catch (e) {
       console.error("slip analysis failed", e);
@@ -275,9 +276,7 @@ export function SlipPanel({
         <p className="leading-relaxed">
           {t("builder.cost", {
             cost: BUILDER.credits,
-            day: BUILDER.proPerDay,
-            month: BUILDER.proPerMonth,
-            payg: BUILDER.paygPerDay,
+            allowance: PRO_CREDITS,
           })}
         </p>
       </details>

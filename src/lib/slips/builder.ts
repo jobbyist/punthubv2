@@ -6,11 +6,7 @@ export const BUILDER_RELEASE_AT = "2026-12-07T00:00:00+02:00";
 export const BUILDER = {
   maxLegs: 10,
   perMinute: 2,
-  /** Successful analyses in 24 hours on Pay-As-You-Go. */
-  paygPerDay: 10,
-  proPerDay: 2,
-  proPerMonth: 30,
-  /** Attempts in 24 hours, failed ones included. */
+  /** Attempts in 24 hours, failed ones included. The credits are the real limit; this stops runaway use. */
   attemptsPerDay: 20,
   /** Mirrors credit_prices.betslip_analysis. */
   credits: 4,

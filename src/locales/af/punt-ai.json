@@ -22,12 +22,9 @@
   "charged_other": "{{count}} krediete",
   "confirm": {
     "body": "Hierdie antwoord kos {{cost}} krediete. Jou balans is {{balance}}. Jy betaal net as 'n antwoord kom.",
-    "yes": "Gebruik krediete",
-    "no": "Kanselleer"
-  },
-  "upgrade": {
-    "body": "PUNT AI is by Puntr Pro ingesluit, of kos {{cost}} krediete per antwoord met Pay-As-You-Go. Jou balans is {{balance}}.",
-    "cta": "Sien Pro en krediete"
+    "no": "Kanselleer",
+    "yes_one": "Vra vir {{count}} krediet",
+    "yes_other": "Vra vir {{count}} krediete"
   },
   "rate": {
     "up": "Goeie antwoord",
@@ -61,7 +58,8 @@
     "confirm_required": "Bevestig asseblief die kredietkoste.",
     "upgrade_required": "PUNT AI vereis Puntr Pro of krediete.",
     "notice_required": "Lees en aanvaar asseblief eers die PUNT AI-datakennisgewing.",
-    "no_sources": "Ek kon nie ’n geverifieerde bron daarvoor kry nie, so ek raai nie. 🤷 Noem die spanne of kompetisie. Jy is nie gehef nie."
+    "no_sources": "Ek kon nie ’n geverifieerde bron daarvoor kry nie, so ek raai nie. 🤷 Noem die spanne of kompetisie. Jy is nie gehef nie.",
+    "fair_use_reached": "Jy het hierdie maand se krediete gebruik."
   },
   "admin": {
     "loading": "PUNT AI-syfers laai…",
@@ -107,7 +105,11 @@
     "unlimited": "Onbeperk",
     "pro": "Puntr Pro",
     "credits_one": "{{count}} krediet",
-    "credits_other": "{{count}} krediete"
+    "credits_other": "{{count}} krediete",
+    "left_one": "{{count}} krediet oor",
+    "left_other": "{{count}} krediete oor",
+    "low": "Min oor: {{count}}.",
+    "lowPro": "Min oor: {{count}} tot {{date}}."
   },
   "group": {
     "ask": "Vir jou gekies",
@@ -290,7 +292,7 @@
   "page": {
     "lead": "Vra oor enige wedstryd en sien die bronne agter die antwoord.",
     "costTitle": "Wat dit kos",
-    "cost": "Ingesluit by Puntr Pro binne billike gebruik, of {{count}} Betaal-soos-jy-gaan-krediete per antwoord, slegs gehef wanneer ’n antwoord aankom.",
+    "cost": "Puntr Pro sluit 150 krediete elke maand in, of koop krediete wanneer jy dit nodig het. ’n Antwoord gebruik {{count}}, net wanneer dit aankom. Jou eerste drie is gratis ná jou eerste keuse.",
     "pricing": "Sien pryse",
     "dataTitle": "Jou data",
     "data": "Vrae en antwoorde word gestoor en gebruik om Puntr se dienste te verbeter. Jy aanvaar dit voor jou eerste vraag en kan jou geskiedenis uitvee.",
@@ -318,7 +320,7 @@
     "heroLead": "Voorskoue, spannuus, vorm en kop-teen-kop, met elke bron gelys. Net sokker vir nou. PUNT AI kan verkeerd wees, en gee nooit wenke nie."
   },
   "action": {
-    "makePick": "Maak jou keuse",
+    "makePick": "Kies vir hierdie wedstryd",
     "openMatch": "Maak wedstrydkamer oop",
     "followTeam": "Volg {{team}}",
     "calendar": "Voeg aftrap by kalender",
@@ -330,13 +332,14 @@
     "followed": "Jy volg nou {{team}}",
     "failed": "Dit is nie gestoor nie. Probeer weer.",
     "copied": "Antwoord gekopieer",
-    "shareNote": "Van PUNT AI op puntr.co.za. Dit kan verkeerd wees: gaan die bronne na. Geen weddenskapwenke nie. 18+. Hulplyn 0800 006 008."
+    "shareNote": "Van PUNT AI op puntr.co.za. Dit kan verkeerd wees: gaan die bronne na. Geen weddenskapwenke nie. 18+. Hulplyn 0800 006 008.",
+    "challenge": "Daag ’n vriend uit"
   },
   "writeup": {
     "title": "Wedstrydverslag",
     "lead": "'n Nagevorste verslag oor hierdie wedstryd: vorm, spannuus, onderlinge uitslae en waarvoor om op te let, met bronne.",
     "cost": "{{cost}} krediete, en jy behou dit vir hierdie wedstryd. Jy het {{balance}}.",
-    "pro": "By Puntr Pro ingesluit en tel teen billike gebruik. Daarna kos dit {{cost}} krediete.",
+    "pro": "{{cost}} van jou maandelikse krediete, joune vir hierdie wedstryd. Jy het {{left}}.",
     "unlock": "Ontsluit verslag",
     "working": "Besig met navorsing…",
     "researched": "Nagevors {{date}}",
@@ -347,11 +350,13 @@
       "account_restricted": "PUNT AI is nie nou op jou rekening beskikbaar nie.",
       "not_available": "Daar is nie 'n verslag vir hierdie wedstryd nie.",
       "insufficient_credits": "Jy het nie genoeg krediete nie.",
-      "fair_use_reached": "Jy het die Pro-limiet bereik en het nie genoeg krediete nie.",
+      "fair_use_reached": "Jy het hierdie maand se krediete gebruik.",
       "rate_limited": "Jy het jou PUNT AI-limiet vir eers bereik. Probeer later.",
       "no_sources": "Ons kon nog nie betroubare bronne vind nie. Jy is nie gehef nie.",
       "unavailable": "Die verslag kon nie oopmaak nie. Probeer weer."
-    }
+    },
+    "unlockFor_one": "Maak die ontleding oop: {{count}} krediet",
+    "unlockFor_other": "Maak die ontleding oop: {{count}} krediete"
   },
   "sponsor": {
     "label": "Advertensie",
@@ -384,5 +389,36 @@
     "notes": "Notas: wat moet beter wees",
     "answer": "Gekoppelde antwoord",
     "noAnswer": "Geen gestoorde antwoord op hierdie vraag is gevind nie."
+  },
+  "copy": "Kopieer antwoord",
+  "clear": "Maak boodskap skoon",
+  "deeper": {
+    "title": "Delf dieper in hierdie wedstryd",
+    "meetings": "Vorige ontmoetings",
+    "meetingsBody": "Gratis wanneer Puntr dit op rekord het",
+    "writeup": "Volledige wedstrydontleding",
+    "writeupBody": "Vorm, afwesiges en waarna om te kyk",
+    "draft": "Stel my keuse op met PuntPicks",
+    "draftBody": "Jy keur dit goed voordat dit tel"
+  },
+  "economics": {
+    "title": "Elke KI-funksie betaal vir homself.",
+    "fx": "Koste neem 'n swak rand aan: R{{rate}} per dollar.",
+    "ok": "Geen funksie is onder sy vloer van {{floor}} nie",
+    "under": "Onder die vloer: {{names}}",
+    "col": {
+      "feature": "Elke gebruik",
+      "credits": "Krediete",
+      "gets": "Puntr kry",
+      "costs": "Dit kos",
+      "keeps": "Puntr hou",
+      "uses": "Gebruike dié maand"
+    },
+    "note": "“Puntr kry” gebruik die goedkoopste pakket ná PayFast-fooie. Die eerste leser betaal vir 'n ontleding of vorige ontmoetings; almal daarna kos niks. 'n Prys kan nie sonder 'n koste of onder die vloer hier begin nie.",
+    "budget": "Maandelikse KI-begroting vir lede",
+    "spent": "US${{spent}} van US${{total}} gebruik",
+    "grows": "Begin by US${{base}} en groei met {{share}} van verkope (R25 verkoop voeg omtrent US$0.34 by). Verkope dié maand: {{sales}}. Gratis ekstras stop eerste, betaalde krediete laaste.",
+    "pro": "'n Pro-lid wat alles gebruik",
+    "proBody": "{{credits}} krediete per maand op die duurste funksie laat steeds {{keeps}} van {{price}} oor. Die Jaarpas sluit {{pass}} in. Lede nou by hul limiet: {{limit}}."
   }
 }

@@ -134,45 +134,31 @@ export function minPackPrice(
   return fixed / (1 - pct - minMargin);
 }
 
-export interface ProEconomics {
-  price: number;
-  fee: number;
-  netOfFee: number;
-  /** AI actions a Pro member may run per month before the fair-use stop. */
-  cap: number;
-  worstAiCost: number;
-  expectedAiCost: number;
-  worstMargin: number;
-  expectedMargin: number;
-}
-
-/** Pro is unlimited in the UI but fair-use capped server-side. Worst case = every action is a preview on the dearest model. */
-export function proEconomics(cap: number, fx = USD_ZAR): ProEconomics {
-  const fee = payfastFee(PRO_MONTHLY_PRICE, "card");
-  const netOfFee = PRO_MONTHLY_PRICE - fee;
-  const worst = aiCostRand("preview", "gemini-3.5-flash", fx) * cap;
-  const expected = aiCostRand("preview", "gemini-3.8-flash", fx) * cap;
-  return {
-    price: PRO_MONTHLY_PRICE,
-    fee,
-    netOfFee,
-    cap,
-    worstAiCost: worst,
-    expectedAiCost: expected,
-    worstMargin: (netOfFee - worst) / PRO_MONTHLY_PRICE,
-    expectedMargin: (netOfFee - expected) / PRO_MONTHLY_PRICE,
-  };
-}
-
-/** Largest fair-use cap that keeps worst-case AI cost at or under `share` of the Pro payment net of fees. */
-export function maxProCap(share: number, fx = USD_ZAR): number {
-  const net = PRO_MONTHLY_PRICE - payfastFee(PRO_MONTHLY_PRICE, "card");
-  return Math.floor((net * share) / aiCostRand("preview", "gemini-3.5-flash", fx));
-}
-
 /**
- * Recommended server-side limits (to be enforced in spend_credits / the AI routes when payments go live).
- * The monthly count is the cost cap and must be enforced on its own: the daily figure is only a burst limit and
- * does not bound the month (15 a day for 31 days would be 465).
+ * What each paid use really costs in US dollars: search and research plus the writing model, rounded up from a
+ * month of real calls. Same figures as the `ai_feature_costs` table, whose trigger refuses a price that breaks
+ * the margin floor. A feature that members pay for must be in both.
  */
-export const PRO_FAIR_USE = { monthlyAiActions: 90, dailyAiActions: 15 } as const;
+export const PAID_USES = {
+  punt_ai_live: { credits: 2, usd: 0.01206 },
+  punt_ai_writeup: { credits: 2, usd: 0.01206 },
+  past_meetings: { credits: 2, usd: 0.013 },
+  puntpicks_quick: { credits: 1, usd: 0 },
+  puntpicks_deep: { credits: 3, usd: 0.025 },
+  slip_analysis: { credits: 3, usd: 0.02225 },
+  betslip_analysis: { credits: 4, usd: 0.013 },
+} as const;
+
+/** Credits included in Puntr Pro each month (plan-catalog PRO_CREDITS). */
+export const PRO_MONTHLY_CREDITS = 150;
+
+/** Dearest cost of one credit, in rand. */
+export function worstCreditCost(fx = USD_ZAR_STRESS): number {
+  return Math.max(...Object.values(PAID_USES).map((f) => (f.usd * fx) / f.credits));
+}
+
+/** What is left of the Pro fee when a member spends every included credit on the dearest feature. */
+export function proWorstMargin(credits = PRO_MONTHLY_CREDITS, fx = USD_ZAR_STRESS): number {
+  const net = PRO_MONTHLY_PRICE - payfastFee(PRO_MONTHLY_PRICE, "card");
+  return (net - worstCreditCost(fx) * credits) / PRO_MONTHLY_PRICE;
+}

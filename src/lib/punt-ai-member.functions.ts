@@ -13,8 +13,9 @@ import {
   PUNT_AI_GUIDANCE_MAX,
   PUNT_AI_MONTHLY_CEILING_USD,
   scrubPuntAiMessage,
-  quotedCost,
+  PUNT_AI_LIVE_CREDIT_COST,
 } from "./punt-ai.logic";
+import { readCreditAccess } from "./credit-access";
 import { PUNT_AI_ACTIONS, proWouldCostLess } from "./punt-ai-actions";
 import { buildPuntAiPrompts, type PromptFixture } from "./punt-ai-prompts";
 
@@ -46,59 +47,53 @@ export const getPuntAiStatus = createServerFn({ method: "GET" }).handler(async (
 export const getPuntAiHome = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const { userId, supabase } = context as unknown as Ctx;
+    const { userId } = context as unknown as Ctx;
     const db = await admin();
     const now = new Date();
-    const [consent, unlimited, pro, balance, profile, restrictions, follows, upcoming, mine] =
-      await Promise.all([
-        db
-          .from("consent_records")
-          .select("granted, notice_version")
-          .eq("user_id", userId)
-          .eq("purpose", "punt_ai_chat")
-          .order("seq", { ascending: false })
-          .limit(1)
-          .maybeSingle(),
-        supabase.rpc("has_entitlement", { p_user: userId, p_entitlement: "unlimited_ai" }),
-        supabase.rpc("has_entitlement", { p_user: userId, p_entitlement: "pro" }),
-        // credit_balance is service-role only; the member id comes from the verified session.
-        db.rpc("credit_balance", { p_user: userId }),
-        db
-          .from("profiles")
-          .select("account_type, posting_paused_until")
-          .eq("id", userId)
-          .maybeSingle(),
-        db
-          .from("responsible_play_restrictions")
-          .select("kind, ends_at")
-          .eq("user_id", userId)
-          .in("status", ["active", "reinstatement_requested"]),
-        db
-          .from("team_follows")
-          .select("team_name")
-          .eq("user_id", userId)
-          .eq("sport", "soccer")
-          .order("created_at", { ascending: true })
-          .limit(10),
-        db
-          .from("fixtures")
-          .select("id, home, away, competition, kickoff_at")
-          .eq("sport", "soccer")
-          .eq("status", "scheduled")
-          .gte("kickoff_at", now.toISOString())
-          .lt("kickoff_at", new Date(now.getTime() + 14 * 86_400_000).toISOString())
-          .order("kickoff_at", { ascending: true })
-          .limit(400),
-        db
-          .from("predictions")
-          .select("id, fixture_id, market")
-          .eq("user_id", userId)
-          .order("seq", { ascending: false })
-          .limit(300),
-      ]);
-
-    // An unreadable wallet is an error, never an empty one.
-    if (balance.error) throw new Error("Could not read the credit balance");
+    const [consent, credit, profile, restrictions, follows, upcoming, mine] = await Promise.all([
+      db
+        .from("consent_records")
+        .select("granted, notice_version")
+        .eq("user_id", userId)
+        .eq("purpose", "punt_ai_chat")
+        .order("seq", { ascending: false })
+        .limit(1)
+        .maybeSingle(),
+      // Throws when it cannot be read: an unreadable wallet is an error, never an empty one.
+      readCreditAccess(db, userId, "punt_ai_live"),
+      db
+        .from("profiles")
+        .select("account_type, posting_paused_until")
+        .eq("id", userId)
+        .maybeSingle(),
+      db
+        .from("responsible_play_restrictions")
+        .select("kind, ends_at")
+        .eq("user_id", userId)
+        .in("status", ["active", "reinstatement_requested"]),
+      db
+        .from("team_follows")
+        .select("team_name")
+        .eq("user_id", userId)
+        .eq("sport", "soccer")
+        .order("created_at", { ascending: true })
+        .limit(10),
+      db
+        .from("fixtures")
+        .select("id, home, away, competition, kickoff_at")
+        .eq("sport", "soccer")
+        .eq("status", "scheduled")
+        .gte("kickoff_at", now.toISOString())
+        .lt("kickoff_at", new Date(now.getTime() + 14 * 86_400_000).toISOString())
+        .order("kickoff_at", { ascending: true })
+        .limit(400),
+      db
+        .from("predictions")
+        .select("id, fixture_id, market")
+        .eq("user_id", userId)
+        .order("seq", { ascending: false })
+        .limit(300),
+    ]);
 
     const picks = (mine.data ?? []) as { id: string; fixture_id: string; market: string }[];
     const fixtures: PromptFixture[] = (upcoming.data ?? []).map((f) => ({
@@ -164,8 +159,6 @@ export const getPuntAiHome = createServerFn({ method: "POST" })
     const spent = (recent.data ?? []).reduce((sum, r) => sum + Number(r.credits_charged ?? 0), 0);
     const paidSpent = spent - (founder.data?.founding_number ? 30 : 0);
 
-    const liveQuote = await db.rpc("credit_quote", { p_user: userId, p_feature: "punt_ai_live" });
-
     const sponsorSwitch = await db
       .from("app_settings")
       .select("value")
@@ -173,7 +166,7 @@ export const getPuntAiHome = createServerFn({ method: "POST" })
       .maybeSingle();
 
     return {
-      cost: quotedCost(liveQuote.data),
+      cost: credit.cost || PUNT_AI_LIVE_CREDIT_COST,
       sponsors: sponsorSwitch.data?.value === "true",
       quiet: restricted,
       pickedFixtureIds: [...mineIds],
@@ -182,12 +175,17 @@ export const getPuntAiHome = createServerFn({ method: "POST" })
         consent.data?.granted === true &&
         consent.data.notice_version === PUNT_AI_CHAT_NOTICE_VERSION,
       plan:
-        unlimited.data === true
+        credit.plan === "admin"
           ? ("unlimited" as const)
-          : pro.data === true || profile.data?.account_type === "pro"
+          : credit.plan === "pro"
             ? ("pro" as const)
             : ("credits" as const),
-      balance: typeof balance.data === "number" ? balance.data : 0,
+      balance: credit.balance,
+      /** On Pro or a pass. `left` of `allowance` monthly credits remain until `resetsAt`. */
+      pro: credit.pro,
+      left: credit.left,
+      allowance: credit.allowance,
+      resetsAt: credit.resetsAt,
       prompts: restricted
         ? []
         : buildPuntAiPrompts({
