@@ -9,6 +9,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
  * source domains, and claims the quota and the synthetic test budget first. The database enforces the switch
  * (ai_picks_enabled), pre-kick-off only and the daily cap. Picks are logged to ai_community_activity.
  */
+import { MIN_PUBLIC_SPLIT_PICKS } from "@/lib/psl/community-split";
+
 export const Route = createFileRoute("/api/cron/ai-picks")({
   server: {
     handlers: {
@@ -38,6 +40,7 @@ export const Route = createFileRoute("/api/cron/ai-picks")({
           chooseTakers,
           picksThisRun,
           takersPerFixture,
+          matchResultPicks,
           usableChoices,
         } = await import("@/lib/ai-picks");
         const now = Date.now();
@@ -118,15 +121,20 @@ export const Route = createFileRoute("/api/cron/ai-picks")({
         const taken = ids.length
           ? await db
               .from("predictions")
-              .select("fixture_id,user_id")
+              .select("fixture_id,user_id,market")
               .in("fixture_id", ids)
               .in("user_id", aiIds)
-          : { data: [] as { fixture_id: string; user_id: string }[], error: null };
+          : { data: [] as { fixture_id: string; user_id: string; market: string }[], error: null };
         if (taken.error)
           return Response.json({ ok: false, error: "could_not_load" }, { status: 500 });
         const keyByProfile = new Map(core.map((p) => [p.profileId, p.key]));
         const pickedBy = new Map<string, Set<string>>();
+        const resultPicks = new Map<string, number>();
         for (const row of taken.data ?? []) {
+          if (row["market"] === "1X2") {
+            const id = String(row["fixture_id"]);
+            resultPicks.set(id, (resultPicks.get(id) ?? 0) + 1);
+          }
           const set = pickedBy.get(String(row["fixture_id"])) ?? new Set<string>();
           const key = keyByProfile.get(String(row["user_id"]));
           if (key) set.add(key);
@@ -220,18 +228,36 @@ export const Route = createFileRoute("/api/cron/ai-picks")({
             continue;
           }
           researched += 1;
-          const choices = usableChoices(result);
+          const wanted = Math.min(takers, target - published);
+          // Match result picks come first until the community split has enough of them, then the other markets.
+          const forSplit = matchResultPicks(
+            result,
+            Math.min(
+              wanted,
+              Math.max(0, MIN_PUBLIC_SPLIT_PICKS - (resultPicks.get(String(fixture["id"])) ?? 0)),
+            ),
+          );
+          const usable = usableChoices(result);
+          const choices = [
+            ...forSplit,
+            ...(usable.length
+              ? Array.from(
+                  { length: wanted - forSplit.length },
+                  (_, i) => usable[i % usable.length]!,
+                )
+              : []),
+          ];
           if (choices.length === 0) continue;
           const pickers = chooseTakers(
             core,
             String(fixture["competition"]),
             pickedBy.get(String(fixture["id"])) ?? new Set<string>(),
-            Math.min(takers, target - published),
+            choices.length,
             slot,
           );
           slot += 1;
           for (const [i, persona] of pickers.entries()) {
-            const choice = choices[i % choices.length];
+            const choice = choices[i];
             if (!choice) continue;
             const { data, error } = await db.rpc("publish_ai_pick", {
               p_persona_key: persona.key,

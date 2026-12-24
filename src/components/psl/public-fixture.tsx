@@ -113,7 +113,10 @@ export function PublicFixture({
               ))}
             </ul>
             <p className="mt-3 text-xs text-muted-foreground">
-              {t("public.splitNote", { count: split.total })}
+              {t("crowd.from", {
+                members: t("crowd.members", { count: split.members }),
+                ai: t("crowd.ai", { count: split.ai }),
+              })}
             </p>
           </>
         ) : (

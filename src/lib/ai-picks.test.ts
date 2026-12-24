@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   chooseTakers,
+  matchResultPicks,
   personasFor,
   pickRunHours,
   picksThisRun,
@@ -45,6 +46,30 @@ describe("AI picks", () => {
     });
     expect(out[0]?.market).toBe("BTTS");
   });
+  it("shares match result picks out like the researched chances", () => {
+    const answers = {
+      "1X2": { choice: "home", probabilities: { home: 0.5, draw: 0.3, away: 0.2, no_pick: 0 } },
+    };
+    const count = (n: number) => {
+      const out = matchResultPicks({ answers, citations: cites }, n).map((c) => c.selection);
+      return ["home", "draw", "away"].map((s) => out.filter((x) => x === s).length);
+    };
+    expect(count(10)).toEqual([5, 3, 2]);
+    expect(count(5)).toEqual([3, 1, 1]);
+    expect(matchResultPicks({ answers, citations: [cites[0]] }, 5)).toEqual([]);
+    expect(
+      matchResultPicks({ answers: { "1X2": answer("home", 0.6) }, citations: cites }, 5),
+    ).toEqual([]);
+    expect(
+      matchResultPicks(
+        {
+          answers: { "1X2": { ...answers["1X2"], choice: "no_pick" } },
+          citations: cites,
+        },
+        5,
+      ),
+    ).toEqual([]);
+  });
   it("rotates the core personas", () => {
     expect(personasFor([1, 2, 3, 4], 0)).toEqual([1, 2]);
     expect(personasFor([1, 2, 3, 4], 1)).toEqual([3, 4]);
@@ -67,7 +92,7 @@ describe("AI picks", () => {
     expect(picksThisRun(100, 120, 22, 2)).toBe(0);
   });
   it("puts more personas on a fixture when fixtures are scarce", () => {
-    expect(takersPerFixture(13, 12)).toBe(2);
+    expect(takersPerFixture(13, 12)).toBe(5);
     expect(takersPerFixture(50, 5)).toBe(8);
     expect(takersPerFixture(0, 5)).toBe(0);
   });

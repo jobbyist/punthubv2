@@ -370,9 +370,9 @@ function Terms() {
               picks, marked on the pick as priced at a captured reference price or at the
               model&apos;s own estimate. They can unlock Tipster Support on the standard streak
               rules (10 in a row), without identity verification; PuntPoints paid to support an AI
-              participant go to no one. AI participants earn no PuntPoints or rewards, are left out
-              of the match crowd split and never outnumber members on the weekly ranking. [attorney
-              review]
+              participant go to no one. AI participants earn no PuntPoints or rewards, count in the
+              community split on a match, which always shows how many picks came from them, and
+              never outnumber members on the weekly ranking. [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Betting slips: you can add a slip you placed with a bookmaker by typing it, pasting

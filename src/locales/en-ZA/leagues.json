@@ -302,5 +302,44 @@
     "scoreText": "Guess the scores with me on Puntr"
   },
   "heroTitle": "Play your mates. Prove it.",
-  "heroLead": "Start a private league, share the link on WhatsApp and see who really reads the game best. Free to play, with a monthly voucher giveaway for qualifying members."
+  "heroLead": "Start a private league, share the link on WhatsApp and see who really reads the game best. Free to play, with a monthly voucher giveaway for qualifying members.",
+  "whatIf": {
+    "title": "What if {{home}} v {{away}} ends...",
+    "live": "Tap an ending and the table moves. Points count only once the final result is in.",
+    "own": "Only your own call moves the table here. Everyone else's stays hidden until kick-off.",
+    "you": "You",
+    "said": "Said {{home}}-{{away}}",
+    "exact_one": "{{count}} exact score",
+    "exact_other": "{{count}} exact scores",
+    "right": "{{right}} of {{total}} right",
+    "building": "Not ranked yet"
+  },
+  "move": {
+    "up_one": "Up {{count}}",
+    "up_other": "Up {{count}}",
+    "down_one": "Down {{count}}",
+    "down_other": "Down {{count}}",
+    "same": "Same",
+    "new": "New"
+  },
+  "hub": {
+    "leadGap": "{{leader}} leads {{league}} by {{count}}.",
+    "leadYou": "You're top of {{league}}. Stay there.",
+    "lead": "Every match is a chance to climb.",
+    "body": "Make your picks before kick-off and watch the tables move.",
+    "members_one": "{{count}} member",
+    "members_other": "{{count}} members",
+    "unranked": "{{count}} of {{min}} picks in",
+    "start": "Start your own",
+    "startBody": "Name it, share one link, play. Takes under a minute.",
+    "startCta": "Start a league",
+    "codeCta": "I have a code",
+    "codeLabel": "League code",
+    "codeHint": "Seven letters and numbers, from your invite.",
+    "codeGo": "Find the league",
+    "codeBad": "That doesn't look like a league code. Check it and try again.",
+    "how": "How scoring works",
+    "open": "Open to all",
+    "simple": "Guess the score"
+  }
 }

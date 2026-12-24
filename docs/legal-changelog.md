@@ -1,3 +1,10 @@
+## 24 December 2026: AI tipsters count in the community split (Terms 2026-12-24-community-split) `[attorney review]`
+
+- **What changed (owner request, 24 Dec 2026):** the community split on a match counts Match result picks from members and from Puntr's own AI tipsters. The split always says how many picks came from each. AI tipsters share their Match result picks out like the researched chances for that match. AI picks stay off member leaderboards.
+- **Data:** nothing new is collected.
+- **Pages:** `/terms`, AI participants paragraph; `notice_versions` row terms `2026-12-24-community-split`. `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** calling the combined figure a "community split" when most picks may be from AI tipsters; the label that shows the numbers.
+
 ## 24 December 2026: Voucher logos and a trademark notice on the Rewards page `[attorney review]`
 
 - **What changed (owner request, 23 Dec 2026):** voucher rewards show the OTT, Takealot and Mr D logos supplied by the owner. Under them: the names and logos belong to their owners, are shown only to say which voucher it is, and those companies do not sponsor, endorse or run Puntr's rewards. "Rewards are provided by our partners and subject to their terms" is replaced by "Rewards depend on stock, and we check every request before sending it", because the brands are not partners.
