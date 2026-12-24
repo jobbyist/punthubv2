@@ -61,25 +61,27 @@ function HowPage() {
             {t("how.points")}
           </h2>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm sm:text-[15px]">
+            <table className="w-full text-[15px]">
               <thead>
-                <tr className="text-left text-xs text-muted-foreground">
-                  <th scope="col" className="py-2" />
-                  {ARENA_POSITIONS.map((p) => (
-                    <th key={p} scope="col" className="px-1 py-2 text-right">
-                      {t(`position.${p}`)}
+                <tr className="text-right text-xs text-muted-foreground">
+                  <th scope="col" className="py-2 text-left">
+                    {t("builder.positions")}
+                  </th>
+                  {(["goal", "clean_sheet"] as const).map((k) => (
+                    <th key={k} scope="col" className="py-2 pl-3">
+                      {t(`how.score.${k}`)}
                     </th>
                   ))}
                 </tr>
               </thead>
               <tbody>
-                {(["goal", "clean_sheet"] as const).map((k) => (
-                  <tr key={k} className="border-t border-border">
-                    <th scope="row" className="py-3 text-left font-semibold">
-                      {t(`how.score.${k}`)}
+                {ARENA_POSITIONS.map((p) => (
+                  <tr key={p} className="border-t border-border">
+                    <th scope="row" className="py-2.5 text-left font-semibold">
+                      {t(`position.${p}`)}
                     </th>
-                    {ARENA_POSITIONS.map((p) => (
-                      <td key={p} className="px-1 py-2 text-right font-display font-black tnum">
+                    {(["goal", "clean_sheet"] as const).map((k) => (
+                      <td key={k} className="py-2.5 pl-3 text-right font-display font-black tnum">
                         {SCORING[k][p] ? plus(SCORING[k][p]) : "0"}
                       </td>
                     ))}

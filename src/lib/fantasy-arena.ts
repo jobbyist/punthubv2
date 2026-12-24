@@ -119,6 +119,8 @@ export async function readArena<T extends { needs_engine: boolean }>(
     await runArenaEngine();
     state = await arenaRpc<T>(fn, args);
   }
+  // Still waiting after four tries: say the page did not load rather than show a round without its scores.
+  if (state.needs_engine) throw new Error("The Arena match engine did not finish.");
   return state;
 }
 
