@@ -1251,3 +1251,8 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 | Betting Slip Converter renamed Betslip Converter everywhere | Done | English and Afrikaans copy, search, tools, tour, menus |
 | Logos and landing pages | Done | `/betslip-builder` and `/betslip-converter`, own logo and own motion graphic each, in the sitemap, menu and search |
 | Betslip Builder upgrade | Done | Odds on every pick, day and league filters, combined odds and chance, slip kept on the device, save privately or lock as picks, new PUNT AI read layout |
+
+### 24 December 2026: New look, rewards and account (Platform Updates "New look: rewards with brand logos, account, guest and member views")
+
+- [x] Rewards: points and the way to the next reward up top, one ticket per brand (OTT, Takealot, Mr D logos) with its values as buttons, trademark notice, "Get there faster", own guest view.
+- [x] Account: last ten calls, points history, then settings as a list. Each group opens its own view (`/account?section=...`); older links such as `/account#identity` open the right one.
