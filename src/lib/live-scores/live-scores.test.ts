@@ -349,11 +349,17 @@ describe("one shared disclaimer on every surface", () => {
     for (const f of [
       "components/match/live-match-card.tsx",
       "components/match/analytics-drawer.tsx",
-      "routes/match.$fixtureId.tsx",
       "routes/fixtures.tsx",
     ]) {
       expect(src(f)).toMatch(/<KickoffPill[^>]*fixtureId=/);
     }
+    // Cards and the match room draw the score large; the "live, unofficial" label sits next to it.
+    for (const f of [
+      "components/match/live-match-card.tsx",
+      "components/match/match-scoreboard.tsx",
+    ])
+      expect(src(f)).toContain("<LiveScoreLabel");
+    expect(src("routes/match.$fixtureId.tsx")).toContain("<MatchScoreboard");
     expect(src("components/pick-card.tsx")).toContain("<LivePickLine");
     expect(src("routes/index.tsx")).toContain("<LiveNowStrip");
     expect(src("routes/live-scores.tsx")).toContain("<LiveScoreLabel");
@@ -369,10 +375,9 @@ describe("one shared disclaimer on every surface", () => {
     expect(code).not.toMatch(/\b(won|lost)\b/i);
     expect(code).not.toMatch(/predictions|settle/i);
   });
-  it("the only pick read is the member's own ungraded fixture ids, kept out of the display code", () => {
-    const code = src("lib/live-scores/my-picks.ts").replace(/\/\*[\s\S]*?\*\//g, "");
-    expect(code).toContain('.select("fixture_id")');
-    expect(code).toContain('.is("result", null)');
+  it("the only picks read are the member's own, never written, and kept out of the live-score code", () => {
+    const code = src("lib/match/my-picks.ts").replace(/\/\*[\s\S]*?\*\//g, "");
+    expect(code).toContain('.eq("user_id", userId)');
     expect(code).not.toMatch(/\.(insert|update|upsert|delete)\(/);
   });
 });

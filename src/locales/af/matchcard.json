@@ -28,7 +28,7 @@
     "title": "Wedstrydintelligensie",
     "description": "Vorm, doele en gemeenskapskeuses vir {{home}} teen {{away}}.",
     "kickoff": "Afskop",
-    "formTitle": "Vorm (laaste 5)",
+    "formTitle": "Laaste vyf wedstryde",
     "goalsTitle": "Doele per wedstryd (laaste 5)",
     "scored": "Gedruk",
     "conceded": "Deurgelaat",
@@ -37,18 +37,42 @@
     "h2hNone": "Nog geen vorige ontmoetings op Puntr aangeteken nie.",
     "crowdTitle": "Gemeenskapskeuses",
     "crowdNone": "Nog geen keuses nie. Wees die eerste.",
-    "modelTitle": "Puntr-model",
-    "openRoom": "Maak wedstrydkamer oop",
+    "modelTitle": "Die syfers daaragter",
+    "openRoom": "Maak die wedstrydkamer oop",
     "makePick": "Maak jou keuse",
     "loading": "Laai wedstrydintelligensie…",
     "error": "Kon dit nie nou laai nie. Probeer weer oor ’n oomblik.",
     "source": "Uit eindtellings wat Puntr aangeteken het. Geen verwagte doele (xG) of derdeparty-statistieke word gewys nie.",
     "home": "T",
-    "away": "W"
+    "away": "W",
+    "toLock": "om jou keuse te sluit",
+    "goalsLine": "{{gf}} aangeteken, {{ga}} afgestaan per wedstryd"
   },
   "filter": {
     "label": "Filtreer wedstryde",
     "all": "Alles",
     "today": "Vandag"
+  },
+  "versus": "v",
+  "card": {
+    "who": "Wie wen, {{home}} of {{away}}?",
+    "more": "Meer maniere om te kies",
+    "facts": "Vorm en feite",
+    "called": "Jy het {{pick}} teen {{odds}} gekies",
+    "voidWhy": "Dit tel nie vir of teen jou rekord nie.",
+    "state": {
+      "in": "Jou keuse is in",
+      "winning": "Jou keuse is voor",
+      "behind": "Jou keuse is agter",
+      "won": "Jy was reg",
+      "lost": "Nie hierdie keer nie",
+      "void": "Jou keuse is ongeldig"
+    }
+  },
+  "reach": {
+    "title_one": "Een keuse, een liga",
+    "title_other": "Een keuse, {{count}} ligas",
+    "members_one": "{{count}} lid",
+    "members_other": "{{count}} lede"
   }
 }
