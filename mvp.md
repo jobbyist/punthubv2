@@ -1267,8 +1267,8 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] Top-up sheets where credits run out, "Your plan" in the Wallet, Pricing with a calculator, prices before every tap, the waiting question kept through checkout.
 - [x] New chat look with a headline on each answer and "Go deeper on this match".
 - [x] AI budget grows with sales; free extras pause first. Admin > PUNT AI shows what every feature earns and costs.
-- [ ] Check past meetings on live matches after deploy; drop the old `pro_cap` and 9-argument `claim_slip_analysis` functions.
-- [ ] PUNT AI feature guide 1.4.0, filed in Admin > Internal documents by the server.
+- [x] Past meetings checked on six live matches: five returned two to five confirmed meetings, one found nothing (and would charge nothing). Old functions dropped (`20261224140000`).
+- [x] PUNT AI feature guide 1.4.0 filed in Admin > Internal documents by the server (`internal_guides`, `/api/cron/file-guides`).
 - [ ] Release pop-up, email and Newsroom article: drafts for the owner's approval first.
 
 ### 24 December 2026: Mini-Leagues in the new look, and the community split counts AI tipsters (Platform Updates "New look: Mini-Leagues, league table and weekly email")
@@ -1276,7 +1276,7 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] League table with "What if": tap an ending and the table re-sorts. Other members' calls count only after kick-off.
 - [x] Community split counts members and Puntr's AI tipsters and says how many came from each. AI tipsters share Match result picks out like the researched chances, five a match first.
 - [x] Project rules added: AI features pay for themselves, designs before building, PUNT AI guide with every version.
-- [ ] Weekly league email: design approved, template and screenshot still to do.
+- [ ] Weekly league email: template built (`src/lib/email/league-weekly.ts`) and screenshot shown to the owner. Sending, the opt-out setting and legal copy follow his approval.
 
 ### 24 December 2026: New look, match cards, drawer and match room (Platform Updates "New look: match drawer, match cards, match room, PUNT AI")
 
