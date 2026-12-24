@@ -10,6 +10,7 @@ import { createCacheStore } from "@/lib/parallel/cache.server";
 import { withSearchCache } from "@/lib/parallel/cached";
 import {
   confirmMeetings,
+  isRecordSite,
   MIN_MEETINGS,
   pairKey,
   readMeetings,
@@ -25,7 +26,9 @@ const DAY = 86_400_000;
 const REFRESH_DAYS = 45;
 /** An empty answer is tried again sooner: a new page may have appeared. */
 const EMPTY_DAYS = 7;
-const MAX_PAGES = 16;
+const MAX_PAGES = 14;
+/** The reading model refuses very long requests. */
+const MAX_TEXT = 36_000;
 
 export type TeamMeetings = {
   pair: string;
@@ -100,7 +103,7 @@ export async function researchMeetings(
   const pages = new Map<string, MeetingPage>();
   const look = async (objective: string, queries: string[]) => {
     for (const hit of await search.search({ objective, queries, maxResults: 20 })) {
-      if (pages.has(hit.url) || !isVerifiedSource(hit.url)) continue;
+      if (pages.has(hit.url) || !(isRecordSite(hit.url) || isVerifiedSource(hit.url))) continue;
       const text = cleanText(hit.excerpt, 4_000);
       if (text)
         pages.set(hit.url, { url: hit.url, title: hit.title, domain: domainOf(hit.url), text });
@@ -125,7 +128,13 @@ export async function researchMeetings(
       [`${away} v ${home} full-time score date`, `${home} results ${away} ESPN BBC FBref`],
     ),
   ]);
-  const found = await read([...pages.values()].slice(0, MAX_PAGES));
+  // Results archives list many meetings at once, so they are read first.
+  let used = 0;
+  const chosen = [...pages.values()]
+    .sort((a, b) => Number(isRecordSite(b.url)) - Number(isRecordSite(a.url)))
+    .slice(0, MAX_PAGES)
+    .filter((p) => (used += p.text.length) <= MAX_TEXT);
+  const found = await read(chosen);
 
   async function read(list: MeetingPage[]) {
     if (list.length < 2) return { meetings: [], sources: [] };

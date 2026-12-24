@@ -29,7 +29,50 @@ export function pairKey(a: string, b: string): string {
   return x < y ? `${x}|${y}` : `${y}|${x}`;
 }
 
-const MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
+/** English, French, Dutch, Spanish, Portuguese, Italian and German month names, by how they start. */
+const MONTHS = [
+  "jan|ene|gen",
+  "feb|f[ée]v",
+  "mar|maa|m[äa]r",
+  "apr|avr|abr",
+  "may|mai|mei|mag",
+  "jun|juin|giu",
+  "jul|juil|lug",
+  "aug|ao[uû]t|ago",
+  "sep|set",
+  "oct|okt|ott|out",
+  "nov",
+  "dec|d[ée]c|dez|dic",
+];
+
+/**
+ * Results archives that are not on PUNT AI's list for chat answers. They are used here only because a score still has
+ * to match a second publisher.
+ */
+const RECORD_SITES = [
+  "11v11.com",
+  "footballwebpages.co.uk",
+  "aiscore.com",
+  "matchendirect.fr",
+  "foot-direct.com",
+  "sportsmole.co.uk",
+  "rtbf.be",
+  "walfoot.be",
+  "lesoir.be",
+  "proleague.be",
+  "eredivisie.nl",
+  "nos.nl",
+  "rsssf.org",
+];
+export function isRecordSite(url: string): boolean {
+  try {
+    const { protocol, hostname, pathname } = new URL(url);
+    if (protocol !== "https:" || /(betting|odds|tips|casino|prono)/i.test(pathname)) return false;
+    return RECORD_SITES.some((d) => hostname === d || hostname.endsWith(`.${d}`));
+  } catch {
+    return false;
+  }
+}
 
 /** Where `text` prints this date, in the ways football sites write one. */
 export function datePositions(text: string, date: string): number[] {
@@ -37,16 +80,16 @@ export function datePositions(text: string, date: string): number[] {
   const day = `0?${Number(d)}`;
   const month = `0?${Number(m)}`;
   const year = `(?:${y}|${y.slice(2)})`;
-  const name = `${MONTHS[Number(m) - 1]}[a-z]*\\.?`;
+  const name = `(?:${MONTHS[Number(m) - 1]})\\p{L}*\\.?`;
   const patterns = [
     `${y}[-/.]${month}[-/.]${day}`,
     `${day}[-/.]${month}[-/.]${year}`,
     `${month}/${day}/${year}`,
-    `${day}(?:st|nd|rd|th)?\\s+(?:of\\s+)?${name},?\\s+'?${year}`,
+    `${day}(?:st|nd|rd|th)?\\s+(?:(?:of|de)\\s+)?${name},?\\s+(?:de\\s+)?'?${year}`,
     `${name}\\s+${day}(?:st|nd|rd|th)?,?\\s+'?${year}`,
   ];
   return patterns.flatMap((p) =>
-    [...text.matchAll(new RegExp(`(?<!\\d)${p}(?!\\d)`, "gi"))].map((hit) => hit.index),
+    [...text.matchAll(new RegExp(`(?<!\\d)${p}(?!\\d)`, "giu"))].map((hit) => hit.index),
   );
 }
 
