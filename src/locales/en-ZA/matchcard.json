@@ -85,7 +85,7 @@
     "join": "Join free to look it up",
     "busy": "Checking the record books…",
     "rule": "Every score needs two sources that agree.",
-    "nothing": "PUNT AI looked, but found no score that two sources agree on. Nothing was charged.",
+    "nothing": "PUNT AI looked, but couldn't confirm enough past scores with two sources. Nothing was charged.",
     "lead": {
       "home": "{{home}} have the edge lately.",
       "away": "{{away}} have the edge lately.",

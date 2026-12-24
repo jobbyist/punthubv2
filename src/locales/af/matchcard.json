@@ -85,7 +85,7 @@
     "join": "Sluit gratis aan om dit te soek",
     "busy": "Besig om die rekordboeke na te gaan…",
     "rule": "Elke telling het twee bronne nodig wat saamstem.",
-    "nothing": "PUNT AI het gesoek, maar geen telling gevind waaroor twee bronne saamstem nie. Niks is gehef nie.",
+    "nothing": "PUNT AI het gesoek, maar kon nie genoeg vorige tellings met twee bronne bevestig nie. Niks is gehef nie.",
     "lead": {
       "home": "{{home}} het onlangs die voordeel.",
       "away": "{{away}} het onlangs die voordeel.",
