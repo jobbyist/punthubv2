@@ -1257,3 +1257,11 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 
 - [x] Rewards: points and the way to the next reward up top, one ticket per brand (OTT, Takealot, Mr D logos) with its values as buttons, trademark notice, "Get there faster", own guest view.
 - [x] Account: last ten calls, points history, then settings as a list. Each group opens its own view (`/account?section=...`); older links such as `/account#identity` open the right one.
+
+### 24 December 2026: New look, match cards, drawer and match room (Platform Updates "New look: match drawer, match cards, match room, PUNT AI")
+
+- [x] Match cards in every state: odds to tap, live score with how your pick stands, right, wrong or void. A guest's tap is kept for sign-up.
+- [x] Match drawer: bottom sheet on phones, side panel on desktop. Pick first, then which leagues it counts in, PUNT AI, form, head to head, how members picked.
+- [x] Match room: scoreboard with countdown or live score, "What happened" (goals, `live_score_goals`, filled by a trigger from the live scores).
+- [x] Live Scores: "your matches" grouping fixed (it asked for a column that does not exist, so it was always empty).
+- [ ] Room chat: not built. It needs moderation and reporting first; the forum covers discussion for now.

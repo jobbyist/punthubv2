@@ -65,12 +65,12 @@ export function MatchWriteupCard({ fixtureId }: { fixtureId: string }) {
   const short = data.plan === "credits" && data.balance < data.cost;
 
   return (
-    <section className="border-2 border-ink">
-      <h2 className="flex items-center gap-2 rounded-t-lg border-b-4 border-primary bg-ink p-3 text-sm text-ink-foreground">
+    <section className="rounded-2xl bg-card">
+      <h2 className="flex items-center gap-2 px-5 pt-5 text-lg font-extrabold">
         <FileText className="size-4 text-primary" aria-hidden="true" />
         {t("writeup.title")}
       </h2>
-      <div className="space-y-3 p-4 text-sm">
+      <div className="space-y-3 p-5 pt-3 text-sm">
         {data.writeup ? (
           <>
             <p className="tnum text-xs text-muted-foreground">
@@ -80,7 +80,7 @@ export function MatchWriteupCard({ fixtureId }: { fixtureId: string }) {
             </p>
             <PuntAiText text={data.writeup.answer} limit={Number.MAX_SAFE_INTEGER} />
             <PuntAiSources sources={data.writeup.sources} numbered />
-            <p className="text-[11px] text-muted-foreground">{t("writeup.note")}</p>
+            <p className="text-xs text-muted-foreground">{t("writeup.note")}</p>
           </>
         ) : (
           <>
@@ -110,7 +110,7 @@ export function MatchWriteupCard({ fixtureId }: { fixtureId: string }) {
             {problem}
           </p>
         )}
-        <p className="text-[11px] text-muted-foreground">{t("writeup.safety")}</p>
+        <p className="text-xs text-muted-foreground">{t("writeup.safety")}</p>
       </div>
     </section>
   );
