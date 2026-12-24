@@ -110,6 +110,7 @@ import { Route as ApiCronChainHeadRouteImport } from './routes/api.cron.chain-he
 import { Route as ApiCronContentDailyRouteImport } from './routes/api.cron.content-daily'
 import { Route as ApiCronEmailAutomationsRouteImport } from './routes/api.cron.email-automations'
 import { Route as ApiCronEmailOutboxRouteImport } from './routes/api.cron.email-outbox'
+import { Route as ApiCronFileGuidesRouteImport } from './routes/api.cron.file-guides'
 import { Route as ApiCronFoundingWelcomeRouteImport } from './routes/api.cron.founding-welcome'
 import { Route as ApiCronIdentityRetentionRouteImport } from './routes/api.cron.identity-retention'
 import { Route as ApiCronLeagueLogosRouteImport } from './routes/api.cron.league-logos'
@@ -664,6 +665,11 @@ const ApiCronEmailOutboxRoute = ApiCronEmailOutboxRouteImport.update({
   path: '/api/cron/email-outbox',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCronFileGuidesRoute = ApiCronFileGuidesRouteImport.update({
+  id: '/api/cron/file-guides',
+  path: '/api/cron/file-guides',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCronFoundingWelcomeRoute = ApiCronFoundingWelcomeRouteImport.update({
   id: '/api/cron/founding-welcome',
   path: '/api/cron/founding-welcome',
@@ -1004,6 +1010,7 @@ export interface FileRoutesByFullPath {
   '/api/cron/content-daily': typeof ApiCronContentDailyRoute
   '/api/cron/email-automations': typeof ApiCronEmailAutomationsRoute
   '/api/cron/email-outbox': typeof ApiCronEmailOutboxRoute
+  '/api/cron/file-guides': typeof ApiCronFileGuidesRoute
   '/api/cron/founding-welcome': typeof ApiCronFoundingWelcomeRoute
   '/api/cron/identity-retention': typeof ApiCronIdentityRetentionRoute
   '/api/cron/league-logos': typeof ApiCronLeagueLogosRoute
@@ -1151,6 +1158,7 @@ export interface FileRoutesByTo {
   '/api/cron/content-daily': typeof ApiCronContentDailyRoute
   '/api/cron/email-automations': typeof ApiCronEmailAutomationsRoute
   '/api/cron/email-outbox': typeof ApiCronEmailOutboxRoute
+  '/api/cron/file-guides': typeof ApiCronFileGuidesRoute
   '/api/cron/founding-welcome': typeof ApiCronFoundingWelcomeRoute
   '/api/cron/identity-retention': typeof ApiCronIdentityRetentionRoute
   '/api/cron/league-logos': typeof ApiCronLeagueLogosRoute
@@ -1300,6 +1308,7 @@ export interface FileRoutesById {
   '/api/cron/content-daily': typeof ApiCronContentDailyRoute
   '/api/cron/email-automations': typeof ApiCronEmailAutomationsRoute
   '/api/cron/email-outbox': typeof ApiCronEmailOutboxRoute
+  '/api/cron/file-guides': typeof ApiCronFileGuidesRoute
   '/api/cron/founding-welcome': typeof ApiCronFoundingWelcomeRoute
   '/api/cron/identity-retention': typeof ApiCronIdentityRetentionRoute
   '/api/cron/league-logos': typeof ApiCronLeagueLogosRoute
@@ -1450,6 +1459,7 @@ export interface FileRouteTypes {
     | '/api/cron/content-daily'
     | '/api/cron/email-automations'
     | '/api/cron/email-outbox'
+    | '/api/cron/file-guides'
     | '/api/cron/founding-welcome'
     | '/api/cron/identity-retention'
     | '/api/cron/league-logos'
@@ -1597,6 +1607,7 @@ export interface FileRouteTypes {
     | '/api/cron/content-daily'
     | '/api/cron/email-automations'
     | '/api/cron/email-outbox'
+    | '/api/cron/file-guides'
     | '/api/cron/founding-welcome'
     | '/api/cron/identity-retention'
     | '/api/cron/league-logos'
@@ -1745,6 +1756,7 @@ export interface FileRouteTypes {
     | '/api/cron/content-daily'
     | '/api/cron/email-automations'
     | '/api/cron/email-outbox'
+    | '/api/cron/file-guides'
     | '/api/cron/founding-welcome'
     | '/api/cron/identity-retention'
     | '/api/cron/league-logos'
@@ -1893,6 +1905,7 @@ export interface RootRouteChildren {
   ApiCronContentDailyRoute: typeof ApiCronContentDailyRoute
   ApiCronEmailAutomationsRoute: typeof ApiCronEmailAutomationsRoute
   ApiCronEmailOutboxRoute: typeof ApiCronEmailOutboxRoute
+  ApiCronFileGuidesRoute: typeof ApiCronFileGuidesRoute
   ApiCronFoundingWelcomeRoute: typeof ApiCronFoundingWelcomeRoute
   ApiCronIdentityRetentionRoute: typeof ApiCronIdentityRetentionRoute
   ApiCronLeagueLogosRoute: typeof ApiCronLeagueLogosRoute
@@ -2640,6 +2653,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCronEmailOutboxRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/cron/file-guides': {
+      id: '/api/cron/file-guides'
+      path: '/api/cron/file-guides'
+      fullPath: '/api/cron/file-guides'
+      preLoaderRoute: typeof ApiCronFileGuidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/cron/founding-welcome': {
       id: '/api/cron/founding-welcome'
       path: '/api/cron/founding-welcome'
@@ -3098,6 +3118,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCronContentDailyRoute: ApiCronContentDailyRoute,
   ApiCronEmailAutomationsRoute: ApiCronEmailAutomationsRoute,
   ApiCronEmailOutboxRoute: ApiCronEmailOutboxRoute,
+  ApiCronFileGuidesRoute: ApiCronFileGuidesRoute,
   ApiCronFoundingWelcomeRoute: ApiCronFoundingWelcomeRoute,
   ApiCronIdentityRetentionRoute: ApiCronIdentityRetentionRoute,
   ApiCronLeagueLogosRoute: ApiCronLeagueLogosRoute,
