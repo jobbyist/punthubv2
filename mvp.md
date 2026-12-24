@@ -74,6 +74,8 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [x] Part 2: 6 clubs, 66 players, build your five, captain, daily round at 19:00, hourly Arena Sprints, live matches and points, season table, how to play, feedback button. Migration `20261224020000_fantasy_arena_game.sql` applied. No scheduled job: rounds move forward when somebody opens the Arena.
 - [x] Part 3: Fantasy Arena in private Mini-Leagues (captain switches it on), head to head every round and a table; Kasi Knockout Cup at 20:00 (eight squads, three rounds). Migration `20261224030000_fantasy_arena_leagues_cup_badges.sql` applied.
 - [x] Part 4: 12 badges from the owner's sheet (11 can be earned now).
+- [x] Follow-up: nobody can join after kick-off (`20261224050000_fantasy_arena_kickoff_clock.sql`, applied), an error instead of a round without scores if the match engine fails, and a scoring table that fits small phones.
+- [ ] First run of the match engine on the live site with a signed-in admin.
 - [ ] Later: rugby and basketball, admin tools for corrections, portraits for the other 60 players.
 - [ ] Opens to everyone only after 250 weekly active predictors (owner, 23 Dec 2026). No announcement until then.
 
