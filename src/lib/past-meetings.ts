@@ -16,6 +16,8 @@ export type MeetingSource = { title: string; url: string; domain: string };
 export type MeetingPage = MeetingSource & { text: string };
 
 export const MAX_MEETINGS = 5;
+/** Fewer than this is not sold. */
+export const MIN_MEETINGS = 2;
 /** How close to its date a score must be printed, in characters. */
 const NEAR = 260;
 
@@ -53,8 +55,14 @@ export function pageConfirms(text: string, m: PastMeeting): boolean {
   const { homeScore: h, awayScore: a } = m;
   const sep = "\\s*(?:-|–|:)\\s*";
   const score = new RegExp(`(?<![\\d:-])(?:${h}${sep}${a}|${a}${sep}${h})(?![\\d:-])`);
-  return datePositions(text, m.date).some((at) =>
-    score.test(text.slice(Math.max(0, at - NEAR), at + NEAR)),
+  // Sites in other time zones print a late kick-off a day either side.
+  const days = [0, -1, 1].map((d) =>
+    new Date(Date.parse(m.date) + d * 86_400_000).toISOString().slice(0, 10),
+  );
+  return days.some((day) =>
+    datePositions(text, day).some((at) =>
+      score.test(text.slice(Math.max(0, at - NEAR), at + NEAR)),
+    ),
   );
 }
 

@@ -53,6 +53,8 @@ describe("past meetings", () => {
     expect(pageConfirms("9 March 2025 Spurs 2-2 Bournemouth", game)).toBe(false);
     expect(pageConfirms(`9 March 2025 ${"x".repeat(400)} 2-1`, game)).toBe(false);
     expect(pageConfirms("9 March 2025 kick-off 12-1", game)).toBe(false);
+    expect(pageConfirms("10 March 2025 Spurs 2-1 Bournemouth", game)).toBe(true);
+    expect(pageConfirms("12 March 2025 Spurs 2-1 Bournemouth", game)).toBe(false);
   });
 
   it("shows nothing that only one site prints", () => {
