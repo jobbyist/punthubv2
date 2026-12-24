@@ -6,6 +6,7 @@ import {
   pageConfirms,
   pairKey,
   readMeetings,
+  scorePassages,
   tally,
   type MeetingPage,
   type PastMeeting,
@@ -90,6 +91,16 @@ describe("past meetings", () => {
     expect(read({ date: "2025-02-31" })).toEqual([]);
     expect(read({ homeScore: 2.5 })).toEqual([]);
     expect(readMeetings("not json", "a", "b", "2026-12-24")).toEqual([]);
+  });
+
+  it("sends only passages with a score beside a team", () => {
+    const filler = "Nothing to see here. ".repeat(60);
+    const text = `${filler}9 March 2025 Spurs 2-1 Bournemouth ${filler}Arsenal 3-0 Leeds ${filler}`;
+    const part = scorePassages(text, "Spurs", "Bournemouth", 1_800);
+    expect(part).toContain("9 March 2025 Spurs 2-1 Bournemouth");
+    expect(part).not.toContain("Arsenal");
+    expect(part.length).toBeLessThan(400);
+    expect(scorePassages(filler, "Spurs", "Bournemouth", 1_800)).toBe("");
   });
 
   it("counts wins for today's home team wherever the game was", () => {

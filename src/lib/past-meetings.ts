@@ -109,6 +109,47 @@ export function pageConfirms(text: string, m: PastMeeting): boolean {
   );
 }
 
+/**
+ * Only the passages worth reading: a score with one of the two teams beside it, preferring passages that name both.
+ * Keeps the request short; the full page is still used when a score is checked.
+ */
+export function scorePassages(text: string, home: string, away: string, max: number): string {
+  const words = (team: string) =>
+    norm(team)
+      .split(/[^\p{L}\d]+/u)
+      .filter((w) => w.length > 3 && !["city", "united", "club", "town", "sporting"].includes(w));
+  const [h, a] = [words(home), words(away)];
+  const has = (part: string, list: string[]) => list.some((w) => part.includes(w));
+  const spans: { from: number; to: number; both: boolean }[] = [];
+  for (const hit of text.matchAll(/(?<![\d:/.-])\d{1,2}\s*[-–:]\s*\d{1,2}(?![\d:/.-])/g)) {
+    const from = Math.max(0, hit.index - 140);
+    const to = Math.min(text.length, hit.index + 140);
+    const part = text.slice(from, to).toLowerCase();
+    const [x, y] = [has(part, h), has(part, a)];
+    if (x || y) spans.push({ from, to, both: x && y });
+  }
+  const picked: typeof spans = [];
+  let size = 0;
+  for (const span of [...spans].sort((p, q) => Number(q.both) - Number(p.both))) {
+    const last = picked.find((k) => span.from <= k.to && span.to >= k.from);
+    if (last) {
+      size += Math.max(0, last.from - span.from) + Math.max(0, span.to - last.to);
+      last.from = Math.min(last.from, span.from);
+      last.to = Math.max(last.to, span.to);
+    } else {
+      if (size + 280 > max) continue;
+      picked.push({ ...span });
+      size += span.to - span.from;
+    }
+    if (size >= max) break;
+  }
+  return picked
+    .sort((p, q) => p.from - q.from)
+    .map((k) => text.slice(k.from, k.to).trim())
+    .join(" ... ")
+    .slice(0, max);
+}
+
 /** Reads the model's reply into meetings between exactly these two teams, before today. */
 export function readMeetings(raw: string, home: string, away: string, today: string) {
   let list: unknown;
