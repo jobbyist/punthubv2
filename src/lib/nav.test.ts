@@ -44,6 +44,11 @@ describe("site navigation", () => {
     ];
     expect(new Set(to).size).toBe(to.length);
   });
+  it("shows Fantasy Arena beside Leaderboards in the desktop row at every desktop width", () => {
+    const at = HEADER_LINKS.findIndex((l) => l.key === "fantasyArena");
+    expect(HEADER_LINKS[at + 1]?.key).toBe("leaderboards");
+    expect(HEADER_LINKS.slice(at, at + 2).some((l) => "roomy" in l)).toBe(false);
+  });
   // Owner, 26 Dec 2026: Fantasy Arena takes the Leaderboards tile's place, and Leaderboards stays in the menu.
   it("gives Fantasy Arena the third tile and keeps Leaderboards below it", () => {
     const tiles: string[] = MENU_TILES.map((i) => i.key);

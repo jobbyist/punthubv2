@@ -34,7 +34,7 @@ import { usePoints } from "@/hooks/use-points";
 import { useAsync } from "@/hooks/use-async";
 import { useEffect, useState } from "react";
 import { points as formatPoints } from "@/lib/format";
-import { HEADER_LINKS } from "@/lib/nav";
+import { ARENA_NAV, HEADER_LINKS } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 import { fetchLiveFixtures } from "@/lib/fixtures";
 import {
@@ -106,14 +106,14 @@ export function SiteHeader() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-2 px-4 sm:px-6 lg:h-20">
-        <Logo />
+        <Logo className="shrink-0" />
 
         <nav aria-label={t("header.desktopNavigation")} className="hidden lg:block">
           <ul className="flex items-center gap-1 rounded-full bg-muted/70 p-1">
-            {HEADER_LINKS.map(({ key, to }) => {
+            {HEADER_LINKS.map(({ key, to, ...link }) => {
               const active = isActive(path, to);
               return (
-                <li key={key} className="relative">
+                <li key={key} className={cn("relative", "roomy" in link && "hidden xl:block")}>
                   {active && (
                     <motion.span
                       aria-hidden="true"
@@ -123,10 +123,10 @@ export function SiteHeader() {
                     />
                   )}
                   <Link
-                    to={to}
+                    to={key === "fantasyArena" && isSignedIn ? ARENA_NAV.member : to}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "relative inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full px-4 text-[15px] font-semibold transition-colors",
+                      "relative inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full px-3 text-[15px] font-semibold transition-colors xl:max-[1339px]:px-2.5",
                       active ? "text-background" : "text-foreground hover:text-primary",
                     )}
                   >
@@ -150,12 +150,12 @@ export function SiteHeader() {
         <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-2">
           <SearchTrigger />
           <SiteSearch />
-          <PuntAiLink className="hidden h-11 shrink-0 items-center gap-2 rounded-full bg-card px-4 text-sm font-bold transition-colors hover:bg-muted sm:inline-flex [&>svg]:size-5" />
+          <PuntAiLink className="hidden h-11 shrink-0 items-center gap-2 rounded-full bg-card px-4 text-sm font-bold transition-colors hover:bg-muted sm:inline-flex lg:max-[1339px]:gap-0 lg:max-[1339px]:px-3 lg:max-[1339px]:text-[0px] [&>svg]:size-5" />
           {isSignedIn && pp.enabled && pp.balance !== null && (
             <Link
               to="/rewards"
               aria-label={`${t("header.balance")}: ${formatPoints(pp.balance)}`}
-              className="hidden h-11 items-center gap-1.5 rounded-full bg-mint px-4 text-sm font-extrabold text-mint-ink tnum md:inline-flex"
+              className="hidden h-11 items-center gap-1.5 rounded-full bg-mint px-4 text-sm font-extrabold text-mint-ink tnum md:inline-flex lg:max-xl:hidden"
             >
               <Star className="size-4 fill-current" aria-hidden />
               {formatPoints(pp.balance)}
@@ -171,9 +171,6 @@ export function SiteHeader() {
                   className="flex items-center gap-1.5 h-11 rounded-full bg-card p-1 pr-2.5 text-sm font-semibold transition-colors hover:bg-muted max-sm:pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <UserAvatar username={profile.username} url={profile.avatar_url} />
-                  <span className="hidden max-w-[8rem] truncate 2xl:inline">
-                    {profile.username}
-                  </span>
                   <ChevronDown className="hidden size-4 text-muted-foreground sm:block" />
                 </button>
               </DropdownMenuTrigger>

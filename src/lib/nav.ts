@@ -6,19 +6,21 @@ import { CalendarDays, Gift, ListOrdered, Medal, Trophy, type LucideIcon } from 
  */
 export type NavLink = { key: string; to: string };
 
-export const HEADER_LINKS = [
-  { key: "matchday", to: "/discover" },
-  { key: "leagues", to: "/leagues" },
-  { key: "leaderboards", to: "/leaderboards" },
-  { key: "rewards", to: "/rewards" },
-  { key: "newsroom", to: "/newsroom" },
-] as const satisfies readonly NavLink[];
-
 /**
  * Fantasy Arena's two addresses. A member goes straight to where they play (that address shows the public page, or the
  * break message, to anyone who can't play yet). A visitor gets the public page.
  */
 export const ARENA_NAV = { visitor: "/fantasy-arena", member: "/fantasy-arena/play" } as const;
+
+/** The desktop header row. `roomy` links need a window of 1280px; below that they are in the menu only. */
+export const HEADER_LINKS = [
+  { key: "matchday", to: "/discover" },
+  { key: "leagues", to: "/leagues" },
+  { key: "fantasyArena", to: ARENA_NAV.visitor },
+  { key: "leaderboards", to: "/leaderboards" },
+  { key: "rewards", to: "/rewards", roomy: true },
+  { key: "newsroom", to: "/newsroom", roomy: true },
+] as const satisfies readonly (NavLink & { roomy?: boolean })[];
 
 /** The big tiles at the top of the menu, two to a row. A `wide` tile takes a row of its own. */
 export const MENU_TILES = [
