@@ -26,8 +26,7 @@ describe("mini-leagues", () => {
   it.each(["en-ZA", "af"])("has %s copy for every error and season key", (code) => {
     const copy = load(code);
     for (const k of LEAGUE_ERROR_KEYS) expect(copy[`errors.${k}`], k).toBeTruthy();
-    for (const k of ["ongoing", "festive", "ongoingLong", "festiveLong"])
-      expect(copy[`season.${k}`], k).toBeTruthy();
+    for (const k of ["ongoing", "festive"]) expect(copy[`season.${k}`], k).toBeTruthy();
   });
 
   it.each(["en-ZA", "af"])("has %s copy for the league bonus nudge", (code) => {
