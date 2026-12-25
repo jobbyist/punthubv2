@@ -81,11 +81,13 @@ describe("Puntr updates", () => {
     expect(onNow(festive, at("2027-01-08T00:00:00+02:00"))).toBe(false);
   });
 
-  it("never names Fantasy Arena testers, early access or a date", () => {
+  it("lists Fantasy Arena as live and football only", () => {
+    expect(LATER_UPDATES.map((u) => u.key as string)).not.toContain("fantasyArena");
     for (const code of ["en-ZA", "af"]) {
       const copy = load(code, "updates");
-      const text = `${copy["later.fantasyArena.title"]} ${copy["later.fantasyArena.body"]}`;
-      expect(text).not.toMatch(/early access|tester|testing|toets|vroeë|202\d|January|Januarie/i);
+      const text = `${copy["live.fantasyArena.title"]} ${copy["live.fantasyArena.body"]}`;
+      expect(text).toMatch(/football|sokker/i);
+      expect(text).not.toMatch(/rugby|basket|early access|tester/i);
     }
   });
 });

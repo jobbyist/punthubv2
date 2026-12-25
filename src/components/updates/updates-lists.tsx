@@ -8,6 +8,7 @@ import {
   MessageCircle,
   ScanSearch,
   ShieldCheck,
+  Swords,
   Target,
   Trophy,
   Users,
@@ -29,6 +30,7 @@ import { cn } from "@/lib/utils";
 
 const LIVE_ICON: Record<LiveKey, LucideIcon> = {
   simpleScore: Target,
+  fantasyArena: Swords,
   messages: MessageCircle,
   duelPreview: ScanSearch,
   oddsFilledIn: ShieldCheck,

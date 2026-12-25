@@ -140,6 +140,10 @@
       "control": {
         "title": "Stay in control",
         "body": "Take a break or self-exclude from your account at any time. Puntr never takes bets or handles your money."
+      },
+      "fantasyArena": {
+        "title": "Fantasy Arena",
+        "body": "Build a five-a-side football squad from six made-up South African clubs, play a new round every day at 19:00 and climb the table. Free to play, and you can switch it on for your private Mini-League."
       }
     },
     "group": {

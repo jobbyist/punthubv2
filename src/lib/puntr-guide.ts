@@ -23,6 +23,7 @@ export const GUIDE_TOOLKIT = [
   { key: "pools", to: "/pools", group: "play" },
   { key: "duels", to: "/duels", group: "play" },
   { key: "messages", to: "/messages", group: "play" },
+  { key: "fantasyArena", to: "/fantasy-arena", group: "play" },
   { key: "tipster", to: "/tipster-support", group: "play" },
   { key: "puntPoints", to: "/rewards", group: "more" },
   { key: "plans", to: "/pricing", group: "more" },

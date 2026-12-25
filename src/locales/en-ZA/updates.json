@@ -45,6 +45,10 @@
     "pslHub": {
       "title": "A home for the PSL",
       "body": "Free PUNT AI previews, a season league and a weekly leaderboard for the Betway Premiership."
+    },
+    "fantasyArena": {
+      "title": "Fantasy Arena",
+      "body": "Build a five-a-side football squad from six made-up South African clubs. A new round every day at 19:00, free to play."
     }
   },
   "coming": {
@@ -85,10 +89,6 @@
     }
   },
   "later": {
-    "fantasyArena": {
-      "title": "Fantasy Arena",
-      "body": "Build a five-a-side squad of invented players from six made-up South African clubs. Free to play. Ask us to tell you when it opens."
-    },
     "apps": {
       "title": "Mobile apps",
       "body": "Puntr for iPhone and Android. Until then, add Puntr to your home screen from your browser menu."

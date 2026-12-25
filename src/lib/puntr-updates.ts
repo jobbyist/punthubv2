@@ -24,6 +24,9 @@ export interface LiveUpdate {
 /** Features members can use today. */
 export const LIVE_UPDATES = [
   { key: "simpleScore", to: "/leagues", since: SCORE_MODE_RELEASE_AT },
+  // Ships in the same release that opens the Arena to every member, so `since` only sets its place in the list.
+  // Football only: add another sport to the copy once it is open to members.
+  { key: "fantasyArena", to: "/fantasy-arena", since: "2026-12-25T23:00:00+02:00" },
   { key: "messages", to: "/messages", since: "2026-12-25T20:00:00+02:00" },
   { key: "duelPreview", to: "/duels", since: "2026-12-25T19:00:00+02:00" },
   { key: "oddsFilledIn", to: "/fixtures", since: "2026-12-24T12:00:00+02:00" },
@@ -115,7 +118,6 @@ export const COMING_UPDATES = [
 
 /** On the way, with no date promised. */
 export const LATER_UPDATES = [
-  { key: "fantasyArena", to: "/fantasy-arena" },
   { key: "apps", to: null },
   { key: "languages", to: null },
   { key: "referrals", to: "/referrals" },
@@ -143,5 +145,5 @@ export function onNow(u: ComingUpdate, now: number): boolean {
   return u.when === "range" && now >= Date.parse(u.from) && now <= Date.parse(u.until);
 }
 
-/** Analytics name for an item: "fantasyArena" -> "fantasy_arena". */
+/** Analytics name for an item: "quickPicks" -> "quick_picks". */
 export const destinationOf = (key: string) => key.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);

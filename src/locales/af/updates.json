@@ -45,6 +45,10 @@
     "pslHub": {
       "title": "’n Tuiste vir die PSL",
       "body": "Gratis PUNT AI-voorskoue, ’n seisoenliga en ’n weeklikse ranglys vir die Betway Premiership."
+    },
+    "fantasyArena": {
+      "title": "Fantasy Arena",
+      "body": "Bou ’n vyf-teen-vyf-sokkerspan uit ses versinde Suid-Afrikaanse klubs. Elke dag om 19:00 ’n nuwe rondte, gratis om te speel."
     }
   },
   "coming": {
@@ -85,10 +89,6 @@
     }
   },
   "later": {
-    "fantasyArena": {
-      "title": "Fantasy Arena",
-      "body": "Bou ’n vyf-teen-vyf-span van uitgedinkte spelers uit ses versinde Suid-Afrikaanse klubs. Gratis om te speel. Vra ons om jou te laat weet wanneer dit oopmaak."
-    },
     "apps": {
       "title": "Mobiele toeps",
       "body": "Puntr vir iPhone en Android. Voeg Puntr intussen vanaf jou blaaier se kieslys by jou tuisskerm."

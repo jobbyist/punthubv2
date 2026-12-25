@@ -15,7 +15,6 @@ import {
   PenLine,
   Share2,
   Smartphone,
-  Swords,
   type LucideIcon,
 } from "lucide-react";
 import { useEffect } from "react";
@@ -164,7 +163,6 @@ const HERE = [
 ] as const;
 
 const LATER_ICON = {
-  fantasyArena: Swords,
   apps: Smartphone,
   languages: Languages,
   referrals: Share2,

@@ -52,6 +52,9 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### Fantasy Arena on the homepage, roadmap and How it works (merge with the launch, not before)
+- [x] Moves Fantasy Arena from "Later, no date yet" to "New on Puntr", and adds it to the toolkit on How it works. Football only.
+
 ### 25 December 2026: Homepage, roadmap, How it works and Sports pages in step with releases (Platform Updates "Pages in step with releases")
 - [x] New owner rules in `CLAUDE.md` and Admin > Project Rules: the homepage, roadmap and How it works change with every release, and the Sports pages change with every new league or sport.
 - [x] One list of what is new and what is coming (`src/lib/puntr-updates.ts`), read by the homepage and the roadmap. Dated items leave by themselves.
