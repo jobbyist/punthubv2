@@ -158,6 +158,8 @@ const ALIASES: Record<string, string> = {
   far: "royal armed forces",
   "ahli tripoli": "al ahli tripoli",
   "al ahly tripoli": "al ahli tripoli",
+  // AS Douanes of Mauritania, also printed "AC Douane": their 6-0 loss at CR Belouizdad (1 Dec 2026) was stored twice.
+  douane: "douanes",
   "stade brestois 29": "brest",
   "stade brestois": "brest",
   "hapoel be er sheva": "hapoel beer sheva",

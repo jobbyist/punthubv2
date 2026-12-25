@@ -291,6 +291,11 @@ describe("Other names that sit inside another team's name (25 Dec 2026)", () => 
     expect(normaliseTeam("Al Ahly Tripoli")).toBe(normaliseTeam("Ahli Tripoli"));
   });
 
+  it("treats AC Douane and AS Douanes as one club", () => {
+    expect(normaliseTeam("AC Douane")).toBe(normaliseTeam("AS Douanes"));
+    expect(resolveTeam("AS Douanes (MTN)", ["AC Douane", "CR Belouizdad"])).toBe("AC Douane");
+  });
+
   it("treats every spelling of Union Saint-Gilloise as one club", () => {
     for (const name of [
       "Royale Union Saint-Gilloise",
