@@ -52,6 +52,11 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 25 December 2026: Fantasy Arena public page for three sports (Platform Updates "Fantasy Arena: public page for three sports")
+- [x] `/fantasy-arena` shows football, rugby and basketball (owner, 25 Dec: "Put it live with all three sports"): a panel for each with its daily time, then its six clubs, six players and how a round works. It reads which sports members can play from `fantasy_open_sports()` (`20261226001000_fantasy_open_sports.sql`). A closed sport says it opens on Monday 28 December, and "Opening soon" after that day.
+- [x] Player tiles on My five and the sport home show the whole portrait. They were zoomed in and cut off the tops of heads.
+- [x] The other 96 rugby and basketball players have a portrait drawn in code. A painted one replaces it by saving over `public/fantasy/player-<slug>.webp`; the 12 painted ones are unchanged.
+
 ### 25 December 2026: Homepage marquee shows open leagues only (Platform Updates "Homepage marquee: open leagues and next match")
 - [x] The signed-in homepage marquee lists every covered league with a match open for picks in the next 14 days (it was five fixed leagues and 7 days), and hides the rest. A match leaves the marquee when its picks close at kick-off or once the member has locked any pick on it (single, stacked or from a slip), and the league moves to its next match without a reload. Rules in `src/lib/matchday-marquee.ts`.
 
@@ -1369,5 +1374,6 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] "Your guide to Puntr" checked line by line against the live site and rewritten, with a "What's new in December" and a "Still to come" section. The owner approved the text and asked for Messages and the PUNT AI duel preview to be in it.
 - [x] 13 pictures in the new look: `public/newsroom/guide-to-puntr-2.png` and `public/newsroom/sections/guide-*.png`.
 - [x] New 58-second tour video without sound (`public/newsroom/puntr-guide-tour.mp4`), also shown on How it works (`src/lib/puntr-guide.ts`).
-- [ ] `20261225235900` updates the live article in place. Apply it once this is deployed and Messages is live.
+- [x] `20261225235900` updated the live article in place, 25 Dec 2026 at 23:34 SAST.
+- [ ] Monday 28 December 2026 at 12:00 (owner: "YES"): the job `guide-arena-opens` (`20261226003000_guide_arena_opens.sql`) says Fantasy Arena is open once it is, names only the sports that are open, looks again every 5 minutes until 18:00, then removes itself. To put the old text back: `select private.guide_set_arena('{}');`.
 - [ ] January: drop or replace the two December sections.
