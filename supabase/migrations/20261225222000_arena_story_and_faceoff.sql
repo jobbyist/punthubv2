@@ -837,7 +837,8 @@ begin
     perform private.faceoff_close(p_id, 'declined', 'Face-Off declined');
     perform private.faceoff_note(f.challenger, 'Your Face-Off was not accepted', 'Your entry is back.', p_id);
   elsif p_answer = 'accept' and v_uid <> f.challenger then
-    -- A break also ends this member's Face-Offs (fantasy_pilot_on_profile), so one that starts now waits for this row, or this waits for it.
+    -- A break that starts right now can't slip past: it also ends the member's Face-Offs (fantasy_pilot_on_profile), and
+    -- both that and this need the same row.
     if not private.arena_pilot_can(f.challenger, 'fantasy_faceoff_enabled') or private.faceoff_blocked(v_uid, f.challenger) then
       raise exception 'faceoff_gone' using errcode = 'P0001';
     end if;
