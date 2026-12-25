@@ -30,15 +30,12 @@
     "title": "Start a Mini-League",
     "name": "League name",
     "placeholder": "Friday Five-a-side",
-    "season": "How long does it run?",
     "cta": "Create league",
     "limit": "You can be in up to {{count}} Mini-Leagues and captain up to {{captain}}, with up to {{members}} members each. Public leagues don't count."
   },
   "season": {
     "ongoing": "Ongoing",
     "festive": "Festive season 2026",
-    "ongoingLong": "Ongoing, no end date",
-    "festiveLong": "Festive season 2026",
     "psl": "PSL season 2026/27"
   },
   "page": {
@@ -124,6 +121,7 @@
     "dailyCreate": "You've started 3 leagues in the last 24 hours. Please try again tomorrow.",
     "dailyJoin": "You've joined 20 leagues in the last 24 hours. Please try again tomorrow.",
     "publicLeague": "Public leagues are run by Puntr and can't be deleted here.",
+    "festiveClosed": "The Festive League is already running, so new ones are closed. Refresh the page to start your own league.",
     "gone": "This league is no longer there."
   },
   "festive": {

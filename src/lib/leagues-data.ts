@@ -130,10 +130,6 @@ export const MIN_PICKS_TO_RANK = 3;
 /** A league unlocks weekly PuntPoints bonuses once this many members rank in a week. */
 export const LEAGUE_BONUS_MIN_MEMBERS = 4;
 
-/** Seasons a captain can pick. `ongoing` has no end date. */
-export const LEAGUE_SEASONS = ["ongoing", "festive-2026"] as const;
-export type LeagueSeason = (typeof LEAGUE_SEASONS)[number];
-
 export function leagueInviteUrl(code: string): string {
   return `${SITE}/l/${encodeURIComponent(code)}`;
 }
@@ -173,6 +169,7 @@ export const LEAGUE_ERROR_KEYS = [
   "ai",
   "captain",
   "publicLeague",
+  "festiveClosed",
   "gone",
   "scoreClosed",
   "competitions",
@@ -193,6 +190,7 @@ export function leagueErrorKey(message: string): string {
   if (m.includes("league_full")) return "full";
   if (m.includes("public_league")) return "publicLeague";
   if (m.includes("league_not_found")) return "gone";
+  if (m.includes("festive_closed")) return "festiveClosed";
   if (m.includes("sign in")) return "signin";
   if (m.includes("18+")) return "age";
   if (m.includes("break")) return "break";
@@ -253,13 +251,12 @@ export async function fetchLeaguePreview(code: string): Promise<LeaguePreview | 
 
 export async function createLeague(
   name: string,
-  season: LeagueSeason,
   mode: ScoringMode = "markets",
   competitions?: string[],
 ): Promise<string> {
   const { data, error } = await supabase.rpc("create_league", {
     p_name: name,
-    p_season: season,
+    p_season: "ongoing", // no end date; the Festive League is Puntr's own and nobody can start another
     ...(mode === "score" ? { p_scoring_mode: mode, p_competitions: competitions ?? [] } : {}),
   });
   if (error) throw error;
