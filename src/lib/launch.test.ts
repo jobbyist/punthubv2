@@ -52,7 +52,7 @@ describe("toE164ZA", () => {
     expect(toE164ZA("27 76 757 2016")).toBe("+27767572016");
   });
   it("leaves anything else for a person to check", () => {
-    expect(toE164ZA("07083645780")).toBeNull();
+    expect(toE164ZA("07000000000")).toBeNull();
     expect(toE164ZA("")).toBeNull();
     expect(toE164ZA(null)).toBeNull();
   });
