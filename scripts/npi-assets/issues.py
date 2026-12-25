@@ -475,6 +475,275 @@ VOL3_SECTIONS = [
     },
 ]
 
+VOL4_SECTIONS = [
+    {
+        "file": "vol-4-s1.png", "tag": "01 · The streak", "head": "12 out of 15", "head2": "proves little.",
+        "sub": "If 1,000 people each call 15 coin tosses, about 18 go 12-3 or better by luck alone.",
+        "panel": "Coin tosses, 15 calls", "rows": [
+            ("1,000 people", "No skill at all"),
+            ("About 18 go 12-3 or better", "1.8%, by luck alone"),
+            ("They're the ones you hear about", "Nobody posts 7-8"),
+        ],
+    },
+    {
+        "file": "vol-4-s2.png", "tag": "02 · Sample size", "head": "How many picks", "head2": "is enough?",
+        "sub": "Where luck alone usually leaves a 50/50 record, about 95% of the time.",
+        "panel": "Usual range of hit rate", "rows": [
+            ("20 picks: 28% to 72%", "A story, not evidence"),
+            ("100 picks: 40% to 60%", "Still a lot of luck"),
+            ("400 picks: 45% to 55%", "Now it starts to say something"),
+        ],
+    },
+    {
+        "file": "vol-4-s3.png", "tag": "03 · The price matters", "head": "70% right can", "head2": "still lose.",
+        "sub": "100 picks of R10 each. The hit rate means nothing without the prices.",
+        "panel": "Back for R1,000", "rows": [
+            ("70% at 1.30: R910", "A loss of R90"),
+            ("40% at 3.00: R1,200", "Lower hit rate, more back"),
+            ("Ask for both", "Hit rate and prices, every time"),
+        ],
+    },
+    {
+        "file": "vol-4-s4.png", "tag": "04 · Receipts", "head": "Screenshots", "head2": "aren't records.",
+        "sub": "A screenshot shows one slip someone chose to share. A record shows them all.",
+        "panel": "A trustworthy record", "rows": [
+            ("Every pick", "Including the misses"),
+            ("Locked before kick-off", "With the time on it"),
+            ("Graded automatically", "On the real result"),
+        ],
+    },
+    {
+        "file": "vol-4-s5.png", "tag": "05 · Red flags", "head": "Six signs of", "head2": "selling hope.",
+        "sub": "Easy to spot once you know them.",
+        "panel": "Walk away from", "mark": "x", "rows": [
+            ("Locks and certain wins", "Nothing in football is certain"),
+            ("Only winning slips", "Where are the losers?"),
+            ("Pay now, spots limited", "Pressure isn't evidence"),
+            ("Fixed-match claims", "A scam at best"),
+        ],
+    },
+    {
+        "file": "vol-4-s6.png", "tag": "06 · The mirror", "head": "Judge your own", "head2": "picks too.",
+        "sub": "The most important tipster to judge fairly is you.",
+        "panel": "Your record", "numbered": True, "rows": [
+            ("Pick before kick-off", "So it locks"),
+            ("Note the price", "Read the hit rate against it"),
+            ("Wait for a big sample", "A few hundred picks"),
+        ],
+    },
+    {
+        "file": "vol-4-s7.png", "tag": "07 · Myth check", "head": "Three tipster", "head2": "myths.",
+        "sub": "They sound convincing. They don't survive the numbers.",
+        "panel": "Not true", "mark": "x", "rows": [
+            ("High hit rate means good", "Not without the prices"),
+            ("Paid tips are better", "A price tag isn't evidence"),
+            ("Some games are locks", "Even 1.10 loses 1 in 11"),
+        ],
+    },
+]
+
+VOL5_SECTIONS = [
+    {
+        "file": "vol-5-s1.png", "tag": "01 · Budget first", "head": "Set the number", "head2": "before matchday.",
+        "sub": "Money you can afford to lose, after bills and savings, decided before payday.",
+        "panel": "A budget that works", "rows": [
+            ("Set before payday", "Not on matchday"),
+            ("After bills and savings", "Never before"),
+            ("Enforced by a limit", "Not just intended"),
+        ],
+    },
+    {
+        "file": "vol-5-s2.png", "tag": "02 · Stake size", "head": "Small stakes", "head2": "last longer.",
+        "sub": "A R1,000 monthly budget at different stake sizes.",
+        "panel": "Bets in the budget", "rows": [
+            ("R10 stakes: 100 bets", "1% of the budget"),
+            ("R20 stakes: 50 bets", "2% of the budget"),
+            ("R250 stakes: 4 bets", "One bad weekend ends the month"),
+        ],
+    },
+    {
+        "file": "vol-5-s3.png", "tag": "03 · The margin", "head": "What the margin", "head2": "costs you.",
+        "sub": "In a 105.7% market, about R94.60 of every R100 staked comes back on average.",
+        "panel": "A month of bets", "rows": [
+            ("40 bets of R20", "R800 staked"),
+            ("Average cost: about R43", "The bookmaker's share"),
+            ("Paid win or lose", "The cost of entertainment"),
+        ],
+    },
+    {
+        "file": "vol-5-s4.png", "tag": "04 · Limits", "head": "Limits that hold", "head2": "when you don't.",
+        "sub": "Set them on a calm day, so they're there on a bad one.",
+        "panel": "Set them now", "numbered": True, "rows": [
+            ("Deposit limit", "Matched to your budget"),
+            ("Loss limit", "Where offered"),
+            ("Reality checks", "A reminder after a set time"),
+            ("Breaks", "For a day or much longer"),
+        ],
+    },
+    {
+        "file": "vol-5-s5.png", "tag": "05 · Doubling up", "head": "Doubling up", "head2": "can't win.",
+        "sub": "Start at R10 and double after every loss, all to win back R10.",
+        "panel": "Losses in a row", "rows": [
+            ("3 losses: R70 gone", "Next stake R80"),
+            ("5 losses: R310 gone", "Next stake R320"),
+            ("6 losses: R630 gone", "Next stake R640"),
+        ],
+    },
+    {
+        "file": "vol-5-s6.png", "tag": "06 · Money and mind", "head": "When the budget", "head2": "stops working.",
+        "sub": "Signals that the plan has stopped doing its job.",
+        "panel": "Take seriously", "mark": "x", "rows": [
+            ("Topping up mid-month", "Beyond the plan"),
+            ("Chasing losses", "Betting bigger to win it back"),
+            ("Borrowing or hiding it", "From people close to you"),
+            ("Call 0800 006 008", "Free and confidential"),
+        ],
+    },
+    {
+        "file": "vol-5-s7.png", "tag": "07 · Myth check", "head": "Three bankroll", "head2": "myths.",
+        "sub": "Plans that sound clever but can't change the maths.",
+        "panel": "Not true", "mark": "x", "rows": [
+            ("Bigger stakes win it back", "They make losses bigger too"),
+            ("A system beats the margin", "No plan removes it"),
+            ("Bonus money is free", "Read the play-through rules"),
+        ],
+    },
+]
+
+VOL6_SECTIONS = [
+    {
+        "file": "vol-6-s1.png", "tag": "01 · One shot", "head": "What one xG", "head2": "number means.",
+        "sub": "The chance that a shot like this one becomes a goal. Models differ a little.",
+        "panel": "Rough xG", "rows": [
+            ("Penalty: about 0.79", "Some models a little lower"),
+            ("Close range, central: 0.3 to 0.6", "In the six-yard box"),
+            ("From distance: 0.02 to 0.05", "Outside the area"),
+        ],
+    },
+    {
+        "file": "vol-6-s2.png", "tag": "02 · Adding up", "head": "From shots to", "head2": "a match total.",
+        "sub": "Add every shot's xG together for a team's expected goals.",
+        "panel": "Illustrative home side", "rows": [
+            ("Penalty: 0.79", ""),
+            ("Two good chances: 0.45 + 0.30", ""),
+            ("Ten long shots: 0.56", ""),
+            ("Total: 2.1 xG", "Away side: 0.4 from 8 shots"),
+        ],
+    },
+    {
+        "file": "vol-6-s3.png", "tag": "03 · The scoreline", "head": "A 1-1 draw,", "head2": "2.1 v 0.4 xG.",
+        "sub": "Goals decide matches. Chances tell you more about the next one.",
+        "panel": "Read it fairly", "rows": [
+            ("One match is tiny", "Look at five to ten games"),
+            ("Check both ends", "xG for and against"),
+            ("Above its xG?", "Good finishing, luck, or both"),
+        ],
+    },
+    {
+        "file": "vol-6-s4.png", "tag": "04 · Many or one", "head": "Same xG,", "head2": "different story.",
+        "sub": "Both teams have 0.9 xG. Who scores at least once more often?",
+        "panel": "Chance of at least one goal", "rows": [
+            ("Three chances of 0.30", "About 66%"),
+            ("One chance of 0.90", "90%"),
+        ],
+    },
+    {
+        "file": "vol-6-s5.png", "tag": "05 · Blind spots", "head": "What xG", "head2": "can't see.",
+        "sub": "xG measures shots. Plenty of football happens without one.",
+        "panel": "Missing from xG", "mark": "x", "rows": [
+            ("Chances with no shot", "The cross nobody touched"),
+            ("Who is shooting", "Striker or centre-back"),
+            ("Game state", "A team 2-0 up sits back"),
+        ],
+    },
+    {
+        "file": "vol-6-s6.png", "tag": "06 · Using it", "head": "Use xG", "head2": "sensibly.",
+        "sub": "A tool, not a verdict.",
+        "panel": "Good habits", "numbered": True, "rows": [
+            ("Use a run of games", "Five to ten at least"),
+            ("Look at both ends", "For and against"),
+            ("Check the context", "Red cards, injuries, leads"),
+            ("The market knows xG", "Prices usually reflect it"),
+        ],
+    },
+    {
+        "file": "vol-6-s7.png", "tag": "07 · Myth check", "head": "Three xG", "head2": "myths.",
+        "sub": "Useful numbers, often over-sold.",
+        "panel": "Not true", "mark": "x", "rows": [
+            ("xG predicts the score", "It describes the chances"),
+            ("High xG means a win is due", "Each match is its own event"),
+            ("xG is a secret edge", "Everyone uses it"),
+        ],
+    },
+]
+
+VOL7_SECTIONS = [
+    {
+        "file": "vol-7-s1.png", "tag": "01 · The rivalry", "head": "What makes", "head2": "a derby.",
+        "sub": "Shared streets, shared history, and bragging rights until the next meeting.",
+        "panel": "Great rivalries", "rows": [
+            ("Chiefs v Pirates", "The Soweto derby"),
+            ("Celtic v Rangers", "Glasgow"),
+            ("Arsenal v Tottenham", "North London"),
+        ],
+    },
+    {
+        "file": "vol-7-s2.png", "tag": "02 · The form book", "head": "The table", "head2": "matters less.",
+        "sub": "Why rivalry narrows the gap between two sides.",
+        "panel": "On derby day", "rows": [
+            ("Motivation evens out", "Both sides raise their game"),
+            ("Home advantage shrinks", "Shared city, split crowd"),
+            ("Caution", "Losing hurts more than winning helps"),
+        ],
+    },
+    {
+        "file": "vol-7-s3.png", "tag": "03 · Pressure", "head": "Nerves, cards", "head2": "and caution.",
+        "sub": "Big occasions change how players behave, especially early on.",
+        "panel": "Often seen", "rows": [
+            ("Cagey first halves", "Nobody wants the big mistake"),
+            ("More fouls and cards", "Intensity runs high"),
+            ("Set pieces matter", "Tight games turn on one moment"),
+        ],
+    },
+    {
+        "file": "vol-7-s4.png", "tag": "04 · Fan bias", "head": "Your heart is a", "head2": "poor forecaster.",
+        "sub": "We overrate our own team, most of all against a rival.",
+        "panel": "Call it fairly", "numbered": True, "rows": [
+            ("Write your chance first", "Before the prices"),
+            ("Think like a neutral", "What would they give you?"),
+            ("Compare with the market", "100 divided by the price"),
+        ],
+    },
+    {
+        "file": "vol-7-s5.png", "tag": "05 · Worked example", "head": "Reading a", "head2": "derby market.",
+        "sub": "An illustrative derby, not a real match.",
+        "panel": "Price and implied chance", "rows": [
+            ("Home 2.60", "38.5%"),
+            ("Draw 3.00", "33.3%"),
+            ("Away 2.90", "34.5%"),
+            ("Total 106.3%", "A margin of about 6.3 points"),
+        ],
+    },
+    {
+        "file": "vol-7-s6.png", "tag": "06 · Off the pitch", "head": "Rivalry", "head2": "with respect.",
+        "sub": "The best derbies are loud, proud and safe.",
+        "panel": "On derby day", "rows": [
+            ("Banter, not abuse", "Online and in the stands"),
+            ("Plan your trip", "Travel together"),
+            ("Budget before the build-up", "Need to talk? 0800 006 008"),
+        ],
+    },
+    {
+        "file": "vol-7-s7.png", "tag": "07 · Myth check", "head": "Three derby", "head2": "myths.",
+        "sub": "Rivalry rewrites the usual rules.",
+        "panel": "Not true", "mark": "x", "rows": [
+            ("Higher in the table wins", "Rivalry narrows the gap"),
+            ("A home derby is a banker", "Home advantage shrinks"),
+            ("Wanting it more wins it", "Both teams want it"),
+        ],
+    },
+]
+
 VOLS = [
     {
         "volume": 1, "month": "DECEMBER 2026", "pillar": "Betting literacy", "short": "Odds Decoded",
@@ -530,7 +799,7 @@ VOLS = [
             ("RECEIPTS", "Time-stamped records versus screenshots"),
             ("RED FLAGS", "Six signs a tipster is selling hope"),
         ],
-        "sections": [],
+        "sections": VOL4_SECTIONS,
     },
     {
         "volume": 5, "month": "JANUARY 2027", "pillar": "Money and mind", "short": "Bankroll Without the Myths",
@@ -544,7 +813,7 @@ VOLS = [
             ("LIMITS", "Deposit, time and loss limits that hold"),
             ("MYTHS", "Doubling up and other plans that can't win"),
         ],
-        "sections": [],
+        "sections": VOL5_SECTIONS,
     },
     {
         "volume": 6, "month": "JANUARY 2027", "pillar": "Data and integrity", "short": "Expected Goals Explained",
@@ -558,7 +827,7 @@ VOLS = [
             ("BLIND SPOTS", "What xG can't see"),
             ("QUIZ", "Test yourself, plus a glossary"),
         ],
-        "sections": [],
+        "sections": VOL6_SECTIONS,
     },
     {
         "volume": 7, "month": "JANUARY 2027", "pillar": "Sports culture", "short": "Derby Day",
@@ -572,7 +841,7 @@ VOLS = [
             ("TIGHT GAMES", "Why derbies are hard to call"),
             ("FAN BIAS", "Calling a derby when it's your team"),
         ],
-        "sections": [],
+        "sections": VOL7_SECTIONS,
     },
 ]
 
