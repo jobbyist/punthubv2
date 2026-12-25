@@ -41,14 +41,19 @@ describe("ASSET_RECOVERY_SCRIPT", () => {
     const store = new Map(reloads ? [["puntr:asset-retry", reloads]] : []);
     const fresh: string[] = [];
     const bad = new Set(kept);
-    const page = { readyState: "loading", querySelectorAll: (q: string) => find(q) };
+    // Chromium gives a stylesheet that was "not found" an empty sheet, not a missing one.
     const links = [css, chunk, "https://fonts.googleapis.com/css2"].map((href) => ({
       tagName: "LINK",
       href,
-      sheet: bad.has(href) ? null : {},
+      sheet: { cssRules: bad.has(href) ? [] : [{}] },
     }));
-    const find = (q: string) =>
-      q.includes("stylesheet") ? links.filter((l) => l.href !== chunk) : links;
+    const listen = (type: string, fn: (e: unknown) => void) => (on[type] = fn);
+    const page = {
+      readyState: "loading",
+      addEventListener: listen,
+      querySelectorAll: (q: string) =>
+        q.includes("stylesheet") ? links.filter((l) => l.href !== chunk) : links,
+    };
     const fetcher = async (url: string, init?: RequestInit) => {
       if (init?.cache !== "reload") return { ok: !bad.has(url) };
       fresh.push(url);
@@ -56,7 +61,7 @@ describe("ASSET_RECOVERY_SCRIPT", () => {
     };
     const names = ["addEventListener", "sessionStorage", "location", "fetch", "document"];
     new Function(...names, ASSET_RECOVERY_SCRIPT)(
-      (type: string, fn: (e: unknown) => void) => (on[type] = fn),
+      listen,
       {
         getItem: (k: string) => store.get(k) ?? null,
         setItem: (k: string, v: string) => store.set(k, v),
@@ -66,35 +71,46 @@ describe("ASSET_RECOVERY_SCRIPT", () => {
       fetcher,
       page,
     );
-    const load = async (ms = 500) => {
-      page.readyState = "complete";
-      on["load"]!({});
+    /** The page has been read, but a slow picture may still be loading. */
+    const read = async (ms = 500) => {
+      page.readyState = "interactive";
+      on["DOMContentLoaded"]!({});
       await vi.advanceTimersByTimeAsync(ms);
     };
-    return { on, load, reload, fresh, store };
+    const load = async () => {
+      page.readyState = "complete";
+      on["load"]!({});
+      await vi.advanceTimersByTimeAsync(500);
+    };
+    const fail = async (target: unknown) => {
+      on["error"]!({ target });
+      await vi.advanceTimersByTimeAsync(500);
+    };
+    return { read, load, fail, reload, fresh, store, bad };
   }
 
-  it("repairs every bad copy even when it heard nothing, then reloads once", async () => {
-    const page = boot({ kept: [css, chunk] });
-    await page.load();
-    expect(page.fresh).toEqual([css, chunk]);
+  it("repairs a stylesheet it never heard fail, without waiting for the whole page", async () => {
+    const page = boot({ kept: [css] });
+    await page.read();
+    expect(page.fresh).toEqual([css]);
     expect(page.reload).toHaveBeenCalledTimes(1);
     expect(page.store.get("puntr:asset-retry")).toBe("1");
   });
 
   it("repairs a script that another script depends on", async () => {
     const page = boot({ kept: [chunk] });
-    page.on["error"]!({ target: { tagName: "SCRIPT", src: `${origin}/assets/index-abc.js` } });
-    await page.load();
+    await page.fail({ tagName: "SCRIPT", src: `${origin}/assets/index-abc.js` });
+    await page.read();
     expect(page.fresh).toEqual([chunk]);
     expect(page.reload).toHaveBeenCalledTimes(1);
   });
 
   it("does nothing on a healthy page, and clears the count", async () => {
     const page = boot({ reloads: "2" });
-    page.on["error"]!({ target: { tagName: "IMG", src: `${origin}/assets/a.png` } });
-    page.on["error"]!({ target: { tagName: "SCRIPT", src: "https://example.com/assets/a.js" } });
-    page.on["error"]!({ target: undefined });
+    await page.fail({ tagName: "IMG", src: `${origin}/assets/a.png` });
+    await page.fail({ tagName: "SCRIPT", src: "https://example.com/assets/a.js" });
+    await page.fail(undefined);
+    await page.read();
     await page.load();
     expect(page.fresh).toEqual([]);
     expect(page.reload).not.toHaveBeenCalled();
@@ -103,7 +119,7 @@ describe("ASSET_RECOVERY_SCRIPT", () => {
 
   it("waits for a file that is still going live", async () => {
     const page = boot({ kept: [css], missingFor: 1 });
-    await page.load();
+    await page.read();
     expect(page.reload).not.toHaveBeenCalled();
     await vi.advanceTimersByTimeAsync(2_000);
     expect(page.reload).toHaveBeenCalledTimes(1);
@@ -111,23 +127,27 @@ describe("ASSET_RECOVERY_SCRIPT", () => {
 
   it("never loops: a file that is gone, or a third reload, ends it", async () => {
     const gone = boot({ kept: [css], missingFor: 99 });
-    await gone.load(60_000);
+    await gone.read(60_000);
     expect(gone.fresh).toHaveLength(5);
     expect(gone.reload).not.toHaveBeenCalled();
 
     const spent = boot({ kept: [css], reloads: "3" });
-    await spent.load();
+    await spent.read();
     expect(spent.reload).not.toHaveBeenCalled();
   });
 
-  it("repairs without a reload later in the visit", async () => {
-    const page = boot();
-    await page.load();
-    const late = boot({ kept: [chunk] });
-    late.on["load"] = () => {};
+  it("reloads for a failure while the page is loading, but not later in the visit", async () => {
+    const early = boot();
+    await early.read();
+    early.bad.add(chunk);
+    await early.fail({ tagName: "LINK", href: chunk });
+    expect(early.reload).toHaveBeenCalledTimes(1);
+
+    const late = boot();
+    await late.read();
     await late.load();
-    late.on["error"]!({ target: { tagName: "LINK", href: chunk } });
-    await vi.advanceTimersByTimeAsync(500);
+    late.bad.add(chunk);
+    await late.fail({ tagName: "LINK", href: chunk });
     expect(late.fresh).toEqual([chunk]);
     expect(late.reload).not.toHaveBeenCalled();
   });
