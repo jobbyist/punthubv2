@@ -322,7 +322,7 @@
     "awayPercent": "Besoekers {{percent}}%",
     "aiUnavailable": "PUNT AI-wedstrydvertroue is nog nie vir hierdie wedstryd beskikbaar nie. Geen modelraming word vertoon nie.",
     "quickPick": "Sluit ’n 1X2-voorspelling",
-    "locked": "Gesluit: {{team}} · {{time}} SAST",
+    "locked": "Gesluit: {{team}} · {{time}}",
     "draw": "Gelykop",
     "pickError": "Jou voorspelling kon nie gesluit word nie. Kontroleer die wedstryd en probeer weer.",
     "pickSuccess": "Jou voorspelling is op die openbare rekord gesluit.",

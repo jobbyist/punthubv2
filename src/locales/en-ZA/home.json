@@ -322,7 +322,7 @@
     "awayPercent": "Away {{percent}}%",
     "aiUnavailable": "PUNT AI match confidence is not available for this fixture yet. No model estimate is shown.",
     "quickPick": "Lock a 1X2 prediction",
-    "locked": "Locked: {{team}} · {{time}} SAST",
+    "locked": "Locked: {{team}} · {{time}}",
     "draw": "Draw",
     "pickError": "Your pick could not be locked. Check the fixture and try again.",
     "pickSuccess": "Your prediction is locked on the public ledger.",
