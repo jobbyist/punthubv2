@@ -5,13 +5,21 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAsync } from "@/hooks/use-async";
+import { supabase } from "@/integrations/supabase/client";
 import type { ArenaCard } from "@/lib/arena-cards/data";
 import { cardNumber } from "@/lib/arena-cards/pack";
 import { arenaRpc } from "@/lib/fantasy-access";
 import { formatDate, points } from "@/lib/format";
 
 type State = "off" | "admins" | "on";
-type AdminCard = ArenaCard & { active: boolean; ready: boolean; held: number };
+type AdminCard = ArenaCard & {
+  active: boolean;
+  ready: boolean;
+  held: number;
+  /** The folder of its pictures, and how many of the three files are in it. */
+  art: string | null;
+  files: number;
+};
 interface CardsAdmin {
   state: State;
   cards: AdminCard[];
@@ -117,6 +125,7 @@ export function FantasyArenaCardsAdmin() {
         A new boost counts from the next round. The small card pictures show 5% and 500 made: ask
         for them to be redrawn if you change those.
       </p>
+      <CardFiles cards={ready} onDone={() => setTick((n) => n + 1)} />
       <GiveCard cards={ready} busy={busy} run={run} />
       <div>
         <h4 className="text-base font-bold">Who holds which number</h4>
@@ -206,6 +215,53 @@ function CardForm({ card: c, busy, run }: { card: AdminCard; busy: boolean; run:
         {c.active ? "Stop unlocking" : "Allow unlocking"}
       </Button>
     </form>
+  );
+}
+
+const FILE = /^([a-z0-9-]+)\.(still|card|flat)\.bin$/;
+
+/** The scrambled picture files, three for each card, into the private bucket. "radebe.card.bin" goes to its card's folder. */
+function CardFiles({ cards, onDone }: { cards: AdminCard[]; onDone: () => void }) {
+  const [busy, setBusy] = useState(false);
+  const stored = cards.reduce((sum, c) => sum + c.files, 0);
+  async function upload(files: File[]) {
+    setBusy(true);
+    const failed: string[] = [];
+    for (const file of files) {
+      const [, slug, size] = FILE.exec(file.name) ?? [];
+      const art = cards.find((c) => c.slug === slug)?.art;
+      const { error } = art
+        ? await supabase.storage.from("arena-cards").upload(`${art}/${size}.bin`, file, {
+            upsert: true,
+            contentType: "application/octet-stream",
+          })
+        : { error: true };
+      if (error) failed.push(file.name);
+    }
+    setBusy(false);
+    if (failed.length) toast.error(`Not stored: ${failed.join(", ")}`);
+    else toast.success(`${files.length} files stored.`);
+    onDone();
+  }
+  return (
+    <label className="block rounded-xl border border-border p-4 text-sm">
+      <span className="text-base font-bold">Card files</span>
+      <span className="mb-3 mt-1 block text-xs text-muted-foreground">
+        {stored} of {cards.length * 3} files stored. They are private and only open through links
+        that last two minutes.
+      </span>
+      <Input
+        type="file"
+        multiple
+        accept=".bin"
+        disabled={busy}
+        onChange={(e) => {
+          const files = [...(e.target.files ?? [])];
+          e.target.value = "";
+          if (files.length) void upload(files);
+        }}
+      />
+    </label>
   );
 }
 

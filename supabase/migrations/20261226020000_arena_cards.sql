@@ -331,7 +331,8 @@ begin
   perform private.fantasy_admin();
   return jsonb_build_object(
     'state', (select value from public.app_settings where key = 'fantasy_cards_state'),
-    'cards', (select jsonb_agg(private.arena_card(c) || jsonb_build_object('active', c.active, 'ready', c.art is not null,
+    'cards', (select jsonb_agg(private.arena_card(c) || jsonb_build_object('active', c.active, 'ready', c.art is not null, 'art', c.art,
+          'files', (select count(*) from storage.objects o where o.bucket_id = 'arena-cards' and o.name in (c.art || '/still.bin', c.art || '/card.bin', c.art || '/flat.bin')),
           'held', (select count(*) from public.fantasy_card_holders h where h.card = c.slug)) order by c.sort_order) from public.fantasy_cards c),
     'holders', coalesce((select jsonb_agg(jsonb_build_object('card', h.card, 'username', p.username::text, 'number', h.number, 'paid', h.paid,
           'given', h.given_by is not null, 'at', h.created_at) order by h.created_at desc)
@@ -445,6 +446,12 @@ end $$;
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('arena-cards', 'arena-cards', false, 5242880, array['application/octet-stream'])
 on conflict (id) do update set public = false;
+
+-- Admins put the files in from Admin > Fantasy Arena > Trading cards. Nobody else reads or writes them directly.
+drop policy if exists arena_cards_admin_all on storage.objects;
+create policy arena_cards_admin_all on storage.objects for all to authenticated
+  using (bucket_id = 'arena-cards' and public.is_admin())
+  with check (bucket_id = 'arena-cards' and public.is_admin());
 
 /* ---------- Paperwork ---------- */
 

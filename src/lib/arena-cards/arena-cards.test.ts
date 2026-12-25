@@ -76,7 +76,12 @@ describe("trading cards migration", () => {
   it("keeps members out of the tables and behind the guard", () => {
     for (const t of ["fantasy_cards", "fantasy_card_holders"])
       expect(code).toContain(`alter table public.${t} enable row level security`);
-    expect(code).not.toMatch(/create policy/i);
+    // One rule only, and it is for admins: the card files.
+    expect(code.match(/create policy[^;]+;/gi)).toEqual([
+      expect.stringMatching(
+        /^create policy arena_cards_admin_all on storage\.objects for all to authenticated\s+using \(bucket_id = 'arena-cards' and public\.is_admin\(\)\)\s+with check \(bucket_id = 'arena-cards' and public\.is_admin\(\)\);$/,
+      ),
+    ]);
     for (const f of ["fantasy_my_cards", "fantasy_unlock_card"])
       expect(new RegExp(`function public\\.${f}\\([\\s\\S]*?\\$\\$;`).exec(code)?.[0]).toContain(
         "private.arena_cards_guard()",
