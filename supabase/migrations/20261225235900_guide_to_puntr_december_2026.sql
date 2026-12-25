@@ -9,7 +9,7 @@ set excerpt = 'A step-by-step guide to everything on Puntr, updated for December
     video_poster_url = '/newsroom/puntr-guide-tour-poster.jpg',
     reading_minutes = 8,
     body = $guide$
-Puntr is South Africa's free community for sports predictions. You make your call before kick-off, Puntr locks it and settles it from a verified result, and your record builds in public. Football is live now, from the Betway Premiership to the Premier League and the Champions League, with more sports on the [roadmap](/roadmap).
+Puntr is South Africa's free community for sports predictions. You make your call before kick-off, Puntr locks it and settles it from a verified result, and your record builds in public. Football is live now, across more than 25 leagues and cups, from the Betway Premiership to the Champions League. More sports are on the [roadmap](/roadmap).
 
 Watch the 60-second tour above, then start with what's new or skip to the part you need. This guide was updated in December 2026.
 
@@ -31,11 +31,11 @@ There is more in [What's new in Puntr](/newsroom/whats-new-in-puntr-december-202
 
 ![Still to come on Puntr: the Festive League from 26 December, magazine Vol. 3 on 31 December, and Fantasy Arena](/newsroom/sections/guide-still-to-come.png)
 
-- **26 December to 7 January:** the [Puntr Festive League](/l/ZN4R6ZF), one free table for every member. [How it works](/newsroom/festive-league-and-january-giveaway).
+- **26 December to 7 January:** the [Puntr Festive League](/l/ZN4R6ZF), one free table for every member. Join any time while it runs. [How it works](/newsroom/festive-league-and-january-giveaway).
 - **Until 3 January:** weekly Mini-League PuntPoints bonuses are doubled.
 - **31 December:** NO PUNT INTENDED. Vol. 3, Your Year in Review. It is also the last day to reserve an [Annual Pass](/pricing), while places last.
 - **From January:** a monthly R250 voucher giveaway for Mini-League members, funded by Puntr. Free entry, for verified members aged 18 or older who qualify.
-- **Fantasy Arena is coming:** build a five-a-side squad of invented players from six made-up South African clubs, free to play. Ask us to [tell you when it opens](/fantasy-arena).
+- **Fantasy Arena is coming:** build a squad of five invented players in football, rugby or basketball, pick a captain and climb the table. Free to play. Ask us to [tell you when it opens](/fantasy-arena).
 
 ## 1. Join free
 
@@ -97,10 +97,10 @@ Puntr's own server reads your photo, never an AI service, and that copy is delet
 
 ![Play your mates on Puntr: Mini-Leagues, Community Duels, Messages, leaderboards and Tipster Support](/newsroom/sections/guide-play-your-mates.png)
 
-- **Mini-Leagues:** start a free private league in [Mini-Leagues](/leagues) and share the link on WhatsApp. A correct pick scores 3 points, plus 1 for an upset at odds of 2.50 or more. You can be in up to 10 private leagues of up to 100 members, and public leagues don't count.
+- **Mini-Leagues:** start a free private league in [Mini-Leagues](/leagues) and share the link on WhatsApp. A correct pick scores 3 points, plus 1 for an upset at odds of 2.50 or more. You can be in up to 10 private leagues of up to 100 members, and public leagues don't count. Captains can delete a private league they no longer need.
 - **Weekly bonus:** in a league with 4 or more ranked members, you earn 5 PuntPoints for 3 settled picks in the week, and the week's winner earns 25.
 - **Community Duels:** challenge another member on one match in [Duels](/duels), for fun or for PuntPoints. Your calls stay hidden until kick-off. You can open a PUNT AI preview of the match before you call it, for 2 credits, or free for Betway Premiership matches up to three days before kick-off.
-- **Messages:** chat with members of your Mini-Leagues, or with other Pro members and tipsters, in [Messages](/messages). Both of you must have the same switch on. You can mute, block or report anyone, and messages are deleted after 90 days.
+- **Messages:** chat with members of your Mini-Leagues, or with other Pro members and tipsters, in [Messages](/messages). Open their profile and tap **Message**. Both of you must have the same switch on. You can mute, block or report anyone, and messages are deleted after 90 days.
 - **Leaderboards:** the weekly [leaderboard](/leaderboards) ranks members on units, then ROI, and resets every Monday. You need 10 settled picks at odds of 1.50 or more to qualify, and the top 10 earn bonus PuntPoints.
 - **Tipster Support:** verified members who win 10 picks in a row (5 with Puntr Pro) unlock [Tipster Support](/tipster-support), and other members can back them with PuntPoints.
 - **Discussions:** talk football with the community in the [forum](/forum).

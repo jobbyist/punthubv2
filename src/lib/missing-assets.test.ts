@@ -29,81 +29,126 @@ describe("neverKeepMissingAsset", () => {
 });
 
 describe("ASSET_RECOVERY_SCRIPT", () => {
-  const css = "https://puntr.co.za/assets/styles-abc.css";
+  const origin = "https://puntr.co.za";
+  const css = `${origin}/assets/styles-abc.css`;
+  const chunk = `${origin}/assets/react-abc.js`;
 
-  function boot({ ok = true, now = 800, store = new Map<string, string>() } = {}) {
+  /** `kept` are bad copies in the browser; `missingFor` is how many fresh requests still find nothing. */
+  function boot({ kept = [] as string[], missingFor = 0, reloads = "" } = {}) {
     vi.useFakeTimers();
-    let onError: (e: unknown) => void = () => {};
+    const on: Record<string, (e: unknown) => void> = {};
     const reload = vi.fn();
-    const fetcher = vi.fn(async (_url: string, _init?: RequestInit) => ({ ok }));
-    new Function(
-      "addEventListener",
-      "sessionStorage",
-      "location",
-      "fetch",
-      "performance",
-      ASSET_RECOVERY_SCRIPT,
-    )(
-      (_type: string, fn: (e: unknown) => void, capture: boolean) => {
-        expect(capture).toBe(true);
-        onError = fn;
-      },
+    const store = new Map(reloads ? [["puntr:asset-retry", reloads]] : []);
+    const fresh: string[] = [];
+    const bad = new Set(kept);
+    // Chromium gives a stylesheet that was "not found" an empty sheet, not a missing one.
+    const links = [css, chunk, "https://fonts.googleapis.com/css2"].map((href) => ({
+      tagName: "LINK",
+      href,
+      sheet: { cssRules: bad.has(href) ? [] : [{}] },
+    }));
+    const listen = (type: string, fn: (e: unknown) => void) => (on[type] = fn);
+    const page = {
+      readyState: "loading",
+      addEventListener: listen,
+      querySelectorAll: (q: string) =>
+        q.includes("stylesheet") ? links.filter((l) => l.href !== chunk) : links,
+    };
+    const fetcher = async (url: string, init?: RequestInit) => {
+      if (init?.cache !== "reload") return { ok: !bad.has(url) };
+      fresh.push(url);
+      return { ok: fresh.filter((u) => u === url).length > missingFor };
+    };
+    const names = ["addEventListener", "sessionStorage", "location", "fetch", "document"];
+    new Function(...names, ASSET_RECOVERY_SCRIPT)(
+      listen,
       {
         getItem: (k: string) => store.get(k) ?? null,
         setItem: (k: string, v: string) => store.set(k, v),
+        removeItem: (k: string) => store.delete(k),
       },
-      { origin: "https://puntr.co.za", reload },
+      { origin, reload },
       fetcher,
-      { now: () => now },
+      page,
     );
-    const fail = async (target: unknown) => {
-      onError({ target });
-      await vi.advanceTimersByTimeAsync(300);
+    /** The page has been read, but a slow picture may still be loading. */
+    const read = async (ms = 500) => {
+      page.readyState = "interactive";
+      on["DOMContentLoaded"]!({});
+      await vi.advanceTimersByTimeAsync(ms);
     };
-    return { fail, reload, fetcher, store };
+    const load = async () => {
+      page.readyState = "complete";
+      on["load"]!({});
+      await vi.advanceTimersByTimeAsync(500);
+    };
+    const fail = async (target: unknown) => {
+      on["error"]!({ target });
+      await vi.advanceTimersByTimeAsync(500);
+    };
+    return { read, load, fail, reload, fresh, store, bad };
   }
 
-  it("fetches past the saved copy, then reloads once", async () => {
-    const page = boot();
-    await page.fail({ tagName: "LINK", href: css });
-    expect(page.fetcher).toHaveBeenCalledWith(css, { cache: "reload" });
+  it("repairs a stylesheet it never heard fail, without waiting for the whole page", async () => {
+    const page = boot({ kept: [css] });
+    await page.read();
+    expect(page.fresh).toEqual([css]);
     expect(page.reload).toHaveBeenCalledTimes(1);
+    expect(page.store.get("puntr:asset-retry")).toBe("1");
+  });
 
-    const again = boot({ store: page.store });
-    await again.fail({ tagName: "LINK", href: css });
-    expect(again.fetcher).not.toHaveBeenCalled();
-    expect(again.reload).not.toHaveBeenCalled();
+  it("repairs a script that another script depends on", async () => {
+    const page = boot({ kept: [chunk] });
+    await page.fail({ tagName: "SCRIPT", src: `${origin}/assets/index-abc.js` });
+    await page.read();
+    expect(page.fresh).toEqual([chunk]);
+    expect(page.reload).toHaveBeenCalledTimes(1);
+  });
+
+  it("does nothing on a healthy page, and clears the count", async () => {
+    const page = boot({ reloads: "2" });
+    await page.fail({ tagName: "IMG", src: `${origin}/assets/a.png` });
+    await page.fail({ tagName: "SCRIPT", src: "https://example.com/assets/a.js" });
+    await page.fail(undefined);
+    await page.read();
+    await page.load();
+    expect(page.fresh).toEqual([]);
+    expect(page.reload).not.toHaveBeenCalled();
+    expect(page.store.size).toBe(0);
   });
 
   it("waits for a file that is still going live", async () => {
-    const page = boot({ ok: false });
-    page.fetcher.mockResolvedValueOnce({ ok: false }).mockResolvedValueOnce({ ok: true });
-    await page.fail({ tagName: "LINK", href: css });
+    const page = boot({ kept: [css], missingFor: 1 });
+    await page.read();
     expect(page.reload).not.toHaveBeenCalled();
-    await vi.advanceTimersByTimeAsync(2_500);
-    expect(page.fetcher).toHaveBeenCalledTimes(2);
+    await vi.advanceTimersByTimeAsync(2_000);
     expect(page.reload).toHaveBeenCalledTimes(1);
   });
 
-  it("does not reload when the file is really gone, or late in the visit", async () => {
-    const gone = boot({ ok: false });
-    await gone.fail({ tagName: "SCRIPT", src: "https://puntr.co.za/assets/index-abc.js" });
-    await vi.advanceTimersByTimeAsync(60_000);
-    expect(gone.fetcher).toHaveBeenCalledTimes(5);
+  it("never loops: a file that is gone, or a third reload, ends it", async () => {
+    const gone = boot({ kept: [css], missingFor: 99 });
+    await gone.read(60_000);
+    expect(gone.fresh).toHaveLength(5);
     expect(gone.reload).not.toHaveBeenCalled();
 
-    const late = boot({ now: 60_000 });
-    await late.fail({ tagName: "LINK", href: css });
-    expect(late.fetcher).toHaveBeenCalledTimes(1);
-    expect(late.reload).not.toHaveBeenCalled();
+    const spent = boot({ kept: [css], reloads: "3" });
+    await spent.read();
+    expect(spent.reload).not.toHaveBeenCalled();
   });
 
-  it("ignores pictures, other sites and script errors", async () => {
-    const page = boot();
-    await page.fail({ tagName: "IMG", src: "https://puntr.co.za/assets/a.png" });
-    await page.fail({ tagName: "SCRIPT", src: "https://example.com/assets/a.js" });
-    await page.fail(undefined);
-    expect(page.fetcher).not.toHaveBeenCalled();
-    expect(page.reload).not.toHaveBeenCalled();
+  it("reloads for a failure while the page is loading, but not later in the visit", async () => {
+    const early = boot();
+    await early.read();
+    early.bad.add(chunk);
+    await early.fail({ tagName: "LINK", href: chunk });
+    expect(early.reload).toHaveBeenCalledTimes(1);
+
+    const late = boot();
+    await late.read();
+    await late.load();
+    late.bad.add(chunk);
+    await late.fail({ tagName: "LINK", href: chunk });
+    expect(late.fresh).toEqual([chunk]);
+    expect(late.reload).not.toHaveBeenCalled();
   });
 });

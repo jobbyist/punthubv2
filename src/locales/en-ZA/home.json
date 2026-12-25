@@ -103,11 +103,11 @@
     "steps": {
       "one": {
         "title": "Lock in your call",
-        "body": "Pick match outcomes in the Betway Premiership, Premier League, Champions League and more, before kick-off."
+        "body": "Pick a result before kick-off, across more than 25 leagues and cups, from the Betway Premiership to the Champions League. The odds are filled in for you."
       },
       "two": {
         "title": "Locked at kick-off",
-        "body": "The moment the referee blows the whistle, your pick is locked on your public ledger. No deleted losses. No edited history."
+        "body": "At kick-off your pick is final. No deleted losses. No edited history."
       },
       "three": {
         "title": "Prove your track record",
@@ -257,7 +257,8 @@
         "body": "No complete, checkable track record."
       }
     },
-    "fine": "Puntr records are database-backed and publicly auditable. Blockchain verification is not claimed."
+    "fine": "Every record is public, and anyone can check that a pick has not been changed.",
+    "check": "Check a record"
   },
   "goodSport": {
     "compact": {
@@ -271,7 +272,7 @@
   "toolkit": {
     "eyebrow": "Your matchday toolkit",
     "title": "Everything you need for matchday.",
-    "body": "Research a match, make your call and see your activity rewarded, all in one place."
+    "body": "Research a match, make your call and see your activity rewarded, all in one place. Football only for now."
   },
   "snapshot": {
     "title": "Your Puntr",
@@ -322,7 +323,7 @@
     "awayPercent": "Away {{percent}}%",
     "aiUnavailable": "PUNT AI match confidence is not available for this fixture yet. No model estimate is shown.",
     "quickPick": "Lock a 1X2 prediction",
-    "locked": "Locked: {{team}} · {{time}} SAST",
+    "locked": "Locked: {{team}} · {{time}}",
     "draw": "Draw",
     "pickError": "Your pick could not be locked. Check the fixture and try again.",
     "pickSuccess": "Your prediction is locked on the public ledger.",
@@ -333,8 +334,11 @@
     "challenge": "Challenge in H2H Duel",
     "responsibleGaming": "18+ only. Puntr is not a bookmaker and does not accept bets. Predictions are for community competition, not financial returns.",
     "loadError": "Upcoming fixtures are temporarily unavailable.",
-    "emptyTitle": "No marquee fixtures in this competition",
-    "emptyBody": "Try another league or check back when the next verified fixtures are published."
+    "emptyTitle": "No open matches right now",
+    "emptyBody": "New fixtures are added every day, so check back soon.",
+    "allPickedTitle": "You've picked every open match",
+    "allPickedBody": "New fixtures are added every day. See how your picks are doing in the Matchday Hub.",
+    "nextUp": "Pick locked. Your next match is coming up."
   },
   "heroPick": {
     "label": "Pick a match result",

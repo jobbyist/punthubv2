@@ -1,3 +1,31 @@
+## 28 December 2026: Fantasy Arena opens to members, with full admin controls (Terms and Privacy 2026-12-28-fantasy-arena-open) `[attorney review]`
+
+- **What changed (owner request, 25 Dec 2026):** the wording now covers the Arena once it is open to every member who is 18 or older, not only early access. Opening it is still a separate switch. Admins can set season dates, move or call off a round, switch sprints and the cup off, remove a squad, keep one member out with a reason that member sees, give or take back a badge, change club and player names, prices and shirt numbers, and message players inside Puntr. Results that members have played can't be cleared. Still free, with nothing to win but a place or a badge.
+- **Data:** new table `fantasy_blocks` (member, reason, admin, time), readable by that member and admins, in the data export and deleted with the account. Changes are logged in `admin_actions`. No new processor or cookie. Migration `20261225234500_fantasy_arena_manage.sql`.
+- **Pages:** `/terms` Fantasy Arena paragraph and `/privacy` row "Fantasy Arena" (EN and AF); `notice_versions` rows terms and privacy `2026-12-28-fantasy-arena-open`. `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** the five open Fantasy Arena questions are now listed in Admin > Attorney reviews and in Admin > Fantasy Arena; keeping a member out of the game; Afrikaans.
+
+## 26 December 2026: rugby and basketball in Fantasy Arena (Terms and Privacy 2026-12-26-fantasy-arena-sports) `[attorney review]`
+
+- **What changed (owner approval, 25 Dec 2026):** Fantasy Arena gets a rugby round and a basketball round each day beside football, each with invented clubs and players, its own squad of five and its own season table. Both sports ship switched off. An admin can switch each one on for admins only first, then for everyone who can play the Arena. Still free, with nothing to win but a place or a badge.
+- **Data:** `fantasy_squads` now holds one row per member per sport, and rounds, clubs and players name their sport. No new kind of information is collected and there is no new processor or cookie. The data export lists every squad and names the sport of each round. Migration `20261225230000_fantasy_arena_rugby_basketball.sql`.
+- **Pages:** `/terms` Fantasy Arena paragraph and `/privacy` row "Fantasy Arena" (EN and AF); `notice_versions` rows terms and privacy `2026-12-26-fantasy-arena-sports`. `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** simulated rugby and basketball beside football in a free game; Afrikaans.
+
+## 25 December 2026: captains can delete a private Mini-League (Terms and Privacy 2026-12-25-delete-league) `[attorney review]`
+
+- **What changed (owner request, 25 Dec 2026):** a captain can delete a private Mini-League they started, after a clear confirmation (they type the league's name when other members are in it). It closes for every member at once, open invitations are cancelled and the other members are told in the app. Picks, results and PuntPoints already earned stay. League PuntPoints not paid yet are lost and the league stops counting for the monthly giveaway. Public leagues can't be deleted by anyone but Puntr. A league also shows no member count until someone other than its captain joins.
+- **Data:** new column `leagues.deleted_at`. A deleted league can no longer be read by its members. An admin can restore it for 30 days; then the daily job `leagues-purge-deleted` erases the league, its memberships, invitations, join records and Fantasy Arena matchups. Migration `20261225204500_captain_delete_league.sql`.
+- **Pages:** `/terms` Mini-Leagues clause and `/privacy` row "Mini-Leagues" (EN and AF); `notice_versions` rows terms and privacy `2026-12-25-delete-league`. `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** a captain's deletion removing other members' unpaid league PuntPoints and their giveaway entries from that league; the 30-day period; Afrikaans.
+
+## 25 December 2026: Admin > Messages (no policy version change) `[attorney review]`
+
+- **What changed:** admins review reported messages in their own screen and can pause a member's messages for 7, 30 or 90 days. The member gets an in-app notification with the end date and how to contact support, never who reported. Each action is written to the admin log. The screen shows counts and reported messages only.
+- **Data:** a report now records its outcome. If a profile row is ever deleted, the report stays and the link to the person is removed.
+- **Pages:** `/privacy` already covers reports (kept until closed, then up to 12 months) and account administration; not changed.
+- **Review `[attorney review]`:** the wording of the pause notification; whether a member needs a formal appeal step beyond support.
+
 ## 25 December 2026: Fantasy Arena early access by group, corrections and reports (Terms and Privacy 2026-12-25-fantasy-arena-groups) `[attorney review]`
 
 - **What changed (owner decisions, 25 Dec 2026):** all Founding Members, brand ambassadors and Puntr Pro members get into Fantasy Arena early, beside admins and people added by hand. Admins can pause the game, correct a finished result with a reason that players see, and answer reports. A member can report a round they played in, once, for seven days. Every player now has an invented, drawn portrait.

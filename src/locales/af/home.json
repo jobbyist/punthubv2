@@ -103,11 +103,11 @@
     "steps": {
       "one": {
         "title": "Bevestig jou voorspelling",
-        "body": "Kies wedstryduitslae in die Betway Premiership, Premier League, Champions League en meer, voor die afskop."
+        "body": "Kies 'n uitslag voor die afskop, oor meer as 25 ligas en bekers, van die Betway Premiership tot die Champions League. Die kanse is reeds ingevul."
       },
       "two": {
         "title": "Gesluit met afskop",
-        "body": "Sodra die skeidsregter blaas, word jou keuse op jou openbare rekord vasgelê. Geen geskrapte verliese nie. Geen geredigeerde geskiedenis nie."
+        "body": "Met die afskop is jou keuse finaal. Geen geskrapte verliese nie. Geen geredigeerde geskiedenis nie."
       },
       "three": {
         "title": "Bewys jou rekord",
@@ -257,7 +257,8 @@
         "body": "Geen volledige, kontroleerbare rekord nie."
       }
     },
-    "fine": "Puntr se rekords word in 'n databasis bewaar en kan openbaar geoudit word. Ons maak geen aanspraak op blokketting-verifikasie nie."
+    "fine": "Elke rekord is openbaar, en enigiemand kan nagaan dat 'n keuse nie verander is nie.",
+    "check": "Gaan 'n rekord na"
   },
   "goodSport": {
     "compact": {
@@ -271,7 +272,7 @@
   "toolkit": {
     "eyebrow": "Jou wedstryddag-gereedskap",
     "title": "Alles wat jy vir wedstryddag nodig het.",
-    "body": "Ondersoek 'n wedstryd, maak jou keuse en sien hoe jou aktiwiteit beloon word, alles op een plek."
+    "body": "Ondersoek 'n wedstryd, maak jou keuse en sien hoe jou aktiwiteit beloon word, alles op een plek. Net sokker vir eers."
   },
   "snapshot": {
     "title": "Jou Puntr",
@@ -322,7 +323,7 @@
     "awayPercent": "Besoekers {{percent}}%",
     "aiUnavailable": "PUNT AI-wedstrydvertroue is nog nie vir hierdie wedstryd beskikbaar nie. Geen modelraming word vertoon nie.",
     "quickPick": "Sluit ’n 1X2-voorspelling",
-    "locked": "Gesluit: {{team}} · {{time}} SAST",
+    "locked": "Gesluit: {{team}} · {{time}}",
     "draw": "Gelykop",
     "pickError": "Jou voorspelling kon nie gesluit word nie. Kontroleer die wedstryd en probeer weer.",
     "pickSuccess": "Jou voorspelling is op die openbare rekord gesluit.",
@@ -333,8 +334,11 @@
     "challenge": "Daag uit in H2H Duel",
     "responsibleGaming": "Slegs 18+. Puntr is nie ’n beroepswedder nie en aanvaar nie weddenskappe nie. Voorspellings is vir gemeenskapskompetisie, nie finansiële opbrengste nie.",
     "loadError": "Komende wedstryde is tydelik nie beskikbaar nie.",
-    "emptyTitle": "Geen marquee-wedstryde in hierdie kompetisie nie",
-    "emptyBody": "Probeer ’n ander liga of kyk weer wanneer die volgende geverifieerde wedstryde gepubliseer word."
+    "emptyTitle": "Geen oop wedstryde nou nie",
+    "emptyBody": "Nuwe wedstryde word elke dag bygevoeg, so kom kyk gou weer.",
+    "allPickedTitle": "Jy het elke oop wedstryd voorspel",
+    "allPickedBody": "Nuwe wedstryde word elke dag bygevoeg. Kyk in die Matchday Hub hoe jou voorspellings vaar.",
+    "nextUp": "Voorspelling gesluit. Jou volgende wedstryd is op pad."
   },
   "heroPick": {
     "label": "Kies 'n wedstryduitslag",

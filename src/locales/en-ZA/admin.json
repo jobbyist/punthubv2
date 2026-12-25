@@ -72,6 +72,7 @@
     "mobileApps": "Mobile Apps",
     "npi": "NO PUNT INTENDED",
     "fantasyArena": "Fantasy Arena",
+    "messages": "Messages",
     "serviceStatus": "Service status"
   },
   "settle": {
@@ -137,20 +138,7 @@
     "hideReason": "Reason for hiding",
     "hidden": "Pick hidden.",
     "resolved": "Report resolved.",
-    "error": "Something went wrong. Please try again.",
-    "messages": {
-      "title": "Reported messages",
-      "body": "Direct messages members have reported. Three reports from different members in a week pause a member's messages for 7 days on their own.",
-      "empty": "No open message reports.",
-      "who": "{{reporter}} reported {{reported}}",
-      "reasons": {
-        "abuse": "Abuse or threats",
-        "spam": "Spam",
-        "promotion": "Betting or other promotion",
-        "personal_info": "Personal details",
-        "other": "Something else"
-      }
-    }
+    "error": "Something went wrong. Please try again."
   },
   "users": {
     "title": "Moderation",
@@ -1252,6 +1240,7 @@
     "archive": "Archive",
     "unarchive": "Restore",
     "archived": "Archived",
+    "deletedByCaptain": "Deleted by the captain. Erased 30 days after {{date}}",
     "newInvite": "New invite link",
     "viewMembers": "Members",
     "hideMembers": "Hide",
@@ -1377,17 +1366,6 @@
         "retailers": "Retailers the winner can pick from",
         "retailersHelp": "Keep at least one. The site and the winner's card name only the ones ticked. The value stays R{{value}}."
       }
-    },
-    "pub": {
-      "title": "Create a public league",
-      "body": "A public league is open to any 18+ member who has the link (free to play). You become its captain. Share the link on social, email and the Newsroom.",
-      "name": "League name",
-      "start": "Starts (SAST)",
-      "end": "Ends (SAST)",
-      "max": "Member cap",
-      "create": "Create league",
-      "created": "League created. Invite link:",
-      "error": "Could not create the league."
     },
     "scoreMode_one": "Simple score, {{count}} guess in 7 days",
     "scoreMode_other": "Simple score, {{count}} guesses in 7 days",
@@ -1585,5 +1563,64 @@
     "notFound": "No member with that username.",
     "error": "That didn't work. Please try again.",
     "loadError": "The referral offer couldn't load."
+  },
+  "messages": {
+    "switchTitle": "Direct messages",
+    "switchOn": "On. Members who opt in can message each other.",
+    "switchOff": "Off. Members see that Messages is not open yet, and nobody can send.",
+    "stats": {
+      "openReports": "Reports to review",
+      "optedIn": "Members who opted in",
+      "activeChats": "Active chats, 7 days",
+      "messages": "Messages sent, 7 days"
+    },
+    "privacy": "You see counts and reported messages only. Private chats are never shown here.",
+    "reports": "Reports",
+    "open": "To review",
+    "closed": "Closed",
+    "noneOpen": "Nothing to review. New reports show here and in your bell.",
+    "noneClosed": "No closed reports yet.",
+    "reason": {
+      "abuse": "Abuse or threats",
+      "spam": "Spam",
+      "promotion": "Betting promotion",
+      "personal_info": "Asked for personal details",
+      "other": "Something else"
+    },
+    "pattern_one": "{{count}} member reported them in 30 days",
+    "pattern_other": "{{count}} members reported them in 30 days",
+    "sentBy": "Sent by",
+    "reportedBy": "Reported by",
+    "note": "Note",
+    "pauseNow": "Paused until",
+    "deleted": "Deleted account",
+    "pauseFor": "Pause for",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "pause": "Pause their messages",
+    "noAction": "Close, no action",
+    "pausedDone_one": "{{username}}'s messages are paused for {{count}} day.",
+    "pausedDone_other": "{{username}}'s messages are paused for {{count}} days.",
+    "closedDone": "Report closed.",
+    "outcome": {
+      "no_action": "Closed with no action by {{admin}}, {{date}}.",
+      "paused": "Messages paused by {{admin}}, {{date}}."
+    },
+    "paused": "Paused members",
+    "pausedNone": "Nobody is paused.",
+    "until": "Until {{date}}",
+    "lift": "Lift the pause",
+    "lifted": "{{username}} can message again.",
+    "confirmOnTitle": "Switch Messages on?",
+    "confirmOnBody": "Members can opt in and message each other straight away. Nobody is opted in for them.",
+    "confirmOn": "Switch on",
+    "confirmOffTitle": "Switch Messages off?",
+    "confirmOffBody": "Nobody can send or read messages until you switch it back on. Chats and settings are kept.",
+    "confirmOff": "Switch off",
+    "cancel": "Cancel",
+    "switchedOn": "Messages is on.",
+    "switchedOff": "Messages is off.",
+    "error": "That did not work. Please try again.",
+    "loadError": "We could not load this. Refresh to try again."
   }
 }

@@ -35,7 +35,8 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 25 December 2026 (versions
+            <strong>Last Updated:</strong> 28 December 2026 (versions 2026-12-28-fantasy-arena-open,
+            2026-12-26-fantasy-arena-sports, 2026-12-25-delete-league,
             2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140, 2026-12-24-puntr-odds and
             2026-12-24-fantasy-arena). Draft pending attorney review for provisions outside this
             market-data disclosure.
@@ -178,18 +179,21 @@ function Terms() {
               prediction from rankings and act under section 11 [attorney review].
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              <strong>Fantasy Arena (early access from 24 December 2026):</strong> a free game with
-              invented clubs and players, open for now to Founding Members, brand ambassadors, Puntr
-              Pro members and people we invite. Early entry may end or change, and is not part of
-              what Puntr Pro sells. There is no entry fee, stake, cash or prize, and nothing you pay
-              for on Puntr gives an advantage. Matches are simulated by Puntr&apos;s own software
-              and are not real events. The budget is a game number, not money. Arena Points only
-              rank squads inside Fantasy Arena: they are not PuntPoints, have no cash value and
-              cannot be exchanged. Places may be filled by squads the game runs itself, always
-              marked &quot;Arena squad&quot;. While we test it we may change the rules, pause it,
-              correct or reset results, or close it. When we correct a result, players see what
-              changed and why. You can report a finished round you played in for seven days
-              [attorney review].
+              <strong>Fantasy Arena (from 24 December 2026):</strong> a free game with invented
+              clubs and players, in football and, once we open them in the Arena, rugby and
+              basketball. It opens first to Founding Members, brand ambassadors, Puntr Pro members
+              and people we invite, and then to every member who is 18 or older. Early entry may end
+              or change, and is not part of what Puntr Pro sells. There is no entry fee, stake, cash
+              or prize, and nothing you pay for on Puntr gives an advantage. Matches are simulated
+              by Puntr&apos;s own software and are not real events or real leagues. The budget is a
+              game number, not money. Arena Points only rank squads inside Fantasy Arena, separately
+              for each sport: they are not PuntPoints, have no cash value and cannot be exchanged.
+              Places may be filled by squads the game runs itself, always marked &quot;Arena
+              squad&quot;. We may change the rules, dates or prices in the game, pause it, call off
+              a round, clear test results, correct results, or close it. We may remove a squad or
+              keep a member out of the game if they misuse it, and we tell them why. When we correct
+              a result, players see what changed and why. You can report a finished round you played
+              in for seven days [attorney review].
             </p>
           </section>
 
@@ -284,35 +288,41 @@ function Terms() {
               more for a correct pick at odds of 2.50 or more, counting only picks made before
               kick-off. Your league sees your username, avatar and league results, and your picks
               stay hidden from it until kick-off. A captain can replace the invite link and remove
-              members; you can leave at any time. Leagues are for real members only (AI profiles
-              cannot join), have no entry fee and no money, and are paused for accounts on a break.
-              Verified members can be entered into the monthly giveaway below. We may remove a
-              league or member for abuse, impersonation or more than one account. [attorney review]
-              Moving a pool (from 19 December 2026): a captain can bring a group that already plays
-              somewhere else by starting a Mini-League through &quot;Bring your pool&quot;. Puntr
-              records only the kind of place the pool ran before, the size the captain expects and
-              when it moved. It never copies members, points or anything else from another platform
-              and never asks for anyone&apos;s contact details: the captain shares the link in their
-              own group and each person joins themselves. A moved pool has the same limits as any
-              Mini-League, and has no entry fee and no money. If you sign up from a league invite,
-              you are added to that league when sign-up finishes. [attorney review] Public leagues
-              (from 19 December 2026): Puntr also runs public leagues that any member aged 18 or
-              over can join, such as the PSL Season League, which counts only Betway Premiership
-              picks from 1 December 2026 to 31 May 2027. A public league has up to 2,000 members,
-              does not count towards your Mini-League limits, and its ranked table (usernames,
-              avatars, correct picks, accuracy and points) is shown to anyone on its Puntr page,
-              including visitors who are not signed in. It has no entry fee and no money. [attorney
-              review] Simple score leagues (from 8 January 2027): a captain can choose &quot;Simple
-              score&quot; for a new league, or switch a league to it before its first match kicks
-              off, and choose 1 to 3 competitions. Members then guess the full-time score (after 90
-              minutes) of each match in those competitions: 3 points for the exact score, 2 for the
-              right result and goal difference and 1 for the right result. A guess can be changed or
-              cleared until kick-off and counts only if it was last saved before kick-off;
-              postponed, abandoned and cancelled matches do not count. Score guesses are only for
-              your league: they are not picks, are never part of your public pick record, units,
-              accuracy, leaderboards, Tipster Support or duels, and do not earn PuntPoints of their
-              own (weekly league bonuses still apply). Your league sees your guesses after kick-off.
-              [attorney review]
+              members; you can leave at any time. A captain can also delete a private league they
+              started. It then closes for every member straight away, its invite link stops working
+              and we tell the other members in the app. Everyone keeps their picks, results and the
+              PuntPoints they have already earned; league PuntPoints that have not been paid yet are
+              not paid, and the league no longer counts for the monthly giveaway. We keep a deleted
+              league for 30 days, so we can restore it if it was a mistake, and then erase it.
+              Public leagues cannot be deleted by members. Leagues are for real members only (AI
+              profiles cannot join), have no entry fee and no money, and are paused for accounts on
+              a break. Verified members can be entered into the monthly giveaway below. We may
+              remove a league or member for abuse, impersonation or more than one account. [attorney
+              review] Moving a pool (from 19 December 2026): a captain can bring a group that
+              already plays somewhere else by starting a Mini-League through &quot;Bring your
+              pool&quot;. Puntr records only the kind of place the pool ran before, the size the
+              captain expects and when it moved. It never copies members, points or anything else
+              from another platform and never asks for anyone&apos;s contact details: the captain
+              shares the link in their own group and each person joins themselves. A moved pool has
+              the same limits as any Mini-League, and has no entry fee and no money. If you sign up
+              from a league invite, you are added to that league when sign-up finishes. [attorney
+              review] Public leagues (from 19 December 2026): Puntr also runs public leagues that
+              any member aged 18 or over can join, such as the PSL Season League, which counts only
+              Betway Premiership picks from 1 December 2026 to 31 May 2027. A public league has up
+              to 2,000 members, does not count towards your Mini-League limits, and its ranked table
+              (usernames, avatars, correct picks, accuracy and points) is shown to anyone on its
+              Puntr page, including visitors who are not signed in. It has no entry fee and no
+              money. [attorney review] Simple score leagues (from 8 January 2027): a captain can
+              choose &quot;Simple score&quot; for a new league, or switch a league to it before its
+              first match kicks off, and choose 1 to 3 competitions. Members then guess the
+              full-time score (after 90 minutes) of each match in those competitions: 3 points for
+              the exact score, 2 for the right result and goal difference and 1 for the right
+              result. A guess can be changed or cleared until kick-off and counts only if it was
+              last saved before kick-off; postponed, abandoned and cancelled matches do not count.
+              Score guesses are only for your league: they are not picks, are never part of your
+              public pick record, units, accuracy, leaderboards, Tipster Support or duels, and do
+              not earn PuntPoints of their own (weekly league bonuses still apply). Your league sees
+              your guesses after kick-off. [attorney review]
             </p>
             <p id="giveaway" className="mb-3 scroll-mt-24 leading-relaxed text-muted-foreground">
               Monthly Mini-League giveaway (from 19 December 2026): in each month that Puntr opens a

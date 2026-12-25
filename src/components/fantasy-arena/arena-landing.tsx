@@ -7,7 +7,7 @@ import { FeatureLogo } from "@/components/feature/feature-logo";
 import { NotifyMeButton } from "@/components/notify-me-button";
 import { RgNotice } from "@/components/rg-notice";
 import { Button } from "@/components/ui/button";
-import { useArenaAccess } from "@/lib/fantasy-access";
+import { useArenaStatus } from "@/lib/fantasy-access";
 
 const CLUBS = [
   ["soweto-sparks", "Soweto Sparks"],
@@ -39,10 +39,28 @@ const shot = "h-auto w-full rounded-[20px] object-cover";
 const ctaClass =
   "h-[58px] w-full rounded-2xl px-7 text-base font-bold disabled:opacity-80 sm:w-auto";
 
-/** "Tell me when it opens" for everyone, or the way in for admins and early-access members. */
-function Cta({ open }: { open: boolean }) {
+type Entry = "play" | "join" | "refused" | "wait";
+
+/** The way in, a free account once the Arena is open to everyone, or "tell me when it opens". */
+function Cta({ entry }: { entry: Entry }) {
   const { t } = useTranslation("fantasy-arena");
-  if (open)
+  if (entry === "refused")
+    return (
+      <Button asChild size="lg" variant="outline" className={ctaClass}>
+        <Link to="/feedback" search={{ page: "Fantasy Arena" }}>
+          {t("landing.ask")}
+        </Link>
+      </Button>
+    );
+  if (entry === "join")
+    return (
+      <Button asChild size="lg" className={ctaClass}>
+        <Link to="/join" search={{ next: "/fantasy-arena/play" }}>
+          {t("landing.join")} <ArrowRight className="ml-2 size-4" aria-hidden />
+        </Link>
+      </Button>
+    );
+  if (entry === "play")
     return (
       <Button asChild size="lg" className={ctaClass}>
         <Link to="/fantasy-arena/play">
@@ -60,11 +78,20 @@ function Cta({ open }: { open: boolean }) {
   );
 }
 
-/** The public page. Guests and members without early access never see more of the Arena than this. */
+const NOTE: Record<Entry, string> = {
+  play: "enterNote",
+  join: "landing.joinNote",
+  refused: "landing.refused",
+  wait: "landing.free",
+};
+
+/** The public page. Guests and members without access never see more of the Arena than this. */
 export function ArenaLanding() {
   const { t } = useTranslation("fantasy-arena");
-  const open = useArenaAccess() === "open";
-  const note = t(open ? "enterNote" : "landing.free");
+  const { access, everyone } = useArenaStatus();
+  const entry: Entry =
+    access === "open" ? "play" : !everyone ? "wait" : access === "guest" ? "join" : "refused";
+  const note = t(entry === "play" && everyone ? "landing.joinNote" : NOTE[entry]);
   return (
     <main className="stage arena overflow-hidden">
       <div className="mx-auto max-w-[1180px] px-5 pb-10 pt-7 lg:px-10 lg:pt-12">
@@ -82,7 +109,7 @@ export function ArenaLanding() {
               {t("landing.lead")}
             </p>
             <div className="hidden items-center gap-5 lg:flex">
-              <Cta open={open} />
+              <Cta entry={entry} />
               <span className="text-[15px] text-muted-foreground">{note}</span>
             </div>
           </div>
@@ -123,7 +150,7 @@ export function ArenaLanding() {
             </div>
           </div>
           <div className="flex flex-col gap-2.5 text-center lg:hidden">
-            <Cta open={open} />
+            <Cta entry={entry} />
             <span className="text-sm text-muted-foreground">{note}</span>
           </div>
         </section>
