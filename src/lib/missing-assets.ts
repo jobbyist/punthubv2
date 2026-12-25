@@ -18,15 +18,16 @@ export function neverKeepMissingAsset(request: Request, response: Response): Res
   });
 }
 
-/** Files already fetched again in this tab, so a file that is really gone can never cause a reload loop. */
+/** How many times this tab has reloaded to repair itself. Cleared by a page that loads well, so it can never loop. */
 export const ASSET_RETRY_KEY = "puntr:asset-retry";
-/** Later than this the member may be typing: the good copy is still saved, but the page is not reloaded. */
-export const ASSET_RELOAD_WINDOW_MS = 15_000;
+const MAX_RELOADS = 3;
 /** Going live takes seconds, so a file that is still missing is tried again this many times, 2 seconds apart. */
 const ASSET_RETRIES = 4;
 
 /**
- * Repairs a browser that already kept a bad copy. Runs first in <head>: when a built stylesheet or script fails, it
- * fetches that file again past the browser's saved copy, then reloads the page once when the file is there.
+ * Repairs a browser that already kept a bad copy. React puts file links ahead of every script in <head>, so some
+ * failures happen before this can hear them. It therefore waits for the page to load, and if anything failed it checks
+ * every built file the page names, fetches the bad ones past the browser's saved copy, and reloads once. A failure
+ * later in the visit is repaired without a reload, because the member may be typing.
  */
-export const ASSET_RECOVERY_SCRIPT = `(function(){try{var s=sessionStorage,k="${ASSET_RETRY_KEY}",b=location.origin+"${ASSET_PATH}",q=[],w;function g(u,n){return fetch(u,{cache:"reload"}).then(function(r){return r.ok},function(){return false}).then(function(o){return o||!n?o:new Promise(function(z){setTimeout(z,2000)}).then(function(){return g(u,n-1)})})}addEventListener("error",function(e){try{var t=e.target,u=t&&(t.tagName==="LINK"?t.href:t.tagName==="SCRIPT"?t.src:"");if(!u||u.indexOf(b)!==0)return;var d=JSON.parse(s.getItem(k)||"[]");if(d.indexOf(u)>-1)return;d.push(u);s.setItem(k,JSON.stringify(d));q.push(g(u,${ASSET_RETRIES}));clearTimeout(w);w=setTimeout(function(){Promise.all(q.splice(0)).then(function(r){if(r.indexOf(true)>-1&&performance.now()<${ASSET_RELOAD_WINDOW_MS})location.reload()})},200)}catch(x){}},true)}catch(x){}})();`;
+export const ASSET_RECOVERY_SCRIPT = `(function(){try{var s=sessionStorage,k="${ASSET_RETRY_KEY}",b=location.origin+"${ASSET_PATH}",bad=false,busy=false;function ours(u){return !!u&&u.indexOf(b)===0}function get(u,o){return fetch(u,o).then(function(r){return r.ok},function(){return false})}function fix(u,n){return get(u,{cache:"reload"}).then(function(ok){return ok||!n?ok:new Promise(function(z){setTimeout(z,2000)}).then(function(){return fix(u,n-1)})})}function heal(reload){var n=+s.getItem(k)||0,l={};if(busy||n>=${MAX_RELOADS})return;busy=true;document.querySelectorAll("link[href],script[src]").forEach(function(e){var u=e.href||e.src;if(ours(u))l[u]=1});Promise.all(Object.keys(l).map(function(u){return get(u).then(function(ok){return ok?false:fix(u,${ASSET_RETRIES})})})).then(function(r){busy=false;if(reload&&r.indexOf(true)>-1){s.setItem(k,String(n+1));location.reload()}})}addEventListener("error",function(e){var t=e.target;if(!t||!ours(t.tagName==="LINK"?t.href:t.tagName==="SCRIPT"?t.src:""))return;bad=true;if(document.readyState==="complete")setTimeout(function(){heal(false)},200)},true);addEventListener("load",function(){document.querySelectorAll('link[rel="stylesheet"]').forEach(function(e){if(ours(e.href)&&!e.sheet)bad=true});if(bad)heal(true);else s.removeItem(k)})}catch(x){}})();`;
