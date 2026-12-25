@@ -305,7 +305,7 @@ function DockLabel({ on, label, children }: { on: boolean; label: string; childr
         )}
       >
         {children}
-        <span className="max-w-full truncate">{label}</span>
+        <span className="max-w-full truncate pr-px">{label}</span>
       </span>
     </>
   );
