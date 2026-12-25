@@ -113,6 +113,8 @@ export function previewText(body: string, fromMe: boolean, youLabel: string, max
 
 /** How many messages `dm_thread_messages` returns at a time. */
 export const DM_PAGE_SIZE = 50;
+/** The most messages checked at once when looking for deleted ones. */
+export const DM_LIVE_CHECK = 1000;
 
 /**
  * Joins the newest page onto what is already on screen, so earlier messages the member opened stay there. If the page
@@ -135,6 +137,19 @@ export function mergeNewest(
       ? []
       : shown.filter((m) => !ids.has(m.id) && Date.parse(m.created_at) < start);
   return { messages: [...earlier, ...page], restarted: false };
+}
+
+/** Takes away earlier messages that are no longer in the database, because their sender deleted them. */
+export function dropDeleted(
+  shown: DmMessage[],
+  live: ReadonlyArray<{ id: string; created_at: string }>,
+): DmMessage[] {
+  const ids = new Set(live.map((m) => m.id));
+  const last = live.at(-1);
+  // A full answer may stop early: only judge messages up to the last one it covers.
+  const until =
+    live.length >= DM_LIVE_CHECK && last ? Date.parse(last.created_at) : Number.POSITIVE_INFINITY;
+  return shown.filter((m) => ids.has(m.id) || Date.parse(m.created_at) > until);
 }
 
 async function rows<T>(name: string, args?: Record<string, unknown>): Promise<T[]> {
@@ -182,6 +197,20 @@ export async function fetchThreadInfo(threadId: string): Promise<DmThreadInfo | 
 
 export const fetchMessages = (threadId: string, before?: string) =>
   rows<DmMessage>("dm_thread_messages", { p_thread: threadId, p_before: before ?? null });
+
+/** Which messages from `since` up to (not including) `before` still exist. Row-level security limits it to the pair. */
+export async function fetchLiveMessages(threadId: string, since: string, before: string) {
+  const { data, error } = await db
+    .from("dm_messages")
+    .select("id, created_at")
+    .eq("thread_id", threadId)
+    .gte("created_at", since)
+    .lt("created_at", before)
+    .order("created_at", { ascending: true })
+    .limit(DM_LIVE_CHECK);
+  if (error) throw new Error(error.message);
+  return (data ?? []) as Array<{ id: string; created_at: string }>;
+}
 
 export async function fetchThreadWith(userId: string): Promise<string | null> {
   const { data, error } = await db.rpc("dm_thread_with", { p_user: userId });

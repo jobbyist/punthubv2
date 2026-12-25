@@ -44,7 +44,9 @@ import {
   canSendDm,
   charsLeft,
   deleteMessage,
+  dropDeleted,
   dmErrorCode,
+  fetchLiveMessages,
   fetchMessages,
   fetchThreadInfo,
   hideThread,
@@ -99,6 +101,21 @@ export function ThreadView({
         if (newest !== newestId.current) {
           newestId.current = newest;
           void markRead(threadId).catch(() => undefined);
+        }
+        // Earlier messages are not in this page, so ask separately whether any were deleted.
+        const oldest = next[0];
+        const pageStart = page[0];
+        if (oldest && pageStart && oldest.id !== pageStart.id) {
+          fetchLiveMessages(threadId, oldest.created_at, pageStart.created_at)
+            .then((live) => {
+              const now = shown.current ?? [];
+              const from = now.findIndex((m) => m.id === oldest.id);
+              const to = now.findIndex((m) => m.id === pageStart.id);
+              if (from < 0 || to <= from) return;
+              const kept = dropDeleted(now.slice(from, to), live);
+              if (kept.length < to - from) show([...now.slice(0, from), ...kept, ...now.slice(to)]);
+            })
+            .catch(() => undefined);
         }
       })
       .catch(() => show(shown.current ?? []));

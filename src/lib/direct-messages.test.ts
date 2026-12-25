@@ -4,12 +4,14 @@ import { describe, expect, it } from "vitest";
 
 import {
   DM_ERROR_CODES,
+  DM_LIVE_CHECK,
   DM_MAX_CHARS,
   DM_PAGE_SIZE,
   DM_REPORT_REASONS,
   canSendDm,
   charsLeft,
   dmErrorCode,
+  dropDeleted,
   mergeNewest,
   previewText,
   type DmMessage,
@@ -115,5 +117,13 @@ describe("mergeNewest", () => {
   });
   it("empties when everything has been deleted", () => {
     expect(mergeNewest(range(1, 3), []).messages).toEqual([]);
+  });
+  it("drops an earlier message its sender deleted", () => {
+    const live = range(1, 50).filter((m) => m.id !== "m7");
+    expect(ids(dropDeleted(range(1, 50), live))).toEqual(ids(live));
+  });
+  it("does not judge messages past the end of a full answer", () => {
+    const shown = range(1, DM_LIVE_CHECK + 5);
+    expect(dropDeleted(shown, range(1, DM_LIVE_CHECK))).toHaveLength(DM_LIVE_CHECK + 5);
   });
 });
