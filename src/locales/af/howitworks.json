@@ -144,6 +144,18 @@
       "fantasyArena": {
         "title": "Fantasy Arena",
         "body": "Bou jou vyf uit versinde Suid-Afrikaanse klubs in {{sports}}, speel elke dag ’n nuwe rondte en klim die tabel. Gratis om te speel."
+      },
+      "arenaStory": {
+        "title": "Storiemodus",
+        "body": "Lei ’n span deur ’n storie in Fantasy Arena. Jou keuses verander die wedstryd. Episode 1 is gratis om te speel, met ’n volle weergawe vir krediete."
+      },
+      "arenaFaceoff": {
+        "title": "Face-Off",
+        "body": "Ses oomblikke teen ’n ander afrigter in Fantasy Arena. Julle kies albei in die geheim, en daar is geen geluk by nie. Oefen gratis."
+      },
+      "arenaCards": {
+        "title": "Skaars kaarte",
+        "body": "Gebruik punte uit Fantasy Arena-rondes om skaars 3D-kaarte oop te sluit. ’n Kaart gee daardie speler 5% meer punte in jou daaglikse rondes."
       }
     },
     "group": {

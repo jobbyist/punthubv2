@@ -40,7 +40,7 @@ import { MemberSnapshot } from "@/components/home/member-snapshot";
 import { NpiPromoCard } from "@/components/npi/npi-promo-card";
 import { PitchLines } from "@/components/feature/feature-hero";
 import { ComingUp, NewOnPuntr } from "@/components/updates/updates-lists";
-import { openArenaSports } from "@/lib/fantasy-access";
+import { openArenaExtras, openArenaSports } from "@/lib/fantasy-access";
 
 /** The hero never waits long for prices: without them the matches simply keep their normal order. */
 const HERO_PRICE_WAIT_MS = 1_500;
@@ -71,6 +71,7 @@ export const Route = createFileRoute("/")({
   loader: async () => {
     // Never rejects: a failed or slow answer counts as closed.
     const arenaSports = openArenaSports();
+    const arenaExtras = openArenaExtras();
     try {
       // PSL first for a South African audience, then by kick-off; the homepage shows four.
       const rows = await fetchUpcomingFixtures({ limit: 80, days: 7 });
@@ -80,6 +81,7 @@ export const Route = createFileRoute("/")({
         nextFailed: false,
         now: Date.now(),
         arena: await arenaSports,
+        extras: await arenaExtras,
       };
     } catch (error) {
       console.error("home fixtures failed", error);
@@ -89,6 +91,7 @@ export const Route = createFileRoute("/")({
         nextFailed: true,
         now: Date.now(),
         arena: await arenaSports,
+        extras: await arenaExtras,
       };
     }
   },
@@ -124,7 +127,7 @@ function Landing() {
   const { t } = useTranslation("home");
   const { t: tu } = useTranslation("updates");
   const navigate = useNavigate();
-  const { next, hero, nextFailed, now, arena } = Route.useLoaderData();
+  const { next, hero, nextFailed, now, arena, extras } = Route.useLoaderData();
   const { loading: sessionLoading, isSignedIn } = useSession();
   const ctx = useUserContext();
   // Older emails link to /founding#annual-pass; /founding now redirects home, so send that hash on to the pass.
@@ -384,7 +387,7 @@ function Landing() {
           </h2>
           <p className="mt-2 text-sm text-muted-foreground sm:text-base">{tu("newLead")}</p>
           <div className="mt-5 grid items-stretch gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-            <NewOnPuntr now={now} arena={arena} place="home" limit={6} />
+            <NewOnPuntr now={now} arena={arena} extras={extras} place="home" limit={6} />
             <div className="stage relative isolate flex flex-col overflow-hidden rounded-[1.75rem] p-5 sm:p-6">
               <PitchLines />
               <h3 className="mb-4 text-xl text-white">{tu("comingTitle")}</h3>
