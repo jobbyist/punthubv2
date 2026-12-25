@@ -4,6 +4,8 @@ import { I18nextProvider, initReactI18next } from "react-i18next";
 import { beforeAll, describe, expect, it } from "vitest";
 
 import { playMatch, findScene, type Choices, type StoryRun } from "@/lib/arena-story/engine";
+import { startLabel } from "@/lib/arena-story/data";
+import { mediaKind } from "@/lib/arena-story/pack";
 import { SAMPLE_PACK } from "@/lib/arena-story/sample-pack";
 import { setAt, spoken } from "@/lib/arena-story/studio";
 import en from "@/locales/en-ZA/fantasy-arena.json";
@@ -84,6 +86,37 @@ describe("Story Mode player", () => {
     expect(heard("sheet")).toEqual(["Hear the narrator"]);
     expect(heard("match", { out: "p6", captain: "p2" })).toEqual(["Hear the commentator"]);
     expect(heard("end", all)).toEqual(["Hear the narrator"]);
+  });
+  it("knows a sound from an animated scene by its file", () => {
+    expect(mediaKind("s1/extra.mp3")).toBe("voice");
+    expect(mediaKind("s1/extra.mp4")).toBe("clip");
+    const [id, scene] = findScene(SAMPLE_PACK, "talk")!;
+    const pack = {
+      ...setAt(SAMPLE_PACK, ["scenes", id, "lines", 0, "clip"], "extra"),
+      media: { extra: { path: "s1/extra.mp3", full: true } },
+    };
+    expect(scene.lines.length).toBeGreaterThan(0);
+    const link = { extra: "https://x/extra" };
+    expect(show(run(id, {}, { mode: "full", pack }), link)).not.toContain("<video");
+    const film = { ...pack, media: { extra: { path: "s1/extra.mp4", full: true } } };
+    expect(show(run(id, {}, { mode: "full", pack: film }), link)).toContain("<video");
+  });
+  it("offers to turn the voices on at the start of a full episode only", () => {
+    expect(show(run("open", {}, { mode: "full" }))).toContain("Turn the voices on");
+    expect(show(run("open"))).not.toContain("Turn the voices on");
+    expect(show(run("end", all, { mode: "full" }))).not.toContain("Turn the voices on");
+  });
+  it("puts the price on the button whenever starting takes credits, also half way through", () => {
+    expect(startLabel("full", false, true)).toBe("story.full.button");
+    expect(startLabel("full", false, false)).toBe("story.full.button");
+    expect(startLabel("full", true, true)).toBe("story.carryOnButton");
+    expect(startLabel("full", true, false)).toBe("story.full.ownedButton");
+    expect(startLabel("free", false, true)).toBe("story.carryOnButton");
+    expect(startLabel("free", false, false)).toBe("story.free.button");
+    expect(en.story.full.button_other).toContain("{{count}}");
+  });
+  it("promises no animated scenes: a member pays for voices and the comic", () => {
+    expect(en.story.full.body).not.toMatch(/animat/i);
   });
   it("shows three calls before a choice and none after", () => {
     const asking = show(run("match", { out: "p6", captain: "p2" }));

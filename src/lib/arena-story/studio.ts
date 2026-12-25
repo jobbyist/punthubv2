@@ -2,7 +2,14 @@
  * What Admin's episode editor does to an episode: read and change one value anywhere in it, add and take away parts,
  * list who says what. The words themselves are only ever in the private database.
  */
-import { neededChoices, type ComicPanel, type StoryLine, type StoryPack } from "./pack";
+import {
+  mediaKind,
+  neededChoices,
+  type ComicPanel,
+  type MediaKind,
+  type StoryLine,
+  type StoryPack,
+} from "./pack";
 import { SAMPLE_PACK } from "./sample-pack";
 
 export type Path = (string | number)[];
@@ -23,9 +30,7 @@ export function setAt<T>(root: T, path: Path, value: unknown): T {
   return copy as T;
 }
 
-export type MediaKind = "picture" | "voice" | "clip";
-export const mediaKind = (path: string): MediaKind =>
-  /\.mp3$|\.m4a$/i.test(path) ? "voice" : /\.mp4$/i.test(path) ? "clip" : "picture";
+export { mediaKind, type MediaKind };
 
 /** The kind of file each field takes. */
 export const MEDIA_FIELDS: Record<string, MediaKind> = {
