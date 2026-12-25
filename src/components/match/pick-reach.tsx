@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { useSession } from "@/components/session";
 import { useAsync } from "@/hooks/use-async";
-import { fetchMyLeagues } from "@/lib/leagues-data";
+import { fetchMyLeagues, showsMemberCount } from "@/lib/leagues-data";
 
 /** "One pick, two leagues": which of the member's Mini-Leagues a pick on any match counts in. Nothing for guests. */
 export function PickReach() {
@@ -30,7 +30,7 @@ export function PickReach() {
             >
               <span className="min-w-0 truncate">{l.name}</span>
               <span className="flex shrink-0 items-center gap-1 text-sm font-normal tnum">
-                {t("reach.members", { count: l.members })}
+                {showsMemberCount(l.members) && t("reach.members", { count: l.members })}
                 <ChevronRight className="size-4" aria-hidden />
               </span>
             </Link>

@@ -70,6 +70,8 @@ type Giveaway = {
   prize_options: string[];
 };
 type LeagueRow = {
+  /** Set when the captain deleted it. Missing until migration 20261225204500 is applied. */
+  deleted_at?: string | null;
   id: string;
   name: string;
   invite_code: string;
@@ -232,7 +234,11 @@ function Leagues() {
                   <div>
                     <p className="font-semibold">
                       {l.name}
-                      {l.archived_at ? ` · ${t("growth.archived")}` : ""}
+                      {l.deleted_at
+                        ? ` · ${t("growth.deletedByCaptain", { date: formatDateTime(l.deleted_at) })}`
+                        : l.archived_at
+                          ? ` · ${t("growth.archived")}`
+                          : ""}
                       {!l.archived_at && isNearFull(l.members, l.max_members) && (
                         <span className="ml-2 border border-amber-500/30 bg-amber-500/5 px-1.5 py-0.5 text-[11px] font-bold uppercase text-amber-600">
                           {t("growth.nearFull")}
