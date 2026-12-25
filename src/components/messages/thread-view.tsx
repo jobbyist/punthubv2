@@ -21,6 +21,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { UserAvatar } from "@/components/user-avatar";
 import {
   DM_CHANGED_EVENT,
+  chatTime,
   DM_MAX_CHARS,
   DM_POLL_MS,
   blockMember,
@@ -37,7 +38,7 @@ import {
   type DmMessage,
   type DmThreadInfo,
 } from "@/lib/direct-messages";
-import { formatDayMonth, formatTime, saDayKey } from "@/lib/format";
+import { formatDayMonth, saDayKey } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 /** The counter only appears when it starts to matter. */
@@ -226,7 +227,7 @@ export function ThreadView({
                       className={cn(
                         "puntr-rise max-w-[78%] rounded-[1.25rem] px-4 py-2.5 text-base leading-snug",
                         m.mine ? "bg-mint text-mint-ink" : "bg-muted text-foreground",
-                        lastInRun && (m.mine ? "rounded-br-md" : "rounded-bl-md"),
+                        lastInRun && (m.mine ? "rounded-br-[0.375rem]" : "rounded-bl-[0.375rem]"),
                       )}
                     >
                       <p className="whitespace-pre-wrap break-words">{m.body}</p>
@@ -247,7 +248,7 @@ export function ThreadView({
                         m.mine && "text-right",
                       )}
                     >
-                      {formatTime(m.created_at)}
+                      {chatTime(m.created_at)}
                     </p>
                   )}
                 </li>

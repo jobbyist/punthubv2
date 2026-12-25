@@ -111,6 +111,15 @@ export function previewText(body: string, fromMe: boolean, youLabel: string, max
   return fromMe ? `${youLabel}: ${clipped}` : clipped;
 }
 
+const CLOCK = new Intl.DateTimeFormat("en-ZA", {
+  timeZone: "Africa/Johannesburg",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+/** "19:21" in South African time. Chats leave out the zone that match times carry. */
+export const chatTime = (iso: string): string => CLOCK.format(new Date(iso));
+
 async function rows<T>(name: string, args?: Record<string, unknown>): Promise<T[]> {
   const { data, error } = await db.rpc(name, args);
   if (error) throw new Error(error.message);

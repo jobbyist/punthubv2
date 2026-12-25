@@ -1,3 +1,10 @@
+## 25 December 2026: Admin > Messages (no policy version change) `[attorney review]`
+
+- **What changed:** admins review reported messages in their own screen and can pause a member's messages for 7, 30 or 90 days. The member gets an in-app notification with the end date and how to contact support, never who reported. Each action is written to the admin log. The screen shows counts and reported messages only.
+- **Data:** a report now records its outcome. If a profile row is ever deleted, the report stays and the link to the person is removed.
+- **Pages:** `/privacy` already covers reports (kept until closed, then up to 12 months) and account administration; not changed.
+- **Review `[attorney review]`:** the wording of the pause notification; whether a member needs a formal appeal step beyond support.
+
 ## 24 December 2026: PUNT AI 1.4.0, one monthly credit allowance and past meetings (Terms and Privacy 2026-12-24-punt-ai-140) `[attorney review]`
 
 - **What changed (owner approval, 24 Dec 2026):** Puntr Pro includes 150 credits a month for every PUNT AI feature, in place of separate daily and monthly limits. Annual Passes reserved from 25 December 2026 include 50 a month; passes created before then keep their earlier limits. Monthly credits are used first and do not carry over; bought credits are used after them, with the price confirmed first. Confirmed 18+ members get 6 credits once, after their first pick. PUNT AI can look up past meetings of two teams for 2 credits, charged only when two publications print the same score with its date.

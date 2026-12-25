@@ -1,4 +1,3 @@
-import { DmSettingsPanel } from "@/components/messages/dm-settings-panel";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";

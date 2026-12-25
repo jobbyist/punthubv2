@@ -12,7 +12,6 @@ import { AppShell } from "@/components/layout/app-shell";
 import { ConversationList } from "@/components/messages/conversation-list";
 import { DmSwitches } from "@/components/messages/dm-switches";
 import { HeroChat } from "@/components/messages/hero-chat";
-import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
 import {
   fetchDmPlatformStatus,
@@ -61,7 +60,7 @@ function MessagesPage() {
         logo={<MessagesLogo onInk className="text-xl sm:text-2xl" />}
         title={t("hero.title")}
         lead={t("hero.lead")}
-        aside={<HeroChat />}
+        aside={on && user && optedIn !== false ? undefined : <HeroChat />}
         actions={
           loading || !on ? undefined : user ? (
             <Link to="/account/privacy" hash="messages" className={featureHeroSecondary}>
@@ -86,7 +85,7 @@ function MessagesPage() {
           {t("signIn")}
         </p>
       ) : (
-        <div className="grid gap-4">
+        <div className="grid grid-cols-1 gap-4">
           {!optedIn && (
             <section className="puntr-rise rounded-[1.375rem] bg-card p-5">
               <h2 className="text-xl">{t("optIn.title")}</h2>
@@ -105,7 +104,6 @@ function MessagesPage() {
           <ConversationList />
         </div>
       )}
-      <RgNotice className="mt-8" />
     </AppShell>
   );
 }

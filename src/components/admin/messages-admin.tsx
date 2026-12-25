@@ -86,7 +86,7 @@ export function MessagesAdminTab() {
         )}
         <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {stats.map(([key, value]) => (
-            <div key={key} className="flex flex-col-reverse rounded-2xl bg-muted p-4">
+            <div key={key} className="flex flex-col-reverse justify-end rounded-2xl bg-muted p-4">
               <dt className="mt-1 text-[13px] leading-snug text-muted-foreground">
                 {t(`messages.stats.${key}`)}
               </dt>

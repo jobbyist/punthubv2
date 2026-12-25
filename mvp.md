@@ -1292,3 +1292,9 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] Switched ON at the owner's request on 25 Dec 2026 (`dm_enabled` = true, Admin > System). Moved to `main` on its own; the rest of `mvp/launch` stays there. Migrations `20261225060000_direct_messages.sql`, `20261225061000_platform_updates_direct_messages.sql`. `/privacy` row (EN and AF) and version `2026-12-25-direct-messages`, `docs/legal-changelog.md` entry `[attorney review]`.
 - [x] Admin > Reports lists reported messages, with the text, the reason and both members; an admin marks each one dealt with.
 - [ ] Owed: release comms (pop-up, email with screenshot, Newsroom article) wait for the owner's approval of the email screenshot; `[attorney review]` items in `docs/legal-changelog.md`.
+
+### 25 December 2026: Messages in the new look, and Admin > Messages (Platform Updates "Messages: new look and admin screen")
+- [x] Built on branch `feat/direct-messages`, screens shown to the owner. Not merged: waits for his approval.
+- [ ] `/messages`: hero with its own example-chat graphic, the two "who can message you" switches on a first visit, chat list with times. Conversation: fills the phone screen, list beside it on desktop, bottom sheets for options, block and report. No affiliate banner on these pages.
+- [ ] Entry points: site menu, account (with the unread count), profile button.
+- [ ] Admin > Messages: on/off switch, counts, reports to review and closed, pause a member for 7, 30 or 90 days, lift a pause, every action in the admin log, a bell for admins on each new report. Replaces the list in Admin > Reports. Migration `20261225190000_direct_messages_admin.sql` (reports now outlive a deleted profile), applied with the release.

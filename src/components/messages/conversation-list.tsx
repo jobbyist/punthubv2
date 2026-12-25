@@ -5,13 +5,19 @@ import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
 import { UserAvatar } from "@/components/user-avatar";
-import { DM_CHANGED_EVENT, fetchThreads, previewText, type DmThread } from "@/lib/direct-messages";
-import { formatDayMonth, formatTime, saDayKey } from "@/lib/format";
+import {
+  DM_CHANGED_EVENT,
+  chatTime,
+  fetchThreads,
+  previewText,
+  type DmThread,
+} from "@/lib/direct-messages";
+import { formatDayMonth, saDayKey } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 /** Today shows the time, older messages show the day. */
 const when = (iso: string) =>
-  saDayKey(iso) === saDayKey(new Date()) ? formatTime(iso) : formatDayMonth(iso);
+  saDayKey(iso) === saDayKey(new Date()) ? chatTime(iso) : formatDayMonth(iso);
 
 /** The member's conversations, newest first. `activeId` marks the open one in the desktop side list. */
 export function ConversationList({ activeId }: { activeId?: string }) {

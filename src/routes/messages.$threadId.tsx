@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 import { AppShell } from "@/components/layout/app-shell";
 import { ConversationList } from "@/components/messages/conversation-list";
 import { ThreadView } from "@/components/messages/thread-view";
-import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
 import { fetchDmPlatformStatus, type DmPlatformStatus } from "@/lib/direct-messages";
 import { headT } from "@/lib/i18n/head";
@@ -54,14 +53,13 @@ function ThreadPage() {
       ) : !UUID.test(threadId) ? (
         note(t("thread.notFound"))
       ) : (
-        <div className="grid items-start gap-4 lg:grid-cols-[20rem_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[20rem_minmax(0,1fr)]">
           <div className="hidden lg:block">
             <ConversationList activeId={threadId} />
           </div>
           <ThreadView key={threadId} threadId={threadId} retentionDays={platform.retentionDays} />
         </div>
       )}
-      <RgNotice className="mt-8" />
     </AppShell>
   );
 }
