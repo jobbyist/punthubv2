@@ -90,7 +90,7 @@ describe("the episode editor's changes", () => {
 
 describe("the Admin migration for Story Mode and Face-Off", () => {
   const sql = readFileSync(
-    join(import.meta.dirname, "../../../supabase/migrations/20261225223000_arena_story_studio.sql"),
+    join(import.meta.dirname, "../../../supabase/migrations/20261225235000_arena_story_studio.sql"),
     "utf8",
   );
   const code = sql.replace(/\/\*[\s\S]*?\*\//g, "").replace(/--.*$/gm, "");

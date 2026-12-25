@@ -117,6 +117,7 @@ begin
     delete from public.fantasy_story_versions where episode_id = p_episode;
     delete from public.fantasy_story_episodes where id = p_episode;
   else
+    perform 1 from public.fantasy_story_seasons where number = p_season for update;
     if exists (select 1 from public.fantasy_story_episodes where season = p_season)
        or exists (select 1 from public.fantasy_story_saves where season = p_season) then raise exception 'story_in_use' using errcode = 'P0001'; end if;
     delete from public.fantasy_story_seasons where number = p_season;
@@ -198,8 +199,8 @@ begin
   perform private.arena_admin();
   return coalesce((select jsonb_agg(distinct p) from (
       select m.value ->> 'path' p from public.fantasy_story_versions v, jsonb_each(coalesce(v.pack -> 'media', '{}'::jsonb)) m
-      union select m.value ->> 'path' from public.fantasy_story_drafts d, jsonb_each(coalesce(d.pack -> 'media', '{}'::jsonb)) m
-      union select m.value from public.fantasy_story_seasons s, jsonb_each_text(coalesce(s.content -> 'media', '{}'::jsonb)) m) x where p is not null), '[]'::jsonb);
+      union select m.value ->> 'path' p from public.fantasy_story_drafts d, jsonb_each(coalesce(d.pack -> 'media', '{}'::jsonb)) m
+      union select m.value p from public.fantasy_story_seasons s, jsonb_each_text(coalesce(s.content -> 'media', '{}'::jsonb)) m) x where p is not null), '[]'::jsonb);
 end;
 $$;
 
@@ -214,7 +215,9 @@ begin
     raise exception 'pilot_bad_price' using errcode = 'P0001';
   end if;
   update public.credit_prices set credits = p_episode where feature = 'arena_episode';
+  if not found then raise exception 'pilot_bad_price' using errcode = 'P0001'; end if;
   update public.credit_prices set credits = p_faceoff where feature = 'arena_faceoff';
+  if not found then raise exception 'pilot_bad_price' using errcode = 'P0001'; end if;
   insert into public.app_settings (key, value, updated_by) values ('faceoff_free_entries', p_free_entries::text, v), ('faceoff_open_limit', p_open_limit::text, v)
   on conflict (key) do update set value = excluded.value, updated_at = now(), updated_by = v;
   perform private.log_admin_action('fantasy_pilot_prices', null, 'arena',
