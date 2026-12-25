@@ -8,9 +8,9 @@ import { FeatureLogo } from "@/components/feature/feature-logo";
 import { NotifyMeButton } from "@/components/notify-me-button";
 import { RgNotice } from "@/components/rg-notice";
 import { Button } from "@/components/ui/button";
-import { ARENA_HERO, ARENA_SHOWCASE, arenaLineup } from "@/lib/arena-showcase";
+import { ARENA_HERO, ARENA_SHOWCASE } from "@/lib/arena-showcase";
 import { useArenaStatus } from "@/lib/fantasy-access";
-import type { ArenaSport } from "@/lib/fantasy-rules";
+import { ARENA_SPORTS, type ArenaSport } from "@/lib/fantasy-rules";
 import { cn } from "@/lib/utils";
 
 const STEPS = ["build", "captain", "watch"] as const;
@@ -78,13 +78,19 @@ const OWN_STEP: Partial<Record<ArenaSport, readonly (typeof STEPS)[number][]>> =
   basketball: ["build", "captain"],
 };
 
-/** One panel for each open sport. Choosing one changes the clubs, the players and how a round works below. */
+/** Which sports a new member could play now, and whether the opening day is still ahead. */
+interface Opening {
+  open: readonly ArenaSport[];
+  soon: boolean;
+}
+
+/** One panel for each sport. A sport that is closed says when it opens. Choosing one changes the clubs, the players and how a round works below. */
 function SportPanels({
-  sports,
+  open,
+  soon,
   sport,
   onPick,
-}: {
-  sports: readonly ArenaSport[];
+}: Opening & {
   sport: ArenaSport;
   onPick: (sport: ArenaSport) => void;
 }) {
@@ -92,15 +98,11 @@ function SportPanels({
   return (
     <section className="space-y-4 pt-12 lg:space-y-5 lg:pt-20">
       <div className="space-y-2">
-        <h2 className={h2}>
-          {t(sports.length === 3 ? "landing.sports.three" : "landing.sports.two")}
-        </h2>
+        <h2 className={h2}>{t("landing.sports.title")}</h2>
         <p className="text-[15px] text-muted-foreground lg:text-lg">{t("landing.sports.lead")}</p>
       </div>
-      <ul
-        className={cn("grid gap-2.5 lg:gap-4", sports.length === 3 ? "grid-cols-3" : "grid-cols-2")}
-      >
-        {sports.map((s) => (
+      <ul className="grid grid-cols-3 gap-2.5 lg:gap-4">
+        {ARENA_SPORTS.map((s) => (
           <li key={s} className="grid">
             <button
               type="button"
@@ -132,6 +134,11 @@ function SportPanels({
                 <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground lg:mt-1.5 lg:text-base">
                   {t("landing.sports.daily", { time: ARENA_SHOWCASE[s].daily })}
                 </span>
+                {!open.includes(s) && (
+                  <span className="mt-1.5 block text-[13px] font-bold leading-snug text-[var(--arena-gold)] lg:text-base">
+                    {t(soon ? "landing.sports.opensShort" : "landing.sports.later")}
+                  </span>
+                )}
               </span>
             </button>
           </li>
@@ -142,21 +149,25 @@ function SportPanels({
 }
 
 /**
- * The public page. Guests and members without access never see more of the Arena than this. `sports` are the ones open
- * to every member: a sport that is off, or only with admins, is not named here.
+ * The public page. Guests and members without access never see more of the Arena than this. It shows all three sports
+ * (owner, 25 Dec 2026), and a sport that members cannot play yet says so.
  */
-export function ArenaLanding({ sports }: { sports: readonly ArenaSport[] }) {
+export function ArenaLanding({ open, soon }: Opening) {
   const { t } = useTranslation("fantasy-arena");
-  const [picked, setPicked] = useState<ArenaSport>("soccer");
-  const sport = sports.includes(picked) ? picked : "soccer";
-  const many = sports.length > 1;
-  const lineup = arenaLineup(sports);
-  const [left, right, front] = ARENA_HERO[lineup];
+  const [sport, setSport] = useState<ArenaSport>("soccer");
+  const [left, right, front] = ARENA_HERO;
   const { clubs, players } = ARENA_SHOWCASE[sport];
+  const name = t(`sports.name.${sport}`);
   const { access, everyone } = useArenaStatus();
   const entry: Entry =
     access === "open" ? "play" : !everyone ? "wait" : access === "guest" ? "join" : "refused";
-  const note = t(entry === "play" && everyone ? "landing.joinNote" : NOTE[entry]);
+  const note = t(
+    entry === "play" && everyone
+      ? "landing.joinNote"
+      : entry === "wait" && soon
+        ? "landing.opens"
+        : NOTE[entry],
+  );
   return (
     <main className="stage arena overflow-hidden">
       <div className="mx-auto max-w-[1180px] px-5 pb-10 pt-7 lg:px-10 lg:pt-12">
@@ -171,7 +182,7 @@ export function ArenaLanding({ sports }: { sports: readonly ArenaSport[] }) {
               ))}
             </h1>
             <p className="max-w-[480px] text-[17px] leading-normal text-muted-foreground lg:text-xl">
-              {t(lineup === "soccer" ? "landing.lead" : `landing.leads.${lineup}`)}
+              {t("landing.lead")}
             </p>
             <div className="hidden items-center gap-5 lg:flex">
               <Cta entry={entry} />
@@ -220,10 +231,10 @@ export function ArenaLanding({ sports }: { sports: readonly ArenaSport[] }) {
           </div>
         </section>
 
-        {many && <SportPanels sports={sports} sport={sport} onPick={setPicked} />}
+        <SportPanels open={open} soon={soon} sport={sport} onPick={setSport} />
 
         <div id="arena-sport">
-          <section className={cn("space-y-5", many ? "pt-9 lg:pt-14" : "pt-12 lg:pt-20")}>
+          <section className="space-y-5 pt-9 lg:pt-14">
             <h2 className={h2}>{t("landing.clubs")}</h2>
             <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
               {clubs.map(([slug, name]) => (
@@ -273,12 +284,11 @@ export function ArenaLanding({ sports }: { sports: readonly ArenaSport[] }) {
           <section className="mt-12 space-y-6 rounded-[28px] bg-primary px-5 py-7 text-primary-foreground lg:mt-20 lg:p-10">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className={h2}>{t("landing.how")}</h2>
-              {many && (
-                <p className="rounded-full bg-black/85 px-4 py-2 text-sm font-bold text-white">
-                  {t(`sports.name.${sport}`)},{" "}
-                  {t("landing.sports.dailyInline", { time: ARENA_SHOWCASE[sport].daily })}
-                </p>
-              )}
+              <p className="rounded-full bg-black/85 px-4 py-2 text-sm font-bold text-white">
+                {open.includes(sport)
+                  ? t("landing.sports.every", { sport: name, time: ARENA_SHOWCASE[sport].daily })
+                  : t(soon ? "landing.sports.opens" : "landing.sports.opensLater", { sport: name })}
+              </p>
             </div>
             <ol className="grid gap-5 lg:grid-cols-3 lg:gap-8">
               {STEPS.map((step, i) => (
@@ -301,10 +311,8 @@ export function ArenaLanding({ sports }: { sports: readonly ArenaSport[] }) {
         </div>
 
         <section className="space-y-4 pt-12 lg:pt-20">
-          <h2 className={h2}>{t(lineup === "all" ? "landing.contestsAll" : "landing.contests")}</h2>
-          <div
-            className={cn("grid gap-3.5", lineup === "all" ? "md:grid-cols-3" : "md:grid-cols-2")}
-          >
+          <h2 className={h2}>{t("landing.contests")}</h2>
+          <div className="grid gap-3.5 md:grid-cols-3">
             {CONTESTS.map(([key, file, name, w, h]) => (
               <article
                 key={key}
@@ -319,25 +327,23 @@ export function ArenaLanding({ sports }: { sports: readonly ArenaSport[] }) {
                   className="my-auto h-auto w-[250px] lg:w-[320px]"
                 />
                 <p className="text-[15px] leading-normal text-muted-foreground">
-                  {t(many ? `landing.sports.${key}` : `landing.${key}`)}
+                  {t(`landing.${key}`)}
                 </p>
               </article>
             ))}
-            {lineup === "all" && (
-              <article className="flex flex-col items-center gap-3 rounded-3xl bg-card p-5 text-center">
-                <img
-                  src="/fantasy/badge-triple-threat.webp"
-                  alt={t("badges.name.triple_threat")}
-                  width={188}
-                  height={184}
-                  loading="lazy"
-                  className="my-auto h-auto w-[188px]"
-                />
-                <p className="text-[15px] leading-normal text-muted-foreground">
-                  {t("landing.sports.triple")}
-                </p>
-              </article>
-            )}
+            <article className="flex flex-col items-center gap-3 rounded-3xl bg-card p-5 text-center">
+              <img
+                src="/fantasy/badge-triple-threat.webp"
+                alt={t("badges.name.triple_threat")}
+                width={188}
+                height={184}
+                loading="lazy"
+                className="my-auto h-auto w-[188px]"
+              />
+              <p className="text-[15px] leading-normal text-muted-foreground">
+                {t("landing.triple")}
+              </p>
+            </article>
           </div>
         </section>
 

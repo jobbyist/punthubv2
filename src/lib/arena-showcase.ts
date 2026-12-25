@@ -73,18 +73,9 @@ export const ARENA_SHOWCASE: Record<ArenaSport, ArenaShowcase> = {
   },
 };
 
-/** The sports on the page as one word, to pick the sentence that names exactly those. */
-export type ArenaLineup = "soccer" | "rugby" | "basketball" | "all";
-export function arenaLineup(sports: readonly ArenaSport[]): ArenaLineup {
-  const rugby = sports.includes("rugby");
-  const basketball = sports.includes("basketball");
-  return rugby && basketball ? "all" : rugby ? "rugby" : basketball ? "basketball" : "soccer";
-}
-
 /** The three portraits at the top of the page: left, right and the one in front. */
-export const ARENA_HERO: Record<ArenaLineup, readonly [string, string, string]> = {
-  soccer: ["naidoo", "mokoena", "radebe"],
-  rugby: ["rg-molehe", "mokoena", "radebe"],
-  basketball: ["naidoo", "bk-motaung", "radebe"],
-  all: ["rg-molehe", "bk-motaung", "radebe"],
-};
+export const ARENA_HERO = ["rg-molehe", "bk-motaung", "radebe"] as const;
+
+/** The owner opens the Arena on Monday 28 December 2026. The page gives that day until it is over. */
+const OPENING_DAY_ENDS = Date.parse("2026-12-29T00:00:00+02:00");
+export const beforeOpening = (now = Date.now()) => now < OPENING_DAY_ENDS;

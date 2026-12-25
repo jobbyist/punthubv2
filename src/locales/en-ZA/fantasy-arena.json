@@ -1,13 +1,8 @@
 {
   "meta": {
     "title": "Fantasy Arena: build your five | Puntr",
-    "description": "Six made-up South African clubs, one five-a-side squad you build yourself, and mates to beat. Free to play. Ask to be told when Fantasy Arena opens.",
-    "play": "Play Fantasy Arena | Puntr",
-    "sports": {
-      "rugby": "Football and rugby in Fantasy Arena: made-up South African clubs, a five-a-side squad you build yourself, and a round every day. Free to play. 18+ only.",
-      "basketball": "Football and basketball in Fantasy Arena: made-up South African clubs, a five-a-side squad you build yourself, and a round every day. Free to play. 18+ only.",
-      "all": "Football, rugby and basketball in Fantasy Arena: made-up South African clubs, a five-a-side squad you build yourself, and a round every day. Free to play. 18+ only."
-    }
+    "description": "Football, rugby and basketball in Fantasy Arena: made-up South African clubs, a five you build yourself, and a round every day. Free to play. 18+ only.",
+    "play": "Play Fantasy Arena | Puntr"
   },
   "invented": "All clubs and players are invented. Free to play.",
   "landing": {
@@ -16,16 +11,16 @@
       "rules": "Your rules.",
       "city": "Your city."
     },
-    "lead": "Six made-up South African clubs, one squad you build yourself, and mates to beat.",
+    "lead": "Football, rugby and basketball in one Arena. Made-up South African clubs, squads you build yourself, and mates to beat.",
     "notify": "Tell me when it opens",
     "notified": "We'll tell you when it opens",
     "free": "Free to play. Members get in first.",
     "clubs": "Pick a city to back",
     "players": "Then sign the players",
     "how": "How a round works",
-    "contests": "Two ways to take it all",
-    "cup": "Win or go home. Eight squads, three rounds, one cup.",
-    "sprints": "One quick round. Build, play and see who won tonight.",
+    "contests": "Three ways to take it all",
+    "cup": "Football's knockout. Eight squads, three rounds, one cup.",
+    "sprints": "One quick round, in every sport. Build, play and see who won tonight.",
     "steps": {
       "build": {
         "title": "Build your five",
@@ -47,22 +42,18 @@
     "joinNote": "Free to play. 18+ only.",
     "refused": "You can't play the Arena right now.",
     "ask": "Ask us why",
-    "leads": {
-      "rugby": "Football and rugby in one Arena. Made-up South African clubs, squads you build yourself, and mates to beat.",
-      "basketball": "Football and basketball in one Arena. Made-up South African clubs, squads you build yourself, and mates to beat.",
-      "all": "Football, rugby and basketball in one Arena. Made-up South African clubs, squads you build yourself, and mates to beat."
-    },
     "sports": {
-      "three": "Three sports, one Arena",
-      "two": "Two sports, one Arena",
+      "title": "Three sports, one Arena",
+      "every": "{{sport}}, every day at {{time}}",
+      "opensShort": "Opens 28 Dec",
+      "later": "Opening soon",
+      "opens": "{{sport}} opens on Monday 28 December",
+      "opensLater": "{{sport}} opens soon",
       "lead": "Pick a sport to meet its clubs. Every sport has its own five and its own table.",
-      "daily": "Daily at {{time}}",
-      "dailyInline": "every day at {{time}}",
-      "cup": "Football's knockout. Eight squads, three rounds, one cup.",
-      "sprints": "One quick round, in every sport. Build, play and see who won tonight.",
-      "triple": "Play a round in all three sports and the Triple Threat badge is yours."
+      "daily": "Daily at {{time}}"
     },
-    "contestsAll": "Three ways to take it all"
+    "opens": "Opens on Monday 28 December. Free to play, 18+ only.",
+    "triple": "Play a round in all three sports and the Triple Threat badge is yours."
   },
   "early": "Early access",
   "feedback": "Tell us what you think",
