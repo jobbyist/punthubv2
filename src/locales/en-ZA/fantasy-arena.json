@@ -34,7 +34,11 @@
         "title": "Watch it play out",
         "body": "Matches run in the Arena and points land live."
       }
-    }
+    },
+    "join": "Join free and play",
+    "joinNote": "Free to play. 18+ only.",
+    "refused": "You can't play the Arena right now.",
+    "ask": "Ask us why"
   },
   "early": "Early access",
   "feedback": "Tell us what you think",
@@ -104,6 +108,7 @@
     "report_length": "Please write between 5 and 500 characters.",
     "squad_rugby": "A rugby five needs two forwards, two backs and one of either.",
     "squad_basketball": "A basketball five needs two guards, two forwards and a centre.",
+    "contest_off": "That contest is closed for now.",
     "arena_pilot_closed": "This part of the Arena is not open right now.",
     "story_not_open": "That episode is not open yet.",
     "story_not_found": "We could not find that episode.",
@@ -563,6 +568,7 @@
       }
     }
   },
+  "contestOff": "Closed for now. We will open it again soon.",
   "credits_one": "{{count}} credit",
   "credits_other": "{{count}} credits",
   "getCredits": "Get credits",

@@ -103,11 +103,11 @@
     "steps": {
       "one": {
         "title": "Bevestig jou voorspelling",
-        "body": "Kies wedstryduitslae in die Betway Premiership, Premier League, Champions League en meer, voor die afskop."
+        "body": "Kies 'n uitslag voor die afskop, oor meer as 25 ligas en bekers, van die Betway Premiership tot die Champions League. Die kanse is reeds ingevul."
       },
       "two": {
         "title": "Gesluit met afskop",
-        "body": "Sodra die skeidsregter blaas, word jou keuse op jou openbare rekord vasgelê. Geen geskrapte verliese nie. Geen geredigeerde geskiedenis nie."
+        "body": "Met die afskop is jou keuse finaal. Geen geskrapte verliese nie. Geen geredigeerde geskiedenis nie."
       },
       "three": {
         "title": "Bewys jou rekord",
@@ -257,7 +257,8 @@
         "body": "Geen volledige, kontroleerbare rekord nie."
       }
     },
-    "fine": "Puntr se rekords word in 'n databasis bewaar en kan openbaar geoudit word. Ons maak geen aanspraak op blokketting-verifikasie nie."
+    "fine": "Elke rekord is openbaar, en enigiemand kan nagaan dat 'n keuse nie verander is nie.",
+    "check": "Gaan 'n rekord na"
   },
   "goodSport": {
     "compact": {
@@ -271,7 +272,7 @@
   "toolkit": {
     "eyebrow": "Jou wedstryddag-gereedskap",
     "title": "Alles wat jy vir wedstryddag nodig het.",
-    "body": "Ondersoek 'n wedstryd, maak jou keuse en sien hoe jou aktiwiteit beloon word, alles op een plek."
+    "body": "Ondersoek 'n wedstryd, maak jou keuse en sien hoe jou aktiwiteit beloon word, alles op een plek. Net sokker vir eers."
   },
   "snapshot": {
     "title": "Jou Puntr",

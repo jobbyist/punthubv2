@@ -1,25 +1,19 @@
 {
   "meta": {
     "title": "Product roadmap | Puntr",
-    "description": "What's live on Puntr and what's coming next: football at launch, then basketball, rugby, horse racing, combat sports, athletics, cricket and tennis.",
+    "description": "What's new on Puntr, what's coming next and when each sport is planned: football now, then basketball, rugby, horse racing, combat sports, athletics, cricket and tennis.",
     "ogTitle": "Puntr product roadmap"
   },
   "eyebrow": "Product roadmap",
-  "title": "Football first. More sports every few weeks.",
-  "intro": "Puntr launched with football (soccer) on {{launch}}. Here's the order the other sports join, with target weeks counted from launch. This page updates itself: a sport only shows as live once its fixtures are on Puntr.",
+  "title": "What's new and what's next",
+  "intro": "Everything that just went live on Puntr, what is coming up, and when we plan to add each sport.",
   "summary": {
     "live_one": "{{count}} sport live",
     "live_other": "{{count}} sports live",
-    "planned_one": "{{count}} sport on the way",
-    "planned_other": "{{count}} sports on the way",
-    "checked": "Status checked {{time}}"
+    "planned_one": "{{count}} on the way",
+    "planned_other": "{{count}} on the way"
   },
   "sportsTitle": "Sports",
-  "week": {
-    "single": "Week {{week}}",
-    "range": "Weeks {{from}} to {{to}}",
-    "launch": "Launch week"
-  },
   "dates": "{{from}} to {{to}}",
   "stage": {
     "live": "Live",
@@ -31,7 +25,8 @@
   "sport": {
     "soccer": {
       "name": "Football (soccer)",
-      "body": "Betway Premiership, Premier League, Champions League and more leagues as they are added. Post picks, get graded, climb the weekly leaderboard."
+      "body": "More than 25 leagues and cups, from the Betway Premiership to the Premier League and the Champions League. Make picks, get graded and climb the weekly leaderboard.",
+      "cta": "See every league"
     },
     "basketball": {
       "name": "Basketball",
@@ -62,72 +57,51 @@
       "body": "Tournaments confirmed closer to the time."
     }
   },
-  "alsoTitle": "Also on the way",
-  "alsoIntro": "No dates yet. We'll add them here once they're set.",
-  "also": {
-    "languages": {
-      "title": "Afrikaans and isiZulu",
-      "body": "Each language goes live once a native speaker has reviewed it."
-    },
-    "rewards": {
-      "title": "PuntPoints rewards: live now",
-      "body": "Redeem points for OTT vouchers, Pay-As-You-Go credits, Puntr Pro passes and PSL match tickets. Back tipsters with Tipster Support. No cash value. 18+. T&Cs apply."
-    },
-    "referrals": {
-      "title": "Refer and earn recurring commission",
-      "body": "Earn 10–30% recurring commission on eligible Puntr Pro subscription revenue from successful referrals, under the programme’s approved tier and payment terms. Commission is not based on bookmaker deposits, stakes, losses or winnings."
-    },
-    "apps": {
-      "title": "Mobile apps",
-      "body": "Puntr for iPhone and Android."
-    },
-    "fantasyArena": {
-      "title": "Fantasy Arena",
-      "body": "Build a five from made-up South African clubs, watch matches play out in the Arena and climb the table with your Mini-League. In testing with a few members now. Free to play."
-    },
-    "ambassadors": {
-      "title": "Brand Ambassador Programme",
-      "body": "A structured programme for influencers, content creators, tipsters and community builders. Selected candidates complete a 30–45 day assessment before any retainer or campaign terms are offered."
-    },
-    "npi": {
-      "title": "NO PUNT INTENDED",
-      "body": "Puntr's weekly guide to betting literacy, prediction craft and sport culture. Vol. 1 arrives on 18 December 2026."
-    }
-  },
   "note": "Target dates can move. We'd rather add a sport late than add it before its fixtures and grading are reliable.",
   "suggest": {
     "title": "Want a sport or league sooner?",
     "body": "Tell us what you'd use. Requests from members shape the order.",
     "cta": "Suggest something"
   },
-  "releasesTitle": "Credits and Puntr Pro",
-  "releasesIntro": "Pay-As-You-Go credits and Puntr Pro are open.",
-  "release": {
-    "wallet": {
-      "title": "Pay-As-You-Go credits (Wallet)",
-      "body": "Buy credits for premium tools one use at a time. Founding Members get 30 credits on the 1st of every month. Credits have no cash value and cannot be sent to other members."
+  "releasesTitle": "Already here",
+  "releasesIntro": "Tools and programmes you can use now.",
+  "comingTitle": "Coming up",
+  "sportsIntro": "Puntr launched with football on {{launch}}. The other sports follow in this order. A sport only shows as live once its fixtures are on Puntr.",
+  "laterTitle": "Later, no date yet",
+  "laterIntro": "We'll add a date here once it is set.",
+  "here": {
+    "puntAi": {
+      "title": "PUNT AI",
+      "body": "Ask about any upcoming football match. 2 credits an answer, and your first three are free after your first pick."
     },
-    "ai": {
-      "title": "Punt AI",
-      "body": "The PUNT AI football assistant is live: 2 credits an answer, 3 for a slip photo, or part of the 150 credits Puntr Pro includes each month."
+    "puntPicks": {
+      "title": "PuntPicks",
+      "body": "PUNT AI drafts football picks. You review each one and lock only what you want."
+    },
+    "builder": {
+      "title": "Betslip Builder",
+      "body": "Put up to 10 matches together for free, and add a PUNT AI read of the whole slip for 4 credits. Puntr never places bets."
     },
     "pro": {
       "title": "Puntr Pro",
-      "body": "150 credits a month for everything PUNT AI does, advanced tipster analytics, ad-free browsing, a Pro badge and Tipster Support extras: unlock it at 5 wins in a row instead of 10, back up to 10 tipsters at once and keep 100% of support you receive as a tipster. Points, not cash."
+      "body": "R99 a month: 150 credits, every tipster's full stats, no ads and Tipster Support from 5 wins in a row."
+    },
+    "wallet": {
+      "title": "Pay-As-You-Go credits",
+      "body": "Pay for PUNT AI tools one use at a time. Credits have no cash value and can't be sent to other members."
+    },
+    "rewards": {
+      "title": "PuntPoints rewards",
+      "body": "Swap points for OTT, Takealot and Mr D vouchers, credits, Puntr Pro passes and PSL tickets. No cash value. 18+. T&Cs apply."
+    },
+    "ambassadors": {
+      "title": "Brand Ambassador Programme",
+      "body": "For influencers, creators, tipsters and community builders. Selected candidates complete a 30–45 day assessment before any retainer or campaign terms are offered."
     }
   },
-  "releaseStage": {
-    "scheduled": "Opens {{date}}",
-    "live": "Live"
+  "week": {
+    "single": "Week {{week}}",
+    "range": "Weeks {{from}} to {{to}}"
   },
-  "builder": {
-    "title": "Betslip Builder",
-    "body": "Build a slip and get a PUNT AI read of the whole slip and each pick. Puntr never places bets.",
-    "stage": "Arrives 7 December",
-    "stageLive": "Live"
-  },
-  "puntpicks": {
-    "title": "PuntPicks",
-    "body": "PUNT AI drafts football picks from recorded results and cited research. You review each draft and lock only the ones you want. Credits are taken only when drafts are delivered. Puntr never places bets."
-  }
+  "since": "Since {{date}}"
 }

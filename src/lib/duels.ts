@@ -131,6 +131,7 @@ export const DUEL_ERRORS = [
   "banned",
   "suspended",
   "limited",
+  "on_break",
   "age_not_attested",
 ] as const;
 

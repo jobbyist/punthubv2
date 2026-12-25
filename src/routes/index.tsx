@@ -38,6 +38,8 @@ import { LiveNowStrip } from "@/components/live-score";
 import { HomeMatchday } from "@/components/home/home-matchday";
 import { MemberSnapshot } from "@/components/home/member-snapshot";
 import { NpiPromoCard } from "@/components/npi/npi-promo-card";
+import { PitchLines } from "@/components/feature/feature-hero";
+import { ComingUp, NewOnPuntr } from "@/components/updates/updates-lists";
 
 /** The hero never waits long for prices: without them the matches simply keep their normal order. */
 const HERO_PRICE_WAIT_MS = 1_500;
@@ -73,10 +75,11 @@ export const Route = createFileRoute("/")({
         next: pinPslFirst(rows).slice(0, 4),
         hero: await pickHeroFixtures(rows),
         nextFailed: false,
+        now: Date.now(),
       };
     } catch (error) {
       console.error("home fixtures failed", error);
-      return { next: [], hero: [], nextFailed: true };
+      return { next: [], hero: [], nextFailed: true, now: Date.now() };
     }
   },
   head: ({ match }) => {
@@ -109,9 +112,9 @@ const fade = {
 
 function Landing() {
   const { t } = useTranslation("home");
-  const { t: tc } = useTranslation("common");
+  const { t: tu } = useTranslation("updates");
   const navigate = useNavigate();
-  const { next, hero, nextFailed } = Route.useLoaderData();
+  const { next, hero, nextFailed, now } = Route.useLoaderData();
   const { loading: sessionLoading, isSignedIn } = useSession();
   const ctx = useUserContext();
   // Older emails link to /founding#annual-pass; /founding now redirects home, so send that hash on to the pass.
@@ -364,6 +367,32 @@ function Landing() {
           </div>
         </section>
 
+        {/* What just went live and what is next, from the same list as the roadmap (src/lib/puntr-updates.ts). */}
+        <section aria-labelledby="home-updates-title" className="mt-10 sm:mt-12">
+          <h2 id="home-updates-title" className="text-2xl sm:text-3xl">
+            {tu("newTitle")}
+          </h2>
+          <p className="mt-2 text-sm text-muted-foreground sm:text-base">{tu("newLead")}</p>
+          <div className="mt-5 grid items-stretch gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+            <NewOnPuntr now={now} place="home" limit={6} />
+            <div className="stage relative isolate flex flex-col overflow-hidden rounded-[1.75rem] p-5 sm:p-6">
+              <PitchLines />
+              <h3 className="mb-4 text-xl text-white">{tu("comingTitle")}</h3>
+              <ComingUp now={now} place="home" limit={3} />
+              <Button asChild className="mt-4 w-full sm:w-fit">
+                <Link
+                  to="/roadmap"
+                  onClick={() =>
+                    trackEvent("home_feature_card_clicked", { destination: "roadmap" })
+                  }
+                >
+                  {tu("roadmapCta")}
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </section>
+
         <HomeMatchday fixtures={next} failed={nextFailed} />
         <PslHubBanner placement="home" className="mt-6" />
 
@@ -432,7 +461,12 @@ function Landing() {
                   ))}
                 </ul>
               </div>
-              <p className="mt-3 text-xs text-muted-foreground">{t("proof.fine")}</p>
+              <p className="mt-3 text-sm text-muted-foreground">
+                {t("proof.fine")}{" "}
+                <Link to="/verify" className="font-semibold text-primary hover:underline">
+                  {t("proof.check")}
+                </Link>
+              </p>
             </motion.section>
 
             {/* Why a locked record matters */}
