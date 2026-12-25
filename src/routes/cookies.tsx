@@ -203,6 +203,53 @@ function Cookies() {
               least three minutes apart) and never on sign-up, payment, help or legal pages. It is
               cleared when you close the tab. Puntr Pro members see no advertisements.
             </li>
+            <li>
+              Browser storage <code>puntr-theme</code>: remembers whether you chose the light or
+              dark look.
+            </li>
+            <li>
+              Browser session storage <code>puntr-preloaded</code> and <code>puntr-splash</code>:
+              stop the opening animation from playing twice in a visit.
+            </li>
+            <li>
+              Browser storage <code>puntr:first-visit</code> and <code>puntr:last-auth-prompt</code>
+              : when you first visited and when we last invited you to sign up, so the invitation is
+              not repeated too often.
+            </li>
+            <li>
+              Browser storage <code>puntr:popup:…</code>, <code>puntr:npi-promo:dismissed</code>,{" "}
+              <code>puntr:home:voucher-banner-dismissed:v1</code>,{" "}
+              <code>puntr:kickoff:hidden:v2</code> and <code>puntr:punt-ai:walkthrough</code>: which
+              pop-ups, banners, checklists and guides you have seen or closed, and when.
+            </li>
+            <li>
+              Browser storage <code>puntr:push-prompt-dismissed-until</code> (14 days),{" "}
+              <code>puntr-pwa-install-dismissed</code> and <code>puntr-pwa-install-hidden</code>,
+              and session storage <code>puntr:pwa:…</code>: whether you closed the invitations to
+              switch on notifications or install the app, and the pages and time in this visit that
+              decide when the install invitation shows. This stays in your browser.
+            </li>
+            <li>
+              Browser storage for the shortcuts on your Discover page: their order and the ones you
+              hid.
+            </li>
+            <li>
+              Browser session storage <code>puntr:topup:return</code> and{" "}
+              <code>puntr:topup:question</code>: the page you were on, and a PUNT AI question that
+              was waiting, while you buy credits. Removed when used or when you close the tab.
+            </li>
+            <li>
+              Browser session storage <code>puntr:asset-retry</code>: counts how often this tab
+              reloaded to repair a file that did not load, so it never keeps reloading.
+            </li>
+            <li>
+              Browser session storage <code>puntr:utm</code>: the public campaign tags from the link
+              you followed. They are sent only if you accept Analytics.
+            </li>
+            <li>
+              Browser session storage <code>puntr:analytics:…</code> (only if you accept Analytics):
+              a random ID for this visit and what has already been counted.
+            </li>
           </ul>
         </section>
         <Separator />

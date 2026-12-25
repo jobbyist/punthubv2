@@ -25,12 +25,12 @@ export function TermsAf() {
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
             <strong>Laas bygewerk:</strong> 28 Desember 2026 (weergawes
-            2026-12-28-fantasy-arena-credits, 2026-12-28-fantasy-arena-story,
-            2026-12-25-fantasy-arena-pilot, 2026-12-28-fantasy-arena-open,
-            2026-12-26-fantasy-arena-sports, 2026-12-25-delete-league,
-            2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140, 2026-12-24-puntr-odds en
-            2026-12-24-fantasy-arena). Bepalings buite hierdie markdatabekendmaking wag nog op
-            hersiening deur 'n prokureur.
+            2026-12-28-messages-and-points, 2026-12-28-fantasy-arena-credits,
+            2026-12-28-fantasy-arena-story, 2026-12-25-fantasy-arena-pilot,
+            2026-12-28-fantasy-arena-open, 2026-12-26-fantasy-arena-sports,
+            2026-12-25-delete-league, 2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140,
+            2026-12-24-puntr-odds en 2026-12-24-fantasy-arena). Bepalings buite hierdie
+            markdatabekendmaking wag nog op hersiening deur 'n prokureur.
           </p>
 
           <Separator className="my-6" />
@@ -159,13 +159,13 @@ export function TermsAf() {
                 oopgemaak word nie [attorney review].
               </li>
               <li>Opvoedkundige inhoud en hulpbronne oor wed</li>
-              <li>Skakels na gelisensieerde vennote, gemerk &quot;Advertensie&quot;</li>
+              <li>Skakels na weddenskapsvennote, gemerk &quot;Advertensie&quot;</li>
             </ul>
             <p className={PL}>
               <strong>Belangrik:</strong> Puntr is nie 'n boekmaker nie. Ons aanvaar nie
-              weddenskappe direk nie. Alle weddenskapstransaksies vind deur gelisensieerde
-              derdeparty-wedoperateurs plaas. Wanneer jy 'n weddenskap deur 'n gekoppelde platform
-              plaas, is jy onderhewig aan daardie platform se bepalings en voorwaardes.
+              weddenskappe direk nie. Alle weddenskapstransaksies vind deur derdeparty-wedoperateurs
+              plaas, nie deur Puntr nie. Wanneer jy 'n weddenskap deur 'n gekoppelde platform plaas,
+              is jy onderhewig aan daardie platform se bepalings en voorwaardes.
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               <strong>Pryse op voorspellings:</strong> Puntr bepaal die prys van elke
@@ -279,16 +279,19 @@ export function TermsAf() {
               betalingsverwerking wat dit uitvoer.
             </p>
             <p className={P}>
-              <strong>Derdepartydienste:</strong> As jy 'n skakel na 'n gelisensieerde boekmaker of
-              kleinhandelaar volg, is jy onderhewig aan daardie maatskappy se bepalings,
-              privaatheidsbeleid en betalingsvoorwaardes. Puntr is nie verantwoordelik vir hul
-              praktyke, beleide of dienste nie. Puntr aanvaar nie weddenskappe nie, hou nie
-              weddenskapsgeld nie en hanteer nie boekmakerwinste nie.
+              <strong>Derdepartydienste:</strong> As jy 'n skakel na 'n boekmaker of kleinhandelaar
+              volg, is jy onderhewig aan daardie maatskappy se bepalings, privaatheidsbeleid en
+              betalingsvoorwaardes. Puntr is nie verantwoordelik vir hul praktyke, beleide of
+              dienste nie. Puntr aanvaar nie weddenskappe nie, hou nie weddenskapsgeld nie en
+              hanteer nie boekmakerwinste nie.
             </p>
             <p className={PL}>
               <strong>Geaffilieerde verhoudings:</strong> Puntr kan 'n kommissie verdien wanneer jy
               'n skakel gemerk &quot;Advertensie&quot; gebruik. Skakels is gemerk, en dit verander
-              nie wat jy in die rekords sien nie. Slegs gelisensieerde vennote verskyn.
+              nie wat jy in die rekords sien nie. &apos;n Vennoot verskyn eers nadat ons sy lisensie
+              nagegaan en aangeteken het. Sommige vennote het net &apos;n buitelandse lisensie en is
+              nie op die Nasionale Dobbelraad se register nie: die bladsy oor geaffilieerde skakels
+              noem hulle, en hul profiel en elke advertensie vir hulle sê dit [attorney review].
             </p>
           </section>
 
@@ -315,11 +318,10 @@ export function TermsAf() {
               terugtrek, en ons kan die take en punte verander. [attorney review]
             </p>
             <p className={P}>
-              Oefenmodus, wat voor die bekendstelling vir stigterslede oop is, gebruik 'n fiktiewe
-              liga met versinde spanne, uitslae en pryse. Oefenpunte en demo-belonings het geen
-              waarde nie, is apart van jou PuntPoints en kan nie omgeskakel, vir iets werkliks
-              ingeruil of vir geld omgeruil word nie. Oefenkeuses tel nooit vir jou openbare rekord
-              nie. [attorney review]
+              Oefenmodus gebruik 'n fiktiewe liga met versinde spanne, uitslae en pryse. Oefenpunte
+              en demo-belonings het geen waarde nie, is apart van jou PuntPoints en kan nie
+              omgeskakel, vir iets werkliks ingeruil of vir geld omgeruil word nie. Oefenkeuses tel
+              nooit vir jou openbare rekord nie. [attorney review]
             </p>
             <p className={P}>
               Gemeenskapsduelle (vanaf bekendstelling): jy kan 'n ander lid uitdaag, of 'n oop
@@ -333,9 +335,12 @@ export function TermsAf() {
               die wedstryd afgehandel is: die lid met die meeste korrekte voorspellings ontvang
               albei insette; 'n gelykopuitslag, 'n wedstryd wat nie gespeel word nie of 'n uitdaging
               wat niemand voor afskop aanvaar nie, gee dit terug. Duel-XP (3 vir 'n oorwinning, 1
-              vir gelykop) bepaal slegs die Duel-ranglys. Duelle betaal nooit geld uit nie en
-              PuntPoints het geen kontantwaarde nie. Ons kan duelle nietig verklaar en punte
-              terugtrek waar lede saamspan of meer as een rekening gebruik. [attorney review]
+              vir gelykop) bepaal slegs die Duel-ranglys. Wanneer jy 'n duel skep of aanvaar, kan jy
+              ook 'n PUNT AI-voorskou van die wedstryd oopmaak. Dit is dieselfde wedstrydverslag as
+              op die wedstrydbladsy, met dieselfde prys en reëls (afdeling 10), wys nooit die ander
+              lid se keuses nie en is nie advies nie. Duelle betaal nooit geld uit nie en PuntPoints
+              het geen kontantwaarde nie. Ons kan duelle nietig verklaar en punte terugtrek waar
+              lede saamspan of meer as een rekening gebruik. [attorney review]
             </p>
             <p className={P}>
               Mini-Ligas (vanaf 14 Desember 2026): lede van 18 jaar en ouer kan gratis, private
@@ -497,7 +502,7 @@ export function TermsAf() {
               omgeruil word nie, en dit verander nooit posisies, die ranglys of kwalifikasie vir
               pryse nie. Vanaf die bekendstelling kan jy PuntPoints vanuit jou Beursie aan 'n ander
               lid stuur, binne die limiete wat daar gewys word (tans 10 tot 200 punte op 'n slag,
-              200 per dag en 1 000 per maand, vanaf 'n rekening wat ten minste 14 dae oud is). Punte
+              250 per dag en 5 000 per maand, vanaf 'n rekening wat ten minste 14 dae oud is). Punte
               wat in die afgelope 7 dae verdien is en punte uit uitnodigings kan nie gestuur word
               nie. Oordragte is finaal. Om PuntPoints te verkoop of te koop, of dit tussen jou eie
               rekeninge te skuif, word nie toegelaat nie, en ons kan oordragte terugtrek en
@@ -507,26 +512,24 @@ export function TermsAf() {
               Jy kan PuntPoints inruil vir die koopbewyse, geborgde belonings en voordele wat op die
               Belonings-bladsy gelys word, so lank as die voorraad hou. Die katalogus kan
               OTT-koopbewyse, kredietpakke vir betaal soos jy gebruik, gratis Puntr Pro-passe,
-              Puntr- en sporthandelsware en wedstrydkaartjies insluit. Belonings kan vanaf die
-              bekendstelling op 1 Desember 2026 ingeruil word; tot dan wys die Belonings-bladsy 'n
-              voorskou. Puntekoste, voorraad en beskikbaarheid kan verander. Elke inruiling word
-              deur ons nagegaan en goedgekeur voordat dit gestuur word: ons e-pos jou wanneer dit
-              goedgekeur is, en as ons dit nie kan goedkeur nie, word jou punte na jou saldo
-              teruggestuur en sê ons waarom. Goedgekeurde koopbewyse word as kodes ge-e-pos;
-              krediete en Pro-tyd word by jou rekening gevoeg; Pro-passe hernu nie en word nooit
-              gefaktureer nie; fisiese belonings en kaartjies word slegs na Suid-Afrikaanse adresse
-              afgelewer, en ons vra per e-pos vir jou afleweringsbesonderhede wanneer jy inruil.
-              Wedstrydkaartjies hang af van beskikbaarheid vir die wedstryd wat jy kies en sluit nie
-              reis in nie. Jy moet jou identiteit op jou rekeningbladsy verifieer voordat jy enige
-              beloning inruil. Belonings word deur Puntr of ons vennote verskaf en is onderhewig aan
-              hul voorwaardes. Nie elke beloning is vir elke lid beskikbaar nie: 'n beloning kan 'n
-              bevestigde e-pos vereis, en wedkoopbewyse, as ons dit aanbied, is slegs vir lede wat
-              18 of ouer is en nie op 'n blaaskans is nie. Ons kan punte en inruilings wat deur
-              bedrog, misbruik, meer as een rekening of 'n fout verkry is, weier of terugtrek, en
-              punte wat deur 'n uitnodiging verdien is, kan teruggetrek word as enige van die twee
-              rekeninge kort daarna verwyder word. Ons gee 30 dae kennis voordat ons die skema
-              beëindig. Wat op enige tyd beskikbaar is, word op die Belonings-bladsy gewys.
-              [attorney review]
+              Puntr- en sporthandelsware en wedstrydkaartjies insluit. Puntekoste, voorraad en
+              beskikbaarheid kan verander. Elke inruiling word deur ons nagegaan en goedgekeur
+              voordat dit gestuur word: ons e-pos jou wanneer dit goedgekeur is, en as ons dit nie
+              kan goedkeur nie, word jou punte na jou saldo teruggestuur en sê ons waarom.
+              Goedgekeurde koopbewyse word as kodes ge-e-pos; krediete en Pro-tyd word by jou
+              rekening gevoeg; Pro-passe hernu nie en word nooit gefaktureer nie; fisiese belonings
+              en kaartjies word slegs na Suid-Afrikaanse adresse afgelewer, en ons vra per e-pos vir
+              jou afleweringsbesonderhede wanneer jy inruil. Wedstrydkaartjies hang af van
+              beskikbaarheid vir die wedstryd wat jy kies en sluit nie reis in nie. Jy moet jou
+              identiteit op jou rekeningbladsy verifieer voordat jy enige beloning inruil. Belonings
+              word deur Puntr of ons vennote verskaf en is onderhewig aan hul voorwaardes. Nie elke
+              beloning is vir elke lid beskikbaar nie: 'n beloning kan 'n bevestigde e-pos vereis,
+              en wedkoopbewyse, as ons dit aanbied, is slegs vir lede wat 18 of ouer is en nie op 'n
+              blaaskans is nie. Ons kan punte en inruilings wat deur bedrog, misbruik, meer as een
+              rekening of 'n fout verkry is, weier of terugtrek, en punte wat deur 'n uitnodiging
+              verdien is, kan teruggetrek word as enige van die twee rekeninge kort daarna verwyder
+              word. Ons gee 30 dae kennis voordat ons die skema beëindig. Wat op enige tyd
+              beskikbaar is, word op die Belonings-bladsy gewys. [attorney review]
             </p>
           </section>
 
@@ -563,7 +566,7 @@ export function TermsAf() {
               op die ranglys aangebied totdat afsonderlike kompetisiereëls gepubliseer word nie.
               Daardie reëls sal sê wie kan deelneem, hoe wenners gekies word en wat toegeken word.
               Belonings wat jy met PuntPoints inruil, is 'n lojaliteitskema, nie 'n prys of
-              kompetisie nie. Die maandelikse Mini-Liga-geskenkbewysweggee in afdeling 7 is die
+              kompetisie nie. Die maandelikse Mini-Liga-geskenkbewysweggee in afdeling 6 is die
               enigste promosie met &apos;n prys, volgens die reëls wat daar uiteengesit is.
             </p>
           </section>
@@ -758,6 +761,26 @@ export function TermsAf() {
             <p className={PL}>
               Jy verklaar dat jy alle inhoud wat jy indien, besit of die nodige regte daarop het en
               dat sodanige inhoud nie enige derde party se regte of toepaslike wetgewing skend nie.
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              <strong>Boodskappe (vanaf 25 Desember 2026):</strong> direkte boodskappe is af totdat
+              jy dit onder Rekening &gt; Privaatheid aanskakel, en werk net as die ander lid dit ook
+              aangeskakel het. Dit is oop tussen Puntr Pro-lede en lede wie se Tipsterondersteuning
+              aktief is, en tussen lede van dieselfde Mini-Liga. Albei van julle moet 18 of ouer
+              wees en nie op &apos;n breek, opgeskort of verban wees nie. Boodskappe is net teks,
+              tot 1 000 karakters, met perke op hoeveel jy kan stuur. Jy mag dit nie gebruik om
+              iemand te teister, te dreig of jou as iemand anders voor te doen nie, om seksuele of
+              onwettige inhoud te stuur nie, om weddenskappe aan te bied of te reël nie, om &apos;n
+              boekmaker te bevorder nie, of om skakels of kontakbesonderhede te deel nie, en ons
+              keer sommige hiervan outomaties. Jy kan &apos;n lid enige tyd demp, blokkeer of
+              rapporteer. Wanneer jy &apos;n boodskap rapporteer, hou ons &apos;n kopie en lees ons
+              span dit. Ons admin-skerms wys ons span net gerapporteerde boodskappe. As drie
+              verskillende lede iemand binne sewe dae rapporteer, word daardie lid se boodskappe
+              outomaties vir sewe dae gestaak, en ons kan dit vir 7, 30 of 90 dae staak of die
+              rekening sluit. Ons sê vir die lid hoe lank dit duur en hoe om hulp te kontak, nooit
+              wie hulle gerapporteer het nie. Boodskappe word geskrap 90 dae nadat dit gestuur is.
+              &apos;n Boodskap is die mening van die lid wat dit gestuur het, nie van Puntr nie, en
+              is nie advies nie [attorney review].
             </p>
           </section>
 

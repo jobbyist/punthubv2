@@ -150,6 +150,56 @@ export function CookiesAf({
               drie minute uitmekaar) en nooit op registrasie-, betaal-, hulp- of regsbladsye nie.
               Puntr Pro-lede sien geen advertensies nie.
             </li>
+            <li>
+              Blaaierberging <code>puntr-theme</code>: onthou of jy die ligte of donker voorkoms
+              gekies het.
+            </li>
+            <li>
+              Blaaier-sessieberging <code>puntr-preloaded</code> en <code>puntr-splash</code>: keer
+              dat die openingsanimasie twee keer in een besoek speel.
+            </li>
+            <li>
+              Blaaierberging <code>puntr:first-visit</code> en <code>puntr:last-auth-prompt</code>:
+              wanneer jy die eerste keer hier was en wanneer ons jou laas genooi het om te
+              registreer, sodat die uitnodiging nie te dikwels herhaal word nie.
+            </li>
+            <li>
+              Blaaierberging <code>puntr:popup:…</code>, <code>puntr:npi-promo:dismissed</code>,{" "}
+              <code>puntr:home:voucher-banner-dismissed:v1</code>,{" "}
+              <code>puntr:kickoff:hidden:v2</code> en <code>puntr:punt-ai:walkthrough</code>: watter
+              opspringvensters, baniere, kontrolelyste en gidse jy gesien of toegemaak het, en
+              wanneer.
+            </li>
+            <li>
+              Blaaierberging <code>puntr:push-prompt-dismissed-until</code> (14 dae),{" "}
+              <code>puntr-pwa-install-dismissed</code> en <code>puntr-pwa-install-hidden</code>, en
+              sessieberging <code>puntr:pwa:…</code>: of jy die uitnodigings om kennisgewings aan te
+              skakel of die toep te installeer toegemaak het, en die bladsye en tyd in hierdie
+              besoek wat bepaal wanneer die installasie-uitnodiging verskyn. Dit bly in jou blaaier.
+            </li>
+            <li>
+              Blaaierberging vir die kortpaaie op jou Ontdek-bladsy: hul volgorde en dié wat jy
+              versteek het.
+            </li>
+            <li>
+              Blaaier-sessieberging <code>puntr:topup:return</code> en{" "}
+              <code>puntr:topup:question</code>: die bladsy waarop jy was, en &apos;n PUNT AI-vraag
+              wat gewag het, terwyl jy krediete koop. Dit word verwyder wanneer dit gebruik is of
+              wanneer jy die oortjie toemaak.
+            </li>
+            <li>
+              Blaaier-sessieberging <code>puntr:asset-retry</code>: tel hoe dikwels hierdie oortjie
+              herlaai het om &apos;n lêer reg te maak wat nie gelaai het nie, sodat dit nooit aanhou
+              herlaai nie.
+            </li>
+            <li>
+              Blaaier-sessieberging <code>puntr:utm</code>: die openbare veldtogmerkers van die
+              skakel wat jy gevolg het. Dit word net gestuur as jy Ontledings aanvaar.
+            </li>
+            <li>
+              Blaaier-sessieberging <code>puntr:analytics:…</code> (slegs as jy Ontledings aanvaar):
+              &apos;n ewekansige ID vir hierdie besoek en wat reeds getel is.
+            </li>
           </ul>
         </section>
         <Separator />

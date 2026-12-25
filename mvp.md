@@ -1420,3 +1420,9 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] `/terms`, `/privacy` and `/refunds` (EN and AF) checked line by line against the live rules and rewritten for the day the Arena opens: Arena Points, Story Mode, Face-Off, returned entries, monthly Pro credits, trading cards.
 - [ ] The owner decides when they go live. On that day: merge, then apply `20261226030000_legal_fantasy_arena_opening.sql`.
 - [ ] `[attorney review]` items in `docs/legal-changelog.md`.
+
+## 26 December 2026: older gaps in the legal pages (Platform Updates "Legal pages: Messages, transfers, partners and storage")
+
+- [x] `/terms` and `/cookies` (EN and AF): Messages clause, PuntPoints transfer limits as set in Admin, betting partners with a foreign licence, PUNT AI duel preview, giveaway reference, browser storage list.
+- [ ] Waits for counsel, unless the owner decides otherwise. On that day: merge, then apply `20261226031000_legal_messages_and_points.sql`.
+- [ ] The Information Officer's name and registration are still placeholders on `/privacy`: only the owner can fill them in.
