@@ -39,7 +39,15 @@ export function puntAiTabHiddenOn(path: string): boolean {
   );
 }
 
-/** Where the member left the tab, as a share of the screen height, kept clear of header and bottom actions. */
+/** Where the member left the tab, as a share of the screen height. It starts as low as it may go. */
 export function clampTabPosition(value: number): number {
-  return Number.isFinite(value) ? Math.min(0.72, Math.max(0.18, value)) : 0.5;
+  return Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 1;
+}
+
+/**
+ * The tab's place on screen. Wherever it was left, it stays below the header (80px) and above the bottom bar and the
+ * prompts that float over it (172px). The tab reaches about 65px either side of this point.
+ */
+export function tabTop(position: number): string {
+  return `max(152px, min(${Math.round(clampTabPosition(position) * 1000) / 10}%, calc(100% - 238px)))`;
 }

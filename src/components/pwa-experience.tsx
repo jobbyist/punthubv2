@@ -358,10 +358,10 @@ export function PwaExperience() {
           onClick={reopenPrompt}
           aria-label={t("pwa.notchLabel")}
           title={t("pwa.notchLabel")}
-          className="group fixed left-0 top-[58%] z-[60] inline-flex -translate-y-1/2 items-center gap-2 rounded-r-lg border border-l-0 border-border bg-card py-2.5 pl-1.5 pr-2 text-xs font-extrabold text-card-foreground shadow-lg shadow-black/15 backdrop-blur transition-[transform,opacity,background-color] duration-300 hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none lg:top-1/2 lg:px-3 lg:py-3"
+          className="group fixed bottom-[min(10.75rem,calc(100%-12rem))] left-0 z-[60] inline-flex items-center gap-2 rounded-r-2xl border border-l-0 border-border bg-card py-2.5 pl-1.5 pr-2 text-xs font-extrabold text-card-foreground shadow-lg shadow-black/15 backdrop-blur transition-[transform,opacity,background-color] duration-300 hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none min-[1480px]:px-3 min-[1480px]:py-3"
         >
           <Download className="size-4 text-primary" aria-hidden="true" />
-          <span className="hidden rotate-180 tracking-wide [writing-mode:vertical-rl] lg:inline">
+          <span className="hidden rotate-180 tracking-wide [writing-mode:vertical-rl] min-[1480px]:inline">
             {t("pwa.notch")}
           </span>
         </button>
