@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 
 import {
   ArenaFailed,
@@ -16,10 +17,13 @@ import {
   useRoundName,
   useWhen,
 } from "@/components/fantasy-arena/arena-parts";
+import { arenaRpc } from "@/lib/fantasy-access";
 import {
+  arenaErrorKey,
   fetchMarket,
   lookup,
   readArena,
+  REPORT_LENGTH,
   roundRefresh,
   surname,
   useArena,
@@ -205,11 +209,98 @@ function RoundPage() {
                 })}
               </ol>
             </section>
+            <Corrections round={round} look={look} />
             <Feed round={round} look={look} mine={mine?.players ?? []} />
+            <ReportResult round={round} onSent={reload} />
           </div>
         </div>
       )}
     </div>
+  );
+}
+
+/** Changes made after the matches, so nobody's points move without an explanation. */
+function Corrections({ round, look }: { round: ArenaRound; look: Lookup }) {
+  const { t } = useTranslation("fantasy-arena");
+  if (round.corrections.length === 0) return null;
+  return (
+    <section className={cn(panel, "space-y-3")} aria-labelledby="round-corrections">
+      <h2 id="round-corrections" className={h2}>
+        {t("corrections.title")}
+      </h2>
+      <p className="text-[15px] text-muted-foreground">{t("corrections.body")}</p>
+      <ul className="space-y-2">
+        {round.corrections.map((c) => {
+          const p = look.players.get(c.event.p);
+          return (
+            <li key={c.at} className="rounded-2xl bg-muted px-4 py-3 text-[15px]">
+              <p className="font-semibold">
+                {t(`corrections.${c.action}`, {
+                  what: t(`event.${c.event.t}`, { player: p ? surname(p) : "" }),
+                })}
+              </p>
+              <p className="text-sm text-muted-foreground">{c.reason}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+/** A member who played can say a result looks wrong, once, and reads the answer here. */
+function ReportResult({ round, onSent }: { round: ArenaRound; onSent: () => void }) {
+  const { t } = useTranslation("fantasy-arena");
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  if (round.report)
+    return (
+      <section className={cn(panel, "space-y-2 text-[15px]")} aria-label={t("report.yours")}>
+        <h2 className={h2}>{t(`report.status.${round.report.status}`)}</h2>
+        <p className="text-muted-foreground">{round.report.message}</p>
+        {round.report.reply && <p className="font-semibold">{round.report.reply}</p>}
+      </section>
+    );
+  if (!round.can_report) return null;
+  if (!open)
+    return (
+      <button type="button" className={quietButton} onClick={() => setOpen(true)}>
+        {t("report.open")}
+      </button>
+    );
+  const send = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    try {
+      await arenaRpc("fantasy_report_round", { p_round: round.id, p_message: text });
+      toast.success(t("report.sent"));
+      onSent();
+    } catch (error) {
+      toast.error(t(arenaErrorKey(error)));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <form onSubmit={(e) => void send(e)} className={cn(panel, "space-y-3")}>
+      <label className="block space-y-2">
+        <span className={cn(h2, "block")}>{t("report.title")}</span>
+        <span className="block text-[15px] text-muted-foreground">{t("report.body")}</span>
+        <textarea
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          minLength={REPORT_LENGTH.min}
+          maxLength={REPORT_LENGTH.max}
+          required
+          rows={3}
+          className="w-full rounded-2xl border border-input bg-muted px-4 py-3 text-[15px]"
+        />
+      </label>
+      <button type="submit" disabled={busy} className={quietButton}>
+        {t("report.send")}
+      </button>
+    </form>
   );
 }
 

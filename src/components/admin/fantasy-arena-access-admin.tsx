@@ -3,13 +3,25 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
 import { useAsync } from "@/hooks/use-async";
-import { ARENA_LAUNCH_TARGET, arenaRpc, type ArenaAccessAdmin } from "@/lib/fantasy-access";
+import {
+  ARENA_LAUNCH_TARGET,
+  arenaRpc,
+  type ArenaAccessAdmin,
+  type ArenaGroup,
+} from "@/lib/fantasy-access";
 
 const ERRORS: Record<string, string> = {
   member_not_found: "No member has that username.",
   ai_profile: "That is an AI profile. AI profiles do not take part.",
   member_not_eligible: "That account cannot play: it is banned or has not confirmed 18+.",
+};
+
+const GROUPS: Record<ArenaGroup, string> = {
+  founding: "Founding Members",
+  ambassador: "Brand ambassadors",
+  pro: "Puntr Pro members",
 };
 
 const message = (e: unknown) =>
@@ -57,7 +69,7 @@ export function FantasyArenaAccessAdmin() {
   function toggle() {
     if (!data) return;
     const warning = data.open
-      ? "Close Fantasy Arena to everyone except admins and early-access members?"
+      ? "Close Fantasy Arena to everyone except admins, the groups switched on and members added by hand?"
       : `Open Fantasy Arena to EVERY member? Your rule is to wait for ${ARENA_LAUNCH_TARGET} weekly active predictors. There are ${data.weekly_predictors} now.`;
     if (window.confirm(warning))
       void run(
@@ -83,8 +95,8 @@ export function FantasyArenaAccessAdmin() {
             Who can play
           </h3>
           <p className="mt-1 max-w-xl text-sm text-muted-foreground">
-            Admins always can. Add a member to give them early access. Everyone else sees only the
-            landing page.
+            Admins always can, and so can the groups that are switched on below. Add anyone else by
+            username. Everyone must be 18+ and not on a break. The rest see only the landing page.
           </p>
         </div>
         <a
@@ -97,7 +109,7 @@ export function FantasyArenaAccessAdmin() {
 
       <dl className="grid gap-3 sm:grid-cols-3">
         {[
-          ["Early access members", String(data.members.length)],
+          ["Can open the Arena now", String(data.can_play)],
           ["Asked to be told when it opens", String(data.waiting)],
           ["Active predictors, last 7 days", `${data.weekly_predictors} of ${ARENA_LAUNCH_TARGET}`],
         ].map(([label, value]) => (
@@ -107,6 +119,34 @@ export function FantasyArenaAccessAdmin() {
           </div>
         ))}
       </dl>
+
+      <ul className="grid gap-3 sm:grid-cols-3">
+        {data.groups.map((g) => (
+          <li
+            key={g.key}
+            className="flex items-center justify-between gap-3 rounded-xl border border-border p-3"
+          >
+            <div>
+              <p className="text-sm font-semibold">{GROUPS[g.key]}</p>
+              <p className="text-xs text-muted-foreground">
+                {g.members} {g.members === 1 ? "member" : "members"}
+              </p>
+            </div>
+            <Switch
+              checked={g.on}
+              disabled={busy}
+              aria-label={`Early access for ${GROUPS[g.key]}`}
+              onCheckedChange={(on) =>
+                void run(
+                  "fantasy_admin_set_group",
+                  { p_group: g.key, p_on: on },
+                  `${GROUPS[g.key]}: early access ${on ? "on" : "off"}.`,
+                )
+              }
+            />
+          </li>
+        ))}
+      </ul>
 
       <form onSubmit={(e) => void add(e)} className="flex flex-wrap items-end gap-2">
         <label className="min-w-0 flex-1 text-sm font-medium sm:max-w-xs">
@@ -126,7 +166,7 @@ export function FantasyArenaAccessAdmin() {
 
       {data.members.length === 0 ? (
         <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">
-          No early-access members yet. Only admins can play.
+          Nobody has been added by hand.
         </p>
       ) : (
         <ul className="divide-y divide-border">
