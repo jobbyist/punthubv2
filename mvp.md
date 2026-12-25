@@ -93,6 +93,7 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [x] 25 Dec: portraits for all 66 players (60 new, drawn in the style of the owner's six).
 - [x] 25 Dec: rugby and basketball designs approved by the owner.
 - [ ] Rugby and basketball built: 12 clubs, 108 players, an engine, daily round, sprints, season table and switch for each sport (`20261225230000_fantasy_arena_rugby_basketball.sql`). Both ship switched off. Mini-Leagues and the cup stay football only. Still to do: apply the migration, 96 portraits (players without one wear their club shirt), an admin test round per sport, then the owner decides when each sport opens.
+- [ ] Every Arena control in Admin > Fantasy Arena: season dates, move or call off a round, sprint and cup switches, clear test results, squads, keep a member out, badges, Mini-Leagues, clubs and players, messages, launch checks and a change log (`20261225234500_fantasy_arena_manage.sql`). The public page says "Join free and play" once the Arena is open to everyone. Waits for the owner.
 - [ ] Opens to everyone only after 250 weekly active predictors (owner, 23 Dec 2026). No announcement until then.
 
 ### 23 December 2026: Product redesign, designs waiting for approval (Platform Updates "Designs for approval" tasks)

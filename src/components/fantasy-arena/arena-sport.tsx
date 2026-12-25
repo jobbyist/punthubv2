@@ -9,10 +9,14 @@ import {
   STEPS_A_MINUTE,
   type ArenaSport,
 } from "@/lib/fantasy-rules";
+import type { ArenaContests } from "@/lib/fantasy-access";
 import { cn } from "@/lib/utils";
 
 /** The sports this member can open, set once by the Arena frame. */
 export const ArenaSports = createContext<readonly ArenaSport[]>(["soccer"]);
+
+/** Which contests take new entries, set once by the Arena frame. */
+export const OpenContests = createContext<ArenaContests>({ sprints: true, cups: true });
 
 /** Football has no name in the address, so its links are the ones members already have. */
 export interface SportSearch {
