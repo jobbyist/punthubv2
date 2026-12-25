@@ -280,7 +280,7 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
-        {/* First, so it hears a stylesheet or script fail to load. */}
+        {/* Repairs a browser that kept a bad copy of a stylesheet or script. */}
         <script dangerouslySetInnerHTML={{ __html: ASSET_RECOVERY_SCRIPT }} />
         {/* Theme and preloader state before first paint (no flash of the wrong theme). */}
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
