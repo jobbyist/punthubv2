@@ -31,7 +31,12 @@ import {
   PUNTPOINTS_RULE_KEYS,
   PUNTPOINTS_SPEND_KEYS,
 } from "@/lib/feature-pages";
-import { LOCK_WEEK_CAP, nextStreakTarget, SCORING_WEEK_CAP, type WeekProgress } from "@/lib/puntpoints-week";
+import {
+  LOCK_WEEK_CAP,
+  nextStreakTarget,
+  SCORING_WEEK_CAP,
+  type WeekProgress,
+} from "@/lib/puntpoints-week";
 import { headT } from "@/lib/i18n/head";
 
 export const Route = createFileRoute("/puntpoints")({

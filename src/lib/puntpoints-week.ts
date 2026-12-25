@@ -17,7 +17,11 @@ const SAST_OFFSET_MS = 2 * 60 * 60 * 1000; // Africa/Johannesburg is UTC+2 all y
 export function weekStartSast(now: Date): Date {
   const local = new Date(now.getTime() + SAST_OFFSET_MS);
   const daysSinceMonday = (local.getUTCDay() + 6) % 7;
-  const midnight = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() - daysSinceMonday);
+  const midnight = Date.UTC(
+    local.getUTCFullYear(),
+    local.getUTCMonth(),
+    local.getUTCDate() - daysSinceMonday,
+  );
   return new Date(midnight - SAST_OFFSET_MS);
 }
 
@@ -55,7 +59,9 @@ export interface WeekProgress {
 }
 
 /** Counts this week's award rows, capped at the weekly limits in case of manual adjustments. */
-export function countWeekAwards(rows: { rule_code: string | null }[]): Pick<WeekProgress, "locks" | "scoring"> {
+export function countWeekAwards(
+  rows: { rule_code: string | null }[],
+): Pick<WeekProgress, "locks" | "scoring"> {
   const locks = rows.filter((r) => r.rule_code === "pick_locked").length;
   const scoring = rows.filter((r) => r.rule_code === "pick_settled").length;
   return { locks: Math.min(locks, LOCK_WEEK_CAP), scoring: Math.min(scoring, SCORING_WEEK_CAP) };

@@ -5,17 +5,27 @@ import { countWeekAwards, currentStreak, nextStreakTarget, weekStartSast } from 
 describe("weekStartSast", () => {
   it("returns Monday 00:00 SAST (Sunday 22:00 UTC)", () => {
     // Saturday 19 Dec 2026, 20:00 UTC = 22:00 SAST.
-    expect(weekStartSast(new Date("2026-12-19T20:00:00Z")).toISOString()).toBe("2026-12-13T22:00:00.000Z");
+    expect(weekStartSast(new Date("2026-12-19T20:00:00Z")).toISOString()).toBe(
+      "2026-12-13T22:00:00.000Z",
+    );
   });
 
   it("starts a new week at Monday 00:00 SAST", () => {
-    expect(weekStartSast(new Date("2026-12-20T21:59:59Z")).toISOString()).toBe("2026-12-13T22:00:00.000Z");
-    expect(weekStartSast(new Date("2026-12-20T22:00:00Z")).toISOString()).toBe("2026-12-20T22:00:00.000Z");
+    expect(weekStartSast(new Date("2026-12-20T21:59:59Z")).toISOString()).toBe(
+      "2026-12-13T22:00:00.000Z",
+    );
+    expect(weekStartSast(new Date("2026-12-20T22:00:00Z")).toISOString()).toBe(
+      "2026-12-20T22:00:00.000Z",
+    );
   });
 });
 
 describe("currentStreak", () => {
-  const r = (id: string, result: string, at: string) => ({ prediction_id: id, result, settled_at: at });
+  const r = (id: string, result: string, at: string) => ({
+    prediction_id: id,
+    result,
+    settled_at: at,
+  });
 
   it("counts wins back to the last loss and skips voids", () => {
     expect(
@@ -30,7 +40,12 @@ describe("currentStreak", () => {
   });
 
   it("is 0 when the newest settled pick lost or nothing settled", () => {
-    expect(currentStreak([r("a", "lost", "2026-12-19T18:00:00Z"), r("b", "won", "2026-12-18T18:00:00Z")])).toBe(0);
+    expect(
+      currentStreak([
+        r("a", "lost", "2026-12-19T18:00:00Z"),
+        r("b", "won", "2026-12-18T18:00:00Z"),
+      ]),
+    ).toBe(0);
     expect(currentStreak([])).toBe(0);
   });
 });

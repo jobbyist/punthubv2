@@ -1,7 +1,12 @@
 import { triggerSuccessFeedback } from "@/lib/interaction-feedback";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
-import { countWeekAwards, currentStreak, weekStartSast, type WeekProgress } from "@/lib/puntpoints-week";
+import {
+  countWeekAwards,
+  currentStreak,
+  weekStartSast,
+  type WeekProgress,
+} from "@/lib/puntpoints-week";
 
 export type Redemption = Tables<"redemptions"> & { reward: { title: string; kind: string } | null };
 

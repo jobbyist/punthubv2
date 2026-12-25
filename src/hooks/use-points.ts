@@ -2,7 +2,12 @@ import { useCallback, useEffect, useState } from "react";
 
 import { useSession } from "@/components/session";
 import type { WeekProgress } from "@/lib/puntpoints-week";
-import { fetchBalance, fetchRewardsStatus, fetchWeekProgress, POINTS_CHANGED } from "@/lib/rewards-data";
+import {
+  fetchBalance,
+  fetchRewardsStatus,
+  fetchWeekProgress,
+  POINTS_CHANGED,
+} from "@/lib/rewards-data";
 
 /** Whether PuntPoints are switched on, and the signed-in member's balance. */
 export function usePoints() {
