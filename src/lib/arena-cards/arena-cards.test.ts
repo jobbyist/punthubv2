@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { boostText, cardNumber, PARTS, readPack, unscramble } from "./pack";
+import { boostText, cardNumber, FLAT_PARTS, PARTS, readPack, unscramble } from "./pack";
 
 const root = join(import.meta.dirname, "..", "..", "..");
 const read = (...path: string[]) => readFileSync(join(root, ...path), "utf8");
@@ -45,6 +45,11 @@ describe("card files", () => {
   });
   it("refuses a file that is cut short", () => {
     expect(() => readPack(pack([1, 2, 3, 4, 9]))).toThrow();
+  });
+  it("opens a file with the two finished sides, and no other kind", () => {
+    const file = pack([1, 2, 3, 4]);
+    expect(readPack(file, FLAT_PARTS.length).parts).toHaveLength(4);
+    expect(() => readPack(file)).toThrow();
   });
   it("does not leave a picture's own first bytes in the file", () => {
     const riff = new TextEncoder().encode("RIFF....WEBP");

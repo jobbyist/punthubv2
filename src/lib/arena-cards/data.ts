@@ -52,7 +52,8 @@ export function useCardsOpen(): boolean {
   return state?.userId === userId && state?.open === true;
 }
 
-type Size = "still" | "card";
+/** still: the small picture. card: the parts for real 3D. flat: front and back, for a browser without WebGL. */
+type Size = "still" | "card" | "flat";
 const files = new Map<string, Promise<Uint8Array>>();
 let waiting: { size: Size; slugs: Set<string>; links: Promise<Record<string, string>> } | null =
   null;

@@ -51,7 +51,7 @@ select p.slug, case p.sport when 'rugby' then 500 when 'basketball' then 600 els
                     'bk-motaung', 'bk-mnguni', 'bk-ledwaba', 'bk-daniels', 'bk-lesenyeho', 'bk-khuzwayo']) with ordinality v(slug, n)
   join public.fantasy_players p on p.slug = v.slug
 on conflict (slug) do nothing;
-update public.fantasy_cards set art = slug || '/v1' where slug in ('radebe', 'rg-molehe', 'bk-motaung') and art is null;
+update public.fantasy_cards set art = slug || '/v1' where art is null;
 
 /* ---------- Access ---------- */
 

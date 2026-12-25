@@ -6,7 +6,14 @@ import { cardFile } from "@/lib/arena-cards/data";
 import { cardNumber, unscramble } from "@/lib/arena-cards/pack";
 import { cn } from "@/lib/utils";
 
-import { drawModel, dropModel, loadModel, type CardModel } from "./card-engine";
+import {
+  drawModel,
+  dropModel,
+  hasWebGl,
+  loadModel,
+  loadSides,
+  type CardModel,
+} from "./card-engine";
 
 const stop = (e: { preventDefault: () => void }) => e.preventDefault();
 /**
@@ -117,7 +124,13 @@ const unease = (y: number) => {
   return p;
 };
 
-/** The card in real 3D: it floats and turns by itself, and can be dragged, tilted or turned with the arrow keys. */
+/** Where the layers of the holder's edge sit, front to back, for the version without WebGL. */
+const EDGES = [-1, -0.6, -0.2, 0.2, 0.6, 1];
+
+/**
+ * The card in 3D: it floats and turns by itself, and can be dragged, tilted or turned with the arrow keys. A browser
+ * without WebGL turns the two finished sides with CSS instead.
+ */
 export function Card3D({
   card,
   holder,
@@ -130,8 +143,9 @@ export function Card3D({
   const { t } = useTranslation("fantasy-arena");
   const box = useRef<HTMLSpanElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const slab = useRef<HTMLSpanElement>(null);
   const turn = useRef<(side: 0 | 1) => void>(() => undefined);
-  const [state, setState] = useState<"loading" | "live" | "flat">("loading");
+  const [state, setState] = useState<"loading" | "live" | "sides" | "flat">("loading");
   const { slug, name, sport, boost, edition, number } = card;
 
   useEffect(() => {
@@ -141,6 +155,7 @@ export function Card3D({
     const still = reduced();
     let live = true;
     let model: CardModel | null = null;
+    let sides = false;
     let frame = 0;
     let last = 0;
     let quality = Math.min(window.devicePixelRatio || 1, 2);
@@ -158,17 +173,29 @@ export function Card3D({
     let drag: { x: number; y: number; t: number } | null = null;
 
     const draw = () => {
+      if (sides && slab.current) {
+        const x = rx + tiltX;
+        const y = ry + tiltY;
+        slab.current.style.transform = `rotateX(${-x}rad) rotateY(${y}rad)`;
+        // The foil catches the light as the card turns.
+        slab.current.style.setProperty("--lit", String(0.5 + 0.5 * Math.sin(y * 4.4 + x * 5)));
+        return;
+      }
       const w = Math.round(el.clientWidth * quality);
       const h = Math.round(el.clientHeight * quality);
       if (view.width !== w || view.height !== h) {
         view.width = w;
         view.height = h;
       }
-      if (model && !drawModel(model, view, rx + tiltX, ry + tiltY)) setState("flat");
+      if (model && !drawModel(model, view, rx + tiltX, ry + tiltY)) {
+        // The graphics card dropped us: go on without it.
+        model = null;
+        void turnSides();
+      }
     };
     const tick = (now: number) => {
       frame = 0;
-      if (!live || !model) return;
+      if (!live || (!model && !sides)) return;
       const real = (now - last) / 1000;
       const dt = Math.min(0.05, real || 0.016);
       last = now;
@@ -199,7 +226,7 @@ export function Card3D({
       tiltY += (goY - tiltY) * Math.min(1, dt * 7);
       draw();
       // A slower phone gets a softer picture instead of a jerky one.
-      if (moving && real > 0.03 && real < 0.5) {
+      if (moving && !sides && real > 0.03 && real < 0.5) {
         slow += 1;
         if (slow > 20 && quality > 0.8) {
           quality *= 0.82;
@@ -282,35 +309,46 @@ export function Card3D({
       number === null
         ? t("cards.made", { count: edition })
         : t("cards.of", { number: cardNumber(number), edition });
-    void cardFile(slug, "card")
-      .then((file) =>
-        loadModel(
-          file,
-          { name, sport, boost, edition, number, holder },
-          {
-            made: t("cards.made", { count: edition }),
-            of,
-            line: `${kind}, ${of}`,
-            note: [
-              t("cards.back.one", { boost: Number((boost * 100).toFixed(1)), player: name }),
-              t("cards.back.two"),
-            ],
-            label: holder ? t("cards.heldBy", { name: holder }) : "Fantasy Arena",
-          },
-        ),
-      )
-      .then((m) => {
-        if (!live) return void (m && dropModel(m));
-        if (!m) return setState("flat");
-        model = m;
-        draw();
-        setState("live");
-        wake();
-      })
-      .catch((e) => {
-        console.error("3D card failed", e);
-        if (live) setState("flat");
+    const facts = { name, sport, boost, edition, number, holder };
+    const words = {
+      made: t("cards.made", { count: edition }),
+      of,
+      line: `${kind}, ${of}`,
+      note: [
+        t("cards.back.one", { boost: Number((boost * 100).toFixed(1)), player: name }),
+        t("cards.back.two"),
+      ] as [string, string],
+      label: holder ? t("cards.heldBy", { name: holder }) : "Fantasy Arena",
+    };
+    const failed = (e: unknown) => {
+      console.error("3D card failed", e);
+      if (live) setState("flat");
+    };
+    async function turnSides() {
+      const pictures = await loadSides(await cardFile(slug, "flat"), facts, words);
+      const places = slab.current?.querySelectorAll<HTMLElement>("[data-side]");
+      if (!live || !places) return;
+      places.forEach((place, i) => {
+        const picture = pictures[i]!;
+        picture.className = "block size-full";
+        place.replaceChildren(picture);
       });
+      sides = true;
+      draw();
+      setState("sides");
+      wake();
+    }
+    const start = async () => {
+      if (!hasWebGl()) return turnSides();
+      const m = await loadModel(await cardFile(slug, "card"), facts, words);
+      if (!live) return void (m && dropModel(m));
+      if (!m) return turnSides();
+      model = m;
+      draw();
+      setState("live");
+      wake();
+    };
+    start().catch(failed);
     return () => {
       live = false;
       cancelAnimationFrame(frame);
@@ -334,7 +372,7 @@ export function Card3D({
             guarded,
           )}
         >
-          {state !== "live" && (
+          {(state === "loading" || state === "flat") && (
             <span className="absolute inset-0 grid place-items-center">
               <CardPicture slug={slug} className="w-[92%]" />
             </span>
@@ -344,9 +382,29 @@ export function Card3D({
             aria-hidden="true"
             className={cn("absolute inset-0 size-full", state !== "live" && "opacity-0")}
           />
+          <span
+            aria-hidden="true"
+            className={cn("arena-card-room absolute inset-0", state !== "sides" && "invisible")}
+          >
+            <span ref={slab} className="arena-card-slab">
+              {EDGES.map((at) => (
+                <span
+                  key={at}
+                  className="arena-card-edge"
+                  style={{ transform: `translateZ(calc(${at} * var(--half)))` }}
+                />
+              ))}
+              <span className="arena-card-wall -translate-x-1/2" />
+              <span className="arena-card-wall left-full -translate-x-1/2" />
+              <span data-side className="arena-card-side" />
+              <span data-side className="arena-card-side arena-card-lit" />
+              <span data-side className="arena-card-side arena-card-behind" />
+              <span data-side className="arena-card-side arena-card-behind arena-card-lit" />
+            </span>
+          </span>
         </span>
       </Float>
-      {state === "live" && (
+      {(state === "live" || state === "sides") && (
         <div className="flex justify-center gap-2">
           {([0, 1] as const).map((side) => (
             <button

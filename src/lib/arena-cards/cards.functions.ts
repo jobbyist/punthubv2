@@ -23,7 +23,7 @@ export const getCardArt = createServerFn({ method: "GET" })
           .array(z.string().regex(/^[a-z0-9-]{1,40}$/))
           .min(1)
           .max(40),
-        size: z.enum(["still", "card"]),
+        size: z.enum(["still", "card", "flat"]),
       })
       .parse(input),
   )

@@ -1,6 +1,7 @@
 import {
   boostText,
   cardNumber,
+  FLAT_PARTS,
   PARTS,
   readPack,
   type CardFacts,
@@ -72,6 +73,9 @@ function getEngine(): Engine | null {
   if (engine === undefined) engine = build();
   return engine;
 }
+
+/** Whether this browser can draw the card with its graphics card. */
+export const hasWebGl = () => getEngine() !== null;
 
 /** Words on a card that belong to this copy: its number, its boost and who holds it. */
 export interface CardWords {
@@ -152,6 +156,13 @@ function printing(
   };
 }
 
+/** The words are drawn once, so the brand's fonts have to be here first. */
+const fonts = () =>
+  Promise.all([
+    document.fonts.load("800 50px Montserrat"),
+    document.fonts.load("700 44px Inter"),
+  ]).catch(() => undefined);
+
 export interface CardModel {
   head: CardHead;
   textures: WebGLTexture[];
@@ -167,11 +178,7 @@ export async function loadModel(
   const e = getEngine();
   if (!e) return null;
   const { head, parts } = readPack(file);
-  // The words are drawn once, so the brand's fonts have to be here first.
-  await Promise.all([
-    document.fonts.load("800 50px Montserrat"),
-    document.fonts.load("700 44px Inter"),
-  ]).catch(() => undefined);
+  await fonts();
   const print = printing(head, facts, words);
   const pictures = await Promise.all(
     parts.map((bytes) => createImageBitmap(new Blob([bytes], { type: "image/webp" }))),
@@ -244,4 +251,50 @@ export function drawModel(
   c?.clearRect(0, 0, w, h);
   c?.drawImage(canvas, 0, 0);
   return true;
+}
+
+/**
+ * The holder seen straight on, for a browser that has no WebGL: front and back, each in two lights, with this copy's own
+ * words printed on them. The page turns these two sides in 3D with CSS.
+ */
+export async function loadSides(
+  file: Uint8Array,
+  facts: CardFacts,
+  words: CardWords,
+): Promise<HTMLCanvasElement[]> {
+  const { head, parts } = readPack(file, FLAT_PARTS.length);
+  await fonts();
+  const print = printing(head, facts, words);
+  return Promise.all(
+    parts.map(async (bytes, i) => {
+      const picture = await createImageBitmap(new Blob([bytes], { type: "image/webp" }));
+      const canvas = document.createElement("canvas");
+      const w = (canvas.width = picture.width);
+      const h = (canvas.height = picture.height);
+      const c = canvas.getContext("2d")!;
+      c.drawImage(picture, 0, 0);
+      picture.close();
+      // Millimetres on the card to pixels here. The card lies a little deeper than the face of the holder.
+      const mm = (w / 2 / 41) * 0.9903;
+      const front = i < 2;
+      const place = (left: number, top: number, unit: number, up = 0) =>
+        c.setTransform(
+          mm * unit,
+          0,
+          0,
+          mm * unit,
+          w / 2 + left * mm,
+          h / 2 - top * mm - up * mm * unit,
+        );
+      place(-31.5, 30.8, 63 / 1260);
+      print[front ? "top" : "back"]?.(c);
+      // Both labels are printed in one go; only the one on this side may show.
+      place(-35, 59.1, 70 / 1400, front ? 0 : 420);
+      c.beginPath();
+      c.rect(0, front ? 0 : 420, 1400, 420);
+      c.clip();
+      print.label?.(c);
+      return canvas;
+    }),
+  );
 }
