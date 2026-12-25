@@ -108,8 +108,8 @@ describe("Official Puntr logo", () => {
     for (const page of drawn.slice(1)) expect(page).toContain(COMIC_LOGO.page);
     for (const file of Object.values(COMIC_LOGO)) expect(existsSync(`public${file}`)).toBe(true);
   });
-  it("never makes a comic without it", async () => {
-    stage(COMIC_LOGO.page);
+  it.each(Object.values(COMIC_LOGO))("never makes a comic without %s", async (missing) => {
+    stage(missing);
     await expect(drawPages(run, {}, words)).rejects.toThrow("logo");
   });
 });
