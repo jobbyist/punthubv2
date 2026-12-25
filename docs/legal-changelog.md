@@ -1,7 +1,7 @@
 ## 28 December 2026: Messages, PuntPoints transfers, betting partners and browser storage (Terms 2026-12-28-messages-and-points; Privacy choices) `[attorney review]`
 
 - **What changed (owner request, 26 Dec 2026):** older gaps found when every legal page was checked against the live site. Terms had no clause for Messages, live since 25 December. The PuntPoints transfer limits now match the live settings (250 a day and 5,000 a month, changed by an admin on 22 November; Terms said 200 and 1,000). "Only licensed partners appear" now says that some partners hold only a foreign licence, as the Affiliate disclosure page already does. The PUNT AI preview in duels is named. The leaderboard section points to the giveaway in section 6, not 7. Lines about the time before launch are gone from Practice Mode and Rewards.
-- **Data:** nothing new is collected. `/cookies` now lists ten groups of browser storage that were already in use but missing.
+- **Data:** nothing new is collected. `/cookies` now lists ten groups of browser storage (nine as essential, one under Analytics) that were already in use but missing.
 - **Pages:** `/terms` sections 4, 5, 6, 8 and 14; `/cookies` essential list; EN and AF. `notice_versions` row terms `2026-12-28-messages-and-points` (migration `20261226031000_legal_messages_and_points.sql`). `/privacy`, `/refunds`, `/affiliate-disclosure`: not changed.
 - **Review `[attorney review]`:** the conduct rules and automatic pause for Messages; advertising a partner that holds only a foreign licence; whether each stored item counts as strictly necessary; Afrikaans.
 

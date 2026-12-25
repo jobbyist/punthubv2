@@ -244,11 +244,7 @@ function Cookies() {
             </li>
             <li>
               Browser session storage <code>puntr:utm</code>: the public campaign tags from the link
-              you followed. They are sent only if you accept Analytics.
-            </li>
-            <li>
-              Browser session storage <code>puntr:analytics:…</code> (only if you accept Analytics):
-              a random ID for this visit and what has already been counted.
+              you followed. They stay in this tab, and are sent only if you accept Analytics.
             </li>
           </ul>
         </section>
@@ -271,6 +267,8 @@ function Cookies() {
             </Label>
             <p className="mt-1 text-sm text-muted-foreground">
               Counts page views and button use so we can improve Puntr. Not used for advertising.
+              While it is on, session storage <code>puntr:analytics:…</code> holds a random ID for
+              this visit and what has already been counted.
             </p>
           </div>
           <Switch id="analytics" checked={analytics} onCheckedChange={setAnalytics} />

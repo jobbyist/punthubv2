@@ -194,11 +194,8 @@ export function CookiesAf({
             </li>
             <li>
               Blaaier-sessieberging <code>puntr:utm</code>: die openbare veldtogmerkers van die
-              skakel wat jy gevolg het. Dit word net gestuur as jy Ontledings aanvaar.
-            </li>
-            <li>
-              Blaaier-sessieberging <code>puntr:analytics:…</code> (slegs as jy Ontledings aanvaar):
-              &apos;n ewekansige ID vir hierdie besoek en wat reeds getel is.
+              skakel wat jy gevolg het. Dit bly in hierdie oortjie en word net gestuur as jy
+              Ontledings aanvaar.
             </li>
           </ul>
         </section>
@@ -222,7 +219,9 @@ export function CookiesAf({
             </Label>
             <p className="mt-1 text-sm text-muted-foreground">
               Tel bladsybesoeke en knoppiegebruik sodat ons Puntr kan verbeter. Word nie vir
-              advertensies gebruik nie.
+              advertensies gebruik nie. Terwyl dit aan is, hou sessieberging{" "}
+              <code>puntr:analytics:…</code> &apos;n ewekansige ID vir hierdie besoek en wat reeds
+              getel is.
             </p>
           </div>
           <Switch id="analytics" checked={analytics} onCheckedChange={setAnalytics} />
