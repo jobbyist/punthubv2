@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { arenaRpc } from "@/lib/fantasy-access";
 import { runArenaEngine } from "@/lib/fantasy-engine.functions";
-import type { ArenaEventType, ArenaPosition } from "@/lib/fantasy-rules";
+import type { ArenaEventType, ArenaPosition, ArenaSport } from "@/lib/fantasy-rules";
 
 export interface ArenaClub {
   slug: string;
@@ -33,13 +33,14 @@ export interface ArenaSquad {
 export type RoundKind = "league" | "sprint" | "cup";
 export interface RoundBrief {
   id: string;
+  sport?: ArenaSport;
   kind: RoundKind;
   season: number | null;
   number: number;
   locks_at: string;
   ends_at: string;
   status: "open" | "locked" | "final";
-  /** Null before kick-off, 90 when the matches are over. */
+  /** The match clock (see MATCH_LENGTH). Null before kick-off, full time when the matches are over. */
   minute: number | null;
   entered: boolean;
   entries: number;
@@ -132,17 +133,28 @@ export async function readArena<T extends { needs_engine: boolean }>(
   return state;
 }
 
-let market: Promise<ArenaMarket> | null = null;
-/** Clubs and players. Shared by the Arena pages; `fresh` re-reads the scoring averages. */
-export function fetchMarket(fresh = false): Promise<ArenaMarket> {
-  if (!market || fresh) {
-    market = arenaRpc<ArenaMarket>("fantasy_market");
-    market.catch(() => {
-      market = null;
-    });
-  }
+/** Football is what every Arena function answers for by itself, so only the other sports are named. */
+export const forSport = (
+  sport: ArenaSport,
+  args?: Record<string, unknown>,
+): Record<string, unknown> | undefined => (sport === "soccer" ? args : { ...args, p_sport: sport });
+
+const markets = new Map<ArenaSport, Promise<ArenaMarket>>();
+/** Clubs and players of a sport. Shared by the Arena pages; `fresh` re-reads the scoring averages. */
+export function fetchMarket(sport: ArenaSport = "soccer", fresh = false): Promise<ArenaMarket> {
+  const known = markets.get(sport);
+  if (known && !fresh) return known;
+  const market = arenaRpc<ArenaMarket>("fantasy_market", forSport(sport));
+  markets.set(sport, market);
+  market.catch(() => {
+    if (markets.get(sport) === market) markets.delete(sport);
+  });
   return market;
 }
+
+/** Arena Points as they are shown: whole in football and rugby, one decimal in basketball. */
+export const arenaScore = (points: number, sport: ArenaSport = "soccer"): string =>
+  sport === "basketball" ? points.toFixed(1) : String(points);
 
 export interface Lookup {
   clubs: Map<string, ArenaClub>;
@@ -163,6 +175,8 @@ export const ARENA_ERRORS = [
   "squad_club",
   "squad_budget",
   "squad_captain",
+  "squad_rugby",
+  "squad_basketball",
   "no_squad",
   "not_captain",
   "league_not_found",
@@ -352,7 +366,7 @@ export interface MyBadges {
   earned: Record<string, string>;
 }
 
-/** The owner's milestone badges, in the order of his sheet. `later` ones need a sport that is not built yet. */
+/** The owner's milestone badges, in the order of his sheet. `allSports` ones can only be earned once every sport is open. */
 export const ARENA_BADGES = [
   { key: "debut" },
   { key: "squad_goals" },
@@ -365,5 +379,5 @@ export const ARENA_BADGES = [
   { key: "captains_call" },
   { key: "survivor" },
   { key: "arena_legend" },
-  { key: "triple_threat", later: true },
-] as const satisfies readonly { key: string; target?: number; later?: boolean }[];
+  { key: "triple_threat", allSports: true },
+] as const satisfies readonly { key: string; target?: number; allSports?: boolean }[];

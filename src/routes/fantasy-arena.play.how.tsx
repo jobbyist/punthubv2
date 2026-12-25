@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
 import { bigButton, panel } from "@/components/fantasy-arena/arena-parts";
+import { useArenaSport } from "@/components/fantasy-arena/arena-sport";
+import { SportHow } from "@/components/fantasy-arena/sport-how";
 import { usePilotAccess } from "@/lib/arena-story/data";
 import {
   ARENA_POSITIONS,
@@ -12,7 +14,7 @@ import {
 } from "@/lib/fantasy-rules";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/fantasy-arena/play/how")({ component: HowPage });
+export const Route = createFileRoute("/fantasy-arena/play/how")({ component: HowIndex });
 
 const h2 = "font-display text-xl font-extrabold tracking-tight";
 export const HOW_STEPS = [
@@ -25,6 +27,11 @@ export const HOW_STEPS = [
   "sprint",
   "cup",
 ] as const;
+
+function HowIndex() {
+  const sport = useArenaSport();
+  return sport === "soccer" ? <HowPage /> : <SportHow sport={sport} />;
+}
 
 function HowPage() {
   const { t } = useTranslation("fantasy-arena");

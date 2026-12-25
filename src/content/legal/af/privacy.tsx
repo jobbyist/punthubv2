@@ -100,9 +100,9 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Fantasy Arena (vroeë toegang vanaf 24 Desember 2026)",
-    "Of jy vroeë toegang het: ons kyk of jy 'n Stigterslid, handelsmerkambassadeur of Puntr Pro-lid is, of, as ons jou self bygevoeg het, wie in ons span dit gedoen het en wanneer (net jy en Puntr-admins kan dit sien). Enige verslag wat jy oor 'n ronde stuur en ons antwoord (net jy en Puntr-admins sien dit). Jou span van vyf uitgedinkte spelers, jou kaptein, die rondes, sprints en bekers wat jy speel, jou Arena Points en plek, die kentekens wat jy verdien, en jou kop-aan-kop-uitslae in 'n Mini-Liga waarvan die kaptein Fantasy Arena aangeskakel het (net daardie liga sien dit). Ander mense wat Fantasy Arena speel, sien jou vertoonnaam, span, punte en plek sodra 'n ronde afgeskop het; tot dan is jou span vir hulle versteek. In Story Mode (word getoets): die episodes wat jy begin en klaarmaak, die keuses wat jy maak, jou wedstryduitslag en die tonele, stempels en spelers wat jy oopsluit (net jy sien dit). In Face-Off (word getoets): wie jy uitdaag, die keuses wat julle albei maak, die uitslag, die kitsreëls wat jy stuur, die krediete of gratis inskrywings wat gebruik en teruggegee is, en of jy uitdagings afgeskakel het. Die ander speler sien jou vertoonnaam, jou keuses sodra 'n oomblik verby is, die uitslag en jou kitsreëls",
+    "Of jy vroeë toegang het: ons kyk of jy 'n Stigterslid, handelsmerkambassadeur of Puntr Pro-lid is, of, as ons jou self bygevoeg het, wie in ons span dit gedoen het en wanneer (net jy en Puntr-admins kan dit sien). Enige verslag wat jy oor 'n ronde stuur en ons antwoord (net jy en Puntr-admins sien dit). Vir elke sport wat jy speel (sokker, rugby of basketbal): jou span van vyf uitgedinkte spelers, jou kaptein, die rondes, sprints en bekers wat jy speel, jou Arena Points en plek, die kentekens wat jy verdien, en jou kop-aan-kop-uitslae in 'n Mini-Liga waarvan die kaptein Fantasy Arena aangeskakel het (net daardie liga sien dit). Ander mense wat Fantasy Arena speel, sien jou vertoonnaam, span, punte en plek sodra 'n ronde afgeskop het; tot dan is jou span vir hulle versteek. In Story Mode (word getoets): die episodes wat jy begin en klaarmaak, die keuses wat jy maak, jou wedstryduitslag en die tonele, stempels en spelers wat jy oopsluit (net jy sien dit). In Face-Off (word getoets): wie jy uitdaag, die keuses wat julle albei maak, die uitslag, die kitsreëls wat jy stuur, die krediete of gratis inskrywings wat gebruik en teruggegee is, en of jy uitdagings afgeskakel het. Die ander speler sien jou vertoonnaam, jou keuses sodra 'n oomblik verby is, die uitslag en jou kitsreëls",
     "Kontrak (om die speletjie te verskaf wat jy kies om te speel); regmatige belang vir die lys van vroeë toegang",
-    "Terwyl jou rekening oop is. By skrapping word jou span, kentekens, verslae, toegang, Story Mode-vordering en kitsreëls geskrap, en rondes en Face-Offs wat reeds gespeel is, bly sonder jou naam in die tabelle. Fantasy Arena-data is in jou data-uitvoer [attorney review]",
+    "Terwyl jou rekening oop is. By skrapping word jou spanne, kentekens, verslae, toegang, Story Mode-vordering en kitsreëls geskrap en rondes en Face-Offs wat reeds gespeel is, bly sonder jou naam in die tabelle. Fantasy Arena-data is in jou data-uitvoer [attorney review]",
   ],
   [
     "Openbare ligas, soos die PSL-Seisoenliga (vanaf 19 Desember 2026)",
@@ -316,10 +316,11 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 25 Desember 2026 (weergawes
-          2026-12-25-fantasy-arena-pilot, 2026-12-25-delete-league, 2026-12-25-fantasy-arena-groups,
-          2026-12-25-direct-messages, 2026-12-24-punt-ai-140, 2026-12-24-puntr-odds en
-          2026-12-24-fantasy-arena-leagues). Konsep wat op hersiening deur 'n prokureur wag.
+          <strong>Laas bygewerk:</strong> 26 Desember 2026 (weergawes
+          2026-12-25-fantasy-arena-pilot, 2026-12-26-fantasy-arena-sports, 2026-12-25-delete-league,
+          2026-12-25-fantasy-arena-groups, 2026-12-25-direct-messages, 2026-12-24-punt-ai-140,
+          2026-12-24-puntr-odds en 2026-12-24-fantasy-arena-leagues). Konsep wat op hersiening deur
+          'n prokureur wag.
         </p>
 
         <section>
