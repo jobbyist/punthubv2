@@ -15,6 +15,17 @@ export const PUNTPOINTS_EARN_KEYS = [
 export const PUNTPOINTS_SPEND_KEYS = ["ott", "credits", "pro", "tickets", "tipster"] as const;
 export const PUNTPOINTS_RULE_KEYS = ["cash", "sale", "rank", "duels"] as const;
 export const PUNTPOINTS_FACT_KEYS = ["lock", "correct", "streak"] as const;
+/** This-week panel on /puntpoints: static keys, plus next{3,5,10} from STREAK_TARGETS in puntpoints-week.ts. */
+export const PUNTPOINTS_WEEK_KEYS = [
+  "title",
+  "locks",
+  "scoring",
+  "of",
+  "streak",
+  "streakValue",
+  "top",
+  "reset",
+] as const;
 
 /** PuntPicks hero facts and how-it-works cards on /puntpicks. */
 export const PUNTPICKS_FACT_KEYS = ["quick", "deep", "pro"] as const;
