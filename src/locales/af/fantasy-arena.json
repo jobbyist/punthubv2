@@ -59,7 +59,20 @@
     "GK": "Doelwagter",
     "DEF": "Verdediger",
     "MID": "Middelveld",
-    "FWD": "Aanvaller"
+    "FWD": "Aanvaller",
+    "PR": "Stut",
+    "HK": "Haker",
+    "LK": "Slot",
+    "FL": "Flank",
+    "N8": "Agtsteman",
+    "SH": "Skrumskakel",
+    "FH": "Losskakel",
+    "CE": "Senter",
+    "WG": "Vleuel",
+    "FB": "Heelagter",
+    "GD": "Wag",
+    "FW": "Voorspeler",
+    "CT": "Senter"
   },
   "when": {
     "today": "vandag om {{time}}",
@@ -86,20 +99,30 @@
     "league_not_found": "Daardie liga is nie in die Arena nie.",
     "arena_paused": "Nuwe rondes is vir eers gestaak. Jou span is veilig.",
     "report_closed": "Jy kan 'n klaar ronde waarin jy gespeel het, een keer binne sewe dae rapporteer.",
-    "report_length": "Skryf asseblief tussen 5 en 500 karakters."
+    "report_length": "Skryf asseblief tussen 5 en 500 karakters.",
+    "squad_rugby": "'n Rugbyvyf het twee voorspelers, twee agterspelers en een van enige kant nodig.",
+    "squad_basketball": "'n Basketbalvyf het twee wagte, twee voorspelers en 'n senter nodig."
   },
   "problem": {
     "size": "Kies vyf spelers: een doelwagter en vier veldspelers.",
     "keeper": "Jy het een doelwagter nodig.",
     "club": "Nie meer as twee spelers van een klub nie.",
     "budget": "Jy is oor jou begroting. Ruil iemand uit.",
-    "captain": "Tik 'n speler om hom kaptein te maak."
+    "captain": "Tik 'n speler om hom kaptein te maak.",
+    "rugby": "Kies twee voorspelers, twee agterspelers en een van enige kant.",
+    "basketball": "Kies twee wagte, twee voorspelers en 'n senter."
   },
   "cannot": {
     "size": "Jou veldspelers is vol",
     "keeper": "Jy het 'n doelwagter",
     "club": "Reeds twee van dié klub",
-    "budget": "Nie genoeg begroting nie"
+    "budget": "Nie genoeg begroting nie",
+    "full": "Jou vyf is vol",
+    "rugby_forward": "Reeds drie voorspelers",
+    "rugby_back": "Reeds drie agterspelers",
+    "basketball_guard": "Reeds twee wagte",
+    "basketball_forward": "Reeds twee voorspelers",
+    "basketball_centre": "Jy het 'n senter"
   },
   "home": {
     "start": "Bou jou vyf",
@@ -122,9 +145,6 @@
     "title": "My vyf",
     "for": "Ronde {{number}} sluit {{when}}",
     "left": "begroting oor",
-    "outfield": "Veldspeler",
-    "addKeeper": "Voeg 'n doelwagter by",
-    "addOutfield": "Voeg 'n veldspeler by",
     "makeCaptain": "Maak {{player}} kaptein",
     "remove": "Verwyder {{player}}",
     "add": "Voeg {{player}} by",
@@ -180,7 +200,21 @@
     "yellow": "Geel kaart vir {{player}}",
     "red": "Rooi kaart vir {{player}}",
     "off": "{{player}} kom af",
-    "clean_sheet": "{{player}} hou 'n skoon doel"
+    "clean_sheet": "{{player}} hou 'n skoon doel",
+    "try": "Drie deur {{player}}",
+    "won_back": "{{player}} wen die bal terug",
+    "penalty": "Strafskop deur {{player}}",
+    "drop_goal": "Skepskop deur {{player}}",
+    "conversion": "Doelskop deur {{player}}",
+    "tackle": "Laagvat deur {{player}}",
+    "metres": "Tien meter gedra deur {{player}}",
+    "two": "Doel deur {{player}}",
+    "three": "Driepunter deur {{player}}",
+    "free_throw": "Vrygooi deur {{player}}",
+    "steal": "{{player}} steel die bal",
+    "block": "Skoot geblok deur {{player}}",
+    "rebound": "{{player}} vang die opslag",
+    "lost": "{{player}} verloor die bal"
   },
   "sprint": {
     "title": "The Arena Sprints",
@@ -204,7 +238,8 @@
     "points": "Punte",
     "emptyTitle": "Nog geen rondes gespeel nie",
     "emptyBody": "Die tabel word vol ná die eerste ronde. Stoor jou vyf om daarin te wees.",
-    "note": "Net volle rondes tel hier. Sprints en die beker tel nie."
+    "note": "Net volle rondes tel hier. Sprints en die beker tel nie.",
+    "noteSport": "Net daaglikse rondes tel hier. Sprints tel nie. Elke sport het sy eie tabel."
   },
   "how": {
     "title": "Hoe om te speel",
@@ -356,17 +391,17 @@
     },
     "how": {
       "debut": "Speel jou eerste ronde.",
-      "squad_goals": "Al vyf spelers kry 2 of meer punte in een ronde.",
-      "centurion": "Kry 100 punte in daaglikse rondes.",
-      "ton_up": "Kry 100 punte in een week van daaglikse rondes.",
-      "half_century": "Kry 500 punte in daaglikse rondes.",
-      "grand_master": "Kry 1 000 punte in daaglikse rondes.",
+      "squad_goals": "Al vyf spelers kry 2 of meer punte in een sokkerronde.",
+      "centurion": "Kry 100 punte in daaglikse sokkerrondes.",
+      "ton_up": "Kry 100 punte in een week van daaglikse sokkerrondes.",
+      "half_century": "Kry 500 punte in daaglikse sokkerrondes.",
+      "grand_master": "Kry 1 000 punte in daaglikse sokkerrondes.",
       "streak_master": "Klop die gemiddelde span drie rondes ná mekaar.",
       "tactician": "Eindig in die top 10% van 'n ronde met tien of meer lede.",
-      "captains_call": "Jou kaptein bring 20 punte of meer in.",
+      "captains_call": "Jou sokkerkaptein bring 20 punte of meer in.",
       "survivor": "Haal die eindstryd van die Kasi Knockout Cup.",
       "arena_legend": "Eindig 'n seisoen boaan die tabel, met vier of meer lede daarin.",
-      "triple_threat": "Speel al drie sportsoorte."
+      "triple_threat": "Speel 'n ronde in al drie sportsoorte."
     }
   },
   "paused": {
@@ -390,6 +425,117 @@
       "open": "Ons gaan jou verslag na",
       "corrected": "Jy was reg: dit is reggestel",
       "stands": "Nagegaan: die uitslag bly staan"
+    }
+  },
+  "slot": {
+    "keeper": "Doelwagter",
+    "outfield": "Veldspeler",
+    "forward": "Voorspeler",
+    "back": "Agterspeler",
+    "any": "Enige",
+    "guard": "Wag",
+    "centre": "Senter"
+  },
+  "addSlot": {
+    "keeper": "Voeg 'n doelwagter by",
+    "outfield": "Voeg 'n veldspeler by",
+    "forward": "Voeg 'n voorspeler by",
+    "back": "Voeg 'n agterspeler by",
+    "any": "Voeg 'n voorspeler of agterspeler by",
+    "guard": "Voeg 'n wag by",
+    "centre": "Voeg 'n senter by"
+  },
+  "filter": {
+    "forward": "Voorspelers",
+    "back": "Agterspelers",
+    "guard": "Wagte",
+    "centre": "Senters"
+  },
+  "clock": {
+    "rugby_one": "{{count}} minuut gespeel",
+    "rugby_other": "{{count}} minute gespeel",
+    "quarter": {
+      "1": "Eerste kwart, {{left}} oor",
+      "2": "Tweede kwart, {{left}} oor",
+      "3": "Derde kwart, {{left}} oor",
+      "4": "Vierde kwart, {{left}} oor"
+    },
+    "short": "K{{quarter}}"
+  },
+  "sports": {
+    "label": "Sport",
+    "name": {
+      "soccer": "Sokker",
+      "rugby": "Rugby",
+      "basketball": "Basketbal"
+    },
+    "shape": {
+      "rugby": "Twee voorspelers, twee agterspelers en een van enige kant. Hoogstens twee van 'n klub.",
+      "basketball": "Twee wagte, twee voorspelers en 'n senter. Hoogstens twee van 'n klub."
+    },
+    "nextRound": "Jou volgende ronde",
+    "soon": "Kom binnekort",
+    "seeFive": "Sien my vyf",
+    "sprint": "Arena Sprint",
+    "sprintTimes": {
+      "rugby": "Halfpad deur elke uur, van 07:30 tot 21:30",
+      "basketball": "Kwart oor elke uur, van 07:15 tot 21:15"
+    },
+    "join": "Sluit aan",
+    "joined": "Jy is in",
+    "table": "Seisoentabel",
+    "rank": "Jy is {{rank}} van {{count}} dié seisoen.",
+    "notRanked": "Jy is nog nie in die tabel nie.",
+    "firstSeason": {
+      "rugby": "Die eerste rugbyseisoen begin {{when}}.",
+      "basketball": "Die eerste basketbalseisoen begin {{when}}."
+    },
+    "ownTable": "Elke sport het sy eie tabel.",
+    "triple": "Speel 'n ronde in al drie sportsoorte om dié kenteken te verdien.",
+    "length": {
+      "rugby": "'n Ronde is 80 minute, gespeel in 15.",
+      "basketball": "'n Ronde is vier kwarte van tien minute, gespeel in 15. Basketbaltotale wys een desimaal."
+    },
+    "score": {
+      "rugby": {
+        "try": "Drie",
+        "assist": "Berei 'n drie voor",
+        "won_back": "Bal teruggewen",
+        "penalty": "Strafskop",
+        "drop_goal": "Skepskop",
+        "conversion": "Doelskop",
+        "tackle": "Laagvat",
+        "metres": "Elke 10 meter gedra",
+        "yellow": "Geel kaart",
+        "red": "Rooi kaart"
+      },
+      "basketball": {
+        "point": "Elke punt aangeteken",
+        "three_extra": "Driepunter, ekstra",
+        "steal": "Bal gesteel",
+        "block": "Skoot geblok",
+        "assist": "Doel voorberei",
+        "rebound": "Opslag gevang",
+        "lost": "Bal verloor"
+      }
+    },
+    "how": {
+      "rugby": {
+        "squad": "Twee voorspelers, twee agterspelers en een van enige kant, binne 'n begroting van {{budget}}. Nie meer as {{club}} van een klub nie.",
+        "captain": "Jou kaptein se punte tel dubbel, goed of sleg.",
+        "lock": "Daar is elke dag om 18:00 'n rugbyronde. Verander jou vyf so dikwels jy wil tot dan. Daarna speel dit elke ronde totdat jy dit verander.",
+        "watch": "Al ses rugbyklubs speel. 'n Wedstryd duur 15 minute en punte kom in soos dinge gebeur.",
+        "table": "'n Seisoen is tien rondes. Jou rugbypunte tel net in die rugbytabel.",
+        "sprint": "Halfpad deur elke uur, van 07:30 tot 21:30, is daar 'n vinnige ronde waarby jy kan aansluit. Arena-spanne, wat die speletjie bestuur, vul die plekke."
+      },
+      "basketball": {
+        "squad": "Twee wagte, twee voorspelers en 'n senter, binne 'n begroting van {{budget}}. Nie meer as {{club}} van een klub nie.",
+        "captain": "Jou kaptein se punte tel dubbel, goed of sleg.",
+        "lock": "Daar is elke dag om 21:00 'n basketbalronde. Verander jou vyf so dikwels jy wil tot dan. Daarna speel dit elke ronde totdat jy dit verander.",
+        "watch": "Al ses basketbalklubs speel. 'n Wedstryd duur 15 minute en punte kom in soos dinge gebeur.",
+        "table": "'n Seisoen is tien rondes. Jou basketbalpunte tel net in die basketbaltabel.",
+        "sprint": "Kwart oor elke uur, van 07:15 tot 21:15, is daar 'n vinnige ronde waarby jy kan aansluit. Arena-spanne, wat die speletjie bestuur, vul die plekke."
+      }
     }
   }
 }

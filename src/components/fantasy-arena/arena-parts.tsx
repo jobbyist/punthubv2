@@ -1,7 +1,9 @@
 import { useTranslation } from "react-i18next";
 
+import { useClock } from "@/components/fantasy-arena/arena-sport";
 import type { ArenaClub, ArenaPlayer, Lookup, RoundBrief } from "@/lib/fantasy-arena";
 import { surname } from "@/lib/fantasy-arena";
+import { placePlayers, SPOT_SLOTS, type ArenaSport } from "@/lib/fantasy-rules";
 import { formatShortDay, formatTime, saDayKey } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -68,26 +70,103 @@ export function PlayerFace({ player, club }: { player: ArenaPlayer; club: ArenaC
   );
 }
 
-/** Where the five stand on the approved pitch (390 x 570): three forward, one in the middle, keeper at the back. */
-const SPOTS = [
-  { left: "50%", top: "3.2%" },
-  { left: "16.2%", top: "25.6%" },
-  { left: "83.8%", top: "25.6%" },
-  { left: "50%", top: "38.6%" },
-  { left: "50%", top: "72.6%" },
-] as const;
+/**
+ * Where the five stand on the approved fields, in the order of SPOT_SLOTS. Football (390 x 570) has three forward, one in
+ * the middle and the keeper at the back; rugby and basketball are 390 x 520.
+ */
+const SPOTS: Record<ArenaSport, readonly { left: string; top: string }[]> = {
+  soccer: [
+    { left: "50%", top: "3.2%" },
+    { left: "16.2%", top: "25.6%" },
+    { left: "83.8%", top: "25.6%" },
+    { left: "50%", top: "38.6%" },
+    { left: "50%", top: "72.6%" },
+  ],
+  rugby: [
+    { left: "18.5%", top: "10.8%" },
+    { left: "50%", top: "10.8%" },
+    { left: "81.5%", top: "10.8%" },
+    { left: "33.3%", top: "40.8%" },
+    { left: "74.4%", top: "63.5%" },
+  ],
+  basketball: [
+    { left: "50%", top: "11.5%" },
+    { left: "17.9%", top: "23.1%" },
+    { left: "82%", top: "23.1%" },
+    { left: "28.2%", top: "63.5%" },
+    { left: "71.8%", top: "63.5%" },
+  ],
+};
 export const KEEPER_SPOT = 4;
 
-/** Puts five players on their spots: the keeper last, the rest in the order they were saved. */
-export function toSpots(slugs: string[], look: Lookup): (ArenaPlayer | null)[] {
+/** The lines on the ground. */
+const FIELDS: Record<ArenaSport, { box: string; height: number; lines: React.ReactNode }> = {
+  soccer: {
+    box: "aspect-[390/570] bg-[#1C6B3A]",
+    height: 570,
+    lines: (
+      <>
+        <path d="M0 0h390v95H0zM0 190h390v95H0zM0 380h390v95H0z" fill="#1F7540" />
+        <g fill="none" stroke="#5FA878" strokeWidth="2">
+          <path d="M14 14h362v542H14zM14 285h362M105 14v80h180v-80M105 556v-80h180v80" />
+          <circle cx="195" cy="285" r="56" />
+        </g>
+      </>
+    ),
+  },
+  rugby: {
+    box: "aspect-[390/520] bg-[#14523A]",
+    height: 520,
+    lines: (
+      <>
+        <path d="M0 52h390v52H0zM0 156h390v52H0zM0 260h390v52H0zM0 364h390v52H0z" fill="#185E43" />
+        <path d="M0 0h390v40H0zM0 480h390v40H0z" fill="#0F4530" />
+        <g fill="none" stroke="#7FBF9F" strokeWidth="2">
+          <path d="M14 40h362M14 480h362M14 260h362M14 40v440M376 40v440" />
+          <path strokeDasharray="12 9" d="M14 150h362M14 370h362M14 210h362M14 310h362" />
+          <path
+            stroke="#F5F1DC"
+            strokeWidth="4"
+            d="M170 6v34M220 6v34M170 24h50M170 480v34M220 480v34M170 496h50"
+          />
+        </g>
+      </>
+    ),
+  },
+  basketball: {
+    box: "aspect-[390/520] bg-[#9A5B2B]",
+    height: 520,
+    lines: (
+      <>
+        <path
+          d="M0 0h39v520H0zM78 0h39v520H78zM156 0h39v520h-39zM234 0h39v520h-39zM312 0h39v520h-39z"
+          fill="#A46331"
+        />
+        <path d="M130 14h130v170H130z" fill="#7A3F1B" />
+        <g fill="none" stroke="#FBE9D0" strokeWidth="2.5">
+          <path d="M14 14h362v492H14zM130 14v170h130V14" />
+          <circle cx="195" cy="184" r="46" />
+          <path d="M34 14v70c0 100 70 178 161 178s161-78 161-178V14M129 506a66 66 0 0 1 132 0" />
+        </g>
+        <path d="M165 26h60" stroke="#FBE9D0" strokeWidth="5" />
+        <circle cx="195" cy="40" r="11" fill="none" stroke="#FF8A3D" strokeWidth="4" />
+      </>
+    ),
+  },
+};
+
+/** Puts five players on their places, in the order they were saved. */
+export function toSpots(
+  slugs: string[],
+  look: Lookup,
+  sport: ArenaSport = "soccer",
+): (ArenaPlayer | null)[] {
   const players = slugs.map((s) => look.players.get(s)).filter((p): p is ArenaPlayer => Boolean(p));
-  const outfield = players.filter((p) => p.position !== "GK");
-  return [0, 1, 2, 3]
-    .map((i) => outfield[i] ?? null)
-    .concat(players.find((p) => p.position === "GK") ?? null);
+  return placePlayers(players, sport);
 }
 
 export function Pitch({
+  sport = "soccer",
   spots,
   captain,
   look,
@@ -97,6 +176,7 @@ export function Pitch({
   onEmpty,
   corner,
 }: {
+  sport?: ArenaSport;
   spots: (ArenaPlayer | null)[];
   captain: string | null;
   look: Lookup;
@@ -108,16 +188,20 @@ export function Pitch({
   corner?: ((p: ArenaPlayer) => React.ReactNode) | undefined;
 }) {
   const { t } = useTranslation("fantasy-arena");
+  const field = FIELDS[sport];
   return (
-    <div className="relative mx-auto aspect-[390/570] w-full max-w-[440px] overflow-hidden rounded-3xl bg-[#1C6B3A]">
-      <svg aria-hidden="true" viewBox="0 0 390 570" className="absolute inset-0 size-full">
-        <path d="M0 0h390v95H0zM0 190h390v95H0zM0 380h390v95H0z" fill="#1F7540" />
-        <g fill="none" stroke="#5FA878" strokeWidth="2">
-          <path d="M14 14h362v542H14zM14 285h362M105 14v80h180v-80M105 556v-80h180v80" />
-          <circle cx="195" cy="285" r="56" />
-        </g>
+    <div
+      className={cn("relative mx-auto w-full max-w-[440px] overflow-hidden rounded-3xl", field.box)}
+    >
+      <svg
+        aria-hidden="true"
+        viewBox={`0 0 390 ${field.height}`}
+        className="absolute inset-0 size-full"
+      >
+        {field.lines}
       </svg>
-      {SPOTS.map((spot, i) => {
+      {SPOTS[sport].map((spot, i) => {
+        const slot = SPOT_SLOTS[sport][i] ?? "any";
         const p = spots[i];
         const isCaptain = Boolean(p) && p!.slug === captain;
         const body = p ? (
@@ -145,7 +229,7 @@ export function Pitch({
               +
             </span>
             <span className="rounded-xl bg-[#0C100D] px-2.5 py-1 text-[13px] font-bold text-white">
-              {t(i === KEEPER_SPOT ? "position.GK" : "builder.outfield")}
+              {t(`slot.${slot}`)}
             </span>
           </>
         );
@@ -167,7 +251,7 @@ export function Pitch({
                 type="button"
                 className={cls}
                 onClick={() => onEmpty(i)}
-                aria-label={t(i === KEEPER_SPOT ? "builder.addKeeper" : "builder.addOutfield")}
+                aria-label={t(`addSlot.${slot}`)}
               >
                 {body}
               </button>
@@ -200,12 +284,12 @@ export function useRoundName() {
     t(`round.name.${r.kind}`, { number: r.number });
 }
 
-export function LiveTag({ minute }: { minute: number }) {
-  const { t } = useTranslation("fantasy-arena");
+export function LiveTag({ minute, sport = "soccer" }: { minute: number; sport?: ArenaSport }) {
+  const clock = useClock();
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/15 px-2.5 py-1 text-xs font-bold text-primary">
       <span className="arena-pulse size-2 rounded-full bg-primary" aria-hidden="true" />
-      {t("round.live", { minute })}
+      {clock(minute, sport)}
     </span>
   );
 }
