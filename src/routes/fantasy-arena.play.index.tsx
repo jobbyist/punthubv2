@@ -18,6 +18,8 @@ import {
   useRoundName,
   useWhen,
 } from "@/components/fantasy-arena/arena-parts";
+import { useArenaSport } from "@/components/fantasy-arena/arena-sport";
+import { SportHome } from "@/components/fantasy-arena/sport-home";
 import { useSession } from "@/components/session";
 import { arenaRpc } from "@/lib/fantasy-access";
 import {
@@ -32,7 +34,12 @@ import {
 } from "@/lib/fantasy-arena";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/fantasy-arena/play/")({ component: ArenaHomePage });
+export const Route = createFileRoute("/fantasy-arena/play/")({ component: ArenaIndex });
+
+function ArenaIndex() {
+  const sport = useArenaSport();
+  return sport === "soccer" ? <ArenaHomePage /> : <SportHome key={sport} sport={sport} />;
+}
 
 const h2 = "font-display text-xl font-extrabold tracking-tight";
 
