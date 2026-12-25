@@ -52,6 +52,10 @@ describe("card files", () => {
     expect(readPack(file, FLAT_PARTS.length).parts).toHaveLength(4);
     expect(() => readPack(file)).toThrow();
   });
+  it("says so when a file breaks off early", () => {
+    expect(() => readPack(pack().slice(0, 2))).toThrow("cut short");
+    expect(() => readPack(pack().slice(0, 20))).toThrow("cut short");
+  });
   it("does not leave a picture's own first bytes in the file", () => {
     const riff = new TextEncoder().encode("RIFF....WEBP");
     expect(new TextDecoder("latin1").decode(unscramble(riff))).not.toMatch(/RIFF|WEBP/);

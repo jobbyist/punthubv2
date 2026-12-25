@@ -36,7 +36,8 @@ export function readPack(
   count: number = PARTS.length,
 ): { head: CardHead; parts: Uint8Array<ArrayBuffer>[] } {
   const plain = unscramble(file);
-  const length = new DataView(plain.buffer).getUint32(0, true);
+  const length = plain.length < 4 ? Infinity : new DataView(plain.buffer).getUint32(0, true);
+  if (4 + length > plain.length) throw new Error("This card file is cut short.");
   const head = JSON.parse(new TextDecoder().decode(plain.subarray(4, 4 + length))) as CardHead;
   if (head.v !== 1 || head.sizes.length !== count) throw new Error("Unknown card file.");
   let at = 4 + length;
