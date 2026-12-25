@@ -96,9 +96,11 @@ export function MobileNav() {
 
   useEffect(() => setSheet(null), [path]);
 
+  // An open conversation keeps the bottom of the screen for its message box.
   // No dock on the sign-up and admin screens for guests, nor during sign-up. A new member gets it on the Matchday Hub.
   const visible =
     path !== "/join" &&
+    !path.startsWith("/messages/") &&
     (isSignedIn ? !onboarding || path === "/discover" : !path.startsWith("/admin"));
   const hidden = useDockHidden();
   const active: DockSheetKey | null =

@@ -40,6 +40,7 @@ export const MENU_GROUPS = [
     key: "community",
     items: [
       { key: "discussions", to: "/forum" },
+      { key: "messages", to: "/messages" },
       { key: "duels", to: "/duels" },
       { key: "tipsterSupport", to: "/tipster-support" },
       { key: "pools", to: "/pools" },
@@ -123,6 +124,7 @@ export const DOCK_SHEETS = {
       "/newsroom",
       "/no-punt-intended",
       "/pools",
+      "/messages",
       "/u",
     ],
   },

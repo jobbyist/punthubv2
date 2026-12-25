@@ -35,9 +35,7 @@
       "username_taken": "That username is already taken.",
       "not_editable": "This account cannot change its username.",
       "error": "Couldn't update your username. Please try again."
-    },
-    "messagesLink": "Messages",
-    "messagesBody": "Private messages with Mini-League mates, Pro members and tipsters. Off until you switch it on."
+    }
   },
   "privacy": {
     "title": "Privacy and data",
@@ -378,6 +376,12 @@
       "feedback": {
         "title": "My feedback and requests",
         "body": "Follow up on what you've told us"
+      },
+      "messages": {
+        "title": "Messages",
+        "body": "Private chats with league mates and tipsters",
+        "unread_one": "{{count}} unread chat",
+        "unread_other": "{{count}} unread chats"
       }
     },
     "free": "Free",

@@ -4,8 +4,14 @@
     "description": "Private boodskappe met lede saam met wie jy 'n Mini-Liga of Tipster Support deel. Af totdat jy dit aanskakel."
   },
   "hero": {
-    "title": "Boodskappe",
-    "lead": "Gesels privaat met Mini-Liga-maats, en tussen Puntr Pro-lede en Tipster Support-tipsters. Dit is af totdat jy dit aanskakel, en jy kan enigiemand blokkeer of stilmaak."
+    "title": "Gesels met jou ligamaats",
+    "lead": "Private gesprekke met jou Mini-Liga-maats, en tussen Puntr Pro-lede en tipsters. Jy kies wie jou kan boodskap.",
+    "example": "Voorbeeldgesprek",
+    "chat": {
+      "one": "Nou net twee punte agter jou",
+      "two": "Saterdag beslis dit",
+      "three": "Kom maar op"
+    }
   },
   "settingsLink": "Boodskapinstellings",
   "signIn": "Meld aan om jou boodskappe te lees.",
@@ -14,17 +20,19 @@
     "body": "Ons maak direkte boodskappe gereed. Jy sal dit hier sien sodra dit aangeskakel is."
   },
   "optIn": {
-    "title": "Skakel eers boodskappe aan",
-    "body": "Direkte boodskappe is by verstek af. Kies in jou privaatheidinstellings wie jou mag boodskap.",
-    "cta": "Maak privaatheidinstellings oop"
+    "title": "Wie kan jou boodskap?",
+    "body": "Niemand kan jou boodskap voordat jy dit aanskakel nie. Kies wie kan.",
+    "cta": "Maak boodskapinstellings oop"
   },
   "list": {
-    "title": "Jou gesprekke",
-    "empty": "Nog geen gesprekke nie. Maak 'n Mini-Liga-maat of tipster se profiel oop en tik Boodskap.",
+    "title": "Gesprekke",
+    "empty": "Nog geen gesprekke nie. Om een te begin, maak die profiel van iemand in jou Mini-Liga, of van 'n tipster, oop en tik Boodskap.",
     "you": "Jy",
     "unread": "Nuut",
     "muted": "Stilgemaak",
-    "loading": "Laai jou gesprekke"
+    "loading": "Laai jou gesprekke",
+    "emptyCta": "Gaan na my Mini-Ligas",
+    "retry": "Probeer weer"
   },
   "thread": {
     "back": "Alle boodskappe",
@@ -34,13 +42,11 @@
     "send": "Stuur",
     "sending": "Stuur tans",
     "charsLeft": "{{count}} karakters oor",
-    "rules": "Geen skakels, foonnommers, e-posadresse of weddenskapaanbiedinge nie. Boodskappe word na {{days}} dae uitgevee.",
-    "olderLoad": "Wys vroeër boodskappe",
+    "rules": "Geen skakels, kontakbesonderhede of weddenskapaanbiedinge nie. Boodskappe word na {{days}} dae uitgevee.",
     "mute": "Maak kennisgewings stil",
     "unmute": "Skakel kennisgewings weer aan",
     "hide": "Verwyder van my lys",
     "block": "Blokkeer {{username}}",
-    "unblock": "Deblokkeer",
     "menu": "Gespreksopsies",
     "delete": "Vee my boodskap uit",
     "report": "Rapporteer hierdie boodskap",
@@ -51,7 +57,7 @@
     "messageDeleted": "Boodskap uitgevee.",
     "notFound": "Ons kon nie daardie gesprek vind nie.",
     "blockConfirmTitle": "Blokkeer {{username}}?",
-    "blockConfirmBody": "Hulle sal jou nie kan boodskap nie, en jy sal nie hierdie gesprek sien nie. Jy kan hulle in jou privaatheidinstellings deblokkeer.",
+    "blockConfirmBody": "Hulle kan jou nie boodskap nie en hierdie gesprek verdwyn van jou lys. Ons sê hulle nie. Jy kan hulle deblokkeer in Rekening, Privaatheid en data.",
     "cancel": "Kanselleer",
     "confirmBlock": "Blokkeer",
     "readOnly": {
@@ -59,7 +65,12 @@
       "not_allowed": "Jou rekening kan nou nie boodskappe stuur nie.",
       "my_setting_off": "Boodskappe is in jou instellings afgeskakel. Skakel dit aan om te antwoord.",
       "unavailable": "Jy kan nie hierdie lid meer boodskap nie. Jy kan steeds lees wat gestuur is."
-    }
+    },
+    "today": "Vandag",
+    "olderLoad": "Wys vroeër boodskappe",
+    "optionsMine": "Jou boodskap",
+    "optionsTheirs": "Hul boodskap",
+    "with": "Gesprek met {{username}}"
   },
   "report": {
     "title": "Rapporteer hierdie boodskap",
@@ -86,11 +97,11 @@
   },
   "settings": {
     "title": "Direkte boodskappe",
-    "body": "Boodskappe is af totdat jy dit aanskakel. Enige kant kan enige tyd afskakel of blokkeer, en niemand word vertel dat jy hulle geblokkeer het nie.",
-    "proTipster": "Puntr Pro-lede en Tipster Support-tipsters",
-    "proTipsterNote": "Laat Pro-lede tipsters boodskap, en tipsters Pro-lede boodskap, wanneer albei van julle dit aanskakel.",
+    "body": "Af totdat jy dit aanskakel. Julle kan mekaar net boodskap wanneer albei dit aan het. Jy kan enigiemand blokkeer, en ons sê hulle nooit nie.",
+    "proTipster": "Pro-lede en tipsters",
+    "proTipsterNote": "Puntr Pro-lede en lede met Tipster Support kan mekaar boodskap.",
     "league": "Lede van my Mini-Ligas",
-    "leagueNote": "Laat lede van dieselfde Mini-Liga, privaat of openbaar, mekaar boodskap. Gratis om te speel, geen toegangsfooi en geen geld nie.",
+    "leagueNote": "Enigiemand in 'n liga saam met jou, privaat of openbaar.",
     "saved": "Jou boodskapinstellings is gestoor.",
     "error": "Ons kon dit nie stoor nie. Probeer asseblief weer.",
     "notAllowed": "Jou rekening kan nou nie boodskappe aanskakel nie.",
@@ -119,5 +130,6 @@
     "dm_blocked_promo": "Boodskappe mag nie weddenskapaanbiedinge of promosies bevat nie.",
     "dm_not_found": "Ons kon nie daardie boodskap vind nie.",
     "generic": "Iets het verkeerd gegaan. Probeer asseblief weer."
-  }
+  },
+  "signInCta": "Meld aan of sluit gratis aan"
 }
