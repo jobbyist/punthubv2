@@ -78,11 +78,13 @@
   "message": {
     "move": "Ons skuif \"{{name}}\" na Puntr. Gratis, 18+, voorspellings sluit by afskop en elke uitslag word nagegaan. Tik om aan te sluit: {{url}}",
     "nudge": "{{count}} van ons is reeds in \"{{name}}\" op Puntr. Voorspellings sluit by afskop. Sluit hier aan: {{url}}",
+    "nudgeNew": "\"{{name}}\" is oop op Puntr. Voorspellings sluit by afskop. Sluit hier aan: {{url}}",
     "description": "Ons voorspellingspoel is op Puntr: {{url}} Gratis, 18+."
   },
   "captain": {
     "kicker": "Jou geskuifde poel",
     "progress": "{{count}} van omtrent {{expected}} het aangesluit",
+    "progressNew": "Gereed vir jou groep. Deel die skakel om hulle oor te bring.",
     "progressLabel": "Lede wat tot dusver aangesluit het",
     "share": "Deel weer op WhatsApp",
     "copyDescription": "Kopieer 'n reël vir jou groepbeskrywing",

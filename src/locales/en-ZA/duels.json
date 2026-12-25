@@ -152,5 +152,18 @@
     "limited": "Your account is limited right now.",
     "age_not_attested": "Confirm you are 18+ in your account first."
   },
-  "heroTitle": "One match. Two calls. Settled on the result."
+  "heroTitle": "One match. Two calls. Settled on the result.",
+  "preview": {
+    "title": "PUNT AI preview",
+    "lead": "A short, researched read on this match before you duel: form, team news and what to watch. You still make the calls.",
+    "open_one": "Open the preview: {{count}} credit",
+    "open_other": "Open the preview: {{count}} credits",
+    "openFree": "Open the preview",
+    "free": "Free for this match.",
+    "researched": "Researched {{date}}.",
+    "more": "Read the full write-up",
+    "less": "Show less",
+    "loading": "Checking for a preview…",
+    "note": "Written by AI from its sources. It can be wrong or out of date, and it is not a betting tip."
+  }
 }

@@ -1252,6 +1252,7 @@
     "archive": "Archive",
     "unarchive": "Restore",
     "archived": "Archived",
+    "deletedByCaptain": "Deleted by the captain. Erased 30 days after {{date}}",
     "newInvite": "New invite link",
     "viewMembers": "Members",
     "hideMembers": "Hide",
