@@ -28,6 +28,7 @@ const DOT = Uint8Array.from(
 describe("Comic book", () => {
   it("wraps words to the width it is given", () => {
     expect(wrap((s) => s.length, "one two three four", 9)).toEqual(["one two", "three", "four"]);
+    expect(wrap((s) => s.length, " ", 9)).toEqual([]);
   });
   it("tells screen readers what a page says, with the member's own names and result", () => {
     expect(pageText(run, 0)).toBe("Sample episode. Sample line.");
@@ -39,6 +40,11 @@ describe("Comic book", () => {
       choices: { ...run.choices, m1: "c", m2: "c", m3: "c", m4: "c", m5: "c" },
     };
     expect(pageText(lost, 1)).not.toContain("GOAL!");
+  });
+  it("goes by the saved score when the match can't be played again", () => {
+    const choices = { out: "p6", captain: "p2" };
+    expect(pageText({ ...run, choices, result: { us: 2, them: 1 } }, 1)).toContain("GOAL!");
+    expect(pageText({ ...run, choices, result: { us: 1, them: 2 } }, 1)).not.toContain("GOAL!");
   });
   it("makes one A4 page for every drawing", async () => {
     const page = new Blob([DOT], { type: "image/jpeg" });
