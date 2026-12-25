@@ -52,6 +52,10 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 25 December 2026: Duels respect a responsible-play break (Platform Updates "Fantasy Arena pilot: episode 1 and friendly Face-Off")
+- [x] `create_duel`, `accept_duel` and `duel_check_stake` now refuse a member who is on a break or self-excluded, and an open challenge can't be accepted once its challenger has started a break. Cancelling and declining still work. Confirmed with a database test before and after (migration `20261225220000_duels_respect_breaks.sql`). No member was on a break when this was written, so nobody was affected.
+- [ ] The same check is missing in `transfer_puntpoints` and `take_credits` (sending points, spending credits). Found by reading the live functions, not tested; the owner decides whether to close it the same way.
+
 ### 25 December 2026: PuntPoints this-week panel (Platform Updates "PuntPoints: this week's progress and streak")
 - [x] `/puntpoints` balance card shows the member's lock points (of 10) and scoring picks (of 15) since Monday 00:00 SAST, and their current streak with the next bonus (+10 at 3, +25 at 5, +60 at 10). Read in the browser from the member's own ledger and picks, same rules as the database; no migration. In the new look (sentence case, 12px bars, streak on mint).
 

@@ -1,3 +1,6 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import { duelErrorKey, gradeDuels, runDuelSettlement, validCalls, type SettleRow } from "./duels";
@@ -83,6 +86,47 @@ describe("runDuelSettlement isolation", () => {
 describe("duelErrorKey", () => {
   it("maps database errors to keys", () => {
     expect(duelErrorKey("insufficient_transferable")).toBe("errors.insufficient_transferable");
+    expect(duelErrorKey("on_break")).toBe("errors.on_break");
     expect(duelErrorKey("boom")).toBe("errors.generic");
+  });
+});
+
+describe("duels and responsible-play breaks", () => {
+  const dir = join(import.meta.dirname, "..", "..", "supabase", "migrations");
+  const files = readdirSync(dir).filter((f) => f.endsWith(".sql"));
+
+  /** The body of the newest migration that defines the function: what the live database runs. */
+  function latest(name: string): string {
+    const bodies = files
+      .sort()
+      .map((f) => readFileSync(join(dir, f), "utf8"))
+      .flatMap((sql) => {
+        const at = sql.search(
+          new RegExp(`create or replace function (public|private)\\.${name}\\(`, "i"),
+        );
+        if (at < 0) return [];
+        const body = sql.slice(at);
+        const tag = /as (\$\w*\$)/i.exec(body)?.[1] ?? "$$";
+        const open = body.indexOf(tag);
+        return [body.slice(0, body.indexOf(tag, open + tag.length))];
+      });
+    return bodies[bodies.length - 1] ?? "";
+  }
+
+  it.each(["create_duel", "accept_duel", "duel_check_stake"])(
+    "%s refuses a member on a break",
+    (name) => {
+      expect(latest(name)).toContain("responsible_play_locked");
+      expect(latest(name)).toContain("'on_break'");
+    },
+  );
+
+  it("never tells one member that another is on a break", () => {
+    expect(latest("create_duel")).toMatch(
+      /v_opp\.responsible_play_locked[^;]*'recipient_unavailable'/,
+    );
+    expect(latest("accept_duel")).toMatch(
+      /id = v_duel\.challenger and responsible_play_locked\)[^;]*'duel_unavailable'/,
+    );
   });
 });

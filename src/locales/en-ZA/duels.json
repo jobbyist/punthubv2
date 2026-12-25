@@ -150,6 +150,7 @@
     "banned": "Your account cannot do this.",
     "suspended": "Your account is suspended.",
     "limited": "Your account is limited right now.",
+    "on_break": "Your account is on a break, so duels are closed to you for now.",
     "age_not_attested": "Confirm you are 18+ in your account first."
   },
   "heroTitle": "One match. Two calls. Settled on the result."
