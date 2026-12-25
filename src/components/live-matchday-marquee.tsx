@@ -171,6 +171,19 @@ export function LiveMatchdayMarquee() {
   useEffect(() => {
     if (tab !== filter && !loading) setFilter(tab);
   }, [tab, filter, loading]);
+  // Keep the chosen league in view in the sideways list, without moving the page.
+  const row = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const list = row.current;
+    const button = list?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!list || !button) return;
+    const from = list.getBoundingClientRect();
+    const to = button.getBoundingClientRect();
+    list.scrollTo({
+      left: list.scrollLeft + to.left - from.left - (from.width - to.width) / 2,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  }, [tab, reduceMotion]);
   const next = ranked.find(({ fixture: f }) => inLeague(f, tab)) ?? null;
   const fixture = held?.fixture ?? next?.fixture ?? null;
   const favouriteMatch = !held && Boolean(next?.reason);
@@ -301,6 +314,7 @@ export function LiveMatchdayMarquee() {
 
       {!pending && leagues.length > 0 && (
         <div
+          ref={row}
           role="group"
           aria-label={t("matchdayMarquee.filters")}
           className="flex gap-2 overflow-x-auto px-4 pb-3 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden"
