@@ -30,15 +30,12 @@
     "title": "Begin 'n Mini-Liga",
     "name": "Liganaam",
     "placeholder": "Vrydag Vyf-teen-vyf",
-    "season": "Hoe lank loop dit?",
     "cta": "Skep liga",
     "limit": "Jy kan in tot {{count}} Mini-Ligas wees en tot {{captain}} as kaptein lei, met tot {{members}} lede elk. Openbare ligas tel nie."
   },
   "season": {
     "ongoing": "Deurlopend",
     "festive": "Feesseisoen 2026",
-    "ongoingLong": "Deurlopend, geen einddatum",
-    "festiveLong": "Feesseisoen 2026",
     "psl": "PSL-seisoen 2026/27"
   },
   "page": {
@@ -124,6 +121,7 @@
     "dailyCreate": "Jy het in die afgelope 24 uur 3 ligas begin. Probeer asseblief môre weer.",
     "dailyJoin": "Jy het in die afgelope 24 uur by 20 ligas aangesluit. Probeer asseblief môre weer.",
     "publicLeague": "Puntr bestuur openbare ligas, en hulle kan nie hier geskrap word nie.",
+    "festiveClosed": "Die Feesliga loop reeds, so nuwes is gesluit. Verfris die blad om jou eie liga te begin.",
     "gone": "Hierdie liga is nie meer daar nie."
   },
   "festive": {
