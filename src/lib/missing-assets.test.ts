@@ -130,12 +130,13 @@ describe("ASSET_RECOVERY_SCRIPT", () => {
   });
 
   it("loads the stylesheet from a new address when the network keeps the bad answer", async () => {
-    const page = boot({ kept: [css, chunk], missingFor: 99, stuck: true });
+    const page = boot({ kept: [css, chunk], missingFor: 99, stuck: true, reloads: "2" });
     await page.read(60_000);
     expect(page.links[0]!.href).toMatch(/styles-abc\.css\?v=\d+$/);
     expect(page.links[1]!.href).toBe(chunk);
     expect(page.fresh.filter((u) => u === css)).toHaveLength(1);
     expect(page.reload).not.toHaveBeenCalled();
+    expect(page.store.size).toBe(0);
   });
 
   it("never loops: a file that is gone, or a third reload, ends it", async () => {
