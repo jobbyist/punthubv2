@@ -52,6 +52,10 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 25 December 2026: Duels respect a responsible-play break (Platform Updates "Fantasy Arena pilot: episode 1 and friendly Face-Off")
+- [x] `create_duel`, `accept_duel` and `duel_check_stake` now refuse a member who is on a break or self-excluded, and an open challenge can't be accepted once its challenger has started a break. Cancelling and declining still work. Confirmed with a database test before and after (migration `20261225220000_duels_respect_breaks.sql`). No member was on a break when this was written, so nobody was affected.
+- [ ] The same check is missing in `transfer_puntpoints` and `take_credits` (sending points, spending credits). Found by reading the live functions, not tested; the owner decides whether to close it the same way.
+
 ### 25 December 2026: Fantasy Arena public page for three sports (Platform Updates "Fantasy Arena: public page for three sports")
 - [x] `/fantasy-arena` shows football, rugby and basketball (owner, 25 Dec: "Put it live with all three sports"): a panel for each with its daily time, then its six clubs, six players and how a round works. It reads which sports members can play from `fantasy_open_sports()` (`20261226001000_fantasy_open_sports.sql`). A closed sport says it opens on Monday 28 December, and "Opening soon" after that day.
 - [x] Player tiles on My five and the sport home show the whole portrait. They were zoomed in and cut off the tops of heads.
