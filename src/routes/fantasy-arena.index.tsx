@@ -1,12 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ArenaLanding } from "@/components/fantasy-arena/arena-landing";
-import { beforeOpening } from "@/lib/arena-showcase";
-import { openArenaSports } from "@/lib/fantasy-access";
+import { beforeOpening, extraStages } from "@/lib/arena-showcase";
+import { openArenaExtras, openArenaSports } from "@/lib/fantasy-access";
 import { headT } from "@/lib/i18n/head";
 
 export const Route = createFileRoute("/fantasy-arena/")({
-  loader: async () => ({ open: await openArenaSports(), soon: beforeOpening() }),
+  loader: async () => {
+    const [open, extras] = await Promise.all([openArenaSports(), openArenaExtras()]);
+    return { open, soon: beforeOpening(), extras: extraStages(extras) };
+  },
   head: ({ match }) => {
     const t = headT(match.context.locale, "fantasy-arena");
     return {

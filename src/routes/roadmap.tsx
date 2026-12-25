@@ -6,11 +6,13 @@ import {
   BrainCircuit,
   Check,
   CircleDot,
+  Clapperboard,
   Clock,
   Coins,
   Gift,
   Handshake,
   Languages,
+  Layers,
   ListChecks,
   PenLine,
   Share2,
@@ -27,7 +29,7 @@ import { RgNotice } from "@/components/rg-notice";
 import { Button } from "@/components/ui/button";
 import { ComingUp, NewOnPuntr } from "@/components/updates/updates-lists";
 import { trackEvent } from "@/lib/analytics";
-import { openArenaSports } from "@/lib/fantasy-access";
+import { openArenaExtras, openArenaSports } from "@/lib/fantasy-access";
 import { formatDate } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
 import { PAYMENTS_ENABLED } from "@/lib/flags";
@@ -37,8 +39,12 @@ import { getRoadmapStatus } from "@/lib/roadmap.functions";
 
 export const Route = createFileRoute("/roadmap")({
   loader: async () => {
-    const [status, arena] = await Promise.all([getRoadmapStatus(), openArenaSports()]);
-    return { status, arena };
+    const [status, arena, extras] = await Promise.all([
+      getRoadmapStatus(),
+      openArenaSports(),
+      openArenaExtras(),
+    ]);
+    return { status, arena, extras };
   },
   head: ({ match }) => {
     const t = headT(match.context.locale, "roadmap");
@@ -169,6 +175,9 @@ const HERE = [
 
 const LATER_ICON = {
   fantasyArena: Swords,
+  arenaStory: Clapperboard,
+  arenaFaceoff: Handshake,
+  arenaCards: Layers,
   apps: Smartphone,
   languages: Languages,
   referrals: Share2,
@@ -194,7 +203,7 @@ function Roadmap() {
   const { t } = useTranslation("roadmap");
   const { t: tu } = useTranslation("updates");
   const puntPicksLive = usePuntPicksPublic();
-  const { status, arena } = Route.useLoaderData();
+  const { status, arena, extras } = Route.useLoaderData();
   const now = Date.parse(status.checkedAt);
   const items = buildRoadmap(status);
   const live = countLive(items);
@@ -231,7 +240,13 @@ function Roadmap() {
         <h2 id="roadmap-new" className="text-2xl sm:text-3xl">
           {tu("newTitle")}
         </h2>
-        <NewOnPuntr now={now} arena={arena} place="roadmap" className="mt-5 lg:grid-cols-3" />
+        <NewOnPuntr
+          now={now}
+          arena={arena}
+          extras={extras}
+          place="roadmap"
+          className="mt-5 lg:grid-cols-3"
+        />
       </section>
 
       <section className="puntr-reveal mt-12" aria-labelledby="roadmap-sports">
@@ -291,7 +306,7 @@ function Roadmap() {
         </h2>
         <p className="mt-2 text-sm text-muted-foreground sm:text-base">{t("laterIntro")}</p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-          {laterUpdates(now, arena).map(({ key, to }) => {
+          {laterUpdates(now, arena, extras).map(({ key, to }) => {
             const body = (
               <CardBody
                 icon={LATER_ICON[key]}

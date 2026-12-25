@@ -109,10 +109,12 @@
     }
   },
   "fantasy": {
-    "eyebrow": "KOM BINNEKORT",
+    "eyebrow": "Maak 28 Desember oop",
     "title": "Fantasy Arena",
-    "body": "Bou jou span, pak kop-aan-kop-duelle aan en klim op die fantasie-ranglys. Jou volgende manier om deel te neem, kry vorm.",
-    "cta": "Sluit by die fantasieliga aan"
+    "body": "Bou elke dag ’n span van vyf uitgedinkte spelers vir ’n nuwe rondte, speel Storiemodus en Face-Off, en verdien skaars kaarte. Gratis om te speel.",
+    "cta": "Kyk na Fantasy Arena",
+    "open": "Nou oop",
+    "later": "Kom binnekort"
   },
   "discover": {
     "hero": {

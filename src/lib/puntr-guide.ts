@@ -1,3 +1,6 @@
+import type { ArenaExtra } from "@/lib/arena-showcase";
+import type { ArenaSport } from "@/lib/fantasy-rules";
+
 /**
  * "Your guide to Puntr": the pinned Newsroom article (19 Dec 2026) and the How it works toolkit section share this
  * list, so the two never drift apart. Every entry needs `howitworks.toolkit.items.<key>.title` and `.body` in
@@ -25,6 +28,10 @@ export const GUIDE_TOOLKIT = [
   { key: "messages", to: "/messages", group: "play" },
   // Shown only while members can play at least one Arena sport (see how-it-works.tsx).
   { key: "fantasyArena", to: "/fantasy-arena", group: "play" },
+  // Each shown only while it is open to members too.
+  { key: "arenaStory", to: "/fantasy-arena", group: "play" },
+  { key: "arenaFaceoff", to: "/fantasy-arena", group: "play" },
+  { key: "arenaCards", to: "/fantasy-arena", group: "play" },
   { key: "tipster", to: "/tipster-support", group: "play" },
   { key: "puntPoints", to: "/rewards", group: "more" },
   { key: "plans", to: "/pricing", group: "more" },
@@ -33,3 +40,16 @@ export const GUIDE_TOOLKIT = [
 ] as const satisfies readonly { key: string; to: string; group: GuideGroup }[];
 
 export type GuideToolkitKey = (typeof GUIDE_TOOLKIT)[number]["key"];
+
+/** Whether How it works lists a tool now. The Arena and what is in it follow their own switches in Admin. */
+export function guideShows(
+  key: GuideToolkitKey,
+  arena: readonly ArenaSport[],
+  extras: readonly ArenaExtra[],
+): boolean {
+  if (key === "fantasyArena") return arena.length > 0;
+  if (key === "arenaStory") return arena.length > 0 && extras.includes("story");
+  if (key === "arenaFaceoff") return arena.length > 0 && extras.includes("faceoff");
+  if (key === "arenaCards") return arena.length > 0 && extras.includes("cards");
+  return true;
+}
