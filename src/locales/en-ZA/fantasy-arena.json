@@ -319,6 +319,7 @@
     "emptyBody": "Start one and invite your people, then switch Fantasy Arena on here.",
     "start": "Go to Mini-Leagues",
     "ready": "{{ready}} of {{members}} members have a five ready",
+    "readyNew": "Invite your mates to get your first matchup.",
     "open": "Open",
     "on": "Switch Fantasy Arena on",
     "off": "Switch off",

@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { BringPoolButton } from "@/components/leagues/bring-pool";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { showsMemberCount } from "@/lib/leagues-data";
 import { trackEvent } from "@/lib/analytics";
 import {
   fetchCaptainProgress,
@@ -97,14 +98,19 @@ export function PoolCaptainPanel({
   const expected = progress.expected ?? progress.joined;
   const pct = joinedPercent(progress.joined, progress.expected);
   const nudge = shouldNudge(progress);
+  const showCount = showsMemberCount(progress.joined);
 
   return (
     <section className="card-surface mb-6 p-5" aria-labelledby="pool-captain-title">
       <p className="text-xs font-bold text-primary">{t("captain.kicker")}</p>
       <h2 id="pool-captain-title" className="mt-1 font-display text-lg font-extrabold tnum">
-        {t("captain.progress", { count: progress.joined, expected })}
+        {showCount
+          ? t("captain.progress", { count: progress.joined, expected })
+          : t("captain.progressNew")}
       </h2>
-      <Progress value={pct} className="mt-3 h-2" aria-label={t("captain.progressLabel")} />
+      {showCount && (
+        <Progress value={pct} className="mt-3 h-2" aria-label={t("captain.progressLabel")} />
+      )}
       {expected > maxMembers && (
         <p className="mt-3 text-sm text-muted-foreground">
           {t("captain.capNote", { max: maxMembers, expected })}
@@ -118,7 +124,7 @@ export function PoolCaptainPanel({
           <Button asChild size="sm" className="mt-3">
             <a
               href={whatsappUrl(
-                t("message.nudge", {
+                t(showCount ? "message.nudge" : "message.nudgeNew", {
                   count: progress.joined,
                   name: leagueName,
                   url: poolInviteUrl(inviteCode, "nudge"),
