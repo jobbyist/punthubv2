@@ -103,11 +103,11 @@
     "steps": {
       "one": {
         "title": "Lock in your call",
-        "body": "Pick match outcomes in the Betway Premiership, Premier League, Champions League and more, before kick-off."
+        "body": "Pick a result before kick-off, across more than 25 leagues and cups, from the Betway Premiership to the Champions League. The odds are filled in for you."
       },
       "two": {
         "title": "Locked at kick-off",
-        "body": "The moment the referee blows the whistle, your pick is locked on your public ledger. No deleted losses. No edited history."
+        "body": "At kick-off your pick is final. No deleted losses. No edited history."
       },
       "three": {
         "title": "Prove your track record",
@@ -257,7 +257,8 @@
         "body": "No complete, checkable track record."
       }
     },
-    "fine": "Puntr records are database-backed and publicly auditable. Blockchain verification is not claimed."
+    "fine": "Every record is public, and anyone can check that a pick has not been changed.",
+    "check": "Check a record"
   },
   "goodSport": {
     "compact": {
@@ -271,7 +272,7 @@
   "toolkit": {
     "eyebrow": "Your matchday toolkit",
     "title": "Everything you need for matchday.",
-    "body": "Research a match, make your call and see your activity rewarded, all in one place."
+    "body": "Research a match, make your call and see your activity rewarded, all in one place. Football only for now."
   },
   "snapshot": {
     "title": "Your Puntr",
