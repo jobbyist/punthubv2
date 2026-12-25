@@ -119,7 +119,8 @@
     "cup": "Beker",
     "badges": "Kentekens",
     "story": "Storie",
-    "faceoff": "Face-Off"
+    "faceoff": "Face-Off",
+    "cards": "Kaarte"
   },
   "captain": {
     "short": "K",
@@ -194,7 +195,13 @@
     "faceoff_bad_call": "Dit het nie gewerk nie. Probeer weer.",
     "faceoff_too_late": "Daardie oomblik is verby.",
     "faceoff_talk_closed": "Tunnel Talk is gesluit vir hierdie wedstryd.",
-    "faceoff_talk_slow": "Wag 'n minuut voor die volgende reël."
+    "faceoff_talk_slow": "Wag 'n minuut voor die volgende reël.",
+    "cards_closed": "Kaarte is nie nou oop nie.",
+    "card_not_found": "Ons kon nie daardie kaart kry nie.",
+    "card_owned": "Jy het reeds hierdie kaart.",
+    "card_gone": "Elke kopie van hierdie kaart is weg.",
+    "card_not_enough_points": "Jy het meer punte uit hierdie sport nodig vir daardie kaart.",
+    "card_price_changed": "Die prys van hierdie kaart het verander. Kyk weer voordat jy dit ontsluit."
   },
   "problem": {
     "size": "Kies vyf spelers: een doelwagter en vier veldspelers.",
@@ -388,7 +395,11 @@
       "captain": "Kaptein",
       "cleanNote": "'n Skoon doel vereis 60 minute of meer op die veld."
     },
-    "arenaPointsStory": "Jy verdien Arena Points. Dit bepaal jou plek in die Arena-tabelle en oefen jou spelers in Story Mode. Dit is nie PuntPoints nie, dit kan nie gekoop word nie en dit het geen kontantwaarde nie."
+    "arenaPointsStory": "Jy verdien Arena Points. Dit bepaal jou plek in die Arena-tabelle en oefen jou spelers in Story Mode. Dit is nie PuntPoints nie, dit kan nie gekoop word nie en dit het geen kontantwaarde nie.",
+    "cardsTitle": "Skaars kaarte",
+    "cards": "Punte uit daaglikse rondes ontsluit ook skaars kaarte van daardie sport. Elke kaart wys sy prys. Terwyl die speler op jou kaart in jou vyf is, kry jy 5% meer punte vir daardie speler in daaglikse rondes. Een kaart tel per vyf.",
+    "cardsBoth": "Kaarte en oefening in Story Mode deel een balans, so punte wat jy vir die een gebruik, kan nie vir die ander gebruik word nie.",
+    "arenaPointsCards": "Jy verdien Arena Points. Dit bepaal jou plek in die Arena-tabelle, en om dit te gebruik, verlaag nooit jou plek nie. Dit is nie PuntPoints nie, dit kan nie gekoop word nie en dit het geen kontantwaarde nie."
   },
   "cup": {
     "title": "Kasi Knockout Cup {{number}}",
@@ -994,5 +1005,66 @@
       "respect": "Respek"
     }
   },
-  "inventedPilot": "Alle klubs, spelers en stories is uitgedink."
+  "inventedPilot": "Alle klubs, spelers en stories is uitgedink.",
+  "cards": {
+    "title": "Kaarte",
+    "closed": "Kaarte is nog nie oop nie. Jou Arena-punte is veilig en tel steeds.",
+    "lead": {
+      "soccer": "Punte uit sokkerrondes ontsluit sokkerkaarte.",
+      "rugby": "Punte uit rugbyrondes ontsluit rugbykaarte.",
+      "basketball": "Punte uit basketbalrondes ontsluit basketbalkaarte."
+    },
+    "toSpend": "punte om te gebruik",
+    "points": "Arena-punte",
+    "held": "Jy het {{count}} van {{total}}",
+    "kind": {
+      "soccer": "Skaars sokkerkaart",
+      "rugby": "Skaars rugbykaart",
+      "basketball": "Skaars basketbalkaart"
+    },
+    "made": "{{count}} gemaak",
+    "of": "{{number}} van {{edition}}",
+    "back": {
+      "one": "{{boost}}% meer punte wanneer {{player}}",
+      "two": "in jou vyf speel. 18+"
+    },
+    "heldBy": "Behoort aan {{name}}",
+    "aria": "{{player}}, 'n skaars kaart in 'n deursigtige houer. Gebruik die linker- en regterpyltjie om dit te draai.",
+    "showFront": "Voorkant",
+    "showBack": "Agterkant",
+    "boostTitle": "{{boost}}% meer punte vir jou",
+    "boostBody": "Wanneer {{player}} in 'n daaglikse ronde in jou vyf is. Een kaart tel per vyf. Sprints, die beker en Face-Off is dieselfde vir almal.",
+    "price": "{{points}} Arena-punte",
+    "left_one": "{{count}} van {{edition}} oor",
+    "left_other": "{{count}} van {{edition}} oor",
+    "since": "Joune sedert {{date}}",
+    "short": {
+      "soccer": "Nog {{points}} punte uit sokkerrondes en dis joune.",
+      "rugby": "Nog {{points}} punte uit rugbyrondes en dis joune.",
+      "basketball": "Nog {{points}} punte uit basketbalrondes en dis joune."
+    },
+    "sure": "Dit gebruik {{points}} Arena-punte en los {{after}} om te gebruik. Jou plek op die tabel bly dieselfde.",
+    "unlock": "Ontsluit vir {{points}}",
+    "unlocking": "Ontsluit tans...",
+    "yes": "Ja, ontsluit dit",
+    "notNow": "Nie nou nie",
+    "unlocked": "{{player}} is joune: nommer {{number}} van {{of}}.",
+    "yours": "Nommer {{number}}",
+    "allTaken": "Almal weg",
+    "progress": "{{now}} van {{target}}",
+    "comingTitle": "Nuwe kaarte is op pad",
+    "comingBody": "Hou aan speel: die punte wat jy nou kry, sal tel.",
+    "rule": "Om 'n kaart te ontsluit, verlaag nooit jou plek op die tabel nie. Kaarte het geen kontantwaarde nie.",
+    "soon": "Koop en verkoop van kaarte kom binnekort.",
+    "note": "Verdien deur Fantasy Arena te speel. Kaarte het geen kontantwaarde nie.",
+    "count_one": "{{count}} kaart",
+    "count_other": "{{count}} kaarte",
+    "none": "Nog geen kaarte nie.",
+    "noneMine": "Nog geen kaarte nie. Speel daaglikse rondes en gebruik jou punte om jou eerste een te ontsluit.",
+    "see": "Sien al die kaarte",
+    "wallet": "Jou Arena-kaarte",
+    "profile": "Arena-kaarte",
+    "bonus": "+{{points}} van jou kaart",
+    "bonusRow": "Kaartvoordeel"
+  }
 }
