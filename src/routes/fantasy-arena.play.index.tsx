@@ -19,6 +19,7 @@ import {
   useWhen,
 } from "@/components/fantasy-arena/arena-parts";
 import { useSession } from "@/components/session";
+import { usePilotAccess } from "@/lib/arena-story/data";
 import { arenaRpc } from "@/lib/fantasy-access";
 import {
   arenaErrorKey,
@@ -48,6 +49,7 @@ const refresh = ([home, , extras]: readonly [ArenaHome, unknown, ArenaExtras]) =
 function ArenaHomePage() {
   const { t } = useTranslation("fantasy-arena");
   const { isAdmin } = useSession();
+  const pilot = usePilotAccess();
   const when = useWhen();
   const roundName = useRoundName();
   const navigate = useNavigate();
@@ -333,6 +335,14 @@ function ArenaHomePage() {
                 ))}
               </ul>
             </section>
+          )}
+          {pilot.story && (
+            <Link
+              to="/fantasy-arena/play/how"
+              className="flex min-h-14 items-center justify-between gap-3 rounded-[20px] bg-card px-5 font-semibold transition-colors hover:bg-muted"
+            >
+              {t("home.howLink")} <ChevronRight className="size-5" aria-hidden />
+            </Link>
           )}
         </div>
       </div>

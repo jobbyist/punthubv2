@@ -58,7 +58,8 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [x] A full episode costs 5 credits, once. A Face-Off's first three entries are free, then 1 credit; the entry goes back where it came from (balance or Pro allowance) when nobody accepts in 24 hours. Nothing can be won.
 - [x] Story text, art and voices live only in the private database and storage. This repository is public: never add scripts, scene text or spoilers here.
 - [x] Radebe wears 14 (migration `20261225221000_radebe_shirt_14.sql`), so two players no longer share 10.
-- [ ] Episode 1 screens, Face-Off screens, comic, Admin switch. Not built yet.
+- [x] Story Mode screens: season page, free or full choice, the episode player (opening, dressing room, team sheet, match, tunnel, last scene), squad and stat raises, on-a-break page. They show only while the switch is on. The player draws its own scenes, so it works before any artwork is loaded. Every episode goes through a checker (`src/lib/arena-story/pack.ts`) before it is loaded.
+- [ ] Face-Off screens, comic, Admin switch. Not built yet.
 
 ### 25 December 2026: PuntPoints this-week panel (Platform Updates "PuntPoints: this week's progress and streak")
 - [x] `/puntpoints` balance card shows the member's lock points (of 10) and scoring picks (of 15) since Monday 00:00 SAST, and their current streak with the next bonus (+10 at 3, +25 at 5, +60 at 10). Read in the browser from the member's own ledger and picks, same rules as the database; no migration. In the new look (sentence case, 12px bars, streak on mint).

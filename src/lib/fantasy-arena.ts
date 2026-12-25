@@ -170,6 +170,18 @@ export const ARENA_ERRORS = [
   "arena_paused",
   "report_closed",
   "report_length",
+  "arena_pilot_closed",
+  "story_not_open",
+  "story_not_found",
+  "story_run_over",
+  "story_not_done",
+  "story_bad_choice",
+  "story_bad_mode",
+  "story_player_locked",
+  "story_stat_full",
+  "story_not_enough_points",
+  "insufficient_credits",
+  "fair_use_reached",
 ] as const;
 export function arenaErrorKey(error: unknown): string {
   const message = (error as { message?: string } | null)?.message ?? "";

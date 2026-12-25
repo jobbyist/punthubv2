@@ -66,3 +66,23 @@
     overflow-x: auto;
   }
 }
+/* Story Mode: the tunnel's arches light up one by one. */
+@keyframes arena-arch {
+  from {
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.4;
+  }
+}
+.arena-arch {
+  animation: arena-arch 0.7s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .arena-arch {
+    animation: none;
+  }
+}

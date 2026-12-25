@@ -48,7 +48,8 @@
     "how": "Hoe om te speel",
     "leagues": "Ligas",
     "cup": "Beker",
-    "badges": "Kentekens"
+    "badges": "Kentekens",
+    "story": "Storie"
   },
   "captain": {
     "short": "K",
@@ -86,7 +87,19 @@
     "league_not_found": "Daardie liga is nie in die Arena nie.",
     "arena_paused": "Nuwe rondes is vir eers gestaak. Jou span is veilig.",
     "report_closed": "Jy kan 'n klaar ronde waarin jy gespeel het, een keer binne sewe dae rapporteer.",
-    "report_length": "Skryf asseblief tussen 5 en 500 karakters."
+    "report_length": "Skryf asseblief tussen 5 en 500 karakters.",
+    "arena_pilot_closed": "Hierdie deel van die Arena is nie nou oop nie.",
+    "story_not_open": "Daardie episode is nog nie oop nie.",
+    "story_not_found": "Ons kon nie daardie episode vind nie.",
+    "story_run_over": "Jy het hierdie een klaargemaak. Begin dit oor om jou keuses te verander.",
+    "story_not_done": "Maak eers die wedstryd klaar.",
+    "story_bad_choice": "Daardie keuse het nie gewerk nie. Probeer weer.",
+    "story_bad_mode": "Kies gratis of vol.",
+    "story_player_locked": "Sluit eers hierdie speler oop.",
+    "story_stat_full": "Daardie syfer is vol.",
+    "story_not_enough_points": "Jy het meer Arena Points daarvoor nodig.",
+    "insufficient_credits": "Jy het nie genoeg krediete daarvoor nie.",
+    "fair_use_reached": "Jy het hierdie maand se Pro-krediete gebruik."
   },
   "problem": {
     "size": "Kies vyf spelers: een doelwagter en vier veldspelers.",
@@ -116,7 +129,8 @@
     "seeTable": "Sien die seisoentabel",
     "watch": "Kyk",
     "recent": "Jou laaste rondes",
-    "placed": "{{rank}} van {{count}}"
+    "placed": "{{rank}} van {{count}}",
+    "howLink": "Hoe die Arena werk"
   },
   "builder": {
     "title": "My vyf",
@@ -258,7 +272,8 @@
       "own_goal": "Eie doel",
       "captain": "Kaptein",
       "cleanNote": "'n Skoon doel vereis 60 minute of meer op die veld."
-    }
+    },
+    "arenaPointsStory": "Jy verdien Arena Points. Dit bepaal jou plek in die Arena-tabelle en oefen jou spelers in Story Mode. Dit is nie PuntPoints nie, dit kan nie gekoop word nie en dit het geen kontantwaarde nie."
   },
   "cup": {
     "title": "Kasi Knockout Cup {{number}}",
@@ -389,6 +404,135 @@
       "open": "Ons gaan jou verslag na",
       "corrected": "Jy was reg: dit is reggestel",
       "stands": "Nagegaan: die uitslag bly staan"
+    }
+  },
+  "credits_one": "{{count}} krediet",
+  "credits_other": "{{count}} krediete",
+  "getCredits": "Kry krediete",
+  "proFirst": "Jou Puntr Pro-krediete word eerste gebruik.",
+  "onBreak": {
+    "title": "Jy is op 'n breek",
+    "body": "Fantasy Arena is gesluit totdat jou breek verby is. Jou span en alles wat jy gespeel het, is gestoor. Enige oop wedstryd teen 'n ander lid is afgestel en die inskrywing teruggegee.",
+    "settings": "Breekinstellings"
+  },
+  "story": {
+    "season": "Story Mode, seisoen {{number}}",
+    "play": "Speel episode {{number}}",
+    "playAgain": "Speel episode {{number}} weer",
+    "carryOn": "Gaan voort met episode {{number}}",
+    "about": "Omtrent 7 minute. Dit stoor soos jy speel.",
+    "episodes": "Episodes",
+    "episode": "Episode {{number}}",
+    "ready": "Gereed om te speel",
+    "started": "Jy is halfpad deur",
+    "finished": "Klaar. Speel dit weer wanneer jy wil.",
+    "comingNext": "Kom volgende",
+    "wall": "Die tonnelmuur",
+    "wallBody": "Twaalf teëls, twaalf geheime. Vier wys net as jy sekere keuses maak.",
+    "tileFound": "Teël {{n}}, gevind",
+    "tileHidden": "Teël {{n}}, nog versteek",
+    "soonTitle": "Story Mode is op pad",
+    "soonBody": "Die eerste episode is nog nie uit nie. Ons sê jou hier wanneer dit is.",
+    "missingTitle": "Daardie episode is nie oop nie",
+    "missingBody": "Dit is dalk nog nie uit nie. Jou plek in die ander is gestoor.",
+    "backToSeason": "Terug na die seisoen",
+    "sameStory": "Dieselfde storie en dieselfde keuses, hoe jy ook al speel.",
+    "howToPlay": "Hoe wil jy speel?",
+    "yours": "Joune",
+    "full": {
+      "title": "Volle episode",
+      "body": "Geanimeerde tonele, 'n volle stemgroep en die strokiesprent om te hou.",
+      "button_one": "Speel vol vir {{count}} krediet",
+      "button_other": "Speel vol vir {{count}} krediete",
+      "ownedButton": "Speel die volle episode",
+      "once": "Jy betaal een keer vir hierdie episode. Speel dit weer so dikwels as jy wil."
+    },
+    "free": {
+      "title": "Speel gratis",
+      "body": "Die hele episode met stilprente en woorde om te lees.",
+      "button": "Speel gratis"
+    },
+    "carryOnButton": "Gaan voort waar ek opgehou het",
+    "startAgain": "Begin die episode oor",
+    "short": "Die volle episode kos {{price}} krediete en jy het {{have}}. Jy kan steeds die hele storie gratis speel.",
+    "nothingToWin": "Die volle weergawe verander nie jou kanse in die wedstryd nie, en daar is niks om te wen of te verloor nie.",
+    "close": "Maak toe. Jou plek is gestoor.",
+    "sceneOf": "Toneel {{n}} van {{total}}",
+    "unsaved": "Jy is vanlyn, so jou laaste keuses is nog nie gestoor nie. Speel gerus voort: ons stoor dit wanneer jy terug is.",
+    "next": "Volgende",
+    "narrator": "die verteller",
+    "hearVoice": "Hoor {{name}}",
+    "stopVoice": "Stop {{name}}",
+    "autoVoice": "Speel stemme vanself",
+    "animated": "Geanimeerde toneel",
+    "yourAnswer": "Jou antwoord",
+    "trust": "{{name}} vertrou jou: {{value}} van {{max}}",
+    "sheetHelp": "Tik op 'n gesig hieronder om daardie speler uit te laat. Tik op 'n speler op die veld om hulle kaptein te maak.",
+    "makeCaptain": "Maak {{name}} kaptein",
+    "sitsOut": "{{name}} sit uit.",
+    "minute": "{{minute}} minute",
+    "fullTime": "Eindfluitjie",
+    "momentOf": "Oomblik {{n}} van {{total}}",
+    "lastCall": "Gelykop. Een laaste keuse beslis dit.",
+    "yourCall": "Jou keuse",
+    "kind": {
+      "steady": "Kalm",
+      "brave": "Dapper",
+      "trust": "Vertroue"
+    },
+    "score": "{{us}} vir jou, {{them}} vir hulle",
+    "watchBack": "Kyk weer",
+    "nextMoment": "Volgende oomblik",
+    "watched": "{{name}} het van die kant af gekyk",
+    "youLeftOut": "Jy het hulle uitgelaat",
+    "cameOff_one": "{{count}} keuse het gewerk",
+    "cameOff_other": "{{count}} keuses het gewerk",
+    "ofCalls": "Uit {{total}}",
+    "keeping": "Stoor jou uitslag",
+    "notKept": "Jou uitslag is nog nie gestoor nie. Kyk na jou verbinding en probeer weer.",
+    "alreadyKept": "Hierdie episode se belonings is reeds joune.",
+    "stamp": "Storiestempel: {{name}}",
+    "stamps": {
+      "debut": "Debuut"
+    },
+    "tile": "Muurteël {{n}} van {{total}}",
+    "pointsEarned": "{{points}} Arena Points verdien",
+    "challenge": "Daag 'n maat uit vir 'n Face-Off",
+    "share": "Deel my uitslag",
+    "copied": "Gekopieer. Plak dit waar jy wil.",
+    "shareText": "Ek het pas episode {{number}} van Fantasy Arena Story Mode klaargemaak: {{us}} teen {{them}}. 18+",
+    "squad": {
+      "title": "Jou span",
+      "points": "{{points}} Arena Points",
+      "back": "Terug na jou span",
+      "level": "Vlak {{level}}",
+      "locked": "Nog om oop te sluit",
+      "overall": "Algeheel {{value}}",
+      "full": "Vol",
+      "fullLabel": "{{stat}} is vol",
+      "cost": "{{cost}} pte",
+      "raise": "Verhoog {{stat}} vir {{cost}} Arena Points",
+      "raised": "{{stat}} is nou {{value}}.",
+      "help": "Hoër syfers help jou spelers in die storie. Elke Face-Off bly gelyk.",
+      "earn": "Jy verdien Arena Points deur te speel. Dit kan nie gekoop word nie."
+    },
+    "stats": {
+      "pace": {
+        "name": "Spoed",
+        "body": "Kom daar voor die laaste verdediger"
+      },
+      "finishing": {
+        "name": "Afronding",
+        "body": "Maak doele van halwe kanse"
+      },
+      "passing": {
+        "name": "Aangee",
+        "body": "Vind die vry speler"
+      },
+      "nerve": {
+        "name": "Senuwees",
+        "body": "Bly kalm wanneer die skare draai"
+      }
     }
   }
 }

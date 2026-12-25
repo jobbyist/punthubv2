@@ -48,7 +48,8 @@
     "how": "How to play",
     "leagues": "Leagues",
     "cup": "Cup",
-    "badges": "Badges"
+    "badges": "Badges",
+    "story": "Story"
   },
   "captain": {
     "short": "C",
@@ -86,7 +87,19 @@
     "league_not_found": "That league is not in the Arena.",
     "arena_paused": "New rounds are paused for now. Your squad is safe.",
     "report_closed": "You can report a finished round you played in, once, for seven days.",
-    "report_length": "Please write between 5 and 500 characters."
+    "report_length": "Please write between 5 and 500 characters.",
+    "arena_pilot_closed": "This part of the Arena is not open right now.",
+    "story_not_open": "That episode is not open yet.",
+    "story_not_found": "We could not find that episode.",
+    "story_run_over": "You have finished this one. Start it again to change your choices.",
+    "story_not_done": "Finish the match first.",
+    "story_bad_choice": "That choice did not work. Try again.",
+    "story_bad_mode": "Choose free or full.",
+    "story_player_locked": "Unlock this player first.",
+    "story_stat_full": "That stat is full.",
+    "story_not_enough_points": "You need more Arena Points for that.",
+    "insufficient_credits": "You do not have enough credits for that.",
+    "fair_use_reached": "You have used this month's Pro credits."
   },
   "problem": {
     "size": "Pick five players: one keeper and four outfield.",
@@ -116,7 +129,8 @@
     "seeTable": "See the season table",
     "watch": "Watch",
     "recent": "Your last rounds",
-    "placed": "{{rank}} of {{count}}"
+    "placed": "{{rank}} of {{count}}",
+    "howLink": "How the Arena works"
   },
   "builder": {
     "title": "My five",
@@ -258,7 +272,8 @@
       "own_goal": "Own goal",
       "captain": "Captain",
       "cleanNote": "A clean sheet needs 60 minutes or more on the pitch."
-    }
+    },
+    "arenaPointsStory": "You score Arena Points. They rank you in the Arena tables and train your players in Story Mode. They are not PuntPoints, they can't be bought and they have no cash value."
   },
   "cup": {
     "title": "Kasi Knockout Cup {{number}}",
@@ -389,6 +404,135 @@
       "open": "We're checking your report",
       "corrected": "You were right: it's corrected",
       "stands": "Checked: the result stands"
+    }
+  },
+  "credits_one": "{{count}} credit",
+  "credits_other": "{{count}} credits",
+  "getCredits": "Get credits",
+  "proFirst": "Your Puntr Pro credits are used first.",
+  "onBreak": {
+    "title": "You are on a break",
+    "body": "Fantasy Arena is closed until your break ends. Your squad and everything you have played are saved. Any open match against another member was called off and its entry returned.",
+    "settings": "Break settings"
+  },
+  "story": {
+    "season": "Story Mode, season {{number}}",
+    "play": "Play episode {{number}}",
+    "playAgain": "Play episode {{number}} again",
+    "carryOn": "Carry on with episode {{number}}",
+    "about": "About 7 minutes. It saves as you go.",
+    "episodes": "Episodes",
+    "episode": "Episode {{number}}",
+    "ready": "Ready to play",
+    "started": "You are part of the way through",
+    "finished": "Finished. Play it again any time.",
+    "comingNext": "Coming next",
+    "wall": "The tunnel wall",
+    "wallBody": "Twelve tiles, twelve secrets. Four only show up if you make certain choices.",
+    "tileFound": "Tile {{n}}, found",
+    "tileHidden": "Tile {{n}}, still hidden",
+    "soonTitle": "Story Mode is on its way",
+    "soonBody": "The first episode is not out yet. We will tell you here when it is.",
+    "missingTitle": "That episode is not open",
+    "missingBody": "It may not be out yet. Your place in the others is saved.",
+    "backToSeason": "Back to the season",
+    "sameStory": "Same story and same choices, whichever way you play.",
+    "howToPlay": "How do you want to play?",
+    "yours": "Yours",
+    "full": {
+      "title": "Full episode",
+      "body": "Animated scenes, a full voice cast and the comic book to keep.",
+      "button_one": "Play full for {{count}} credit",
+      "button_other": "Play full for {{count}} credits",
+      "ownedButton": "Play the full episode",
+      "once": "You pay once for this episode. Play it again as often as you like."
+    },
+    "free": {
+      "title": "Play free",
+      "body": "The whole episode with still pictures and words to read.",
+      "button": "Play free"
+    },
+    "carryOnButton": "Carry on where I stopped",
+    "startAgain": "Start the episode again",
+    "short": "The full episode costs {{price}} credits and you have {{have}}. You can still play the whole story free.",
+    "nothingToWin": "The full version does not change your chances in the match, and there is nothing to win or lose.",
+    "close": "Close. Your place is saved.",
+    "sceneOf": "Scene {{n}} of {{total}}",
+    "unsaved": "You are offline, so your last choices are not saved yet. Keep playing: we save them when you are back.",
+    "next": "Next",
+    "narrator": "the narrator",
+    "hearVoice": "Hear {{name}}",
+    "stopVoice": "Stop {{name}}",
+    "autoVoice": "Play voices by themselves",
+    "animated": "Animated scene",
+    "yourAnswer": "Your answer",
+    "trust": "{{name}} trusts you: {{value}} of {{max}}",
+    "sheetHelp": "Tap a face below to leave them out. Tap a player on the pitch to make them captain.",
+    "makeCaptain": "Make {{name}} captain",
+    "sitsOut": "{{name}} sits out.",
+    "minute": "{{minute}} minutes",
+    "fullTime": "Full time",
+    "momentOf": "Moment {{n}} of {{total}}",
+    "lastCall": "All square. One last call decides it.",
+    "yourCall": "Your call",
+    "kind": {
+      "steady": "Steady",
+      "brave": "Brave",
+      "trust": "Trust"
+    },
+    "score": "{{us}} to you, {{them}} to them",
+    "watchBack": "Watch it back",
+    "nextMoment": "Next moment",
+    "watched": "{{name}} watched from the side",
+    "youLeftOut": "You left them out",
+    "cameOff_one": "{{count}} call came off",
+    "cameOff_other": "{{count}} calls came off",
+    "ofCalls": "Of {{total}}",
+    "keeping": "Saving your result",
+    "notKept": "Your result is not saved yet. Check your connection and try again.",
+    "alreadyKept": "This episode's rewards are already yours.",
+    "stamp": "Story stamp: {{name}}",
+    "stamps": {
+      "debut": "Debut"
+    },
+    "tile": "Wall tile {{n}} of {{total}}",
+    "pointsEarned": "{{points}} Arena Points earned",
+    "challenge": "Challenge a mate to a Face-Off",
+    "share": "Share my result",
+    "copied": "Copied. Paste it anywhere.",
+    "shareText": "I just finished episode {{number}} of Fantasy Arena Story Mode: {{us}} to {{them}}. 18+",
+    "squad": {
+      "title": "Your squad",
+      "points": "{{points}} Arena Points",
+      "back": "Back to your squad",
+      "level": "Level {{level}}",
+      "locked": "Still to unlock",
+      "overall": "Overall {{value}}",
+      "full": "Full",
+      "fullLabel": "{{stat}} is full",
+      "cost": "{{cost}} pts",
+      "raise": "Raise {{stat}} for {{cost}} Arena Points",
+      "raised": "{{stat}} is up to {{value}}.",
+      "help": "Higher stats help your players in the story. Every Face-Off stays level.",
+      "earn": "You earn Arena Points by playing. They can't be bought."
+    },
+    "stats": {
+      "pace": {
+        "name": "Pace",
+        "body": "Gets there before the last defender"
+      },
+      "finishing": {
+        "name": "Finishing",
+        "body": "Turns half chances into goals"
+      },
+      "passing": {
+        "name": "Passing",
+        "body": "Finds the spare man"
+      },
+      "nerve": {
+        "name": "Nerve",
+        "body": "Stays calm when the crowd turns"
+      }
     }
   }
 }
