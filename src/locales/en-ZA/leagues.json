@@ -44,6 +44,7 @@
   "page": {
     "back": "All Mini-Leagues",
     "sub": "{{count}} of {{max}} members",
+    "subNew": "Ready for your mates",
     "invite": "Invite your mates",
     "whatsapp": "Share on WhatsApp",
     "copy": "Copy link",
@@ -57,9 +58,10 @@
     "rules": "3 points per correct pick, +1 for an upset at odds of 2.50 or more. Rank from 3 settled picks. Picks stay hidden from your league until kick-off.",
     "leave": "Leave this league",
     "missing": "We couldn't find that league",
-    "missingBody": "It may have been archived, or you are not a member of it.",
+    "missingBody": "It may have been deleted or archived, or you are not a member of it.",
     "bonusOn": "Weekly PuntPoints bonuses are on for this league: +5 for members who make 3 or more picks, +25 for the week's winner. Double for the festive weeks, 14 to 28 December.",
     "bonusInvite": "Weekly PuntPoints bonuses unlock at 4 members. Invite {{count}} more.",
+    "bonusNew": "Weekly PuntPoints bonuses unlock at {{count}} members.",
     "shareInviteCard": "Share invite card",
     "shareStandingsCard": "Share standings card",
     "cardBusy": "Preparing card…",
@@ -82,6 +84,7 @@
     "metaDescription": "You have been invited to a free, private Mini-League on Puntr. 18+. Picks lock at kick-off.",
     "kicker": "You're invited",
     "sub": "Captain @{{captain}} · {{count}} members so far",
+    "subNew": "Captain @{{captain}}",
     "promise": "Free to play, 18+, and nothing to stake. Make your normal picks, they lock at kick-off, and the standings do the talking.",
     "join": "Join this Mini-League",
     "signup": "Sign up free to join",
@@ -119,7 +122,9 @@
     "noScoreLeague": "None of your Simple score leagues covers this match.",
     "captainLimit": "You already captain as many Mini-Leagues as you can. You can still join other leagues by invite link.",
     "dailyCreate": "You've started 3 leagues in the last 24 hours. Please try again tomorrow.",
-    "dailyJoin": "You've joined 20 leagues in the last 24 hours. Please try again tomorrow."
+    "dailyJoin": "You've joined 20 leagues in the last 24 hours. Please try again tomorrow.",
+    "publicLeague": "Public leagues are run by Puntr and can't be deleted here.",
+    "gone": "This league is no longer there."
   },
   "festive": {
     "title": "The Puntr Festive League",
@@ -329,6 +334,7 @@
     "body": "Make your picks before kick-off and watch the tables move.",
     "members_one": "{{count}} member",
     "members_other": "{{count}} members",
+    "membersNew": "Ready for your mates",
     "unranked": "{{count}} of {{min}} picks in",
     "start": "Start your own",
     "startBody": "Name it, share one link, play. Takes under a minute.",
@@ -341,5 +347,23 @@
     "how": "How scoring works",
     "open": "Open to all",
     "simple": "Guess the score"
+  },
+  "remove": {
+    "title": "Delete this league",
+    "body": "Done with it? Deleting closes the league for everyone in it.",
+    "open": "Delete league",
+    "ask": "Delete {{name}}?",
+    "askBody": "You can't undo this. The league closes straight away.",
+    "others_one": "{{count}} other member loses this league. We tell them in the app.",
+    "others_other": "{{count}} other members lose this league. We tell them in the app.",
+    "keep": "Everyone keeps their picks, results and PuntPoints so far.",
+    "keepYou": "You keep your picks, results and PuntPoints.",
+    "bonus": "League bonuses not paid out yet are lost, and the league stops counting for the monthly voucher giveaway.",
+    "type": "Type the league name to confirm",
+    "confirm": "Yes, delete it",
+    "busy": "Deleting…",
+    "cancel": "Keep my league",
+    "done": "{{name}} is deleted.",
+    "linkOff": "The table and the invite link stop working."
   }
 }
