@@ -639,6 +639,7 @@
     "unsaved": "Jy is vanlyn, so jou laaste keuses is nog nie gestoor nie. Speel gerus voort: ons stoor dit wanneer jy terug is.",
     "next": "Volgende",
     "narrator": "die verteller",
+    "commentator": "die kommentator",
     "hearVoice": "Hoor {{name}}",
     "stopVoice": "Stop {{name}}",
     "autoVoice": "Speel stemme vanself",

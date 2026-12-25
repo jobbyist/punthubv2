@@ -5,6 +5,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 
 import { playMatch, findScene, type Choices, type StoryRun } from "@/lib/arena-story/engine";
 import { SAMPLE_PACK } from "@/lib/arena-story/sample-pack";
+import { setAt, spoken } from "@/lib/arena-story/studio";
 import en from "@/locales/en-ZA/fantasy-arena.json";
 
 import { StoryPlayer } from "./story-player";
@@ -72,6 +73,17 @@ describe("Story Mode player", () => {
     expect(show(run("open", {}, { mode: "full" }), { voice: "https://x/v.mp3" })).toContain(
       "Hear Sample",
     );
+  });
+  it("lets captions, the team sheet, match calls and the last scene be heard", () => {
+    const link = { voice: "https://x/v.mp3" };
+    let pack = SAMPLE_PACK;
+    for (const p of spoken(pack)) pack = setAt(pack, [...p.path, "voice"], "voice");
+    const heard = (scene: string, choices: Choices = {}) =>
+      show(run(scene, choices, { mode: "full", pack }), link).match(/Hear [^"]+/g);
+    expect(heard("open")).toHaveLength(3);
+    expect(heard("sheet")).toEqual(["Hear the narrator"]);
+    expect(heard("match", { out: "p6", captain: "p2" })).toEqual(["Hear the commentator"]);
+    expect(heard("end", all)).toEqual(["Hear the narrator"]);
   });
   it("shows three calls before a choice and none after", () => {
     const asking = show(run("match", { out: "p6", captain: "p2" }));

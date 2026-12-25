@@ -64,11 +64,19 @@ describe("the episode editor's changes", () => {
     // The sample has a clip that no line plays.
     expect(Object.keys(clean.media).sort()).toEqual(["face", "voice"]);
   });
-  it("lists every spoken line with a place that leads back to it", () => {
-    const lines = spoken(SAMPLE_PACK);
-    // 1 opening, 1 question, 2 replies, 6 moments x (3 calls + 1 alt) x 2 results, 2 after the match
-    expect(lines).toHaveLength(1 + 1 + 2 + 48 + 2);
-    for (const l of lines) expect(getAt(SAMPLE_PACK, l.path)).toBe(l.line);
+  it("lists everything that can be heard with a place that takes its voice", () => {
+    const parts = spoken(SAMPLE_PACK);
+    // 1 opening, 2 captions, 1 question, 2 replies, the team sheet, 6 moments and their (3 calls + 1 alt) x 2 results,
+    // 2 after the match, the last scene
+    expect(parts).toHaveLength(1 + 2 + 1 + 2 + 1 + 6 + 48 + 2 + 1);
+    for (const p of parts) expect(getAt(SAMPLE_PACK, [...p.path, "voice"])).toBe(p.voice);
+    expect(new Set(parts.map((p) => p.path.join("."))).size).toBe(parts.length);
+    let pack = SAMPLE_PACK;
+    for (const p of parts) pack = setAt(pack, [...p.path, "voice"], "voice");
+    expect(checkPack(pack)).toEqual([]);
+    expect(spoken(pack).every((p) => p.voice === "voice")).toBe(true);
+    const { full: _, ...open } = pack.media["voice"]!;
+    expect(checkPack(setAt(pack, ["media", "voice"], open)).join()).toContain("full version");
   });
   it("offers only parts that aren't there yet, and gives new answers their own name", () => {
     const line = getAt(SAMPLE_PACK, ["scenes", "open", "panels", 0, "line"]);

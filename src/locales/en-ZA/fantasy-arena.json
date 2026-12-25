@@ -639,6 +639,7 @@
     "unsaved": "You are offline, so your last choices are not saved yet. Keep playing: we save them when you are back.",
     "next": "Next",
     "narrator": "the narrator",
+    "commentator": "the commentator",
     "hearVoice": "Hear {{name}}",
     "stopVoice": "Stop {{name}}",
     "autoVoice": "Play voices by themselves",

@@ -69,6 +69,7 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [x] Comic book of a finished full episode, with the member's own score and five in it, to read or save as a PDF. It is drawn on their device. Members can also share a picture of their result.
 - [x] Admin > Fantasy Arena: one switch each for Story Mode and Face-Off, both off, and how many members started, finished and came back.
 - [x] Admin > Fantasy Arena manages all of it (migration `20261225235000_arena_story_studio.sql`): seasons and squads; episodes with a script and choices editor, voices, comic pages and a play-it-here preview; open, close, schedule and go back a version; prices and free entries; give a payment back, cancel a Face-Off, give a member the full version or start their season over. Every change is in the admin log and nothing here turns the pilot on.
+- [x] Voices can also read captions, the team sheet, match moments, their results and the last scene, and several on one screen play one after the other. The speaker button in the episode's header turns sound on and off (it starts off); every word stays on the screen. Admin > Fantasy Arena > an episode > Voices lists every part that can be heard and which still have no voice.
 - [ ] Before the switches go on: load episode 1 (script, art, voices), counsel's answers in Admin > Legal, a play-through by two people on phones.
 
 ### 25 December 2026: Duels respect a responsible-play break (Platform Updates "Fantasy Arena pilot: episode 1 and friendly Face-Off")

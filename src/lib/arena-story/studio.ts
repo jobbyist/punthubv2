@@ -159,7 +159,8 @@ export function extras(path: Path, value: unknown): Record<string, unknown> {
   if (key === "line" || key === "reply" || (key === "after" && "text" in v) || list === "lines")
     more = LINE;
   else if (list === "panels")
-    more = { set: "tunnel", caption: "Caption", line: { text: "Words" }, faces: [] };
+    more = { set: "tunnel", caption: "Caption", voice: "", line: { text: "Words" }, faces: [] };
+  else if (list === "moments") more = { voice: "" };
   else if (list === "calls")
     more = {
       alt: { name: "Name", hint: "Hint", kind: "steady", fit: v["fit"], yes: result, no: result },
@@ -177,7 +178,9 @@ export function extras(path: Path, value: unknown): Record<string, unknown> {
   else if (path[0] === "scenes" && path.length === 2) {
     if (v["kind"] === "talk") more = { set: "dressing", art: "" };
     if (v["kind"] === "after") more = { set: "tunnel", art: "" };
-    if (v["kind"] === "end") more = { set: "away", next: { label: "Next", title: "Title" } };
+    if (v["kind"] === "sheet") more = { voice: "" };
+    if (v["kind"] === "end")
+      more = { set: "away", voice: "", next: { label: "Next", title: "Title" } };
   } else if (path[0] === "squad" && path.length === 2)
     more = { art: "", locked: true, how: "How to unlock" };
   else if (list === undefined && path[0] === "cast" && path.length === 2)
@@ -293,21 +296,44 @@ export function tidy(pack: StoryPack): StoryPack {
   };
 }
 
-/** Every line somebody speaks, in the order of the episode, with where it lives. */
-export function spoken(pack: StoryPack): { path: Path; scene: string; line: StoryLine }[] {
-  const out: { path: Path; scene: string; line: StoryLine }[] = [];
-  const walk = (x: unknown, path: Path, scene: string): void => {
-    if (!x || typeof x !== "object") return;
-    const key = path.at(-1);
-    const isLine =
-      typeof (x as Tree)["text"] === "string" &&
-      (key === "line" || key === "reply" || key === "after" || path.at(-2) === "lines");
-    if (isLine) out.push({ path, scene, line: x as StoryLine });
-    else
-      for (const [k, v] of Object.entries(x))
-        walk(v, [...path, Array.isArray(x) ? Number(k) : k], scene);
-  };
-  for (const id of pack.order) walk(pack.scenes[id], ["scenes", id], pack.scenes[id]?.place || id);
+/**
+ * Everything that can be heard, in the order of the episode, with where it lives: what people say, and what the
+ * narrator and the match commentator read out.
+ */
+export function spoken(
+  pack: StoryPack,
+): { path: Path; scene: string; who: string; text: string; voice?: string | undefined }[] {
+  const out: ReturnType<typeof spoken> = [];
+  for (const id of pack.order) {
+    const s = pack.scenes[id];
+    if (!s) continue;
+    const scene = s.place || id;
+    const add = (path: Path, who: string, words: string[], voice: string | undefined) =>
+      out.push({ path: ["scenes", id, ...path], scene, who, text: words.join(" "), voice });
+    const say = (path: Path, l: StoryLine) => add(path, l.name ?? "Narrator", [l.text], l.voice);
+    if (s.kind === "panels")
+      s.panels.forEach((p, i) => {
+        if (p.line) say(["panels", i, "line"], p.line);
+        if (p.caption) add(["panels", i], "Narrator", [p.caption], p.voice);
+      });
+    if (s.kind === "talk" || s.kind === "after") s.lines.forEach((l, i) => say(["lines", i], l));
+    if (s.kind === "talk")
+      s.choice?.options.forEach((o, i) => say(["choice", "options", i, "reply"], o.reply));
+    if (s.kind === "sheet") add([], "Narrator", [s.title, s.body], s.voice);
+    if (s.kind === "match")
+      s.moments.forEach((m, i) => {
+        add(["moments", i], "Commentator", [m.title, m.body], m.voice);
+        m.calls.forEach((c, k) => {
+          for (const alt of [false, true])
+            for (const y of ["yes", "no"] as const) {
+              const r = (alt ? c.alt : c)?.[y];
+              const at = ["moments", i, "calls", k, ...(alt ? ["alt"] : []), y, "after"];
+              if (r) add(at, "Commentator", [r.title, r.body, r.after.text], r.after.voice);
+            }
+        });
+      });
+    if (s.kind === "end") add([], "Narrator", [s.intro, s.title, s.body], s.voice);
+  }
   return out;
 }
 
