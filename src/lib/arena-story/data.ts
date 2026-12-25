@@ -46,6 +46,16 @@ export interface StoryHome {
   episodes: StoryEpisodeCard[];
 }
 
+/**
+ * What the start button says. Taking the full version costs credits, also half way through a free one, so the button
+ * then always shows the price.
+ */
+export function startLabel(mode: "free" | "full", owned: boolean, running: boolean) {
+  if (mode === "full" && !owned) return "story.full.button";
+  if (running) return "story.carryOnButton";
+  return mode === "free" ? "story.free.button" : "story.full.ownedButton";
+}
+
 export const STAT_STEPS = 5;
 /** 40 points for the first step, 20 more for each one after. The database charges the same. */
 export const stepCost = (steps: number) => (steps >= STAT_STEPS ? null : 40 + 20 * steps);
