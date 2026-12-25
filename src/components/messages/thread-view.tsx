@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowLeft,
@@ -23,16 +23,20 @@ import {
   DM_CHANGED_EVENT,
   chatTime,
   DM_MAX_CHARS,
+  DM_PAGE_SIZE,
   DM_POLL_MS,
   blockMember,
   canSendDm,
   charsLeft,
   deleteMessage,
   dmErrorCode,
+  dropDeleted,
+  fetchLiveMessages,
   fetchMessages,
   fetchThreadInfo,
   hideThread,
   markRead,
+  mergeNewest,
   sendDm,
   setMuted,
   type DmMessage,
@@ -65,22 +69,49 @@ export function ThreadView({
   const [confirmBlock, setConfirmBlock] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
   const lastId = useRef<string | null>(null);
+  const [hasEarlier, setHasEarlier] = useState(false);
+  const [loadingEarlier, setLoadingEarlier] = useState(false);
+  const shown = useRef<DmMessage[] | null>(null);
+  /** Where the top message sat before earlier ones were added above it, so the chat does not jump. */
+  const keepInPlace = useRef<{ id: string; top: number } | null>(null);
+
+  const show = useCallback((next: DmMessage[]) => {
+    shown.current = next;
+    setMessages(next);
+  }, []);
 
   const load = useCallback(() => {
     Promise.all([fetchThreadInfo(threadId), fetchMessages(threadId)])
-      .then(([i, m]) => {
+      .then(([i, page]) => {
+        const { messages: next, restarted } = mergeNewest(shown.current, page);
+        if (restarted) setHasEarlier(page.length >= DM_PAGE_SIZE);
         setInfo(i);
-        setMessages(m);
+        show(next);
         setFailed(false);
-        const newest = m.at(-1)?.id ?? null;
+        const newest = page.at(-1)?.id ?? null;
         if (newest && newest !== lastId.current) {
           lastId.current = newest;
           void markRead(threadId).catch(() => undefined);
         }
+        // Earlier messages are not in this page, so ask separately whether any were deleted.
+        const oldest = next[0];
+        const pageStart = page[0];
+        if (oldest && pageStart && oldest.id !== pageStart.id) {
+          fetchLiveMessages(threadId, oldest.created_at, pageStart.created_at)
+            .then((live) => {
+              const now = shown.current ?? [];
+              const from = now.findIndex((m) => m.id === oldest.id);
+              const to = now.findIndex((m) => m.id === pageStart.id);
+              if (from < 0 || to <= from) return;
+              const kept = dropDeleted(now.slice(from, to), live);
+              if (kept.length < to - from) show([...now.slice(0, from), ...kept, ...now.slice(to)]);
+            })
+            .catch(() => undefined);
+        }
       })
       // Keep what is on screen when one check fails; say so only when there is nothing to show.
       .catch(() => setFailed(true));
-  }, [threadId]);
+  }, [threadId, show]);
 
   useEffect(() => {
     load();
@@ -101,6 +132,15 @@ export function ThreadView({
     if (el) el.scrollTop = el.scrollHeight;
   }, [newestId]);
 
+  useLayoutEffect(() => {
+    const anchor = keepInPlace.current;
+    const el = scroller.current;
+    if (!anchor || !el) return;
+    keepInPlace.current = null;
+    const top = document.getElementById(`dm-${anchor.id}`)?.getBoundingClientRect().top;
+    if (top !== undefined) el.scrollTop += top - anchor.top;
+  }, [messages]);
+
   const errorText = (error: unknown) =>
     t(`error.${dmErrorCode(error instanceof Error ? error.message : undefined)}`);
 
@@ -112,6 +152,24 @@ export function ThreadView({
       if (leave) void navigate({ to: "/messages" });
     } catch (error) {
       toast.error(errorText(error));
+    }
+  }
+
+  async function loadEarlier() {
+    const first = shown.current?.[0];
+    if (!first || loadingEarlier) return;
+    setLoadingEarlier(true);
+    try {
+      const page = await fetchMessages(threadId, first.created_at);
+      const have = new Set(shown.current?.map((m) => m.id));
+      const top = document.getElementById(`dm-${first.id}`)?.getBoundingClientRect().top;
+      if (top !== undefined) keepInPlace.current = { id: first.id, top };
+      setHasEarlier(page.length >= DM_PAGE_SIZE);
+      show([...page.filter((m) => !have.has(m.id)), ...(shown.current ?? [])]);
+    } catch (error) {
+      toast.error(errorText(error));
+    } finally {
+      setLoadingEarlier(false);
     }
   }
 
@@ -199,8 +257,20 @@ export function ThreadView({
         role="log"
         aria-label={t("thread.with", { username: name })}
         tabIndex={0}
-        className="flex-1 overflow-y-auto overscroll-contain px-3 py-4 sm:px-5"
+        className="flex-1 overflow-y-auto overscroll-contain px-3 py-4 [overflow-anchor:none] sm:px-5"
       >
+        {hasEarlier && (
+          <div className="flex justify-center pb-2">
+            <Button
+              variant="outline"
+              className="min-h-11 rounded-full px-5"
+              disabled={loadingEarlier}
+              onClick={() => void loadEarlier()}
+            >
+              {loadingEarlier ? t("thread.loading") : t("thread.olderLoad")}
+            </Button>
+          </div>
+        )}
         {messages?.length === 0 ? (
           <p className="py-8 text-center text-base text-muted-foreground">{t("thread.empty")}</p>
         ) : (
@@ -222,7 +292,10 @@ export function ThreadView({
                         : formatDayMonth(m.created_at)}
                     </p>
                   )}
-                  <div className={cn("flex items-center gap-1", m.mine && "flex-row-reverse")}>
+                  <div
+                    id={`dm-${m.id}`}
+                    className={cn("flex items-center gap-1", m.mine && "flex-row-reverse")}
+                  >
                     <div
                       className={cn(
                         "puntr-rise max-w-[78%] rounded-[1.25rem] px-4 py-2.5 text-base leading-snug",
@@ -357,7 +430,10 @@ export function ThreadView({
                 onSelect={() => {
                   const id = picked.id;
                   setPicked(null);
-                  void run(() => deleteMessage(id), t("thread.messageDeleted"));
+                  void run(async () => {
+                    await deleteMessage(id);
+                    show((shown.current ?? []).filter((m) => m.id !== id));
+                  }, t("thread.messageDeleted"));
                 }}
               />
             ) : (

@@ -6,10 +6,9 @@ import { DM_REPORT_REASONS } from "./direct-messages";
 import { DM_PAUSE_DAYS } from "./direct-messages-admin";
 import admin from "@/locales/en-ZA/admin.json";
 
-const sql = readFileSync(
-  join(import.meta.dirname, "../../supabase/migrations/20261225190000_direct_messages_admin.sql"),
-  "utf8",
-);
+const migration = (name: string) =>
+  readFileSync(join(import.meta.dirname, "../../supabase/migrations", name), "utf8");
+const sql = migration("20261225223000_direct_messages_admin.sql");
 
 describe("Admin > Messages", () => {
   it("checks for an admin in every admin function", () => {
@@ -22,7 +21,11 @@ describe("Admin > Messages", () => {
   });
   it("keeps report evidence when an account goes, and closes reports only through the logged function", () => {
     expect(sql.match(/on delete set null/g)).toHaveLength(2);
-    expect(sql).toContain("revoke update on public.dm_reports from authenticated");
+    expect(migration("20261225190000_dm_resolve_report.sql")).toContain(
+      "revoke update on public.dm_reports from authenticated",
+    );
+    // The first release's button goes through the logged function too.
+    expect(sql).toContain("select public.admin_dm_resolve(p_report, 0)");
   });
   it("accepts the pauses the screen offers, and has copy for every reason", () => {
     expect(sql).toContain(`p_days not in (0, ${DM_PAUSE_DAYS.join(", ")})`);

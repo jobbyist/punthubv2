@@ -67,6 +67,7 @@
       "unavailable": "You can no longer message this member. You can still read what was sent."
     },
     "today": "Today",
+    "olderLoad": "Show earlier messages",
     "optionsMine": "Your message",
     "optionsTheirs": "Their message",
     "with": "Chat with {{username}}"

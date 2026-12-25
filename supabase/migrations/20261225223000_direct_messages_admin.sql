@@ -13,9 +13,8 @@ alter table public.dm_reports add constraint dm_reports_reported_id_fkey
 alter table public.dm_reports add column if not exists outcome text
   check (outcome is null or outcome in ('no_action', 'paused'));
 
--- 2. Closing a report goes through admin_dm_resolve only, so it is always logged.
-drop policy if exists dm_reports_admin_update on public.dm_reports;
-revoke update on public.dm_reports from authenticated;
+-- 2. Closing a report goes through admin_dm_resolve (section 5), so it is always logged. The direct update went in
+--    20261225190000_dm_resolve_report.sql.
 
 -- 3. Pause or lift one member's messages. Days 0 lifts it. The member is told in the bell, without who reported.
 create or replace function private.dm_apply_pause(p_user uuid, p_days integer)
@@ -89,6 +88,14 @@ begin
   perform private.log_admin_action('dm_report_closed', r.reported_id, p_report::text,
     jsonb_build_object('reason', r.reason, 'days', p_days));
 end $$;
+
+-- The first release's button, for an admin page still open when this is released: same rules, same log.
+create or replace function public.dm_resolve_report(p_report uuid)
+returns void language sql security definer set search_path = public, pg_temp as $$
+  select public.admin_dm_resolve(p_report, 0);
+$$;
+revoke all on function public.dm_resolve_report(uuid) from public, anon;
+grant execute on function public.dm_resolve_report(uuid) to authenticated;
 
 -- 6. Counts only: how much Messages is used, never what is said. Plus who is paused now.
 create or replace function public.admin_dm_overview()

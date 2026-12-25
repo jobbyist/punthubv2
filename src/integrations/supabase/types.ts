@@ -15613,6 +15613,10 @@ export type Database = {
         Args: { p_message: string; p_note?: string; p_reason: string }
         Returns: undefined
       }
+      dm_resolve_report: {
+        Args: { p_report: string }
+        Returns: undefined
+      }
       dm_send: { Args: { p_body: string; p_user: string }; Returns: string }
       dm_set_muted: {
         Args: { p_muted: boolean; p_thread: string }
