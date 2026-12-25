@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 import { useSession } from "@/components/session";
 import { supabase } from "@/integrations/supabase/client";
+import { ARENA_SPORTS, type ArenaSport } from "@/lib/fantasy-rules";
 
 /** Fantasy Arena functions are typed here, not from the generated types, so every call goes through one place. */
 export async function arenaRpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
@@ -11,36 +12,59 @@ export async function arenaRpc<T>(fn: string, args?: Record<string, unknown>): P
   return data as T;
 }
 
+const ONLY_FOOTBALL: readonly ArenaSport[] = ["soccer"];
+
 export type ArenaAccess = "loading" | "guest" | "closed" | "open";
 
 /**
  * Whether to show the Arena or its landing page. This only chooses what to draw: the database checks access again
  * in every Arena function. Any failure counts as closed.
  */
-export function useArenaStatus(): { access: ArenaAccess; paused: boolean } {
+export function useArenaStatus(): {
+  access: ArenaAccess;
+  /** Football is paused. */
+  paused: boolean;
+  /** The sports this member can open. Football is always one of them. */
+  sports: readonly ArenaSport[];
+} {
   const { loading, profile } = useSession();
   const userId = profile?.id;
   const [checked, setChecked] = useState<{
     userId: string;
     open: boolean;
     paused: boolean;
+    sports: readonly ArenaSport[];
   } | null>(null);
   useEffect(() => {
     if (!userId) return;
     let live = true;
-    arenaRpc<{ can_play: boolean; paused?: boolean }>("fantasy_my_access")
+    arenaRpc<{ can_play: boolean; paused?: boolean; sports?: string[] }>("fantasy_my_access")
       .then(
-        (r) => live && setChecked({ userId, open: r.can_play === true, paused: r.paused === true }),
+        (r) =>
+          live &&
+          setChecked({
+            userId,
+            open: r.can_play === true,
+            paused: r.paused === true,
+            sports: ARENA_SPORTS.filter((s) => s === "soccer" || r.sports?.includes(s)),
+          }),
       )
-      .catch(() => live && setChecked({ userId, open: false, paused: false }));
+      .catch(
+        () => live && setChecked({ userId, open: false, paused: false, sports: ONLY_FOOTBALL }),
+      );
     return () => {
       live = false;
     };
   }, [userId]);
-  if (loading) return { access: "loading", paused: false };
-  if (!userId) return { access: "guest", paused: false };
-  if (checked?.userId !== userId) return { access: "loading", paused: false };
-  return { access: checked.open ? "open" : "closed", paused: checked.paused };
+  if (loading) return { access: "loading", paused: false, sports: ONLY_FOOTBALL };
+  if (!userId) return { access: "guest", paused: false, sports: ONLY_FOOTBALL };
+  if (checked?.userId !== userId)
+    return { access: "loading", paused: false, sports: ONLY_FOOTBALL };
+  return {
+    access: checked.open ? "open" : "closed",
+    paused: checked.paused,
+    sports: checked.sports,
+  };
 }
 export const useArenaAccess = (): ArenaAccess => useArenaStatus().access;
 

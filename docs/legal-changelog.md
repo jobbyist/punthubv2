@@ -1,3 +1,10 @@
+## 26 December 2026: rugby and basketball in Fantasy Arena (Terms and Privacy 2026-12-26-fantasy-arena-sports) `[attorney review]`
+
+- **What changed (owner approval, 25 Dec 2026):** Fantasy Arena gets a rugby round and a basketball round each day beside football, each with invented clubs and players, its own squad of five and its own season table. Both sports ship switched off. An admin can switch each one on for admins only first, then for everyone who can play the Arena. Still free, with nothing to win but a place or a badge.
+- **Data:** `fantasy_squads` now holds one row per member per sport, and rounds, clubs and players name their sport. No new kind of information is collected and there is no new processor or cookie. The data export lists every squad and names the sport of each round. Migration `20261225230000_fantasy_arena_rugby_basketball.sql`.
+- **Pages:** `/terms` Fantasy Arena paragraph and `/privacy` row "Fantasy Arena" (EN and AF); `notice_versions` rows terms and privacy `2026-12-26-fantasy-arena-sports`. `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** simulated rugby and basketball beside football in a free game; Afrikaans.
+
 ## 25 December 2026: captains can delete a private Mini-League (Terms and Privacy 2026-12-25-delete-league) `[attorney review]`
 
 - **What changed (owner request, 25 Dec 2026):** a captain can delete a private Mini-League they started, after a clear confirmation (they type the league's name when other members are in it). It closes for every member at once, open invitations are cancelled and the other members are told in the app. Picks, results and PuntPoints already earned stay. League PuntPoints not paid yet are lost and the league stops counting for the monthly giveaway. Public leagues can't be deleted by anyone but Puntr. A league also shows no member count until someone other than its captain joins.
