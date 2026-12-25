@@ -78,11 +78,13 @@
   "message": {
     "move": "We're moving \"{{name}}\" to Puntr. Free, 18+, picks lock at kick-off and every result is checked. Tap to join: {{url}}",
     "nudge": "{{count}} of us are already in \"{{name}}\" on Puntr. Picks close at kick-off. Join here: {{url}}",
+    "nudgeNew": "\"{{name}}\" is open on Puntr. Picks close at kick-off. Join here: {{url}}",
     "description": "Our predictions pool lives on Puntr: {{url}} Free, 18+."
   },
   "captain": {
     "kicker": "Your moved pool",
     "progress": "{{count}} of about {{expected}} joined",
+    "progressNew": "Ready for your group. Share the link to bring them over.",
     "progressLabel": "Members joined so far",
     "share": "Share on WhatsApp again",
     "copyDescription": "Copy a line for your group description",

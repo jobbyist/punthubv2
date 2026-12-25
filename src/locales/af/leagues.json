@@ -44,6 +44,7 @@
   "page": {
     "back": "Alle Mini-Ligas",
     "sub": "{{count}} van {{max}} lede",
+    "subNew": "Gereed vir jou maats",
     "invite": "Nooi jou maats",
     "whatsapp": "Deel op WhatsApp",
     "copy": "Kopieer skakel",
@@ -57,9 +58,10 @@
     "rules": "3 punte per korrekte voorspelling, +1 vir 'n verrassing teen 2.50 of hoër. Rangskik vanaf 3 afgehandelde voorspellings. Voorspellings bly tot afskop van jou liga versteek.",
     "leave": "Verlaat hierdie liga",
     "missing": "Ons kon nie daardie liga vind nie",
-    "missingBody": "Dit is dalk geargiveer, of jy is nie 'n lid nie.",
+    "missingBody": "Dit is dalk geskrap of geargiveer, of jy is nie 'n lid nie.",
     "bonusOn": "Weeklikse PuntPoints-bonusse is aan vir hierdie liga: +5 vir lede wat 3 of meer keuses maak, +25 vir die week se wenner. Dubbel vir die fees-weke, 14 tot 28 Desember.",
     "bonusInvite": "Weeklikse PuntPoints-bonusse ontsluit by 4 lede. Nooi nog {{count}}.",
+    "bonusNew": "Weeklikse PuntPoints-bonusse ontsluit by {{count}} lede.",
     "shareInviteCard": "Deel uitnodigingskaart",
     "shareStandingsCard": "Deel ranglyskaart",
     "cardBusy": "Berei kaart voor…",
@@ -82,6 +84,7 @@
     "metaDescription": "Jy is genooi na 'n gratis, private Mini-Liga op Puntr. 18+. Voorspellings sluit by afskop.",
     "kicker": "Jy is genooi",
     "sub": "Kaptein @{{captain}} · {{count}} lede tot dusver",
+    "subNew": "Kaptein @{{captain}}",
     "promise": "Gratis om te speel, 18+, en niks om te waag nie. Maak jou gewone voorspellings, dit sluit by afskop, en die ranglys praat.",
     "join": "Sluit by hierdie Mini-Liga aan",
     "signup": "Registreer gratis om aan te sluit",
@@ -119,7 +122,9 @@
     "noScoreLeague": "Nie een van jou Eenvoudige telling-ligas dek hierdie wedstryd nie.",
     "captainLimit": "Jy is reeds kaptein van soveel Mini-Ligas as wat jy kan wees. Jy kan steeds met 'n uitnodigingskakel by ander ligas aansluit.",
     "dailyCreate": "Jy het in die afgelope 24 uur 3 ligas begin. Probeer asseblief môre weer.",
-    "dailyJoin": "Jy het in die afgelope 24 uur by 20 ligas aangesluit. Probeer asseblief môre weer."
+    "dailyJoin": "Jy het in die afgelope 24 uur by 20 ligas aangesluit. Probeer asseblief môre weer.",
+    "publicLeague": "Puntr bestuur openbare ligas, en hulle kan nie hier geskrap word nie.",
+    "gone": "Hierdie liga is nie meer daar nie."
   },
   "festive": {
     "title": "Die Puntr-Feesliga",
@@ -329,6 +334,7 @@
     "body": "Maak jou keuses voor afskop en kyk hoe die tabelle skuif.",
     "members_one": "{{count}} lid",
     "members_other": "{{count}} lede",
+    "membersNew": "Gereed vir jou maats",
     "unranked": "{{count}} van {{min}} keuses in",
     "start": "Begin jou eie",
     "startBody": "Gee dit 'n naam, deel een skakel, speel. Minder as 'n minuut.",
@@ -341,5 +347,23 @@
     "how": "Hoe punte werk",
     "open": "Oop vir almal",
     "simple": "Raai die telling"
+  },
+  "remove": {
+    "title": "Skrap hierdie liga",
+    "body": "Klaar daarmee? As jy dit skrap, sluit die liga vir almal daarin.",
+    "open": "Skrap liga",
+    "ask": "Skrap {{name}}?",
+    "askBody": "Jy kan dit nie ongedaan maak nie. Die liga sluit dadelik.",
+    "others_one": "{{count}} ander lid verloor hierdie liga. Ons laat weet hulle in die app.",
+    "others_other": "{{count}} ander lede verloor hierdie liga. Ons laat weet hulle in die app.",
+    "keep": "Almal hou hul voorspellings, uitslae en PuntPoints tot dusver.",
+    "keepYou": "Jy hou jou voorspellings, uitslae en PuntPoints.",
+    "bonus": "Ligabonusse wat nog nie uitbetaal is nie, gaan verlore, en die liga tel nie meer vir die maandelikse geskenkbewys-weggee nie.",
+    "type": "Tik die liga se naam om te bevestig",
+    "confirm": "Ja, skrap dit",
+    "busy": "Skrap tans…",
+    "cancel": "Hou my liga",
+    "done": "{{name}} is geskrap.",
+    "linkOff": "Die tabel en die uitnodigingskakel hou op werk."
   }
 }
