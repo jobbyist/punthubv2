@@ -819,7 +819,7 @@
     "minutesLeft_other": "{{count}} minute oor",
     "hoursLeft_one": "{{count}} uur oor",
     "hoursLeft_other": "{{count}} uur oor",
-    "warned": "Jy het 'n keuse gemis, so die speletjie het een vir jou gemaak. Mis nog een en die wedstryd is verlore.",
+    "warned": "Jy het 'n keuse gemis, so die speletjie het een vir jou gemaak. Mis die volgende een ook en die wedstryd is verlore.",
     "autoCall": "Die speletjie het vir jou gekies",
     "theyChose": "{{name}} het gekies",
     "seeResult": "Sien die uitslag",
@@ -888,9 +888,9 @@
       "defeat": "Gelyk op doele. Hulle het meer halwe kanse gehad."
     },
     "forfeit": {
-      "win": "Hulle het twee keuses gemis, so die wedstryd is joune.",
-      "defeat": "Jy het twee keuses gemis, so die wedstryd is hulle s'n.",
-      "draw": "Julle het albei twee keuses gemis."
+      "win": "Hulle het twee keuses ná mekaar gemis, so die wedstryd is joune.",
+      "defeat": "Jy het twee keuses ná mekaar gemis, so die wedstryd is hulle s'n.",
+      "draw": "Julle het albei twee keuses ná mekaar gemis."
     },
     "short": {
       "for": "Doel",
