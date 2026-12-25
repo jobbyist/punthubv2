@@ -49,7 +49,7 @@ function ThreadPage() {
             <p className="mt-1 text-sm text-muted-foreground">{t("off.body")}</p>
           </div>
         ) : UUID.test(threadId) ? (
-          <ThreadView threadId={threadId} retentionDays={platform.retentionDays} />
+          <ThreadView key={threadId} threadId={threadId} retentionDays={platform.retentionDays} />
         ) : (
           <p className="card-surface p-5 text-sm text-muted-foreground">{t("thread.notFound")}</p>
         )}
