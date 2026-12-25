@@ -111,6 +111,15 @@ export function previewText(body: string, fromMe: boolean, youLabel: string, max
   return fromMe ? `${youLabel}: ${clipped}` : clipped;
 }
 
+const CLOCK = new Intl.DateTimeFormat("en-ZA", {
+  timeZone: "Africa/Johannesburg",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+/** "19:21" in South African time. Chats leave out the zone that match times carry. */
+export const chatTime = (iso: string): string => CLOCK.format(new Date(iso));
+
 /** How many messages `dm_thread_messages` returns at a time. */
 export const DM_PAGE_SIZE = 50;
 /** The most messages checked at once when looking for deleted ones. */
@@ -242,10 +251,6 @@ export const reportMessage = (messageId: string, reason: DmReportReason, note?: 
     p_reason: reason,
     p_note: note?.trim() || null,
   });
-
-/** Admin only: marks a reported message as dealt with. The database records who and when. */
-export const resolveMessageReport = (reportId: string) =>
-  call("dm_resolve_report", { p_report: reportId });
 
 export async function fetchDmSettings(userId: string): Promise<DmSettings> {
   const { data, error } = await db

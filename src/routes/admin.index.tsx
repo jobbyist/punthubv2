@@ -18,6 +18,7 @@ import { CampaignsTab } from "@/components/admin/campaigns-admin";
 import { ComparisonsTab } from "@/components/admin/comparisons-admin";
 import { MobileAppsTab } from "@/components/admin/mobile-apps-admin";
 import { IdentityTab } from "@/components/admin/identity-admin";
+import { MessagesAdminTab } from "@/components/admin/messages-admin";
 import { MembersTab } from "@/components/admin/members-admin";
 import { NewsroomTab } from "@/components/admin/newsroom-admin";
 import { SocialMediaAdminTab } from "@/components/admin/social-media-admin";
@@ -57,6 +58,8 @@ import { useSession } from "@/components/session";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export const Route = createFileRoute("/admin/")({
+  validateSearch: (s: Record<string, unknown>): { tab?: string } =>
+    typeof s["tab"] === "string" ? { tab: s["tab"] } : {},
   head: () => ({
     meta: [{ title: "Admin | Puntr" }, { name: "robots", content: "noindex, nofollow" }],
   }),
@@ -88,6 +91,7 @@ const TAB_GROUPS = [
       "notifications",
       "emails",
       "reports",
+      "messages",
       "feedback",
       "responsiblePlay",
     ],
@@ -134,7 +138,10 @@ const TAB_GROUPS = [
 function Admin() {
   const { t } = useTranslation("admin");
   const { isAdmin } = useSession();
-  const [tab, setTab] = useState<string>("system");
+  // `/admin?tab=messages` (the bell for a new report) opens that section.
+  const { tab: linked } = Route.useSearch();
+  const items: readonly string[] = TAB_GROUPS.flatMap((group) => group.items);
+  const [tab, setTab] = useState<string>(linked && items.includes(linked) ? linked : "system");
   const activeTab = TAB_GROUPS.flatMap((group) => group.items).find((item) => item === tab);
 
   return (
@@ -357,6 +364,9 @@ function Admin() {
                   </TabsContent>
                   <TabsContent value="reports" className="mt-0">
                     <ReportsTab />
+                  </TabsContent>
+                  <TabsContent value="messages" className="mt-0">
+                    <MessagesAdminTab />
                   </TabsContent>
                   <TabsContent value="feedback" className="mt-0">
                     <FeedbackOperationsTab />
