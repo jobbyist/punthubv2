@@ -52,6 +52,11 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 25 December 2026: Fantasy Arena public page for three sports (Platform Updates "Fantasy Arena: public page for three sports")
+- [x] `/fantasy-arena` shows football, rugby and basketball (owner, 25 Dec: "Put it live with all three sports"): a panel for each with its daily time, then its six clubs, six players and how a round works. It reads which sports members can play from `fantasy_open_sports()` (`20261226001000_fantasy_open_sports.sql`). A closed sport says it opens on Monday 28 December, and "Opening soon" after that day.
+- [x] Player tiles on My five and the sport home show the whole portrait. They were zoomed in and cut off the tops of heads.
+- [x] The other 96 rugby and basketball players have a portrait drawn in code. A painted one replaces it by saving over `public/fantasy/player-<slug>.webp`; the 12 painted ones are unchanged.
+
 ### 25 December 2026: Homepage marquee shows open leagues only (Platform Updates "Homepage marquee: open leagues and next match")
 - [x] The signed-in homepage marquee lists every covered league with a match open for picks in the next 14 days (it was five fixed leagues and 7 days), and hides the rest. A match leaves the marquee when its picks close at kick-off or once the member has locked any pick on it (single, stacked or from a slip), and the league moves to its next match without a reload. Rules in `src/lib/matchday-marquee.ts`.
 
@@ -1324,6 +1329,16 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [ ] Create Your Player, after the pilot: Puntr Pro only, from the monthly allowance. Standard voices, or a cloned voice made with ElevenLabs and deleted afterwards. Needs `/privacy`, consent wording, data export and `[attorney review]`.
 - [ ] 13+ version: a separate, limited version after written clearance from counsel, ElevenLabs and the Film and Publication Board.
 
+### 25 December 2026: Messages in the new look, and Admin > Messages (Platform Updates "Messages: new look and admin screen")
+- [x] Built on branch `feat/direct-messages`, screens shown to the owner. Not merged: waits for his approval.
+- [ ] `/messages`: hero with its own example-chat graphic, the two "who can message you" switches on a first visit, chat list with times. Conversation: fills the phone screen, list beside it on desktop, bottom sheets for options, block and report. No affiliate banner on these pages.
+- [ ] Entry points: site menu, account (with the unread count), profile button.
+- [ ] Admin > Messages: on/off switch, counts, reports to review and closed, pause a member for 7, 30 or 90 days, lift a pause, every action in the admin log, a bell for admins on each new report. Replaces the list in Admin > Reports. Migration `20261225223000_direct_messages_admin.sql` (reports now outlive a deleted profile), applied with the release.
+- [x] Joined up with PR #863 (long conversations, deleted messages, report closing). A first visit keeps both switches on screen until the member leaves the page.
+- [x] Release drafts: Newsroom article `puntr-messages`, pop-up and email with new pictures (`20261225223200_messages_release_drafts.sql`, drafts only). The email is marketing kind, so only members who agreed to marketing email get it.
+- [x] `supabase/tests/direct_messages.sql` rehearses the whole feature with invented members and rolls back; passes on a local database, not yet run on the hosted one.
+- [ ] Live check with two accounts the owner holds: `docs/messages-live-test.md`.
+
 ## 25 December 2026: Festive League announcement (Platform Updates "Festive League announcement: article, email and new pictures")
 
 - [x] Owner chose "Both now" on 25 Dec 2026 at 20:53 SAST: publish the Newsroom article `festive-league-and-january-giveaway` and send the email "Festive League and January giveaway" to members who agreed to marketing email.
@@ -1353,3 +1368,11 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] Owner, 25 Dec 2026: "Don't allow anyone to create any more festive leagues". A trigger on `leagues` refuses any new festive league, for members and admins (`20261225213000_one_festive_league.sql`). Drop the trigger to run one next year.
 - [x] `festive_league_public()` finds the league by its key, so a private league can never take the public one's place on the join cards, the pop-up or the homepage.
 - [x] The season choice is gone from the start-a-league form (every new league is ongoing), and the festive form is gone from Admin > Growth > Leagues.
+
+## 25 December 2026: pinned guide updated (Platform Updates "Newsroom: pinned guide updated for December 2026")
+
+- [x] "Your guide to Puntr" checked line by line against the live site and rewritten, with a "What's new in December" and a "Still to come" section. The owner approved the text and asked for Messages and the PUNT AI duel preview to be in it.
+- [x] 13 pictures in the new look: `public/newsroom/guide-to-puntr-2.png` and `public/newsroom/sections/guide-*.png`.
+- [x] New 58-second tour video without sound (`public/newsroom/puntr-guide-tour.mp4`), also shown on How it works (`src/lib/puntr-guide.ts`).
+- [ ] `20261225235900` updates the live article in place. Apply it once this is deployed and Messages is live.
+- [ ] January: drop or replace the two December sections.

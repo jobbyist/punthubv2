@@ -1,9 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ArenaLanding } from "@/components/fantasy-arena/arena-landing";
+import { beforeOpening } from "@/lib/arena-showcase";
+import { openArenaSports } from "@/lib/fantasy-access";
 import { headT } from "@/lib/i18n/head";
 
 export const Route = createFileRoute("/fantasy-arena/")({
+  loader: async () => ({ open: await openArenaSports(), soon: beforeOpening() }),
   head: ({ match }) => {
     const t = headT(match.context.locale, "fantasy-arena");
     return {
@@ -17,5 +20,9 @@ export const Route = createFileRoute("/fantasy-arena/")({
       ],
     };
   },
-  component: ArenaLanding,
+  component: ArenaPage,
 });
+
+function ArenaPage() {
+  return <ArenaLanding {...Route.useLoaderData()} />;
+}

@@ -19,6 +19,13 @@
 - **Pages:** `/terms` Mini-Leagues clause and `/privacy` row "Mini-Leagues" (EN and AF); `notice_versions` rows terms and privacy `2026-12-25-delete-league`. `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
 - **Review `[attorney review]`:** a captain's deletion removing other members' unpaid league PuntPoints and their giveaway entries from that league; the 30-day period; Afrikaans.
 
+## 25 December 2026: Admin > Messages (no policy version change) `[attorney review]`
+
+- **What changed:** admins review reported messages in their own screen and can pause a member's messages for 7, 30 or 90 days. The member gets an in-app notification with the end date and how to contact support, never who reported. Each action is written to the admin log. The screen shows counts and reported messages only.
+- **Data:** a report now records its outcome. If a profile row is ever deleted, the report stays and the link to the person is removed.
+- **Pages:** `/privacy` already covers reports (kept until closed, then up to 12 months) and account administration; not changed.
+- **Review `[attorney review]`:** the wording of the pause notification; whether a member needs a formal appeal step beyond support.
+
 ## 25 December 2026: Fantasy Arena early access by group, corrections and reports (Terms and Privacy 2026-12-25-fantasy-arena-groups) `[attorney review]`
 
 - **What changed (owner decisions, 25 Dec 2026):** all Founding Members, brand ambassadors and Puntr Pro members get into Fantasy Arena early, beside admins and people added by hand. Admins can pause the game, correct a finished result with a reason that players see, and answer reports. A member can report a round they played in, once, for seven days. Every player now has an invented, drawn portrait.
