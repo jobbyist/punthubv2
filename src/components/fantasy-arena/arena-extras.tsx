@@ -213,7 +213,7 @@ export function ArenaExtras({
           <Tile title={t("landing.faceoff.practice.title")}>
             {t("landing.faceoff.practice.body")}
           </Tile>
-          <Tile title={t("landing.faceoff.equal.title")}>{t("landing.faceoff.equal.body")}</Tile>
+          <Tile title={t("landing.faceoff.mate.title")}>{t("landing.faceoff.mate.body")}</Tile>
         </ul>
         <p className="text-[15px] text-muted-foreground">{t("landing.faceoff.note")}</p>
       </Panel>

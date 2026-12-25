@@ -69,7 +69,7 @@
       },
       "full": {
         "title": "Full version, {{price}} credits",
-        "body": "Animated scenes, a voice cast and a comic to keep. You pay once."
+        "body": "A full voice cast and a comic to keep. You pay once."
       },
       "note": "Episode 1, Six for five. About 7 minutes, and it saves as you go.",
       "alt": "Comic cover: Tunnel Vision, episode 1, Six for five, with three of the players",
@@ -81,13 +81,13 @@
       "body": "Two coaches, six moments. You attack in three and defend in three. You both choose in secret, then both calls show. There's no luck in it.",
       "practice": {
         "title": "Practise free",
-        "body": "Learn the calls against our practice squad first."
+        "body": "Learn the calls against our practice squad, as often as you like."
       },
-      "equal": {
-        "title": "Equal sides",
-        "body": "Nothing you earn or buy changes a Face-Off. Cards don't count here."
+      "mate": {
+        "title": "Challenge a mate",
+        "body": "By username or with a link. Your first entries are free."
       },
-      "note": "Miss two calls in a row and the match goes to the other side.",
+      "note": "Nothing you earn or buy changes a Face-Off, and cards don't count. Miss two calls in a row and the match goes to the other side.",
       "open": "Play Face-Off"
     },
     "cards": {
