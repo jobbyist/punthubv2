@@ -29,11 +29,11 @@ export function PuntAiText({ text, limit }: { text: string; limit: number }) {
                       <span
                         key={n}
                         aria-hidden="true"
-                        className={`grid size-5 place-items-center text-[11px] font-bold ${
+                        className={`grid size-5 place-items-center rounded-md text-[11px] font-bold ${
                           result === "W"
                             ? "bg-primary text-primary-foreground"
                             : result === "D"
-                              ? "bg-muted text-foreground"
+                              ? "bg-muted-foreground/25 text-foreground"
                               : "bg-foreground text-background"
                         }`}
                       >

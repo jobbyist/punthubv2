@@ -24,6 +24,7 @@ import { createDuel, fetchDuelConfig, type DuelConfig } from "@/lib/duels-data";
 import { whatsappUrl } from "@/lib/referral";
 
 import { CallsPicker } from "./calls-picker";
+import { DuelPreview } from "./duel-preview";
 
 export interface ChallengeFixture {
   id: string;
@@ -134,7 +135,7 @@ export function ChallengeDialog({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{button}</DialogTrigger>
-      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
+      <DialogContent className="max-h-[90dvh] w-[calc(100%-1rem)] overflow-y-auto rounded-2xl p-4 sm:max-w-lg sm:rounded-2xl sm:p-6">
         <DialogHeader>
           <DialogTitle>{t("challenge.title")}</DialogTitle>
           <DialogDescription className="flex items-center gap-1.5">
@@ -183,6 +184,8 @@ export function ChallengeDialog({
               </p>
             )
           )}
+
+          {fixture && <DuelPreview fixtureId={fixture.id} onLeave={() => setOpen(false)} />}
 
           <div className="space-y-1.5">
             <Label htmlFor="duel-opponent">{t("challenge.opponent")}</Label>
