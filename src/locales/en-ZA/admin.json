@@ -136,7 +136,20 @@
     "hideReason": "Reason for hiding",
     "hidden": "Pick hidden.",
     "resolved": "Report resolved.",
-    "error": "Something went wrong. Please try again."
+    "error": "Something went wrong. Please try again.",
+    "messages": {
+      "title": "Reported messages",
+      "body": "Direct messages members have reported. Three reports from different members in a week pause a member's messages for 7 days on their own.",
+      "empty": "No open message reports.",
+      "who": "{{reporter}} reported {{reported}}",
+      "reasons": {
+        "abuse": "Abuse or threats",
+        "spam": "Spam",
+        "promotion": "Betting or other promotion",
+        "personal_info": "Personal details",
+        "other": "Something else"
+      }
+    }
   },
   "users": {
     "title": "Moderation",

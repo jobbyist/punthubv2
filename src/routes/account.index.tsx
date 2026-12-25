@@ -37,6 +37,7 @@ import {
   type CallMark,
 } from "@/lib/account-sections";
 import { analytics } from "@/lib/analytics";
+import { fetchDmEnabled } from "@/lib/direct-messages";
 import { formatDate, points } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
 import { getMemberSignals } from "@/lib/member-signals.functions";
@@ -103,6 +104,8 @@ function Home({ profile }: { profile: Profile }) {
         .catch(() => null),
     [profile.id],
   );
+  // Shown only while direct messages are switched on for the platform.
+  const messagesOn = useAsync(() => fetchDmEnabled().catch(() => false), []);
   const since = new Date(user?.created_at ?? Date.now()).toLocaleDateString(i18n.language, {
     month: "long",
     year: "numeric",
@@ -204,6 +207,8 @@ function Home({ profile }: { profile: Profile }) {
                 { to: "/account", search: { section: k } },
               ),
             )}
+            {messagesOn.data &&
+              row("messages", t("home.messagesLink"), t("home.messagesBody"), { to: "/messages" })}
             {ACCOUNT_LINKS.map((l) =>
               row(l.key, t(`me.links.${l.key}.title`), t(`me.links.${l.key}.body`), { to: l.to }),
             )}
