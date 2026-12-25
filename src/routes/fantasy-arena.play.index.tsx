@@ -21,6 +21,7 @@ import {
 import { OpenContests, useArenaSport } from "@/components/fantasy-arena/arena-sport";
 import { SportHome } from "@/components/fantasy-arena/sport-home";
 import { useSession } from "@/components/session";
+import { usePilotAccess } from "@/lib/arena-story/data";
 import { arenaRpc } from "@/lib/fantasy-access";
 import {
   arenaErrorKey,
@@ -55,6 +56,7 @@ const refresh = ([home, , extras]: readonly [ArenaHome, unknown, ArenaExtras]) =
 function ArenaHomePage() {
   const { t } = useTranslation("fantasy-arena");
   const { isAdmin } = useSession();
+  const pilot = usePilotAccess();
   const contests = useContext(OpenContests);
   const when = useWhen();
   const roundName = useRoundName();
@@ -345,6 +347,14 @@ function ArenaHomePage() {
                 ))}
               </ul>
             </section>
+          )}
+          {(pilot.story || pilot.faceoff) && (
+            <Link
+              to="/fantasy-arena/play/how"
+              className="flex min-h-14 items-center justify-between gap-3 rounded-[20px] bg-card px-5 font-semibold transition-colors hover:bg-muted"
+            >
+              {t("home.howLink")} <ChevronRight className="size-5" aria-hidden />
+            </Link>
           )}
         </div>
       </div>

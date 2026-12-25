@@ -25,10 +25,11 @@ export function TermsAf() {
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
             <strong>Laas bygewerk:</strong> 28 Desember 2026 (weergawes
-            2026-12-28-fantasy-arena-open, 2026-12-26-fantasy-arena-sports,
-            2026-12-25-delete-league, 2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140,
-            2026-12-24-puntr-odds en 2026-12-24-fantasy-arena). Bepalings buite hierdie
-            markdatabekendmaking wag nog op hersiening deur 'n prokureur.
+            2026-12-25-fantasy-arena-pilot, 2026-12-28-fantasy-arena-open,
+            2026-12-26-fantasy-arena-sports, 2026-12-25-delete-league,
+            2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140, 2026-12-24-puntr-odds en
+            2026-12-24-fantasy-arena). Bepalings buite hierdie markdatabekendmaking wag nog op
+            hersiening deur 'n prokureur.
           </p>
 
           <Separator className="my-6" />
@@ -184,19 +185,34 @@ export function TermsAf() {
               uitgedinkte klubs en spelers, in sokker en, sodra ons dit in die Arena oopmaak, rugby
               en basketbal. Dit gaan eers oop vir Stigterslede, handelsmerkambassadeurs, Puntr
               Pro-lede en mense wat ons nooi, en daarna vir elke lid wat 18 of ouer is. Vroeë
-              toegang kan eindig of verander en is nie deel van wat Puntr Pro verkoop nie. Daar is
-              geen toegangsgeld, inset, kontant of prys nie, en niks waarvoor jy op Puntr betaal,
-              gee &apos;n voordeel nie. Wedstryde word deur Puntr se eie sagteware gesimuleer en is
-              nie werklike gebeure of werklike ligas nie. Die begroting is &apos;n spelgetal, nie
-              geld nie. Arena Points rangskik net spanne binne Fantasy Arena, apart vir elke sport:
-              dit is nie PuntPoints nie, het geen kontantwaarde nie en kan nie omgeruil word nie.
-              Plekke kan gevul word deur spanne wat die speletjie self bestuur, altyd gemerk as
-              &quot;Arena-span&quot;. Ons kan die reëls, datums of pryse in die speletjie verander,
-              dit staak, &apos;n ronde afstel, toetsuitslae uitvee, uitslae regstel, of dit sluit.
-              Ons kan &apos;n span verwyder of &apos;n lid uit die speletjie hou as hulle dit
-              misbruik, en ons sê vir hulle hoekom. Wanneer ons &apos;n uitslag regstel, sien
-              spelers wat verander het en hoekom. Jy kan &apos;n klaar ronde waarin jy gespeel het,
-              vir sewe dae rapporteer [attorney review].
+              toegang kan eindig of verander en is nie deel van wat Puntr Pro verkoop nie. Die
+              daaglikse rondes, sprints, bekers en ligas het geen toegangsgeld, inset, kontant of
+              prys nie, en niks waarvoor jy op Puntr betaal, gee &apos;n voordeel nie. Wedstryde
+              word deur Puntr se eie sagteware gesimuleer en is nie werklike gebeure of werklike
+              ligas nie. Die begroting is &apos;n spelgetal, nie geld nie. Arena Points rangskik net
+              spanne binne Fantasy Arena, apart vir elke sport: dit is nie PuntPoints nie, het geen
+              kontantwaarde nie en kan nie omgeruil word nie. Plekke kan gevul word deur spanne wat
+              die speletjie self bestuur, altyd gemerk as &quot;Arena-span&quot;. Ons kan die reëls,
+              datums of pryse in die speletjie verander, dit staak, &apos;n ronde afstel,
+              toetsuitslae uitvee, uitslae regstel, of dit sluit. Ons kan &apos;n span verwyder of
+              &apos;n lid uit die speletjie hou as hulle dit misbruik, en ons sê vir hulle hoekom.
+              Wanneer ons &apos;n uitslag regstel, sien spelers wat verander het en hoekom. Jy kan
+              &apos;n klaar ronde waarin jy gespeel het, vir sewe dae rapporteer [attorney review].
+            </p>
+            <p className={P}>
+              <strong>Story Mode en Face-Off (word binne Fantasy Arena getoets):</strong> elke Story
+              Mode-episode het &apos;n gratis weergawe met die hele storie en elke keuse, en &apos;n
+              volle weergawe met geanimeerde tonele, stemme en &apos;n strokiesprent om te hou. Die
+              volle weergawe kos krediete, wat gewys word voordat jy bevestig, een keer per episode,
+              en verander nie jou kanse in die speletjie nie. In &apos;n Face-Off speel twee mense
+              een kort wedstryd teen mekaar. Elke persoon begin met gratis inskrywings, drie
+              toe hierdie geskryf is. Daarna kos &apos;n inskrywing krediete, een toe hierdie geskryf
+              is, wat altyd gewys word voordat jy bevestig. As die
+              ander persoon nie binne 24 uur aanvaar nie, of niemand &apos;n keuse maak nie, word
+              die inskrywing teruggegee. &apos;n Inskrywing betaal om die wedstryd te speel: dit is
+              nie &apos;n inset nie, niks word daarmee gewen of verloor nie en die wenner kry geen
+              krediete, PuntPoints of geld nie. As jy twee keuses ná mekaar mis, eindig die wedstryd
+              as &apos;n nederlaag. Die storie, sy klubs en sy mense is uitgedink [attorney review].
             </p>
           </section>
 

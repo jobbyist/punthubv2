@@ -27,15 +27,19 @@ import { RgNotice } from "@/components/rg-notice";
 import { Button } from "@/components/ui/button";
 import { ComingUp, NewOnPuntr } from "@/components/updates/updates-lists";
 import { trackEvent } from "@/lib/analytics";
+import { openArenaSports } from "@/lib/fantasy-access";
 import { formatDate } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
 import { PAYMENTS_ENABLED } from "@/lib/flags";
-import { comingUpdates, destinationOf, LATER_UPDATES } from "@/lib/puntr-updates";
+import { comingUpdates, destinationOf, laterUpdates } from "@/lib/puntr-updates";
 import { buildRoadmap, countLive, type RoadmapItem, type RoadmapStage } from "@/lib/roadmap";
 import { getRoadmapStatus } from "@/lib/roadmap.functions";
 
 export const Route = createFileRoute("/roadmap")({
-  loader: () => getRoadmapStatus(),
+  loader: async () => {
+    const [status, arena] = await Promise.all([getRoadmapStatus(), openArenaSports()]);
+    return { status, arena };
+  },
   head: ({ match }) => {
     const t = headT(match.context.locale, "roadmap");
     return {
@@ -190,7 +194,7 @@ function Roadmap() {
   const { t } = useTranslation("roadmap");
   const { t: tu } = useTranslation("updates");
   const puntPicksLive = usePuntPicksPublic();
-  const status = Route.useLoaderData();
+  const { status, arena } = Route.useLoaderData();
   const now = Date.parse(status.checkedAt);
   const items = buildRoadmap(status);
   const live = countLive(items);
@@ -210,7 +214,7 @@ function Roadmap() {
     <div className="mx-auto max-w-[1080px] px-4 py-8 sm:px-6 sm:py-12">
       <PageHeading eyebrow={t("eyebrow")} title={t("title")} subtitle={t("intro")} />
 
-      {comingUpdates(now).length > 0 && (
+      {comingUpdates(now, arena).length > 0 && (
         <section
           className="stage relative isolate overflow-hidden rounded-[1.75rem] p-5 sm:p-8"
           aria-labelledby="roadmap-coming"
@@ -219,7 +223,7 @@ function Roadmap() {
           <h2 id="roadmap-coming" className="mb-5 text-2xl text-white sm:text-3xl">
             {t("comingTitle")}
           </h2>
-          <ComingUp now={now} place="roadmap" wide />
+          <ComingUp now={now} arena={arena} place="roadmap" wide />
         </section>
       )}
 
@@ -227,7 +231,7 @@ function Roadmap() {
         <h2 id="roadmap-new" className="text-2xl sm:text-3xl">
           {tu("newTitle")}
         </h2>
-        <NewOnPuntr now={now} place="roadmap" className="mt-5 lg:grid-cols-3" />
+        <NewOnPuntr now={now} arena={arena} place="roadmap" className="mt-5 lg:grid-cols-3" />
       </section>
 
       <section className="puntr-reveal mt-12" aria-labelledby="roadmap-sports">
@@ -287,7 +291,7 @@ function Roadmap() {
         </h2>
         <p className="mt-2 text-sm text-muted-foreground sm:text-base">{t("laterIntro")}</p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-          {LATER_UPDATES.map(({ key, to }) => {
+          {laterUpdates(now, arena).map(({ key, to }) => {
             const body = (
               <CardBody
                 icon={LATER_ICON[key]}

@@ -35,7 +35,8 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 28 December 2026 (versions 2026-12-28-fantasy-arena-open,
+            <strong>Last Updated:</strong> 28 December 2026 (versions
+            2026-12-25-fantasy-arena-pilot, 2026-12-28-fantasy-arena-open,
             2026-12-26-fantasy-arena-sports, 2026-12-25-delete-league,
             2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140, 2026-12-24-puntr-odds and
             2026-12-24-fantasy-arena). Draft pending attorney review for provisions outside this
@@ -183,17 +184,30 @@ function Terms() {
               clubs and players, in football and, once we open them in the Arena, rugby and
               basketball. It opens first to Founding Members, brand ambassadors, Puntr Pro members
               and people we invite, and then to every member who is 18 or older. Early entry may end
-              or change, and is not part of what Puntr Pro sells. There is no entry fee, stake, cash
-              or prize, and nothing you pay for on Puntr gives an advantage. Matches are simulated
-              by Puntr&apos;s own software and are not real events or real leagues. The budget is a
-              game number, not money. Arena Points only rank squads inside Fantasy Arena, separately
-              for each sport: they are not PuntPoints, have no cash value and cannot be exchanged.
-              Places may be filled by squads the game runs itself, always marked &quot;Arena
-              squad&quot;. We may change the rules, dates or prices in the game, pause it, call off
-              a round, clear test results, correct results, or close it. We may remove a squad or
-              keep a member out of the game if they misuse it, and we tell them why. When we correct
-              a result, players see what changed and why. You can report a finished round you played
-              in for seven days [attorney review].
+              or change, and is not part of what Puntr Pro sells. The daily rounds, sprints, cups
+              and leagues have no entry fee, stake, cash or prize, and nothing you pay for on Puntr
+              gives an advantage. Matches are simulated by Puntr&apos;s own software and are not
+              real events or real leagues. The budget is a game number, not money. Arena Points only
+              rank squads inside Fantasy Arena, separately for each sport: they are not PuntPoints,
+              have no cash value and cannot be exchanged. Places may be filled by squads the game
+              runs itself, always marked &quot;Arena squad&quot;. We may change the rules, dates or
+              prices in the game, pause it, call off a round, clear test results, correct results,
+              or close it. We may remove a squad or keep a member out of the game if they misuse it,
+              and we tell them why. When we correct a result, players see what changed and why. You
+              can report a finished round you played in for seven days [attorney review].
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              <strong>Story Mode and Face-Off (in testing inside Fantasy Arena):</strong> each Story
+              Mode episode has a free version with the whole story and every choice, and a full
+              version with animated scenes, voices and a comic to keep. The full version costs
+              credits, shown before you confirm, once per episode, and does not change your chances
+              in the game. In a Face-Off two people play one short match against each other. Each
+              person starts with free entries, three when this was written. After that an entry costs
+              credits, one when this was written, always shown before you confirm. If the other person does not accept within 24 hours, or nobody
+              makes a call, the entry is returned. An entry pays for playing the match: it is not a
+              stake, nothing is won or lost with it and the winner receives no credits, PuntPoints
+              or money. Missing two calls in a row ends the match as a defeat. The story, its clubs
+              and its people are invented [attorney review].
             </p>
           </section>
 

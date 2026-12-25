@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
+import { ARENA_STATS } from "./arena-story/pack";
 import { ARENA_BADGES, ARENA_ERRORS, REPORT_STATUSES } from "./fantasy-arena";
 import {
   ARENA_POSITIONS,
@@ -67,12 +68,17 @@ const KEYS = [
   ...PROBLEMS.map((k) => `problem.${k}`),
   ...PROBLEMS.filter((k) => k !== "captain").map((k) => `cannot.${k}`),
   ...["league", "sprint", "cup"].map((k) => `round.name.${k}`),
-  ...["home", "squad", "table", "leagues", "cup", "badges", "how"].map((k) => `tabs.${k}`),
+  ...["home", "story", "faceoff", "squad", "table", "leagues", "cup", "badges", "how"].map(
+    (k) => `tabs.${k}`,
+  ),
   ...["squad", "captain", "lock", "watch", "table", "league", "sprint", "cup"].flatMap((k) => [
     `how.steps.${k}.title`,
     `how.steps.${k}.body`,
   ]),
   ...ARENA_BADGES.flatMap(({ key }) => [`badges.name.${key}`, `badges.how.${key}`]),
+  ...["steady", "brave", "trust"].map((k) => `story.kind.${k}`),
+  ...ARENA_STATS.flatMap((k) => [`story.stats.${k}.name`, `story.stats.${k}.body`]),
+  "story.stamps.debut",
   ...["1", "2", "3"].map((k) => `cup.stage.${k}`),
   ...["open", "playing", "final"].map((k) => `cup.status.${k}`),
   ...["w", "d", "l", "wLong", "dLong", "lLong"].map((k) => `leagues.${k}`),

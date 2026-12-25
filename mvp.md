@@ -52,6 +52,26 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 25 December 2026: Homepage, roadmap and How it works follow the Arena switches (Platform Updates "Pages in step with releases")
+- [x] The three pages ask `fantasy_open_sports()` which Arena sports members can play. Until the owner opens the Arena it is a dated item under "Coming next" (Monday 28 December, as on `/fantasy-arena`). Once it is open it leads "New on Puntr" and joins the toolkit on How it works, naming only the sports that are open. If it is not open after that day it goes to "Later". No release is needed on the day.
+
+### 25 December 2026: Fantasy Arena pilot, database (Platform Updates "Fantasy Arena pilot: episode 1 and friendly Face-Off")
+
+- [x] Seasons, episodes, choices, saved progress and unlocks for Story Mode; matches, calls, entries and quick lines for Face-Off. Same early-access list and 18+, standing and break checks as the rest of the Arena. Both switches start off.
+- [x] A full episode costs 5 credits, once. A Face-Off's first three entries are free, then 1 credit; the entry goes back where it came from (balance or Pro allowance) when nobody accepts in 24 hours. Nothing can be won.
+- [x] Story text, art and voices live only in the private database and storage. This repository is public: never add scripts, scene text or spoilers here.
+- [x] Radebe wears 14 (migration `20261225221000_radebe_shirt_14.sql`), so two players no longer share 10.
+- [x] Story Mode screens: season page, free or full choice, the episode player (opening, dressing room, team sheet, match, tunnel, last scene), squad and stat raises, on-a-break page. They show only while the switch is on. The player draws its own scenes, so it works before any artwork is loaded. Every episode goes through a checker (`src/lib/arena-story/pack.ts`) before it is loaded.
+- [x] Face-Off screens: challenge a Mini-League mate, anyone by username or by link, or practise free; six moments with both calls shown together; result, rivalry and rematch; Tunnel Talk with ready-made lines only. The cost of an entry is on the button before it is taken, and it is shown when it comes back.
+- [x] Comic book of a finished full episode, with the member's own score and five in it, to read or save as a PDF. It is drawn on their device. Members can also share a picture of their result.
+- [x] Admin > Fantasy Arena: one switch each for Story Mode and Face-Off, both off, and how many members started, finished and came back.
+- [x] Admin > Fantasy Arena manages all of it (migration `20261225235000_arena_story_studio.sql`): seasons and squads; episodes with a script and choices editor, voices, comic pages and a play-it-here preview; open, close, schedule and go back a version; prices and free entries; give a payment back, cancel a Face-Off, give a member the full version or start their season over. Every change is in the admin log and nothing here turns the pilot on.
+- [ ] Before the switches go on: load episode 1 (script, art, voices), counsel's answers in Admin > Legal, a play-through by two people on phones.
+
+### 25 December 2026: Duels respect a responsible-play break (Platform Updates "Fantasy Arena pilot: episode 1 and friendly Face-Off")
+- [x] `create_duel`, `accept_duel` and `duel_check_stake` now refuse a member who is on a break or self-excluded, and an open challenge can't be accepted once its challenger has started a break. Cancelling and declining still work. Confirmed with a database test before and after (migration `20261225220000_duels_respect_breaks.sql`). No member was on a break when this was written, so nobody was affected.
+- [ ] The same check is missing in `transfer_puntpoints` and `take_credits` (sending points, spending credits). Found by reading the live functions, not tested; the owner decides whether to close it the same way.
+
 ### 25 December 2026: Fantasy Arena public page for three sports (Platform Updates "Fantasy Arena: public page for three sports")
 - [x] `/fantasy-arena` shows football, rugby and basketball (owner, 25 Dec: "Put it live with all three sports"): a panel for each with its daily time, then its six clubs, six players and how a round works. It reads which sports members can play from `fantasy_open_sports()` (`20261226001000_fantasy_open_sports.sql`). A closed sport says it opens on Monday 28 December, and "Opening soon" after that day.
 - [x] Player tiles on My five and the sport home show the whole portrait. They were zoomed in and cut off the tops of heads.
@@ -1339,6 +1359,12 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] `supabase/tests/direct_messages.sql` rehearses the whole feature with invented members and rolls back; passes on a local database, not yet run on the hosted one.
 - [ ] Live check with two accounts the owner holds: `docs/messages-live-test.md`.
 
+## 25 December 2026: Dundee read as Dundee United (Platform Updates "Fixtures: Dundee no longer read as Dundee United")
+
+- [x] Owner said "Correct the match" and "Correct it" on 25 Dec 2026. Corrected in place, checked against spfl.co.uk and logged in `admin_audit_log`: Dundee v St Mirren (26 Dec, 17:00 SAST) and Rangers v Dundee (30 Dec, 21:45 SAST). No member picks were on either. Five AI picks and one duel between AI profiles stay on the first; both were priced again.
+- [x] Cause: `resolveTeam` (`src/lib/pfie/teams.ts`) took "Dundee" as a short form of "Dundee United" when Dundee was not yet in the fixture list. `OTHER_CLUB_WORDS` now lists clubs whose full name sits inside another club's, with the word that marks the other club. Tests in `teams.test.ts`.
+- [x] Owner said "Yes, fix it" on 25 Dec 2026 at 23:45 SAST: the same guard for Club Brugge, which could be read as Cercle Brugge (the cause of the Belgian correction of 24 December).
+
 ## 25 December 2026: Festive League announcement (Platform Updates "Festive League announcement: article, email and new pictures")
 
 - [x] Owner chose "Both now" on 25 Dec 2026 at 20:53 SAST: publish the Newsroom article `festive-league-and-january-giveaway` and send the email "Festive League and January giveaway" to members who agreed to marketing email.
@@ -1374,5 +1400,6 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] "Your guide to Puntr" checked line by line against the live site and rewritten, with a "What's new in December" and a "Still to come" section. The owner approved the text and asked for Messages and the PUNT AI duel preview to be in it.
 - [x] 13 pictures in the new look: `public/newsroom/guide-to-puntr-2.png` and `public/newsroom/sections/guide-*.png`.
 - [x] New 58-second tour video without sound (`public/newsroom/puntr-guide-tour.mp4`), also shown on How it works (`src/lib/puntr-guide.ts`).
-- [ ] `20261225235900` updates the live article in place. Apply it once this is deployed and Messages is live.
+- [x] `20261225235900` updated the live article in place, 25 Dec 2026 at 23:34 SAST.
+- [ ] Monday 28 December 2026 at 12:00 (owner: "YES"): the job `guide-arena-opens` (`20261226003000_guide_arena_opens.sql`) says Fantasy Arena is open once it is, names only the sports that are open, looks again every 5 minutes until 18:00, then removes itself. To put the old text back: `select private.guide_set_arena('{}');`.
 - [ ] January: drop or replace the two December sections.
