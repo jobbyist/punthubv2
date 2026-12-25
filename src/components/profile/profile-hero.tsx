@@ -1,3 +1,4 @@
+import { MessageMemberButton } from "@/components/messages/message-member-button";
 import { Share2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -68,6 +69,11 @@ export function ProfileHero(props: ProfileHeroProps) {
           </p>
           <ProfileBadgeSlot className="mt-3" />
           <FollowControls profileId={props.profileId} username={props.username} className="mt-4" />
+          {!props.isAi && (
+            <div className="mt-3 flex flex-wrap gap-2">
+              <MessageMemberButton profileId={props.profileId} username={props.username} />
+            </div>
+          )}
         </div>
       </section>
       {props.stats && (

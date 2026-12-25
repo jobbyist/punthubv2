@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { HeartHandshake, Medal, Swords } from "lucide-react";
+import { HeartHandshake, Medal, MessageCircle, Swords } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -114,4 +114,7 @@ export const BetslipBuilderLogo = (p: { onInk?: boolean; className?: string }) =
 );
 export const BetslipConverterLogo = (p: { onInk?: boolean; className?: string }) => (
   <FeatureLogo Icon={BetslipConverterMark} lead="Betslip " accent="Converter" {...p} />
+);
+export const MessagesLogo = (p: { onInk?: boolean; className?: string }) => (
+  <FeatureLogo Icon={MessageCircle} lead="Puntr " accent="Messages" {...p} />
 );
