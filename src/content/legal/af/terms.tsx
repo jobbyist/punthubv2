@@ -652,20 +652,19 @@ export function TermsAf() {
               &apos;n Algoritmiese lesing en &apos;n kort modelontleding vir komende
               sokkerwedstryde. Puntr bereken dit uit aangetekende uitslae met &apos;n vaste metode,
               nie KI nie. Die telling wys hoe sterk die uitslae in een rigting wys, nie die kans om
-              reg te wees nie. Dit is nie weddenskapwenke of advies nie. [attorney review] [attorney
-              review] PuntPicks is &apos;n PUNT AI-kenmerk wat &apos;n sokkerkeuse opstel vir
-              wedstryde wat jy kies (of Vandag se top 5, of lukrake komende wedstryde) uit
-              aangetekende uitslae en, vir Diep-konsepte, aangehaalde navorsing. Die prys per
-              wedstryd word gewys voordat jy dit laat loop, en jy betaal net wanneer jou konsepte
-              afgelewer is, nooit vir &apos;n mislukte lopie nie. Vir Puntr Pro-lede word
-              maandelikse krediete eerste gebruik. &apos;n Konsep is nie &apos;n keuse nie: niks
-              word geplaas tensy jy dit hersien, en dit teen die prys wat gewys word, sluit nie, en
-              &apos;n gesluite keuse volg dieselfde reëls, afskopafsnypunt en permanente
-              keuselogboek as enige ander keuse. Gesluite keuses dra &apos;n klein
-              &quot;PuntPicks&quot;-etiket, tel op die ranglyste soos ander keuses, en is nie
-              wedwenke of advies nie. Puntr plaas nooit weddenskappe nie. PuntPicks is tydens
-              &apos;n breek of selfuitsluiting gesluit en is vir lede wat bevestig het hulle is 18
-              of ouer. [attorney review]
+              reg te wees nie. Dit is nie weddenskapwenke of advies nie. [attorney review] PuntPicks
+              is &apos;n PUNT AI-kenmerk wat &apos;n sokkerkeuse opstel vir wedstryde wat jy kies
+              (of Vandag se top 5, of lukrake komende wedstryde) uit aangetekende uitslae en, vir
+              Diep-konsepte, aangehaalde navorsing. Die prys per wedstryd word gewys voordat jy dit
+              laat loop, en jy betaal net wanneer jou konsepte afgelewer is, nooit vir &apos;n
+              mislukte lopie nie. Vir Puntr Pro-lede word maandelikse krediete eerste gebruik.
+              &apos;n Konsep is nie &apos;n keuse nie: niks word geplaas tensy jy dit hersien, en
+              dit teen die prys wat gewys word, sluit nie, en &apos;n gesluite keuse volg dieselfde
+              reëls, afskopafsnypunt en permanente keuselogboek as enige ander keuse. Gesluite
+              keuses dra &apos;n klein &quot;PuntPicks&quot;-etiket, tel op die ranglyste soos ander
+              keuses, en is nie wedwenke of advies nie. Puntr plaas nooit weddenskappe nie.
+              PuntPicks is tydens &apos;n breek of selfuitsluiting gesluit en is vir lede wat
+              bevestig het hulle is 18 of ouer. [attorney review]
             </p>
           </section>
 
