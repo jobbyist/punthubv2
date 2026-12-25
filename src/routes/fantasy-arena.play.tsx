@@ -42,10 +42,11 @@ export const Route = createFileRoute("/fantasy-arena/play")({
   component: ArenaFrame,
 });
 
-/** Mini-Leagues and the cup are played with a football five, and Story Mode is a football story. */
+/** Mini-Leagues and the cup are played with a football five; Story Mode and Face-Off are football too. */
 const TABS = [
   { key: "home", to: "/fantasy-arena/play" },
   { key: "story", to: "/fantasy-arena/play/story" },
+  { key: "faceoff", to: "/fantasy-arena/play/face-off" },
   { key: "squad", to: "/fantasy-arena/play/squad" },
   { key: "table", to: "/fantasy-arena/play/table" },
   { key: "leagues", to: "/fantasy-arena/play/leagues", football: true },
@@ -76,16 +77,16 @@ function ArenaFrame() {
   if (access === "open" && !sports.includes(sport))
     return <Navigate to="/fantasy-arena/play" search={sportSearch("soccer")} replace />;
   const football = sport === "soccer";
-  // Story shows only while it is on. "How to play" then moves to a link on football's first tab.
+  // Story and Face-Off show only while they are on. "How to play" then moves to a link on football's first tab.
   const tabList = TABS.filter((tab) =>
-    tab.key === "story"
-      ? football && pilot.story
+    tab.key === "story" || tab.key === "faceoff"
+      ? football && pilot[tab.key]
       : tab.key === "how"
-        ? !football || !pilot.story
+        ? !football || (!pilot.story && !pilot.faceoff)
         : football || !("football" in tab),
   );
   // An episode or a match fills the screen: no tabs to hit by accident.
-  const playing = /\/story\/run\//.test(pathname);
+  const playing = /\/(story\/run|face-off)\/./.test(pathname);
   return (
     <main className="stage arena min-h-[80vh]">
       <div className="mx-auto max-w-[1080px] space-y-5 px-4 pb-10 pt-5 sm:px-6 lg:pt-8">

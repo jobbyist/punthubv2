@@ -59,7 +59,8 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [x] Story text, art and voices live only in the private database and storage. This repository is public: never add scripts, scene text or spoilers here.
 - [x] Radebe wears 14 (migration `20261225221000_radebe_shirt_14.sql`), so two players no longer share 10.
 - [x] Story Mode screens: season page, free or full choice, the episode player (opening, dressing room, team sheet, match, tunnel, last scene), squad and stat raises, on-a-break page. They show only while the switch is on. The player draws its own scenes, so it works before any artwork is loaded. Every episode goes through a checker (`src/lib/arena-story/pack.ts`) before it is loaded.
-- [ ] Face-Off screens, comic, Admin switch. Not built yet.
+- [x] Face-Off screens: challenge a Mini-League mate, anyone by username or by link, or practise free; six moments with both calls shown together; result, rivalry and rematch; Tunnel Talk with ready-made lines only. The cost of an entry is on the button before it is taken, and it is shown when it comes back.
+- [ ] Comic, Admin switch. Not built yet.
 
 ### 25 December 2026: Duels respect a responsible-play break (Platform Updates "Fantasy Arena pilot: episode 1 and friendly Face-Off")
 - [x] `create_duel`, `accept_duel` and `duel_check_stake` now refuse a member who is on a break or self-excluded, and an open challenge can't be accepted once its challenger has started a break. Cancelling and declining still work. Confirmed with a database test before and after (migration `20261225220000_duels_respect_breaks.sql`). No member was on a break when this was written, so nobody was affected.
