@@ -79,6 +79,7 @@ describe("mini-leagues", () => {
     expect(leagueErrorKey("league_full")).toBe("full");
     expect(leagueErrorKey("Only the captain can do that")).toBe("captain");
     expect(leagueErrorKey("public_league")).toBe("publicLeague");
+    expect(leagueErrorKey("festive_closed")).toBe("festiveClosed");
     expect(leagueErrorKey("league_not_found")).toBe("gone");
     expect(leagueErrorKey("AI profiles cannot join private leagues")).toBe("ai");
     expect(leagueErrorKey("Your account is on a break")).toBe("break");
