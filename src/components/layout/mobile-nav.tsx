@@ -169,7 +169,7 @@ export function MobileNav() {
         >
           <nav
             aria-label={t("mobile.primary")}
-            className="puntr-dock stage rounded-[1.75rem] p-1.5 max-[389px]:p-1 ring-1 ring-pitch-line shadow-[0_16px_40px_rgb(0_0_0/0.28)]"
+            className="puntr-dock stage rounded-[1.75rem] p-1.5 max-[389px]:p-1 max-[339px]:tracking-tighter ring-1 ring-pitch-line shadow-[0_16px_40px_rgb(0_0_0/0.28)]"
           >
             <ul className="flex items-center [&>li]:min-w-10 [&>li]:flex-auto">
               <li>
@@ -192,7 +192,7 @@ export function MobileNav() {
                 <Link
                   to="/discover"
                   hash="quick-picks"
-                  className="flex size-16 flex-col items-center justify-center rounded-[1.375rem] max-[389px]:w-13 bg-volt text-xs font-extrabold text-volt-ink transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="flex size-16 flex-col items-center justify-center rounded-[1.375rem] max-[389px]:w-13 max-[339px]:w-12 bg-volt text-xs font-extrabold text-volt-ink transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <Plus className="size-6" strokeWidth={3} aria-hidden />
                   {t("mobile.dock.pick")}
