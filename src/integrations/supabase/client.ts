@@ -49,6 +49,7 @@ function rpc(name: string, args: Record<string, unknown>): unknown {
     const p = leagues.find((x) => x.invite_code === args["p_code"]);
     return p ? [{ name: p.name, captain: "you", members: p.league_members[0]?.count, origin: "puntr", expected: null, moved: false }] : [];
   }
+  if (/^my_(giveaway_win|referral_offer)$|fantasy_my_access|captain_progress/.test(name)) return null;
   if (/^is_|_allowed$|_open$/.test(name)) return true;
   if (/balance|count|sync_my_points/.test(name)) return 0;
   return [];
