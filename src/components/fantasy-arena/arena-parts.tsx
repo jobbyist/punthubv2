@@ -24,7 +24,7 @@ export function Crest({ club, className }: { club: ArenaClub | undefined; classN
   );
 }
 
-/** The owner's portrait where there is one; everyone else gets their club shirt and number. */
+/** The player's portrait; a player without one gets their club shirt and number. */
 export function PlayerFace({ player, club }: { player: ArenaPlayer; club: ArenaClub | undefined }) {
   if (player.portrait)
     return (
@@ -33,6 +33,8 @@ export function PlayerFace({ player, club }: { player: ArenaPlayer; club: ArenaC
         alt=""
         width={220}
         height={270}
+        loading="lazy"
+        decoding="async"
         className="size-full origin-bottom scale-[1.16] object-cover object-bottom"
       />
     );

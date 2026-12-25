@@ -35,9 +35,10 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 24 December 2026 (versions 2026-12-24-punt-ai-140,
-            2026-12-24-puntr-odds and 2026-12-24-fantasy-arena). Draft pending attorney review for
-            provisions outside this market-data disclosure.
+            <strong>Last Updated:</strong> 25 December 2026 (versions
+            2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140, 2026-12-24-puntr-odds and
+            2026-12-24-fantasy-arena). Draft pending attorney review for provisions outside this
+            market-data disclosure.
           </p>
 
           <Separator className="my-6" />
@@ -178,13 +179,17 @@ function Terms() {
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               <strong>Fantasy Arena (early access from 24 December 2026):</strong> a free game with
-              invented clubs and players, open for now to people we invite. There is no entry fee,
-              stake, cash or prize, and nothing you pay for on Puntr gives an advantage. Matches are
-              simulated by Puntr&apos;s own software and are not real events. The budget is a game
-              number, not money. Arena Points only rank squads inside Fantasy Arena: they are not
-              PuntPoints, have no cash value and cannot be exchanged. Places may be filled by squads
-              the game runs itself, always marked &quot;Arena squad&quot;. While we test it we may
-              change the rules, correct or reset results, or close it [attorney review].
+              invented clubs and players, open for now to Founding Members, brand ambassadors, Puntr
+              Pro members and people we invite. Early entry may end or change, and is not part of
+              what Puntr Pro sells. There is no entry fee, stake, cash or prize, and nothing you pay
+              for on Puntr gives an advantage. Matches are simulated by Puntr&apos;s own software
+              and are not real events. The budget is a game number, not money. Arena Points only
+              rank squads inside Fantasy Arena: they are not PuntPoints, have no cash value and
+              cannot be exchanged. Places may be filled by squads the game runs itself, always
+              marked &quot;Arena squad&quot;. While we test it we may change the rules, pause it,
+              correct or reset results, or close it. When we correct a result, players see what
+              changed and why. You can report a finished round you played in for seven days
+              [attorney review].
             </p>
           </section>
 

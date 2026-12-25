@@ -39,6 +39,13 @@ export type ArenaEventType =
   | "own_goal"
   | "off";
 
+/** What one event is worth to a player in that position. */
+export function eventPoints(type: ArenaEventType, position: ArenaPosition): number {
+  if (type === "off") return 0;
+  if (type === "goal" || type === "clean_sheet") return SCORING[type][position];
+  return SCORING[type];
+}
+
 /** Events shown in the match feed. The others only move points. */
 export const FEED_EVENTS: readonly ArenaEventType[] = [
   "goal",

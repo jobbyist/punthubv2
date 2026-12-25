@@ -77,7 +77,10 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [x] Part 4: 12 badges from the owner's sheet (11 can be earned now).
 - [x] Follow-up: nobody can join after kick-off (`20261224050000_fantasy_arena_kickoff_clock.sql`, applied), an error instead of a round without scores if the match engine fails, and a scoring table that fits small phones.
 - [ ] First run of the match engine on the live site with a signed-in admin.
-- [ ] Later: rugby and basketball, admin tools for corrections, portraits for the other 60 players.
+- [x] 25 Dec (owner decisions): early access for all Founding Members, brand ambassadors and Puntr Pro members, each with a switch; one daily round stays; no licence needed; PR #827 closed.
+- [x] 25 Dec: admin controls in Admin > Fantasy Arena: pause and start football, check and correct results with a reason players see, answer reports, test sprint and cup, rules. Migration `20261225200000_fantasy_arena_admin_controls.sql`.
+- [x] 25 Dec: portraits for all 66 players (60 new, drawn in the style of the owner's six).
+- [ ] Rugby and basketball: designs with the owner for approval. Nothing is built until he approves.
 - [ ] Opens to everyone only after 250 weekly active predictors (owner, 23 Dec 2026). No announcement until then.
 
 ### 23 December 2026: Product redesign, designs waiting for approval (Platform Updates "Designs for approval" tasks)
