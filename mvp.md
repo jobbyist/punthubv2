@@ -52,6 +52,10 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 25 December 2026: Fantasy Arena public page for three sports (Platform Updates "Fantasy Arena: public page for three sports")
+- [ ] `/fantasy-arena` shows every sport that is open to members: a panel for each sport with its daily time, then its six clubs, six players and how a round works. It reads the open sports from `fantasy_open_sports()` (`20261226001000_fantasy_open_sports.sql`), so rugby and basketball appear when the owner opens them to members and leave when they are switched off. While only football is open the page is unchanged. Waits for the owner.
+- [ ] Player tiles on My five and the sport home show the whole portrait. They were zoomed in and cut off the tops of heads.
+
 ### 25 December 2026: Homepage marquee shows open leagues only (Platform Updates "Homepage marquee: open leagues and next match")
 - [x] The signed-in homepage marquee lists every covered league with a match open for picks in the next 14 days (it was five fixed leagues and 7 days), and hides the rest. A match leaves the marquee when its picks close at kick-off or once the member has locked any pick on it (single, stacked or from a slip), and the league moves to its next match without a reload. Rules in `src/lib/matchday-marquee.ts`.
 

@@ -14,6 +14,22 @@ export async function arenaRpc<T>(fn: string, args?: Record<string, unknown>): P
 
 const ONLY_FOOTBALL: readonly ArenaSport[] = ["soccer"];
 
+/**
+ * The sports open to every member, for the public page. It never names a sport that is off or still with admins, and a
+ * slow or failed answer leaves football.
+ */
+export async function openArenaSports(): Promise<readonly ArenaSport[]> {
+  try {
+    const open = await Promise.race([
+      arenaRpc<string[] | null>("fantasy_open_sports"),
+      new Promise<null>((done) => setTimeout(() => done(null), 2500)),
+    ]);
+    return ARENA_SPORTS.filter((s) => s === "soccer" || open?.includes(s));
+  } catch {
+    return ONLY_FOOTBALL;
+  }
+}
+
 /** Contests an admin can switch off. The database refuses new entries too. */
 export interface ArenaContests {
   sprints: boolean;

@@ -2,7 +2,12 @@
   "meta": {
     "title": "Fantasy Arena: bou jou vyf | Puntr",
     "description": "Ses uitgedinkte Suid-Afrikaanse klubs, een vyfmanspan wat jy self bou, en maats om te klop. Gratis om te speel. Vra dat ons jou laat weet wanneer Fantasy Arena oopmaak.",
-    "play": "Speel Fantasy Arena | Puntr"
+    "play": "Speel Fantasy Arena | Puntr",
+    "sports": {
+      "rugby": "Sokker en rugby in Fantasy Arena: uitgedinkte Suid-Afrikaanse klubs, 'n vyfmanspan wat jy self bou, en elke dag 'n ronde. Gratis om te speel. Net 18+.",
+      "basketball": "Sokker en basketbal in Fantasy Arena: uitgedinkte Suid-Afrikaanse klubs, 'n vyfmanspan wat jy self bou, en elke dag 'n ronde. Gratis om te speel. Net 18+.",
+      "all": "Sokker, rugby en basketbal in Fantasy Arena: uitgedinkte Suid-Afrikaanse klubs, 'n vyfmanspan wat jy self bou, en elke dag 'n ronde. Gratis om te speel. Net 18+."
+    }
   },
   "invented": "Alle klubs en spelers is uitgedink. Gratis om te speel.",
   "landing": {
@@ -24,11 +29,14 @@
     "steps": {
       "build": {
         "title": "Bou jou vyf",
-        "body": "Een doelwagter, vier veldspelers. Elke speler is vir die Arena uitgedink."
+        "body": "Een doelwagter, vier veldspelers. Elke speler is vir die Arena uitgedink.",
+        "rugby": "Twee voorspelers, twee agterspelers en een van enige kant. Elke speler is vir die Arena uitgedink.",
+        "basketball": "Twee wagte, twee voorspelers en 'n senter. Elke speler is vir die Arena uitgedink."
       },
       "captain": {
         "title": "Kies jou kaptein",
-        "body": "Jou kaptein tel dubbel. Verander van plan tot die afskop."
+        "body": "Jou kaptein tel dubbel. Verander van plan tot die afskop.",
+        "basketball": "Jou kaptein tel dubbel. Verander van plan tot die wedstryd begin."
       },
       "watch": {
         "title": "Kyk hoe dit afspeel",
@@ -38,7 +46,23 @@
     "join": "Sluit gratis aan en speel",
     "joinNote": "Gratis om te speel. Net 18+.",
     "refused": "Jy kan nie nou in die Arena speel nie.",
-    "ask": "Vra ons hoekom"
+    "ask": "Vra ons hoekom",
+    "leads": {
+      "rugby": "Sokker en rugby in een Arena. Uitgedinkte Suid-Afrikaanse klubs, spanne wat jy self bou, en maats om te klop.",
+      "basketball": "Sokker en basketbal in een Arena. Uitgedinkte Suid-Afrikaanse klubs, spanne wat jy self bou, en maats om te klop.",
+      "all": "Sokker, rugby en basketbal in een Arena. Uitgedinkte Suid-Afrikaanse klubs, spanne wat jy self bou, en maats om te klop."
+    },
+    "sports": {
+      "three": "Drie sportsoorte, een Arena",
+      "two": "Twee sportsoorte, een Arena",
+      "lead": "Kies 'n sport om sy klubs te ontmoet. Elke sport het sy eie vyf en sy eie tabel.",
+      "daily": "Daagliks {{time}}",
+      "dailyInline": "elke dag om {{time}}",
+      "cup": "Sokker se uitklopbeker. Agt spanne, drie rondes, een beker.",
+      "sprints": "Een vinnige ronde, in elke sport. Bou, speel en kyk wie het vanaand gewen.",
+      "triple": "Speel 'n ronde in al drie sportsoorte en die Triple Threat-kenteken is joune."
+    },
+    "contestsAll": "Drie maniere om alles te wen"
   },
   "early": "Vroeë toegang",
   "feedback": "Sê vir ons wat jy dink",
