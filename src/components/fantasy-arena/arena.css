@@ -86,3 +86,27 @@
     animation: none;
   }
 }
+/* Trading cards float over their own shadow. */
+@keyframes arena-card-float {
+  50% {
+    transform: translateY(-3.2%) rotate(0.6deg);
+  }
+}
+@keyframes arena-card-shadow {
+  50% {
+    transform: scaleX(0.8);
+    opacity: 0.55;
+  }
+}
+.arena-card-float {
+  animation: arena-card-float 5.2s ease-in-out infinite;
+}
+.arena-card-shadow {
+  animation: arena-card-shadow 5.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .arena-card-float,
+  .arena-card-shadow {
+    animation: none;
+  }
+}

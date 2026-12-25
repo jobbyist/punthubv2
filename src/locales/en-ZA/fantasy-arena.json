@@ -69,7 +69,8 @@
     "cup": "Cup",
     "badges": "Badges",
     "story": "Story",
-    "faceoff": "Face-Off"
+    "faceoff": "Face-Off",
+    "cards": "Cards"
   },
   "captain": {
     "short": "C",
@@ -144,7 +145,13 @@
     "faceoff_bad_call": "That did not work. Try again.",
     "faceoff_too_late": "That moment has passed.",
     "faceoff_talk_closed": "Tunnel Talk is closed for this match.",
-    "faceoff_talk_slow": "Give it a minute before the next line."
+    "faceoff_talk_slow": "Give it a minute before the next line.",
+    "cards_closed": "Cards are not open right now.",
+    "card_not_found": "We could not find that card.",
+    "card_owned": "You already have this card.",
+    "card_gone": "Every copy of this card is taken.",
+    "card_not_enough_points": "You need more points from this sport for that card.",
+    "card_price_changed": "The price of this card has changed. Look again before you unlock it."
   },
   "problem": {
     "size": "Pick five players: one keeper and four outfield.",
@@ -942,5 +949,66 @@
       "respect": "Respect"
     }
   },
-  "inventedPilot": "All clubs, players and stories are invented."
+  "inventedPilot": "All clubs, players and stories are invented.",
+  "cards": {
+    "title": "Cards",
+    "closed": "Cards are not open yet. Your Arena Points are safe and keep counting.",
+    "lead": {
+      "soccer": "Points from football rounds unlock football cards.",
+      "rugby": "Points from rugby rounds unlock rugby cards.",
+      "basketball": "Points from basketball rounds unlock basketball cards."
+    },
+    "toSpend": "points to spend",
+    "points": "Arena Points",
+    "held": "You hold {{count}} of {{total}}",
+    "kind": {
+      "soccer": "Rare football card",
+      "rugby": "Rare rugby card",
+      "basketball": "Rare basketball card"
+    },
+    "made": "{{count}} made",
+    "of": "{{number}} of {{edition}}",
+    "back": {
+      "one": "{{boost}}% more points when {{player}}",
+      "two": "plays in your five. 18+"
+    },
+    "heldBy": "Held by {{name}}",
+    "aria": "{{player}}, a rare card in a clear holder. Use the left and right arrow keys to turn it.",
+    "showFront": "Front",
+    "showBack": "Back",
+    "boostTitle": "{{boost}}% more points for you",
+    "boostBody": "When {{player}} is in your five in a daily round. One card counts per five. Sprints, the cup and Face-Off are the same for everyone.",
+    "price": "{{points}} Arena Points",
+    "left_one": "{{count}} of {{edition}} left",
+    "left_other": "{{count}} of {{edition}} left",
+    "since": "Yours since {{date}}",
+    "short": {
+      "soccer": "{{points}} more points from football rounds and it's yours.",
+      "rugby": "{{points}} more points from rugby rounds and it's yours.",
+      "basketball": "{{points}} more points from basketball rounds and it's yours."
+    },
+    "sure": "This uses {{points}} Arena Points and leaves you {{after}} to spend. Your place on the table stays the same.",
+    "unlock": "Unlock for {{points}}",
+    "unlocking": "Unlocking...",
+    "yes": "Yes, unlock it",
+    "notNow": "Not now",
+    "unlocked": "{{player}} is yours: number {{number}} of {{of}}.",
+    "yours": "Yours, number {{number}}",
+    "allTaken": "All taken",
+    "progress": "{{now}} of {{target}}",
+    "comingTitle": "New cards are on the way",
+    "comingBody": "Keep playing: the points you score now will count.",
+    "rule": "Unlocking a card never lowers your place on the table. Cards have no cash value.",
+    "soon": "Buying and selling cards is coming soon.",
+    "note": "Earned by playing Fantasy Arena. Cards have no cash value.",
+    "count_one": "{{count}} card",
+    "count_other": "{{count}} cards",
+    "none": "No cards yet.",
+    "noneMine": "No cards yet. Play daily rounds and use your points to unlock your first one.",
+    "see": "See all cards",
+    "wallet": "Your Arena cards",
+    "profile": "Arena cards",
+    "bonus": "+{{points}} from your card",
+    "bonusRow": "Card boost"
+  }
 }

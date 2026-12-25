@@ -94,6 +94,11 @@ function RoundPage() {
             <span className="text-[13px] text-muted-foreground">
               {t(round.status === "final" ? "round.yourPoints" : "round.pointsSoFar")}
             </span>
+            {Boolean(mine.bonus) && (
+              <span className="mt-1.5 block text-[13px] font-semibold text-primary">
+                {t("cards.bonus", { points: mine.bonus })}
+              </span>
+            )}
           </p>
         )}
       </header>
@@ -212,6 +217,14 @@ function RoundPage() {
                               </span>
                             </li>
                           ))}
+                          {Boolean(r.bonus) && (
+                            <li className="flex justify-between gap-3 text-primary">
+                              <span>
+                                {t("cards.bonusRow")}, {look.players.get(r.card ?? "")?.name}
+                              </span>
+                              <span className="font-bold tnum">+{r.bonus}</span>
+                            </li>
+                          )}
                         </ul>
                       )}
                     </li>

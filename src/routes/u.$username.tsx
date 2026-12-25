@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { TipsterAnalytics } from "@/components/tipster-analytics";
 import { fetchProBadge } from "@/lib/tipster-analytics";
 
+import { ProfileCards } from "@/components/fantasy-arena/cards/card-shelf";
 import { ProfileHero } from "@/components/profile/profile-hero";
 import { ProfileNav } from "@/components/profile/profile-nav";
 import { ProfileStats } from "@/components/profile/profile-stats";
@@ -108,6 +109,7 @@ function PublicProfile() {
           <ProfileStats stats={stats} />
         </div>
       )}
+      <ProfileCards username={profile.username} isSelf={!!me && me.id === profile.id} />
       {userId && <TipsterAnalytics tipsterId={userId} />}
       <TipsterSupportCard username={profile.username} isSelf={!!me && me.id === profile.id} />
       {me && me.id === profile.id && <TipsterUnlockProgress compact className="mt-6" />}
