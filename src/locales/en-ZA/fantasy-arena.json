@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Fantasy Arena: build your five | Puntr",
-    "description": "Six made-up South African clubs, one five-a-side squad you build yourself, and mates to beat. Free to play. Ask to be told when Fantasy Arena opens.",
+    "description": "Football, rugby and basketball in Fantasy Arena: made-up South African clubs, a five you build yourself, and a round every day. Free to play. 18+ only.",
     "play": "Play Fantasy Arena | Puntr"
   },
   "invented": "All clubs and players are invented. Free to play.",
@@ -11,24 +11,27 @@
       "rules": "Your rules.",
       "city": "Your city."
     },
-    "lead": "Six made-up South African clubs, one squad you build yourself, and mates to beat.",
+    "lead": "Football, rugby and basketball in one Arena. Made-up South African clubs, squads you build yourself, and mates to beat.",
     "notify": "Tell me when it opens",
     "notified": "We'll tell you when it opens",
     "free": "Free to play. Members get in first.",
     "clubs": "Pick a city to back",
     "players": "Then sign the players",
     "how": "How a round works",
-    "contests": "Two ways to take it all",
-    "cup": "Win or go home. Eight squads, three rounds, one cup.",
-    "sprints": "One quick round. Build, play and see who won tonight.",
+    "contests": "Three ways to take it all",
+    "cup": "Football's knockout. Eight squads, three rounds, one cup.",
+    "sprints": "One quick round, in every sport. Build, play and see who won tonight.",
     "steps": {
       "build": {
         "title": "Build your five",
-        "body": "One keeper, four outfield. Every player is invented for the Arena."
+        "body": "One keeper, four outfield. Every player is invented for the Arena.",
+        "rugby": "Two forwards, two backs and one of either. Every player is invented for the Arena.",
+        "basketball": "Two guards, two forwards and a centre. Every player is invented for the Arena."
       },
       "captain": {
         "title": "Set your captain",
-        "body": "Your captain counts double. Change your mind until kick-off."
+        "body": "Your captain counts double. Change your mind until kick-off.",
+        "basketball": "Your captain counts double. Change your mind until tip-off."
       },
       "watch": {
         "title": "Watch it play out",
@@ -38,7 +41,19 @@
     "join": "Join free and play",
     "joinNote": "Free to play. 18+ only.",
     "refused": "You can't play the Arena right now.",
-    "ask": "Ask us why"
+    "ask": "Ask us why",
+    "sports": {
+      "title": "Three sports, one Arena",
+      "every": "{{sport}}, every day at {{time}}",
+      "opensShort": "Opens 28 Dec",
+      "later": "Opening soon",
+      "opens": "{{sport}} opens on Monday 28 December",
+      "opensLater": "{{sport}} opens soon",
+      "lead": "Pick a sport to meet its clubs. Every sport has its own five and its own table.",
+      "daily": "Daily at {{time}}"
+    },
+    "opens": "Opens on Monday 28 December. Free to play, 18+ only.",
+    "triple": "Play a round in all three sports and the Triple Threat badge is yours."
   },
   "early": "Early access",
   "feedback": "Tell us what you think",
