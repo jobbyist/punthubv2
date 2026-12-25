@@ -67,6 +67,29 @@ export function RefundsAf() {
         </section>
 
         <section className="card-surface p-6">
+          <h2 className="text-xl">Krediete wat in Fantasy Arena gebruik word</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Die volle weergawe van &apos;n Story Mode-episode gebruik 5 krediete, een keer per
+            episode. Dit maak oop sodra jy bevestig, en daar is &apos;n gratis weergawe wat jy eers
+            kan probeer, so krediete wat daarop bestee is, word nie teruggegee omdat jy van plan
+            verander nie, behalwe waar die wet dit vereis. As dit nie vir jou werk nie, kontak
+            support@puntr.co.za; ons sal dit ondersoek en die krediete teruggee as ons dit nie kan
+            regmaak nie.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            &apos;n Face-Off-inskrywing gebruik 1 krediet sodra jou gratis inskrywings op is. Ons
+            gee dit terug as niemand die uitdaging binne 24 uur aanvaar nie, dit geweier word, of jy
+            dit kanselleer voordat dit aanvaar word; as nie een van die spelers &apos;n keuse maak
+            nie; as ons die wedstryd kanselleer; of as een van die spelers &apos;n breek begin,
+            verban word of hul rekening sluit voordat die wedstryd klaar is. Ons gee dit nie terug
+            omdat jy verloor of ophou speel het nie. &apos;n Inskrywing gaan terug na waar dit
+            vandaan gekom het: jou gratis inskrywings, die krediete in jou Beursie, of daardie maand
+            se krediete in Puntr Pro of die Jaarpas. Dit word nie in geld uitbetaal nie. Pryse is
+            dié toe hierdie geskryf is en word altyd gewys voordat jy bevestig. [attorney review]
+          </p>
+        </section>
+
+        <section className="card-surface p-6">
           <h2 className="text-xl">Betalingsverskaffer</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Puntr gebruik tans PayFast by Network om betalings te verwerk. PayFast ontvang

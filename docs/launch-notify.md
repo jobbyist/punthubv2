@@ -3,7 +3,7 @@
 ## Who is on the list
 `early_access` holds the people who asked for early access. Rows with `founding_reserved = true` hold a Founding number for the person who signs up with that email address (any letter case). The number is assigned in order when they finish setting up their profile (`profiles_assign_founding`). Everyone else can only take a number that is not held, and the public counter treats held spots as unavailable. The personal details for the first five were loaded straight into the database and are not in this repository.
 
-Data fixes at import: a leading `www.` was removed from one email address. `cleanEmail()` in `src/lib/launch.ts` does the same for future imports. One phone number (07083645780) is not a South African format, so the admin panel shows no WhatsApp or SMS link for it. Check it by hand.
+Data fixes at import: a leading `www.` was removed from one email address. `cleanEmail()` in `src/lib/launch.ts` does the same for future imports. One phone number is not a South African format, so the admin panel shows no WhatsApp or SMS link for it. Check it by hand.
 
 ## Emails (Resend, three waves)
 `/api/cron/launch-notify` runs every 10 minutes from 06:00 to 08:50 UTC (08:00 to 10:50 SAST) through pg_cron. It does nothing unless today is a wave date: the day Founding sign-ups open, +3 days, +7 days (`FOUNDING_OPEN_DATE`, default 2026-11-02, so 2, 5 and 9 November). The official platform launch is 1 December 2026 (`LAUNCH_DATE`, default 2026-12-01); it drives `/roadmap`, not the email waves.
