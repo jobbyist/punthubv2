@@ -4,8 +4,14 @@
     "description": "Private messages with members you share a Mini-League or Tipster Support with. Off until you switch it on."
   },
   "hero": {
-    "title": "Messages",
-    "lead": "Talk privately with Mini-League mates, and between Puntr Pro members and Tipster Support tipsters. It is off until you switch it on, and you can block or mute anyone."
+    "title": "Chat with your league mates",
+    "lead": "Private chats with your Mini-League mates, and between Puntr Pro members and tipsters. You choose who can message you.",
+    "example": "Example chat",
+    "chat": {
+      "one": "Two points behind you now",
+      "two": "Saturday decides it",
+      "three": "Bring it on"
+    }
   },
   "settingsLink": "Message settings",
   "signIn": "Sign in to read your messages.",
@@ -14,17 +20,19 @@
     "body": "We are getting direct messages ready. You will see them here once they are switched on."
   },
   "optIn": {
-    "title": "Switch messages on first",
-    "body": "Direct messages are off by default. Choose who may message you in your privacy settings.",
-    "cta": "Open privacy settings"
+    "title": "Who can message you?",
+    "body": "Nobody can message you until you switch this on. Choose who can.",
+    "cta": "Open message settings"
   },
   "list": {
-    "title": "Your conversations",
-    "empty": "No conversations yet. Open a Mini-League mate's profile, or a tipster's, and tap Message.",
+    "title": "Chats",
+    "empty": "No chats yet. To start one, open the profile of someone in your Mini-League, or a tipster's, and tap Message.",
     "you": "You",
     "unread": "New",
     "muted": "Muted",
-    "loading": "Loading your conversations"
+    "loading": "Loading your conversations",
+    "emptyCta": "Go to my Mini-Leagues",
+    "retry": "Try again"
   },
   "thread": {
     "back": "All messages",
@@ -34,13 +42,11 @@
     "send": "Send",
     "sending": "Sending",
     "charsLeft": "{{count}} characters left",
-    "rules": "No links, phone numbers, email addresses or betting offers. Messages are deleted after {{days}} days.",
-    "olderLoad": "Show earlier messages",
+    "rules": "No links, contact details or betting offers. Messages are deleted after {{days}} days.",
     "mute": "Mute alerts",
     "unmute": "Turn alerts back on",
     "hide": "Remove from my list",
     "block": "Block {{username}}",
-    "unblock": "Unblock",
     "menu": "Conversation options",
     "delete": "Delete my message",
     "report": "Report this message",
@@ -51,7 +57,7 @@
     "messageDeleted": "Message deleted.",
     "notFound": "We could not find that conversation.",
     "blockConfirmTitle": "Block {{username}}?",
-    "blockConfirmBody": "They will not be able to message you, and you will not see this conversation. You can unblock them in your privacy settings.",
+    "blockConfirmBody": "They can't message you and this chat disappears from your list. We don't tell them. You can unblock them in Account, Privacy and data.",
     "cancel": "Cancel",
     "confirmBlock": "Block",
     "readOnly": {
@@ -59,7 +65,12 @@
       "not_allowed": "Your account cannot send messages right now.",
       "my_setting_off": "Messages are switched off in your settings. Switch them on to reply.",
       "unavailable": "You can no longer message this member. You can still read what was sent."
-    }
+    },
+    "today": "Today",
+    "olderLoad": "Show earlier messages",
+    "optionsMine": "Your message",
+    "optionsTheirs": "Their message",
+    "with": "Chat with {{username}}"
   },
   "report": {
     "title": "Report this message",
@@ -86,11 +97,11 @@
   },
   "settings": {
     "title": "Direct messages",
-    "body": "Messages are off until you switch them on. Either side can switch off or block at any time, and nobody is told that you blocked them.",
-    "proTipster": "Puntr Pro members and Tipster Support tipsters",
-    "proTipsterNote": "Lets Pro members message tipsters, and tipsters message Pro members, when both of you switch this on.",
+    "body": "Off until you switch it on. You can only message each other when both of you have it on. You can block anyone, and we never tell them.",
+    "proTipster": "Pro members and tipsters",
+    "proTipsterNote": "Puntr Pro members and members with Tipster Support can message each other.",
     "league": "Members of my Mini-Leagues",
-    "leagueNote": "Lets members of the same Mini-League, private or public, message each other. Free to play, no entry fee and no money.",
+    "leagueNote": "Anyone in a league with you, private or public.",
     "saved": "Your message settings are saved.",
     "error": "We could not save that. Please try again.",
     "notAllowed": "Your account cannot switch messages on right now.",
@@ -119,5 +130,6 @@
     "dm_blocked_promo": "Messages cannot contain betting offers or promotions.",
     "dm_not_found": "We could not find that message.",
     "generic": "Something went wrong. Please try again."
-  }
+  },
+  "signInCta": "Sign in or join free"
 }

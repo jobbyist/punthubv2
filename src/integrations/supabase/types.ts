@@ -2973,9 +2973,10 @@ export type Database = {
           id: string
           message_id: string | null
           note: string | null
+          outcome: string | null
           reason: string
-          reported_id: string
-          reporter_id: string
+          reported_id: string | null
+          reporter_id: string | null
           resolved_at: string | null
           resolved_by: string | null
           snapshot: string
@@ -2986,9 +2987,10 @@ export type Database = {
           id?: string
           message_id?: string | null
           note?: string | null
+          outcome?: string | null
           reason: string
-          reported_id: string
-          reporter_id: string
+          reported_id: string | null
+          reporter_id: string | null
           resolved_at?: string | null
           resolved_by?: string | null
           snapshot: string
@@ -2998,9 +3000,10 @@ export type Database = {
           id?: string
           message_id?: string | null
           note?: string | null
+          outcome?: string | null
           reason?: string
-          reported_id?: string
-          reporter_id?: string
+          reported_id?: string | null
+          reporter_id?: string | null
           resolved_at?: string | null
           resolved_by?: string | null
           snapshot?: string
@@ -15674,6 +15677,34 @@ export type Database = {
       dm_set_settings: {
         Args: { p_league: boolean; p_pro_tipster: boolean }
         Returns: undefined
+      }
+      admin_dm_overview: { Args: never; Returns: Json }
+      admin_dm_reports: {
+        Args: { p_open?: boolean }
+        Returns: {
+          created_at: string
+          id: string
+          note: string | null
+          outcome: string | null
+          reason: string
+          reported_id: string | null
+          reported_paused_until: string | null
+          reported_username: string | null
+          reporter_username: string | null
+          reporters_30d: number
+          resolved_at: string | null
+          resolved_by_username: string | null
+          snapshot: string
+        }[]
+      }
+      admin_dm_resolve: {
+        Args: { p_days?: number; p_report: string }
+        Returns: undefined
+      }
+      admin_dm_set_enabled: { Args: { p_on: boolean }; Returns: boolean }
+      admin_dm_set_pause: {
+        Args: { p_days: number; p_user: string }
+        Returns: string
       }
       dm_status: { Args: Record<PropertyKey, never>; Returns: Json }
       dm_thread_info: {
