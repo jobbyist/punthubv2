@@ -36,11 +36,12 @@ function Terms() {
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
             <strong>Last Updated:</strong> 28 December 2026 (versions
-            2026-12-28-fantasy-arena-story, 2026-12-25-fantasy-arena-pilot,
-            2026-12-28-fantasy-arena-open, 2026-12-26-fantasy-arena-sports,
-            2026-12-25-delete-league, 2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140,
-            2026-12-24-puntr-odds and 2026-12-24-fantasy-arena). Draft pending attorney review for
-            provisions outside this market-data disclosure.
+            2026-12-28-fantasy-arena-credits, 2026-12-28-fantasy-arena-story,
+            2026-12-25-fantasy-arena-pilot, 2026-12-28-fantasy-arena-open,
+            2026-12-26-fantasy-arena-sports, 2026-12-25-delete-league,
+            2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140, 2026-12-24-puntr-odds and
+            2026-12-24-fantasy-arena). Draft pending attorney review for provisions outside this
+            market-data disclosure.
           </p>
 
           <Separator className="my-6" />
@@ -127,27 +128,28 @@ function Terms() {
                 secure PayFast payment link; payment must be completed within 48 hours or the
                 reservation expires and the place is released. The Annual Pass is confirmed only
                 after payment is received. An Annual Pass reserved from 25 December 2026 includes 50
-                credits a month for PUNT AI features; after that a use takes Pay-As-You-Go credits.
-                Passes created before that date keep the higher PUNT AI limits they were sold with.
-                All other Pro features are not limited [attorney review]. Refunds are covered on the
-                Refunds page. Successful referrals may earn 10–30% recurring commission on eligible
-                Puntr Pro subscription revenue under the separate referral programme terms.
-                Commission is not based on bookmaker deposits, stakes, losses or winnings.
+                credits a month for PUNT AI and for full Story Mode episodes and Face-Off entries;
+                after that a use takes Pay-As-You-Go credits. Passes created before that date keep
+                the higher PUNT AI limits they were sold with. All other Pro features are not
+                limited [attorney review]. Refunds are covered on the Refunds page. Successful
+                referrals may earn 10–30% recurring commission on eligible Puntr Pro subscription
+                revenue under the separate referral programme terms. Commission is not based on
+                bookmaker deposits, stakes, losses or winnings.
               </li>
               <li>
                 Pay-As-You-Go credit packs and monthly Puntr Pro are on sale through PayFast. From 4
                 December 2026 credits can be used as soon as PayFast confirms payment: 3 credits for
                 a successful AI betslip read, or 2 credits to open one tipster&apos;s advanced
                 analytics until midnight (South African time). Puntr Pro is billed from the day you
-                subscribe and includes 150 credits a month for PUNT AI features (see section 10),
-                advanced tipster analytics, ad-free browsing, a Pro badge on your public profile and
-                Tipster Support extras. Analytics describe past picks only. Credits and Pro are sold
-                only to confirmed 18+ accounts with no active ban, suspension or break [attorney
-                review]. Founding Members receive 30 Pay-As-You-Go credits on the 1st of every month
-                at 00:00 SAST, starting 1 December 2026. Granted credits are not purchases, have no
-                cash value, cannot be sent to other members and can be used on the same features as
-                purchased credits [attorney review: expiry and the end date of the monthly grant are
-                not set].
+                subscribe and includes 150 credits a month for PUNT AI and for full Story Mode
+                episodes and Face-Off entries (see section 10), advanced tipster analytics, ad-free
+                browsing, a Pro badge on your public profile and Tipster Support extras. Analytics
+                describe past picks only. Credits and Pro are sold only to confirmed 18+ accounts
+                with no active ban, suspension or break [attorney review]. Founding Members receive
+                30 Pay-As-You-Go credits on the 1st of every month at 00:00 SAST, starting 1
+                December 2026. Granted credits are not purchases, have no cash value, cannot be sent
+                to other members and can be used on the same features as purchased credits [attorney
+                review: expiry and the end date of the monthly grant are not set].
               </li>
               <li>
                 A R500 OTT voucher prize draw (three winners) that closed at 23:59 SAST on 14
@@ -180,34 +182,69 @@ function Terms() {
               prediction from rankings and act under section 11 [attorney review].
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              <strong>Fantasy Arena (from 24 December 2026):</strong> a free game with invented
-              clubs and players, in football and, once we open them in the Arena, rugby and
-              basketball. It opens first to Founding Members, brand ambassadors, Puntr Pro members
-              and people we invite, and then to every member who is 18 or older. Early entry may end
-              or change, and is not part of what Puntr Pro sells. The daily rounds, sprints, cups
-              and leagues have no entry fee, stake, cash or prize, and nothing you pay for on Puntr
-              gives an advantage. Matches are simulated by Puntr&apos;s own software and are not
-              real events or real leagues. The budget is a game number, not money. Arena Points only
-              rank squads inside Fantasy Arena, separately for each sport: they are not PuntPoints,
-              have no cash value and cannot be exchanged. Places may be filled by squads the game
-              runs itself, always marked &quot;Arena squad&quot;. We may change the rules, dates or
-              prices in the game, pause it, call off a round, clear test results, correct results,
-              or close it. We may remove a squad or keep a member out of the game if they misuse it,
-              and we tell them why. When we correct a result, players see what changed and why. You
-              can report a finished round you played in for seven days [attorney review].
+              <strong>Fantasy Arena (open to every member from 28 December 2026):</strong> a free
+              game with invented clubs and players, in football, rugby and basketball. You can play
+              a sport once we open it in the Arena, and until the Arena opens to everyone only
+              members we let in early can play. You must be 18 or older and not on a break,
+              suspended or banned. The daily rounds, sprints and cups have no entry fee, stake, cash
+              or prize. A Mini-League can also show Arena head to heads between its members: they
+              are free, and they do not count for the monthly voucher giveaway in section 6. Nothing
+              you pay for on Puntr gives an advantage in the game. Matches are simulated by
+              Puntr&apos;s own software and are not real events or real leagues. The budget is a
+              game number, not money. Arena Points rank squads inside Fantasy Arena, separately for
+              each sport. You can also spend them inside the game: to improve your player in Story
+              Mode and, once trading cards are open, to unlock cards. Spending them never lowers
+              your place on a table. They are not PuntPoints, have no cash value, and cannot be
+              bought, sent to another member or exchanged for money, credits or PuntPoints. Places
+              may be filled by squads the game runs itself, always marked &quot;Arena squad&quot;.
+              We may change the rules, dates or prices in the game, pause it, call off a round,
+              clear test results, correct results, or close it. We may remove a squad or keep a
+              member out of the game if they misuse it, and we tell them why. When we correct a
+              result, players see what changed and why. You can report a finished round you played
+              in for seven days [attorney review].
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              <strong>Story Mode and Face-Off (inside Fantasy Arena):</strong> each Story Mode
-              episode has a free version with the whole story and every choice, and a full version
-              with voices and a comic to keep. The full version costs credits, shown before you
-              confirm, once per episode, and does not change your chances in the game. In a Face-Off
-              two people play one short match against each other. Each person starts with free
-              entries, three when this was written. After that an entry costs credits, one when this
-              was written, always shown before you confirm. If the other person does not accept
-              within 24 hours, or nobody makes a call, the entry is returned. An entry pays for
-              playing the match: it is not a stake, nothing is won or lost with it and the winner
-              receives no credits, PuntPoints or money. Missing two calls in a row ends the match as
-              a defeat. The story, its clubs and its people are invented [attorney review].
+              <strong>Story Mode (inside Fantasy Arena):</strong> each episode has a free version
+              with the whole story, every choice and the same rewards inside the game, and a full
+              version with voices and a comic you can save. The full version costs credits, five
+              when this was written, shown before you confirm. You pay once per episode and can then
+              replay it as often as you like while it is on Puntr. If you move up to the full
+              version partway through, you keep your place. Paying does not change your match result
+              or what you earn. The story, its clubs and its people are invented [attorney review].
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              <strong>Face-Off (inside Fantasy Arena):</strong> two members play one short match
+              against each other: six moments, and each of you makes your call in secret. Practice
+              against the game is free. Each member starts with free entries, three when this was
+              written. After that each member&apos;s entry costs credits, one when this was written,
+              always shown before you confirm. An entry pays for playing the match. It is not a
+              stake: nothing is won or lost with it, and the winner receives no credits, PuntPoints,
+              Arena Points or money. We return entries if nobody accepts the challenge within 24
+              hours, it is declined, or you cancel it before it is accepted; if neither player makes
+              a call; if we cancel the match; or if either player starts a break, is banned or
+              closes their account before the match ends. A returned entry comes back as the free
+              entry or the credits you used. We do not return an entry because you lost or stopped
+              playing. If you miss a call, the game makes one for you at random. Missing two calls
+              in a row ends the match as a defeat, or as a draw if both players do. You can switch
+              challenges off, and nobody you blocked in Messages can challenge you [attorney
+              review].
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              <strong>Trading cards (inside Fantasy Arena, once we open them):</strong> a card is a
+              numbered digital picture of an invented player. You unlock it with Arena Points from
+              daily rounds in that player&apos;s sport, never with money or credits. The price in
+              Arena Points and the number made are shown before you confirm, you can hold one of
+              each card, and unlocking a card cannot be undone. While that player is in your five,
+              the card adds a small share to the points they score for you in daily rounds, 5% when
+              this was written. One card counts per five, and cards do not count in sprints, cups,
+              Story Mode or Face-Off. A card has no cash value, is not an investment and is not
+              PuntPoints. Cards cannot be bought, sold, swapped or given to another member. If we
+              open that later, it will have its own rules, published first. You may use a card
+              inside Puntr, but the artwork stays ours, so please do not copy it or pass it on. We
+              may change prices, the boost or the number made for rounds that have not started,
+              correct a mistake, or take back a card gained by misuse. We tell you why, and return
+              the Arena Points you paid. If you close your account your cards are deleted and their
+              numbers may go to someone else [attorney review].
             </p>
           </section>
 
@@ -559,19 +596,20 @@ function Terms() {
               improve Puntr&apos;s services, including PUNT AI and PFIE (see the Privacy Policy).
               Each answer uses 2 credits, taken only when an answer is delivered. Puntr Pro includes
               150 credits a month and the Annual Pass 50, for every PUNT AI feature: answers, match
-              write-ups, past meetings, PuntPicks drafts, slip photos and slip analysis. Monthly
-              credits are used first, renew on your plan date and do not carry over. When they run
-              out, or without Pro, Pay-As-You-Go credits are used and the price is shown for you to
-              confirm first. Up to 100 PUNT AI requests a day are allowed, to stop automated use.
-              From 24 December 2026, confirmed 18+ members get 6 credits (3 answers) once, after
-              their first pick; they have no cash value. [attorney review] Free Founding Member
-              monthly credits are used before other credits, and paid from them a PUNT AI answer or
-              match write-up costs 3 credits. Answers are generated by AI, can be wrong or out of
-              date, and are not betting tips, staking advice or financial advice. PUNT AI is closed
-              during a break or self-exclusion. A match write-up is a researched AI summary of one
-              upcoming football match. Unlocking it uses 2 credits. You are charged only when there
-              is a write-up to show, and it stays unlocked for you for that match. Where Puntr has
-              no recorded meeting between two teams, PUNT AI can look up to their last five past
+              write-ups, past meetings, PuntPicks drafts, slip photos and slip analysis. The same
+              monthly credits also pay for full Story Mode episodes and Face-Off entries in Fantasy
+              Arena. Monthly credits are used first, renew on your plan date and do not carry over.
+              When they run out, or without Pro, Pay-As-You-Go credits are used and the price is
+              shown for you to confirm first. Up to 100 PUNT AI requests a day are allowed, to stop
+              automated use. From 24 December 2026, confirmed 18+ members get 6 credits (3 answers)
+              once, after their first pick; they have no cash value. [attorney review] Free Founding
+              Member monthly credits are used before other credits, and paid from them a PUNT AI
+              answer or match write-up costs 3 credits. Answers are generated by AI, can be wrong or
+              out of date, and are not betting tips, staking advice or financial advice. PUNT AI is
+              closed during a break or self-exclusion. A match write-up is a researched AI summary
+              of one upcoming football match. Unlocking it uses 2 credits. You are charged only when
+              there is a write-up to show, and it stays unlocked for you for that match. Where Puntr
+              has no recorded meeting between two teams, PUNT AI can look up to their last five past
               meetings for 2 credits. A score is shown only when two different publications print it
               with its date; if none is confirmed, nothing is charged. Past meetings are information
               only: they are never used to settle a pick, and they can be incomplete. One write-up

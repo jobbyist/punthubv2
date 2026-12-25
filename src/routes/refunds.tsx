@@ -86,6 +86,27 @@ function Refunds() {
         </section>
 
         <section className="card-surface p-6">
+          <h2 className="text-xl">Credits used in Fantasy Arena</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            The full version of a Story Mode episode uses 5 credits, once per episode. It opens as
+            soon as you confirm, and there is a free version you can try first, so credits spent on
+            it are not returned because you change your mind, except where the law requires it. If
+            it does not work for you, contact support@puntr.co.za and we will look into it and
+            return the credits if we cannot put it right.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            A Face-Off entry uses 1 credit once your free entries are used up. We return it if
+            nobody accepts the challenge within 24 hours, it is declined, or you cancel it before it
+            is accepted; if neither player makes a call; if we cancel the match; or if either player
+            starts a break, is banned or closes their account before the match ends. We do not
+            return it because you lost or stopped playing. A returned entry goes back to where it
+            came from: your free entries, the credits in your Wallet, or that month&apos;s credits
+            in Puntr Pro or the Annual Pass. It is not paid out in money. Prices are the ones when
+            this was written and are always shown before you confirm. [attorney review]
+          </p>
+        </section>
+
+        <section className="card-surface p-6">
           <h2 className="text-xl">Payment provider</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Puntr currently uses PayFast by Network to process payments. PayFast receives payment
