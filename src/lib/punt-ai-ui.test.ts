@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { clampTabPosition, puntAiTabHiddenOn } from "@/lib/punt-ai-ui";
+import { clampTabPosition, puntAiTabHiddenOn, tabTop } from "@/lib/punt-ai-ui";
 
 describe("PUNT AI tab", () => {
   it("stays off sign-up, payment, legal and help pages", () => {
@@ -18,8 +18,11 @@ describe("PUNT AI tab", () => {
   });
 
   it("keeps a dragged position on screen", () => {
-    expect(clampTabPosition(0)).toBe(0.18);
-    expect(clampTabPosition(1)).toBe(0.72);
-    expect(clampTabPosition(Number.NaN)).toBe(0.5);
+    expect(clampTabPosition(-0.2)).toBe(0);
+    expect(clampTabPosition(1.4)).toBe(1);
+    expect(clampTabPosition(Number.NaN)).toBe(1);
+    // Never over the header or the bottom bar, wherever it was dragged and however short the window is.
+    expect(tabTop(0)).toBe("max(184px, min(0%, calc(100% - 238px)))");
+    expect(tabTop(1)).toBe("max(184px, min(100%, calc(100% - 238px)))");
   });
 });

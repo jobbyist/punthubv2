@@ -10,7 +10,7 @@ const KEY = "puntr:admin-notch";
 const SNOOZE_MS = 7 * 24 * 3600 * 1000;
 
 /**
- * A slim tab docked to the middle of the right edge that opens the admin portal. Shown only to signed-in admins
+ * A slim tab docked to the right edge, above the PUNT AI tab, that opens the admin portal. Shown only to signed-in admins
  * (the portal itself still checks is_admin() on every request) and never inside the portal. Dismissing hides it for a
  * week on this browser. Hidden until after mount so the server and client render the same markup.
  */
@@ -42,7 +42,7 @@ export function AdminNotch() {
         <motion.aside
           key="admin-notch"
           aria-label={t("adminNotch.label")}
-          className="group fixed right-0 top-1/2 z-40 flex -translate-y-1/2 items-stretch shadow-soft"
+          className="group fixed right-0 top-[38%] z-40 flex -translate-y-1/2 items-stretch shadow-soft"
           initial={reduce ? false : { x: "100%" }}
           animate={{ x: 0 }}
           exit={reduce ? { opacity: 0 } : { x: "100%" }}

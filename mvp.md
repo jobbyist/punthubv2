@@ -52,6 +52,9 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 26 December 2026: The side tabs sit lower (Platform Updates "Side tabs clear of the header and bottom bar")
+- [x] Owner: "Yes, move them". "Get the app" (left) and PUNT AI (right) sit near the bottom of the screen, always below the header and above the bottom bar and its prompts, at any window height. A PUNT AI tab that a member dragged keeps its place inside those limits. "Get the app" shows its words from 1480px, where it fits beside the page; below that it is the icon. Both have rounded corners. The admin tab moved up so it no longer sits on the PUNT AI tab.
+
 ### 26 December 2026: Fantasy Arena in the menu and the bottom bar (Platform Updates "Fantasy Arena in the navigation")
 
 - [x] Owner: "Add a Fantasy Arena tab where the Leaderboards tab is in the header navigation drawer menu and add a Fantasy Arena link to the floating bottom navigation bar." Fantasy Arena takes the third tile; Leaderboards sits below the tiles in a row of its own. The Arena leaves the "Tools" list, so the menu names it once. The bottom bar goes from five to six: Home, Matchday, Pick, Arena, Community, Me. Tabs are now as wide as their label needs. Members go to where they play, visitors to the public page. How it works, the roadmap and the homepage don't describe the menu, and no legal page changes.

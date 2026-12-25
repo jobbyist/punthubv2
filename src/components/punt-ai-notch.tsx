@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 
 import { PuntAiMark } from "@/components/punt-ai-logo";
 import { useSession } from "@/components/session";
-import { clampTabPosition, puntAiTabHiddenOn } from "@/lib/punt-ai-ui";
+import { clampTabPosition, puntAiTabHiddenOn, tabTop } from "@/lib/punt-ai-ui";
 
 const COLLAPSED_KEY = "puntr:punt-ai:notch-dismissed";
 const POSITION_KEY = "puntr:punt-ai:notch-position";
@@ -36,13 +36,14 @@ export function PuntAiNotch({ onOpen }: { onOpen: () => void }) {
   const { user } = useSession();
   const [ready, setReady] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
-  const [position, setPosition] = useState(0.5);
+  const [position, setPosition] = useState(1);
   const [scrolling, setScrolling] = useState(false);
   const dragged = useRef(false);
+  const tab = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setCollapsed(read(COLLAPSED_KEY) === "yes");
-    setPosition(clampTabPosition(Number(read(POSITION_KEY) ?? 0.5)));
+    setPosition(clampTabPosition(Number(read(POSITION_KEY) ?? 1)));
     setReady(true);
   }, []);
 
@@ -69,22 +70,25 @@ export function PuntAiNotch({ onOpen }: { onOpen: () => void }) {
 
   return (
     <motion.div
+      ref={tab}
       key={`${position}-${collapsed}`}
       drag="y"
       dragMomentum={false}
       dragElastic={0}
       onDragStart={() => (dragged.current = true)}
-      onDragEnd={(_event, info) => {
-        const next = clampTabPosition(position + info.offset.y / window.innerHeight);
+      onDragEnd={() => {
+        // From where the tab really is: its place on screen can be held back by the header or the bottom bar.
+        const top = tab.current?.getBoundingClientRect().top ?? 0;
+        const next = clampTabPosition((top + 64) / window.innerHeight);
         write(POSITION_KEY, String(next));
         setPosition(next);
         window.setTimeout(() => (dragged.current = false), 0);
       }}
-      style={{ top: `${position * 100}%`, touchAction: "none" }}
+      style={{ top: tabTop(position), touchAction: "none" }}
       className="punt-ai-notch-launcher fixed right-0 z-45 -mt-16"
     >
       <div
-        className={`flex flex-col border-y-2 border-l-2 border-primary bg-ink text-ink-foreground shadow-lift transition-transform duration-200 motion-reduce:transition-none ${
+        className={`flex flex-col overflow-hidden rounded-l-2xl border-y-2 border-l-2 border-primary bg-ink text-ink-foreground shadow-lift transition-transform duration-200 motion-reduce:transition-none ${
           scrolling && !collapsed ? "translate-x-5" : ""
         }`}
       >
