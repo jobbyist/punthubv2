@@ -310,7 +310,10 @@ begin
     'episodes', coalesce((select jsonb_agg(jsonb_build_object('id', e.id, 'number', e.number, 'title', e.title,
         'full', private.story_owns_full(v_uid, e.id),
         'finished', exists (select 1 from public.fantasy_story_runs r where r.user_id = v_uid and r.episode_id = e.id and r.status = 'finished'),
-        'run', (select r.id from public.fantasy_story_runs r where r.user_id = v_uid and r.episode_id = e.id and r.status = 'playing')) order by e.number)
+        'run', (select r.id from public.fantasy_story_runs r where r.user_id = v_uid and r.episode_id = e.id and r.status = 'playing'),
+        -- The comic shows the member's own five and score, so it belongs to their last finished full run.
+        'comic', (select r.id from public.fantasy_story_runs r where r.user_id = v_uid and r.episode_id = e.id and r.status = 'finished' and r.mode = 'full'
+          order by r.finished_at desc limit 1)) order by e.number)
       from public.fantasy_story_episodes e where e.season = v.number and private.story_episode_open(e)), '[]'::jsonb));
 end;
 $$;
@@ -408,7 +411,7 @@ end;
 $$;
 revoke all on function private.story_check_choices(jsonb, jsonb) from public, anon, authenticated;
 
-/** Saved once a scene, not once a tap. */
+/** Saved after every scene and every match moment. */
 create or replace function public.fantasy_story_save(p_run uuid, p_scene text, p_choices jsonb)
 returns void language plpgsql security definer set search_path = public, pg_temp as $$
 declare
