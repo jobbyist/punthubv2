@@ -134,7 +134,7 @@ export function SportHome({ sport }: { sport: Exclude<ArenaSport, "soccer"> }) {
           </section>
           <ul className="flex justify-between gap-1.5 rounded-[22px] bg-card p-3.5">
             {market.clubs.map((c) => (
-              <li key={c.slug} className="min-w-0">
+              <li key={c.slug} className="min-w-0 flex-1">
                 <Crest club={c} className="h-auto max-h-[72px] w-full" />
               </li>
             ))}
@@ -221,7 +221,7 @@ export function SportHome({ sport }: { sport: Exclude<ArenaSport, "soccer"> }) {
                     >
                       <span className="font-semibold">{roundName(r)}</span>
                       <span className="flex items-center gap-3">
-                        <span className="text-sm text-muted-foreground">
+                        <span className="whitespace-nowrap text-sm text-muted-foreground">
                           {t("home.placed", { rank: r.rank, count: r.of })}
                         </span>
                         <span className="font-display text-lg font-black text-primary tnum">
