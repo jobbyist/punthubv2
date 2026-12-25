@@ -41,7 +41,8 @@ describe("parseArticleBody", () => {
     ]);
   });
   it("splits a heading written straight above its text", () => {
-    const body = "## Top up where you are\nWhen you need credits, pay through PayFast.\nIt takes a minute.";
+    const body =
+      "## Top up where you are\nWhen you need credits, pay through PayFast.\nIt takes a minute.";
     expect(parseArticleBody(body)).toEqual([
       { type: "h2", text: "Top up where you are" },
       { type: "p", text: "When you need credits, pay through PayFast. It takes a minute." },
@@ -66,7 +67,13 @@ describe("parseArticleBody", () => {
     ]);
   });
   it("keeps an off-site or unsafe image as plain text", () => {
-    for (const src of ["https://evil.example/x.png", "//evil.example/x.png", "/a/../b.png", "/x.svg", "javascript:x"])
+    for (const src of [
+      "https://evil.example/x.png",
+      "//evil.example/x.png",
+      "/a/../b.png",
+      "/x.svg",
+      "javascript:x",
+    ])
       expect(parseArticleBody(`![x](${src})`)[0]!.type).toBe("p");
   });
   it("accepts only same-origin picture paths", () => {

@@ -15,16 +15,29 @@ import { STREAK_TARGETS } from "./puntpoints-week";
 import { flattenStrings } from "./translations";
 
 const load = (code: string, ns: string) =>
-  flattenStrings(JSON.parse(readFileSync(join(import.meta.dirname, "..", "locales", code, `${ns}.json`), "utf8")));
+  flattenStrings(
+    JSON.parse(
+      readFileSync(join(import.meta.dirname, "..", "locales", code, `${ns}.json`), "utf8"),
+    ),
+  );
 
 describe("feature page copy", () => {
   it.each(["en-ZA", "af"])("has every PuntPoints key in %s", (code) => {
     const copy = load(code, "pages");
     const keys = [
-      ...PUNTPOINTS_EARN_KEYS.flatMap((k) => ["value", "title", "body"].map((f) => `puntpoints.earn.items.${k}.${f}`)),
-      ...PUNTPOINTS_SPEND_KEYS.flatMap((k) => ["title", "body"].map((f) => `puntpoints.spend.items.${k}.${f}`)),
-      ...PUNTPOINTS_RULE_KEYS.flatMap((k) => ["title", "body"].map((f) => `puntpoints.rules.${k}.${f}`)),
-      ...PUNTPOINTS_FACT_KEYS.flatMap((k) => [`puntpoints.facts.${k}`, `puntpoints.facts.${k}Value`]),
+      ...PUNTPOINTS_EARN_KEYS.flatMap((k) =>
+        ["value", "title", "body"].map((f) => `puntpoints.earn.items.${k}.${f}`),
+      ),
+      ...PUNTPOINTS_SPEND_KEYS.flatMap((k) =>
+        ["title", "body"].map((f) => `puntpoints.spend.items.${k}.${f}`),
+      ),
+      ...PUNTPOINTS_RULE_KEYS.flatMap((k) =>
+        ["title", "body"].map((f) => `puntpoints.rules.${k}.${f}`),
+      ),
+      ...PUNTPOINTS_FACT_KEYS.flatMap((k) => [
+        `puntpoints.facts.${k}`,
+        `puntpoints.facts.${k}Value`,
+      ]),
       ...PUNTPOINTS_WEEK_KEYS.map((k) => `puntpoints.week.${k}`),
       ...STREAK_TARGETS.map((n) => `puntpoints.week.next${n}`),
     ];

@@ -217,7 +217,7 @@ function AmbassadorApplicationDialog({
         ) : (
           <>
             <div className="border-b border-border px-6 pb-5 pt-7 sm:px-8">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-primary">
+              <p className="text-xs font-extrabold text-primary">
                 Puntr Brand Ambassador Programme
               </p>
               <DialogHeader className="mt-2 text-left">
@@ -560,11 +560,9 @@ function BrandAmbassadorsPage() {
         subtitle="The Puntr Brand Ambassador Programme is for creators, influencers, tipsters and community builders who want to help shape a more accountable sports culture."
       />
       <div className="mx-auto max-w-5xl space-y-7">
-        <section className="relative overflow-hidden border border-primary/30 bg-card p-6 sm:p-9">
+        <section className="rounded-2xl relative overflow-hidden border border-primary/30 bg-card p-6 sm:p-9">
           <div className="pointer-events-none absolute -right-12 -top-12 size-56 rounded-full bg-primary/10 blur-3xl" />
-          <p className="relative text-xs font-extrabold uppercase tracking-[0.18em] text-primary">
-            Puntr community partners
-          </p>
+          <p className="relative text-xs font-extrabold text-primary">Puntr community partners</p>
           <h2 className="relative mt-3 max-w-3xl text-3xl font-black leading-tight sm:text-4xl">
             Your voice. Your community. A bigger game.
           </h2>
@@ -701,7 +699,7 @@ function BrandAmbassadorsPage() {
           </p>
         </section>
 
-        <section className="border border-border bg-primary-soft/40 p-6 text-center sm:p-8">
+        <section className="rounded-2xl border border-border bg-primary-soft/40 p-6 text-center sm:p-8">
           <h2 className="text-2xl font-black">Ready to build with Puntr?</h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">
             Tell us what you create, who you reach and why you want to be part of the community. We

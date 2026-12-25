@@ -26,7 +26,7 @@ export const PUNTPICKS_ERRORS = [
   "daily_limit",
   "insufficient_credits",
   "fair_use_reached",
-  "bad_odds",
+  "no_price",
   "kickoff_passed",
   "duplicate",
   "not_available",
@@ -81,7 +81,9 @@ export interface EligibilityInput {
 }
 
 /** Hidden or blocked for anyone under 18 (not attested), on a break, self-excluded, paused or banned. */
-export function puntPicksEligibility(i: EligibilityInput): { ok: true } | { ok: false; code: PuntPicksError } {
+export function puntPicksEligibility(
+  i: EligibilityInput,
+): { ok: true } | { ok: false; code: PuntPicksError } {
   if (!i.launched || i.banned || i.aiParticipant) return { ok: false, code: "unavailable" };
   if (!i.enabled && !i.isAdmin) return { ok: false, code: "switched_off" };
   if (!i.attested18) return { ok: false, code: "age_not_attested" };
@@ -209,7 +211,8 @@ export function buildDraft(input: {
 }): Draft | null {
   const model = input.model && input.model.read !== "even" ? input.model : null;
   const research = usableResearch(input.research);
-  const modelSide = model && model.read !== "even" ? (model.read as "home" | "draw" | "away") : null;
+  const modelSide =
+    model && model.read !== "even" ? (model.read as "home" | "draw" | "away") : null;
   const researchSide = research ? (research.lean as "home" | "draw" | "away") : null;
   const facts: DraftFacts = {
     ...(input.model
@@ -235,23 +238,46 @@ export function buildDraft(input: {
   if (modelSide && researchSide) {
     if (modelSide === researchSide) {
       const score = Math.min(100, Math.round((model!.confidence + research!.strength) / 2) + 10);
-      return { selection: modelSide, confidence: confidenceStars(score), reasoningCode: "agree", ...common };
+      return {
+        selection: modelSide,
+        confidence: confidenceStars(score),
+        reasoningCode: "agree",
+        ...common,
+      };
     }
     const lead = input.tier === "deep" ? researchSide : modelSide;
-    const score = Math.round(
-      Math.min(model!.confidence, research!.strength) * 0.6,
-    );
-    return { selection: lead, confidence: confidenceStars(score), reasoningCode: "disagree", ...common };
+    const score = Math.round(Math.min(model!.confidence, research!.strength) * 0.6);
+    return {
+      selection: lead,
+      confidence: confidenceStars(score),
+      reasoningCode: "disagree",
+      ...common,
+    };
   }
   if (researchSide && input.tier === "deep") {
-    return { selection: researchSide, confidence: confidenceStars(research!.strength), reasoningCode: "research", ...common };
+    return {
+      selection: researchSide,
+      confidence: confidenceStars(research!.strength),
+      reasoningCode: "research",
+      ...common,
+    };
   }
   if (modelSide) {
-    return { selection: modelSide, confidence: confidenceStars(model!.confidence), reasoningCode: "model", ...common };
+    return {
+      selection: modelSide,
+      confidence: confidenceStars(model!.confidence),
+      reasoningCode: "model",
+      ...common,
+    };
   }
   // Quick follows the algorithmic read: with no model signal it drafts nothing (research alone is Deep's job).
   if (input.tier !== "deep") return null;
-  return { selection: researchSide!, confidence: confidenceStars(research!.strength), reasoningCode: "research", ...common };
+  return {
+    selection: researchSide!,
+    confidence: confidenceStars(research!.strength),
+    reasoningCode: "research",
+    ...common,
+  };
 }
 
 /** Maps what the server or database returns to a puntpicks:error key. */
@@ -282,14 +308,20 @@ export const PUNTPICKS_RESEARCH_SCHEMA = {
     },
     summary: {
       type: "string",
-      description: "Two short sentences on recent form, confirmed team news and absences, with no betting advice.",
+      description:
+        "Two short sentences on recent form, confirmed team news and absences, with no betting advice.",
     },
   },
   required: ["lean", "strength", "summary"],
   additionalProperties: false,
 } as const;
 
-export function researchInput(f: { home: string; away: string; competition: string; kickoff_at: string }): string {
+export function researchInput(f: {
+  home: string;
+  away: string;
+  competition: string;
+  kickoff_at: string;
+}): string {
   const day = f.kickoff_at.slice(0, 10);
   return `Football match, ${f.competition}, ${day}: ${f.home} (home) v ${f.away} (away). Using at least two independent, current sources, assess recent form, confirmed team news and absences, and head-to-head. Say which 90-minute result the evidence points to, if any. No betting advice, odds or stakes.`;
 }
@@ -299,10 +331,15 @@ export function parseResearch(
   content: unknown,
   sources: ResearchSignal["sources"],
 ): ResearchSignal {
-  const c = (typeof content === "object" && content !== null ? content : {}) as Record<string, unknown>;
-  const lean = c["lean"] === "home" || c["lean"] === "draw" || c["lean"] === "away" ? c["lean"] : "none";
+  const c = (typeof content === "object" && content !== null ? content : {}) as Record<
+    string,
+    unknown
+  >;
+  const lean =
+    c["lean"] === "home" || c["lean"] === "draw" || c["lean"] === "away" ? c["lean"] : "none";
   const strength = Math.min(100, Math.max(0, Math.round(Number(c["strength"]) || 0)));
-  const summary = typeof c["summary"] === "string" ? c["summary"].replace(/\s+/g, " ").trim().slice(0, 400) : "";
+  const summary =
+    typeof c["summary"] === "string" ? c["summary"].replace(/\s+/g, " ").trim().slice(0, 400) : "";
   return { lean: summary ? lean : "none", strength, summary, sources: sources.slice(0, 5) };
 }
 

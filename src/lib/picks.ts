@@ -90,9 +90,9 @@ export function pickErrorKey(
     "invalid_market_for_sport",
     "invalid_selection",
     "invalid_line",
-    "invalid_odds",
     "invalid_confidence",
     "reasoning_too_long",
+    "no_price",
   ];
   return known.includes(message) ? message : "generic";
 }

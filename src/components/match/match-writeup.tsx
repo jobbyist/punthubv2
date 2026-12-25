@@ -55,6 +55,8 @@ export function MatchWriteupCard({ fixtureId }: { fixtureId: string }) {
     try {
       const result = await load(true);
       if (result.ok) setData(result);
+      else if (result.code === "insufficient_credits" || result.code === "fair_use_reached")
+        openTopUp({ placement: "writeup", use: "writeup" });
       else setProblem(t(`writeup.error.${result.code}`));
     } catch {
       setProblem(t("writeup.error.unavailable"));
@@ -62,15 +64,15 @@ export function MatchWriteupCard({ fixtureId }: { fixtureId: string }) {
     setBusy(false);
   };
 
-  const short = data.plan === "credits" && data.balance < data.cost;
+  const short = data.plan === "none";
 
   return (
-    <section className="border-2 border-ink">
-      <h2 className="flex items-center gap-2 rounded-t-lg border-b-4 border-primary bg-ink p-3 text-sm text-ink-foreground">
+    <section className="rounded-2xl bg-card">
+      <h2 className="flex items-center gap-2 px-5 pt-5 text-lg font-extrabold">
         <FileText className="size-4 text-primary" aria-hidden="true" />
         {t("writeup.title")}
       </h2>
-      <div className="space-y-3 p-4 text-sm">
+      <div className="space-y-3 p-5 pt-3 text-sm">
         {data.writeup ? (
           <>
             <p className="tnum text-xs text-muted-foreground">
@@ -80,27 +82,37 @@ export function MatchWriteupCard({ fixtureId }: { fixtureId: string }) {
             </p>
             <PuntAiText text={data.writeup.answer} limit={Number.MAX_SAFE_INTEGER} />
             <PuntAiSources sources={data.writeup.sources} numbered />
-            <p className="text-[11px] text-muted-foreground">{t("writeup.note")}</p>
+            <p className="text-xs text-muted-foreground">{t("writeup.note")}</p>
           </>
         ) : (
           <>
             <p className="text-muted-foreground">{t("writeup.lead")}</p>
             <p className="tnum text-xs">
               {data.plan === "pro"
-                ? t("writeup.pro", { cost: PUNT_AI_LIVE_CREDIT_COST })
+                ? t("writeup.pro", { cost: data.cost || PUNT_AI_LIVE_CREDIT_COST, left: data.left })
                 : t("writeup.cost", { cost: data.cost, balance: data.balance })}
             </p>
             {short ? (
               <Button
                 className="w-full"
-                onClick={() => openTopUp({ placement: "writeup", need: data.cost - data.balance })}
+                onClick={() =>
+                  openTopUp({
+                    placement: "writeup",
+                    use: "writeup",
+                    need: data.cost - data.balance,
+                  })
+                }
               >
-                {t("action.topUp")}
+                {t("writeup.unlockFor", { count: data.cost })}
               </Button>
             ) : (
               <Button className="w-full" disabled={busy} onClick={() => void unlockNow()}>
                 <Lock className="size-4" aria-hidden="true" />
-                {t(busy ? "writeup.working" : "writeup.unlock")}
+                {busy
+                  ? t("writeup.working")
+                  : data.cost > 0
+                    ? t("writeup.unlockFor", { count: data.cost })
+                    : t("writeup.unlock")}
               </Button>
             )}
           </>
@@ -110,7 +122,7 @@ export function MatchWriteupCard({ fixtureId }: { fixtureId: string }) {
             {problem}
           </p>
         )}
-        <p className="text-[11px] text-muted-foreground">{t("writeup.safety")}</p>
+        <p className="text-xs text-muted-foreground">{t("writeup.safety")}</p>
       </div>
     </section>
   );

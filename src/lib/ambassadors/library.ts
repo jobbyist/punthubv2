@@ -46,12 +46,16 @@ export const LIBRARY: LibraryItem[] = [
   png("whatsapp", "Puntr_WhatsApp_Promo", "materials"),
   png("x", "Puntr_X_Promo", "materials"),
   pdf("campaignBrief", "Puntr_Ambassador_Campaign_Brief", "campaign", "cover"),
+  png("festiveSquare", "Puntr_Festive_League_Square", "campaign"),
+  png("festiveStory", "Puntr_Festive_League_Story", "campaign"),
+  png("festiveWhatsapp", "Puntr_Festive_League_WhatsApp", "campaign"),
+  png("privateLeague", "Puntr_Private_League_Invite", "campaign"),
   png("community", "Puntr_Community_Announcement", "campaign"),
   png("pro", "Puntr_Pro_Promo", "campaign"),
   png("referralCampaign", "Puntr_Referral_Campaign", "campaign", "code"),
 ];
 
-export const LIBRARY_UPDATED = "2026-12-05";
+export const LIBRARY_UPDATED = "2026-12-23";
 export const PARTNERS_EMAIL = "partners@puntr.co.za";
 export const PARTNERS_WHATSAPP = "+27 68 020 0749";
 

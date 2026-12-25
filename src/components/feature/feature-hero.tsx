@@ -35,22 +35,12 @@ export function FeatureHero({
 }) {
   return (
     <section
-      className={cn(
-        "relative isolate mb-8 overflow-hidden rounded-2xl bg-ink text-ink-foreground shadow-lift",
-        className,
-      )}
+      className={cn("stage relative isolate mb-6 overflow-hidden rounded-[1.75rem]", className)}
     >
-      <div
-        className="absolute inset-0 -z-10 opacity-60"
-        style={{
-          background:
-            "radial-gradient(ellipse at 100% 0%, color-mix(in oklch, var(--color-primary) 30%, transparent), transparent 55%)",
-        }}
-        aria-hidden="true"
-      />
+      <PitchLines />
       <div
         className={cn(
-          "grid gap-8 p-5 sm:p-8",
+          "grid gap-8 p-6 sm:p-10",
           aside ? "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center" : undefined,
         )}
       >
@@ -59,23 +49,23 @@ export function FeatureHero({
             {logo}
             {badge}
           </div>
-          <h1 className="max-w-[22ch] text-[30px] font-extrabold leading-[1.05] tracking-tight text-ink-foreground sm:text-[42px]">
+          <h1 className="max-w-[18ch] text-[36px] leading-[1.02] text-ink-foreground sm:text-[56px]">
             {title}
           </h1>
-          <p className="max-w-xl text-sm leading-relaxed text-ink-foreground/75 sm:text-base">{lead}</p>
+          <p className="max-w-xl text-base leading-relaxed text-pitch-muted sm:text-lg">{lead}</p>
           {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
           {facts && facts.length > 0 && (
-            <dl
-              className={cn(
-                "grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10",
-                facts.length >= 3 ? "grid-cols-3" : "grid-cols-2",
-              )}
-            >
+            <dl className={cn("grid gap-2", facts.length >= 3 ? "grid-cols-3" : "grid-cols-2")}>
               {facts.map((f) => (
-                <div key={f.key} className="bg-ink px-3 py-3 sm:px-4">
+                <div key={f.key} className="rounded-2xl bg-pitch-raised px-3 py-3 sm:px-4">
                   <dt className="sr-only">{f.label}</dt>
-                  <dd className="font-display text-base font-extrabold leading-tight sm:text-xl">{f.value}</dd>
-                  <dd className="mt-1 text-[11px] leading-snug text-ink-foreground/65 sm:text-xs" aria-hidden="true">
+                  <dd className="font-display text-base font-extrabold leading-tight sm:text-xl">
+                    {f.value}
+                  </dd>
+                  <dd
+                    className="mt-1 text-xs leading-snug text-pitch-muted sm:text-[13px]"
+                    aria-hidden="true"
+                  >
                     {f.label}
                   </dd>
                 </div>
@@ -85,16 +75,33 @@ export function FeatureHero({
         </div>
         {aside && <div className="min-w-0">{aside}</div>}
       </div>
-      <span className="absolute inset-x-0 bottom-0 h-1 bg-primary" aria-hidden="true" />
     </section>
+  );
+}
+
+/** Halfway line and centre circle, off to the right and faded in once. The one backdrop shared by every stage. */
+export function PitchLines({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 400 300"
+      preserveAspectRatio="xMaxYMid slice"
+      className={cn("pointer-events-none puntr-lines absolute inset-0 -z-10 size-full", className)}
+      fill="none"
+      stroke="var(--pitch-line)"
+      strokeWidth="1.5"
+      aria-hidden="true"
+    >
+      <path vectorEffect="non-scaling-stroke" d="M330 0v300" />
+      <circle vectorEffect="non-scaling-stroke" cx="330" cy="150" r="82" />
+    </svg>
   );
 }
 
 /** Primary and secondary action classes for links inside `FeatureHero`. */
 export const featureHeroPrimary =
-  "inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "inline-flex min-h-13 items-center gap-2 rounded-2xl bg-primary px-6 text-base font-bold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 export const featureHeroSecondary =
-  "inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/20 px-5 text-sm font-semibold text-ink-foreground transition-colors hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "inline-flex min-h-13 items-center gap-2 rounded-2xl border border-white/25 px-6 text-base font-semibold text-ink-foreground transition-colors hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 /** Numbered section heading used inside feature pages ("Step 1", "How you earn"). */
 export function FeatureSectionHeading({
@@ -110,8 +117,8 @@ export function FeatureSectionHeading({
 }) {
   return (
     <div className={className}>
-      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">{eyebrow}</p>
-      <h2 id={id} className="mt-1 text-xl sm:text-2xl">
+      <p className="text-sm font-semibold text-primary">{eyebrow}</p>
+      <h2 id={id} className="mt-1 text-2xl sm:text-[32px] sm:leading-[1.05]">
         {title}
       </h2>
     </div>

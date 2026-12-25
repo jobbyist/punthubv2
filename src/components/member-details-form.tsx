@@ -146,7 +146,7 @@ export function MemberDetailsForm({ userId }: { userId: string }) {
           id="md-prov"
           value={v.province}
           onChange={set("province")}
-          className="h-10 w-full border border-input bg-background px-3 text-sm"
+          className="rounded-2xl h-10 w-full border border-input bg-background px-3 text-sm"
         >
           <option value="">{t("details.provinceNone")}</option>
           {PROVINCES.map((p) => (

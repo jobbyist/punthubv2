@@ -18,11 +18,15 @@ const NONE: Record<ConsentPurpose, boolean> = {
   pfie_learning: false,
 };
 
-/** First-visit privacy choices. Each purpose can be chosen on its own. Reject and Accept carry equal weight; nothing is pre-ticked. */
+/**
+ * First-visit privacy choices. The bar opens on one line so it never covers the page's main button on a phone; the
+ * full notice is one tap away and unchanged (counsel approved, 23 Dec 2026). Each purpose can be chosen on its own. Reject and Accept carry equal weight; nothing is pre-ticked.
+ */
 export function ConsentBanner() {
   const { t } = useTranslation("consent");
   const [open, setOpen] = useState(false);
   const [custom, setCustom] = useState(false);
+  const [details, setDetails] = useState(false);
   const [picked, setPicked] = useState<Record<ConsentPurpose, boolean>>(NONE);
 
   useEffect(() => {
@@ -57,6 +61,7 @@ export function ConsentBanner() {
   const save = (choice: Record<ConsentPurpose, boolean>) => {
     writeConsent(choice);
     setCustom(false);
+    setDetails(false);
     setOpen(false);
   };
   const choose = (on: boolean) =>
@@ -66,7 +71,7 @@ export function ConsentBanner() {
     <div
       role="dialog"
       aria-label={t("banner.aria")}
-      className="fixed inset-x-0 bottom-16 z-50 border-t border-border bg-background p-4 shadow-lg lg:bottom-0"
+      className="fixed inset-x-0 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 mx-3 rounded-2xl border border-border bg-background p-3 shadow-lg sm:p-4 lg:inset-x-0 lg:bottom-0 lg:mx-0 lg:rounded-b-none lg:border-x-0 lg:border-b-0"
     >
       {custom && (
         <fieldset className="mx-auto mb-3 flex max-w-5xl flex-col gap-2 text-sm md:flex-row md:gap-6">
@@ -84,18 +89,32 @@ export function ConsentBanner() {
           ))}
         </fieldset>
       )}
-      <div className="mx-auto flex max-w-5xl flex-col gap-4 md:flex-row md:items-center">
-        <p className="flex-1 text-sm">
-          <Trans
-            t={t}
-            i18nKey="banner.body"
-            components={{
-              1: <Link to="/cookies" className="underline" />,
-              2: <Link to="/privacy" className="underline" />,
-            }}
-          />
-        </p>
-        <div className="flex gap-3">
+      <div className="mx-auto flex max-w-5xl flex-col gap-3 md:flex-row md:items-center md:gap-4">
+        <div className="min-w-0 flex-1 text-[13px] leading-snug sm:text-sm">
+          <p>
+            {t("banner.short")}{" "}
+            <button
+              type="button"
+              aria-expanded={details}
+              aria-controls="consent-details"
+              onClick={() => setDetails((d) => !d)}
+              className="font-semibold text-primary underline underline-offset-2"
+            >
+              {details ? t("banner.less") : t("banner.more")}
+            </button>
+          </p>
+          <p id="consent-details" hidden={!details} className="mt-2 max-h-[40vh] overflow-y-auto">
+            <Trans
+              t={t}
+              i18nKey="banner.body"
+              components={{
+                1: <Link to="/cookies" className="underline" />,
+                2: <Link to="/privacy" className="underline" />,
+              }}
+            />
+          </p>
+        </div>
+        <div className="grid grid-cols-3 gap-2 md:flex md:gap-3">
           <Button variant="outline" onClick={() => choose(false)}>
             {t("banner.reject")}
           </Button>

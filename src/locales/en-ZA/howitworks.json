@@ -16,7 +16,7 @@
     },
     "s2": {
       "title": "Post a pick before kick-off",
-      "body": "Open a match from the Matchday Hub or Fixtures, choose a market and a selection, then enter the odds you got.",
+      "body": "Open a match from the Matchday Hub or Fixtures and tap an outcome. The odds are filled in for you. Stack up to three outcomes, or photograph your betslip to use your bookmaker's odds.",
       "b1": "Football now, across 10+ leagues; more sports are on the roadmap",
       "b2": "Picks close at kick-off"
     },
@@ -60,7 +60,7 @@
       }
     },
     "rule": {
-      "r1": "Every pick is worth 1 unit at the odds you entered.",
+      "r1": "Every pick is worth 1 unit at the odds it was locked at.",
       "r2": "Won: you gain (odds - 1) units. Example: 2.10 gives +1.10 units.",
       "r3": "Lost: you lose 1 unit.",
       "r4": "Void: 0 units. This covers a match that is postponed, abandoned or cancelled.",

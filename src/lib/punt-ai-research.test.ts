@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatAnswer } from "./punt-ai-format";
+import { answerHeadline, formatAnswer } from "./punt-ai-format";
 import {
   isPuntrProductQuestion,
   isVerifiedSource,
@@ -53,5 +53,18 @@ describe("PUNT AI formatting", () => {
     expect(lines[0]).toEqual([{ text: "Form", bold: true }]);
     expect(lines[1]).toContainEqual({ text: "Juventus", bold: true });
     expect(lines[1]).toContainEqual({ text: "flying", italic: true });
+  });
+});
+
+describe("answer headline", () => {
+  it("takes a short first line and leaves older answers alone", () => {
+    expect(answerHeadline("Two starters out, one doubt.\n\nBoth are defenders. [1]")).toEqual({
+      headline: "Two starters out, one doubt.",
+      body: "Both are defenders. [1]",
+    });
+    const old = `${"A long opening paragraph that runs on. ".repeat(4)}\n\nMore.`;
+    expect(answerHeadline(old)).toEqual({ headline: null, body: old });
+    expect(answerHeadline("• One point here\n\nMore.").headline).toBeNull();
+    expect(answerHeadline("Just one line.").headline).toBeNull();
   });
 });

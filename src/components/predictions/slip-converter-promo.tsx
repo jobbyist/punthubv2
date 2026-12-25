@@ -13,7 +13,7 @@ import {
 import { useTranslation } from "react-i18next";
 
 /**
- * Betting Slip Converter spotlight for the Predictions hub. Its own motion graphic: a paper slip whose legs are
+ * Betslip Converter spotlight for the Predictions hub. Its own motion graphic: a paper slip whose legs are
  * scanned line by line and drop out as structured pick chips. CSS/motion only, off with reduced motion.
  */
 export function SlipConverterPromo() {
@@ -32,7 +32,7 @@ export function SlipConverterPromo() {
       />
       <div className="relative grid items-center gap-6 md:grid-cols-[1.25fr_1fr]">
         <div>
-          <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-primary px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-primary-foreground">
+          <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-primary px-2.5 py-1 text-xs font-bold text-primary-foreground">
             {t("converter.eyebrow")}
           </p>
           <h2 id="slip-converter-title" className="text-2xl sm:text-[28px]">
@@ -58,7 +58,7 @@ export function SlipConverterPromo() {
           </ul>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <Link
-              to="/slips"
+              to="/betslip-converter"
               className="group inline-flex h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
             >
               {t("converter.cta")}
@@ -96,9 +96,7 @@ export function FantasyArenaPromo() {
       aria-labelledby="fantasy-arena-title"
     >
       <div className="min-w-0 flex-1">
-        <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.15em] text-primary">
-          {t("fantasy.eyebrow")}
-        </p>
+        <p className="mb-1 text-xs font-bold text-primary">{t("fantasy.eyebrow")}</p>
         <h2 id="fantasy-arena-title" className="text-lg font-extrabold sm:text-xl">
           {t("fantasy.title")}
         </h2>

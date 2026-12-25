@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -70,6 +70,18 @@ type Dashboard = {
     referral: string | null;
   }[];
   payoutSchedule?: string | null;
+  /** Null until Puntr starts the Festive League campaign for this ambassador. */
+  festive?: {
+    from: string;
+    to: string;
+    inviteCode: string | null;
+    privateInviteCode: string | null;
+    joined: boolean;
+    joins: number;
+    active: number;
+    privateMembers: number;
+    targets: Record<"joins" | "active" | "privateMembers" | "posts", number | null>;
+  } | null;
   payouts?: { amount: number; reference: string; createdAt: string }[];
   progress: {
     goals: Record<string, number>;
@@ -108,6 +120,7 @@ function Cards({ items }: { items: [string, string][] }) {
 }
 
 const SECTIONS = [
+  "festive",
   "overview",
   "referrals",
   "earnings",
@@ -178,6 +191,18 @@ function AmbassadorDashboard() {
   const link = code
     ? `https://puntr.co.za/?ref=${encodeURIComponent(code)}${slug ? `&utm_campaign=${slug}` : ""}`
     : "";
+  const festive = data.festive;
+  const festiveLink =
+    festive?.inviteCode && code
+      ? `https://puntr.co.za/l/${festive.inviteCode}?ref=${encodeURIComponent(code)}`
+      : "";
+  const privateLink = festive?.privateInviteCode
+    ? `https://puntr.co.za/l/${festive.privateInviteCode}`
+    : "";
+  const festiveText = t("festive.shareText", {
+    link: festiveLink,
+    interpolation: { escapeValue: false },
+  });
   const shareText = `${t("link.shareText")} ${link}`;
   const copy = (value: string) =>
     void navigator.clipboard?.writeText(value).then(() => setCopied(value));
@@ -185,8 +210,12 @@ function AmbassadorDashboard() {
     ? `${Math.min(100, Math.round((totals.proMembers / totals.registrations) * 100))}%`
     : "–";
   const n = (v: number) => String(v);
-  const goal = (label: string, actual: number, key: string) => {
-    const target = progress.goals[key];
+  const goal = (
+    label: string,
+    actual: number,
+    key: string,
+    target: number | null | undefined = progress.goals[key],
+  ) => {
     return (
       <li key={key} className="flex flex-wrap justify-between gap-2 py-2">
         <span>{label}</span>
@@ -214,7 +243,7 @@ function AmbassadorDashboard() {
         </p>
       )}
       <nav aria-label={t("nav.label")} className="mt-4 flex gap-4 overflow-x-auto text-sm">
-        {SECTIONS.map((s) => (
+        {SECTIONS.filter((s) => s !== "festive" || festive).map((s) => (
           <a key={s} href={`#${s}`} className="whitespace-nowrap py-2 font-semibold">
             {t(`nav.${s}`)}
           </a>
@@ -241,6 +270,58 @@ function AmbassadorDashboard() {
         </label>
       </div>
       <div className="mt-6 space-y-8">
+        {festive && (
+          <Section id="festive" title={t("nav.festive")}>
+            <div className="space-y-3 rounded-2xl border border-primary bg-primary/5 p-4">
+              <p className="text-sm">{t("festive.body")}</p>
+              {festive.joined ? (
+                <p className="text-sm font-semibold text-primary">{t("festive.coCaptain")}</p>
+              ) : (
+                festive.inviteCode && (
+                  <Button asChild>
+                    <Link to="/l/$code" params={{ code: festive.inviteCode }}>
+                      {t("festive.join")}
+                    </Link>
+                  </Button>
+                )
+              )}
+              {festiveLink && (
+                <>
+                  <h3 className="font-bold">{t("festive.link")}</h3>
+                  <p className="break-all text-sm">{festiveLink}</p>
+                  <div className="flex flex-wrap gap-2">
+                    <Button onClick={() => copy(festiveLink)}>
+                      {copied === festiveLink ? t("link.copied") : t("link.copy")}
+                    </Button>
+                    <Button asChild variant="outline">
+                      <a
+                        href={`https://wa.me/?text=${encodeURIComponent(festiveText)}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {t("link.whatsapp")}
+                      </a>
+                    </Button>
+                  </div>
+                </>
+              )}
+            </div>
+            <h3 className="font-bold">
+              {t("festive.targets", { from: festive.from, to: festive.to })}
+            </h3>
+            <ul className="divide-y divide-border text-sm">
+              {(["joins", "active", "privateMembers"] as const).map((k) =>
+                goal(t(`festive.${k}`), festive[k], k, festive.targets[k]),
+              )}
+            </ul>
+            <p className="text-xs text-muted-foreground">{t("festive.note")}</p>
+            <h3 className="font-bold">{t("festive.privateTitle")}</h3>
+            <p className="text-sm">{t("festive.privateBody")}</p>
+            <Button asChild variant="outline">
+              <Link to="/leagues">{t("festive.privateCta")}</Link>
+            </Button>
+          </Section>
+        )}
         <Section id="overview" title={t("nav.overview")}>
           <Cards
             items={[
@@ -392,14 +473,15 @@ function AmbassadorDashboard() {
                 <span>
                   {day(c.createdAt)} ·{" "}
                   {t(
-                    `earnings.type.${c.type === "pro_recurring" || c.type === "payg_credit" ? c.type : "other"}`,
+                    `earnings.type.${["pro_recurring", "payg_credit", "ambassador_referral"].includes(c.type) ? c.type : "other"}`,
                   )}
                   {c.referral ? ` · ${c.referral}` : ""}
                   <span className="block text-xs text-muted-foreground">
-                    {t("earnings.line", {
-                      rate: Number(c.rate),
-                      revenue: money(Number(c.revenue)),
-                    })}
+                    {Number(c.rate) > 0 &&
+                      t("earnings.line", {
+                        rate: Number(c.rate),
+                        revenue: money(Number(c.revenue)),
+                      })}
                   </span>
                 </span>
                 <span className="text-right tabular-nums">
@@ -450,6 +532,8 @@ function AmbassadorDashboard() {
             code={code}
             discount={profile.discountCode}
             link={link}
+            festiveLink={festiveLink}
+            privateLink={privateLink}
           />
         </Section>
         <Section id="documentation" title={t("nav.documentation")}>
@@ -459,6 +543,8 @@ function AmbassadorDashboard() {
             code={code}
             discount={profile.discountCode}
             link={link}
+            festiveLink={festiveLink}
+            privateLink={privateLink}
           />
         </Section>
         <Section id="support" title={t("nav.support")}>

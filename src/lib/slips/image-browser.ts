@@ -1,7 +1,7 @@
 /**
  * Browser-only helpers for slip photos. The photo is redrawn onto a canvas and re-encoded as WebP, which drops
- * EXIF data (location, device) and shrinks it under the 5 MB bucket limit. Text is read on the device with
- * self-hosted tesseract.js (assets in /ocr); the image itself is never sent to an AI service.
+ * EXIF data (location, device) and shrinks it under the 5 MB bucket limit. Puntr's server then reads it
+ * (ocr.server.ts); the image itself is never sent to an AI service.
  */
 
 const MAX_EDGE = 1800;
@@ -24,28 +24,4 @@ export async function prepareSlipImage(file: File): Promise<Blob> {
     if (blob && blob.size <= 5 * 1024 * 1024) return blob;
   }
   throw new Error("image_size");
-}
-
-/** Reads the slip's text on the device. Loads the OCR engine on first use (about 7 MB, then cached). */
-export async function readSlipImage(
-  image: Blob,
-  onProgress?: (pct: number) => void,
-): Promise<string> {
-  const { createWorker } = await import("tesseract.js");
-  const worker = await createWorker("eng", 1, {
-    workerPath: "/ocr/worker.min.js",
-    corePath: "/ocr",
-    langPath: "/ocr",
-    gzip: true,
-    workerBlobURL: false,
-    logger: (m: { status: string; progress: number }) => {
-      if (m.status === "recognizing text") onProgress?.(Math.round(m.progress * 100));
-    },
-  });
-  try {
-    const { data } = await worker.recognize(image);
-    return data.text ?? "";
-  } finally {
-    await worker.terminate();
-  }
 }

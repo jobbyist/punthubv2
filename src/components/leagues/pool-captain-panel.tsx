@@ -100,9 +100,7 @@ export function PoolCaptainPanel({
 
   return (
     <section className="card-surface mb-6 p-5" aria-labelledby="pool-captain-title">
-      <p className="text-[10px] font-bold uppercase tracking-[.22em] text-primary">
-        {t("captain.kicker")}
-      </p>
+      <p className="text-xs font-bold text-primary">{t("captain.kicker")}</p>
       <h2 id="pool-captain-title" className="mt-1 font-display text-lg font-extrabold tnum">
         {t("captain.progress", { count: progress.joined, expected })}
       </h2>
@@ -114,7 +112,7 @@ export function PoolCaptainPanel({
       )}
 
       {nudge && (
-        <div className="mt-4 border border-primary/40 bg-primary/5 p-4">
+        <div className="rounded-2xl mt-4 border border-primary/40 bg-primary/5 p-4">
           <p className="font-semibold">{t("captain.nudgeTitle")}</p>
           <p className="mt-1 text-sm text-muted-foreground">{t("captain.nudgeBody")}</p>
           <Button asChild size="sm" className="mt-3">

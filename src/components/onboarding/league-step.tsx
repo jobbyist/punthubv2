@@ -78,9 +78,7 @@ export function LeagueStep({
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
-          {t("join.league.kicker")}
-        </p>
+        <p className="text-xs font-bold text-primary">{t("join.league.kicker")}</p>
         <h2 className="mt-2 text-xl">{t("join.league.title", { name: name || "Puntr" })}</h2>
         <p className="mt-2 text-sm text-muted-foreground">{t("join.league.body")}</p>
         <p className="mt-3 text-xs text-muted-foreground">{t("join.league.later")}</p>

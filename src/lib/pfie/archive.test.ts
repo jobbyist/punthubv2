@@ -189,7 +189,10 @@ describe("corroborateTable", () => {
 });
 
 describe("full-season archive completeness", () => {
-  const matrix = { teams: Array.from({ length: 20 }, (_, i) => `Club ${i + 1}`), scores: new Map() };
+  const matrix = {
+    teams: Array.from({ length: 20 }, (_, i) => `Club ${i + 1}`),
+    scores: new Map(),
+  };
 
   it("rejects two agreeing but materially truncated completed-season archives", () => {
     const result = archiveSeasonCompleteness(250, matrix, 2025, 2026);
@@ -218,11 +221,7 @@ describe("archive jobs", () => {
 
   it("never schedules deferred competitions for pre-launch archive imports", () => {
     const now = new Date("2026-11-28T03:00:00Z");
-    const due = archiveJobsDue(
-      { now: () => now },
-      [],
-      ["saudi-pro", "primeira", "eredivisie"],
-    );
+    const due = archiveJobsDue({ now: () => now }, [], ["saudi-pro", "primeira", "eredivisie"]);
     expect(due).toEqual([]);
   });
 

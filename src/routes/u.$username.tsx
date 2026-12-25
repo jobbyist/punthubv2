@@ -2,21 +2,21 @@ import { PageArt } from "@/components/motion/page-art";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ProBadge } from "@/components/pro-badge";
 import { TipsterAnalytics } from "@/components/tipster-analytics";
 import { fetchProBadge } from "@/lib/tipster-analytics";
 
-import { FollowControls } from "@/components/follow-button";
+import { ProfileHero } from "@/components/profile/profile-hero";
+import { ProfileNav } from "@/components/profile/profile-nav";
+import { ProfileStats } from "@/components/profile/profile-stats";
 import { PickCard } from "@/components/pick-card";
 import { ReferralCard } from "@/components/referral-card";
 import { TipsterSupportCard } from "@/components/tipster-support/support-card";
 import { TipsterUnlockProgress } from "@/components/tipster-support/unlock-progress";
 import { useSession } from "@/components/session";
 import { Button } from "@/components/ui/button";
-import { UserAvatar } from "@/components/user-avatar";
 import { useAsync } from "@/hooks/use-async";
-import { formatDate, formatUnits, pct } from "@/lib/format";
 import { fetchFeed, type FeedPick } from "@/lib/pick-data";
+import { fetchFollowCounts } from "@/lib/member-follows";
 import { fetchPublicProfile, fetchTipsterStats } from "@/lib/records";
 
 export const Route = createFileRoute("/u/$username")({
@@ -28,13 +28,7 @@ export const Route = createFileRoute("/u/$username")({
 });
 
 const PAGE = 20;
-const CHIP: Record<string, string> = {
-  W: "bg-primary-soft text-primary",
-  L: "bg-destructive/10 text-destructive",
-  V: "bg-muted text-muted-foreground",
-};
 
-/** A member's public record: stats, form and every pick. Nothing here can be edited or removed. */
 function PublicProfile() {
   const { t } = useTranslation("account");
   const { username } = Route.useParams();
@@ -49,7 +43,10 @@ function PublicProfile() {
     () => (userId ? fetchTipsterStats(userId) : Promise.resolve(undefined)),
     [userId],
   );
-
+  const { data: followCounts } = useAsync(
+    () => (userId ? fetchFollowCounts(userId) : Promise.resolve(undefined)),
+    [userId],
+  );
   const { data: isPro } = useAsync(
     () => (userId ? fetchProBadge(userId) : Promise.resolve(false)),
     [userId],
@@ -80,7 +77,7 @@ function PublicProfile() {
 
   if (failed) return <Shell>{null}</Shell>;
   if (loading) return <Shell>{null}</Shell>;
-  if (!profile) {
+  if (!profile)
     return (
       <Shell>
         <p className="text-sm text-muted-foreground">{t("record.notFound")}</p>
@@ -89,114 +86,51 @@ function PublicProfile() {
         </Link>
       </Shell>
     );
-  }
-
-  const cells = stats
-    ? ([
-        [String(stats.picks), t("record.stats.picks")],
-        [String(stats.settled), t("record.stats.settled")],
-        [
-          stats.win_rate === null ? t("record.stats.noRoi") : pct(stats.win_rate, 0),
-          t("record.stats.winRate"),
-        ],
-        [formatUnits(stats.units), t("record.stats.units")],
-        [stats.roi === null ? t("record.stats.noRoi") : pct(stats.roi, 1), t("record.stats.roi")],
-        [String(stats.settled), t("record.stats.sample")],
-      ] as const)
-    : [];
 
   return (
     <Shell>
-      <div className="flex items-center gap-4">
-        <UserAvatar
-          username={profile.username}
-          url={profile.avatar_url}
-          alt={t("avatar.alt", { username: profile.username })}
-          className="size-16 text-lg"
-        />
-        <h1 className="text-3xl">{profile.username}</h1>
-      </div>
-      <p className="mt-1 text-sm text-muted-foreground">
-        {profile.founding_number
-          ? t("record.founding", { number: profile.founding_number })
-          : t("record.member")}
-        {isPro && !profile.is_ai_participant && (
-          <span className="ml-2">
-            <ProBadge />
-          </span>
-        )}
-        {profile.is_ai_participant && (
-          <span className="ml-2">
-            <ProBadge aiParticipant />
-          </span>
-        )}
-        {profile.created_at && ` · ${t("record.joined", { date: formatDate(profile.created_at) })}`}
-      </p>
-
-      <FollowControls profileId={profile.id} username={profile.username} className="mt-4" />
-
+      <ProfileHero
+        profileId={profile.id}
+        username={profile.username}
+        avatarUrl={profile.avatar_url}
+        foundingNumber={profile.founding_number}
+        createdAt={profile.created_at ?? null}
+        isPro={!!isPro}
+        isAi={!!profile.is_ai_participant}
+        stats={stats ?? null}
+        followers={followCounts?.followers ?? 0}
+        following={followCounts?.following ?? 0}
+      />
+      <ProfileNav />
+      <div id="profile-overview" className="scroll-mt-32" />
       {stats && (
-        <section className="card-surface mt-6 p-5">
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-            {cells.map(([v, l]) => (
-              <div key={l}>
-                <p
-                  className={`font-display text-2xl font-extrabold tnum ${v.startsWith("+") ? "text-primary" : ""}`}
-                >
-                  {v}
-                </p>
-                <p className="text-xs text-muted-foreground">{l}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-4 border-t border-border pt-4">
-            <p className="text-xs text-muted-foreground">{t("record.stats.form")}</p>
-            {stats.form_last_10 ? (
-              <p className="mt-1 flex flex-wrap items-center gap-1">
-                {stats.form_last_10.split("").map((c, i) => (
-                  <span
-                    key={i}
-                    className={`grid size-7 place-items-center text-xs font-bold ${CHIP[c] ?? CHIP["V"]}`}
-                  >
-                    {c}
-                  </span>
-                ))}
-                <span className="ml-2 text-[11px] text-muted-foreground">{t("record.legend")}</span>
-              </p>
-            ) : (
-              <p className="mt-1 text-sm text-muted-foreground">{t("record.stats.formNone")}</p>
-            )}
-            <p className="mt-3 text-xs text-muted-foreground">
-              {t("record.stats.sampleNote", { count: stats.settled })}
-            </p>
-          </div>
-        </section>
+        <div className="mt-6">
+          <ProfileStats stats={stats} />
+        </div>
       )}
-
       {userId && <TipsterAnalytics tipsterId={userId} />}
-
       <TipsterSupportCard username={profile.username} isSelf={!!me && me.id === profile.id} />
-
       {me && me.id === profile.id && <TipsterUnlockProgress compact className="mt-6" />}
-
       {me && me.id === profile.id && <ReferralCard />}
-
-      <p className="mt-4 border border-border bg-primary-soft/50 p-3 text-sm font-semibold">
+      <p className="mt-4 rounded-xl border border-border bg-primary-soft/50 p-3 text-sm font-semibold">
         {t("record.note")}
       </p>
-
-      <h2 className="mb-3 mt-8 text-lg">{t("record.history")}</h2>
+      <h2 id="profile-picks" className="mb-3 mt-8 scroll-mt-32 text-lg">
+        {t("record.history")}
+      </h2>
       {picks && picks.length === 0 && (
-        <p className="card-surface p-5 text-sm text-muted-foreground">{t("record.empty")}</p>
+        <p className="card-surface rounded-xl p-5 text-sm text-muted-foreground">
+          {t("record.empty")}
+        </p>
       )}
       <div className="space-y-4">
-        {(picks ?? []).map((p) => (
+        {(picks ?? []).map((pick) => (
           <PickCard
-            key={p.id}
-            pick={p}
-            fixture={p.fixture}
-            teams={{ home: p.fixture?.home ?? "", away: p.fixture?.away ?? "" }}
-            kickoff={p.fixture?.kickoff_at ?? p.created_at}
+            key={pick.id}
+            pick={pick}
+            fixture={pick.fixture}
+            teams={{ home: pick.fixture?.home ?? "", away: pick.fixture?.away ?? "" }}
+            kickoff={pick.fixture?.kickoff_at ?? pick.created_at}
           />
         ))}
         {more && picks && (

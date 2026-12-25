@@ -80,9 +80,9 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Betting slips (optional)",
-    "Slips you add: matches, markets, odds, and if you enter them the bookmaker, stake and potential return; an optional photo or screenshot of the slip. The bookmaker is shown only to you; your stake and return are shown on a published slip only if you switch that on. Published legs become normal picks shown with your username",
+    "Slips you add: matches, markets, odds, and if you enter them the bookmaker, stake and potential return; an optional photo or screenshot of the slip, and the matches, markets and odds Puntr read from it. The bookmaker is shown only to you; your stake and return are shown on a published slip only if you switch that on. Published legs become normal picks shown with your username",
     "Your consent (you choose to add a slip) and contract (publishing picks you ask us to publish)",
-    "Slip photos: deleted 30 days after upload, or when you delete the slip or your account. Slip details: while your account is open; on deletion drafts are deleted and the bookmaker, stake, return and note are cleared, while picks already published stay with the anonymous account like every other pick. A log of conversion attempts (time, whether it came from text or a photo, text length and whether AI was used; no slip text) is kept to apply rate limits and deleted with your account [attorney review]",
+    "The copy of a photo sent to be read is deleted as soon as it has been read. A photo you save with a slip is deleted 30 days after upload, or when you delete the slip or your account. What Puntr read from a photo (matches, markets, odds and a code that identifies the same slip text, no name or account number) is kept while your account is open. Slip details: while your account is open; on deletion drafts are deleted and the bookmaker, stake, return and note are cleared, while picks already published stay with the anonymous account like every other pick. A log of conversion attempts (time, whether it came from text or a photo, text length and whether AI was used; no slip text) is kept to apply rate limits and deleted with your account [attorney review]",
   ],
   [
     "Betslip Builder (optional, from 7 December 2026)",
@@ -115,10 +115,22 @@ const PURPOSES: [string, string, string, string][] = [
     "While the league exists; the invite code on your device is cleared once you join or after 24 hours [attorney review]",
   ],
   [
+    "Fantasy Arena (early access from 24 December 2026)",
+    "Whether you have early access: we check if you are a Founding Member, brand ambassador or Puntr Pro member, or, if we added you ourselves, who on our team did it and when (only you and Puntr admins can see it). Any report you send about a round and our answer (only you and Puntr admins see them). Your squad of five invented players, your captain, the rounds, sprints and cups you play, your Arena Points and place, the badges you earn, and your head to head results in a Mini-League whose captain switched Fantasy Arena on (only that league sees those). Other people playing Fantasy Arena see your display name, squad, points and place once a round has kicked off; your squad is hidden from them until then",
+    "Contract (providing the game you choose to play); legitimate interest for the early access list",
+    "While your account is open. On deletion your squad, badges, reports and access are deleted and rounds already played stay in the tables without your name. Fantasy Arena data is in your data export [attorney review]",
+  ],
+  [
     "Public leagues, such as the PSL Season League (from 19 December 2026)",
     "The same as Mini-Leagues. A public league's ranked table (your username, avatar, correct-pick count, accuracy and league points) is shown to anyone on its Puntr page, including visitors who are not signed in. Your picks stay hidden until kick-off",
     "Contract (providing the public league you choose to join)",
     "While your account is open and the league exists. Leave the league to come off its table; on deletion your membership is removed [attorney review]",
+  ],
+  [
+    "Direct messages (from 25 December 2026)",
+    "If you switch direct messages on in Account > Privacy: the messages you send and receive (text only, up to 1000 characters), who they are with, when they were sent, whether you muted or removed a conversation, who you blocked, and any report you make about a message, which keeps a copy of that message. Messages are possible only between Puntr Pro members and members whose Tipster Support is active, or between members of the same Mini-League, and only when both of you switched this on. Messages cannot contain links, phone numbers, email addresses or betting offers. The other member sees your username and avatar. You get an in-app notification only: no email or SMS, and the notification never shows the message. Message text is never sent to any AI service",
+    "Contract (providing the messages you choose to use) and legitimate interest in keeping members safe (reports, limits and filters)",
+    "Messages are deleted 90 days after they were sent. A message you delete is erased at once. When you delete your account the messages you sent, your message settings and your blocks are deleted. A reported message copy is kept until the report is closed and then for up to 12 months. Included in your data export [attorney review]",
   ],
   [
     "Tipster Support (from launch)",
@@ -208,7 +220,7 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Public pick record",
-    "Your picks, odds, results, a hash of each pick, any correction made to a result with the reason, and, where one existed, the market reference price when you posted and whether your odds were marked unverified (shown with the pick)",
+    "Your picks, odds, results, a hash of each pick, any correction made to a result with the reason, and, where one existed, the reference price when you posted, where the odds came from (Polymarket prices, Puntr's model or your slip photo) and, on older picks, whether your odds were marked unverified",
     "Legitimate interest: a verifiable, permanent track record",
     "Kept permanently, linked only to an anonymous id after deletion",
   ],
@@ -232,13 +244,13 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "Ambassador referrals",
-    "When you open an ambassador's link: the time, landing page and, only if you accept Analytics, a random browser ID. If you then create an account: which ambassador referred you (through their link or a discount code you enter at Pro checkout), the code, the discounted amount, whether you have posted a pick, and your qualifying payment amounts used to calculate commission. The ambassador sees a reference, dates, statuses and amounts, never your name, email or payment details",
+    "When you open an ambassador's link: the time, landing page and, only if you accept Analytics, a random browser ID. If you then create an account: which ambassador referred you (through their link or a discount code you enter at Pro checkout), the code, the discounted amount, whether you have posted a pick, and your qualifying payment amounts used to calculate commission. If you join a league through an ambassador's link, we record which ambassador's link you used, whether or not your account is new, and count you in totals of people who joined and who make picks. The ambassador sees a reference, dates, statuses, amounts and those totals, never your name, email or payment details",
     "Legitimate interest: crediting the ambassador whose link you used [attorney review]",
     "While your account is open; commission records as needed for accounting [attorney review]",
   ],
   [
     "Ambassador programme (approved ambassadors)",
-    "Your linked member account, name, email, codes, trial dates, targets, verified activity, commissions, payout amounts and payment references, a log of administrative changes, and onboarding messages with their delivery status. Programme emails go through Resend or Brevo. Your own name, codes and trial dates are written into your copy of programme documents",
+    "Your linked member account, name, email, codes, trial dates, targets, campaign dates and results, any voucher and code we give you, which ambassador introduced you, verified activity, commissions, payout amounts and payment references, a log of administrative changes, and onboarding messages with their delivery status. Programme emails go through Resend or Brevo. Your own name, codes and trial dates are written into your copy of programme documents",
     "Steps taken for, and performance of, your ambassador arrangement; our interest in preventing fraud [attorney review]",
     "While you take part, then as needed for accounting and disputes [attorney review]",
   ],
@@ -250,7 +262,7 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "PFIE learning (optional)",
-    "If you opt in: pseudonymous feature and fixture engagement, selected sports, competitions and markets, teams you follow or unfollow, and your published pick actions (market, selection, odds and confidence). We exclude email, display name, private messages, payment details, stake amounts, IP addresses and device fingerprints. Data is stored separately from campaign analytics and used to evaluate user preferences, feature usefulness and PFIE data quality; user selections are never treated as verified match outcomes.",
+    "If you opt in: pseudonymous feature and fixture engagement, selected sports, competitions and markets, teams you follow or unfollow, and your published pick actions (market, selection, odds and confidence). We exclude email, display name, private messages, payment details, stake amounts, IP addresses and device fingerprints. Data is stored separately from campaign analytics and used to evaluate user preferences, feature usefulness and PFIE data quality. We also use only the latest public 1X2 pick per consenting member in aggregate to calculate Match Card consensus features; the model snapshot stores counts and percentages, not member identifiers. Private picks and synthetic profiles are excluded. User selections are never treated as verified match outcomes.",
     "Your separate, explicit consent. Off by default for this purpose; withdrawing stops new collection and deletes raw events and derived learning examples linked to your pseudonymous learning record.",
     "Up to 12 months for event-level learning records, followed by deletion or irreversible aggregation. Your public pick record remains subject to its separate retention rules.",
   ],
@@ -286,7 +298,7 @@ const PURPOSES: [string, string, string, string][] = [
   ],
   [
     "NO PUNT INTENDED. magazine: PDF download and new-volume emails",
-    "Email address, which issue you downloaded, when, and whether you ticked the separate, optional box to get an email when a new volume is out (with the privacy notice version shown). If you are signed in, your email is filled in for you but not linked to your account. The PDF is sent through a link that expires after 10 minutes. \"Listen to this\" uses your own device's voice, so the text never leaves your device; if an issue has a recorded narration, it plays from Puntr",
+    'Email address, which issue you downloaded, when, and whether you ticked the separate, optional box to get an email when a new volume is out (with the privacy notice version shown). If you are signed in, your email is filled in for you but not linked to your account. The PDF is sent through a link that expires after 10 minutes. "Listen to this" uses your own device\'s voice, so the text never leaves your device; if an issue has a recorded narration, it plays from Puntr',
     "Your request (the download); your consent (new-volume emails, off by default; withdraw any time by contacting us or with the unsubscribe link in any such email)",
     "Download record 90 days; the new-volume choice up to 12 months from when you gave it, or until you withdraw; deletion on request",
   ],
@@ -340,8 +352,10 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 19 December 2026 (version 2026-12-19-npi-subscribe; live
-          alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
+          <strong>Last updated:</strong> 25 December 2026 (versions 2026-12-25-fantasy-arena-groups,
+          2026-12-25-direct-messages, 2026-12-24-punt-ai-140, 2026-12-24-puntr-odds and
+          2026-12-24-fantasy-arena-leagues; live alerts row version 2026-12-13-live-alerts). Draft
+          pending attorney review for provisions outside this data-source disclosure.
         </p>
 
         <section>
@@ -405,6 +419,18 @@ function Privacy() {
             only that partner&apos;s totals, never individual members. Match data a partner sends
             under a signed agreement is held separately; personal and betting data are refused and
             the data is not sent to any AI service. [attorney review]
+          </p>
+          <p className="mt-3">
+            <strong>Public prediction-market data:</strong> To set the odds on predictions and show
+            informational comparisons, we retrieve publicly accessible event metadata and order-book
+            prices from Polymarket&apos;s read-only APIs. We store market metadata and time-stamped
+            market-price and liquidity snapshots, which may be used to calculate implied
+            probabilities and decimal equivalents. This feed concerns public markets and fixtures,
+            not individual Puntr members. We do not send member names, account details, picks,
+            messages, chat history, payment information or other personal information to Polymarket.
+            Puntr does not connect wallets, place orders or execute trades through these APIs.
+            Displayed market data is attributed to Polymarket and may change, be delayed or be
+            unavailable.
           </p>
         </section>
 
@@ -500,28 +526,27 @@ function Privacy() {
             of Resend; whichever provider sends an email receives your email address, the name in
             the greeting and the content of that email. Google AdSense is a planned advertising
             provider; it is not switched on yet (see section 10). Ozow is a planned future payment
-            option; it
-            is not currently integrated and does not receive your personal or payment information
-            through Puntr. We will update this notice before enabling it. We also get match fixtures
-            and results from a sports-data provider; no personal information is sent to it. Reward
-            sponsors do not receive your personal information from us: vouchers come from bulk codes
-            the sponsor supplies, and a sponsor&apos;s own site collects data when you use a code.
-            Sending data outside South Africa is allowed under POPIA section 72 where the receiving
-            country or contract gives comparable protection. We never send your account details to
-            AI services. When you upload a slip photo, its text is read on your own device (the
-            photo is never sent to an AI service). Before slip text is used, we remove the personal
-            details we can detect (email addresses, phone numbers, long account, ID or card numbers,
-            and lines labelled with a name, username, balance, account or ID); if our own reader
-            cannot find the bet, that cleaned text alone may be sent to Google Gemini to read the
-            matches, markets and odds. We currently use Google&apos;s unpaid Gemini service, under
-            which Google may use what is sent to improve its products and people at Google may
-            review it. Our removal of personal details cannot be guaranteed to catch everything, so
-            please cover your account name and balance before uploading, and remove personal details
-            from text you paste. [attorney review] To write newsroom articles and to read football
-            fixtures and results from public web pages we use Parallel (web search), Firecrawl (page
-            reading) and Google Gemini (summarising those pages): they receive only public web pages
-            and Puntr&apos;s own approved project updates, never information about you. We do not
-            sell your data.
+            option; it is not currently integrated and does not receive your personal or payment
+            information through Puntr. We will update this notice before enabling it. We also get
+            match fixtures and results from a sports-data provider; no personal information is sent
+            to it. Reward sponsors do not receive your personal information from us: vouchers come
+            from bulk codes the sponsor supplies, and a sponsor&apos;s own site collects data when
+            you use a code. Sending data outside South Africa is allowed under POPIA section 72
+            where the receiving country or contract gives comparable protection. We never send your
+            account details to AI services. When you upload a slip photo, Puntr&apos;s own server
+            reads its text and then deletes that copy (the photo is never sent to an AI service).
+            Before slip text is used, we remove the personal details we can detect (email addresses,
+            phone numbers, long account, ID or card numbers, and lines labelled with a name,
+            username, balance, account or ID); if our own reader cannot find the bet, that cleaned
+            text alone may be sent to Google Gemini to read the matches, markets and odds. We
+            currently use Google&apos;s unpaid Gemini service, under which Google may use what is
+            sent to improve its products and people at Google may review it. Our removal of personal
+            details cannot be guaranteed to catch everything, so please cover your account name and
+            balance before uploading, and remove personal details from text you paste. [attorney
+            review] To write newsroom articles and to read football fixtures and results from public
+            web pages we use Parallel (web search), Firecrawl (page reading) and Google Gemini
+            (summarising those pages): they receive only public web pages and Puntr&apos;s own
+            approved project updates, never information about you. We do not sell your data.
           </p>
           <p className="mt-3">
             <strong>PUNT AI</strong> (our football assistant). Before your first question we show
@@ -550,22 +575,24 @@ function Privacy() {
             thumbs down you can also pick a reason and add a comment, kept the same way. Our
             administrators review marked-down answers, with the question but without your name, to
             improve PUNT AI. We record that you asked, when, the language, which model answered, how
-            long it took, credits charged, whether it worked, any rating you give, and when you open
-            a &quot;your numbers&quot; card, see or press an upgrade prompt, see a gambling-harm
-            message or delete your history. We also count which next-step buttons under answers
-            (such as &quot;Make your pick&quot; or &quot;Top up credits&quot;) are shown and
-            pressed; those counts are stored without your account, question or match. Which buttons
-            appear is set by fixed rules on your plan, balance, picks, followed teams and our record
-            of credits used, not by an AI. If you unlock a match write-up we record which match you
-            unlocked and when; to write it we send only the teams, competition and date to Parallel
-            (or the backup writer), nothing about you. If you use PuntPicks we record each run
-            (which fixtures, Quick or Deep, and the credits used), each draft and whether you locked
-            or skipped it; a locked draft is linked to the pick you made, which is how the small
-            PuntPicks tag is shown. Deep drafts send only the teams, competition and date to
-            Parallel, and the research for a fixture is stored once and shared between members.
-            [attorney review] A copy of the chat is also kept in your browser. We check for words
-            that suggest gambling harm and reply with the helpline instead of an AI answer.
-            [attorney review]
+            long it took, credits used and from which allowance, whether it worked, any rating you
+            give, and when you open a &quot;your numbers&quot; card, see or press an upgrade prompt,
+            see a gambling-harm message or delete your history. We also count which next-step
+            buttons under answers (such as &quot;Make your pick&quot; or &quot;Top up credits&quot;)
+            are shown and pressed; those counts are stored without your account, question or match.
+            Which buttons appear is set by fixed rules on your plan, balance, picks, followed teams
+            and our record of credits used, not by an AI. If you unlock a match write-up we record
+            which match you unlocked and when; to write it we send only the teams, competition and
+            date to Parallel (or the backup writer), nothing about you. If you ask PUNT AI for the
+            past meetings of two teams we record which match you unlocked and when, and send
+            Parallel only the team names and the competition; what is found is stored once and
+            shared between members. If you use PuntPicks we record each run (which fixtures, Quick
+            or Deep, and the credits used), each draft and whether you locked or skipped it; a
+            locked draft is linked to the pick you made, which is how the small PuntPicks tag is
+            shown. Deep drafts send only the teams, competition and date to Parallel, and the
+            research for a fixture is stored once and shared between members. [attorney review] A
+            copy of the chat is also kept in your browser. We check for words that suggest gambling
+            harm and reply with the helpline instead of an AI answer. [attorney review]
           </p>
         </section>
 
@@ -634,19 +661,35 @@ function Privacy() {
             prevent fraud. Google may use your visits to Puntr and to other websites to show you ads
             based on your interests. Google uses this information under its own privacy policy; see
             how Google uses information from sites that use its services at{" "}
-            <a className="underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">
+            <a
+              className="underline"
+              href="https://policies.google.com/technologies/partner-sites"
+              target="_blank"
+              rel="noreferrer"
+            >
               policies.google.com/technologies/partner-sites
-            </a>. You can turn off
-            personalised ads from Google at{" "}
-            <a className="underline" href="https://adssettings.google.com" target="_blank" rel="noreferrer">
+            </a>
+            . You can turn off personalised ads from Google at{" "}
+            <a
+              className="underline"
+              href="https://adssettings.google.com"
+              target="_blank"
+              rel="noreferrer"
+            >
               adssettings.google.com
-            </a>, and opt out of personalised ads from other ad
-            companies at{" "}
-            <a className="underline" href="https://www.aboutads.info" target="_blank" rel="noreferrer">
+            </a>
+            , and opt out of personalised ads from other ad companies at{" "}
+            <a
+              className="underline"
+              href="https://www.aboutads.info"
+              target="_blank"
+              rel="noreferrer"
+            >
               www.aboutads.info
-            </a>. Puntr Pro members will not see these ads, and pages
-            that carry Google ads will not carry bookmaker ads. We do not give Google your name,
-            email address or account details. [attorney review]
+            </a>
+            . Puntr Pro members will not see these ads, and pages that carry Google ads will not
+            carry bookmaker ads. We do not give Google your name, email address or account details.
+            [attorney review]
           </p>
         </section>
 

@@ -6,13 +6,19 @@
 import { PUNTPICKS_DEFAULTS } from "@/lib/puntpicks";
 import { PUNT_AI_FOUNDING_CREDIT_COST, PUNT_AI_LIVE_CREDIT_COST } from "@/lib/punt-ai.logic";
 import { BUILDER, builderReleased } from "@/lib/slips/builder";
-import { DEEP_STATS_CREDITS, SLIP_AI_CREDITS, SLIP_LIMITS } from "@/lib/slips/limits";
+import { DEEP_STATS_CREDITS, SLIP_AI_CREDITS } from "@/lib/slips/limits";
 
-/** Defaults of the punt_ai_*_cap rows in app_settings, which the database enforces. */
-export const PUNT_AI_CAPS = {
-  pro: { day: 40, month: 600 },
-  other: { day: 20, month: 300 },
-} as const;
+/**
+ * Credits Puntr Pro includes each month for everything PUNT AI does, and what an Annual Pass bought from
+ * 25 December 2026 includes. The database enforces both (app_settings pro_credits_*); passes bought before then keep
+ * their earlier terms.
+ */
+export const PRO_CREDITS = 150;
+export const ANNUAL_PASS_CREDITS = 50;
+/** From here down, PUNT AI and the plan page say that the month's credits are running low. */
+export const LOW_CREDITS = 20;
+/** What finding a match's earlier meetings costs. Mirrors the `past_meetings` row of credit_prices. */
+export const PAST_MEETINGS_CREDITS = 2;
 
 /**
  * What a PuntPicks draft costs per fixture. These mirror the `puntpicks_quick` and `puntpicks_deep` rows of
@@ -25,6 +31,7 @@ export const PLAN_FEATURES = [
   "puntAi",
   "puntPicks",
   "writeup",
+  "pastMeetings",
   "slipRead",
   "builder",
   "analytics",
@@ -46,35 +53,32 @@ export interface PlanEntry {
 const ai = {
   cost: PUNT_AI_LIVE_CREDIT_COST,
   founding: PUNT_AI_FOUNDING_CREDIT_COST,
-  paygDay: PUNT_AI_CAPS.other.day,
-  paygMonth: PUNT_AI_CAPS.other.month,
-  proDay: PUNT_AI_CAPS.pro.day,
-  proMonth: PUNT_AI_CAPS.pro.month,
+  allowance: PRO_CREDITS,
 };
 
 const ENTRIES: Record<PlanFeature, Omit<PlanEntry, "key">> = {
   puntAi: { credits: ai.cost, values: ai },
   writeup: { credits: ai.cost, values: ai },
+  pastMeetings: {
+    credits: PAST_MEETINGS_CREDITS,
+    values: { cost: PAST_MEETINGS_CREDITS, allowance: PRO_CREDITS },
+  },
   puntPicks: {
     credits: PUNTPICKS_CREDITS.quick,
     values: {
       quick: PUNTPICKS_CREDITS.quick,
       deep: PUNTPICKS_CREDITS.deep,
       day: PUNTPICKS_DEFAULTS.dailyFixturesPerMember,
+      allowance: PRO_CREDITS,
     },
   },
   slipRead: {
     credits: SLIP_AI_CREDITS,
-    values: { cost: SLIP_AI_CREDITS, paygDay: SLIP_LIMITS.perDay, proDay: SLIP_LIMITS.proAiPerDay },
+    values: { cost: SLIP_AI_CREDITS, allowance: PRO_CREDITS },
   },
   builder: {
     credits: BUILDER.credits,
-    values: {
-      cost: BUILDER.credits,
-      paygDay: BUILDER.paygPerDay,
-      proDay: BUILDER.proPerDay,
-      proMonth: BUILDER.proPerMonth,
-    },
+    values: { cost: BUILDER.credits, allowance: PRO_CREDITS },
   },
   analytics: { credits: DEEP_STATS_CREDITS, values: { cost: DEEP_STATS_CREDITS } },
   adFree: { credits: null, values: {} },

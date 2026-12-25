@@ -30,10 +30,7 @@ export function GuestStart() {
   return (
     <section aria-labelledby="guest-start-title" className="mb-8">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h2
-          id="guest-start-title"
-          className="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
-        >
+        <h2 id="guest-start-title" className="text-sm font-semibold text-muted-foreground">
           {t("discover.guestStart.label")}
         </h2>
         <ul className="flex flex-wrap gap-1.5 text-[11px] font-semibold">

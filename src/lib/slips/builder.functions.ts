@@ -24,7 +24,7 @@ export type AnalyseResult =
         | "upgrade_required"
         | "slow_down"
         | "daily_limit"
-        | "monthly_limit"
+        | "fair_use_reached"
         | "match_started"
         | "unavailable";
     };
@@ -200,9 +200,6 @@ export const analyseSlip = createServerFn({ method: "POST" })
       p_admin: admin,
       p_per_minute: BUILDER.perMinute,
       p_attempts_per_day: BUILDER.attemptsPerDay,
-      p_payg_per_day: BUILDER.paygPerDay,
-      p_pro_per_day: BUILDER.proPerDay,
-      p_pro_per_month: BUILDER.proPerMonth,
       p_cache_minutes: BUILDER.cacheMinutes,
     });
     if (claimError) throw claimError;

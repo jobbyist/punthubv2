@@ -1,6 +1,6 @@
 # Puntr MVP — Launch Scope & Change Log
 
-Last updated: 19 December 2026
+Last updated: 24 December 2026
 
 ## Pre-launch release priorities
 
@@ -51,6 +51,53 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - Do not increase provider budgets or daily quotas without a separate, evidence-based approval.
 
 ## Change log
+
+### 23 December 2026: Voids, alerts, points history and reward prices (Platform Updates "Owner fixes")
+
+- [x] Picks (single and stacked) are void as soon as a match is postponed, cancelled or abandoned; the 72-hour wait is gone. The free scoreboard feed now also reads "postponed" lines: three hours after the scheduled kick-off it can mark a match as not played on its own (`espnNotPlayed`). Before that, two sources are still needed.
+- [x] Stellenbosch v Mamelodi Sundowns (20 Dec) marked postponed.
+- [x] Personal alerts skip AI profiles, which used about three quarters of alert emails in the last two weeks. Reminders are dropped at kick-off and other alert emails after 24 hours. Past 60 alert emails a day (`app_settings.email_alert_daily_room`) alerts go out in the app and as push only.
+- [x] Points history: the member's own entries only (admins saw everyone's), a label for every kind of entry, "Show more".
+- [x] Reward prices at 1.5 times the standard rate; the automatic return to 1x on 31 December is removed. Move to 1x when three things hold for 4 weeks: 100 or more weekly active predictors, three months of rewards funded by sponsors, and voucher codes loaded for every live reward.
+- [ ] Next: open a postponed match for new picks once its new date is confirmed.
+
+### 24 December 2026: The new look, built (owner approved the 13 boards on 23 December)
+- [x] Design system on every page: colours, type, corners, buttons, cards, tabs, sheets, page headings and feature heroes. Recorded in `CLAUDE.md` and Admin > Project Rules.
+- [x] New header, full menu, floating bottom navigation with a Pick button, and footer, all reading from `src/lib/nav.ts`.
+- [ ] Betslip Converter rename, Betslip Builder upgrade, logos and landing pages.
+- [ ] Rewards, account, match cards, match drawer, match room, PUNT AI.
+- [x] Mini-Leagues home and league table with what-if (24 Dec 2026).
+- [ ] Guest and member views.
+- [ ] Exact scores and Puntr estimates.
+
+### 24 December 2026: Fantasy Arena early access build (Platform Updates "Fantasy Arena: public landing with notify-me, then the game")
+- [x] Part 1: public landing page at `/fantasy-arena` (approved boards), early-access list and open switch (off) in Admin > Fantasy Arena, enforced in the database (`private.fantasy_can_play`). Migration `20261224010000_fantasy_arena_access.sql` applied. The unused draft set-up screen is removed.
+- [x] Part 2: 6 clubs, 66 players, build your five, captain, daily round at 19:00, hourly Arena Sprints, live matches and points, season table, how to play, feedback button. Migration `20261224020000_fantasy_arena_game.sql` applied. No scheduled job: rounds move forward when somebody opens the Arena.
+- [x] Part 3: Fantasy Arena in private Mini-Leagues (captain switches it on), head to head every round and a table; Kasi Knockout Cup at 20:00 (eight squads, three rounds). Migration `20261224030000_fantasy_arena_leagues_cup_badges.sql` applied.
+- [x] Part 4: 12 badges from the owner's sheet (11 can be earned now).
+- [x] Follow-up: nobody can join after kick-off (`20261224050000_fantasy_arena_kickoff_clock.sql`, applied), an error instead of a round without scores if the match engine fails, and a scoring table that fits small phones.
+- [ ] First run of the match engine on the live site with a signed-in admin.
+- [x] 25 Dec (owner decisions): early access for all Founding Members, brand ambassadors and Puntr Pro members, each with a switch; one daily round stays; no licence needed; PR #827 closed.
+- [x] 25 Dec: admin controls in Admin > Fantasy Arena: pause and start football, check and correct results with a reason players see, answer reports, test sprint and cup, rules. Migration `20261225200000_fantasy_arena_admin_controls.sql`.
+- [x] 25 Dec: portraits for all 66 players (60 new, drawn in the style of the owner's six).
+- [ ] Rugby and basketball: designs with the owner for approval. Nothing is built until he approves.
+- [ ] Opens to everyone only after 250 weekly active predictors (owner, 23 Dec 2026). No announcement until then.
+
+### 23 December 2026: Product redesign, designs waiting for approval (Platform Updates "Designs for approval" tasks)
+- [ ] 13 boards on the design canvas: match drawer, match cards, match room, PUNT AI, rewards with brand logos, account, guest and member views, Mini-Leagues home, league table, weekly league email, Fantasy Arena landing (phone and desktop) and squad. Nothing is built until the owner approves.
+- [ ] Exact scores, and Puntr estimates where Polymarket has no odds. Overlaps with "Polymarket as the default automated odds": one session should own both.
+- [ ] Email and push sequences, SMS (needs a provider and separate consent).
+- [x] New owner design rules (one graphic one place, motion, plain language) added to `CLAUDE.md` and Admin > Project Rules.
+
+### 23 December 2026: UX upgrades, batch 1: pick first (Platform Updates "UX upgrades")
+
+Owner approved six designs on 23 Dec 2026; 1, 2 and 4 are built first.
+- [x] 1. Pick before you join: signed-out visitors tap a result in the homepage hero (`src/components/home/hero-pick.tsx`); the privacy bar is compact, with the full notice behind "What this means"; one fixed headline (the A/B copy test is retired). The member homepage quick pick now reads published market prices; before, it stayed disabled.
+- [x] 2. Sign-up that keeps the pick: picks tapped before joining wait on the device (`puntr:pending-picks`, `src/lib/quick-picks.ts`) and are locked in the last step (`pick-step.tsx`). That path has 4 steps (email, confirm, profile, lock pick); other sign-ups are unchanged.
+- [x] 4. Quick picks in Matchday Hub (`src/components/picks/quick-picks.tsx`): one tap per match, a review sheet with odds and confidence, and a weekly goal of three picks. A published market price is used as is; the member types odds only where there is no price. Confidence starts at 3 and is always editable.
+- [x] Fixed on the way: Polymarket over/under parsing, three type errors, four lint errors and three failing tests already on `main`.
+- [ ] 3. Mini-League invite with an open spot, 5. member home "your week", 6. results are in: planned, batch 2.
+- [ ] Release pop-up, Newsroom article and email: waiting for the owner's approval of the email.
 
 ### 18 December 2026: Job 7, PSL coverage enhancement (Platform Updates sort 1170)
 
@@ -952,6 +999,17 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - Discover: "You're all set" on the first visit, then "Welcome back" with a South African time-of-day line. Kickoff Quests redesigned for phones.
 - Follow-up: text and WhatsApp notifications are not built.
 
+## 20 December 2026: Fantasy Arena 3.0 implementation sprint
+
+- [x] Create a reviewable implementation sprint with one focused branch and PR per stage; production merges require the owner's approval for each PR.
+- [x] Sprint 01 — foundation: PR #799 merged on 20 Dec 2026. Corrects the Arena entry page to the three in-scope sports, applies the shared feature-page shell, fixes hero CTA contrast, and removes all Yahoo-facing product copy until integration approval.
+- [x] Sprint 02 — Mini-League participation: PR #800 merged on 20 Dec 2026. Fantasy Arena now links to existing league discovery/create, invite-code joining and captain-owned draft setup entry points; no parallel league system or new live schema was introduced.
+- [x] Sprint 03 — draft setup and room foundation: PR #801 merged 21 Dec 2026; migration `20261220110000_fantasy_arena_draft_setup.sql` applied and verified. Secure server-side setup, snake/salary-cap format selection, member order and pick timing, plus member autopick preferences are live. Live picks and queue editing remain gated on verified player data and sport-specific scoring.
+- [x] Sprint 04 — league rules and roster presets: PR #824 merged 21 Dec 2026; migration `20261221100000_fantasy_arena_rules_scoring.sql` applied and verified. PR #825 corrected the PL/pgSQL delimiter before application. Versioned soccer, rugby and basketball roster presets and captain-only configuration are stored in `fantasy_league_rules` with member-gated reads and server-side season locks. The product model is a fictional sports universe; no third-party player feed is required.
+- [x] Sprint 05 — replaced on 24 Dec 2026 by `20261224020000_fantasy_arena_game.sql` (the owner's clubs and players). Earlier note: in progress on `feat/fantasy-arena-sprint-05-fictional-universe`. Seeds original fictional clubs, athletes, competitions and fixtures for all three sports; introduces a deterministic, versioned match simulator and an authenticated player search RPC. Matchday scoring and live draft picks follow in Sprint 06.
+- [ ] Phase 0 remains a release gate: free-to-play legal opinion, data/name/image rights and Yahoo written permission [attorney review]. Yahoo integration remains optional, read-only and disabled until written approval.
+- [ ] Each PR must include a Vercel preview for owner review. Do not merge to production until that PR is approved.
+
 ## 5 December 2026: Fantasy Arena 3.0 identity and feature guide (design only)
 
 - [x] Fantasy Arena wordmark, mark and visual system
@@ -969,7 +1027,7 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - Partner strip: logo images were checked one by one and the labels match the pictures (only the stored file names looked swapped). The strip now shows only technology Puntr uses today (Supabase, Vercel, Parallel, Gemini), never a bookmaker, and no "Logo n" placeholders. Anthropic, OpenAI, OpenRouter, Cloudflare and ElevenLabs are off the About placement until the owner confirms they are live; the footer placement is untouched. Heading shortened to "Built on a world-class foundation".
 - "Coming next" reads from `src/lib/roadmap.ts` (`src/lib/about-page.ts`). The roadmap now follows the owner schedule: basketball and rugby week 2, horse racing week 4, combat sports weeks 6 to 8, cricket week 10, tennis week 12; athletics removed (sports pages, sitemap, sidebar, mobile list, Terms section 4).
 - Founding wording: Practice Mode card and its "Founding Members" tag removed from the About list; no prospect-facing Founding copy remains on the page (test added).
-- Layers list now includes PUNT AI, tools (Betting Slip Converter), credits and, only once switched on, PuntPicks.
+- Layers list now includes PUNT AI, tools (Betslip Converter), credits and, only once switched on, PuntPicks.
 - Duplicate badge text ("Puntr ProPuntr Pro") fixed, hero heading reads with a space, page and share titles aligned ("Sports intelligence, on the record").
 - Faded "Puntr is live" section: `overflow-hidden` on the page root made it the scroll container for the scroll-reveal timeline, so the reveal never completed. Now `overflow-x-clip`. The PUNT AI tab no longer shows on `/about`.
 - Legal: Terms section 4 sports list (EN and AF), terms notice version `2026-12-13-sports-list`, `docs/legal-changelog.md`. No release comms (owner decision).
@@ -1133,3 +1191,117 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - Admin: Simple score league count, score guesses and pickers (7 days), WAP including score guesses (Growth overview and the North Star table), per-league guesses in the leagues list.
 - Release gate: `score_mode_open()` (database) and `SCORE_MODE_RELEASE_AT` (app) open the mode to members on 8 Jan 2027 07:00 SAST; admins can test before. Article, pop-up and service email are drafts until the owner approves (migration `20261219150100_simple_score_release_drafts.sql`).
 - Events: `score_mode_selected`, `score_pick_saved`, `score_pick_cleared`, `league_scores_viewed`, `league_scoring_changed`; `league_created` gains `scoring_mode`.
+
+## 19 December 2026: social profiles programme, sessions 1 and 2 (owner approved; Platform Updates "Session 1" and "Session 2" rows)
+- [x] Admin > Project Rules tab: `project_rules` table (admin-only RLS), add, edit, switch on or off, delete, audit log. Seeded with the owner and repo rules (active) and five recommended rules (proposed). CLAUDE.md names it the primary guardrail. Migration `20261219230000_project_rules_and_fixture_duplicates.sql`.
+- [x] Duplicate fixtures: aliases for AZ, Dundee Utd and N.E.C. Nijmegen (`src/lib/pfie/teams.ts`), `findDuplicateFixtures` (`src/lib/pfie/duplicates.ts`), and three zero-child duplicate rows archived to `fixtures_removed_archive` (Beer-Sheva, Sheffield Utd, West Brom). Left for owner decisions: the N.E.C. 20:00 row (one SLA event refers to it), the phantom Motherwell v Dundee United fixture with picks, and the Porto/Sporting and Bayern/Slavia pairs that hold duels or picks.
+- [x] PUNT AI chat: 16px composer input (no iOS zoom), visualViewport keyboard handling, rounded tablet and desktop side panel.
+- [x] Session 2: names on the PSL weekly board, the podium, the leaderboards page and league tables link to `/u/<username>`. The profile page has a new hero (share, follow, follower and following counts), sticky section nav, animated stat tiles, last-10 form strip and an empty badge slot (badges ship in Session 3).
+- [ ] Sessions 3 to 7 (badges, TO DO checklist, follow requests and invitations, direct messages, PUNT AI duel preview) wait for the owner's go-ahead after the usage check.
+
+## 20 December 2026: Polymarket integration and PFIE / PUNT AI upgrade (owner authorised; Phase 1 in progress)
+
+- Owner authorised the expanded PFIE/PUNT AI learning framework on 20 December 2026. The existing restriction on conversation-derived features and adaptive calibration is superseded only for the approved, consent-governed design: separate explicit PFIE-learning consent, pseudonymisation, strict separation of human and synthetic activity, exclusion of identifiable/free-text conversation content, and validated model-version promotion. No uncontrolled live model-weight changes.
+- Phase 1 (feat/polymarket-match-card-ui): redesign the existing match intelligence sheet's PUNTR MODEL section with a Polymarket 1X2 comparison panel, decimal-equivalent price and implied-probability columns, source logo/attribution, explicit unavailable/stale/illiquid states, and an owner-only illustrative preview mode. PSL / Betway Premiership is excluded from Polymarket.
+- The UI is presentation-only in this phase. No live Polymarket feed, market prices, database schema, learning capture or production behaviour is enabled. Illustrative sample values are shown only when polymarketPreview=1 or the #polymarket-preview hash is explicitly supplied, and are labelled as non-live sample data.
+- Phase 1 is subject to owner review of its Vercel Preview before merge. Later phases cover canonical market data and the OddsProvider abstraction, Gamma/CLOB ingestion, inference and governed calibration, and observability/fallbacks. No production migration or deployment without separate approval.
+
+## 20 December 2026: Phase 2 — PFIE Polymarket canonical data model (owner approved to proceed after Phase 1 merge)
+
+- Phase 1 Match Card UI PR #803 merged to main (squash merge commit b8f134d7a91c4000c0cd80f5211d7d50f4f2873e).
+- Phase 2 branch: feat/pfie-polymarket-data-model. Adds a disabled-by-default provider rights registry and separate PFIE event, market, binary outcome, order-book observation and sync-run tables. The migration is a review artifact only; it is not applied to live Supabase.
+- public.market_odds remains exclusively for approved bookmaker reference prices. Polymarket is kept in a separate source class and cannot enter bookmaker odds verification or pick settlement.
+- Adds the OddsProvider contract, explicit football competition allowlist, PSL exclusion at application and database layers, TypeScript contracts and Python TypedDict mirror for offline validation tooling.
+- The provider remains disabled pending documented collection, storage, display, attribution, retention and redistribution rights approval. No live feed or user-data collection is enabled in this phase.
+
+
+## 21 December 2026: Fantasy Arena fictional universe correction
+
+- Owner clarified that Fantasy Arena uses fictional players, clubs, competitions and match outcomes. Third-party sports-data licensing is not a technical dependency for the core game.
+- The Arena is being built as a self-contained, free-to-play sports simulation. Player attributes, match events and fantasy points must be generated internally using versioned deterministic logic, with reproducible fixture seeds and auditable result records. Real-world team/athlete names, likenesses, fixtures and match data are not imported.
+- Any external data use is optional and must be explicitly scoped; it is not required for player search, drafting, match simulation or scoring.
+
+## 23 December 2026: Brand Ambassador Festive League campaign (Platform Updates "Ambassador Festive League campaign: dashboard, assets, co-captain and voucher emails")
+- [x] Ambassador dashboard: Festive League section (join, share link with the ambassador's code, targets and live totals, private-league prompt), shown once an admin starts the campaign. New Festive League and private-league graphics, captions (EN and AF), Campaign Brief rewritten (was the closed founding campaign), and all graphics and Brand Guidelines moved to rounded corners.
+- [x] Ambassadors become co-captain (a title) when they join the public Festive League; badge in the standings.
+- [x] Joining voucher: an admin saves the code (Admin > Marketing > Ambassadors > Save joining voucher) and it is emailed after the ambassador joins, whichever happens first.
+- [x] Reusable per ambassador: "Start Festive campaign" sets the targets (25 joins, 15 active, 10 in a private league, 12 posts), extends the trial and discount code to the end date, and emails the brief. Emails now run 07:00 to 23:45 SAST.
+- [x] Recruiting commission: R50, once, per introduced ambassador who brings in 5 active players (Admin > Set recruiter; checked daily, starts as pending).
+- [x] Links with an ambassador's code credit joins by existing members too. Migration `20261223200000_ambassador_festive_campaign.sql`. Terms and Privacy `2026-12-23-ambassador-festive` `[attorney review]`.
+- [x] Queen of Boom: owner approved both emails and the merge on 23 Dec 2026 (merged with lint, typecheck and Polymarket test failures that were already on main).
+- [ ] Voucher code for Queen of Boom to be supplied by the owner.
+- Release comms: none (ambassadors only; no change for other members).
+
+## 23 December 2026: Database types refreshed (Platform Updates "Refresh the generated database types")
+- [x] `src/integrations/supabase/types.ts` regenerated from production (adds ambassador vouchers, community badges, stacked picks, Fantasy Arena drafts, NO PUNT INTENDED. and PFIE market tables). Types only: no change to what the site does. Lint, typecheck, 1,561 tests and build pass; the failures noted on main earlier the same day are gone since PR #832.
+- Release comms: none.
+
+## 23 December 2026: Polymarket coverage (Platform Updates "Polymarket as the default automated odds")
+- [x] Belgian clubs matched by Puntr's club names (Club Brugge and Cercle Brugge stay separate). Over/under 2.5 and both teams to score collected. Price updates cover every open match, soonest first; they used to stop at 100 markets.
+- [x] Puntr sets the odds on every pick (`docs/ODDS.md`): Polymarket where its price is good enough, Puntr's own odds everywhere else and always for the Betway Premiership. Stacked Picks use the same prices. Typed odds retired; own odds only from a slip photo Puntr reads, at most 15% above Puntr's. Migrations `20261223230000_puntr_odds_prices.sql` and `20261223230500_puntr_odds_locking.sql`.
+- [x] New match picker in the approved dark look: single picks, separate or stacked picks, Betslip Converter, Betslip Builder and PuntPicks in one place.
+- [x] Mini-League upset point fixed for new picks (the reference odds it needs were always empty).
+- [x] Terms and Privacy `2026-12-24-puntr-odds`, English and Afrikaans `[attorney review]`.
+- [x] Clubs with few results are rated from their league table, and 12 clubs with two spellings are joined for ratings (ratings only, not settlement).
+- [ ] Exact scores: waiting for the owner to confirm the market.
+- Release comms: pop-up, email and Newsroom article to be drafted for owner approval.
+
+## 24 December 2026: Belgian fixtures corrected (Platform Updates "Check Belgian Pro League fixture")
+- [x] Club Brugge v Charleroi (was Cercle Brugge), Standard Liege v Union St.-Gilloise added, seven kick-offs moved one hour later. Migration `20261224020000_fix_belgian_round_16.sql`. No member picks affected.
+- [ ] Check January kick-off times for La Liga, Serie A and Ligue 1, and fix the time zone reading in the fixture import.
+- Release comms: none.
+
+### 24 December 2026: Betslip Builder upgrade, Betslip Converter rename
+
+| Task | Status | Notes |
+|---|---|---|
+| Betting Slip Converter renamed Betslip Converter everywhere | Done | English and Afrikaans copy, search, tools, tour, menus |
+| Logos and landing pages | Done | `/betslip-builder` and `/betslip-converter`, own logo and own motion graphic each, in the sitemap, menu and search |
+| Betslip Builder upgrade | Done | Odds on every pick, day and league filters, combined odds and chance, slip kept on the device, save privately or lock as picks, new PUNT AI read layout |
+
+### 24 December 2026: New look, rewards and account (Platform Updates "New look: rewards with brand logos, account, guest and member views")
+
+- [x] Rewards: points and the way to the next reward up top, one ticket per brand (OTT, Takealot, Mr D logos) with its values as buttons, trademark notice, "Get there faster", own guest view.
+- [x] Account: last ten calls, points history, then settings as a list. Each group opens its own view (`/account?section=...`); older links such as `/account#identity` open the right one.
+
+### 24 December 2026: PUNT AI 1.4.0 (approved by the owner; Platform Updates 1446 to 1448)
+- [x] Past meetings from outside sources when Puntr has none: 2 credits, two agreeing publications, nothing found nothing charged. In the match drawer and the match room.
+- [x] One Pro allowance (150 credits a month, 50 on new Annual Passes) for every PUNT AI feature, enforced in the database. Free answers after a first pick.
+- [x] Top-up sheets where credits run out, "Your plan" in the Wallet, Pricing with a calculator, prices before every tap, the waiting question kept through checkout.
+- [x] New chat look with a headline on each answer and "Go deeper on this match".
+- [x] AI budget grows with sales; free extras pause first. Admin > PUNT AI shows what every feature earns and costs.
+- [x] Past meetings checked on six live matches: five returned two to five confirmed meetings, one found nothing (and would charge nothing). Old functions dropped (`20261224140000`).
+- [x] PUNT AI feature guide 1.4.0 filed in Admin > Internal documents by the server (`internal_guides`, `/api/cron/file-guides`).
+- [ ] Release pop-up, email and Newsroom article: drafts for the owner's approval first.
+
+### 24 December 2026: Mini-Leagues in the new look, and the community split counts AI tipsters (Platform Updates "New look: Mini-Leagues, league table and weekly email")
+- [x] Mini-Leagues home leads with your leagues, your place and how it moved; "Start a league" and "I have a code".
+- [x] League table with "What if": tap an ending and the table re-sorts. Other members' calls count only after kick-off.
+- [x] Community split counts members and Puntr's AI tipsters and says how many came from each. AI tipsters share Match result picks out like the researched chances, five a match first.
+- [x] Project rules added: AI features pay for themselves, designs before building, PUNT AI guide with every version.
+- [ ] Weekly league email: template built (`src/lib/email/league-weekly.ts`) and screenshot shown to the owner. Sending, the opt-out setting and legal copy follow his approval.
+
+### 24 December 2026: New look, match cards, drawer and match room (Platform Updates "New look: match drawer, match cards, match room, PUNT AI")
+
+- [x] Match cards in every state: odds to tap, live score with how your pick stands, right, wrong or void. A guest's tap is kept for sign-up.
+- [x] Match drawer: bottom sheet on phones, side panel on desktop. Pick first, then which leagues it counts in, PUNT AI, form, head to head, how members picked.
+- [x] Match room: scoreboard with countdown or live score, "What happened" (goals, `live_score_goals`, filled by a trigger from the live scores).
+- [x] Live Scores: "your matches" grouping fixed (it asked for a column that does not exist, so it was always empty).
+- [ ] Room chat: not built. It needs moderation and reporting first; the forum covers discussion for now.
+
+## 25 December 2026: Session 6, direct messages (owner delegated; Platform Updates "Session 6: direct messages")
+
+- [x] Opt-in DMs between Puntr Pro members and Tipster Support tipsters, and between members of the same Mini-League (private or public). Both off by default (Account > Privacy > Direct messages); either side can switch off or block. Human, 18+ and not-on-a-break members only; AI profiles never. Messages are text only (1000 characters), with no links, phone numbers, emails, bookmaker names or promotion; block, mute, remove, report (copy kept), rate limits (60 an hour, 30 an hour per conversation, 10 new conversations a day, repeat-message guard), automatic 7-day pause after three different reporters in a week. In-app notification only, never showing the message. Retention 90 days (daily job), erased on account deletion, included in the data export. New `/messages` and `/messages/:threadId` pages with `FeatureHero`, a Message button on profiles, and a Direct messages section in Account > Privacy. No message text goes to any AI service, so the AI economics rule does not apply.
+- [x] Switched ON at the owner's request on 25 Dec 2026 (`dm_enabled` = true, Admin > System). Moved to `main` on its own; the rest of `mvp/launch` stays there. Migrations `20261225060000_direct_messages.sql`, `20261225061000_platform_updates_direct_messages.sql`. `/privacy` row (EN and AF) and version `2026-12-25-direct-messages`, `docs/legal-changelog.md` entry `[attorney review]`.
+- [x] Admin > Reports lists reported messages, with the text, the reason and both members; an admin marks each one dealt with.
+- [ ] Owed: release comms (pop-up, email with screenshot, Newsroom article) wait for the owner's approval of the email screenshot; `[attorney review]` items in `docs/legal-changelog.md`.
+
+## 25 December 2026: Fantasy Arena rollout and Create Your Player (Platform Updates, five tasks of the same date)
+
+- [x] Owner approved the Story Mode and Face-Off screens, the voices and the credit prices. Building starts with the pilot: episode 1 and friendly Face-Off, invited adult testers only.
+- [x] Direct messages switched on at the owner's request.
+- [ ] Recommendations for the whole rollout and the Create Your Player screens: waiting for the owner's approval. No code yet.
+- [ ] Print and deliver for the comic (The Courier Guy, locker or door), paid in rand. Prices proposed.
+- [ ] PuntPoints for finishing a paid game, the same win or lose, with daily and monthly caps. Waiting for counsel before it goes live. Stakes stay on hold.
+- [ ] Create Your Player, after the pilot: Puntr Pro only, from the monthly allowance. Standard voices, or a cloned voice made with ElevenLabs and deleted afterwards. Needs `/privacy`, consent wording, data export and `[attorney review]`.
+- [ ] 13+ version: a separate, limited version after written clearance from counsel, ElevenLabs and the Film and Publication Board.

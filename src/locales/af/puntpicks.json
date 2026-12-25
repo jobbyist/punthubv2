@@ -58,7 +58,6 @@
   "price": {
     "each_one": "{{count}} krediet per wedstryd",
     "each_other": "{{count}} krediete per wedstryd",
-    "pro": "Ingesluit in jou Puntr Pro billike gebruik vir {{count}} wedstryde.",
     "total_one": "{{count}} krediet vir {{fixtures}} wedstryde",
     "total_other": "{{count}} krediete vir {{fixtures}} wedstryde",
     "balance_one": "Jy het {{count}} krediet",
@@ -66,7 +65,11 @@
     "left_one": "{{count}} wedstryd oor vandag",
     "left_other": "{{count}} wedstryde oor vandag",
     "onDelivery": "Jy word eers gehef wanneer die konsepte afgelewer is.",
-    "topUp": "Laai krediete aan"
+    "topUp": "Laai krediete aan",
+    "pro_one": "{{fixtures}} konsepte, {{count}} van jou maandelikse krediete",
+    "pro_other": "{{fixtures}} konsepte, {{count}} van jou maandelikse krediete",
+    "allowance_one": "{{count}} maandelikse krediet oor",
+    "allowance_other": "{{count}} maandelikse krediete oor"
   },
   "review": {
     "title": "Jou konsepte",
@@ -75,7 +78,7 @@
     "charged_other": "{{count}} krediete gebruik.",
     "downgraded_one": "{{count}} wedstryd het geen nuwe navorsing gehad nie en is as Vinnig opgestel en teen die Vinnige prys gehef.",
     "downgraded_other": "{{count}} wedstryde het geen nuwe navorsing gehad nie en is as Vinnig opgestel en teen die Vinnige prys gehef.",
-    "note": "Dit is konsepte uit aangetekende uitslae en aangehaalde navorsing, nie wenke nie. Voer die kanse in wat jy sien (jou eie invoer, gewys as deur lid ingedien) en sluit net die wat jy wil hê.",
+    "note": "Dit is konsepte uit aangetekende uitslae en aangehaalde navorsing, nie wenke nie. Die kanse is Puntr s'n. Sluit net die wat jy wil hê.",
     "draft": "Konsep",
     "result": "{{team}} om in 90 minute te wen",
     "draw": "'n Gelykopuitslag",
@@ -85,7 +88,7 @@
     "locked": "As jou keuse gesluit.",
     "skipped": "Oorgeslaan.",
     "closed": "Afskop het verby gegaan, so hierdie konsep kan nie meer gesluit word nie.",
-    "oddsLabel": "Jou kanse (desimaal)",
+    "oddsLabel": "Kanse",
     "lock": "Sluit hierdie keuse",
     "skip": "Slaan oor",
     "lockedOne": "Keuse gesluit.",
@@ -93,7 +96,7 @@
     "lockedMany_other": "{{count}} keuses gesluit.",
     "lockAll_one": "Sluit {{count}} keuse",
     "lockAll_other": "Sluit al {{count}} keuses",
-    "lockAllHint": "Voer jou kanse op elke konsep in om hulle saam te sluit.",
+    "lockAllHint": "'n Wedstryd sonder kanse kan nog nie gesluit word nie.",
     "working": {
       "title": "Jou keuses word opgestel",
       "body": "Die opstel loop op die agtergrond en Diep-konsepte kan 'n paar minute neem. Jy kan hierdie bladsy verlaat en iets anders doen. Ons stuur jou 'n kennisgewing wanneer jou konsepte gereed is. Jy betaal eers wanneer dit afgelewer is.",
@@ -109,7 +112,7 @@
   "confirm": {
     "title_one": "Sluit {{count}} keuse?",
     "title_other": "Sluit {{count}} keuses?",
-    "body": "Elke keuse word onder jou naam geplaas met die kanse wat jy ingevoer het. Gesluite keuses is finaal en kan nie gewysig of uitgevee word nie.",
+    "body": "Elke keuse word onder jou naam geplaas teen die kanse wat gewys word. Gesluite keuses is finaal en kan nie gewysig of uitgevee word nie.",
     "cancel": "Nog nie",
     "go": "Sluit hulle"
   },
@@ -122,12 +125,12 @@
     "no_drafts": "Daar was nie genoeg data om 'n keuse op te stel nie. Jy is nie gehef nie.",
     "daily_limit": "Jy het vandag se PuntPicks-limiet bereik.",
     "insufficient_credits": "Jy het nie genoeg krediete vir hierdie lopie nie.",
-    "fair_use_reached": "Jy het jou billike-gebruik-limiet bereik. Krediete kan eerder gebruik word.",
-    "bad_odds": "Voer jou kanse as 'n desimaal in, byvoorbeeld 2.10.",
+    "fair_use_reached": "Jy het hierdie maand se krediete gebruik. Vul aan om voort te gaan.",
     "kickoff_passed": "Afskop het verby gegaan, so hierdie keuse kan nie meer gesluit word nie.",
     "duplicate": "Jy het reeds 'n keuse op hierdie wedstryduitslag.",
     "not_available": "Hierdie konsep is nie meer beskikbaar nie.",
-    "not_signed_in": "Teken in om PuntPicks te gebruik."
+    "not_signed_in": "Teken in om PuntPicks te gebruik.",
+    "no_price": "Daar is nog nie kanse vir hierdie wedstryd nie, so jy kan nog nie kies nie. Probeer 'n bietjie later weer."
   },
   "prompt": {
     "aria": "PuntPicks",
@@ -205,7 +208,7 @@
     "facts": {
       "quick": "Vinnige konsep, uit aangetekende uitslae",
       "deep": "Diep konsep, met vars navorsing en bronne",
-      "pro": "Ingesluit by Puntr Pro, binne billike gebruik",
+      "pro": "Gebruik jou maandelikse krediete",
       "proValue": "Pro"
     }
   },
@@ -216,7 +219,7 @@
     "pick": "Tuisspan wen in 90 minute",
     "confidence": "Vertroue 3 uit 5",
     "reason": "Elke konsep verduidelik sy redenasie uit aangetekende uitslae, en diep konsepte noem hul bronne.",
-    "odds": "Jou pryse",
+    "odds": "Puntr se kanse",
     "note": "’n Voorbeeld van hoe ’n konsep lyk. Dit is nie ’n wenk nie."
   },
   "nav": {

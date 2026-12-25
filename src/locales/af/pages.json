@@ -172,8 +172,8 @@
   "tools": {
     "meta": {
       "title": "Sports Tools | Puntr",
-      "description": "Puntr se gereedskapstel: die Wedstrokie-omskakelaar en die PUNT AI-assistent vir sokker.",
-      "descriptionLive": "Puntr se gereedskap: die Wedstrokie-omskakelaar, die PUNT AI-sokkerassistent en die Wedstrokie-bouer."
+      "description": "Puntr se gereedskapstel: die Betslip Converter en die PUNT AI-assistent vir sokker.",
+      "descriptionLive": "Puntr se gereedskap: die Betslip Converter, die PUNT AI-sokkerassistent en die Betslip Builder."
     },
     "eyebrow": "Puntr se gereedskapstel",
     "title1": "Praktiese gereedskap.",
@@ -191,7 +191,7 @@
     },
     "items": {
       "converter": {
-        "name": "Wedstrokie-omskakelaar",
+        "name": "Betslip Converter",
         "description": "Bou of plak 'n strokie en maak dit opspoorbare Puntr-keuses. 'n KI-lesing van 'n geplakte of gefotografeerde strokie gebruik {{cost}} krediete of jou Pro-toelae.",
         "cta": "Maak die omskakelaar oop"
       },
@@ -201,9 +201,10 @@
         "cta": "Vra PUNT AI"
       },
       "builder": {
-        "name": "Wedstrokiebouer",
+        "name": "Betslip Builder",
         "description": "Bou 'n strokie en kry 'n PUNT AI-lesing van die hele strokie en elke keuse. Nog nie beskikbaar nie. Puntr plaas nooit weddenskappe nie.",
-        "descriptionLive": "Bou 'n strokie uit komende sokkerwedstryde en kry 'n PUNT AI-lesing van die hele strokie en elke keuse: {{builderCost}} krediete of jou Pro-toelae. Puntr plaas nooit weddenskappe nie."
+        "descriptionLive": "Bou 'n strokie uit komende sokkerwedstryde en kry 'n PUNT AI-lesing van die hele strokie en elke keuse: {{builderCost}} krediete of jou Pro-toelae. Puntr plaas nooit weddenskappe nie.",
+        "cta": "Maak die bouer oop"
       },
       "puntpicks": {
         "name": "PuntPicks",
@@ -213,7 +214,7 @@
     },
     "pro": {
       "title": "Gaan dieper met Puntr Pro",
-      "body": "Puntr Pro (R99 per maand) sluit daaglikse KI-strokielesings, PUNT AI-antwoorde binne billike gebruik, gevorderde wenkgewerontledings en advertensievrye blaai in. Kerngemeenskapskenmerke bly gratis.",
+      "body": "Puntr Pro (R99 per maand) sluit 150 krediete per maand in vir alles wat PUNT AI doen, gevorderde wenkgewerontledings en advertensievrye blaai. Kerngemeenskapskenmerke bly gratis.",
       "cta": "Verken Pro"
     },
     "fine": "Gereedskap verskaf inligting en konteks vir algemene gebruik. KI-gegenereerde inhoud kan onvolledig of onakkuraat wees; kontroleer belangrike besonderhede self. Niks op Puntr waarborg 'n uitkoms of is finansiële advies nie. Slegs 18+. Dobbel verantwoordelik.",

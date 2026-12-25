@@ -475,7 +475,7 @@ function Fixtures() {
                   exit={{ opacity: 0 }}
                   aria-label={group === "day" ? formatDate(items[0]!.kickoff_at) : key}
                 >
-                  <h2 className="mb-3 flex items-center gap-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                  <h2 className="mb-3 flex items-center gap-3 text-sm font-semibold text-muted-foreground">
                     {group === "day" ? (
                       <>
                         <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
@@ -577,7 +577,7 @@ function Fixtures() {
                 >
                   <CompetitionBadge name={name} />
                   {isNewCompetition(key) && (
-                    <span className="ml-1.5 bg-primary px-1.5 text-[10px] font-bold uppercase tracking-wide text-primary-foreground">
+                    <span className="rounded-2xl ml-1.5 bg-primary px-1.5 text-xs font-bold text-primary-foreground">
                       {t("coverage.new")}
                     </span>
                   )}

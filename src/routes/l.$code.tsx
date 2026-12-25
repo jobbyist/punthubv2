@@ -164,8 +164,12 @@ function Invite() {
     <AppShell>
       <section className="relative isolate mx-auto max-w-xl overflow-hidden rounded-[2rem] [clip-path:inset(0_round_2rem)] transform-gpu bg-[#0c100d] p-6 text-center text-white sm:p-10">
         <div className="pointer-events-none absolute -right-16 -top-20 -z-10 size-64 rounded-full bg-[#16A34A]/20 blur-3xl" />
-        <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#4ADE80]">
-          {isFestive ? t("invite.festive.kicker") : moved ? tp("invite.kicker") : t("invite.kicker")}
+        <p className="text-xs font-bold text-[#4ADE80]">
+          {isFestive
+            ? t("invite.festive.kicker")
+            : moved
+              ? tp("invite.kicker")
+              : t("invite.kicker")}
         </p>
         <h1 className="mt-3 font-display text-4xl font-black leading-[.95] tracking-[-.04em] text-white sm:text-5xl">
           {preview.name}

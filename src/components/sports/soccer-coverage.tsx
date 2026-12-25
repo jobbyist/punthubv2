@@ -157,7 +157,7 @@ function CompetitionCard({ c }: { c: CompetitionLive }) {
           <p className="text-xs text-muted-foreground">{t(`soccer.coverage.region.${c.region}`)}</p>
         </div>
         {c.isNew ? (
-          <span className="rounded-full shrink-0 bg-primary px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary-foreground">
+          <span className="rounded-full shrink-0 bg-primary px-1.5 py-0.5 text-xs font-bold text-primary-foreground">
             {t("soccer.coverage.new")}
           </span>
         ) : (
@@ -240,7 +240,7 @@ export function SoccerFeatures({ extra = [] }: { extra?: typeof FEATURES }) {
               to={f.to}
               className="card-surface group flex h-full flex-col gap-2 p-4 transition-transform hover:-translate-y-0.5"
             >
-              <span className="grid size-9 place-items-center bg-primary-soft text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+              <span className="rounded-xl grid size-9 place-items-center bg-primary-soft text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                 <f.icon className="size-4" aria-hidden="true" />
               </span>
               <h3 className="text-base">{t(`soccer.features.${f.key}.title`)}</h3>
@@ -319,7 +319,7 @@ export function PfieSteps({ checkedAt }: { checkedAt: string }) {
           const Icon = STEP_ICONS[i] ?? CheckCircle2;
           return (
             <Reveal as="li" key={s.title} delay={i * 0.12} className="relative">
-              <span className="relative z-10 grid size-9 place-items-center bg-ink text-ink-foreground">
+              <span className="rounded-xl relative z-10 grid size-9 place-items-center bg-ink text-ink-foreground">
                 <Icon className="size-4" aria-hidden="true" />
               </span>
               <h3 className="mt-3 text-base">{s.title}</h3>
@@ -365,7 +365,10 @@ export function SoccerFaq({ items }: { items: { q: string; a: string }[] }) {
 export function SoccerCta({ signedIn }: { signedIn: boolean }) {
   const { t } = useTranslation("sports");
   return (
-    <Reveal as="section" className="relative overflow-hidden rounded-2xl bg-ink p-6 text-ink-foreground sm:p-8">
+    <Reveal
+      as="section"
+      className="relative overflow-hidden rounded-2xl bg-ink p-6 text-ink-foreground sm:p-8"
+    >
       <h2 className="text-2xl text-ink-foreground">{t("soccer.cta.title")}</h2>
       <p className="mt-2 max-w-xl text-sm opacity-80">{t("soccer.cta.body")}</p>
       <div className="mt-5 flex flex-wrap gap-3">

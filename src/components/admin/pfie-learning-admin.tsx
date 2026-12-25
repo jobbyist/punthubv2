@@ -55,9 +55,9 @@ export function PfieLearningTab() {
         <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
           Real, consented member activity is the primary PFIE learning source. Published pick
           actions and feature interactions become pseudonymous preference signals. Synthetic QA is
-          secondary and diagnoses operational quality. Forecast research stays quarantined until
-          the PFIE result pipeline verifies final scores using two independent canonical publishers; synthetic predictions are never
-          their own ground truth.
+          secondary and diagnoses operational quality. Forecast research stays quarantined until the
+          PFIE result pipeline verifies final scores using two independent canonical publishers;
+          synthetic predictions are never their own ground truth.
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Metric label="Ingest runs" value={data.runs} detail="Scheduled corpus syncs" />
@@ -66,7 +66,11 @@ export function PfieLearningTab() {
             value={data.total}
             detail="Across current and future experiments"
           />
-          <Metric label="Approved real activity" value={data.approved} detail="Verified member signals eligible for behavioural training" />
+          <Metric
+            label="Approved real activity"
+            value={data.approved}
+            detail="Verified member signals eligible for behavioural training"
+          />
           <Metric
             label="Quarantined"
             value={data.quarantined}
@@ -94,7 +98,11 @@ export function PfieLearningTab() {
             value={data.forecastPending}
             detail="Needs two independent canonical publishers"
           />
-          <Metric label="Verified forecast outcomes" value={data.evaluationVerified} detail="Ground-truth labels in the evaluation corpus" />
+          <Metric
+            label="Verified forecast outcomes"
+            value={data.evaluationVerified}
+            detail="Ground-truth labels in the evaluation corpus"
+          />
           <Metric label="Excluded" value={data.excluded} detail="Non-training session types" />
         </div>
         <Button className="mt-4" size="sm" variant="outline" onClick={() => setNonce((n) => n + 1)}>
@@ -205,7 +213,12 @@ export function PfieLearningTab() {
         </div>
       </section>
       <p className="text-xs text-muted-foreground">
-        The behavioural training dataset contains real_activity_event records only. Verified synthetic_research labels are isolated in public.pfie_evaluation_dataset, while synthetic_session route checks remain in public.pfie_qa_dataset. These views are service-role-only. Forecast approval requires two independent canonical publisher identities in the corroborated team_results record. This pipeline creates supervised data and evaluation corpora; it does not silently fine-tune or replace a language model.
+        The behavioural training dataset contains real_activity_event records only. Verified
+        synthetic_research labels are isolated in public.pfie_evaluation_dataset, while
+        synthetic_session route checks remain in public.pfie_qa_dataset. These views are
+        service-role-only. Forecast approval requires two independent canonical publisher identities
+        in the corroborated team_results record. This pipeline creates supervised data and
+        evaluation corpora; it does not silently fine-tune or replace a language model.
       </p>
     </div>
   );

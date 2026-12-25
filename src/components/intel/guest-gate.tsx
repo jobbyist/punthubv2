@@ -69,7 +69,7 @@ function GateCardInner({ overlap }: { overlap: boolean }) {
           aria-labelledby="founding-gate-title"
           className="pointer-events-auto w-full max-w-md rounded-xl border border-primary/50 bg-background/95 p-6 text-center shadow-2xl shadow-black/15 backdrop-blur-xl"
         >
-          <span className="inline-block bg-primary px-3 py-1 text-[11px] font-bold tracking-wide text-primary-foreground">
+          <span className="rounded-full inline-block bg-primary px-3 py-1 text-[11px] font-bold tracking-wide text-primary-foreground">
             {t("gate.tag")}
           </span>
           <h2 id="founding-gate-title" className="mt-3 text-xl font-extrabold">

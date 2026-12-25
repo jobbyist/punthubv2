@@ -7,8 +7,21 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { buildDraft, puntPicksErrorKey, settingNumber, PUNTPICKS_DEFAULTS, PUNTPICKS_SETTING_KEYS, type PuntPicksTier } from "@/lib/puntpicks";
-import { admin, cachedResearch, freshResearch, modelFor, sastDayStart } from "@/lib/puntpicks.server";
+import {
+  buildDraft,
+  puntPicksErrorKey,
+  settingNumber,
+  PUNTPICKS_DEFAULTS,
+  PUNTPICKS_SETTING_KEYS,
+  type PuntPicksTier,
+} from "@/lib/puntpicks";
+import {
+  admin,
+  cachedResearch,
+  freshResearch,
+  modelFor,
+  sastDayStart,
+} from "@/lib/puntpicks.server";
 
 /** Stop starting new work this long after a worker begins; whatever is left is picked up on the next tick. */
 const WORKER_BUDGET_MS = 240_000;
@@ -26,9 +39,12 @@ export async function nudgePuntPicksWorker(runId: string): Promise<void> {
   if (!secret) return;
   try {
     await Promise.race([
-      fetch(`${base.replace(/\/$/, "")}/api/cron/puntpicks-worker?run=${encodeURIComponent(runId)}`, {
-        headers: { authorization: `Bearer ${secret}` },
-      }).catch(() => null),
+      fetch(
+        `${base.replace(/\/$/, "")}/api/cron/puntpicks-worker?run=${encodeURIComponent(runId)}`,
+        {
+          headers: { authorization: `Bearer ${secret}` },
+        },
+      ).catch(() => null),
       new Promise((resolve) => setTimeout(resolve, 1500)),
     ]);
   } catch {
@@ -57,7 +73,10 @@ type RunRow = {
 };
 
 /** Claims one queued or abandoned run (atomically) and drafts it. Returns the run id handled, or null. */
-export async function processPuntPicksRun(db: SupabaseClient, onlyRunId?: string): Promise<string | null> {
+export async function processPuntPicksRun(
+  db: SupabaseClient,
+  onlyRunId?: string,
+): Promise<string | null> {
   const started = Date.now();
   const staleBefore = new Date(started - STALE_MS).toISOString();
   let query = db
@@ -72,7 +91,11 @@ export async function processPuntPicksRun(db: SupabaseClient, onlyRunId?: string
   // Atomic claim: only one worker flips it.
   const { data: claimed } = await db
     .from("puntpicks_runs")
-    .update({ status: "drafting", updated_at: new Date().toISOString(), started_at: new Date().toISOString() })
+    .update({
+      status: "drafting",
+      updated_at: new Date().toISOString(),
+      started_at: new Date().toISOString(),
+    })
     .eq("id", next.id)
     .or(`status.eq.queued,and(status.eq.drafting,updated_at.lt.${staleBefore})`)
     .select("id, user_id, tier, fixture_ids, status")
@@ -80,7 +103,10 @@ export async function processPuntPicksRun(db: SupabaseClient, onlyRunId?: string
   if (!claimed) return null;
   const run = claimed as unknown as RunRow;
   const fail = async (code: string) => {
-    await db.from("puntpicks_runs").update({ status: "failed", error_code: code, updated_at: new Date().toISOString() }).eq("id", run.id);
+    await db
+      .from("puntpicks_runs")
+      .update({ status: "failed", error_code: code, updated_at: new Date().toISOString() })
+      .eq("id", run.id);
     await notifyMember(db, run.user_id, false, 0);
   };
 
@@ -91,7 +117,8 @@ export async function processPuntPicksRun(db: SupabaseClient, onlyRunId?: string
       .select("key,value")
       .in("key", [PUNTPICKS_SETTING_KEYS.dailyDeepResearches]);
     const dailyDeep = settingNumber(
-      (settingRows ?? []).find((r) => String(r.key) === PUNTPICKS_SETTING_KEYS.dailyDeepResearches)?.value as string | undefined,
+      (settingRows ?? []).find((r) => String(r.key) === PUNTPICKS_SETTING_KEYS.dailyDeepResearches)
+        ?.value as string | undefined,
       PUNTPICKS_DEFAULTS.dailyDeepResearches,
     );
     const { data: fixtures } = await db
@@ -99,9 +126,14 @@ export async function processPuntPicksRun(db: SupabaseClient, onlyRunId?: string
       .select("id, competition, home, away, kickoff_at, status")
       .in("id", run.fixture_ids ?? []);
     const open = (fixtures ?? []).filter(
-      (f) => String(f.status) === "scheduled" && Date.parse(String(f.kickoff_at)) - now.getTime() > 10 * 60_000,
+      (f) =>
+        String(f.status) === "scheduled" &&
+        Date.parse(String(f.kickoff_at)) - now.getTime() > 10 * 60_000,
     );
-    const { data: existing } = await db.from("puntpicks_drafts").select("fixture_id").eq("run_id", run.id);
+    const { data: existing } = await db
+      .from("puntpicks_drafts")
+      .select("fixture_id")
+      .eq("run_id", run.id);
     const have = new Set((existing ?? []).map((r) => String(r.fixture_id)));
     const todo = open.filter((f) => !have.has(String(f.id)));
 
@@ -109,7 +141,10 @@ export async function processPuntPicksRun(db: SupabaseClient, onlyRunId?: string
       .from("puntpicks_research")
       .select("fixture_id", { count: "exact", head: true })
       .gte("researched_at", sastDayStart(now));
-    const state = { used: dayDeep.count ?? 0, claim: null as Parameters<typeof freshResearch>[4]["claim"] };
+    const state = {
+      used: dayDeep.count ?? 0,
+      claim: null as Parameters<typeof freshResearch>[4]["claim"],
+    };
     let done = have.size;
     let skipped = 0;
 
@@ -136,7 +171,10 @@ export async function processPuntPicksRun(db: SupabaseClient, onlyRunId?: string
         }
         const draft = buildDraft({ tier, model, research });
         done += 1;
-        await db.from("puntpicks_runs").update({ done, updated_at: new Date().toISOString() }).eq("id", run.id);
+        await db
+          .from("puntpicks_runs")
+          .update({ done, updated_at: new Date().toISOString() })
+          .eq("id", run.id);
         if (!draft) return;
         await db.from("puntpicks_drafts").upsert(
           {
@@ -164,21 +202,30 @@ export async function processPuntPicksRun(db: SupabaseClient, onlyRunId?: string
     const attempted = drafted ?? 0;
     if (skipped > 0) {
       // Out of time: release the run so the next tick continues it.
-      await db.from("puntpicks_runs").update({ status: "queued", updated_at: new Date().toISOString() }).eq("id", run.id);
+      await db
+        .from("puntpicks_runs")
+        .update({ status: "queued", updated_at: new Date().toISOString() })
+        .eq("id", run.id);
       return run.id;
     }
     if (attempted === 0) {
       await fail("no_drafts");
       return run.id;
     }
-    const { data: paid, error: payError } = await db.rpc("puntpicks_deliver_as", { p_run: run.id, p_user: run.user_id });
+    const { data: paid, error: payError } = await db.rpc("puntpicks_deliver_as", {
+      p_run: run.id,
+      p_user: run.user_id,
+    });
     if (payError || !paid) {
       await fail(puntPicksErrorKey(payError?.message));
       return run.id;
     }
     const receipt = paid as { drafts?: number };
     await notifyMember(db, run.user_id, true, Number(receipt.drafts ?? attempted));
-    await db.from("puntpicks_runs").update({ notified_at: new Date().toISOString() }).eq("id", run.id);
+    await db
+      .from("puntpicks_runs")
+      .update({ notified_at: new Date().toISOString() })
+      .eq("id", run.id);
     return run.id;
   } catch (error) {
     console.error("PuntPicks worker failed", error);

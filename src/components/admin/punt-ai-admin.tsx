@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
+import { AiEconomics } from "@/components/admin/ai-economics";
 import { PuntAiImprovements } from "@/components/admin/punt-ai-improvements";
 import { PuntAiQuality } from "@/components/admin/punt-ai-quality";
 import { PuntPicksAdmin } from "@/components/admin/puntpicks-admin";
@@ -90,6 +91,7 @@ export function PuntAiAdmin() {
           </Button>
         </div>
       </section>
+      <AiEconomics />
       {groups.map((group) => (
         <section key={group.title}>
           <h3 className="mb-2 text-sm font-extrabold uppercase tracking-wide">{group.title}</h3>

@@ -21,7 +21,7 @@ export function NotPlayedNote({
   return (
     <section
       aria-label={t("notPlayed.title")}
-      className="mt-4 border border-border bg-muted/40 p-4 text-sm"
+      className="rounded-2xl mt-4 border border-border bg-muted/40 p-4 text-sm"
     >
       <h2 className="font-display text-sm font-bold">{t("notPlayed.title")}</h2>
       <p className="mt-1">{reason}</p>

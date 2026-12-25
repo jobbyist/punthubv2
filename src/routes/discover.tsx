@@ -1,6 +1,7 @@
 import { TipsterUnlockProgress } from "@/components/tipster-support/unlock-progress";
 import { PslHubBanner } from "@/components/competitions/psl-hub-banner";
 import { MatchdayPrompt } from "@/components/growth/matchday-prompt";
+import { QuickPicks } from "@/components/picks/quick-picks";
 import { FestiveJoinCard } from "@/components/growth/festive-join-card";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
@@ -185,6 +186,7 @@ function Predictions() {
       <WelcomeCelebration />
       {/* PWA start page: greeting, one clear next step and a live snapshot, then every destination one tap away. */}
       <DiscoverHero fixtures={fixtures} now={now} welcome={welcome} />
+      <QuickPicks fixtures={fixtures} now={now} className="mb-10" />
       <QuickActions liveCount={fixtures.filter((f) => f.status === "live").length} />
       <DiscoverContinue />
       <DiscoverMatchdayAlerts />
@@ -236,7 +238,7 @@ function Predictions() {
             <div className="space-y-8">
               {days.map((day) => (
                 <motion.section key={day.label} layout aria-label={day.label}>
-                  <h2 className="mb-3 flex items-center gap-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                  <h2 className="mb-3 flex items-center gap-3 text-sm font-semibold text-muted-foreground">
                     <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
                     {day.label}
                     <span className="h-px flex-1 bg-border" aria-hidden="true" />

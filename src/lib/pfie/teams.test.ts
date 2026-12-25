@@ -38,7 +38,6 @@ describe("CAF team identity", () => {
   });
 });
 
-
 describe("German and CAF publisher aliases", () => {
   it("normalises numbered German club prefixes", () => {
     expect(normaliseTeam("1. FC Union Berlin")).toBe(normaliseTeam("Union Berlin"));
@@ -53,7 +52,6 @@ describe("German and CAF publisher aliases", () => {
   });
 });
 
-
 describe("Bundesliga publisher aliases", () => {
   it("normalises Hamburg and Cologne to their canonical Bundesliga clubs", () => {
     expect(normaliseTeam("Hamburg")).toBe("hamburger sv");
@@ -66,7 +64,14 @@ describe("Bundesliga publisher aliases", () => {
 describe("trade-mark and similar symbols", () => {
   it("ignores ®, ™, ℠ and © in team names", () => {
     const plain = normaliseTeam("Banyana Banyana");
-    for (const name of ["Banyana Banyana®", "Banyana Banyana™", "Banyana Banyana℠", "Banyana® Banyana", "Banyana Banyana ©", " Banyana Banyana ® "]) {
+    for (const name of [
+      "Banyana Banyana®",
+      "Banyana Banyana™",
+      "Banyana Banyana℠",
+      "Banyana® Banyana",
+      "Banyana Banyana ©",
+      " Banyana Banyana ® ",
+    ]) {
       expect(normaliseTeam(name)).toBe(plain);
     }
     expect(normaliseTeam("Uzbekistan™")).toBe("uzbekistan");
@@ -110,5 +115,33 @@ describe("feed team aliases (19 Dec 2026)", () => {
   });
   it("matches ESPN's C.D. Nacional with Nacional Madeira", () => {
     expect(normaliseTeam("C.D. Nacional")).toBe(normaliseTeam("Nacional Madeira"));
+  });
+});
+
+describe("Duplicate fixture spellings found on 19 Dec 2026", () => {
+  it("treats AZ and AZ Alkmaar as one club", () => {
+    expect(normaliseTeam("AZ")).toBe(normaliseTeam("AZ Alkmaar"));
+  });
+
+  it("treats Dundee Utd and Dundee United as one club, but keeps Dundee separate", () => {
+    expect(normaliseTeam("Dundee Utd")).toBe("dundee united");
+    expect(normaliseTeam("Dundee United")).toBe("dundee united");
+    expect(normaliseTeam("Dundee")).toBe("dundee");
+  });
+
+  it("treats N.E.C. and N.E.C. Nijmegen as one club", () => {
+    expect(normaliseTeam("N.E.C.")).toBe(normaliseTeam("N.E.C. Nijmegen"));
+  });
+
+  it("agrees on every alias pair that produced a stored duplicate", () => {
+    const pairs: [string, string][] = [
+      ["Petro Atlético", "Petro de Luanda"],
+      ["Sporting", "Sporting CP"],
+      ["Hapoel Be'er Sheva", "Hapoel Beer-Sheva"],
+      ["Sheffield Utd", "Sheffield United"],
+      ["West Brom", "West Bromwich Albion"],
+      ["Slavia Prague", "Slavia Praha"],
+    ];
+    for (const [a, b] of pairs) expect(normaliseTeam(a)).toBe(normaliseTeam(b));
   });
 });

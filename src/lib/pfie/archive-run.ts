@@ -104,12 +104,19 @@ export async function runArchiveJob(
             : !seasonCompleteness.complete
               ? `full-season archive coverage below 90% (${seasonCompleteness.verifiedMatches}/${seasonCompleteness.expectedMatches} expected matches)`
               : `archive coverage below 90% (${Math.round(coverage * 100)}%)`;
-      await deps.store.record("archive", scope, false, reason, { ...report, coverage, seasonCompleteness, inserted: 0 });
+      await deps.store.record("archive", scope, false, reason, {
+        ...report,
+        coverage,
+        seasonCompleteness,
+        inserted: 0,
+      });
       return { ok: false, detail: `${reason}; no partial rows imported` };
     }
 
     // Only commit history after the complete two-source archive passes the coverage gate.
-    const inserted = await deps.store.insertHistory(rows.map((r) => ({ ...r, competition: c.name })));
+    const inserted = await deps.store.insertHistory(
+      rows.map((r) => ({ ...r, competition: c.name })),
+    );
     const meta = { ...report, inserted, coverage, seasonCompleteness, table: "not checked" };
 
     // Archive/Wikipedia sources are retained only for historical result reconciliation.

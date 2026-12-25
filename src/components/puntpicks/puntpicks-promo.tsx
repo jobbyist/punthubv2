@@ -87,7 +87,7 @@ export function PuntPicksPromo({
       </svg>
       <div className="relative max-w-2xl">
         {puntPicksIsNew() && (
-          <span className="bg-primary px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-primary-foreground">
+          <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-extrabold text-primary-foreground">
             {t("new")}
           </span>
         )}
@@ -114,7 +114,7 @@ export function PuntPicksPromo({
           <Link
             to="/puntpicks"
             onClick={() => trackEvent("puntpicks_promo_clicked", { surface })}
-            className="inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90"
+            className="rounded-2xl inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90"
           >
             {t("promo.cta")}
             <ArrowRight className="size-4" aria-hidden="true" />

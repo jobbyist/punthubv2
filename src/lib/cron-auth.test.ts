@@ -13,6 +13,8 @@ afterEach(() => {
 
 describe("checkCronAuth", () => {
   it("refuses everything when no secret is configured", async () => {
+    // Vercel preview builds inject CRON_SECRET; this case must test the unconfigured state explicitly.
+    delete process.env["CRON_SECRET"];
     const res = checkCronAuth(req("Bearer anything"));
     expect(res?.status).toBe(503);
   });

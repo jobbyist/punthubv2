@@ -11,7 +11,12 @@
 import { randomUUID } from "node:crypto";
 
 import { ProviderError } from "@/lib/content/http";
-import { withExtractCache, withSearchCache, type CacheEvent, type CacheStore } from "@/lib/parallel/cached";
+import {
+  withExtractCache,
+  withSearchCache,
+  type CacheEvent,
+  type CacheStore,
+} from "@/lib/parallel/cached";
 import { AllModelsFailed, createModelRouter } from "@/lib/content/model-router";
 import { canonicalUrl, cleanText, domainOf, isBlockedDomain } from "@/lib/content/research";
 import type { ExtractProvider, LlmProvider, SearchProvider } from "@/lib/content/types";
@@ -24,6 +29,7 @@ import {
 } from "@/lib/sports/competitions";
 import type { ListOptions, ListResult, SportsProvider } from "@/lib/sports/provider";
 import type { NormalisedFixture } from "@/lib/sports/types";
+import { normaliseTeam } from "./teams";
 
 import { corroborate } from "./corroborate";
 import {
@@ -317,7 +323,10 @@ export const PFIE_SOURCES: Partial<Record<CompetitionKey, CompetitionSources>> =
     // Search only (no full-page reads): ESPN's free scoreboard is the main structured source for this league.
     pages: { fixtures: [], results: [] },
     queries: {
-      fixtures: ["Scottish Premiership fixtures SAST kick-off times", "Scottish Premiership fixtures this week kick-off times"],
+      fixtures: [
+        "Scottish Premiership fixtures SAST kick-off times",
+        "Scottish Premiership fixtures this week kick-off times",
+      ],
       results: ["Scottish Premiership results", "Scottish Premiership full time scores"],
     },
   },
@@ -326,7 +335,10 @@ export const PFIE_SOURCES: Partial<Record<CompetitionKey, CompetitionSources>> =
     // Search only (no full-page reads): ESPN's free scoreboard is the main structured source for this league.
     pages: { fixtures: [], results: [] },
     queries: {
-      fixtures: ["Süper Lig fixtures SAST kick-off times", "Turkish Super Lig fixtures this week kick-off times"],
+      fixtures: [
+        "Süper Lig fixtures SAST kick-off times",
+        "Turkish Super Lig fixtures this week kick-off times",
+      ],
       results: ["Süper Lig results", "Turkish Super Lig full time scores"],
     },
   },
@@ -335,7 +347,10 @@ export const PFIE_SOURCES: Partial<Record<CompetitionKey, CompetitionSources>> =
     // Search only (no full-page reads): ESPN's free scoreboard is the main structured source for this league.
     pages: { fixtures: [], results: [] },
     queries: {
-      fixtures: ["Belgian Pro League fixtures SAST kick-off times", "Jupiler Pro League fixtures this week kick-off times"],
+      fixtures: [
+        "Belgian Pro League fixtures SAST kick-off times",
+        "Jupiler Pro League fixtures this week kick-off times",
+      ],
       results: ["Belgian Pro League results", "Jupiler Pro League full time scores"],
     },
   },
@@ -344,7 +359,10 @@ export const PFIE_SOURCES: Partial<Record<CompetitionKey, CompetitionSources>> =
     // Search only (no full-page reads): ESPN's free scoreboard is the main structured source for this league.
     pages: { fixtures: [], results: [] },
     queries: {
-      fixtures: ["Copa del Rey fixtures SAST kick-off times", "Copa del Rey fixtures this round kick-off times"],
+      fixtures: [
+        "Copa del Rey fixtures SAST kick-off times",
+        "Copa del Rey fixtures this round kick-off times",
+      ],
       results: ["Copa del Rey results", "Copa del Rey full time scores"],
     },
   },
@@ -353,7 +371,10 @@ export const PFIE_SOURCES: Partial<Record<CompetitionKey, CompetitionSources>> =
     // Search only (no full-page reads): ESPN's free scoreboard is the main structured source for this league.
     pages: { fixtures: [], results: [] },
     queries: {
-      fixtures: ["Coppa Italia fixtures SAST kick-off times", "Coppa Italia fixtures this round kick-off times"],
+      fixtures: [
+        "Coppa Italia fixtures SAST kick-off times",
+        "Coppa Italia fixtures this round kick-off times",
+      ],
       results: ["Coppa Italia results", "Coppa Italia full time scores"],
     },
   },
@@ -362,7 +383,10 @@ export const PFIE_SOURCES: Partial<Record<CompetitionKey, CompetitionSources>> =
     // Search only (no full-page reads): ESPN's free scoreboard is the main structured source for this league.
     pages: { fixtures: [], results: [] },
     queries: {
-      fixtures: ["DFB-Pokal fixtures SAST kick-off times", "DFB-Pokal fixtures this round kick-off times"],
+      fixtures: [
+        "DFB-Pokal fixtures SAST kick-off times",
+        "DFB-Pokal fixtures this round kick-off times",
+      ],
       results: ["DFB-Pokal results", "DFB-Pokal full time scores"],
     },
   },
@@ -371,7 +395,10 @@ export const PFIE_SOURCES: Partial<Record<CompetitionKey, CompetitionSources>> =
     // Search only (no full-page reads): ESPN's free scoreboard is the main structured source for this league.
     pages: { fixtures: [], results: [] },
     queries: {
-      fixtures: ["Coupe de France fixtures SAST kick-off times", "Coupe de France fixtures this round kick-off times"],
+      fixtures: [
+        "Coupe de France fixtures SAST kick-off times",
+        "Coupe de France fixtures this round kick-off times",
+      ],
       results: ["Coupe de France results", "Coupe de France full time scores"],
     },
   },
@@ -445,8 +472,17 @@ export const PFIE_SOURCES: Partial<Record<CompetitionKey, CompetitionSources>> =
       ],
     },
     queries: {
-      fixtures: ["Bafana Bafana next match kick-off time SAST", "Bafana Bafana friendly fixture", "Banyana Banyana next match kick-off time SAST"],
-      results: ["Bafana Bafana result", "Bafana Bafana full time score", "Banyana Banyana result", "Banyana Banyana full time score"],
+      fixtures: [
+        "Bafana Bafana next match kick-off time SAST",
+        "Bafana Bafana friendly fixture",
+        "Banyana Banyana next match kick-off time SAST",
+      ],
+      results: [
+        "Bafana Bafana result",
+        "Bafana Bafana full time score",
+        "Banyana Banyana result",
+        "Banyana Banyana full time score",
+      ],
     },
   },
 };
@@ -565,7 +601,10 @@ export function selectSources<T extends { tier: SourceTier }>(sources: T[], kind
   const head = official.slice(0, MAX_OFFICIAL_RESULT_SOURCES);
   const others = rest.slice(0, MAX_SOURCES - head.length);
   // Spare places go back to the official site.
-  const spare = official.slice(head.length, head.length + MAX_SOURCES - head.length - others.length);
+  const spare = official.slice(
+    head.length,
+    head.length + MAX_SOURCES - head.length - others.length,
+  );
   return [...head, ...spare, ...others];
 }
 
@@ -636,11 +675,7 @@ export interface PfieDeps {
   /** Persistent Parallel cache; cache wrappers are applied outside quota guards. */
   cache?: CacheStore | null;
   /** Set before each competition run so API claim events share the same competition/run context. */
-  setUsageContext?: (context: {
-    competition: string;
-    jobRunId: string;
-    feature?: string;
-  }) => void;
+  setUsageContext?: (context: { competition: string; jobRunId: string; feature?: string }) => void;
   /** Ordered model list; extraction prefers the high-allowance lite model. */
   models?: string[];
   dailyCap?: Record<string, number>;
@@ -697,7 +732,8 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
     deps.setUsageContext?.({
       competition: competition.key,
       jobRunId,
-      feature: priority && kind === "results" ? "pfie:settlement-priority" : "pfie:fixtures-results",
+      feature:
+        priority && kind === "results" ? "pfie:settlement-priority" : "pfie:fixtures-results",
     });
     const config = PFIE_SOURCES[competition.key];
     if (!config) return { fixtures: [], calls: 0, skipped: "no PFIE sources configured" };
@@ -726,15 +762,18 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
       );
       const freshCount = ordered.filter((f) => justFinished(f.kickoffAt)).length;
       const targetedMatches = ordered.slice(0, 12).map((fixture) => {
-          const expectedScore =
-            Number.isInteger(fixture.homeScore) && Number.isInteger(fixture.awayScore)
-              ? ` ${fixture.homeScore}-${fixture.awayScore}`
-              : "";
-          return `${fixture.home} vs ${fixture.away}${expectedScore} full-time result final score FT ${sastDate(new Date(fixture.kickoffAt))}`;
-        });
+        const expectedScore =
+          Number.isInteger(fixture.homeScore) && Number.isInteger(fixture.awayScore)
+            ? ` ${fixture.homeScore}-${fixture.awayScore}`
+            : "";
+        return `${fixture.home} vs ${fixture.away}${expectedScore} full-time result final score FT ${sastDate(new Date(fixture.kickoffAt))}`;
+      });
       // Search each outstanding fixture separately. Bundling several matches into one
       // query often returns evidence for only one fixture and leaves the others single-source.
-      const fresh = targetedMatches.slice(0, Math.min(freshCount, PRIORITY_RESULT_SEARCH_BATCH_SIZE));
+      const fresh = targetedMatches.slice(
+        0,
+        Math.min(freshCount, PRIORITY_RESULT_SEARCH_BATCH_SIZE),
+      );
       const targetedResultQueries = [
         ...fresh,
         ...selectTargetedResultBatch(
@@ -748,22 +787,21 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
       const resultQueries = targetedResultQueries.length
         ? [...targetedResultQueries, ...config.queries.results.slice(0, 1)].slice(0, 5)
         : config.queries.results.slice(0, 5);
-      const hits = await searchProvider
-        .search({
-          objective:
-            kind === "fixtures"
-              ? `${competition.name} football fixtures from ${sastDate(from)} to ${sastDate(to)} with dates and ` +
-                `kick-off times. Prefer the official competition site and established sports news sites.`
-              : `${competition.name} football final scores for matches played from ${sastDate(from)} to ` +
-                `${today}. ${targetedMatches.length ? `Prioritise these outstanding matches: ${targetedMatches.join("; ")}. ` : ""}` +
-                `Prefer the official competition site and established sports news sites.`,
-          queries:
-            kind === "fixtures"
-              ? // Parallel Search takes at most 5 phrasings per call.
-                [...config.queries.fixtures, ...(ZONE_QUERIES[competition.key] ?? [])].slice(0, 5)
-              : resultQueries,
-          maxResults: 10,
-        });
+      const hits = await searchProvider.search({
+        objective:
+          kind === "fixtures"
+            ? `${competition.name} football fixtures from ${sastDate(from)} to ${sastDate(to)} with dates and ` +
+              `kick-off times. Prefer the official competition site and established sports news sites.`
+            : `${competition.name} football final scores for matches played from ${sastDate(from)} to ` +
+              `${today}. ${targetedMatches.length ? `Prioritise these outstanding matches: ${targetedMatches.join("; ")}. ` : ""}` +
+              `Prefer the official competition site and established sports news sites.`,
+        queries:
+          kind === "fixtures"
+            ? // Parallel Search takes at most 5 phrasings per call.
+              [...config.queries.fixtures, ...(ZONE_QUERIES[competition.key] ?? [])].slice(0, 5)
+            : resultQueries,
+        maxResults: 10,
+      });
       if (cachedSearchResponses > 0) {
         cachedSearchResponses--;
         calls--;
@@ -800,7 +838,13 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
         }
       }
       // The scoreboard goes in before search hits so it keeps its place among the trusted sources.
-      const board = deps.scoreboard ? await deps.scoreboard(competition.key, from, to, kind, [...new Set(targetFixtures.map((f) => f.kickoffAt.slice(0, 10)))]).catch(() => null) : null;
+      const board = deps.scoreboard
+        ? await deps
+            .scoreboard(competition.key, from, to, kind, [
+              ...new Set(targetFixtures.map((f) => f.kickoffAt.slice(0, 10))),
+            ])
+            .catch(() => null)
+        : null;
       if (board && !seen.has(canonicalUrl(board.url))) {
         seen.add(canonicalUrl(board.url));
         sources.push({ ...board, text: board.text.slice(0, MAX_CHARS) });
@@ -817,9 +861,7 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
       // 3. Extraction. Split long historical pages into bounded chunks so the combined Parallel input
       // (instructions + schema + source text) stays comfortably below the 20,000-character endpoint limit.
       const retryPreference = pfieRetryPreference(competition.key, kind);
-      const routerModels = retryPreference
-        ? [...new Set([...models, retryPreference])]
-        : models;
+      const routerModels = retryPreference ? [...new Set([...models, retryPreference])] : models;
       const usage = await deps.store.usageToday().catch(() => ({}) as Record<string, number>);
       const usedToday: Record<string, number> = {};
       for (const m of routerModels) {
@@ -833,7 +875,10 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
         stopOnQuota: true,
         ...(deps.sleep ? { sleep: deps.sleep } : {}),
         onAttempt: async (attempt) => {
-          console.info("pfie-model-attempt", JSON.stringify({ competition: competition.key, kind, ...attempt }));
+          console.info(
+            "pfie-model-attempt",
+            JSON.stringify({ competition: competition.key, kind, ...attempt }),
+          );
         },
       });
 
@@ -994,14 +1039,50 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
       .catch(() => null);
     if (!board) return { fixtures: [], skipped: "scoreboard unavailable" };
     const source: PfieSource = { ...board, index: 1 };
-    const { espnFinalObservations } = await import("./espn");
+    const { espnFinalObservations, espnNotPlayed, FEED_OFF_AFTER_HOURS } = await import("./espn");
     const raw = espnFinalObservations(source);
-    if (raw.length === 0) return { fixtures: [], skipped: "no final on the scoreboard yet" };
+    const offLines = espnNotPlayed(source);
+    if (raw.length === 0 && offLines.length === 0)
+      return { fixtures: [], skipped: "no final on the scoreboard yet" };
     const known = await deps.store.knownFixtures(
       competition.name,
       new Date(from.getTime() - 3 * 86_400_000),
       new Date(to.getTime() + 3 * 86_400_000),
     );
+    // A match the feed calls off, hours after it should have started, was not played on that date: its picks are void
+    // (owner, 23 Dec 2026). Before that, a postponement still needs the usual two sources.
+    const latest = now().getTime() - FEED_OFF_AFTER_HOURS * 3_600_000;
+    const notPlayed = known.flatMap((k): NormalisedFixture[] => {
+      const kickoff = Date.parse(k.kickoffAt);
+      if ((k.status !== "scheduled" && k.status !== "live") || !(kickoff <= latest)) return [];
+      const off = offLines.find(
+        (o) =>
+          normaliseTeam(o.home) === normaliseTeam(k.home) &&
+          normaliseTeam(o.away) === normaliseTeam(k.away) &&
+          // Same UTC day only: yesterday's postponed line must not void a match replayed today.
+          o.date === new Date(kickoff).toISOString().slice(0, 10),
+      );
+      return off
+        ? [
+            {
+              provider: PFIE_PROVIDER,
+              providerRef: k.providerRef,
+              sport: "soccer",
+              competition: competition.name,
+              home: k.home,
+              away: k.away,
+              kickoffAt: k.kickoffAt,
+              status: off.status,
+              homeScore: null,
+              awayScore: null,
+            },
+          ]
+        : [];
+    });
+    if (raw.length === 0)
+      return notPlayed.length
+        ? { fixtures: notPlayed }
+        : { fixtures: [], skipped: "no final on the scoreboard yet" };
     const { accepted, rejected } = validateObservations(raw, [source], {
       from,
       to,
@@ -1011,7 +1092,10 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
     });
     // Only finals that the feed itself prints, checked line by line, may settle here.
     const finals = accepted.filter((o) => o.feedFinal === true);
-    if (finals.length === 0) return { fixtures: [], skipped: "no checkable final" };
+    if (finals.length === 0)
+      return notPlayed.length
+        ? { fixtures: notPlayed }
+        : { fixtures: [], skipped: "no checkable final" };
     const { decisions, ambiguous } = corroborate({
       competitionKey: competition.key,
       season: seasonFor(competition.seasonRule, from),
@@ -1035,7 +1119,7 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
         decisions,
       })
       .catch((e: unknown) => console.error("pfie: could not record feed-final run", e));
-    return { fixtures: publishable.map((d) => toFixture(d, competition)) };
+    return { fixtures: [...publishable.map((d) => toFixture(d, competition)), ...notPlayed] };
   }
 
   return {
@@ -1072,7 +1156,9 @@ export function createPfieProvider(deps: PfieDeps): SportsProvider {
       for (const c of await prioritizeByMemberInterest(selected(opts))) {
         const last = await deps.store.lastRunAt(c.key, "results").catch(() => null);
         const nowMs = now().getTime();
-        const targetKickoffTimes = (opts?.fixtures ?? []).map((fixture) => Date.parse(fixture.kickoffAt));
+        const targetKickoffTimes = (opts?.fixtures ?? []).map((fixture) =>
+          Date.parse(fixture.kickoffAt),
+        );
         const gap = resultsPollingGapMs(
           opts?.priority ?? false,
           nowMs - from.getTime(),

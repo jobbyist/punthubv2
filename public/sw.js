@@ -56,14 +56,27 @@ self.addEventListener("fetch", (event) => {
       setTimeout(() => reject(new Error("navigation timeout")), NAVIGATION_TIMEOUT_MS),
     );
     event.respondWith(
-      Promise.race([fetch(request), timeout]).catch(
-        async () =>
-          (await caches.match(OFFLINE_URL)) ||
-          new Response(
-            "<!doctype html><html lang='en'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Puntr offline</title><body style='margin:0;background:#000;color:#fff;font:16px sans-serif;display:grid;min-height:100vh;place-items:center;text-align:center'><main><h1>You're offline.</h1><p>Reconnect to refresh live sports information.</p><a style='color:#4ade80' href='/'>Try again</a></main></body></html>",
-            { headers: { "Content-Type": "text/html; charset=utf-8" } },
-          ),
-      ),
+      Promise.race([fetch(request), timeout])
+        .then(async (response) => {
+          // A gateway failure (e.g. 502/503/522) is still a fulfilled fetch promise.
+          // Treat server-side failures like an unavailable network so an installed PWA
+          // can show its precached recovery screen instead of a blank proxy error page.
+          if (response.status >= 500) {
+            return (
+              (await caches.match(OFFLINE_URL)) ||
+              response
+            );
+          }
+          return response;
+        })
+        .catch(
+          async () =>
+            (await caches.match(OFFLINE_URL)) ||
+            new Response(
+              "<!doctype html><html lang='en'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Puntr offline</title><body style='margin:0;background:#000;color:#fff;font:16px sans-serif;display:grid;min-height:100vh;place-items:center;text-align:center'><main><h1>You're offline.</h1><p>Reconnect to refresh live sports information.</p><a style='color:#4ade80' href='/'>Try again</a></main></body></html>",
+              { headers: { "Content-Type": "text/html; charset=utf-8" } },
+            ),
+        ),
     );
     return;
   }

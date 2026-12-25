@@ -46,9 +46,7 @@ export function FestiveStep({ onNext }: { onNext: () => void }) {
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
-          {t("join.festive.kicker")}
-        </p>
+        <p className="text-xs font-bold text-primary">{t("join.festive.kicker")}</p>
         <h2 className="mt-2 text-xl">{t("join.festive.title")}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{t("join.festive.subtitle")}</p>
       </div>

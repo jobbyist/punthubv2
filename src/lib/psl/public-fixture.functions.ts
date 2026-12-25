@@ -32,7 +32,7 @@ export const getPublicFixtureSplit = createServerFn({ method: "GET" })
           .filter((p) => p.is_ai_participant)
           .map((p) => p.id),
       );
-      return communitySplit(rows.filter((r) => !ai.has(r.user_id)));
+      return communitySplit(rows.map((r) => ({ ...r, is_ai_participant: ai.has(r.user_id) })));
     } catch {
       return null;
     }

@@ -11,7 +11,9 @@ const cfg = { merchantId: "10000100", merchantKey: "k", passphrase: "p", sandbox
 describe("auto top-up", () => {
   it("offers only packs that exist, and every cap covers the smallest pack", () => {
     for (const p of AUTO_TOPUP_PACKS) expect(PACKS.some((x) => x.name === p)).toBe(true);
-    expect(Math.min(...AUTO_TOPUP_CAPS_RAND)).toBeGreaterThanOrEqual(Math.min(...PACKS.map((p) => p.price)));
+    expect(Math.min(...AUTO_TOPUP_CAPS_RAND)).toBeGreaterThanOrEqual(
+      Math.min(...PACKS.map((p) => p.price)),
+    );
   });
 
   it("has copy for every pause reason in both languages", () => {
@@ -41,14 +43,22 @@ describe("auto top-up", () => {
       return new Response("{}", { status: 200 });
     }) as unknown as typeof fetch;
     const now = new Date("2026-12-11T12:00:00Z");
-    const ok = await chargeAdhoc(cfg, { token: "tok", amountCents: 2500, orderId: "o1", itemName: "Puntr credits: 25" }, fetcher, now);
+    const ok = await chargeAdhoc(
+      cfg,
+      { token: "tok", amountCents: 2500, orderId: "o1", itemName: "Puntr credits: 25" },
+      fetcher,
+      now,
+    );
     expect(ok).toBe(true);
     expect(seen!.url).toContain("/subscriptions/tok/adhoc?testing=true");
     const body = JSON.parse(String(seen!.init.body));
     expect(body.amount).toBe("2500");
     const headers = seen!.init.headers as Record<string, string>;
     expect(headers["signature"]).toBe(
-      pfApiSignature({ "merchant-id": "10000100", version: "v1", timestamp: "2026-12-11T12:00:00", ...body }, "p"),
+      pfApiSignature(
+        { "merchant-id": "10000100", version: "v1", timestamp: "2026-12-11T12:00:00", ...body },
+        "p",
+      ),
     );
   });
 });

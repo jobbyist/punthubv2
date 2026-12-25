@@ -51,6 +51,11 @@ const ALIASES: Record<string, string> = {
   "bayern munchen": "bayern munich",
   "1o de agosto": "primeiro de agosto",
   sfaxien: "cs sfaxien",
+  // Stored twice in December 2026, which left picks open on the row that never got the result.
+  "cs sfaxien tunisia": "cs sfaxien",
+  "erzurum bb": "erzurumspor",
+  "mas de fes": "maghreb fes",
+  "mas fes": "maghreb fes",
   // The women's national team is listed as "Banyana Banyana"; international sites print "South Africa Women" or
   // "South Africa W". Plain "South Africa" stays the men's team.
   "south africa women": "banyana banyana",
@@ -156,6 +161,24 @@ const ALIASES: Record<string, string> = {
   "stade brestois": "brest",
   "hapoel be er sheva": "hapoel beer sheva",
   "bafana bafana": "south africa",
+  // Duplicate fixtures found on 19 Dec 2026. "AS FAR" style codes aside, "AZ Alkmaar" loses its uppercase "AZ" prefix
+  // (publisher-code stripping above) and becomes "alkmaar", so plain "AZ" must land on the same identity. Plain "AZ"
+  // had left Excelsior v AZ open next to the settled Excelsior v AZ Alkmaar, and settlement reported an ambiguous name.
+  az: "alkmaar",
+  "dundee utd": "dundee united",
+  // Belgian clubs: Polymarket prints the full names, the fixture list prints short ones (23 Dec 2026). "Club Brugge"
+  // and "Cercle Brugge" are two clubs and must never share an entry.
+  "oud heverlee leuven": "leuven",
+  "royal charleroi": "charleroi",
+  "sporting charleroi": "charleroi",
+  "waasland beveren": "beveren",
+  "racing genk": "genk",
+  "royal antwerp": "antwerp",
+  "st truidense": "sint truidense",
+  "st truidense vv": "sint truidense",
+  "cercle brugge ksv": "cercle brugge",
+  // N.E.C. and N.E.C. Nijmegen: Ararat-Armenia v N.E.C. was stored twice (10 Dec 2026).
+  "nec nijmegen": "nec",
 };
 
 export function normaliseTeam(name: string): string {
@@ -164,9 +187,12 @@ export function normaliseTeam(name: string): string {
   const trimmed = name.trim();
   // RC is part of the official club name in "RC Deportivo", not a publisher table code.
   const isFarRabat = /^(?:AS\s+)?FAR\s+RABAT$/i.test(trimmed);
-  const withoutCode = trimmed === "RC Deportivo" || isFarRabat ? trimmed : trimmed.replace(/^[A-Z]{2,4}\s+/, "");
+  const withoutCode =
+    trimmed === "RC Deportivo" || isFarRabat ? trimmed : trimmed.replace(/^[A-Z]{2,4}\s+/, "");
   // German clubs carry a numbered prefix ("1. FC Köln", "1. FSV Mainz 05") that most publishers drop.
-  const withoutNumberedFcPrefix = withoutCode.replace(/^1\.\s*FC\s+/i, "").replace(/^1\.\s*(?=[A-Za-z])/, "");
+  const withoutNumberedFcPrefix = withoutCode
+    .replace(/^1\.\s*FC\s+/i, "")
+    .replace(/^1\.\s*(?=[A-Za-z])/, "");
   // Trade-mark and similar symbols ("Banyana Banyana®") are not part of a name. Remove them before NFKD, which
   // would otherwise turn ™ into the letters "TM" and ℠ into "SM".
   const rawBase = withoutNumberedFcPrefix

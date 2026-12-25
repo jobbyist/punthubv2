@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>League table with what-if</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
+<style>
+body{margin:0}
+a{color:#00702F}a:hover{color:#005A25}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid #16A34A;outline-offset:2px}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 1000px; box-sizing: border-box; background: #F1F5F1; color: #0D0D0D; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<header style="background: #0C100D; color: #ffffff; padding: 14px 20px 22px; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; justify-content: space-between; align-items: center"><a href="MiniLeagues.dc.html" style="color: #ffffff; font-size: 14px; font-weight: 600; min-height: 44px; display: flex; align-items: center; text-decoration: none">All leagues</a><button type="button" style="height: 44px; border-radius: 22px; border: 0; background: #4ADE80; color: #06240F; font-size: 14px; font-weight: 700; padding: 0 18px">Invite</button></div><h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-weight: 900; font-size: 34px; letter-spacing: -1.2px">The Office XI</h1><span style="font-size: 15px; color: #D5DDD7">Week 4. Three matches left this round.</span></header>
+<section style="padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; background: #C9F2D6; color: #06240F"><span style="font-size: 15px; font-weight: 600">What if Spurs v Bournemouth ends...</span><div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ outs }}" as="o" hint-placeholder-count="4"><button type="button" onClick="{{ o.go }}" aria-pressed="{{ o.on }}" style="height: 52px; border-radius: 14px; border: 0; background: {{ o.bg }}; color: {{ o.fg }}; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 18px">{{ o.label }}</button></sc-for></div></section>
+<ol style="margin: 0; padding: 8px 12px; list-style: none; position: relative; height: 488px"><sc-for list="{{ rows }}" as="r" hint-placeholder-count="8"><li style="position: absolute; left: 12px; right: 12px; top: {{ r.top }}; height: 56px; border-radius: 16px; background: {{ r.bg }}; color: {{ r.fg }}; display: grid; grid-template-columns: 34px 40px minmax(0, 1fr) 54px 40px; align-items: center; gap: 8px; padding: 0 14px; box-sizing: border-box; transition: top .55s cubic-bezier(.3,1.2,.4,1)"><span style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 17px">{{ r.pos }}</span><span style="width: 36px; height: 36px; border-radius: 18px; background: {{ r.av }}; color: #0D0D0D; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">{{ r.ini }}</span><span style="font-size: 16px; font-weight: 600">{{ r.name }}</span><span style="font-size: 14px">{{ r.guess }}</span><span style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 20px; text-align: right">{{ r.pts }}</span></li></sc-for></ol>
+<p style="margin: 0; padding: 0 20px 14px; font-size: 14px; line-height: 1.5; color: #33383F">3 points for the exact score, 2 for the right result and goal gap, 1 for the right result.</p>
+<div style="padding: 0 16px; display: flex; flex-direction: column"><button type="button" style="height: 52px; border-radius: 16px; border: 0; background: #00702F; color: #ffffff; font-size: 16px; font-weight: 700; padding: 0 20px; ">Change my score</button></div>
+<span style="margin-top: auto; padding: 16px 20px; font-size: 12px; color: #4D5561; text-align: center">18+. Free to play. Gambling helpline 0800 006 008</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { o: 0 }; }
+renderVals() {
+const O = [[2, 1], [1, 1], [1, 0], [0, 1]];
+const P = [['Lerato', 21, [1, 1], '#FFD166'], ['Sipho', 20, [0, 1], '#9BD1FF'], ['You', 19, [2, 1], '#4ADE80'], ['Anele', 17, [2, 0], '#F7A8C4'], ['Johan', 16, [1, 0], '#FFB38A'], ['Zinhle', 14, [1, 1], '#C9B6FF'], ['Pieter', 11, [0, 2], '#A8E6CF'], ['Naledi', 9, [2, 1], '#F4E285']];
+const r = O[this.state.o], sg = Math.sign;
+const pts = g => g[0] === r[0] && g[1] === r[1] ? 3 : g[0] - g[1] === r[0] - r[1] ? 2 : sg(g[0] - g[1]) === sg(r[0] - r[1]) ? 1 : 0;
+const S = P.map((p, i) => ({ i: i, t: p[1] + pts(p[2]) })).sort((a, b) => b.t - a.t || a.i - b.i);
+return {
+outs: O.map((x, i) => { const on = i === this.state.o; return { label: x.join('-'), on: on, go: () => this.setState({ o: i }), bg: on ? '#06240F' : '#ffffff', fg: on ? '#ffffff' : '#0D0D0D' }; }),
+rows: P.map((p, i) => { const k = S.findIndex(s => s.i === i), me = p[0] === 'You'; return { name: p[0], ini: p[0].slice(0, 2).toUpperCase(), av: p[3], guess: p[2].join('-'), pts: S[k].t, pos: k + 1, top: (12 + k * 60) + 'px', bg: me ? '#00702F' : '#ffffff', fg: me ? '#ffffff' : '#0D0D0D' }; })
+};
+}
+}
+</script>
+</body>
+</html>

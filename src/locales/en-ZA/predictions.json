@@ -32,7 +32,7 @@
   },
   "pick": "Make a pick",
   "converter": {
-    "eyebrow": "New: Betting Slip Converter",
+    "eyebrow": "Betslip Converter",
     "title": "Turn your bookmaker slip into tracked picks",
     "body": "Snap a photo, paste the text or type it in. Puntr reads each leg, you check it, and every eligible leg becomes a pick on your public record, win or lose.",
     "ways": {
@@ -42,7 +42,7 @@
     },
     "cta": "Convert a slip",
     "more": "About the toolkit",
-    "privacy": "Photos are read on your device and personal details are removed before anything is saved."
+    "privacy": "Puntr's own server reads the photo, never an AI service, and removes personal details before anything is saved."
   },
   "hub": {
     "navLabel": "Matchday Hub",

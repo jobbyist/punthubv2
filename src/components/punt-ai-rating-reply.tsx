@@ -15,7 +15,10 @@ export function PuntAiRatingReply({ usageId, rating }: { usageId: string; rating
 
   if (rating === 1)
     return (
-      <p role="status" className="mt-2 border-l-4 border-l-primary bg-muted px-3 py-2 text-xs">
+      <p
+        role="status"
+        className="rounded-2xl mt-2 border-l-4 border-l-primary bg-muted px-3 py-2 text-xs"
+      >
         {t("rate.thanksUp")}
       </p>
     );
@@ -30,7 +33,10 @@ export function PuntAiRatingReply({ usageId, rating }: { usageId: string; rating
   };
 
   return (
-    <div role="status" className="mt-2 border-l-4 border-l-ink bg-muted px-3 py-2 text-xs">
+    <div
+      role="status"
+      className="rounded-2xl mt-2 border-l-4 border-l-ink bg-muted px-3 py-2 text-xs"
+    >
       {state === "sent" ? (
         <p>{t("rate.sent")}</p>
       ) : (
@@ -62,13 +68,13 @@ export function PuntAiRatingReply({ usageId, rating }: { usageId: string; rating
                 rows={2}
                 placeholder={t("rate.placeholder")}
                 aria-label={t("rate.placeholder")}
-                className="mt-2 w-full border border-border bg-background p-2 text-base sm:text-sm"
+                className="rounded-2xl mt-2 w-full border border-border bg-background p-2 text-base sm:text-sm"
               />
               <button
                 type="button"
                 disabled={state === "sending"}
                 onClick={() => void submit()}
-                className="mt-2 bg-primary px-4 py-2 font-bold text-primary-foreground disabled:opacity-40"
+                className="rounded-2xl mt-2 bg-primary px-4 py-2 font-bold text-primary-foreground disabled:opacity-40"
               >
                 {t("rate.send")}
               </button>

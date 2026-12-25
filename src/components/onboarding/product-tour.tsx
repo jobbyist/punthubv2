@@ -34,7 +34,7 @@ const STEPS: Step[] = [
   { key: "welcome", icon: PartyPopper },
   { key: "pick", icon: Target, to: "/fixtures" },
   { key: "duels", icon: Swords, to: "/duels" },
-  { key: "slips", icon: ReceiptText, to: "/slips" },
+  { key: "slips", icon: ReceiptText, to: "/betslip-converter" },
   { key: "rank", icon: Award, to: "/leaderboards" },
   { key: "teams", icon: Heart, to: "/teams" },
 ];
@@ -183,7 +183,7 @@ export function ProductTour() {
         }}
       >
         <div className="flex items-center justify-between px-5 pt-4">
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
+          <p className="text-xs font-bold text-primary">
             {t("step", { current: index + 1, total: STEPS.length })}
           </p>
           <button

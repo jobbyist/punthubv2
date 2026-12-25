@@ -1,0 +1,68 @@
+/*
+ * Fantasy Arena on the shared dark stage (owner-approved boards 11 to 13, docs/design/new-look/Fantasy*.dc.html).
+ * Always used as "stage arena": the stage sets the colours; this keeps the boards' green-black page, the
+ * near-black panel the owner's crests are drawn on, the captain's gold and the Arena's own motion.
+ */
+.arena {
+  --arena-gold: #ffd54a;
+  --background: #101a14;
+  --card: #0e0e0e;
+  --muted: #1a271f;
+  background-color: var(--background);
+}
+@keyframes arena-in {
+  from {
+    transform: translateY(40px);
+    opacity: 0.1;
+  }
+}
+@keyframes arena-bob {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes arena-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes arena-pop {
+  40% {
+    transform: scale(1.18);
+  }
+}
+@keyframes arena-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+.arena-in {
+  animation: arena-in 0.7s both;
+}
+.arena-bob {
+  animation: arena-bob 5s ease-in-out infinite;
+}
+.arena-slide {
+  animation: arena-slide 36s linear infinite;
+}
+.arena-slide:hover {
+  animation-play-state: paused;
+}
+.arena-pop {
+  animation: arena-pop 0.45s ease-out;
+}
+.arena-pulse {
+  animation: arena-pulse 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .arena-in,
+  .arena-bob,
+  .arena-slide,
+  .arena-pop,
+  .arena-pulse {
+    animation: none;
+  }
+  .arena-marquee {
+    overflow-x: auto;
+  }
+}

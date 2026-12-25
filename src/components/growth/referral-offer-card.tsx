@@ -83,9 +83,7 @@ export function ReferralOfferCard({
       className={`card-surface border-primary p-5 ${className ?? ""}`}
       aria-labelledby="referral-offer-title"
     >
-      <p className="text-[11px] font-bold uppercase tracking-[.18em] text-primary">
-        {t("offer.kicker")}
-      </p>
+      <p className="text-xs font-bold text-primary">{t("offer.kicker")}</p>
       <h2 id="referral-offer-title" className="mt-1 text-lg">
         {t("offer.title")}
       </h2>
@@ -102,7 +100,7 @@ export function ReferralOfferCard({
         {t("offer.progress", { count: offer.count, target: offer.target })}
       </p>
       <div
-        className="mt-2 h-2 w-full bg-muted"
+        className="rounded-full mt-2 h-2 w-full bg-muted"
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={offer.target}
@@ -110,7 +108,7 @@ export function ReferralOfferCard({
         aria-label={t("offer.progressLabel")}
       >
         <div
-          className="h-2 bg-primary"
+          className="rounded-full h-2 bg-primary"
           style={{ width: `${Math.min(100, (offer.count / offer.target) * 100)}%` }}
         />
       </div>
@@ -123,7 +121,7 @@ export function ReferralOfferCard({
       {offer.status === "open" && (
         <>
           <p className="mt-4 text-sm">{t("offer.left", { count: left })}</p>
-          <p className="mt-2 break-all border border-border bg-muted/40 p-3 font-mono text-xs">
+          <p className="rounded-2xl mt-2 break-all border border-border bg-muted/40 p-3 font-mono text-xs">
             {url}
           </p>
           <div className="mt-3 flex flex-wrap gap-3">
@@ -185,7 +183,7 @@ export function ReferralOfferCard({
             {t("offer.sent", { brand: offer.choice ? t(`offer.voucher.${offer.choice}`) : "" })}
           </p>
           {offer.voucher_code && (
-            <p className="mt-2 break-all border border-border bg-muted/40 p-3 font-mono text-sm">
+            <p className="rounded-2xl mt-2 break-all border border-border bg-muted/40 p-3 font-mono text-sm">
               {offer.voucher_code}
             </p>
           )}

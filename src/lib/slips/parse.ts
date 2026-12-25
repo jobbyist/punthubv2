@@ -225,6 +225,9 @@ export function combinedOdds(legs: readonly SlipLegDraft[]): number | null {
   return p <= 1_000_000 ? Math.round(p * 100) / 100 : null;
 }
 
+/** A slip's own odds count up to this many times Puntr's price. Same number as `lock_prediction` in the database. */
+export const SLIP_ODDS_MARGIN = 1.15;
+
 export type SlipIssue =
   "no_legs" | "too_many_legs" | "leg_teams" | "leg_odds" | "leg_selection" | "stake" | "return";
 

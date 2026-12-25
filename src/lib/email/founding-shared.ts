@@ -105,12 +105,12 @@ export function imageParagraph(t: string): { src: string; alt: string } | null {
 
 /**
  * Owner rule (19 Dec 2026): member emails carry images between paragraphs to make them easier to read. Only
- * images served by puntr.co.za, full width, square corners; anything else in that shape stays a paragraph.
+ * images served by puntr.co.za, full width, rounded corners; anything else in that shape stays a paragraph.
  */
 export function emailImage(t: string): string | null {
   const img = imageParagraph(t);
   return img
-    ? `<p style="margin:4px 0 18px;"><img src="${esc(img.src)}" alt="${esc(img.alt)}" width="504" style="display:block;width:100%;max-width:504px;height:auto;border:1px solid #e5e7eb;" /></p>`
+    ? `<p style="margin:4px 0 18px;"><img src="${esc(img.src)}" alt="${esc(img.alt)}" width="504" style="display:block;width:100%;max-width:504px;height:auto;border:1px solid #e5e7eb;border-radius:12px;" /></p>`
     : null;
 }
 
@@ -126,20 +126,20 @@ export function buildEmail(i: BuiltEmailInput): { subject: string; html: string;
     )
     .join("");
   const panel = i.panel
-    ? `<table role="presentation" class="dm-box" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px;border:1px solid #e5e7eb;background:#f8fafc;"><tr><td style="padding:16px 18px;">
+    ? `<table role="presentation" class="dm-box" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px;border:1px solid #e5e7eb;border-radius:12px;background:#f8fafc;"><tr><td style="padding:16px 18px;">
           <div class="dm-h" style="font-size:13px;font-weight:700;color:#0d0d0d;">${esc(i.panel.title)}</div>
           ${i.panel.lines.map((l) => `<div class="dm-sub" style="margin-top:6px;font-size:13px;line-height:1.6;color:#4b5563;">${esc(l)}</div>`).join("")}
-          ${i.panel.link ? `<div style="margin-top:12px;"><a class="dm-green" href="${esc(i.panel.link.url)}" style="display:inline-block;border:1px solid #16a34a;color:#16a34a;text-decoration:none;font-weight:700;font-size:13px;padding:9px 16px;">${esc(i.panel.link.label)}</a></div>` : ""}
+          ${i.panel.link ? `<div style="margin-top:12px;"><a class="dm-green" href="${esc(i.panel.link.url)}" style="display:inline-block;border:1px solid #16a34a;color:#16a34a;text-decoration:none;font-weight:700;font-size:13px;padding:9px 16px;border-radius:8px;">${esc(i.panel.link.label)}</a></div>` : ""}
         </td></tr></table>`
     : "";
   const code = i.code
-    ? `<table role="presentation" class="dm-box" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 18px;border:1px solid #e5e7eb;background:#f8fafc;"><tr><td style="padding:14px 22px;">
+    ? `<table role="presentation" class="dm-box" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 18px;border:1px solid #e5e7eb;border-radius:12px;background:#f8fafc;"><tr><td style="padding:14px 22px;">
           <div class="dm-sub" style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#4b5563;">Your code</div>
           <div class="dm-h" style="margin-top:4px;font-family:'SFMono-Regular',Menlo,Consolas,monospace;font-size:30px;font-weight:700;letter-spacing:8px;color:#0d0d0d;">${esc(i.code)}</div>
         </td></tr></table>`
     : "";
   const cta = i.cta
-    ? `<p style="margin:4px 0 20px;"><a href="${esc(i.cta.url)}" style="display:inline-block;background:#16a34a;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 22px;">${esc(i.cta.label)}</a></p>`
+    ? `<p style="margin:4px 0 20px;"><a href="${esc(i.cta.url)}" style="display:inline-block;background:#16a34a;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 22px;border-radius:8px;">${esc(i.cta.label)}</a></p>`
     : "";
   const sign = i.sign
     ? `<p class="dm-h" style="margin:0 0 24px;font-size:15px;line-height:1.5;color:#0d0d0d;"><strong>${esc(i.sign[0])}</strong><br /><span class="dm-sub" style="color:#4b5563;">${esc(i.sign[1])}</span></p>`

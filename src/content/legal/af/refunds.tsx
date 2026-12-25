@@ -55,11 +55,14 @@ export function RefundsAf() {
             nie vanself 'n outomatiese terugbetaling vir 'n tydperk wat reeds betaal is nie. Enige
             terugbetalingsversoek word ingevolge die voorwaardes by betaalpunt en toepaslike
             wetgewing beoordeel. Jou statutêre regte word nie geraak nie. 'n KI-strokielesing
-            gebruik 3 krediete slegs wanneer die lesing slaag. &apos;n Wedstrokie-bouer-ontleding
-            gebruik 4 krediete slegs wanneer &apos;n volledige ontleding gelewer word.
-            PuntPicks-krediete word eers afgetrek wanneer jou konsepte afgelewer is; &apos;n lopie
-            wat misluk kos niks. Krediete wat op afgelewerde konsepte bestee is, word nie
-            terugbetaal nie omdat jy hulle nie gesluit het nie. [attorney review]
+            gebruik 3 krediete slegs wanneer die lesing slaag. Maandelikse krediete in Puntr Pro of
+            die Jaarpas is deel van die plan: ongebruiktes dra nie oor nie en word nie terugbetaal
+            of uitbetaal nie. &apos;n Soektog na vorige ontmoetings gebruik 2 krediete slegs wanneer
+            &apos;n ontmoeting gevind word. &apos;n Wedstrokie-bouer-ontleding gebruik 4 krediete
+            slegs wanneer &apos;n volledige ontleding gelewer word. PuntPicks-krediete word eers
+            afgetrek wanneer jou konsepte afgelewer is; &apos;n lopie wat misluk kos niks. Krediete
+            wat op afgelewerde konsepte bestee is, word nie terugbetaal nie omdat jy hulle nie
+            gesluit het nie. [attorney review]
           </p>
         </section>
 

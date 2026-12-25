@@ -17,8 +17,11 @@ export const AI_PICK_MARKETS: Record<string, Record<string, string>> = {
 /** All 50 AI participants pick (Job 4, owner 12 Dec 2026): about 100 picks a day in 2 to 8 runs. */
 export const AI_CORE_PERSONAS = 50;
 export const AI_FIXTURES_PER_RUN = 12;
-/** Personas that share one fixture's research. More takers when there are few fixtures, so cost stays flat. */
-export const AI_MIN_TAKERS = 2;
+/**
+ * Personas that share one fixture's research. Five at least, so every match an AI tipster covers has enough Match
+ * result picks for the community split (owner, 24 Dec 2026: the split counts members and AI tipsters).
+ */
+export const AI_MIN_TAKERS = 5;
 export const AI_MAX_TAKERS = 8;
 /** Runs fall between 06:00 and 22:00 SAST (the last run finishes before 23:00). */
 export const AI_FIRST_RUN_HOUR = 6;
@@ -76,6 +79,45 @@ export function usableChoices(result: Record<string, unknown>): AiChoice[] {
         b.probability - a.probability,
     )
     .slice(0, AI_PICKS_PER_FIXTURE);
+}
+
+/**
+ * Match result picks for `n` personas, shared out like the researched chances: at 50% home, 30% draw and 20% away,
+ * ten personas pick 5, 3 and 2. The split then shows how close the match is instead of everyone on the favourite.
+ * Empty without two sources, without a chance for all three outcomes, or when the research chose no pick.
+ */
+export function matchResultPicks(result: Record<string, unknown>, n: number): AiChoice[] {
+  if (n <= 0 || sourceDomains(result["citations"]).length < AI_MIN_SOURCES) return [];
+  const answers = isRecord(result["answers"]) ? result["answers"] : {};
+  const answer = answers["1X2"];
+  if (!isRecord(answer) || !isRecord(answer["probabilities"])) return [];
+  if (!["home", "draw", "away"].includes(String(answer["choice"]))) return [];
+  const probs = answer["probabilities"];
+  const rows = ["home", "draw", "away"].map((selection) => ({
+    selection,
+    p: typeof probs[selection] === "number" ? probs[selection] : NaN,
+  }));
+  const total = rows.reduce((sum, r) => sum + r.p, 0);
+  if (!(total > 0.5)) return [];
+  const shares = rows.map((r) => {
+    const exact = (r.p / total) * n;
+    return { ...r, p: r.p / total, count: Math.floor(exact), rest: exact % 1 };
+  });
+  let left = n - shares.reduce((sum, r) => sum + r.count, 0);
+  for (const r of [...shares].sort((a, b) => b.rest - a.rest || b.p - a.p)) {
+    if (left <= 0) break;
+    r.count += 1;
+    left -= 1;
+  }
+  return shares
+    .sort((a, b) => b.p - a.p)
+    .flatMap((r) =>
+      Array.from({ length: r.count }, () => ({
+        market: "1X2",
+        selection: r.selection,
+        probability: Math.min(0.9, Math.max(0.05, r.p)),
+      })),
+    );
 }
 
 /** Which core personas take a fixture. `slot` counts fixtures across the day, so work rotates. */

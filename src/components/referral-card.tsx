@@ -39,7 +39,7 @@ export function ReferralCard() {
         {t("invite.title")}
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">{t("invite.body")}</p>
-      <p className="mt-3 break-all border border-border bg-muted/40 p-3 font-mono text-xs">
+      <p className="rounded-2xl mt-3 break-all border border-border bg-muted/40 p-3 font-mono text-xs">
         {inviteUrl(code)}
       </p>
       <div className="mt-3 flex flex-wrap gap-3">

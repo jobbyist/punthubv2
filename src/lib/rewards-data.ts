@@ -55,20 +55,26 @@ export async function fetchCatalogue(): Promise<CatalogueReward[]> {
   return (data ?? []) as CatalogueReward[];
 }
 
-export async function fetchHistory(limit = 20) {
-  const { data, error } = await supabase
+/**
+ * One member's own entries, newest first. The member filter is needed even though row security limits members to
+ * their own rows: admins may read every row, so without it an admin's history shows everyone's points.
+ */
+export async function fetchHistory(userId: string, limit = 20) {
+  const { data, error, count } = await supabase
     .from("puntpoints_ledger")
-    .select("id, kind, rule_code, points, reason, created_at")
+    .select("id, kind, rule_code, points, reason, created_at", { count: "exact" })
+    .eq("user_id", userId)
     .order("seq", { ascending: false })
     .limit(limit);
   if (error) throw error;
-  return data ?? [];
+  return { rows: data ?? [], total: count ?? 0 };
 }
 
-export async function fetchRedemptions(): Promise<Redemption[]> {
+export async function fetchRedemptions(userId: string): Promise<Redemption[]> {
   const { data, error } = await supabase
     .from("redemptions")
     .select("*, reward:rewards(title, kind)")
+    .eq("user_id", userId)
     .order("created_at", { ascending: false })
     .limit(50);
   if (error) throw error;

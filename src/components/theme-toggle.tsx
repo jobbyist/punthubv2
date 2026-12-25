@@ -70,7 +70,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       onClick={toggle}
       aria-label={dark ? t("theme.toLight") : t("theme.toDark")}
       title={dark ? t("theme.toLight") : t("theme.toDark")}
-      className={`relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-full border border-border text-foreground transition-colors hover:bg-muted ${className}`}
+      className={`relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-full text-foreground transition-colors hover:bg-muted ${className}`}
     >
       <Sun
         className={`absolute size-[18px] transition-all duration-300 ${dark ? "rotate-90 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100"}`}

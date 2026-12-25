@@ -92,7 +92,17 @@ export const SEARCH_PAGES: {
   },
   { key: "duels", to: "/duels", keywords: ["head to head", "h2h", "challenge", "versus"] },
   { key: "practice", to: "/practice", keywords: ["practice mode", "demo", "virtual", "arena"] },
-  { key: "slips", to: "/slips", keywords: ["betting slip", "upload", "convert", "bet slip"] },
+  { key: "slips", to: "/slips", keywords: ["betting slip", "betslip", "bet slip", "my slips"] },
+  {
+    key: "betslipBuilder",
+    to: "/betslip-builder",
+    keywords: ["betslip", "build a slip", "multi", "accumulator", "odds"],
+  },
+  {
+    key: "betslipConverter",
+    to: "/betslip-converter",
+    keywords: ["betslip", "upload", "convert", "photo", "betting slip converter"],
+  },
   { key: "community", to: "/forum", keywords: ["forum", "discuss", "chat", "community"] },
   { key: "newsroom", to: "/newsroom", keywords: ["news", "articles", "previews", "blog"] },
   { key: "rewards", to: "/rewards", keywords: ["puntpoints", "vouchers", "perks", "points"] },
@@ -327,7 +337,7 @@ export function SiteSearch() {
           event.preventDefault();
           inputRef.current?.focus();
         }}
-        className="left-0 top-0 flex h-[100dvh] max-h-[100dvh] w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-none border-0 p-0 sm:left-[50%] sm:top-[12vh] sm:h-auto sm:max-h-[76vh] sm:max-w-2xl sm:translate-x-[-50%] sm:rounded-2xl sm:border [&>button:last-child]:hidden"
+        className="left-0 top-0 flex h-[100dvh] max-h-[100dvh] w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-xl border-0 p-0 sm:left-[50%] sm:top-[12vh] sm:h-auto sm:max-h-[76vh] sm:max-w-2xl sm:translate-x-[-50%] sm:rounded-2xl sm:border [&>button:last-child]:hidden"
       >
         <DialogTitle className="sr-only">{t("search.title")}</DialogTitle>
         <DialogDescription className="sr-only">{t("search.description")}</DialogDescription>

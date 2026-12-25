@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { AuthBottomSheet } from "@/components/auth-bottom-sheet";
 import { PslHubBanner } from "@/components/competitions/psl-hub-banner";
 import { PslPreviewCard } from "@/components/competitions/psl-preview";
 import { AppShell } from "@/components/layout/app-shell";
@@ -30,6 +32,7 @@ export function PublicFixture({
 }) {
   const { t } = useTranslation("match");
   const { t: tc } = useTranslation("common");
+  const [authOpen, setAuthOpen] = useState(false);
   const done = fixture.status === "finished";
   const rows = split
     ? ([
@@ -58,7 +61,7 @@ export function PublicFixture({
             />
             <span className="break-words">{fixture.home}</span>
           </span>
-          <span className="text-center font-display text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
+          <span className="text-center font-display text-xs font-bold text-muted-foreground">
             {done && fixture.home_score !== null && fixture.away_score !== null ? (
               <span className="block text-3xl font-extrabold text-foreground tnum">
                 {fixture.home_score} – {fixture.away_score}
@@ -103,14 +106,17 @@ export function PublicFixture({
                     <span className="min-w-0 truncate font-semibold">{r.label}</span>
                     <span className="font-display font-extrabold tnum">{r.pct}%</span>
                   </div>
-                  <div className="mt-1 h-2 bg-muted" role="presentation">
-                    <div className="h-2 bg-primary" style={{ width: `${r.pct}%` }} />
+                  <div className="rounded-full mt-1 h-2 bg-muted" role="presentation">
+                    <div className="rounded-full h-2 bg-primary" style={{ width: `${r.pct}%` }} />
                   </div>
                 </li>
               ))}
             </ul>
             <p className="mt-3 text-xs text-muted-foreground">
-              {t("public.splitNote", { count: split.total })}
+              {t("crowd.from", {
+                members: t("crowd.members", { count: split.members }),
+                ai: t("crowd.ai", { count: split.ai }),
+              })}
             </p>
           </>
         ) : (
@@ -127,13 +133,13 @@ export function PublicFixture({
       )}
 
       <section className="mt-6 flex flex-wrap items-center gap-3">
-        <Link
-          to="/join"
-          search={{ mode: "create", next: `/match/${fixture.id}` }}
-          className="inline-flex h-11 items-center bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
+        <button
+          type="button"
+          onClick={() => setAuthOpen(true)}
+          className="rounded-2xl inline-flex h-11 items-center bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
         >
           {done ? t("public.ctaFinished") : t("public.cta")}
-        </Link>
+        </button>
         <Link
           to="/tables"
           search={{ league: "psl" }}
@@ -143,6 +149,11 @@ export function PublicFixture({
         </Link>
       </section>
       <p className="mt-3 text-xs text-muted-foreground">{t("public.freeNote")}</p>
+      <AuthBottomSheet
+        open={authOpen}
+        next={`/match/${fixture.id}`}
+        onClose={() => setAuthOpen(false)}
+      />
       <RgNotice className="mt-6" />
     </AppShell>
   );

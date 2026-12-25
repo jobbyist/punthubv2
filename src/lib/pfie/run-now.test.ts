@@ -3,7 +3,12 @@ import { describe, expect, it } from "vitest";
 import { activeCompetitions } from "@/lib/sports/competitions";
 
 import {
-  budgetAllowsRun, cooldownRemainingMs, fixtureIdFromOverdueKey, RUN_NOW_COOLDOWN_MIN, RUN_NOW_JOBS, runNowPath,
+  budgetAllowsRun,
+  cooldownRemainingMs,
+  fixtureIdFromOverdueKey,
+  RUN_NOW_COOLDOWN_MIN,
+  RUN_NOW_JOBS,
+  runNowPath,
 } from "./run-now";
 
 const keys = activeCompetitions("soccer").map((c) => c.key as string);

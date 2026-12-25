@@ -14,9 +14,7 @@ export function LatestFromPuntr() {
   return (
     <>
       <section className="card-surface mt-8 p-6 sm:p-8" aria-labelledby="latest-from-puntr">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-          {t("home.eyebrow")}
-        </p>
+        <p className="text-xs font-semibold text-primary">{t("home.eyebrow")}</p>
         <h2 id="latest-from-puntr" className="mt-2 text-2xl">
           {t("home.title")}
         </h2>
@@ -24,7 +22,7 @@ export function LatestFromPuntr() {
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {data.map((a) => (
             <article key={a.id} className="flex flex-col rounded-xl border border-border p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-primary">
+              <p className="text-xs font-semibold text-primary">
                 {a.pinned_at ? `${t("pinned")} · ` : ""}
                 {t(`cat.${a.category}`)}
               </p>

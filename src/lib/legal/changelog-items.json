@@ -1,5 +1,50 @@
 [
  {
+  "title": "25 December 2026: Fantasy Arena early access by group, corrections and reports (Terms and Privacy 2026-12-25-fantasy-arena-groups)",
+  "detail": "Review: (1) Puntr Pro members enter the free game early, without any advantage inside it and without it being sold as a Pro benefit; (2) correcting results with a reason shown to players; (3) Afrikaans. The owner decided on 25 Dec 2026 that a free simulated game with no prize needs no licence; that is the owner's decision, not counsel's advice.",
+  "priority": "medium"
+ },
+ {
+  "title": "24 December 2026: Fantasy Arena leagues, cup and badges (Privacy 2026-12-24-fantasy-arena-leagues)",
+  "detail": "Review: (1) a free knockout contest with no prize; (2) head to head results shown only inside a private Mini-League whose captain switched the game on; (3) Afrikaans.",
+  "priority": "medium"
+ },
+ {
+  "title": "24 December 2026: The Betslip Builder keeps your slip on your device (Privacy choices 2026-12-24-betslip)",
+  "detail": "Review: treating the browser storage puntr:betslip (the slip being built, kept on the device until kick-off) as strictly necessary, so it is not behind consent; Afrikaans.",
+  "priority": "medium"
+ },
+ {
+  "title": "24 December 2026: Fantasy Arena game, early access (Terms and Privacy 2026-12-24-fantasy-arena)",
+  "detail": "Review: (1) free-to-play simulated matches with invented clubs and players, no entry fee, stake or prize (the owner decided on 25 Dec 2026 that no licence is needed); (2) the right to change rules or reset results during testing; (3) showing display name, squad, points and place to other players; (4) keeping played rounds without a name after account deletion; (5) Afrikaans.",
+  "priority": "high"
+ },
+ {
+  "title": "24 December 2026: Fantasy Arena early access list (Privacy 2026-12-24-fantasy-early-access)",
+  "detail": "Review: legitimate interest as the basis for keeping a list of members invited to test Fantasy Arena before launch, and the wording of the new Privacy row (English and Afrikaans).",
+  "priority": "medium"
+ },
+ {
+  "title": "23 December 2026: Picks void as soon as a match is postponed (Terms 2026-12-23-void-rule)",
+  "detail": "Review: section 9 of the Terms now voids a pick as soon as a postponement, cancellation or abandonment is confirmed, even if the match is played later (before: after 72 hours). Confirm the wording and that it can apply to picks locked before 23 Dec 2026.",
+  "priority": "medium"
+ },
+ {
+  "title": "23 December 2026: Pick before you join and compact privacy bar (Privacy choices 2026-12-23-pick-first)",
+  "detail": "Review: treating the browser storage puntr:pending-picks (results tapped before sign-up, kept on the device for up to 24 hours) as strictly necessary, so it is not behind consent. The owner reported counsel's approval of the shorter privacy bar on 23 Dec 2026; the full notice stays behind What this means.",
+  "priority": "medium"
+ },
+ {
+  "title": "23 December 2026: Ambassador Festive League campaign, co-captain title, joining voucher (Terms and Privacy 2026-12-23-ambassador-festive)",
+  "detail": "Review: (1) ambassadors entering the monthly giveaway although people who work for Puntr may not; (2) recording an existing member's league join against an ambassador; (3) the emailed statements on a possible monthly commission of up to R1 000 and a commission for introducing ambassadors, while the Programme Terms are a draft; (4) Afrikaans.",
+  "priority": "high"
+ },
+ {
+  "title": "20 December 2026: PFIE multi-source Match Card model (Privacy 2026-12-20-pfie-match-model)",
+  "detail": "Review: (1) use of opt-in public 1X2 picks as aggregate Match Card consensus after fresh, separate PFIE-learning consent; (2) no member identifiers, private picks, stake data, synthetic activity or PUNT AI chat content in the model snapshot; (3) use of shared Match Write-ups, PuntPicks research and public Polymarket odds as sourced football information; (4) Afrikaans privacy and consent wording.",
+  "priority": "high"
+ },
+ {
   "title": "13 December 2026: optional live goal and full-time alerts (Privacy 2026-12-13-live-alerts)",
   "detail": "Review: (1) whether the Privacy row is enough for push of live scores, or Terms should also say alerts are not results or offers to bet; (2) retention of the consent record and alerts; (3) ESPN feed licence (unchanged open item from the live-scores entry); (4) Afrikaans in-app copy (no Afrikaans Privacy page exists).",
   "priority": "high"
@@ -552,6 +597,11 @@
  {
   "title": "19 December 2026: monthly Mini-League giveaway rules published; winner picks a R250 OTT, Takealot or Mr D voucher (Terms and Privacy 2026-12-19-giveaway-vouchers)",
   "detail": "Pages: /terms section 7 giveaway rules (#giveaway), Mini-League clauses without \"no prizes\", section 8 renamed; /privacy row \"Monthly Mini-League giveaway\"; English and Afrikaans. | Review: CPA s36 rules wording, prize description and winner notice; defaults (code within 5 working days of the pick, redraw after 30 days); naming retailers without endorsement; whether OTT should stay; whether Simple score leagues count; Privacy basis and 3-year draw records.",
+  "priority": "high"
+ },
+ {
+  "title": "24 December 2026: Puntr sets the odds on every pick; own odds only from a slip photo (Terms and Privacy 2026-12-24-puntr-odds)",
+  "detail": "Pages: /terms sections 4, 6 and 10; /privacy slip, pick record, Polymarket and slip photo wording; English and Afrikaans. | Review: whether Polymarket's terms allow its prices to set pick odds in South Africa; publishing Puntr's own odds while not a bookmaker; how long slip readings are kept; Afrikaans.",
   "priority": "high"
  }
 ]

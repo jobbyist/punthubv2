@@ -106,14 +106,48 @@
     "title": "Puntegeskiedenis",
     "kind": {
       "award": "Punte verdien",
-      "spend": "Ingeruil",
-      "refund": "Terugbetaling",
-      "adjust": "Aanpassing",
-      "reversal": "Teruggekeer"
-    }
+      "spend": "Beloning ingeruil",
+      "refund": "Beloning terugbetaal",
+      "adjust": "Deur Puntr aangepas",
+      "reversal": "Punte teruggetrek",
+      "transfer_in": "Van 'n lid ontvang",
+      "transfer_out": "Aan 'n lid gestuur",
+      "duel_stake": "Duel-inskrywing",
+      "duel_payout": "Duel gewen",
+      "duel_refund": "Duel-inskrywing teruggegee",
+      "tipster_hold": "Tipgewer-ondersteuning",
+      "tipster_earning": "Ondersteuning ontvang",
+      "tipster_refund": "Tipgewer-ondersteuning teruggegee"
+    },
+    "rule": {
+      "confirm_email": "E-pos bevestig",
+      "first_pick": "Eerste keuse",
+      "pick_locked": "Keuse gesluit",
+      "pick_settled": "Korrekte keuse",
+      "pick_upset_bonus": "Verrassingsbonus",
+      "streak_3": "3 korrek ná mekaar",
+      "streak_5": "5 korrek ná mekaar",
+      "streak_10": "10 korrek ná mekaar",
+      "referral_referred": "Deur 'n vriend se uitnodiging aangesluit",
+      "referral_referrer": "Vriend het 'n eerste keuse gemaak",
+      "referral_milestone": "Uitnodigingsmylpaal",
+      "quest": "Beginnertaak",
+      "league_active": "Aktiewe Mini-League-week",
+      "league_week_win": "Jou Mini-League-week gewen",
+      "weekly_top_1": "Weeklikse topvoorspeller: 1ste",
+      "weekly_top_2": "Weeklikse topvoorspeller: 2de",
+      "weekly_top_3": "Weeklikse topvoorspeller: 3de",
+      "weekly_top_10": "Weeklikse top 10",
+      "weekly_top_streak": "Top 10 twee weke ná mekaar"
+    },
+    "used": "Punte gebruik",
+    "more": "Wys meer",
+    "count": "{{shown}} van {{total}}",
+    "empty": "Jou punte wys hier sodra jy 'n keuse sluit.",
+    "error": "Kon nie jou puntegeskiedenis laai nie. Probeer asseblief weer."
   },
   "rules": {
-    "note": "PuntPoints het geen kontantwaarde nie, kan nie gekoop of vir geld omgeruil word nie, en verander nooit posisies of ranglysuitslae nie. Totdat tipgewer-ondersteuning onder sy gepubliseerde reëls bekendgestel word, kan PuntPoints nie tussen lede oorgedra word nie. Ons kan punte wat deur bedrog of misbruik verdien is, terugtrek. Belonings word deur ons vennote verskaf en is onderhewig aan hul voorwaardes."
+    "note": "PuntPoints het geen kontantwaarde nie, kan nie gekoop of vir geld omgeruil word nie, en verander nooit posisies of ranglysuitslae nie. Totdat tipgewer-ondersteuning onder sy gepubliseerde reëls bekendgestel word, kan PuntPoints nie tussen lede oorgedra word nie. Ons kan punte wat deur bedrog of misbruik verdien is, terugtrek. Belonings hang af van voorraad, en ons gaan elke versoek na voordat ons dit stuur."
   },
   "tipSupport": {
     "title": "Ondersteun uitstaande tipgewers",
@@ -179,5 +213,41 @@
         "body": "Deelname en korrekte keuses tel. Elke beloning volg die gepubliseerde reëls."
       }
     }
-  }
+  },
+  "page": {
+    "balance": "Jou PuntPoints",
+    "history": "Geskiedenis",
+    "tabs": {
+      "label": "Soort beloning",
+      "vouchers": "Geskenkbewyse",
+      "perks": "Puntr-voordele",
+      "matchday": "Wedstryddag"
+    },
+    "next": "Nog {{short}} en jou volgende beloning gaan oop: {{title}}.",
+    "first": "Nog {{short}} en jou eerste beloning gaan oop: {{title}}.",
+    "open_one": "{{count}} beloning is nou vir jou oop.",
+    "open_other": "{{count}} belonings is nou vir jou oop.",
+    "all": "Elke beloning is vir jou oop.",
+    "guest": "Punte vir goeie keuses. Regte belonings.",
+    "guestLead": "Verdien PuntPoints wanneer jy wedstryde voorspel, tweegevegte wen en vriende saambring. Ruil dit vir geskenkbewyse, krediete en wedstrydkaartjies. Gratis om te speel.",
+    "join": "Sluit gratis aan",
+    "credits_one": "{{count}} krediet",
+    "credits_other": "{{count}} krediete",
+    "days_one": "{{count}} dag",
+    "days_other": "{{count}} dae",
+    "values": "Kies 'n waarde",
+    "points": "{{points}} punte",
+    "toGo": "Nog {{points}}",
+    "progress": "{{percent}} persent van die pad",
+    "faster": "Kom vinniger daar",
+    "friend": "Bring 'n vriend wat 'n keuse maak",
+    "friendCta": "Nooi",
+    "call": "Voorspel 'n wedstryd reg",
+    "callCta": "Maak 'n keuse",
+    "duel": "Wen 'n tweegeveg teen 'n ander lid",
+    "duelCta": "Vind 'n tweegeveg",
+    "rules": "Elke manier om te verdien",
+    "more": "Hoe PuntPoints werk"
+  },
+  "trademarks": "Takealot, Mr D en OTT is handelsmerke van hul eienaars en word net gewys om te sê watter geskenkbewys jy kry. Hierdie maatskappye borg, onderskryf of bestuur nie Puntr se belonings nie. Elke geskenkbewys volg sy eie handelsmerk se bepalings."
 }

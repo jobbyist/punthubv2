@@ -110,7 +110,10 @@ export function PuntAiNotch({ onOpen }: { onOpen: () => void }) {
                 aria-hidden="true"
                 className="flex items-center gap-1 font-display text-[11px] font-extrabold tracking-wide [writing-mode:vertical-rl]"
               >
-                PUNT <span className="bg-primary px-0.5 py-1 text-primary-foreground">AI</span>
+                PUNT{" "}
+                <span className="rounded-full bg-primary px-0.5 py-1 text-primary-foreground">
+                  AI
+                </span>
               </span>
             </button>
             <button

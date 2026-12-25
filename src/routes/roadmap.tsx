@@ -130,9 +130,7 @@ function SportRow({ item, launch, last }: { item: RoadmapItem; launch: string; l
       <div className={`card-surface mb-6 p-4 sm:p-5 ${live ? "border-primary/40" : ""}`}>
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="text-lg">{t(`sport.${item.sport}.name`)}</h3>
-          <span
-            className={`px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${STAGE_STYLE[item.stage]}`}
-          >
+          <span className={`px-2 py-0.5 text-xs font-semibold ${STAGE_STYLE[item.stage]}`}>
             {item.stage === "launching"
               ? t("stage.launching", { date: shortDate(item.from, year) })
               : t(`stage.${item.stage}`)}
@@ -181,9 +179,7 @@ function Roadmap() {
   return (
     <div className="relative isolate mx-auto max-w-[920px] px-4 py-10 sm:px-6 sm:py-14">
       <HeroBackdrop variant="grid" />
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-        {t("eyebrow")}
-      </p>
+      <p className="text-xs font-semibold text-primary">{t("eyebrow")}</p>
       <h1 className="mt-2 text-3xl sm:text-[40px] sm:leading-[1.1]">{t("title")}</h1>
       <p className="mt-4 max-w-[680px] text-muted-foreground">
         {t("intro", { launch: formatDate(`${status.launch}T12:00:00+02:00`) })}
@@ -230,7 +226,7 @@ function Roadmap() {
             return (
               <div key={key} className="card-surface flex flex-col gap-2 p-4">
                 <div className="flex items-center gap-2">
-                  <span className="grid size-9 shrink-0 place-items-center bg-primary-soft text-primary">
+                  <span className="rounded-xl grid size-9 shrink-0 place-items-center bg-primary-soft text-primary">
                     <Icon className="size-[18px]" aria-hidden />
                   </span>
                   <h3 className="text-base">{t(`release.${key}.title`)}</h3>
@@ -251,14 +247,12 @@ function Roadmap() {
           {puntPicksLive && (
             <div className="card-surface flex flex-col gap-2 p-4">
               <div className="flex items-center gap-2">
-                <span className="grid size-9 shrink-0 place-items-center bg-primary-soft text-primary">
+                <span className="rounded-xl grid size-9 shrink-0 place-items-center bg-primary-soft text-primary">
                   <PenLine className="size-[18px]" aria-hidden />
                 </span>
                 <h3 className="text-base">{t("puntpicks.title")}</h3>
               </div>
-              <span
-                className={`w-fit px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${STAGE_STYLE.live}`}
-              >
+              <span className={`w-fit px-2 py-0.5 text-xs font-semibold ${STAGE_STYLE.live}`}>
                 {t("releaseStage.live")}
               </span>
               <p className="text-sm text-muted-foreground">{t("puntpicks.body")}</p>
@@ -266,14 +260,12 @@ function Roadmap() {
           )}
           <div className="card-surface flex flex-col gap-2 p-4">
             <div className="flex items-center gap-2">
-              <span className="grid size-9 shrink-0 place-items-center bg-primary-soft text-primary">
+              <span className="rounded-xl grid size-9 shrink-0 place-items-center bg-primary-soft text-primary">
                 <Flag className="size-[18px]" aria-hidden />
               </span>
               <h3 className="text-base">{t("builder.title")}</h3>
             </div>
-            <span
-              className={`w-fit px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${STAGE_STYLE.next}`}
-            >
+            <span className={`w-fit px-2 py-0.5 text-xs font-semibold ${STAGE_STYLE.next}`}>
               {t(builderReleased(Date.now()) ? "builder.stageLive" : "builder.stage")}
             </span>
             <p className="text-sm text-muted-foreground">{t("builder.body")}</p>
@@ -290,7 +282,7 @@ function Roadmap() {
           {ALSO.map(([key, Icon]) => {
             const content = (
               <>
-                <span className="grid size-9 shrink-0 place-items-center bg-primary-soft text-primary">
+                <span className="rounded-xl grid size-9 shrink-0 place-items-center bg-primary-soft text-primary">
                   <Icon className="size-[18px]" aria-hidden />
                 </span>
                 <div>
@@ -303,19 +295,40 @@ function Roadmap() {
               "card-surface flex gap-3 p-4 text-left transition-colors hover:border-primary/50";
             if (key === "fantasyArena")
               return (
-                <Link key={key} to="/fantasy-arena" className={className} onClick={() => trackEvent("roadmap_link_clicked", { destination: "fantasy_arena" })}>
+                <Link
+                  key={key}
+                  to="/fantasy-arena"
+                  className={className}
+                  onClick={() =>
+                    trackEvent("roadmap_link_clicked", { destination: "fantasy_arena" })
+                  }
+                >
                   {content}
                 </Link>
               );
             if (key === "npi")
               return (
-                <Link key={key} to="/no-punt-intended" className={className} onClick={() => trackEvent("roadmap_link_clicked", { destination: "no_punt_intended" })}>
+                <Link
+                  key={key}
+                  to="/no-punt-intended"
+                  className={className}
+                  onClick={() =>
+                    trackEvent("roadmap_link_clicked", { destination: "no_punt_intended" })
+                  }
+                >
                   {content}
                 </Link>
               );
             if (key === "ambassadors")
               return (
-                <Link key={key} to="/brand-ambassadors" className={className} onClick={() => trackEvent("roadmap_link_clicked", { destination: "brand_ambassadors" })}>
+                <Link
+                  key={key}
+                  to="/brand-ambassadors"
+                  className={className}
+                  onClick={() =>
+                    trackEvent("roadmap_link_clicked", { destination: "brand_ambassadors" })
+                  }
+                >
                   {content}
                 </Link>
               );

@@ -159,7 +159,11 @@
         "teams": "Spanne",
         "leagueDirectory": "Ligas",
         "npi": "Lees NO PUNT INTENDED."
-      }
+      },
+      "matchday": "Wedstryddag",
+      "pick": "Kies",
+      "me": "Ek",
+      "join": "Sluit aan"
     },
     "responsiblePlay": "Verantwoordelike spel"
   },
@@ -251,7 +255,14 @@
     "copyright": "© 2026 Gravitas Industries (Edms.) Bpk. Alle regte voorbehou. Slegs 18+.",
     "partnersLabel": "Reguleerders, betalings- en tegnologievennote",
     "partnersPending": "Logo's wat wag om opgelaai of geaktiveer te word (slegs vir admins sigbaar)",
-    "trademark": "Liga-, kompetisie- en spannaam en -logo's is handelsmerke van hul onderskeie eienaars en word op Puntr slegs gebruik om kompetisies en spanne te identifiseer. Puntr is nie verbonde aan, geborg of onderskryf deur enige daarvan nie."
+    "trademark": "Liga-, kompetisie- en spannaam en -logo's is handelsmerke van hul onderskeie eienaars en word op Puntr slegs gebruik om kompetisies en spanne te identifiseer. Puntr is nie verbonde aan, geborg of onderskryf deur enige daarvan nie.",
+    "closing": {
+      "line": "Voorspel slimmer. Bewys dit.",
+      "join": "Sluit gratis aan",
+      "pick": "Maak 'n keuse",
+      "feedback": "Sê vir ons wat om reg te maak",
+      "apps": "Die Puntr-toep is op pad na die App Store en Google Play."
+    }
   },
   "notifications": {
     "label": "Kennisgewings",
@@ -335,7 +346,7 @@
         "sub": "Probeer keuses met virtuele punte"
       },
       "slips": {
-        "title": "Weddenskapstrokies",
+        "title": "Wedstrokies",
         "sub": "Maak van 'n strokie nagevolgde voorspellings"
       },
       "community": {
@@ -401,7 +412,76 @@
       "pricing": {
         "title": "Pryse en die Jaarpas",
         "sub": "Gratis om aan te sluit, betaal-soos-jy-gaan-krediete en Puntr Pro"
+      },
+      "betslipBuilder": {
+        "title": "Betslip Builder",
+        "sub": "Bou 'n strokie en sien hoe dit optel"
+      },
+      "betslipConverter": {
+        "title": "Betslip Converter",
+        "sub": "Maak van 'n strokie opgespoorde keuses"
       }
+    }
+  },
+  "menu": {
+    "title": "Kieslys",
+    "description": "Elke bladsy op Puntr.",
+    "rg": "18+. Hulp nodig met dobbel? Bel",
+    "sportsNote": "Sokker is regstreeks. Die ander sportsoorte is op pad.",
+    "tile": {
+      "matchday": "Matchday Hub",
+      "leagues": "Mini-Ligas",
+      "leaderboards": "Ranglyste",
+      "rewards": "Belonings"
+    },
+    "group": {
+      "matches": "Wedstryde",
+      "community": "Gemeenskap",
+      "tools": "Gereedskap en speletjies",
+      "plans": "Punte en planne",
+      "puntr": "Oor Puntr",
+      "legal": "Die fynskrif"
+    },
+    "item": {
+      "matchday": "Matchday Hub",
+      "leagues": "Mini-Ligas",
+      "leaderboards": "Ranglyste",
+      "rewards": "Belonings",
+      "newsroom": "Nuuskamer",
+      "fixtures": "Wedstryde",
+      "liveScores": "Regstreekse tellings",
+      "results": "Uitslae",
+      "tables": "Puntelyste",
+      "teams": "Spanne",
+      "competitions": "Alle ligas",
+      "discussions": "Besprekings",
+      "duels": "Tweegevegte",
+      "tipsterSupport": "Tipster-ondersteuning",
+      "pools": "Bring jou poel",
+      "npi": "NO PUNT INTENDED.",
+      "puntPicks": "PuntPicks",
+      "slips": "My wedstrokies",
+      "bookmakers": "Weddenskapmakers",
+      "toolkit": "Wedgereedskap",
+      "fantasyArena": "Fantasy Arena",
+      "puntPoints": "Hoe PuntPoints werk",
+      "pricing": "Planne en krediete",
+      "referrals": "Nooi vriende",
+      "howItWorks": "Hoe Puntr werk",
+      "about": "Oor ons",
+      "brandAmbassadors": "Handelsmerkambassadeurs",
+      "roadmap": "Wat ons bou",
+      "support": "Hulp en ondersteuning",
+      "feedback": "Gee terugvoer",
+      "responsiblePlay": "Verantwoordelike spel",
+      "status": "Stelselstatus",
+      "terms": "Bepalings",
+      "privacy": "Privaatheid",
+      "cookies": "Koekies",
+      "disclosures": "Geaffilieerde bekendmaking",
+      "refunds": "Terugbetalings",
+      "betslipBuilder": "Betslip Builder",
+      "betslipConverter": "Betslip Converter"
     }
   }
 }

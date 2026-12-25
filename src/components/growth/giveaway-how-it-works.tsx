@@ -33,7 +33,7 @@ export function GiveawayHowItWorks() {
       className="card-surface mb-8 border-primary p-5 sm:p-6"
       aria-labelledby="giveaway-title"
     >
-      <p className="text-[10px] font-bold uppercase tracking-[.18em] text-primary">
+      <p className="text-xs font-bold text-primary">
         {t("festive.giveawayTag")}{" "}
         <span className="ml-1 border border-border px-1 text-muted-foreground">
           {t("festive.ad")}

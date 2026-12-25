@@ -95,4 +95,4 @@ export const featureSecondaryClass =
   "inline-flex min-h-10 items-center rounded-lg border border-border px-4 py-2.5 text-sm font-semibold transition-colors hover:border-primary/50 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 export const featureBadgeClass =
-  "rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-primary";
+  "rounded-full bg-primary/10 px-2.5 py-1 text-xs font-extrabold text-primary";

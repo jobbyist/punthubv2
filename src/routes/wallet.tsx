@@ -1,6 +1,6 @@
 import { DiscountCodeField } from "@/components/discount-code-field";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { readReturn } from "@/lib/topup";
+import { keepQuestion, keptQuestion, readReturn } from "@/lib/topup";
 import { DiscoverCta } from "@/components/growth/discover-cta";
 import { Coins, Crown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -13,8 +13,11 @@ import { AutoTopupPanel } from "@/components/auto-topup-panel";
 import { BillingHistory } from "@/components/billing-history";
 import { LaunchGate } from "@/components/launch-gate";
 import { PlanLimits } from "@/components/plan-limits";
+import { PlanPanel } from "@/components/plan-panel";
+import { PRO_CREDITS } from "@/lib/plan-catalog";
+import { openPuntAi } from "@/lib/punt-ai-events";
 import { analytics } from "@/lib/analytics";
-import { ProgressRing, Spotlight, TickNumber } from "@/components/motion/kit";
+import { Spotlight, TickNumber } from "@/components/motion/kit";
 import { RgNotice } from "@/components/rg-notice";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -84,7 +87,7 @@ function WalletBody() {
       <PaymentReturn onRefresh={refresh} />
       <div className="grid gap-4 sm:grid-cols-2">
         <Spotlight className="card-surface p-5">
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
             <span className="grid size-6 place-items-center rounded-md bg-primary-soft text-primary">
               <Crown className="size-3.5" aria-hidden />
             </span>
@@ -99,7 +102,7 @@ function WalletBody() {
           <p className="mt-3 text-xs text-muted-foreground">{t("points.note")}</p>
         </Spotlight>
         <Spotlight className="card-surface p-5">
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
             <span className="grid size-6 place-items-center rounded-md bg-primary-soft text-primary">
               <Coins className="size-3.5" aria-hidden />
             </span>
@@ -118,7 +121,7 @@ function WalletBody() {
           ) : (
             <>
               <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                <span className="bg-primary-soft px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-primary">
+                <span className="rounded-full bg-primary-soft px-2 py-0.5 text-xs font-semibold text-primary">
                   {t("credits.pendingBadge")}
                 </span>
                 {t("credits.pendingPlan", { date: formatDate(PAID_FEATURES_AT) })}
@@ -196,15 +199,28 @@ function PaymentReturn({ onRefresh }: { onRefresh: () => void }) {
   }, []);
 
   if (!state) return null;
+  const waiting = state === "cancelled" ? null : keptQuestion();
   return (
-    <p role="status" className="border border-primary/40 bg-primary-soft/50 p-4 text-sm">
+    <div role="status" className="rounded-2xl bg-mint p-4 text-sm text-mint-ink">
       {t(`return.${state}`)}
+      {waiting && (
+        <Button
+          size="lg"
+          className="mt-3 w-full"
+          onClick={() => {
+            keepQuestion(null);
+            openPuntAi(waiting.text, true, waiting.match);
+          }}
+        >
+          {t("topUp.first.ask")}
+        </Button>
+      )}
       {state === "success" && readReturn() ? (
         <a href={readReturn()!} className="ml-2 font-semibold text-primary underline">
           {t("topUp.back")}
         </a>
       ) : null}
-    </p>
+    </div>
   );
 }
 
@@ -305,7 +321,7 @@ function SendForm({ wallet: w, onSent }: { wallet: Wallet; onSent: () => void })
 }
 
 /** Credit packs. Shown as "from launch" until payments are switched on server-side. */
-/** Puntr Pro: subscribe (PayFast monthly), see renewal and fair-use usage, cancel. Hidden until payments are on. */
+/** Puntr Pro: subscribe (PayFast monthly), or see the month's credits, the renewal date and cancel. */
 function ProPanel() {
   const { t } = useTranslation("wallet");
   const [nonce, setNonce] = useState(0);
@@ -362,53 +378,57 @@ function ProPanel() {
   }
 
   const sub = p.subscription;
+  const status = sub
+    ? sub.cancelRequested
+      ? t("pro.endsOn", { date: sub.currentPeriodEnd ? formatDate(sub.currentPeriodEnd) : "-" })
+      : sub.status === "past_due"
+        ? t("pro.pastDue")
+        : t("pro.renewsOn", { date: sub.currentPeriodEnd ? formatDate(sub.currentPeriodEnd) : "-" })
+    : p.hasPro
+      ? t("pro.included")
+      : t("pro.pitch", { count: PRO_CREDITS, price: money(p.price) });
+
+  if (p.hasPro)
+    return (
+      <section aria-label={t("pro.title")} className="space-y-3">
+        <PlanPanel
+          nonce={nonce}
+          footer={
+            sub && !sub.cancelRequested ? (
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void cancel()}
+                className="flex min-h-14 w-full items-center text-left text-base font-semibold disabled:opacity-50"
+              >
+                {t("pro.cancel")}
+              </button>
+            ) : undefined
+          }
+        />
+        <p className="px-1 text-sm text-muted-foreground">
+          {status} {t("pro.adFree")} {t("pro.terms")}
+        </p>
+      </section>
+    );
+
   return (
     <section className="card-surface p-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h2 className="font-display text-lg font-bold">{t("pro.title")}</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {sub
-              ? sub.cancelRequested
-                ? t("pro.endsOn", {
-                    date: sub.currentPeriodEnd ? formatDate(sub.currentPeriodEnd) : "-",
-                  })
-                : sub.status === "past_due"
-                  ? t("pro.pastDue")
-                  : t("pro.renewsOn", {
-                      date: sub.currentPeriodEnd ? formatDate(sub.currentPeriodEnd) : "-",
-                    })
-              : p.hasPro
-                ? t("pro.included")
-                : t("pro.pitch", { price: money(p.price) })}
-          </p>
-        </div>
-        {!sub && !p.hasPro && p.available && (
-          <Button size="sm" disabled={busy} onClick={() => void subscribe()}>
+      <h2 className="font-display text-lg font-bold">{t("pro.title")}</h2>
+      <p className="mt-1 text-sm text-muted-foreground">{status}</p>
+      {!sub && p.available && (
+        <>
+          <DiscountCodeField value={code} onChange={setCode} />
+          <Button
+            size="lg"
+            className="mt-3 w-full"
+            disabled={busy}
+            onClick={() => void subscribe()}
+          >
             {t("pro.subscribe", { price: money(p.price) })}
           </Button>
-        )}
-        {sub && !sub.cancelRequested && (
-          <Button size="sm" variant="outline" disabled={busy} onClick={() => void cancel()}>
-            {t("pro.cancel")}
-          </Button>
-        )}
-      </div>
-      {!sub && !p.hasPro && p.available && <DiscountCodeField value={code} onChange={setCode} />}
-      {p.hasPro && (
-        <div className="mt-4 flex items-center gap-3">
-          <ProgressRing
-            value={p.usage.cap > 0 ? p.usage.month / p.usage.cap : 0}
-            size={48}
-            stroke={5}
-            label={t("pro.usage", { used: p.usage.month, cap: p.usage.cap })}
-          />
-          <p className="text-xs text-muted-foreground tnum">
-            {t("pro.usage", { used: p.usage.month, cap: p.usage.cap })}
-          </p>
-        </div>
+        </>
       )}
-      {p.hasPro && <p className="mt-2 text-xs font-semibold text-primary">{t("pro.adFree")}</p>}
       <p className="mt-3 text-xs text-muted-foreground">{t("pro.terms")}</p>
     </section>
   );
@@ -446,9 +466,7 @@ function BuyCredits() {
 
   return (
     <div className="mt-3 space-y-2">
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-        {t("credits.packs")}
-      </p>
+      <p className="text-xs font-semibold text-muted-foreground">{t("credits.packs")}</p>
       <ul className="space-y-2">
         {PACKS.map((p) => (
           <li key={p.name} className="flex items-center justify-between gap-3 text-sm">
