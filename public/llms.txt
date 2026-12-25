@@ -13,7 +13,7 @@ Key facts:
 ## Main pages
 - [Home](https://puntr.co.za/): what Puntr is and how to join
 - [How it works](https://puntr.co.za/how-it-works): posting picks, locking, settlement and verification
-- [Roadmap](https://puntr.co.za/roadmap): launch date and the sports rollout
+- [Roadmap](https://puntr.co.za/roadmap): what is new, what is coming and the sports rollout
 - [Pricing](https://puntr.co.za/pricing): free to join, Pay-As-You-Go credits, Puntr Pro and the Annual Pass
 - [Leaderboards](https://puntr.co.za/leaderboards): weekly and competition points rankings
 - [Newsroom](https://puntr.co.za/newsroom): Puntr news and football intelligence articles, with sources listed on AI-assisted articles
