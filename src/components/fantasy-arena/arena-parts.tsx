@@ -37,7 +37,7 @@ export function PlayerFace({ player, club }: { player: ArenaPlayer; club: ArenaC
         height={270}
         loading="lazy"
         decoding="async"
-        className="size-full origin-bottom scale-[1.16] object-cover object-bottom"
+        className="size-full object-cover object-bottom"
       />
     );
   const main = club?.color ?? "#1a271f";

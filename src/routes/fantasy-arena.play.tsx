@@ -15,6 +15,7 @@ import { ArenaLanding } from "@/components/fantasy-arena/arena-landing";
 import { ArenaLoading } from "@/components/fantasy-arena/arena-parts";
 import {
   ArenaSports,
+  OpenContests,
   readSport,
   SportSwitch,
   sportSearch,
@@ -53,7 +54,7 @@ const TABS = [
 /** Everything inside the Arena. Anyone without access gets the landing page here too, and the database refuses them. */
 function ArenaFrame() {
   const { t } = useTranslation("fantasy-arena");
-  const { access, paused, sports } = useArenaStatus();
+  const { access, paused, sports, everyone, contests } = useArenaStatus();
   const sport = useArenaSport();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const tabs = useRef<HTMLUListElement>(null);
@@ -75,9 +76,11 @@ function ArenaFrame() {
           <Link to="/fantasy-arena/play" className="rounded-xl">
             <FeatureLogo Icon={Trophy} lead="Fantasy " accent="Arena" onInk />
           </Link>
-          <span className="rounded-full border border-input px-3 py-1 text-xs font-semibold text-muted-foreground">
-            {t("early")}
-          </span>
+          {access === "open" && !everyone && (
+            <span className="rounded-full border border-input px-3 py-1 text-xs font-semibold text-muted-foreground">
+              {t("early")}
+            </span>
+          )}
         </header>
         <ArenaSports.Provider value={sports}>
           <SportSwitch sport={sport} />
@@ -113,7 +116,9 @@ function ArenaFrame() {
           <ArenaLoading />
         ) : (
           <ArenaSports.Provider value={sports}>
-            <Outlet />
+            <OpenContests.Provider value={contests}>
+              <Outlet />
+            </OpenContests.Provider>
           </ArenaSports.Provider>
         )}
         <footer className="space-y-2 pt-4 text-center">

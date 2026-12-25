@@ -1,10 +1,10 @@
-import { DmSettingsPanel } from "@/components/messages/dm-settings-panel";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { AccountPage, RequireMember } from "@/components/account-gate";
+import { DmSettingsPanel } from "@/components/messages/dm-settings-panel";
 import { useSession } from "@/components/session";
 import {
   AlertDialog,

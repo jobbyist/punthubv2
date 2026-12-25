@@ -48,7 +48,7 @@
     },
     "fantasyArena": {
       "title": "Fantasy Arena",
-      "body": "Bou ’n vyf-teen-vyf-sokkerspan uit ses versinde Suid-Afrikaanse klubs. Elke dag om 19:00 ’n nuwe rondte, gratis om te speel."
+      "body": "Bou jou vyf uit versinde Suid-Afrikaanse klubs in {{sports}}. Elke dag ’n nuwe rondte, gratis om te speel."
     }
   },
   "coming": {
@@ -86,6 +86,10 @@
       "when": "Maart 2027",
       "title": "The Good Sport-podsending",
       "body": "Episode een van ons nuwe sportpodsending."
+    },
+    "fantasyArena": {
+      "title": "Fantasy Arena",
+      "body": "Bou jou vyf uit versinde Suid-Afrikaanse klubs in sokker, rugby en basketbal. Gratis om te speel."
     }
   },
   "later": {
@@ -100,6 +104,16 @@
     "referrals": {
       "title": "Verwys en verdien herhalende kommissie",
       "body": "Verdien 10–30% herhalende kommissie op kwalifiserende Puntr Pro-intekeninkomste uit suksesvolle verwysings, volgens die program se goedgekeurde vlak- en betalingsvoorwaardes. Kommissie is nie gebaseer op boekmakerdeposito’s, insette, verliese of winste nie."
+    },
+    "fantasyArena": {
+      "title": "Fantasy Arena",
+      "body": "Bou jou vyf uit versinde Suid-Afrikaanse klubs. Gratis om te speel. Vra ons om jou te laat weet wanneer dit oopmaak."
     }
+  },
+  "arena": {
+    "soccer": "sokker",
+    "rugby": "rugby",
+    "basketball": "basketbal",
+    "and": "{{list}} en {{last}}"
   }
 }

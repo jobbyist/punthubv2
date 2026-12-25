@@ -7,9 +7,11 @@ import {
   LATER_UPDATES,
   LIVE_UPDATES,
   comingUpdates,
+  laterUpdates,
   liveUpdates,
   onNow,
 } from "./puntr-updates";
+import { ARENA_SPORTS, type ArenaSport } from "./fantasy-rules";
 import { flattenStrings } from "./translations";
 
 const root = join(import.meta.dirname, "..");
@@ -51,10 +53,11 @@ describe("Puntr updates", () => {
   });
 
   it("drops each dated item once it is over", () => {
-    const keys = (iso: string) => comingUpdates(at(iso)).map((u) => u.key);
+    const keys = (iso: string) => comingUpdates(at(iso), []).map((u) => u.key);
     expect(keys("2026-12-25T23:00:00+02:00")).toEqual([
       "festiveLeague",
       "doubleBonus",
+      "fantasyArena",
       "npiVol3",
       "annualPass",
       "giveaway",
@@ -69,7 +72,7 @@ describe("Puntr updates", () => {
   });
 
   it("moves Simple score from coming to live at its release time", () => {
-    const live = (iso: string) => liveUpdates(at(iso)).map((u) => u.key);
+    const live = (iso: string) => liveUpdates(at(iso), []).map((u) => u.key);
     expect(live("2027-01-08T06:59:00+02:00")).not.toContain("simpleScore");
     expect(live("2027-01-08T07:00:00+02:00")[0]).toBe("simpleScore");
   });
@@ -81,14 +84,34 @@ describe("Puntr updates", () => {
     expect(onNow(festive, at("2027-01-08T00:00:00+02:00"))).toBe(false);
   });
 
-  it("lists Fantasy Arena as live and football only", () => {
-    expect(LIVE_UPDATES.map((u) => u.key as string)).toContain("fantasyArena");
-    expect(LATER_UPDATES.map((u) => u.key as string)).not.toContain("fantasyArena");
+  it("puts Fantasy Arena in exactly one list, by the Arena's own switches", () => {
+    const where = (iso: string, open: readonly ArenaSport[]) => {
+      const now = at(iso);
+      return [
+        liveUpdates(now, open).some((u) => u.key === "fantasyArena") && "live",
+        comingUpdates(now, open).some((u) => u.key === "fantasyArena") && "coming",
+        laterUpdates(now, open).some((u) => u.key === "fantasyArena") && "later",
+      ].filter(Boolean);
+    };
+    // Closed: dated until the opening day is over, then undated.
+    expect(where("2026-12-26T09:00:00+02:00", [])).toEqual(["coming"]);
+    expect(where("2026-12-28T12:05:00+02:00", [])).toEqual(["coming"]);
+    expect(where("2026-12-29T00:00:00+02:00", [])).toEqual(["later"]);
+    // Open: live at once, even if the owner opens it before the planned time.
+    expect(where("2026-12-28T11:00:00+02:00", ["soccer"])).toEqual(["live"]);
+    expect(where("2027-02-01T09:00:00+02:00", ["soccer", "rugby"])).toEqual(["live"]);
+    expect(liveUpdates(at("2026-12-28T12:00:00+02:00"), ["soccer"])[0]?.key).toBe("fantasyArena");
+  });
+
+  it("names only the Arena sports that are open", () => {
     for (const code of ["en-ZA", "af"]) {
       const copy = load(code, "updates");
-      const text = `${copy["live.fantasyArena.title"]} ${copy["live.fantasyArena.body"]}`;
-      expect(text).toMatch(/football|sokker/i);
-      expect(text).not.toMatch(/rugby|basket|early access|tester/i);
+      const how = load(code, "howitworks")["toolkit.items.fantasyArena.body"];
+      for (const text of [copy["live.fantasyArena.body"], how]) {
+        expect(text).toContain("{{sports}}");
+        expect(text).not.toMatch(/football|sokker|rugby|basket/i);
+      }
+      for (const sport of ARENA_SPORTS) expect(copy[`arena.${sport}`]).toBeTruthy();
     }
   });
 });

@@ -10,6 +10,7 @@ import {
   DM_REPORT_REASONS,
   canSendDm,
   charsLeft,
+  chatTime,
   dmErrorCode,
   dropDeleted,
   mergeNewest,
@@ -41,9 +42,7 @@ describe("direct message copy", () => {
         expect(copy[`error.${c}`], `error.${c}`).toBeTruthy();
       for (const r of DM_REPORT_REASONS) expect(copy[`report.reasons.${r}`], r).toBeTruthy();
       for (const s of NOT_OK) expect(copy[`thread.readOnly.${s}`], s).toBeTruthy();
-      expect(
-        copy["account.home.messagesLink"] ?? load(code, "account")["home.messagesLink"],
-      ).toBeTruthy();
+      expect(load(code, "account")["me.links.messages.title"]).toBeTruthy();
     });
   }
 
@@ -69,6 +68,9 @@ describe("dmErrorCode", () => {
 });
 
 describe("helpers", () => {
+  it("shows chat times in South African time, without the zone", () => {
+    expect(chatTime("2026-12-25T17:21:00Z")).toBe("19:21");
+  });
   it("allows sending only when the status is ok", () => {
     expect(canSendDm("ok")).toBe(true);
     for (const s of NOT_OK) expect(canSendDm(s)).toBe(false);

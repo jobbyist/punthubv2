@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Em } from "@/components/em";
 import { RgNotice } from "@/components/rg-notice";
 import { headT } from "@/lib/i18n/head";
+import { useArenaSportNames } from "@/components/updates/arena-sport-names";
+import { openArenaSports } from "@/lib/fantasy-access";
 import {
   GUIDE_GROUPS,
   GUIDE_SLUG,
@@ -17,6 +19,7 @@ import {
 } from "@/lib/puntr-guide";
 
 export const Route = createFileRoute("/how-it-works")({
+  loader: () => openArenaSports(),
   head: ({ match }) => {
     const t = headT(match.context.locale, "howitworks");
     return {
@@ -39,6 +42,8 @@ const RULES = ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"] as const;
 function HowItWorks() {
   const navigate = useNavigate();
   const { t } = useTranslation("howitworks");
+  const arena = Route.useLoaderData();
+  const sports = useArenaSportNames(arena);
   const { t: tc } = useTranslation("common");
 
   return (
@@ -109,7 +114,9 @@ function HowItWorks() {
           <div key={group} className="mt-7">
             <h3 className="text-lg">{t(`toolkit.group.${group}`)}</h3>
             <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-              {GUIDE_TOOLKIT.filter((item) => item.group === group).map((item) => (
+              {GUIDE_TOOLKIT.filter(
+                (item) => item.group === group && (item.key !== "fantasyArena" || arena.length > 0),
+              ).map((item) => (
                 <li key={item.key}>
                   <Link
                     to={item.to as never}
@@ -120,7 +127,7 @@ function HowItWorks() {
                         {t(`toolkit.items.${item.key}.title`)}
                       </span>
                       <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
-                        {t(`toolkit.items.${item.key}.body`)}
+                        {t(`toolkit.items.${item.key}.body`, { sports })}
                       </span>
                     </span>
                     <ArrowRight

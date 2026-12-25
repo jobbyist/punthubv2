@@ -8,8 +8,11 @@
  * - Copy lives in the `updates` namespace: `live.<key>`, `coming.<key>` and `later.<key>`, in en-ZA and af.
  * - Items come and go by their own dates, so nothing stays listed as "coming" after it has happened. A date only
  *   moves an item when the product really switches on that date; anything else is left out until it is live.
+ * - Fantasy Arena follows its own switches in Admin, not a date: see `arenaStage`.
  * - Never list a feature the owner has not cleared for public mention, and never give a date that is not confirmed.
  */
+import { ARENA_OPENS_AT, beforeOpening } from "@/lib/arena-showcase";
+import type { ArenaSport } from "@/lib/fantasy-rules";
 import { ANNUAL_PASS_CLOSES_AT } from "@/lib/phase";
 import { PSL_HUB_PATH } from "@/lib/competitions/directory";
 import { SCORE_MODE_RELEASE_AT } from "@/lib/score-mode";
@@ -24,10 +27,8 @@ export interface LiveUpdate {
 /** Features members can use today. */
 export const LIVE_UPDATES = [
   { key: "simpleScore", to: "/leagues", since: SCORE_MODE_RELEASE_AT },
-  // The release that carries this entry is what puts it on the pages. `since` is in the past on purpose and only
-  // sets its place in the list, so merge it with the release that opens the Arena to every member, not before.
-  // Football only: add another sport to the copy once it is open to members.
-  { key: "fantasyArena", to: "/fantasy-arena", since: "2026-12-25T23:00:00+02:00" },
+  // Shown only while the Arena is open to every member. `since` just sets its place in the list.
+  { key: "fantasyArena", to: "/fantasy-arena", since: ARENA_OPENS_AT },
   { key: "messages", to: "/messages", since: "2026-12-25T20:00:00+02:00" },
   { key: "duelPreview", to: "/duels", since: "2026-12-25T19:00:00+02:00" },
   { key: "oddsFilledIn", to: "/fixtures", since: "2026-12-24T12:00:00+02:00" },
@@ -72,6 +73,13 @@ export const COMING_UPDATES = [
     when: "lastDay",
     from: "2026-12-26T00:00:00+02:00",
     until: "2027-01-03T23:59:59+02:00",
+  },
+  {
+    key: "fantasyArena",
+    to: "/fantasy-arena",
+    when: "on",
+    from: ARENA_OPENS_AT,
+    until: "2026-12-29T00:00:00+02:00",
   },
   {
     key: "npiVol3",
@@ -119,6 +127,7 @@ export const COMING_UPDATES = [
 
 /** On the way, with no date promised. */
 export const LATER_UPDATES = [
+  { key: "fantasyArena", to: "/fantasy-arena" },
   { key: "apps", to: null },
   { key: "languages", to: null },
   { key: "referrals", to: "/referrals" },
@@ -127,18 +136,41 @@ export const LATER_UPDATES = [
 export type LiveKey = (typeof LIVE_UPDATES)[number]["key"];
 export type ComingKey = (typeof COMING_UPDATES)[number]["key"];
 
+/**
+ * The one list Fantasy Arena belongs in: "live" while members can play at least one sport (`open`, from
+ * `openArenaSports()`), "coming" until the opening day is over, and "later" if that day passes with it still closed.
+ */
+export function arenaStage(now: number, open: readonly ArenaSport[]): "live" | "coming" | "later" {
+  if (open.length > 0) return "live";
+  return beforeOpening(now) ? "coming" : "later";
+}
+
 /** Live today, newest first. */
-export function liveUpdates(now: number): (typeof LIVE_UPDATES)[number][] {
-  return LIVE_UPDATES.filter((u) => Date.parse(u.since) <= now).sort(
-    (a, b) => Date.parse(b.since) - Date.parse(a.since),
-  );
+export function liveUpdates(
+  now: number,
+  open: readonly ArenaSport[],
+): (typeof LIVE_UPDATES)[number][] {
+  return LIVE_UPDATES.filter((u) =>
+    u.key === "fantasyArena" ? arenaStage(now, open) === "live" : Date.parse(u.since) <= now,
+  ).sort((a, b) => Date.parse(b.since) - Date.parse(a.since));
 }
 
 /** Still to come (or running now), soonest first. */
-export function comingUpdates(now: number): (typeof COMING_UPDATES)[number][] {
-  return COMING_UPDATES.filter((u) => now < Date.parse(u.until)).sort(
-    (a, b) => Date.parse(a.from) - Date.parse(b.from),
-  );
+export function comingUpdates(
+  now: number,
+  open: readonly ArenaSport[],
+): (typeof COMING_UPDATES)[number][] {
+  return COMING_UPDATES.filter((u) =>
+    u.key === "fantasyArena" ? arenaStage(now, open) === "coming" : now < Date.parse(u.until),
+  ).sort((a, b) => Date.parse(a.from) - Date.parse(b.from));
+}
+
+/** No date promised. */
+export function laterUpdates(
+  now: number,
+  open: readonly ArenaSport[],
+): (typeof LATER_UPDATES)[number][] {
+  return LATER_UPDATES.filter((u) => u.key !== "fantasyArena" || arenaStage(now, open) === "later");
 }
 
 /** True while a range is running. */

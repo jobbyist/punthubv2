@@ -4,8 +4,8 @@
  * en-ZA and af (checked by puntr-guide.test.ts). Add a feature here when it goes live, and only then.
  */
 export const GUIDE_SLUG = "guide-to-puntr";
-export const GUIDE_VIDEO_URL = "/newsroom/puntr-guide-explainer.mp4";
-export const GUIDE_VIDEO_POSTER = "/newsroom/puntr-guide-explainer-poster.jpg";
+export const GUIDE_VIDEO_URL = "/newsroom/puntr-guide-tour.mp4";
+export const GUIDE_VIDEO_POSTER = "/newsroom/puntr-guide-tour-poster.jpg";
 
 /** Section headings for the toolkit on How it works, in page order (copy: `howitworks.toolkit.group.<key>`). */
 export const GUIDE_GROUPS = ["make", "research", "play", "more"] as const;
@@ -23,6 +23,7 @@ export const GUIDE_TOOLKIT = [
   { key: "pools", to: "/pools", group: "play" },
   { key: "duels", to: "/duels", group: "play" },
   { key: "messages", to: "/messages", group: "play" },
+  // Shown only while members can play at least one Arena sport (see how-it-works.tsx).
   { key: "fantasyArena", to: "/fantasy-arena", group: "play" },
   { key: "tipster", to: "/tipster-support", group: "play" },
   { key: "puntPoints", to: "/rewards", group: "more" },
