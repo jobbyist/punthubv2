@@ -1370,6 +1370,8 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] Owner said "Yes, fix it" on 25 Dec 2026 at 23:45 SAST: the same guard for Club Brugge, which could be read as Cercle Brugge (the cause of the Belgian correction of 24 December).
 - [x] Owner said "Yes, correct them" on 25 Dec 2026 at 23:52 SAST: eight matches stored under the wrong club. Seven were Inter's, listed as Milan's (Atalanta, Genoa, Frosinone, Torino and Lecce, all played; Sassuolo on 3 January and Lazio on 6 January), and one was Union v Club Brugge (20 December), listed as Cercle Brugge. Names only: no score, pick or duel changed.
 - [x] The same guard for the other names that could be confused: Al Ahly and Al Ahli Tripoli, Al Riyadh and the other Riyadh clubs, Marseille and Marseille Endoume, Rouen and Quevilly-Rouen, Guinea, Sudan and Congo. All spellings of Union Saint-Gilloise now count as one club, so both listings of Standard Liege v Union (26 December) settle; both stay because they hold AI picks.
+- [x] Owner said "Move it" on 26 Dec 2026 at 00:08 SAST: Abha v Al Riyadh (0-0) was stored under an early schedule's date, 26 November; it was played on 10 December, 14:30 SAST. Date corrected, score unchanged.
+- [x] Owner said "Yes, remove the copy" on 26 Dec 2026 at 00:10 SAST: CR Belouizdad v AC Douane (27 November) was a second copy of CR Belouizdad v AS Douanes (1 December, 6-0). No picks or duels; copied to `fixtures_removed_archive`, then removed. The two spellings now count as one club.
 
 ## 25 December 2026: Festive League announcement (Platform Updates "Festive League announcement: article, email and new pictures")
 
