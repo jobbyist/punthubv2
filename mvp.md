@@ -86,7 +86,8 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [x] 25 Dec (owner decisions): early access for all Founding Members, brand ambassadors and Puntr Pro members, each with a switch; one daily round stays; no licence needed; PR #827 closed.
 - [x] 25 Dec: admin controls in Admin > Fantasy Arena: pause and start football, check and correct results with a reason players see, answer reports, test sprint and cup, rules. Migration `20261225200000_fantasy_arena_admin_controls.sql`.
 - [x] 25 Dec: portraits for all 66 players (60 new, drawn in the style of the owner's six).
-- [ ] Rugby and basketball: designs with the owner for approval. Nothing is built until he approves.
+- [x] 25 Dec: rugby and basketball designs approved by the owner.
+- [ ] Rugby and basketball built: 12 clubs, 108 players, an engine, daily round, sprints, season table and switch for each sport (`20261225230000_fantasy_arena_rugby_basketball.sql`). Both ship switched off. Mini-Leagues and the cup stay football only. Still to do: apply the migration, 96 portraits (players without one wear their club shirt), an admin test round per sport, then the owner decides when each sport opens.
 - [ ] Opens to everyone only after 250 weekly active predictors (owner, 23 Dec 2026). No announcement until then.
 
 ### 23 December 2026: Product redesign, designs waiting for approval (Platform Updates "Designs for approval" tasks)
