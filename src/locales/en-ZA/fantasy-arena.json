@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Fantasy Arena: build your five | Puntr",
-    "description": "Football, rugby and basketball in Fantasy Arena: made-up South African clubs, a five you build yourself, and a round every day. Free to play. 18+ only.",
+    "description": "Build a five from made-up South African clubs in football, rugby and basketball, play Story Mode and Face-Off, and earn rare cards. Free to play. 18+ only.",
     "play": "Play Fantasy Arena | Puntr"
   },
   "invented": "All clubs and players are invented. Free to play.",
@@ -53,7 +53,57 @@
       "daily": "Daily at {{time}}"
     },
     "opens": "Opens on Monday 28 December. Free to play, 18+ only.",
-    "triple": "Play a round in all three sports and the Triple Threat badge is yours."
+    "triple": "Play a round in all three sports and the Triple Threat badge is yours.",
+    "stage": {
+      "live": "Open now",
+      "dated": "Opens Monday 28 December",
+      "soon": "Coming soon"
+    },
+    "story": {
+      "name": "Story Mode",
+      "title": "Step into Story Mode",
+      "body": "You are the coach. Six players, five shirts, and somebody is giving away your team sheet. Decide who sits out, pick your captain and make the calls when the match is tight.",
+      "free": {
+        "title": "Play free",
+        "body": "The whole episode, with still pictures and words to read."
+      },
+      "full": {
+        "title": "Full version, {{price}} credits",
+        "body": "A full voice cast and a comic to keep. You pay once."
+      },
+      "note": "Episode 1, Six for five. About 7 minutes, and it saves as you go.",
+      "alt": "Comic cover: Tunnel Vision, episode 1, Six for five, with three of the players",
+      "open": "Play Story Mode"
+    },
+    "faceoff": {
+      "name": "Face-Off",
+      "title": "Face-Off: head to head",
+      "body": "Two coaches, six moments. You attack in three and defend in three. You both choose in secret, then both calls show. There's no luck in it.",
+      "practice": {
+        "title": "Practise free",
+        "body": "Learn the calls against our practice squad, as often as you like."
+      },
+      "mate": {
+        "title": "Challenge a mate",
+        "body": "By username or with a link. You get {{free}} free entries, then it's {{price}} credit a match."
+      },
+      "note": "An entry pays for playing the match and isn't a stake. Nothing you earn or buy changes a Face-Off, and cards don't count.",
+      "open": "Play Face-Off"
+    },
+    "cards": {
+      "name": "Rare cards",
+      "title": "Play well, earn rare cards",
+      "body": "{{count}} rare cards, one star from each club. Score points in daily rounds and use them to unlock a card from that sport.",
+      "points": {
+        "soccer": "football points a card",
+        "rugby": "rugby points a card",
+        "basketball": "basketball points a card"
+      },
+      "boost": "Hold a card and that player scores {{boost}}% more for you in daily rounds. One card counts in each five.",
+      "note": "Your cards float in 3D in the Arena, your wallet and your profile. They have no cash value. Buying and selling is coming soon.",
+      "alt": "Three rare cards in clear holders: Radebe for football, Molehe for rugby and Motaung for basketball",
+      "open": "See the cards"
+    }
   },
   "early": "Early access",
   "feedback": "Tell us what you think",

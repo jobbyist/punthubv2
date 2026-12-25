@@ -49,6 +49,18 @@
     "fantasyArena": {
       "title": "Fantasy Arena",
       "body": "Build your five from made-up South African clubs in {{sports}}. A new round every day, free to play."
+    },
+    "arenaStory": {
+      "title": "Story Mode",
+      "body": "Coach a side through a story in Fantasy Arena. Your choices change the match. Episode 1 is free to play, with a full version for credits."
+    },
+    "arenaFaceoff": {
+      "title": "Face-Off",
+      "body": "Six moments against another coach in Fantasy Arena. You both choose in secret, and there's no luck in it. Practise free."
+    },
+    "arenaCards": {
+      "title": "Rare cards",
+      "body": "Use points from Fantasy Arena rounds to unlock rare 3D cards. A card gives that player 5% more points in your daily rounds."
     }
   },
   "coming": {
@@ -89,7 +101,7 @@
     },
     "fantasyArena": {
       "title": "Fantasy Arena",
-      "body": "Build your five from made-up South African clubs in football, rugby and basketball. Free to play."
+      "body": "Build your five from made-up South African clubs in football, rugby and basketball. Story Mode, Face-Off and rare cards open the same day. Free to play."
     }
   },
   "later": {
@@ -108,6 +120,18 @@
     "fantasyArena": {
       "title": "Fantasy Arena",
       "body": "Build your five from made-up South African clubs. Free to play. Ask us to tell you when it opens."
+    },
+    "arenaStory": {
+      "title": "Story Mode",
+      "body": "Coach a side through a story in Fantasy Arena. Your choices change the match. Episode 1 is free to play, with a full version for credits."
+    },
+    "arenaFaceoff": {
+      "title": "Face-Off",
+      "body": "Six moments against another coach in Fantasy Arena. You both choose in secret, and there's no luck in it. Practise free."
+    },
+    "arenaCards": {
+      "title": "Rare cards",
+      "body": "Use points from Fantasy Arena rounds to unlock rare 3D cards. A card gives that player 5% more points in your daily rounds."
     }
   },
   "arena": {

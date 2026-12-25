@@ -15971,6 +15971,8 @@ export type Database = {
       fantasy_my_access: { Args: Record<PropertyKey, never>; Returns: Json }
       fantasy_my_badges: { Args: Record<PropertyKey, never>; Returns: Json }
       fantasy_my_leagues: { Args: Record<PropertyKey, never>; Returns: Json }
+      fantasy_open_extras: { Args: Record<PropertyKey, never>; Returns: string[] }
+      fantasy_open_sports: { Args: Record<PropertyKey, never>; Returns: string[] }
       fantasy_report_round: {
         Args: { p_message: string; p_round: string }
         Returns: undefined
