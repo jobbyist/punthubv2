@@ -543,7 +543,22 @@
         "name": "Nerve",
         "body": "Stays calm when the crowd turns"
       }
-    }
+    },
+    "comic": {
+      "title": "Your comic book",
+      "read": "Read your comic book",
+      "page": "Page {{n}} of {{total}}",
+      "previous": "Previous page",
+      "next": "Next page",
+      "save": "Save as PDF",
+      "keep": "It is yours to keep and print. Your own score and team sheet are in it. For adults, 18+.",
+      "footer": "{{title}}, episode {{number}}",
+      "legal": "18+ | Play responsibly | {{phone}}",
+      "lockedTitle": "Your comic is not ready yet",
+      "lockedBody": "Finish the full episode and the comic book is yours, with your own score in it."
+    },
+    "recapLeftOut": "I left out {{name}}. Who would you drop?",
+    "shareWait": "Making your picture"
   },
   "faceoff": {
     "title": "Face-Off",
@@ -757,5 +772,6 @@
       "my_turn": "My turn",
       "respect": "Respect"
     }
-  }
+  },
+  "inventedPilot": "All clubs, players and stories are invented."
 }

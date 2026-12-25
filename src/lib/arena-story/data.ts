@@ -25,6 +25,8 @@ export interface StoryEpisodeCard {
   full: boolean;
   finished: boolean;
   run: string | null;
+  /** The finished full run whose comic book this is. */
+  comic: string | null;
 }
 export interface StoryHome {
   season: {

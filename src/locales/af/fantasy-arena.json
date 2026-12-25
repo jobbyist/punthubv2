@@ -543,7 +543,22 @@
         "name": "Senuwees",
         "body": "Bly kalm wanneer die skare draai"
       }
-    }
+    },
+    "comic": {
+      "title": "Jou strokiesprent",
+      "read": "Lees jou strokiesprent",
+      "page": "Bladsy {{n}} van {{total}}",
+      "previous": "Vorige bladsy",
+      "next": "Volgende bladsy",
+      "save": "Stoor as PDF",
+      "keep": "Dit is joune om te hou en te druk. Jou eie telling en spanblad is daarin. Vir volwassenes, 18+.",
+      "footer": "{{title}}, episode {{number}}",
+      "legal": "18+ | Speel verantwoordelik | {{phone}}",
+      "lockedTitle": "Jou strokiesprent is nog nie gereed nie",
+      "lockedBody": "Maak die volle episode klaar en die strokiesprent is joune, met jou eie telling daarin."
+    },
+    "recapLeftOut": "Ek het {{name}} uitgelaat. Wie sou jy los?",
+    "shareWait": "Maak jou prent"
   },
   "faceoff": {
     "title": "Face-Off",
@@ -757,5 +772,6 @@
       "my_turn": "My beurt",
       "respect": "Respek"
     }
-  }
+  },
+  "inventedPilot": "Alle klubs, spelers en stories is uitgedink."
 }

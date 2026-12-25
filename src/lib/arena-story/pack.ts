@@ -127,6 +127,32 @@ export interface EndScene extends SceneBase {
 
 export type StoryScene = PanelsScene | TalkScene | SheetScene | MatchScene | AfterScene | EndScene;
 
+/** A comic page is 794 x 1123 (A4). Every place and size is in those units. */
+export interface ComicPanel {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  set?: StorySet;
+  bg?: string;
+  /** Pictures inside the panel: left, top and width, from the panel's own corner. */
+  art?: { key: string; x: number; y: number; w: number }[];
+  caption?: { text: string; at: "top" | "bottom" };
+  bubble?: { text: string; x: number; y: number; w: number };
+  shout?: { text: string; x: number; y: number; size: number; color: string; tilt?: number };
+  /** The member's own score, or their own five on a sheet of paper. */
+  own?: { kind: "score" | "sheet"; x: number; y: number; title: string };
+  when?: When;
+}
+export interface Comic {
+  cover: {
+    title: [string, string];
+    line: string;
+    art: { key: string; x: number; y: number; w: number }[];
+  };
+  pages: ComicPanel[][];
+}
+
 export const ARENA_STATS = ["pace", "finishing", "passing", "nerve"] as const;
 export type ArenaStat = (typeof ARENA_STATS)[number];
 
@@ -144,6 +170,8 @@ export interface StoryPack {
   media: Record<string, { path: string; full?: true }>;
   award: { points: number; stamps: string[]; tiles: string[]; players: string[] };
   scenes: Record<string, StoryScene>;
+  /** Drawn on the member's own device from the full version's pictures. */
+  comic?: Comic;
 }
 
 const linesOf = (s: StoryScene): StoryLine[] => {
@@ -247,6 +275,20 @@ export function checkPack(pack: StoryPack): string[] {
     for (const l of linesOf(s))
       for (const k of Object.keys(l.when ?? {}))
         bad(k === "@result" || choices.has(k), `when: no choice "${k}"`);
+  if (pack.comic) {
+    for (const a of pack.comic.cover.art) media(a.key, "comic cover");
+    pack.comic.pages.forEach((page, i) => {
+      for (const p of page) {
+        for (const a of p.art ?? []) media(a.key, `comic page ${i + 2}`);
+        for (const k of Object.keys(p.when ?? {}))
+          bad(k === "@result" || choices.has(k), `comic page ${i + 2}: no choice "${k}"`);
+        bad(
+          p.x >= 0 && p.y >= 0 && p.x + p.w <= 794 && p.y + p.h <= 1075,
+          `comic page ${i + 2}: a panel runs off the page or over its last line`,
+        );
+      }
+    });
+  }
   bad(
     Object.values(scenes).filter((s) => s.kind === "after").length === 1,
     "one scene after the match",

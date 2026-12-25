@@ -111,7 +111,9 @@ function ArenaFrame() {
           >
             {t("feedback")}
           </Link>
-          <p className="text-xs text-muted-foreground">{t("invented")}</p>
+          <p className="text-xs text-muted-foreground">
+            {t(pilot.story || pilot.faceoff ? "inventedPilot" : "invented")}
+          </p>
           <RgNotice variant="compact" />
         </footer>
       </div>

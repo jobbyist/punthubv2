@@ -41,6 +41,7 @@ function SeasonPage() {
   const now =
     home.episodes.find((e) => e.run) ?? home.episodes.find((e) => !e.finished) ?? home.episodes[0]!;
   const tiles = new Set(home.unlocks.filter((u) => u.kind === "tile").map((u) => u.key));
+  const comics = home.episodes.filter((e) => e.comic);
   const [lead, ...rest] = season.title.split(" ");
   return (
     <div className="mx-auto max-w-[520px] space-y-6 lg:max-w-none">
@@ -182,6 +183,22 @@ function SeasonPage() {
             </span>
             <ChevronRight className="size-5" aria-hidden />
           </Link>
+          {comics.map((e) => (
+            <Link
+              key={e.id}
+              to="/fantasy-arena/play/story/comic/$runId"
+              params={{ runId: e.comic! }}
+              className="flex items-center justify-between gap-3 rounded-[20px] bg-card p-4 transition-colors hover:bg-muted"
+            >
+              <span>
+                <span className="block text-[17px] font-bold">{t("story.comic.title")}</span>
+                <span className="block text-sm text-muted-foreground">
+                  {t("story.comic.footer", { title: e.title, number: e.number })}
+                </span>
+              </span>
+              <ChevronRight className="size-5" aria-hidden />
+            </Link>
+          ))}
         </div>
       </div>
     </div>

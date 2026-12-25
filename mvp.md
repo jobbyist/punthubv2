@@ -60,7 +60,9 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [x] Radebe wears 14 (migration `20261225221000_radebe_shirt_14.sql`), so two players no longer share 10.
 - [x] Story Mode screens: season page, free or full choice, the episode player (opening, dressing room, team sheet, match, tunnel, last scene), squad and stat raises, on-a-break page. They show only while the switch is on. The player draws its own scenes, so it works before any artwork is loaded. Every episode goes through a checker (`src/lib/arena-story/pack.ts`) before it is loaded.
 - [x] Face-Off screens: challenge a Mini-League mate, anyone by username or by link, or practise free; six moments with both calls shown together; result, rivalry and rematch; Tunnel Talk with ready-made lines only. The cost of an entry is on the button before it is taken, and it is shown when it comes back.
-- [ ] Comic, Admin switch. Not built yet.
+- [x] Comic book of a finished full episode, with the member's own score and five in it, to read or save as a PDF. It is drawn on their device. Members can also share a picture of their result.
+- [x] Admin > Fantasy Arena: one switch each for Story Mode and Face-Off, both off, and how many members started, finished and came back.
+- [ ] Before the switches go on: load episode 1 (script, art, voices), counsel's answers in Admin > Legal, a play-through by two people on phones.
 
 ### 25 December 2026: PuntPoints this-week panel (Platform Updates "PuntPoints: this week's progress and streak")
 - [x] `/puntpoints` balance card shows the member's lock points (of 10) and scoring picks (of 15) since Monday 00:00 SAST, and their current streak with the next bonus (+10 at 3, +25 at 5, +60 at 10). Read in the browser from the member's own ledger and picks, same rules as the database; no migration. In the new look (sentence case, 12px bars, streak on mint).
