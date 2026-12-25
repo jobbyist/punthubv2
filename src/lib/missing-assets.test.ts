@@ -33,8 +33,11 @@ describe("ASSET_RECOVERY_SCRIPT", () => {
   const css = `${origin}/assets/styles-abc.css`;
   const chunk = `${origin}/assets/react-abc.js`;
 
-  /** `kept` are bad copies in the browser; `missingFor` is how many fresh requests still find nothing. */
-  function boot({ kept = [] as string[], missingFor = 0, reloads = "" } = {}) {
+  /**
+   * `kept` are bad copies in the browser; `missingFor` is how many fresh requests still find nothing; `stuck` is a
+   * network that keeps the bad answer itself, so only a new address reaches the file.
+   */
+  function boot({ kept = [] as string[], missingFor = 0, reloads = "", stuck = false } = {}) {
     vi.useFakeTimers();
     const on: Record<string, (e: unknown) => void> = {};
     const reload = vi.fn();
@@ -55,6 +58,7 @@ describe("ASSET_RECOVERY_SCRIPT", () => {
         q.includes("stylesheet") ? links.filter((l) => l.href !== chunk) : links,
     };
     const fetcher = async (url: string, init?: RequestInit) => {
+      if (url.includes("?v=")) return { ok: stuck };
       if (init?.cache !== "reload") return { ok: !bad.has(url) };
       fresh.push(url);
       return { ok: fresh.filter((u) => u === url).length > missingFor };
@@ -86,7 +90,7 @@ describe("ASSET_RECOVERY_SCRIPT", () => {
       on["error"]!({ target });
       await vi.advanceTimersByTimeAsync(500);
     };
-    return { read, load, fail, reload, fresh, store, bad };
+    return { read, load, fail, reload, fresh, store, bad, links };
   }
 
   it("repairs a stylesheet it never heard fail, without waiting for the whole page", async () => {
@@ -123,6 +127,15 @@ describe("ASSET_RECOVERY_SCRIPT", () => {
     expect(page.reload).not.toHaveBeenCalled();
     await vi.advanceTimersByTimeAsync(2_000);
     expect(page.reload).toHaveBeenCalledTimes(1);
+  });
+
+  it("loads the stylesheet from a new address when the network keeps the bad answer", async () => {
+    const page = boot({ kept: [css, chunk], missingFor: 99, stuck: true });
+    await page.read(60_000);
+    expect(page.links[0]!.href).toMatch(/styles-abc\.css\?v=\d+$/);
+    expect(page.links[1]!.href).toBe(chunk);
+    expect(page.fresh.filter((u) => u === css)).toHaveLength(1);
+    expect(page.reload).not.toHaveBeenCalled();
   });
 
   it("never loops: a file that is gone, or a third reload, ends it", async () => {
