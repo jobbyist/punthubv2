@@ -13,7 +13,7 @@ const sql = readFileSync(
   ),
   "utf8",
 );
-const code = sql.replace(/--.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
+const code = sql.replace(/\/\*[\s\S]*?\*\//g, "").replace(/--.*$/gm, "");
 
 describe("Fantasy Arena pilot migration", () => {
   const tables = [...sql.matchAll(/create table if not exists public\.(\w+)/g)].map((m) => m[1]);

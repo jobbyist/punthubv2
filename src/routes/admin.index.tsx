@@ -38,6 +38,8 @@ import { PlatformUpdatesTab } from "@/components/admin/platform-updates-admin";
 import { ProjectRulesTab } from "@/components/admin/project-rules-admin";
 import { MarketingCommandCentreTab } from "@/components/admin/marketing-command-centre";
 import { AdminInternalDocumentsTab } from "@/components/admin/internal-documents-admin";
+import { PilotMoneyAdmin } from "@/components/admin/arena-story/pilot-money-admin";
+import { StoryStudioAdmin } from "@/components/admin/arena-story/story-studio-admin";
 import { FantasyArenaAccessAdmin } from "@/components/admin/fantasy-arena-access-admin";
 import { FantasyArenaControlAdmin } from "@/components/admin/fantasy-arena-control-admin";
 import { FantasyArenaPilotAdmin } from "@/components/admin/fantasy-arena-pilot-admin";
@@ -324,6 +326,8 @@ function Admin() {
                     <div className="space-y-5">
                       <FantasyArenaAccessAdmin />
                       <FantasyArenaPilotAdmin />
+                      <StoryStudioAdmin />
+                      <PilotMoneyAdmin />
                       <FantasyArenaControlAdmin />
                       <FantasyArenaAdminTab />
                     </div>
