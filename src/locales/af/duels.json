@@ -152,5 +152,15 @@
     "limited": "Jou rekening is tans beperk.",
     "age_not_attested": "Bevestig eers in jou rekening dat jy 18+ is."
   },
-  "heroTitle": "Een wedstryd. Twee voorspellings. Beslis op die uitslag."
+  "heroTitle": "Een wedstryd. Twee voorspellings. Beslis op die uitslag.",
+  "preview": {
+    "title": "PUNT AI-voorskou",
+    "lead": "'n Kort, nagevorsde oorsig van hierdie wedstryd voor jy duelleer: vorm, spannuus en waarna om te kyk. Jy maak steeds self die keuses.",
+    "footballOnly": "PUNT AI dek net sokker.",
+    "researched": "Nagevors {{date}}",
+    "more": "Lees die volledige wedstrydverslag",
+    "less": "Wys minder",
+    "loading": "Soek tans 'n voorskou…",
+    "note": "Deur KI geskryf uit die bronne wat gewys word. Dit kan verkeerd of verouderd wees, en dis nie 'n wedtip nie."
+  }
 }
