@@ -317,8 +317,14 @@ function Builder({
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[15px] font-bold">{p.name}</span>
-                  <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                    <Crest club={c} className="h-5" /> {t(`position.${p.position}`)}
+                  <span
+                    className={cn(
+                      "text-xs text-muted-foreground",
+                      sport === "soccer" ? "flex items-center gap-1.5" : "block",
+                    )}
+                  >
+                    {sport === "soccer" && <Crest club={c} className="h-5" />}{" "}
+                    {t(`position.${p.position}`)}
                     {sport !== "soccer" && `, ${c?.name ?? ""}`}
                     {p.average !== null && <> · {t("builder.average", { points: p.average })}</>}
                   </span>
