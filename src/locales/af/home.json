@@ -333,8 +333,11 @@
     "challenge": "Daag uit in H2H Duel",
     "responsibleGaming": "Slegs 18+. Puntr is nie ’n beroepswedder nie en aanvaar nie weddenskappe nie. Voorspellings is vir gemeenskapskompetisie, nie finansiële opbrengste nie.",
     "loadError": "Komende wedstryde is tydelik nie beskikbaar nie.",
-    "emptyTitle": "Geen marquee-wedstryde in hierdie kompetisie nie",
-    "emptyBody": "Probeer ’n ander liga of kyk weer wanneer die volgende geverifieerde wedstryde gepubliseer word."
+    "emptyTitle": "Geen oop wedstryde nou nie",
+    "emptyBody": "Nuwe wedstryde word elke dag bygevoeg, so kom kyk gou weer.",
+    "allPickedTitle": "Jy het elke oop wedstryd voorspel",
+    "allPickedBody": "Nuwe wedstryde word elke dag bygevoeg. Kyk in die Matchday Hub hoe jou voorspellings vaar.",
+    "nextUp": "Voorspelling gesluit. Jou volgende wedstryd is op pad."
   },
   "heroPick": {
     "label": "Kies 'n wedstryduitslag",

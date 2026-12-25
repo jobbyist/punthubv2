@@ -333,8 +333,11 @@
     "challenge": "Challenge in H2H Duel",
     "responsibleGaming": "18+ only. Puntr is not a bookmaker and does not accept bets. Predictions are for community competition, not financial returns.",
     "loadError": "Upcoming fixtures are temporarily unavailable.",
-    "emptyTitle": "No marquee fixtures in this competition",
-    "emptyBody": "Try another league or check back when the next verified fixtures are published."
+    "emptyTitle": "No open matches right now",
+    "emptyBody": "New fixtures are added every day, so check back soon.",
+    "allPickedTitle": "You've picked every open match",
+    "allPickedBody": "New fixtures are added every day. See how your picks are doing in the Matchday Hub.",
+    "nextUp": "Pick locked. Your next match is coming up."
   },
   "heroPick": {
     "label": "Pick a match result",

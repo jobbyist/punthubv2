@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, BrainCircuit, Check, Clock3, MapPin, Swords } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
@@ -19,24 +19,32 @@ import {
   type Favourites,
 } from "@/lib/preferences";
 import { coverageKeyFor } from "@/lib/sports/coverage";
-import { competitionMeta } from "@/lib/match/competition-meta";
+import { useMyPicks, useMyPicksReady } from "@/lib/match/my-picks";
+import {
+  ALL_LEAGUES,
+  inLeague,
+  leaguesWithFixtures,
+  LOCKED_HOLD_MS,
+  MARQUEE_DAYS,
+  openForMember,
+  upNextIds,
+  type LeagueFilter,
+} from "@/lib/matchday-marquee";
 import { fetchPicksForFixture, type PickRow } from "@/lib/pick-data";
 import { priceOf, usePrices } from "@/lib/odds/prices";
+import { useNow } from "@/hooks/use-now";
 import { useTeamForms } from "@/hooks/use-team-forms";
 import { useInsight } from "@/components/match/live-match-card";
 import { formatDate, formatTime } from "@/lib/format";
 import { triggerSuccessFeedback } from "@/lib/interaction-feedback";
 import { cn } from "@/lib/utils";
 
-const LEAGUES = [
-  { key: "all", label: "all" },
-  { key: "psl", label: "psl" },
-  { key: "epl", label: "epl" },
-  { key: "ucl", label: "ucl" },
-  { key: "laliga", label: "laliga" },
-  { key: "bundesliga", label: "bundesliga" },
-] as const;
-type LeagueFilter = (typeof LEAGUES)[number]["key"];
+/** New fixtures and moved kick-offs reach a page left open. */
+const REFRESH_MS = 5 * 60_000;
+const NONE: ReadonlySet<string> = new Set();
+/** The database refused the pick because this match can no longer be picked: move on from it. */
+const CLOSED = /kickoff_passed|fixture_not_open|fixture_not_found|duplicate key/;
+
 type Outcome = "home" | "draw" | "away";
 
 export function LiveMatchdayMarquee() {
@@ -46,61 +54,141 @@ export function LiveMatchdayMarquee() {
   const reduceMotion = useReducedMotion();
   const [fixtures, setFixtures] = useState<UpcomingFixture[]>([]);
   const [favourites, setFavourites] = useState<Favourites>(EMPTY_FAVOURITES);
-  const [filter, setFilter] = useState<LeagueFilter>("all");
+  const [filter, setFilter] = useState<LeagueFilter>(ALL_LEAGUES);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
   const [picks, setPicks] = useState<PickRow[]>([]);
-  const [locked, setLocked] = useState<{ selection: string; created_at: string } | null>(null);
   const [submitting, setSubmitting] = useState<Outcome | null>(null);
+  // The pick just locked here stays on screen for a moment, then the next match takes its place.
+  const [held, setHeld] = useState<{
+    fixture: UpcomingFixture;
+    selection: Outcome;
+    created_at: string;
+  } | null>(null);
+  // Matches picked or closed in this visit, before the shared picks have caught up.
+  const [done, setDone] = useState<readonly string[]>([]);
+  const [stacked, setStacked] = useState<readonly string[] | null>(null);
+  const now = useNow(15_000);
+  const myPicks = useMyPicks();
+  const myPicksReady = useMyPicksReady();
+  const lastLoad = useRef(0);
+  const userId = user?.id;
+
+  const load = useCallback(async () => {
+    lastLoad.current = Date.now();
+    const [rows, favs] = await Promise.all([
+      fetchUpcomingFixtures({ sport: "soccer", days: MARQUEE_DAYS, limit: 400 }),
+      userId
+        ? fetchFavourites(userId).catch(() => EMPTY_FAVOURITES)
+        : Promise.resolve(EMPTY_FAVOURITES),
+    ]);
+    return { rows, favs };
+  }, [userId]);
 
   useEffect(() => {
     let active = true;
+    const run = () =>
+      load()
+        .then(({ rows, favs }) => {
+          if (!active) return;
+          setFixtures(rows);
+          setFavourites(favs);
+          setFailed(false);
+        })
+        .catch((error: unknown) => {
+          console.error("matchday marquee fixtures failed", error);
+          if (active) setFailed(true);
+        })
+        .finally(() => active && setLoading(false));
     setLoading(true);
-    Promise.all([
-      fetchUpcomingFixtures({ days: 7, limit: 100 }),
-      user
-        ? fetchFavourites(user.id).catch(() => EMPTY_FAVOURITES)
-        : Promise.resolve(EMPTY_FAVOURITES),
-    ])
-      .then(([rows, favs]) => {
-        if (!active) return;
-        const covered = rows.filter((fixture) => {
-          if (fixture.sport !== "soccer") return false;
-          return (
-            fixture.status === "scheduled" &&
-            ["psl", "epl", "ucl", "laliga", "bundesliga"].includes(
-              competitionMeta(fixture.competition).key ?? "",
-            )
-          );
-        });
-        setFixtures(covered);
-        setFavourites(favs);
-      })
-      .catch((error: unknown) => {
-        console.error("matchday marquee fixtures failed", error);
-        if (active) setFailed(true);
-      })
-      .finally(() => active && setLoading(false));
+    void run();
+    const timer = window.setInterval(() => void run(), REFRESH_MS);
+    const onVisible = () => {
+      if (document.visibilityState === "visible" && Date.now() - lastLoad.current > 60_000)
+        void run();
+    };
+    document.addEventListener("visibilitychange", onVisible);
     return () => {
       active = false;
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [user?.id]);
+  }, [load]);
 
+  // A stacked pick is a locked pick too, so its match makes way as well.
+  useEffect(() => {
+    setStacked(null);
+    setDone([]);
+    setHeld(null);
+    if (!userId) {
+      setStacked([]);
+      return;
+    }
+    let active = true;
+    const read = async () => {
+      const { data, error } = await supabase
+        .from("stacked_picks")
+        .select("fixture_id")
+        .eq("user_id", userId)
+        .order("created_at", { ascending: false })
+        .limit(200);
+      if (error) console.warn("stacked picks unavailable", error.message);
+      if (active) setStacked((prev) => data?.map((row) => row.fixture_id) ?? prev ?? []);
+    };
+    const onPosted = () => void read();
+    onPosted();
+    window.addEventListener("puntr:pick-posted", onPosted);
+    return () => {
+      active = false;
+      window.removeEventListener("puntr:pick-posted", onPosted);
+    };
+  }, [userId]);
+
+  useEffect(() => {
+    if (!held) return;
+    const timer = window.setTimeout(() => setHeld(null), LOCKED_HOLD_MS);
+    return () => window.clearTimeout(timer);
+  }, [held]);
+
+  const picked = useMemo(
+    () => new Set([...Object.keys(myPicks), ...(stacked ?? []), ...done]),
+    [myPicks, stacked, done],
+  );
+  const open = useMemo(
+    () => (now ? openForMember(fixtures, now, picked) : []),
+    [fixtures, now, picked],
+  );
   const ranked = useMemo(
-    () => rankForMember(fixtures, favourites, (name) => coverageKeyFor(name)),
-    [fixtures, favourites],
+    () => rankForMember(open, favourites, (name) => coverageKeyFor(name)),
+    [open, favourites],
   );
-  const visible = useMemo(
+  const leagues = useMemo(
+    () => (now ? leaguesWithFixtures(held ? [held.fixture, ...open] : open, now) : []),
+    [open, held, now],
+  );
+  // A league that has run out of matches takes its tab with it, and the member lands back on all leagues.
+  const tab = leagues.some((league) => league.key === filter) ? filter : ALL_LEAGUES;
+  useEffect(() => {
+    if (tab !== filter && !loading) setFilter(tab);
+  }, [tab, filter, loading]);
+  const next = ranked.find(({ fixture: f }) => inLeague(f, tab)) ?? null;
+  const fixture = held?.fixture ?? next?.fixture ?? null;
+  const favouriteMatch = !held && Boolean(next?.reason);
+  const locked = held;
+  // Nothing left to pick because the member has picked it all, not because there are no matches.
+  const allPicked = Boolean(now) && !fixture && openForMember(fixtures, now!, NONE).length > 0;
+  const pending = loading || !now || !myPicksReady || stacked === null;
+  const priceIds = useMemo(
     () =>
-      ranked.filter(
-        ({ fixture }) => filter === "all" || competitionMeta(fixture.competition).key === filter,
+      upNextIds(
+        ranked.map((r) => r.fixture),
+        leagues,
       ),
-    [ranked, filter],
+    [ranked, leagues],
   );
-  const fixture = visible[0]?.fixture ?? null;
   const { forms } = useTeamForms([fixture?.home ?? "", fixture?.away ?? ""]);
   const formInsight = useInsight(fixture?.home ?? "", fixture?.away ?? "", forms);
-  const { boards } = usePrices(fixture ? [fixture.id] : []);
+  const { boards } = usePrices(priceIds);
   const board = fixture ? boards?.[fixture.id] : null;
   const homeOdds = priceOf(board, "1X2", "home") ?? undefined;
   const drawOdds = priceOf(board, "1X2", "draw") ?? undefined;
@@ -109,38 +197,18 @@ export function LiveMatchdayMarquee() {
     (price) => typeof price === "number" && price >= 1.01,
   );
 
+  const fixtureId = fixture?.id;
   useEffect(() => {
-    if (!fixture) {
-      setPicks([]);
-      setLocked(null);
-      return;
-    }
+    setPicks([]);
+    if (!fixtureId) return;
     let active = true;
-    setLocked(null);
-    Promise.all([
-      fetchPicksForFixture(fixture.id).catch(() => []),
-      user
-        ? supabase
-            .from("predictions")
-            .select("selection, created_at")
-            .eq("fixture_id", fixture.id)
-            .eq("user_id", user.id)
-            .eq("market", "1X2")
-            .maybeSingle()
-        : Promise.resolve({ data: null }),
-    ]).then(([rows, own]) => {
-      if (!active) return;
-      setPicks(rows.filter((pick) => pick.market === "1X2"));
-      if (own.data)
-        setLocked({
-          selection: String(own.data.selection),
-          created_at: String(own.data.created_at),
-        });
-    });
+    void fetchPicksForFixture(fixtureId)
+      .catch(() => [])
+      .then((rows) => active && setPicks(rows.filter((pick) => pick.market === "1X2")));
     return () => {
       active = false;
     };
-  }, [fixture?.id, user?.id]);
+  }, [fixtureId]);
 
   const sentiment = useMemo(() => {
     const counts = { home: 0, draw: 0, away: 0 };
@@ -185,11 +253,13 @@ export function LiveMatchdayMarquee() {
     setSubmitting(null);
     if (error) {
       toast.error(t("matchdayMarquee.pickError"));
+      if (CLOSED.test(error.message)) setDone((ids) => [...ids, fixture.id]);
       return;
     }
     triggerSuccessFeedback();
     toast.success(t("matchdayMarquee.pickSuccess"));
-    setLocked({ selection, created_at: new Date().toISOString() });
+    setHeld({ fixture, selection, created_at: new Date().toISOString() });
+    setDone((ids) => [...ids, fixture.id]);
     window.dispatchEvent(new Event("puntr:pick-posted"));
     window.dispatchEvent(new Event("puntr:kickoff:refresh"));
   }
@@ -229,54 +299,78 @@ export function LiveMatchdayMarquee() {
         </span>
       </div>
 
-      <div
-        role="tablist"
-        aria-label={t("matchdayMarquee.filters")}
-        className="flex gap-2 overflow-x-auto px-4 pb-3 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden"
-      >
-        {LEAGUES.map((league) => {
-          const active = filter === league.key;
-          return (
-            <button
-              key={league.key}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setFilter(league.key)}
-              className={cn(
-                "relative shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
-                active
-                  ? "border-primary text-primary-foreground"
-                  : "border-border text-muted-foreground hover:border-primary/50",
-              )}
-            >
-              {active && (
-                <motion.span
-                  layoutId="active-league-pill"
-                  className="absolute inset-0 rounded-full bg-primary"
-                  transition={
-                    reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 30 }
-                  }
-                />
-              )}
-              <span className="relative">{tf("marquee.leagues." + league.label)}</span>
-            </button>
-          );
-        })}
-      </div>
+      {!pending && leagues.length > 0 && (
+        <div
+          role="group"
+          aria-label={t("matchdayMarquee.filters")}
+          className="flex gap-2 overflow-x-auto px-4 pb-3 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden"
+        >
+          <AnimatePresence initial={false} mode="popLayout">
+            {[{ key: ALL_LEAGUES, name: tf("marquee.allLeagues") } as const, ...leagues].map(
+              (league) => {
+                const active = tab === league.key;
+                return (
+                  <motion.button
+                    key={league.key}
+                    layout={reduceMotion ? false : "position"}
+                    exit={{ opacity: 0, scale: reduceMotion ? 1 : 0.9 }}
+                    transition={{ duration: reduceMotion ? 0 : 0.2 }}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      setHeld(null);
+                      setFilter(league.key);
+                    }}
+                    className={cn(
+                      "relative isolate inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border text-sm font-semibold transition-colors",
+                      league.key === ALL_LEAGUES ? "px-4" : "pl-2 pr-4",
+                      active
+                        ? "border-primary text-primary-foreground"
+                        : "border-border text-muted-foreground hover:border-primary/50",
+                    )}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="active-league-pill"
+                        className="absolute inset-0 -z-10 rounded-full bg-primary"
+                        transition={
+                          reduceMotion
+                            ? { duration: 0 }
+                            : { type: "spring", stiffness: 380, damping: 30 }
+                        }
+                      />
+                    )}
+                    {league.key !== ALL_LEAGUES && (
+                      <CompetitionBadge name={league.name} showName={false} alt="" />
+                    )}
+                    <span className="whitespace-nowrap">{league.name}</span>
+                  </motion.button>
+                );
+              },
+            )}
+          </AnimatePresence>
+        </div>
+      )}
 
       <div className="border-t border-border" />
-      {loading ? (
+      {pending ? (
         <div className="space-y-4 p-6">
           <div className="h-4 w-36 animate-pulse rounded bg-muted" />
           <div className="h-24 animate-pulse rounded-xl bg-muted" />
         </div>
-      ) : failed ? (
+      ) : failed && !fixtures.length ? (
         <p className="p-6 text-sm text-muted-foreground">{t("matchdayMarquee.loadError")}</p>
       ) : !fixture ? (
         <div className="p-6 text-center">
-          <p className="font-semibold">{t("matchdayMarquee.emptyTitle")}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{t("matchdayMarquee.emptyBody")}</p>
+          <p className="font-display text-lg font-bold">
+            {allPicked ? t("matchdayMarquee.allPickedTitle") : t("matchdayMarquee.emptyTitle")}
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {allPicked ? t("matchdayMarquee.allPickedBody") : t("matchdayMarquee.emptyBody")}
+          </p>
+          <Button asChild className="mt-4 h-11 rounded-xl px-5">
+            <Link to="/discover">{t("hero.cta.discover")}</Link>
+          </Button>
         </div>
       ) : (
         <AnimatePresence mode="wait" initial={false}>
@@ -294,7 +388,7 @@ export function LiveMatchdayMarquee() {
                   <Clock3 className="size-3.5" />
                   {formatDate(fixture.kickoff_at)} · {formatTime(fixture.kickoff_at)}
                 </span>
-                {visible[0]?.reason && (
+                {favouriteMatch && (
                   <span className="rounded-full bg-primary-soft px-2 py-1 text-xs font-semibold text-primary">
                     {t("matchdayMarquee.favouriteMatch")}
                   </span>
@@ -420,7 +514,14 @@ export function LiveMatchdayMarquee() {
                   })}
                 </div>
               )}
-              {!locked && !hasCompleteOdds && (
+              {locked && (
+                <p className="mt-3 rounded-xl bg-primary-soft px-4 py-3 text-sm font-semibold text-accent-foreground">
+                  {ranked.length
+                    ? t("matchdayMarquee.nextUp")
+                    : t("matchdayMarquee.allPickedTitle")}
+                </p>
+              )}
+              {!locked && boards !== null && !hasCompleteOdds && (
                 <p className="mt-2 text-xs text-muted-foreground">
                   {t("matchdayMarquee.oddsUnavailable")}
                 </p>
@@ -438,7 +539,7 @@ export function LiveMatchdayMarquee() {
         </AnimatePresence>
       )}
 
-      {fixture && (
+      {!pending && fixture && (
         <div className="flex flex-wrap gap-2 border-t border-border px-4 py-4 sm:px-6">
           <Button asChild className="flex-1 rounded-xl">
             <Link to="/match/$fixtureId" params={{ fixtureId: fixture.id }}>
