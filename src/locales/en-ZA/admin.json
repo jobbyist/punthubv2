@@ -1240,6 +1240,7 @@
     "archive": "Archive",
     "unarchive": "Restore",
     "archived": "Archived",
+    "deletedByCaptain": "Deleted by the captain. Erased 30 days after {{date}}",
     "newInvite": "New invite link",
     "viewMembers": "Members",
     "hideMembers": "Hide",
@@ -1365,17 +1366,6 @@
         "retailers": "Retailers the winner can pick from",
         "retailersHelp": "Keep at least one. The site and the winner's card name only the ones ticked. The value stays R{{value}}."
       }
-    },
-    "pub": {
-      "title": "Create a public league",
-      "body": "A public league is open to any 18+ member who has the link (free to play). You become its captain. Share the link on social, email and the Newsroom.",
-      "name": "League name",
-      "start": "Starts (SAST)",
-      "end": "Ends (SAST)",
-      "max": "Member cap",
-      "create": "Create league",
-      "created": "League created. Invite link:",
-      "error": "Could not create the league."
     },
     "scoreMode_one": "Simple score, {{count}} guess in 7 days",
     "scoreMode_other": "Simple score, {{count}} guesses in 7 days",

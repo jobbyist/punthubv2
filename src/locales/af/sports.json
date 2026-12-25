@@ -12,7 +12,7 @@
     "competitions": "Kompetisies waarna ons kyk",
     "markets": "Wat jy sal kan voorspel"
   },
-  "whenBody": "{{name}} word vir week {{weeks}} ná die bekendstelling beplan (Puntr is op {{launch}} bekendgestel). 'n Sport word eers aangeskakel sodra sy wedstryddata en outomatiese gradering werk, dus kan die datum skuif. Die padkaart wys altyd die huidige status.",
+  "whenBody": "{{name}} is beplan vir {{from}} tot {{to}}. 'n Sport word eers aangeskakel sodra sy wedstryde en outomatiese gradering werk, dus kan die datum skuif. Die padkaart wys altyd hoe sake staan.",
   "whenBodyLive": "{{name}} is nou regstreeks op Puntr.",
   "cta": {
     "predictions": "Sien sokkervoorspellings",
@@ -20,27 +20,15 @@
     "join": "Sluit gratis by Puntr aan"
   },
   "disclaimer": "Puntr is 'n voorspellings- en ontledingsgemeenskap. Insigte is vir inligting en waarborg nooit 'n uitkoms nie. Slegs 18+.",
-  "others": "Ander sportsoorte op Puntr",
+  "others": "Ander sportsoorte",
   "items": {
     "soccer": {
       "name": "Sokker",
       "metaTitle": "Sokkervoorspellings Suid-Afrika: Betway Premiership, EPL, UCL | Puntr",
-      "metaDescription": "Sokker is Puntr se bekendstellingsport: Betway Premiership, EPL, Champions League en meer. Sluit keuses voor die afskop, word outomaties gegradeer en bou 'n geverifieerde rekord.",
-      "intro": "Sokker is Suid-Afrika se sport waarna die meeste gekyk word en Puntr se bekendstellingsport. Elke keuse word met die afskop gesluit, outomaties volgens die eindtelling gegradeer en by 'n openbare rekord gevoeg.",
+      "metaDescription": "Elke liga en beker wat Puntr dek: wedstryde, nagegaande uitslae en tabelle vir die Betway Premiership, EPL, Champions League en meer. Voorspel en tweestryd op regte sokker.",
+      "intro": "Sokker is regstreeks op Puntr. Hier is elke liga en beker wat ons vandag dek, en hoe elke wedstryd, uitslag en tabel nagegaan word voordat jy dit sien.",
       "sa": "Van Soweto-derby's tussen Kaizer Chiefs en Orlando Pirates tot Mamelodi Sundowns se oorheersing in die Betway Premiership en Bafana Bafana se kwalifiserende wedstryde: sokker vul naweke regoor die land. Suid-Afrikaanse aanhangers volg die Premier League en die Champions League net so noukeurig soos die plaaslike spel.",
-      "engine": "Wedstryde, uitslae en puntelyste kom van PFIE, Puntr se eie sokker-enjin. Dit lees amptelike kompetisiewerwe en betroubare uitgewers, en gewone kode publiseer 'n feit slegs wanneer 'n amptelike bron of twee onafhanklike bronne saamstem, of, vir 'n eindtelling, wanneer 'n sportdatavoer dit toon en geen ander bron dit weerspreek nie. KI besluit nooit 'n telling nie.",
-      "competitions": [
-        "Betway Premiership (PSL)",
-        "English Premier League",
-        "EFL Championship",
-        "UEFA Champions League",
-        "UEFA Conference League",
-        "La Liga",
-        "Bundesliga",
-        "Serie A",
-        "Ligue 1",
-        "CAF Confederation Cup"
-      ],
+      "engine": "Wedstryde, uitslae en tabelle kom van ons eie sokkerenjin. Dit lees amptelike kompetisiewerwe en betroubare uitgewers, en wys 'n feit slegs wanneer 'n amptelike bron of twee onafhanklike bronne saamstem, of, vir 'n eindtelling, wanneer 'n sportdatavoer dit wys en geen ander bron dit weerspreek nie. KI besluit nooit 'n telling nie.",
       "markets": [
         "Wedstrydsuitslag (tuis, gelykop, weg)",
         "Albei spanne score",
@@ -51,8 +39,8 @@
     "basketball": {
       "name": "Basketbal",
       "metaTitle": "Basketbalvoorspellings Suid-Afrika | Puntr",
-      "metaDescription": "Basketbal sluit in week 2 ná die bekendstelling by Puntr aan. Voorspel NBA- en Afrika-basketbalwedstryde, word outomaties gegradeer en bou 'n geverifieerde rekord.",
-      "intro": "Basketbal sluit twee weke ná die bekendstelling by Puntr aan. Dit is 'n vinnig groeiende sport in Suid-Afrika, en die meeste aanhangers hier volg die NBA noukeurig.",
+      "metaDescription": "Voorspel NBA- en Afrika-basketbalwedstryde, word outomaties gegradeer en bou 'n openbare rekord.",
+      "intro": "Basketbal groei vinnig in Suid-Afrika, en die meeste aanhangers hier volg die NBA noukeurig.",
       "sa": "Suid-Afrikaanse belangstelling in basketbal het gegroei deur skool- en universiteitsligas, die Basketball National League en die vastelandwye Basketball Africa League. Die NBA is die kompetisie wat die meeste gevolg word, met wedstryde laat in die nag en vroeg in die oggend wat goed by keuses voor die wedstryd pas.",
       "engine": "Basketbaltellings is hoog en marges maak saak, daarom sal Puntr se enjin punttotale en wenmarges sowel as die wenner modelleer. Die algoritmiese lesing sal tempo, onlangse vorm en rusdae opweeg, en elke keuse word volgens die amptelike eindtelling gegradeer.",
       "competitions": [
@@ -66,8 +54,8 @@
     "rugby": {
       "name": "Rugby",
       "metaTitle": "Rugbyvoorspellings Suid-Afrika: Springbokke, URC | Puntr",
-      "metaDescription": "Rugby sluit in week 2 ná die bekendstelling by Puntr aan: Springbok-toetse, die United Rugby Championship en meer, outomaties gegradeer op 'n geverifieerde rekord.",
-      "intro": "Rugby sluit twee weke ná die bekendstelling by Puntr aan. Min sportsoorte verenig Suid-Afrika soos die Springbokke.",
+      "metaDescription": "Springbok-toetse, die United Rugby Championship en meer, outomaties gegradeer op 'n openbare rekord.",
+      "intro": "Min sportsoorte verenig Suid-Afrika soos die Springbokke.",
       "sa": "Die Springbokke is van die suksesvolste spanne in die rugbygeskiedenis, en die Bulle, Stormers, Haaie en Leeus ding in die United Rugby Championship mee teen Ierse, Walliese, Skotse en Italiaanse spanne. Die Curriebeker en Varsity Cup hou die plaaslike spel ook besig.",
       "engine": "Rugbykeuses gaan oor wenners en marges. Puntr se enjin sal tuisvoordeel, reis, vorm in die stilstaande spel en kop-aan-kop-rekords opweeg, en elke keuse volgens die amptelike eindtelling gradeer.",
       "competitions": [
@@ -81,8 +69,8 @@
     "racing": {
       "name": "Perdewedrenne",
       "metaTitle": "Perdewedrenvoorspellings Suid-Afrika: Durban July | Puntr",
-      "metaDescription": "Perdewedrenne word vir week 4 ná die bekendstelling op Puntr beplan, met Suid-Afrikaanse renbyeenkomste, outomatiese gradering en geverifieerde rekords.",
-      "intro": "Perdewedrenne word vir week 4 ná die bekendstelling beplan. Dit het 'n eie datamodel nodig, omdat 'n wedren baie deelnemers het eerder as twee spanne.",
+      "metaDescription": "Suid-Afrikaanse renbyeenkomste met outomatiese gradering en 'n openbare rekord.",
+      "intro": "'n Wedren het baie deelnemers eerder as twee spanne, dus het perdewedrenne 'n eie manier nodig om keuses aan te teken.",
       "sa": "Suid-Afrika het 'n lang wedrentradisie, met byeenkomste by Turffontein, Kenilworth, Greyville en Scottsville, en groot dae soos die Durban July en die Cape Town Met wat nasionale aandag trek.",
       "engine": "Wedrenne werk anders as spansport, daarom bou Puntr 'n aparte model vir renkaarte, deelnemers, jokkies en amptelike uitslae. Die algoritmiese lesing sal onlangse vorm, beginposisie, afstand en baantoestand in ag neem, en keuses word volgens amptelike renuitslae gegradeer.",
       "competitions": [
@@ -96,8 +84,8 @@
     "combat": {
       "name": "Gevegsport",
       "metaTitle": "Boks- en MMA-voorspellings Suid-Afrika | Puntr",
-      "metaDescription": "Gevegsport (boks en MMA) word vir weke 6 tot 8 ná die bekendstelling op Puntr beplan, met keuses wat volgens amptelike uitslae gegradeer word.",
-      "intro": "Boks en MMA word vir weke 6 tot 8 ná die bekendstelling beplan.",
+      "metaDescription": "Boks- en MMA-keuses, gegradeer volgens amptelike uitslae.",
+      "intro": "Boks- en MMA-gevegsaande, voorspel voor die eerste klok.",
       "sa": "Suid-Afrika het 'n trotse boksgeskiedenis en 'n eie MMA-promosie in EFC, terwyl UFC-geleenthede groot plaaslike gehore trek. Gevegsaande pas natuurlik by keuses voor die geleentheid.",
       "engine": "Gevegte is eenmalige geleenthede, daarom sal Puntr se enjin fokus op rekord, reikwydte, bedrywigheid en stylverskille. Keuses sluit voor die eerste klok en word volgens die amptelike uitslag gegradeer, insluitend die wyse van oorwinning.",
       "competitions": [
@@ -111,8 +99,8 @@
     "athletics": {
       "name": "Atletiek",
       "metaTitle": "Atletiekvoorspellings Suid-Afrika: baan, veld, Comrades | Puntr",
-      "metaDescription": "Atletiek word vir weke 6 tot 8 ná die bekendstelling op Puntr beplan: baan-en-veld-byeenkomste en groot wedlope, gegradeer volgens amptelike uitslae.",
-      "intro": "Atletiek word saam met gevegsport vir weke 6 tot 8 ná die bekendstelling beplan.",
+      "metaDescription": "Baan-en-veld-byeenkomste en groot padwedlope, gegradeer volgens amptelike uitslae.",
+      "intro": "Baan, veld en Suid-Afrika se groot padwedlope.",
       "sa": "Suid-Afrika lewer wêreldklas-naellopers en langafstandatlete, en padwedlope soos die Comrades-marathon en die Two Oceans-marathon is nasionale geleenthede. Aanhangers volg ook die Diamond League en die Wêreldatletiekkampioenskappe.",
       "engine": "Atletiek gaan oor individuele prestasies, daarom sal Puntr se enjin na seisoensbeste tye, onlangse uitslae en kampioenskapsvorm kyk. Keuses sluit voor die wegspring en word volgens amptelike uitslae gegradeer.",
       "competitions": [
@@ -126,8 +114,8 @@
     "cricket": {
       "name": "Krieket",
       "metaTitle": "Krieketvoorspellings Suid-Afrika: Proteas, SA20 | Puntr",
-      "metaDescription": "Krieket word vir week 10 ná die bekendstelling op Puntr beplan: Proteas se internasionale wedstryde en die SA20, met keuses wat volgens amptelike uitslae gegradeer word.",
-      "intro": "Krieket word vir week 10 ná die bekendstelling beplan, net betyds vir die someroeisoen.",
+      "metaDescription": "Proteas se internasionale wedstryde en die SA20, met keuses wat volgens amptelike uitslae gegradeer word.",
+      "intro": "Van Proteas-toetse tot die SA20: krieket is 'n sport waar dit regtig saak maak om die omstandighede te lees.",
       "sa": "Die Proteas speel toetse, eendagwedstryde en internasionale T20-wedstryde, en die SA20-franchiseliga het 'n hoogtepunt van die Suid-Afrikaanse somer geword. Krieket se lang formate en veranderende toestande maak dit 'n sport waar ontleding werklik saak maak.",
       "engine": "Krieketuitslae hang af van formaat, veld, die opskiet en die weer, daarom sal Puntr se enjin elke formaat afsonderlik modelleer. Keuses sluit voor die eerste bal en word volgens die amptelike uitslag gegradeer, insluitend gelykopuitslae en geen-uitslae.",
       "competitions": ["Proteas se toetse, eendagwedstryde en T20I's", "SA20", "ICC-toernooie"],
@@ -136,8 +124,8 @@
     "tennis": {
       "name": "Tennis",
       "metaTitle": "Tennisvoorspellings Suid-Afrika: Grand Slams, ATP, WTA | Puntr",
-      "metaDescription": "Tennis word vir week 12 ná die bekendstelling op Puntr beplan: Grand Slams en ATP- en WTA-toernooie, met keuses wat volgens amptelike uitslae gegradeer word.",
-      "intro": "Tennis word vir week 12 ná die bekendstelling beplan, voor die Australiese Ope-seisoen.",
+      "metaDescription": "Grand Slams en ATP- en WTA-toernooie, met keuses wat volgens amptelike uitslae gegradeer word.",
+      "intro": "Een teen een, heeljaar deur, van die Grand Slams tot die toere.",
       "sa": "Suid-Afrikaanse aanhangers volg die vier Grand Slams en die ATP- en WTA-toere regdeur die jaar, met plaaslike spelers wat op die internasionale stoet meeding.",
       "engine": "Tennis is kop-aan-kop, daarom sal Puntr se enjin baanoppervlak, posisie op die ranglys, onlangse vorm en moegheid van vroeër rondtes opweeg. Keuses sluit voor die eerste afslaan en word volgens die amptelike uitslag gegradeer, met duidelike reëls vir onttrekkings.",
       "competitions": [
@@ -150,24 +138,23 @@
   },
   "stats": {
     "competitions": "Beplande kompetisies",
-    "markets": "Voorspellingsmarkte",
-    "week": "Bekendstellingsweek"
+    "markets": "Voorspellingsmarkte"
   },
   "marquee": "Klubs op Puntr",
   "breadcrumbLabel": "Broodkrummelroete",
   "soccer": {
     "eyebrow": "Sokkerdekking",
-    "updated": "Regstreeks vanaf PFIE · nagegaan {{time}}",
+    "updated": "Nagegaan {{time}}",
     "stats": {
-      "launch": "Bekendstellingsligas",
       "covered": "Ligas en bekers gedek",
+      "tables": "Ligatabelle",
       "upcoming": "Wedstryde in die volgende 14 dae",
-      "results": "Geverifieerde uitslae",
+      "results": "Nagegaande uitslae",
       "teams": "Spanne gedek"
     },
     "coverage": {
       "title": "Ligas en bekers wat ons dek",
-      "lead": "Dekking is 'n register, nie 'n belofte nie. 'n Kompetisie skuif eers op nadat sy bronne PFIE se kontroles slaag.",
+      "lead": "'n Liga of beker sluit aan sodra sy wedstryde en uitslae ons kontroles slaag.",
       "phase": {
         "all": "Alles gedek",
         "launch": "By die bekendstelling",
@@ -175,17 +162,17 @@
         "planned": "Op die radar"
       },
       "phaseLead": {
-        "all": "Elke liga en beker waarop jy vandag kan voorspel: wedstryde en geverifieerde uitslae, plus 'n geverifieerde tabel vir ligaformate sodra dit PFIE se kontroles slaag.",
-        "launch": "Die bekendstellingskompetisies: wedstryde, geverifieerde uitslae en, vir ligaformate, 'n geverifieerde tabel.",
-        "post-launch": "Ná die bekendstelling bygevoeg. PFIE lees wedstryde en geverifieerde uitslae vir hierdie kompetisies, en ligatabelle verskyn sodra hulle dieselfde kontroles teen Puntr se uitslae slaag.",
-        "planned": "Op ons lys, maar nog sonder enige dataprobronne aangeskakel."
+        "all": "Alles waarop jy vandag kan voorspel. Nuwes kom eerste.",
+        "launch": "Die ligas en bekers waarmee ons op 1 Desember bekendgestel het.",
+        "post-launch": "Ligas en bekers wat ná die bekendstelling bygevoeg is, met wedstryde en nagegaande uitslae. 'n Liga se tabel wys sodra dit dieselfde kontroles slaag.",
+        "planned": "Op ons lys, maar nog nie aangeskakel nie."
       },
       "fixtures_other": "{{count}} wedstryde in 14 dae",
       "noFixtures": "Geen wedstryde in die volgende 14 dae nie",
       "table": "Tabel: {{count}} spanne",
-      "tablePending": "Tabel word geverifieer",
+      "tablePending": "Tabel word nagegaan",
       "cupFormat": "Uitklop- of groepformaat",
-      "notYet": "Nog nie gehaal nie",
+      "notYet": "Nog nie aangeskakel nie",
       "viewFixtures": "Wedstryde",
       "viewTable": "Tabel",
       "region": {
@@ -202,33 +189,33 @@
       "title": "Wat jy met sokker op Puntr kan doen",
       "predict": {
         "title": "Voorspel",
-        "body": "Sluit 'n keuse op enige gedekte wedstryd voor die afskop. Puntr gradeer dit volgens die geverifieerde eindtelling en voeg dit by jou openbare rekord.",
+        "body": "Tik voor die afskop op 'n uitslag vir enige gedekte wedstryd. Die kanse is reeds ingevul, en Puntr gradeer jou keuse volgens die nagegaande eindtelling.",
         "cta": "Sien wedstryde"
       },
       "duels": {
         "title": "Kop-aan-kop-duelle",
-        "body": "Daag nog 'n lid uit oor 'n wedstryd met 2 of 3 voorspellings. Voorspellings bly verborge tot die afskop, die gemeenskap stem, en Puntr besleg dit met die eindfluitjie.",
+        "body": "Daag nog 'n lid uit oor 'n wedstryd met 2 of 3 voorspellings. Voorspellings bly verborge tot die afskop, en Puntr besleg dit ná voltyd.",
         "cta": "Maak Duelle oop"
-      },
-      "practice": {
-        "title": "Oefenmodus",
-        "body": "'n Fiktiewe liga wat binne minute afspeel. Probeer keuses, uitslae en punte sonder regte spanne of pryse.",
-        "cta": "Probeer Oefenmodus"
       },
       "tables": {
         "title": "Tabelle en uitslae",
-        "body": "Geverifieerde ligatabelle en 'n uitslaeargief met vorm en kop-aan-kop-geskiedenis vir elke gedekte span.",
+        "body": "Ligatabelle en 'n uitslaeargief met vorm en vorige ontmoetings vir elke gedekte span.",
         "cta": "Sien tabelle"
       },
       "teams": {
         "title": "Spangids",
         "body": "Elke klub en nasionale span wat ons dek, met kentekens, huidige tabelposisie en volgende wedstryd. Volg die spanne waaroor jy omgee.",
         "cta": "Blaai deur spanne"
+      },
+      "leagues": {
+        "title": "Mini-Ligas",
+        "body": "Begin 'n gratis privaat liga en deel die skakel op WhatsApp. 'n Regte keuse tel 3 punte, plus 1 vir 'n verrassing.",
+        "cta": "Maak Mini-Ligas oop"
       }
     },
     "markets": {
       "title": "Wat jy kan voorspel",
-      "lead": "Vier sokkermarkte by die bekendstelling. Die databasis aanvaar niks anders nie, dus word elke keuse op dieselfde manier gegradeer."
+      "lead": "Vier maniere om 'n wedstryd te voorspel. Elke keuse word op dieselfde manier gegradeer."
     },
     "odds": {
       "title": "Hoe kanse werk",
@@ -240,26 +227,26 @@
       ]
     },
     "engine": {
-      "title": "Hoe PFIE elke wedstryd nagaan",
+      "title": "Hoe ons elke wedstryd nagaan",
       "steps": [
         {
           "title": "Vind",
-          "body": "PFIE lees eers amptelike kompetisiewerwe, dan betroubare sokkeruitgewers."
+          "body": "Ons sokkerenjin lees eers amptelike kompetisiewerwe, dan betroubare sokkeruitgewers."
         },
         {
-          "title": "Haal uit",
-          "body": "Elke bladsy se wedstryde en tellings word met 'n aanhaling gekopieer, sodat elke waarde na sy bron teruggevoer kan word."
+          "title": "Kopieer",
+          "body": "Elke wedstryd en telling word gestoor saam met waar dit vandaan kom, sodat dit altyd nagespoor kan word."
         },
         {
-          "title": "Valideer",
-          "body": "Gewone kode kontroleer spanne, datums, afskoptye en tellings. 'n Feit word slegs gepubliseer wanneer 'n amptelike bron of twee onafhanklike bronne saamstem, of, vir 'n eindtelling, wanneer 'n sportdatavoer dit toon en geen ander bron dit weerspreek nie."
+          "title": "Gaan na",
+          "body": "Spanne, datums, afskoptye en tellings word nagegaan. 'n Feit word slegs gewys wanneer 'n amptelike bron of twee onafhanklike bronne saamstem, of, vir 'n eindtelling, wanneer 'n sportdatavoer dit wys en geen ander bron dit weerspreek nie."
         },
         {
           "title": "Gradeer",
-          "body": "Keuses word slegs op geverifieerde uitslae gegradeer. Tabelle word uit geverifieerde uitslae herbou en teenoor mekaar gekontroleer."
+          "body": "Keuses word slegs volgens nagegaande uitslae gegradeer. Ligatabelle word uit dieselfde uitslae gebou."
         }
       ],
-      "cadence": "Wedstryde word daagliks herlaai. 'n Uitslag verskyn gewoonlik binne 'n uur of twee ná die eindfluitjie. Tellings vir wedstryde wat aan die gang is, verskyn op die bladsy Regstreekse tellings, gemerk as regstreeks en nie-amptelik; die geverifieerde uitslag is wat voorspellings gradeer."
+      "cadence": "Wedstryde word daagliks herlaai. 'n Uitslag verskyn gewoonlik binne 'n uur of twee ná voltyd. Regstreekse tellings is nie-amptelik, en net die nagegaande uitslag gradeer keuses."
     },
     "faq": {
       "title": "Sokker op Puntr: vrae",
@@ -267,19 +254,19 @@
       "items": [
         {
           "q": "Watter sokkerligas dek Puntr?",
-          "a": "{{covered}}. PFIE lees meer kompetisies en hulle sluit aan sodra hul data standhou."
+          "a": "{{covered}}. Meer sluit aan sodra hul wedstryde en uitslae betroubaar is."
         },
         {
           "q": "Waar kom Puntr se wedstryde en uitslae vandaan?",
-          "a": "Van PFIE, Puntr se eie enjin. Dit lees amptelike kompetisiewerwe en betroubare uitgewers en publiseer 'n feit slegs wanneer 'n amptelike bron of twee onafhanklike bronne saamstem, of, vir 'n eindtelling, wanneer 'n sportdatavoer dit toon en geen ander bron dit weerspreek nie."
+          "a": "Van ons eie sokkerenjin. Dit lees amptelike kompetisiewerwe en betroubare uitgewers en wys 'n feit slegs wanneer 'n amptelike bron of twee onafhanklike bronne saamstem, of, vir 'n eindtelling, wanneer 'n sportdatavoer dit wys en geen ander bron dit weerspreek nie."
         },
         {
           "q": "Wys Puntr regstreekse tellings of kansvergelyking?",
-          "a": "Regstreekse tellings, ja: wedstryde wat aan die gang is, wys 'n telling van derdeparty-voere, gemerk as regstreeks en nie-amptelik, en dit kan vertraag of reggestel word. Keuses sluit met die afskop en word eers gegradeer sodra die eindtelling geverifieer is. Puntr vergelyk nog nie boekmakerkanse nie: pryse-vergelyking word vanaf 11 Desember ontwikkel en is nie nou beskikbaar nie."
+          "a": "Regstreekse tellings, ja: wedstryde wat aan die gang is, wys 'n telling van buitevoere, gemerk as regstreeks en nie-amptelik, en dit kan vertraag of reggestel word. Keuses sluit met die afskop en word eers gegradeer sodra die eindtelling nagegaan is. Puntr vergelyk nie boekmakerkanse nie."
         },
         {
           "q": "Kan ek Puntr probeer sonder om iets te waag?",
-          "a": "Ja. Puntr neem nooit weddenskappe nie, en Oefenmodus gebruik 'n fiktiewe liga, sodat jy eers kan leer hoe keuses, gradering en punte werk."
+          "a": "Ja. Puntr neem nooit weddenskappe nie en keuses is gratis. Elke keuse is 1 eenheid op jou rekord werd, nie geld nie."
         }
       ]
     },
@@ -289,5 +276,6 @@
       "join": "Sluit gratis aan",
       "predictions": "Maak 'n voorspelling"
     }
-  }
+  },
+  "planned": "Beplan vir {{month}}."
 }

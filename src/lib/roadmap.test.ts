@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { buildRoadmap, weekWindow } from "@/lib/roadmap";
+import { MARQUEE_BADGE_TEAMS } from "@/lib/marquee-matchups";
+import { buildRoadmap, SPORT_ROADMAP, weekWindow, windowMonth } from "@/lib/roadmap";
+import { competitions } from "@/lib/sports/competitions";
+import afSports from "@/locales/af/sports.json";
+import enSports from "@/locales/en-ZA/sports.json";
 
 const launch = "2026-12-01";
 const stage = (items: ReturnType<typeof buildRoadmap>, sport: string) =>
@@ -47,5 +51,28 @@ describe("roadmap", () => {
   it("never shows anything as live before launch", () => {
     const items = buildRoadmap({ today: "2026-11-05", launch, enabled: ["soccer", "rugby"] });
     expect(items.some((i) => i.stage === "live")).toBe(false);
+  });
+
+  it("names the month a sport's window opens", () => {
+    expect(windowMonth("2027-01-05")).toBe("January 2027");
+    expect(windowMonth("2027-03-02", "af")).toBe("Maart 2027");
+  });
+});
+
+/** Owner rule, 25 Dec 2026: the Sports pages follow the roadmap and the coverage registry, never their own dates. */
+describe("sports pages", () => {
+  it.each([
+    ["en-ZA", enSports],
+    ["af", afSports],
+  ])("keep no launch weeks, months or years in the %s copy", (_code, copy) => {
+    for (const { sport } of SPORT_ROADMAP) {
+      const text = JSON.stringify(copy.items[sport]);
+      expect(text, sport).not.toMatch(/\bwee?k(s|e)? \d|weeks after|weke ná|20\d\d/i);
+    }
+  });
+
+  it("show only clubs from sports that are switched on in the code", () => {
+    const live = new Set<string>(competitions.map((c) => c.sport));
+    for (const team of MARQUEE_BADGE_TEAMS) expect(live.has(team.sport), team.team).toBe(true);
   });
 });

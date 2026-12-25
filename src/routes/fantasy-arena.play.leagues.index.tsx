@@ -14,6 +14,7 @@ import {
 } from "@/components/fantasy-arena/arena-parts";
 import { arenaRpc } from "@/lib/fantasy-access";
 import { arenaErrorKey, useArena, type MyLeague } from "@/lib/fantasy-arena";
+import { showsMemberCount } from "@/lib/leagues-data";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/fantasy-arena/play/leagues/")({ component: LeaguesPage });
@@ -67,7 +68,9 @@ function LeaguesPage() {
               <div>
                 <h2 className="font-display text-lg font-extrabold">{l.name}</h2>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  {t("leagues.ready", { ready: l.ready, members: l.members })}
+                  {showsMemberCount(l.members)
+                    ? t("leagues.ready", { ready: l.ready, members: l.members })
+                    : t("leagues.readyNew")}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">

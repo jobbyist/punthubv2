@@ -11,6 +11,7 @@ import {
   DEFAULT_LEAGUE_LIMITS,
   leagueErrorKey,
   leagueSizeBucket,
+  showsMemberCount,
 } from "./leagues-data";
 import { flattenStrings } from "./translations";
 
@@ -25,14 +26,43 @@ describe("mini-leagues", () => {
   it.each(["en-ZA", "af"])("has %s copy for every error and season key", (code) => {
     const copy = load(code);
     for (const k of LEAGUE_ERROR_KEYS) expect(copy[`errors.${k}`], k).toBeTruthy();
-    for (const k of ["ongoing", "festive", "ongoingLong", "festiveLong"])
-      expect(copy[`season.${k}`], k).toBeTruthy();
+    for (const k of ["ongoing", "festive"]) expect(copy[`season.${k}`], k).toBeTruthy();
   });
 
   it.each(["en-ZA", "af"])("has %s copy for the league bonus nudge", (code) => {
     const copy = load(code);
     expect(copy["page.bonusOn"]).toBeTruthy();
     expect(copy["page.bonusInvite"]).toContain("{{count}}");
+  });
+
+  it("hides the member count until someone other than the captain is in", () => {
+    expect([0, 1, 2, 30].map(showsMemberCount)).toEqual([false, false, true, true]);
+  });
+
+  it.each(["en-ZA", "af"])("has %s copy for deleting a league and for a new league", (code) => {
+    const copy = load(code);
+    for (const k of [
+      "title",
+      "body",
+      "open",
+      "ask",
+      "askBody",
+      "linkOff",
+      "others_one",
+      "others_other",
+      "keep",
+      "keepYou",
+      "bonus",
+      "type",
+      "confirm",
+      "busy",
+      "cancel",
+      "done",
+    ])
+      expect(copy[`remove.${k}`], k).toBeTruthy();
+    // The lines shown before anyone joins never carry a number of members.
+    for (const k of ["page.subNew", "hub.membersNew", "invite.subNew"])
+      expect(copy[k], k).not.toMatch(/count|\d/);
   });
 
   it("unlocks bonuses at 4 members", () => {
@@ -48,6 +78,9 @@ describe("mini-leagues", () => {
     expect(leagueErrorKey("limit_daily_join")).toBe("dailyJoin");
     expect(leagueErrorKey("league_full")).toBe("full");
     expect(leagueErrorKey("Only the captain can do that")).toBe("captain");
+    expect(leagueErrorKey("public_league")).toBe("publicLeague");
+    expect(leagueErrorKey("festive_closed")).toBe("festiveClosed");
+    expect(leagueErrorKey("league_not_found")).toBe("gone");
     expect(leagueErrorKey("AI profiles cannot join private leagues")).toBe("ai");
     expect(leagueErrorKey("Your account is on a break")).toBe("break");
     expect(LEAGUE_ERROR_KEYS).toContain(leagueErrorKey("something unexpected"));

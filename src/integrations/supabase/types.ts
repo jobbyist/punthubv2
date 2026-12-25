@@ -3696,6 +3696,43 @@ export type Database = {
           },
         ]
       }
+      fantasy_blocks: {
+        Row: {
+          blocked_by: string | null
+          created_at: string
+          reason: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          blocked_by?: string | null
+          created_at?: string
+          reason: string
+          user_id: string
+        }
+        Update: {
+          blocked_by?: string | null
+          created_at?: string
+          reason?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_blocks_blocked_by_fkey"
+            columns: ["blocked_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fantasy_blocks_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       fantasy_clubs: {
         Row: {
           city: string
@@ -3705,6 +3742,7 @@ export type Database = {
           short_code: string
           slug: string
           sort_order: number
+          sport: string
         }
         ComputedFields: never
         Insert: {
@@ -3715,6 +3753,7 @@ export type Database = {
           short_code: string
           slug: string
           sort_order?: number
+          sport?: string
         }
         Update: {
           city?: string
@@ -3724,6 +3763,7 @@ export type Database = {
           short_code?: string
           slug?: string
           sort_order?: number
+          sport?: string
         }
         Relationships: []
       }
@@ -4293,6 +4333,7 @@ export type Database = {
           rating: number
           shirt: number
           slug: string
+          sport: string
         }
         ComputedFields: never
         Insert: {
@@ -4305,6 +4346,7 @@ export type Database = {
           rating: number
           shirt: number
           slug: string
+          sport?: string
         }
         Update: {
           active?: boolean
@@ -4316,6 +4358,7 @@ export type Database = {
           rating?: number
           shirt?: number
           slug?: string
+          sport?: string
         }
         Relationships: [
           {
@@ -4398,6 +4441,7 @@ export type Database = {
           number: number
           player_points: Json | null
           season: number | null
+          sport: string
           stage: number | null
           status: string
         }
@@ -4413,6 +4457,7 @@ export type Database = {
           number: number
           player_points?: Json | null
           season?: number | null
+          sport?: string
           stage?: number | null
           status?: string
         }
@@ -4427,6 +4472,7 @@ export type Database = {
           number?: number
           player_points?: Json | null
           season?: number | null
+          sport?: string
           stage?: number | null
           status?: string
         }
@@ -4444,6 +4490,7 @@ export type Database = {
         Row: {
           captain: string
           players: string[]
+          sport: string
           updated_at: string
           user_id: string
         }
@@ -4451,12 +4498,14 @@ export type Database = {
         Insert: {
           captain: string
           players: string[]
+          sport?: string
           updated_at?: string
           user_id: string
         }
         Update: {
           captain?: string
           players?: string[]
+          sport?: string
           updated_at?: string
           user_id?: string
         }
@@ -4464,7 +4513,7 @@ export type Database = {
           {
             foreignKeyName: "fantasy_squads_user_id_fkey"
             columns: ["user_id"]
-            isOneToOne: true
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -5720,6 +5769,7 @@ export type Database = {
           archived_at: string | null
           competitions: string[] | null
           created_at: string
+          deleted_at: string | null
           ends_at: string | null
           expected_members: number | null
           id: string
@@ -5740,6 +5790,7 @@ export type Database = {
           archived_at?: string | null
           competitions?: string[] | null
           created_at?: string
+          deleted_at?: string | null
           ends_at?: string | null
           expected_members?: number | null
           id?: string
@@ -5759,6 +5810,7 @@ export type Database = {
           archived_at?: string | null
           competitions?: string[] | null
           created_at?: string
+          deleted_at?: string | null
           ends_at?: string | null
           expected_members?: number | null
           id?: string
@@ -14743,6 +14795,7 @@ export type Database = {
           archived_at: string
           captain: string
           created_at: string
+          deleted_at: string
           expected_members: number
           id: string
           invite_code: string
@@ -15481,6 +15534,7 @@ export type Database = {
           archived_at: string | null
           competitions: string[] | null
           created_at: string
+          deleted_at: string | null
           ends_at: string | null
           expected_members: number | null
           id: string
@@ -15579,6 +15633,7 @@ export type Database = {
         Args: { p_feature: string; p_user: string }
         Returns: Json
       }
+      delete_league: { Args: { p_league: string }; Returns: number }
       dm_block: { Args: { p_user: string }; Returns: undefined }
       dm_can_message: { Args: { p_user: string }; Returns: string }
       dm_delete_message: { Args: { p_message: string }; Returns: undefined }
@@ -15613,10 +15668,7 @@ export type Database = {
         Args: { p_message: string; p_note?: string; p_reason: string }
         Returns: undefined
       }
-      dm_resolve_report: {
-        Args: { p_report: string }
-        Returns: undefined
-      }
+      dm_resolve_report: { Args: { p_report: string }; Returns: undefined }
       dm_send: { Args: { p_body: string; p_user: string }; Returns: string }
       dm_set_muted: {
         Args: { p_muted: boolean; p_thread: string }
@@ -15801,6 +15853,14 @@ export type Database = {
         Args: { p_reply: string; p_report: string; p_status: string }
         Returns: undefined
       }
+      fantasy_admin_cancel_round: {
+        Args: { p_round: string }
+        Returns: undefined
+      }
+      fantasy_admin_clear_tests: {
+        Args: { p_sport: string }
+        Returns: undefined
+      }
       fantasy_admin_correct: {
         Args: {
           p_action: string
@@ -15808,6 +15868,15 @@ export type Database = {
           p_fixture: string
           p_reason: string
         }
+        Returns: undefined
+      }
+      fantasy_admin_manage: { Args: Record<PropertyKey, never>; Returns: Json }
+      fantasy_admin_message: {
+        Args: { p_message: string; p_title: string; p_to: string }
+        Returns: number
+      }
+      fantasy_admin_move_round: {
+        Args: { p_at: string; p_rest?: boolean; p_round: string }
         Returns: undefined
       }
       fantasy_admin_overview: {
@@ -15819,22 +15888,63 @@ export type Database = {
         Returns: string
       }
       fantasy_admin_quick_sprint: {
-        Args: Record<PropertyKey, never>
+        Args: { p_sport?: string }
         Returns: string
       }
       fantasy_admin_remove_member: {
         Args: { p_user: string }
         Returns: undefined
       }
+      fantasy_admin_remove_squad: {
+        Args: { p_reason: string; p_sport: string; p_user: string }
+        Returns: undefined
+      }
       fantasy_admin_round: { Args: { p_round: string }; Returns: Json }
+      fantasy_admin_set_badge: {
+        Args: { p_badge: string; p_on: boolean; p_username: string }
+        Returns: undefined
+      }
+      fantasy_admin_set_block: {
+        Args: { p_on: boolean; p_reason?: string; p_username: string }
+        Returns: undefined
+      }
+      fantasy_admin_set_club: {
+        Args: { p_city: string; p_code: string; p_name: string; p_slug: string }
+        Returns: undefined
+      }
+      fantasy_admin_set_contest: {
+        Args: { p_kind: string; p_on: boolean }
+        Returns: undefined
+      }
       fantasy_admin_set_group: {
         Args: { p_group: string; p_on: boolean }
+        Returns: undefined
+      }
+      fantasy_admin_set_league: {
+        Args: { p_league: string; p_on: boolean }
         Returns: undefined
       }
       fantasy_admin_set_open: { Args: { p_open: boolean }; Returns: undefined }
       fantasy_admin_set_paused: {
         Args: { p_paused: boolean }
         Returns: undefined
+      }
+      fantasy_admin_set_player: {
+        Args: {
+          p_name: string
+          p_price: number
+          p_shirt: number
+          p_slug: string
+        }
+        Returns: undefined
+      }
+      fantasy_admin_set_sport: {
+        Args: { p_sport: string; p_state: string }
+        Returns: undefined
+      }
+      fantasy_admin_start_season: {
+        Args: { p_clear_tests?: boolean; p_first: string; p_sport: string }
+        Returns: number
       }
       fantasy_cup: { Args: { p_cup?: string }; Returns: Json }
       fantasy_engine_pending: {
@@ -15851,12 +15961,13 @@ export type Database = {
         }
         Returns: undefined
       }
-      fantasy_home: { Args: Record<PropertyKey, never>; Returns: Json }
+      fantasy_home: { Args: { p_sport?: string }; Returns: Json }
       fantasy_home_extras: { Args: Record<PropertyKey, never>; Returns: Json }
+      fantasy_is_open: { Args: Record<PropertyKey, never>; Returns: boolean }
       fantasy_join_cup: { Args: Record<PropertyKey, never>; Returns: string }
-      fantasy_join_sprint: { Args: Record<PropertyKey, never>; Returns: string }
+      fantasy_join_sprint: { Args: { p_sport?: string }; Returns: string }
       fantasy_league: { Args: { p_league: string }; Returns: Json }
-      fantasy_market: { Args: Record<PropertyKey, never>; Returns: Json }
+      fantasy_market: { Args: { p_sport?: string }; Returns: Json }
       fantasy_my_access: { Args: Record<PropertyKey, never>; Returns: Json }
       fantasy_my_badges: { Args: Record<PropertyKey, never>; Returns: Json }
       fantasy_my_leagues: { Args: Record<PropertyKey, never>; Returns: Json }
@@ -15869,7 +15980,10 @@ export type Database = {
         Args: { p_captain: string; p_players: string[] }
         Returns: undefined
       }
-      fantasy_season_table: { Args: { p_season?: number }; Returns: Json }
+      fantasy_season_table: {
+        Args: { p_season?: number; p_sport?: string }
+        Returns: Json
+      }
       fantasy_set_league: {
         Args: { p_league: string; p_on: boolean }
         Returns: undefined
@@ -16199,6 +16313,10 @@ export type Database = {
           user_id: string
           username: string
         }[]
+      }
+      leagues_purge_deleted: {
+        Args: Record<PropertyKey, never>
+        Returns: number
       }
       leave_league: { Args: { p_league: string }; Returns: undefined }
       list_rewards: {
@@ -16979,6 +17097,7 @@ export type Database = {
           archived_at: string | null
           competitions: string[] | null
           created_at: string
+          deleted_at: string | null
           ends_at: string | null
           expected_members: number | null
           id: string

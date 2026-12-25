@@ -2,7 +2,7 @@ import { TeamLogo } from "@/components/team-logo";
 import { MARQUEE_BADGE_TEAMS } from "@/lib/marquee-matchups";
 
 /**
- * Endless strip of curated team badges across sports. TeamLogo resolves the verified Parallel-sourced badge from
+ * Endless strip of curated football club badges. TeamLogo resolves the verified Parallel-sourced badge from
  * the registry and keeps a neutral initials fallback while a team is being resolved.
  */
 export function BadgeMarquee({ label }: { label: string }) {
@@ -23,8 +23,8 @@ export function BadgeMarquee({ label }: { label: string }) {
   );
   return (
     <section aria-label={label} className="relative overflow-hidden py-6">
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-background to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-background to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-surface to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-surface to-transparent" />
       <div className="puntr-marquee flex w-max">
         {row(false)}
         {row(true)}
