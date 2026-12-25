@@ -1336,6 +1336,16 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [ ] Create Your Player, after the pilot: Puntr Pro only, from the monthly allowance. Standard voices, or a cloned voice made with ElevenLabs and deleted afterwards. Needs `/privacy`, consent wording, data export and `[attorney review]`.
 - [ ] 13+ version: a separate, limited version after written clearance from counsel, ElevenLabs and the Film and Publication Board.
 
+### 25 December 2026: Messages in the new look, and Admin > Messages (Platform Updates "Messages: new look and admin screen")
+- [x] Built on branch `feat/direct-messages`, screens shown to the owner. Not merged: waits for his approval.
+- [ ] `/messages`: hero with its own example-chat graphic, the two "who can message you" switches on a first visit, chat list with times. Conversation: fills the phone screen, list beside it on desktop, bottom sheets for options, block and report. No affiliate banner on these pages.
+- [ ] Entry points: site menu, account (with the unread count), profile button.
+- [ ] Admin > Messages: on/off switch, counts, reports to review and closed, pause a member for 7, 30 or 90 days, lift a pause, every action in the admin log, a bell for admins on each new report. Replaces the list in Admin > Reports. Migration `20261225223000_direct_messages_admin.sql` (reports now outlive a deleted profile), applied with the release.
+- [x] Joined up with PR #863 (long conversations, deleted messages, report closing). A first visit keeps both switches on screen until the member leaves the page.
+- [x] Release drafts: Newsroom article `puntr-messages`, pop-up and email with new pictures (`20261225223200_messages_release_drafts.sql`, drafts only). The email is marketing kind, so only members who agreed to marketing email get it.
+- [x] `supabase/tests/direct_messages.sql` rehearses the whole feature with invented members and rolls back; passes on a local database, not yet run on the hosted one.
+- [ ] Live check with two accounts the owner holds: `docs/messages-live-test.md`.
+
 ## 25 December 2026: Festive League announcement (Platform Updates "Festive League announcement: article, email and new pictures")
 
 - [x] Owner chose "Both now" on 25 Dec 2026 at 20:53 SAST: publish the Newsroom article `festive-league-and-january-giveaway` and send the email "Festive League and January giveaway" to members who agreed to marketing email.

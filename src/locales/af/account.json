@@ -35,9 +35,7 @@
       "username_taken": "Daardie gebruikersnaam is reeds geneem.",
       "not_editable": "Hierdie rekening kan nie sy gebruikersnaam verander nie.",
       "error": "Kon nie jou gebruikersnaam bywerk nie. Probeer asseblief weer."
-    },
-    "messagesLink": "Boodskappe",
-    "messagesBody": "Private boodskappe met Mini-Liga-maats, Pro-lede en tipsters. Af totdat jy dit aanskakel."
+    }
   },
   "privacy": {
     "title": "Privaatheid en data",
@@ -378,6 +376,12 @@
       "feedback": {
         "title": "My terugvoer en versoeke",
         "body": "Volg op wat jy ons vertel het"
+      },
+      "messages": {
+        "title": "Boodskappe",
+        "body": "Private gesprekke met ligamaats en tipsters",
+        "unread_one": "{{count}} ongeleesde gesprek",
+        "unread_other": "{{count}} ongeleesde gesprekke"
       }
     },
     "free": "Gratis",
