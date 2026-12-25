@@ -922,7 +922,7 @@ function PlayerForm({ player: p, busy, run }: { player: Player; busy: boolean; r
             className="mt-1"
           />
         </label>
-        <Button type="submit" disabled={busy || same || !price || !shirt}>
+        <Button type="submit" disabled={busy || same || !price || shirt === ""}>
           Save
         </Button>
       </form>

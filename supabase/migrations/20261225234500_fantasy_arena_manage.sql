@@ -180,8 +180,8 @@ begin
   perform private.fantasy_admin();
   perform private.fantasy_known_sport(p_sport);
   if p_first is null or p_first < now() + interval '5 minutes' or p_first > now() + interval '60 days' then raise exception 'bad_time'; end if;
-  perform private.fantasy_advance();
   perform pg_advisory_xact_lock(hashtext('fantasy_advance'));
+  perform private.fantasy_advance();
   if exists (select 1 from public.fantasy_rounds where sport = p_sport and kind = 'league' and status = 'locked') then raise exception 'round_playing'; end if;
   if p_clear_tests then
     perform private.fantasy_clear_tests(p_sport);
@@ -243,7 +243,7 @@ begin
   if r.status <> 'open' or (r.kind = 'cup' and (select status from public.fantasy_cups where id = r.cup_id) <> 'open') then raise exception 'round_started'; end if;
   for v_user in select user_id from public.fantasy_entries where round_id = r.id and user_id is not null
                 union select user_id from public.fantasy_cup_entries where cup_id = r.cup_id and user_id is not null loop
-    perform private.fantasy_note(v_user, case r.kind when 'cup' then 'Your cup was called off' else 'Your sprint was called off' end,
+    perform private.fantasy_note(v_user, format('Your %s was called off', case r.kind when 'league' then 'round' else r.kind end),
       'It will not be played. Your squad is safe, and you can join the next one in the Arena.');
   end loop;
   if r.kind = 'cup' then delete from public.fantasy_cups where id = r.cup_id;
@@ -331,7 +331,8 @@ create or replace function public.fantasy_admin_set_league(p_league uuid, p_on b
 returns void language plpgsql security definer set search_path = public, pg_temp as $$
 begin
   perform private.fantasy_admin();
-  update public.fantasy_leagues set active = p_on where league_id = p_league and p_on is not null;
+  if p_on is null then raise exception 'on_missing'; end if;
+  update public.fantasy_leagues set active = p_on where league_id = p_league;
   if not found then raise exception 'league_not_found'; end if;
   perform private.log_admin_action('fantasy_league_changed', null, p_league::text, jsonb_build_object('on', p_on));
 end;
