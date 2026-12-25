@@ -16,6 +16,16 @@ export interface LeagueSummary {
   scoring_mode: ScoringMode;
   competitions: string[] | null;
   starts_at: string;
+  /** Set for leagues Puntr runs (Festive, PSL season). Their captain is an admin and can't delete them. */
+  public_key: string | null;
+}
+
+/**
+ * A new league shows no member count: the number appears once someone other than the captain has joined (owner,
+ * 25 Dec 2026). `members` counts the captain.
+ */
+export function showsMemberCount(members: number): boolean {
+  return members > 1;
 }
 
 export interface LeagueRow {
@@ -120,10 +130,6 @@ export const MIN_PICKS_TO_RANK = 3;
 /** A league unlocks weekly PuntPoints bonuses once this many members rank in a week. */
 export const LEAGUE_BONUS_MIN_MEMBERS = 4;
 
-/** Seasons a captain can pick. `ongoing` has no end date. */
-export const LEAGUE_SEASONS = ["ongoing", "festive-2026"] as const;
-export type LeagueSeason = (typeof LEAGUE_SEASONS)[number];
-
 export function leagueInviteUrl(code: string): string {
   return `${SITE}/l/${encodeURIComponent(code)}`;
 }
@@ -162,6 +168,9 @@ export const LEAGUE_ERROR_KEYS = [
   "notFound",
   "ai",
   "captain",
+  "publicLeague",
+  "festiveClosed",
+  "gone",
   "scoreClosed",
   "competitions",
   "scoringLocked",
@@ -179,6 +188,9 @@ export function leagueErrorKey(message: string): string {
   if (m.includes("limit_daily_create")) return "dailyCreate";
   if (m.includes("limit_daily_join")) return "dailyJoin";
   if (m.includes("league_full")) return "full";
+  if (m.includes("public_league")) return "publicLeague";
+  if (m.includes("league_not_found")) return "gone";
+  if (m.includes("festive_closed")) return "festiveClosed";
   if (m.includes("sign in")) return "signin";
   if (m.includes("18+")) return "age";
   if (m.includes("break")) return "break";
@@ -200,9 +212,11 @@ export async function fetchMyLeagues(): Promise<LeagueSummary[]> {
   const { data, error } = await supabase
     .from("leagues")
     .select(
-      "id, name, slug, invite_code, season_key, max_members, owner_id, scoring_mode, competitions, starts_at, league_members(count)",
+      "id, name, slug, invite_code, season_key, max_members, owner_id, scoring_mode, competitions, starts_at, public_key, league_members(count)",
     )
     .is("archived_at", null)
+    // Members who left don't count.
+    .is("league_members.left_at", null)
     .order("created_at", { ascending: false });
   if (error) throw error;
   return (data ?? []).map((l) => {
@@ -237,13 +251,12 @@ export async function fetchLeaguePreview(code: string): Promise<LeaguePreview | 
 
 export async function createLeague(
   name: string,
-  season: LeagueSeason,
   mode: ScoringMode = "markets",
   competitions?: string[],
 ): Promise<string> {
   const { data, error } = await supabase.rpc("create_league", {
     p_name: name,
-    p_season: season,
+    p_season: "ongoing", // no end date; the Festive League is Puntr's own and nobody can start another
     ...(mode === "score" ? { p_scoring_mode: mode, p_competitions: competitions ?? [] } : {}),
   });
   if (error) throw error;
@@ -267,6 +280,16 @@ export async function joinLeague(code: string, ref?: string | null): Promise<str
 export async function leaveLeague(id: string): Promise<void> {
   const { error } = await supabase.rpc("leave_league", { p_league: id });
   if (error) throw error;
+}
+
+/**
+ * Deletes a private league its captain started. It closes for every member at once and they are told in the app;
+ * picks, results and PuntPoints stay. Returns how many other members were told.
+ */
+export async function deleteLeague(id: string): Promise<number> {
+  const { data, error } = await supabase.rpc("delete_league", { p_league: id });
+  if (error) throw error;
+  return data ?? 0;
 }
 
 export async function regenerateInvite(id: string): Promise<string> {

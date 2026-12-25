@@ -1301,14 +1301,16 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] Opt-in DMs between Puntr Pro members and Tipster Support tipsters, and between members of the same Mini-League (private or public). Both off by default (Account > Privacy > Direct messages); either side can switch off or block. Human, 18+ and not-on-a-break members only; AI profiles never. Messages are text only (1000 characters), with no links, phone numbers, emails, bookmaker names or promotion; block, mute, remove, report (copy kept), rate limits (60 an hour, 30 an hour per conversation, 10 new conversations a day, repeat-message guard), automatic 7-day pause after three different reporters in a week. In-app notification only, never showing the message. Retention 90 days (daily job), erased on account deletion, included in the data export. New `/messages` and `/messages/:threadId` pages with `FeatureHero`, a Message button on profiles, and a Direct messages section in Account > Privacy. No message text goes to any AI service, so the AI economics rule does not apply.
 - [x] Switched ON at the owner's request on 25 Dec 2026 (`dm_enabled` = true, Admin > System). Moved to `main` on its own; the rest of `mvp/launch` stays there. Migrations `20261225060000_direct_messages.sql`, `20261225061000_platform_updates_direct_messages.sql`. `/privacy` row (EN and AF) and version `2026-12-25-direct-messages`, `docs/legal-changelog.md` entry `[attorney review]`.
 - [x] Admin > Reports lists reported messages, with the text, the reason and both members; an admin marks each one dealt with.
+- [x] 25 Dec 2026, after review: conversations longer than 50 messages can be read back with "Show earlier messages", and a new message in a long conversation is marked read while it is open; the database (not the browser) records which admin closed a report and when (`dm_resolve_report`, migration `20261225190000_dm_resolve_report.sql`); Account > Privacy shows the live number of days messages are kept.
 - [ ] Owed: release comms (pop-up, email with screenshot, Newsroom article) wait for the owner's approval of the email screenshot; `[attorney review]` items in `docs/legal-changelog.md`.
 
 ## 25 December 2026: Fantasy Arena rollout and Create Your Player (Platform Updates, five tasks of the same date)
 
 - [x] Owner approved the Story Mode and Face-Off screens, the voices and the credit prices. Building starts with the pilot: episode 1 and friendly Face-Off, invited adult testers only.
 - [x] Direct messages switched on at the owner's request.
-- [ ] Recommendations for the whole rollout and the Create Your Player screens: waiting for the owner's approval. No code yet.
-- [ ] Print and deliver for the comic (The Courier Guy, locker or door), paid in rand. Prices proposed.
+- [x] Owner approved the rollout order, the prices and the Create Your Player screens (evening of 25 Dec). English first; Afrikaans versions of the game are not a priority for now.
+- [ ] Rare player cards (buying, swapping, selling) and 3D matches as a paid feature: plan and screens for the owner's approval. No code yet.
+- [ ] Print and deliver for the comic (The Courier Guy, locker or door), paid in rand. Prices approved; needs a courier account and a printer quote.
 - [ ] PuntPoints for finishing a paid game, the same win or lose, with daily and monthly caps. Waiting for counsel before it goes live. Stakes stay on hold.
 - [ ] Create Your Player, after the pilot: Puntr Pro only, from the monthly allowance. Standard voices, or a cloned voice made with ElevenLabs and deleted afterwards. Needs `/privacy`, consent wording, data export and `[attorney review]`.
 - [ ] 13+ version: a separate, limited version after written clearance from counsel, ElevenLabs and the Film and Publication Board.
@@ -1319,3 +1321,26 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] New copy: scoring, which picks count (locked from 26 December, whenever the member joins), Puntr's odds, the match picker, the new look and the January R250 voucher.
 - [x] Five pictures in the new look, replacing the cover that named only an OTT voucher: `public/newsroom/festive-league-2026.png` and `public/newsroom/sections/festive-league-{scoring,picker,voucher,entries}.png`.
 - Pop-up: the Festive League invite pop-up was already live.
+
+## 25 December 2026: Session 7, PUNT AI duel preview (Platform Updates "Session 7: PUNT AI duel preview")
+
+- [x] A short PUNT AI preview of the match in the challenge dialog and on the duel accept panel (`src/components/duels/duel-preview.tsx`, `src/lib/duel-preview.ts`). It is the shared match write-up: same price (2 credits, or from the one monthly allowance), kept once opened, free for the Betway Premiership. Football only, follows the Admin > PUNT AI switch, starts no chat. Only the match goes to research, as before, so no legal copy changed.
+- [x] First merged into `mvp/launch` (PR #856), which members don't get. Moved to `main` on its own and fitted to PUNT AI 1.4.0: price on the button, the top-up sheet when credits run out, whole lines in the short version, sources shown with the full text, and the challenge dialog has rounded corners on phones. No schema change; `20261225100000` (the Platform Updates row) was already applied.
+- [x] Checked at phone size (390 and 320 wide) on a local copy with a stand-in database: price, paying with credits and with Pro, free PSL preview, expand and collapse, no credits and the top-up sheet, PUNT AI switched off, changing match while a preview opens.
+- [x] PUNT AI guide 1.4.1 is filed in Admin > Internal documents (25 Dec 2026).
+- [ ] The ten PUNT AI 1.4.0 quality questions in Admin > PUNT AI are not checked yet.
+- [ ] Release pop-up, email and Newsroom article: drafted together with the PUNT AI 1.4.0 news, waiting for the owner's approval.
+
+## 25 December 2026: Captains can delete a private Mini-League (Platform Updates "Mini-Leagues: captains can delete a private league, new leagues hide the member count")
+
+- [x] "Delete this league" on the captain's league page (`src/components/leagues/delete-league.tsx`). The sheet says what goes and what stays; with other members in the league, the captain types its name first. Private leagues only, checked in the database (`delete_league`).
+- [x] It closes for everyone at once and the other members are told in the app. They keep their picks, results and PuntPoints. An admin can restore it for 30 days (Admin > Growth > Leagues), then it is erased.
+- [x] No member count until someone other than the captain joins: league list, league page, pick list, invite page, WhatsApp picture, share card, moved pools and Fantasy Arena. Members who left no longer count.
+- [x] `/terms` and `/privacy` (EN and AF), `docs/legal-changelog.md`.
+- [x] Owner said "Put it live" on 25 Dec 2026 at 22:48 SAST: `20261225204500_captain_delete_league.sql` applied, PR #874 merged.
+
+## 25 December 2026: One Festive League (Platform Updates "Mini-Leagues: one Festive League, no new ones")
+
+- [x] Owner, 25 Dec 2026: "Don't allow anyone to create any more festive leagues". A trigger on `leagues` refuses any new festive league, for members and admins (`20261225213000_one_festive_league.sql`). Drop the trigger to run one next year.
+- [x] `festive_league_public()` finds the league by its key, so a private league can never take the public one's place on the join cards, the pop-up or the homepage.
+- [x] The season choice is gone from the start-a-league form (every new league is ongoing), and the festive form is gone from Admin > Growth > Leagues.

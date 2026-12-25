@@ -153,5 +153,18 @@
     "on_break": "Jou rekening is op 'n breek, so duelle is vir eers vir jou gesluit.",
     "age_not_attested": "Bevestig eers in jou rekening dat jy 18+ is."
   },
-  "heroTitle": "Een wedstryd. Twee voorspellings. Beslis op die uitslag."
+  "heroTitle": "Een wedstryd. Twee voorspellings. Beslis op die uitslag.",
+  "preview": {
+    "title": "PUNT AI-voorskou",
+    "lead": "'n Kort, nagevorsde oorsig van hierdie wedstryd voor jy duelleer: vorm, spannuus en waarna om te kyk. Jy maak steeds self die keuses.",
+    "open_one": "Maak die voorskou oop: {{count}} krediet",
+    "open_other": "Maak die voorskou oop: {{count}} krediete",
+    "openFree": "Maak die voorskou oop",
+    "free": "Gratis vir hierdie wedstryd.",
+    "researched": "Nagevors {{date}}.",
+    "more": "Lees die volledige wedstrydverslag",
+    "less": "Wys minder",
+    "loading": "Soek tans 'n voorskou…",
+    "note": "Deur KI uit sy bronne geskryf. Dit kan verkeerd of verouderd wees, en dis nie 'n wedtip nie."
+  }
 }

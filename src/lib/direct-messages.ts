@@ -111,6 +111,47 @@ export function previewText(body: string, fromMe: boolean, youLabel: string, max
   return fromMe ? `${youLabel}: ${clipped}` : clipped;
 }
 
+/** How many messages `dm_thread_messages` returns at a time. */
+export const DM_PAGE_SIZE = 50;
+/** The most messages checked at once when looking for deleted ones. */
+export const DM_LIVE_CHECK = 1000;
+
+/**
+ * Joins the newest page onto what is already on screen, so earlier messages the member opened stay there. If the page
+ * is full and shares nothing with the screen, messages were missed in between: start again from the page.
+ */
+export function mergeNewest(
+  shown: DmMessage[] | null,
+  page: DmMessage[],
+): { messages: DmMessage[]; restarted: boolean } {
+  const ids = new Set(page.map((m) => m.id));
+  const overlaps = (shown ?? []).some((m) => ids.has(m.id));
+  const first = page[0];
+  if (!shown?.length || !first || (page.length >= DM_PAGE_SIZE && !overlaps)) {
+    return { messages: page, restarted: true };
+  }
+  const start = Date.parse(first.created_at);
+  // A short page is the whole conversation, so anything else on screen has been deleted.
+  const earlier =
+    page.length < DM_PAGE_SIZE
+      ? []
+      : shown.filter((m) => !ids.has(m.id) && Date.parse(m.created_at) < start);
+  return { messages: [...earlier, ...page], restarted: false };
+}
+
+/** Takes away earlier messages that are no longer in the database, because their sender deleted them. */
+export function dropDeleted(
+  shown: DmMessage[],
+  live: ReadonlyArray<{ id: string; created_at: string }>,
+): DmMessage[] {
+  const ids = new Set(live.map((m) => m.id));
+  const last = live.at(-1);
+  // A full answer may stop early: only judge messages up to the last one it covers.
+  const until =
+    live.length >= DM_LIVE_CHECK && last ? Date.parse(last.created_at) : Number.POSITIVE_INFINITY;
+  return shown.filter((m) => ids.has(m.id) || Date.parse(m.created_at) > until);
+}
+
 async function rows<T>(name: string, args?: Record<string, unknown>): Promise<T[]> {
   const { data, error } = await db.rpc(name, args);
   if (error) throw new Error(error.message);
@@ -157,6 +198,20 @@ export async function fetchThreadInfo(threadId: string): Promise<DmThreadInfo | 
 export const fetchMessages = (threadId: string, before?: string) =>
   rows<DmMessage>("dm_thread_messages", { p_thread: threadId, p_before: before ?? null });
 
+/** Which messages from `since` up to (not including) `before` still exist. Row-level security limits it to the pair. */
+export async function fetchLiveMessages(threadId: string, since: string, before: string) {
+  const { data, error } = await db
+    .from("dm_messages")
+    .select("id, created_at")
+    .eq("thread_id", threadId)
+    .gte("created_at", since)
+    .lt("created_at", before)
+    .order("created_at", { ascending: true })
+    .limit(DM_LIVE_CHECK);
+  if (error) throw new Error(error.message);
+  return (data ?? []) as Array<{ id: string; created_at: string }>;
+}
+
 export async function fetchThreadWith(userId: string): Promise<string | null> {
   const { data, error } = await db.rpc("dm_thread_with", { p_user: userId });
   if (error) return null;
@@ -187,6 +242,10 @@ export const reportMessage = (messageId: string, reason: DmReportReason, note?: 
     p_reason: reason,
     p_note: note?.trim() || null,
   });
+
+/** Admin only: marks a reported message as dealt with. The database records who and when. */
+export const resolveMessageReport = (reportId: string) =>
+  call("dm_resolve_report", { p_report: reportId });
 
 export async function fetchDmSettings(userId: string): Promise<DmSettings> {
   const { data, error } = await db
