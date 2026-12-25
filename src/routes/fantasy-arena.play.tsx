@@ -8,7 +8,7 @@ import { ArenaLanding } from "@/components/fantasy-arena/arena-landing";
 import { ArenaLoading } from "@/components/fantasy-arena/arena-parts";
 import { FeatureLogo } from "@/components/feature/feature-logo";
 import { RgNotice } from "@/components/rg-notice";
-import { useArenaAccess } from "@/lib/fantasy-access";
+import { useArenaStatus } from "@/lib/fantasy-access";
 import { headT } from "@/lib/i18n/head";
 
 export const Route = createFileRoute("/fantasy-arena/play")({
@@ -34,7 +34,7 @@ const TABS = [
 /** Everything inside the Arena. Anyone without access gets the landing page here too, and the database refuses them. */
 function ArenaFrame() {
   const { t } = useTranslation("fantasy-arena");
-  const access = useArenaAccess();
+  const { access, paused } = useArenaStatus();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const tabs = useRef<HTMLUListElement>(null);
   // On a phone the tabs scroll sideways: keep the current one in view.
@@ -75,6 +75,14 @@ function ArenaFrame() {
             ))}
           </ul>
         </nav>
+        {paused && (
+          <p role="status" className="rounded-3xl bg-card p-5 text-[15px]">
+            <strong className="block font-display text-lg font-extrabold">
+              {t("paused.title")}
+            </strong>
+            {t("paused.body")}
+          </p>
+        )}
         {access === "loading" ? <ArenaLoading /> : <Outlet />}
         <footer className="space-y-2 pt-4 text-center">
           <Link

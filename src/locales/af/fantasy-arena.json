@@ -83,7 +83,10 @@
     "fantasy_no_access": "Jy het nie nou toegang tot Fantasy Arena nie.",
     "other": "Dit het nie gewerk nie. Probeer weer.",
     "not_captain": "Net die liga se kaptein kan dit doen.",
-    "league_not_found": "Daardie liga is nie in die Arena nie."
+    "league_not_found": "Daardie liga is nie in die Arena nie.",
+    "arena_paused": "Nuwe rondes is vir eers gestaak. Jou span is veilig.",
+    "report_closed": "Jy kan 'n klaar ronde waarin jy gespeel het, een keer binne sewe dae rapporteer.",
+    "report_length": "Skryf asseblief tussen 5 en 500 karakters."
   },
   "problem": {
     "size": "Kies vyf spelers: een doelwagter en vier veldspelers.",
@@ -363,6 +366,29 @@
       "survivor": "Haal die eindstryd van die Kasi Knockout Cup.",
       "arena_legend": "Eindig 'n seisoen boaan die tabel, met vier of meer lede daarin.",
       "triple_threat": "Speel al drie sportsoorte."
+    }
+  },
+  "paused": {
+    "title": "Nuwe rondes is gestaak",
+    "body": "Wedstryde wat reeds aan die gang is, word klaar gespeel. Jou span is veilig en jou volgende ronde kry 'n nuwe tyd wanneer ons weer begin, so tye hier kan skuif."
+  },
+  "corrections": {
+    "title": "Hierdie uitslag is reggestel",
+    "body": "Ons het iets verander nadat die wedstryde klaar was. Almal se punte en plekke is oor uitgewerk.",
+    "added": "Bygevoeg: {{what}}",
+    "removed": "Uitgehaal: {{what}}"
+  },
+  "report": {
+    "open": "Is iets verkeerd met hierdie uitslag?",
+    "title": "Wat lyk verkeerd?",
+    "body": "Vertel ons in 'n sin of twee. Ons gaan dit na en antwoord hier. Jy kan een verslag per ronde stuur, tot sewe dae nadat dit klaar is.",
+    "send": "Stuur verslag",
+    "sent": "Gestuur. Ons antwoord op hierdie bladsy.",
+    "yours": "Jou verslag",
+    "status": {
+      "open": "Ons gaan jou verslag na",
+      "corrected": "Jy was reg: dit is reggestel",
+      "stands": "Nagegaan: die uitslag bly staan"
     }
   }
 }

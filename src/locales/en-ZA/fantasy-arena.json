@@ -83,7 +83,10 @@
     "fantasy_no_access": "You do not have access to Fantasy Arena right now.",
     "other": "That did not work. Try again.",
     "not_captain": "Only the league's captain can do that.",
-    "league_not_found": "That league is not in the Arena."
+    "league_not_found": "That league is not in the Arena.",
+    "arena_paused": "New rounds are paused for now. Your squad is safe.",
+    "report_closed": "You can report a finished round you played in, once, for seven days.",
+    "report_length": "Please write between 5 and 500 characters."
   },
   "problem": {
     "size": "Pick five players: one keeper and four outfield.",
@@ -363,6 +366,29 @@
       "survivor": "Reach the final of the Kasi Knockout Cup.",
       "arena_legend": "Finish a season top of the table, with four or more members in it.",
       "triple_threat": "Play all three sports."
+    }
+  },
+  "paused": {
+    "title": "New rounds are paused",
+    "body": "Matches already under way will finish. Your squad is safe and your next round gets a new time when we start again, so times shown here may move."
+  },
+  "corrections": {
+    "title": "This result was corrected",
+    "body": "We changed something after the matches ended. Everyone's points and places were worked out again.",
+    "added": "Added: {{what}}",
+    "removed": "Taken out: {{what}}"
+  },
+  "report": {
+    "open": "Something wrong with this result?",
+    "title": "What looks wrong?",
+    "body": "Tell us in a sentence or two. We check it and answer here. You can send one report for each round, up to seven days after it ends.",
+    "send": "Send report",
+    "sent": "Sent. We'll answer on this page.",
+    "yours": "Your report",
+    "status": {
+      "open": "We're checking your report",
+      "corrected": "You were right: it's corrected",
+      "stands": "Checked: the result stands"
     }
   }
 }

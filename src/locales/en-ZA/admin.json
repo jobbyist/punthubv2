@@ -72,7 +72,8 @@
     "mobileApps": "Mobile Apps",
     "npi": "NO PUNT INTENDED",
     "fantasyArena": "Fantasy Arena",
-    "messages": "Messages"
+    "messages": "Messages",
+    "serviceStatus": "Service status"
   },
   "settle": {
     "title": "Settlement",

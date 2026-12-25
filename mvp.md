@@ -52,6 +52,9 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 25 December 2026: PuntPoints this-week panel (Platform Updates "PuntPoints: this week's progress and streak")
+- [x] `/puntpoints` balance card shows the member's lock points (of 10) and scoring picks (of 15) since Monday 00:00 SAST, and their current streak with the next bonus (+10 at 3, +25 at 5, +60 at 10). Read in the browser from the member's own ledger and picks, same rules as the database; no migration. In the new look (sentence case, 12px bars, streak on mint).
+
 ### 23 December 2026: Voids, alerts, points history and reward prices (Platform Updates "Owner fixes")
 
 - [x] Picks (single and stacked) are void as soon as a match is postponed, cancelled or abandoned; the 72-hour wait is gone. The free scoreboard feed now also reads "postponed" lines: three hours after the scheduled kick-off it can mark a match as not played on its own (`espnNotPlayed`). Before that, two sources are still needed.
@@ -77,7 +80,10 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [x] Part 4: 12 badges from the owner's sheet (11 can be earned now).
 - [x] Follow-up: nobody can join after kick-off (`20261224050000_fantasy_arena_kickoff_clock.sql`, applied), an error instead of a round without scores if the match engine fails, and a scoring table that fits small phones.
 - [ ] First run of the match engine on the live site with a signed-in admin.
-- [ ] Later: rugby and basketball, admin tools for corrections, portraits for the other 60 players.
+- [x] 25 Dec (owner decisions): early access for all Founding Members, brand ambassadors and Puntr Pro members, each with a switch; one daily round stays; no licence needed; PR #827 closed.
+- [x] 25 Dec: admin controls in Admin > Fantasy Arena: pause and start football, check and correct results with a reason players see, answer reports, test sprint and cup, rules. Migration `20261225200000_fantasy_arena_admin_controls.sql`.
+- [x] 25 Dec: portraits for all 66 players (60 new, drawn in the style of the owner's six).
+- [ ] Rugby and basketball: designs with the owner for approval. Nothing is built until he approves.
 - [ ] Opens to everyone only after 250 weekly active predictors (owner, 23 Dec 2026). No announcement until then.
 
 ### 23 December 2026: Product redesign, designs waiting for approval (Platform Updates "Designs for approval" tasks)
@@ -1308,3 +1314,10 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [ ] `/messages`: hero with its own example-chat graphic, the two "who can message you" switches on a first visit, chat list with times. Conversation: fills the phone screen, list beside it on desktop, bottom sheets for options, block and report. No affiliate banner on these pages.
 - [ ] Entry points: site menu, account (with the unread count), profile button.
 - [ ] Admin > Messages: on/off switch, counts, reports to review and closed, pause a member for 7, 30 or 90 days, lift a pause, every action in the admin log, a bell for admins on each new report. Replaces the list in Admin > Reports. Migration `20261225190000_direct_messages_admin.sql` (reports now outlive a deleted profile), applied with the release.
+
+## 25 December 2026: Festive League announcement (Platform Updates "Festive League announcement: article, email and new pictures")
+
+- [x] Owner chose "Both now" on 25 Dec 2026 at 20:53 SAST: publish the Newsroom article `festive-league-and-january-giveaway` and send the email "Festive League and January giveaway" to members who agreed to marketing email.
+- [x] New copy: scoring, which picks count (locked from 26 December, whenever the member joins), Puntr's odds, the match picker, the new look and the January R250 voucher.
+- [x] Five pictures in the new look, replacing the cover that named only an OTT voucher: `public/newsroom/festive-league-2026.png` and `public/newsroom/sections/festive-league-{scoring,picker,voucher,entries}.png`.
+- Pop-up: the Festive League invite pop-up was already live.
