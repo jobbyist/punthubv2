@@ -18,6 +18,8 @@ const DAYS = 45;
 const EMPTY: MyPicks = {};
 let owner: string | null = null;
 let value: MyPicks = EMPTY;
+/** The first read for this member has finished (also when it failed, so nothing waits on it for ever). */
+let ready = false;
 let loading: Promise<void> | null = null;
 let listeners: readonly (() => void)[] = [];
 const emit = () => listeners.forEach((l) => l());
@@ -60,8 +62,11 @@ async function load(userId: string) {
   if (owner !== userId) return;
   if (error) {
     console.warn("own picks unavailable", error.message);
+    ready = true;
+    emit();
     return;
   }
+  ready = true;
   value = groupPicks((data ?? []) as unknown as Raw[]);
   emit();
 }
@@ -90,6 +95,7 @@ export function useMyPicks(): MyPicks {
     if (owner === id) return;
     owner = id;
     value = EMPTY;
+    ready = false;
     loading = null;
     emit();
     refresh();
@@ -98,6 +104,15 @@ export function useMyPicks(): MyPicks {
     subscribe,
     () => value,
     () => EMPTY,
+  );
+}
+
+/** False until the picks behind `useMyPicks` have been read once. Use it next to `useMyPicks`. */
+export function useMyPicksReady(): boolean {
+  return useSyncExternalStore(
+    subscribe,
+    () => ready,
+    () => false,
   );
 }
 
