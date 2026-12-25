@@ -24,6 +24,7 @@ import { createDuel, fetchDuelConfig, type DuelConfig } from "@/lib/duels-data";
 import { whatsappUrl } from "@/lib/referral";
 
 import { CallsPicker } from "./calls-picker";
+import { DuelPreview } from "./duel-preview";
 
 export interface ChallengeFixture {
   id: string;
@@ -183,6 +184,8 @@ export function ChallengeDialog({
               </p>
             )
           )}
+
+          {fixture && <DuelPreview fixtureId={fixture.id} />}
 
           <div className="space-y-1.5">
             <Label htmlFor="duel-opponent">{t("challenge.opponent")}</Label>
