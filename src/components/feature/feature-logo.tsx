@@ -52,6 +52,10 @@ export const TipsterSupportLogo = (p: { onInk?: boolean; className?: string }) =
   <FeatureLogo Icon={HeartHandshake} lead="Tipster " accent="Support" {...p} />
 );
 
+export const MessagesLogo = (p: { onInk?: boolean; className?: string }) => (
+  <FeatureLogo Icon={MessageCircle} lead="Puntr " accent="Messages" {...p} />
+);
+
 /** A torn-off slip gaining a line: the Betslip Builder. */
 export function BetslipBuilderMark({ className }: { className?: string }) {
   return (
@@ -114,7 +118,4 @@ export const BetslipBuilderLogo = (p: { onInk?: boolean; className?: string }) =
 );
 export const BetslipConverterLogo = (p: { onInk?: boolean; className?: string }) => (
   <FeatureLogo Icon={BetslipConverterMark} lead="Betslip " accent="Converter" {...p} />
-);
-export const MessagesLogo = (p: { onInk?: boolean; className?: string }) => (
-  <FeatureLogo Icon={MessageCircle} lead="Puntr " accent="Messages" {...p} />
 );
