@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { bigButton, panel } from "@/components/fantasy-arena/arena-parts";
 import { sportSearch } from "@/components/fantasy-arena/arena-sport";
+import { ArenaPointsNote, HowCards } from "@/components/fantasy-arena/cards/how-cards";
 import {
   BASKETBALL_SCORING,
   CAPTAIN_MULTIPLIER,
@@ -68,8 +69,9 @@ export function SportHow({ sport }: { sport: Exclude<ArenaSport, "soccer"> }) {
       <section className={cn(panel, "space-y-2")}>
         <h2 className={h2}>{t("how.fairTitle")}</h2>
         <p className="text-[15px] leading-relaxed text-muted-foreground">{t("how.fair")}</p>
-        <p className="text-[15px] leading-relaxed text-muted-foreground">{t("how.arenaPoints")}</p>
+        <ArenaPointsNote />
       </section>
+      <HowCards sport={sport} />
       <Link to="/fantasy-arena/play/squad" search={sportSearch(sport)} className={bigButton}>
         {t("home.build")}
       </Link>

@@ -87,6 +87,9 @@ export interface RoundRow {
   players: string[];
   captain: string;
   points: number;
+  /** The player whose card added points to this five, and how many. They are already in `points`. */
+  card?: string | null;
+  bonus?: number;
 }
 export interface ArenaRound extends Omit<RoundBrief, "fixtures"> {
   needs_engine: boolean;
@@ -206,6 +209,12 @@ export const ARENA_ERRORS = [
   "faceoff_too_late",
   "faceoff_talk_closed",
   "faceoff_talk_slow",
+  "cards_closed",
+  "card_not_found",
+  "card_owned",
+  "card_gone",
+  "card_not_enough_points",
+  "card_price_changed",
 ] as const;
 export function arenaErrorKey(error: unknown): string {
   const message = (error as { message?: string } | null)?.message ?? "";

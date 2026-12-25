@@ -150,6 +150,7 @@ import { Route as ApiPartnerIngestRouteImport } from './routes/api.partner.inges
 import { Route as ApiPayfastItnRouteImport } from './routes/api.payfast.itn'
 import { Route as FantasyArenaPlayIndexRouteImport } from './routes/fantasy-arena.play.index'
 import { Route as FantasyArenaPlayBadgesRouteImport } from './routes/fantasy-arena.play.badges'
+import { Route as FantasyArenaPlayCardsRouteImport } from './routes/fantasy-arena.play.cards'
 import { Route as FantasyArenaPlayCupRouteImport } from './routes/fantasy-arena.play.cup'
 import { Route as FantasyArenaPlayHowRouteImport } from './routes/fantasy-arena.play.how'
 import { Route as FantasyArenaPlaySquadRouteImport } from './routes/fantasy-arena.play.squad'
@@ -884,6 +885,11 @@ const FantasyArenaPlayBadgesRoute = FantasyArenaPlayBadgesRouteImport.update({
   path: '/badges',
   getParentRoute: () => FantasyArenaPlayRoute,
 } as any)
+const FantasyArenaPlayCardsRoute = FantasyArenaPlayCardsRouteImport.update({
+  id: '/cards',
+  path: '/cards',
+  getParentRoute: () => FantasyArenaPlayRoute,
+} as any)
 const FantasyArenaPlayCupRoute = FantasyArenaPlayCupRouteImport.update({
   id: '/cup',
   path: '/cup',
@@ -1117,6 +1123,7 @@ export interface FileRoutesByFullPath {
   '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
   '/fantasy-arena/play/badges': typeof FantasyArenaPlayBadgesRoute
+  '/fantasy-arena/play/cards': typeof FantasyArenaPlayCardsRoute
   '/fantasy-arena/play/cup': typeof FantasyArenaPlayCupRoute
   '/fantasy-arena/play/how': typeof FantasyArenaPlayHowRoute
   '/fantasy-arena/play/squad': typeof FantasyArenaPlaySquadRoute
@@ -1275,6 +1282,7 @@ export interface FileRoutesByTo {
   '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
   '/fantasy-arena/play/badges': typeof FantasyArenaPlayBadgesRoute
+  '/fantasy-arena/play/cards': typeof FantasyArenaPlayCardsRoute
   '/fantasy-arena/play/cup': typeof FantasyArenaPlayCupRoute
   '/fantasy-arena/play/how': typeof FantasyArenaPlayHowRoute
   '/fantasy-arena/play/squad': typeof FantasyArenaPlaySquadRoute
@@ -1435,6 +1443,7 @@ export interface FileRoutesById {
   '/api/partner/ingest': typeof ApiPartnerIngestRoute
   '/api/payfast/itn': typeof ApiPayfastItnRoute
   '/fantasy-arena/play/badges': typeof FantasyArenaPlayBadgesRoute
+  '/fantasy-arena/play/cards': typeof FantasyArenaPlayCardsRoute
   '/fantasy-arena/play/cup': typeof FantasyArenaPlayCupRoute
   '/fantasy-arena/play/how': typeof FantasyArenaPlayHowRoute
   '/fantasy-arena/play/squad': typeof FantasyArenaPlaySquadRoute
@@ -1596,6 +1605,7 @@ export interface FileRouteTypes {
     | '/api/partner/ingest'
     | '/api/payfast/itn'
     | '/fantasy-arena/play/badges'
+    | '/fantasy-arena/play/cards'
     | '/fantasy-arena/play/cup'
     | '/fantasy-arena/play/how'
     | '/fantasy-arena/play/squad'
@@ -1754,6 +1764,7 @@ export interface FileRouteTypes {
     | '/api/partner/ingest'
     | '/api/payfast/itn'
     | '/fantasy-arena/play/badges'
+    | '/fantasy-arena/play/cards'
     | '/fantasy-arena/play/cup'
     | '/fantasy-arena/play/how'
     | '/fantasy-arena/play/squad'
@@ -1913,6 +1924,7 @@ export interface FileRouteTypes {
     | '/api/partner/ingest'
     | '/api/payfast/itn'
     | '/fantasy-arena/play/badges'
+    | '/fantasy-arena/play/cards'
     | '/fantasy-arena/play/cup'
     | '/fantasy-arena/play/how'
     | '/fantasy-arena/play/squad'
@@ -3063,6 +3075,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FantasyArenaPlayBadgesRouteImport
       parentRoute: typeof FantasyArenaPlayRoute
     }
+    '/fantasy-arena/play/cards': {
+      id: '/fantasy-arena/play/cards'
+      path: '/cards'
+      fullPath: '/fantasy-arena/play/cards'
+      preLoaderRoute: typeof FantasyArenaPlayCardsRouteImport
+      parentRoute: typeof FantasyArenaPlayRoute
+    }
     '/fantasy-arena/play/cup': {
       id: '/fantasy-arena/play/cup'
       path: '/cup'
@@ -3192,6 +3211,7 @@ const TheGoodSportRouteWithChildren = TheGoodSportRoute._addFileChildren(
 
 interface FantasyArenaPlayRouteChildren {
   FantasyArenaPlayBadgesRoute: typeof FantasyArenaPlayBadgesRoute
+  FantasyArenaPlayCardsRoute: typeof FantasyArenaPlayCardsRoute
   FantasyArenaPlayCupRoute: typeof FantasyArenaPlayCupRoute
   FantasyArenaPlayHowRoute: typeof FantasyArenaPlayHowRoute
   FantasyArenaPlaySquadRoute: typeof FantasyArenaPlaySquadRoute
@@ -3212,6 +3232,7 @@ interface FantasyArenaPlayRouteChildren {
 
 const FantasyArenaPlayRouteChildren: FantasyArenaPlayRouteChildren = {
   FantasyArenaPlayBadgesRoute: FantasyArenaPlayBadgesRoute,
+  FantasyArenaPlayCardsRoute: FantasyArenaPlayCardsRoute,
   FantasyArenaPlayCupRoute: FantasyArenaPlayCupRoute,
   FantasyArenaPlayHowRoute: FantasyArenaPlayHowRoute,
   FantasyArenaPlaySquadRoute: FantasyArenaPlaySquadRoute,

@@ -1350,7 +1350,8 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] Owner approved the Story Mode and Face-Off screens, the voices and the credit prices. Building starts with the pilot: episode 1 and friendly Face-Off, invited adult testers only.
 - [x] Direct messages switched on at the owner's request.
 - [x] Owner approved the rollout order, the prices and the Create Your Player screens (evening of 25 Dec). English first; Afrikaans versions of the game are not a priority for now.
-- [ ] Rare player cards (buying, swapping, selling) and 3D matches as a paid feature: plan and screens for the owner's approval. No code yet.
+- [x] Rare player cards: 18 at launch, one star per club, unlocked with Arena Points (80 football, 500 rugby, 600 basketball), 5% more points for the holder in daily rounds, 500 of each. In the Arena, wallet, profile and Admin > Fantasy Arena. PR #896, migration `20261226020000_arena_cards.sql`. Ships switched off; opens with the Arena on Monday 28 December at the owner's request.
+- [ ] Buying, swapping and selling cards, and 3D matches as a paid feature: shown as coming soon only. Needs its own rules and counsel's review.
 - [ ] Print and deliver for the comic (The Courier Guy, locker or door), paid in rand. Prices approved; needs a courier account and a printer quote.
 - [ ] PuntPoints for finishing a paid game, the same win or lose, with daily and monthly caps. Waiting for counsel before it goes live. Stakes stay on hold.
 - [ ] Create Your Player, after the pilot: Puntr Pro only, from the monthly allowance. Standard voices, or a cloned voice made with ElevenLabs and deleted afterwards. Needs `/privacy`, consent wording, data export and `[attorney review]`.

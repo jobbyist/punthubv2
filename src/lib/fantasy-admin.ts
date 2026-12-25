@@ -54,6 +54,11 @@ const LINES: Record<string, (h: ArenaHistoryRow, d: Record<string, unknown>) => 
     `Message sent to ${String(d["members"] ?? 0)}: ${String(d["title"] ?? "")}`,
   fantasy_club_changed: (h) => `Club changed: ${h.target ?? ""}`,
   fantasy_player_changed: (h) => `Player changed: ${h.target ?? ""}`,
+  fantasy_cards_state_changed: (_, d) =>
+    `Cards: ${{ off: "off", admins: "admins only", on: "open" }[String(d["to"])] ?? "changed"}`,
+  fantasy_card_changed: (h) => `Card changed: ${h.target ?? ""}`,
+  fantasy_card_holder_changed: (h, d) =>
+    `Card ${d["on"] ? "given to" : "taken back from"} ${who(h)}: ${h.target ?? ""}`,
   fantasy_arena_open_changed: (_, d) =>
     d["open"] ? "Opened to every member" : "Closed to every member",
   fantasy_paused_changed: (_, d) => `Football ${d["paused"] ? "paused" : "started"}`,
