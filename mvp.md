@@ -1318,3 +1318,12 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] New copy: scoring, which picks count (locked from 26 December, whenever the member joins), Puntr's odds, the match picker, the new look and the January R250 voucher.
 - [x] Five pictures in the new look, replacing the cover that named only an OTT voucher: `public/newsroom/festive-league-2026.png` and `public/newsroom/sections/festive-league-{scoring,picker,voucher,entries}.png`.
 - Pop-up: the Festive League invite pop-up was already live.
+
+## 25 December 2026: Session 7, PUNT AI duel preview (Platform Updates "Session 7: PUNT AI duel preview")
+
+- [x] A short PUNT AI preview of the match in the challenge dialog and on the duel accept panel (`src/components/duels/duel-preview.tsx`, `src/lib/duel-preview.ts`). It is the shared match write-up: same price (2 credits, or from the one monthly allowance), kept once opened, free for the Betway Premiership. Football only, follows the Admin > PUNT AI switch, starts no chat. Only the match goes to research, as before, so no legal copy changed.
+- [x] First merged into `mvp/launch` (PR #856), which members don't get. Moved to `main` on its own and fitted to PUNT AI 1.4.0: price on the button, the top-up sheet when credits run out, whole lines in the short version, sources shown with the full text, and the challenge dialog has rounded corners on phones. No schema change; `20261225100000` (the Platform Updates row) was already applied.
+- [x] Checked at phone size (390 and 320 wide) on a local copy with a stand-in database: price, paying with credits and with Pro, free PSL preview, expand and collapse, no credits and the top-up sheet, PUNT AI switched off, changing match while a preview opens.
+- [x] PUNT AI guide 1.4.1 is filed in Admin > Internal documents (25 Dec 2026).
+- [ ] The ten PUNT AI 1.4.0 quality questions in Admin > PUNT AI are not checked yet.
+- [ ] Release pop-up, email and Newsroom article: drafted together with the PUNT AI 1.4.0 news, waiting for the owner's approval.
