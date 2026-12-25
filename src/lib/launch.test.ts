@@ -39,7 +39,7 @@ describe("launch waves", () => {
 
 describe("cleanEmail", () => {
   it("removes a leading www. and normalises case", () => {
-    expect(cleanEmail("www.itumelengtumza1350@gmail.com")).toBe("itumelengtumza1350@gmail.com");
+    expect(cleanEmail("www.Thandi@example.com")).toBe("thandi@example.com");
     expect(cleanEmail("  Foo@Example.com ")).toBe("foo@example.com");
     expect(cleanEmail("wwwfoo@example.com")).toBe("wwwfoo@example.com");
   });
@@ -47,9 +47,9 @@ describe("cleanEmail", () => {
 
 describe("toE164ZA", () => {
   it("normalises South African numbers", () => {
-    expect(toE164ZA("0659979455")).toBe("+27659979455");
-    expect(toE164ZA("+27695985061")).toBe("+27695985061");
-    expect(toE164ZA("27 76 757 2016")).toBe("+27767572016");
+    expect(toE164ZA("0600000001")).toBe("+27600000001");
+    expect(toE164ZA("+27600000002")).toBe("+27600000002");
+    expect(toE164ZA("27 60 000 0003")).toBe("+27600000003");
   });
   it("leaves anything else for a person to check", () => {
     expect(toE164ZA("07000000000")).toBeNull();
