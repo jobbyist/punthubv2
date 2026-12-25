@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
@@ -18,7 +18,7 @@ import {
   useRoundName,
   useWhen,
 } from "@/components/fantasy-arena/arena-parts";
-import { useArenaSport } from "@/components/fantasy-arena/arena-sport";
+import { OpenContests, useArenaSport } from "@/components/fantasy-arena/arena-sport";
 import { SportHome } from "@/components/fantasy-arena/sport-home";
 import { useSession } from "@/components/session";
 import { usePilotAccess } from "@/lib/arena-story/data";
@@ -57,6 +57,7 @@ function ArenaHomePage() {
   const { t } = useTranslation("fantasy-arena");
   const { isAdmin } = useSession();
   const pilot = usePilotAccess();
+  const contests = useContext(OpenContests);
   const when = useWhen();
   const roundName = useRoundName();
   const navigate = useNavigate();
@@ -236,6 +237,8 @@ function ArenaHomePage() {
                 >
                   {t("sprint.in")}
                 </Link>
+              ) : !contests.sprints ? (
+                <p className="text-[15px] font-semibold text-muted-foreground">{t("contestOff")}</p>
               ) : (
                 <button
                   type="button"
@@ -292,6 +295,8 @@ function ArenaHomePage() {
                 >
                   {t("cup.in")}
                 </Link>
+              ) : !contests.cups ? (
+                <p className="text-[15px] font-semibold text-muted-foreground">{t("contestOff")}</p>
               ) : (
                 <button
                   type="button"

@@ -1,0 +1,105 @@
+{
+  "newTitle": "Nuut op Puntr",
+  "newLead": "Die nuutste dinge wat jy vandag kan gebruik.",
+  "comingTitle": "Wat volgende kom",
+  "roadmapCta": "Sien die volledige padkaart",
+  "noDate": "Nog geen datum nie",
+  "when": {
+    "range": "{{from}} tot {{to}}",
+    "now": "Nou aan die gang, tot {{to}}",
+    "lastDay": "Tot {{to}}"
+  },
+  "live": {
+    "simpleScore": {
+      "title": "Eenvoudige telling",
+      "body": "Raai die eindtelling in jou Mini-Liga in plaas daarvan om uitkomste te kies."
+    },
+    "messages": {
+      "title": "Boodskappe",
+      "body": "Privaat geselsies met jou Mini-Liga-maats. Dit begin afgeskakel, en julle albei skakel dit aan."
+    },
+    "duelPreview": {
+      "title": "Lees voor jy tweestryd",
+      "body": "Maak ’n PUNT AI-voorskou van die wedstryd oop terwyl jy ’n tweestryd opstel of beantwoord."
+    },
+    "oddsFilledIn": {
+      "title": "Kanse klaar ingevul",
+      "body": "Puntr bepaal die kanse op elke keuse, so daar is niks om in te tik nie."
+    },
+    "quickPicks": {
+      "title": "Vinnige keuses",
+      "body": "Kies ’n hele dag se wedstryde vanaf die Wedstryddag-sentrum, een tik op ’n slag."
+    },
+    "pools": {
+      "title": "Bring jou poel oor",
+      "body": "Skuif jou WhatsApp- of kantoorgroep met een skakel na ’n Mini-Liga."
+    },
+    "magazine": {
+      "title": "NO PUNT INTENDED.",
+      "body": "Ons gratis weeklikse tydskrif oor kanse, voorspellings en sportkultuur. Lees dit of luister daarna."
+    },
+    "moreLeagues": {
+      "title": "Sewe ekstra ligas en bekers",
+      "body": "Skotse Premiership, Süper Lig, Belgiese Pro League en vier nasionale bekers, plus meer ligatabelle."
+    },
+    "pslHub": {
+      "title": "’n Tuiste vir die PSL",
+      "body": "Gratis PUNT AI-voorskoue, ’n seisoenliga en ’n weeklikse ranglys vir die Betway Premiership."
+    }
+  },
+  "coming": {
+    "festiveLeague": {
+      "title": "Puntr Feesliga",
+      "body": "Een gratis tabel vir elke lid oor die vakansie. Sluit enige tyd aan terwyl dit loop."
+    },
+    "npiVol3": {
+      "title": "NO PUNT INTENDED. Vol. 3",
+      "body": "Your Year in Review, regstreeks om 12:00."
+    },
+    "annualPass": {
+      "title": "Jaarpas",
+      "body": "Bespreek een solank daar plekke is."
+    },
+    "giveaway": {
+      "when": "Vanaf Januarie",
+      "title": "Maandelikse Mini-Liga-weggee",
+      "body": "Elke maand ’n R250-geskenkbewys van OTT, Takealot of Mr D, die wenner kies. Gratis inskrywing vir geverifieerde lede wat kwalifiseer. 18+. Bepalings en voorwaardes geld."
+    },
+    "doubleBonus": {
+      "title": "Dubbele Mini-Liga-bonusse",
+      "body": "Weeklikse PuntPoints-bonusse in privaat ligas tel twee keer."
+    },
+    "simpleScore": {
+      "title": "Eenvoudige telling vir Mini-Ligas",
+      "body": "Raai die eindtelling in plaas daarvan om uitkomste te kies. Die kaptein kies dit vir die liga."
+    },
+    "npiFridays": {
+      "when": "Vrydae vanaf 8 Jan",
+      "title": "Elke Vrydag ’n nuwe tydskrif",
+      "body": "NO PUNT INTENDED. verskyn elke Vrydag in Januarie om 12:00."
+    },
+    "goodSport": {
+      "when": "Maart 2027",
+      "title": "The Good Sport-podsending",
+      "body": "Episode een van ons nuwe sportpodsending."
+    }
+  },
+  "later": {
+    "fantasyArena": {
+      "title": "Fantasy Arena",
+      "body": "Bou ’n vyf-teen-vyf-span van uitgedinkte spelers uit ses versinde Suid-Afrikaanse klubs. Gratis om te speel. Vra ons om jou te laat weet wanneer dit oopmaak."
+    },
+    "apps": {
+      "title": "Mobiele toeps",
+      "body": "Puntr vir iPhone en Android. Voeg Puntr intussen vanaf jou blaaier se kieslys by jou tuisskerm."
+    },
+    "languages": {
+      "title": "Afrikaans en isiZulu",
+      "body": "Elke taal gaan regstreeks sodra ’n moedertaalspreker dit hersien het."
+    },
+    "referrals": {
+      "title": "Verwys en verdien herhalende kommissie",
+      "body": "Verdien 10–30% herhalende kommissie op kwalifiserende Puntr Pro-intekeninkomste uit suksesvolle verwysings, volgens die program se goedgekeurde vlak- en betalingsvoorwaardes. Kommissie is nie gebaseer op boekmakerdeposito’s, insette, verliese of winste nie."
+    }
+  }
+}

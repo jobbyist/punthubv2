@@ -34,7 +34,11 @@
         "title": "Kyk hoe dit afspeel",
         "body": "Wedstryde speel in die Arena en punte kom regstreeks in."
       }
-    }
+    },
+    "join": "Sluit gratis aan en speel",
+    "joinNote": "Gratis om te speel. Net 18+.",
+    "refused": "Jy kan nie nou in die Arena speel nie.",
+    "ask": "Vra ons hoekom"
   },
   "early": "Vroeë toegang",
   "feedback": "Sê vir ons wat jy dink",
@@ -104,6 +108,7 @@
     "report_length": "Skryf asseblief tussen 5 en 500 karakters.",
     "squad_rugby": "'n Rugbyvyf het twee voorspelers, twee agterspelers en een van enige kant nodig.",
     "squad_basketball": "'n Basketbalvyf het twee wagte, twee voorspelers en 'n senter nodig.",
+    "contest_off": "Daardie kompetisie is vir eers gesluit.",
     "arena_pilot_closed": "Hierdie deel van die Arena is nie nou oop nie.",
     "story_not_open": "Daardie episode is nog nie oop nie.",
     "story_not_found": "Ons kon nie daardie episode vind nie.",
@@ -563,6 +568,7 @@
       }
     }
   },
+  "contestOff": "Vir eers gesluit. Ons maak dit binnekort weer oop.",
   "credits_one": "{{count}} krediet",
   "credits_other": "{{count}} krediete",
   "getCredits": "Kry krediete",

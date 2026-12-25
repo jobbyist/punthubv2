@@ -1,0 +1,147 @@
+/**
+ * What is new on Puntr and what is coming: the one list behind the homepage ("New on Puntr" and "Coming next") and
+ * the roadmap. How it works links here too, so the three pages never tell different stories.
+ *
+ * Owner rule (25 Dec 2026): update this list, How it works, the roadmap and the homepage with every release. See
+ * "Pages stay in step with releases" in CLAUDE.md.
+ *
+ * - Copy lives in the `updates` namespace: `live.<key>`, `coming.<key>` and `later.<key>`, in en-ZA and af.
+ * - Items come and go by their own dates, so nothing stays listed as "coming" after it has happened. A date only
+ *   moves an item when the product really switches on that date; anything else is left out until it is live.
+ * - Never list a feature the owner has not cleared for public mention, and never give a date that is not confirmed.
+ */
+import { ANNUAL_PASS_CLOSES_AT } from "@/lib/phase";
+import { PSL_HUB_PATH } from "@/lib/competitions/directory";
+import { SCORE_MODE_RELEASE_AT } from "@/lib/score-mode";
+
+export interface LiveUpdate {
+  key: string;
+  to: string;
+  /** When members could first use it (ISO). Hidden until then, newest first. */
+  since: string;
+}
+
+/** Features members can use today. */
+export const LIVE_UPDATES = [
+  { key: "simpleScore", to: "/leagues", since: SCORE_MODE_RELEASE_AT },
+  { key: "messages", to: "/messages", since: "2026-12-25T20:00:00+02:00" },
+  { key: "duelPreview", to: "/duels", since: "2026-12-25T19:00:00+02:00" },
+  { key: "oddsFilledIn", to: "/fixtures", since: "2026-12-24T12:00:00+02:00" },
+  { key: "quickPicks", to: "/discover", since: "2026-12-24T11:00:00+02:00" },
+  { key: "pools", to: "/pools", since: "2026-12-21T12:00:00+02:00" },
+  { key: "magazine", to: "/no-punt-intended", since: "2026-12-19T14:00:00+02:00" },
+  { key: "moreLeagues", to: "/sports/soccer", since: "2026-12-19T12:00:00+02:00" },
+  { key: "pslHub", to: PSL_HUB_PATH, since: "2026-12-18T12:00:00+02:00" },
+] as const satisfies readonly LiveUpdate[];
+
+/**
+ * How the date reads on the page:
+ * - range: from one day to another, then "On now" once it starts
+ * - lastDay: a closing date
+ * - on: a single day
+ * - own: the item's own words (`coming.<key>.when`), for "every Friday" or a month without a day
+ */
+export type ComingWhen = "range" | "lastDay" | "on" | "own";
+
+export interface ComingUpdate {
+  key: string;
+  to: string;
+  when: ComingWhen;
+  /** Where it sits in the list, and the start of a range (ISO). */
+  from: string;
+  /** Gone from every page after this moment (ISO). */
+  until: string;
+}
+
+/** Dated and confirmed. Each one leaves the page by itself. */
+export const COMING_UPDATES = [
+  {
+    key: "festiveLeague",
+    to: "/l/ZN4R6ZF",
+    when: "range",
+    from: "2026-12-26T00:00:00+02:00",
+    until: "2027-01-07T23:59:59+02:00",
+  },
+  {
+    key: "doubleBonus",
+    to: "/leagues",
+    when: "lastDay",
+    from: "2026-12-26T00:00:00+02:00",
+    until: "2027-01-03T23:59:59+02:00",
+  },
+  {
+    key: "npiVol3",
+    to: "/no-punt-intended",
+    when: "on",
+    from: "2026-12-31T12:00:00+02:00",
+    until: "2026-12-31T12:00:00+02:00",
+  },
+  {
+    key: "annualPass",
+    to: "/pricing",
+    when: "lastDay",
+    from: ANNUAL_PASS_CLOSES_AT,
+    until: ANNUAL_PASS_CLOSES_AT,
+  },
+  {
+    key: "giveaway",
+    to: "/leagues",
+    when: "own",
+    from: "2027-01-01T00:00:00+02:00",
+    until: "2027-01-31T23:59:59+02:00",
+  },
+  {
+    key: "simpleScore",
+    to: "/leagues",
+    when: "on",
+    from: SCORE_MODE_RELEASE_AT,
+    until: SCORE_MODE_RELEASE_AT,
+  },
+  {
+    key: "npiFridays",
+    to: "/no-punt-intended",
+    when: "own",
+    from: "2027-01-08T12:00:00+02:00",
+    until: "2027-01-29T12:00:00+02:00",
+  },
+  {
+    key: "goodSport",
+    to: "/the-good-sport",
+    when: "own",
+    from: "2027-03-01T00:00:00+02:00",
+    until: "2027-03-31T23:59:59+02:00",
+  },
+] as const satisfies readonly ComingUpdate[];
+
+/** On the way, with no date promised. */
+export const LATER_UPDATES = [
+  { key: "fantasyArena", to: "/fantasy-arena" },
+  { key: "apps", to: null },
+  { key: "languages", to: null },
+  { key: "referrals", to: "/referrals" },
+] as const satisfies readonly { key: string; to: string | null }[];
+
+export type LiveKey = (typeof LIVE_UPDATES)[number]["key"];
+export type ComingKey = (typeof COMING_UPDATES)[number]["key"];
+
+/** Live today, newest first. */
+export function liveUpdates(now: number): (typeof LIVE_UPDATES)[number][] {
+  return LIVE_UPDATES.filter((u) => Date.parse(u.since) <= now).sort(
+    (a, b) => Date.parse(b.since) - Date.parse(a.since),
+  );
+}
+
+/** Still to come (or running now), soonest first. */
+export function comingUpdates(now: number): (typeof COMING_UPDATES)[number][] {
+  return COMING_UPDATES.filter((u) => now < Date.parse(u.until)).sort(
+    (a, b) => Date.parse(a.from) - Date.parse(b.from),
+  );
+}
+
+/** True while a range is running. */
+export function onNow(u: ComingUpdate, now: number): boolean {
+  return u.when === "range" && now >= Date.parse(u.from) && now <= Date.parse(u.until);
+}
+
+/** Analytics name for an item: "fantasyArena" -> "fantasy_arena". */
+export const destinationOf = (key: string) => key.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);

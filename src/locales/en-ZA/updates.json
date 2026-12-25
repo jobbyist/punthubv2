@@ -1,0 +1,105 @@
+{
+  "newTitle": "New on Puntr",
+  "newLead": "The latest things you can use today.",
+  "comingTitle": "Coming next",
+  "roadmapCta": "See the full roadmap",
+  "noDate": "No date yet",
+  "when": {
+    "range": "{{from}} to {{to}}",
+    "now": "On now, until {{to}}",
+    "lastDay": "Until {{to}}"
+  },
+  "live": {
+    "simpleScore": {
+      "title": "Simple score",
+      "body": "Guess the full-time score in your Mini-League instead of picking outcomes."
+    },
+    "messages": {
+      "title": "Messages",
+      "body": "Private chats with your Mini-League mates. It starts off, and you both switch it on."
+    },
+    "duelPreview": {
+      "title": "A read before you duel",
+      "body": "Open a PUNT AI preview of the match while you set up or answer a duel."
+    },
+    "oddsFilledIn": {
+      "title": "Odds filled in for you",
+      "body": "Puntr sets the odds on every pick, so there is nothing to type in."
+    },
+    "quickPicks": {
+      "title": "Quick picks",
+      "body": "Call a whole day of matches from the Matchday Hub, one tap at a time."
+    },
+    "pools": {
+      "title": "Bring your pool over",
+      "body": "Move your WhatsApp or office group to a Mini-League with one link."
+    },
+    "magazine": {
+      "title": "NO PUNT INTENDED.",
+      "body": "Our free weekly magazine on odds, predictions and sport culture. Read it or listen."
+    },
+    "moreLeagues": {
+      "title": "Seven more leagues and cups",
+      "body": "Scottish Premiership, Süper Lig, Belgian Pro League and four national cups, plus more league tables."
+    },
+    "pslHub": {
+      "title": "A home for the PSL",
+      "body": "Free PUNT AI previews, a season league and a weekly leaderboard for the Betway Premiership."
+    }
+  },
+  "coming": {
+    "festiveLeague": {
+      "title": "Puntr Festive League",
+      "body": "One free table for every member over the holidays. Join any time while it runs."
+    },
+    "npiVol3": {
+      "title": "NO PUNT INTENDED. Vol. 3",
+      "body": "Your Year in Review, live at 12:00."
+    },
+    "annualPass": {
+      "title": "Annual Pass",
+      "body": "Reserve one while places last."
+    },
+    "giveaway": {
+      "when": "From January",
+      "title": "Monthly Mini-League giveaway",
+      "body": "A R250 OTT, Takealot or Mr D voucher every month, the winner picks. Free entry for verified members who qualify. 18+. T&Cs apply."
+    },
+    "doubleBonus": {
+      "title": "Double Mini-League bonuses",
+      "body": "Weekly PuntPoints bonuses in private leagues count twice."
+    },
+    "simpleScore": {
+      "title": "Simple score for Mini-Leagues",
+      "body": "Guess the full-time score instead of picking outcomes. The captain chooses it for the league."
+    },
+    "npiFridays": {
+      "when": "Fridays from 8 Jan",
+      "title": "A new magazine every Friday",
+      "body": "NO PUNT INTENDED. comes out every Friday in January at 12:00."
+    },
+    "goodSport": {
+      "when": "March 2027",
+      "title": "The Good Sport podcast",
+      "body": "Episode one of our new sports podcast."
+    }
+  },
+  "later": {
+    "fantasyArena": {
+      "title": "Fantasy Arena",
+      "body": "Build a five-a-side squad of invented players from six made-up South African clubs. Free to play. Ask us to tell you when it opens."
+    },
+    "apps": {
+      "title": "Mobile apps",
+      "body": "Puntr for iPhone and Android. Until then, add Puntr to your home screen from your browser menu."
+    },
+    "languages": {
+      "title": "Afrikaans and isiZulu",
+      "body": "Each language goes live once a native speaker has reviewed it."
+    },
+    "referrals": {
+      "title": "Refer and earn recurring commission",
+      "body": "Earn 10–30% recurring commission on eligible Puntr Pro subscription revenue from successful referrals, under the programme’s approved tier and payment terms. Commission is not based on bookmaker deposits, stakes, losses or winnings."
+    }
+  }
+}
