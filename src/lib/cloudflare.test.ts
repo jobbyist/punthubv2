@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { JOBS, runScheduled } from "../../cloudflare/cron.mjs";
 import { clientIp } from "./client-ip";
@@ -57,6 +57,13 @@ describe("Cloudflare scheduled jobs", () => {
     await runScheduled("0 8 * * *", { CRON_SECRET: "test-value" }, app);
     await runScheduled("0 8 * * *", { CLOUDFLARE_CRONS: "on" }, app);
     expect(calls).toEqual([]);
+  });
+
+  it("says so in the log when a time has no job", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(await runScheduled("1 2 3 4 *", env, () => new Response("{}"))).toEqual([]);
+    expect(log).toHaveBeenCalledWith("scheduled time has no job", "1 2 3 4 *");
+    log.mockRestore();
   });
 
   it("calls the job with the cron secret, and one failure does not stop the others", async () => {

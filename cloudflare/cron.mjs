@@ -29,9 +29,14 @@ export async function runScheduled(cron, env, fetchApp) {
     console.error("scheduled jobs skipped: CRON_SECRET is not set");
     return [];
   }
+  const paths = JOBS[cron];
+  if (!paths) {
+    console.error("scheduled time has no job", cron);
+    return [];
+  }
   const site = (env.SITE_URL || "https://puntr.co.za").replace(/\/+$/, "");
   return Promise.all(
-    (JOBS[cron] ?? []).map(async (path) => {
+    paths.map(async (path) => {
       try {
         const response = await fetchApp(
           new Request(site + path, { headers: { authorization: `Bearer ${secret}` } }),
