@@ -70,6 +70,8 @@ type Giveaway = {
   prize_options: string[];
 };
 type LeagueRow = {
+  /** Set when the captain deleted it. Missing until migration 20261225204500 is applied. */
+  deleted_at?: string | null;
   id: string;
   name: string;
   invite_code: string;
@@ -220,7 +222,6 @@ function Leagues() {
   return (
     <>
       <LeagueLimitsCard />
-      <PublicLeagueForm onCreated={() => setTick((n) => n + 1)} />
       <section className={panel}>
         {data.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("growth.noLeagues")}</p>
@@ -232,7 +233,11 @@ function Leagues() {
                   <div>
                     <p className="font-semibold">
                       {l.name}
-                      {l.archived_at ? ` · ${t("growth.archived")}` : ""}
+                      {l.deleted_at
+                        ? ` · ${t("growth.deletedByCaptain", { date: formatDateTime(l.deleted_at) })}`
+                        : l.archived_at
+                          ? ` · ${t("growth.archived")}`
+                          : ""}
                       {!l.archived_at && isNearFull(l.members, l.max_members) && (
                         <span className="ml-2 border border-amber-500/30 bg-amber-500/5 px-1.5 py-0.5 text-[11px] font-bold uppercase text-amber-600">
                           {t("growth.nearFull")}
@@ -436,77 +441,6 @@ function LeagueLimitsCard() {
       <Button className="mt-3" disabled={busy || !valid || draft === null} onClick={save}>
         {t("growth.limits.save")}
       </Button>
-    </section>
-  );
-}
-
-function PublicLeagueForm({ onCreated }: { onCreated: () => void }) {
-  const { t } = useTranslation("admin");
-  const [name, setName] = useState("Puntr Festive League");
-  const [start, setStart] = useState("2026-12-26");
-  const [end, setEnd] = useState("2027-01-07");
-  const [max, setMax] = useState("2000");
-  const [code, setCode] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  async function create() {
-    setBusy(true);
-    try {
-      const c = await rpc<string>("admin_create_public_league", {
-        p_name: name,
-        p_season: "festive-2026",
-        p_starts: `${start}T00:00:00+02:00`,
-        p_ends: `${end}T23:59:59+02:00`,
-        p_max: Number(max) || 2000,
-      });
-      setCode(c);
-      onCreated();
-    } catch (e) {
-      console.error("public league", e);
-      toast.error(t("growth.pub.error"));
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  return (
-    <section className={panel}>
-      <h3 className="text-base">{t("growth.pub.title")}</h3>
-      <p className="mt-1 text-sm text-muted-foreground">{t("growth.pub.body")}</p>
-      <div className="mt-3 grid gap-2 sm:grid-cols-4">
-        <Input
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          maxLength={30}
-          aria-label={t("growth.pub.name")}
-        />
-        <Input
-          type="date"
-          value={start}
-          onChange={(e) => setStart(e.target.value)}
-          aria-label={t("growth.pub.start")}
-        />
-        <Input
-          type="date"
-          value={end}
-          onChange={(e) => setEnd(e.target.value)}
-          aria-label={t("growth.pub.end")}
-        />
-        <Input
-          type="number"
-          value={max}
-          onChange={(e) => setMax(e.target.value)}
-          aria-label={t("growth.pub.max")}
-        />
-      </div>
-      <Button className="mt-3" disabled={busy || name.trim().length < 3} onClick={create}>
-        {t("growth.pub.create")}
-      </Button>
-      {code && (
-        <p className="mt-3 text-sm font-semibold" role="status">
-          {t("growth.pub.created")} https://puntr.co.za/l/{code}
-        </p>
-      )}
     </section>
   );
 }

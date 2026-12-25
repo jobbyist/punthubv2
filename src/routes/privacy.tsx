@@ -100,7 +100,7 @@ const PURPOSES: [string, string, string, string][] = [
     "Mini-Leagues (from 14 December 2026)",
     "The leagues you start or join, your role (captain or member), when you joined or left, and the invite link you joined through, with any public campaign tags (UTM) on that link. League mates see your username, avatar, correct-pick count, accuracy and league points once picks are settled; your picks stay hidden from your league until kick-off",
     "Contract (providing the league you choose to join or start)",
-    "While your account is open and the league exists. You can leave a league at any time, and a captain can replace the invite link; on deletion your memberships are removed [attorney review]",
+    "While your account is open and the league exists. You can leave a league at any time, and a captain can replace the invite link. When a captain deletes a private league, nobody in it can open it any more; we keep its record for 30 days so it can be restored if it was a mistake, then erase it. When your account is deleted, your memberships are removed [attorney review]",
   ],
   [
     "Simple score league guesses (from 8 January 2027)",
@@ -353,10 +353,10 @@ function Privacy() {
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
           <strong>Last updated:</strong> 26 December 2026 (versions 2026-12-26-fantasy-arena-sports,
-          2026-12-25-fantasy-arena-groups, 2026-12-25-direct-messages, 2026-12-24-punt-ai-140,
-          2026-12-24-puntr-odds and 2026-12-24-fantasy-arena-leagues; live alerts row version
-          2026-12-13-live-alerts). Draft pending attorney review for provisions outside this
-          data-source disclosure.
+          2026-12-25-delete-league, 2026-12-25-fantasy-arena-groups, 2026-12-25-direct-messages,
+          2026-12-24-punt-ai-140, 2026-12-24-puntr-odds and 2026-12-24-fantasy-arena-leagues; live
+          alerts row version 2026-12-13-live-alerts). Draft pending attorney review for provisions
+          outside this data-source disclosure.
         </p>
 
         <section>

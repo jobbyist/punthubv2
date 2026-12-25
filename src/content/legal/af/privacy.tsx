@@ -84,7 +84,7 @@ const PURPOSES: [string, string, string, string][] = [
     "Mini-Ligas (vanaf 14 Desember 2026)",
     "Die ligas wat jy begin of by aansluit, jou rol (kaptein of lid), wanneer jy aangesluit of verlaat het, en die uitnodigingskakel waardeur jy aangesluit het, met enige openbare veldtogmerkers (UTM) op daardie skakel. Ligamaats sien jou gebruikersnaam, avatar, aantal korrekte voorspellings, akkuraatheid en ligapunte sodra voorspellings afgehandel is; jou voorspellings bly tot afskop van jou liga versteek",
     "Kontrak (om die liga te verskaf wat jy kies om by aan te sluit of te begin)",
-    "Terwyl jou rekening oop is en die liga bestaan. Jy kan enige tyd 'n liga verlaat, en 'n kaptein kan die uitnodigingskakel vervang; by skrapping word jou lidmaatskappe verwyder [attorney review]",
+    "Terwyl jou rekening oop is en die liga bestaan. Jy kan enige tyd 'n liga verlaat, en 'n kaptein kan die uitnodigingskakel vervang. Wanneer 'n kaptein 'n private liga skrap, kan niemand daarin dit meer oopmaak nie; ons hou die rekord vir 30 dae sodat dit herstel kan word as dit 'n fout was, en wis dit dan uit. Wanneer jou rekening geskrap word, word jou lidmaatskappe verwyder [attorney review]",
   ],
   [
     "Tellingraaiskote in Eenvoudige telling-ligas (vanaf 8 Januarie 2027)",
@@ -317,9 +317,10 @@ export function PrivacyAf() {
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
           <strong>Laas bygewerk:</strong> 26 Desember 2026 (weergawes
-          2026-12-26-fantasy-arena-sports, 2026-12-25-fantasy-arena-groups,
-          2026-12-25-direct-messages, 2026-12-24-punt-ai-140, 2026-12-24-puntr-odds en
-          2026-12-24-fantasy-arena-leagues). Konsep wat op hersiening deur 'n prokureur wag.
+          2026-12-26-fantasy-arena-sports, 2026-12-25-delete-league,
+          2026-12-25-fantasy-arena-groups, 2026-12-25-direct-messages, 2026-12-24-punt-ai-140,
+          2026-12-24-puntr-odds en 2026-12-24-fantasy-arena-leagues). Konsep wat op hersiening deur
+          'n prokureur wag.
         </p>
 
         <section>
