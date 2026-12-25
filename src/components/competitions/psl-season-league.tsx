@@ -108,10 +108,13 @@ export function PslSeasonLeagueCard({
             {league.name}
           </h2>
         </div>
-        <p className="flex items-center gap-1.5 text-xs font-semibold">
-          <Users className="size-3.5 text-primary" aria-hidden="true" />
-          {t("season.members", { count: league.members })}
-        </p>
+        {/* This count leaves Puntr's admins out, so 1 is already someone who joined. */}
+        {league.members > 0 && (
+          <p className="flex items-center gap-1.5 text-xs font-semibold">
+            <Users className="size-3.5 text-primary" aria-hidden="true" />
+            {t("season.members", { count: league.members })}
+          </p>
+        )}
       </div>
       <div className="space-y-3 p-4 text-sm">
         <p className="text-muted-foreground">{t("season.body")}</p>

@@ -12,6 +12,7 @@ import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
 import { ShareCardButton } from "@/components/growth/share-card-button";
 import { LeagueTable } from "@/components/leagues/league-table";
+import { DeleteLeague } from "@/components/leagues/delete-league";
 import { PoolCaptainPanel } from "@/components/leagues/pool-captain-panel";
 import { HELPLINE_DISPLAY } from "@/components/rg-notice";
 import { Button } from "@/components/ui/button";
@@ -32,6 +33,7 @@ import {
   leaveLeague,
   regenerateInvite,
   LEAGUE_BONUS_MIN_MEMBERS,
+  showsMemberCount,
   type LeagueRow,
   type LeagueSummary,
 } from "@/lib/leagues-data";
@@ -178,6 +180,7 @@ function LeaguePage() {
 
   const url = leagueInviteUrl(league.invite_code);
   const isCaptain = user?.id === league.owner_id;
+  const showCount = showsMemberCount(league.members);
   const ranked = (rows ?? []).filter((r) => r.ranked);
 
   async function copy() {
@@ -203,7 +206,9 @@ function LeaguePage() {
       ...cardChrome(),
       heading: t("card.inviteHeading"),
       leagueName: league!.name,
-      slots: t("card.slots", { count: league!.members, max: league!.max_members }),
+      slots: showCount
+        ? t("card.slots", { count: league!.members, max: league!.max_members })
+        : null,
       linkDisplay: linkForDisplay(url),
       cta: t("card.cta"),
     };
@@ -288,7 +293,9 @@ function LeaguePage() {
         </div>
         <h1 className="mt-3 text-4xl leading-none sm:text-6xl">{league.name}</h1>
         <p className="mt-3 text-base text-muted-foreground">
-          {t("page.sub", { count: league.members, max: league.max_members })}
+          {showCount
+            ? t("page.sub", { count: league.members, max: league.max_members })
+            : t("page.subNew")}
           {isScore
             ? `. ${t("mode.badge")}${league.competitions?.length ? `: ${league.competitions.join(", ")}` : ""}`
             : ""}
@@ -403,7 +410,9 @@ function LeaguePage() {
       <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
         {league.members >= LEAGUE_BONUS_MIN_MEMBERS
           ? t("page.bonusOn")
-          : t("page.bonusInvite", { count: LEAGUE_BONUS_MIN_MEMBERS - league.members })}{" "}
+          : showCount
+            ? t("page.bonusInvite", { count: LEAGUE_BONUS_MIN_MEMBERS - league.members })
+            : t("page.bonusNew", { count: LEAGUE_BONUS_MIN_MEMBERS })}{" "}
         {t("page.bonusCap", { count: bonusLeagues })} {t("page.privacy")}
       </p>
 
@@ -430,6 +439,8 @@ function LeaguePage() {
           </Button>
         </section>
       )}
+
+      {isCaptain && !league.public_key && <DeleteLeague league={league} />}
 
       {!isCaptain && (
         <Button variant="ghost" className="mt-6" onClick={() => void leave()}>

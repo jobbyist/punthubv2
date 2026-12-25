@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 
 import { CallsPicker, useCallLabel } from "@/components/duels/calls-picker";
 import { DuelStatusPill, StakePill } from "@/components/duels/duel-card";
+import { DuelPreview } from "@/components/duels/duel-preview";
 import { SplitBar } from "@/components/duels/split-bar";
 import { AppShell } from "@/components/layout/app-shell";
 import { CompetitionBadge } from "@/components/match/competition-badge";
@@ -343,6 +344,9 @@ function AcceptPanel({
         {t("accept.title")}
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">{t("accept.body")}</p>
+      <div className="mt-4">
+        <DuelPreview fixtureId={duel.fixture.id} />
+      </div>
       <div className="mt-4">
         <CallsPicker
           home={duel.fixture.home}

@@ -13,6 +13,7 @@ import {
   type FestiveCampaign,
   giveawayCopyArgs,
 } from "@/lib/festive-campaign";
+import { showsMemberCount } from "@/lib/leagues-data";
 import { formatDayMonth } from "@/lib/format";
 
 const fmt = (iso: string | null) => (iso ? formatDayMonth(iso) : "");
@@ -101,12 +102,14 @@ export function MiniLeaguesPromo({ variant = "home" }: { variant?: "home" | "pag
 
         <div className="mx-auto w-full max-w-[340px] border border-white/10 bg-white/[.045] p-5">
           <p className="text-xs font-bold text-[#4ADE80]">{t("festive.promo.panel")}</p>
-          <p className="mt-1 flex items-baseline gap-2 font-display text-4xl font-extrabold tracking-tight">
-            {c.members}
-            <span className="text-xs font-semibold tracking-normal text-white/60">
-              {t("festive.promo.membersIn")}
-            </span>
-          </p>
+          {showsMemberCount(c.members) && (
+            <p className="mt-1 flex items-baseline gap-2 font-display text-4xl font-extrabold tracking-tight">
+              {c.members}
+              <span className="text-xs font-semibold tracking-normal text-white/60">
+                {t("festive.promo.membersIn")}
+              </span>
+            </p>
+          )}
           <div className="my-4 flex h-24 items-end gap-2" aria-hidden="true">
             {[70, 100, 55].map((h, i) => (
               <div

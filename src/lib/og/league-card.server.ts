@@ -48,10 +48,13 @@ export function cardText(f: LeagueCardFacts): {
   return {
     kicker: f.moved ? "OUR POOL HAS MOVED TO PUNTR" : "YOU'RE INVITED TO A MINI-LEAGUE",
     name: clip(f.name, 30),
+    // No count while only the captain is in: it shows once someone joins.
     sub:
-      f.moved && f.expected
-        ? `Captain @${captain} · ${f.members} of about ${f.expected} joined`
-        : `Captain @${captain} · ${f.members} ${f.members === 1 ? "member" : "members"} so far`,
+      f.members <= 1
+        ? `Captain @${captain}`
+        : f.moved && f.expected
+          ? `Captain @${captain} · ${f.members} of about ${f.expected} joined`
+          : `Captain @${captain} · ${f.members} members so far`,
     promise: "Free to play · Picks lock at kick-off · Every result checked",
   };
 }
