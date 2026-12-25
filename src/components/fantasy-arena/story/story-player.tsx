@@ -32,7 +32,9 @@ import {
   storyTitle,
   tile,
   TrustPips,
+  useSpoken,
   useVoice,
+  VoiceButton,
   VoiceProvider,
 } from "./story-parts";
 
@@ -244,7 +246,12 @@ function Moving({
 
 /* ---------- Scenes ---------- */
 
+const link = (urls: Record<string, string>, key: string | undefined) =>
+  key ? urls[key] : undefined;
+
 function Panels({ scene, urls, next, run, choices }: SceneProps<PanelsScene>) {
+  const { t } = useTranslation("fantasy-arena");
+  useSpoken(...scene.panels.flatMap((p) => [link(urls, p.line?.voice), link(urls, p.voice)]));
   return (
     <div className="space-y-3">
       <h1 className={cn(storyTitle, "text-2xl")}>{run.title}</h1>
@@ -280,7 +287,7 @@ function Panels({ scene, urls, next, run, choices }: SceneProps<PanelsScene>) {
               <Bubble
                 name={p.line.name}
                 text={fill(p.line.text, run.pack, choices)}
-                voice={p.line.voice ? urls[p.line.voice] : undefined}
+                voice={link(urls, p.line.voice)}
               />
             </div>
           )}
@@ -293,6 +300,11 @@ function Panels({ scene, urls, next, run, choices }: SceneProps<PanelsScene>) {
             >
               {p.caption}
             </p>
+          )}
+          {p.caption && link(urls, p.voice) && (
+            <span className="absolute bottom-1.5 right-1.5">
+              <VoiceButton src={urls[p.voice!]!} name={t("story.narrator")} />
+            </span>
           )}
         </section>
       ))}
@@ -320,6 +332,7 @@ function Talk({ scene, run, urls, choices, choose, next }: SceneProps<TalkScene>
   const last = n >= lines.length - 1;
   const trust = trustNow(run, choices);
   const art = line.face ?? scene.art;
+  useSpoken(link(urls, line.voice));
   return (
     <div>
       <div className="relative h-[min(46vh,400px)] min-h-[260px] overflow-hidden rounded-3xl bg-card">
@@ -349,7 +362,7 @@ function Talk({ scene, run, urls, choices, choose, next }: SceneProps<TalkScene>
           key={line.text}
           name={line.name}
           text={fill(line.text, run.pack, choices)}
-          voice={line.voice ? urls[line.voice] : undefined}
+          voice={link(urls, line.voice)}
         />
         {!last && !chosen && (
           <button
@@ -412,6 +425,8 @@ function Sheet({ scene, run, urls, choices, next }: SceneProps<SheetScene>) {
   const [captain, setCaptain] = useState(choices.captain ?? scene.start.captain);
   const cast = run.pack.cast;
   const five = scene.players.filter((p) => p !== out && p !== scene.keeper);
+  const voice = link(urls, scene.voice);
+  useSpoken(voice);
   const drop = (p: string) => {
     setOut(p);
     if (captain === p) setCaptain(scene.keeper);
@@ -449,9 +464,12 @@ function Sheet({ scene, run, urls, choices, next }: SceneProps<SheetScene>) {
   };
   return (
     <div className="space-y-4">
-      <div className="space-y-1">
-        <h1 className={cn(storyTitle, "text-[27px]")}>{scene.title}</h1>
-        <p className="text-[15px] leading-relaxed text-muted-foreground">{scene.body}</p>
+      <div className="flex items-start gap-3">
+        <div className="min-w-0 flex-1 space-y-1">
+          <h1 className={cn(storyTitle, "text-[27px]")}>{scene.title}</h1>
+          <p className="text-[15px] leading-relaxed text-muted-foreground">{scene.body}</p>
+        </div>
+        {voice && <VoiceButton src={voice} name={t("story.narrator")} />}
       </div>
       <div className="relative aspect-[390/440] overflow-hidden rounded-3xl bg-[#1C6B3A]">
         <svg aria-hidden="true" viewBox="0 0 390 440" className="absolute inset-0 size-full">
@@ -530,6 +548,8 @@ function Match({ scene, run, urls, choices, choose, next }: SceneProps<MatchScen
     else heading.current?.focus({ preventScroll: true });
   }, [step]);
   const say = (text: string) => fill(text, run.pack, choices, score);
+  const voice = link(urls, result ? result.after.voice : moment?.voice);
+  useSpoken(voice);
   return (
     <div>
       <div className="relative h-[250px] overflow-hidden rounded-3xl">
@@ -579,6 +599,7 @@ function Match({ scene, run, urls, choices, choose, next }: SceneProps<MatchScen
               />
             ))}
           </span>
+          {voice && <VoiceButton src={voice} name={t("story.commentator")} />}
         </div>
         <div aria-live="polite" className="space-y-1.5">
           {moment?.last && !shown && (
@@ -708,6 +729,7 @@ function After({
     return o ? [o] : [];
   });
   const lines = scene.lines.filter((l) => matches(l.when, choices, result));
+  useSpoken(...lines.map((l) => link(urls, l.voice)));
   const dot = (good: boolean) => (
     <span
       aria-hidden="true"
@@ -744,7 +766,7 @@ function After({
             key={l.text}
             name={l.name}
             text={fill(l.text, run.pack, choices, state)}
-            voice={l.voice ? urls[l.voice] : undefined}
+            voice={link(urls, l.voice)}
           />
         ))}
         <ul className="space-y-2.5 rounded-[20px] bg-card px-4 py-3.5">
@@ -857,6 +879,9 @@ function End({
   choices,
   actions,
 }: SceneProps<EndScene> & { actions: StoryPlayerProps["endActions"] }) {
+  const { t } = useTranslation("fantasy-arena");
+  const voice = link(urls, scene.voice);
+  useSpoken(voice);
   const cast = run.pack.cast;
   const sheet = findScene(run.pack, "sheet")?.[1];
   const rows: (readonly [string, number | undefined])[] =
@@ -867,7 +892,10 @@ function End({
       : (scene.note?.rows ?? []).map((r) => [r, undefined] as const);
   return (
     <div className="relative overflow-hidden rounded-3xl bg-[#07100A] px-4 pb-5 pt-6 text-center">
-      <p className="font-semibold leading-relaxed">{scene.intro}</p>
+      <div className="flex items-center gap-3">
+        <p className="flex-1 font-semibold leading-relaxed">{scene.intro}</p>
+        {voice && <VoiceButton src={voice} name={t("story.narrator")} />}
+      </div>
       {scene.note && (
         <div className="arena-in relative mx-auto my-7 w-[262px] -rotate-[3.5deg] rounded-md bg-[#F4F1E4] px-6 pb-5 pt-6 text-left text-[#14110A]">
           <span

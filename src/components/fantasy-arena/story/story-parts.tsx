@@ -18,32 +18,39 @@ interface Voice {
   setAuto: (on: boolean) => void;
   playing: string | null;
   toggle: (src: string) => void;
-  play: (src: string) => void;
+  /** One after the other. Whatever was playing makes way. */
+  play: (...srcs: string[]) => void;
   stop: () => void;
 }
 const VoiceContext = createContext<Voice | null>(null);
 
 export function VoiceProvider({ children }: { children: React.ReactNode }) {
+  // One player for the whole episode: phones only let sound start by itself on a player a tap has started before.
   const audio = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState<string | null>(null);
   const [auto, setAutoState] = useState(false);
   const stop = useCallback(() => {
-    audio.current?.pause();
-    audio.current = null;
+    if (audio.current) {
+      audio.current.onended = audio.current.onerror = null;
+      audio.current.pause();
+    }
     setPlaying(null);
   }, []);
   const play = useCallback(
-    (src: string) => {
+    (...srcs: string[]) => {
       stop();
-      const a = new Audio(src);
-      audio.current = a;
-      const end = () => {
-        if (audio.current === a) stop();
-      };
-      a.onended = end;
-      a.onerror = end;
+      const [src, ...rest] = srcs;
+      if (!src) return;
+      const a = (audio.current ??= new Audio());
+      const next = () => play(...rest);
+      a.onended = next;
+      a.onerror = next;
+      a.src = src;
       setPlaying(src);
-      void a.play().catch(end);
+      a.play().catch((e: unknown) => {
+        // Not allowed to start by itself: show the play button again. Making way for the next voice is no error.
+        if ((e as Error)?.name === "NotAllowedError") stop();
+      });
     },
     [stop],
   );
@@ -69,6 +76,15 @@ export function useVoice() {
   const voice = useContext(VoiceContext);
   if (!voice) throw new Error("useVoice needs a VoiceProvider");
   return voice;
+}
+
+/** Plays what is on the screen, in order, when voices play by themselves. */
+export function useSpoken(...srcs: (string | undefined)[]) {
+  const { auto, play } = useVoice();
+  const list = srcs.filter(Boolean).join("\n");
+  useEffect(() => {
+    if (auto) play(...list.split("\n").filter(Boolean));
+  }, [auto, list, play]);
 }
 
 export function VoiceButton({ src, name }: { src: string; name: string }) {
@@ -102,10 +118,6 @@ export function Bubble({
   voice?: string | undefined;
 }) {
   const { t } = useTranslation("fantasy-arena");
-  const { auto, play } = useVoice();
-  useEffect(() => {
-    if (auto && voice) play(voice);
-  }, [auto, voice, play]);
   if (!name)
     return (
       <p className="flex items-center gap-3 rounded-[22px] bg-card px-5 py-4 text-[17px] leading-relaxed">

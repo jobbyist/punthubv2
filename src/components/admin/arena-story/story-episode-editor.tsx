@@ -475,7 +475,7 @@ function Scenes({
   );
 }
 
-/** Every spoken line with its voice: hear it, send a new one, see what is still missing. */
+/** Everything that can be heard, with its voice: hear it, send a new one, see what is still missing. */
 function Voices({
   pack,
   urls,
@@ -489,8 +489,7 @@ function Voices({
   const [playing, setPlaying] = useState<string | null>(null);
   useEffect(() => () => audio.current?.pause(), []);
   const lines = spoken(pack);
-  const named = lines.filter((l) => l.line.name || l.line.voice);
-  const missing = named.filter((l) => !l.line.voice).length;
+  const missing = lines.filter((l) => !l.voice).length;
   function hear(key: string) {
     audio.current?.pause();
     if (playing === key || !urls[key]) return setPlaying(null);
@@ -507,36 +506,35 @@ function Voices({
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
         {missing
-          ? `${missing} of ${named.length} spoken lines have no voice yet. They still show as text.`
-          : "Every spoken line has a voice."}{" "}
+          ? `${missing} of ${lines.length} parts have no voice yet. They still show as text.`
+          : "Every part has a voice."}{" "}
         Voices play in the full version only.
       </p>
       <ul className="divide-y divide-border rounded-xl border border-border">
-        {named.map(({ path, scene, line }) => (
+        {lines.map(({ path, scene, who, text, voice }) => (
           <li key={path.join(".")} className="flex items-center gap-3 p-3">
             <button
               type="button"
-              disabled={!line.voice || !urls[line.voice]}
-              aria-label={playing === line.voice ? "Stop" : `Hear ${line.name ?? "this line"}`}
+              disabled={!voice || !urls[voice]}
+              aria-label={playing === voice ? "Stop" : `Hear ${who}`}
               className="grid size-11 shrink-0 place-items-center rounded-xl bg-muted hover:bg-muted/70 disabled:opacity-30"
-              onClick={() => hear(line.voice!)}
+              onClick={() => hear(voice!)}
             >
-              {line.voice && playing === line.voice ? (
+              {voice && playing === voice ? (
                 <Square className="size-4" aria-hidden />
               ) : (
                 <Play className="size-4" aria-hidden />
               )}
             </button>
             <p className="min-w-0 flex-1 text-sm">
-              <strong>{line.name ?? "Narrator"}</strong>{" "}
-              <span className="text-xs text-muted-foreground">{scene}</span>
+              <strong>{who}</strong> <span className="text-xs text-muted-foreground">{scene}</span>
               <br />
-              {line.text}
+              {text}
             </p>
-            {!line.voice && <Badge variant="secondary">No voice</Badge>}
+            {!voice && <Badge variant="secondary">No voice</Badge>}
             <UploadButton
               kind="voice"
-              label={`Send a voice for: ${line.text}`}
+              label={`Send a voice for: ${text}`}
               onFile={(file) => ctx.upload(file, "voice", [...path, "voice"])}
             />
           </li>

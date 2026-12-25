@@ -38,7 +38,14 @@ interface SceneBase {
 
 export interface PanelsScene extends SceneBase {
   kind: "panels";
-  panels: { set?: StorySet; faces?: string[]; caption?: string; line?: StoryLine }[];
+  /** `voice` reads the caption out. */
+  panels: {
+    set?: StorySet;
+    faces?: string[];
+    caption?: string;
+    voice?: string;
+    line?: StoryLine;
+  }[];
   button: string;
   next: string;
 }
@@ -55,6 +62,8 @@ export interface SheetScene extends SceneBase {
   kind: "sheet";
   title: string;
   body: string;
+  /** Reads the title and the body out. */
+  voice?: string;
   players: string[];
   keeper: string;
   start: { out: string; captain: string };
@@ -67,6 +76,7 @@ export interface SheetScene extends SceneBase {
 export interface CallResult {
   title: string;
   body: string;
+  /** Its voice is the commentary on the whole result: title, body and this line. */
   after: StoryLine;
 }
 
@@ -93,6 +103,8 @@ export interface MatchMoment {
   side: "attack" | "defend";
   title: string;
   body: string;
+  /** The commentator on the title and the body. */
+  voice?: string;
   calls: MatchCall[];
   /** Played only when the score is level after the others. Always decides the match. */
   last?: true;
@@ -122,6 +134,8 @@ export interface EndScene extends SceneBase {
   note?: { title: string; rows: "sheet" | string[]; stamp?: string };
   title: string;
   body: string;
+  /** Reads the intro, the title and the body out. */
+  voice?: string;
   next?: { label: string; title: string; face?: string };
 }
 
@@ -189,6 +203,13 @@ const linesOf = (s: StoryScene): StoryLine[] => {
     default:
       return [];
   }
+};
+
+/** Voices that read something other than a line: a caption, the team sheet, a match moment, the last scene. */
+const readersOf = (s: StoryScene): (string | undefined)[] => {
+  if (s.kind === "panels") return s.panels.map((p) => p.voice);
+  if (s.kind === "match") return s.moments.map((m) => m.voice);
+  return s.kind === "sheet" || s.kind === "end" ? [s.voice] : [];
 };
 
 /** Choices that must be made before the episode can finish: every one but the last call, which isn't always played. */
@@ -269,11 +290,13 @@ export function checkPack(pack: StoryPack): string[] {
     if (s.kind === "panels")
       for (const p of s.panels) for (const f of p.faces ?? []) media(f, id, true);
     if (s.kind === "end") media(s.next?.face, id, true);
+    for (const v of [...linesOf(s).map((l) => l.voice), ...readersOf(s)]) {
+      media(v, id);
+      if (v) bad(pack.media[v]?.full, `${id}: voices belong to the full version`);
+    }
     for (const l of linesOf(s)) {
       media(l.face, id, true);
-      media(l.voice, id);
       media(l.clip, id);
-      if (l.voice) bad(pack.media[l.voice]?.full, `${id}: voices belong to the full version`);
       if (l.clip)
         bad(pack.media[l.clip]?.full, `${id}: animated scenes belong to the full version`);
     }
