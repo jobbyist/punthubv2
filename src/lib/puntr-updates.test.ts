@@ -82,6 +82,7 @@ describe("Puntr updates", () => {
   });
 
   it("lists Fantasy Arena as live and football only", () => {
+    expect(LIVE_UPDATES.map((u) => u.key as string)).toContain("fantasyArena");
     expect(LATER_UPDATES.map((u) => u.key as string)).not.toContain("fantasyArena");
     for (const code of ["en-ZA", "af"]) {
       const copy = load(code, "updates");

@@ -24,7 +24,8 @@ export interface LiveUpdate {
 /** Features members can use today. */
 export const LIVE_UPDATES = [
   { key: "simpleScore", to: "/leagues", since: SCORE_MODE_RELEASE_AT },
-  // Ships in the same release that opens the Arena to every member, so `since` only sets its place in the list.
+  // The release that carries this entry is what puts it on the pages. `since` is in the past on purpose and only
+  // sets its place in the list, so merge it with the release that opens the Arena to every member, not before.
   // Football only: add another sport to the copy once it is open to members.
   { key: "fantasyArena", to: "/fantasy-arena", since: "2026-12-25T23:00:00+02:00" },
   { key: "messages", to: "/messages", since: "2026-12-25T20:00:00+02:00" },
