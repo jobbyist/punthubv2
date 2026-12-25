@@ -22,7 +22,7 @@ describe("PUNT AI tab", () => {
     expect(clampTabPosition(1.4)).toBe(1);
     expect(clampTabPosition(Number.NaN)).toBe(1);
     // Never over the header or the bottom bar, wherever it was dragged and however short the window is.
-    expect(tabTop(0)).toBe("max(152px, min(0%, calc(100% - 238px)))");
-    expect(tabTop(1)).toBe("max(152px, min(100%, calc(100% - 238px)))");
+    expect(tabTop(0)).toBe("max(184px, min(0%, calc(100% - 238px)))");
+    expect(tabTop(1)).toBe("max(184px, min(100%, calc(100% - 238px)))");
   });
 });

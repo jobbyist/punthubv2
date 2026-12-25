@@ -45,9 +45,9 @@ export function clampTabPosition(value: number): number {
 }
 
 /**
- * The tab's place on screen. Wherever it was left, it stays below the header (80px) and above the bottom bar and the
+ * The tab's place on screen. Wherever it was left, it stays below the header and the notice bar over it (116px) and above the bottom bar and the
  * prompts that float over it (172px). The tab reaches about 65px either side of this point.
  */
 export function tabTop(position: number): string {
-  return `max(152px, min(${Math.round(clampTabPosition(position) * 1000) / 10}%, calc(100% - 238px)))`;
+  return `max(184px, min(${Math.round(clampTabPosition(position) * 1000) / 10}%, calc(100% - 238px)))`;
 }
