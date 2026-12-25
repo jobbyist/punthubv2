@@ -11,6 +11,7 @@ import {
   liveUpdates,
   onNow,
 } from "./puntr-updates";
+import { guideShows } from "./puntr-guide";
 import { ARENA_SPORTS, type ArenaSport } from "./fantasy-rules";
 import { flattenStrings } from "./translations";
 
@@ -101,6 +102,23 @@ describe("Puntr updates", () => {
     expect(where("2026-12-28T11:00:00+02:00", ["soccer"])).toEqual(["live"]);
     expect(where("2027-02-01T09:00:00+02:00", ["soccer", "rugby"])).toEqual(["live"]);
     expect(liveUpdates(at("2026-12-28T12:00:00+02:00"), ["soccer"])[0]?.key).toBe("fantasyArena");
+  });
+
+  it("lists Story Mode, Face-Off and rare cards as live only when they are open, and as later only if the Arena opened without them", () => {
+    const extrasIn = (list: readonly { key: string }[]) =>
+      list.map((u) => u.key).filter((k) => /^arena/.test(k));
+    const noon = at("2026-12-28T12:00:00+02:00");
+    const before = at("2026-12-26T09:00:00+02:00");
+    expect(extrasIn(liveUpdates(before, [], ["story", "faceoff", "cards"]))).toEqual([]);
+    expect(extrasIn(laterUpdates(before, [], []))).toEqual([]);
+    expect(extrasIn(liveUpdates(noon, ["soccer"], ["story"]))).toEqual(["arenaStory"]);
+    expect(extrasIn(laterUpdates(noon, ["soccer"], ["story"]))).toEqual([
+      "arenaFaceoff",
+      "arenaCards",
+    ]);
+    expect(guideShows("arenaStory", ["soccer"], ["story"])).toBe(true);
+    expect(guideShows("arenaCards", ["soccer"], ["story"])).toBe(false);
+    expect(guideShows("duels", [], [])).toBe(true);
   });
 
   it("names only the Arena sports that are open", () => {

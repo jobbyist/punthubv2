@@ -8,10 +8,11 @@
  * - Copy lives in the `updates` namespace: `live.<key>`, `coming.<key>` and `later.<key>`, in en-ZA and af.
  * - Items come and go by their own dates, so nothing stays listed as "coming" after it has happened. A date only
  *   moves an item when the product really switches on that date; anything else is left out until it is live.
- * - Fantasy Arena follows its own switches in Admin, not a date: see `arenaStage`.
+ * - Fantasy Arena follows its own switches in Admin, not a date: see `arenaStage`. So do Story Mode,
+ *   Face-Off and rare cards.
  * - Never list a feature the owner has not cleared for public mention, and never give a date that is not confirmed.
  */
-import { ARENA_OPENS_AT, beforeOpening } from "@/lib/arena-showcase";
+import { ARENA_OPENS_AT, beforeOpening, extraStage, type ArenaExtra } from "@/lib/arena-showcase";
 import type { ArenaSport } from "@/lib/fantasy-rules";
 import { ANNUAL_PASS_CLOSES_AT } from "@/lib/phase";
 import { PSL_HUB_PATH } from "@/lib/competitions/directory";
@@ -29,6 +30,10 @@ export const LIVE_UPDATES = [
   { key: "simpleScore", to: "/leagues", since: SCORE_MODE_RELEASE_AT },
   // Shown only while the Arena is open to every member. `since` just sets its place in the list.
   { key: "fantasyArena", to: "/fantasy-arena", since: ARENA_OPENS_AT },
+  // Each shown only while it is open to members too (`openArenaExtras()`).
+  { key: "arenaStory", to: "/fantasy-arena", since: ARENA_OPENS_AT },
+  { key: "arenaFaceoff", to: "/fantasy-arena", since: ARENA_OPENS_AT },
+  { key: "arenaCards", to: "/fantasy-arena", since: ARENA_OPENS_AT },
   { key: "messages", to: "/messages", since: "2026-12-25T20:00:00+02:00" },
   { key: "duelPreview", to: "/duels", since: "2026-12-25T19:00:00+02:00" },
   { key: "oddsFilledIn", to: "/fixtures", since: "2026-12-24T12:00:00+02:00" },
@@ -128,6 +133,10 @@ export const COMING_UPDATES = [
 /** On the way, with no date promised. */
 export const LATER_UPDATES = [
   { key: "fantasyArena", to: "/fantasy-arena" },
+  // Only if the Arena opened without them.
+  { key: "arenaStory", to: "/fantasy-arena" },
+  { key: "arenaFaceoff", to: "/fantasy-arena" },
+  { key: "arenaCards", to: "/fantasy-arena" },
   { key: "apps", to: null },
   { key: "languages", to: null },
   { key: "referrals", to: "/referrals" },
@@ -145,14 +154,23 @@ export function arenaStage(now: number, open: readonly ArenaSport[]): "live" | "
   return beforeOpening(now) ? "coming" : "later";
 }
 
+const EXTRA: Record<string, ArenaExtra | undefined> = {
+  arenaStory: "story",
+  arenaFaceoff: "faceoff",
+  arenaCards: "cards",
+};
+
 /** Live today, newest first. */
 export function liveUpdates(
   now: number,
   open: readonly ArenaSport[],
+  extras: readonly ArenaExtra[] = [],
 ): (typeof LIVE_UPDATES)[number][] {
-  return LIVE_UPDATES.filter((u) =>
-    u.key === "fantasyArena" ? arenaStage(now, open) === "live" : Date.parse(u.since) <= now,
-  ).sort((a, b) => Date.parse(b.since) - Date.parse(a.since));
+  return LIVE_UPDATES.filter((u) => {
+    const extra = EXTRA[u.key];
+    if (extra) return arenaStage(now, open) === "live" && extras.includes(extra);
+    return u.key === "fantasyArena" ? arenaStage(now, open) === "live" : Date.parse(u.since) <= now;
+  }).sort((a, b) => Date.parse(b.since) - Date.parse(a.since));
 }
 
 /** Still to come (or running now), soonest first. */
@@ -169,8 +187,13 @@ export function comingUpdates(
 export function laterUpdates(
   now: number,
   open: readonly ArenaSport[],
+  extras: readonly ArenaExtra[] = [],
 ): (typeof LATER_UPDATES)[number][] {
-  return LATER_UPDATES.filter((u) => u.key !== "fantasyArena" || arenaStage(now, open) === "later");
+  return LATER_UPDATES.filter((u) => {
+    const extra = EXTRA[u.key];
+    if (extra) return arenaStage(now, open) === "live" && extraStage(extra, extras, now) === "soon";
+    return u.key !== "fantasyArena" || arenaStage(now, open) === "later";
+  });
 }
 
 /** True while a range is running. */

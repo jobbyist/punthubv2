@@ -11,6 +11,8 @@ import {
   Trophy,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { beforeOpening } from "@/lib/arena-showcase";
+import { useArenaStatus } from "@/lib/fantasy-access";
 
 /**
  * Betslip Converter spotlight for the Predictions hub. Its own motion graphic: a paper slip whose legs are
@@ -89,6 +91,7 @@ export function SlipConverterPromo() {
 /** Upcoming fantasy competition spotlight, separate from the live slip-conversion feature. */
 export function FantasyArenaPromo() {
   const { t } = useTranslation("predictions");
+  const { everyone } = useArenaStatus();
   const reduce = useReducedMotion();
   return (
     <section
@@ -96,7 +99,9 @@ export function FantasyArenaPromo() {
       aria-labelledby="fantasy-arena-title"
     >
       <div className="min-w-0 flex-1">
-        <p className="mb-1 text-xs font-bold text-primary">{t("fantasy.eyebrow")}</p>
+        <p className="mb-1 text-xs font-bold text-primary">
+          {t(everyone ? "fantasy.open" : beforeOpening() ? "fantasy.eyebrow" : "fantasy.later")}
+        </p>
         <h2 id="fantasy-arena-title" className="text-lg font-extrabold sm:text-xl">
           {t("fantasy.title")}
         </h2>

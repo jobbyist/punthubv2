@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 import { useSession } from "@/components/session";
 import { supabase } from "@/integrations/supabase/client";
+import { ARENA_EXTRAS, type ArenaExtra } from "@/lib/arena-showcase";
 import { ARENA_SPORTS, type ArenaSport } from "@/lib/fantasy-rules";
 
 /** Fantasy Arena functions are typed here, not from the generated types, so every call goes through one place. */
@@ -18,13 +19,20 @@ const ONLY_FOOTBALL: readonly ArenaSport[] = ["soccer"];
  * The sports a new member could play now, for the public page. A slow or failed answer counts as none, so the page never
  * offers a sport that is closed.
  */
-export async function openArenaSports(): Promise<readonly ArenaSport[]> {
+export const openArenaSports = (): Promise<readonly ArenaSport[]> =>
+  openNow("fantasy_open_sports", ARENA_SPORTS);
+
+/** Which of Story Mode, Face-Off and rare cards are open to members, for the public pages. The same rule: no answer means closed. */
+export const openArenaExtras = (): Promise<readonly ArenaExtra[]> =>
+  openNow("fantasy_open_extras", ARENA_EXTRAS);
+
+async function openNow<T extends string>(fn: string, all: readonly T[]): Promise<readonly T[]> {
   try {
     const open = await Promise.race([
-      arenaRpc<string[] | null>("fantasy_open_sports"),
+      arenaRpc<string[] | null>(fn),
       new Promise<null>((done) => setTimeout(() => done(null), 2500)),
     ]);
-    return ARENA_SPORTS.filter((s) => open?.includes(s));
+    return all.filter((key) => open?.includes(key));
   } catch {
     return [];
   }

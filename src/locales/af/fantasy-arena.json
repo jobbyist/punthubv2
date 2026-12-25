@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Fantasy Arena: bou jou vyf | Puntr",
-    "description": "Sokker, rugby en basketbal in Fantasy Arena: uitgedinkte Suid-Afrikaanse klubs, 'n vyftal wat jy self bou, en elke dag 'n ronde. Gratis om te speel. Net 18+.",
+    "description": "Bou 'n vyftal uit uitgedinkte Suid-Afrikaanse klubs in sokker, rugby en basketbal, speel Storiemodus en Face-Off, en verdien skaars kaarte. Gratis. Net 18+.",
     "play": "Speel Fantasy Arena | Puntr"
   },
   "invented": "Alle klubs en spelers is uitgedink. Gratis om te speel.",
@@ -53,7 +53,57 @@
       "daily": "Daagliks {{time}}"
     },
     "opens": "Maak Maandag 28 Desember oop. Gratis om te speel, net 18+.",
-    "triple": "Speel 'n ronde in al drie sportsoorte en die Triple Threat-kenteken is joune."
+    "triple": "Speel 'n ronde in al drie sportsoorte en die Triple Threat-kenteken is joune.",
+    "stage": {
+      "live": "Nou oop",
+      "dated": "Maak Maandag 28 Desember oop",
+      "soon": "Kom binnekort"
+    },
+    "story": {
+      "name": "Storiemodus",
+      "title": "Stap Storiemodus binne",
+      "body": "Jy is die afrigter. Ses spelers, vyf truie, en iemand lek jou spanlys uit. Besluit wie uitsit, kies jou kaptein en neem die besluite wanneer die wedstryd styf is.",
+      "free": {
+        "title": "Speel gratis",
+        "body": "Die hele episode, met stilprente en woorde om te lees."
+      },
+      "full": {
+        "title": "Volle weergawe, {{price}} krediete",
+        "body": "'n Volle stemgroep en 'n strokiesprent om te hou. Jy betaal een keer."
+      },
+      "note": "Episode 1, Six for five. Omtrent 7 minute, en dit stoor soos jy speel.",
+      "alt": "Strokiesprentomslag: Tunnel Vision, episode 1, Six for five, met drie van die spelers",
+      "open": "Speel Storiemodus"
+    },
+    "faceoff": {
+      "name": "Face-Off",
+      "title": "Face-Off: kop aan kop",
+      "body": "Twee afrigters, ses oomblikke. Jy val drie keer aan en verdedig drie keer. Julle kies albei in die geheim, dan wys albei keuses. Daar is geen geluk by nie.",
+      "practice": {
+        "title": "Oefen gratis",
+        "body": "Leer die keuses teen ons oefenspan, so dikwels as jy wil."
+      },
+      "mate": {
+        "title": "Daag 'n maat uit",
+        "body": "Met 'n gebruikersnaam of 'n skakel. Jy kry {{free}} gratis inskrywings, daarna is dit {{price}} krediet per wedstryd."
+      },
+      "note": "'n Inskrywing betaal om die wedstryd te speel en is nie 'n inset nie. Niks wat jy verdien of koop, verander 'n Face-Off nie, en kaarte tel nie.",
+      "open": "Speel Face-Off"
+    },
+    "cards": {
+      "name": "Skaars kaarte",
+      "title": "Speel goed, verdien skaars kaarte",
+      "body": "{{count}} skaars kaarte, een ster uit elke klub. Kry punte in daaglikse rondes en gebruik dit om 'n kaart uit daardie sport oop te sluit.",
+      "points": {
+        "soccer": "sokkerpunte per kaart",
+        "rugby": "rugbypunte per kaart",
+        "basketball": "basketbalpunte per kaart"
+      },
+      "boost": "Hou 'n kaart en daardie speler kry {{boost}}% meer punte vir jou in daaglikse rondes. Een kaart tel in elke vyf.",
+      "note": "Jou kaarte sweef in 3D in die Arena, jou beursie en jou profiel. Hulle het geen kontantwaarde nie. Koop en verkoop kom binnekort.",
+      "alt": "Drie skaars kaarte in deursigtige houers: Radebe vir sokker, Molehe vir rugby en Motaung vir basketbal",
+      "open": "Sien die kaarte"
+    }
   },
   "early": "Vroeë toegang",
   "feedback": "Sê vir ons wat jy dink",
