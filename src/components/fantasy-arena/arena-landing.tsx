@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Trophy } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import "./arena.css";
@@ -8,8 +8,8 @@ import { FeatureLogo } from "@/components/feature/feature-logo";
 import { NotifyMeButton } from "@/components/notify-me-button";
 import { RgNotice } from "@/components/rg-notice";
 import { Button } from "@/components/ui/button";
-import { ARENA_HERO, ARENA_SHOWCASE } from "@/lib/arena-showcase";
-import { useArenaStatus } from "@/lib/fantasy-access";
+import { ARENA_HERO, ARENA_SHOWCASE, beforeOpening } from "@/lib/arena-showcase";
+import { openArenaSports, useArenaStatus } from "@/lib/fantasy-access";
 import { ARENA_SPORTS, type ArenaSport } from "@/lib/fantasy-rules";
 import { cn } from "@/lib/utils";
 
@@ -354,4 +354,17 @@ export function ArenaLanding({ open, soon }: Opening) {
       </div>
     </main>
   );
+}
+
+/** The same page at an address inside the Arena, where no loader has looked up which sports are open. */
+export function ArenaLandingInside() {
+  const [open, setOpen] = useState<readonly ArenaSport[]>([]);
+  useEffect(() => {
+    let live = true;
+    void openArenaSports().then((sports) => live && setOpen(sports));
+    return () => {
+      live = false;
+    };
+  }, []);
+  return <ArenaLanding open={open} soon={beforeOpening()} />;
 }

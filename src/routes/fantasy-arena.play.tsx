@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import "@/components/fantasy-arena/arena.css";
-import { ArenaLanding } from "@/components/fantasy-arena/arena-landing";
+import { ArenaLandingInside } from "@/components/fantasy-arena/arena-landing";
 import { ArenaLoading, ArenaMessage, bigButton } from "@/components/fantasy-arena/arena-parts";
 import {
   ArenaSports,
@@ -72,7 +72,7 @@ function ArenaFrame() {
       strip.scrollLeft = active.offsetLeft - strip.clientWidth / 2 + active.clientWidth / 2;
   }, [pathname, access, sport]);
   if (onBreak) return <OnBreak />;
-  if (access === "guest" || access === "closed") return <ArenaLanding />;
+  if (access === "guest" || access === "closed") return <ArenaLandingInside />;
   // A link to a sport this member cannot open yet shows football instead.
   if (access === "open" && !sports.includes(sport))
     return <Navigate to="/fantasy-arena/play" search={sportSearch("soccer")} replace />;
