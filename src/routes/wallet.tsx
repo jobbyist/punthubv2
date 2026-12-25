@@ -9,6 +9,7 @@ import { toast } from "sonner";
 
 import { RequireMember } from "@/components/account-gate";
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
+import { WalletCards } from "@/components/fantasy-arena/cards/card-shelf";
 import { AutoTopupPanel } from "@/components/auto-topup-panel";
 import { BillingHistory } from "@/components/billing-history";
 import { LaunchGate } from "@/components/launch-gate";
@@ -134,6 +135,8 @@ function WalletBody() {
           <BuyCredits />
         </Spotlight>
       </div>
+
+      <WalletCards />
 
       <ProPanel />
 

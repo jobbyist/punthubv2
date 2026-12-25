@@ -24,6 +24,7 @@ import {
 } from "@/components/fantasy-arena/arena-sport";
 import { FeatureLogo } from "@/components/feature/feature-logo";
 import { RgNotice } from "@/components/rg-notice";
+import { useCardsOpen } from "@/lib/arena-cards/data";
 import { usePilotAccess } from "@/lib/arena-story/data";
 import { useArenaStatus } from "@/lib/fantasy-access";
 import { headT } from "@/lib/i18n/head";
@@ -51,6 +52,7 @@ const TABS = [
   { key: "table", to: "/fantasy-arena/play/table" },
   { key: "leagues", to: "/fantasy-arena/play/leagues", football: true },
   { key: "cup", to: "/fantasy-arena/play/cup", football: true },
+  { key: "cards", to: "/fantasy-arena/play/cards" },
   { key: "badges", to: "/fantasy-arena/play/badges" },
   { key: "how", to: "/fantasy-arena/play/how" },
 ] as const;
@@ -61,6 +63,7 @@ function ArenaFrame() {
   const { access, paused, sports, everyone, contests } = useArenaStatus();
   const sport = useArenaSport();
   const pilot = usePilotAccess();
+  const cards = useCardsOpen();
   const onBreak = useOnBreak(access === "closed");
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const tabs = useRef<HTMLUListElement>(null);
@@ -81,9 +84,11 @@ function ArenaFrame() {
   const tabList = TABS.filter((tab) =>
     tab.key === "story" || tab.key === "faceoff"
       ? football && pilot[tab.key]
-      : tab.key === "how"
-        ? !football || (!pilot.story && !pilot.faceoff)
-        : football || !("football" in tab),
+      : tab.key === "cards"
+        ? cards
+        : tab.key === "how"
+          ? !football || (!pilot.story && !pilot.faceoff)
+          : football || !("football" in tab),
   );
   // An episode or a match fills the screen: no tabs to hit by accident.
   const playing = /\/(story\/run|face-off)\/./.test(pathname);

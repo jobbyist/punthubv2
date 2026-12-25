@@ -43,6 +43,7 @@ import { PilotMoneyAdmin } from "@/components/admin/arena-story/pilot-money-admi
 import { StoryStudioAdmin } from "@/components/admin/arena-story/story-studio-admin";
 import { FantasyArenaAccessAdmin } from "@/components/admin/fantasy-arena-access-admin";
 import { FantasyArenaControlAdmin } from "@/components/admin/fantasy-arena-control-admin";
+import { FantasyArenaCardsAdmin } from "@/components/admin/fantasy-arena-cards-admin";
 import { FantasyArenaPilotAdmin } from "@/components/admin/fantasy-arena-pilot-admin";
 import { FantasyArenaManageAdmin } from "@/components/admin/fantasy-arena-manage-admin";
 import { FantasyArenaAdminTab } from "@/components/admin/fantasy-arena-documents-admin";
@@ -335,6 +336,7 @@ function Admin() {
                       <FantasyArenaAccessAdmin />
                       <FantasyArenaControlAdmin />
                       <FantasyArenaManageAdmin />
+                      <FantasyArenaCardsAdmin />
                       <FantasyArenaPilotAdmin />
                       <StoryStudioAdmin />
                       <PilotMoneyAdmin />

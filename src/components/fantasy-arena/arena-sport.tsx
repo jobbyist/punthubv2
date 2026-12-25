@@ -37,6 +37,7 @@ export function useArenaSport(): ArenaSport {
 const SHARED = [
   "/fantasy-arena/play/squad",
   "/fantasy-arena/play/table",
+  "/fantasy-arena/play/cards",
   "/fantasy-arena/play/how",
 ] as const;
 
