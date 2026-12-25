@@ -25,10 +25,12 @@ begin
   update fantasy_leagues set active = false where league_id = l.id and active;
 
   insert into notifications (title, message, category, target_url, recipient_id, audience, visibility)
-  select l.name || ' was deleted',
-         'Its captain deleted this Mini-League. Your picks, your results and the PuntPoints you have earned are safe.',
+  select case when p.language = 'af' then l.name || ' is geskrap' else l.name || ' was deleted' end,
+         case when p.language = 'af'
+              then 'Die kaptein het hierdie Mini-Liga geskrap. Jou voorspellings, uitslae en die PuntPoints wat jy verdien het, is veilig.'
+              else 'Its captain deleted this Mini-League. Your picks, your results and the PuntPoints you have earned are safe.' end,
          'Leagues', '/leagues', m.user_id, 'all', 'members'
-    from league_members m
+    from league_members m join profiles p on p.id = m.user_id
    where m.league_id = l.id and m.left_at is null and m.user_id <> l.owner_id;
   get diagnostics v_told = row_count;
   return v_told;
@@ -109,6 +111,7 @@ end $$;
 revoke all on function public.leagues_purge_deleted() from public, anon, authenticated;
 grant execute on function public.leagues_purge_deleted() to service_role;
 
+-- The job runs as the role that applies this migration, which owns the function (same as dm-purge-expired).
 do $cron$
 begin
   if exists (select 1 from pg_extension where extname = 'pg_cron') then
