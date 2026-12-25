@@ -1374,5 +1374,6 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] "Your guide to Puntr" checked line by line against the live site and rewritten, with a "What's new in December" and a "Still to come" section. The owner approved the text and asked for Messages and the PUNT AI duel preview to be in it.
 - [x] 13 pictures in the new look: `public/newsroom/guide-to-puntr-2.png` and `public/newsroom/sections/guide-*.png`.
 - [x] New 58-second tour video without sound (`public/newsroom/puntr-guide-tour.mp4`), also shown on How it works (`src/lib/puntr-guide.ts`).
-- [ ] `20261225235900` updates the live article in place. Apply it once this is deployed and Messages is live.
+- [x] `20261225235900` updated the live article in place, 25 Dec 2026 at 23:34 SAST.
+- [ ] Monday 28 December 2026 at 12:00 (owner: "YES"): the job `guide-arena-opens` (`20261226003000_guide_arena_opens.sql`) says Fantasy Arena is open once it is, names only the sports that are open, looks again every 5 minutes until 18:00, then removes itself. To put the old text back: `select private.guide_set_arena('{}');`.
 - [ ] January: drop or replace the two December sections.
