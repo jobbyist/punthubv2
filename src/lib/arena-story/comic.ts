@@ -100,6 +100,7 @@ function drawSet(
 function drawCaption(ctx: Ctx, text: string, at: "top" | "bottom", w: number, h: number) {
   ctx.font = font(700, 21);
   const lines = wrap((s) => ctx.measureText(s).width, text, w - 72);
+  if (!lines.length) return;
   const bw = Math.max(...lines.map((l) => ctx.measureText(l).width)) + 30;
   const bh = lines.length * 27 + 18;
   const y = at === "top" ? 18 : h - bh - 18;
@@ -116,6 +117,7 @@ function drawCaption(ctx: Ctx, text: string, at: "top" | "bottom", w: number, h:
 function drawBubble(ctx: Ctx, b: NonNullable<ComicPanel["bubble"]>, text: string) {
   ctx.font = font(700, 23);
   const lines = wrap((s) => ctx.measureText(s).width, text, b.w - 44);
+  if (!lines.length) return;
   const h = lines.length * 30 + 28;
   ctx.fillStyle = "#fff";
   ctx.strokeStyle = INK;
@@ -251,6 +253,16 @@ function drawCover(
   ctx.fillText(`${words.invented} ${words.legal}`, 44, PAGE_H - 48);
 }
 
+/** The score the pictures and their descriptions both use: played again from the choices, or else as it was saved. */
+function finalScore(run: StoryRun) {
+  const state = resultOf(run, run.choices);
+  const score = {
+    us: state?.us ?? run.result?.us ?? 0,
+    them: state?.them ?? run.result?.them ?? 0,
+  };
+  return { score, result: score.us > score.them ? ("win" as const) : ("loss" as const) };
+}
+
 function drawPage(
   ctx: Ctx,
   n: number,
@@ -258,12 +270,7 @@ function drawPage(
   images: Map<string, HTMLImageElement>,
   words: ComicWords,
 ) {
-  const state = resultOf(run, run.choices);
-  const score = {
-    us: state?.us ?? run.result?.us ?? 0,
-    them: state?.them ?? run.result?.them ?? 0,
-  };
-  const result = score.us > score.them ? "win" : "loss";
+  const { score, result } = finalScore(run);
   const say = (text: string) => fill(text, run.pack, run.choices, score);
   ctx.fillStyle = PAPER;
   ctx.fillRect(0, 0, PAGE_W, PAGE_H);
@@ -300,13 +307,12 @@ function drawPage(
 /** What a page says, for screen readers: the pages themselves are pictures. */
 export function pageText(run: StoryRun, n: number): string {
   if (n === 0) return `${run.title}. ${run.pack.comic!.cover.line}`;
-  const state = resultOf(run, run.choices);
-  const result = (state?.us ?? 0) > (state?.them ?? 0) ? "win" : "loss";
+  const { score, result } = finalScore(run);
   return (run.pack.comic!.pages[n - 1] ?? [])
     .filter((p) => matches(p.when, run.choices, result))
     .flatMap((p) => [p.caption?.text, p.bubble?.text, p.shout?.text, p.own?.title])
     .filter((s): s is string => Boolean(s))
-    .map((s) => fill(s, run.pack, run.choices, state))
+    .map((s) => fill(s, run.pack, run.choices, score))
     .join(" ");
 }
 

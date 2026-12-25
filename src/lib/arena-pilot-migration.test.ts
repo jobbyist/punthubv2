@@ -25,7 +25,7 @@ describe("Fantasy Arena pilot migration", () => {
 
   it("locks every table: row-level security on and nothing granted to members", () => {
     expect(tables).toHaveLength(12);
-    const loop = code.match(/foreach t in array array\[([\s\S]*?)\][\s\S]*?end loop/)![0];
+    const loop = /foreach t in array array\[([\s\S]*?)\][\s\S]*?end loop/.exec(code)?.[0] ?? "";
     expect(loop).toContain("enable row level security");
     expect(loop).toMatch(/revoke all on (table )?public\.%I/);
     for (const t of tables) expect(loop).toContain(`'${t}'`);
@@ -60,5 +60,9 @@ describe("Fantasy Arena pilot migration", () => {
     ];
     expect(writes.length).toBeGreaterThan(0);
     for (const [w] of writes) expect(w).not.toMatch(/'[^']{3,}'/);
+  });
+
+  it("holds the open run while it starts over, so a finish in another tab is kept", () => {
+    expect(code).toMatch(/status = 'playing' for update;/);
   });
 });

@@ -1346,4 +1346,10 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] It closes for everyone at once and the other members are told in the app. They keep their picks, results and PuntPoints. An admin can restore it for 30 days (Admin > Growth > Leagues), then it is erased.
 - [x] No member count until someone other than the captain joins: league list, league page, pick list, invite page, WhatsApp picture, share card, moved pools and Fantasy Arena. Members who left no longer count.
 - [x] `/terms` and `/privacy` (EN and AF), `docs/legal-changelog.md`.
-- [ ] Owner's yes to merge and to apply `20261225204500_captain_delete_league.sql`.
+- [x] Owner said "Put it live" on 25 Dec 2026 at 22:48 SAST: `20261225204500_captain_delete_league.sql` applied, PR #874 merged.
+
+## 25 December 2026: One Festive League (Platform Updates "Mini-Leagues: one Festive League, no new ones")
+
+- [x] Owner, 25 Dec 2026: "Don't allow anyone to create any more festive leagues". A trigger on `leagues` refuses any new festive league, for members and admins (`20261225213000_one_festive_league.sql`). Drop the trigger to run one next year.
+- [x] `festive_league_public()` finds the league by its key, so a private league can never take the public one's place on the join cards, the pop-up or the homepage.
+- [x] The season choice is gone from the start-a-league form (every new league is ongoing), and the festive form is gone from Admin > Growth > Leagues.
