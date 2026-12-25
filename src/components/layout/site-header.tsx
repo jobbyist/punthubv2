@@ -126,7 +126,7 @@ export function SiteHeader() {
                     to={key === "fantasyArena" && isSignedIn ? ARENA_NAV.member : to}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "relative inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full px-3 text-[15px] font-semibold transition-colors xl:max-[1339px]:px-2.5",
+                      "relative inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full px-3 text-[15px] font-semibold transition-colors xl:max-[1365px]:px-2.5",
                       active ? "text-background" : "text-foreground hover:text-primary",
                     )}
                   >
@@ -150,7 +150,7 @@ export function SiteHeader() {
         <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-2">
           <SearchTrigger />
           <SiteSearch />
-          <PuntAiLink className="hidden h-11 shrink-0 items-center gap-2 rounded-full bg-card px-4 text-sm font-bold transition-colors hover:bg-muted sm:inline-flex lg:max-[1339px]:gap-0 lg:max-[1339px]:px-3 lg:max-[1339px]:text-[0px] [&>svg]:size-5" />
+          <PuntAiLink className="hidden h-11 shrink-0 items-center gap-2 rounded-full bg-card px-4 text-sm font-bold transition-colors hover:bg-muted sm:inline-flex lg:max-[1365px]:gap-0 lg:max-[1365px]:px-3 lg:max-[1365px]:text-[0px] [&>svg]:size-5" />
           {isSignedIn && pp.enabled && pp.balance !== null && (
             <Link
               to="/rewards"
