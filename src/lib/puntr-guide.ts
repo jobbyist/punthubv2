@@ -4,8 +4,8 @@
  * en-ZA and af (checked by puntr-guide.test.ts). Add a feature here when it goes live, and only then.
  */
 export const GUIDE_SLUG = "guide-to-puntr";
-export const GUIDE_VIDEO_URL = "/newsroom/puntr-guide-explainer.mp4";
-export const GUIDE_VIDEO_POSTER = "/newsroom/puntr-guide-explainer-poster.jpg";
+export const GUIDE_VIDEO_URL = "/newsroom/puntr-guide-tour.mp4";
+export const GUIDE_VIDEO_POSTER = "/newsroom/puntr-guide-tour-poster.jpg";
 
 export const GUIDE_TOOLKIT = [
   { key: "hub", to: "/discover" },

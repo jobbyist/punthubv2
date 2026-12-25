@@ -1326,3 +1326,11 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] PUNT AI guide 1.4.1 is filed in Admin > Internal documents (25 Dec 2026).
 - [ ] The ten PUNT AI 1.4.0 quality questions in Admin > PUNT AI are not checked yet.
 - [ ] Release pop-up, email and Newsroom article: drafted together with the PUNT AI 1.4.0 news, waiting for the owner's approval.
+
+## 25 December 2026: pinned guide updated (Platform Updates "Newsroom: pinned guide updated for December 2026")
+
+- [x] "Your guide to Puntr" checked line by line against the live site and rewritten, with a "What's new in December" and a "Still to come" section. The owner approved the text and asked for Messages and the PUNT AI duel preview to be in it.
+- [x] 13 pictures in the new look: `public/newsroom/guide-to-puntr-2.png` and `public/newsroom/sections/guide-*.png`.
+- [x] New 58-second tour video without sound (`public/newsroom/puntr-guide-tour.mp4`), also shown on How it works (`src/lib/puntr-guide.ts`).
+- [ ] `20261225230000` updates the live article in place. Apply it once this is deployed and Messages is live.
+- [ ] January: drop or replace the two December sections.

@@ -17,7 +17,7 @@
 - `pinned_at` (timestamptz): a pinned PUBLISHED article is listed before every unpinned one on `/newsroom` (it becomes
   the featured story, labelled "Pinned") and in the homepage section, newest pin first. Unpin by setting it to null.
 - `video_url` / `video_poster_url`: optional same-origin paths (files in `public/`, e.g.
-  `/newsroom/puntr-guide-explainer.mp4`), shown under the excerpt with `preload="none"`. A check constraint rejects
+  `/newsroom/puntr-guide-tour.mp4`), shown under the excerpt with `preload="none"`. A check constraint rejects
   anything else, so an article never loads a third-party player.
 - Body text may use `[label](/site-path)` links and `**bold**` (`src/lib/newsroom-inline.ts`). Links must be site paths;
   anything else renders as plain text. Bodies are still never HTML.
