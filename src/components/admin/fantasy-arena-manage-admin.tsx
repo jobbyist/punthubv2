@@ -261,7 +261,7 @@ function LaunchChecks({ data, onChange }: { data: Manage; onChange: () => void }
               <p className="text-sm font-semibold">{label}</p>
               <p className="text-xs text-muted-foreground">{detail}</p>
             </div>
-            <Badge variant={ready ? "secondary" : "outline"}>{ready ? "Ready" : "Open"}</Badge>
+            <Badge variant={ready ? "secondary" : "outline"}>{ready ? "Ready" : "Not yet"}</Badge>
           </li>
         ))}
       </ul>
@@ -470,7 +470,7 @@ function SeasonCard({ season: s, busy, run }: { season: Season; busy: boolean; r
         </p>
       </div>
       <form onSubmit={(e) => void start(e)} className="flex flex-wrap items-end gap-2">
-        <label className="min-w-0 flex-1 text-sm font-medium sm:max-w-xs">
+        <label className="min-w-0 flex-1 basis-40 text-sm font-medium sm:max-w-xs">
           Round 1 of a new season
           <input
             type="datetime-local"
@@ -540,7 +540,7 @@ function MoveRound({
       }}
       className="mt-3 flex flex-wrap items-end gap-3 rounded-xl bg-muted/50 p-3"
     >
-      <label className="min-w-0 flex-1 text-sm font-medium sm:max-w-xs">
+      <label className="min-w-0 flex-1 basis-40 text-sm font-medium sm:max-w-xs">
         New start
         <input
           type="datetime-local"
@@ -733,7 +733,7 @@ function Members({ data, busy, run }: { data: Manage; busy: boolean; run: Run })
           ))}
         </ul>
         <div className="flex flex-wrap items-end gap-2">
-          <label className="min-w-0 flex-1 text-sm font-medium">
+          <label className="min-w-0 flex-1 basis-40 text-sm font-medium">
             Username
             <Input
               value={who}
@@ -743,7 +743,7 @@ function Members({ data, busy, run }: { data: Manage; busy: boolean; run: Run })
               className="mt-1"
             />
           </label>
-          <label className="min-w-0 flex-1 text-sm font-medium">
+          <label className="min-w-0 flex-1 basis-40 text-sm font-medium">
             Badge
             <select value={badge} onChange={(e) => setBadge(e.target.value)} className={field}>
               {ARENA_ADMIN_BADGES.map(([key, label]) => (
