@@ -3030,6 +3030,168 @@ export type Database = {
         }
         Relationships: []
       }
+      dm_blocks: {
+        Row: {
+          blocked_id: string
+          blocker_id: string
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          blocked_id: string
+          blocker_id: string
+          created_at?: string
+        }
+        Update: {
+          blocked_id?: string
+          blocker_id?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
+      dm_messages: {
+        Row: {
+          body: string
+          created_at: string
+          deleted_at: string | null
+          id: string
+          sender_id: string
+          thread_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          sender_id: string
+          thread_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          sender_id?: string
+          thread_id?: string
+        }
+        Relationships: []
+      }
+      dm_reports: {
+        Row: {
+          created_at: string
+          id: string
+          message_id: string | null
+          note: string | null
+          reason: string
+          reported_id: string
+          reporter_id: string
+          resolved_at: string | null
+          resolved_by: string | null
+          snapshot: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          message_id?: string | null
+          note?: string | null
+          reason: string
+          reported_id: string
+          reporter_id: string
+          resolved_at?: string | null
+          resolved_by?: string | null
+          snapshot: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          message_id?: string | null
+          note?: string | null
+          reason?: string
+          reported_id?: string
+          reporter_id?: string
+          resolved_at?: string | null
+          resolved_by?: string | null
+          snapshot?: string
+        }
+        Relationships: []
+      }
+      dm_settings: {
+        Row: {
+          allow_league: boolean
+          allow_pro_tipster: boolean
+          paused_until: string | null
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          allow_league?: boolean
+          allow_pro_tipster?: boolean
+          paused_until?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          allow_league?: boolean
+          allow_pro_tipster?: boolean
+          paused_until?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      dm_thread_state: {
+        Row: {
+          hidden_at: string | null
+          last_read_at: string
+          muted: boolean
+          thread_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          hidden_at?: string | null
+          last_read_at?: string
+          muted?: boolean
+          thread_id: string
+          user_id: string
+        }
+        Update: {
+          hidden_at?: string | null
+          last_read_at?: string
+          muted?: boolean
+          thread_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      dm_threads: {
+        Row: {
+          created_at: string
+          id: string
+          last_message_at: string
+          user_a: string
+          user_b: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          last_message_at?: string
+          user_a: string
+          user_b: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          last_message_at?: string
+          user_a?: string
+          user_b?: string
+        }
+        Relationships: []
+      }
       duel_picks: {
         Row: {
           correct: boolean | null
@@ -15202,6 +15364,74 @@ export type Database = {
       credit_quote: {
         Args: { p_feature: string; p_user: string }
         Returns: Json
+      }
+      dm_block: {
+        Args: { p_user: string }
+        Returns: undefined
+      }
+      dm_can_message: {
+        Args: { p_user: string }
+        Returns: string
+      }
+      dm_delete_message: {
+        Args: { p_message: string }
+        Returns: undefined
+      }
+      dm_hide_thread: {
+        Args: { p_thread: string }
+        Returns: undefined
+      }
+      dm_mark_read: {
+        Args: { p_thread: string }
+        Returns: undefined
+      }
+      dm_my_blocks: {
+        Args: Record<PropertyKey, never>
+        Returns: { user_id: string; username: string; avatar_url: string | null; blocked_at: string }[]
+      }
+      dm_my_threads: {
+        Args: Record<PropertyKey, never>
+        Returns: { thread_id: string; other_id: string; other_username: string; other_avatar_url: string | null; last_body: string; last_at: string; last_from_me: boolean; unread: boolean; muted: boolean; status: string }[]
+      }
+      dm_report_message: {
+        Args: { p_message: string; p_note?: string; p_reason: string }
+        Returns: undefined
+      }
+      dm_send: {
+        Args: { p_body: string; p_user: string }
+        Returns: string
+      }
+      dm_set_muted: {
+        Args: { p_muted: boolean; p_thread: string }
+        Returns: undefined
+      }
+      dm_set_settings: {
+        Args: { p_league: boolean; p_pro_tipster: boolean }
+        Returns: undefined
+      }
+      dm_status: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      dm_thread_info: {
+        Args: { p_thread: string }
+        Returns: { other_id: string; other_username: string; other_avatar_url: string | null; muted: boolean; status: string }[]
+      }
+      dm_thread_messages: {
+        Args: { p_before?: string; p_thread: string }
+        Returns: { id: string; sender_id: string; body: string; created_at: string; mine: boolean }[]
+      }
+      dm_thread_with: {
+        Args: { p_user: string }
+        Returns: string
+      }
+      dm_unblock: {
+        Args: { p_user: string }
+        Returns: undefined
+      }
+      dm_unread_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
       }
       duel_check_picks: { Args: { p_picks: Json }; Returns: string[] }
       dm_status: {

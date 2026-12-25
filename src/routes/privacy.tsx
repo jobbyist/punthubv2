@@ -127,7 +127,7 @@ const PURPOSES: [string, string, string, string][] = [
     "While your account is open and the league exists. Leave the league to come off its table; on deletion your membership is removed [attorney review]",
   ],
   [
-    "Direct messages (from 25 December 2026, when switched on)",
+    "Direct messages (from 25 December 2026)",
     "If you switch direct messages on in Account > Privacy: the messages you send and receive (text only, up to 1000 characters), who they are with, when they were sent, whether you muted or removed a conversation, who you blocked, and any report you make about a message, which keeps a copy of that message. Messages are possible only between Puntr Pro members and members whose Tipster Support is active, or between members of the same Mini-League, and only when both of you switched this on. Messages cannot contain links, phone numbers, email addresses or betting offers. The other member sees your username and avatar. You get an in-app notification only: no email or SMS, and the notification never shows the message. Message text is never sent to any AI service",
     "Contract (providing the messages you choose to use) and legitimate interest in keeping members safe (reports, limits and filters)",
     "Messages are deleted 90 days after they were sent. A message you delete is erased at once. When you delete your account the messages you sent, your message settings and your blocks are deleted. A reported message copy is kept until the report is closed and then for up to 12 months. Included in your data export [attorney review]",
@@ -352,10 +352,10 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 24 December 2026 (versions 2026-12-24-punt-ai-140,
-          2026-12-24-puntr-odds and 2026-12-24-fantasy-arena-leagues; live alerts row version
-          2026-12-13-live-alerts). Draft pending attorney review for provisions outside this
-          data-source disclosure.
+          <strong>Last updated:</strong> 25 December 2026 (versions 2026-12-25-direct-messages,
+          2026-12-24-punt-ai-140, 2026-12-24-puntr-odds and 2026-12-24-fantasy-arena-leagues; live
+          alerts row version 2026-12-13-live-alerts). Draft pending attorney review for provisions
+          outside this data-source disclosure.
         </p>
 
         <section>

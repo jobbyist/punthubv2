@@ -15,15 +15,25 @@ import {
 import { flattenStrings } from "./translations";
 
 const load = (code: string, ns: string) =>
-  flattenStrings(JSON.parse(readFileSync(join(import.meta.dirname, "..", "locales", code, `${ns}.json`), "utf8")));
+  flattenStrings(
+    JSON.parse(
+      readFileSync(join(import.meta.dirname, "..", "locales", code, `${ns}.json`), "utf8"),
+    ),
+  );
 
-const NOT_OK: Exclude<DmStatus, "ok">[] = ["disabled", "not_allowed", "my_setting_off", "unavailable"];
+const NOT_OK: Exclude<DmStatus, "ok">[] = [
+  "disabled",
+  "not_allowed",
+  "my_setting_off",
+  "unavailable",
+];
 
 describe("direct message copy", () => {
   for (const code of ["en-ZA", "af"]) {
     it(`${code} has copy for every error, report reason and read-only state`, () => {
       const copy = load(code, "messages");
-      for (const c of [...DM_ERROR_CODES, "generic"]) expect(copy[`error.${c}`], `error.${c}`).toBeTruthy();
+      for (const c of [...DM_ERROR_CODES, "generic"])
+        expect(copy[`error.${c}`], `error.${c}`).toBeTruthy();
       for (const r of DM_REPORT_REASONS) expect(copy[`report.reasons.${r}`], r).toBeTruthy();
       for (const s of NOT_OK) expect(copy[`thread.readOnly.${s}`], s).toBeTruthy();
       expect(load(code, "account")["me.links.messages.title"]).toBeTruthy();

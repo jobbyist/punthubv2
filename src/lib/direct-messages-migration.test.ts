@@ -3,7 +3,14 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const sql = readFileSync(
-  join(import.meta.dirname, "..", "..", "supabase", "migrations", "20261225060000_direct_messages.sql"),
+  join(
+    import.meta.dirname,
+    "..",
+    "..",
+    "supabase",
+    "migrations",
+    "20261225060000_direct_messages.sql",
+  ),
   "utf8",
 );
 
@@ -12,9 +19,17 @@ describe("direct messages migration", () => {
 
   it("creates the six tables and turns row-level security on for each", () => {
     expect(tables.sort()).toEqual(
-      ["dm_blocks", "dm_messages", "dm_reports", "dm_settings", "dm_thread_state", "dm_threads"].sort(),
+      [
+        "dm_blocks",
+        "dm_messages",
+        "dm_reports",
+        "dm_settings",
+        "dm_thread_state",
+        "dm_threads",
+      ].sort(),
     );
-    for (const t of tables) expect(sql).toContain(`alter table public.${t} enable row level security`);
+    for (const t of tables)
+      expect(sql).toContain(`alter table public.${t} enable row level security`);
   });
 
   it("gives members read access only: no direct insert, update or delete", () => {
@@ -35,7 +50,12 @@ describe("direct messages migration", () => {
   });
 
   it("blocks links, contact details, partners and promotion", () => {
-    for (const code of ["dm_blocked_links", "dm_blocked_contact", "dm_blocked_partner", "dm_blocked_promo"]) {
+    for (const code of [
+      "dm_blocked_links",
+      "dm_blocked_contact",
+      "dm_blocked_partner",
+      "dm_blocked_promo",
+    ]) {
       expect(sql).toContain(code);
     }
   });

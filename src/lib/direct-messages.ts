@@ -132,7 +132,10 @@ export interface DmPlatformStatus {
 export async function fetchDmPlatformStatus(): Promise<DmPlatformStatus> {
   const { data, error } = await db.rpc("dm_status");
   const row = (error ? null : data) as { enabled?: boolean; retention_days?: number } | null;
-  return { enabled: Boolean(row?.enabled), retentionDays: Number(row?.retention_days) || DM_RETENTION_DAYS };
+  return {
+    enabled: Boolean(row?.enabled),
+    retentionDays: Number(row?.retention_days) || DM_RETENTION_DAYS,
+  };
 }
 
 export async function fetchDmEnabled(): Promise<boolean> {
@@ -173,12 +176,17 @@ export const markRead = (threadId: string) => call("dm_mark_read", { p_thread: t
 export const setMuted = (threadId: string, muted: boolean) =>
   call("dm_set_muted", { p_thread: threadId, p_muted: muted });
 export const hideThread = (threadId: string) => call("dm_hide_thread", { p_thread: threadId });
-export const deleteMessage = (messageId: string) => call("dm_delete_message", { p_message: messageId });
+export const deleteMessage = (messageId: string) =>
+  call("dm_delete_message", { p_message: messageId });
 export const blockMember = (userId: string) => call("dm_block", { p_user: userId });
 export const unblockMember = (userId: string) => call("dm_unblock", { p_user: userId });
 export const fetchBlocks = () => rows<DmBlock>("dm_my_blocks");
 export const reportMessage = (messageId: string, reason: DmReportReason, note?: string) =>
-  call("dm_report_message", { p_message: messageId, p_reason: reason, p_note: note?.trim() || null });
+  call("dm_report_message", {
+    p_message: messageId,
+    p_reason: reason,
+    p_note: note?.trim() || null,
+  });
 
 export async function fetchDmSettings(userId: string): Promise<DmSettings> {
   const { data, error } = await db
@@ -188,7 +196,10 @@ export async function fetchDmSettings(userId: string): Promise<DmSettings> {
     .maybeSingle();
   if (error) throw new Error(error.message);
   const row = data as Partial<DmSettings> | null;
-  return { allow_pro_tipster: Boolean(row?.allow_pro_tipster), allow_league: Boolean(row?.allow_league) };
+  return {
+    allow_pro_tipster: Boolean(row?.allow_pro_tipster),
+    allow_league: Boolean(row?.allow_league),
+  };
 }
 
 export const saveDmSettings = (s: DmSettings) =>

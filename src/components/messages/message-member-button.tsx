@@ -23,7 +23,13 @@ import {
  * Pro and Tipster Support), or points the viewer at their own switch. Existing conversations open directly; a first
  * message is written in a bottom sheet.
  */
-export function MessageMemberButton({ profileId, username }: { profileId: string; username: string }) {
+export function MessageMemberButton({
+  profileId,
+  username,
+}: {
+  profileId: string;
+  username: string;
+}) {
   const { t } = useTranslation("messages");
   const { user } = useSession();
   const navigate = useNavigate();
