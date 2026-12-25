@@ -8,8 +8,16 @@ import { FeatureLogo } from "@/components/feature/feature-logo";
 import { NotifyMeButton } from "@/components/notify-me-button";
 import { RgNotice } from "@/components/rg-notice";
 import { Button } from "@/components/ui/button";
-import { ARENA_HERO, ARENA_SHOWCASE, beforeOpening } from "@/lib/arena-showcase";
-import { openArenaSports, useArenaStatus } from "@/lib/fantasy-access";
+import { ArenaExtras, ExtraLinks } from "@/components/fantasy-arena/arena-extras";
+import {
+  ARENA_HERO,
+  ARENA_SHOWCASE,
+  beforeOpening,
+  extraStages,
+  type ArenaExtra,
+  type ExtraStage,
+} from "@/lib/arena-showcase";
+import { openArenaExtras, openArenaSports, useArenaStatus } from "@/lib/fantasy-access";
 import { ARENA_SPORTS, type ArenaSport } from "@/lib/fantasy-rules";
 import { cn } from "@/lib/utils";
 
@@ -152,7 +160,11 @@ function SportPanels({
  * The public page. Guests and members without access never see more of the Arena than this. It shows all three sports
  * (owner, 25 Dec 2026), and a sport that members cannot play yet says so.
  */
-export function ArenaLanding({ open, soon }: Opening) {
+export function ArenaLanding({
+  open,
+  soon,
+  extras,
+}: Opening & { extras: Record<ArenaExtra, ExtraStage> }) {
   const { t } = useTranslation("fantasy-arena");
   const [sport, setSport] = useState<ArenaSport>("soccer");
   const [left, right, front] = ARENA_HERO;
@@ -230,6 +242,8 @@ export function ArenaLanding({ open, soon }: Opening) {
             <span className="text-sm text-muted-foreground">{note}</span>
           </div>
         </section>
+
+        <ExtraLinks stages={extras} />
 
         <SportPanels open={open} soon={soon} sport={sport} onPick={setSport} />
 
@@ -310,6 +324,8 @@ export function ArenaLanding({ open, soon }: Opening) {
           </section>
         </div>
 
+        <ArenaExtras stages={extras} canPlay={entry === "play"} heading={h2} />
+
         <section className="space-y-4 pt-12 lg:pt-20">
           <h2 className={h2}>{t("landing.contests")}</h2>
           <div className="grid gap-3.5 md:grid-cols-3">
@@ -356,15 +372,17 @@ export function ArenaLanding({ open, soon }: Opening) {
   );
 }
 
-/** The same page at an address inside the Arena, where no loader has looked up which sports are open. */
+/** The same page at an address inside the Arena, where no loader has looked up what is open. */
 export function ArenaLandingInside() {
   const [open, setOpen] = useState<readonly ArenaSport[]>([]);
+  const [extras, setExtras] = useState<readonly ArenaExtra[]>([]);
   useEffect(() => {
     let live = true;
     void openArenaSports().then((sports) => live && setOpen(sports));
+    void openArenaExtras().then((found) => live && setExtras(found));
     return () => {
       live = false;
     };
   }, []);
-  return <ArenaLanding open={open} soon={beforeOpening()} />;
+  return <ArenaLanding open={open} soon={beforeOpening()} extras={extraStages(extras)} />;
 }

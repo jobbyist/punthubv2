@@ -109,10 +109,12 @@
     }
   },
   "fantasy": {
-    "eyebrow": "COMING SOON",
+    "eyebrow": "Opens 28 December",
     "title": "Fantasy Arena",
-    "body": "Build your squad, take on head-to-head duels and climb the fantasy leaderboard. Your next way to play is taking shape.",
-    "cta": "Join the fantasy league"
+    "body": "Build a squad of five made-up players for a new round every day, play Story Mode and Face-Off, and earn rare cards. Free to play.",
+    "cta": "See Fantasy Arena",
+    "open": "Open now",
+    "later": "Coming soon"
   },
   "discover": {
     "hero": {

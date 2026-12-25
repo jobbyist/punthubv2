@@ -9,8 +9,14 @@ import { I18nextProvider } from "react-i18next";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ArenaLanding, ArenaLandingInside } from "@/components/fantasy-arena/arena-landing";
-import { ARENA_SHOWCASE, beforeOpening } from "@/lib/arena-showcase";
-import { openArenaSports } from "@/lib/fantasy-access";
+import {
+  ARENA_OPENS_AT,
+  ARENA_SHOWCASE,
+  beforeOpening,
+  extraStages,
+  type ArenaExtra,
+} from "@/lib/arena-showcase";
+import { openArenaExtras, openArenaSports } from "@/lib/fantasy-access";
 import type { ArenaSport } from "@/lib/fantasy-rules";
 import { createI18n } from "@/lib/i18n";
 
@@ -18,8 +24,14 @@ const rpc = vi.hoisted(() => vi.fn());
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { rpc } }));
 vi.mock("@/components/session", () => ({ useSession: () => ({ loading: false, profile: null }) }));
 
-const page = (open: ArenaSport[], soon: boolean, locale?: "en-ZA" | "af") =>
-  draw(() => <ArenaLanding open={open} soon={soon} />, locale);
+const BEFORE = Date.parse("2026-12-27T12:00:00+02:00");
+const page = (
+  open: ArenaSport[],
+  soon: boolean,
+  locale?: "en-ZA" | "af",
+  extras: ArenaExtra[] = [],
+  now = soon ? BEFORE : Date.parse("2026-12-30T12:00:00+02:00"),
+) => draw(() => <ArenaLanding open={open} soon={soon} extras={extraStages(extras, now)} />, locale);
 
 async function draw(component: () => React.ReactNode, locale: "en-ZA" | "af" = "en-ZA") {
   const router = createRouter({
@@ -58,6 +70,28 @@ describe("public Fantasy Arena page", () => {
     expect(beforeOpening(Date.parse("2026-12-28T22:00:00Z"))).toBe(false);
   });
 
+  it("dates Story Mode, Face-Off and rare cards until 12:00 on the day, then goes by their own switches", async () => {
+    const shown = async (extras: ArenaExtra[], now: number) => {
+      const html = await page(["soccer"], true, "en-ZA", extras, now);
+      return ["Opens Monday 28 December", "Open now", "Coming soon"].map(
+        (label) => html.split(`>${label}<`).length - 1,
+      );
+    };
+    // Each label shows twice: in the link under the hero and in its own section.
+    expect(await shown([], BEFORE)).toEqual([6, 0, 0]);
+    expect(await shown([], Date.parse(ARENA_OPENS_AT))).toEqual([0, 0, 6]);
+    expect(await shown(["story"], Date.parse(ARENA_OPENS_AT))).toEqual([0, 2, 4]);
+    expect(await shown(["story", "faceoff", "cards"], BEFORE)).toEqual([0, 6, 0]);
+  });
+
+  it("says what the extras cost, and never offers a way to buy cards", async () => {
+    const html = await page(["soccer"], false, "en-ZA", ["story", "faceoff", "cards"]);
+    expect(html).toContain("Full version, 5 credits");
+    for (const points of [">80<", ">500<", ">600<"]) expect(html).toContain(points);
+    expect(html).toContain("Buying and selling is coming soon");
+    expect(html).not.toMatch(/no prize/i);
+  });
+
   it("draws for a guest who opens an address inside the Arena", async () => {
     const html = await draw(() => <ArenaLandingInside />);
     expect(html.match(/aria-pressed/g)).toHaveLength(3);
@@ -86,5 +120,13 @@ describe("openArenaSports", () => {
     expect(await openArenaSports()).toEqual(["soccer", "rugby"]);
     rpc.mockResolvedValueOnce({ data: null, error: new Error("down") });
     expect(await openArenaSports()).toEqual([]);
+  });
+
+  it("reads the open extras the same way", async () => {
+    rpc.mockResolvedValueOnce({ data: ["cards", "chess"], error: null });
+    expect(await openArenaExtras()).toEqual(["cards"]);
+    // The function is not in the database yet.
+    rpc.mockResolvedValueOnce({ data: null, error: new Error("not found") });
+    expect(await openArenaExtras()).toEqual([]);
   });
 });
