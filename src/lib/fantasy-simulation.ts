@@ -1,8 +1,14 @@
-import { SCORING, type ArenaEventType, type ArenaPosition } from "@/lib/fantasy-rules";
+import {
+  SCORING,
+  type ArenaEventType,
+  type ArenaPosition,
+  type SoccerPosition,
+} from "@/lib/fantasy-rules";
 
 /**
- * The Arena match engine. A match is decided by its seed, the two line-ups and this version, so any result can be
- * played again and comes out the same. Bump ENGINE_VERSION whenever the numbers below change.
+ * The Arena match engine for football. A match is decided by its seed, the two line-ups and this version, so any
+ * result can be played again and comes out the same. Bump ENGINE_VERSION whenever the numbers below change.
+ * Rugby and basketball have their own engines beside this one; fantasy-match.ts picks the right one.
  */
 export const ENGINE_VERSION = "puntr-sim-1.0";
 
@@ -44,8 +50,8 @@ export function seededRandom(seed: string): () => number {
   };
 }
 
-const GOAL_SHARE: Record<ArenaPosition, number> = { GK: 0, DEF: 1.2, MID: 3, FWD: 5 };
-const ASSIST_SHARE: Record<ArenaPosition, number> = { GK: 0.2, DEF: 1.6, MID: 4, FWD: 2.6 };
+const GOAL_SHARE: Record<SoccerPosition, number> = { GK: 0, DEF: 1.2, MID: 3, FWD: 5 };
+const ASSIST_SHARE: Record<SoccerPosition, number> = { GK: 0.2, DEF: 1.6, MID: 4, FWD: 2.6 };
 
 export function simulateMatch(input: {
   seed: string;
@@ -91,9 +97,9 @@ export function simulateMatch(input: {
     if (off >= 60) add(60, "sixty", p, SCORING.sixty);
   }
 
-  const choose = (pool: SimPlayer[], share: Record<ArenaPosition, number>, minute: number) => {
+  const choose = (pool: SimPlayer[], share: Record<SoccerPosition, number>, minute: number) => {
     const weights = pool.map((p) =>
-      leaves.get(p.slug)! > minute ? share[p.position] * (p.rating / 72) ** 4 : 0,
+      leaves.get(p.slug)! > minute ? share[p.position as SoccerPosition] * (p.rating / 72) ** 4 : 0,
     );
     const total = weights.reduce((a, b) => a + b, 0);
     if (total <= 0) return null;
@@ -122,7 +128,7 @@ export function simulateMatch(input: {
       }
       const scorer = choose(squad, GOAL_SHARE, minute);
       if (!scorer) continue;
-      add(minute, "goal", scorer, SCORING.goal[scorer.position]);
+      add(minute, "goal", scorer, SCORING.goal[scorer.position as SoccerPosition]);
       scored += 1;
       if (random() < 0.76) {
         const helper = choose(
@@ -151,9 +157,10 @@ export function simulateMatch(input: {
     [away, homeGoals],
   ] as const) {
     if (conceded > 0) continue;
-    for (const p of squad)
-      if (leaves.get(p.slug)! >= 60 && SCORING.clean_sheet[p.position] > 0)
-        add(90, "clean_sheet", p, SCORING.clean_sheet[p.position]);
+    for (const p of squad) {
+      const clean = SCORING.clean_sheet[p.position as SoccerPosition];
+      if (leaves.get(p.slug)! >= 60 && clean > 0) add(90, "clean_sheet", p, clean);
+    }
   }
 
   return {

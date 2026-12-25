@@ -91,7 +91,10 @@ export const MARQUEE_MATCHUPS: readonly MarqueeMatchup[] = [
   },
 ];
 
-/** Curated teams shown in the home hero badge marquee, across all supported sports. */
+/**
+ * Clubs in the "Clubs on Puntr" strip (homepage and football page). Only teams from sports members can pick on today:
+ * add another sport's teams in the release that switches it on (owner rule, 25 Dec 2026).
+ */
 export const MARQUEE_BADGE_TEAMS = [
   {
     sport: "soccer",
@@ -100,37 +103,35 @@ export const MARQUEE_BADGE_TEAMS = [
     competition: "Club football",
   },
   { sport: "soccer", team: "Kaizer Chiefs", label: "Kaizer Chiefs", competition: "Club football" },
-  { sport: "rugby", team: "South Africa", label: "Springboks", competition: "International rugby" },
-  { sport: "rugby", team: "New Zealand", label: "All Blacks", competition: "International rugby" },
-  { sport: "soccer", team: "Real Madrid", label: "Real Madrid", competition: "Club football" },
-  { sport: "soccer", team: "Barcelona", label: "FC Barcelona", competition: "Club football" },
-  {
-    sport: "rugby",
-    team: "Stormers",
-    label: "DHL Stormers",
-    competition: "United Rugby Championship",
-  },
-  {
-    sport: "rugby",
-    team: "Bulls",
-    label: "Vodacom Bulls",
-    competition: "United Rugby Championship",
-  },
-  { sport: "basketball", team: "Boston Celtics", label: "Boston Celtics", competition: "NBA" },
-  { sport: "basketball", team: "Los Angeles Lakers", label: "LA Lakers", competition: "NBA" },
-  {
-    sport: "cricket",
-    team: "South Africa",
-    label: "Proteas",
-    competition: "International cricket",
-  },
   {
     sport: "soccer",
-    team: "Australia",
-    label: "Australia · World Cup",
-    competition: "FIFA World Cup",
+    team: "Mamelodi Sundowns",
+    label: "Mamelodi Sundowns",
+    competition: "Club football",
   },
+  { sport: "soccer", team: "Arsenal", label: "Arsenal", competition: "Club football" },
+  { sport: "soccer", team: "Liverpool", label: "Liverpool", competition: "Club football" },
+  {
+    sport: "soccer",
+    team: "Manchester United",
+    label: "Manchester United",
+    competition: "Club football",
+  },
+  { sport: "soccer", team: "Real Madrid", label: "Real Madrid", competition: "Club football" },
+  { sport: "soccer", team: "Barcelona", label: "FC Barcelona", competition: "Club football" },
+  { sport: "soccer", team: "Bayern Munich", label: "Bayern Munich", competition: "Club football" },
+  { sport: "soccer", team: "Inter Milan", label: "Inter", competition: "Club football" },
+  {
+    sport: "soccer",
+    team: "Paris Saint-Germain",
+    label: "Paris Saint-Germain",
+    competition: "Club football",
+  },
+  { sport: "soccer", team: "Celtic", label: "Celtic", competition: "Club football" },
+  { sport: "soccer", team: "Rangers", label: "Rangers", competition: "Club football" },
+  { sport: "soccer", team: "Galatasaray", label: "Galatasaray", competition: "Club football" },
 ] as const;
+
 /** The SSR/first-paint matchup: always the Soweto Derby, so server and client render the same markup. */
 export const DEFAULT_MATCHUP_ID: MarqueeMatchup["id"] = "soweto";
 

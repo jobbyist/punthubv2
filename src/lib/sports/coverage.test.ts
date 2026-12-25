@@ -36,6 +36,13 @@ describe("football coverage registry", () => {
     for (const c of soccerCoverage()) expect(c.fixtures, c.key).toBe(Boolean(PFIE_SOURCES[c.key]));
   });
 
+  it("still covers the 25 leagues and cups the homepage, How it works and roadmap promise", () => {
+    // Copy says "more than 25": change it on all three pages if this ever fails (owner rule, 25 Dec 2026).
+    expect(
+      coveredSoccerCompetitions(Date.parse("2026-12-25T12:00:00+02:00")).length,
+    ).toBeGreaterThan(25);
+  });
+
   it("lists phases in order: launch, post-launch, planned", () => {
     const phases = soccerCoverage().map((c) => c.phase);
     const firstPost = phases.indexOf("post-launch");

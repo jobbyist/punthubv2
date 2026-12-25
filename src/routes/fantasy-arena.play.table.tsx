@@ -10,18 +10,26 @@ import {
   panel,
   quietButton,
 } from "@/components/fantasy-arena/arena-parts";
+import { sportSearch, useArenaSport } from "@/components/fantasy-arena/arena-sport";
 import { arenaRpc } from "@/lib/fantasy-access";
-import { useArena, type SeasonTable } from "@/lib/fantasy-arena";
+import { arenaScore, forSport, useArena, type SeasonTable } from "@/lib/fantasy-arena";
+import type { ArenaSport } from "@/lib/fantasy-rules";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/fantasy-arena/play/table")({ component: TablePage });
 
 function TablePage() {
+  const sport = useArenaSport();
+  // A fresh page for each sport, so season 3 of one is never asked of another.
+  return <Season key={sport} sport={sport} />;
+}
+
+function Season({ sport }: { sport: ArenaSport }) {
   const { t } = useTranslation("fantasy-arena");
   const [season, setSeason] = useState<number | null>(null);
   const { data, failed, reload } = useArena(
-    () => arenaRpc<SeasonTable>("fantasy_season_table", { p_season: season }),
-    `season-${season ?? "now"}`,
+    () => arenaRpc<SeasonTable>("fantasy_season_table", forSport(sport, { p_season: season })),
+    `season-${sport}-${season ?? "now"}`,
   );
   if (failed) return <ArenaFailed onRetry={reload} />;
   if (!data) return <ArenaLoading />;
@@ -62,7 +70,7 @@ function TablePage() {
           title={t("table.emptyTitle")}
           body={t("table.emptyBody")}
           action={
-            <Link to="/fantasy-arena/play/squad" className={bigButton}>
+            <Link to="/fantasy-arena/play/squad" search={sportSearch(sport)} className={bigButton}>
               {t("home.build")}
             </Link>
           }
@@ -100,9 +108,11 @@ function TablePage() {
                     )}
                   </th>
                   <td className="p-3 text-right tnum">{r.played}</td>
-                  <td className="hidden p-3 text-right tnum sm:table-cell">{r.best}</td>
+                  <td className="hidden p-3 text-right tnum sm:table-cell">
+                    {arenaScore(r.best, sport)}
+                  </td>
                   <td className="p-3 text-right font-display text-lg font-black tnum">
-                    {r.points}
+                    {arenaScore(r.points, sport)}
                   </td>
                 </tr>
               ))}
@@ -110,7 +120,9 @@ function TablePage() {
           </table>
         </div>
       )}
-      <p className="text-sm text-muted-foreground">{t("table.note")}</p>
+      <p className="text-sm text-muted-foreground">
+        {t(sport === "soccer" ? "table.note" : "table.noteSport")}
+      </p>
     </div>
   );
 }

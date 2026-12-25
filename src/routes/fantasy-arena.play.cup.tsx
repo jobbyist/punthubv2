@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Trophy } from "lucide-react";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
@@ -15,6 +15,7 @@ import {
   StaleNote,
   useWhen,
 } from "@/components/fantasy-arena/arena-parts";
+import { OpenContests } from "@/components/fantasy-arena/arena-sport";
 import { arenaRpc } from "@/lib/fantasy-access";
 import {
   arenaErrorKey,
@@ -54,6 +55,7 @@ function CupPage() {
   const { id } = Route.useSearch();
   const navigate = Route.useNavigate();
   const [busy, setBusy] = useState(false);
+  const open = useContext(OpenContests).cups;
   const { data, failed, stale, reload } = useArena(
     () => readArena<CupState>("fantasy_cup", { p_cup: id ?? null }),
     `cup-${id ?? "latest"}`,
@@ -78,10 +80,12 @@ function CupPage() {
       setBusy(false);
     }
   }
-  const joinButton = (
+  const joinButton = open ? (
     <button type="button" className={bigButton} disabled={busy} onClick={() => void join()}>
       {t("cup.join")}
     </button>
+  ) : (
+    <p className="text-[15px] font-semibold text-muted-foreground">{t("contestOff")}</p>
   );
   if (!cup)
     return (

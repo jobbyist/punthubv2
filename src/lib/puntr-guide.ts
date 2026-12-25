@@ -7,18 +7,27 @@ export const GUIDE_SLUG = "guide-to-puntr";
 export const GUIDE_VIDEO_URL = "/newsroom/puntr-guide-explainer.mp4";
 export const GUIDE_VIDEO_POSTER = "/newsroom/puntr-guide-explainer-poster.jpg";
 
+/** Section headings for the toolkit on How it works, in page order (copy: `howitworks.toolkit.group.<key>`). */
+export const GUIDE_GROUPS = ["make", "research", "play", "more"] as const;
+export type GuideGroup = (typeof GUIDE_GROUPS)[number];
+
 export const GUIDE_TOOLKIT = [
-  { key: "hub", to: "/discover" },
-  { key: "picks", to: "/fixtures" },
-  { key: "puntAi", to: "/punt-ai" },
-  { key: "puntPicks", to: "/puntpicks" },
-  { key: "slips", to: "/betslip-converter" },
-  { key: "leagues", to: "/leagues" },
-  { key: "duels", to: "/duels" },
-  { key: "tipster", to: "/tipster-support" },
-  { key: "puntPoints", to: "/rewards" },
-  { key: "plans", to: "/pricing" },
-  { key: "control", to: "/responsible-play" },
-] as const;
+  { key: "hub", to: "/discover", group: "make" },
+  { key: "picks", to: "/fixtures", group: "make" },
+  { key: "pslHub", to: "/competitions/betway-premiership", group: "make" },
+  { key: "puntAi", to: "/punt-ai", group: "research" },
+  { key: "puntPicks", to: "/puntpicks", group: "research" },
+  { key: "builder", to: "/betslip-builder", group: "research" },
+  { key: "slips", to: "/betslip-converter", group: "research" },
+  { key: "leagues", to: "/leagues", group: "play" },
+  { key: "pools", to: "/pools", group: "play" },
+  { key: "duels", to: "/duels", group: "play" },
+  { key: "messages", to: "/messages", group: "play" },
+  { key: "tipster", to: "/tipster-support", group: "play" },
+  { key: "puntPoints", to: "/rewards", group: "more" },
+  { key: "plans", to: "/pricing", group: "more" },
+  { key: "magazine", to: "/no-punt-intended", group: "more" },
+  { key: "control", to: "/responsible-play", group: "more" },
+] as const satisfies readonly { key: string; to: string; group: GuideGroup }[];
 
 export type GuideToolkitKey = (typeof GUIDE_TOOLKIT)[number]["key"];

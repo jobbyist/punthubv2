@@ -3,22 +3,33 @@ import { toast } from "sonner";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useAsync } from "@/hooks/use-async";
 import { arenaRpc } from "@/lib/fantasy-access";
 import { readArena, type FeedEvent, type ReportStatus, type RoundKind } from "@/lib/fantasy-arena";
 import {
+  BASKETBALL_RULES_VERSION,
+  BASKETBALL_SCORING,
   eventPoints,
+  MATCH_LENGTH,
   MAX_PER_CLUB,
+  RUGBY_RULES_VERSION,
+  RUGBY_SCORING,
   SCORING,
   SOCCER_RULES_VERSION,
   SQUAD_BUDGET,
   SQUAD_SIZE,
+  STEPS_A_MINUTE,
   type ArenaEventType,
   type ArenaPosition,
+  type ArenaSport,
 } from "@/lib/fantasy-rules";
 import { formatTime } from "@/lib/format";
+
+type SportState = "off" | "admins" | "on";
+type NewSport = Exclude<ArenaSport, "soccer">;
 
 interface Overview {
   needs_engine: boolean;
@@ -26,8 +37,17 @@ interface Overview {
   squads: number;
   played_7d: number;
   next_at: string | null;
+  /** Missing until the database knows about more than football. */
+  sports?: {
+    sport: ArenaSport;
+    state: SportState;
+    clubs: number;
+    players: number;
+    next_at: string | null;
+  }[];
   rounds: {
     id: string;
+    sport?: ArenaSport;
     kind: RoundKind;
     season: number | null;
     number: number;
@@ -40,6 +60,7 @@ interface Overview {
   reports: {
     id: string;
     round_id: string;
+    sport?: ArenaSport;
     kind: RoundKind;
     number: number;
     name: string;
@@ -52,6 +73,7 @@ interface Overview {
 }
 interface RoundDetail {
   id: string;
+  sport?: ArenaSport;
   kind: RoundKind;
   number: number;
   status: "open" | "locked" | "final";
@@ -77,24 +99,82 @@ interface RoundDetail {
 }
 
 const KIND: Record<RoundKind, string> = { league: "Round", sprint: "Sprint", cup: "Cup" };
+const SPORT: Record<ArenaSport, string> = {
+  soccer: "Football",
+  rugby: "Rugby",
+  basketball: "Basketball",
+};
+const DAILY: Record<NewSport, string> = { rugby: "18:00", basketball: "21:00" };
+const STATE: Record<SportState, string> = { off: "Off", admins: "Admins only", on: "Running" };
+/** "Round 3", or "Rugby round 3" for the newer sports. */
+const contest = (r: { sport?: ArenaSport; kind: RoundKind; number: number }) =>
+  `${r.sport && r.sport !== "soccer" ? `${SPORT[r.sport]} ${KIND[r.kind].toLowerCase()}` : KIND[r.kind]} ${r.number}`;
 const STATUS = { open: "Not started", locked: "Playing", final: "Finished" } as const;
 /** What an admin can add to or take out of a match. Appearances and substitutions are left alone. */
-const EVENTS: Partial<Record<ArenaEventType, string>> = {
-  goal: "Goal",
-  assist: "Assist",
-  clean_sheet: "Clean sheet",
-  saves: "Three saves",
-  yellow: "Yellow card",
-  red: "Red card",
-  own_goal: "Own goal",
+const EVENTS: Record<ArenaSport, Partial<Record<ArenaEventType, string>>> = {
+  soccer: {
+    goal: "Goal",
+    assist: "Assist",
+    clean_sheet: "Clean sheet",
+    saves: "Three saves",
+    yellow: "Yellow card",
+    red: "Red card",
+    own_goal: "Own goal",
+  },
+  rugby: {
+    try: "Try",
+    assist: "Setting up a try",
+    conversion: "Conversion",
+    penalty: "Penalty kick",
+    drop_goal: "Drop goal",
+    won_back: "Ball won back",
+    tackle: "Tackle",
+    metres: "Ten metres carried",
+    yellow: "Yellow card",
+    red: "Red card",
+  },
+  basketball: {
+    two: "Two-pointer",
+    three: "Three-pointer",
+    free_throw: "Free throw",
+    assist: "Assist",
+    rebound: "Rebound",
+    steal: "Steal",
+    block: "Blocked shot",
+    lost: "Lost the ball",
+  },
 };
+/** Clock steps in one minute: basketball is played in steps of ten seconds. */
+const steps = (sport: ArenaSport) => (sport === "basketball" ? STEPS_A_MINUTE : 1);
+const minuteOf = (m: number, sport: ArenaSport) => Math.ceil(m / steps(sport));
+const RUGBY_LINES: [string, number][] = [
+  ["Try", RUGBY_SCORING.try],
+  ["Setting up a try", RUGBY_SCORING.assist],
+  ["Ball won back", RUGBY_SCORING.won_back],
+  ["Penalty kick", RUGBY_SCORING.penalty],
+  ["Drop goal", RUGBY_SCORING.drop_goal],
+  ["Conversion", RUGBY_SCORING.conversion],
+  ["Tackle", RUGBY_SCORING.tackle],
+  ["Every 10 metres carried", RUGBY_SCORING.metres],
+  ["Yellow card", RUGBY_SCORING.yellow],
+  ["Red card", RUGBY_SCORING.red],
+];
+const BASKETBALL_LINES: [string, number][] = [
+  ["Each point scored", BASKETBALL_SCORING.point],
+  ["Three-pointer, extra", BASKETBALL_SCORING.three_extra],
+  ["Steal", BASKETBALL_SCORING.steal],
+  ["Blocked shot", BASKETBALL_SCORING.block],
+  ["Assist", BASKETBALL_SCORING.assist],
+  ["Rebound", BASKETBALL_SCORING.rebound],
+  ["Losing the ball", BASKETBALL_SCORING.lost],
+];
 const ERRORS: Record<string, string> = {
-  arena_paused: "Football is paused. Start it again first.",
+  arena_paused: "That sport is paused or off. Start it first.",
   cup_stands: "A cup result stands, because the next cup round is drawn from it.",
   round_not_final: "Wait until the round has finished.",
   reason_length: "Write at least 5 characters. Players see what you write.",
   event_not_found: "That event is no longer there. Refresh and look again.",
-  event_invalid: "Check the player, the minute (1 to 90) and the event.",
+  event_invalid: "Check the player, the minute and the event.",
   not_admin: "Confirm your two-factor sign-in and try again.",
 };
 const problem = (e: unknown) =>
@@ -136,6 +216,19 @@ export function FantasyArenaControlAdmin() {
     );
   if (!data) return <div className="puntr-shimmer h-64 rounded-xl" aria-hidden />;
   const waiting = data.reports.filter((r) => r.status === "open").length;
+  const newSports = (data.sports ?? []).filter(
+    (s): s is typeof s & { sport: NewSport } => s.sport !== "soccer",
+  );
+  const setSport = (sport: NewSport, state: SportState) =>
+    void run(
+      "fantasy_admin_set_sport",
+      { p_sport: sport, p_state: state },
+      state === "off"
+        ? `${SPORT[sport]} is off. Matches under way will finish.`
+        : state === "admins"
+          ? `${SPORT[sport]} is on for admins only.`
+          : `${SPORT[sport]} is open to everyone in the Arena.`,
+    );
 
   return (
     <>
@@ -202,9 +295,58 @@ export function FantasyArenaControlAdmin() {
               {data.paused ? "Start again" : "Pause"}
             </Button>
           </div>
-          <p className="border-t border-border px-4 py-3 text-xs text-muted-foreground">
-            Rugby and basketball get their own switch here when they are built.
-          </p>
+          {newSports.map((s) => (
+            <div
+              key={s.sport}
+              className="flex flex-wrap items-center justify-between gap-3 border-t border-border p-4"
+            >
+              <div>
+                <p className="text-sm font-semibold">
+                  {SPORT[s.sport]} <Badge variant="secondary">{STATE[s.state]}</Badge>
+                </p>
+                <p className="mt-0.5 max-w-xl text-xs text-muted-foreground">
+                  Daily round {DAILY[s.sport]}. {s.clubs} clubs, {s.players} players.{" "}
+                  {s.state === "off"
+                    ? "Switch it on to play it with admins only first."
+                    : s.state === "admins"
+                      ? "Members can't see it yet. Test rounds are cleared when you open it."
+                      : "Switching it off lets matches under way finish and stops new rounds."}
+                </p>
+              </div>
+              <div className="flex items-center gap-3">
+                {s.state === "admins" && (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={busy}
+                    onClick={() => {
+                      if (
+                        window.confirm(
+                          `Open ${SPORT[s.sport].toLowerCase()} to everyone who can play the Arena?`,
+                        )
+                      )
+                        setSport(s.sport, "on");
+                    }}
+                  >
+                    Open to members
+                  </Button>
+                )}
+                <Switch
+                  checked={s.state !== "off"}
+                  disabled={busy}
+                  aria-label={`${SPORT[s.sport]} on or off`}
+                  onCheckedChange={(on) => {
+                    if (on) setSport(s.sport, "admins");
+                    else if (
+                      s.state === "admins" ||
+                      window.confirm(`Switch ${SPORT[s.sport].toLowerCase()} off for everyone?`)
+                    )
+                      setSport(s.sport, "off");
+                  }}
+                />
+              </div>
+            </div>
+          ))}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -228,6 +370,25 @@ export function FantasyArenaControlAdmin() {
           >
             Start a test cup
           </Button>
+          {newSports
+            .filter((s) => s.state !== "off")
+            .map((s) => (
+              <Button
+                key={s.sport}
+                size="sm"
+                variant="outline"
+                disabled={busy}
+                onClick={() =>
+                  void run(
+                    "fantasy_admin_quick_sprint",
+                    { p_sport: s.sport },
+                    `Test ${s.sport} sprint kicks off in two minutes.`,
+                  )
+                }
+              >
+                Start a test {s.sport} sprint
+              </Button>
+            ))}
           <p className="text-xs text-muted-foreground">
             Everyone with access can join a test. Save a squad first.
           </p>
@@ -244,7 +405,7 @@ export function FantasyArenaControlAdmin() {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="min-w-0">
                     <p className="text-sm font-semibold">
-                      {KIND[r.kind]} {r.number}
+                      {contest(r)}
                       {r.stage ? `, stage ${r.stage} of 3` : ""}
                       {r.season ? `, season ${r.season}` : ""}
                     </p>
@@ -291,7 +452,7 @@ export function FantasyArenaControlAdmin() {
             {data.reports.map((r) => (
               <li key={r.id} className="space-y-3 rounded-xl border border-border p-4">
                 <p className="text-xs text-muted-foreground">
-                  {r.name} @{r.username} · {KIND[r.kind]} {r.number} · {when(r.at)}
+                  {r.name} @{r.username} · {contest(r)} · {when(r.at)}
                 </p>
                 <p className="whitespace-pre-line text-sm">{r.message}</p>
                 {r.status === "open" ? (
@@ -347,7 +508,53 @@ export function FantasyArenaControlAdmin() {
           ))}
         </ul>
       </details>
+      {newSports.length > 0 && (
+        <>
+          <SportRules
+            title="Rugby rules"
+            version={RUGBY_RULES_VERSION}
+            shape="two forwards, two backs and one of either"
+            lines={RUGBY_LINES}
+          />
+          <SportRules
+            title="Basketball rules"
+            version={BASKETBALL_RULES_VERSION}
+            shape="two guards, two forwards and a centre"
+            lines={BASKETBALL_LINES}
+          />
+        </>
+      )}
     </>
+  );
+}
+
+function SportRules({
+  title,
+  version,
+  shape,
+  lines,
+}: {
+  title: string;
+  version: string;
+  shape: string;
+  lines: [string, number][];
+}) {
+  return (
+    <details className="card-surface p-5">
+      <summary className="min-h-11 cursor-pointer text-xl font-bold">{title}</summary>
+      <p className="mt-2 text-sm text-muted-foreground">
+        Rules version {version}. {SQUAD_SIZE} players: {shape}. At most {MAX_PER_CLUB} from one
+        club, budget {SQUAD_BUDGET}, captain counts double.
+      </p>
+      <ul className="mt-3 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
+        {lines.map(([what, points]) => (
+          <li key={what} className="flex justify-between gap-3 border-b border-border py-1.5">
+            <span>{what}</span>
+            <span className="whitespace-nowrap font-bold tnum">{signed(points)}</span>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 
@@ -404,6 +611,8 @@ function RoundCheck({ round, onChange }: { round: string; onChange: () => void }
   );
   if (failed) return <p className="mt-3 text-sm text-destructive">Could not load this round.</p>;
   if (!data) return <div className="puntr-shimmer mt-3 h-32 rounded-xl" aria-hidden />;
+  const sport = data.sport ?? "soccer";
+  const events = EVENTS[sport];
   const editable = data.status === "final" && data.kind !== "cup";
 
   async function correct(
@@ -436,7 +645,9 @@ function RoundCheck({ round, onChange }: { round: string; onChange: () => void }
     <div className="mt-3 space-y-4 rounded-xl bg-muted/50 p-2 sm:p-4">
       <p className="text-xs text-muted-foreground">
         {editable
-          ? "A correction changes the score, everyone's points, places, head to head and the season table. Players see it with your reason. Clean sheets don't change by themselves: correct those too."
+          ? sport === "soccer"
+            ? "A correction changes the score, everyone's points, places, head to head and the season table. Players see it with your reason. Clean sheets don't change by themselves: correct those too."
+            : "A correction changes the score, everyone's points, places and the season table. Players see it with your reason."
           : data.kind === "cup"
             ? "Cup results can be read here but not changed, because the next cup round is drawn from them."
             : "This round is still playing. You can correct it once it has finished."}
@@ -450,14 +661,16 @@ function RoundCheck({ round, onChange }: { round: string; onChange: () => void }
               {data.clubs[f.away]}
             </p>
             {data.status === "final" && (
-              <ul className="divide-y divide-border text-sm">
+              <ul className="max-h-[480px] divide-y divide-border overflow-y-auto text-sm">
                 {f.events
-                  .filter((e) => EVENTS[e.t])
+                  .filter((e) => events[e.t])
                   .map((e, i) => (
                     <li key={i} className="flex items-center gap-x-2 py-1.5 sm:gap-x-3">
-                      <span className="w-9 text-muted-foreground tnum">{e.m}&apos;</span>
+                      <span className="w-9 text-muted-foreground tnum">
+                        {minuteOf(e.m, sport)}&apos;
+                      </span>
                       <span className="min-w-0 flex-1">
-                        {EVENTS[e.t]}: {names.get(e.p)?.name ?? e.p}{" "}
+                        {events[e.t]}: {names.get(e.p)?.name ?? e.p}{" "}
                         <span className="hidden text-muted-foreground sm:inline">
                           ({data.clubs[e.c]})
                         </span>
@@ -470,7 +683,7 @@ function RoundCheck({ round, onChange }: { round: string; onChange: () => void }
                           disabled={busy}
                           onClick={() => {
                             const reason = window.prompt(
-                              `Take out "${EVENTS[e.t]}: ${names.get(e.p)?.name}"? Write the reason. Players see it.`,
+                              `Take out "${events[e.t]}: ${names.get(e.p)?.name}"? Write the reason. Players see it.`,
                             );
                             if (reason !== null) void correct(f.id, "removed", e, reason);
                           }}
@@ -484,6 +697,7 @@ function RoundCheck({ round, onChange }: { round: string; onChange: () => void }
             )}
             {editable && (
               <AddEvent
+                sport={sport}
                 fixture={f}
                 clubs={data.clubs}
                 busy={busy}
@@ -500,8 +714,8 @@ function RoundCheck({ round, onChange }: { round: string; onChange: () => void }
             {data.corrections.map((c) => (
               <li key={c.at}>
                 {when(c.at)}, {c.by ?? "an admin"}: {c.action === "added" ? "added" : "took out"}{" "}
-                {(EVENTS[c.event.t] ?? c.event.t).toLowerCase()} ({c.event.p}, {c.event.m}&apos;).{" "}
-                {c.reason}
+                {(events[c.event.t] ?? c.event.t).toLowerCase()} ({c.event.p},{" "}
+                {minuteOf(c.event.m, sport)}&apos;). {c.reason}
               </li>
             ))}
           </ul>
@@ -512,20 +726,24 @@ function RoundCheck({ round, onChange }: { round: string; onChange: () => void }
 }
 
 function AddEvent({
+  sport,
   fixture,
   clubs,
   busy,
   onAdd,
 }: {
+  sport: ArenaSport;
   fixture: RoundDetail["fixtures"][number];
   clubs: Record<string, string>;
   busy: boolean;
   onAdd: (event: FeedEvent, reason: string) => Promise<boolean>;
 }) {
   const [open, setOpen] = useState(false);
-  const [type, setType] = useState<ArenaEventType>("goal");
+  const [type, setType] = useState<ArenaEventType>(
+    sport === "rugby" ? "try" : sport === "basketball" ? "two" : "goal",
+  );
   const [slug, setSlug] = useState("");
-  const [minute, setMinute] = useState("45");
+  const [minute, setMinute] = useState(String(MATCH_LENGTH[sport] / steps(sport) / 2));
   const [reason, setReason] = useState("");
   const player = fixture.players.find((p) => p.slug === slug);
   if (!open)
@@ -538,11 +756,11 @@ function AddEvent({
     e.preventDefault();
     if (!player) return;
     const event = {
-      m: Number(minute),
+      m: Number(minute) * steps(sport),
       t: type,
       c: player.club,
       p: player.slug,
-      v: eventPoints(type, player.position),
+      v: eventPoints(type, player.position, sport),
     };
     if (await onAdd(event, reason)) {
       setOpen(false);
@@ -561,7 +779,7 @@ function AddEvent({
           onChange={(e) => setType(e.target.value as ArenaEventType)}
           className={field}
         >
-          {Object.entries(EVENTS).map(([k, label]) => (
+          {Object.entries(EVENTS[sport]).map(([k, label]) => (
             <option key={k} value={k}>
               {label}
             </option>
@@ -590,7 +808,7 @@ function AddEvent({
         <Input
           type="number"
           min={1}
-          max={90}
+          max={MATCH_LENGTH[sport] / steps(sport)}
           value={minute}
           onChange={(e) => setMinute(e.target.value)}
           required
@@ -610,7 +828,7 @@ function AddEvent({
       </label>
       <div className="flex flex-wrap items-center gap-2 sm:col-span-3">
         <Button type="submit" size="sm" disabled={busy || !player}>
-          Add it{player ? ` (${signed(eventPoints(type, player.position))} points)` : ""}
+          Add it{player ? ` (${signed(eventPoints(type, player.position, sport))} points)` : ""}
         </Button>
         <Button type="button" size="sm" variant="outline" onClick={() => setOpen(false)}>
           Cancel
