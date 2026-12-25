@@ -45,6 +45,10 @@
     "pslHub": {
       "title": "A home for the PSL",
       "body": "Free PUNT AI previews, a season league and a weekly leaderboard for the Betway Premiership."
+    },
+    "fantasyArena": {
+      "title": "Fantasy Arena",
+      "body": "Build your five from made-up South African clubs in {{sports}}. A new round every day, free to play."
     }
   },
   "coming": {
@@ -82,13 +86,13 @@
       "when": "March 2027",
       "title": "The Good Sport podcast",
       "body": "Episode one of our new sports podcast."
+    },
+    "fantasyArena": {
+      "title": "Fantasy Arena",
+      "body": "Build your five from made-up South African clubs in football, rugby and basketball. Free to play."
     }
   },
   "later": {
-    "fantasyArena": {
-      "title": "Fantasy Arena",
-      "body": "Build a five-a-side squad of invented players from six made-up South African clubs. Free to play. Ask us to tell you when it opens."
-    },
     "apps": {
       "title": "Mobile apps",
       "body": "Puntr for iPhone and Android. Until then, add Puntr to your home screen from your browser menu."
@@ -100,6 +104,16 @@
     "referrals": {
       "title": "Refer and earn recurring commission",
       "body": "Earn 10–30% recurring commission on eligible Puntr Pro subscription revenue from successful referrals, under the programme’s approved tier and payment terms. Commission is not based on bookmaker deposits, stakes, losses or winnings."
+    },
+    "fantasyArena": {
+      "title": "Fantasy Arena",
+      "body": "Build your five from made-up South African clubs. Free to play. Ask us to tell you when it opens."
     }
+  },
+  "arena": {
+    "soccer": "football",
+    "rugby": "rugby",
+    "basketball": "basketball",
+    "and": "{{list}} and {{last}}"
   }
 }

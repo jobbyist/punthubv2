@@ -77,5 +77,6 @@ export const ARENA_SHOWCASE: Record<ArenaSport, ArenaShowcase> = {
 export const ARENA_HERO = ["rg-molehe", "bk-motaung", "radebe"] as const;
 
 /** The owner opens the Arena on Monday 28 December 2026. The page gives that day until it is over. */
+export const ARENA_OPENS_AT = "2026-12-28T12:00:00+02:00";
 const OPENING_DAY_ENDS = Date.parse("2026-12-29T00:00:00+02:00");
 export const beforeOpening = (now = Date.now()) => now < OPENING_DAY_ENDS;

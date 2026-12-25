@@ -52,6 +52,9 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 25 December 2026: Homepage, roadmap and How it works follow the Arena switches (Platform Updates "Pages in step with releases")
+- [x] The three pages ask `fantasy_open_sports()` which Arena sports members can play. Until the owner opens the Arena it is a dated item under "Coming next" (Monday 28 December, as on `/fantasy-arena`). Once it is open it leads "New on Puntr" and joins the toolkit on How it works, naming only the sports that are open. If it is not open after that day it goes to "Later". No release is needed on the day.
+
 ### 25 December 2026: Fantasy Arena pilot, database (Platform Updates "Fantasy Arena pilot: episode 1 and friendly Face-Off")
 
 - [x] Seasons, episodes, choices, saved progress and unlocks for Story Mode; matches, calls, entries and quick lines for Face-Off. Same early-access list and 18+, standing and break checks as the rest of the Arena. Both switches start off.

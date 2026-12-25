@@ -140,6 +140,10 @@
       "control": {
         "title": "Bly in beheer",
         "body": "Neem enige tyd ’n blaaskans of sluit jouself uit van jou rekening. Puntr neem nooit weddenskappe nie en hanteer nie jou geld nie."
+      },
+      "fantasyArena": {
+        "title": "Fantasy Arena",
+        "body": "Bou jou vyf uit versinde Suid-Afrikaanse klubs in {{sports}}, speel elke dag ’n nuwe rondte en klim die tabel. Gratis om te speel."
       }
     },
     "group": {

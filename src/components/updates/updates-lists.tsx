@@ -8,6 +8,7 @@ import {
   MessageCircle,
   ScanSearch,
   ShieldCheck,
+  Swords,
   Target,
   Trophy,
   Users,
@@ -15,7 +16,9 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import { useArenaSportNames } from "@/components/updates/arena-sport-names";
 import { trackEvent } from "@/lib/analytics";
+import type { ArenaSport } from "@/lib/fantasy-rules";
 import { formatDayMonth } from "@/lib/format";
 import {
   comingUpdates,
@@ -29,6 +32,7 @@ import { cn } from "@/lib/utils";
 
 const LIVE_ICON: Record<LiveKey, LucideIcon> = {
   simpleScore: Target,
+  fantasyArena: Swords,
   messages: MessageCircle,
   duelPreview: ScanSearch,
   oddsFilledIn: ShieldCheck,
@@ -47,19 +51,23 @@ const opened = (place: "home" | "roadmap", destination: string) =>
 /** Cards for what members can use today, newest first. */
 export function NewOnPuntr({
   now,
+  arena,
   place,
   limit,
   className,
 }: {
   now: number;
+  /** The Arena sports members can play (`openArenaSports()`). */
+  arena: readonly ArenaSport[];
   place: "home" | "roadmap";
   limit?: number;
   className?: string;
 }) {
   const { t } = useTranslation("updates");
+  const sports = useArenaSportNames(arena);
   return (
     <ul className={cn("grid gap-3 sm:grid-cols-2", className)}>
-      {liveUpdates(now)
+      {liveUpdates(now, arena)
         .slice(0, limit)
         .map((u) => {
           const Icon = LIVE_ICON[u.key];
@@ -78,7 +86,7 @@ export function NewOnPuntr({
                     {t(`live.${u.key}.title`)}
                   </span>
                   <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
-                    {t(`live.${u.key}.body`)}
+                    {t(`live.${u.key}.body`, { sports })}
                   </span>
                 </span>
               </Link>
@@ -103,11 +111,14 @@ function WhenLabel({ item, now }: { item: ComingUpdate; now: number }) {
 /** Dated items, soonest first. Sits on a `stage`; items that are over leave by themselves. */
 export function ComingUp({
   now,
+  arena,
   place,
   limit,
   wide = false,
 }: {
   now: number;
+  /** The Arena sports members can play (`openArenaSports()`). */
+  arena: readonly ArenaSport[];
   place: "home" | "roadmap";
   limit?: number;
   /** Two columns on wide screens (the roadmap). */
@@ -116,7 +127,7 @@ export function ComingUp({
   const { t } = useTranslation("updates");
   return (
     <ol className={cn("grid gap-2", wide && "md:grid-cols-2")}>
-      {comingUpdates(now)
+      {comingUpdates(now, arena)
         .slice(0, limit)
         .map((u) => (
           <li key={u.key}>
