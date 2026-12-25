@@ -247,9 +247,16 @@ function isSubset(small: string[], large: Set<string>): boolean {
 }
 
 /**
+ * Clubs whose whole name also sits inside another club's name in the same league. They are never a short form of that
+ * club, so only an exact match counts. "Dundee" had been read as "Dundee United" whenever Dundee was not yet in the
+ * fixture list, which stored Dundee v St Mirren (26 Dec 2026) and Rangers v Dundee (30 Dec) under the wrong club.
+ */
+const WHOLE_NAMES = new Set(["dundee"]);
+
+/**
  * Finds which known team a name refers to. Exact match after normalising wins. Otherwise a name whose words are all
- * contained in exactly one known team (or the reverse) matches that team. Returns "ambiguous" when two or more
- * teams fit, and null when none does.
+ * contained in exactly one known team (or the reverse) matches that team, unless the short name is a club of its own
+ * (WHOLE_NAMES). Returns "ambiguous" when two or more teams fit, and null when none does.
  */
 export function resolveTeam(name: string, known: readonly string[]): string | "ambiguous" | null {
   const rawName = name.trim().toLocaleLowerCase();
@@ -266,6 +273,7 @@ export function resolveTeam(name: string, known: readonly string[]): string | "a
     const [small, large] = tokens.length <= kt.length ? [tokens, kt] : [kt, tokens];
     // A one-word match must be a real word, not "city" or "united".
     if (small.length === 1 && (small[0]!.length < 4 || GENERIC.has(small[0]!))) return false;
+    if (WHOLE_NAMES.has(small.join(" "))) return false;
     return isSubset(small, new Set(large));
   });
   if (matches.length === 1) return matches[0]!;
