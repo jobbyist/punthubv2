@@ -5,8 +5,8 @@ import {
   CalendarClock,
   CheckCircle2,
   FileSearch,
-  Gamepad2,
   Goal,
+  Medal,
   ScanText,
   ShieldCheck,
   Swords,
@@ -37,17 +37,18 @@ export function SoccerStats({ live }: { live: SoccerCoverageLive }) {
   const covered = live.competitions.filter((c) => c.phase !== "planned").length;
   const tiles: { icon: LucideIcon; value: number; label: string }[] = [
     { icon: Trophy, value: covered, label: t("soccer.stats.covered") },
+    { icon: Table2, value: live.totals.tables, label: t("soccer.stats.tables") },
     { icon: CalendarClock, value: live.totals.upcoming, label: t("soccer.stats.upcoming") },
     { icon: ShieldCheck, value: live.totals.results, label: t("soccer.stats.results") },
     { icon: Users, value: live.totals.teams, label: t("soccer.stats.teams") },
   ];
   return (
-    <ul className="mt-7 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
+    <ul className="mt-7 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-5">
       {tiles.map((st) => (
-        <li key={st.label} className="card-surface p-3 sm:p-4">
+        <li key={st.label} className="card-surface p-3 first:col-span-2 sm:p-4 sm:first:col-span-1">
           <st.icon className="size-4 text-primary" aria-hidden="true" />
           <CountUp to={st.value} className="mt-1 block font-display text-2xl font-extrabold tnum" />
-          <span className="block text-[11px] leading-tight text-muted-foreground">{st.label}</span>
+          <span className="block text-xs leading-tight text-muted-foreground">{st.label}</span>
         </li>
       ))}
     </ul>
@@ -215,16 +216,16 @@ function CompetitionCard({ c }: { c: CompetitionLive }) {
   );
 }
 
-type FeatureKey = "predict" | "duels" | "practice" | "tables" | "teams";
+type FeatureKey = "predict" | "duels" | "leagues" | "tables" | "teams";
 const FEATURES: { key: FeatureKey; icon: LucideIcon; to: string }[] = [
   { key: "predict", icon: Goal, to: "/fixtures" },
   { key: "duels", icon: Swords, to: "/duels" },
-  { key: "practice", icon: Gamepad2, to: "/practice" },
+  { key: "leagues", icon: Medal, to: "/leagues" },
   { key: "tables", icon: BarChart3, to: "/tables" },
   { key: "teams", icon: Users, to: "/teams" },
 ];
 
-/** What members can do with football: predictions, duels, practice, tables. */
+/** What members can do with football: predictions, duels, Mini-Leagues, tables. */
 export function SoccerFeatures({ extra = [] }: { extra?: typeof FEATURES }) {
   const { t } = useTranslation("sports");
   const list = [...FEATURES, ...extra];
@@ -293,7 +294,7 @@ export function SoccerMarketsAndOdds() {
 
 const STEP_ICONS: LucideIcon[] = [FileSearch, ScanText, ShieldCheck, CheckCircle2];
 
-/** PFIE pipeline in four steps, drawn as a connected line that fills in on scroll. */
+/** How every match is checked, in four steps, drawn as a connected line that fills in on scroll. */
 export function PfieSteps({ checkedAt }: { checkedAt: string }) {
   const { t } = useTranslation("sports");
   const reduce = useReducedMotion();

@@ -2,7 +2,7 @@ import { TeamLogo } from "@/components/team-logo";
 import { MARQUEE_BADGE_TEAMS } from "@/lib/marquee-matchups";
 
 /**
- * Endless strip of curated team badges across sports. TeamLogo resolves the verified Parallel-sourced badge from
+ * Endless strip of curated football club badges. TeamLogo resolves the verified Parallel-sourced badge from
  * the registry and keeps a neutral initials fallback while a team is being resolved.
  */
 export function BadgeMarquee({ label }: { label: string }) {

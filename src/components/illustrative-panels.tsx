@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { FixtureCard, KickoffMeta } from "@/components/fixture-card";
 import { Podium, RankRow } from "@/components/leader-board";
 
+/** Only sports members can pick on today: add another sport here when it is switched on (owner rule, 25 Dec 2026). */
 const SAMPLE_FIXTURES = [
   {
     home: "Orlando Pirates",
@@ -23,28 +24,28 @@ const SAMPLE_FIXTURES = [
     away: "Bayern Munich",
     sport: "soccer",
     competition: "UEFA Champions League",
-    time: "03:00",
+    time: "22:00",
   },
   {
-    home: "South Africa",
-    away: "New Zealand",
-    sport: "rugby",
-    competition: "International Rugby",
-    time: "17:00",
+    home: "Barcelona",
+    away: "Atletico Madrid",
+    sport: "soccer",
+    competition: "La Liga",
+    time: "21:00",
   },
   {
-    home: "Golden State Warriors",
-    away: "Boston Celtics",
-    sport: "basketball",
-    competition: "NBA",
-    time: "02:30",
+    home: "Celtic",
+    away: "Rangers",
+    sport: "soccer",
+    competition: "Scottish Premiership",
+    time: "14:30",
   },
   {
-    home: "South Africa",
-    away: "India",
-    sport: "cricket",
-    competition: "International Cricket",
-    time: "10:00",
+    home: "Inter Milan",
+    away: "Milan",
+    sport: "soccer",
+    competition: "Serie A",
+    time: "21:45",
   },
 ] as const;
 
@@ -72,11 +73,11 @@ const SAMPLE_RESULTS = [
     score: { home: 1, away: 1 },
   },
   {
-    home: "South Africa",
-    away: "New Zealand",
-    sport: "rugby",
-    competition: "International Rugby",
-    score: { home: 24, away: 18 },
+    home: "Barcelona",
+    away: "Atletico Madrid",
+    sport: "soccer",
+    competition: "La Liga",
+    score: { home: 3, away: 1 },
   },
 ] as const;
 

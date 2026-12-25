@@ -2,39 +2,36 @@ import { usePuntPicksPublic } from "@/hooks/use-puntpicks-public";
 import { builderReleased } from "@/lib/slips/builder";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
+  BadgeCheck,
+  BrainCircuit,
   Check,
   CircleDot,
   Clock,
   Coins,
   Gift,
+  Handshake,
   Languages,
+  ListChecks,
+  PenLine,
   Share2,
   Smartphone,
   Swords,
-  Handshake,
-  BrainCircuit,
-  Flag,
-  Newspaper,
-  PenLine,
+  type LucideIcon,
 } from "lucide-react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { HeroBackdrop } from "@/components/motion/hero-backdrop";
 
+import { PitchLines } from "@/components/feature/feature-hero";
+import { PageHeading } from "@/components/layout/app-shell";
+import { RgNotice } from "@/components/rg-notice";
 import { Button } from "@/components/ui/button";
+import { ComingUp, NewOnPuntr } from "@/components/updates/updates-lists";
 import { trackEvent } from "@/lib/analytics";
-import { formatDate, formatDateTime } from "@/lib/format";
+import { formatDate } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
 import { PAYMENTS_ENABLED } from "@/lib/flags";
-import { PAID_FEATURES_AT } from "@/lib/phase";
-import {
-  buildRoadmap,
-  countLive,
-  PLATFORM_RELEASES,
-  type PlatformRelease,
-  type RoadmapItem,
-  type RoadmapStage,
-} from "@/lib/roadmap";
+import { comingUpdates, destinationOf, LATER_UPDATES } from "@/lib/puntr-updates";
+import { buildRoadmap, countLive, type RoadmapItem, type RoadmapStage } from "@/lib/roadmap";
 import { getRoadmapStatus } from "@/lib/roadmap.functions";
 
 export const Route = createFileRoute("/roadmap")({
@@ -86,7 +83,7 @@ const STAGE_STYLE: Record<RoadmapStage, string> = {
   live: "bg-primary text-primary-foreground",
   launching: "bg-primary-soft text-primary",
   inProgress: "bg-primary-soft text-primary",
-  next: "bg-ink text-ink-foreground",
+  next: "bg-sun text-sun-ink",
   planned: "bg-muted text-muted-foreground",
 };
 
@@ -99,77 +96,108 @@ function StageIcon({ stage }: { stage: RoadmapStage }) {
 function SportRow({ item, launch, last }: { item: RoadmapItem; launch: string; last: boolean }) {
   const { t } = useTranslation("roadmap");
   const year = launch.slice(0, 4);
-  const [w0, w1] = item.weeks;
-  const weekLabel =
-    w0 === 1
-      ? t("week.launch")
-      : w0 === w1
-        ? t("week.single", { week: w0 })
-        : t("week.range", { from: w0, to: w1 });
   const live = item.stage === "live";
+  // Football went live with Puntr itself. A sport switched on later shows its badge only.
+  const dates = !live
+    ? t("dates", dateRange(item.from, item.to, year))
+    : item.sport === "soccer"
+      ? t("since", { date: shortDate(launch, year) })
+      : "";
   return (
-    <li className="relative grid grid-cols-[28px_1fr] gap-4 sm:grid-cols-[136px_28px_1fr]">
-      <div className="hidden pt-1 text-right sm:block">
-        <p className="font-display text-sm font-extrabold">{weekLabel}</p>
-        <p className="text-xs text-muted-foreground tnum">
-          {t("dates", dateRange(item.from, item.to, year))}
-        </p>
-      </div>
+    <li className="relative grid grid-cols-[28px_1fr] gap-3 sm:grid-cols-[150px_28px_1fr] sm:gap-4">
+      <p className="hidden pt-[1.15rem] text-right text-sm font-bold tnum sm:block">{dates}</p>
       <div className="relative flex justify-center">
         <span
-          className={`relative z-10 mt-1 grid size-7 place-items-center ${
+          className={`relative z-10 mt-3.5 grid size-7 place-items-center rounded-full ${
             live
               ? "bg-primary text-primary-foreground"
-              : "border-2 border-border bg-background text-muted-foreground"
+              : "border-2 border-border bg-card text-muted-foreground"
           }`}
         >
           <StageIcon stage={item.stage} />
         </span>
-        {!last && <span className="absolute bottom-[-24px] top-8 w-0.5 bg-border" aria-hidden />}
+        {!last && <span className="absolute -bottom-3.5 top-10 w-0.5 bg-border" aria-hidden />}
       </div>
-      <div className={`card-surface mb-6 p-4 sm:p-5 ${live ? "border-primary/40" : ""}`}>
+      <Link
+        to="/sports/$sport"
+        params={{ sport: item.sport }}
+        onClick={() => trackEvent("roadmap_link_clicked", { destination: item.sport })}
+        className={`card-surface card-interactive mb-3 block p-4 ${live ? "border-primary/40" : ""}`}
+      >
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="text-lg">{t(`sport.${item.sport}.name`)}</h3>
-          <span className={`px-2 py-0.5 text-xs font-semibold ${STAGE_STYLE[item.stage]}`}>
+          <span
+            className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${STAGE_STYLE[item.stage]}`}
+          >
             {item.stage === "launching"
               ? t("stage.launching", { date: shortDate(item.from, year) })
               : t(`stage.${item.stage}`)}
           </span>
         </div>
-        <p className="mt-1 text-xs text-muted-foreground sm:hidden tnum">
-          {weekLabel} · {t("dates", dateRange(item.from, item.to, year))}
-        </p>
-        <p className="mt-2 text-sm text-muted-foreground">{t(`sport.${item.sport}.body`)}</p>
-      </div>
+        {dates && (
+          <span className="mt-1 block text-[13px] font-semibold tnum sm:hidden">{dates}</span>
+        )}
+        <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
+          {t(`sport.${item.sport}.body`)}
+        </span>
+        {live && item.sport === "soccer" && (
+          <span className="mt-2 inline-block text-sm font-semibold text-primary">
+            {t("sport.soccer.cta")}
+          </span>
+        )}
+      </Link>
     </li>
   );
 }
 
-const RELEASE_ICON = { wallet: Coins, ai: BrainCircuit, pro: Check } as const;
-
-/** Live only when the feature is switched on in code; the date alone never claims a feature is live. */
-function releaseLive(key: PlatformRelease): boolean {
-  return PAYMENTS_ENABLED;
-}
-
-const ALSO = [
-  ["languages", Languages],
-  ["rewards", Gift],
-  ["referrals", Share2],
-  ["fantasyArena", Swords],
-  ["ambassadors", Handshake],
-  ["npi", Newspaper],
-  ["apps", Smartphone],
+/** Tools and programmes that are open today. Prices come from the plan catalogue and are checked in roadmap.test.ts. */
+const HERE = [
+  ["puntAi", "/punt-ai", BrainCircuit],
+  ["puntPicks", "/puntpicks", PenLine],
+  ["builder", "/betslip-builder", ListChecks],
+  ["pro", "/pricing", BadgeCheck],
+  ["wallet", "/pricing", Coins],
+  ["rewards", "/rewards", Gift],
+  ["ambassadors", "/brand-ambassadors", Handshake],
 ] as const;
+
+const LATER_ICON = {
+  fantasyArena: Swords,
+  apps: Smartphone,
+  languages: Languages,
+  referrals: Share2,
+} as const;
+
+const CARD = "card-surface flex h-full gap-3 p-4";
+
+function CardBody({ icon: Icon, title, body }: { icon: LucideIcon; title: string; body: string }) {
+  return (
+    <>
+      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
+        <Icon className="size-5" aria-hidden />
+      </span>
+      <span className="min-w-0">
+        <span className="block font-display text-base font-extrabold leading-snug">{title}</span>
+        <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">{body}</span>
+      </span>
+    </>
+  );
+}
 
 function Roadmap() {
   const { t } = useTranslation("roadmap");
+  const { t: tu } = useTranslation("updates");
   const puntPicksLive = usePuntPicksPublic();
   const status = Route.useLoaderData();
+  const now = Date.parse(status.checkedAt);
   const items = buildRoadmap(status);
   const live = countLive(items);
-  const onTheWay = items.length - live;
-  const releaseDate = formatDate(PAID_FEATURES_AT);
+  const here = HERE.filter(([key]) => {
+    if (key === "puntPicks") return puntPicksLive;
+    if (key === "builder") return builderReleased(now);
+    if (key === "puntAi" || key === "pro" || key === "wallet") return PAYMENTS_ENABLED;
+    return true;
+  });
   useEffect(() => {
     trackEvent("roadmap_viewed", { count: live });
     // Once per visit.
@@ -177,28 +205,45 @@ function Roadmap() {
   }, []);
 
   return (
-    <div className="relative isolate mx-auto max-w-[920px] px-4 py-10 sm:px-6 sm:py-14">
-      <HeroBackdrop variant="grid" />
-      <p className="text-xs font-semibold text-primary">{t("eyebrow")}</p>
-      <h1 className="mt-2 text-3xl sm:text-[40px] sm:leading-[1.1]">{t("title")}</h1>
-      <p className="mt-4 max-w-[680px] text-muted-foreground">
-        {t("intro", { launch: formatDate(`${status.launch}T12:00:00+02:00`) })}
-      </p>
+    <div className="mx-auto max-w-[1080px] px-4 py-8 sm:px-6 sm:py-12">
+      <PageHeading eyebrow={t("eyebrow")} title={t("title")} subtitle={t("intro")} />
 
-      <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-        <span className="font-semibold text-primary tnum">
-          {t("summary.live", { count: live })}
-        </span>
-        <span className="font-semibold tnum">{t("summary.planned", { count: onTheWay })}</span>
-        <span className="text-xs text-muted-foreground">
-          {t("summary.checked", { time: formatDateTime(status.checkedAt) })}
-        </span>
-      </div>
+      {comingUpdates(now).length > 0 && (
+        <section
+          className="stage relative isolate overflow-hidden rounded-[1.75rem] p-5 sm:p-8"
+          aria-labelledby="roadmap-coming"
+        >
+          <PitchLines />
+          <h2 id="roadmap-coming" className="mb-5 text-2xl text-white sm:text-3xl">
+            {t("comingTitle")}
+          </h2>
+          <ComingUp now={now} place="roadmap" wide />
+        </section>
+      )}
 
-      <section className="puntr-reveal mt-10" aria-labelledby="roadmap-sports">
-        <h2 id="roadmap-sports" className="sr-only">
-          {t("sportsTitle")}
+      <section className="puntr-reveal mt-12" aria-labelledby="roadmap-new">
+        <h2 id="roadmap-new" className="text-2xl sm:text-3xl">
+          {tu("newTitle")}
         </h2>
+        <NewOnPuntr now={now} place="roadmap" className="mt-5 lg:grid-cols-3" />
+      </section>
+
+      <section className="puntr-reveal mt-12" aria-labelledby="roadmap-sports">
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+          <h2 id="roadmap-sports" className="text-2xl sm:text-3xl">
+            {t("sportsTitle")}
+          </h2>
+          <p className="text-sm font-semibold tnum">
+            <span className="text-primary">{t("summary.live", { count: live })}</span>
+            <span className="text-muted-foreground">
+              {" · "}
+              {t("summary.planned", { count: items.length - live })}
+            </span>
+          </p>
+        </div>
+        <p className="mb-6 mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
+          {t("sportsIntro", { launch: formatDate(`${status.launch}T12:00:00+02:00`) })}
+        </p>
         <ol>
           {items.map((item, i) => (
             <SportRow
@@ -209,147 +254,76 @@ function Roadmap() {
             />
           ))}
         </ol>
-        <p className="text-xs text-muted-foreground">{t("note")}</p>
+        <p className="text-sm text-muted-foreground">{t("note")}</p>
       </section>
 
-      <section className="puntr-reveal mt-12" aria-labelledby="roadmap-releases">
-        <h2 id="roadmap-releases" className="text-2xl">
-          {t("releasesTitle", { date: releaseDate })}
+      <section className="puntr-reveal mt-12" aria-labelledby="roadmap-here">
+        <h2 id="roadmap-here" className="text-2xl sm:text-3xl">
+          {t("releasesTitle")}
         </h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {t("releasesIntro", { date: releaseDate })}
-        </p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {PLATFORM_RELEASES.map((key) => {
-            const Icon = RELEASE_ICON[key];
-            const isLive = releaseLive(key);
+        <p className="mt-2 text-sm text-muted-foreground sm:text-base">{t("releasesIntro")}</p>
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+          {here.map(([key, to, Icon]) => (
+            <li key={key}>
+              <Link
+                to={to}
+                className={`${CARD} card-interactive`}
+                onClick={() =>
+                  trackEvent("roadmap_link_clicked", { destination: destinationOf(key) })
+                }
+              >
+                <CardBody icon={Icon} title={t(`here.${key}.title`)} body={t(`here.${key}.body`)} />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="puntr-reveal mt-12" aria-labelledby="roadmap-later">
+        <h2 id="roadmap-later" className="text-2xl sm:text-3xl">
+          {t("laterTitle")}
+        </h2>
+        <p className="mt-2 text-sm text-muted-foreground sm:text-base">{t("laterIntro")}</p>
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+          {LATER_UPDATES.map(({ key, to }) => {
+            const body = (
+              <CardBody
+                icon={LATER_ICON[key]}
+                title={tu(`later.${key}.title`)}
+                body={tu(`later.${key}.body`)}
+              />
+            );
             return (
-              <div key={key} className="card-surface flex flex-col gap-2 p-4">
-                <div className="flex items-center gap-2">
-                  <span className="rounded-xl grid size-9 shrink-0 place-items-center bg-primary-soft text-primary">
-                    <Icon className="size-[18px]" aria-hidden />
-                  </span>
-                  <h3 className="text-base">{t(`release.${key}.title`)}</h3>
-                </div>
-                <span
-                  className={`w-fit px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
-                    isLive ? STAGE_STYLE.live : STAGE_STYLE.next
-                  }`}
-                >
-                  {isLive
-                    ? t("releaseStage.live")
-                    : t("releaseStage.scheduled", { date: releaseDate })}
-                </span>
-                <p className="text-sm text-muted-foreground">{t(`release.${key}.body`)}</p>
-              </div>
+              <li key={key}>
+                {to ? (
+                  <Link
+                    to={to}
+                    className={`${CARD} card-interactive`}
+                    onClick={() =>
+                      trackEvent("roadmap_link_clicked", { destination: destinationOf(key) })
+                    }
+                  >
+                    {body}
+                  </Link>
+                ) : (
+                  <div className={CARD}>{body}</div>
+                )}
+              </li>
             );
           })}
-          {puntPicksLive && (
-            <div className="card-surface flex flex-col gap-2 p-4">
-              <div className="flex items-center gap-2">
-                <span className="rounded-xl grid size-9 shrink-0 place-items-center bg-primary-soft text-primary">
-                  <PenLine className="size-[18px]" aria-hidden />
-                </span>
-                <h3 className="text-base">{t("puntpicks.title")}</h3>
-              </div>
-              <span className={`w-fit px-2 py-0.5 text-xs font-semibold ${STAGE_STYLE.live}`}>
-                {t("releaseStage.live")}
-              </span>
-              <p className="text-sm text-muted-foreground">{t("puntpicks.body")}</p>
-            </div>
-          )}
-          <div className="card-surface flex flex-col gap-2 p-4">
-            <div className="flex items-center gap-2">
-              <span className="rounded-xl grid size-9 shrink-0 place-items-center bg-primary-soft text-primary">
-                <Flag className="size-[18px]" aria-hidden />
-              </span>
-              <h3 className="text-base">{t("builder.title")}</h3>
-            </div>
-            <span className={`w-fit px-2 py-0.5 text-xs font-semibold ${STAGE_STYLE.next}`}>
-              {t(builderReleased(Date.now()) ? "builder.stageLive" : "builder.stage")}
-            </span>
-            <p className="text-sm text-muted-foreground">{t("builder.body")}</p>
-          </div>
-        </div>
+        </ul>
       </section>
 
-      <section className="puntr-reveal mt-12" aria-labelledby="roadmap-also">
-        <h2 id="roadmap-also" className="text-2xl">
-          {t("alsoTitle")}
-        </h2>
-        <p className="mt-1 text-sm text-muted-foreground">{t("alsoIntro")}</p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          {ALSO.map(([key, Icon]) => {
-            const content = (
-              <>
-                <span className="rounded-xl grid size-9 shrink-0 place-items-center bg-primary-soft text-primary">
-                  <Icon className="size-[18px]" aria-hidden />
-                </span>
-                <div>
-                  <h3 className="text-base">{t(`also.${key}.title`)}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{t(`also.${key}.body`)}</p>
-                </div>
-              </>
-            );
-            const className =
-              "card-surface flex gap-3 p-4 text-left transition-colors hover:border-primary/50";
-            if (key === "fantasyArena")
-              return (
-                <Link
-                  key={key}
-                  to="/fantasy-arena"
-                  className={className}
-                  onClick={() =>
-                    trackEvent("roadmap_link_clicked", { destination: "fantasy_arena" })
-                  }
-                >
-                  {content}
-                </Link>
-              );
-            if (key === "npi")
-              return (
-                <Link
-                  key={key}
-                  to="/no-punt-intended"
-                  className={className}
-                  onClick={() =>
-                    trackEvent("roadmap_link_clicked", { destination: "no_punt_intended" })
-                  }
-                >
-                  {content}
-                </Link>
-              );
-            if (key === "ambassadors")
-              return (
-                <Link
-                  key={key}
-                  to="/brand-ambassadors"
-                  className={className}
-                  onClick={() =>
-                    trackEvent("roadmap_link_clicked", { destination: "brand_ambassadors" })
-                  }
-                >
-                  {content}
-                </Link>
-              );
-            return (
-              <div key={key} className={className}>
-                {content}
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="puntr-reveal mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl bg-ink p-6 text-ink-foreground sm:flex-row sm:items-center">
+      <section className="puntr-reveal card-surface mt-12 flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center">
         <div>
-          <h2 className="text-xl text-ink-foreground">{t("suggest.title")}</h2>
-          <p className="mt-1 text-sm opacity-80">{t("suggest.body")}</p>
+          <h2 className="text-xl">{t("suggest.title")}</h2>
+          <p className="mt-1 text-sm text-muted-foreground">{t("suggest.body")}</p>
         </div>
         <Button asChild>
           <Link to="/support">{t("suggest.cta")}</Link>
         </Button>
       </section>
+      <RgNotice variant="compact" className="mt-6" />
     </div>
   );
 }

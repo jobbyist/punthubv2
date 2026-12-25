@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Hoe Puntr werk | Voorspel slimmer. Bewys dit.",
-    "description": "Hoe Puntr werk: sluit gratis aan, plaas ’n keuse voor die afskop en laat dit sluit en afhandel volgens ’n geverifieerde uitslag. Plus PUNT AI, PuntPicks, Mini-Ligas, Tweestryde en PuntPoints. 18+.",
+    "description": "Hoe Puntr werk: sluit gratis aan, maak ’n keuse voor die afskop met die kanse klaar ingevul, en laat dit sluit en afhandel volgens ’n nagegaande uitslag. Plus PUNT AI, Mini-Ligas, Tweestryde, Boodskappe en PuntPoints. 18+.",
     "ogTitle": "Hoe Puntr werk",
     "ogDescription": "Vier stappe van registrasie tot ’n openbare, geslote rekord, en elke hulpmiddel wat jou help."
   },
@@ -15,61 +15,60 @@
       "b2": "Geen kaart nodig nie"
     },
     "s2": {
-      "title": "Plaas 'n keuse voor die afskop",
-      "body": "Maak 'n wedstryd oop vanaf die Wedstryddag-sentrum of Wedstryde en tik op 'n uitkoms. Die kanse is reeds ingevul. Stapel tot drie uitkomste, of neem 'n foto van jou strokie om jou boekmaker se kanse te gebruik.",
-      "b1": "Sokker nou, oor 10+ ligas; meer sportsoorte is op die padkaart",
-      "b2": "Keuses sluit met die afskop"
+      "title": "Maak ’n keuse voor die afskop",
+      "body": "Maak ’n wedstryd oop vanaf die Wedstryddag-sentrum of Wedstryde en tik op ’n uitkoms. Die kanse is reeds ingevul. Maak enkelkeuses, of stapel twee of drie uitkomste uit dieselfde wedstryd. Elke deel van ’n stapel moet reg wees.",
+      "b1": "Net sokker vir eers, oor meer as 25 ligas en bekers",
+      "b2": "Tot 30 keuses per dag, finaal met die afskop"
     },
     "s3": {
       "title": "Dit sluit en word outomaties afgehandel",
-      "body": "Jou keuse kry 'n tydstempel en word <1>gesluit</1>. Sodra 'n geverifieerde voltyd-uitslag beskikbaar is, word dit outomaties gegradeer. Ons gaan geskikte wedstryde gereeld na; as uitslagbronne vertraag of verskil, bly die keuse hangend eerder as om op 'n ongeverifieerde telling gegradeer te word.",
+      "body": "Met die afskop kry jou keuse ’n tydstempel en word dit <1>gesluit</1>. Ná voltyd gaan Puntr die telling na en gradeer jou keuse vanself. As ons bronne laat is of verskil, wag jou keuse tot die telling bevestig is.",
       "b1": "Geen wysigings nie, geen skrappings nie",
       "b2": "Regstellings word aangeteken, nooit oorskryf nie"
     },
     "s4": {
       "title": "Klim die weeklikse ranglys",
-      "body": "Jou eenhede, opbrengs (ROI) en steekproefgrootte is openbaar. Die ranglys begin elke Maandag oor.",
+      "body": "Jou eenhede, opbrengs (ROI) en aantal afgehandelde keuses is openbaar. Die ranglys begin elke Maandag oor, en die top 10 verdien bonus-PuntPoints.",
       "b1": "Gerangskik volgens eenhede, dan opbrengs",
-      "b2": "Jy het 10 afgehandelde keuses nodig om te kwalifiseer"
+      "b2": "Jy het 10 afgehandelde keuses teen kanse van 1.50 of meer nodig"
     }
   },
   "grading": {
     "title": "Hoe ons keuses gradeer",
-    "markets": "Markte",
+    "markets": "Wat jy kan kies",
     "rules": "Reëls",
     "market": {
       "m1": {
-        "name": "Wedstrydsuitslag (1X2)",
-        "scope": "Sokker (rugby kom binnekort)"
+        "name": "Wedstryduitslag (1X2)",
+        "scope": "Tuisoorwinning, gelykop of wegoorwinning"
       },
       "m2": {
-        "name": "Oor/Onder 2.5",
-        "scope": "Slegs sokker"
+        "name": "Albei spanne score",
+        "scope": "Albei spanne score, of nie"
       },
       "m3": {
-        "name": "Voorgee",
-        "scope": "Slegs rugby, kom binnekort"
+        "name": "Oor/onder 2.5 doele",
+        "scope": "Drie doele of meer, of twee of minder"
       },
       "m4": {
-        "name": "Albei spanne score",
-        "scope": "Slegs sokker"
-      },
-      "m5": {
         "name": "Dubbele kans",
-        "scope": "Slegs sokker"
+        "scope": "Twee van die drie uitslae in een keuse"
       }
     },
     "rule": {
       "r1": "Elke keuse is 1 eenheid werd teen die kanse waarteen dit gesluit is.",
-      "r2": "Gewen: jy kry (prys - 1) eenhede by. Voorbeeld: 2.10 gee +1.10 eenhede.",
+      "r2": "Gewen: jy kry die kanse minus 1 in eenhede by. Kanse van 2.10 gee +1.10 eenhede.",
       "r3": "Verloor: jy verloor 1 eenheid.",
-      "r4": "Nietig: 0 eenhede. Dit geld vir 'n wedstryd wat uitgestel, gestaak of gekanselleer word.",
-      "r5": "Keuses word volgens 'n geverifieerde voltyd-uitslag gegradeer, bevestig deur die kompetisie se amptelike webwerf, twee onafhanklike sportbronne, of 'n sportdatavoer wat geen ander bron weerspreek nie.",
-      "r6": "As 'n uitslag reggestel word, word die regstelling as 'n nuwe inskrywing aangeteken. Die vorige inskrywing word nooit oorskryf nie."
+      "r4": "Nietig: 0 eenhede. Dit geld vir ’n wedstryd wat uitgestel, gestaak of gekanselleer word.",
+      "r5": "Stapels wen net wanneer elke deel reg is. Hulle tel nie vir Mini-Liga-punte nie, en dubbele kans kan nie gestapel word nie.",
+      "r6": "Puntr bepaal die kanse. As jy ’n foto van ’n boekmakerstrokie byvoeg, gebruik ons die kanse daarop, tot 15% bo Puntr s’n.",
+      "r7": "Keuses word volgens ’n nagegaande voltyd-telling gegradeer: die kompetisie se amptelike webwerf, twee onafhanklike sportbronne, of ’n sportdatavoer wat geen ander bron weerspreek nie.",
+      "r8": "As ’n uitslag reggestel word, word die regstelling as ’n nuwe inskrywing bygevoeg. Die vorige inskrywing word nooit oorskryf nie."
     }
   },
   "cta": {
-    "title": "Bou 'n rekord wat mense kan vertrou."
+    "title": "Bou 'n rekord wat mense kan vertrou.",
+    "next": "Wat nuut is en wat volgende kom"
   },
   "toolkit": {
     "title": "Jou Puntr-gereedskapstel",
@@ -77,35 +76,50 @@
     "videoTitle": "Kyk na die toer van 60 sekondes",
     "videoNote": "Geen klank nodig nie: elke stap het onderskrifte. Die video laai eers af wanneer jy op speel druk.",
     "guideCta": "Lees die volledige gids",
-    "open": "Maak oop",
     "items": {
       "hub": {
         "title": "Wedstryddag-sentrum",
-        "body": "Vandag se wedstryde, regstreekse tellings, uitslae, ligatabelle en kortpaaie na elke hulpmiddel, op een skerm."
+        "body": "Vinnige keuses, vandag se wedstryde, regstreekse tellings, uitslae en ligatabelle op een skerm. Jy kies die kortpaaie."
       },
       "picks": {
         "title": "Keuses en jou rekord",
-        "body": "Wedstrydresultaat, albei spanne druk, meer/minder as 2.5 en dubbele kans. Elke keuse sluit met die afskop en bly op jou openbare rekord."
+        "body": "Tik op ’n keuse en die kanse is reeds daar. Elke keuse sluit met die afskop en bly op jou openbare rekord."
+      },
+      "pslHub": {
+        "title": "Betway Premiership-sentrum",
+        "body": "Gratis PUNT AI-voorskoue, ’n seisoenliga en ’n weeklikse ranglys vir die PSL."
       },
       "puntAi": {
         "title": "PUNT AI",
-        "body": "Vra oor enige komende sokkerwedstryd: spannuus, vorm, onderlinge stryde. Antwoorde noem hul bronne en gebruik krediete of jou Puntr Pro-toelaag."
+        "body": "Vra oor ’n komende wedstryd, lees ’n volledige ontleding of sien vorige ontmoetings. Antwoorde wys hul bronne. 2 krediete elk, of deel van Puntr Pro."
       },
       "puntPicks": {
         "title": "PuntPicks",
         "body": "PUNT AI stel keuses op vir die wedstryde wat jy kies. Jy gaan elkeen na en sluit net wat jy wil hê."
       },
+      "builder": {
+        "title": "Betslip Builder",
+        "body": "Sit tot 10 wedstryde gratis saam, en voeg ’n PUNT AI-lesing van die hele strokie by vir 4 krediete."
+      },
       "slips": {
-        "title": "Strokies en Betslip Builder",
-        "body": "Verander ’n boekmakerstrokie in gevolgde keuses, of bou ’n strokie van tot 10 wedstryde en kry ’n PUNT AI-ontleding daarvan."
+        "title": "Betslip Converter",
+        "body": "Verander ’n boekmakerstrokie in gevolgde keuses, wen of verloor. Om dit in te tik is gratis. Om dit te plak of ’n foto by te voeg gebruik 3 krediete."
       },
       "leagues": {
         "title": "Mini-Ligas",
-        "body": "Gratis privaat ligas vir jou maats. Deel die skakel op WhatsApp: 3 punte vir ’n regte keuse, plus 1 vir ’n verrassing."
+        "body": "Gratis privaat ligas vir jou maats: 3 punte vir ’n regte keuse, plus 1 vir ’n verrassing teen kanse van 2.50 of meer. Wees in tot 10, met tot 100 lede elk."
+      },
+      "pools": {
+        "title": "Bring jou poel oor",
+        "body": "Skuif jou WhatsApp- of kantoorgroep met een skakel na ’n Mini-Liga."
       },
       "duels": {
         "title": "Kop-aan-kop-tweestryde",
-        "body": "Daag ’n ander lid uit oor een wedstryd met ’n PuntPoints-inset. Keuses sluit met die afskop en word outomaties afgehandel."
+        "body": "Daag ’n ander lid uit oor een wedstryd, vir die pret of vir PuntPoints. Keuses bly verborge tot die afskop, en jy kan eers ’n PUNT AI-voorskou oopmaak."
+      },
+      "messages": {
+        "title": "Boodskappe",
+        "body": "Privaat geselsies met jou Mini-Liga-maats, of met ander Pro-lede en tipgewers. Julle albei skakel dit eers aan."
       },
       "tipster": {
         "title": "Tipster Support",
@@ -113,16 +127,26 @@
       },
       "puntPoints": {
         "title": "PuntPoints en belonings",
-        "body": "Regte keuses, reekse en ligabonusse verdien PuntPoints vir koopbewyse, krediete en voordele. Punte het geen kontantwaarde nie."
+        "body": "Regte keuses, reekse en ligabonusse verdien PuntPoints vir geskenkbewyse, krediete en PSL-kaartjies. Punte het geen kontantwaarde nie."
       },
       "plans": {
         "title": "Gratis, krediete of Puntr Pro",
-        "body": "Keuses, ligas, tweestryde en ranglyste is gratis. Betaal-soos-jy-gaan-krediete of Puntr Pro (R99 per maand) ontsluit die PUNT AI-hulpmiddels."
+        "body": "Keuses, ligas, tweestryde en ranglyste is gratis. Krediete vanaf R25, of Puntr Pro teen R99 per maand, dek wat PUNT AI vir jou doen."
+      },
+      "magazine": {
+        "title": "NO PUNT INTENDED.",
+        "body": "Ons gratis weeklikse tydskrif oor kanse, voorspellings en sportkultuur. Lees dit, luister daarna of laai dit af."
       },
       "control": {
         "title": "Bly in beheer",
         "body": "Neem enige tyd ’n blaaskans of sluit jouself uit van jou rekening. Puntr neem nooit weddenskappe nie en hanteer nie jou geld nie."
       }
+    },
+    "group": {
+      "make": "Maak jou keuse",
+      "research": "Doen jou huiswerk",
+      "play": "Speel teen jou maats",
+      "more": "Punte, planne en in beheer bly"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "How Puntr works | Predict smarter. Prove it.",
-    "description": "How Puntr works: join free, post a pick before kick-off and let it lock and settle from a verified result. Plus PUNT AI, PuntPicks, Mini-Leagues, Duels and PuntPoints. 18+.",
+    "description": "How Puntr works: join free, make a pick before kick-off with the odds filled in, and let it lock and settle from a checked result. Plus PUNT AI, Mini-Leagues, Duels, Messages and PuntPoints. 18+.",
     "ogTitle": "How Puntr works",
     "ogDescription": "Four steps from sign-up to a public, locked record, and every tool that helps along the way."
   },
@@ -15,61 +15,60 @@
       "b2": "No card needed"
     },
     "s2": {
-      "title": "Post a pick before kick-off",
-      "body": "Open a match from the Matchday Hub or Fixtures and tap an outcome. The odds are filled in for you. Stack up to three outcomes, or photograph your betslip to use your bookmaker's odds.",
-      "b1": "Football now, across 10+ leagues; more sports are on the roadmap",
-      "b2": "Picks close at kick-off"
+      "title": "Make a pick before kick-off",
+      "body": "Open a match from the Matchday Hub or Fixtures and tap an outcome. The odds are filled in for you. Make single picks, or stack two or three outcomes from the same match. Every part of a stack has to come in.",
+      "b1": "Football only for now, across more than 25 leagues and cups",
+      "b2": "Up to 30 picks a day, final at kick-off"
     },
     "s3": {
       "title": "It locks and settles automatically",
-      "body": "Your pick is timestamped and <1>locked</1>. After a verified full-time result becomes available, it is graded automatically. We check eligible matches frequently; if result sources are delayed or disagree, the pick stays pending rather than being graded from an unverified score.",
+      "body": "At kick-off your pick is timestamped and <1>locked</1>. After full time Puntr checks the score and grades your pick by itself. If our sources are late or disagree, your pick waits until the score is confirmed.",
       "b1": "No edits, no deletes",
       "b2": "Corrections are logged, never overwritten"
     },
     "s4": {
       "title": "Climb the weekly leaderboard",
-      "body": "Your units, ROI and sample size are public. The leaderboard resets every Monday.",
+      "body": "Your units, ROI and number of settled picks are public. The leaderboard resets every Monday, and the top 10 earn bonus PuntPoints.",
       "b1": "Ranked on units, then ROI",
-      "b2": "Needs 10 settled picks to qualify"
+      "b2": "Needs 10 settled picks at odds of 1.50 or more"
     }
   },
   "grading": {
     "title": "How we grade picks",
-    "markets": "Markets",
+    "markets": "What you can call",
     "rules": "Rules",
     "market": {
       "m1": {
         "name": "Match result (1X2)",
-        "scope": "Football (rugby coming soon)"
+        "scope": "Home win, draw or away win"
       },
       "m2": {
-        "name": "Over/Under 2.5",
-        "scope": "Soccer only"
+        "name": "Both teams to score",
+        "scope": "Both teams score, or they don't"
       },
       "m3": {
-        "name": "Handicap",
-        "scope": "Rugby only, coming soon"
+        "name": "Over/under 2.5 goals",
+        "scope": "Three goals or more, or two or fewer"
       },
       "m4": {
-        "name": "Both teams to score",
-        "scope": "Soccer only"
-      },
-      "m5": {
         "name": "Double chance",
-        "scope": "Soccer only"
+        "scope": "Two of the three results in one pick"
       }
     },
     "rule": {
       "r1": "Every pick is worth 1 unit at the odds it was locked at.",
-      "r2": "Won: you gain (odds - 1) units. Example: 2.10 gives +1.10 units.",
+      "r2": "Won: you gain the odds minus 1 in units. Odds of 2.10 give +1.10 units.",
       "r3": "Lost: you lose 1 unit.",
       "r4": "Void: 0 units. This covers a match that is postponed, abandoned or cancelled.",
-      "r5": "Picks are graded from a verified full-time result, confirmed by the competition's official site, two independent sports sources, or a sports data feed that no other source contradicts.",
-      "r6": "If a result is corrected, the correction is logged as a new entry. The earlier entry is never overwritten."
+      "r5": "Stacks win only when every part comes in. They don't score Mini-League points, and double chance can't be stacked.",
+      "r6": "Puntr sets the odds. If you add a photo of a bookmaker slip, we use the odds on it, up to 15% above Puntr's own.",
+      "r7": "Picks are graded from a checked full-time score: the competition's official site, two independent sports sources, or a sports data feed that no other source contradicts.",
+      "r8": "If a result is corrected, the correction is added as a new entry. The earlier entry is never overwritten."
     }
   },
   "cta": {
-    "title": "Build a record people can trust."
+    "title": "Build a record people can trust.",
+    "next": "What's new and what's next"
   },
   "toolkit": {
     "title": "Your Puntr toolkit",
@@ -77,35 +76,50 @@
     "videoTitle": "Watch the 60-second tour",
     "videoNote": "No sound needed: every step is captioned. The video only downloads when you press play.",
     "guideCta": "Read the full guide",
-    "open": "Open",
     "items": {
       "hub": {
         "title": "Matchday Hub",
-        "body": "Today’s fixtures, live scores, results, league tables and shortcuts to every tool, on one screen."
+        "body": "Quick picks, today's fixtures, live scores, results and league tables on one screen. You choose the shortcuts."
       },
       "picks": {
         "title": "Picks and your record",
-        "body": "Match result, both teams to score, over/under 2.5 and double chance. Every pick locks at kick-off and stays on your public record."
+        "body": "Tap a call and the odds are already there. Every pick locks at kick-off and stays on your public record."
+      },
+      "pslHub": {
+        "title": "Betway Premiership hub",
+        "body": "Free PUNT AI previews, a season league and a weekly leaderboard for the PSL."
       },
       "puntAi": {
         "title": "PUNT AI",
-        "body": "Ask about any upcoming football match: team news, form, head to head. Answers cite their sources and use credits or your Puntr Pro allowance."
+        "body": "Ask about an upcoming match, read a full write-up or see past meetings. Answers show their sources. 2 credits each, or part of Puntr Pro."
       },
       "puntPicks": {
         "title": "PuntPicks",
         "body": "PUNT AI drafts picks for the fixtures you choose. You review each one and lock only what you want."
       },
+      "builder": {
+        "title": "Betslip Builder",
+        "body": "Put up to 10 matches together for free, and add a PUNT AI read of the whole slip for 4 credits."
+      },
       "slips": {
-        "title": "Slips and Betslip Builder",
-        "body": "Turn a bookmaker slip into tracked picks, or build a slip of up to 10 matches and get a PUNT AI read of it."
+        "title": "Betslip Converter",
+        "body": "Turn a bookmaker slip into tracked picks, win or lose. Typing it in is free. Pasting it or adding a photo uses 3 credits."
       },
       "leagues": {
         "title": "Mini-Leagues",
-        "body": "Free private leagues for your mates. Share the link on WhatsApp: 3 points a correct pick, plus 1 for an upset."
+        "body": "Free private leagues for your mates: 3 points a correct pick, plus 1 for an upset at odds of 2.50 or more. Be in up to 10, with up to 100 members each."
+      },
+      "pools": {
+        "title": "Bring your pool over",
+        "body": "Move your WhatsApp or office group to a Mini-League with one link."
       },
       "duels": {
         "title": "Head-to-Head Duels",
-        "body": "Challenge another member on one match with a PuntPoints stake. Calls lock at kick-off and settle automatically."
+        "body": "Challenge another member on one match, for fun or for PuntPoints. Calls stay hidden until kick-off, and you can open a PUNT AI preview first."
+      },
+      "messages": {
+        "title": "Messages",
+        "body": "Private chats with your Mini-League mates, or with other Pro members and tipsters. You both switch it on first."
       },
       "tipster": {
         "title": "Tipster Support",
@@ -113,16 +127,26 @@
       },
       "puntPoints": {
         "title": "PuntPoints and rewards",
-        "body": "Correct picks, streaks and league bonuses earn PuntPoints for vouchers, credits and perks. Points have no cash value."
+        "body": "Correct picks, streaks and league bonuses earn PuntPoints for vouchers, credits and PSL tickets. Points have no cash value."
       },
       "plans": {
         "title": "Free, credits or Puntr Pro",
-        "body": "Picks, leagues, duels and leaderboards are free. Pay-As-You-Go credits or Puntr Pro (R99 a month) unlock the PUNT AI tools."
+        "body": "Picks, leagues, duels and leaderboards are free. Credits from R25, or Puntr Pro at R99 a month, cover what PUNT AI does for you."
+      },
+      "magazine": {
+        "title": "NO PUNT INTENDED.",
+        "body": "Our free weekly magazine on odds, predictions and sport culture. Read it, listen to it or download it."
       },
       "control": {
         "title": "Stay in control",
         "body": "Take a break or self-exclude from your account at any time. Puntr never takes bets or handles your money."
       }
+    },
+    "group": {
+      "make": "Make your call",
+      "research": "Do your homework",
+      "play": "Play your mates",
+      "more": "Points, plans and staying in control"
     }
   }
 }
