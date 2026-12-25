@@ -7,6 +7,7 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+import { onCloudflare } from "@/lib/client-ip";
 import {
   buildDraft,
   puntPicksErrorKey,
@@ -28,8 +29,13 @@ const WORKER_BUDGET_MS = 240_000;
 /** A 'drafting' run untouched for this long is treated as abandoned and may be claimed again. */
 const STALE_MS = 270_000;
 
-/** Fire-and-forget start for one run. The minute-by-minute cron is the backstop if this never lands. */
+/**
+ * Fire-and-forget start for one run. The minute-by-minute cron is the backstop if this never lands.
+ * Not on Cloudflare: there a request ends when its caller stops waiting, so the nudged run would be claimed and then
+ * cut off. The cron, which runs every minute and has time to finish, starts the run instead.
+ */
 export async function nudgePuntPicksWorker(runId: string): Promise<void> {
+  if (onCloudflare()) return;
   const secret = process.env["CRON_SECRET"];
   const configured = process.env["PUBLIC_SITE_URL"] ?? process.env["VITE_SITE_URL"] ?? "";
   // The secret is only ever sent to Puntr's own hosts, whatever the environment says.

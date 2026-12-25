@@ -5,6 +5,8 @@
  */
 import { gunzipSync } from "node:zlib";
 
+import { hostWasm } from "@/lib/host-wasm";
+
 interface Api {
   Init(path: null, lang: string, mode: number): number;
   SetImageFile(orientation: number, angle: number): number;
@@ -34,7 +36,22 @@ async function load(assetOrigin: string) {
   const packed = new Uint8Array(await res.arrayBuffer());
   // Some hosts unpack .gz files on the way out.
   const data = packed[0] === 0x1f && packed[1] === 0x8b ? gunzipSync(packed) : packed;
-  const core = await factory({});
+  // Cloudflare refuses to compile WebAssembly while running, so there the reader starts from the host's ready module.
+  const program = hostWasm().tesseract;
+  const core = await factory(
+    program
+      ? {
+          instantiateWasm(
+            imports: WebAssembly.Imports,
+            done: (instance: WebAssembly.Instance) => void,
+          ) {
+            const instance = new WebAssembly.Instance(program, imports);
+            done(instance);
+            return instance.exports;
+          },
+        }
+      : {},
+  );
   core.FS.writeFile("eng.traineddata", data);
   const api = new core.TessBaseAPI();
   if (api.Init(null, "eng", 1) !== 0) throw new Error("ocr could not start");

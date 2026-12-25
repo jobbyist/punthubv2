@@ -7,7 +7,7 @@
  * the life of the server instance.
  */
 import { initWasm, Resvg } from "@resvg/resvg-wasm";
-import satori from "satori";
+import { hostWasm } from "@/lib/host-wasm";
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
@@ -139,18 +139,40 @@ function tree(f: LeagueCardFacts): Node {
 
 let assets: Promise<{ montserrat: ArrayBuffer; inter: ArrayBuffer }> | null = null;
 let wasmReady: Promise<void> | null = null;
+let layoutReady: Promise<typeof import("satori").default> | null = null;
+
+/** The normal build of satori compiles its own layout program; on Cloudflare it has to be given the ready one. */
+function layoutEngine() {
+  const layout = hostWasm().layout;
+  layoutReady ??= (
+    layout
+      ? import("satori/standalone").then(async (m) => {
+          await m.init(layout);
+          return m.default;
+        })
+      : import("satori").then((m) => m.default)
+  ).catch((e: unknown) => {
+    layoutReady = null;
+    throw e;
+  });
+  return layoutReady;
+}
 
 async function load(origin: string) {
   if (!wasmReady) {
     // Bytes, not a streamed Response: some hosts serve .wasm without the application/wasm type. A failed fetch
     // can be retried; initWasm runs once per instance, and "Already initialized" after a retry counts as ready.
-    wasmReady = fetch(`${origin}/og-assets/resvg.wasm`)
-      .then((r) => {
-        if (!r.ok) throw new Error(`resvg.wasm ${r.status}`);
-        return r.arrayBuffer();
-      })
-      .then((bytes) =>
-        initWasm(bytes).catch((e: unknown) => {
+    // Cloudflare refuses to compile WebAssembly while running, so there the host hands over the ready module.
+    const ready = hostWasm().resvg;
+    const source: Promise<ArrayBuffer | WebAssembly.Module> = ready
+      ? Promise.resolve(ready)
+      : fetch(`${origin}/og-assets/resvg.wasm`).then((r) => {
+          if (!r.ok) throw new Error(`resvg.wasm ${r.status}`);
+          return r.arrayBuffer();
+        });
+    wasmReady = source
+      .then((wasm) =>
+        initWasm(wasm).catch((e: unknown) => {
           if (e instanceof Error && /already initiali[sz]ed/i.test(e.message)) return;
           throw e;
         }),
@@ -178,6 +200,7 @@ async function load(origin: string) {
 /** PNG bytes of the invite card. `origin` is the site the assets are fetched from. */
 export async function renderLeagueCard(f: LeagueCardFacts, origin: string): Promise<Uint8Array> {
   const fonts = await load(origin);
+  const satori = await layoutEngine();
   const svg = await satori(tree(f) as unknown as Parameters<typeof satori>[0], {
     width: OG_WIDTH,
     height: OG_HEIGHT,
