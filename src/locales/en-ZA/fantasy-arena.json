@@ -61,7 +61,20 @@
     "GK": "Keeper",
     "DEF": "Defender",
     "MID": "Midfielder",
-    "FWD": "Forward"
+    "FWD": "Forward",
+    "PR": "Prop",
+    "HK": "Hooker",
+    "LK": "Lock",
+    "FL": "Flanker",
+    "N8": "Eighthman",
+    "SH": "Scrumhalf",
+    "FH": "Flyhalf",
+    "CE": "Centre",
+    "WG": "Wing",
+    "FB": "Fullback",
+    "GD": "Guard",
+    "FW": "Forward",
+    "CT": "Centre"
   },
   "when": {
     "today": "today at {{time}}",
@@ -89,6 +102,8 @@
     "arena_paused": "New rounds are paused for now. Your squad is safe.",
     "report_closed": "You can report a finished round you played in, once, for seven days.",
     "report_length": "Please write between 5 and 500 characters.",
+    "squad_rugby": "A rugby five needs two forwards, two backs and one of either.",
+    "squad_basketball": "A basketball five needs two guards, two forwards and a centre.",
     "arena_pilot_closed": "This part of the Arena is not open right now.",
     "story_not_open": "That episode is not open yet.",
     "story_not_found": "We could not find that episode.",
@@ -116,13 +131,21 @@
     "keeper": "You need one keeper.",
     "club": "No more than two players from one club.",
     "budget": "You are over budget. Swap somebody out.",
-    "captain": "Tap a player to make them captain."
+    "captain": "Tap a player to make them captain.",
+    "rugby": "Pick two forwards, two backs and one of either.",
+    "basketball": "Pick two guards, two forwards and a centre."
   },
   "cannot": {
     "size": "Your outfield is full",
     "keeper": "You have a keeper",
     "club": "Two from this club already",
-    "budget": "Not enough budget"
+    "budget": "Not enough budget",
+    "full": "Your five is full",
+    "rugby_forward": "Three forwards already",
+    "rugby_back": "Three backs already",
+    "basketball_guard": "Two guards already",
+    "basketball_forward": "Two forwards already",
+    "basketball_centre": "You have a centre"
   },
   "home": {
     "start": "Build your five",
@@ -146,9 +169,6 @@
     "title": "My five",
     "for": "Round {{number}} locks {{when}}",
     "left": "budget left",
-    "outfield": "Outfield",
-    "addKeeper": "Add a keeper",
-    "addOutfield": "Add an outfield player",
     "makeCaptain": "Make {{player}} captain",
     "remove": "Remove {{player}}",
     "add": "Add {{player}}",
@@ -204,7 +224,21 @@
     "yellow": "Yellow card for {{player}}",
     "red": "Red card for {{player}}",
     "off": "{{player}} comes off",
-    "clean_sheet": "{{player}} keeps a clean sheet"
+    "clean_sheet": "{{player}} keeps a clean sheet",
+    "try": "Try by {{player}}",
+    "won_back": "{{player}} wins the ball back",
+    "penalty": "Penalty kicked by {{player}}",
+    "drop_goal": "Drop goal by {{player}}",
+    "conversion": "Conversion by {{player}}",
+    "tackle": "Tackle by {{player}}",
+    "metres": "Ten metres carried by {{player}}",
+    "two": "Basket by {{player}}",
+    "three": "Three-pointer by {{player}}",
+    "free_throw": "Free throw by {{player}}",
+    "steal": "Steal by {{player}}",
+    "block": "Shot blocked by {{player}}",
+    "rebound": "Rebound for {{player}}",
+    "lost": "{{player}} loses the ball"
   },
   "sprint": {
     "title": "The Arena Sprints",
@@ -228,7 +262,8 @@
     "points": "Points",
     "emptyTitle": "No rounds played yet",
     "emptyBody": "The table fills up after the first round. Save your five to be in it.",
-    "note": "Only full rounds count here. Sprints and the cup do not."
+    "note": "Only full rounds count here. Sprints and the cup do not.",
+    "noteSport": "Only daily rounds count here. Sprints do not. Every sport has its own table."
   },
   "how": {
     "title": "How to play",
@@ -381,17 +416,17 @@
     },
     "how": {
       "debut": "Play your first round.",
-      "squad_goals": "All five players score 2 or more in one round.",
-      "centurion": "Score 100 points in daily rounds.",
-      "ton_up": "Score 100 points in one week of daily rounds.",
-      "half_century": "Score 500 points in daily rounds.",
-      "grand_master": "Score 1,000 points in daily rounds.",
+      "squad_goals": "All five players score 2 or more in one football round.",
+      "centurion": "Score 100 points in daily football rounds.",
+      "ton_up": "Score 100 points in one week of daily football rounds.",
+      "half_century": "Score 500 points in daily football rounds.",
+      "grand_master": "Score 1,000 points in daily football rounds.",
       "streak_master": "Beat the average squad three rounds in a row.",
       "tactician": "Finish in the top 10% of a round with ten or more members.",
-      "captains_call": "Your captain brings in 20 points or more.",
+      "captains_call": "Your football captain brings in 20 points or more.",
       "survivor": "Reach the final of the Kasi Knockout Cup.",
       "arena_legend": "Finish a season top of the table, with four or more members in it.",
-      "triple_threat": "Play all three sports."
+      "triple_threat": "Play a round in all three sports."
     }
   },
   "paused": {
@@ -415,6 +450,117 @@
       "open": "We're checking your report",
       "corrected": "You were right: it's corrected",
       "stands": "Checked: the result stands"
+    }
+  },
+  "slot": {
+    "keeper": "Keeper",
+    "outfield": "Outfield",
+    "forward": "Forward",
+    "back": "Back",
+    "any": "Either",
+    "guard": "Guard",
+    "centre": "Centre"
+  },
+  "addSlot": {
+    "keeper": "Add a keeper",
+    "outfield": "Add an outfield player",
+    "forward": "Add a forward",
+    "back": "Add a back",
+    "any": "Add a forward or a back",
+    "guard": "Add a guard",
+    "centre": "Add a centre"
+  },
+  "filter": {
+    "forward": "Forwards",
+    "back": "Backs",
+    "guard": "Guards",
+    "centre": "Centres"
+  },
+  "clock": {
+    "rugby_one": "{{count}} minute played",
+    "rugby_other": "{{count}} minutes played",
+    "quarter": {
+      "1": "First quarter, {{left}} left",
+      "2": "Second quarter, {{left}} left",
+      "3": "Third quarter, {{left}} left",
+      "4": "Fourth quarter, {{left}} left"
+    },
+    "short": "Q{{quarter}}"
+  },
+  "sports": {
+    "label": "Sport",
+    "name": {
+      "soccer": "Football",
+      "rugby": "Rugby",
+      "basketball": "Basketball"
+    },
+    "shape": {
+      "rugby": "Two forwards, two backs and one of either. At most two from a club.",
+      "basketball": "Two guards, two forwards and a centre. At most two from a club."
+    },
+    "nextRound": "Your next round",
+    "soon": "Coming soon",
+    "seeFive": "See my five",
+    "sprint": "Arena Sprint",
+    "sprintTimes": {
+      "rugby": "Half past every hour from 07:30 to 21:30",
+      "basketball": "A quarter past every hour from 07:15 to 21:15"
+    },
+    "join": "Join",
+    "joined": "You are in",
+    "table": "Season table",
+    "rank": "You are {{rank}} of {{count}} this season.",
+    "notRanked": "You are not in the table yet.",
+    "firstSeason": {
+      "rugby": "The first rugby season starts {{when}}.",
+      "basketball": "The first basketball season starts {{when}}."
+    },
+    "ownTable": "Every sport has its own table.",
+    "triple": "Play a round in all three sports to earn this badge.",
+    "length": {
+      "rugby": "A round is 80 minutes, played out in 15.",
+      "basketball": "A round is four quarters of ten minutes, played out in 15. Basketball totals show one decimal."
+    },
+    "score": {
+      "rugby": {
+        "try": "Try",
+        "assist": "Setting up a try",
+        "won_back": "Ball won back",
+        "penalty": "Penalty kick",
+        "drop_goal": "Drop goal",
+        "conversion": "Conversion",
+        "tackle": "Tackle",
+        "metres": "Every 10 metres carried",
+        "yellow": "Yellow card",
+        "red": "Red card"
+      },
+      "basketball": {
+        "point": "Each point scored",
+        "three_extra": "Three-pointer, extra",
+        "steal": "Steal",
+        "block": "Blocked shot",
+        "assist": "Assist",
+        "rebound": "Rebound",
+        "lost": "Losing the ball"
+      }
+    },
+    "how": {
+      "rugby": {
+        "squad": "Two forwards, two backs and one of either, within a budget of {{budget}}. No more than {{club}} from one club.",
+        "captain": "Your captain's points count double, good or bad.",
+        "lock": "There is a rugby round every day at 18:00. Change your five as often as you like until then. After that it plays every round until you change it.",
+        "watch": "All six rugby clubs play. A match takes 15 minutes and points land as things happen.",
+        "table": "A season is ten rounds. Your rugby points add up in the rugby table only.",
+        "sprint": "At half past every hour, from 07:30 to 21:30, there is a quick round you can join. Arena squads, run by the game, fill the places."
+      },
+      "basketball": {
+        "squad": "Two guards, two forwards and a centre, within a budget of {{budget}}. No more than {{club}} from one club.",
+        "captain": "Your captain's points count double, good or bad.",
+        "lock": "There is a basketball round every day at 21:00. Change your five as often as you like until then. After that it plays every round until you change it.",
+        "watch": "All six basketball clubs play. A match takes 15 minutes and points land as things happen.",
+        "table": "A season is ten rounds. Your basketball points add up in the basketball table only.",
+        "sprint": "At a quarter past every hour, from 07:15 to 21:15, there is a quick round you can join. Arena squads, run by the game, fill the places."
+      }
     }
   },
   "credits_one": "{{count}} credit",
