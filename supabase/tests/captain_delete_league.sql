@@ -65,7 +65,7 @@ end $$;
 
 -- 2. The delete closes the league for everyone, cancels invitations and tells current members once.
 do $$
-declare v_l uuid := pg_temp.make_league(1); v_code text; v text; v_n int; v_id uuid; v_used int;
+declare v_l uuid := pg_temp.make_league(1); v_code text; v text; v_n int; v_used int; v_capt int;
 begin
   select invite_code into v_code from leagues where id = v_l;
   insert into league_members (league_id, user_id) select v_l, id from t_u where n = 2;
@@ -76,6 +76,7 @@ begin
   perform pg_temp.act_as(2);
   if not public.is_league_member(v_l) then raise exception 'ASSERT FAILED: a member is not a member'; end if;
   v_used := private.league_slots_used((select id from t_u where n = 2));
+  v_capt := private.leagues_captained((select id from t_u where n = 1));
 
   v := pg_temp.try_delete(1, v_l);
   if v <> '1' then raise exception 'ASSERT FAILED: told % members, not 1', v; end if;
@@ -96,6 +97,8 @@ begin
   if exists (select 1 from league_preview(v_code)) then raise exception 'ASSERT FAILED: the invite still opens'; end if;
   if private.league_slots_used((select id from t_u where n = 2)) <> v_used - 1 then
     raise exception 'ASSERT FAILED: the league still takes a place'; end if;
+  if private.leagues_captained((select id from t_u where n = 1)) <> v_capt - 1 then
+    raise exception 'ASSERT FAILED: the captain still has it in their count'; end if;
 
   -- What the member and the captain can still read or do.
   for i in 1..2 loop
@@ -127,6 +130,18 @@ begin
   perform pg_temp.act_as(2);
   if not public.is_league_member(v_l) or not exists (select 1 from league_preview(v_code)) then
     raise exception 'ASSERT FAILED: restore did not bring the league back'; end if;
+end $$;
+
+-- 3b. A member who uses Puntr in Afrikaans is told in Afrikaans.
+do $$
+declare v_l uuid := pg_temp.make_league(1);
+begin
+  update profiles set language = 'af' where id = (select id from t_u where n = 3);
+  insert into league_members (league_id, user_id) select v_l, id from t_u where n = 3;
+  perform pg_temp.try_delete(1, v_l);
+  if not exists (select 1 from notifications where title = 'Friday Five is geskrap'
+                 and recipient_id = (select id from t_u where n = 3)) then
+    raise exception 'ASSERT FAILED: no Afrikaans notification'; end if;
 end $$;
 
 -- 4. Archiving by an admin keeps working as before: members can still be checked, and the captain can't delete it.

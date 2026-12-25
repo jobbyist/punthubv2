@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import { trackEvent } from "@/lib/analytics";
 import {
   deleteLeague,
+  fetchLeague,
   leagueErrorKey,
   leagueSizeBucket,
   showsMemberCount,
@@ -38,7 +39,9 @@ export function DeleteLeague({ league }: { league: LeagueSummary }) {
   const [open, setOpen] = useState(false);
   const [typed, setTyped] = useState("");
   const [busy, setBusy] = useState(false);
-  const shared = showsMemberCount(league.members);
+  // Read again when the sheet opens: someone may have joined since the page loaded.
+  const [members, setMembers] = useState(league.members);
+  const shared = showsMemberCount(members);
   const ready = !shared || namesMatch(typed, league.name);
 
   async function remove() {
@@ -46,7 +49,7 @@ export function DeleteLeague({ league }: { league: LeagueSummary }) {
     setBusy(true);
     try {
       await deleteLeague(league.id);
-      trackEvent("league_deleted", { bucket: leagueSizeBucket(league.members) });
+      trackEvent("league_deleted", { bucket: leagueSizeBucket(members) });
       toast.success(t("remove.done", { name: league.name }));
       void navigate({ to: "/leagues", replace: true });
     } catch (err) {
@@ -57,7 +60,7 @@ export function DeleteLeague({ league }: { league: LeagueSummary }) {
 
   const facts = shared
     ? [
-        { icon: BellRing, text: t("remove.others", { count: league.members - 1 }) },
+        { icon: BellRing, text: t("remove.others", { count: members - 1 }) },
         { icon: CircleCheck, text: t("remove.keep") },
         { icon: Gift, text: t("remove.bonus") },
       ]
@@ -77,7 +80,11 @@ export function DeleteLeague({ league }: { league: LeagueSummary }) {
         className="mt-3 text-destructive hover:text-destructive"
         onClick={() => {
           setTyped("");
+          setMembers(league.members);
           setOpen(true);
+          fetchLeague(league.id)
+            .then((l) => l && setMembers(l.members))
+            .catch((e: unknown) => console.warn("league size unavailable", e));
         }}
       >
         <Trash2 className="size-4" aria-hidden /> {t("remove.open")}
