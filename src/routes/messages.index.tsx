@@ -41,6 +41,8 @@ function MessagesPage() {
   const [platform, setPlatform] = useState<DmPlatformStatus | null>(null);
   /** Null until known. False = both switches are off, so the page starts with them. */
   const [optedIn, setOptedIn] = useState<boolean | null>(null);
+  /** Stays on screen for the whole first visit, so switching one on does not take the other away. */
+  const [showSwitches, setShowSwitches] = useState(false);
   const userId = user?.id;
 
   useEffect(() => {
@@ -49,7 +51,11 @@ function MessagesPage() {
   useEffect(() => {
     if (!userId) return;
     fetchDmSettings(userId)
-      .then((s) => setOptedIn(s.allow_league || s.allow_pro_tipster))
+      .then((s) => {
+        const on = s.allow_league || s.allow_pro_tipster;
+        setOptedIn(on);
+        setShowSwitches(!on);
+      })
       .catch(() => setOptedIn(true));
   }, [userId]);
 
@@ -86,7 +92,7 @@ function MessagesPage() {
         </p>
       ) : (
         <div className="grid grid-cols-1 gap-4">
-          {!optedIn && (
+          {showSwitches && (
             <section className="puntr-rise rounded-[1.375rem] bg-card p-5">
               <h2 className="text-xl">{t("optIn.title")}</h2>
               <p className="mt-1 text-base text-muted-foreground">{t("optIn.body")}</p>
