@@ -376,6 +376,12 @@
       "feedback": {
         "title": "My feedback and requests",
         "body": "Follow up on what you've told us"
+      },
+      "messages": {
+        "title": "Messages",
+        "body": "Private chats with league mates and tipsters",
+        "unread_one": "{{count}} unread chat",
+        "unread_other": "{{count}} unread chats"
       }
     },
     "free": "Free",

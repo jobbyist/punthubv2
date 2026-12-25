@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { HeartHandshake, Medal, Swords } from "lucide-react";
+import { HeartHandshake, Medal, MessageCircle, Swords } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -50,6 +50,10 @@ export const DuelsLogo = (p: { onInk?: boolean; className?: string }) => (
 );
 export const TipsterSupportLogo = (p: { onInk?: boolean; className?: string }) => (
   <FeatureLogo Icon={HeartHandshake} lead="Tipster " accent="Support" {...p} />
+);
+
+export const MessagesLogo = (p: { onInk?: boolean; className?: string }) => (
+  <FeatureLogo Icon={MessageCircle} lead="Puntr " accent="Messages" {...p} />
 );
 
 /** A torn-off slip gaining a line: the Betslip Builder. */

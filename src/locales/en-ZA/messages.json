@@ -1,0 +1,134 @@
+{
+  "meta": {
+    "title": "Messages | Puntr",
+    "description": "Private messages with members you share a Mini-League or Tipster Support with. Off until you switch it on."
+  },
+  "hero": {
+    "title": "Messages",
+    "lead": "Private chats with your Mini-League mates, and between Puntr Pro members and tipsters. You choose who can message you.",
+    "example": "Example chat",
+    "chat": {
+      "one": "Two points behind you now",
+      "two": "Saturday decides it",
+      "three": "Bring it on"
+    }
+  },
+  "settingsLink": "Message settings",
+  "signIn": "Sign in to read your messages.",
+  "off": {
+    "title": "Messages are not open yet",
+    "body": "We are getting direct messages ready. You will see them here once they are switched on."
+  },
+  "optIn": {
+    "title": "Who can message you?",
+    "body": "Nobody can message you until you switch this on. Choose who can.",
+    "cta": "Open message settings"
+  },
+  "list": {
+    "title": "Chats",
+    "empty": "No chats yet. To start one, open the profile of someone in your Mini-League, or a tipster's, and tap Message.",
+    "you": "You",
+    "unread": "New",
+    "muted": "Muted",
+    "loading": "Loading your conversations",
+    "emptyCta": "Go to my Mini-Leagues",
+    "retry": "Try again"
+  },
+  "thread": {
+    "back": "All messages",
+    "loading": "Loading messages",
+    "empty": "Say hello. Keep it friendly and about the football.",
+    "placeholder": "Write a message",
+    "send": "Send",
+    "sending": "Sending",
+    "charsLeft": "{{count}} characters left",
+    "rules": "No links, contact details or betting offers. Messages are deleted after {{days}} days.",
+    "mute": "Mute alerts",
+    "unmute": "Turn alerts back on",
+    "hide": "Remove from my list",
+    "block": "Block {{username}}",
+    "menu": "Conversation options",
+    "delete": "Delete my message",
+    "report": "Report this message",
+    "muted": "Alerts for this conversation are muted.",
+    "unmuted": "Alerts are back on.",
+    "hidden": "Conversation removed from your list.",
+    "blocked": "{{username}} is blocked. They can no longer message you.",
+    "messageDeleted": "Message deleted.",
+    "notFound": "We could not find that conversation.",
+    "blockConfirmTitle": "Block {{username}}?",
+    "blockConfirmBody": "They can't message you and this chat disappears from your list. We don't tell them. You can unblock them in Account, Privacy and data.",
+    "cancel": "Cancel",
+    "confirmBlock": "Block",
+    "readOnly": {
+      "disabled": "Messages are switched off at the moment.",
+      "not_allowed": "Your account cannot send messages right now.",
+      "my_setting_off": "Messages are switched off in your settings. Switch them on to reply.",
+      "unavailable": "You can no longer message this member. You can still read what was sent."
+    },
+    "today": "Today",
+    "optionsMine": "Your message",
+    "optionsTheirs": "Their message",
+    "with": "Chat with {{username}}"
+  },
+  "report": {
+    "title": "Report this message",
+    "lead": "We keep a copy of the reported message so the team can look at it. The other member is not told who reported.",
+    "reason": "What is wrong?",
+    "note": "Anything else we should know? (optional)",
+    "submit": "Send report",
+    "sent": "Thank you. The team will look at it.",
+    "reasons": {
+      "abuse": "Abuse or threats",
+      "spam": "Spam",
+      "promotion": "Betting offers or promotion",
+      "personal_info": "Asking for personal details",
+      "other": "Something else"
+    }
+  },
+  "profile": {
+    "message": "Message",
+    "open": "Open conversation",
+    "turnOn": "Turn on messages",
+    "sheetTitle": "Message {{username}}",
+    "sheetLead": "Your first message opens the conversation. {{username}} gets a notification inside Puntr only, never an email or SMS.",
+    "sent": "Message sent."
+  },
+  "settings": {
+    "title": "Direct messages",
+    "body": "Off until you switch it on. You can only message each other when both of you have it on. You can block anyone, and we never tell them.",
+    "proTipster": "Pro members and tipsters",
+    "proTipsterNote": "Puntr Pro members and members with Tipster Support can message each other.",
+    "league": "Members of my Mini-Leagues",
+    "leagueNote": "Anyone in a league with you, private or public.",
+    "saved": "Your message settings are saved.",
+    "error": "We could not save that. Please try again.",
+    "notAllowed": "Your account cannot switch messages on right now.",
+    "off": "Direct messages are not open yet. You can choose your settings once they are.",
+    "privacy": "We never send message text to any AI service. Messages are deleted after {{days}} days, and when you delete your account the messages you sent go too.",
+    "blockedTitle": "Blocked members",
+    "blockedEmpty": "You have not blocked anyone.",
+    "unblock": "Unblock",
+    "unblocked": "{{username}} is unblocked."
+  },
+  "error": {
+    "dm_not_signed_in": "Please sign in again.",
+    "dm_disabled": "Messages are not open yet.",
+    "dm_empty": "Write a message first.",
+    "dm_too_long": "That message is too long. Keep it under 1000 characters.",
+    "dm_not_allowed": "Your account cannot send messages right now.",
+    "dm_unavailable": "You cannot message this member.",
+    "dm_my_setting_off": "Switch messages on in your privacy settings first.",
+    "dm_limit_hour": "You have sent a lot of messages this hour. Please try again later.",
+    "dm_limit_thread": "You have sent a lot of messages in this conversation. Please slow down.",
+    "dm_limit_new_threads": "You have started a lot of new conversations today. Please try again tomorrow.",
+    "dm_duplicate": "You already sent that message a few times. Please say something different.",
+    "dm_blocked_links": "Messages cannot contain links.",
+    "dm_blocked_contact": "Messages cannot contain email addresses or phone numbers.",
+    "dm_blocked_partner": "Messages cannot mention betting companies.",
+    "dm_blocked_promo": "Messages cannot contain betting offers or promotions.",
+    "dm_not_found": "We could not find that message.",
+    "generic": "Something went wrong. Please try again."
+  },
+  "signInCta": "Sign in or join free"
+}

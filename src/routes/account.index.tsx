@@ -37,6 +37,7 @@ import {
   type CallMark,
 } from "@/lib/account-sections";
 import { analytics } from "@/lib/analytics";
+import { fetchDmEnabled, fetchUnreadCount } from "@/lib/direct-messages";
 import { formatDate, points } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
 import { getMemberSignals } from "@/lib/member-signals.functions";
@@ -101,6 +102,11 @@ function Home({ profile }: { profile: Profile }) {
           wallet && signals ? { credits: wallet.credits, pro: signals.pro } : null,
         )
         .catch(() => null),
+    [profile.id],
+  );
+  // Unread conversations, or null while Messages is switched off for the platform (the row stays hidden).
+  const unread = useAsync(
+    async () => ((await fetchDmEnabled()) ? await fetchUnreadCount() : null),
     [profile.id],
   );
   const since = new Date(user?.created_at ?? Date.now()).toLocaleDateString(i18n.language, {
@@ -189,6 +195,15 @@ function Home({ profile }: { profile: Profile }) {
             {t("me.settings")}
           </h2>
           <ul className="mt-1 divide-y divide-border">
+            {typeof unread.data === "number" &&
+              row(
+                "messages",
+                t("me.links.messages.title"),
+                unread.data > 0
+                  ? t("me.links.messages.unread", { count: unread.data })
+                  : t("me.links.messages.body"),
+                { to: "/messages" },
+              )}
             {ACCOUNT_SECTIONS.map((k) =>
               row(
                 k,

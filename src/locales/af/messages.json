@@ -1,0 +1,134 @@
+{
+  "meta": {
+    "title": "Boodskappe | Puntr",
+    "description": "Private boodskappe met lede saam met wie jy 'n Mini-Liga of Tipster Support deel. Af totdat jy dit aanskakel."
+  },
+  "hero": {
+    "title": "Boodskappe",
+    "lead": "Private gesprekke met jou Mini-Liga-maats, en tussen Puntr Pro-lede en tipsters. Jy kies wie jou kan boodskap.",
+    "example": "Voorbeeldgesprek",
+    "chat": {
+      "one": "Nou net twee punte agter jou",
+      "two": "Saterdag beslis dit",
+      "three": "Kom maar op"
+    }
+  },
+  "settingsLink": "Boodskapinstellings",
+  "signIn": "Meld aan om jou boodskappe te lees.",
+  "off": {
+    "title": "Boodskappe is nog nie oop nie",
+    "body": "Ons maak direkte boodskappe gereed. Jy sal dit hier sien sodra dit aangeskakel is."
+  },
+  "optIn": {
+    "title": "Wie kan jou boodskap?",
+    "body": "Niemand kan jou boodskap voordat jy dit aanskakel nie. Kies wie kan.",
+    "cta": "Maak boodskapinstellings oop"
+  },
+  "list": {
+    "title": "Gesprekke",
+    "empty": "Nog geen gesprekke nie. Om een te begin, maak die profiel van iemand in jou Mini-Liga, of van 'n tipster, oop en tik Boodskap.",
+    "you": "Jy",
+    "unread": "Nuut",
+    "muted": "Stilgemaak",
+    "loading": "Laai jou gesprekke",
+    "emptyCta": "Gaan na my Mini-Ligas",
+    "retry": "Probeer weer"
+  },
+  "thread": {
+    "back": "Alle boodskappe",
+    "loading": "Laai boodskappe",
+    "empty": "Sê hallo. Hou dit vriendelik en oor die sokker.",
+    "placeholder": "Skryf 'n boodskap",
+    "send": "Stuur",
+    "sending": "Stuur tans",
+    "charsLeft": "{{count}} karakters oor",
+    "rules": "Geen skakels, kontakbesonderhede of weddenskapaanbiedinge nie. Boodskappe word na {{days}} dae uitgevee.",
+    "mute": "Maak kennisgewings stil",
+    "unmute": "Skakel kennisgewings weer aan",
+    "hide": "Verwyder van my lys",
+    "block": "Blokkeer {{username}}",
+    "menu": "Gespreksopsies",
+    "delete": "Vee my boodskap uit",
+    "report": "Rapporteer hierdie boodskap",
+    "muted": "Kennisgewings vir hierdie gesprek is stilgemaak.",
+    "unmuted": "Kennisgewings is weer aan.",
+    "hidden": "Gesprek van jou lys verwyder.",
+    "blocked": "{{username}} is geblokkeer. Hulle kan jou nie meer boodskap nie.",
+    "messageDeleted": "Boodskap uitgevee.",
+    "notFound": "Ons kon nie daardie gesprek vind nie.",
+    "blockConfirmTitle": "Blokkeer {{username}}?",
+    "blockConfirmBody": "Hulle kan jou nie boodskap nie en hierdie gesprek verdwyn van jou lys. Ons sê hulle nie. Jy kan hulle deblokkeer in Rekening, Privaatheid en data.",
+    "cancel": "Kanselleer",
+    "confirmBlock": "Blokkeer",
+    "readOnly": {
+      "disabled": "Boodskappe is tans afgeskakel.",
+      "not_allowed": "Jou rekening kan nou nie boodskappe stuur nie.",
+      "my_setting_off": "Boodskappe is in jou instellings afgeskakel. Skakel dit aan om te antwoord.",
+      "unavailable": "Jy kan nie hierdie lid meer boodskap nie. Jy kan steeds lees wat gestuur is."
+    },
+    "today": "Vandag",
+    "optionsMine": "Jou boodskap",
+    "optionsTheirs": "Hul boodskap",
+    "with": "Gesprek met {{username}}"
+  },
+  "report": {
+    "title": "Rapporteer hierdie boodskap",
+    "lead": "Ons hou 'n kopie van die gerapporteerde boodskap sodat die span daarna kan kyk. Die ander lid word nie vertel wie gerapporteer het nie.",
+    "reason": "Wat is verkeerd?",
+    "note": "Is daar nog iets wat ons moet weet? (opsioneel)",
+    "submit": "Stuur verslag",
+    "sent": "Dankie. Die span sal daarna kyk.",
+    "reasons": {
+      "abuse": "Misbruik of dreigemente",
+      "spam": "Strooipos",
+      "promotion": "Weddenskapaanbiedinge of promosie",
+      "personal_info": "Vra vir persoonlike besonderhede",
+      "other": "Iets anders"
+    }
+  },
+  "profile": {
+    "message": "Boodskap",
+    "open": "Maak gesprek oop",
+    "turnOn": "Skakel boodskappe aan",
+    "sheetTitle": "Boodskap {{username}}",
+    "sheetLead": "Jou eerste boodskap maak die gesprek oop. {{username}} kry slegs 'n kennisgewing binne Puntr, nooit 'n e-pos of SMS nie.",
+    "sent": "Boodskap gestuur."
+  },
+  "settings": {
+    "title": "Direkte boodskappe",
+    "body": "Af totdat jy dit aanskakel. Julle kan mekaar net boodskap wanneer albei dit aan het. Jy kan enigiemand blokkeer, en ons sê hulle nooit nie.",
+    "proTipster": "Pro-lede en tipsters",
+    "proTipsterNote": "Puntr Pro-lede en lede met Tipster Support kan mekaar boodskap.",
+    "league": "Lede van my Mini-Ligas",
+    "leagueNote": "Enigiemand in 'n liga saam met jou, privaat of openbaar.",
+    "saved": "Jou boodskapinstellings is gestoor.",
+    "error": "Ons kon dit nie stoor nie. Probeer asseblief weer.",
+    "notAllowed": "Jou rekening kan nou nie boodskappe aanskakel nie.",
+    "off": "Direkte boodskappe is nog nie oop nie. Jy kan jou instellings kies sodra dit is.",
+    "privacy": "Ons stuur nooit boodskapteks na enige KI-diens nie. Boodskappe word na {{days}} dae uitgevee, en wanneer jy jou rekening skrap, gaan die boodskappe wat jy gestuur het ook weg.",
+    "blockedTitle": "Geblokkeerde lede",
+    "blockedEmpty": "Jy het niemand geblokkeer nie.",
+    "unblock": "Deblokkeer",
+    "unblocked": "{{username}} is gedeblokkeer."
+  },
+  "error": {
+    "dm_not_signed_in": "Meld asseblief weer aan.",
+    "dm_disabled": "Boodskappe is nog nie oop nie.",
+    "dm_empty": "Skryf eers 'n boodskap.",
+    "dm_too_long": "Daardie boodskap is te lank. Hou dit onder 1000 karakters.",
+    "dm_not_allowed": "Jou rekening kan nou nie boodskappe stuur nie.",
+    "dm_unavailable": "Jy kan nie hierdie lid boodskap nie.",
+    "dm_my_setting_off": "Skakel eers boodskappe in jou privaatheidinstellings aan.",
+    "dm_limit_hour": "Jy het hierdie uur baie boodskappe gestuur. Probeer asseblief later weer.",
+    "dm_limit_thread": "Jy het baie boodskappe in hierdie gesprek gestuur. Stadiger asseblief.",
+    "dm_limit_new_threads": "Jy het vandag baie nuwe gesprekke begin. Probeer asseblief môre weer.",
+    "dm_duplicate": "Jy het daardie boodskap reeds 'n paar keer gestuur. Sê asseblief iets anders.",
+    "dm_blocked_links": "Boodskappe mag nie skakels bevat nie.",
+    "dm_blocked_contact": "Boodskappe mag nie e-posadresse of foonnommers bevat nie.",
+    "dm_blocked_partner": "Boodskappe mag nie wedmaatskappye noem nie.",
+    "dm_blocked_promo": "Boodskappe mag nie weddenskapaanbiedinge of promosies bevat nie.",
+    "dm_not_found": "Ons kon nie daardie boodskap vind nie.",
+    "generic": "Iets het verkeerd gegaan. Probeer asseblief weer."
+  },
+  "signInCta": "Meld aan of sluit gratis aan"
+}

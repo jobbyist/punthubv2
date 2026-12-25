@@ -376,6 +376,12 @@
       "feedback": {
         "title": "My terugvoer en versoeke",
         "body": "Volg op wat jy ons vertel het"
+      },
+      "messages": {
+        "title": "Boodskappe",
+        "body": "Private gesprekke met ligamaats en tipsters",
+        "unread_one": "{{count}} ongeleesde gesprek",
+        "unread_other": "{{count}} ongeleesde gesprekke"
       }
     },
     "free": "Gratis",
