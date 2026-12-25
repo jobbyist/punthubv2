@@ -26,6 +26,7 @@ export const Route = createFileRoute("/fantasy-arena/play")({
 const TABS = [
   { key: "home", to: "/fantasy-arena/play" },
   { key: "story", to: "/fantasy-arena/play/story" },
+  { key: "faceoff", to: "/fantasy-arena/play/face-off" },
   { key: "squad", to: "/fantasy-arena/play/squad" },
   { key: "table", to: "/fantasy-arena/play/table" },
   { key: "leagues", to: "/fantasy-arena/play/leagues" },
@@ -53,10 +54,14 @@ function ArenaFrame() {
   if (access === "guest" || access === "closed") return <ArenaLanding />;
   // Story and Face-Off show only while they are on. "How to play" then moves to a link on the first tab.
   const tabList = TABS.filter(({ key }) =>
-    key === "story" ? pilot.story : key === "how" ? !pilot.story : true,
+    key === "story" || key === "faceoff"
+      ? pilot[key]
+      : key === "how"
+        ? !pilot.story && !pilot.faceoff
+        : true,
   );
   // An episode or a match fills the screen: no tabs to hit by accident.
-  const playing = /\/story\/run\//.test(pathname);
+  const playing = /\/(story\/run|face-off)\/./.test(pathname);
   return (
     <main className="stage arena min-h-[80vh]">
       <div className="mx-auto max-w-[1080px] space-y-5 px-4 pb-10 pt-5 sm:px-6 lg:pt-8">

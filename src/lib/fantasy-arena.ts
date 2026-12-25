@@ -182,6 +182,15 @@ export const ARENA_ERRORS = [
   "story_not_enough_points",
   "insufficient_credits",
   "fair_use_reached",
+  "faceoff_gone",
+  "faceoff_unavailable",
+  "faceoff_already_open",
+  "faceoff_open_limit",
+  "faceoff_self",
+  "faceoff_bad_call",
+  "faceoff_too_late",
+  "faceoff_talk_closed",
+  "faceoff_talk_slow",
 ] as const;
 export function arenaErrorKey(error: unknown): string {
   const message = (error as { message?: string } | null)?.message ?? "";

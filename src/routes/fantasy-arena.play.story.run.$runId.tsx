@@ -3,8 +3,14 @@ import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-import { ArenaFailed, ArenaLoading, quietButton } from "@/components/fantasy-arena/arena-parts";
+import {
+  ArenaFailed,
+  ArenaLoading,
+  bigButton,
+  quietButton,
+} from "@/components/fantasy-arena/arena-parts";
 import { StoryPlayer, type StoryAward } from "@/components/fantasy-arena/story/story-player";
+import { usePilotAccess } from "@/lib/arena-story/data";
 import type { Choices, StoryRun } from "@/lib/arena-story/engine";
 import { getStoryMedia } from "@/lib/arena-story/story.functions";
 import { arenaRpc } from "@/lib/fantasy-access";
@@ -19,6 +25,7 @@ function RunPage() {
   const { t } = useTranslation("fantasy-arena");
   const { runId } = Route.useParams();
   const navigate = useNavigate();
+  const pilot = usePilotAccess();
   const { data, failed, reload } = useArena(async () => {
     const [run, urls] = await Promise.all([
       arenaRpc<StoryRun>("fantasy_story_run", { p_run: runId }),
@@ -67,9 +74,14 @@ function RunPage() {
       onClose={() => void navigate({ to: "/fantasy-arena/play/story" })}
       endActions={({ us, them }) => (
         <>
+          {pilot.faceoff && (
+            <Link to="/fantasy-arena/play/face-off" className={cn(bigButton, "!w-full")}>
+              {t("story.challenge")}
+            </Link>
+          )}
           <button
             type="button"
-            className={cn(quietButton, "min-h-[50px] w-full text-base")}
+            className={cn(bigButton, quietButton, "min-h-[50px] w-full text-base")}
             onClick={() => void share(us, them)}
           >
             {t("story.share")}

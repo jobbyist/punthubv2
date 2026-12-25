@@ -336,7 +336,7 @@ function ArenaHomePage() {
               </ul>
             </section>
           )}
-          {pilot.story && (
+          {(pilot.story || pilot.faceoff) && (
             <Link
               to="/fantasy-arena/play/how"
               className="flex min-h-14 items-center justify-between gap-3 rounded-[20px] bg-card px-5 font-semibold transition-colors hover:bg-muted"

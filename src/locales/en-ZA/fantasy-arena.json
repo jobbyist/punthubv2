@@ -49,7 +49,8 @@
     "leagues": "Leagues",
     "cup": "Cup",
     "badges": "Badges",
-    "story": "Story"
+    "story": "Story",
+    "faceoff": "Face-Off"
   },
   "captain": {
     "short": "C",
@@ -99,7 +100,16 @@
     "story_stat_full": "That stat is full.",
     "story_not_enough_points": "You need more Arena Points for that.",
     "insufficient_credits": "You do not have enough credits for that.",
-    "fair_use_reached": "You have used this month's Pro credits."
+    "fair_use_reached": "You have used this month's Pro credits.",
+    "faceoff_gone": "That Face-Off is no longer open.",
+    "faceoff_unavailable": "That member can't take a Face-Off right now.",
+    "faceoff_already_open": "You already have an open Face-Off with that member.",
+    "faceoff_open_limit": "You have three challenges waiting. Cancel one first, or wait for an answer.",
+    "faceoff_self": "You can't challenge yourself. Try a practice match.",
+    "faceoff_bad_call": "That did not work. Try again.",
+    "faceoff_too_late": "That moment has passed.",
+    "faceoff_talk_closed": "Tunnel Talk is closed for this match.",
+    "faceoff_talk_slow": "Give it a minute before the next line."
   },
   "problem": {
     "size": "Pick five players: one keeper and four outfield.",
@@ -533,6 +543,219 @@
         "name": "Nerve",
         "body": "Stays calm when the crowd turns"
       }
+    }
+  },
+  "faceoff": {
+    "title": "Face-Off",
+    "practice": "Practice",
+    "lead1": "Two coaches, six moments. You both choose in secret, then both calls show. No luck in it.",
+    "firstFree": "Your first three are free",
+    "left": "{{count}} left",
+    "entryIs_one": "A Face-Off costs {{count}} credit",
+    "entryIs_other": "A Face-Off costs {{count}} credits",
+    "entryFree": "Free, {{count}} left",
+    "yours": "Your Face-Offs",
+    "mates": "Your Mini-League mates",
+    "noMates": "Nobody in your Mini-Leagues can play yet. Challenge someone by username, or send a link.",
+    "byLink": "Anyone with your link",
+    "byLinkButton": "Invite by link",
+    "practise": "Practise free",
+    "practiseAgain": "Practise again",
+    "username": "Username",
+    "challenge": "Challenge",
+    "challengeName": "Challenge @{{name}}",
+    "inviteTitle": "Invite someone by link",
+    "challengeBody": "If nobody accepts within 24 hours, your entry comes back.",
+    "speed": "Speed",
+    "speeds": {
+      "slow": {
+        "title": "Take your time",
+        "body": "Up to 24 hours a call. We let you know when it is your turn."
+      },
+      "live": {
+        "title": "Live",
+        "body": "About 30 seconds a call. You both need to be here."
+      }
+    },
+    "yourEntry": "Your entry",
+    "send": "Send the challenge",
+    "makeLink": "Make my link",
+    "fairEntry": "An entry pays for playing the match. It is not a stake, and the winner gets no credits, points or money.",
+    "nothingToWin": "Both sides are always equal. Nothing you earn or buy changes a Face-Off, and there is nothing to win or lose.",
+    "challengesOn": "Members can challenge you.",
+    "challengesOff": "Nobody can challenge you.",
+    "allow": "Allow challenges",
+    "stop": "Stop challenges",
+    "notPlayed": "Not played yet",
+    "lead": "You lead {{won}} to {{lost}}",
+    "trail": "You are behind, {{won}} to {{lost}}",
+    "level": "Level at {{won}} each",
+    "turn": {
+      "answer": "Challenged you",
+      "sent": "Waiting for an answer",
+      "call": "Your call",
+      "wait": "Waiting for their call"
+    },
+    "over": {
+      "win": "You won",
+      "defeat": "You lost",
+      "draw": "A draw",
+      "declined": "Not accepted",
+      "cancelled": "Called off",
+      "expired": "Not accepted in time"
+    },
+    "momentAttack": "Moment {{n}} of 6, you attack",
+    "momentDefend": "Moment {{n}} of 6, you defend",
+    "askAttack": "Where does it go?",
+    "askDefend": "How do you stop them?",
+    "secret": "Pick one. They only see it once both of you have locked in.",
+    "call": {
+      "middle": "Through the middle",
+      "wide": "Out wide",
+      "keep": "Keep the ball",
+      "deep": "Sit deep",
+      "press": "Press high",
+      "show": "Show them wide"
+    },
+    "tip": {
+      "middle": "Quick and direct. A high press hates it.",
+      "wide": "Round the outside. Best against a deep defence.",
+      "keep": "Make them come to you. Best when they guard the wing.",
+      "deep": "Pack the middle. Stops a run straight at you.",
+      "press": "Hunt the ball. Catches a side that keeps it.",
+      "show": "Guard the wing. Stops the ball out wide."
+    },
+    "lock": "Lock it in",
+    "locked": "Locked in: {{call}}",
+    "waitLive": "Waiting for {{name}} to choose.",
+    "waitSlow": "{{name}} has up to 24 hours. We will let you know, so you can leave this page.",
+    "secondsLeft_one": "{{count}} second left",
+    "secondsLeft_other": "{{count}} seconds left",
+    "minutesLeft_one": "{{count}} minute left",
+    "minutesLeft_other": "{{count}} minutes left",
+    "hoursLeft_one": "{{count}} hour left",
+    "hoursLeft_other": "{{count}} hours left",
+    "warned": "You missed a call, so the game made one for you. Miss another and the match is lost.",
+    "autoCall": "The game called for you",
+    "theyChose": "{{name}} chose",
+    "seeResult": "See the result",
+    "outcome": {
+      "attack": {
+        "goal": "Goal!",
+        "half": "Half chance",
+        "stopped": "Stopped"
+      },
+      "defend": {
+        "goal": "They score",
+        "half": "Half chance",
+        "stopped": "You stop it"
+      }
+    },
+    "why": {
+      "attack": {
+        "middle": {
+          "deep": "Three bodies in the middle. Nowhere to go.",
+          "press": "They came to press and you ran straight past them.",
+          "show": "You found a gap, but it closed."
+        },
+        "wide": {
+          "deep": "They packed the middle, so you went round them.",
+          "press": "You got the cross in. Nobody met it.",
+          "show": "They stood exactly where you were going."
+        },
+        "keep": {
+          "deep": "You waited. So did they.",
+          "press": "They jumped on you before you could turn.",
+          "show": "They guarded the wing and left the door open."
+        }
+      },
+      "defend": {
+        "middle": {
+          "deep": "They ran straight into your wall.",
+          "press": "You went to press and they ran straight past you.",
+          "show": "They found a gap, but you closed it."
+        },
+        "wide": {
+          "deep": "You packed the middle, so they went round you.",
+          "press": "The cross came in. Nobody met it.",
+          "show": "You stood exactly where they were going."
+        },
+        "keep": {
+          "deep": "They waited. So did you.",
+          "press": "You jumped on them before they could turn.",
+          "show": "You guarded the wing and left the door open."
+        }
+      }
+    },
+    "attacking": "Attacking",
+    "defending": "Defending",
+    "callMade": "Call made",
+    "choosing": "Choosing",
+    "you": "You",
+    "practiceSide": "Practice squad",
+    "leave": "Leave the match. It is saved.",
+    "result": {
+      "win": "You beat {{name}}",
+      "defeat": "{{name}} beat you",
+      "draw": "You and {{name}} drew"
+    },
+    "halves": {
+      "win": "Level on goals. You had more half chances.",
+      "defeat": "Level on goals. They had more half chances."
+    },
+    "forfeit": {
+      "win": "They missed two calls, so the match is yours.",
+      "defeat": "You missed two calls, so the match is theirs.",
+      "draw": "You both missed two calls."
+    },
+    "short": {
+      "for": "Goal",
+      "against": "Goal against",
+      "half": "Half chance",
+      "stopped": "Stopped"
+    },
+    "sixMoments": "The match, moment by moment",
+    "rematch": "Play again",
+    "back": "Back to Face-Off",
+    "linkReady": "Your link is ready",
+    "linkBody": "The first person with Arena access to open it can take the challenge. It works until {{when}}.",
+    "sentTo": "Challenge sent to {{name}}",
+    "sentBody": "They have until {{when}} to accept. If they don't, your entry comes back.",
+    "shareLink": "Share the link",
+    "shareText": "I want a Face-Off with you on Puntr. Six moments, no luck. 18+",
+    "cancel": "Cancel the challenge",
+    "wants": "{{name}} wants a Face-Off",
+    "accept": "Accept",
+    "notNow": "Not now",
+    "creditBack": "Your credit is back",
+    "freeBack": "Your free entry is back",
+    "nobody": "Nobody",
+    "offBody": {
+      "expired": "{{name}} did not accept in time.",
+      "declined": "The challenge was not accepted.",
+      "cancelled": "This Face-Off was called off."
+    },
+    "someoneElse": "Challenge someone else",
+    "goneTitle": "This challenge is no longer open",
+    "goneBody": "It was taken, cancelled or ran out of time.",
+    "talk": "Tunnel Talk",
+    "talkNew": "Tunnel Talk, new line",
+    "talkBody": "Quick lines with {{name}}. It closes 24 hours after the match.",
+    "talkEmpty": "Nobody has said anything yet.",
+    "quick": "Quick lines",
+    "line": {
+      "eish": "Eish!",
+      "good_call": "Good call",
+      "lucky": "Lucky!",
+      "you_think": "You think so?",
+      "again": "Again?",
+      "well_played": "Well played",
+      "too_easy": "Too easy",
+      "watch_this": "Watch this",
+      "nervous": "Nervous yet?",
+      "sharp": "Sharp!",
+      "my_turn": "My turn",
+      "respect": "Respect"
     }
   }
 }
