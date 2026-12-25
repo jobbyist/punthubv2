@@ -58,11 +58,9 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [x] Owner, same day ("Live with the link"): Fantasy Arena is also in the desktop top row, beside Leaderboards. The row had been pushing the logo out and running off the page for signed-in members on windows under about 1,200px. Between 1024 and 1279px it now shows four links and leaves the points balance to the account menu; under 1340px the PUNT AI button is its icon; the username next to the avatar is gone (it is in the account menu).
 
 ### 25 December 2026: Arena addresses show the public page to visitors again (Platform Updates "Fantasy Arena")
-
 - [x] Someone without access who opened an address inside the Arena (`/fantasy-arena/play` and below) got the error page, because the new public page needs two values that this route did not pass. `ArenaLandingInside` now looks them up. Seen on the live site; test added. `bun run typecheck` covers only the files listed in `tsconfig.onboarding.json`, so it did not catch this.
 
 ### 25 December 2026: Homepage, roadmap and How it works follow the Arena switches (Platform Updates "Pages in step with releases")
-
 - [x] The three pages ask `fantasy_open_sports()` which Arena sports members can play. Until the owner opens the Arena it is a dated item under "Coming next" (Monday 28 December, as on `/fantasy-arena`). Once it is open it leads "New on Puntr" and joins the toolkit on How it works, naming only the sports that are open. If it is not open after that day it goes to "Later". No release is needed on the day.
 
 ### 25 December 2026: Fantasy Arena pilot, database (Platform Updates "Fantasy Arena pilot: episode 1 and friendly Face-Off")
@@ -83,22 +81,18 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [ ] Before the switches go on: load episode 1 (script, art, voices), counsel's answers in Admin > Legal, a play-through by two people on phones.
 
 ### 25 December 2026: Duels respect a responsible-play break (Platform Updates "Fantasy Arena pilot: episode 1 and friendly Face-Off")
-
 - [x] `create_duel`, `accept_duel` and `duel_check_stake` now refuse a member who is on a break or self-excluded, and an open challenge can't be accepted once its challenger has started a break. Cancelling and declining still work. Confirmed with a database test before and after (migration `20261225220000_duels_respect_breaks.sql`). No member was on a break when this was written, so nobody was affected.
 - [ ] The same check is missing in `transfer_puntpoints` and `take_credits` (sending points, spending credits). Found by reading the live functions, not tested; the owner decides whether to close it the same way.
 
 ### 25 December 2026: Fantasy Arena public page for three sports (Platform Updates "Fantasy Arena: public page for three sports")
-
 - [x] `/fantasy-arena` shows football, rugby and basketball (owner, 25 Dec: "Put it live with all three sports"): a panel for each with its daily time, then its six clubs, six players and how a round works. It reads which sports members can play from `fantasy_open_sports()` (`20261226001000_fantasy_open_sports.sql`). A closed sport says it opens on Monday 28 December, and "Opening soon" after that day.
 - [x] Player tiles on My five and the sport home show the whole portrait. They were zoomed in and cut off the tops of heads.
 - [x] The other 96 rugby and basketball players have a painted portrait in the style of the owner's first 12, saved over the code-drawn ones at `public/fantasy/player-<slug>.webp`. The first 12 are unchanged; the drawn set stays in the history (PR 884).
 
 ### 25 December 2026: Homepage marquee shows open leagues only (Platform Updates "Homepage marquee: open leagues and next match")
-
 - [x] The signed-in homepage marquee lists every covered league with a match open for picks in the next 14 days (it was five fixed leagues and 7 days), and hides the rest. A match leaves the marquee when its picks close at kick-off or once the member has locked any pick on it (single, stacked or from a slip), and the league moves to its next match without a reload. Rules in `src/lib/matchday-marquee.ts`.
 
 ### 25 December 2026: Homepage, roadmap, How it works and Sports pages in step with releases (Platform Updates "Pages in step with releases")
-
 - [x] New owner rules in `CLAUDE.md` and Admin > Project Rules: the homepage, roadmap and How it works change with every release, and the Sports pages change with every new league or sport.
 - [x] One list of what is new and what is coming (`src/lib/puntr-updates.ts`), read by the homepage and the roadmap. Dated items leave by themselves.
 - [x] Roadmap rebuilt on the new look: coming up with dates, new on Puntr, sports timeline, already here, later with no date.
@@ -107,7 +101,6 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [x] Sports pages: dates come from the roadmap, old launch weeks removed; football page shows the number of league tables and drops Practice Mode (Founding Members only) and out-of-date odds comparison text.
 
 ### 25 December 2026: PuntPoints this-week panel (Platform Updates "PuntPoints: this week's progress and streak")
-
 - [x] `/puntpoints` balance card shows the member's lock points (of 10) and scoring picks (of 15) since Monday 00:00 SAST, and their current streak with the next bonus (+10 at 3, +25 at 5, +60 at 10). Read in the browser from the member's own ledger and picks, same rules as the database; no migration. In the new look (sentence case, 12px bars, streak on mint).
 
 ### 23 December 2026: Voids, alerts, points history and reward prices (Platform Updates "Owner fixes")
@@ -120,7 +113,6 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [ ] Next: open a postponed match for new picks once its new date is confirmed.
 
 ### 24 December 2026: The new look, built (owner approved the 13 boards on 23 December)
-
 - [x] Design system on every page: colours, type, corners, buttons, cards, tabs, sheets, page headings and feature heroes. Recorded in `CLAUDE.md` and Admin > Project Rules.
 - [x] New header, full menu, floating bottom navigation with a Pick button, and footer, all reading from `src/lib/nav.ts`.
 - [ ] Betslip Converter rename, Betslip Builder upgrade, logos and landing pages.
@@ -130,7 +122,6 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [ ] Exact scores and Puntr estimates.
 
 ### 24 December 2026: Fantasy Arena early access build (Platform Updates "Fantasy Arena: public landing with notify-me, then the game")
-
 - [x] Part 1: public landing page at `/fantasy-arena` (approved boards), early-access list and open switch (off) in Admin > Fantasy Arena, enforced in the database (`private.fantasy_can_play`). Migration `20261224010000_fantasy_arena_access.sql` applied. The unused draft set-up screen is removed.
 - [x] Part 2: 6 clubs, 66 players, build your five, captain, daily round at 19:00, hourly Arena Sprints, live matches and points, season table, how to play, feedback button. Migration `20261224020000_fantasy_arena_game.sql` applied. No scheduled job: rounds move forward when somebody opens the Arena.
 - [x] Part 3: Fantasy Arena in private Mini-Leagues (captain switches it on), head to head every round and a table; Kasi Knockout Cup at 20:00 (eight squads, three rounds). Migration `20261224030000_fantasy_arena_leagues_cup_badges.sql` applied.
@@ -146,7 +137,6 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [ ] Opens to everyone only after 250 weekly active predictors (owner, 23 Dec 2026). No announcement until then.
 
 ### 23 December 2026: Product redesign, designs waiting for approval (Platform Updates "Designs for approval" tasks)
-
 - [ ] 13 boards on the design canvas: match drawer, match cards, match room, PUNT AI, rewards with brand logos, account, guest and member views, Mini-Leagues home, league table, weekly league email, Fantasy Arena landing (phone and desktop) and squad. Nothing is built until the owner approves.
 - [ ] Exact scores, and Puntr estimates where Polymarket has no odds. Overlaps with "Polymarket as the default automated odds": one session should own both.
 - [ ] Email and push sequences, SMS (needs a provider and separate consent).
@@ -155,7 +145,6 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 ### 23 December 2026: UX upgrades, batch 1: pick first (Platform Updates "UX upgrades")
 
 Owner approved six designs on 23 Dec 2026; 1, 2 and 4 are built first.
-
 - [x] 1. Pick before you join: signed-out visitors tap a result in the homepage hero (`src/components/home/hero-pick.tsx`); the privacy bar is compact, with the full notice behind "What this means"; one fixed headline (the A/B copy test is retired). The member homepage quick pick now reads published market prices; before, it stayed disabled.
 - [x] 2. Sign-up that keeps the pick: picks tapped before joining wait on the device (`puntr:pending-picks`, `src/lib/quick-picks.ts`) and are locked in the last step (`pick-step.tsx`). That path has 4 steps (email, confirm, profile, lock pick); other sign-ups are unchanged.
 - [x] 4. Quick picks in Matchday Hub (`src/components/picks/quick-picks.tsx`): one tap per match, a review sheet with odds and confidence, and a weekly goal of three picks. A published market price is used as is; the member types odds only where there is no price. Confidence starts at 3 and is always editable.
@@ -166,7 +155,6 @@ Owner approved six designs on 23 Dec 2026; 1, 2 and 4 are built first.
 ### 18 December 2026: Job 7, PSL coverage enhancement (Platform Updates sort 1170)
 
 Strategy report sections 2.3, 3, 4.3 and 5.3 (PSL-first, local voice, derby moments, SEO fixture pages).
-
 - [x] 1170: PSL fixtures pinned first within each SA day on Fixtures and the Matchday Hub (`src/lib/psl/flags.ts`, `pinPslFirst`). The three big clubs (Chiefs, Pirates, Sundowns) sort ahead of other PSL fixtures.
 - [x] `/match/:id` is public for signed-out visitors (`PublicFixture`): title, meta, canonical, `SportsEvent` JSON-LD, community 1X2 percentages from human picks only once 5 exist (`getPublicFixtureSplit`, aggregate only), 18+ line and `<RgNotice />`. Members still see the match room. PSL slate fixtures (3 days back to 3 weeks ahead) are in `/sitemap.xml`.
 - [x] Flags: Soweto derby, Derby Week (6 to 13 Mar 2027), big-club match, PSL finale (22 May 2027); badges on fixture rows and match pages; copy in `match.json` (en-ZA, af), test checks every key.
@@ -175,19 +163,16 @@ Strategy report sections 2.3, 3, 4.3 and 5.3 (PSL-first, local voice, derby mome
 ### 18 December 2026: Campaign Manager 3, funnel snapshots, activation and WAP (Platform Updates sort 1230)
 
 Strategy report sections 4.4, 4.5 and 8, and the 13 Mar 2027 gate (250+ Weekly Active Predictors, W4 retention 25%+). Builds on Campaign Manager 1 (sign-up attribution).
-
 - [x] 1230: human-only measurement layer. WAP, Activated (3 picks in a matchweek + league or duel vs a named human + returned after settlement, within 7 days), Activated-lite, W1/W4 retention, % of WAP in a league and reachability, new/retained/resurrected split. AI profiles and admins are excluded everywhere (`private.m_humans`). Admin-only RPCs `admin_north_star_panel` and `admin_run_measurement_snapshot`; daily cron `measurement-daily-snapshot` writes per-campaign funnel counts to `marketing_campaign_metrics` (source `funnel_snapshot`, new columns) and history to `north_star_snapshots`. Admin > Marketing > Measurement shows the weekly North Star panel against the Phase 1 targets and the gate. Targets live in `src/lib/north-star.ts`. Sign-ups that started but never finished are counted (7 on 18 Dec). No email, pop-up or Newsroom article. Legal: nothing collected changes; `docs/legal-changelog.md` entry `[attorney review]`.
 
 ### 18 December 2026: Campaign Manager 1, sign-up attribution (Platform Updates sort 1210)
 
 Strategy report section 8 and the 13 Mar 2027 gate (250+ Weekly Active Predictors, W4 retention 25%+): no sign-up could be traced to a campaign because `signup_attribution` had 0 rows.
-
 - [x] 1210: every new human account now gets one `signup_attribution` row, written by the server inside the sign-up request (first and last touch: utm_source/medium/campaign/content/term, `marketing_links.short_code`, league invite, referrer member, ambassador, landing path, device type; `direct` when no tags). Tags wait in `sessionStorage` (`puntr:touch`) until sign-up. Short links resolve at `/go/CODE`. Existing accounts backfilled as `unknown`. Admin > Marketing > Measurement shows sign-ups by source. Legal copy (Privacy, Cookies, EN and AF), `docs/legal-changelog.md` and `notice_versions` 2026-12-18-signup-attribution updated `[attorney review]`. No email, pop-up or Newsroom article sent.
 
 ### 13 December 2026: owner rows 1100-1106 and Annual Pass closure (Platform Updates sync)
 
 Inserted directly in the database by the owner on 13 Dec 2026; listed here so Platform Updates and mvp.md match.
-
 - [x] 941: Annual Pass payments verified, 12 months counted from 14 Dec (entitlement ends 14 Dec 2027); hosted-link payments confirmed by an admin. Closed by the owner.
 - [ ] 1100: Admin alerts beyond PFIE: cron, PayFast notification and email failures, each with an Open button to the right tab.
 - [ ] 1101: Parallel budget review after 7 days on the new ceilings (core 150, aux 10, newsroom 12, synthetic 28).
@@ -291,7 +276,6 @@ Inserted directly in the database by the owner on 13 Dec 2026; listed here so Pl
 - [ ] Owner decision: results reported by only one trusted publisher are still held (verification rules unchanged)
 
 ### 4 December 2026 (Deep Analytics)
-
 - [x] Confidence Score, Algorithmic Read and model analysis live in the match drawer for signed-in members (upcoming football, 5+ recorded results a side). Method: `src/lib/match/model.ts`, tested.
 - [x] Terms updated (English and Afrikaans).
 - [x] Release article and pop-up (`/newsroom/deep-analytics-is-live`).
@@ -300,7 +284,6 @@ Inserted directly in the database by the owner on 13 Dec 2026; listed here so Pl
 - [ ] Back-test the method against settled results before tuning it.
 
 ### 4 December 2026 (PUNT AI streamed answers)
-
 - [x] Release pop-up and Newsroom article for 1.3.0 beta published.
 - [ ] Release email: draft, waiting for the owner's approval.
 - [x] PUNT AI streams progress: the sources show while the answer is written, and the answer reveals four times faster.
@@ -393,6 +376,7 @@ Inserted directly in the database by the owner on 13 Dec 2026; listed here so Pl
 - Review remaining open PRs individually; merge only when their current head SHA has a READY Vercel preview and the change is still in scope.
 - Defer Saudi Pro League and Liga Portugal refinements until the priority ten are stable.
 
+
 ## 28 November 2026 — PFIE Production Readiness audit (Phase 1 started)
 
 - **Programme tracking:** the Platform Updates admin tab is being extended with six phase-level trackers. The existing `platform_implementation_tasks` and `platform_implementation_task_events` tables remain the source of truth; no duplicate project-management schema is introduced.
@@ -407,7 +391,9 @@ Inserted directly in the database by the owner on 13 Dec 2026; listed here so Pl
 - **Open PRs:** #195 remains draft and requires isolated migration validation plus backup/rollback review; #196 remains draft and post-launch-only. #185 is merged.
 - **No production schema or provider-budget changes were made as part of this audit snapshot.**
 
+
 - **PR #393 — PFIE six-phase production readiness tracker:** merged after the exact PR head `666c7901ddf1b2d24014c5cd07385042d63bc2a3` received a Vercel preview marked `READY`. Admin → Platform Updates now presents all six phases, progress bars, phase status, expandable acceptance criteria and links to the existing task editor. Six phase records and six audit events were seeded into the existing Supabase implementation tracker; Phase 1 is `in_progress` at 45%, with Phases 2–6 planned. The merged production commit `a20693cf5fd35b2ce24f6204c5e17673b7a4d651` has a Vercel production deployment marked `READY`.
+
 
 ### Phase 1 follow-up — database integrity, history and archive audit
 
@@ -433,6 +419,7 @@ Inserted directly in the database by the owner on 13 Dec 2026; listed here so Pl
 
 - **Post-tracker production verification:** PR #393's production deployment and the subsequent audit-document deployment are both `READY`; the latest production commit at this check is `27a1e9d3464bad0e021ff9ac7792d77769c2f921`. Vercel reported no runtime errors in the preceding hour. No PFIE runs or sync-status updates had occurred after the 10:26 UTC deployment at the time of this check; eight post-deployment Parallel Search claims were attributed to team-badge discovery. The next scheduled PFIE run is still required to verify the current provider path in production.
 
+
 ### PFIE Phase 1 close-out — 28 November 2026
 
 - **Status:** Phase 1 — Production audit & issue register is complete (100%). The six-phase tracker in Admin → Platform Updates now records Phase 1 as completed and Phase 2 as in progress (5% initialisation).
@@ -442,12 +429,14 @@ Inserted directly in the database by the owner on 13 Dec 2026; listed here so Pl
 - **Phase 1 boundary:** all audit findings are captured in the Phase 1 issue register with severity and remediation direction. The outstanding defects are implementation work, not blockers to closing the audit phase. In particular, Phase 2 owns the shared ten-competition allowlist, stale/mixed standings repair, result-correction reconciliation, incremental history/archive completeness, and canonical publisher identity. Phase 3 owns global spend reporting and consumption controls. Phase 6 owns post-deployment scheduled-job and final production verification.
 - **No PFIE ingestion, standings, history, fixture/result data, provider configuration, budget limits or cron schedules were changed during Phase 1 close-out.
 
+
 ### PFIE Phase 2 implementation — PR #394
 
 - **PR #394 — ten-competition launch-scope guard:** merged after the exact PR head SHA ab33748ee7c4ae1b9e41c2e45347140f5e0e1b27 received a Vercel Preview marked READY. Merge commit: 23ae523ec70cde8ecbdf16f3ae5eadc4543b5210.
 - Added src/lib/pfie/launch-scope.ts as the single ten-key allowlist and made standings, fixture/results selection and archive scheduling consume it. Direct archive invocation also rejects competitions outside the allowlist.
 - This prevents future pre-launch PFIE fixture/result/archive jobs from spending budget on non-priority competitions. It does not delete or rewrite historical records already ingested outside the launch scope.
 - Remaining Phase 2 work: protect and repair persisted standings (season/freshness and score-correction reconciliation), restore Championship standings from fresh corroborated sources, repair incremental history/archive coverage, and unify publisher identity across fixture/results/history/standings.
+
 
 ## 28 November 2026 — PFIE Phase 2 execution update
 
@@ -458,24 +447,27 @@ Inserted directly in the database by the owner on 13 Dec 2026; listed here so Pl
 - **Task 5 — archive completeness and idempotency:** complete. PR #427 merged as `066a723` after exact-head Vercel Preview READY; production deployment `dpl_62a1jTaYBa28LX5mohQqyJ7kQqWy` is READY. Completed double-round-robin archives require at least 90% of expected corroborated matches; current seasons are exempt. Incomplete archives are rejected before partial writes.
 - **Task 6 — production verification and release evidence:** complete. PR #438 passed its exact-head Vercel Preview, merged, and reached READY in production. The post-release 30-minute production error/fatal log check returned no entries. All Phase 2 updates are recorded in mvp.md and the Realtime-enabled Platform Updates tracker. No GitHub Actions were used.
 
+
 - **Task 4 follow-up:** current standings rosters are now the canonical identity reference for fixture/history deduplication. Short publisher labels are resolved against the latest season roster; ambiguous names are quarantined instead of counted. PR #429 adds this roster-aware identity pass on top of PR #428.
+
 
 ## PFIE Phase 2 — final production evidence (28 November 2026)
 
 **Phase 2 acceptance: all six workstreams are complete against the ten-competition launch scope (28 November 2026).**
 
-| Launch competition     | Raw stored results | Canonical usable matches | Stored history range    | Latest standings snapshot | Current teams | Finished fixtures in the last 42 days with scores |
-| ---------------------- | -----------------: | -----------------------: | ----------------------- | ------------------------- | ------------: | ------------------------------------------------: |
-| Betway Premiership     |                526 |                      526 | 14 Sep 2024–27 Nov 2026 | 28 Nov 2026               |            16 |                                                 3 |
-| Premier League         |                862 |                      862 | 16 Aug 2024–27 Nov 2026 | 28 Nov 2026               |            20 |                                                11 |
-| EFL Championship       |              1,223 |                    1,223 | 9 Aug 2024–7 Nov 2026   | 28 Nov 2026               |            24 |                                                26 |
-| La Liga                |                915 |                      880 | 15 Aug 2024–21 Nov 2026 | 28 Nov 2026               |            20 |                                                 4 |
-| UEFA Champions League  |                486 |                      486 | 17 Sep 2024–25 Nov 2026 | 27 Nov 2026               |            36 |                                                 7 |
-| UEFA Conference League |                378 |                      378 | 2 Oct 2024–26 Nov 2026  | 27 Nov 2026               |            36 |                                                21 |
-| Bundesliga             |                703 |                      703 | 23 Aug 2024–27 Nov 2026 | 28 Nov 2026               |            18 |                                                 9 |
-| Serie A                |                870 |                      870 | 17 Aug 2024–8 Nov 2026  | 28 Nov 2026               |            20 |                                                11 |
-| Ligue 1                |                729 |                      719 | 16 Aug 2024–22 Nov 2026 | 28 Nov 2026               |            18 |                                                10 |
-| CAF Confederation Cup  |                 29 |                       27 | 16 Oct 2026–27 Nov 2026 | 28 Nov 2026               |            15 |                                                 1 |
+| Launch competition | Raw stored results | Canonical usable matches | Stored history range | Latest standings snapshot | Current teams | Finished fixtures in the last 42 days with scores |
+|---|---:|---:|---|---|---:|---:|
+| Betway Premiership | 526 | 526 | 14 Sep 2024–27 Nov 2026 | 28 Nov 2026 | 16 | 3 |
+| Premier League | 862 | 862 | 16 Aug 2024–27 Nov 2026 | 28 Nov 2026 | 20 | 11 |
+| EFL Championship | 1,223 | 1,223 | 9 Aug 2024–7 Nov 2026 | 28 Nov 2026 | 24 | 26 |
+| La Liga | 915 | 880 | 15 Aug 2024–21 Nov 2026 | 28 Nov 2026 | 20 | 4 |
+| UEFA Champions League | 486 | 486 | 17 Sep 2024–25 Nov 2026 | 27 Nov 2026 | 36 | 7 |
+| UEFA Conference League | 378 | 378 | 2 Oct 2024–26 Nov 2026 | 27 Nov 2026 | 36 | 21 |
+| Bundesliga | 703 | 703 | 23 Aug 2024–27 Nov 2026 | 28 Nov 2026 | 18 | 9 |
+| Serie A | 870 | 870 | 17 Aug 2024–8 Nov 2026 | 28 Nov 2026 | 20 | 11 |
+| Ligue 1 | 729 | 719 | 16 Aug 2024–22 Nov 2026 | 28 Nov 2026 | 18 | 10 |
+| CAF Confederation Cup | 29 | 27 | 16 Oct 2026–27 Nov 2026 | 28 Nov 2026 | 15 | 1 |
+
 
 ### Acceptance evidence
 
@@ -489,6 +481,7 @@ Inserted directly in the database by the owner on 13 Dec 2026; listed here so Pl
 ### Operational note
 
 The latest CAF rolling-history retry was blocked by the Parallel daily request cap (`502/500 today`). Other recent history jobs for Championship, La Liga, Serie A and UECL reported no independently verified additions in their rolling windows. This did not create missing completed fixture scores: the 42-day fixture audit found scored finished fixtures for all ten competitions, and the deployed PFIE completed-count pipeline now reuses those fixture results alongside `team_results` without duplicate counting. Avoid additional retries until the provider cap resets; do not bulk-fetch existing seasons.
+
 
 ### Post-audit history reconciliation (28 November 2026)
 
@@ -504,6 +497,7 @@ The ten-competition launch scope remains unchanged. Saudi Pro League and Liga Po
 
 **Deferred:** Saudi Pro League and Liga Portugal data/standings work remains outside the ten-competition MVP scope.
 
+
 ### Production migration history alignment (28 November 2026)
 
 The production migration ledger records the three Phase 2 schema changes under these versions:
@@ -514,9 +508,11 @@ The production migration ledger records the three Phase 2 schema changes under t
 
 The equivalent SQL files had been committed with later version prefixes. PR #434 aligns the repository filenames with the versions already recorded in production, preventing a future Supabase migration push from attempting to apply duplicate copies. The live apply_result_to_standings and replace_standings function bodies were compared with the committed migration SQL and match. The three admin read policies and Realtime publication membership for platform_implementation_tasks, platform_implementation_task_events and platform_updates are present in production. This is migration-ledger housekeeping only; no additional SQL was applied.
 
+
 ### Final production closure (28 November 2026)
 
 PR #438 passed exact-head Vercel Preview READY (head 4d32cb587df5eaa3aef61af5bdee721f6be666e3; preview dpl_GBDVe1cZmch4rvhwTAKnCidJAuQ7), merged as commit e6a2c753df0198f07add145e81079cefb3d5a751, and reached production READY as deployment dpl_FNDFUac2wF43poDKyvvPMUECZjc8. The 30-minute production error/fatal log check after that deployment returned no entries. PR #434 separately aligned migration filenames with the already-applied production versions. No GitHub Actions were used.
+
 
 ## PFIE Phase 3 — Parallel budget & consumption controls (28 November 2026)
 
@@ -528,8 +524,10 @@ PR #438 passed exact-head Vercel Preview READY (head 4d32cb587df5eaa3aef61af5bde
 
 - **Phase 3.4 — Reduce repeated requests through cache and deduplication: in progress.** The existing `parallel_cache` table held 19 entries at audit time, all for newsroom or synthetic workflows; there were no PFIE fixtures/results cache entries. The PFIE provider called its guarded Search and Extract dependencies directly, so the existing read-through cache was not connected to PFIE. Existing TTL policy is 12 hours for fixtures and 30 minutes for results. Implementation now wires the persistent cache around quota-guarded providers, adds per-process in-flight request coalescing, preserves case-sensitive URL paths/query values in cache keys, and emits structured cache outcome logs. Regression tests cover concurrent request coalescing and URL-safe cache identity. Exact-head Vercel Preview and merge are pending.
 
+
 - **Phase 3.3 — Enforce provider budgets and quota-exhaustion retry stops: in progress.** New migration `20261128280000_pfie_quota_backoff_context.sql` adds per-attempt IDs, competition/job-run fields, reason codes and completion timestamps to `api_call_events`; creates provider/family/global `api_provider_backoff`; and adds `api_budget_claim_context` plus `api_call_event_result` so every claim is recorded as claimed/denied then finalised succeeded/failed. Hard denials set cross-job cooldowns until the relevant daily, monthly or Q1 reset. PFIE model routing now stops on quota denial instead of falling back to another model. The claim context uses the same UUID as the `pfie_runs` record. A 30-day `api_call_usage_attribution_detail` view exposes competition, run, status, reason and estimated cost. The full migration and transactional SQL regression test passed against the connected production schema inside a transaction that was rolled back; no production schema or quota values were changed by this test. Exact-head Vercel Preview and merge are pending.
 - **Phase 3.4 — Cache/deduplication: reopened for a corrective change.** PR #443 is merged and production READY, but code review found the Search cache wrapper was constructed without being used by the discovery call. Extract caching was wired; Search caching was not. The Phase 3.3 corrective branch now calls `searchProvider` and excludes cache hits/deduped requests from provider-call totals. This correction will be verified and merged before Phase 3.4 is closed. First live PFIE cache-hit telemetry remains scheduled for Phase 3.6.
+
 
 ### Phase 3.3 / 3.4 coverage correction — 28 November 2026
 
@@ -540,6 +538,7 @@ A deeper route-level audit found that the PFIE standings/history pipeline (`api.
 - The same branch applies the persistent cache outside the quota guards to standings/history discovery and extraction, using the 18-hour `tables` TTL and 30-minute `results` TTL. It also sets `stopOnQuota: true` for the table-generation model router.
 - Exact-head Vercel Preview and production verification are pending. The historical Gemini/Firecrawl rows remain unchanged; Phase 3.5 will add an explicit database-level PFIE provider allowlist so future non-Parallel claims fail closed.
 
+
 ## PFIE Phase 3 — Provider routing hardening (28 Nov 2026)
 
 - PFIE's provider factory now fails closed unless Search, Extract and Responses are the approved Parallel adapters. Gemini and Firecrawl remain available to separate non-PFIE content workflows only.
@@ -547,12 +546,12 @@ A deeper route-level audit found that the PFIE standings/history pipeline (`api.
 - Added regression coverage for attempts to inject Firecrawl Search/Extract, Gemini Responses, or Gemini model IDs into PFIE.
 - Phase 3.4 cache-accounting correction merged as PR #447 and deployed to production. Extract failure events now use the cache-wrapped provider identity, matching successful calls.
 
+
 ## Phase 3.3 — Final accounting and admin-access corrections (28 November 2026)
 
 The contextual claim/backoff migration is deployed in production as `20261128145438`, and the production release is READY. The first post-migration sample contains three successful Serie A provider events with competition, job-run UUID, estimated cost and final status. Fourteen other events in the same window still carry legacy `api_budget_claim` attribution with null competition/job-run fields; these have not been relabelled, and their originating request path must be traced before final sign-off.
 
 Corrective PR #450:
-
 - Removes a stale `count()` call in the extraction-error path; `guardExtract` already records the failure exactly once.
 - Reassigns PFIE Responses Medium to the core PFIE/Parallel monthly family budget, while removing PFIE Medium from the non-PFIE newsroom family.
 - Grants authenticated admins SELECT access to the 30-day usage detail view, protected by an admin-only RLS policy on `api_call_events`.
@@ -564,6 +563,7 @@ Phase 3.3 remains in progress until this corrective release is deployed and new 
 
 Persistent Search/Extract cache is wired into both fixture/results jobs and the standings/history/season/archive table pipeline. The first live results run created an active cache entry and emitted Search/Extract miss telemetry. Cache-hit/deduplication and avoided-spend measurements remain part of the Phase 3.6 production reliability audit.
 
+
 ## Phase 3.6 — Live budget runway in Admin API Usage
 
 The Admin → API Usage tab now includes a live Q1 Parallel budget runway panel. It reads the shared-period status and daily provider usage, calculates all date boundaries in UTC, and displays the cumulative cap, spend, remaining balance, required daily average, observed daily average, seven-day average, projected end-of-period spend/overage and estimated days to exhaustion. Projections are explicitly marked provisional until at least seven days of data are available.
@@ -571,6 +571,7 @@ The Admin → API Usage tab now includes a live Q1 Parallel budget runway panel.
 The initial 28 November baseline is $7.684 spent against the $200 cap, leaving $192.316 for 124 calendar days (required average $1.5509/day). The first observed day averaged $7.684/day; a straight-line projection is $952.82, but this is an early warning rather than a steady-state forecast because the day includes launch recovery/backfill. The lower owner-approved daily quota ceilings remain deferred until Phase 3.3–3.6 production verification passes.
 
 Unit tests cover UTC inclusive-day calculations, zero-spend days, depleted budgets and the provisional first-day projection.
+
 
 ## PFIE Phase 3.6 — Sustainable run-rate controls (28 Nov 2026)
 
@@ -582,11 +583,13 @@ Unit tests cover UTC inclusive-day calculations, zero-spend days, depleted budge
 - Shared Parallel spend at the audit point: approximately $7.68 of the $200 Q1 cap. Monthly family spend: core $10.704/$50; auxiliary $0.010/$35; newsroom $30.900/$50; synthetic $0.015/$50.
 - The guarded quota restoration job is scheduled for 29 Nov 2026 from 00:05 UTC (02:05 SAST), polling every five minutes. It restores the approved Search/Extract/Responses daily and monthly limits only after Phase 3.1–3.5 are complete and Phase 3.6 reaches at least 90%, then closes the tracker and unschedules itself.
 
+
 ### Phase 3.6 — Single-table regression identity repair
 
 - Production PSL refresh successfully parsed two independent 16-team standings tables, but the final regression guard rejected the candidate because source-specific group labels ("Betway Premiership") differed from the stored empty group value. The tables themselves agreed.
 - Updated `tableRegression` to use group identity only when multiple named groups exist. Single-table competitions now match teams by canonical team name regardless of a publisher's competition-heading label; multi-group competitions retain group-aware matching.
 - Added a regression test for the PSL-style empty-group versus competition-label case.
+
 
 ## PFIE Phase 3 — Final production verification (28 Nov 2026)
 
@@ -614,14 +617,15 @@ Unit tests cover UTC inclusive-day calculations, zero-spend days, depleted budge
 
 The guarded restoration job is scheduled for **29 Nov 2026, 00:05 UTC (02:05 SAST)**. Daily counters reset automatically; the job restores the approved ceilings only after Phase 3.1–3.5 are complete and Phase 3.6 has reached 90%:
 
-| Provider         | Daily | Monthly |
-| ---------------- | ----: | ------: |
-| Parallel Search  | 1,200 |  12,000 |
-| Parallel Extract | 2,500 |  10,000 |
-| Responses Low    |   500 |  12,000 |
-| Responses Medium |    18 |   1,000 |
+| Provider | Daily | Monthly |
+|---|---:|---:|
+| Parallel Search | 1,200 | 12,000 |
+| Parallel Extract | 2,500 | 10,000 |
+| Responses Low | 500 | 12,000 |
+| Responses Medium | 18 | 1,000 |
 
 Monthly USD family budgets remain unchanged. The scheduled job records the restoration in Admin → Platform Updates, closes Phase 3.6 and the parent Phase 3 tracker, then unschedules itself.
+
 
 ## Settlement reliability hardening (28 Nov 2026)
 
@@ -647,6 +651,7 @@ Monthly USD family budgets remain unchanged. The scheduled job records the resto
 - The five-minute watchdog and two-minute settlement cycle remove cron cadence as the bottleneck. They cannot force a source to publish a final score; if the official feed and independent sources remain stale or disagree, Puntr deliberately leaves the fixture pending rather than risk an incorrect settlement.
 - A delayed result remains eligible for automatic retry. Members should contact support if it remains pending more than 60 minutes after full time, with the fixture and pick/duel link.
 
+
 ### Lincoln City vs Wolves: production watchdog verification
 
 - The new production priority query correctly selected the Lincoln City vs Wolves fixture because it has an active duel and had passed the 105-minute post-kick-off threshold.
@@ -655,12 +660,14 @@ Monthly USD family budgets remain unchanged. The scheduled job records the resto
 - The 2-minute settlement endpoint independently ran both pick and duel settlement successfully; it correctly found zero terminal fixtures to settle in this cycle.
 - The external Guardian clockwatch and a community match thread report a 0–0 draw, but the primary PFIE source set did not yet provide the required terminal status. Puntr deliberately does not promote that score solely on the basis of a scoreline without the required final-status evidence.
 
+
 ### Cron dispatch isolation
 
 - The 16:00 UTC production cycle showed that the standard all-competition results sync can consume the full 120-second HTTP timeout. This bulk archive job is not allowed to delay member-impacting settlement checks.
 - General results/archive ingestion now runs hourly at minute 37, off the crowded :00/:30 schedule, with a 60-second request timeout.
 - The settlement-priority results watchdog remains every five minutes with a 90-second request timeout; the pick/duel settlement worker remains every two minutes with a 15-second request timeout.
 - Added a timeout-aware `public.invoke_cron(text, integer)` overload. The original 120-second helper remains unchanged for unrelated jobs.
+
 
 ### Settlement incident close-out: Lincoln City vs Wolves
 
@@ -671,6 +678,7 @@ Monthly USD family budgets remain unchanged. The scheduled job records the resto
 - Post-settlement check: `pending_settlement_result_fixtures()` returned zero candidates. The active duel was settled and the settlement queue was clear.
 - Production schedules confirmed: priority results watchdog every 5 minutes (90s request timeout); settlement every 2 minutes (15s timeout); general results/archive ingestion hourly at minute 37 (60s timeout). The timeout-aware cron helper is restricted to trusted roles.
 - Support Centre expanded to 49 FAQs in both English and Afrikaans. Results, Duels and How It Works copy now explicitly distinguishes a verified full-time result from an unverified score and explains delayed settlement.
+
 
 ## Pending migrations applied to live Supabase (28 Nov 2026)
 
@@ -683,6 +691,7 @@ Monthly USD family budgets remain unchanged. The scheduled job records the resto
 - `src/integrations/supabase/types.ts` regenerated from the live schema (adds the new tables, views and RPCs). Typecheck errors fall from 28 to 25 (the three in `store.server.ts` are fixed); the remaining 25 were already on main.
 
 Next steps: set `search_path` on `tipster_plan_interval`; paste partner-approved creative copy and record the approval date in Admin > Affiliates; decide the socks price; add `bun run typecheck` to CI.
+
 
 ## Protected quota reserve for settlement priority (28 Nov 2026)
 
@@ -697,6 +706,7 @@ The Lincoln–Wolves incident showed that a result run can be blocked even when 
 - Provider, family and global budget backoffs are now lane-scoped. Exhausting the general quota/budget does not block settlement reserve calls; genuine upstream provider errors and the hard total caps still block both lanes.
 - The reserved quota aliases are visible in the API quota ledger and are included in global spend reporting. No additional provider or non-Parallel fallback was introduced.
 
+
 ---
 
 ## PFIE Production Readiness — Phases 4–6 (30 November 2026)
@@ -704,7 +714,6 @@ The Lincoln–Wolves incident showed that a result run can be blocked even when 
 ### Phase 4 — Admin observability & controls: complete
 
 Merged and production-verified:
-
 - PR #482 — PFIE operations dashboard, seven-day run health, source provenance/rejection visibility, provider quota/reserve reporting, scheduler telemetry and allowlisted/audited standings/history recovery.
 - PR #485 — feature-level PFIE spend attribution and anomaly alerts (today's estimated spend above 2x the preceding six-day daily average).
 - Scheduler telemetry uses a service-role-only RPC. Manual recovery is rechecked against admin status, limited to one launch competition and one standings/history job, and logged.
@@ -713,7 +722,6 @@ Merged and production-verified:
 ### Phase 5 — First-party learning-data integrity: complete
 
 PR #487 merged and production-verified:
-
 - `pfie_training_dataset` contains approved/verified `real_activity_event` records only.
 - Synthetic forecast research is isolated in `pfie_evaluation_dataset`; synthetic session/route checks are isolated in `pfie_qa_dataset`.
 - All three dataset views are service-role-only and exclude raw member IDs and subject keys.
@@ -729,18 +737,18 @@ The production deployment after Phase 5 is READY (commit `0d15fd66c5e28afff92a49
 
 All ten launch competition snapshots exist with expected team counts, but seven are older than 36 hours. Current snapshot position:
 
-| Competition            |        Teams | Latest persisted snapshot (UTC) |
-| ---------------------- | -----------: | ------------------------------- |
-| PSL                    |           16 | 30 Nov 14:15                    |
-| La Liga                |           20 | 30 Nov 14:30                    |
-| CAF Confederation Cup  | 15 confirmed | 30 Nov 02:50                    |
-| EFL Championship       |           24 | 28 Nov 13:37                    |
-| Bundesliga             |           18 | 28 Nov 13:48                    |
-| Premier League         |           20 | 28 Nov 03:58                    |
-| Serie A                |           20 | 28 Nov 04:32                    |
-| Ligue 1                |           18 | 28 Nov 01:02                    |
-| UEFA Champions League  |           36 | 27 Nov 19:09                    |
-| UEFA Conference League |           36 | 27 Nov 19:12                    |
+| Competition | Teams | Latest persisted snapshot (UTC) |
+|---|---:|---|
+| PSL | 16 | 30 Nov 14:15 |
+| La Liga | 20 | 30 Nov 14:30 |
+| CAF Confederation Cup | 15 confirmed | 30 Nov 02:50 |
+| EFL Championship | 24 | 28 Nov 13:37 |
+| Bundesliga | 18 | 28 Nov 13:48 |
+| Premier League | 20 | 28 Nov 03:58 |
+| Serie A | 20 | 28 Nov 04:32 |
+| Ligue 1 | 18 | 28 Nov 01:02 |
+| UEFA Champions League | 36 | 27 Nov 19:09 |
+| UEFA Conference League | 36 | 27 Nov 19:12 |
 
 Six launch-scope standings ledger entries still require reconciliation: three Championship fixtures and three CAF Confederation Cup fixtures. Their fixtures are marked finished with scores, but the ledger has null applied scores and `needs_refresh=true`. A validated full standings snapshot is required to clear these entries. Championship refresh attempts currently report disagreement between Sky Sports and Stat-Football; EPL attempts report invalid JSON on retry from the official Premier League/Sky sources. Other recent standings attempts have also failed for Bundesliga, Serie A, Ligue 1, UCL and UECL. Do not replace a persisted table with uncorroborated data.
 
@@ -761,7 +769,6 @@ The shared Parallel hard allowance remains $200 for 28 Nov 2026–31 Mar 2027. R
 **Sign-off gate**
 
 Phase 6 remains open until:
-
 1. The exact Phase 6 PR head has a READY Vercel Preview and is merged.
 2. The production deployment is READY and the scheduler telemetry/season schedule are verified.
 3. The six pending Championship/CAF standings deltas are reconciled through independently validated snapshots or a separately validated correction path.
@@ -770,6 +777,7 @@ Phase 6 remains open until:
 6. Final production run, quota, consent and persisted-data evidence is recorded.
 
 No GitHub Actions run is used as a PR acceptance gate. Vercel exact-head Preview readiness, direct regression probes and production data verification remain the acceptance evidence.
+
 
 ### Phase 6 recovery update — 30 November 2026, 21:10 UTC
 
@@ -782,12 +790,12 @@ No GitHub Actions run is used as a PR acceptance gate. Vercel exact-head Preview
 - Phase 6 tracker progress is 85%; it is not signed off. The remaining data blockers are explicit and must not be hidden by a READY deployment.
 - Parallel Q1 usage at this check: $14.374 spent, $185.626 remaining of the $200 shared hard allowance.
 
+
 ### Phase 6 live production close-out — 1 December 2026
 
 **Production baseline:** main commit `4f9c98e06a8660019c94bf702c419d59e4f3eb35`; Vercel production deployment `dpl_8g8ByASJmzUmedFSDG8mmdQKB7u4` is `READY` and aliases the live Puntr domains. The deployed commit is a descendant of the merged Phase 6 recovery and verified-history migrations.
 
 **Merged Phase 6 implementation:**
-
 - PR #488 — operations observability, persisted standings freshness/pending-delta visibility, scheduler telemetry, and settlement-aware result polling.
 - PR #489 — bounded five-page Championship standings source configuration.
 - PR #490 — trusted-source fallback when the official EFL page is unavailable; canonical publisher de-duplication retained. Exact-head Vercel Preview was READY before merge.
@@ -799,7 +807,6 @@ No GitHub Actions run is used as a PR acceptance gate. Vercel exact-head Preview
 The PR #493 and #494 migrations were applied to production. The latest production deployment includes both merge commits.
 
 **Ten-competition production inventory:**
-
 - Persisted standings contain 223 teams across the ten launch competitions: PSL 16, EPL 20, Championship 24, La Liga 20, UCL 36, UECL 36, Bundesliga 18, Serie A 20, Ligue 1 18, and CAF Confederation Cup 15.
 - CAF remains correctly provisional at 15 confirmed clubs across four groups; Group C has three confirmed clubs while the postponed qualifier remains unresolved. No placeholder sixteenth club is invented.
 - The 42-day audit found 146 finished fixtures across the ten launch competitions; all 146 have final scores.
@@ -809,19 +816,16 @@ The PR #493 and #494 migrations were applied to production. The latest productio
 - 29 of the 146 recent finished fixtures still have no exact canonical `team_results` counterpart: 15 currently have zero accepted publishers and 14 have only one. These are intentionally withheld; the two-publisher rule was not relaxed.
 
 **First-party learning pipeline after launch opened:**
-
 - The 1 December SAST production activity batch ingested 33 consented real-member events into 33 real-activity learning examples.
 - `pfie_training_dataset` now contains 95 approved, verified real-activity examples; `pfie_qa_dataset` contains 16 synthetic-session QA examples; `pfie_evaluation_dataset` contains zero verified synthetic-research labels.
 - Real activity remains the primary learning source. Synthetic sessions remain QA-only, synthetic research remains quarantined until independently verified, AI profiles are excluded, and the ingestion route preserves the consent/pseudonymisation controls.
 
 **Scheduler and budget verification:**
-
 - Production cron confirms active settlement every 2 minutes, the targeted settlement-results watchdog every 5 minutes, hourly standard results sync, scheduled fixture/archive/season jobs, and the ten PFIE scheduler records exposed by the Admin operations RPC.
 - The `sync-season` job remains bounded to four `max=3` passes/day. No provider ceilings were increased.
 - Shared Parallel allowance remains $200 through 31 March 2027. Metered usage at close-out is $14.614; $185.386 remains. Monthly family ceilings remain core $50, auxiliary $35, newsroom $50, synthetic $50.
 
 **Live exceptions — retained as post-launch monitoring items, not represented as passed:**
-
 - Several latest standings refresh attempts still fail source validation/extraction (Bundesliga, Championship, EPL, Ligue 1, Serie A, UCL and UECL). Persisted tables remain populated with the expected team counts and the launch-scope standings ledger has no pending corrections, but the next successful independent-source refresh must be monitored. Do not lower consensus or freshness validation to force a green run.
 - The 15–20 minute full-time-to-result-arrival objective is not yet proven. The prior two-pick sample settled 3m49s and 4m41s after score persistence, but source result arrival was 15h35m and 23h05m after estimated full-time. The system can process quickly after verified scores arrive; source publication latency remains the limiting factor.
 - The 29 single-source/unobserved recent results remain outside canonical history until independent evidence arrives.
@@ -832,19 +836,20 @@ The PR #493 and #494 migrations were applied to production. The latest productio
 
 ## 4 December 2026: owner-approved fix batch (mirrors Admin > Platform Updates)
 
-| Task                                                                       | Status                                                                    | Due    |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------ |
-| Push fix: enable push preference on device subscription                    | Built on `mvp/launch`, backfill applied; device test pending              | 4 Dec  |
-| Kickoff Quests: merge account quests with onboarding Kickoff Pass          | Built on `mvp/launch`                                                     | 8 Dec  |
-| Teams: remove favourite teams, surface follows only                        | Built on `mvp/launch`, carry-over applied                                 | 8 Dec  |
-| Soweto derby 12 Dec: fixture, onboarding email sequence and derby promo    | Planned; no send before owner sees copy                                   | 9 Dec  |
-| Code quality: clear all typecheck and lint errors                          | Planned, after implementation                                             | 14 Dec |
-| Quota guard: enforce Resend and Parallel claims                            | Resend price migration applied 4 Dec; code on `mvp/launch` awaiting merge | 5 Dec  |
-| Quota guard: restore Firecrawl and Gemini (missing unit prices)            | R0 prices applied 4 Dec                                                   | 7 Dec  |
-| Betslip converter: server-side rate limits (3/min, 20/day, 5 AI reads/day) | Built on `mvp/launch`                                                     | 5 Dec  |
-| Betslip converter: require PAYG credits or Puntr Pro from 14 Dec           | Planned; owner to set credit cost and limits                              | 11 Dec |
+| Task | Status | Due |
+| --- | --- | --- |
+| Push fix: enable push preference on device subscription | Built on `mvp/launch`, backfill applied; device test pending | 4 Dec |
+| Kickoff Quests: merge account quests with onboarding Kickoff Pass | Built on `mvp/launch` | 8 Dec |
+| Teams: remove favourite teams, surface follows only | Built on `mvp/launch`, carry-over applied | 8 Dec |
+| Soweto derby 12 Dec: fixture, onboarding email sequence and derby promo | Planned; no send before owner sees copy | 9 Dec |
+| Code quality: clear all typecheck and lint errors | Planned, after implementation | 14 Dec |
+| Quota guard: enforce Resend and Parallel claims | Resend price migration applied 4 Dec; code on `mvp/launch` awaiting merge | 5 Dec |
+| Quota guard: restore Firecrawl and Gemini (missing unit prices) | R0 prices applied 4 Dec | 7 Dec |
+| Betslip converter: server-side rate limits (3/min, 20/day, 5 AI reads/day) | Built on `mvp/launch` | 5 Dec |
+| Betslip converter: require PAYG credits or Puntr Pro from 14 Dec | Planned; owner to set credit cost and limits | 11 Dec |
 
 Excluded by owner: social login providers; leaked password protection stays off until implemented in the codebase.
+
 
 ## Bookmaker partnership audit: production analytics and audience intelligence (4 December 2026)
 
@@ -859,22 +864,23 @@ Prompt 1 of a 6-prompt pack. Read-only audit; no schema, tracking or analytics d
 
 ### 4 December 2026: betslip converter paid access (Platform Updates 938 and 939)
 
-| Task                                                                        | Status                              | Notes                                                                                                                                                   |
-| --------------------------------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 938 Betslip converter: Pro or PAYG from 14 Dec                              | Done (PR #555, deployed 4 December) | Pro 10 AI reads a day; PAYG 3 credits per successful AI read; typing a slip stays free; 3 a minute for everyone. Database migration applied and tested. |
-| 939 Plans and limits table, PAYG copy alignment, Wallet analytics crash fix | Done (PR #555, deployed 4 December) | Shown on Pricing (with packs), Wallet (with packs and usage), Account and the converter. Terms r28 and Refunds updated.                                 |
+| Task | Status | Notes |
+| --- | --- | --- |
+| 938 Betslip converter: Pro or PAYG from 14 Dec | Done (PR #555, deployed 4 December) | Pro 10 AI reads a day; PAYG 3 credits per successful AI read; typing a slip stays free; 3 a minute for everyone. Database migration applied and tested. |
+| 939 Plans and limits table, PAYG copy alignment, Wallet analytics crash fix | Done (PR #555, deployed 4 December) | Shown on Pricing (with packs), Wallet (with packs and usage), Account and the converter. Terms r28 and Refunds updated. |
 
 Privacy and Terms notice versions applied after deploy. Merges use local checks, not GitHub Actions (owner, 4 December).
 Owner decision (4 December): payments stay on.
 
 ### 4 December 2026: payments fix, local-checks merging (Platform Updates 941 to 943)
 
-| Task                                                    | Status                                   | Notes                                                                                                                               |
-| ------------------------------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| 943 PayFast notifications for credits and Pro           | Fixed in code; live test payment pending | Signature now includes empty fields; cancellations without an amount accepted; wallet shows a return message; Pricing buttons work. |
-| 941 Annual Pass entitlement and copy                    | Done                                     | 12 months counted from 14 December (entitlement ends 14 December 2027). Hosted-link payments are confirmed by an admin.             |
-| 942 Remove GitHub Actions workflows                     | Done                                     | Merges use local checks.                                                                                                            |
-| 933 Major-match email campaigns and onboarding sequence | Deferred to the evening of 4 December    | Larger system covering all major matches; needs the Brevo marketing integration. Copy approval before any send.                     |
+| Task | Status | Notes |
+| --- | --- | --- |
+| 943 PayFast notifications for credits and Pro | Fixed in code; live test payment pending | Signature now includes empty fields; cancellations without an amount accepted; wallet shows a return message; Pricing buttons work. |
+| 941 Annual Pass entitlement and copy | Done | 12 months counted from 14 December (entitlement ends 14 December 2027). Hosted-link payments are confirmed by an admin. |
+| 942 Remove GitHub Actions workflows | Done | Merges use local checks. |
+| 933 Major-match email campaigns and onboarding sequence | Deferred to the evening of 4 December | Larger system covering all major matches; needs the Brevo marketing integration. Copy approval before any send. |
+
 
 ## Internal Docs and member upload fix (4 December 2026)
 
@@ -894,8 +900,8 @@ Owner decision (4 December): payments stay on.
 
 Five partner documents (delivered privately, not in the repo) and the implementation plan in `docs/partners/strategic-programme-plan.md`. No PFIE, schema or permission change: the build waits for the owner's review of the plan.
 
-### Strategic partner programme, phases 1–3 (4 December 2026)
 
+### Strategic partner programme, phases 1–3 (4 December 2026)
 - [x] Tiers (Sponsored Partner R8 500/month pilot; Strategic Data Partner only with a signed authorisation).
 - [x] Authorisation register, creative requests, account notes, partner dashboard sign-ins (Admin → Partnerships).
 - [x] Partner dashboard `/partner` (two-step sign-in, tenant isolation, intelligence off by default).
@@ -905,14 +911,12 @@ Five partner documents (delivered privately, not in the repo) and the implementa
 - [ ] Phase 4 (corroboration and learning permission): not built until a first signed authorisation.
 
 ### Bookmaker gap remediation: compliance and privacy (4 December 2026)
-
 - [x] G2-08: no bookmaker banner on sign-up, payment, account, help or legal pages.
 - [x] G1-08: separate consent choices in the first-visit banner. Counsel to confirm.
 - [ ] G2-01: owner to supply evidence that 1xBet may operate in South Africa.
 - [ ] G2-03: owner to supply partner-approved creatives or written permission for Puntr wording.
 
 ### Bookmaker gap remediation: measurement, part 1 (4 December 2026)
-
 - [x] G2-04: site-wide banner records the section it was shown on (homepage bookings before 4 December cover mixed pages).
 - [x] G2-07: one partner banner on fixtures and match pages.
 - [x] G1-01: partner click events keep the partner ID (applied to the live database).
@@ -1082,7 +1086,6 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - Legal: Terms section 4 sports list (EN and AF), terms notice version `2026-12-13-sports-list`, `docs/legal-changelog.md`. No release comms (owner decision).
 
 ### 13 December 2026: PuntPicks background drafting, owner test fix (Platform Updates 1160)
-
 - Owner test: Today's top 5 on Deep timed out. Measured Parallel Task (core) at 64 to 100 seconds a fixture, run one after another inside the member's web request; three of five finished, the request died, nothing was charged (as designed).
 - Fix: `runPuntPicks` now only queues the run. `/api/cron/puntpicks-worker` (nudged at once, plus pg_cron every minute) claims it atomically, drafts fixtures in parallel, and `puntpicks_deliver_as` takes the credits on delivery. The member sees "drafting in the background" with progress and can leave; a bell notification says when the drafts are ready or that nothing was charged. One open run at a time. Migration `20261213130000_puntpicks_background.sql`.
 - Legal: no new collection beyond the existing run and draft records plus one bell notification per run; Terms already cover PuntPicks.
@@ -1149,19 +1152,16 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [ ] Owner: apply migration 20261213172500_live_scores.sql if the database connector refuses it, then switch live scores on in Admin > System.
 
 ## 13 December 2026: live-score picks view, analytics events and two follow-up jobs (Platform Updates 1130, 1180, 1190)
-
 - Live Scores page now groups matches where the member has an ungraded pick ("My live picks"); display only, never won or lost.
 - Consent-gated analytics events: `live_score_page_viewed`, `live_score_my_picks_viewed`, `live_score_card_clicked`, `live_score_strip_viewed`, `live_score_strip_clicked`, `live_score_info_opened`.
 - Job 8 (1180): analytics events audit for 12 to 13 Dec work and under-tracked features. Scheduled 13 Dec 19:00 UTC, new session.
 - Job 9 (1190): engagement email, in-app and push notifications, including goal and full-time alerts; Resend and Brevo free-tier limits apply; owner approves email screenshots before any send. Scheduled 13 Dec 21:00 UTC, new session.
 
 ## 13 December 2026: homepage live scores and compact Good Sport card for members (Platform Updates 1200)
-
 - "Next fixtures" on the home page shows the live score (labelled "live, unofficial", with the info tip) for a match in play, and the kick-off date otherwise.
 - Signed-in members see a one-line The Good Sport card with a premiere reminder until episode one (March 2027; moved from 5 Jan 2027 on 13 Dec 2026); guests and everyone after the premiere keep the full block.
 
 ## 13 December 2026: analytics events audit and instrumentation (Platform Updates 1180)
-
 - [x] Audit of 12 to 13 Dec releases against `trackEvent` coverage; catalogue in `docs/analytics/events-2026-12-13.md` and `src/lib/analytics-events.ts`.
 - [x] 26 new consent-gated events: PuntPicks (9), PUNT AI (4), Annual Pass (4), release pop-ups (3), Roadmap (2), Good Sport (2), Referrals (2). Live-score events not duplicated.
 - [x] Migration `20261213210000_analytics_flow_events.sql`: categories `live_scores`, `puntpicks`, `punt_ai`; flow funnels in `admin_analytics_enhanced`; shown in Admin > Analytics.
@@ -1169,11 +1169,8 @@ Mirrors Admin > Platform Updates. Approved ambassador: one (name held in Admin).
 - [x] Legal: no page changes; changelog entry `[attorney review]`. No member email or notification.
 
 ## Job 9 (13 Dec 2026): engagement notifications (Platform Updates 1190)
-
 Optional live goal and full-time alerts (opt-in, off by default, consent `live_score_alerts`, 6 a day, "live, unofficial", Admin switch OFF); email send budget with an Admin alert at 80 percent and priority deferral; three email drafts awaiting owner approval; Newsroom draft; privacy row. Details: `docs/ENGAGEMENT_NOTIFICATIONS.md`.
-
 ## 13 December 2026: Mini-Leagues, PuntPoints v2 and Good Sport moved to March (Platform Updates 1210 to 1277)
-
 - [x] Owner approvals (13 Dec): Mini-Leagues scoring (3 points per correct pick, +1 upset at odds 2.50+), name "Mini-Leagues", 30-member cap; PuntPoints v2 numbers, existing balances untouched; Good Sport premiere "March 2027" (no day yet); NO PUNT INTENDED Vol. 1 publishes Fri 18 Dec; the 50 AI profiles stay as they are.
 - [x] Mini-Leagues 1 (migration `20261213220000_mini_leagues_1.sql`, applied): `leagues`, `league_members`, `league_join_events`, RPCs `create_league`, `join_league`, `leave_league`, `league_preview`, `regenerate_invite`, `league_standings`; RLS on all three tables; AI profiles blocked from leagues by trigger; 18+ attested, not on a break, 3 leagues per member, 30 members per league.
 - [x] Mini-Leagues 2 and 3 (code): `/leagues` hub, `/leagues/$leagueId` standings (This week, Season), invite landing `/l/$code`, WhatsApp share, side, header and mobile navigation, English and Afrikaans copy, legal copy (Terms, Privacy, versions `2026-12-14-mini-leagues`).
@@ -1187,14 +1184,13 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [ ] Owner: choose the Good Sport premiere day; confirm a public Festive League (opt-in, no prize until CPA s36 rules exist).
 
 ## 14 December 2026: Mini-League weekly bonuses (Platform Updates 1278)
-
 - [x] Owner decision: incentive for joining Mini-Leagues = PuntPoints bonus (not blanket double points) plus a Puntr-funded monthly OTT voucher giveaway (up to R250), giveaway pending attorney sign-off and not announced.
 - [x] Migration `20261213230000_mini_leagues_weekly_bonuses.sql` (applied): rules `league_active` (+5) and `league_week_win` (+25), double for weeks starting 14, 21 and 28 Dec; leagues qualify at 4 or more ranked members; `award_league_weekly_bonuses()` runs Tuesday 06:00 SAST (pg_cron `league-weekly-bonuses`); idempotent per league and week (`league_bonus_runs`).
 - [x] League page shows "Invite N more" until 4 members, then the bonus line; en-ZA and af copy and rule titles.
 - [ ] Monthly OTT voucher giveaway: rules and attorney brief drafted; build (eligibility table, admin draw, winner notice) only after sign-off.
 
-## 15 December 2026: Festive League campaign, weekly bonus, counsel tracker, Release control
 
+## 15 December 2026: Festive League campaign, weekly bonus, counsel tracker, Release control
 - [x] Homepage Mini-Leagues card, "Mini-Leagues" nav link with New tag (header, footer, sidebar, mobile), restyled invite page, leaderboards show only the functional boards (PR #681).
 - [x] Admin > Pop-ups (master switch, per-popup rules, stats) and the Festive League pop-up for visitors; NPI and exit promos paused. Migrations `20261215020000`, `20261215030000`, `20261215040000` (applied).
 - [x] Brevo allowance tracked (295/day) and shown in Admin > Emails; Brevo is the automatic overflow when Resend's daily cap is reached.
@@ -1207,7 +1203,6 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] Owner decision (15 Dec): R500 OTT draw retired (closed 14 Dec, 0 valid entries, no draw run). Entry form, Practice card and Privacy row removed; Terms says retired (2026-12-15-draw-retired); Feedback keeps rules with a closed notice. Migration `20261215100000`.
 
 ## 15 December 2026: Navigation tidy-up (owner request)
-
 - [x] Mobile dock tab renamed "Matchday Hub" to "Matchday" (`mobile.dock.predictions`, EN and AF); the hub keeps its full name elsewhere. Live Scores added to the Matchday flyout (`mobile.dock.flyout.liveScores`) and `/live-scores` lights the tab.
 - [x] Mini-Leagues now uses the Medal icon in the header, mobile menu, dock flyout and sidebar, so it no longer matches Brand ambassadors. Migration `20261215110000_nav_matchday_live_scores.sql` records it in Platform Updates.
 
@@ -1224,11 +1219,9 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - Release comms (pop-up, email, Newsroom article) not sent: owner to decide.
 
 ## 19 December 2026: shorter live match alerts (owner approved)
-
 - [x] Push and in-app live alerts now read "Kick-off! ⏱️", "Goal for {team}! ⚽️" (falls back to "Goal! ⚽️"), "Half-time ⏸️" and "Full time 🏁", with teams and score underneath (minute on goals). "live, unofficial" and the 18+ / helpline line removed from alerts per the owner; opt-in text and match pages keep the notice. Scoring side comes from the previous score (`detectAlerts`), copy keys from `alertCopyKeys`. EN and AF. Legal changelog entry `[attorney review]`; Privacy row label names all four alert types. No migration.
 
 ## 19 December 2026: Meta Ads onboarding fixes (Platform Updates, row 487a9c38)
-
 - [x] `/l/CODE` for the public Festive League: Festive copy (what Puntr is, 26 Dec to 7 Jan, three-step how it works, Festive meta tags) instead of the private-invite copy; member count hidden below 25 (`FESTIVE_MEMBERS_SHOWN_FROM`).
 - [x] Google sign-in hidden inside Facebook, Instagram, Messenger, TikTok and Snapchat in-app browsers (`isInAppBrowser`), with a note to use email.
 - [x] Sign-ups from a league invite (`/join?next=/l/CODE`) take a four-step path: email, confirm, profile, then `LeagueStep` joins the league, saves a default soccer favourites row and sends them to the Matchday Hub to make picks. Falls back to the normal steps if the join fails.
@@ -1236,18 +1229,15 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - Release comms: none (onboarding change for new visitors; no member-facing feature).
 
 ## 19 December 2026: Meta Ads Reel B hosting (Platform Updates, "Meta Ads: host Reel B and build the Festive League campaign draft")
-
 - [x] `public/ads/puntr-meta-reel-B-50-games.mp4` (1080x1920, 14 s, silent, 580 KB) served at `puntr.co.za/ads/` so Meta can fetch the video for the Festive League test ad. Storage buckets refuse uploads from the session, so the file ships with the site.
 - [x] `public/ads/puntr-meta-01-group-chat-feed-4x5.png` (1080x1350, 443 KB): Static 01 "group chat" as the A/B alternate creative in the same ad set.
 - [x] `public/ads/puntr-meta-reel-B-50-games-music.mp4` (1080x1920, 14 s, 870 KB): Reel B with an original instrumental track (generated, no vocals, royalty-free for ads), swapped into the Meta ad in place of the silent cut.
 - Release comms: none (internal marketing asset; no page or member-facing change).
 
 ## 19 December 2026: follow members (owner approved; Platform Updates "Follow members (incl. AI profiles) and Following feed")
-
 - [x] Follow button with public follower/following counts on every profile (`FollowControls`); follow lists private (RLS: own rows only); AI profiles followable with their label, AI cannot follow; cap 500. Following tab on the community feed (`/forum?feed=following`) and a "From members you follow" card in the Matchday Hub. No alerts on follow: instant alerts stay a Tipster Support benefit, and the profile note points followers to Support. Migration `20261219080000_member_follows.sql` (applied), types regenerated, data export includes follows, Privacy 2026-12-19-member-follows, legal changelog `[attorney review]`. EN and AF. Release comms (pop-up, email, Newsroom) drafted for owner approval, not sent.
 
 ## 19 December 2026: Mini-Leagues Simple score mode (owner approved the plan and its five decisions; opens Fri 8 Jan 2027)
-
 - Captains choose "How will you score?" when starting a league: Puntr scoring (unchanged) or Simple score, with 1 to 3 competitions. Captains can switch until the league's first match kicks off (`set_league_scoring_mode`).
 - Members guess the full-time score of each match: 3 exact, 2 right result and goal difference, 1 right result (`score_pick_points`, mirrored in `src/lib/score-mode.ts` with a parity test). Guesses live in `league_score_picks`, save as you tap until kick-off and never touch `predictions`, the hash chain, units, ROI or public leaderboards. No per-guess PuntPoints; weekly league bonuses apply, ties broken on exact scores.
 - Scores tab on `/leagues/$leagueId` (week by kick-off, other members' scores after kick-off), "Your league score" box on match pages, a home reminder for scores due in the next 48 hours, Exact / Result column in standings.
@@ -1256,7 +1246,6 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - Events: `score_mode_selected`, `score_pick_saved`, `score_pick_cleared`, `league_scores_viewed`, `league_scoring_changed`; `league_created` gains `scoring_mode`.
 
 ## 19 December 2026: social profiles programme, sessions 1 and 2 (owner approved; Platform Updates "Session 1" and "Session 2" rows)
-
 - [x] Admin > Project Rules tab: `project_rules` table (admin-only RLS), add, edit, switch on or off, delete, audit log. Seeded with the owner and repo rules (active) and five recommended rules (proposed). CLAUDE.md names it the primary guardrail. Migration `20261219230000_project_rules_and_fixture_duplicates.sql`.
 - [x] Duplicate fixtures: aliases for AZ, Dundee Utd and N.E.C. Nijmegen (`src/lib/pfie/teams.ts`), `findDuplicateFixtures` (`src/lib/pfie/duplicates.ts`), and three zero-child duplicate rows archived to `fixtures_removed_archive` (Beer-Sheva, Sheffield Utd, West Brom). Left for owner decisions: the N.E.C. 20:00 row (one SLA event refers to it), the phantom Motherwell v Dundee United fixture with picks, and the Porto/Sporting and Bayern/Slavia pairs that hold duels or picks.
 - [x] PUNT AI chat: 16px composer input (no iOS zoom), visualViewport keyboard handling, rounded tablet and desktop side panel.
@@ -1278,6 +1267,7 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - Adds the OddsProvider contract, explicit football competition allowlist, PSL exclusion at application and database layers, TypeScript contracts and Python TypedDict mirror for offline validation tooling.
 - The provider remains disabled pending documented collection, storage, display, attribution, retention and redistribution rights approval. No live feed or user-data collection is enabled in this phase.
 
+
 ## 21 December 2026: Fantasy Arena fictional universe correction
 
 - Owner clarified that Fantasy Arena uses fictional players, clubs, competitions and match outcomes. Third-party sports-data licensing is not a technical dependency for the core game.
@@ -1285,7 +1275,6 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - Any external data use is optional and must be explicitly scoped; it is not required for player search, drafting, match simulation or scoring.
 
 ## 23 December 2026: Brand Ambassador Festive League campaign (Platform Updates "Ambassador Festive League campaign: dashboard, assets, co-captain and voucher emails")
-
 - [x] Ambassador dashboard: Festive League section (join, share link with the ambassador's code, targets and live totals, private-league prompt), shown once an admin starts the campaign. New Festive League and private-league graphics, captions (EN and AF), Campaign Brief rewritten (was the closed founding campaign), and all graphics and Brand Guidelines moved to rounded corners.
 - [x] Ambassadors become co-captain (a title) when they join the public Festive League; badge in the standings.
 - [x] Joining voucher: an admin saves the code (Admin > Marketing > Ambassadors > Save joining voucher) and it is emailed after the ambassador joins, whichever happens first.
@@ -1297,12 +1286,10 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - Release comms: none (ambassadors only; no change for other members).
 
 ## 23 December 2026: Database types refreshed (Platform Updates "Refresh the generated database types")
-
 - [x] `src/integrations/supabase/types.ts` regenerated from production (adds ambassador vouchers, community badges, stacked picks, Fantasy Arena drafts, NO PUNT INTENDED. and PFIE market tables). Types only: no change to what the site does. Lint, typecheck, 1,561 tests and build pass; the failures noted on main earlier the same day are gone since PR #832.
 - Release comms: none.
 
 ## 23 December 2026: Polymarket coverage (Platform Updates "Polymarket as the default automated odds")
-
 - [x] Belgian clubs matched by Puntr's club names (Club Brugge and Cercle Brugge stay separate). Over/under 2.5 and both teams to score collected. Price updates cover every open match, soonest first; they used to stop at 100 markets.
 - [x] Puntr sets the odds on every pick (`docs/ODDS.md`): Polymarket where its price is good enough, Puntr's own odds everywhere else and always for the Betway Premiership. Stacked Picks use the same prices. Typed odds retired; own odds only from a slip photo Puntr reads, at most 15% above Puntr's. Migrations `20261223230000_puntr_odds_prices.sql` and `20261223230500_puntr_odds_locking.sql`.
 - [x] New match picker in the approved dark look: single picks, separate or stacked picks, Betslip Converter, Betslip Builder and PuntPicks in one place.
@@ -1313,18 +1300,17 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - Release comms: pop-up, email and Newsroom article to be drafted for owner approval.
 
 ## 24 December 2026: Belgian fixtures corrected (Platform Updates "Check Belgian Pro League fixture")
-
 - [x] Club Brugge v Charleroi (was Cercle Brugge), Standard Liege v Union St.-Gilloise added, seven kick-offs moved one hour later. Migration `20261224020000_fix_belgian_round_16.sql`. No member picks affected.
 - [ ] Check January kick-off times for La Liga, Serie A and Ligue 1, and fix the time zone reading in the fixture import.
 - Release comms: none.
 
 ### 24 December 2026: Betslip Builder upgrade, Betslip Converter rename
 
-| Task                                                        | Status | Notes                                                                                                                                                   |
-| ----------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Betting Slip Converter renamed Betslip Converter everywhere | Done   | English and Afrikaans copy, search, tools, tour, menus                                                                                                  |
-| Logos and landing pages                                     | Done   | `/betslip-builder` and `/betslip-converter`, own logo and own motion graphic each, in the sitemap, menu and search                                      |
-| Betslip Builder upgrade                                     | Done   | Odds on every pick, day and league filters, combined odds and chance, slip kept on the device, save privately or lock as picks, new PUNT AI read layout |
+| Task | Status | Notes |
+|---|---|---|
+| Betting Slip Converter renamed Betslip Converter everywhere | Done | English and Afrikaans copy, search, tools, tour, menus |
+| Logos and landing pages | Done | `/betslip-builder` and `/betslip-converter`, own logo and own motion graphic each, in the sitemap, menu and search |
+| Betslip Builder upgrade | Done | Odds on every pick, day and league filters, combined odds and chance, slip kept on the device, save privately or lock as picks, new PUNT AI read layout |
 
 ### 24 December 2026: New look, rewards and account (Platform Updates "New look: rewards with brand logos, account, guest and member views")
 
@@ -1332,7 +1318,6 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] Account: last ten calls, points history, then settings as a list. Each group opens its own view (`/account?section=...`); older links such as `/account#identity` open the right one.
 
 ### 24 December 2026: PUNT AI 1.4.0 (approved by the owner; Platform Updates 1446 to 1448)
-
 - [x] Past meetings from outside sources when Puntr has none: 2 credits, two agreeing publications, nothing found nothing charged. In the match drawer and the match room.
 - [x] One Pro allowance (150 credits a month, 50 on new Annual Passes) for every PUNT AI feature, enforced in the database. Free answers after a first pick.
 - [x] Top-up sheets where credits run out, "Your plan" in the Wallet, Pricing with a calculator, prices before every tap, the waiting question kept through checkout.
@@ -1343,7 +1328,6 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [ ] Release pop-up, email and Newsroom article: drafts for the owner's approval first.
 
 ### 24 December 2026: Mini-Leagues in the new look, and the community split counts AI tipsters (Platform Updates "New look: Mini-Leagues, league table and weekly email")
-
 - [x] Mini-Leagues home leads with your leagues, your place and how it moved; "Start a league" and "I have a code".
 - [x] League table with "What if": tap an ending and the table re-sorts. Other members' calls count only after kick-off.
 - [x] Community split counts members and Puntr's AI tipsters and says how many came from each. AI tipsters share Match result picks out like the researched chances, five a match first.
@@ -1379,7 +1363,6 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [ ] 13+ version: a separate, limited version after written clearance from counsel, ElevenLabs and the Film and Publication Board.
 
 ### 25 December 2026: Messages in the new look, and Admin > Messages (Platform Updates "Messages: new look and admin screen")
-
 - [x] Built on branch `feat/direct-messages`, screens shown to the owner. Not merged: waits for his approval.
 - [ ] `/messages`: hero with its own example-chat graphic, the two "who can message you" switches on a first visit, chat list with times. Conversation: fills the phone screen, list beside it on desktop, bottom sheets for options, block and report. No affiliate banner on these pages.
 - [ ] Entry points: site menu, account (with the unread count), profile button.
