@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
 import { supabase } from "@/integrations/supabase/client";
+import { resolveMessageReport } from "@/lib/direct-messages";
 import { formatDateTime } from "@/lib/format";
 
 /** Open reports on direct messages. The text is the copy kept when the member reported it. */
@@ -33,12 +34,11 @@ export function MessageReports() {
   }, [tick]);
 
   async function resolve(id: string) {
-    const { data: me } = await supabase.auth.getUser();
-    const { error } = await supabase
-      .from("dm_reports")
-      .update({ resolved_at: new Date().toISOString(), resolved_by: me.user?.id ?? null })
-      .eq("id", id);
-    if (error) return void toast.error(t("reports.error"));
+    try {
+      await resolveMessageReport(id);
+    } catch {
+      return void toast.error(t("reports.error"));
+    }
     toast.success(t("reports.resolved"));
     setTick((n) => n + 1);
   }

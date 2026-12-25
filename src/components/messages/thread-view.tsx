@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowLeft,
@@ -38,16 +38,20 @@ import { UserAvatar } from "@/components/user-avatar";
 import {
   DM_CHANGED_EVENT,
   DM_MAX_CHARS,
+  DM_PAGE_SIZE,
   DM_POLL_MS,
   blockMember,
   canSendDm,
   charsLeft,
   deleteMessage,
+  dropDeleted,
   dmErrorCode,
+  fetchLiveMessages,
   fetchMessages,
   fetchThreadInfo,
   hideThread,
   markRead,
+  mergeNewest,
   sendDm,
   setMuted,
   type DmMessage,
@@ -72,22 +76,50 @@ export function ThreadView({
   const [reportId, setReportId] = useState<string | null>(null);
   const [confirmBlock, setConfirmBlock] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
-  const lastCount = useRef(0);
+  const [hasEarlier, setHasEarlier] = useState(false);
+  const [loadingEarlier, setLoadingEarlier] = useState(false);
+  const shown = useRef<DmMessage[] | null>(null);
+  const newestId = useRef<string | null>(null);
+  /** Where the top message sat before earlier ones were added above it, so the page does not jump. */
+  const keepInPlace = useRef<{ id: string; top: number } | null>(null);
+
+  const show = useCallback((next: DmMessage[]) => {
+    shown.current = next;
+    setMessages(next);
+  }, []);
 
   const load = useCallback(() => {
     fetchThreadInfo(threadId)
       .then(setInfo)
       .catch(() => setInfo(null));
     fetchMessages(threadId)
-      .then((m) => {
-        setMessages(m);
-        if (m.length !== lastCount.current) {
-          lastCount.current = m.length;
+      .then((page) => {
+        const { messages: next, restarted } = mergeNewest(shown.current, page);
+        if (restarted) setHasEarlier(page.length >= DM_PAGE_SIZE);
+        show(next);
+        const newest = page.at(-1)?.id ?? null;
+        if (newest !== newestId.current) {
+          newestId.current = newest;
           void markRead(threadId).catch(() => undefined);
         }
+        // Earlier messages are not in this page, so ask separately whether any were deleted.
+        const oldest = next[0];
+        const pageStart = page[0];
+        if (oldest && pageStart && oldest.id !== pageStart.id) {
+          fetchLiveMessages(threadId, oldest.created_at, pageStart.created_at)
+            .then((live) => {
+              const now = shown.current ?? [];
+              const from = now.findIndex((m) => m.id === oldest.id);
+              const to = now.findIndex((m) => m.id === pageStart.id);
+              if (from < 0 || to <= from) return;
+              const kept = dropDeleted(now.slice(from, to), live);
+              if (kept.length < to - from) show([...now.slice(0, from), ...kept, ...now.slice(to)]);
+            })
+            .catch(() => undefined);
+        }
       })
-      .catch(() => setMessages([]));
-  }, [threadId]);
+      .catch(() => show(shown.current ?? []));
+  }, [threadId, show]);
 
   useEffect(() => {
     load();
@@ -101,12 +133,39 @@ export function ThreadView({
     };
   }, [load]);
 
+  const newestShown = messages?.at(-1)?.id;
   useEffect(() => {
     endRef.current?.scrollIntoView({ block: "end", behavior: "smooth" });
-  }, [messages?.length]);
+  }, [newestShown]);
+
+  useLayoutEffect(() => {
+    const anchor = keepInPlace.current;
+    if (!anchor) return;
+    keepInPlace.current = null;
+    const top = document.getElementById(`dm-${anchor.id}`)?.getBoundingClientRect().top;
+    if (top !== undefined) window.scrollBy({ top: top - anchor.top, behavior: "instant" });
+  }, [messages]);
 
   const errorText = (error: unknown) =>
     t(`error.${dmErrorCode(error instanceof Error ? error.message : undefined)}`);
+
+  async function loadEarlier() {
+    const first = shown.current?.[0];
+    if (!first || loadingEarlier) return;
+    setLoadingEarlier(true);
+    try {
+      const page = await fetchMessages(threadId, first.created_at);
+      const have = new Set(shown.current?.map((m) => m.id));
+      const top = document.getElementById(`dm-${first.id}`)?.getBoundingClientRect().top;
+      if (top !== undefined) keepInPlace.current = { id: first.id, top };
+      setHasEarlier(page.length >= DM_PAGE_SIZE);
+      show([...page.filter((m) => !have.has(m.id)), ...(shown.current ?? [])]);
+    } catch (error) {
+      toast.error(errorText(error));
+    } finally {
+      setLoadingEarlier(false);
+    }
+  }
 
   async function send() {
     if (!info || busy || !text.trim()) return;
@@ -157,6 +216,7 @@ export function ThreadView({
   async function remove(id: string) {
     try {
       await deleteMessage(id);
+      show((shown.current ?? []).filter((m) => m.id !== id));
       toast.success(t("thread.messageDeleted"));
       load();
     } catch (error) {
@@ -243,13 +303,29 @@ export function ThreadView({
       </header>
 
       <div className="flex-1 space-y-2 overflow-y-auto p-3 sm:p-4" aria-live="polite">
+        {hasEarlier && (
+          <div className="flex justify-center pb-2">
+            <Button
+              variant="outline"
+              className="min-h-11 rounded-full"
+              disabled={loadingEarlier}
+              onClick={() => void loadEarlier()}
+            >
+              {loadingEarlier ? t("thread.loading") : t("thread.olderLoad")}
+            </Button>
+          </div>
+        )}
         {messages === null ? (
           <div className="puntr-shimmer h-24 rounded-xl" />
         ) : messages.length === 0 ? (
           <p className="py-8 text-center text-sm text-muted-foreground">{t("thread.empty")}</p>
         ) : (
           messages.map((m) => (
-            <div key={m.id} className={`flex ${m.mine ? "justify-end" : "justify-start"}`}>
+            <div
+              id={`dm-${m.id}`}
+              key={m.id}
+              className={`flex ${m.mine ? "justify-end" : "justify-start"}`}
+            >
               <div className="flex max-w-[85%] items-end gap-1">
                 <div
                   className={`rounded-2xl px-3.5 py-2 text-sm leading-relaxed ${

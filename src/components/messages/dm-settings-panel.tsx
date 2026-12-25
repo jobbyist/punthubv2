@@ -9,7 +9,7 @@ import {
   DM_RETENTION_DAYS,
   dmErrorCode,
   fetchBlocks,
-  fetchDmEnabled,
+  fetchDmPlatformStatus,
   fetchDmSettings,
   saveDmSettings,
   unblockMember,
@@ -29,6 +29,7 @@ export function DmSettingsPanel({ userId }: { userId: string }) {
     allow_league: false,
   });
   const [blocks, setBlocks] = useState<DmBlock[]>([]);
+  const [retentionDays, setRetentionDays] = useState(DM_RETENTION_DAYS);
   const [busy, setBusy] = useState(false);
 
   const load = useCallback(() => {
@@ -41,7 +42,10 @@ export function DmSettingsPanel({ userId }: { userId: string }) {
   }, [userId]);
 
   useEffect(() => {
-    fetchDmEnabled().then(setEnabled);
+    void fetchDmPlatformStatus().then((s) => {
+      setEnabled(s.enabled);
+      setRetentionDays(s.retentionDays);
+    });
     load();
   }, [load]);
 
@@ -105,7 +109,7 @@ export function DmSettingsPanel({ userId }: { userId: string }) {
         ))}
       </div>
       <p className="mt-4 text-xs text-muted-foreground">
-        {t("settings.privacy", { days: DM_RETENTION_DAYS })}
+        {t("settings.privacy", { days: retentionDays })}
       </p>
 
       <h3 className="mt-6 text-sm font-semibold">{t("settings.blockedTitle")}</h3>
