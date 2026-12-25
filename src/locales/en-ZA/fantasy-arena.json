@@ -819,7 +819,7 @@
     "minutesLeft_other": "{{count}} minutes left",
     "hoursLeft_one": "{{count}} hour left",
     "hoursLeft_other": "{{count}} hours left",
-    "warned": "You missed a call, so the game made one for you. Miss another and the match is lost.",
+    "warned": "You missed a call, so the game made one for you. Miss the next one too and the match is lost.",
     "autoCall": "The game called for you",
     "theyChose": "{{name}} chose",
     "seeResult": "See the result",
@@ -888,9 +888,9 @@
       "defeat": "Level on goals. They had more half chances."
     },
     "forfeit": {
-      "win": "They missed two calls, so the match is yours.",
-      "defeat": "You missed two calls, so the match is theirs.",
-      "draw": "You both missed two calls."
+      "win": "They missed two calls in a row, so the match is yours.",
+      "defeat": "You missed two calls in a row, so the match is theirs.",
+      "draw": "You both missed two calls in a row."
     },
     "short": {
       "for": "Goal",
