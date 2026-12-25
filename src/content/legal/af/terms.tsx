@@ -24,7 +24,7 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 28 Desember 2026 (weergawes 2026-12-28-trading-cards,
+            <strong>Laas bygewerk:</strong> 28 Desember 2026 (weergawes
             2026-12-28-fantasy-arena-story, 2026-12-25-fantasy-arena-pilot,
             2026-12-28-fantasy-arena-open, 2026-12-26-fantasy-arena-sports,
             2026-12-25-delete-league, 2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140,
@@ -189,16 +189,15 @@ export function TermsAf() {
               daaglikse rondes, sprints, bekers en ligas het geen toegangsgeld, inset, kontant of
               prys nie, en niks waarvoor jy op Puntr betaal, gee &apos;n voordeel nie. Wedstryde
               word deur Puntr se eie sagteware gesimuleer en is nie werklike gebeure of werklike
-              ligas nie. Die begroting is &apos;n spelgetal, nie geld nie. Arena Points rangskik
-              spanne binne Fantasy Arena, apart vir elke sport, en kan dinge in die speletjie
-              ontsluit: dit is nie PuntPoints nie, het geen kontantwaarde nie en kan nie vir geld
-              omgeruil word nie. Plekke kan gevul word deur spanne wat die speletjie self bestuur,
-              altyd gemerk as &quot;Arena-span&quot;. Ons kan die reëls, datums of pryse in die
-              speletjie verander, dit staak, &apos;n ronde afstel, toetsuitslae uitvee, uitslae
-              regstel, of dit sluit. Ons kan &apos;n span verwyder of &apos;n lid uit die speletjie
-              hou as hulle dit misbruik, en ons sê vir hulle hoekom. Wanneer ons &apos;n uitslag
-              regstel, sien spelers wat verander het en hoekom. Jy kan &apos;n klaar ronde waarin jy
-              gespeel het, vir sewe dae rapporteer [attorney review].
+              ligas nie. Die begroting is &apos;n spelgetal, nie geld nie. Arena Points rangskik net
+              spanne binne Fantasy Arena, apart vir elke sport: dit is nie PuntPoints nie, het geen
+              kontantwaarde nie en kan nie omgeruil word nie. Plekke kan gevul word deur spanne wat
+              die speletjie self bestuur, altyd gemerk as &quot;Arena-span&quot;. Ons kan die reëls,
+              datums of pryse in die speletjie verander, dit staak, &apos;n ronde afstel,
+              toetsuitslae uitvee, uitslae regstel, of dit sluit. Ons kan &apos;n span verwyder of
+              &apos;n lid uit die speletjie hou as hulle dit misbruik, en ons sê vir hulle hoekom.
+              Wanneer ons &apos;n uitslag regstel, sien spelers wat verander het en hoekom. Jy kan
+              &apos;n klaar ronde waarin jy gespeel het, vir sewe dae rapporteer [attorney review].
             </p>
             <p className={P}>
               <strong>Story Mode en Face-Off (binne Fantasy Arena):</strong> elke Story Mode-episode
@@ -214,21 +213,6 @@ export function TermsAf() {
               of verloor nie en die wenner kry geen krediete, PuntPoints of geld nie. As jy twee
               keuses ná mekaar mis, eindig die wedstryd as &apos;n nederlaag. Die storie, sy klubs
               en sy mense is uitgedink [attorney review].
-            </p>
-            <p className={P}>
-              <strong>Ruilkaarte in Fantasy Arena:</strong> &apos;n kaart is &apos;n genommerde
-              digitale prent van &apos;n uitgedinkte speler. Jy ontsluit dit met Arena Points uit
-              daaglikse rondes in daardie speler se sport. Die prys word gewys voordat jy bevestig,
-              en om dit te ontsluit, verlaag nooit jou plek op &apos;n tabel nie. Terwyl daardie
-              speler in jou vyf is, voeg die kaart &apos;n klein deel by die punte wat hy in
-              daaglikse rondes vir jou kry, 5% toe hierdie geskryf is. Een kaart tel per vyf, en
-              kaarte tel nie in sprints, die beker of Face-Off nie. &apos;n Kaart het geen
-              kontantwaarde nie en is nie PuntPoints nie. Jy kan nie nou kaarte koop, verkoop of
-              ruil nie. As ons dit later oopmaak, sal dit sy eie reëls hê. Jy mag &apos;n kaart
-              binne Puntr gebruik, maar die kunswerk bly ons s&apos;n en ons vra dat jy dit nie
-              kopieer of aangee nie. Ons kan die pryse, die voordeel en hoeveel gemaak word,
-              verander vir rondes wat nog nie begin het nie, &apos;n fout regstel, of &apos;n kaart
-              terugneem wat deur misbruik verkry is, en ons sê vir jou hoekom [attorney review].
             </p>
           </section>
 

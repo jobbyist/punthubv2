@@ -125,7 +125,7 @@ const unease = (y: number) => {
 };
 
 /** Where the layers of the holder's edge sit, front to back, for the version without WebGL. */
-const EDGES = [-1, -0.6, -0.2, 0.2, 0.6, 1];
+const EDGES = Array.from({ length: 17 }, (_, i) => i / 8 - 1);
 
 /**
  * The card in 3D: it floats and turns by itself, and can be dragged, tilted or turned with the arrow keys. A browser
@@ -391,7 +391,10 @@ export function Card3D({
                 <span
                   key={at}
                   className="arena-card-edge"
-                  style={{ transform: `translateZ(calc(${at} * var(--half)))` }}
+                  style={{
+                    transform: `translateZ(calc(${at} * var(--half)))`,
+                    opacity: Math.abs(at) === 1 ? 1 : 0.4,
+                  }}
                 />
               ))}
               <span className="arena-card-wall -translate-x-1/2" />

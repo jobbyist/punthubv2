@@ -345,7 +345,11 @@
       "captain": "Kaptein",
       "cleanNote": "'n Skoon doel vereis 60 minute of meer op die veld."
     },
-    "arenaPointsStory": "Jy verdien Arena Points. Dit bepaal jou plek in die Arena-tabelle en oefen jou spelers in Story Mode. Dit is nie PuntPoints nie, dit kan nie gekoop word nie en dit het geen kontantwaarde nie."
+    "arenaPointsStory": "Jy verdien Arena Points. Dit bepaal jou plek in die Arena-tabelle en oefen jou spelers in Story Mode. Dit is nie PuntPoints nie, dit kan nie gekoop word nie en dit het geen kontantwaarde nie.",
+    "cardsTitle": "Skaars kaarte",
+    "cards": "Punte uit daaglikse rondes ontsluit ook skaars kaarte van daardie sport. Elke kaart wys sy prys. Terwyl die speler op jou kaart in jou vyf is, kry jy 5% meer punte vir daardie speler in daaglikse rondes. Een kaart tel per vyf.",
+    "cardsBoth": "Kaarte en oefening in Story Mode deel een balans, so punte wat jy vir die een gebruik, kan nie vir die ander gebruik word nie.",
+    "arenaPointsCards": "Jy verdien Arena Points. Dit bepaal jou plek in die Arena-tabelle, en om dit te gebruik, verlaag nooit jou plek nie. Dit is nie PuntPoints nie, dit kan nie gekoop word nie en dit het geen kontantwaarde nie."
   },
   "cup": {
     "title": "Kasi Knockout Cup {{number}}",
@@ -995,7 +999,7 @@
     "yes": "Ja, ontsluit dit",
     "notNow": "Nie nou nie",
     "unlocked": "{{player}} is joune: nommer {{number}} van {{of}}.",
-    "yours": "Joune, nommer {{number}}",
+    "yours": "Nommer {{number}}",
     "allTaken": "Almal weg",
     "progress": "{{now}} van {{target}}",
     "comingTitle": "Nuwe kaarte is op pad",

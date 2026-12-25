@@ -35,7 +35,7 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 28 December 2026 (versions 2026-12-28-trading-cards,
+            <strong>Last Updated:</strong> 28 December 2026 (versions
             2026-12-28-fantasy-arena-story, 2026-12-25-fantasy-arena-pilot,
             2026-12-28-fantasy-arena-open, 2026-12-26-fantasy-arena-sports,
             2026-12-25-delete-league, 2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140,
@@ -187,15 +187,14 @@ function Terms() {
               or change, and is not part of what Puntr Pro sells. The daily rounds, sprints, cups
               and leagues have no entry fee, stake, cash or prize, and nothing you pay for on Puntr
               gives an advantage. Matches are simulated by Puntr&apos;s own software and are not
-              real events or real leagues. The budget is a game number, not money. Arena Points rank
-              squads inside Fantasy Arena, separately for each sport, and can unlock things in the
-              game: they are not PuntPoints, have no cash value and cannot be exchanged for money.
-              Places may be filled by squads the game runs itself, always marked &quot;Arena
-              squad&quot;. We may change the rules, dates or prices in the game, pause it, call off
-              a round, clear test results, correct results, or close it. We may remove a squad or
-              keep a member out of the game if they misuse it, and we tell them why. When we correct
-              a result, players see what changed and why. You can report a finished round you played
-              in for seven days [attorney review].
+              real events or real leagues. The budget is a game number, not money. Arena Points only
+              rank squads inside Fantasy Arena, separately for each sport: they are not PuntPoints,
+              have no cash value and cannot be exchanged. Places may be filled by squads the game
+              runs itself, always marked &quot;Arena squad&quot;. We may change the rules, dates or
+              prices in the game, pause it, call off a round, clear test results, correct results,
+              or close it. We may remove a squad or keep a member out of the game if they misuse it,
+              and we tell them why. When we correct a result, players see what changed and why. You
+              can report a finished round you played in for seven days [attorney review].
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               <strong>Story Mode and Face-Off (inside Fantasy Arena):</strong> each Story Mode
@@ -209,19 +208,6 @@ function Terms() {
               playing the match: it is not a stake, nothing is won or lost with it and the winner
               receives no credits, PuntPoints or money. Missing two calls in a row ends the match as
               a defeat. The story, its clubs and its people are invented [attorney review].
-            </p>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
-              <strong>Trading cards in Fantasy Arena:</strong> a card is a numbered digital picture
-              of an invented player. You unlock it with Arena Points from daily rounds in that
-              player&apos;s sport. The price is shown before you confirm, and unlocking never lowers
-              your place on a table. While that player is in your five, the card adds a small share
-              to the points they score for you in daily rounds, 5% when this was written. One card
-              counts per five, and cards do not count in sprints, the cup or Face-Off. A card has no
-              cash value and is not PuntPoints. You cannot buy, sell or swap cards now. If we open
-              that later, it will have its own rules. You may use a card inside Puntr, but the
-              artwork stays ours and we ask you not to copy or pass it on. We may change the prices,
-              the boost and how many are made for rounds that have not started, correct a mistake,
-              or take back a card that was gained by misuse, and we tell you why [attorney review].
             </p>
           </section>
 

@@ -345,7 +345,11 @@
       "captain": "Captain",
       "cleanNote": "A clean sheet needs 60 minutes or more on the pitch."
     },
-    "arenaPointsStory": "You score Arena Points. They rank you in the Arena tables and train your players in Story Mode. They are not PuntPoints, they can't be bought and they have no cash value."
+    "arenaPointsStory": "You score Arena Points. They rank you in the Arena tables and train your players in Story Mode. They are not PuntPoints, they can't be bought and they have no cash value.",
+    "cardsTitle": "Rare cards",
+    "cards": "Points from daily rounds also unlock rare cards of that sport. Each card shows its price. While the player on your card is in your five, they score 5% more for you in daily rounds. One card counts per five.",
+    "cardsBoth": "Cards and Story Mode training share one balance, so points you use on one can't be used on the other.",
+    "arenaPointsCards": "You score Arena Points. They rank you in the Arena tables, and using them never lowers your place. They are not PuntPoints, they can't be bought and they have no cash value."
   },
   "cup": {
     "title": "Kasi Knockout Cup {{number}}",
@@ -995,7 +999,7 @@
     "yes": "Yes, unlock it",
     "notNow": "Not now",
     "unlocked": "{{player}} is yours: number {{number}} of {{of}}.",
-    "yours": "Yours, number {{number}}",
+    "yours": "Number {{number}}",
     "allTaken": "All taken",
     "progress": "{{now}} of {{target}}",
     "comingTitle": "New cards are on the way",

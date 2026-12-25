@@ -448,11 +448,6 @@ on conflict (id) do update set public = false;
 
 /* ---------- Paperwork ---------- */
 
-insert into public.notice_versions (kind, version, effective_at, url) values
-  ('privacy', '2026-12-28-trading-cards', now(), '/privacy'),
-  ('terms', '2026-12-28-trading-cards', now(), '/terms')
-on conflict (kind, version) do nothing;
-
 insert into public.legal_review_items (title, area, detail, source_ref, priority, sort_order)
 select v.title, 'Fantasy Arena', v.detail, 'docs/legal-changelog.md', 'high', v.n
   from (values
@@ -463,7 +458,7 @@ where not exists (select 1 from public.legal_review_items i where i.title = v.ti
 
 insert into public.platform_implementation_tasks (title, description, category, status, priority, progress, sort_order)
 select 'Fantasy Arena: trading cards',
-       'Rare cards unlocked with Arena Points: 18 at launch, one star per club. 80, 500 or 600 points by sport and a 5% boost in daily rounds (owner approved on 26 Dec 2026). Ships off in Admin > Fantasy Arena. Still to do: 15 more pictures, the owner''s test, then launch beside Story Mode.',
-       'feature', 'in_progress', 'high', 60,
+       'Rare cards unlocked with Arena Points: 18 at launch, one star per club. 80, 500 or 600 points by sport and a 5% boost in daily rounds (owner approved on 26 Dec 2026). All 18 are made. Ships off in Admin > Fantasy Arena. The owner opens them with the Arena on Monday 28 December. Terms and Privacy wording: PR 899.',
+       'feature', 'in_progress', 'high', 90,
        (select coalesce(max(sort_order), 0) from public.platform_implementation_tasks) + 10
 where not exists (select 1 from public.platform_implementation_tasks t where t.title = 'Fantasy Arena: trading cards');
