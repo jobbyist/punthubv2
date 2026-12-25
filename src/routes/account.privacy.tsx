@@ -1,3 +1,4 @@
+import { DmSettingsPanel } from "@/components/messages/dm-settings-panel";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
@@ -65,6 +66,7 @@ function AccountPrivacy() {
           <ExportSection />
           <MarketingSection userId={profile.id} />
           <PfieLearningSection userId={profile.id} />
+          <DmSettingsPanel userId={profile.id} />
           <TrackingSection />
           <RequestSection />
           <DeleteSection />

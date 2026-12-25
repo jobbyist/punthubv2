@@ -85,6 +85,8 @@ import { Route as LCodeRouteImport } from './routes/l.$code'
 import { Route as LeaguesIndexRouteImport } from './routes/leagues.index'
 import { Route as LeaguesLeagueIdRouteImport } from './routes/leagues.$leagueId'
 import { Route as MatchFixtureIdRouteImport } from './routes/match.$fixtureId'
+import { Route as MessagesIndexRouteImport } from './routes/messages.index'
+import { Route as MessagesThreadIdRouteImport } from './routes/messages.$threadId'
 import { Route as NewsroomIndexRouteImport } from './routes/newsroom.index'
 import { Route as NewsroomSlugRouteImport } from './routes/newsroom.$slug'
 import { Route as NewsroomRssDotxmlRouteImport } from './routes/newsroom.rss[.]xml'
@@ -537,6 +539,16 @@ const MatchFixtureIdRoute = MatchFixtureIdRouteImport.update({
   path: '/match/$fixtureId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MessagesIndexRoute = MessagesIndexRouteImport.update({
+  id: '/messages/',
+  path: '/messages/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MessagesThreadIdRoute = MessagesThreadIdRouteImport.update({
+  id: '/messages/$threadId',
+  path: '/messages/$threadId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NewsroomIndexRoute = NewsroomIndexRouteImport.update({
   id: '/newsroom/',
   path: '/newsroom/',
@@ -979,6 +991,7 @@ export interface FileRoutesByFullPath {
   '/l/$code': typeof LCodeRoute
   '/leagues/$leagueId': typeof LeaguesLeagueIdRoute
   '/match/$fixtureId': typeof MatchFixtureIdRoute
+  '/messages/$threadId': typeof MessagesThreadIdRoute
   '/newsroom/$slug': typeof NewsroomSlugRoute
   '/newsroom/rss.xml': typeof NewsroomRssDotxmlRoute
   '/no-punt-intended/$slug': typeof NoPuntIntendedSlugRoute
@@ -994,6 +1007,7 @@ export interface FileRoutesByFullPath {
   '/duels/': typeof DuelsIndexRoute
   '/fantasy-arena/': typeof FantasyArenaIndexRoute
   '/leagues/': typeof LeaguesIndexRoute
+  '/messages/': typeof MessagesIndexRoute
   '/newsroom/': typeof NewsroomIndexRoute
   '/no-punt-intended/': typeof NoPuntIntendedIndexRoute
   '/teams/': typeof TeamsIndexRoute
@@ -1127,6 +1141,7 @@ export interface FileRoutesByTo {
   '/l/$code': typeof LCodeRoute
   '/leagues/$leagueId': typeof LeaguesLeagueIdRoute
   '/match/$fixtureId': typeof MatchFixtureIdRoute
+  '/messages/$threadId': typeof MessagesThreadIdRoute
   '/newsroom/$slug': typeof NewsroomSlugRoute
   '/newsroom/rss.xml': typeof NewsroomRssDotxmlRoute
   '/no-punt-intended/$slug': typeof NoPuntIntendedSlugRoute
@@ -1142,6 +1157,7 @@ export interface FileRoutesByTo {
   '/duels': typeof DuelsIndexRoute
   '/fantasy-arena': typeof FantasyArenaIndexRoute
   '/leagues': typeof LeaguesIndexRoute
+  '/messages': typeof MessagesIndexRoute
   '/newsroom': typeof NewsroomIndexRoute
   '/no-punt-intended': typeof NoPuntIntendedIndexRoute
   '/teams': typeof TeamsIndexRoute
@@ -1277,6 +1293,7 @@ export interface FileRoutesById {
   '/l/$code': typeof LCodeRoute
   '/leagues/$leagueId': typeof LeaguesLeagueIdRoute
   '/match/$fixtureId': typeof MatchFixtureIdRoute
+  '/messages/$threadId': typeof MessagesThreadIdRoute
   '/newsroom/$slug': typeof NewsroomSlugRoute
   '/newsroom/rss.xml': typeof NewsroomRssDotxmlRoute
   '/no-punt-intended/$slug': typeof NoPuntIntendedSlugRoute
@@ -1292,6 +1309,7 @@ export interface FileRoutesById {
   '/duels/': typeof DuelsIndexRoute
   '/fantasy-arena/': typeof FantasyArenaIndexRoute
   '/leagues/': typeof LeaguesIndexRoute
+  '/messages/': typeof MessagesIndexRoute
   '/newsroom/': typeof NewsroomIndexRoute
   '/no-punt-intended/': typeof NoPuntIntendedIndexRoute
   '/teams/': typeof TeamsIndexRoute
@@ -1428,6 +1446,7 @@ export interface FileRouteTypes {
     | '/l/$code'
     | '/leagues/$leagueId'
     | '/match/$fixtureId'
+    | '/messages/$threadId'
     | '/newsroom/$slug'
     | '/newsroom/rss.xml'
     | '/no-punt-intended/$slug'
@@ -1443,6 +1462,7 @@ export interface FileRouteTypes {
     | '/duels/'
     | '/fantasy-arena/'
     | '/leagues/'
+    | '/messages/'
     | '/newsroom/'
     | '/no-punt-intended/'
     | '/teams/'
@@ -1576,6 +1596,7 @@ export interface FileRouteTypes {
     | '/l/$code'
     | '/leagues/$leagueId'
     | '/match/$fixtureId'
+    | '/messages/$threadId'
     | '/newsroom/$slug'
     | '/newsroom/rss.xml'
     | '/no-punt-intended/$slug'
@@ -1591,6 +1612,7 @@ export interface FileRouteTypes {
     | '/duels'
     | '/fantasy-arena'
     | '/leagues'
+    | '/messages'
     | '/newsroom'
     | '/no-punt-intended'
     | '/teams'
@@ -1725,6 +1747,7 @@ export interface FileRouteTypes {
     | '/l/$code'
     | '/leagues/$leagueId'
     | '/match/$fixtureId'
+    | '/messages/$threadId'
     | '/newsroom/$slug'
     | '/newsroom/rss.xml'
     | '/no-punt-intended/$slug'
@@ -1740,6 +1763,7 @@ export interface FileRouteTypes {
     | '/duels/'
     | '/fantasy-arena/'
     | '/leagues/'
+    | '/messages/'
     | '/newsroom/'
     | '/no-punt-intended/'
     | '/teams/'
@@ -1875,6 +1899,7 @@ export interface RootRouteChildren {
   LCodeRoute: typeof LCodeRoute
   LeaguesLeagueIdRoute: typeof LeaguesLeagueIdRoute
   MatchFixtureIdRoute: typeof MatchFixtureIdRoute
+  MessagesThreadIdRoute: typeof MessagesThreadIdRoute
   NewsroomSlugRoute: typeof NewsroomSlugRoute
   NewsroomRssDotxmlRoute: typeof NewsroomRssDotxmlRoute
   NoPuntIntendedSlugRoute: typeof NoPuntIntendedSlugRoute
@@ -1889,6 +1914,7 @@ export interface RootRouteChildren {
   DuelsIndexRoute: typeof DuelsIndexRoute
   FantasyArenaIndexRoute: typeof FantasyArenaIndexRoute
   LeaguesIndexRoute: typeof LeaguesIndexRoute
+  MessagesIndexRoute: typeof MessagesIndexRoute
   NewsroomIndexRoute: typeof NewsroomIndexRoute
   NoPuntIntendedIndexRoute: typeof NoPuntIntendedIndexRoute
   TeamsIndexRoute: typeof TeamsIndexRoute
@@ -2476,6 +2502,20 @@ declare module '@tanstack/react-router' {
       path: '/match/$fixtureId'
       fullPath: '/match/$fixtureId'
       preLoaderRoute: typeof MatchFixtureIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/messages/': {
+      id: '/messages/'
+      path: '/messages'
+      fullPath: '/messages/'
+      preLoaderRoute: typeof MessagesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/messages/$threadId': {
+      id: '/messages/$threadId'
+      path: '/messages/$threadId'
+      fullPath: '/messages/$threadId'
+      preLoaderRoute: typeof MessagesThreadIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/newsroom/': {
@@ -3088,6 +3128,7 @@ const rootRouteChildren: RootRouteChildren = {
   LCodeRoute: LCodeRoute,
   LeaguesLeagueIdRoute: LeaguesLeagueIdRoute,
   MatchFixtureIdRoute: MatchFixtureIdRoute,
+  MessagesThreadIdRoute: MessagesThreadIdRoute,
   NewsroomSlugRoute: NewsroomSlugRoute,
   NewsroomRssDotxmlRoute: NewsroomRssDotxmlRoute,
   NoPuntIntendedSlugRoute: NoPuntIntendedSlugRoute,
@@ -3102,6 +3143,7 @@ const rootRouteChildren: RootRouteChildren = {
   DuelsIndexRoute: DuelsIndexRoute,
   FantasyArenaIndexRoute: FantasyArenaIndexRoute,
   LeaguesIndexRoute: LeaguesIndexRoute,
+  MessagesIndexRoute: MessagesIndexRoute,
   NewsroomIndexRoute: NewsroomIndexRoute,
   NoPuntIntendedIndexRoute: NoPuntIntendedIndexRoute,
   TeamsIndexRoute: TeamsIndexRoute,

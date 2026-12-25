@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { TeamBadgesPanel } from "@/components/admin/badges-admin";
 import { FixtureCsvImport } from "@/components/admin/fixture-csv-import";
 import { LaunchAudience } from "@/components/admin/launch-panel";
+import { MessageReports } from "@/components/admin/message-reports";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -405,7 +406,17 @@ interface ReportRow {
   created_at: string;
 }
 
+/** Reported picks, then reported direct messages. */
 export function ReportsTab() {
+  return (
+    <div className="space-y-8">
+      <PickReports />
+      <MessageReports />
+    </div>
+  );
+}
+
+function PickReports() {
   const { t } = useTranslation("admin");
   const [tick, setTick] = useState(0);
   const { data, failed: error } = useAsync(async () => {
