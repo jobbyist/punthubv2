@@ -22,6 +22,7 @@ import {
   leagueErrorKey,
   leagueInviteUrl,
   leagueShareText,
+  showsMemberCount,
 } from "@/lib/leagues-data";
 import { getMemberSignals } from "@/lib/member-signals.functions";
 import { whatsappUrl } from "@/lib/referral";
@@ -176,10 +177,12 @@ export function FestiveJoinCard({
         {t(`festive.join.title.${placement}`)}
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">{t("festive.join.body")}</p>
-      <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold">
-        <Users className="size-3.5 text-primary" aria-hidden />
-        {t("festive.members", { count: campaign.members })}
-      </p>
+      {showsMemberCount(campaign.members) && (
+        <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold">
+          <Users className="size-3.5 text-primary" aria-hidden />
+          {t("festive.members", { count: campaign.members })}
+        </p>
+      )}
       {campaign.giveaway_open && (
         <p className="rounded-2xl mt-3 border border-primary/30 bg-primary-soft/50 p-2.5 text-xs leading-relaxed">
           <span className="mr-1.5 border border-foreground/40 px-1 text-xs font-bold">
