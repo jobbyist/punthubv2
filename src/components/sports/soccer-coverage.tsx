@@ -85,7 +85,7 @@ export function CoverageBoard({ live }: { live: SoccerCoverageLive }) {
         <div
           role="tablist"
           aria-label={t("soccer.coverage.title")}
-          className="flex gap-1 overflow-x-auto border-b border-border"
+          className="flex gap-1 overflow-x-auto overflow-y-hidden border-b border-border [scrollbar-width:none]"
         >
           {COVERAGE_VIEWS.map((p) => {
             const on = p === phase;

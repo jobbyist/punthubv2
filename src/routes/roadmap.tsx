@@ -104,8 +104,10 @@ function SportRow({ item, launch, last }: { item: RoadmapItem; launch: string; l
       ? t("since", { date: shortDate(launch, year) })
       : "";
   return (
-    <li className="relative grid grid-cols-[28px_1fr] gap-3 sm:grid-cols-[150px_28px_1fr] sm:gap-4">
-      <p className="hidden pt-[1.15rem] text-right text-sm font-bold tnum sm:block">{dates}</p>
+    <li className="relative grid grid-cols-[28px_1fr] gap-3 sm:grid-cols-[176px_28px_1fr] sm:gap-4">
+      <p className="hidden whitespace-nowrap pt-[1.15rem] text-right text-sm font-bold tnum sm:block">
+        {dates}
+      </p>
       <div className="relative flex justify-center">
         <span
           className={`relative z-10 mt-3.5 grid size-7 place-items-center rounded-full ${

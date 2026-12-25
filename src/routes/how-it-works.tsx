@@ -69,7 +69,7 @@ function HowItWorks() {
               <ul className="mt-3 space-y-1.5">
                 {(["b1", "b2"] as const).map((b) => (
                   <li key={b} className="flex items-center gap-2 text-sm">
-                    <Check className="size-4 text-primary" /> {t(`steps.${k}.${b}`)}
+                    <Check className="size-4 shrink-0 text-primary" /> {t(`steps.${k}.${b}`)}
                   </li>
                 ))}
               </ul>
