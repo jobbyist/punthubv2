@@ -58,6 +58,7 @@ export const PFIE_EXTRA_INGEST_KEYS = [
 
 export function isPfieIngestCompetition(key: CompetitionKey): boolean {
   return (
-    PFIE_LAUNCH_KEY_SET.has(key) || (PFIE_EXTRA_INGEST_KEYS as readonly CompetitionKey[]).includes(key)
+    PFIE_LAUNCH_KEY_SET.has(key) ||
+    (PFIE_EXTRA_INGEST_KEYS as readonly CompetitionKey[]).includes(key)
   );
 }

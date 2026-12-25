@@ -384,7 +384,7 @@ function SportHero({
         >
           <Icon className="size-7" aria-hidden="true" />
         </span>
-        <p className="inline-flex flex-wrap items-center gap-2 border border-primary/30 bg-primary-soft px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary">
+        <p className="rounded-full inline-flex flex-wrap items-center gap-2 border border-primary/30 bg-primary-soft px-3 py-1 text-xs font-bold text-primary">
           {status}
         </p>
       </motion.div>

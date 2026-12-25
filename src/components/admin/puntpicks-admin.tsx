@@ -84,7 +84,12 @@ export function PuntPicksAdmin() {
           </div>
         ))}
       </div>
-      <Button variant="outline" size="sm" className="mt-3" onClick={() => void save(data.settings.enabled)}>
+      <Button
+        variant="outline"
+        size="sm"
+        className="mt-3"
+        onClick={() => void save(data.settings.enabled)}
+      >
         {t("admin.saveCaps")}
       </Button>
       <dl className="tnum mt-4 grid grid-cols-2 gap-2 text-sm sm:grid-cols-5">
@@ -104,7 +109,10 @@ export function PuntPicksAdmin() {
         ))}
       </dl>
       <div className="mt-3 h-2 w-full bg-muted" role="presentation">
-        <div className={share >= 80 ? "h-2 bg-destructive" : "h-2 bg-primary"} style={{ width: `${share}%` }} />
+        <div
+          className={share >= 80 ? "h-2 bg-destructive" : "h-2 bg-primary"}
+          style={{ width: `${share}%` }}
+        />
       </div>
       <p className="mt-2 text-xs text-muted-foreground">{t("admin.help")}</p>
     </section>

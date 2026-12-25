@@ -37,10 +37,12 @@ describe("NPI pop-up", () => {
 
   it("respects sign-up, the quiet period and the cap", () => {
     expect(npiDue({ ...regular, shows: 0, lastAt: 0, joined: true }, now, "/", false)).toBe(false);
-    expect(npiDue({ ...regular, shows: 1, lastAt: now - 1000, joined: false }, now, "/", false)).toBe(false);
-    expect(npiDue({ ...regular, shows: 1, lastAt: now - NPI_QUIET_MS, joined: false }, now, "/", false)).toBe(
-      true,
-    );
+    expect(
+      npiDue({ ...regular, shows: 1, lastAt: now - 1000, joined: false }, now, "/", false),
+    ).toBe(false);
+    expect(
+      npiDue({ ...regular, shows: 1, lastAt: now - NPI_QUIET_MS, joined: false }, now, "/", false),
+    ).toBe(true);
     expect(npiDue({ ...regular, shows: 3, lastAt: 0, joined: false }, now, "/", false)).toBe(false);
   });
 

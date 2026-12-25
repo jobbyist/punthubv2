@@ -51,7 +51,8 @@ export function calculateSpendRunRate(input: {
     .reduce((sum, row) => sum + row.spendUsd, 0);
   const last7DayAverageUsd = rateWindowDays > 0 ? last7Spend / rateWindowDays : 0;
   const currentDaySpendUsd =
-    input.dailySpend.find((row) => row.day.slice(0, 10) === input.today.slice(0, 10))?.spendUsd ?? 0;
+    input.dailySpend.find((row) => row.day.slice(0, 10) === input.today.slice(0, 10))?.spendUsd ??
+    0;
   const projectedTotalUsd =
     observedDays > 0
       ? input.spentUsd + observedDailyUsd * Math.max(0, daysRemaining - 1)

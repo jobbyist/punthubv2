@@ -56,7 +56,9 @@ export interface SlaSummary {
 const UNTIMED = new Set(["postponed", "cancelled", "abandoned"]);
 
 const percentile = (sorted: number[], p: number): number | null =>
-  sorted.length ? sorted[Math.min(sorted.length - 1, Math.ceil((p / 100) * sorted.length) - 1)]! : null;
+  sorted.length
+    ? sorted[Math.min(sorted.length - 1, Math.ceil((p / 100) * sorted.length) - 1)]!
+    : null;
 
 export function summariseSettlement(rows: SlaRow[], now: Date): SlaSummary {
   const fixtures = rows.map((row): SlaFixture => {
@@ -75,7 +77,10 @@ export function summariseSettlement(rows: SlaRow[], now: Date): SlaSummary {
       away: row.away,
       kickoffAt: row.kickoff_at,
       status: row.status,
-      score: row.home_score !== null && row.away_score !== null ? `${row.home_score}-${row.away_score}` : null,
+      score:
+        row.home_score !== null && row.away_score !== null
+          ? `${row.home_score}-${row.away_score}`
+          : null,
       picks: row.picks,
       open,
       minutesToSettle,
@@ -93,14 +98,20 @@ export function summariseSettlement(rows: SlaRow[], now: Date): SlaSummary {
   const slowest =
     [...fixtures]
       .filter((f) => !f.untimed && (f.minutesToSettle !== null || f.overdue))
-      .sort((a, b) => (b.minutesToSettle ?? b.minutesOpen ?? 0) - (a.minutesToSettle ?? a.minutesOpen ?? 0))[0] ??
-    null;
+      .sort(
+        (a, b) =>
+          (b.minutesToSettle ?? b.minutesOpen ?? 0) - (a.minutesToSettle ?? a.minutesOpen ?? 0),
+      )[0] ?? null;
   return {
     fixtures,
-    overdue: fixtures.filter((f) => f.overdue).sort((a, b) => (b.minutesOpen ?? 0) - (a.minutesOpen ?? 0)),
+    overdue: fixtures
+      .filter((f) => f.overdue)
+      .sort((a, b) => (b.minutesOpen ?? 0) - (a.minutesOpen ?? 0)),
     timed: timedValues.length,
     withinTarget,
-    withinTargetPct: timedValues.length ? Math.round((withinTarget / timedValues.length) * 100) : null,
+    withinTargetPct: timedValues.length
+      ? Math.round((withinTarget / timedValues.length) * 100)
+      : null,
     medianMinutes: percentile(timedValues, 50),
     p90Minutes: percentile(timedValues, 90),
     slowest,

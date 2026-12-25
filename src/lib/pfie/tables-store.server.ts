@@ -3,8 +3,17 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
-import { completedMatchCounts, dedupeCompletedMatches, type CompletedMatchEvidence } from "./history";
-import { MATCHDAY_OPEN_AHEAD_MS, MATCHDAY_OPEN_BEHIND_MS, type SyncStatusRow, type TablesStore } from "./tables";
+import {
+  completedMatchCounts,
+  dedupeCompletedMatches,
+  type CompletedMatchEvidence,
+} from "./history";
+import {
+  MATCHDAY_OPEN_AHEAD_MS,
+  MATCHDAY_OPEN_BEHIND_MS,
+  type SyncStatusRow,
+  type TablesStore,
+} from "./tables";
 import type { StandingRow } from "./standings";
 
 import { displayTeamName } from "./teams";
@@ -18,7 +27,8 @@ async function canonicalCompetitionTeams(competition: string): Promise<string[]>
     .eq("competition", competition)
     .order("synced_at", { ascending: false })
     .limit(200);
-  if (standingsError) throw new Error(`league_standings team identities: ${standingsError.message}`);
+  if (standingsError)
+    throw new Error(`league_standings team identities: ${standingsError.message}`);
   const rows = (standings ?? []) as { team: string; season: string; synced_at: string }[];
   if (rows.length) {
     const latestSeason = rows[0]!.season;
@@ -71,9 +81,15 @@ async function completedEvidence(
     day: "2-digit",
   });
   return [
-    ...((fixtures.data ?? []) as {
-      home: string; away: string; kickoff_at: string; home_score: number; away_score: number;
-    }[]).map((r) => ({
+    ...(
+      (fixtures.data ?? []) as {
+        home: string;
+        away: string;
+        kickoff_at: string;
+        home_score: number;
+        away_score: number;
+      }[]
+    ).map((r) => ({
       matchDate: dateInSast.format(new Date(r.kickoff_at)),
       home: r.home,
       away: r.away,
@@ -81,9 +97,15 @@ async function completedEvidence(
       awayScore: r.away_score,
       kickoffAt: r.kickoff_at,
     })),
-    ...((history.data ?? []) as {
-      home: string; away: string; match_date: string; home_score: number; away_score: number;
-    }[]).map((r) => ({
+    ...(
+      (history.data ?? []) as {
+        home: string;
+        away: string;
+        match_date: string;
+        home_score: number;
+        away_score: number;
+      }[]
+    ).map((r) => ({
       matchDate: r.match_date,
       home: r.home,
       away: r.away,
@@ -182,9 +204,15 @@ export function createTablesStore(): TablesStore {
         day: "2-digit",
       });
       const rows: CompletedMatchEvidence[] = [
-        ...((fixtures.data ?? []) as {
-          home: string; away: string; kickoff_at: string; home_score: number; away_score: number;
-        }[]).map((r) => ({
+        ...(
+          (fixtures.data ?? []) as {
+            home: string;
+            away: string;
+            kickoff_at: string;
+            home_score: number;
+            away_score: number;
+          }[]
+        ).map((r) => ({
           matchDate: dateInSast.format(new Date(r.kickoff_at)),
           home: r.home,
           away: r.away,
@@ -192,9 +220,15 @@ export function createTablesStore(): TablesStore {
           awayScore: r.away_score,
           kickoffAt: r.kickoff_at,
         })),
-        ...((history.data ?? []) as {
-          home: string; away: string; match_date: string; home_score: number; away_score: number;
-        }[]).map((r) => ({
+        ...(
+          (history.data ?? []) as {
+            home: string;
+            away: string;
+            match_date: string;
+            home_score: number;
+            away_score: number;
+          }[]
+        ).map((r) => ({
           matchDate: r.match_date,
           home: r.home,
           away: r.away,
@@ -233,9 +267,15 @@ export function createTablesStore(): TablesStore {
         day: "2-digit",
       });
       const rows: CompletedMatchEvidence[] = [
-        ...((fixtures.data ?? []) as {
-          home: string; away: string; kickoff_at: string; home_score: number; away_score: number;
-        }[]).map((r) => ({
+        ...(
+          (fixtures.data ?? []) as {
+            home: string;
+            away: string;
+            kickoff_at: string;
+            home_score: number;
+            away_score: number;
+          }[]
+        ).map((r) => ({
           matchDate: dateInSast.format(new Date(r.kickoff_at)),
           home: r.home,
           away: r.away,
@@ -243,9 +283,15 @@ export function createTablesStore(): TablesStore {
           awayScore: r.away_score,
           kickoffAt: r.kickoff_at,
         })),
-        ...((history.data ?? []) as {
-          home: string; away: string; match_date: string; home_score: number; away_score: number;
-        }[]).map((r) => ({
+        ...(
+          (history.data ?? []) as {
+            home: string;
+            away: string;
+            match_date: string;
+            home_score: number;
+            away_score: number;
+          }[]
+        ).map((r) => ({
           matchDate: r.match_date,
           home: r.home,
           away: r.away,
@@ -253,7 +299,10 @@ export function createTablesStore(): TablesStore {
           awayScore: r.away_score,
         })),
       ];
-      return dedupeCompletedMatches(rows, await canonicalCompetitionTeams("CAF Confederation Cup")).map((row) => ({
+      return dedupeCompletedMatches(
+        rows,
+        await canonicalCompetitionTeams("CAF Confederation Cup"),
+      ).map((row) => ({
         home: row.home,
         away: row.away,
         kickoffAt: row.kickoffAt ?? `${row.matchDate}T12:00:00.000Z`,
@@ -295,7 +344,8 @@ export function createTablesStore(): TablesStore {
         .order("synced_at", { ascending: false })
         .limit(1);
       if (error) throw new Error(`league_standings published: ${error.message}`);
-      const row = (data ?? [])[0] as { synced_at?: string; source_domain?: string | null } | undefined;
+      const row = (data ?? [])[0] as
+        { synced_at?: string; source_domain?: string | null } | undefined;
       return row?.synced_at ? { at: row.synced_at, domain: row.source_domain ?? "" } : null;
     },
     async replaceStandings(input) {
@@ -303,7 +353,10 @@ export function createTablesStore(): TablesStore {
         p_key: input.key,
         p_competition: input.competition,
         p_season: input.season,
-        p_rows: input.rows.map((row) => ({ ...row, team: displayTeamName(input.competition, row.team) })),
+        p_rows: input.rows.map((row) => ({
+          ...row,
+          team: displayTeamName(input.competition, row.team),
+        })),
         p_source_domain: input.domain,
         p_source_url: input.url,
       });

@@ -41,7 +41,12 @@ function Tile({
       <span className="grid size-8 place-items-center rounded-lg bg-primary-soft text-primary">
         <Icon className="size-4" aria-hidden />
       </span>
-      <p className={cn("mt-3 font-display text-2xl font-extrabold tnum", tone === "positive" && "text-primary")}>
+      <p
+        className={cn(
+          "mt-3 font-display text-2xl font-extrabold tnum",
+          tone === "positive" && "text-primary",
+        )}
+      >
         {children}
       </p>
       <p className="text-xs text-muted-foreground">{label}</p>
@@ -87,7 +92,10 @@ export function ProfileStats({ stats }: { stats: ProfileStatsData }) {
         </Tile>
       </div>
 
-      <div className="puntr-rise mt-3 rounded-xl border border-border bg-card p-4" style={{ ["--i" as string]: 5 }}>
+      <div
+        className="puntr-rise mt-3 rounded-xl border border-border bg-card p-4"
+        style={{ ["--i" as string]: 5 }}
+      >
         <p className="text-xs font-semibold text-muted-foreground">{t("record.stats.form")}</p>
         {form.length > 0 ? (
           <>

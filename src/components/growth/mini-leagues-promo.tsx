@@ -58,8 +58,10 @@ export function MiniLeaguesPromo({ variant = "home" }: { variant?: "home" | "pag
       <div className="pointer-events-none absolute -right-20 -top-24 -z-10 size-80 rounded-full bg-[#16A34A]/20 blur-3xl" />
       <div className="grid items-center gap-7 md:grid-cols-[minmax(0,1fr)_minmax(250px,340px)]">
         <div>
-          <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.22em] text-[#4ADE80]">
-            <span className="bg-[#16A34A] px-1.5 py-0.5 text-white">{t("festive.promo.tag")}</span>
+          <p className="flex items-center gap-2 text-xs font-bold text-[#4ADE80]">
+            <span className="rounded-full bg-[#16A34A] px-1.5 py-0.5 text-white">
+              {t("festive.promo.tag")}
+            </span>
             {t("festive.promo.kicker")}
           </p>
           <h2
@@ -77,7 +79,7 @@ export function MiniLeaguesPromo({ variant = "home" }: { variant?: "home" | "pag
             <Link
               to={ctaTo}
               onClick={() => track("join")}
-              className="inline-flex h-11 items-center gap-2 bg-[#16A34A] px-5 text-sm font-extrabold text-white hover:bg-[#1E9752]"
+              className="rounded-2xl inline-flex h-11 items-center gap-2 bg-[#16A34A] px-5 text-sm font-extrabold text-white hover:bg-[#1E9752]"
             >
               {joined ? t("festive.promo.open") : t("festive.cta")}{" "}
               <ArrowUpRight className="size-4" />
@@ -92,15 +94,13 @@ export function MiniLeaguesPromo({ variant = "home" }: { variant?: "home" | "pag
               </Link>
             )}
           </div>
-          <p className="mt-4 text-[10px] font-semibold uppercase tracking-[.16em] text-white/40">
+          <p className="mt-4 text-xs font-semibold text-white/40">
             {c.giveaway_open ? t("festive.promo.fineGiveaway") : t("festive.promo.fine")}
           </p>
         </div>
 
         <div className="mx-auto w-full max-w-[340px] border border-white/10 bg-white/[.045] p-5">
-          <p className="text-[9px] font-bold uppercase tracking-[.18em] text-[#4ADE80]">
-            {t("festive.promo.panel")}
-          </p>
+          <p className="text-xs font-bold text-[#4ADE80]">{t("festive.promo.panel")}</p>
           <p className="mt-1 flex items-baseline gap-2 font-display text-4xl font-extrabold tracking-tight">
             {c.members}
             <span className="text-xs font-semibold tracking-normal text-white/60">
@@ -136,8 +136,8 @@ export function MiniLeaguesPromo({ variant = "home" }: { variant?: "home" | "pag
       {c.giveaway_open && (
         <div className="mt-6 flex flex-wrap items-center gap-4 border border-[#4ADE80]/35 bg-[#16A34A]/10 p-4">
           <Users className="size-5 shrink-0 text-[#4ADE80]" aria-hidden="true" />
-          <div className="min-w-0 flex-1">
-            <p className="text-[9px] font-bold uppercase tracking-[.18em] text-[#4ADE80]">
+          <div className="min-w-[min(100%,14rem)] flex-1">
+            <p className="text-xs font-bold text-[#4ADE80]">
               {t("festive.giveawayTag")}{" "}
               <span className="ml-1 border border-white/30 px-1 text-white/70">
                 {t("festive.ad")}

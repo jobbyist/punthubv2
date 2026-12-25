@@ -221,8 +221,8 @@ function CopiedPickCard({ pick }: { pick: CopiedPick }) {
       </p>
       {pick.reasoning && <p className="mt-2 text-sm text-muted-foreground">{pick.reasoning}</p>}
       {pick.note && (
-        <div className="mt-3 border-l-2 border-primary bg-primary-soft/40 p-3">
-          <p className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-primary">
+        <div className="rounded-2xl mt-3 border-l-2 border-primary bg-primary-soft/40 p-3">
+          <p className="flex items-center gap-1 text-xs font-bold text-primary">
             <Lock className="size-3" aria-hidden="true" />
             {t("copies.note")}
           </p>

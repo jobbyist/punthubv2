@@ -38,13 +38,13 @@ Margin = (price − PayFast fee incl. VAT − payout share − worst-case AI if 
 
 Floor enforced: 60% worst case, at R18.50 and R22 per dollar, card and EFT. **Recommendation: keep the three packs.** The cheapest viable Starter price at the floor is R20.32, so R25 has headroom. Do not sell a pack under R20, because R2 plus VAT is too large a share of it. Unused credits are extra margin and are not counted.
 
-## Puntr Pro (R99 a month)
-Card fee R5.94 incl. VAT leaves R93.06. Pro stays "unlimited" in the interface but needs a server-side fair-use stop:
+## Puntr Pro (R99 a month), from 24 December 2026
+One allowance of **150 credits a month** for every PUNT AI feature (`pro_credits_monthly`), **50** on Annual Passes from 25 December (`pro_credits_annual_pass`). The database takes from it first, then from the member's own credits. There are no separate caps per feature; 100 requests a day is only an abuse stop.
 
-- **90 AI actions a month, 15 a day** (`PRO_FAIR_USE`). The monthly count is the cost cap and must be enforced on its own; the daily figure is only a burst limit. Worst case (every action a preview on the dearest model) costs R42.46, a 51% margin. Expected cost is R9.68, an 84% margin.
-- The cap formula: net after fees × allowed share ÷ worst cost per action. A 30% share gives 59 actions, 50% gives 98.
-- Wording: "fair use applies" on the pricing page. Pro does not buy a higher rank or prize eligibility (already stated).
-- The Annual Pass (R299 for 12 months, 20 places) is R24.92 a month. Same 90-action cap: worst-case AI R42 a month exceeds the R24.92 it brings in per month, so apply a **tighter 40-action cap** to Annual Pass members. Expected cost at 40 actions is R4.30. The 20-place cap limits the exposure to about R850 a month in the worst case.
+- `PAID_USES` in `src/lib/economics.ts` mirrors the `ai_feature_costs` table. The database refuses an active price without a cost, or one that keeps less than `ai_margin_floor` at `ai_budget_usd_zar`.
+- `economics.test.ts` fails if a Pro member who spends every credit on the dearest feature leaves less than 40% of the fee, or if any feature falls under the pack floor.
+- Monthly AI budget for members = the base amount plus 30% of the month's sales. Free extras stop at 70% of it; paid credits stop last.
+- Admin > PUNT AI shows the live figures.
 
 ## Before PAYG goes live
 1. **Price table mismatch:** `/pricing` shows preview 5, slip 3, stats 2. The database `credit_prices` has ai_preview 3 (inactive), match_insight 2, tipster_deep_stats 1. Choose one set and make both match.

@@ -31,3 +31,4 @@ Migration `supabase/migrations/20261030150000_puntpoints_rewards.sql`. App: `src
 - Wrong picks earn nothing. AI participants earn nothing. Existing balances are unchanged. Earlier lines in this document describe the original rules.
 - League bonuses (14 Dec 2026): +5 (`league_active`) for 3+ settled picks in a league week where 4+ members ranked; +25 (`league_week_win`) for the week's winner (ties share). Double for weeks starting 14, 21, 28 Dec 2026. Paid by `award_league_weekly_bonuses()` Tuesday 06:00 SAST.
 
+- This-week panel (19 Dec 2026): `/puntpoints` shows the signed-in member's lock points (of 10) and scoring picks (of 15) since Monday 00:00 SAST, and their current streak with the next bonus. Read in the browser from the member's own ledger and picks (`fetchWeekProgress` in `src/lib/rewards-data.ts`, logic in `src/lib/puntpoints-week.ts`); no database change.

@@ -1,7 +1,8 @@
-import { X, ListChecks } from "lucide-react";
+import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { BetslipBuilderMark } from "@/components/feature/feature-logo";
 import { BuilderDrawer } from "@/components/slips/betslip-builder";
 import { Button } from "@/components/ui/button";
 import { useUserContext } from "@/components/user-context";
@@ -108,10 +109,10 @@ export function BuilderPrompt({
       {visible && variant === "floating" && (
         <aside
           ref={card}
-          className="fixed bottom-24 left-3 z-30 flex items-center border border-primary bg-background shadow-lg lg:bottom-6 lg:left-6"
+          className="fixed bottom-24 left-3 z-30 flex items-center rounded-2xl bg-card p-1 shadow-lift lg:bottom-6 lg:left-6"
         >
           <Button size="sm" onClick={launch}>
-            <ListChecks className="size-4" aria-hidden /> {t("builder.open")}
+            <BetslipBuilderMark className="size-4" /> {t("builder.open")}
           </Button>
           {close}
         </aside>
@@ -121,8 +122,8 @@ export function BuilderPrompt({
           ref={card}
           className={cn("card-surface flex items-start gap-3 border-primary/40 p-4", className)}
         >
-          <span className="grid size-10 shrink-0 place-items-center bg-primary text-primary-foreground">
-            <ListChecks className="size-5" aria-hidden />
+          <span className="rounded-xl grid size-10 shrink-0 place-items-center bg-primary text-primary-foreground">
+            <BetslipBuilderMark className="size-6" />
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-bold">{t(`prompt.${placement}.title`)}</p>

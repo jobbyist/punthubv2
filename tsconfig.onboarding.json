@@ -22,7 +22,7 @@
     "src/components/onboarding/kickoff-pass.tsx",
     "src/components/discover/discover-first-time-welcome.tsx",
     "src/components/pwa-experience.tsx",
-    "src/components/pick-form.tsx",
+    "src/components/picks/match-picker.tsx",
     "src/components/session.tsx",
     "src/lib/ab-testing.ts",
     "src/lib/analytics.ts",

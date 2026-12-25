@@ -161,4 +161,3 @@ export function outcomeLabel(m: MarqueeMatchup, k: OutcomeKey): string | null {
   if (k === "away") return m.away.label;
   return null;
 }
-

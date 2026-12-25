@@ -53,6 +53,7 @@
     "view": "Ranglysaansig",
     "week": "Hierdie week",
     "season": "Seisoen",
+    "coCaptain": "Mede-kaptein",
     "rules": "3 punte per korrekte voorspelling, +1 vir 'n verrassing teen 2.50 of hoër. Rangskik vanaf 3 afgehandelde voorspellings. Voorspellings bly tot afskop van jou liga versteek.",
     "leave": "Verlaat hierdie liga",
     "missing": "Ons kon nie daardie liga vind nie",
@@ -301,5 +302,44 @@
     "scoreText": "Raai die tellings saam met my op Puntr"
   },
   "heroTitle": "Speel teen jou maats. Bewys dit.",
-  "heroLead": "Begin ’n privaat liga, deel die skakel op WhatsApp en kyk wie die spel regtig die beste lees. Gratis om te speel, met ’n maandelikse koopbewys-weggee vir lede wat kwalifiseer."
+  "heroLead": "Begin ’n privaat liga, deel die skakel op WhatsApp en kyk wie die spel regtig die beste lees. Gratis om te speel, met ’n maandelikse koopbewys-weggee vir lede wat kwalifiseer.",
+  "whatIf": {
+    "title": "Wat as {{home}} v {{away}} eindig...",
+    "live": "Tik op 'n uitslag en die tabel skuif. Punte tel eers wanneer die finale uitslag in is.",
+    "own": "Net jou eie keuse skuif die tabel hier. Ander lede s'n bly versteek tot afskop.",
+    "you": "Jy",
+    "said": "Het {{home}}-{{away}} gesê",
+    "exact_one": "{{count}} presiese telling",
+    "exact_other": "{{count}} presiese tellings",
+    "right": "{{right}} van {{total}} reg",
+    "building": "Nog nie op die ranglys nie"
+  },
+  "move": {
+    "up_one": "Op {{count}}",
+    "up_other": "Op {{count}}",
+    "down_one": "Af {{count}}",
+    "down_other": "Af {{count}}",
+    "same": "Dieselfde",
+    "new": "Nuut"
+  },
+  "hub": {
+    "leadGap": "{{leader}} lei {{league}} met {{count}}.",
+    "leadYou": "Jy is bo in {{league}}. Bly daar.",
+    "lead": "Elke wedstryd is 'n kans om te klim.",
+    "body": "Maak jou keuses voor afskop en kyk hoe die tabelle skuif.",
+    "members_one": "{{count}} lid",
+    "members_other": "{{count}} lede",
+    "unranked": "{{count}} van {{min}} keuses in",
+    "start": "Begin jou eie",
+    "startBody": "Gee dit 'n naam, deel een skakel, speel. Minder as 'n minuut.",
+    "startCta": "Begin 'n liga",
+    "codeCta": "Ek het 'n kode",
+    "codeLabel": "Ligakode",
+    "codeHint": "Sewe letters en syfers, uit jou uitnodiging.",
+    "codeGo": "Vind die liga",
+    "codeBad": "Dit lyk nie soos 'n ligakode nie. Kyk weer daarna.",
+    "how": "Hoe punte werk",
+    "open": "Oop vir almal",
+    "simple": "Raai die telling"
+  }
 }

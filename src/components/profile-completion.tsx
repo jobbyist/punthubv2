@@ -70,7 +70,7 @@ export function ProfileCompletion() {
         <span className="font-display text-3xl font-extrabold tnum text-primary">{percent}%</span>
       </div>
       <div
-        className="mt-3 h-2 bg-muted"
+        className="rounded-full mt-3 h-2 bg-muted"
         role="progressbar"
         aria-valuenow={percent}
         aria-valuemin={0}

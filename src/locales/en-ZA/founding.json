@@ -1,7 +1,7 @@
 {
   "pass": {
     "title": "Annual Pass",
-    "body": "12 months of Puntr Pro for a once-off R299 (standard Pro is R99 a month, R1,188 a year). Open to every Puntr member: the first {{spots}} to reserve before {{deadline}}. The 12 months are counted from 14 December 2026.",
+    "body": "12 months of Puntr Pro with 50 PUNT AI credits a month, for a once-off R299. (Monthly Pro is R99 with 150 credits.) Open to every Puntr member: the first {{spots}} to reserve before {{deadline}}. The 12 months are counted from 14 December 2026.",
     "note": "Reserving is free on Puntr. We email you a secure PayFast payment link. Complete the R299 payment within 48 hours or your reservation expires and the place is released.",
     "left_one": "{{count}} place left",
     "left_other": "{{count}} places left",
@@ -20,6 +20,6 @@
     "error": "We couldn't start your claim just now. Please try again.",
     "onboardingTitle": "One more thing: the Annual Pass",
     "leftOf": "{{count}}/{{total}} Annual Passes remaining",
-    "teaser": "Any Puntr member can reserve one of just 20 Annual Passes: 12 months of Puntr Pro for R299 once-off instead of R1,188 at the standard monthly rate. Reserve free on Puntr, until 31 December 2026."
+    "teaser": "Any Puntr member can reserve one of just 20 Annual Passes: 12 months of Puntr Pro with 50 PUNT AI credits a month, for R299 once-off. Reserve free on Puntr, until 31 December 2026."
   }
 }

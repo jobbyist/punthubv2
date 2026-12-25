@@ -58,7 +58,7 @@ function Shell({ children }: { children: React.ReactNode }) {
 function PracticeBadge() {
   const { t } = useTranslation("practice");
   return (
-    <span className="inline-block border border-primary px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-primary">
+    <span className="inline-block border border-primary px-2 py-0.5 text-xs font-bold text-primary">
       {t("badge")}
     </span>
   );
@@ -129,7 +129,7 @@ function Arena() {
     <Shell>
       <div className="flex flex-wrap items-center gap-2">
         <PracticeBadge />
-        <span className="border border-border px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
+        <span className="border border-border px-2 py-0.5 text-xs font-bold text-muted-foreground">
           {t("simulated")}
         </span>
       </div>
@@ -198,7 +198,7 @@ function Arena() {
           <p className="mt-2 text-sm text-muted-foreground">{t("board.empty")}</p>
         ) : (
           <table className="mt-3 w-full text-left text-sm">
-            <thead className="text-xs uppercase text-muted-foreground">
+            <thead className="text-xs text-muted-foreground">
               <tr>
                 <th className="py-1">{t("board.rank")}</th>
                 <th>{t("board.member")}</th>
@@ -214,7 +214,7 @@ function Arena() {
                     @{r.username}
                     {r.is_me && <span className="ml-2 text-xs text-primary">{t("board.you")}</span>}
                     {r.graduate && (
-                      <span className="ml-2 border border-primary px-1 text-[10px] uppercase text-primary">
+                      <span className="ml-2 border border-primary px-1 text-xs text-primary">
                         {t("graduate.earned")}
                       </span>
                     )}
@@ -246,7 +246,7 @@ function Arena() {
 function Kpi({ label, value }: { label: string; value: string }) {
   return (
     <div className="card-surface p-4">
-      <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">{label}</p>
+      <p className="text-xs font-bold text-muted-foreground">{label}</p>
       <p className="mt-1 text-xl font-bold tnum">{value}</p>
     </div>
   );
@@ -372,9 +372,7 @@ function FixtureCard({
           <span>{fixture.away}</span>
           <ClubBadge team={fixture.away} />
         </p>
-        <p className="text-xs font-bold uppercase tracking-wide text-primary">
-          {t(`fixtures.phase.${phase}`)}
-        </p>
+        <p className="text-xs font-bold text-primary">{t(`fixtures.phase.${phase}`)}</p>
       </div>
       <p className="mt-1 text-xs text-muted-foreground">
         {phase === "finished" && fixture.home_score !== null
@@ -446,7 +444,7 @@ function FixtureCard({
             <label className="flex items-center gap-2 text-xs">
               {t("pick.confidence")}
               <select
-                className="border border-border bg-background px-2 py-1"
+                className="rounded-full border border-border bg-background px-2 py-1"
                 value={confidence}
                 onChange={(e) => setConfidence(Number(e.target.value))}
               >

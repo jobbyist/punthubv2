@@ -1,39 +1,35 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PuntPointsLogo } from "@/components/rewards/puntpoints-logo";
 import {
+  ChevronDown,
   Coins,
   Crown,
   HandHeart,
   Lock,
-  Shirt,
   Ticket,
   ShoppingBag,
   Trophy,
-  type LucideIcon,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-import { Spotlight, SparkBurst, Stagger, StaggerItem, TickNumber } from "@/components/motion/kit";
+import { FeatureHero, featureHeroPrimary } from "@/components/feature/feature-hero";
+import { FilterChips } from "@/components/match/filter-chips";
+import { SparkBurst, TickNumber } from "@/components/motion/kit";
+import { RewardTicketCard } from "@/components/rewards/reward-ticket";
 import { RgNotice } from "@/components/rg-notice";
 import { ReferralCard } from "@/components/referral-card";
 import { useSession } from "@/components/session";
+import { historyLabelKey } from "@/lib/points-history";
 import { Button } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
 import { supabase } from "@/integrations/supabase/client";
 import { formatDate, money, points } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
-import { rewardImage } from "@/lib/reward-images";
+import { nextReward, REWARD_TABS, ticketsFor, type RewardTab } from "@/lib/reward-brands";
 import { analytics } from "@/lib/analytics";
-import {
-  affordability,
-  groupByCategory,
-  needsGamblingLabels,
-  redeemErrorKey,
-  ruleLimit,
-  type RewardCategory,
-} from "@/lib/rewards";
+import { affordability, needsGamblingLabels, redeemErrorKey, ruleLimit } from "@/lib/rewards";
 import {
   fetchBalance,
   fetchCatalogue,
@@ -43,6 +39,7 @@ import {
   fetchRewardsStatus,
   fetchRules,
   notifyPointsChanged,
+  type CatalogueReward,
 } from "@/lib/rewards-data";
 
 export const Route = createFileRoute("/rewards")({
@@ -66,8 +63,11 @@ function Earn() {
   const { data } = useAsync(fetchRules, []);
   if (!data || data.length === 0) return null;
   return (
-    <section className="card-surface p-5">
-      <h2 className="text-lg">{t("earn.title")}</h2>
+    <details className="group rounded-2xl bg-card px-5">
+      <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+        <h2 className="text-lg">{t("page.rules")}</h2>
+        <ChevronDown className="size-5 transition-transform group-open:rotate-180" aria-hidden />
+      </summary>
       <p className="mt-1 text-sm text-muted-foreground">{t("earn.body")}</p>
       <ul className="mt-3 divide-y divide-border text-sm">
         {data.map((r) => {
@@ -92,19 +92,15 @@ function Earn() {
           );
         })}
       </ul>
-    </section>
+      <Link
+        to="/puntpoints"
+        className="inline-flex min-h-14 items-center text-sm font-semibold text-primary hover:underline"
+      >
+        {t("page.more")}
+      </Link>
+    </details>
   );
 }
-
-const CATEGORY_ICON: Record<RewardCategory, LucideIcon> = {
-  ott_voucher: Ticket,
-  retail_voucher: ShoppingBag,
-  credit_pack: Coins,
-  pro_pass: Crown,
-  puntr_merch: Shirt,
-  sports_merch: Trophy,
-  match_tickets: Ticket,
-};
 
 function Catalogue({
   balance,
@@ -124,6 +120,7 @@ function Catalogue({
   );
   const [confirm, setConfirm] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [tab, setTab] = useState<RewardTab>("vouchers");
 
   async function redeem(id: string) {
     setBusy(true);
@@ -150,7 +147,8 @@ function Catalogue({
   }
 
   if (failed || !data) return null;
-  const groups = groupByCategory(data);
+  const tickets = ticketsFor(data, tab);
+  const tabs = REWARD_TABS.filter((k) => ticketsFor(data, k).length > 0);
   const bettingVouchers = (betting ?? []).filter((r) => needsGamblingLabels(r.kind));
   const opensAt = data.find((r) => !r.available)?.available_from;
 
@@ -164,20 +162,22 @@ function Catalogue({
     const afford = affordability(balance, r.points_cost);
     if (!r.available)
       return (
-        <Button className="mt-auto w-full" variant="outline" disabled>
+        <Button className="w-full" variant="outline" disabled>
           <Lock className="mr-1.5 size-3.5" aria-hidden="true" />
           {t("catalogue.opens", { date: formatDate(r.available_from ?? opensAt ?? Date.now()) })}
         </Button>
       );
     if (!signedIn)
       return (
-        <Button asChild className="mt-auto w-full">
+        <Button asChild className="w-full">
           <Link to="/join">{t("signIn.cta")}</Link>
         </Button>
       );
+    // Out of reach: the ticket already says how many points are left, so there is no dead button.
+    if (r.in_stock && !afford.ok) return null;
     if (confirm === r.id)
       return (
-        <div className="mt-auto flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button disabled={busy} onClick={() => void redeem(r.id)}>
             {busy ? t("redeem.working") : t("redeem.confirm", { cost: points(r.points_cost) })}
           </Button>
@@ -187,16 +187,8 @@ function Catalogue({
         </div>
       );
     return (
-      <Button
-        className="mt-auto w-full"
-        disabled={!r.in_stock || !afford.ok}
-        onClick={() => setConfirm(r.id)}
-      >
-        {!r.in_stock
-          ? t("redeem.outOfStock")
-          : afford.ok
-            ? t("redeem.button")
-            : t("redeem.short", { short: points(afford.short) })}
+      <Button className="w-full" disabled={!r.in_stock} onClick={() => setConfirm(r.id)}>
+        {t(r.in_stock ? "redeem.button" : "redeem.outOfStock")}
       </Button>
     );
   };
@@ -212,88 +204,33 @@ function Catalogue({
           {t("catalogue.preview", { date: formatDate(opensAt) })}
         </p>
       )}
-      {groups.length === 0 && bettingVouchers.length === 0 && (
+      {tabs.length === 0 && bettingVouchers.length === 0 && (
         <p className="card-surface mt-3 p-5 text-sm text-muted-foreground">
           {t("catalogue.empty")}
         </p>
       )}
-      {groups.map((g) => {
-        const Icon = CATEGORY_ICON[g.category];
-        return (
-          <div key={g.category} className="mt-5">
-            <h3 className="flex items-center gap-2 text-base">
-              <span className="grid size-7 place-items-center bg-primary-soft text-primary">
-                <Icon className="size-4" aria-hidden="true" />
-              </span>
-              {t(`category.${g.category}`, { defaultValue: g.category === "retail_voucher" ? "Retail vouchers" : g.category })}
-            </h3>
-            <Stagger as="ul" className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {g.items.map((r) => (
-                <StaggerItem
-                  as="li"
-                  key={r.id}
-                  className={`card-surface card-interactive flex flex-col gap-2 p-4 ${r.available ? "" : "opacity-90"}`}
-                >
-                  {rewardImage(r.code) && (
-                    <img
-                      src={rewardImage(r.code) ?? undefined}
-                      alt={r.title}
-                      width={1200}
-                      height={1200}
-                      loading="lazy"
-                      decoding="async"
-                      className="-mx-4 -mt-4 mb-1 aspect-[4/3] w-[calc(100%+2rem)] max-w-none object-cover"
-                    />
-                  )}
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="text-sm font-bold leading-snug">{r.title}</p>
-                    {r.face_value_cents !== null && (
-                      <span className="shrink-0 bg-foreground px-2 py-0.5 text-xs font-bold text-background tnum">
-                        {money(r.face_value_cents / 100)}
-                      </span>
-                    )}
-                  </div>
-                  {r.description && (
-                    <p className="text-xs text-muted-foreground">{r.description}</p>
-                  )}
-                  {r.funded_by !== "puntr" && r.sponsor && (
-                    <p className="text-xs text-muted-foreground">
-                      {r.sponsor_url ? (
-                        <a
-                          href={r.sponsor_url}
-                          target="_blank"
-                          rel="noreferrer noopener sponsored"
-                          className="underline"
-                        >
-                          {t(
-                            r.funded_by === "partner" ? "catalogue.partner" : "catalogue.sponsor",
-                            {
-                              name: r.sponsor,
-                            },
-                          )}
-                        </a>
-                      ) : (
-                        t(r.funded_by === "partner" ? "catalogue.partner" : "catalogue.sponsor", {
-                          name: r.sponsor,
-                        })
-                      )}
-                    </p>
-                  )}
-                  {r.funded_by === "puntr" && (
-                    <p className="text-xs text-muted-foreground">{t("catalogue.byPuntr")}</p>
-                  )}
-                  <p className="text-lg font-extrabold tnum">
-                    {points(r.points_cost)}{" "}
-                    <span className="text-xs font-normal text-muted-foreground">{t("unit")}</span>
-                  </p>
-                  {r.terms && <p className="text-[11px] text-muted-foreground">{r.terms}</p>}
-                  {action(r)}
-                </StaggerItem>
-              ))}
-            </Stagger>
-          </div>
-        );
-      })}
+      {tabs.length > 1 && (
+        <FilterChips
+          id="reward-tabs"
+          className="mt-4"
+          chips={tabs.map((k) => ({ key: k, label: t(`page.tabs.${k}`) }))}
+          active={tab}
+          onSelect={(k) => setTab(k as RewardTab)}
+          label={t("page.tabs.label")}
+        />
+      )}
+      <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {tickets.map((x) => (
+          <RewardTicketCard
+            key={x.key}
+            ticket={x}
+            balance={balance}
+            signedIn={signedIn}
+            action={action}
+          />
+        ))}
+      </ul>
+      <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{t("trademarks")}</p>
       {bettingVouchers.length > 0 && (
         <div className="mt-5">
           <h3 className="text-base">
@@ -326,9 +263,9 @@ function Catalogue({
   );
 }
 
-function Redemptions({ tick }: { tick: number }) {
+function Redemptions({ tick, userId }: { tick: number; userId: string }) {
   const { t } = useTranslation("rewards");
-  const { data } = useAsync(fetchRedemptions, [tick]);
+  const { data } = useAsync(() => fetchRedemptions(userId), [tick, userId]);
   if (!data || data.length === 0) return null;
   return (
     <section className="card-surface p-5">
@@ -343,7 +280,7 @@ function Redemptions({ tick }: { tick: number }) {
             </p>
             {r.status === "fulfilled" && r.voucher_code && (
               <p className="mt-2 flex flex-wrap items-center gap-2">
-                <code className="break-all border border-border bg-muted/40 px-2 py-1 text-xs">
+                <code className="rounded-full break-all border border-border bg-muted/40 px-2 py-1 text-xs">
                   {r.voucher_code}
                 </code>
                 <button
@@ -372,37 +309,71 @@ function Redemptions({ tick }: { tick: number }) {
   );
 }
 
-function History({ tick }: { tick: number }) {
+const HISTORY_PAGE = 15;
+
+function History({ tick, userId }: { tick: number; userId: string }) {
   const { t } = useTranslation("rewards");
-  const { data } = useAsync(() => fetchHistory(20), [tick]);
-  if (!data || data.length === 0) return null;
+  const [limit, setLimit] = useState(HISTORY_PAGE);
+  const { data, failed } = useAsync(() => fetchHistory(userId, limit), [tick, userId, limit]);
+  // Keep the rows on screen while the next page loads.
+  const [shown, setShown] = useState<Awaited<ReturnType<typeof fetchHistory>> | null>(null);
+  useEffect(() => {
+    if (data) setShown(data);
+  }, [data]);
+  if (!shown && !failed) return null;
+  const rows = shown?.rows ?? [];
+  const total = shown?.total ?? 0;
   return (
-    <section className="card-surface p-5">
-      <h2 className="text-lg">{t("history.title")}</h2>
-      <ul className="mt-3 divide-y divide-border text-sm">
-        {data.map((h) => (
-          <li key={h.id} className="flex flex-wrap items-baseline justify-between gap-2 py-2">
-            <span>
-              {h.rule_code
-                ? t(`rule.${h.rule_code}`, { defaultValue: t(`history.kind.${h.kind}`) })
-                : t(`history.kind.${h.kind}`)}
-              <span className="ml-2 text-xs text-muted-foreground tnum">
-                {formatDate(h.created_at)}
+    <section className="card-surface scroll-mt-24 p-5" id="points-history" tabIndex={-1}>
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="text-lg">{t("history.title")}</h2>
+        {rows.length > 0 && (
+          <span className="text-xs text-muted-foreground tnum">
+            {t("history.count", { shown: rows.length, total })}
+          </span>
+        )}
+      </div>
+      {!shown ? (
+        <p className="mt-3 text-sm text-muted-foreground">{t("history.error")}</p>
+      ) : rows.length === 0 ? (
+        <p className="mt-3 text-sm text-muted-foreground">{t("history.empty")}</p>
+      ) : (
+        <ul className="mt-3 divide-y divide-border text-sm">
+          {rows.map((h) => (
+            <li key={h.id} className="flex items-center justify-between gap-3 py-2.5">
+              <span className="min-w-0">
+                <span className="block font-medium">{t(historyLabelKey(h))}</span>
+                <span className="block text-xs text-muted-foreground">
+                  {h.rule_code === "quest" && h.reason ? `${h.reason} · ` : ""}
+                  <span className="tnum">{formatDate(h.created_at)}</span>
+                </span>
               </span>
-            </span>
-            <span className={`font-semibold tnum ${h.points < 0 ? "" : "text-primary"}`}>
-              {h.points > 0 ? "+" : ""}
-              {points(h.points)}
-            </span>
-          </li>
-        ))}
-      </ul>
+              <span
+                className={`shrink-0 font-semibold tnum ${h.points < 0 ? "text-muted-foreground" : "text-primary"}`}
+              >
+                {h.points > 0 ? "+" : ""}
+                {points(h.points)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {rows.length < total && (
+        <Button
+          variant="outline"
+          size="sm"
+          className="mt-3 w-full"
+          onClick={() => setLimit((n) => n + HISTORY_PAGE)}
+        >
+          {t("history.more")}
+        </Button>
+      )}
     </section>
   );
 }
 
-/** The member's PuntPoints: the number glides to its new value and a small burst marks a gain. */
-function BalanceCard({ value }: { value: number }) {
+/** The member's points on green, with the way to the next reward. The number glides and a small burst marks a gain. */
+function PointsHero({ value, rows }: { value: number; rows: CatalogueReward[] }) {
   const { t } = useTranslation("rewards");
   const [burst, setBurst] = useState(0);
   const last = useRef(value);
@@ -410,22 +381,91 @@ function BalanceCard({ value }: { value: number }) {
     if (value > last.current && last.current > 0) setBurst((n) => n + 1);
     last.current = value;
   }, [value]);
+  const goal = nextReward(rows, value);
   return (
-    <Spotlight className="card-surface p-5">
-      <div aria-live="polite" className="relative">
-        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-          <span className="grid size-6 place-items-center rounded-md bg-primary-soft text-primary">
-            <Coins className="size-3.5" aria-hidden="true" />
-          </span>
-          {t("balance")}
-        </p>
-        <p className="relative mt-2 inline-block text-4xl font-extrabold">
-          <TickNumber value={value} format={(n) => points(Math.round(n))} />{" "}
-          <span className="text-base font-semibold text-muted-foreground">{t("unit")}</span>
+    <header className="relative isolate overflow-hidden rounded-[1.75rem] bg-[#00702f] p-6 text-white sm:p-8">
+      <svg
+        aria-hidden
+        viewBox="0 0 390 300"
+        preserveAspectRatio="xMaxYMin slice"
+        className="absolute inset-0 -z-10 size-full"
+        fill="#0b8a40"
+      >
+        <g className="puntr-bob">
+          <circle cx="352" cy="58" r="74" />
+          <circle cx="250" cy="8" r="34" />
+          <circle cx="372" cy="196" r="28" />
+        </g>
+      </svg>
+      <h1 className="text-base font-medium tracking-normal">{t("page.balance")}</h1>
+      <div className="mt-3 flex items-end justify-between gap-4">
+        <p
+          aria-live="polite"
+          className="relative font-display text-[64px] font-extrabold leading-[0.9] tracking-tight tnum sm:text-[88px]"
+        >
+          <TickNumber value={value} format={(n) => points(Math.round(n))} />
+          <span className="sr-only"> {t("unit")}</span>
           <SparkBurst fire={burst} />
         </p>
+        <a
+          href="#points-history"
+          className="inline-flex h-11 items-center rounded-full bg-white px-5 text-sm font-bold text-[#00511f] transition-colors hover:bg-[#dcfce7]"
+        >
+          {t("page.history")}
+        </a>
       </div>
-    </Spotlight>
+      {rows.length > 0 && (
+        <>
+          <p className="mt-5 max-w-lg text-base leading-snug">
+            {goal.open > 0 && `${t("page.open", { count: goal.open })} `}
+            {goal.next
+              ? t(goal.open > 0 ? "page.next" : "page.first", {
+                  short: points(goal.short),
+                  title: goal.next.title,
+                })
+              : t("page.all")}
+          </p>
+          <div className="mt-3 h-3 overflow-hidden rounded-full bg-[#00511f]" aria-hidden>
+            <div
+              className="puntr-grow-x h-full origin-left rounded-full bg-[#4ade80]"
+              style={{ width: `${Math.max(2, goal.share * 100)}%` }}
+            />
+          </div>
+        </>
+      )}
+    </header>
+  );
+}
+
+const FASTER = [
+  { key: "call", to: "/discover", hash: "quick-picks" },
+  { key: "friend", to: "/rewards", hash: "invite" },
+  { key: "duel", to: "/duels", hash: undefined },
+] as const;
+
+/** Three ways to earn, each with its button. The full rule list sits behind "Every way to earn". */
+function GetThereFaster() {
+  const { t } = useTranslation("rewards");
+  return (
+    <section className="rounded-2xl bg-card px-5 pb-2 pt-5" aria-labelledby="faster-title">
+      <h2 id="faster-title" className="text-xl">
+        {t("page.faster")}
+      </h2>
+      <ul className="mt-2 divide-y divide-border">
+        {FASTER.map((f) => (
+          <li key={f.key} className="flex min-h-16 items-center justify-between gap-4 py-2">
+            <span className="text-base">{t(`page.${f.key}`)}</span>
+            <Link
+              to={f.to}
+              {...(f.hash ? { hash: f.hash } : {})}
+              className="inline-flex h-11 shrink-0 items-center rounded-full bg-primary-soft px-4 text-sm font-bold text-accent-foreground hover:bg-primary hover:text-primary-foreground"
+            >
+              {t(`page.${f.key}Cta`)}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -466,23 +506,31 @@ function Rewards() {
   const [tick, setTick] = useState(0);
   const status = useAsync(fetchRewardsStatus, [tick]);
   const bal = useAsync(() => (profile ? fetchBalance() : Promise.resolve(0)), [profile?.id, tick]);
+  const catalogue = useAsync(
+    () => (status.data?.rewards ? fetchCatalogue() : Promise.resolve([])),
+    [status.data?.rewards, tick],
+  );
   const on = status.data?.points ?? false;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-      <header className="grid items-end gap-6 lg:grid-cols-[1fr_320px]">
-        <div>
-          <PuntPointsLogo className="mb-3 text-2xl" />
-          <h1 className="text-3xl sm:text-[40px] sm:leading-[1.1]">{t("title")}</h1>
-          <p className="mt-3 max-w-xl text-sm text-muted-foreground">{t("value.body")}</p>
-          {!loading && !user && (
-            <Button asChild className="mt-4">
-              <Link to="/join">{t("signIn.cta")}</Link>
-            </Button>
-          )}
-        </div>
-        {on && profile && <BalanceCard value={bal.data ?? 0} />}
-      </header>
+    <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
+      {profile ? (
+        <PointsHero value={bal.data ?? 0} rows={catalogue.data ?? []} />
+      ) : (
+        <FeatureHero
+          logo={<PuntPointsLogo onInk className="text-lg" />}
+          title={t("page.guest")}
+          lead={t("page.guestLead")}
+          actions={
+            !loading &&
+            !user && (
+              <Link to="/join" search={{ mode: "create" }} className={featureHeroPrimary}>
+                {t("page.join")}
+              </Link>
+            )
+          }
+        />
+      )}
 
       {status.data && !on && (
         <section className="card-surface mt-6 p-5">
@@ -503,8 +551,6 @@ function Rewards() {
         </section>
       )}
 
-      <Uses />
-
       {status.data?.rewards ? (
         <Catalogue
           balance={bal.data ?? 0}
@@ -522,14 +568,19 @@ function Rewards() {
 
       {on && (
         <div className="mt-8 grid items-start gap-5 lg:grid-cols-2">
-          <Earn />
+          <div className="space-y-5">
+            <GetThereFaster />
+            <Earn />
+          </div>
           <div className="space-y-5">
             {profile && <ReferralCard />}
-            {profile && <Redemptions tick={tick} />}
-            {profile && <History tick={tick} />}
+            {profile && <Redemptions tick={tick} userId={profile.id} />}
+            {profile && <History tick={tick} userId={profile.id} />}
           </div>
         </div>
       )}
+
+      {!profile && !loading && <Uses />}
 
       <p className="mt-8 text-xs text-muted-foreground">{t("rules.note")}</p>
       <RgNotice variant="compact" className="mt-4" />

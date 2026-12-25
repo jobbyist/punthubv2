@@ -5,12 +5,13 @@ import { MiniLeaguesPromo } from "@/components/growth/mini-leagues-promo";
 import { TheGoodSportPromo } from "@/components/podcast/the-good-sport";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { MotionConfig, motion } from "motion/react";
-import { Check, Clock, Lock, Play, ShieldCheck, X as CloseIcon } from "lucide-react";
+import { Check, Play, X as CloseIcon } from "lucide-react";
 
 import { AffiliateBanner, PlatformRail } from "@/components/affiliate";
 import { BadgeMarquee } from "@/components/motion/badge-marquee";
 import { HeroBackdrop } from "@/components/motion/hero-backdrop";
-import { MatchPreview } from "@/components/match-preview";
+import { HeroPick } from "@/components/home/hero-pick";
+import { LiveMatchdayMarquee } from "@/components/live-matchday-marquee";
 import { MatchdayWidget } from "@/components/favourites/matchday-widget";
 import { IllustrativeFixtures } from "@/components/illustrative-panels";
 import { useSession } from "@/components/session";
@@ -24,11 +25,13 @@ import { PuntPointsPromo } from "@/components/rewards/puntpoints-promo";
 import { PuntPicksPromo } from "@/components/puntpicks/puntpicks-promo";
 import { RgNotice } from "@/components/rg-notice";
 import { SHOW_BOOKMAKER_WALL } from "@/lib/flags";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { headT } from "@/lib/i18n/head";
-import { fetchUpcomingFixtures } from "@/lib/fixtures";
+import { fetchUpcomingFixtures, type UpcomingFixture } from "@/lib/fixtures";
+import { fetchPrices, priceOf, type FixturePriceBoard } from "@/lib/odds/prices";
+import { heroFixtures, openFixtures } from "@/lib/quick-picks";
 import { pinPslFirst } from "@/lib/psl/flags";
 import { trackEvent } from "@/lib/analytics";
 import { LiveNowStrip } from "@/components/live-score";
@@ -36,15 +39,44 @@ import { HomeMatchday } from "@/components/home/home-matchday";
 import { MemberSnapshot } from "@/components/home/member-snapshot";
 import { NpiPromoCard } from "@/components/npi/npi-promo-card";
 
+/** The hero never waits long for prices: without them the matches simply keep their normal order. */
+const HERO_PRICE_WAIT_MS = 1_500;
+
+/** Three real matches for the guest hero: PSL first, then the most popular, preferring ones with published prices. */
+async function pickHeroFixtures(rows: UpcomingFixture[]): Promise<UpcomingFixture[]> {
+  const candidates = pinPslFirst(
+    openFixtures(rows, new Date())
+      .sort((a, b) => (b.pick_points ?? 0) - (a.pick_points ?? 0))
+      .slice(0, 12),
+  );
+  if (candidates.length === 0) return [];
+  const prices = await Promise.race([
+    fetchPrices(candidates.map((f) => f.id)).catch(() => ({}) as Record<string, FixturePriceBoard>),
+    new Promise<Record<string, never>>((resolve) =>
+      setTimeout(() => resolve({}), HERO_PRICE_WAIT_MS),
+    ),
+  ]);
+  const priced = new Set(
+    Object.entries(prices)
+      .filter(([, p]) => ["home", "draw", "away"].every((o) => priceOf(p, "1X2", o) !== null))
+      .map(([id]) => id),
+  );
+  return heroFixtures(candidates, priced);
+}
+
 export const Route = createFileRoute("/")({
   loader: async () => {
     try {
       // PSL first for a South African audience, then by kick-off; the homepage shows four.
-      const rows = await fetchUpcomingFixtures({ limit: 16, days: 7 });
-      return { next: pinPslFirst(rows).slice(0, 4), nextFailed: false };
+      const rows = await fetchUpcomingFixtures({ limit: 80, days: 7 });
+      return {
+        next: pinPslFirst(rows).slice(0, 4),
+        hero: await pickHeroFixtures(rows),
+        nextFailed: false,
+      };
     } catch (error) {
       console.error("home fixtures failed", error);
-      return { next: [], nextFailed: true };
+      return { next: [], hero: [], nextFailed: true };
     }
   },
   head: ({ match }) => {
@@ -79,10 +111,8 @@ function Landing() {
   const { t } = useTranslation("home");
   const { t: tc } = useTranslation("common");
   const navigate = useNavigate();
-  const { next, nextFailed } = Route.useLoaderData();
+  const { next, hero, nextFailed } = Route.useLoaderData();
   const { loading: sessionLoading, isSignedIn } = useSession();
-  const [headlineVariant, setHeadlineVariant] = useState<"A" | "B">("A");
-  const headlineAssigned = useRef(false);
   const ctx = useUserContext();
   // Older emails link to /founding#annual-pass; /founding now redirects home, so send that hash on to the pass.
   useEffect(() => {
@@ -90,28 +120,12 @@ function Landing() {
       void navigate({ to: "/pricing", hash: "annual-pass", replace: true });
     }
   }, [navigate]);
-  useEffect(() => {
-    if (sessionLoading || headlineAssigned.current) return;
-    headlineAssigned.current = true;
-    const variant = Math.random() < 0.5 ? "A" : "B";
-    setHeadlineVariant(variant);
-    trackEvent("home_hero_headline_viewed", {
-      variant,
-      authenticated: isSignedIn,
-    });
-  }, [sessionLoading, isSignedIn]);
-  // The hero's primary button follows the shared context: guests join (or sign in if they have an account on
-  // this device); members get their next best step (first pick, favourites, last match, leaderboard).
+  // Guests get a real match to call (HeroPick). A member's primary button follows the shared context: their next best
+  // step (first pick, favourites, last match, leaderboard).
   // Until the context is ready the button is neutral, so it never swaps label after first paint.
-  const primary: Omit<NextAction, "key"> & { key: NextAction["key"] | "discover" } = !ctx.ready
-    ? isSignedIn
-      ? { key: "discover", to: "/discover" }
-      : { key: "join", to: "/join" }
-    : !isSignedIn
-      ? ctx.hasAccount
-        ? { key: "signIn", to: "/join", search: { mode: "signin" } }
-        : { key: "join", to: "/join" }
-      : ctx.next;
+  const primary: Omit<NextAction, "key"> & { key: NextAction["key"] | "discover" } = ctx.ready
+    ? ctx.next
+    : { key: "discover", to: "/discover" };
   const member = isSignedIn && ctx.ready;
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [showVerified, setShowVerified] = useState(true);
@@ -142,113 +156,97 @@ function Landing() {
     <MotionConfig reducedMotion="user">
       <div className="mx-auto max-w-[1400px] overflow-x-clip px-4 sm:px-6">
         {/* Hero */}
-        <section className="relative isolate grid gap-10 py-10 grid-cols-[minmax(0,1fr)] lg:grid-cols-[1.05fr_1fr] lg:items-center lg:py-16">
+        <section className="relative isolate grid grid-cols-[minmax(0,1fr)] gap-4 py-4 sm:gap-6 sm:py-10 lg:grid-cols-[1.05fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:py-16">
           <HeroBackdrop />
           <div className="puntr-rise min-w-0">
-            <span className="inline-block max-w-full rounded-md bg-primary-soft px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-primary">
-              {t("hero.eyebrow")}
-            </span>
-            <h1 className="mt-5 text-[clamp(2.6rem,7vw,4.2rem)] leading-[1.02]">
-              {headlineVariant === "A" ? (
-                <>
-                  {t("hero.headlineA1")}
-                  <br />
-                  <span className="text-primary">{t("hero.headlineA2")}</span>
-                </>
-              ) : (
-                <>
-                  {t("hero.title1")}
-                  <br />
-                  <span className="text-primary">{t("hero.title2")}</span>
-                </>
-              )}
-            </h1>
-            {member ? (
-              <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-                {t(`hero.member.${ctx.segment === "member-active" ? "active" : "onboarding"}`)}
-              </p>
-            ) : (
-              <>
-                <p className="mt-4 text-base font-semibold sm:text-lg">{t("hero.free")}</p>
-                <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-                  {t("hero.lede")}
-                </p>
-                <p className="mt-3 max-w-lg text-xs leading-relaxed text-muted-foreground/80 sm:text-[13px]">
-                  {t("hero.notBookie")}
-                </p>
-              </>
+            {member && (
+              <span className="mb-5 inline-block max-w-full rounded-md bg-primary-soft px-3 py-1.5 text-xs font-bold text-primary">
+                {t("hero.eyebrow")}
+              </span>
             )}
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button asChild size="lg" className="puntr-sheen h-12 px-6 text-[15px]">
-                <Link
-                  to={primary.to as never}
-                  params={primary.params as never}
-                  search={primary.search as never}
-                  {...(primary.hash ? { hash: primary.hash } : {})}
-                  onClick={() =>
-                    trackEvent("home_hero_primary_cta_clicked", {
-                      authenticated: isSignedIn,
-                      destination: primary.key,
-                    })
-                  }
-                >
-                  {t(`hero.cta.${primary.key}`)}
-                </Link>
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="h-12 px-6 text-[15px]"
-                onClick={() => {
-                  if (isSignedIn) {
-                    trackEvent("home_hero_secondary_cta_clicked", {
-                      authenticated: true,
-                      destination: "discover",
-                    });
-                    navigate({ to: "/discover" });
-                  } else {
-                    trackEvent("home_hero_video_clicked", { authenticated: false });
-                    setIsVideoModalOpen(true);
-                  }
-                }}
-              >
-                {isSignedIn ? (
-                  t("hero.secondary.discover")
-                ) : (
-                  <>
-                    <Play className="mr-2 size-4" /> {t("hero.watch")}
-                  </>
+            <h1 className="text-[clamp(2.4rem,7vw,4.4rem)] leading-[1.02]">
+              {t("hero.title1")}
+              <br />
+              <span className="text-primary">{t("hero.title2")}</span>
+            </h1>
+            {isSignedIn ? (
+              <>
+                {member && (
+                  <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+                    {t(`hero.member.${ctx.segment === "member-active" ? "active" : "onboarding"}`)}
+                  </p>
                 )}
-              </Button>
-            </div>
-            <ul className="mt-9 grid gap-5 sm:grid-cols-3">
-              {(
-                [
-                  [Lock, "locked"],
-                  [ShieldCheck, "graded"],
-                  [Clock, "kept"],
-                ] as const
-              ).map(([I, k]) => {
-                return (
-                  <li key={k} className="flex items-center gap-3">
-                    <span className="puntr-pop grid size-9 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
-                      <I className="size-4" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-sm font-semibold">{t(`pillars.${k}.title`)}</span>
-                      <span className="block text-xs text-muted-foreground">
-                        {t(`pillars.${k}.sub`)}
-                      </span>
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <Button asChild size="lg" className="puntr-sheen h-12 px-6 text-[15px]">
+                    <Link
+                      to={primary.to as never}
+                      params={primary.params as never}
+                      search={primary.search as never}
+                      {...(primary.hash ? { hash: primary.hash } : {})}
+                      onClick={() =>
+                        trackEvent("home_hero_primary_cta_clicked", {
+                          authenticated: isSignedIn,
+                          destination: primary.key,
+                        })
+                      }
+                    >
+                      {t(`hero.cta.${primary.key}`)}
+                    </Link>
+                  </Button>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="h-12 px-6 text-[15px]"
+                    onClick={() => {
+                      trackEvent("home_hero_secondary_cta_clicked", {
+                        authenticated: true,
+                        destination: "discover",
+                      });
+                      void navigate({ to: "/discover" });
+                    }}
+                  >
+                    {t("hero.secondary.discover")}
+                  </Button>
+                </div>
+              </>
+            ) : (
+              <p className="mt-3 max-w-lg text-base leading-relaxed text-muted-foreground sm:mt-4 sm:text-lg">
+                {t("hero.guestLede")}
+              </p>
+            )}
           </div>
 
-          <div className="puntr-rise" style={{ ["--i" as string]: 2 }}>
-            <MatchPreview />
+          <div className="puntr-rise min-w-0 lg:row-span-2" style={{ ["--i" as string]: 2 }}>
+            {!sessionLoading && isSignedIn ? <LiveMatchdayMarquee /> : <HeroPick fixtures={hero} />}
           </div>
+
+          {!isSignedIn && (
+            <div className="min-w-0 self-start text-sm">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    trackEvent("home_hero_video_clicked", { authenticated: false });
+                    setIsVideoModalOpen(true);
+                  }}
+                  className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline"
+                >
+                  <Play className="size-4" aria-hidden /> {t("hero.watch")}
+                </button>
+                <span className="inline-flex min-h-11 items-center gap-1.5 text-muted-foreground lg:hidden">
+                  {t("hero.haveAccount")}
+                  <Link
+                    to="/join"
+                    search={{ mode: "signin" }}
+                    className="font-semibold text-foreground underline underline-offset-4"
+                  >
+                    {t("hero.cta.signIn")}
+                  </Link>
+                </span>
+              </div>
+              <p className="text-muted-foreground">{t("hero.guestFine")}</p>
+            </div>
+          )}
         </section>
 
         <LiveNowStrip className="mt-4 sm:mt-6" />
@@ -264,9 +262,7 @@ function Landing() {
             className="relative mt-4 flex flex-col gap-4 overflow-hidden rounded-2xl border border-primary/25 bg-primary/[0.06] p-4 pr-12 sm:mt-5 sm:flex-row sm:items-center sm:justify-between sm:p-5 sm:pr-14"
           >
             <div className="min-w-0">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-primary">
-                {t("voucher.eyebrow")}
-              </p>
+              <p className="text-xs font-extrabold text-primary">{t("voucher.eyebrow")}</p>
               <h2 id="home-voucher-title" className="mt-1 text-lg font-bold sm:text-xl">
                 {t("voucher.title")}
               </h2>
@@ -299,15 +295,13 @@ function Landing() {
             className="card-surface relative isolate mt-4 overflow-hidden p-6 sm:mt-6 sm:p-8"
             aria-labelledby="home-steps-title"
           >
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">
-              {t("join.eyebrow")}
-            </p>
+            <p className="text-xs font-bold text-primary">{t("join.eyebrow")}</p>
             <h2 id="home-steps-title" className="mt-2 text-2xl sm:text-3xl">
               {t("join.title")}
             </h2>
             <ol className="mt-6 grid gap-4 md:grid-cols-3">
               <li className="rounded-xl border border-border p-4">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-primary">
+                <span className="text-xs font-extrabold text-primary">
                   {t("join.stepLabel", { n: 1 })}
                 </span>
                 <h3 className="mt-2 text-base font-bold">{t("join.steps.one.title")}</h3>
@@ -316,7 +310,7 @@ function Landing() {
                 </p>
               </li>
               <li className="rounded-xl border border-border p-4">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-primary">
+                <span className="text-xs font-extrabold text-primary">
                   {t("join.stepLabel", { n: 2 })}
                 </span>
                 <h3 className="mt-2 text-base font-bold">{t("join.steps.two.title")}</h3>
@@ -325,7 +319,7 @@ function Landing() {
                 </p>
               </li>
               <li className="rounded-xl border border-border p-4">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-primary">
+                <span className="text-xs font-extrabold text-primary">
                   {t("join.stepLabel", { n: 3 })}
                 </span>
                 <h3 className="mt-2 text-base font-bold">{t("join.steps.three.title")}</h3>
@@ -357,9 +351,7 @@ function Landing() {
         </div>
         <section aria-labelledby="home-toolkit-title" className="mt-10 sm:mt-12">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">
-              {t("toolkit.eyebrow")}
-            </p>
+            <p className="text-xs font-bold text-primary">{t("toolkit.eyebrow")}</p>
             <h2 id="home-toolkit-title" className="mt-1 text-2xl sm:text-3xl">
               {t("toolkit.title")}
             </h2>
@@ -389,9 +381,7 @@ function Landing() {
             >
               <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">
-                    {t("proof.eyebrow")}
-                  </p>
+                  <p className="text-xs font-bold text-primary">{t("proof.eyebrow")}</p>
                   <h2 id="proof-demo-title" className="mt-2 text-2xl">
                     {t("proof.title")}
                   </h2>

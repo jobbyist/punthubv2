@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { activeBackoffs, backoffLane, backoffReason, budgetAlerts, type GuardBackoff } from "./budget-alerts";
+import {
+  activeBackoffs,
+  backoffLane,
+  backoffReason,
+  budgetAlerts,
+  type GuardBackoff,
+} from "./budget-alerts";
 
 const now = new Date("2026-12-13T00:00:00Z");
 const backoff = (over: Partial<GuardBackoff> = {}): GuardBackoff => ({
@@ -30,7 +36,11 @@ describe("budget alerts", () => {
   });
 
   it("is critical at or over the ceiling", () => {
-    const [a] = budgetAlerts([{ family: "parallel-synthetic", monthlyUsd: 28, spentUsd: 28 }], [], now);
+    const [a] = budgetAlerts(
+      [{ family: "parallel-synthetic", monthlyUsd: 28, spentUsd: 28 }],
+      [],
+      now,
+    );
     expect(a!.severity).toBe("critical");
   });
 
@@ -40,13 +50,19 @@ describe("budget alerts", () => {
       [
         backoff(),
         backoff({ scopeKey: "parallel:settlement", blockedUntil: "2026-12-12T23:00:00.000Z" }),
-        backoff({ scope: "provider", scopeKey: "resend:general", reasonCode: "provider_daily_call_cap_exhausted" }),
+        backoff({
+          scope: "provider",
+          scopeKey: "resend:general",
+          reasonCode: "provider_daily_call_cap_exhausted",
+        }),
       ],
       now,
     );
     expect(alerts).toHaveLength(1);
     expect(alerts[0]!.key).toBe("backoff:family:parallel:general");
-    expect(alerts[0]!.title).toBe("Parallel calls paused: parallel (general), monthly ceiling reached");
+    expect(alerts[0]!.title).toBe(
+      "Parallel calls paused: parallel (general), monthly ceiling reached",
+    );
     expect(alerts[0]!.body).toContain("2027-01-01 00:00 UTC");
     expect(alerts[0]!.body).toContain("pfie:fixtures-results, championship");
   });
@@ -54,7 +70,14 @@ describe("budget alerts", () => {
   it("marks settlement and global pauses critical", () => {
     const alerts = budgetAlerts(
       [],
-      [backoff({ scopeKey: "parallel:settlement" }), backoff({ scope: "global", scopeKey: "parallel", reasonCode: "global_parallel_period_budget_exhausted" })],
+      [
+        backoff({ scopeKey: "parallel:settlement" }),
+        backoff({
+          scope: "global",
+          scopeKey: "parallel",
+          reasonCode: "global_parallel_period_budget_exhausted",
+        }),
+      ],
       now,
     );
     expect(alerts.every((a) => a.severity === "critical")).toBe(true);
@@ -62,9 +85,14 @@ describe("budget alerts", () => {
   });
 
   it("splits lanes and explains reasons", () => {
-    expect(backoffLane("parallel-chat:low:general")).toEqual({ target: "parallel-chat:low", lane: "general" });
+    expect(backoffLane("parallel-chat:low:general")).toEqual({
+      target: "parallel-chat:low",
+      lane: "general",
+    });
     expect(backoffLane("parallel")).toEqual({ target: "parallel", lane: null });
     expect(backoffReason("something_new")).toBe("something new");
-    expect(activeBackoffs([backoff({ blockedUntil: "2026-12-12T00:00:00.000Z" })], now)).toEqual([]);
+    expect(activeBackoffs([backoff({ blockedUntil: "2026-12-12T00:00:00.000Z" })], now)).toEqual(
+      [],
+    );
   });
 });

@@ -2,10 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import {
-  AUDITED_SWITCH_TABLES,
-  AUDIT_OPERATIONS,
-} from "@/components/admin/release-control-admin";
+import { AUDITED_SWITCH_TABLES, AUDIT_OPERATIONS } from "@/components/admin/release-control-admin";
 import adminEn from "@/locales/en-ZA/admin.json";
 
 describe("Switch audit log", () => {

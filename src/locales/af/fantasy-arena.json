@@ -1,0 +1,394 @@
+{
+  "meta": {
+    "title": "Fantasy Arena: bou jou vyf | Puntr",
+    "description": "Ses uitgedinkte Suid-Afrikaanse klubs, een vyfmanspan wat jy self bou, en maats om te klop. Gratis om te speel. Vra dat ons jou laat weet wanneer Fantasy Arena oopmaak.",
+    "play": "Speel Fantasy Arena | Puntr"
+  },
+  "invented": "Alle klubs en spelers is uitgedink. Gratis om te speel.",
+  "landing": {
+    "title": {
+      "five": "Jou vyf.",
+      "rules": "Jou reëls.",
+      "city": "Jou stad."
+    },
+    "lead": "Ses uitgedinkte Suid-Afrikaanse klubs, een span wat jy self bou, en maats om te klop.",
+    "notify": "Laat weet my wanneer dit oopmaak",
+    "notified": "Ons laat weet jou wanneer dit oopmaak",
+    "free": "Gratis om te speel. Lede kom eerste in.",
+    "clubs": "Kies 'n stad om te steun",
+    "players": "Teken dan die spelers",
+    "how": "Hoe 'n ronde werk",
+    "contests": "Twee maniere om alles te wen",
+    "cup": "Wen of gaan huis toe. Agt spanne, drie rondes, een beker.",
+    "sprints": "Een vinnige ronde. Bou, speel en kyk wie het vanaand gewen.",
+    "steps": {
+      "build": {
+        "title": "Bou jou vyf",
+        "body": "Een doelwagter, vier veldspelers. Elke speler is vir die Arena uitgedink."
+      },
+      "captain": {
+        "title": "Kies jou kaptein",
+        "body": "Jou kaptein tel dubbel. Verander van plan tot die afskop."
+      },
+      "watch": {
+        "title": "Kyk hoe dit afspeel",
+        "body": "Wedstryde speel in die Arena en punte kom regstreeks in."
+      }
+    }
+  },
+  "early": "Vroeë toegang",
+  "feedback": "Sê vir ons wat jy dink",
+  "enter": "Maak die Arena oop",
+  "enterNote": "Jy het vroeë toegang.",
+  "tabs": {
+    "label": "Fantasy Arena-bladsye",
+    "home": "Arena",
+    "squad": "My vyf",
+    "table": "Tabel",
+    "how": "Hoe om te speel",
+    "leagues": "Ligas",
+    "cup": "Beker",
+    "badges": "Kentekens"
+  },
+  "captain": {
+    "short": "K",
+    "long": "Kaptein"
+  },
+  "position": {
+    "all": "Almal",
+    "GK": "Doelwagter",
+    "DEF": "Verdediger",
+    "MID": "Middelveld",
+    "FWD": "Aanvaller"
+  },
+  "when": {
+    "today": "vandag om {{time}}",
+    "tomorrow": "môre om {{time}}",
+    "day": "{{day}} om {{time}}"
+  },
+  "states": {
+    "loading": "Arena laai",
+    "failedTitle": "Die Arena het nie gelaai nie",
+    "failedBody": "Kyk na jou verbinding en probeer weer. Jou vyf is veilig.",
+    "retry": "Probeer weer",
+    "stale": "Ons kon nie nou verfris nie. Jy sien die laaste opdatering; ons hou aan probeer."
+  },
+  "errors": {
+    "squad_size": "Kies vyf verskillende spelers.",
+    "squad_keeper": "Jy het presies een doelwagter nodig.",
+    "squad_club": "Nie meer as twee spelers van een klub nie.",
+    "squad_budget": "Daardie vyf kos meer as jou begroting.",
+    "squad_captain": "Kies 'n kaptein uit jou vyf.",
+    "no_squad": "Bou eers jou vyf en sluit dan aan.",
+    "fantasy_no_access": "Jy het nie nou toegang tot Fantasy Arena nie.",
+    "other": "Dit het nie gewerk nie. Probeer weer.",
+    "not_captain": "Net die liga se kaptein kan dit doen.",
+    "league_not_found": "Daardie liga is nie in die Arena nie.",
+    "arena_paused": "Nuwe rondes is vir eers gestaak. Jou span is veilig.",
+    "report_closed": "Jy kan 'n klaar ronde waarin jy gespeel het, een keer binne sewe dae rapporteer.",
+    "report_length": "Skryf asseblief tussen 5 en 500 karakters."
+  },
+  "problem": {
+    "size": "Kies vyf spelers: een doelwagter en vier veldspelers.",
+    "keeper": "Jy het een doelwagter nodig.",
+    "club": "Nie meer as twee spelers van een klub nie.",
+    "budget": "Jy is oor jou begroting. Ruil iemand uit.",
+    "captain": "Tik 'n speler om hom kaptein te maak."
+  },
+  "cannot": {
+    "size": "Jou veldspelers is vol",
+    "keeper": "Jy het 'n doelwagter",
+    "club": "Reeds twee van dié klub",
+    "budget": "Nie genoeg begroting nie"
+  },
+  "home": {
+    "start": "Bou jou vyf",
+    "startBody": "Een doelwagter, vier veldspelers. Jou vyf speel elke ronde totdat jy dit verander.",
+    "five": "{{name}} se vyf",
+    "build": "Bou jou vyf",
+    "change": "Verander my vyf",
+    "captainLine": "{{player}} is kaptein en tel dubbel.",
+    "seasonPoints": "seisoenpunte",
+    "next": "Ronde {{number}} is volgende",
+    "locks": "Jou vyf sluit {{when}}. Verander dit so dikwels jy wil tot dan.",
+    "locksNoSquad": "Afskop is {{when}}. Stoor jou vyf voor dan om te speel.",
+    "rank": "Jy is {{rank}} van {{count}} dié seisoen",
+    "seeTable": "Sien die seisoentabel",
+    "watch": "Kyk",
+    "recent": "Jou laaste rondes",
+    "placed": "{{rank}} van {{count}}"
+  },
+  "builder": {
+    "title": "My vyf",
+    "for": "Ronde {{number}} sluit {{when}}",
+    "left": "begroting oor",
+    "outfield": "Veldspeler",
+    "addKeeper": "Voeg 'n doelwagter by",
+    "addOutfield": "Voeg 'n veldspeler by",
+    "makeCaptain": "Maak {{player}} kaptein",
+    "remove": "Verwyder {{player}}",
+    "add": "Voeg {{player}} by",
+    "captainIs": "{{player}} is kaptein. Tel dubbel.",
+    "tapCaptain": "Tik 'n speler om te verander.",
+    "needCaptain": "Tik 'n speler om hom kaptein te maak.",
+    "tapPlus": "Tik 'n plus om te begin, of laat ons jou verras.",
+    "save": "Stoor my vyf",
+    "saving": "Stoor",
+    "isSaved": "Gestoor",
+    "saved": "Jou vyf is gestoor.",
+    "surprise": "Verras my",
+    "leave": "Jy het nie jou vyf gestoor nie. Gaan tog weg?",
+    "pick": "Kies jou spelers",
+    "pickKeeper": "Nog een doelwagter",
+    "positions": "Posisie",
+    "club": "Klub",
+    "allClubs": "Alle klubs",
+    "average": "gemiddeld {{points}}"
+  },
+  "round": {
+    "name": {
+      "league": "Ronde {{number}}",
+      "sprint": "Arena Sprint {{number}}",
+      "cup": "Kasi Knockout Cup {{number}}"
+    },
+    "live": "Regstreeks, {{minute}}'",
+    "versus": "v",
+    "starts": "Skop af {{when}}",
+    "final": "Klaar",
+    "yourPoints": "punte",
+    "pointsSoFar": "punte tot nou",
+    "lockedUntil": "Spanne is versteek tot die afskop",
+    "lockedUntilBody": "Wanneer dit begin, sien jy elke vyf, die tellings en jou punte soos dit inkom.",
+    "entries_one": "{{count}} lid is in",
+    "entries_other": "{{count}} lede is in",
+    "yourFive": "Jou vyf",
+    "notIn": "Jy het nie dié ronde gespeel nie. Jy kan steeds kyk.",
+    "provisional": "Punte kan verander tot die eindfluitjie.",
+    "table": "Wie is voor",
+    "houseFive": "{{name}} se vyf",
+    "house": "Arena-span",
+    "you": "Jy",
+    "feed": "Wat het gebeur",
+    "onlyMine": "My spelers",
+    "quiet": "Nog niks nie. Gee dit 'n minuut."
+  },
+  "event": {
+    "goal": "Doel deur {{player}}",
+    "assist": "{{player}} berei voor",
+    "own_goal": "Eie doel deur {{player}}",
+    "saves": "Drie reddings deur {{player}}",
+    "yellow": "Geel kaart vir {{player}}",
+    "red": "Rooi kaart vir {{player}}",
+    "off": "{{player}} kom af",
+    "clean_sheet": "{{player}} hou 'n skoon doel"
+  },
+  "sprint": {
+    "title": "The Arena Sprints",
+    "body": "Een vinnige ronde, klaar in vyf minute. Dit gebruik jou vyf.",
+    "next": "Volgende een {{when}}",
+    "entries_one": "{{count}} span in",
+    "entries_other": "{{count}} spanne in",
+    "join": "Sluit by die sprint aan",
+    "joined": "Jy is in. Jou vyf speel wanneer dit afskop.",
+    "in": "Jy is in. Sien die sprint",
+    "quick": "Admin: begin 'n toetssprint oor 2 minute",
+    "quickDone": "'n Sprint skop oor twee minute af. Sluit nou aan."
+  },
+  "table": {
+    "title": "Seisoen {{number}}",
+    "progress": "{{played}} van {{rounds}} rondes gespeel",
+    "rank": "Plek",
+    "squad": "Span",
+    "played": "Gespeel",
+    "best": "Beste",
+    "points": "Punte",
+    "emptyTitle": "Nog geen rondes gespeel nie",
+    "emptyBody": "Die tabel word vol ná die eerste ronde. Stoor jou vyf om daarin te wees.",
+    "note": "Net volle rondes tel hier. Sprints en die beker tel nie."
+  },
+  "how": {
+    "title": "Hoe om te speel",
+    "points": "Hoe jy punte kry",
+    "fairTitle": "Is dit regverdig?",
+    "fair": "Elke wedstryd word deur die Arena se wedstrydenjin gespeel. Beter spelers kry meer dikwels punte, maar enigiets kan gebeur. 'n Wedstryd kom van 'n geheime getal wat vasgestel word wanneer die ronde gemaak word, so jou span, en almal anders s'n, maak geen verskil aan die uitslag nie.",
+    "arenaPoints": "Jy kry Arena Points. Dit is net vir die Arena-tabelle. Dit is nie PuntPoints nie en het geen kontantwaarde nie.",
+    "steps": {
+      "squad": {
+        "title": "Bou jou vyf",
+        "body": "Een doelwagter en vier veldspelers binne 'n begroting van {{budget}}. Nie meer as {{club}} van een klub nie."
+      },
+      "captain": {
+        "title": "Kies jou kaptein",
+        "body": "Jou kaptein se punte tel dubbel, goed of sleg."
+      },
+      "lock": {
+        "title": "Wees betyds",
+        "body": "Daar is elke dag om 19:00 'n ronde. Verander jou vyf so dikwels jy wil tot dan. Daarna speel dit elke ronde totdat jy dit verander."
+      },
+      "watch": {
+        "title": "Kyk hoe dit afspeel",
+        "body": "Al ses klubs speel. 'n Wedstryd duur 15 minute en punte kom in soos dinge gebeur."
+      },
+      "table": {
+        "title": "Klim die tabel",
+        "body": "'n Seisoen is tien rondes. Jou punte van elke ronde tel op."
+      },
+      "sprint": {
+        "title": "Kan jy nie wag nie? Sprint",
+        "body": "Elke uur van 07:00 tot 22:00 is daar 'n vinnige ronde waarby jy kan aansluit. Arena-spanne, wat deur die speletjie bestuur word, vul die plekke."
+      },
+      "cup": {
+        "title": "Wen die beker",
+        "body": "Die Kasi Knockout Cup begin om 20:00. Agt spanne, en een vyf vir al drie rondes."
+      },
+      "league": {
+        "title": "Klop jou maats",
+        "body": "Skakel Fantasy Arena aan vir jou private Mini-Liga. Jy ontmoet elke ronde een ligamaat."
+      }
+    },
+    "score": {
+      "goal": "Doel",
+      "clean_sheet": "Skoon doel",
+      "start": "Begin die wedstryd",
+      "sixty": "Speel 60 minute",
+      "assist": "Doelhulp",
+      "saves": "Elke drie reddings",
+      "yellow": "Geel kaart",
+      "red": "Rooi kaart",
+      "own_goal": "Eie doel",
+      "captain": "Kaptein",
+      "cleanNote": "'n Skoon doel vereis 60 minute of meer op die veld."
+    }
+  },
+  "cup": {
+    "title": "Kasi Knockout Cup {{number}}",
+    "body": "Wen of gaan huis toe. Agt spanne, drie rondes, een aand.",
+    "starts": "Skop af {{when}}",
+    "entries_one": "{{count}} span in",
+    "entries_other": "{{count}} spanne in",
+    "join": "Skryf in vir die beker",
+    "joined": "Jy is in die beker. Jou vyf speel wanneer dit afskop.",
+    "in": "Jy is in. Sien die beker",
+    "quick": "Admin: begin 'n toetsbeker oor 2 minute",
+    "quickDone": "'n Beker skop oor twee minute af. Skryf nou in.",
+    "playing": "Die Kasi Knockout Cup is aan die gang",
+    "rules": "Jou vyf speel die hele beker. Geen veranderinge nadat dit begin het nie. Gelykop? Die goedkoper vyf gaan deur.",
+    "status": {
+      "open": "Skop af {{when}}",
+      "playing": "Die volgende ronde kom nou",
+      "final": "Klaar"
+    },
+    "youWon": "Jy het die beker gewen!",
+    "won": "{{name}} wen die beker",
+    "places": "{{count}} van 8 plekke gevat",
+    "fill": "Arena-spanne, wat deur die speletjie bestuur word, vul die plekke wat oorbly. Die loting is by die afskop.",
+    "offTitle": "Dié beker het nie voortgegaan nie",
+    "offBody": "Niemand was by die afskop daarin nie. Skryf in vir die volgende een.",
+    "emptyTitle": "Agt spanne, een beker",
+    "emptyBody": "Die volgende Kasi Knockout Cup skop af {{when}}. Drie rondes, tien minute uitmekaar.",
+    "stage": {
+      "1": "Kwarteindrondte",
+      "2": "Halfeindrondte",
+      "3": "Eindstryd"
+    },
+    "matches": "Sien die wedstryde",
+    "waiting": "Wag vir wenners",
+    "through": "Deur",
+    "winner": "Kampioen",
+    "nextOne": "Die volgende beker skop af {{when}}."
+  },
+  "leagues": {
+    "title": "Mini-Ligas",
+    "lead": "Speel teen jou eie Mini-Liga. Elke ronde ontmoet jy een ligamaat kop aan kop.",
+    "emptyTitle": "Nog geen private Mini-Liga nie",
+    "emptyBody": "Begin een en nooi jou mense, en skakel Fantasy Arena dan hier aan.",
+    "start": "Gaan na Mini-Ligas",
+    "ready": "{{ready}} van {{members}} lede het 'n vyf gereed",
+    "open": "Maak oop",
+    "on": "Skakel Fantasy Arena aan",
+    "off": "Skakel af",
+    "onDone": "Fantasy Arena is aan vir {{name}}.",
+    "offDone": "Fantasy Arena is af vir {{name}}. Die uitslae word gehou.",
+    "offConfirm": "Skakel Fantasy Arena af vir {{name}}? Uitslae tot nou word gehou.",
+    "askCaptain": "Jou kaptein kan Fantasy Arena aanskakel.",
+    "back": "Sien my ligas",
+    "missingTitle": "Dié liga is nie in die Arena nie",
+    "missingBody": "Jy moet 'n lid wees, en die kaptein moet Fantasy Arena aanskakel.",
+    "firstTitle": "Jou eerste ontmoeting kom",
+    "firstBody": "By die afskop {{when}} paar ons almal in die liga wat 'n vyf gestoor het.",
+    "h2h": "Ronde {{number}}, kop aan kop",
+    "rest": "het geen teenstander dié ronde nie",
+    "seeRound": "Sien die hele ronde",
+    "tableEmpty": "Die tabel begin ná die eerste ronde.",
+    "w": "W",
+    "d": "G",
+    "l": "V",
+    "wLong": "Gewen",
+    "dLong": "Gelykop",
+    "lLong": "Verloor",
+    "scored": "Behaal",
+    "score": "Pte",
+    "rules": "'n Wen is 3, gelykop is 1. Gelyk? Die span wat meer punte behaal het, is hoër. Net jou liga sien dit."
+  },
+  "badges": {
+    "title": "My kentekens",
+    "lead": "Klein trofeë vir groot oomblikke.",
+    "count": "verdien",
+    "earned": "Verdien {{date}}",
+    "notYet": "Nog nie",
+    "later": "Kom saam met rugby en basketbal",
+    "progress": "{{now}} van {{target}}",
+    "note": "Kentekens leef in die Arena. Dit het geen waarde daarbuite nie en word nooit uit 'n private liga verdien nie.",
+    "name": {
+      "debut": "Debuut",
+      "squad_goals": "Spandoelwitte",
+      "centurion": "Honderdtal",
+      "ton_up": "Ton-Up",
+      "half_century": "Vyfhonderd",
+      "grand_master": "Grootmeester",
+      "streak_master": "Reeksmeester",
+      "tactician": "Taktikus",
+      "captains_call": "Kapteinskeuse",
+      "survivor": "Oorlewer",
+      "arena_legend": "Arena-legende",
+      "triple_threat": "Drievoudige bedreiging"
+    },
+    "how": {
+      "debut": "Speel jou eerste ronde.",
+      "squad_goals": "Al vyf spelers kry 2 of meer punte in een ronde.",
+      "centurion": "Kry 100 punte in daaglikse rondes.",
+      "ton_up": "Kry 100 punte in een week van daaglikse rondes.",
+      "half_century": "Kry 500 punte in daaglikse rondes.",
+      "grand_master": "Kry 1 000 punte in daaglikse rondes.",
+      "streak_master": "Klop die gemiddelde span drie rondes ná mekaar.",
+      "tactician": "Eindig in die top 10% van 'n ronde met tien of meer lede.",
+      "captains_call": "Jou kaptein bring 20 punte of meer in.",
+      "survivor": "Haal die eindstryd van die Kasi Knockout Cup.",
+      "arena_legend": "Eindig 'n seisoen boaan die tabel, met vier of meer lede daarin.",
+      "triple_threat": "Speel al drie sportsoorte."
+    }
+  },
+  "paused": {
+    "title": "Nuwe rondes is gestaak",
+    "body": "Wedstryde wat reeds aan die gang is, word klaar gespeel. Jou span is veilig en jou volgende ronde kry 'n nuwe tyd wanneer ons weer begin, so tye hier kan skuif."
+  },
+  "corrections": {
+    "title": "Hierdie uitslag is reggestel",
+    "body": "Ons het iets verander nadat die wedstryde klaar was. Almal se punte en plekke is oor uitgewerk.",
+    "added": "Bygevoeg: {{what}}",
+    "removed": "Uitgehaal: {{what}}"
+  },
+  "report": {
+    "open": "Is iets verkeerd met hierdie uitslag?",
+    "title": "Wat lyk verkeerd?",
+    "body": "Vertel ons in 'n sin of twee. Ons gaan dit na en antwoord hier. Jy kan een verslag per ronde stuur, tot sewe dae nadat dit klaar is.",
+    "send": "Stuur verslag",
+    "sent": "Gestuur. Ons antwoord op hierdie bladsy.",
+    "yours": "Jou verslag",
+    "status": {
+      "open": "Ons gaan jou verslag na",
+      "corrected": "Jy was reg: dit is reggestel",
+      "stands": "Nagegaan: die uitslag bly staan"
+    }
+  }
+}

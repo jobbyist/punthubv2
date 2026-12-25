@@ -24,49 +24,21 @@
     "closed": "Picks are closed for this match."
   },
   "form": {
-    "title": "Post your pick",
-    "market": "Market",
-    "selection": "Your pick",
-    "line": "Handicap line",
-    "lineHint": "Added to {{home}}'s score. -6.5 means {{home}} give 6.5 points; +6.5 means they get 6.5.",
-    "odds": "Odds you got",
-    "oddsHint": "From 1.01 to 50, for example 2.10.",
     "stake": "Stake amount (optional, R)",
-    "stakeHint": "Enter a hypothetical amount to estimate the return. This is not a wager.",
     "stakeInvalid": "Enter an amount from R0.01 to R1,000,000, with up to two decimals.",
     "estimatedReturn": "Estimated potential return",
-    "potentialProfit": "Potential profit",
-    "stakeAmount": "Stake amount",
-    "estimateDisclaimer": "Estimate only, based on the stake and manually entered odds. Actual bookmaker returns may differ. Puntr does not accept or process wagers through this feature.",
-    "reference": "Market reference {{price}}, as at {{time}}",
-    "noReference": "No verified bookmaker reference is available for this selection. Your odds entry is member-submitted.",
-    "useReference": "Use this price",
-    "oddsUnverifiedWarning": "That is more than 25% above the market reference. Your pick keeps the odds you enter but is marked \"odds unverified\", and rankings use {{price}}.",
-    "confidence": "Confidence",
-    "confidenceHint": "1 is a hunch, 5 is a strong view.",
+    "estimateDisclaimer": "Estimate only, based on the hypothetical amount and displayed odds. Market prices and bookmaker returns may differ. Puntr does not accept or process wagers through this feature.",
     "reasoning": "Your reasoning (optional)",
     "reasoningHint": "Up to 280 characters. It is public.",
-    "counter": "{{count}} / {{max}}",
-    "submit": "Lock my pick",
     "submitting": "Locking…",
     "permanent": "Once locked, a pick cannot be edited or deleted. It stays on your public record.",
     "signIn": "Create a free account to post a pick on this match.",
     "signInCta": "Join free",
     "needProfile": "Finish setting up your profile to post picks.",
     "finishCta": "Finish sign-up",
-    "success": "Pick locked. It is on your public record.",
-    "viewRecord": "My record",
-    "problem": {
-      "selection": "Choose your pick.",
-      "line": "Enter a handicap line such as -6.5.",
-      "odds": "Enter odds between 1.01 and 50, with at most two decimals.",
-      "confidence": "Choose a confidence from 1 to 5.",
-      "reasoning": "Keep your reasoning to 280 characters."
-    },
     "needEmail": "Confirm your email to post a pick.",
     "needEmailWhy": "Picks go on the public feed and the leaderboard, so we ask for a confirmed email first. It takes a minute.",
-    "needEmailCta": "Confirm my email",
-    "userSubmitted": "User-submitted"
+    "needEmailCta": "Confirm my email"
   },
   "error": {
     "kickoff_passed": "This match has kicked off - picks are locked.",
@@ -83,11 +55,11 @@
     "invalid_market_for_sport": "That market isn't available for this sport.",
     "invalid_selection": "That pick isn't valid for this market.",
     "invalid_line": "That handicap line isn't valid.",
-    "invalid_odds": "Enter odds between 1.01 and 50, with at most two decimals.",
     "invalid_confidence": "Choose a confidence from 1 to 5.",
     "reasoning_too_long": "Keep your reasoning to 280 characters.",
     "generic": "We couldn't lock your pick. Please try again.",
-    "email_not_confirmed": "Confirm your email to post a pick. You can do it on your account's security page."
+    "email_not_confirmed": "Confirm your email to post a pick. You can do it on your account's security page.",
+    "no_price": "There are no odds for this match yet, so it can't take picks. Try again a little later."
   },
   "market": {
     "1X2": "Match result (1X2)",
@@ -124,14 +96,19 @@
     "units": "{{units}} units",
     "loadError": "We couldn't load the picks. Please refresh the page.",
     "submittedAt": "Submitted {{date}} at {{time}}",
-    "userSubmitted": "User-submitted",
+    "userSubmitted": "Recorded odds",
     "puntpicks": "PuntPicks"
   },
   "crowd": {
-    "title": "Crowd split (Match result)",
+    "title": "Community split",
     "sample": "{{percent}}% {{team}} - {{count}} picks",
     "draw": "Draw",
-    "note": "Based on {{count}} Match result picks. Sample size matters: a small sample says little."
+    "from": "Match result picks from {{members}} and {{ai}}.",
+    "members_one": "{{count}} member",
+    "members_other": "{{count}} members",
+    "ai_one": "{{count}} Puntr AI tipster",
+    "ai_other": "{{count}} Puntr AI tipsters",
+    "early": "It's early, so this can still swing."
   },
   "report": {
     "cta": "Report",
@@ -162,12 +139,6 @@
       "post": "Post it before kick-off. It locks, gets graded automatically and goes on your record."
     }
   },
-  "slipNudge": {
-    "eyebrow": "Betting Slip Converter",
-    "title": "Got a slip for this match?",
-    "body": "Snap a photo, paste it or type it in. Puntr turns each leg into a tracked pick, so your calls end up on your record.",
-    "cta": "Convert my slip"
-  },
   "pickPoints": "A correct pick on this match earns {{count}} PuntPoints, and locking any pick earns 1 (up to 10 locks a week). A correct pick at odds of 2.50 or more earns 50% more.",
   "heroRail": {
     "join": {
@@ -186,8 +157,7 @@
   "public": {
     "intro": "{{home}} v {{away}} in the {{competition}}. Make your pick before kick-off, for free, and see how the community is calling it.",
     "splitTitle": "How the community is calling it",
-    "splitNote": "Based on {{count}} Match result picks from Puntr members. A small sample says little.",
-    "splitPending": "Community percentages show once five members have picked this match.",
+    "splitPending": "The split shows once five picks are in, from members and Puntr's AI tipsters.",
     "cta": "Make your pick",
     "ctaFinished": "Join Puntr and see the next fixtures",
     "tableLink": "See the Betway Premiership table",
@@ -197,5 +167,120 @@
     "title": "Not played",
     "picksVoid": "Picks on this match are void.",
     "sources": "Sources"
+  },
+  "quick": {
+    "title": "Quick picks",
+    "sub": "One tap per match. Check them, then lock.",
+    "all": "All fixtures",
+    "days": "Choose a day",
+    "insight": "Form and analysis",
+    "locked": "{{pick}} is locked for {{match}}",
+    "ready_one": "{{count}} pick ready",
+    "ready_other": "{{count}} picks ready",
+    "weekLeft_one": "{{count}} more for your weekly three",
+    "weekLeft_other": "{{count}} more for your weekly three",
+    "weekDone": "That's your three for the week",
+    "save_one": "Save my pick",
+    "save_other": "Save {{count}} picks",
+    "done_one": "Pick locked. It is on your public record.",
+    "done_other": "{{count}} picks locked. They are on your public record.",
+    "ticket": {
+      "title_one": "Your pick",
+      "title_other": "Your picks"
+    },
+    "review": {
+      "open_one": "Review",
+      "open_other": "Review {{count}}",
+      "title_one": "Check your pick",
+      "title_other": "Check your picks",
+      "body": "Check the odds, set your confidence, then lock.",
+      "odds": "Odds",
+      "confidence": "Confidence, 1 to 5",
+      "confidenceOf": "Confidence {{n}} of 5",
+      "remove": "Remove {{match}}",
+      "lock_one": "Lock my pick",
+      "lock_other": "Lock my {{count}} picks"
+    }
+  },
+  "picker": {
+    "title": "Make your pick",
+    "sub": "Tap an outcome. Add more to stack them.",
+    "markets": "Ways to pick",
+    "tab": {
+      "1X2": "Result",
+      "DC": "Two chances",
+      "BTTS": "Both score",
+      "OU25": "Goals"
+    },
+    "who": {
+      "close": "This one is too close to call.",
+      "slight": "{{team}} are favourites, but only just.",
+      "clear": "{{team}} are clear favourites."
+    },
+    "source": {
+      "market": "Odds from Polymarket.",
+      "puntr": "Puntr's own odds, from past results."
+    },
+    "btts": {
+      "yes": "Both teams to score",
+      "no": "Not both to score"
+    },
+    "yours": "Locked: {{pick}} at {{odds}}",
+    "modeLabel": "One stacked pick or separate picks",
+    "mode": {
+      "separate_one": "{{count}} pick",
+      "separate_other": "{{count}} separate picks",
+      "separateHint": "Each counts on its own, in your leagues too.",
+      "stacked": "One stacked pick",
+      "stackedHint": "All must come in. Kept in its own list, no league points.",
+      "noStack": "Two chances can't be stacked."
+    },
+    "together": "Together",
+    "stackWhy": "These outcomes affect each other, so the price is worked out for all of them happening in this match.",
+    "extras": "Add a note or see a possible return",
+    "lockAt": "Lock at {{odds}}",
+    "locked_one": "Pick locked.",
+    "locked_other": "{{count}} picks locked.",
+    "moved": "The odds have just changed. Check the new ones, then lock.",
+    "slip": {
+      "title": "Got a betslip? Use your own odds",
+      "body": "Take a photo of your slip. Puntr reads it and your picks keep your bookmaker's odds.",
+      "drawerTitle": "Betslip Converter",
+      "drawerBody": "Turn your bookmaker slip into picks on your record."
+    },
+    "builder": {
+      "title": "Betslip Builder",
+      "body": "Put several matches together and get a PUNT AI read."
+    },
+    "puntpicks": "Let PUNT AI draft picks for you to check.",
+    "record": {
+      "title": "Your stacked picks",
+      "open": "Waiting for the result",
+      "won": "Won",
+      "lost": "Lost",
+      "void": "Void"
+    },
+    "stackError": {
+      "fixture_unavailable": "This match isn't available for a stacked pick.",
+      "fixture_locked": "This match has kicked off, so stacked picks are locked.",
+      "invalid_legs": "Choose two or three outcomes.",
+      "invalid_selection": "Choose an outcome from each market.",
+      "duplicate_market": "Choose one outcome from each market.",
+      "model_unavailable": "There are no odds for this match yet. Try again a little later.",
+      "combination_not_priced": "These outcomes can't all happen in one match. Change one of them.",
+      "combination_out_of_range": "These outcomes are too unlikely together. Change one of them.",
+      "account_restricted": "Stacked picks are off while your account is on a break or restricted.",
+      "email_not_confirmed": "Confirm your email before locking a stacked pick.",
+      "daily_limit": "You've reached today's stacked pick limit. Try again tomorrow.",
+      "duplicate_stacked_pick": "You've already locked these outcomes for this match.",
+      "unavailable": "We couldn't lock your stacked pick. Please try again."
+    }
+  },
+  "timeline": {
+    "title": "What happened",
+    "goal": "{{team}} goal",
+    "ahead": "Your pick went in front",
+    "behind": "Your pick fell behind",
+    "note": "From live, unofficial scores. Your pick is settled on the final result only."
   }
 }

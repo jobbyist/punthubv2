@@ -65,6 +65,7 @@ export const NAMESPACES = [
   "ambassador",
   "common",
   "sports",
+  "fantasy-arena",
   "intel",
   "nav",
   "home",
@@ -115,6 +116,7 @@ export const NAMESPACES = [
   "tipster",
   "bookmakers",
   "tour",
+  "messages",
 ] as const;
 
 export type Namespace = (typeof NAMESPACES)[number];

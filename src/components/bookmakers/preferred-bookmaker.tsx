@@ -68,7 +68,7 @@ export function PreferredBookmakerSelect({ userId }: { userId: string }) {
         id="preferred-bookmaker-select"
         value={current ?? ""}
         onChange={(e) => void save(e.target.value || null)}
-        className="mt-3 h-11 w-full max-w-sm border border-input bg-background px-2 text-sm"
+        className="rounded-2xl mt-3 h-11 w-full max-w-sm border border-input bg-background px-2 text-sm"
       >
         <option value="">{t("preferred.none")}</option>
         {bookmakerDirectory.map((b) => (

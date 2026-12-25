@@ -16,7 +16,7 @@
     },
     "s2": {
       "title": "Plaas 'n keuse voor die afskop",
-      "body": "Maak ’n wedstryd oop vanaf die Wedstryddag-sentrum of Wedstryde, kies ’n mark en ’n keuse, en vul dan die prys in wat jy gekry het.",
+      "body": "Maak 'n wedstryd oop vanaf die Wedstryddag-sentrum of Wedstryde en tik op 'n uitkoms. Die kanse is reeds ingevul. Stapel tot drie uitkomste, of neem 'n foto van jou strokie om jou boekmaker se kanse te gebruik.",
       "b1": "Sokker nou, oor 10+ ligas; meer sportsoorte is op die padkaart",
       "b2": "Keuses sluit met die afskop"
     },
@@ -60,7 +60,7 @@
       }
     },
     "rule": {
-      "r1": "Elke keuse is 1 eenheid werd teen die prys wat jy ingevul het.",
+      "r1": "Elke keuse is 1 eenheid werd teen die kanse waarteen dit gesluit is.",
       "r2": "Gewen: jy kry (prys - 1) eenhede by. Voorbeeld: 2.10 gee +1.10 eenhede.",
       "r3": "Verloor: jy verloor 1 eenheid.",
       "r4": "Nietig: 0 eenhede. Dit geld vir 'n wedstryd wat uitgestel, gestaak of gekanselleer word.",

@@ -63,7 +63,11 @@ export function isParallelBackoff(r: GuardBackoff): boolean {
   return r.scopeKey.startsWith("parallel");
 }
 
-export function budgetAlerts(budgets: FamilyBudget[], backoffs: GuardBackoff[], now: Date): BudgetAlert[] {
+export function budgetAlerts(
+  budgets: FamilyBudget[],
+  backoffs: GuardBackoff[],
+  now: Date,
+): BudgetAlert[] {
   const month = now.toISOString().slice(0, 7);
   const alerts: BudgetAlert[] = [];
   for (const b of budgets) {

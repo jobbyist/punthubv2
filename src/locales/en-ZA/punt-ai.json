@@ -22,12 +22,9 @@
   "charged_other": "{{count}} credits",
   "confirm": {
     "body": "This answer costs {{cost}} credits. Your balance is {{balance}}. You only pay if an answer arrives.",
-    "yes": "Use credits",
-    "no": "Cancel"
-  },
-  "upgrade": {
-    "body": "PUNT AI is included with Puntr Pro, or costs {{cost}} credits an answer with Pay-As-You-Go. Your balance is {{balance}}.",
-    "cta": "See Pro and credits"
+    "no": "Cancel",
+    "yes_one": "Ask for {{count}} credit",
+    "yes_other": "Ask for {{count}} credits"
   },
   "rate": {
     "up": "Good answer",
@@ -61,7 +58,8 @@
     "confirm_required": "Please confirm the credit cost.",
     "upgrade_required": "PUNT AI needs Puntr Pro or credits.",
     "notice_required": "Please read and accept the PUNT AI data notice first.",
-    "no_sources": "I couldn't find a verified source for that one, so I won't guess. 🤷 Try naming the teams or competition. You have not been charged."
+    "no_sources": "I couldn't find a verified source for that one, so I won't guess. 🤷 Try naming the teams or competition. You have not been charged.",
+    "fair_use_reached": "You've used this month's credits."
   },
   "admin": {
     "loading": "Loading PUNT AI figures…",
@@ -107,7 +105,11 @@
     "unlimited": "Unlimited",
     "pro": "Puntr Pro",
     "credits_one": "{{count}} credit",
-    "credits_other": "{{count}} credits"
+    "credits_other": "{{count}} credits",
+    "left_one": "{{count}} credit left",
+    "left_other": "{{count}} credits left",
+    "low": "Running low: {{count}} left.",
+    "lowPro": "Running low: {{count}} left until {{date}}."
   },
   "group": {
     "ask": "Picked for you",
@@ -290,7 +292,7 @@
   "page": {
     "lead": "Ask about any match and see the sources behind the answer.",
     "costTitle": "What it costs",
-    "cost": "Included in Puntr Pro within fair-use limits, or {{count}} Pay-As-You-Go credits an answer, charged only when an answer arrives.",
+    "cost": "Puntr Pro includes 150 credits every month, or buy credits when you need them. An answer uses {{count}}, only when it arrives. Your first three are free after your first pick.",
     "pricing": "See pricing",
     "dataTitle": "Your data",
     "data": "Questions and answers are stored and used to improve Puntr’s services. You accept this before your first question and can delete your history.",
@@ -318,7 +320,7 @@
     "heroLead": "Previews, team news, form and head to head, with every source listed. Football only for now. PUNT AI can be wrong, and it never gives tips."
   },
   "action": {
-    "makePick": "Make your pick",
+    "makePick": "Pick this match",
     "openMatch": "Open match room",
     "followTeam": "Follow {{team}}",
     "calendar": "Add kick-off to calendar",
@@ -330,13 +332,14 @@
     "followed": "Following {{team}}",
     "failed": "That did not save. Please try again.",
     "copied": "Answer copied",
-    "shareNote": "From PUNT AI on puntr.co.za. It can be wrong: check the sources. No betting tips. 18+. Helpline 0800 006 008."
+    "shareNote": "From PUNT AI on puntr.co.za. It can be wrong: check the sources. No betting tips. 18+. Helpline 0800 006 008.",
+    "challenge": "Challenge a friend"
   },
   "writeup": {
     "title": "Match write-up",
     "lead": "A researched write-up on this match: form, team news, head-to-head and what to watch, with its sources.",
     "cost": "{{cost}} credits, yours to keep for this match. You have {{balance}}.",
-    "pro": "Included in Puntr Pro and counts towards fair use. Past the limit it costs {{cost}} credits.",
+    "pro": "{{cost}} of your monthly credits, yours to keep for this match. You have {{left}}.",
     "unlock": "Unlock write-up",
     "working": "Researching…",
     "researched": "Researched {{date}}",
@@ -347,11 +350,13 @@
       "account_restricted": "PUNT AI is not available on your account right now.",
       "not_available": "A write-up is not available for this match.",
       "insufficient_credits": "You do not have enough credits.",
-      "fair_use_reached": "You have reached the Pro fair-use limit and do not have enough credits.",
+      "fair_use_reached": "You've used this month's credits.",
       "rate_limited": "You have reached your PUNT AI limit for now. Try again later.",
       "no_sources": "We could not find reliable sources for this match yet. You have not been charged.",
       "unavailable": "The write-up could not be opened. Please try again."
-    }
+    },
+    "unlockFor_one": "Open the write-up: {{count}} credit",
+    "unlockFor_other": "Open the write-up: {{count}} credits"
   },
   "sponsor": {
     "label": "Advertisement",
@@ -384,5 +389,36 @@
     "notes": "Notes: what should be better",
     "answer": "Linked answer",
     "noAnswer": "No stored answer to this question was found."
+  },
+  "copy": "Copy answer",
+  "clear": "Clear message",
+  "deeper": {
+    "title": "Go deeper on this match",
+    "meetings": "Past meetings",
+    "meetingsBody": "Free when Puntr has them on record",
+    "writeup": "Full match write-up",
+    "writeupBody": "Form, absences and what to watch",
+    "draft": "Draft my pick with PuntPicks",
+    "draftBody": "You approve it before it counts"
+  },
+  "economics": {
+    "title": "Every AI feature pays for itself.",
+    "fx": "Costs assume a weak rand: R{{rate}} to the dollar.",
+    "ok": "No feature is under its {{floor}} floor",
+    "under": "Under the floor: {{names}}",
+    "col": {
+      "feature": "Each use",
+      "credits": "Credits",
+      "gets": "Puntr gets",
+      "costs": "It costs",
+      "keeps": "Puntr keeps",
+      "uses": "Uses this month"
+    },
+    "note": "“Puntr gets” uses the cheapest pack after PayFast fees. The first reader pays for a write-up or past meetings; everyone after costs nothing. A price can't go live here without a cost, or under the floor.",
+    "budget": "Monthly AI budget for members",
+    "spent": "US${{spent}} of US${{total}} used",
+    "grows": "Starts at US${{base}} and grows by {{share}} of sales (R25 sold adds about US$0.34). Sales this month: {{sales}}. Free extras pause first, paid credits last.",
+    "pro": "A Pro member who uses everything",
+    "proBody": "{{credits}} credits a month on the dearest feature still leaves {{keeps}} of {{price}}. The Annual Pass includes {{pass}}. Members at their limit now: {{limit}}."
   }
 }

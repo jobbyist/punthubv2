@@ -126,6 +126,18 @@ function Cookies() {
               finishes. Cleared once you join, or after 24 hours.
             </li>
             <li>
+              Browser storage <code>puntr:pending-picks</code>: the match results you tapped before
+              signing up (the match and your choice), so you can lock them once you have an account.
+              Nothing is sent until you lock them. Cleared when you do, at kick-off, or after 24
+              hours.
+            </li>
+            <li>
+              Browser storage <code>puntr:betslip</code>: the picks on the slip you are putting
+              together in the Betslip Builder (the match and your choice), so it is still there when
+              you come back. Nothing is sent until you analyse, save or lock the slip. Each pick is
+              cleared at kick-off, and all of them when you clear or lock the slip.
+            </li>
+            <li>
               Browser storage <code>puntr:ambassador</code>: if you open a Puntr ambassador&apos;s
               link, the code and a reference for that visit, for up to 30 days or until you create
               an account.

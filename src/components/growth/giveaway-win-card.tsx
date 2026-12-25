@@ -65,9 +65,7 @@ export function GiveawayWinCard() {
       className="card-surface mb-8 border-primary p-5 sm:p-6"
       aria-labelledby="giveaway-win-title"
     >
-      <p className="text-[10px] font-bold uppercase tracking-[.18em] text-primary">
-        {t("giveaway.win.tag")}
-      </p>
+      <p className="text-xs font-bold text-primary">{t("giveaway.win.tag")}</p>
       <h2 id="giveaway-win-title" className="mt-1 text-lg">
         {t("giveaway.win.title", { month })}
       </h2>
@@ -79,7 +77,7 @@ export function GiveawayWinCard() {
           </p>
           {win.voucher_code && (
             <>
-              <p className="mt-2 break-all border border-border bg-muted/40 p-3 font-mono text-sm">
+              <p className="rounded-2xl mt-2 break-all border border-border bg-muted/40 p-3 font-mono text-sm">
                 {win.voucher_code}
               </p>
               <Button className="mt-2" size="sm" variant="outline" onClick={copy}>

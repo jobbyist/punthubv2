@@ -1,4 +1,4 @@
-import { ArrowUp, Radio } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -21,25 +21,17 @@ export function AskPuntAi({ match, onAsk }: { match: PuntAiMatch; onAsk: () => v
   };
 
   return (
-    <section className="border-2 border-ink">
-      <div className="rounded-t-lg border-b-4 border-primary bg-ink p-3 text-ink-foreground">
-        <div className="flex items-center justify-between gap-2">
-          <PuntAiLogo onInk />
-          <span className="inline-flex items-center gap-1 border border-primary/60 px-2 py-0.5 text-[11px] font-bold">
-            <Radio className="size-3 text-primary" aria-hidden="true" />
-            {t("chip.research")}
-          </span>
-        </div>
-        <p className="mt-2 text-xs text-ink-foreground/70">{t("match.lead")}</p>
-      </div>
-      <div className="space-y-2 p-3">
+    <section className="rounded-2xl bg-card p-5">
+      <PuntAiLogo />
+      <p className="mt-2 text-sm text-muted-foreground">{t("match.lead")}</p>
+      <div className="mt-3 space-y-3">
         <QuickQuestions match={match} compact onAsk={ask} />
         <form
           onSubmit={(event) => {
             event.preventDefault();
             if (question.trim()) ask(`${match.home} vs ${match.away}: ${question.trim()}`);
           }}
-          className="flex items-center gap-2 border-2 border-ink py-1 pl-3 pr-1 focus-within:border-primary"
+          className="flex items-center gap-2 rounded-2xl border border-input py-1 pl-4 pr-1 focus-within:border-primary"
         >
           <input
             value={question}
@@ -47,13 +39,13 @@ export function AskPuntAi({ match, onAsk }: { match: PuntAiMatch; onAsk: () => v
             maxLength={600}
             placeholder={t("match.placeholder")}
             aria-label={t("match.placeholder")}
-            className="min-w-0 flex-1 bg-transparent py-1 text-base outline-none sm:text-sm"
+            className="min-w-0 flex-1 bg-transparent py-2 text-base outline-none"
           />
           <button
             type="submit"
             aria-label={t("send")}
             disabled={!question.trim()}
-            className="grid size-9 shrink-0 place-items-center bg-primary text-primary-foreground disabled:opacity-40"
+            className="grid size-11 rounded-xl shrink-0 place-items-center bg-primary text-primary-foreground disabled:opacity-40"
           >
             <ArrowUp className="size-4" />
           </button>

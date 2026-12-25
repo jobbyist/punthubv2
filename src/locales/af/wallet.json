@@ -16,7 +16,7 @@
     "plan": {
       "free": "Gratis plan",
       "payg": "Betaal soos jy gebruik",
-      "pro": "Puntr Pro: premiumfunksies ingesluit"
+      "pro": "Bo en behalwe jou maandelikse krediete, en eers daarna gebruik"
     },
     "note": "Krediete ontsluit premiumfunksies en -gereedskap een gebruik op 'n slag. Krediete kan nie aan ander lede gestuur of as kontant terugbetaal word nie.",
     "buy": "Kredietaankope is tans nie beskikbaar nie",
@@ -74,20 +74,19 @@
   },
   "pro": {
     "title": "Puntr Pro",
-    "pitch": "10 KI-strokielesings per dag, gevorderde tipster-ontledings en advertensievrye blaai, {{price}} per maand. Kanselleer enige tyd.",
+    "pitch": "{{count}} krediete elke maand vir alles wat PUNT AI doen, elke tipster se volledige statistiek en geen advertensies nie, {{price}} per maand. Kanselleer enige tyd.",
     "subscribe": "Kry Pro, {{price}}/maand",
     "renewsOn": "Aktief. Hernu op {{date}}.",
     "endsOn": "Gekanselleer. Pro bly aan tot {{date}}; jy sal nie weer gehef word nie.",
     "pastDue": "Jou laaste hernuwing het nie deurgegaan nie. PayFast sal weer probeer; Pro bly aan totdat die betaalde tydperk en 'n grasietyd van 3 dae verstryk.",
-    "included": "Pro is by jou rekening ingesluit (byvoorbeeld die Jaarpas).",
-    "usage": "Billike-gebruik KI-aksies in die laaste 30 dae: {{used}} van {{cap}}. Strokielesings het hul eie daaglikse limiet.",
+    "included": "Ingesluit by jou rekening (byvoorbeeld die Jaarpas).",
     "cancel": "Kanselleer Pro",
     "cancelConfirm": "Kanselleer Puntr Pro? Jy hou Pro tot die einde van die maand waarvoor jy betaal het en sal nie weer gehef word nie.",
     "cancelled": "Pro gekanselleer. Jy hou dit tot die einde van jou betaalde maand.",
     "cancelError": "Ons kon nie nou kanselleer nie. Probeer asseblief weer of kontak support@puntr.co.za.",
     "error": "Pro-betaling kon nie begin nie. Probeer asseblief weer.",
     "already": "Jy het reeds Puntr Pro.",
-    "terms": "Maandeliks deur PayFast gehef vanaf die dag wat jy inteken, totdat jy kanselleer. Sluit PUNT AI-antwoorde (tot 40 per dag, 600 per maand), 10 KI-wedstrokielesings per dag, gevorderde tipsterontledings, advertensievrye blaai, 'n Pro-kenteken en Tipster-ondersteuningsekstras in. Pro koop nooit 'n hoër rang of prysgeskiktheid nie. Sien Terme en Terugbetalings.",
+    "terms": "Maandeliks deur PayFast gehef vanaf die dag wat jy inteken totdat jy kanselleer. Maandelikse krediete word op jou plandatum hernu en dra nie oor nie. Pro koop nooit ’n hoër ranglysposisie of kwalifikasie vir pryse nie. Sien Bepalings en Terugbetalings.",
     "adFree": "Blaai sonder advertensies is aan: jy sien geen geborgde plasings terwyl Pro aktief is nie.",
     "codeLabel": "Ambassadeur-afslagkode (opsioneel)",
     "codeHelp": "25% af op jou eerste maand: {{first}}, daarna {{price}} per maand. Een per lid, beperkte aantal.",
@@ -119,11 +118,48 @@
     "title": "Vul krediete aan",
     "body": "Kies 'n pak. Krediete ontsluit premiumaksies een gebruik op 'n slag.",
     "need": "Jy het nog {{count}} krediete hiervoor nodig.",
-    "pay": "Gaan voort na PayFast",
     "signIn": "Meld aan om aan te vul",
     "unavailable": "Kredietpakke is nie nou beskikbaar nie.",
     "open": "Vul krediete aan",
-    "back": "Terug na waar jy was"
+    "back": "Terug na waar jy was",
+    "credits_one": "{{count}} krediet",
+    "credits_other": "{{count}} krediete",
+    "each": "{{price}} elk",
+    "per": {
+      "answer_one": "Tot {{count}} antwoord",
+      "answer_other": "Tot {{count}} antwoorde",
+      "writeup_one": "Tot {{count}} ontleding",
+      "writeup_other": "Tot {{count}} ontledings",
+      "meetings_one": "Tot {{count}} soektog",
+      "meetings_other": "Tot {{count}} soektogte",
+      "slip_one": "Tot {{count}} strokiefoto",
+      "slip_other": "Tot {{count}} strokiefoto's",
+      "analysis_one": "Tot {{count}} strokieontleding",
+      "analysis_other": "Tot {{count}} strokieontledings",
+      "drafts_one": "Tot {{count}} Quick-konsep",
+      "drafts_other": "Tot {{count}} Quick-konsepte"
+    },
+    "proGets": "{{credits}} krediete elke maand. {{uses}}. Geen advertensies nie.",
+    "notePack": "’n Eenmalige betaling. Krediete bly op jou rekening totdat jy dit gebruik.",
+    "notePro": "Maandeliks, kanselleer enige tyd. Ongebruikte maandelikse krediete dra nie oor nie.",
+    "payPrice": "Betaal {{price}}",
+    "startPro": "Begin Pro vir {{price}} per maand",
+    "later": "Nie nou nie",
+    "fine": "Betaal deur PayFast. Om keuses te maak is altyd gratis. 18+. Bepalings en voorwaardes geld. Aankope is nie terugbetaalbaar nie, behalwe waar die wet dit vereis.",
+    "first": {
+      "title": "Jou vraag is gereed.",
+      "body": "’n Antwoord gebruik {{cost}} krediete en jy het {{balance}}. Kies hoe jy wil voortgaan. Jou vraag sal wag wanneer jy terug is.",
+      "later": "Nie nou nie, hou my vraag",
+      "ask": "Kry my antwoord"
+    },
+    "spent": {
+      "title": "Jy het hierdie maand se {{count}} krediete gebruik.",
+      "body": "’n Vars {{count}} kom op {{date}} by. Alles anders in jou plan bly aan.",
+      "got": "Wat jy daarmee gekry het",
+      "need": "Nou meer nodig? Vul aan.",
+      "order": "Jou maandelikse krediete word altyd eerste gebruik. Aangevulde krediete word eers gebruik wanneer dié op is, en verval nie saam met die maand nie.",
+      "wait": "Ek sal wag vir {{date}}"
+    }
   },
   "autoTopup": {
     "title": "Outomatiese aanvulling",

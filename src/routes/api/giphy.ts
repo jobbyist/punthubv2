@@ -82,7 +82,8 @@ export const Route = createFileRoute("/api/giphy")({
           const headers = quotaHeaders(quota);
           return Response.json(
             {
-              error: "The shared GIPHY hourly request allowance has been reached. Please try again after the hourly reset.",
+              error:
+                "The shared GIPHY hourly request allowance has been reached. Please try again after the hourly reset.",
               limit: quota.limit,
               remaining: 0,
               resetAt: quota.reset_at,
@@ -91,7 +92,9 @@ export const Route = createFileRoute("/api/giphy")({
               status: 429,
               headers: {
                 ...headers,
-                "Retry-After": String(Math.max(1, Math.ceil((new Date(quota.reset_at).getTime() - Date.now()) / 1000))),
+                "Retry-After": String(
+                  Math.max(1, Math.ceil((new Date(quota.reset_at).getTime() - Date.now()) / 1000)),
+                ),
                 "Cache-Control": "no-store",
               },
             },
@@ -120,9 +123,7 @@ export const Route = createFileRoute("/api/giphy")({
                   id: String(gif.id),
                   title: String(gif.title ?? "GIF"),
                   preview:
-                    gif.images?.fixed_width_small?.url ??
-                    gif.images?.preview_gif?.url ??
-                    null,
+                    gif.images?.fixed_width_small?.url ?? gif.images?.preview_gif?.url ?? null,
                   url: gif.images?.original?.url ?? gif.images?.fixed_width?.url ?? null,
                   width: Number(gif.images?.fixed_width?.width ?? 0),
                   height: Number(gif.images?.fixed_width?.height ?? 0),

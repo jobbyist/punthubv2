@@ -81,12 +81,7 @@ const raw = (source: number, tweak?: (r: RawStandingRow) => RawStandingRow): Raw
 
 describe("PFIE deterministic Bundesliga standings parsing", () => {
   it("parses combined W-D-L and goals columns and resolves concatenated club labels", () => {
-    const knownTeams = [
-      "Borussia Dortmund",
-      "Bayern Munich",
-      "Sport-Club Freiburg",
-      "RB Leipzig",
-    ];
+    const knownTeams = ["Borussia Dortmund", "Bayern Munich", "Sport-Club Freiburg", "RB Leipzig"];
     const text = [
       "# Standings",
       "2026-2027",
@@ -302,8 +297,14 @@ describe("EFL Championship source configuration", () => {
     expect(pages).toContain("https://www.skysports.com/championship-table?dcmp=GameOn");
     expect(pages).toContain("https://www.bbc.com/sport/football/championship/table");
     expect(pages).toContain("https://www.stat-football.com/en/t/eng20.php");
-    expect(queries.some((query) => query.includes("site:bbc.com/sport/football/championship/table"))).toBe(true);
-    expect(queries.some((query) => query.includes("site:flashscore.com/football/england/championship/standings"))).toBe(true);
+    expect(
+      queries.some((query) => query.includes("site:bbc.com/sport/football/championship/table")),
+    ).toBe(true);
+    expect(
+      queries.some((query) =>
+        query.includes("site:flashscore.com/football/england/championship/standings"),
+      ),
+    ).toBe(true);
     expect(pages).not.toContain("https://www.cbssports.com/soccer/efl-championship/standings/");
     expect(pages).not.toContain("https://www.sportsmole.co.uk/football/championship/table.html");
   });
@@ -394,17 +395,118 @@ describe("validateTables", () => {
   it("matches German publisher spellings while requiring the full row statistics nearby", () => {
     const knownTeams = ["Bayern Munich", "Union Berlin", "Borussia Dortmund", "RB Leipzig"];
     const rows: RawStandingRow[] = [
-      { source: 1, position: 1, team: "Bayern Munich", played: 10, won: 8, drawn: 1, lost: 1, goalsFor: 20, goalsAgainst: 5, points: 25, quote: "Bayern Munich 10 8 1 1 20 5 25", tableDate: null, tableDateQuote: null },
-      { source: 1, position: 2, team: "Union Berlin", played: 10, won: 6, drawn: 2, lost: 2, goalsFor: 18, goalsAgainst: 10, points: 20, quote: "Union Berlin 10 6 2 2 18 10 8 20", tableDate: null, tableDateQuote: null },
-      { source: 1, position: 3, team: "Borussia Dortmund", played: 10, won: 5, drawn: 3, lost: 2, goalsFor: 17, goalsAgainst: 11, points: 18, quote: "Borussia Dortmund 10 5 3 2 17 11 6 18", tableDate: null, tableDateQuote: null },
-      { source: 1, position: 4, team: "RB Leipzig", played: 10, won: 4, drawn: 2, lost: 4, goalsFor: 15, goalsAgainst: 13, points: 14, quote: "RB Leipzig 10 4 2 4 15 13 2 14", tableDate: null, tableDateQuote: null },
+      {
+        source: 1,
+        position: 1,
+        team: "Bayern Munich",
+        played: 10,
+        won: 8,
+        drawn: 1,
+        lost: 1,
+        goalsFor: 20,
+        goalsAgainst: 5,
+        points: 25,
+        quote: "Bayern Munich 10 8 1 1 20 5 25",
+        tableDate: null,
+        tableDateQuote: null,
+      },
+      {
+        source: 1,
+        position: 2,
+        team: "Union Berlin",
+        played: 10,
+        won: 6,
+        drawn: 2,
+        lost: 2,
+        goalsFor: 18,
+        goalsAgainst: 10,
+        points: 20,
+        quote: "Union Berlin 10 6 2 2 18 10 8 20",
+        tableDate: null,
+        tableDateQuote: null,
+      },
+      {
+        source: 1,
+        position: 3,
+        team: "Borussia Dortmund",
+        played: 10,
+        won: 5,
+        drawn: 3,
+        lost: 2,
+        goalsFor: 17,
+        goalsAgainst: 11,
+        points: 18,
+        quote: "Borussia Dortmund 10 5 3 2 17 11 6 18",
+        tableDate: null,
+        tableDateQuote: null,
+      },
+      {
+        source: 1,
+        position: 4,
+        team: "RB Leipzig",
+        played: 10,
+        won: 4,
+        drawn: 2,
+        lost: 4,
+        goalsFor: 15,
+        goalsAgainst: 13,
+        points: 14,
+        quote: "RB Leipzig 10 4 2 4 15 13 2 14",
+        tableDate: null,
+        tableDateQuote: null,
+      },
     ];
     const source = page("bundesliga.com", "official", 1, [
-      "Position", "Team", "Played", "Won", "Drawn", "Lost", "GF", "GA", "GD", "Pts",
-      "1", "FC Bayern München", "10", "8", "1", "1", "20", "5", "15", "25",
-      "2", "1. FC Union Berlin", "10", "6", "2", "2", "18", "10", "8", "20",
-      "3", "Borussia Dortmund", "10", "5", "3", "2", "17", "11", "6", "18",
-      "4", "RB Leipzig", "10", "4", "2", "4", "15", "13", "2", "14",
+      "Position",
+      "Team",
+      "Played",
+      "Won",
+      "Drawn",
+      "Lost",
+      "GF",
+      "GA",
+      "GD",
+      "Pts",
+      "1",
+      "FC Bayern München",
+      "10",
+      "8",
+      "1",
+      "1",
+      "20",
+      "5",
+      "15",
+      "25",
+      "2",
+      "1. FC Union Berlin",
+      "10",
+      "6",
+      "2",
+      "2",
+      "18",
+      "10",
+      "8",
+      "20",
+      "3",
+      "Borussia Dortmund",
+      "10",
+      "5",
+      "3",
+      "2",
+      "17",
+      "11",
+      "6",
+      "18",
+      "4",
+      "RB Leipzig",
+      "10",
+      "4",
+      "2",
+      "4",
+      "15",
+      "13",
+      "2",
+      "14",
     ]);
     const result = validateTables(rows, [source], 4, knownTeams);
     expect(result.rejected).toEqual([]);
@@ -414,10 +516,66 @@ describe("validateTables", () => {
   it("matches German team names when the publisher prints statistics on the same line", () => {
     const knownTeams = ["Bayern Munich", "Union Berlin", "Borussia Dortmund", "RB Leipzig"];
     const rows: RawStandingRow[] = [
-      { source: 1, position: 1, team: "Bayern Munich", played: 10, won: 8, drawn: 1, lost: 1, goalsFor: 20, goalsAgainst: 5, points: 25, quote: "Bayern Munich 10 8 1 1 20 5 25", tableDate: null, tableDateQuote: null },
-      { source: 1, position: 2, team: "Union Berlin", played: 10, won: 6, drawn: 2, lost: 2, goalsFor: 18, goalsAgainst: 10, points: 20, quote: "Union Berlin 10 6 2 2 18 10 8 20", tableDate: null, tableDateQuote: null },
-      { source: 1, position: 3, team: "Borussia Dortmund", played: 10, won: 5, drawn: 3, lost: 2, goalsFor: 17, goalsAgainst: 11, points: 18, quote: "Borussia Dortmund 10 5 3 2 17 11 6 18", tableDate: null, tableDateQuote: null },
-      { source: 1, position: 4, team: "RB Leipzig", played: 10, won: 4, drawn: 2, lost: 4, goalsFor: 15, goalsAgainst: 13, points: 14, quote: "RB Leipzig 10 4 2 4 15 13 2 14", tableDate: null, tableDateQuote: null },
+      {
+        source: 1,
+        position: 1,
+        team: "Bayern Munich",
+        played: 10,
+        won: 8,
+        drawn: 1,
+        lost: 1,
+        goalsFor: 20,
+        goalsAgainst: 5,
+        points: 25,
+        quote: "Bayern Munich 10 8 1 1 20 5 25",
+        tableDate: null,
+        tableDateQuote: null,
+      },
+      {
+        source: 1,
+        position: 2,
+        team: "Union Berlin",
+        played: 10,
+        won: 6,
+        drawn: 2,
+        lost: 2,
+        goalsFor: 18,
+        goalsAgainst: 10,
+        points: 20,
+        quote: "Union Berlin 10 6 2 2 18 10 8 20",
+        tableDate: null,
+        tableDateQuote: null,
+      },
+      {
+        source: 1,
+        position: 3,
+        team: "Borussia Dortmund",
+        played: 10,
+        won: 5,
+        drawn: 3,
+        lost: 2,
+        goalsFor: 17,
+        goalsAgainst: 11,
+        points: 18,
+        quote: "Borussia Dortmund 10 5 3 2 17 11 6 18",
+        tableDate: null,
+        tableDateQuote: null,
+      },
+      {
+        source: 1,
+        position: 4,
+        team: "RB Leipzig",
+        played: 10,
+        won: 4,
+        drawn: 2,
+        lost: 4,
+        goalsFor: 15,
+        goalsAgainst: 13,
+        points: 14,
+        quote: "RB Leipzig 10 4 2 4 15 13 2 14",
+        tableDate: null,
+        tableDateQuote: null,
+      },
     ];
     const source = page("bundesliga.com", "official", 1, [
       "1 FC Bayern München 10 8 1 1 20 5 15 25",
@@ -635,7 +793,9 @@ describe("validateTables", () => {
   });
   it("accepts official competition ranking ties when explicitly enabled", () => {
     const tied = raw(1, (r) => (r.team === "Charlie City" ? { ...r, position: 2 } : r));
-    expect(validateTables(tied, [official], 4).rejected[0]!.reason).toMatch(/^positions_not_1_to_n/);
+    expect(validateTables(tied, [official], 4).rejected[0]!.reason).toMatch(
+      /^positions_not_1_to_n/,
+    );
     expect(validateTables(tied, [official], 4, teams, new Date(), true).tables).toHaveLength(1);
   });
   it("rejects duplicate positions", () => {
@@ -1006,8 +1166,11 @@ describe("CAF Confederation Cup group validation", () => {
 
 describe("tableRegression", () => {
   it("ignores a source-specific league label for single-table team identity", () => {
-    const previous = validateTables(raw(1), [page("old.com", "trusted", 1, lines)], 4).tables[0]!.rows
-      .map((row) => ({ ...row, group: "" }));
+    const previous = validateTables(
+      raw(1),
+      [page("old.com", "trusted", 1, lines)],
+      4,
+    ).tables[0]!.rows.map((row) => ({ ...row, group: "" }));
     const candidate = previous.map((row) => ({ ...row, group: "Betway Premiership" }));
     expect(tableRegression(candidate, previous)).toBeNull();
   });
@@ -1332,7 +1495,10 @@ describe("scheduling", () => {
     const old = s({ lastSuccessAt: "2026-11-14T16:00:00Z", lastAttemptAt: "2026-11-14T16:00:00Z" });
     expect(standingsDue(old, Date.parse("2026-11-14T19:00:00Z"), now, 12, false, true)).toBe(true);
     // The 12-hour refresh and forced runs are unaffected.
-    const due12h = s({ lastSuccessAt: "2026-11-14T14:10:00Z", lastAttemptAt: "2026-11-14T14:10:00Z" });
+    const due12h = s({
+      lastSuccessAt: "2026-11-14T14:10:00Z",
+      lastAttemptAt: "2026-11-14T14:10:00Z",
+    });
     expect(standingsDue(due12h, undefined, now, 12, false, true)).toBe(true);
     expect(standingsDue(fresh, justFinished, now, 12, true, true)).toBe(true);
   });
@@ -1845,8 +2011,9 @@ describe("cup history source attribution", () => {
 
 describe("official standings fallback", () => {
   it("uses two independent full-table sources when the official table is incomplete", () => {
-    const teamNames = Array.from({ length: 20 }, (_, index) =>
-      `Club ${String.fromCharCode(65 + index)}`,
+    const teamNames = Array.from(
+      { length: 20 },
+      (_, index) => `Club ${String.fromCharCode(65 + index)}`,
     );
     const makeRows = (source: number, count: number): RawStandingRow[] =>
       teamNames.slice(0, count).map((team, index) => {
@@ -1875,9 +2042,24 @@ describe("official standings fallback", () => {
     const officialRows = makeRows(1, 19);
     const bbcRows = makeRows(2, 20);
     const skyRows = makeRows(3, 20);
-    const official = page("premierleague.com", "official", 1, officialRows.map((row) => row.quote));
-    const bbc = page("bbc.com", "trusted", 2, bbcRows.map((row) => row.quote));
-    const sky = page("skysports.com", "trusted", 3, skyRows.map((row) => row.quote));
+    const official = page(
+      "premierleague.com",
+      "official",
+      1,
+      officialRows.map((row) => row.quote),
+    );
+    const bbc = page(
+      "bbc.com",
+      "trusted",
+      2,
+      bbcRows.map((row) => row.quote),
+    );
+    const sky = page(
+      "skysports.com",
+      "trusted",
+      3,
+      skyRows.map((row) => row.quote),
+    );
 
     const validation = validateTables(
       [...officialRows, ...bbcRows, ...skyRows],
@@ -2044,14 +2226,21 @@ describe("plain-text standings source parsing", () => {
   });
 
   it("extracts a fresh source-page update date when the page omits the year", () => {
-    expect(extractStandingsTableDate("Last updated: 27 November, 8:00pm", new Date("2026-11-28T11:00:00Z"))).toEqual({
+    expect(
+      extractStandingsTableDate(
+        "Last updated: 27 November, 8:00pm",
+        new Date("2026-11-28T11:00:00Z"),
+      ),
+    ).toEqual({
       date: "2026-11-27",
       quote: "Last updated: 27 November, 8:00pm",
     });
   });
 
   it("extracts ISO update dates", () => {
-    expect(extractStandingsTableDate("Updated 2026-11-28", new Date("2026-11-28T11:00:00Z"))?.date).toBe("2026-11-28");
+    expect(
+      extractStandingsTableDate("Updated 2026-11-28", new Date("2026-11-28T11:00:00Z"))?.date,
+    ).toBe("2026-11-28");
   });
 });
 
@@ -2065,11 +2254,19 @@ describe("source-specific standings formatting", () => {
       "| 3 | Wolves | 17 | 10 | 4 | 3 | 31~~:~~19 | +12 | 34 |",
       "| 4 | Birmingham City | 17 | 9 | 5 | 3 | 30~~:~~15 | +15 | 32 |",
     ].join("\n");
-    expect(parseStandingsMarkdown(source, 3)?.[0]).toMatchObject({ goalsFor: 34, goalsAgainst: 22 });
+    expect(parseStandingsMarkdown(source, 3)?.[0]).toMatchObject({
+      goalsFor: 34,
+      goalsAgainst: 22,
+    });
   });
 
   it("recognises ordinal dates on source pages", () => {
-    expect(extractStandingsTableDate("Last Updated 27th November 2026 at 21:53", new Date("2026-11-28T11:00:00Z"))?.date).toBe("2026-11-27");
+    expect(
+      extractStandingsTableDate(
+        "Last Updated 27th November 2026 at 21:53",
+        new Date("2026-11-28T11:00:00Z"),
+      )?.date,
+    ).toBe("2026-11-27");
   });
 });
 
@@ -2085,7 +2282,14 @@ describe("ranked source tables with separate team and position cells", () => {
     ].join("\n");
     const rows = parseStandingsMarkdown(sky, 2);
     expect(rows).toHaveLength(4);
-    expect(rows?.[0]).toMatchObject({ position: 1, team: "Middlesbrough", played: 18, goalsFor: 34, goalsAgainst: 22, points: 35 });
+    expect(rows?.[0]).toMatchObject({
+      position: 1,
+      team: "Middlesbrough",
+      played: 18,
+      goalsFor: 34,
+      goalsAgainst: 22,
+      points: 35,
+    });
   });
 });
 
@@ -2133,19 +2337,75 @@ describe("official standings extraction layouts", () => {
     const rows = parseStandingsMarkdown(source, 1, knownTeams);
     expect(rows).toHaveLength(4);
     expect(rows?.[0]).toMatchObject({
-      position: 1, team: "Real Madrid", played: 15, won: 12, drawn: 2, lost: 1,
-      goalsFor: 35, goalsAgainst: 10, points: 38,
+      position: 1,
+      team: "Real Madrid",
+      played: 15,
+      won: 12,
+      drawn: 2,
+      lost: 1,
+      goalsFor: 35,
+      goalsAgainst: 10,
+      points: 38,
     });
   });
 
   it("handles intervening badge cells and point deductions in vertical official tables", () => {
     const knownTeams = ["Bayern Munich", "Union Berlin", "Borussia Dortmund", "RB Leipzig"];
     const source = [
-      "Position", "Team", "Played", "Won", "Drawn", "Lost", "GF", "GA", "GD", "Pts",
-      "1", "TEAM BADGE", "Bayern München", "10", "8", "1", "1", "20", "5", "15", "24",
-      "2", "TEAM BADGE", "1. FC Union Berlin", "10", "6", "2", "2", "18", "10", "8", "20",
-      "3", "TEAM BADGE", "Borussia Dortmund", "10", "5", "3", "2", "17", "11", "6", "18",
-      "4", "TEAM BADGE", "RB Leipzig", "10", "4", "2", "4", "15", "13", "2", "14",
+      "Position",
+      "Team",
+      "Played",
+      "Won",
+      "Drawn",
+      "Lost",
+      "GF",
+      "GA",
+      "GD",
+      "Pts",
+      "1",
+      "TEAM BADGE",
+      "Bayern München",
+      "10",
+      "8",
+      "1",
+      "1",
+      "20",
+      "5",
+      "15",
+      "24",
+      "2",
+      "TEAM BADGE",
+      "1. FC Union Berlin",
+      "10",
+      "6",
+      "2",
+      "2",
+      "18",
+      "10",
+      "8",
+      "20",
+      "3",
+      "TEAM BADGE",
+      "Borussia Dortmund",
+      "10",
+      "5",
+      "3",
+      "2",
+      "17",
+      "11",
+      "6",
+      "18",
+      "4",
+      "TEAM BADGE",
+      "RB Leipzig",
+      "10",
+      "4",
+      "2",
+      "4",
+      "15",
+      "13",
+      "2",
+      "14",
     ].join("\n");
     const rows = parseStandingsMarkdown(source, 1, knownTeams);
     expect(rows).toHaveLength(4);
@@ -2155,17 +2415,69 @@ describe("official standings extraction layouts", () => {
   it("reconstructs complete rows from one-cell-per-line official table text", () => {
     const knownTeams = ["Arsenal", "Aston Villa", "Chelsea", "Liverpool"];
     const source = [
-      "Position", "Team", "Played", "Won", "Drawn", "Lost", "GF", "GA", "GD", "Pts",
-      "1", "Arsenal", "10", "7", "2", "1", "20", "8", "12", "23",
-      "2", "Aston Villa", "10", "6", "2", "2", "18", "10", "8", "20",
-      "3", "Chelsea", "10", "5", "3", "2", "17", "11", "6", "18",
-      "4", "Liverpool", "10", "5", "2", "3", "16", "12", "4", "17",
+      "Position",
+      "Team",
+      "Played",
+      "Won",
+      "Drawn",
+      "Lost",
+      "GF",
+      "GA",
+      "GD",
+      "Pts",
+      "1",
+      "Arsenal",
+      "10",
+      "7",
+      "2",
+      "1",
+      "20",
+      "8",
+      "12",
+      "23",
+      "2",
+      "Aston Villa",
+      "10",
+      "6",
+      "2",
+      "2",
+      "18",
+      "10",
+      "8",
+      "20",
+      "3",
+      "Chelsea",
+      "10",
+      "5",
+      "3",
+      "2",
+      "17",
+      "11",
+      "6",
+      "18",
+      "4",
+      "Liverpool",
+      "10",
+      "5",
+      "2",
+      "3",
+      "16",
+      "12",
+      "4",
+      "17",
     ].join("\n");
     const rows = parseStandingsMarkdown(source, 1, knownTeams);
     expect(rows).toHaveLength(4);
     expect(rows?.[0]).toMatchObject({
-      position: 1, team: "Arsenal", played: 10, won: 7, drawn: 2, lost: 1,
-      goalsFor: 20, goalsAgainst: 8, points: 23,
+      position: 1,
+      team: "Arsenal",
+      played: 10,
+      won: 7,
+      drawn: 2,
+      lost: 1,
+      goalsFor: 20,
+      goalsAgainst: 8,
+      points: 23,
     });
     expect(rows?.[0]?.quote).toContain("Arsenal");
   });
@@ -2173,31 +2485,45 @@ describe("official standings extraction layouts", () => {
 
 describe("flattened Parallel Extract standings payloads", () => {
   it("parses flattened Sky Sports rows with badge labels and escaped goal differences", () => {
-    const flat = "EFL Championship Table Last updated: 27 November, 9:37pm Position Team Team Pl Played W Won D Drawn L Lost F Goals For A Goals Against GD Goal Difference Pts Points --- --- --- --- --- --- --- --- --- --- 1 Team Badge Middlesbrough 18 10 5 3 34 22 \\+12 35 2 Team Badge Stoke City 17 11 2 4 27 19 \\+8 35 3 Team Badge Wolverhampton Wanderers 17 10 4 3 31 19 \\+12 34 4 Team Badge Birmingham City 17 9 5 3 30 15 \\+15 32";
+    const flat =
+      "EFL Championship Table Last updated: 27 November, 9:37pm Position Team Team Pl Played W Won D Drawn L Lost F Goals For A Goals Against GD Goal Difference Pts Points --- --- --- --- --- --- --- --- --- --- 1 Team Badge Middlesbrough 18 10 5 3 34 22 \\+12 35 2 Team Badge Stoke City 17 11 2 4 27 19 \\+8 35 3 Team Badge Wolverhampton Wanderers 17 10 4 3 31 19 \\+12 34 4 Team Badge Birmingham City 17 9 5 3 30 15 \\+15 32";
     const rows = parseStandingsMarkdown(flat, 2);
     expect(rows).toHaveLength(4);
-    expect(rows?.[0]).toMatchObject({ team: "Middlesbrough", played: 18, goalsFor: 34, goalsAgainst: 22, points: 35 });
+    expect(rows?.[0]).toMatchObject({
+      team: "Middlesbrough",
+      played: 18,
+      goalsFor: 34,
+      goalsAgainst: 22,
+      points: 35,
+    });
     expect(rows?.[2]?.team).toBe("Wolverhampton Wanderers");
   });
 
   it("parses flattened Stat-Football combined goals with strike-through wrappers", () => {
-    const flat = "EFL Championship table 2026/27 season updated 2026-11-28 Overall Home Away The EFL Championship table covers 24 clubs over 18 matches each. Points run three for a win and one for a draw. Club P W D L Goals GD Pts --- --- --- --- --- --- --- 1 Middlesbrough 18 10 5 3 34 ~~:~~ 22 \\+12 35 2 Stoke City 17 11 2 4 27 ~~:~~ 19 \\+8 35 3 Wolverhampton Wanderers 17 10 4 3 31 ~~:~~ 19 \\+12 34 4 Birmingham City 17 9 5 3 30 ~~:~~ 15 \\+15 32 Top of the table";
+    const flat =
+      "EFL Championship table 2026/27 season updated 2026-11-28 Overall Home Away The EFL Championship table covers 24 clubs over 18 matches each. Points run three for a win and one for a draw. Club P W D L Goals GD Pts --- --- --- --- --- --- --- 1 Middlesbrough 18 10 5 3 34 ~~:~~ 22 \\+12 35 2 Stoke City 17 11 2 4 27 ~~:~~ 19 \\+8 35 3 Wolverhampton Wanderers 17 10 4 3 31 ~~:~~ 19 \\+12 34 4 Birmingham City 17 9 5 3 30 ~~:~~ 15 \\+15 32 Top of the table";
     const rows = parseStandingsMarkdown(flat, 3);
     expect(rows).toHaveLength(4);
-    expect(rows?.[0]).toMatchObject({ team: "Middlesbrough", goalsFor: 34, goalsAgainst: 22, points: 35 });
+    expect(rows?.[0]).toMatchObject({
+      team: "Middlesbrough",
+      goalsFor: 34,
+      goalsAgainst: 22,
+      points: 35,
+    });
   });
 });
 
 describe("standings source group normalisation", () => {
   it("normalises arbitrary source labels for single-table competitions", () => {
     expect(normaliseStandingsGroup("overall", "EFL Championship", false)).toBe("EFL Championship");
-    expect(normaliseStandingsGroup("EFL Championship", "EFL Championship", false)).toBe("EFL Championship");
+    expect(normaliseStandingsGroup("EFL Championship", "EFL Championship", false)).toBe(
+      "EFL Championship",
+    );
   });
   it("preserves named groups for multi-group competitions", () => {
     expect(normaliseStandingsGroup("Group A", "CAF Confederation Cup", true)).toBe("Group A");
   });
 });
-
 
 describe("standings corroboration fallbacks", () => {
   it("parses ESPN's current La Liga API table and corroborates it with Sky Sports", () => {
@@ -2213,13 +2539,79 @@ describe("standings corroboration fallbacks", () => {
     expect(espnRows).toHaveLength(4);
 
     const skyRows: RawStandingRow[] = [
-      { source: 2, position: 1, team: "FC Barcelona", played: 14, won: 13, drawn: 0, lost: 1, goalsFor: 56, goalsAgainst: 16, points: 39, quote: "FC Barcelona 14 13 0 1 56 16 39", tableDate: null, tableDateQuote: null },
-      { source: 2, position: 2, team: "ATM Atlético de Madrid", played: 14, won: 11, drawn: 1, lost: 2, goalsFor: 29, goalsAgainst: 12, points: 34, quote: "ATM Atlético de Madrid 14 11 1 2 29 12 34", tableDate: null, tableDateQuote: null },
-      { source: 2, position: 3, team: "Real Madrid", played: 14, won: 11, drawn: 0, lost: 3, goalsFor: 34, goalsAgainst: 13, points: 33, quote: "Real Madrid 14 11 0 3 34 13 33", tableDate: null, tableDateQuote: null },
-      { source: 2, position: 4, team: "BET Real Betis", played: 14, won: 8, drawn: 3, lost: 3, goalsFor: 21, goalsAgainst: 17, points: 27, quote: "BET Real Betis 14 8 3 3 21 17 27", tableDate: null, tableDateQuote: null },
+      {
+        source: 2,
+        position: 1,
+        team: "FC Barcelona",
+        played: 14,
+        won: 13,
+        drawn: 0,
+        lost: 1,
+        goalsFor: 56,
+        goalsAgainst: 16,
+        points: 39,
+        quote: "FC Barcelona 14 13 0 1 56 16 39",
+        tableDate: null,
+        tableDateQuote: null,
+      },
+      {
+        source: 2,
+        position: 2,
+        team: "ATM Atlético de Madrid",
+        played: 14,
+        won: 11,
+        drawn: 1,
+        lost: 2,
+        goalsFor: 29,
+        goalsAgainst: 12,
+        points: 34,
+        quote: "ATM Atlético de Madrid 14 11 1 2 29 12 34",
+        tableDate: null,
+        tableDateQuote: null,
+      },
+      {
+        source: 2,
+        position: 3,
+        team: "Real Madrid",
+        played: 14,
+        won: 11,
+        drawn: 0,
+        lost: 3,
+        goalsFor: 34,
+        goalsAgainst: 13,
+        points: 33,
+        quote: "Real Madrid 14 11 0 3 34 13 33",
+        tableDate: null,
+        tableDateQuote: null,
+      },
+      {
+        source: 2,
+        position: 4,
+        team: "BET Real Betis",
+        played: 14,
+        won: 8,
+        drawn: 3,
+        lost: 3,
+        goalsFor: 21,
+        goalsAgainst: 17,
+        points: 27,
+        quote: "BET Real Betis 14 8 3 3 21 17 27",
+        tableDate: null,
+        tableDateQuote: null,
+      },
     ];
-    const skySource = page("skysports.com", "trusted", 2, skyRows.map((row) => row.quote));
-    const validation = validateTables([...(espnRows ?? []), ...skyRows], [espnSource, skySource], 4, knownTeams);
+    const skySource = page(
+      "skysports.com",
+      "trusted",
+      2,
+      skyRows.map((row) => row.quote),
+    );
+    const validation = validateTables(
+      [...(espnRows ?? []), ...skyRows],
+      [espnSource, skySource],
+      4,
+      knownTeams,
+    );
     expect(validation.rejected).toEqual([]);
     expect(chooseTables(validation.tables)?.[0]?.supportingDomains.sort()).toEqual([
       "espn.com",
@@ -2230,20 +2622,147 @@ describe("standings corroboration fallbacks", () => {
   it("reconciles DFB and Sky Sports Bundesliga aliases without weakening row evidence", () => {
     const knownTeams = ["Hamburger SV", "1. FC Köln", "Bayern Munich", "Union Berlin"];
     const dfbRows: RawStandingRow[] = [
-      { source: 1, position: 1, team: "Bayern Munich", played: 10, won: 8, drawn: 1, lost: 1, goalsFor: 20, goalsAgainst: 5, points: 25, quote: "Bayern Munich 10 8 1 1 20 5 25", tableDate: null, tableDateQuote: null },
-      { source: 1, position: 2, team: "1. FC Union Berlin", played: 10, won: 6, drawn: 2, lost: 2, goalsFor: 18, goalsAgainst: 10, points: 20, quote: "1. FC Union Berlin 10 6 2 2 18 10 20", tableDate: null, tableDateQuote: null },
-      { source: 1, position: 3, team: "Hamburger SV", played: 10, won: 5, drawn: 2, lost: 3, goalsFor: 17, goalsAgainst: 12, points: 17, quote: "Hamburger SV 10 5 2 3 17 12 17", tableDate: null, tableDateQuote: null },
-      { source: 1, position: 4, team: "1. FC Köln", played: 10, won: 4, drawn: 3, lost: 3, goalsFor: 16, goalsAgainst: 13, points: 15, quote: "1. FC Köln 10 4 3 3 16 13 15", tableDate: null, tableDateQuote: null },
+      {
+        source: 1,
+        position: 1,
+        team: "Bayern Munich",
+        played: 10,
+        won: 8,
+        drawn: 1,
+        lost: 1,
+        goalsFor: 20,
+        goalsAgainst: 5,
+        points: 25,
+        quote: "Bayern Munich 10 8 1 1 20 5 25",
+        tableDate: null,
+        tableDateQuote: null,
+      },
+      {
+        source: 1,
+        position: 2,
+        team: "1. FC Union Berlin",
+        played: 10,
+        won: 6,
+        drawn: 2,
+        lost: 2,
+        goalsFor: 18,
+        goalsAgainst: 10,
+        points: 20,
+        quote: "1. FC Union Berlin 10 6 2 2 18 10 20",
+        tableDate: null,
+        tableDateQuote: null,
+      },
+      {
+        source: 1,
+        position: 3,
+        team: "Hamburger SV",
+        played: 10,
+        won: 5,
+        drawn: 2,
+        lost: 3,
+        goalsFor: 17,
+        goalsAgainst: 12,
+        points: 17,
+        quote: "Hamburger SV 10 5 2 3 17 12 17",
+        tableDate: null,
+        tableDateQuote: null,
+      },
+      {
+        source: 1,
+        position: 4,
+        team: "1. FC Köln",
+        played: 10,
+        won: 4,
+        drawn: 3,
+        lost: 3,
+        goalsFor: 16,
+        goalsAgainst: 13,
+        points: 15,
+        quote: "1. FC Köln 10 4 3 3 16 13 15",
+        tableDate: null,
+        tableDateQuote: null,
+      },
     ];
     const skyRows: RawStandingRow[] = [
-      { source: 2, position: 1, team: "Bayern Munich", played: 10, won: 8, drawn: 1, lost: 1, goalsFor: 20, goalsAgainst: 5, points: 25, quote: "Bayern Munich 10 8 1 1 20 5 25", tableDate: null, tableDateQuote: null },
-      { source: 2, position: 2, team: "Union Berlin", played: 10, won: 6, drawn: 2, lost: 2, goalsFor: 18, goalsAgainst: 10, points: 20, quote: "Union Berlin 10 6 2 2 18 10 20", tableDate: null, tableDateQuote: null },
-      { source: 2, position: 3, team: "Hamburg", played: 10, won: 5, drawn: 2, lost: 3, goalsFor: 17, goalsAgainst: 12, points: 17, quote: "Hamburg 10 5 2 3 17 12 17", tableDate: null, tableDateQuote: null },
-      { source: 2, position: 4, team: "Cologne", played: 10, won: 4, drawn: 3, lost: 3, goalsFor: 16, goalsAgainst: 13, points: 15, quote: "Cologne 10 4 3 3 16 13 15", tableDate: null, tableDateQuote: null },
+      {
+        source: 2,
+        position: 1,
+        team: "Bayern Munich",
+        played: 10,
+        won: 8,
+        drawn: 1,
+        lost: 1,
+        goalsFor: 20,
+        goalsAgainst: 5,
+        points: 25,
+        quote: "Bayern Munich 10 8 1 1 20 5 25",
+        tableDate: null,
+        tableDateQuote: null,
+      },
+      {
+        source: 2,
+        position: 2,
+        team: "Union Berlin",
+        played: 10,
+        won: 6,
+        drawn: 2,
+        lost: 2,
+        goalsFor: 18,
+        goalsAgainst: 10,
+        points: 20,
+        quote: "Union Berlin 10 6 2 2 18 10 20",
+        tableDate: null,
+        tableDateQuote: null,
+      },
+      {
+        source: 2,
+        position: 3,
+        team: "Hamburg",
+        played: 10,
+        won: 5,
+        drawn: 2,
+        lost: 3,
+        goalsFor: 17,
+        goalsAgainst: 12,
+        points: 17,
+        quote: "Hamburg 10 5 2 3 17 12 17",
+        tableDate: null,
+        tableDateQuote: null,
+      },
+      {
+        source: 2,
+        position: 4,
+        team: "Cologne",
+        played: 10,
+        won: 4,
+        drawn: 3,
+        lost: 3,
+        goalsFor: 16,
+        goalsAgainst: 13,
+        points: 15,
+        quote: "Cologne 10 4 3 3 16 13 15",
+        tableDate: null,
+        tableDateQuote: null,
+      },
     ];
-    const dfbSource = page("datencenter.dfb.de", "official", 1, dfbRows.map((row) => row.quote));
-    const skySource = page("skysports.com", "trusted", 2, skyRows.map((row) => row.quote));
-    const validation = validateTables([...dfbRows, ...skyRows], [dfbSource, skySource], 4, knownTeams);
+    const dfbSource = page(
+      "datencenter.dfb.de",
+      "official",
+      1,
+      dfbRows.map((row) => row.quote),
+    );
+    const skySource = page(
+      "skysports.com",
+      "trusted",
+      2,
+      skyRows.map((row) => row.quote),
+    );
+    const validation = validateTables(
+      [...dfbRows, ...skyRows],
+      [dfbSource, skySource],
+      4,
+      knownTeams,
+    );
     expect(validation.rejected).toEqual([]);
     expect(chooseTables(validation.tables)?.[0]?.supportingDomains.sort()).toEqual([
       "datencenter.dfb.de",
@@ -2252,16 +2771,71 @@ describe("standings corroboration fallbacks", () => {
   });
 });
 
-
 describe("standings table-date evidence", () => {
   it("checks an explicit table-date quote against the normalized source text", () => {
     const knownTeams = ["Arsenal", "Chelsea", "Liverpool", "Manchester City"];
     const dateQuote = "Last updated 29 November 2026";
     const rows: RawStandingRow[] = [
-      { source: 1, position: 1, team: "Arsenal", played: 10, won: 7, drawn: 2, lost: 1, goalsFor: 20, goalsAgainst: 8, points: 23, quote: "Arsenal 10 7 2 1 20 8 23", tableDate: "2026-11-29", tableDateQuote: dateQuote },
-      { source: 1, position: 2, team: "Chelsea", played: 10, won: 6, drawn: 3, lost: 1, goalsFor: 18, goalsAgainst: 9, points: 21, quote: "Chelsea 10 6 3 1 18 9 21", tableDate: "2026-11-29", tableDateQuote: dateQuote },
-      { source: 1, position: 3, team: "Liverpool", played: 10, won: 6, drawn: 2, lost: 2, goalsFor: 17, goalsAgainst: 10, points: 20, quote: "Liverpool 10 6 2 2 17 10 20", tableDate: "2026-11-29", tableDateQuote: dateQuote },
-      { source: 1, position: 4, team: "Manchester City", played: 10, won: 6, drawn: 1, lost: 3, goalsFor: 19, goalsAgainst: 12, points: 19, quote: "Manchester City 10 6 1 3 19 12 19", tableDate: "2026-11-29", tableDateQuote: dateQuote },
+      {
+        source: 1,
+        position: 1,
+        team: "Arsenal",
+        played: 10,
+        won: 7,
+        drawn: 2,
+        lost: 1,
+        goalsFor: 20,
+        goalsAgainst: 8,
+        points: 23,
+        quote: "Arsenal 10 7 2 1 20 8 23",
+        tableDate: "2026-11-29",
+        tableDateQuote: dateQuote,
+      },
+      {
+        source: 1,
+        position: 2,
+        team: "Chelsea",
+        played: 10,
+        won: 6,
+        drawn: 3,
+        lost: 1,
+        goalsFor: 18,
+        goalsAgainst: 9,
+        points: 21,
+        quote: "Chelsea 10 6 3 1 18 9 21",
+        tableDate: "2026-11-29",
+        tableDateQuote: dateQuote,
+      },
+      {
+        source: 1,
+        position: 3,
+        team: "Liverpool",
+        played: 10,
+        won: 6,
+        drawn: 2,
+        lost: 2,
+        goalsFor: 17,
+        goalsAgainst: 10,
+        points: 20,
+        quote: "Liverpool 10 6 2 2 17 10 20",
+        tableDate: "2026-11-29",
+        tableDateQuote: dateQuote,
+      },
+      {
+        source: 1,
+        position: 4,
+        team: "Manchester City",
+        played: 10,
+        won: 6,
+        drawn: 1,
+        lost: 3,
+        goalsFor: 19,
+        goalsAgainst: 12,
+        points: 19,
+        quote: "Manchester City 10 6 1 3 19 12 19",
+        tableDate: "2026-11-29",
+        tableDateQuote: dateQuote,
+      },
     ];
     const source = page("skysports.com", "trusted", 1, [
       dateQuote,
@@ -2309,11 +2883,15 @@ describe("parseStandings optional fields", () => {
   });
 
   it("drops a date that is malformed or has no quote, and keeps the rows", () => {
-    expect(parseStandings(answer([row({ tableDate: "12 Dec", tableDateQuote: "12 Dec" })]))?.[0]).toMatchObject({
+    expect(
+      parseStandings(answer([row({ tableDate: "12 Dec", tableDateQuote: "12 Dec" })]))?.[0],
+    ).toMatchObject({
       tableDate: null,
       tableDateQuote: null,
     });
-    expect(parseStandings(answer([row({ tableDate: "2026-12-12", tableDateQuote: "" })]))?.[0]).toMatchObject({
+    expect(
+      parseStandings(answer([row({ tableDate: "2026-12-12", tableDateQuote: "" })]))?.[0],
+    ).toMatchObject({
       tableDate: null,
       tableDateQuote: null,
     });
@@ -2321,7 +2899,9 @@ describe("parseStandings optional fields", () => {
 
   it("keeps a valid quoted date", () => {
     expect(
-      parseStandings(answer([row({ tableDate: "2026-12-12", tableDateQuote: "Updated 12 Dec 2026" })]))?.[0],
+      parseStandings(
+        answer([row({ tableDate: "2026-12-12", tableDateQuote: "Updated 12 Dec 2026" })]),
+      )?.[0],
     ).toMatchObject({ tableDate: "2026-12-12", tableDateQuote: "Updated 12 Dec 2026" });
   });
 
@@ -2332,24 +2912,42 @@ describe("parseStandings optional fields", () => {
 
   it("explains why a payload was refused", () => {
     expect(describeStandingsParseFailure("not json")).toBe("not_json");
-    expect(describeStandingsParseFailure(answer([row({ played: "ten" })]))).toBe("schema_rows.0.played");
+    expect(describeStandingsParseFailure(answer([row({ played: "ten" })]))).toBe(
+      "schema_rows.0.played",
+    );
     expect(describeStandingsParseFailure("")).toBe("empty");
   });
 });
 
 describe("12 Dec 2026 table faults", () => {
   const read = (name: string) =>
-    cleanStandingsMarkdown(readFileSync(new URL(`./__fixtures__/${name}`, import.meta.url), "utf8"));
+    cleanStandingsMarkdown(
+      readFileSync(new URL(`./__fixtures__/${name}`, import.meta.url), "utf8"),
+    );
   const at = new Date("2026-12-12T19:00:00Z");
   const source = (domain: string, text: string) =>
     ({ index: 1, domain, url: `https://${domain}`, tier: "official", text }) as PfieSource;
 
   it("validates the official Bundesliga page, whose clubs carry numbers (Bayer 04, Mainz 05, Paderborn 07)", () => {
     const known = [
-      "1. FC Köln", "1. FC Union Berlin", "1. FSV Mainz 05", "Bayer 04 Leverkusen", "Bayern Munich",
-      "Borussia Dortmund", "Borussia Mönchengladbach", "Eintracht Frankfurt", "FC Augsburg", "FC Schalke 04",
-      "Hamburger SV", "RB Leipzig", "SC Paderborn 07", "Sport-Club Freiburg", "SV Elversberg",
-      "SV Werder Bremen", "TSG Hoffenheim", "VfB Stuttgart",
+      "1. FC Köln",
+      "1. FC Union Berlin",
+      "1. FSV Mainz 05",
+      "Bayer 04 Leverkusen",
+      "Bayern Munich",
+      "Borussia Dortmund",
+      "Borussia Mönchengladbach",
+      "Eintracht Frankfurt",
+      "FC Augsburg",
+      "FC Schalke 04",
+      "Hamburger SV",
+      "RB Leipzig",
+      "SC Paderborn 07",
+      "Sport-Club Freiburg",
+      "SV Elversberg",
+      "SV Werder Bremen",
+      "TSG Hoffenheim",
+      "VfB Stuttgart",
     ];
     const text = read("bundesliga-official-table.md");
     const rows = parseStandingsMarkdown(text, 1, known)!;
@@ -2361,7 +2959,7 @@ describe("12 Dec 2026 table faults", () => {
     expect(result.tables).toHaveLength(1);
   });
 
-  it("matches ESPN's plain \"Deportivo\" to the stored \"Dépor\"", () => {
+  it('matches ESPN\'s plain "Deportivo" to the stored "Dépor"', () => {
     const known = ["Dépor", "Alavés", "Real Madrid"];
     const text = read("laliga-espn-table.md");
     const rows = parseStandingsMarkdown(text, 1, known)!;
@@ -2398,15 +2996,29 @@ describe("12 Dec 2026 table faults", () => {
 
   it("strips accents when deriving CAF group keys", () => {
     const rows = buildCafGroupStandings([
-      { home: "Réal Bamako", away: "USM Alger", kickoffAt: "2026-11-28T15:00:00Z", homeScore: 1, awayScore: 0 },
+      {
+        home: "Réal Bamako",
+        away: "USM Alger",
+        kickoffAt: "2026-11-28T15:00:00Z",
+        homeScore: 1,
+        awayScore: 0,
+      },
     ]);
-    expect(rows.find((r) => r.team === "Real Bamako")).toMatchObject({ played: 1, won: 1, points: 3 });
+    expect(rows.find((r) => r.team === "Real Bamako")).toMatchObject({
+      played: 1,
+      won: 1,
+      points: 3,
+    });
   });
 
   it("names the wrong ranks when positions are not 1..n", () => {
     const text = read("bundesliga-official-table.md");
-    const rows = parseStandingsMarkdown(text, 1)!.map((r) => (r.position === 9 ? { ...r, position: 8 } : r));
-    const reasons = validateTables(rows, [source("bundesliga.com", text)], 18, [], at).rejected.map((r) => r.reason);
+    const rows = parseStandingsMarkdown(text, 1)!.map((r) =>
+      r.position === 9 ? { ...r, position: 8 } : r,
+    );
+    const reasons = validateTables(rows, [source("bundesliga.com", text)], 18, [], at).rejected.map(
+      (r) => r.reason,
+    );
     expect(reasons).toContain("positions_not_1_to_n:dup_8:missing_9");
   });
 });

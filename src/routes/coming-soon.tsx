@@ -96,7 +96,7 @@ function ComingSoon() {
             <motion.span
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary-soft px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary"
+              className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary-soft px-3 py-1 text-xs font-semibold text-primary"
             >
               <Clock className="size-3.5" /> {t("badge")}
             </motion.span>
@@ -173,7 +173,7 @@ function ComingSoon() {
             </motion.div>
 
             <FloatingCard className="left-0 top-4 w-[190px]" delay={0.2}>
-              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+              <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
                 <TrendingUp className="size-3.5 text-primary" /> {t("card.confidence")}
               </div>
               <p className="mt-1 text-2xl font-bold tnum text-primary">{pct(0.874, 1)}</p>
@@ -188,7 +188,7 @@ function ComingSoon() {
             </FloatingCard>
 
             <FloatingCard className="bottom-8 left-2 w-[170px]" delay={0.5}>
-              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+              <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
                 <BarChart3 className="size-3.5 text-primary" /> {t("card.form")}
               </div>
               <div className="mt-2 flex h-12 items-end gap-1">
@@ -209,9 +209,7 @@ function ComingSoon() {
             </FloatingCard>
 
             <FloatingCard className="right-0 top-24 w-[200px]" delay={0.8}>
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                {t("card.next")}
-              </p>
+              <p className="text-xs font-semibold text-muted-foreground">{t("card.next")}</p>
               <p className="mt-1 text-sm font-semibold">Sundowns vs Pirates</p>
               <div className="mt-2 flex items-center justify-between text-xs">
                 <span className="rounded-full bg-primary-soft px-2 py-0.5 font-semibold text-primary">

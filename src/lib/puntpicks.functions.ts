@@ -8,6 +8,8 @@ import { createServerFn } from "@tanstack/react-start";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 
+import { readCreditAccess, type CreditAccess } from "@/lib/credit-access";
+import { PUNTPICKS_CREDITS } from "@/lib/plan-catalog";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { hasActivePlayRestriction } from "@/lib/punt-ai.logic";
 import { parseOdds } from "@/lib/picks";
@@ -51,32 +53,50 @@ async function loadSettings(db: SupabaseClient) {
     // PuntPicks is a PUNT AI feature: the Admin > PUNT AI off switch closes it too.
     enabled:
       map.get(PUNTPICKS_SETTING_KEYS.enabled) === "true" && map.get("punt_ai_enabled") === "true",
-    maxPerRun: settingNumber(map.get(PUNTPICKS_SETTING_KEYS.maxFixturesPerRun), PUNTPICKS_DEFAULTS.maxFixturesPerRun, 20),
-    dailyCap: settingNumber(map.get(PUNTPICKS_SETTING_KEYS.dailyFixturesPerMember), PUNTPICKS_DEFAULTS.dailyFixturesPerMember, 200),
-    dailyDeep: settingNumber(map.get(PUNTPICKS_SETTING_KEYS.dailyDeepResearches), PUNTPICKS_DEFAULTS.dailyDeepResearches, 500),
+    maxPerRun: settingNumber(
+      map.get(PUNTPICKS_SETTING_KEYS.maxFixturesPerRun),
+      PUNTPICKS_DEFAULTS.maxFixturesPerRun,
+      20,
+    ),
+    dailyCap: settingNumber(
+      map.get(PUNTPICKS_SETTING_KEYS.dailyFixturesPerMember),
+      PUNTPICKS_DEFAULTS.dailyFixturesPerMember,
+      200,
+    ),
+    dailyDeep: settingNumber(
+      map.get(PUNTPICKS_SETTING_KEYS.dailyDeepResearches),
+      PUNTPICKS_DEFAULTS.dailyDeepResearches,
+      500,
+    ),
   };
 }
 
 async function loadMember(db: SupabaseClient, supabase: SupabaseClient, userId: string, now: Date) {
-  const [profile, restrictions, launched, isAdmin, balance, quickQuote, deepQuote, pro] = await Promise.all([
-    db.from("profiles").select("is_banned, is_ai_participant, is_18_attested, posting_paused_until, suspended_until, account_type").eq("id", userId).maybeSingle(),
-    db.from("responsible_play_restrictions").select("kind, ends_at").eq("user_id", userId).in("status", ["active", "reinstatement_requested"]),
+  const [profile, restrictions, launched, isAdmin, quick, deep] = await Promise.all([
+    db
+      .from("profiles")
+      .select(
+        "is_banned, is_ai_participant, is_18_attested, posting_paused_until, suspended_until, account_type",
+      )
+      .eq("id", userId)
+      .maybeSingle(),
+    db
+      .from("responsible_play_restrictions")
+      .select("kind, ends_at")
+      .eq("user_id", userId)
+      .in("status", ["active", "reinstatement_requested"]),
     supabase.rpc("mvp_open"),
     supabase.rpc("is_admin"),
-    db.rpc("credit_balance", { p_user: userId }),
-    db.rpc("credit_quote", { p_user: userId, p_feature: PUNTPICKS_FEATURE.quick }),
-    db.rpc("credit_quote", { p_user: userId, p_feature: PUNTPICKS_FEATURE.deep }),
-    supabase.rpc("has_entitlement", { p_user: userId, p_entitlement: "pro" }),
+    readCreditAccess(db, userId, "puntpicks_quick"),
+    readCreditAccess(db, userId, "puntpicks_deep"),
   ]);
   const p = profile.data;
-  const price = (q: { data: unknown }) => {
-    const c = (q.data as { credits?: unknown } | null)?.credits;
-    return typeof c === "number" && c > 0 ? c : null;
-  };
+  // An owner account pays nothing, so it is shown the usual price.
+  const price = (a: CreditAccess, usual: number) => (a.cost > 0 ? a.cost : usual);
   const settings = await loadSettings(db);
   const paused = Boolean(
     (p?.posting_paused_until && Date.parse(p.posting_paused_until) > now.getTime()) ||
-      (p?.suspended_until && Date.parse(p.suspended_until) > now.getTime()),
+    (p?.suspended_until && Date.parse(p.suspended_until) > now.getTime()),
   );
   const eligibility =
     !p || profile.error || restrictions.error
@@ -95,9 +115,14 @@ async function loadMember(db: SupabaseClient, supabase: SupabaseClient, userId: 
     eligibility,
     settings,
     isAdmin: isAdmin.data === true,
-    pro: pro.data === true || p?.account_type === "pro",
-    balance: typeof balance.data === "number" ? balance.data : 0,
-    prices: { quick: price(quickQuote), deep: price(deepQuote) } as Record<PuntPicksTier, number | null>,
+    pro: quick.pro,
+    /** What is left of the monthly allowance. Each draft takes from it first, then from the member's credits. */
+    left: quick.left,
+    balance: quick.balance,
+    prices: {
+      quick: price(quick, PUNTPICKS_CREDITS.quick),
+      deep: price(deep, PUNTPICKS_CREDITS.deep),
+    } as Record<PuntPicksTier, number | null>,
   };
 }
 
@@ -107,6 +132,7 @@ export type PuntPicksStatus =
       state: "ready";
       balance: number;
       pro: boolean;
+      left: number;
       prices: Record<PuntPicksTier, number>;
       maxPerRun: number;
       leftToday: number;
@@ -154,10 +180,16 @@ export const getPuntPicksStatus = createServerFn({ method: "POST" })
           .limit(1)
           .maybeSingle(),
       ]);
-      const readyRunId = latestReadyDraft.data?.run_id ? String(latestReadyDraft.data.run_id) : null;
+      const readyRunId = latestReadyDraft.data?.run_id
+        ? String(latestReadyDraft.data.run_id)
+        : null;
       const readyCount = readyRunId
-        ? await db.from("puntpicks_drafts").select("id", { count: "exact", head: true })
-            .eq("user_id", userId).eq("run_id", readyRunId).eq("status", "ready")
+        ? await db
+            .from("puntpicks_drafts")
+            .select("id", { count: "exact", head: true })
+            .eq("user_id", userId)
+            .eq("run_id", readyRunId)
+            .eq("status", "ready")
         : { count: 0 };
       return {
         state: "ready",
@@ -165,6 +197,7 @@ export const getPuntPicksStatus = createServerFn({ method: "POST" })
         resumableDrafts: readyCount.count ?? 0,
         balance: m.balance,
         pro: m.pro,
+        left: m.left,
         prices: { quick: m.prices.quick, deep: m.prices.deep },
         maxPerRun: m.settings.maxPerRun,
         leftToday: Math.max(0, m.settings.dailyCap - (used.count ?? 0)),
@@ -208,13 +241,18 @@ export const listPuntPicksFixtures = createServerFn({ method: "POST" })
       .lt("kickoff_at", new Date(now.getTime() + 4 * 86_400_000).toISOString())
       .order("kickoff_at", { ascending: true })
       .limit(60);
-    const rows = (data ?? []).filter((f) => draftableFixture(f as { kickoff_at: string; status: string; sport: string }, now));
+    const rows = (data ?? []).filter((f) =>
+      draftableFixture(f as { kickoff_at: string; status: string; sport: string }, now),
+    );
     const picked = await db
       .from("predictions")
       .select("fixture_id")
       .eq("user_id", userId)
       .eq("market", "1X2")
-      .in("fixture_id", rows.map((r) => String(r.id)));
+      .in(
+        "fixture_id",
+        rows.map((r) => String(r.id)),
+      );
     const taken = new Set((picked.data ?? []).map((r) => String(r.fixture_id)));
     return rows
       .filter((r) => !taken.has(String(r.id)))
@@ -228,8 +266,7 @@ export const listPuntPicksFixtures = createServerFn({ method: "POST" })
   });
 
 export type PuntPicksRunResult =
-  | { ok: true; runId: string; queued: number }
-  | { ok: false; code: PuntPicksError };
+  { ok: true; runId: string; queued: number } | { ok: false; code: PuntPicksError };
 
 /**
  * Drafts picks. The price was shown before this call (getPuntPicksStatus). Drafts are stored invisible, then
@@ -273,8 +310,14 @@ export const runPuntPicks = createServerFn({ method: "POST" })
       .order("created_at", { ascending: false })
       .limit(1)
       .maybeSingle();
-    if (openRun.data) return { ok: true, runId: String(openRun.data.id), queued: Number(openRun.data.fixtures_requested) };
-    const requested = data.mode === "selected" ? data.fixtureIds.length : data.mode === "top5" ? 5 : data.count;
+    if (openRun.data)
+      return {
+        ok: true,
+        runId: String(openRun.data.id),
+        queued: Number(openRun.data.fixtures_requested),
+      };
+    const requested =
+      data.mode === "selected" ? data.fixtureIds.length : data.mode === "top5" ? 5 : data.count;
     const allowed = allowedFixtureCount({
       requested,
       maxPerRun: m.settings.maxPerRun,
@@ -295,17 +338,25 @@ export const runPuntPicks = createServerFn({ method: "POST" })
       data.mode === "selected"
         ? query.in("id", data.fixtureIds)
         : query
-            .lt("kickoff_at", new Date(now.getTime() + (data.mode === "top5" ? 30 : 96) * 3_600_000).toISOString())
+            .lt(
+              "kickoff_at",
+              new Date(now.getTime() + (data.mode === "top5" ? 30 : 96) * 3_600_000).toISOString(),
+            )
             .limit(60);
     const { data: rows, error } = await query;
     if (error) return { ok: false, code: "unavailable" };
-    const open = (rows ?? []).filter((f) => draftableFixture(f as { kickoff_at: string; status: string; sport: string }, now));
+    const open = (rows ?? []).filter((f) =>
+      draftableFixture(f as { kickoff_at: string; status: string; sport: string }, now),
+    );
     const picked = await db
       .from("predictions")
       .select("fixture_id")
       .eq("user_id", userId)
       .eq("market", "1X2")
-      .in("fixture_id", open.map((r) => String(r.id)));
+      .in(
+        "fixture_id",
+        open.map((r) => String(r.id)),
+      );
     const taken = new Set((picked.data ?? []).map((r) => String(r.fixture_id)));
     const candidates = open
       .filter((r) => !taken.has(String(r.id)))
@@ -333,7 +384,10 @@ export const runPuntPicks = createServerFn({ method: "POST" })
 
     // The price is known before anything runs; stop here when the balance cannot cover it.
     const worst = unit * chosen.length;
-    if (!m.isAdmin && !m.pro && m.balance < worst) return { ok: false, code: "insufficient_credits" };
+    // Drafts are paid one by one, so the allowance covers as many whole drafts as it can and credits the rest.
+    const covered = Math.min(chosen.length, Math.floor(m.left / unit)) * unit;
+    if (!m.isAdmin && m.balance < worst - covered)
+      return { ok: false, code: m.pro ? "fair_use_reached" : "insufficient_credits" };
 
     const { data: run, error: runError } = await db
       .from("puntpicks_runs")
@@ -366,7 +420,14 @@ export type PuntPicksDraft = {
   summary: string | null;
   sources: { title: string; url: string; domain?: string }[];
   status: "ready" | "locked" | "skipped";
-  fixture: { id: string; competition: string; home: string; away: string; kickoffAt: string; open: boolean };
+  fixture: {
+    id: string;
+    competition: string;
+    home: string;
+    away: string;
+    kickoffAt: string;
+    open: boolean;
+  };
 };
 
 export type PuntPicksRunView = {
@@ -392,7 +453,15 @@ export const getPuntPicksRun = createServerFn({ method: "POST" })
       .eq("id", data.runId)
       .eq("user_id", userId)
       .maybeSingle();
-    const empty: PuntPicksRunView = { drafts: [], status: "failed", total: 0, done: 0, errorCode: "unavailable", charged: 0, downgraded: 0 };
+    const empty: PuntPicksRunView = {
+      drafts: [],
+      status: "failed",
+      total: 0,
+      done: 0,
+      errorCode: "unavailable",
+      charged: 0,
+      downgraded: 0,
+    };
     if (!ownRun) return empty;
     const status = String(ownRun.status) as PuntPicksRunView["status"];
     const head = {
@@ -414,7 +483,9 @@ export const getPuntPicksRun = createServerFn({ method: "POST" })
     if (status === "failed") return { ...head, drafts: [] };
     const { data: rows } = await db
       .from("puntpicks_drafts")
-      .select("id, tier, selection, confidence, reasoning_code, facts, summary, sources, status, fixture_id, created_at")
+      .select(
+        "id, tier, selection, confidence, reasoning_code, facts, summary, sources, status, fixture_id, created_at",
+      )
       .eq("run_id", data.runId)
       .eq("user_id", userId)
       .neq("status", "pending")
@@ -426,7 +497,8 @@ export const getPuntPicksRun = createServerFn({ method: "POST" })
       .in("id", ids);
     const byId = new Map((fixtures ?? []).map((f) => [String(f.id), f]));
     const now = Date.now();
-    const downgraded = String(ownRun.tier) === "deep" ? (rows ?? []).filter((r) => r.tier === "quick").length : 0;
+    const downgraded =
+      String(ownRun.tier) === "deep" ? (rows ?? []).filter((r) => r.tier === "quick").length : 0;
     return {
       ...head,
       downgraded,
@@ -460,44 +532,45 @@ export const getPuntPicksRun = createServerFn({ method: "POST" })
 
 /**
  * Locks one draft through the normal pick path (create_prediction, called as the member): same validation, same
- * kick-off cut-off, same hash-chained pick log. The member supplies their own odds. Puntr never places a bet.
+ * kick-off cut-off, same hash-chained pick log. The database sets the odds. Puntr never places a bet.
  */
 export const lockPuntPick = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .validator((input: unknown) =>
-    z.object({ draftId: z.string().uuid(), odds: z.string().max(10) }).parse(input),
-  )
-  .handler(async ({ data, context }): Promise<{ ok: true; predictionId: string } | { ok: false; code: PuntPicksError }> => {
-    const { userId, supabase } = context as unknown as Ctx;
-    const odds = parseOdds(data.odds);
-    if (odds === null) return { ok: false, code: "bad_odds" };
-    const db = await admin();
-    const { data: draft } = await db
-      .from("puntpicks_drafts")
-      .select("id, fixture_id, selection, confidence, status")
-      .eq("id", data.draftId)
-      .eq("user_id", userId)
-      .maybeSingle();
-    if (!draft || draft.status !== "ready") return { ok: false, code: "not_available" };
-    const { data: row, error } = await supabase.rpc("create_prediction", {
-      p_fixture_id: String(draft.fixture_id),
-      p_market: "1X2",
-      p_selection: String(draft.selection),
-      p_line: null,
-      p_odds: odds,
-      p_confidence: Number(draft.confidence),
-      p_reasoning: null,
-    });
-    if (error || !row) return { ok: false, code: puntPicksErrorKey(error?.message) };
-    const predictionId = String((row as { id?: string }).id ?? "");
-    const marked = await db
-      .from("puntpicks_drafts")
-      .update({ status: "locked", prediction_id: predictionId || null })
-      .eq("id", data.draftId)
-      .eq("user_id", userId);
-    if (marked.error) console.error("PuntPicks: pick locked but draft not marked", data.draftId);
-    return { ok: true, predictionId };
-  });
+  .validator((input: unknown) => z.object({ draftId: z.string().uuid() }).parse(input))
+  .handler(
+    async ({
+      data,
+      context,
+    }): Promise<{ ok: true; predictionId: string } | { ok: false; code: PuntPicksError }> => {
+      const { userId, supabase } = context as unknown as Ctx;
+      const db = await admin();
+      const { data: draft } = await db
+        .from("puntpicks_drafts")
+        .select("id, fixture_id, selection, confidence, status")
+        .eq("id", data.draftId)
+        .eq("user_id", userId)
+        .maybeSingle();
+      if (!draft || draft.status !== "ready") return { ok: false, code: "not_available" };
+      const { data: row, error } = await supabase.rpc("create_prediction", {
+        p_fixture_id: String(draft.fixture_id),
+        p_market: "1X2",
+        p_selection: String(draft.selection),
+        p_line: null,
+        p_odds: null,
+        p_confidence: Number(draft.confidence),
+        p_reasoning: null,
+      });
+      if (error || !row) return { ok: false, code: puntPicksErrorKey(error?.message) };
+      const predictionId = String((row as { id?: string }).id ?? "");
+      const marked = await db
+        .from("puntpicks_drafts")
+        .update({ status: "locked", prediction_id: predictionId || null })
+        .eq("id", data.draftId)
+        .eq("user_id", userId);
+      if (marked.error) console.error("PuntPicks: pick locked but draft not marked", data.draftId);
+      return { ok: true, predictionId };
+    },
+  );
 
 export const skipPuntPick = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -518,11 +591,15 @@ export const skipPuntPick = createServerFn({ method: "POST" })
 // Intentionally public (no auth): pick cards are public, and this returns only which of the given prediction ids are
 // PuntPicks-assisted (a tag). It exposes no member, draft or reasoning data.
 export const getPuntPicksAssisted = createServerFn({ method: "POST" })
-  .validator((input: unknown) => z.object({ predictionIds: z.array(z.string().uuid()).max(200) }).parse(input))
+  .validator((input: unknown) =>
+    z.object({ predictionIds: z.array(z.string().uuid()).max(200) }).parse(input),
+  )
   .handler(async ({ data }): Promise<string[]> => {
     if (data.predictionIds.length === 0) return [];
     const db = await admin();
-    const { data: ids } = await db.rpc("puntpicks_assisted", { p_prediction_ids: data.predictionIds });
+    const { data: ids } = await db.rpc("puntpicks_assisted", {
+      p_prediction_ids: data.predictionIds,
+    });
     return Array.isArray(ids) ? ids.map(String) : [];
   });
 
@@ -539,10 +616,25 @@ export const getPuntPicksAdmin = createServerFn({ method: "POST" })
     const [budget, spent, runs, drafts, locked, researches] = await Promise.all([
       db.from("api_budgets").select("monthly_usd").eq("family", "parallel-picks").maybeSingle(),
       db.rpc("api_family_spend_usd", { p_family: "parallel-picks" }),
-      db.from("puntpicks_runs").select("id", { count: "exact", head: true }).eq("status", "delivered").gte("created_at", month),
-      db.from("puntpicks_drafts").select("id", { count: "exact", head: true }).neq("status", "pending").gte("created_at", month),
-      db.from("puntpicks_drafts").select("id", { count: "exact", head: true }).eq("status", "locked").gte("created_at", month),
-      db.from("puntpicks_research").select("fixture_id", { count: "exact", head: true }).gte("researched_at", month),
+      db
+        .from("puntpicks_runs")
+        .select("id", { count: "exact", head: true })
+        .eq("status", "delivered")
+        .gte("created_at", month),
+      db
+        .from("puntpicks_drafts")
+        .select("id", { count: "exact", head: true })
+        .neq("status", "pending")
+        .gte("created_at", month),
+      db
+        .from("puntpicks_drafts")
+        .select("id", { count: "exact", head: true })
+        .eq("status", "locked")
+        .gte("created_at", month),
+      db
+        .from("puntpicks_research")
+        .select("fixture_id", { count: "exact", head: true })
+        .gte("researched_at", month),
     ]);
     return {
       settings,

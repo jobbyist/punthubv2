@@ -5,59 +5,61 @@
     "ogTitle": "Puntr se pryse: gratis om aan te sluit",
     "ogDescription": "Plasings, stemme en die ranglys is altyd gratis."
   },
-  "title": "Pryse",
-  "subtitle": "Begin gratis. Voeg Betaal-soos-jy-gaan-krediete of Puntr Pro by wanneer jy meer wil hê.",
+  "title": "Keuses is gratis. Huiswerk kos ’n bietjie.",
+  "subtitle": "Betaal net wanneer PUNT AI die grawe vir jou doen.",
   "never": "Betaling koop nooit punte, 'n hoër posisie of kwalifikasie vir pryse nie. Geverifieerde tipgewers wat tipgewer-ondersteuning ontsluit, kan PuntPoints ontvang van lede wat hulle ondersteun.",
   "faq": {
     "title": "Vrae oor pryse",
     "q1": "Is Puntr gratis?",
     "a1": "Ja. Aansluiting is gratis. Voorspellings, stemme en die ranglys is altyd gratis.",
     "q2": "Kan ek nou Betaal-soos-jy-gaan-krediete of Puntr Pro koop?",
-    "a2": "Ja, albei is deur PayFast te koop en werk sodra PayFast jou betaling bevestig. KI-strokielesings gebruik krediete of jou Pro-toelaag. Jy benodig 'n bevestigde 18+-rekening in goeie stand.",
+    "a2": "Ja, albei is te koop deur PayFast en werk sodra PayFast jou betaling bevestig. Jy het ’n bevestigde 18+-rekening in goeie stand nodig.",
     "q3": "Wat is die verskil tussen betaal-soos-jy-gebruik en Puntr Pro?",
-    "a3": "Pay-As-You-Go is eenmalige kredietpakke vir PUNT AI-antwoorde en wedstrydbesprekings (2 krediete), KI-wedstrokielesings (3 krediete) en 'n tipster se gevorderde ontledings vir die dag (2 krediete). Puntr Pro is maandeliks en sluit tot 40 PUNT AI-antwoorde per dag (600 per maand), 10 KI-wedstrokielesings per dag, gevorderde ontledings, advertensievrye blaai, 'n Pro-kenteken en Tipster-ondersteuningsekstras in. Wedstrydverslae vir Betway Premiership-wedstryde is gratis PUNT AI-voorskoue.",
+    "a3": "Krediete betaal vir wat PUNT AI doen: ’n antwoord, ’n wedstrydontleding of ’n soektog na vorige ontmoetings gebruik 2, ’n strokiefoto 3 en ’n strokieontleding 4. Betaal-soos-jy-gaan is ’n eenmalige pakket. Puntr Pro sluit 150 krediete elke maand in vir dieselfde dinge, plus gevorderde tipster-statistiek, geen advertensies nie, ’n Pro-kenteken en Tipster Support-ekstras. Maandelikse krediete dra nie oor nie; krediete wat jy koop wel. Voorskoue vir die Betway Premiership is vir almal gratis.",
     "q4": "Kan betaling my posisie verbeter?",
     "a4": "Nee. Betaling koop nie punte nie, verbeter nie jou posisie op die ranglys nie en verander nie jou kwalifikasie vir pryse nie. Posisies is gebaseer op aangetekende prestasie.",
     "q5": "Is Puntr 'n boekmaker?",
     "a5": "Nee. Puntr neem nie weddenskappe nie, stel nie pryse vas nie en hou nie weddenskapsgeld nie."
   },
   "payg": {
-    "badge": "Nou te koop",
     "title": "Betaal soos jy gebruik",
     "tagline": "Koop krediete net wanneer jy dit nodig het. Geen intekening nie.",
-    "note": "Een keer deur PayFast betaal. Krediete is gereed sodra die betaling bevestig is.",
     "packs": "Kredietpakke",
-    "uses": "Alles wat krediete oopsluit",
     "pack": {
       "starter": "Begin",
       "matchday": "Standaard",
       "season": "Seisoen",
       "credits": "{{count}} krediete"
     },
-    "use": {
-      "cost": "{{count}} krediete"
-    },
     "alwaysFree": "Plasings, stemme en die ranglys is altyd gratis.",
     "cta": "Koop krediete",
-    "foundingRate": "Uit gratis Stigterslid-krediete kos ’n PUNT AI-antwoord of wedstrydopsomming {{count}} krediete. Gratis krediete word eerste gebruik."
+    "or": "Of koop krediete wanneer jy dit nodig het",
+    "prices": "Wat elkeen gebruik: antwoord {{answer}}, ontleding {{answer}}, vorige ontmoetings {{meetings}}, strokiefoto {{photo}}, strokieontleding {{analysis}}, PuntPicks {{quick}} of {{deep}}. Krediete wat jy koop verval nie."
   },
   "pro": {
-    "badge": "Nou te koop",
     "title": "Puntr Pro",
     "tagline": "Vir sportaanhangers en tipgewers wat dieper ontleding, sterker gereedskap en erkenning vir 'n konsekwente rekord wil hê.",
     "price": "{{price}} per maand",
     "note": "Tipgewer-ondersteuning is oop vir elke geverifieerde lid wat 10 keuses op 'n ry wen; Pro ontsluit dit met 5 op 'n ry, voeg kapasiteit by en verwyder die platformfooi van 10%. Ondersteuning word in PuntPoints betaal, nie kontant nie; punte kan nie onttrek word nie en beïnvloed nooit posisies nie.",
-    "cta": "Kry Puntr Pro",
+    "cta": "Begin Pro",
     "fine": "Puntr Pro koop nie 'n hoër posisie of kwalifikasie vir pryse nie. Tipgewer-ondersteuning is gebaseer op geverifieerde prestasie en vrywillige fooitjies van die gemeenskap, nie op betaling nie.",
-    "ctaOff": "Tans nie beskikbaar nie"
+    "ctaOff": "Tans nie beskikbaar nie",
+    "month": "per maand",
+    "all": "Alles in Puntr Pro",
+    "gets": {
+      "credits": "{{count}} krediete elke maand, vir enigiets wat PUNT AI doen",
+      "stats": "Elke tipster se volledige statistiek",
+      "ads": "Geen advertensies nie, en ’n Pro-kenteken",
+      "support": "Tipster Support vanaf 5 oorwinnings in ’n ry"
+    }
   },
   "annualPass": {
     "badge": "Beperkte aanbod · 20 plekke",
     "title": "Jaarpas",
-    "description": "12 maande Puntr Pro. Een betaling, geen outomatiese hernuwing. Jou 12 maande word vanaf 14 Desember 2026 getel, en Pro is reeds aan sodra jy betaal het.",
+    "description": "12 maande van Puntr Pro met 50 krediete per maand. Een betaling, geen outomatiese hernuwing nie. Jou 12 maande word vanaf 14 Desember 2026 getel, met Pro reeds aan sodra jy betaal het.",
     "price": "R299",
-    "was": "R1,188 teen R99/maand",
-    "saving": "Spaar R889 · 75% minder",
+    "was": "R99 per maand vir Pro, met 150 krediete",
+    "saving": "Omtrent R25 per maand",
     "fine": "Bespreking is gratis op Puntr. Ons e-pos dan vir jou 'n veilige PayFast-skakel: betaal die R299 binne 48 uur om jou plek te bevestig, anders verval die bespreking en word die plek vrygestel.",
     "cta": "Bespreek jou Jaarpas"
   },
@@ -66,5 +68,18 @@
     "title": "Verdien 10–30% herhalende kommissie op kwalifiserende Puntr Pro-verwysings.",
     "body": "Deel Puntr met jou gemeenskap. Wanneer 'n kwalifiserende verwysing 'n betalende Pro-intekenaar word, kan jy herhalende kommissie volgens die programvoorwaardes verdien.",
     "cta": "Verken die verwysingsprogram"
+  },
+  "fit": {
+    "title": "Hoeveel wedstryde vors jy ’n week na?",
+    "label": "Wedstryde per week",
+    "need_one": "Dis omtrent {{count}} krediet per maand: een antwoord en een ontleding per wedstryd.",
+    "need_other": "Dis omtrent {{count}} krediete per maand: een antwoord en een ontleding per wedstryd.",
+    "best": "Pas die beste by jou",
+    "pack": "{{count}} krediete vir {{price}}",
+    "pro": "Puntr Pro, {{price}} per maand",
+    "lasts_one": "Hou omtrent {{count}} week.",
+    "lasts_other": "Hou omtrent {{count}} weke.",
+    "covers": "{{count}} krediete dek dit met spasie oor, plus geen advertensies nie en elke tipster se volledige statistiek. Die krediete alleen sou omtrent {{price}} in ons grootste pakket kos.",
+    "nearly": "{{count}} krediete dek byna alles. In ons grootste pakket sou dieselfde krediete omtrent {{price}} kos."
   }
 }

@@ -4,10 +4,12 @@ import { openTopUp } from "@/lib/topup";
 import {
   ArrowUp,
   BarChart3,
+  Check,
+  Clipboard,
+  XCircle,
   CalendarClock,
   Database,
   Newspaper,
-  RefreshCw,
   ShieldCheck,
   Table2,
   ThumbsDown,
@@ -22,9 +24,13 @@ import type { TFunction } from "i18next";
 
 import { PuntAiFeedback } from "@/components/punt-ai-feedback";
 import { PuntAiLogo, PuntAiMark } from "@/components/punt-ai-logo";
+import { TeamLogo } from "@/components/team-logo";
 import { PuntAiRatingReply } from "@/components/punt-ai-rating-reply";
 import { PuntAiSponsor } from "@/components/punt-ai-sponsor";
 import { sponsorFollows } from "@/lib/punt-ai-actions";
+import { formatDate } from "@/lib/format";
+import { LOW_CREDITS } from "@/lib/plan-catalog";
+import { PuntAiDeeper } from "@/components/punt-ai-deeper";
 import { PuntAiActions } from "@/components/punt-ai-actions";
 import { PuntAiNotch } from "@/components/punt-ai-notch";
 import { MatchHero, QuickQuestions } from "@/components/punt-ai-quick";
@@ -48,7 +54,6 @@ import {
   getPuntAiStatus,
   ratePuntAi,
   trackPuntAiInsight,
-  trackPuntAiUpgradeClick,
 } from "@/lib/punt-ai-member.functions";
 import {
   MatchThreads,
@@ -72,7 +77,6 @@ type Msg = {
   creditsCharged?: number;
   usageId?: string | undefined;
   rating?: 1 | -1;
-  upgrade?: boolean;
   /** A "your numbers" card worked out by Puntr, not an AI answer. */
   own?: boolean;
   question?: string;
@@ -175,7 +179,6 @@ export function PuntAI() {
   const [enabled, setEnabled] = useState(false);
   const [open, setOpen] = useState(false);
   const [match, setMatch] = useState<PuntAiMatch | null>(null);
-  const [snap, setSnap] = useState<number | string | null>(0.94);
   const mobile = useIsMobile();
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Msg[]>([]);
@@ -190,20 +193,32 @@ export function PuntAI() {
   const [queued, setQueued] = useState<string | null>(null);
   const [askFeedback, setAskFeedback] = useState(false);
   const [syncing, setSyncing] = useState(false);
+  const [copiedUsageId, setCopiedUsageId] = useState<string | null>(null);
   const answered = useRef(0);
   const endRef = useRef<HTMLDivElement>(null);
+  const transcriptRef = useRef<HTMLDivElement>(null);
+  const composerRef = useRef<HTMLTextAreaElement>(null);
   const loadedFor = useRef<string | null>(null);
   const available = enabled || isAdmin;
   // Keeps the composer above the on-screen keyboard on phones and tablets (iOS does not resize the page for it).
   const viewport = useVisualViewport(open);
   useEffect(() => {
-    if (open && viewport.keyboardOpen) endRef.current?.scrollIntoView({ block: "end" });
-  }, [open, viewport.keyboardOpen, viewport.height]);
+    const field = composerRef.current;
+    if (!field) return;
+    field.style.height = "44px";
+    if (input) field.style.height = `${Math.min(field.scrollHeight, 120)}px`;
+  }, [input]);
+  useEffect(() => {
+    if (!open) return;
+    const transcript = transcriptRef.current;
+    if (transcript) transcript.scrollTo({ top: transcript.scrollHeight, behavior: "smooth" });
+  }, [open, viewport.keyboardOpen, viewport.height, messages, typing, pending]);
 
   useEffect(() => {
     void getPuntAiStatus()
       .then((s) => setEnabled(s.enabled))
-      .catch(() => setEnabled(false));  }, []);
+      .catch(() => setEnabled(false));
+  }, []);
 
   // The browser copy belongs to one member; signing out clears what is on screen.
   useEffect(() => {
@@ -238,13 +253,6 @@ export function PuntAI() {
     void getPuntAiHome()
       .then((next) => {
         setHome(next);
-        // A purchase or upgrade clears any earlier "needs credits" state.
-        if (next.plan !== "credits" || next.balance > 0)
-          setMessages((current) =>
-            current.some((m) => m.upgrade)
-              ? current.map((m) => (m.upgrade ? { ...m, upgrade: false } : m))
-              : current,
-          );
         setPending((current) =>
           current && next.plan === "credits" ? { ...current, balance: next.balance } : null,
         );
@@ -290,7 +298,6 @@ export function PuntAI() {
         match: about,
       } = (event as CustomEvent<PuntAiOpenDetail>).detail ?? {};
       setMatch(about ?? null);
-      setSnap(0.94);
       if (question) setInput(question);
       if (question && sendNow) setQueued(question);
       setOpen(true);
@@ -300,7 +307,8 @@ export function PuntAI() {
   }, []);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth" });
+    const transcript = transcriptRef.current;
+    if (transcript) transcript.scrollTo({ top: transcript.scrollHeight, behavior: "smooth" });
   }, [messages, typing, pending, open]);
 
   const matchId = match?.id;
@@ -319,6 +327,7 @@ export function PuntAI() {
       const say = (message: Msg) =>
         setMessages((current) => [...current, { ...message, matchId, match: match ?? undefined }]);
       if (!text || typing) return;
+      if (typeof navigator !== "undefined") navigator.vibrate?.(12);
       if (!isSignedIn) {
         void navigate({ to: "/join" });
         return;
@@ -372,18 +381,38 @@ export function PuntAI() {
             since > FEEDBACK_QUIET_MS
           )
             setAskFeedback(true);
-          if (result.balance !== null) {
-            const balance = result.balance;
-            setHome((current) => (current ? { ...current, balance } : current));
-          }
+          setHome((current) =>
+            current
+              ? {
+                  ...current,
+                  balance: result.balance ?? current.balance,
+                  left: result.left ?? current.left,
+                }
+              : current,
+          );
         } else if (result.code === "confirm_required" && "cost" in result) {
           setPending({ text, cost: result.cost, balance: result.balance });
-        } else if (result.code === "upgrade_required" && "cost" in result) {
-          say({
-            role: "ai",
-            text: t("upgrade.body", { cost: result.cost, balance: result.balance }),
-            upgrade: true,
-          });
+        } else if (
+          (result.code === "upgrade_required" || result.code === "fair_use_reached") &&
+          "cost" in result
+        ) {
+          // The question goes back into the box and the ways to carry on open over it. Nothing is lost.
+          setMessages((current) =>
+            current.at(-1)?.role === "user" && current.at(-1)?.text === text
+              ? current.slice(0, -1)
+              : current,
+          );
+          setInput(text);
+          setOpen(false);
+          window.setTimeout(
+            () =>
+              openTopUp({
+                placement: "punt_ai",
+                use: "answer",
+                question: { text, match: match ?? undefined },
+              }),
+            250,
+          );
         } else {
           if (result.code === "notice_required")
             setHome((current) => (current ? { ...current, noticeAccepted: false } : current));
@@ -402,7 +431,8 @@ export function PuntAI() {
         });
         say({ role: "ai", text: t("error.unavailable"), retry: text });
       } finally {
-        setTyping(false);      }
+        setTyping(false);
+      }
     },
     [typing, isSignedIn, navigate, language, t, messages, matchId, match],
   );
@@ -454,6 +484,14 @@ export function PuntAI() {
 
   if (!available) return null;
 
+  // What a member can still spend: the month's credits first, their own once those are gone.
+  const left = home ? (home.plan === "pro" ? home.left : home.balance) : 0;
+  const low =
+    home !== null &&
+    home.plan !== "unlimited" &&
+    left <= (home.pro ? LOW_CREDITS : home.cost * 2) &&
+    (home.pro || left > 0);
+
   // All mobile PUNT AI sessions use the Vaul bottom sheet, including general chat.
   const sheet = mobile;
 
@@ -465,21 +503,24 @@ export function PuntAI() {
   const chat = (
     <>
       <header
-        className={`punt-ai-header border-b-4 border-primary bg-ink px-4 pb-3 text-ink-foreground ${sheet ? "pt-2" : "pt-[max(1rem,env(safe-area-inset-top))]"}`}
+        className={`punt-ai-header bg-surface px-4 pb-3 text-foreground ${sheet ? "pt-2" : "pt-[max(1rem,env(safe-area-inset-top))]"}`}
       >
         <div className="flex items-center justify-between gap-2">
-          <PuntAiLogo onInk />
-          <div className="flex">
-            {isSignedIn && (
+          <PuntAiLogo />
+          <div className="flex items-center gap-1">
+            {home && (
               <button
                 type="button"
-                onClick={loadHome}
-                disabled={syncing}
-                aria-label={t("refresh")}
-                title={t("refresh")}
-                className="grid size-10 place-items-center text-ink-foreground/70 hover:text-ink-foreground"
+                onClick={() => {
+                  setOpen(false);
+                  if (home.pro || home.plan === "unlimited") void navigate({ to: "/wallet" });
+                  else openTopUp({ placement: "punt_ai", use: "answer" });
+                }}
+                className={`flex min-h-11 items-center rounded-full px-4 text-sm font-semibold tnum ${
+                  low ? "bg-sun text-sun-ink" : "bg-mint text-mint-ink"
+                }`}
               >
-                <RefreshCw className={`size-4 ${syncing ? "animate-spin" : ""}`} />
+                {home.plan === "unlimited" ? t("plan.unlimited") : t("plan.left", { count: left })}
               </button>
             )}
             {isSignedIn && messages.length > 0 && (
@@ -488,7 +529,7 @@ export function PuntAI() {
                 onClick={() => void clearHistory()}
                 aria-label={t("history.delete")}
                 title={t("history.delete")}
-                className="grid size-10 place-items-center text-ink-foreground/70 hover:text-ink-foreground"
+                className="grid size-11 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
               >
                 <Trash2 className="size-4" />
               </button>
@@ -497,34 +538,36 @@ export function PuntAI() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label={t("close")}
-              className="grid size-10 place-items-center text-ink-foreground/70 hover:text-ink-foreground"
+              className="grid size-11 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
             >
               <X className="size-5" />
             </button>
           </div>
         </div>
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="text-ink-foreground/70">
-            {t("version", { version: puntAiVersion() })}
-          </span>
-          {home && (
-            <span className="tnum border border-ink-foreground/30 px-2 py-1 font-bold">
-              {home.plan === "credits"
-                ? t("plan.credits", { count: home.balance })
-                : t(`plan.${home.plan}`)}
-            </span>
-          )}
-        </div>
+        {low && home && (
+          <p className="mt-1 text-[13px] text-muted-foreground">
+            {t(home.pro ? "plan.lowPro" : "plan.low", {
+              count: left,
+              date: home.resetsAt ? formatDate(home.resetsAt) : "",
+            })}
+          </p>
+        )}
         {match && (
-          <div className="mt-2 flex items-center gap-2 border border-ink-foreground/25 py-1 pl-3 pr-1 text-xs">
-            <span className="shrink-0 font-semibold">{match.competition}</span>
-            <span className="min-w-0 flex-1 truncate text-ink-foreground/70">
-              {match.home} vs {match.away}
+          <div className="mt-2 flex items-center gap-2 rounded-2xl bg-card py-2 pl-3 pr-1 text-xs">
+            <span className="hidden shrink-0 rounded-full bg-primary/10 px-2 py-1 font-bold text-primary sm:inline">
+              {match.competition}
+            </span>
+            <span className="flex min-w-0 flex-1 items-center justify-center gap-2 truncate text-foreground">
+              <TeamLogo team={match.home} size="sm" className="size-6" />
+              <span className="truncate">{match.home}</span>
+              <span className="shrink-0 text-xs font-bold text-muted-foreground">vs</span>
+              <span className="truncate">{match.away}</span>
+              <TeamLogo team={match.away} size="sm" className="size-6" />
             </span>
             <button
               type="button"
               onClick={() => setMatch(null)}
-              className="shrink-0 px-2 py-1 font-bold text-primary"
+              className="shrink-0 rounded-lg px-2 py-1 font-bold text-primary hover:bg-primary/10"
             >
               {t("match.fullChat")}
             </button>
@@ -533,8 +576,17 @@ export function PuntAI() {
       </header>
 
       <div
+        ref={transcriptRef}
         data-vaul-no-drag
-        className="punt-ai-transcript min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain bg-muted/40 px-4 py-4"
+        onTouchMove={() => {
+          const active = document.activeElement;
+          if (
+            active instanceof HTMLElement &&
+            (active.tagName === "TEXTAREA" || active.tagName === "INPUT")
+          )
+            active.blur();
+        }}
+        className="punt-ai-transcript min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain bg-surface px-3.5 py-3"
         role="log"
         aria-live="polite"
       >
@@ -545,7 +597,7 @@ export function PuntAI() {
               <h3 className="mb-2 flex items-baseline justify-between gap-2 text-sm">
                 {t("match.quick")}
                 {home?.plan === "credits" && (
-                  <span className="text-[11px] font-medium text-muted-foreground">
+                  <span className="text-xs font-medium text-muted-foreground">
                     {t("match.cost", { count: home.cost })}
                   </span>
                 )}
@@ -589,56 +641,28 @@ export function PuntAI() {
           message.role === "user" ? (
             <div
               key={index}
-              className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-ink px-4 py-3 text-sm leading-relaxed text-ink-foreground"
+              className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-pitch px-4 py-3 text-[15px] leading-relaxed text-white dark:bg-pitch-raised"
             >
               {message.text}
             </div>
           ) : (
-            <div key={index} className="flex items-start gap-2">
-              <PuntAiMark className="mt-1 size-7 shrink-0" />
-              <div className="min-w-0 flex-1 border border-border border-l-4 border-l-primary bg-background px-4 py-3 text-sm leading-relaxed">
-                {(message.mode || message.own) && (
-                  <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-primary">
-                    {message.own
-                      ? t("mode.own")
-                      : t(message.mode === "live_web" ? "mode.live" : "mode.internal")}
-                    {message.creditsCharged
-                      ? ` · ${t("charged", { count: message.creditsCharged })}`
-                      : ""}                  </p>
+            <div key={index}>
+              <div className="puntr-rise rounded-3xl bg-card p-5 text-base leading-relaxed text-card-foreground">
+                {message.own && (
+                  <p className="mb-2 text-[13px] text-muted-foreground">{t("mode.own")}</p>
                 )}
                 {message.notice && (
-                  <p className="mb-2 border border-border bg-muted px-3 py-2 text-xs text-muted-foreground">
+                  <p className="mb-3 rounded-2xl bg-muted px-4 py-3 text-[13px] text-muted-foreground">
                     {message.notice}
                   </p>
                 )}
                 <Reveal text={message.text} animate={message.fresh === true} />
-                {message.upgrade && (
-                  <button
-                    type="button"
-                    className="mr-2 mt-3 border border-primary px-4 py-2 text-xs font-bold text-primary hover:bg-primary-soft"
-                    onClick={() => {
-                      setOpen(false);
-                      openTopUp({ placement: "punt_ai", need: home?.cost });
-                    }}
-                  >
-                    {t("topUp.open", { ns: "wallet" })}
-                  </button>
-                )}
-                {message.upgrade && (
-                  <button
-                    type="button"
-                    className="mt-3 bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90"
-                    onClick={() => {
-                      void trackPuntAiUpgradeClick();
-                      setOpen(false);
-                      void navigate({ to: "/pricing" });
-                    }}
-                  >
-                    {t("upgrade.cta")}
-                  </button>
-                )}
                 {message.sources && message.sources.length > 0 && (
-                  <PuntAiSources sources={message.sources} numbered={message.mode === "live_web"} />
+                  <PuntAiSources
+                    sources={message.sources}
+                    numbered={message.mode === "live_web"}
+                    cost={message.creditsCharged || undefined}
+                  />
                 )}
                 {index === thread.length - 1 &&
                   message.followups &&
@@ -650,7 +674,7 @@ export function PuntAI() {
                           type="button"
                           disabled={typing}
                           onClick={() => void send(followup)}
-                          className="border border-primary px-3 py-2 text-left text-xs font-semibold hover:bg-primary hover:text-primary-foreground"
+                          className="min-h-11 rounded-2xl bg-surface px-4 py-2 text-left text-sm font-semibold transition-colors hover:bg-mint hover:text-mint-ink"
                         >
                           {followup.replace(/[*#]/g, "")}
                         </button>
@@ -664,7 +688,24 @@ export function PuntAI() {
                   />
                 )}
                 {message.usageId && (
-                  <div className="mt-3 flex justify-end gap-2">
+                  <div className="mt-2 flex justify-end gap-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void navigator.clipboard?.writeText(message.text).then(() => {
+                          setCopiedUsageId(message.usageId ?? null);
+                          window.setTimeout(() => setCopiedUsageId(null), 1600);
+                        });
+                      }}
+                      aria-label={t(copiedUsageId === message.usageId ? "action.copied" : "copy")}
+                      className="grid size-11 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
+                    >
+                      {copiedUsageId === message.usageId ? (
+                        <Check className="size-4 text-primary" />
+                      ) : (
+                        <Clipboard className="size-4" />
+                      )}
+                    </button>
                     {message.mode === "live_web" && !message.quiet && (
                       <ShareCardButton
                         answer={message.text}
@@ -678,16 +719,16 @@ export function PuntAI() {
                         aria-label={t(value === 1 ? "rate.up" : "rate.down")}
                         aria-pressed={message.rating === value}
                         onClick={() => rate(message.usageId as string, value)}
-                        className={`grid size-8 place-items-center border ${
+                        className={`grid size-11 place-items-center rounded-full ${
                           message.rating === value
-                            ? "border-primary bg-primary text-primary-foreground"
-                            : "border-border text-muted-foreground hover:text-foreground"
+                            ? "bg-primary text-primary-foreground"
+                            : "text-muted-foreground hover:bg-muted hover:text-foreground"
                         }`}
                       >
                         {value === 1 ? (
-                          <ThumbsUp className="size-3.5" />
+                          <ThumbsUp className="size-4" />
                         ) : (
-                          <ThumbsDown className="size-3.5" />
+                          <ThumbsDown className="size-4" />
                         )}
                       </button>
                     ))}
@@ -703,7 +744,6 @@ export function PuntAI() {
                   !home.proCheaper &&
                   home.balance >= home.cost * 2 &&
                   !pending &&
-                  !message.upgrade &&
                   !thread.some((m) => m.quiet) && <PuntAiSponsor turn={message.sponsorTurn} />}
               </div>
             </div>
@@ -712,20 +752,25 @@ export function PuntAI() {
         {(() => {
           const last = thread[thread.length - 1];
           if (!home || typing || pending || !last || last.role !== "ai") return null;
-          if (!last.usageId || last.upgrade) return null;
+          if (!last.usageId) return null;
           return (
-            <PuntAiActions
-              key={last.usageId}
-              match={match}
-              answer={last.text}
-              quiet={home.quiet || thread.some((m) => m.quiet)}
-              plan={home.plan}
-              balance={home.balance}
-              proCheaper={home.proCheaper}
-              picked={match ? home.pickedFixtureIds.includes(match.id) : false}
-              rating={last.rating}
-              onLeave={() => setOpen(false)}
-            />
+            <>
+              <PuntAiActions
+                key={last.usageId}
+                match={match}
+                answer={last.text}
+                quiet={home.quiet || thread.some((m) => m.quiet)}
+                plan={home.plan}
+                balance={home.balance}
+                proCheaper={home.proCheaper}
+                picked={match ? home.pickedFixtureIds.includes(match.id) : false}
+                rating={last.rating}
+                onLeave={() => setOpen(false)}
+              />
+              {match && !home.quiet && !thread.some((m) => m.quiet) && (
+                <PuntAiDeeper match={match} onLeave={() => setOpen(false)} />
+              )}
+            </>
           );
         })()}
         {typing && (
@@ -736,7 +781,7 @@ export function PuntAI() {
                 <span
                   key={delay}
                   style={{ animationDelay: `${delay}ms` }}
-                  className="size-2 animate-pulse bg-primary"
+                  className="rounded-xl size-2 animate-pulse bg-primary"
                 />
               ))}
             </span>
@@ -749,20 +794,23 @@ export function PuntAI() {
         )}
         {typing && <ResearchSkeleton />}
         {pending && (
-          <div className="border-2 border-primary bg-background p-4 text-sm">
+          <div className="rounded-3xl bg-mint p-5 text-base text-mint-ink">
             <p>{t("confirm.body", { cost: pending.cost, balance: pending.balance })}</p>
             <div className="mt-3 flex gap-2">
               <button
                 type="button"
-                className="bg-primary px-4 py-2 text-xs font-bold text-primary-foreground"
+                className="h-12 flex-1 rounded-2xl bg-primary px-4 text-sm font-bold text-primary-foreground"
                 onClick={() => void send(pending.text, true)}
               >
-                {t("confirm.yes")}
+                {t("confirm.yes", { count: pending.cost })}
               </button>
               <button
                 type="button"
-                className="border border-border px-4 py-2 text-xs font-bold"
-                onClick={() => setPending(null)}
+                className="h-12 rounded-2xl px-4 text-sm font-bold"
+                onClick={() => {
+                  setInput(pending.text);
+                  setPending(null);
+                }}
               >
                 {t("confirm.no")}
               </button>
@@ -778,7 +826,7 @@ export function PuntAI() {
           />
         )}
         {needsNotice && (
-          <div className="border-2 border-ink bg-background p-4 text-sm">
+          <div className="rounded-2xl bg-card p-5 text-sm">
             <p className="flex items-center gap-2 font-display font-extrabold">
               <ShieldCheck className="size-4 text-primary" />
               {t("data.title")}
@@ -794,7 +842,7 @@ export function PuntAI() {
               type="button"
               disabled={accepting}
               onClick={() => void accept()}
-              className="mt-3 w-full bg-primary px-4 py-3 text-sm font-bold text-primary-foreground disabled:opacity-50"
+              className="rounded-2xl mt-3 w-full bg-primary px-4 py-3 text-sm font-bold text-primary-foreground disabled:opacity-50"
             >
               {t("data.accept")}
             </button>
@@ -803,12 +851,13 @@ export function PuntAI() {
         {isSignedIn && homeFailed && (
           <button type="button" onClick={loadHome} className="text-xs underline">
             {t("retry")}
-          </button>        )}
+          </button>
+        )}
         <div ref={endRef} />
       </div>
 
       {match && thread.length > 0 && ready && (
-        <div className="flex gap-2 overflow-x-auto border-t border-border px-4 pt-3">
+        <div className="flex gap-2 overflow-x-auto bg-surface px-4 pt-2 [scrollbar-width:none]">
           {QUICK_QUESTIONS.map((key) => (
             <button
               key={key}
@@ -817,7 +866,7 @@ export function PuntAI() {
               onClick={() =>
                 void send(t(`match.${key}.question`, { home: match.home, away: match.away }))
               }
-              className="shrink-0 border border-border px-3 py-2 text-xs font-medium hover:border-primary hover:text-primary disabled:opacity-50"
+              className="min-h-11 shrink-0 rounded-full bg-card px-4 text-sm font-medium hover:text-primary disabled:opacity-50"
             >
               {t(`match.${key}.title`)}
             </button>
@@ -827,7 +876,7 @@ export function PuntAI() {
 
       <div
         data-vaul-no-drag
-        className={`shrink-0 border-t border-border px-4 pt-3 ${viewport.keyboardOpen ? "pb-3" : "pb-[max(0.75rem,env(safe-area-inset-bottom))]"}`}
+        className={`shrink-0 bg-surface px-4 pt-3 ${viewport.keyboardOpen ? "pb-3" : "pb-[max(0.75rem,env(safe-area-inset-bottom))]"}`}
       >
         {!match && thread.length > 0 && ready && prompts.length > 0 && (
           <div className="mb-3 flex gap-2 overflow-x-auto pb-1">
@@ -837,7 +886,7 @@ export function PuntAI() {
                 type="button"
                 onClick={() => choose(prompt)}
                 disabled={typing}
-                className="shrink-0 border border-border px-3 py-2 text-xs font-medium hover:border-primary hover:text-primary disabled:opacity-50"
+                className="min-h-11 shrink-0 rounded-full bg-card px-4 text-sm font-medium hover:text-primary disabled:opacity-50"
               >
                 {t(`prompt.${prompt.key}.title`, prompt.kind === "ask" ? prompt.params : {})}
               </button>
@@ -850,11 +899,23 @@ export function PuntAI() {
             const typed = input.trim();
             if (typed) void send(match ? `${match.home} vs ${match.away}: ${typed}` : typed);
           }}
-          className="punt-ai-composer flex items-center gap-2 rounded-2xl border-2 border-ink py-1 pl-3 pr-1 focus-within:border-primary"
+          className="punt-ai-composer flex items-end gap-2 rounded-[1.75rem] border border-input bg-card py-1.5 pl-5 pr-1.5 focus-within:border-primary"
         >
-          <input
+          <textarea
+            ref={composerRef}
             value={input}
-            onChange={(event) => setInput(event.target.value)}
+            onChange={(event) => {
+              setInput(event.target.value);
+              event.currentTarget.style.height = "44px";
+              event.currentTarget.style.height = `${Math.min(event.currentTarget.scrollHeight, 120)}px`;
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && !event.shiftKey && !mobile) {
+                event.preventDefault();
+                const typed = input.trim();
+                if (typed) void send(match ? `${match.home} vs ${match.away}: ${typed}` : typed);
+              }
+            }}
             placeholder={t(match ? "match.placeholder" : "placeholder")}
             aria-label={t(match ? "match.placeholder" : "placeholder")}
             maxLength={1_000}
@@ -862,30 +923,33 @@ export function PuntAI() {
             enterKeyHint="send"
             autoComplete="off"
             autoCapitalize="sentences"
-            onFocus={() => {
-              // A short sheet leaves no room for the keyboard: open it fully while typing.
-              if (sheet) setSnap(0.94);
-            }}
-            // 16px always: iOS Safari zooms the whole page into any focused field below 16px (it also did on
-            // tablets, where this used to drop to 14px from the sm breakpoint).
-            className="min-w-0 flex-1 bg-transparent py-2 text-base outline-none placeholder:text-muted-foreground disabled:opacity-60"
+            rows={1}
+            className="min-h-11 max-h-[120px] min-w-0 flex-1 resize-none overflow-y-auto bg-transparent py-2 text-[16px] leading-6 outline-none placeholder:text-muted-foreground disabled:opacity-60"
           />
+          {input.length > 0 && (
+            <button
+              type="button"
+              aria-label={t("clear")}
+              onClick={() => {
+                setInput("");
+                if (composerRef.current) composerRef.current.style.height = "44px";
+              }}
+              className="mb-1 grid size-8 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-muted"
+            >
+              <XCircle className="size-4" />
+            </button>
+          )}
           <button
             type="submit"
             aria-label={t("send")}
             disabled={typing || !ready || !input.trim()}
-            className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground disabled:opacity-40"
+            className="grid size-11 shrink-0 place-items-center !rounded-full bg-pitch text-volt transition-opacity disabled:opacity-40"
           >
             <ArrowUp className="size-5" />
           </button>
         </form>
-        {match && (
-          <p className="mt-1 text-[11px] text-muted-foreground">
-            {t("match.examples", { team: match.home })}
-          </p>
-        )}
-        <p className="mt-2 text-[11px] text-muted-foreground">
-          {t("disclaimer")} {t("data.short")}{" "}
+        <p className="mt-2 text-xs text-muted-foreground">
+          {t("version", { version: puntAiVersion() })}. {t("disclaimer")} {t("data.short")}{" "}
           <a href="/privacy" className="underline">
             {t("privacy")}
           </a>
@@ -901,40 +965,31 @@ export function PuntAI() {
         <PuntAiNotch
           onOpen={() => {
             setMatch(puntAiPageMatch());
-            setSnap(0.94);
             setOpen(true);
           }}
         />
       )}
 
       {sheet ? (
-        <Drawer.Root
-          open={open}
-          onOpenChange={setOpen}
-          snapPoints={[0.6, 0.94]}
-          activeSnapPoint={snap}
-          setActiveSnapPoint={setSnap}
-          fadeFromIndex={0}
-          repositionInputs={false}
-        >
+        <Drawer.Root open={open} onOpenChange={setOpen} repositionInputs={false}>
           <Drawer.Portal>
             <Drawer.Overlay className="fixed inset-0 z-50 bg-ink/50" />
             <Drawer.Content
               aria-describedby={undefined}
-              className="fixed inset-x-0 bottom-0 z-50 flex h-full max-h-full flex-col outline-none"
-              style={viewport.bottomInset ? { bottom: viewport.bottomInset } : undefined}
+              className="fixed inset-x-0 bottom-0 z-50 flex max-h-full flex-col outline-none"
             >
               <Drawer.Title className="sr-only">PUNT AI</Drawer.Title>
               <div
-                className="flex min-h-0 flex-col overflow-hidden rounded-t-2xl bg-background"
+                className="flex min-h-0 flex-col overflow-hidden rounded-t-[1.75rem] bg-surface"
                 style={{
-                  height: viewport.height
-                    ? `min(${(typeof snap === "number" ? snap : 0.94) * 100}dvh, ${viewport.height}px)`
-                    : `${(typeof snap === "number" ? snap : 0.94) * 100}dvh`,
+                  height:
+                    viewport.keyboardOpen && viewport.height ? `${viewport.height}px` : "94dvh",
+                  maxHeight:
+                    viewport.keyboardOpen && viewport.height ? `${viewport.height}px` : "100dvh",
                 }}
               >
-                <div className="bg-ink pt-2">
-                  <Drawer.Handle className="!bg-ink-foreground/40" />
+                <div className="bg-surface pt-2">
+                  <Drawer.Handle className="!bg-muted-foreground/40" />
                 </div>
                 {chat}
               </div>
@@ -999,7 +1054,7 @@ function PromptList({
         if (!group.length) return null;
         return (
           <section key={kind}>
-            <h3 className="mb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">
+            <h3 className="mb-2 text-xs font-bold text-muted-foreground">
               {t(kind === "ask" ? "group.ask" : "group.insight")}
             </h3>
             <div className="space-y-2">
@@ -1011,9 +1066,9 @@ function PromptList({
                     type="button"
                     disabled={disabled}
                     onClick={() => onChoose(prompt)}
-                    className="group flex w-full items-center gap-3 border border-border bg-background p-3 text-left transition-colors hover:border-primary disabled:opacity-50"
+                    className="group flex w-full items-center gap-3 rounded-2xl bg-card p-3 text-left transition-colors hover:bg-primary-soft disabled:opacity-50"
                   >
-                    <span className="grid size-9 shrink-0 place-items-center bg-ink text-ink-foreground group-hover:bg-primary">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mint text-mint-ink">
                       <Icon className="size-4" />
                     </span>
                     <span className="min-w-0 text-sm font-semibold leading-snug">
@@ -1021,7 +1076,8 @@ function PromptList({
                     </span>
                   </button>
                 );
-              })}            </div>
+              })}{" "}
+            </div>
           </section>
         );
       })}

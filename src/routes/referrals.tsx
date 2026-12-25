@@ -59,9 +59,7 @@ function ReferralsPage() {
         className="card-surface mt-5 border-primary/40 p-5 sm:p-7"
         aria-labelledby="referral-commission-title"
       >
-        <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-primary">
-          Puntr Pro referral programme
-        </p>
+        <p className="text-xs font-extrabold text-primary">Puntr Pro referral programme</p>
         <div className="mt-2 flex flex-wrap items-end gap-x-3 gap-y-1">
           <h2
             id="referral-commission-title"

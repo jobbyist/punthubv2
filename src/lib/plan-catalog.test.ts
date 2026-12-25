@@ -7,7 +7,9 @@ import { flattenStrings, tokensOf } from "./translations";
 
 const load = (code: string) =>
   flattenStrings(
-    JSON.parse(readFileSync(join(import.meta.dirname, "..", "locales", code, "plans.json"), "utf8")),
+    JSON.parse(
+      readFileSync(join(import.meta.dirname, "..", "locales", code, "plans.json"), "utf8"),
+    ),
   );
 const before = Date.parse("2026-12-06T12:00:00+02:00");
 const after = Date.parse("2026-12-08T12:00:00+02:00");

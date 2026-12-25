@@ -52,7 +52,7 @@ export function QuickQuestions({
             type="button"
             disabled={disabled}
             onClick={() => onAsk(t(`match.${key}.question`, teams))}
-            className="group flex min-w-0 items-center gap-2 border border-border bg-background p-2.5 text-left transition-colors hover:border-primary hover:bg-primary/5 disabled:opacity-50"
+            className="rounded-2xl group flex min-w-0 items-center gap-2 border border-border bg-background p-2.5 text-left transition-colors hover:border-primary hover:bg-primary/5 disabled:opacity-50"
           >
             <Icon className="size-4 shrink-0 text-primary" aria-hidden="true" />
             <span className="min-w-0">
@@ -81,7 +81,7 @@ export function MatchHero({ match }: { match: PuntAiMatch }) {
     { key: "analysis", Icon: Activity },
   ] as const;
   return (
-    <div className="relative -mx-4 -mt-4 overflow-hidden bg-ink px-4 py-5 text-ink-foreground">
+    <div className="rounded-2xl relative -mx-4 -mt-4 overflow-hidden bg-ink px-4 py-5 text-ink-foreground">
       <svg
         viewBox="0 0 400 160"
         preserveAspectRatio="xMidYMax slice"
@@ -103,7 +103,7 @@ export function MatchHero({ match }: { match: PuntAiMatch }) {
           {chips.map(({ key, Icon }) => (
             <li
               key={key}
-              className="inline-flex items-center gap-1.5 border border-primary/60 bg-ink px-2 py-1 text-[11px] font-semibold"
+              className="rounded-full inline-flex items-center gap-1.5 border border-primary/60 bg-ink px-2 py-1 text-[11px] font-semibold"
             >
               <Icon className="size-3 text-primary" aria-hidden="true" />
               {t(`chip.${key}`)}

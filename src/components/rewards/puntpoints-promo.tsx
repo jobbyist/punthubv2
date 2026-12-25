@@ -54,7 +54,10 @@ export function PuntPointsPromo({
   }
   return (
     <section
-      className={cn("relative overflow-hidden rounded-2xl bg-ink p-5 text-ink-foreground sm:p-8", className)}
+      className={cn(
+        "relative overflow-hidden rounded-2xl bg-ink p-5 text-ink-foreground sm:p-8",
+        className,
+      )}
       aria-label={t("promo.aria")}
     >
       <svg
@@ -89,7 +92,7 @@ export function PuntPointsPromo({
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <Link
             to="/rewards"
-            className="inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90"
+            className="rounded-2xl inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90"
           >
             {t("promo.cta")}
             <ArrowRight className="size-4" aria-hidden="true" />

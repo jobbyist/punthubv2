@@ -36,7 +36,7 @@
     "signIn": "Sign in",
     "wallet": "Wallet",
     "balance": "PuntPoints balance",
-    "mySlips": "My betting slips",
+    "mySlips": "My betslips",
     "myDuels": "My duels",
     "security": "Security",
     "admin": "Admin dashboard",
@@ -159,7 +159,11 @@
         "teams": "Teams",
         "leagueDirectory": "Leagues",
         "npi": "Read NO PUNT INTENDED."
-      }
+      },
+      "matchday": "Matchday",
+      "pick": "Pick",
+      "me": "Me",
+      "join": "Join"
     },
     "responsiblePlay": "Responsible Play"
   },
@@ -251,7 +255,14 @@
     "copyright": "© 2026 Gravitas Industries (Pty) Ltd. All rights reserved. 18+ only.",
     "partnersLabel": "Regulators, payment and technology partners",
     "partnersPending": "Logos waiting for upload or activation (visible to admins only)",
-    "trademark": "League, competition and team names and logos are trademarks of their respective owners and are used on Puntr only to identify competitions and teams. Puntr is not affiliated with, sponsored or endorsed by any of them."
+    "trademark": "League, competition and team names and logos are trademarks of their respective owners and are used on Puntr only to identify competitions and teams. Puntr is not affiliated with, sponsored or endorsed by any of them.",
+    "closing": {
+      "line": "Predict smarter. Prove it.",
+      "join": "Join free",
+      "pick": "Make a pick",
+      "feedback": "Tell us what to fix",
+      "apps": "The Puntr app is on its way to the App Store and Google Play."
+    }
   },
   "notifications": {
     "label": "Notifications",
@@ -335,7 +346,7 @@
         "sub": "Try picks with virtual points"
       },
       "slips": {
-        "title": "Betting slips",
+        "title": "Betslips",
         "sub": "Turn a slip into tracked predictions"
       },
       "community": {
@@ -401,7 +412,76 @@
       "pricing": {
         "title": "Pricing and the Annual Pass",
         "sub": "Free to join, Pay-As-You-Go credits and Puntr Pro"
+      },
+      "betslipBuilder": {
+        "title": "Betslip Builder",
+        "sub": "Build a slip and see how it adds up"
+      },
+      "betslipConverter": {
+        "title": "Betslip Converter",
+        "sub": "Turn a slip into tracked picks"
       }
+    }
+  },
+  "menu": {
+    "title": "Menu",
+    "description": "Every page on Puntr.",
+    "rg": "18+. Need help with gambling? Call",
+    "sportsNote": "Soccer is live. The other sports are coming.",
+    "tile": {
+      "matchday": "Matchday Hub",
+      "leagues": "Mini-Leagues",
+      "leaderboards": "Leaderboards",
+      "rewards": "Rewards"
+    },
+    "group": {
+      "matches": "Matches",
+      "community": "Community",
+      "tools": "Tools and games",
+      "plans": "Points and plans",
+      "puntr": "About Puntr",
+      "legal": "The small print"
+    },
+    "item": {
+      "matchday": "Matchday Hub",
+      "leagues": "Mini-Leagues",
+      "leaderboards": "Leaderboards",
+      "rewards": "Rewards",
+      "newsroom": "Newsroom",
+      "fixtures": "Fixtures",
+      "liveScores": "Live scores",
+      "results": "Results",
+      "tables": "League tables",
+      "teams": "Teams",
+      "competitions": "All leagues",
+      "discussions": "Discussions",
+      "duels": "Duels",
+      "tipsterSupport": "Tipster Support",
+      "pools": "Bring your pool",
+      "npi": "NO PUNT INTENDED.",
+      "puntPicks": "PuntPicks",
+      "slips": "My betslips",
+      "bookmakers": "Bookmakers",
+      "toolkit": "Betting toolkit",
+      "fantasyArena": "Fantasy Arena",
+      "puntPoints": "How PuntPoints work",
+      "pricing": "Plans and credits",
+      "referrals": "Invite friends",
+      "howItWorks": "How Puntr works",
+      "about": "About us",
+      "brandAmbassadors": "Brand ambassadors",
+      "roadmap": "What we're building",
+      "support": "Help and support",
+      "feedback": "Give feedback",
+      "responsiblePlay": "Responsible play",
+      "status": "System status",
+      "terms": "Terms",
+      "privacy": "Privacy",
+      "cookies": "Cookies",
+      "disclosures": "Affiliate disclosure",
+      "refunds": "Refunds",
+      "betslipBuilder": "Betslip Builder",
+      "betslipConverter": "Betslip Converter"
     }
   }
 }

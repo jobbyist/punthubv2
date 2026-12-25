@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { TeamBadgesPanel } from "@/components/admin/badges-admin";
 import { FixtureCsvImport } from "@/components/admin/fixture-csv-import";
 import { LaunchAudience } from "@/components/admin/launch-panel";
+import { MessageReports } from "@/components/admin/message-reports";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -115,7 +116,12 @@ function NotPlayedForm({ fixtureId, onDone }: { fixtureId: string; onDone: () =>
     });
     setSaving(false);
     if (err) {
-      const known = ["reason_required", "sources_invalid", "two_sources_required", "fixture_finished"];
+      const known = [
+        "reason_required",
+        "sources_invalid",
+        "two_sources_required",
+        "fixture_finished",
+      ];
       const key = known.find((k) => err.message.includes(k)) ?? "generic";
       setMsg(t(`settle.notPlayed.error.${key}`));
       return;
@@ -295,20 +301,19 @@ export function SettlementTab() {
                           })}
                         </span>
                       )}
-                      {Date.now() - Date.parse(f.kickoffAt) > (110 + SETTLEMENT_TARGET_MIN) * 60_000 && (
+                      {Date.now() - Date.parse(f.kickoffAt) >
+                        (110 + SETTLEMENT_TARGET_MIN) * 60_000 && (
                         <span className="text-xs text-destructive">
                           {t("settle.overdue", {
-                            minutes: Math.round((Date.now() - Date.parse(f.kickoffAt)) / 60_000) - 110,
+                            minutes:
+                              Math.round((Date.now() - Date.parse(f.kickoffAt)) / 60_000) - 110,
                           })}
                         </span>
                       )}
                       <span className="ml-auto text-xs text-muted-foreground">
                         {f.pending} pending picks
                       </span>
-                      <NotPlayedForm
-                        fixtureId={f.fixtureId}
-                        onDone={() => setTick((n) => n + 1)}
-                      />
+                      <NotPlayedForm fixtureId={f.fixtureId} onDone={() => setTick((n) => n + 1)} />
                     </li>
                   ))}
                 </ul>
@@ -401,7 +406,17 @@ interface ReportRow {
   created_at: string;
 }
 
+/** Reported picks, then reported direct messages. */
 export function ReportsTab() {
+  return (
+    <div className="space-y-8">
+      <PickReports />
+      <MessageReports />
+    </div>
+  );
+}
+
+function PickReports() {
   const { t } = useTranslation("admin");
   const [tick, setTick] = useState(0);
   const { data, failed: error } = useAsync(async () => {

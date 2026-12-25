@@ -76,7 +76,12 @@ export function NotificationBanner({
                 </div>
                 <div className="flex shrink-0 gap-2">
                   {n.kind === "pfie_settlement_overdue" && (
-                    <Button size="sm" variant="outline" disabled={rechecking !== null} onClick={() => void recheck(n.id)}>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      disabled={rechecking !== null}
+                      onClick={() => void recheck(n.id)}
+                    >
                       {rechecking === n.id ? t("alerts.rechecking") : t("alerts.recheck")}
                     </Button>
                   )}

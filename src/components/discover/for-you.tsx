@@ -73,7 +73,7 @@ export function ForYou({ fixtures }: { fixtures: UpcomingFixture[] }) {
               params={{ fixtureId: f.id }}
               className="group block rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/50"
             >
-              <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+              <p className="truncate text-xs font-semibold text-muted-foreground">
                 {f.competition} · {formatDate(f.kickoff_at)}, {formatTime(f.kickoff_at)}
               </p>
               <div className="mt-3 space-y-2">

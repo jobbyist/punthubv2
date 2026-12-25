@@ -35,7 +35,9 @@
       "username_taken": "That username is already taken.",
       "not_editable": "This account cannot change its username.",
       "error": "Couldn't update your username. Please try again."
-    }
+    },
+    "messagesLink": "Messages",
+    "messagesBody": "Private messages with Mini-League mates, Pro members and tipsters. Off until you switch it on."
   },
   "privacy": {
     "title": "Privacy and data",
@@ -317,5 +319,70 @@
     "save": "Save preferences",
     "saved": "Notification preferences saved.",
     "saveError": "Couldn't save your preferences. Your changes are still here, so please try again."
+  },
+  "me": {
+    "since": "Calling matches since {{when}}",
+    "share": "Share",
+    "shareCopied": "Link to your record copied.",
+    "callsTitle": "{{right}} of your last {{decided}} calls came off",
+    "callsEmpty": "Your calls show here once a match is decided.",
+    "callsNone": "No match decided yet",
+    "oldest": "Oldest",
+    "newest": "Newest",
+    "right": "Right",
+    "wrong": "Not this time",
+    "void": "Void",
+    "record": "See my full record",
+    "points": "Points history",
+    "pointsAll": "See all {{count}}",
+    "pointsLink": "Rewards",
+    "settings": "Settings",
+    "back": "Back to my account",
+    "sections": {
+      "profile": {
+        "title": "Profile",
+        "body": "Photo, username and your details"
+      },
+      "teams": {
+        "title": "Teams and favourites",
+        "body": "Clubs, leagues and bookmaker"
+      },
+      "alerts": {
+        "title": "Alerts",
+        "body": "App, push and email"
+      },
+      "plan": {
+        "title": "Plan and credits",
+        "body_one": "{{plan}}, {{count}} credit",
+        "body_other": "{{plan}}, {{count}} credits",
+        "bodyShort": "Your plan and payments"
+      },
+      "identity": {
+        "title": "Identity check",
+        "body": "Needed before you redeem rewards"
+      }
+    },
+    "links": {
+      "security": {
+        "title": "Sign-in and security",
+        "body": "Email, two-step sign-in and password"
+      },
+      "privacy": {
+        "title": "Privacy and data",
+        "body": "Download your data or delete your account"
+      },
+      "break": {
+        "title": "Take a break",
+        "body": "Pause your account or get free, private help"
+      },
+      "feedback": {
+        "title": "My feedback and requests",
+        "body": "Follow up on what you've told us"
+      }
+    },
+    "free": "Free",
+    "pro": "Puntr Pro",
+    "language": "Language",
+    "shareText": "My calls on Puntr, right and wrong: {{url}}"
   }
 }

@@ -1,5 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BadgeCheck, Ban, Gift, Scale, ShieldCheck, Swords, Ticket, Trophy, Wallet, Zap } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  Ban,
+  Gift,
+  Scale,
+  ShieldCheck,
+  Swords,
+  Ticket,
+  Trophy,
+  Wallet,
+  Zap,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -12,13 +24,19 @@ import { AppShell } from "@/components/layout/app-shell";
 import { PuntPointsLogo } from "@/components/rewards/puntpoints-logo";
 import { RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
-import { usePoints } from "@/hooks/use-points";
+import { usePoints, useWeekProgress } from "@/hooks/use-points";
 import {
   PUNTPOINTS_EARN_KEYS,
   PUNTPOINTS_FACT_KEYS,
   PUNTPOINTS_RULE_KEYS,
   PUNTPOINTS_SPEND_KEYS,
 } from "@/lib/feature-pages";
+import {
+  LOCK_WEEK_CAP,
+  nextStreakTarget,
+  SCORING_WEEK_CAP,
+  type WeekProgress,
+} from "@/lib/puntpoints-week";
 import { headT } from "@/lib/i18n/head";
 
 export const Route = createFileRoute("/puntpoints")({
@@ -35,20 +53,82 @@ export const Route = createFileRoute("/puntpoints")({
   component: PuntPointsPage,
 });
 
-
-const SPEND_ICONS = { ott: Ticket, credits: Wallet, pro: BadgeCheck, tickets: Trophy, tipster: Gift } as const;
+const SPEND_ICONS = {
+  ott: Ticket,
+  credits: Wallet,
+  pro: BadgeCheck,
+  tickets: Trophy,
+  tipster: Gift,
+} as const;
 const RULE_ICONS = { cash: Ban, sale: Scale, rank: ShieldCheck, duels: Swords } as const;
+
+/** Lock points and scoring picks against their weekly limits, and the member's current streak. */
+function WeekPanel({ week }: { week: WeekProgress | null }) {
+  const { t } = useTranslation("pages");
+  const next = week ? nextStreakTarget(week.streak) : null;
+  const meters = [
+    { key: "locks", value: week?.locks ?? 0, max: LOCK_WEEK_CAP },
+    { key: "scoring", value: week?.scoring ?? 0, max: SCORING_WEEK_CAP },
+  ] as const;
+  return (
+    <section
+      aria-labelledby="pp-week"
+      className="mt-6 border-t border-border pt-4"
+      aria-busy={week === null}
+    >
+      <h2 id="pp-week" className="text-xs font-bold text-muted-foreground">
+        {t("puntpoints.week.title")}
+      </h2>
+      <dl className="mt-3 space-y-3 text-sm">
+        {meters.map((m) => (
+          <div key={m.key}>
+            <div className="flex items-baseline justify-between gap-3">
+              <dt className="text-muted-foreground">{t(`puntpoints.week.${m.key}`)}</dt>
+              <dd className="tnum font-display font-extrabold">
+                {week === null ? "…" : t("puntpoints.week.of", { value: m.value, max: m.max })}
+              </dd>
+            </div>
+            <div
+              className="mt-1.5 h-3 overflow-hidden rounded-full bg-muted"
+              role="progressbar"
+              aria-label={t(`puntpoints.week.${m.key}`)}
+              aria-valuemin={0}
+              aria-valuemax={m.max}
+              aria-valuenow={m.value}
+            >
+              <div
+                className="h-full rounded-full bg-primary transition-[width] duration-700 ease-out motion-reduce:transition-none"
+                style={{ width: `${Math.round((m.value / m.max) * 100)}%` }}
+              />
+            </div>
+          </div>
+        ))}
+        <div className="flex items-baseline justify-between gap-3 rounded-xl bg-mint px-3 py-2.5 text-mint-ink">
+          <dt className="font-semibold">{t("puntpoints.week.streak")}</dt>
+          <dd className="tnum font-display font-extrabold">
+            {week === null ? "…" : t("puntpoints.week.streakValue", { count: week.streak })}
+          </dd>
+        </div>
+      </dl>
+      {week !== null && (
+        <p className="mt-2 text-xs text-muted-foreground">
+          {next === null ? t("puntpoints.week.top") : t(`puntpoints.week.next${next}`)}
+        </p>
+      )}
+      <p className="mt-1 text-xs text-muted-foreground">{t("puntpoints.week.reset")}</p>
+    </section>
+  );
+}
 
 function PuntPointsPage() {
   const { t } = useTranslation("pages");
   const { profile } = useSession();
   const { enabled, balance } = usePoints();
+  const week = useWeekProgress(enabled && !!profile);
 
   const balancePanel = (
     <div className="rounded-2xl bg-card p-5 text-card-foreground shadow-lift sm:p-6">
-      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-        {t("puntpoints.balance.title")}
-      </p>
+      <p className="text-xs font-bold text-muted-foreground">{t("puntpoints.balance.title")}</p>
       {profile ? (
         enabled ? (
           <>
@@ -61,13 +141,16 @@ function PuntPointsPage() {
             >
               {t("puntpoints.balance.history")} <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
+            <WeekPanel week={week} />
           </>
         ) : (
           <p className="mt-2 text-sm text-muted-foreground">{t("puntpoints.balance.off")}</p>
         )
       ) : (
         <>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("puntpoints.balance.signedOut")}</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            {t("puntpoints.balance.signedOut")}
+          </p>
           <Link
             to="/join"
             className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
@@ -134,14 +217,20 @@ function PuntPointsPage() {
         </p>
       </section>
 
-      <section aria-labelledby="pts-spend" className="mt-10 space-y-4 rounded-2xl bg-surface p-5 sm:p-8">
+      <section
+        aria-labelledby="pts-spend"
+        className="mt-10 space-y-4 rounded-2xl bg-surface p-5 sm:p-8"
+      >
         <div className="flex flex-wrap items-end justify-between gap-3">
           <FeatureSectionHeading
             id="pts-spend"
             eyebrow={t("puntpoints.spend.eyebrow")}
             title={t("puntpoints.spend.title")}
           />
-          <Link to="/rewards" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+          <Link
+            to="/rewards"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+          >
             {t("puntpoints.spend.all")} <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
@@ -150,11 +239,16 @@ function PuntPointsPage() {
             const Icon = SPEND_ICONS[k];
             return (
               <li key={k} className="card-surface p-4">
-                <span className="grid size-9 place-items-center rounded-xl bg-ink text-ink-foreground" aria-hidden="true">
+                <span
+                  className="grid size-9 place-items-center rounded-xl bg-ink text-ink-foreground"
+                  aria-hidden="true"
+                >
                   <Icon className="size-4" />
                 </span>
                 <p className="mt-3 text-sm font-bold">{t(`puntpoints.spend.items.${k}.title`)}</p>
-                <p className="mt-1 text-xs text-muted-foreground">{t(`puntpoints.spend.items.${k}.body`)}</p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {t(`puntpoints.spend.items.${k}.body`)}
+                </p>
               </li>
             );
           })}
@@ -174,7 +268,9 @@ function PuntPointsPage() {
                 <Icon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
                 <div>
                   <p className="text-sm font-bold">{t(`puntpoints.rules.${k}.title`)}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{t(`puntpoints.rules.${k}.body`)}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                    {t(`puntpoints.rules.${k}.body`)}
+                  </p>
                 </div>
               </li>
             );

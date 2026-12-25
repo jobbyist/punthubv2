@@ -50,8 +50,16 @@ export interface Feed {
 export const ESPN_SOCCER_FEEDS: Partial<Record<CompetitionKey, Feed[]>> = {
   "bafana-friendlies": [
     { league: "fifa.friendly", team: "South Africa" },
-    { league: "fifa.friendly.w", team: "South Africa", rename: { "South Africa": "Banyana Banyana" } },
-    { league: "fifa.wwcq.ply", team: "South Africa", rename: { "South Africa": "Banyana Banyana" } },
+    {
+      league: "fifa.friendly.w",
+      team: "South Africa",
+      rename: { "South Africa": "Banyana Banyana" },
+    },
+    {
+      league: "fifa.wwcq.ply",
+      team: "South Africa",
+      rename: { "South Africa": "Banyana Banyana" },
+    },
   ],
 };
 
@@ -60,7 +68,10 @@ export const espnFeedsFor = (key: CompetitionKey): Feed[] => {
   return ESPN_SOCCER_FEEDS[key] ?? (league ? [{ league }] : []);
 };
 
-type FetchLike = (input: string, init?: { headers?: Record<string, string>; signal?: AbortSignal }) => Promise<{
+type FetchLike = (
+  input: string,
+  init?: { headers?: Record<string, string>; signal?: AbortSignal },
+) => Promise<{
   ok: boolean;
   json(): Promise<unknown>;
 }>;
@@ -88,18 +99,23 @@ export function espnScoreboardLines(payload: unknown, feed: Omit<Feed, "league">
   for (const event of payload["events"]) {
     if (!isObject(event) || typeof event["date"] !== "string") continue;
     const competition = Array.isArray(event["competitions"]) ? event["competitions"][0] : null;
-    const statusType = isObject(event["status"]) && isObject(event["status"]["type"]) ? event["status"]["type"] : null;
-    if (!isObject(competition) || !statusType || !Array.isArray(competition["competitors"])) continue;
+    const statusType =
+      isObject(event["status"]) && isObject(event["status"]["type"])
+        ? event["status"]["type"]
+        : null;
+    if (!isObject(competition) || !statusType || !Array.isArray(competition["competitors"]))
+      continue;
     const label = STATUS_LABEL[String(statusType["name"] ?? "")];
     if (!label) continue;
     const side = (where: string) =>
       competition["competitors"].find((c: unknown) => isObject(c) && c["homeAway"] === where) as
-        | Record<string, unknown>
-        | undefined;
+        Record<string, unknown> | undefined;
     const home = side("home");
     const away = side("away");
     const printed = (c?: Record<string, unknown>) =>
-      c && isObject(c["team"]) && typeof c["team"]["displayName"] === "string" ? c["team"]["displayName"] : "";
+      c && isObject(c["team"]) && typeof c["team"]["displayName"] === "string"
+        ? c["team"]["displayName"]
+        : "";
     if (!printed(home) || !printed(away)) continue;
     if (feed.team && printed(home) !== feed.team && printed(away) !== feed.team) continue;
     const name = (c?: Record<string, unknown>) => feed.rename?.[printed(c)] ?? printed(c);
@@ -107,12 +123,15 @@ export function espnScoreboardLines(payload: unknown, feed: Omit<Feed, "league">
     if (Number.isNaN(kickoff.getTime())) continue;
     const when = `${kickoff.toISOString().slice(0, 10)} ${kickoff.toISOString().slice(11, 16)} UTC`;
     const finished = statusType["completed"] === true && label.startsWith("Full time");
-    const score = (c?: Record<string, unknown>) => (c && /^\d+$/.test(String(c["score"] ?? "")) ? String(c["score"]) : null);
+    const score = (c?: Record<string, unknown>) =>
+      c && /^\d+$/.test(String(c["score"] ?? "")) ? String(c["score"]) : null;
     const match =
       finished && score(home) !== null && score(away) !== null
         ? `${name(home)} ${score(home)}-${score(away)} ${name(away)}`
         : `${name(home)} vs ${name(away)}`;
-    lines.push(`${when} | ${match} | ${finished ? label : label.startsWith("Full time") ? "Status unclear" : label}`);
+    lines.push(
+      `${when} | ${match} | ${finished ? label : label.startsWith("Full time") ? "Status unclear" : label}`,
+    );
   }
   return lines;
 }
@@ -142,10 +161,19 @@ export async function fetchEspnScoreboardSource(
   const DAY = 86_400_000;
   // Results look back from the end of the window; fixtures look forward from its start.
   const start =
-    opts.kind === "fixtures" ? from.getTime() : Math.max(from.getTime(), to.getTime() - (ESPN_MAX_DAYS - 1) * DAY);
-  const end = opts.kind === "fixtures" ? Math.min(to.getTime(), from.getTime() + (ESPN_MAX_DAYS - 1) * DAY) : to.getTime();
+    opts.kind === "fixtures"
+      ? from.getTime()
+      : Math.max(from.getTime(), to.getTime() - (ESPN_MAX_DAYS - 1) * DAY);
+  const end =
+    opts.kind === "fixtures"
+      ? Math.min(to.getTime(), from.getTime() + (ESPN_MAX_DAYS - 1) * DAY)
+      : to.getTime();
   const window: string[] = [];
-  for (let t = Date.parse(new Date(start).toISOString().slice(0, 10)); t <= end && window.length < ESPN_MAX_DAYS; t += DAY) {
+  for (
+    let t = Date.parse(new Date(start).toISOString().slice(0, 10));
+    t <= end && window.length < ESPN_MAX_DAYS;
+    t += DAY
+  ) {
     window.push(ymd(new Date(t)));
   }
   // An older match with picks still open is read on its own day, or it could never settle from the feed.
@@ -167,7 +195,15 @@ export async function fetchEspnScoreboardSource(
       });
       return response.ok ? espnScoreboardLines(await response.json(), feed) : [];
     } catch (error) {
-      console.warn("pfie-espn-scoreboard-failed", JSON.stringify({ key, day, league: feed.league, error: error instanceof Error ? error.message : String(error) }));
+      console.warn(
+        "pfie-espn-scoreboard-failed",
+        JSON.stringify({
+          key,
+          day,
+          league: feed.league,
+          error: error instanceof Error ? error.message : String(error),
+        }),
+      );
       return [];
     }
   };
@@ -191,7 +227,11 @@ export async function fetchEspnScoreboardSource(
     url: `${urlFor(feeds[0]!.league, days[days.length - 1]!)}#days=${days.join(",")}${feeds.length > 1 ? `&leagues=${feeds.map((f) => f.league).join(",")}` : ""}`,
     domain: "espn.com",
     tier: "trusted",
-    text: ["# ESPN scoreboard. Kick-off times are UTC.", "Kick-off | Match | Status", ...lines].join("\n"),
+    text: [
+      "# ESPN scoreboard. Kick-off times are UTC.",
+      "Kick-off | Match | Status",
+      ...lines,
+    ].join("\n"),
     retrievedAt: (opts.now ?? (() => new Date()))().toISOString(),
     via: "api",
   };
@@ -201,7 +241,13 @@ export async function fetchEspnScoreboardSource(
  * Code-level check that the feed itself prints this final: a full-time line with both clubs (same normalised
  * identity) and the exact score in home-away order. The model's reading of the feed is not trusted on its own.
  */
-export function scoreboardPrintsFinal(text: string, home: string, away: string, homeScore: number, awayScore: number): boolean {
+export function scoreboardPrintsFinal(
+  text: string,
+  home: string,
+  away: string,
+  homeScore: number,
+  awayScore: number,
+): boolean {
   const line = /\|\s*(.+?)\s+(\d+)-(\d+)\s+(.+?)\s*\|\s*Full time/;
   return text.split("\n").some((row) => {
     const m = line.exec(row);
@@ -221,7 +267,8 @@ export function scoreboardPrintsFinal(text: string, home: string, away: string, 
  * page. Lines that are not a final (scheduled, postponed, status unclear) are left out: this path only settles.
  */
 export function espnFinalObservations(source: PfieSource): RawObservation[] {
-  const line = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) UTC \| (.+?) (\d+)-(\d+) (.+?) \| (Full time.*)$/;
+  const line =
+    /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) UTC \| (.+?) (\d+)-(\d+) (.+?) \| (Full time.*)$/;
   const out: RawObservation[] = [];
   for (const row of source.text.split("\n")) {
     const m = line.exec(row.trim());
@@ -237,6 +284,41 @@ export function espnFinalObservations(source: PfieSource): RawObservation[] {
       homeScore: Number(m[4]),
       awayScore: Number(m[5]),
       quote: row.trim(),
+    });
+  }
+  return out;
+}
+
+/** Hours after the scheduled kick-off before the feed alone may call a match off (owner, 23 Dec 2026). */
+export const FEED_OFF_AFTER_HOURS = 3;
+
+export interface FeedNotPlayed {
+  home: string;
+  away: string;
+  date: string;
+  status: "postponed" | "cancelled" | "abandoned";
+}
+
+/**
+ * Matches the scoreboard prints as postponed, cancelled or abandoned. Read in code, line by line, like the finals.
+ * A pairing the same board also prints as a final is left out: that is a contradiction, not a postponement.
+ */
+export function espnNotPlayed(source: Pick<PfieSource, "text">): FeedNotPlayed[] {
+  const line =
+    /^(\d{4}-\d{2}-\d{2}) \d{2}:\d{2} UTC \| (.+?) vs (.+?) \| (Postponed|Cancelled|Abandoned)$/;
+  const key = (home: string, away: string) => `${normaliseTeam(home)}|${normaliseTeam(away)}`;
+  const played = new Set(
+    espnFinalObservations({ ...source, index: 0 } as PfieSource).map((o) => key(o.home, o.away)),
+  );
+  const out: FeedNotPlayed[] = [];
+  for (const row of source.text.split("\n")) {
+    const m = line.exec(row.trim());
+    if (!m || played.has(key(m[2]!, m[3]!))) continue;
+    out.push({
+      date: m[1]!,
+      home: m[2]!,
+      away: m[3]!,
+      status: m[4]!.toLowerCase() as FeedNotPlayed["status"],
     });
   }
   return out;

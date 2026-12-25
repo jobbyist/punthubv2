@@ -46,9 +46,14 @@ export function createFixtureStore(): FixtureStore {
         // with picks still waiting. Few fixtures qualify, so the cost is small.
         const { data: older, error: olderError } = await supabaseAdmin
           .from("fixtures")
-          .select("provider, provider_ref, competition, home, away, kickoff_at, predictions!inner(id)")
+          .select(
+            "provider, provider_ref, competition, home, away, kickoff_at, predictions!inner(id)",
+          )
           .in("status", ["scheduled", "live"])
-          .gte("kickoff_at", new Date(now.getTime() - OPEN_PICKS_LOOKBACK_DAYS * 86_400_000).toISOString())
+          .gte(
+            "kickoff_at",
+            new Date(now.getTime() - OPEN_PICKS_LOOKBACK_DAYS * 86_400_000).toISOString(),
+          )
           .lt("kickoff_at", new Date(now.getTime() - 86_400_000).toISOString())
           .limit(100);
         if (olderError) console.error("older open picks lookup failed", olderError.message);

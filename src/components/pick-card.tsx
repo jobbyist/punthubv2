@@ -60,7 +60,7 @@ export function PickCard({
             )}
             {pick.is_ai_participant && <AiTag />}
             {assisted && (
-              <span className="bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
+              <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
                 {t("picks.puntpicks")}
               </span>
             )}
@@ -128,7 +128,7 @@ export function PickCard({
           <span className="text-muted-foreground">{t(`market.${pick.market}`)}</span>
           <span className="font-semibold">{label}</span>
           <span className="inline-flex flex-wrap items-center justify-end gap-1.5">
-            <span className="rounded-full border border-input bg-background px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-foreground">
+            <span className="rounded-full border border-input bg-background px-2 py-0.5 text-xs font-bold text-foreground">
               {t("picks.userSubmitted")}
             </span>
             <span className="tnum font-semibold text-primary">
@@ -137,7 +137,7 @@ export function PickCard({
           </span>
         </div>
         {pick.odds_unverified && pick.reference_odds !== null ? (
-          <p className="mt-2 inline-flex items-center gap-1.5 border border-border bg-background px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">
+          <p className="rounded-full mt-2 inline-flex items-center gap-1.5 border border-border bg-background px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">
             {t("picks.oddsUnverified", { price: formatOdds(pick.reference_odds) })}
           </p>
         ) : null}
@@ -152,9 +152,7 @@ export function PickCard({
         </div>
       </div>
 
-      {!pick.result && (
-        <LivePickLine fixtureId={pick.fixture_id} kickoffAt={kickoff} />
-      )}
+      {!pick.result && <LivePickLine fixtureId={pick.fixture_id} kickoffAt={kickoff} />}
 
       {pick.reasoning && <p className="mt-3 text-[15px] leading-relaxed">{pick.reasoning}</p>}
 

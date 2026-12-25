@@ -106,14 +106,48 @@
     "title": "Points history",
     "kind": {
       "award": "Points earned",
-      "spend": "Redeemed",
-      "refund": "Refund",
-      "adjust": "Adjustment",
-      "reversal": "Reversed"
-    }
+      "spend": "Reward redeemed",
+      "refund": "Reward refunded",
+      "adjust": "Adjusted by Puntr",
+      "reversal": "Points reversed",
+      "transfer_in": "Received from a member",
+      "transfer_out": "Sent to a member",
+      "duel_stake": "Duel entry",
+      "duel_payout": "Duel won",
+      "duel_refund": "Duel entry returned",
+      "tipster_hold": "Tipster support",
+      "tipster_earning": "Support received",
+      "tipster_refund": "Tipster support returned"
+    },
+    "rule": {
+      "confirm_email": "Email confirmed",
+      "first_pick": "First pick",
+      "pick_locked": "Pick locked",
+      "pick_settled": "Correct pick",
+      "pick_upset_bonus": "Upset bonus",
+      "streak_3": "3 correct in a row",
+      "streak_5": "5 correct in a row",
+      "streak_10": "10 correct in a row",
+      "referral_referred": "Joined through a friend's invite",
+      "referral_referrer": "Friend made a first pick",
+      "referral_milestone": "Invite milestone",
+      "quest": "Get-started task",
+      "league_active": "Active Mini-League week",
+      "league_week_win": "Won your Mini-League week",
+      "weekly_top_1": "Weekly top predictor: 1st",
+      "weekly_top_2": "Weekly top predictor: 2nd",
+      "weekly_top_3": "Weekly top predictor: 3rd",
+      "weekly_top_10": "Weekly top 10",
+      "weekly_top_streak": "Top 10 two weeks running"
+    },
+    "used": "Points used",
+    "more": "Show more",
+    "count": "{{shown}} of {{total}}",
+    "empty": "Your points will show here once you lock a pick.",
+    "error": "Couldn't load your points history. Please try again."
   },
   "rules": {
-    "note": "PuntPoints have no cash value, cannot be bought or exchanged for money, and never change rankings or leaderboard results. PuntPoints move between members only through features with published rules, such as Duels and Tipster Support. We may reverse points earned through fraud or abuse. Rewards are provided by our partners and subject to their terms."
+    "note": "PuntPoints have no cash value, cannot be bought or exchanged for money, and never change rankings or leaderboard results. PuntPoints move between members only through features with published rules, such as Duels and Tipster Support. We may reverse points earned through fraud or abuse. Rewards depend on stock, and we check every request before sending it."
   },
   "tipSupport": {
     "title": "Support standout Tipsters",
@@ -179,5 +213,41 @@
         "body": "Participation and correct picks count. Every reward follows the published rules."
       }
     }
-  }
+  },
+  "page": {
+    "balance": "Your PuntPoints",
+    "history": "History",
+    "tabs": {
+      "label": "Kind of reward",
+      "vouchers": "Vouchers",
+      "perks": "Puntr perks",
+      "matchday": "Match day"
+    },
+    "next": "{{short}} more and your next reward opens: {{title}}.",
+    "first": "{{short}} more and your first reward opens: {{title}}.",
+    "open_one": "{{count}} reward is open to you now.",
+    "open_other": "{{count}} rewards are open to you now.",
+    "all": "Every reward is open to you.",
+    "guest": "Points for good calls. Real rewards.",
+    "guestLead": "Earn PuntPoints when you call matches, win duels and bring friends. Swap them for vouchers, credits and match tickets. Free to play.",
+    "join": "Join free",
+    "credits_one": "{{count}} credit",
+    "credits_other": "{{count}} credits",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "values": "Choose a value",
+    "points": "{{points}} points",
+    "toGo": "{{points}} to go",
+    "progress": "{{percent}} percent of the way",
+    "faster": "Get there faster",
+    "friend": "Bring a friend who makes a pick",
+    "friendCta": "Invite",
+    "call": "Call a match right",
+    "callCta": "Make a pick",
+    "duel": "Win a duel with another member",
+    "duelCta": "Find a duel",
+    "rules": "Every way to earn",
+    "more": "How PuntPoints work"
+  },
+  "trademarks": "Takealot, Mr D and OTT are trademarks of their owners, shown only to say which voucher you get. These companies don't sponsor, endorse or run Puntr's rewards. Each voucher follows its own brand's terms."
 }

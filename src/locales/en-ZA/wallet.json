@@ -16,7 +16,7 @@
     "plan": {
       "free": "Free plan",
       "payg": "Pay-As-You-Go",
-      "pro": "Puntr Pro: premium features included"
+      "pro": "On top of your monthly credits, and used only after them"
     },
     "note": "Credits unlock premium features and tools one use at a time. Credits cannot be sent to other members or refunded as cash.",
     "buy": "Credit purchases unavailable right now",
@@ -74,20 +74,19 @@
   },
   "pro": {
     "title": "Puntr Pro",
-    "pitch": "10 AI betslip reads a day, advanced tipster analytics and ad-free browsing, {{price}} a month. Cancel any time.",
+    "pitch": "{{count}} credits every month for everything PUNT AI does, every tipster's full stats and no ads, {{price}} a month. Cancel any time.",
     "subscribe": "Get Pro, {{price}}/month",
     "renewsOn": "Active. Renews on {{date}}.",
     "endsOn": "Cancelled. Pro stays on until {{date}}; you will not be charged again.",
     "pastDue": "Your last renewal did not go through. PayFast will try again; Pro stays on until the paid period and a 3-day grace run out.",
-    "included": "Pro is included with your account (for example the Annual Pass).",
-    "usage": "Fair-use AI actions in the last 30 days: {{used}} of {{cap}}. Betslip reads have their own daily limit.",
+    "included": "Included with your account (for example the Annual Pass).",
     "cancel": "Cancel Pro",
     "cancelConfirm": "Cancel Puntr Pro? You keep Pro until the end of the month you paid for and will not be charged again.",
     "cancelled": "Pro cancelled. You keep it until the end of your paid month.",
     "cancelError": "We could not cancel right now. Please try again or contact support@puntr.co.za.",
     "error": "Pro checkout could not start. Please try again.",
     "already": "You already have Puntr Pro.",
-    "terms": "Billed monthly through PayFast from the day you subscribe, until you cancel. Includes PUNT AI answers (up to 40 a day, 600 a month), 10 AI betslip reads a day, advanced tipster analytics, ad-free browsing, a Pro badge and Tipster Support extras. Pro never buys a higher ranking or prize eligibility. See Terms and Refunds.",
+    "terms": "Billed monthly through PayFast from the day you subscribe, until you cancel. Monthly credits refresh on your plan date and don't carry over. Pro never buys a higher ranking or prize eligibility. See Terms and Refunds.",
     "adFree": "Ad-free browsing is on: you will not see sponsored placements while Pro is active.",
     "codeLabel": "Ambassador discount code (optional)",
     "codeHelp": "25% off your first month: {{first}}, then {{price}} a month. One per member, limited redemptions.",
@@ -119,11 +118,48 @@
     "title": "Top up credits",
     "body": "Choose a pack. Credits unlock premium actions one use at a time.",
     "need": "You need {{count}} more credits for this.",
-    "pay": "Continue to PayFast",
     "signIn": "Sign in to top up",
     "unavailable": "Credit packs are not available right now.",
     "open": "Top up credits",
-    "back": "Back to where you were"
+    "back": "Back to where you were",
+    "credits_one": "{{count}} credit",
+    "credits_other": "{{count}} credits",
+    "each": "{{price}} each",
+    "per": {
+      "answer_one": "Up to {{count}} answer",
+      "answer_other": "Up to {{count}} answers",
+      "writeup_one": "Up to {{count}} write-up",
+      "writeup_other": "Up to {{count}} write-ups",
+      "meetings_one": "Up to {{count}} lookup",
+      "meetings_other": "Up to {{count}} lookups",
+      "slip_one": "Up to {{count}} slip photo",
+      "slip_other": "Up to {{count}} slip photos",
+      "analysis_one": "Up to {{count}} slip analysis",
+      "analysis_other": "Up to {{count}} slip analyses",
+      "drafts_one": "Up to {{count}} Quick draft",
+      "drafts_other": "Up to {{count}} Quick drafts"
+    },
+    "proGets": "{{credits}} credits every month. {{uses}}. No ads.",
+    "notePack": "A one-off payment. Credits stay on your account until you use them.",
+    "notePro": "Monthly, cancel any time. Unused monthly credits don't carry over.",
+    "payPrice": "Pay {{price}}",
+    "startPro": "Start Pro for {{price}} a month",
+    "later": "Not now",
+    "fine": "Paid through PayFast. Making picks is always free. 18+. T&Cs apply. Purchases are non-refundable, except where the law requires it.",
+    "first": {
+      "title": "Your question is ready to go.",
+      "body": "An answer uses {{cost}} credits and you have {{balance}}. Choose how to carry on. Your question will be waiting when you're back.",
+      "later": "Not now, keep my question",
+      "ask": "Get my answer"
+    },
+    "spent": {
+      "title": "You've used this month's {{count}} credits.",
+      "body": "A fresh {{count}} lands on {{date}}. Everything else in your plan stays on.",
+      "got": "What they got you",
+      "need": "Need more now? Top up.",
+      "order": "Your monthly credits are always used first. Topped-up credits only go when those run out, and they don't expire with the month.",
+      "wait": "I'll wait for {{date}}"
+    }
   },
   "autoTopup": {
     "title": "Auto top-up",

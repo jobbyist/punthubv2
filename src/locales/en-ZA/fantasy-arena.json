@@ -1,0 +1,394 @@
+{
+  "meta": {
+    "title": "Fantasy Arena: build your five | Puntr",
+    "description": "Six made-up South African clubs, one five-a-side squad you build yourself, and mates to beat. Free to play. Ask to be told when Fantasy Arena opens.",
+    "play": "Play Fantasy Arena | Puntr"
+  },
+  "invented": "All clubs and players are invented. Free to play.",
+  "landing": {
+    "title": {
+      "five": "Your five.",
+      "rules": "Your rules.",
+      "city": "Your city."
+    },
+    "lead": "Six made-up South African clubs, one squad you build yourself, and mates to beat.",
+    "notify": "Tell me when it opens",
+    "notified": "We'll tell you when it opens",
+    "free": "Free to play. Members get in first.",
+    "clubs": "Pick a city to back",
+    "players": "Then sign the players",
+    "how": "How a round works",
+    "contests": "Two ways to take it all",
+    "cup": "Win or go home. Eight squads, three rounds, one cup.",
+    "sprints": "One quick round. Build, play and see who won tonight.",
+    "steps": {
+      "build": {
+        "title": "Build your five",
+        "body": "One keeper, four outfield. Every player is invented for the Arena."
+      },
+      "captain": {
+        "title": "Set your captain",
+        "body": "Your captain counts double. Change your mind until kick-off."
+      },
+      "watch": {
+        "title": "Watch it play out",
+        "body": "Matches run in the Arena and points land live."
+      }
+    }
+  },
+  "early": "Early access",
+  "feedback": "Tell us what you think",
+  "enter": "Open the Arena",
+  "enterNote": "You have early access.",
+  "tabs": {
+    "label": "Fantasy Arena pages",
+    "home": "Arena",
+    "squad": "My five",
+    "table": "Table",
+    "how": "How to play",
+    "leagues": "Leagues",
+    "cup": "Cup",
+    "badges": "Badges"
+  },
+  "captain": {
+    "short": "C",
+    "long": "Captain"
+  },
+  "position": {
+    "all": "All",
+    "GK": "Keeper",
+    "DEF": "Defender",
+    "MID": "Midfielder",
+    "FWD": "Forward"
+  },
+  "when": {
+    "today": "today at {{time}}",
+    "tomorrow": "tomorrow at {{time}}",
+    "day": "{{day}} at {{time}}"
+  },
+  "states": {
+    "loading": "Loading the Arena",
+    "failedTitle": "The Arena did not load",
+    "failedBody": "Check your connection and try again. Your five is safe.",
+    "retry": "Try again",
+    "stale": "We could not refresh just now. You are seeing the last update; we keep trying."
+  },
+  "errors": {
+    "squad_size": "Pick five different players.",
+    "squad_keeper": "You need exactly one keeper.",
+    "squad_club": "No more than two players from one club.",
+    "squad_budget": "That five costs more than your budget.",
+    "squad_captain": "Choose a captain from your five.",
+    "no_squad": "Build your five first, then join.",
+    "fantasy_no_access": "You do not have access to Fantasy Arena right now.",
+    "other": "That did not work. Try again.",
+    "not_captain": "Only the league's captain can do that.",
+    "league_not_found": "That league is not in the Arena.",
+    "arena_paused": "New rounds are paused for now. Your squad is safe.",
+    "report_closed": "You can report a finished round you played in, once, for seven days.",
+    "report_length": "Please write between 5 and 500 characters."
+  },
+  "problem": {
+    "size": "Pick five players: one keeper and four outfield.",
+    "keeper": "You need one keeper.",
+    "club": "No more than two players from one club.",
+    "budget": "You are over budget. Swap somebody out.",
+    "captain": "Tap a player to make them captain."
+  },
+  "cannot": {
+    "size": "Your outfield is full",
+    "keeper": "You have a keeper",
+    "club": "Two from this club already",
+    "budget": "Not enough budget"
+  },
+  "home": {
+    "start": "Build your five",
+    "startBody": "One keeper, four outfield. Your five plays every round until you change it.",
+    "five": "{{name}}'s five",
+    "build": "Build your five",
+    "change": "Change my five",
+    "captainLine": "{{player}} is captain and counts double.",
+    "seasonPoints": "season points",
+    "next": "Round {{number}} is next",
+    "locks": "Your five locks {{when}}. Change it as often as you like until then.",
+    "locksNoSquad": "Kick-off is {{when}}. Save your five before then to play.",
+    "rank": "You are {{rank}} of {{count}} this season",
+    "seeTable": "See the season table",
+    "watch": "Watch",
+    "recent": "Your last rounds",
+    "placed": "{{rank}} of {{count}}"
+  },
+  "builder": {
+    "title": "My five",
+    "for": "Round {{number}} locks {{when}}",
+    "left": "budget left",
+    "outfield": "Outfield",
+    "addKeeper": "Add a keeper",
+    "addOutfield": "Add an outfield player",
+    "makeCaptain": "Make {{player}} captain",
+    "remove": "Remove {{player}}",
+    "add": "Add {{player}}",
+    "captainIs": "{{player}} is captain. Counts double.",
+    "tapCaptain": "Tap a player to change.",
+    "needCaptain": "Tap a player to make them captain.",
+    "tapPlus": "Tap a plus to start, or let us surprise you.",
+    "save": "Save my five",
+    "saving": "Saving",
+    "isSaved": "Saved",
+    "saved": "Your five is saved.",
+    "surprise": "Surprise me",
+    "leave": "You have not saved your five. Leave anyway?",
+    "pick": "Pick your players",
+    "pickKeeper": "One keeper to go",
+    "positions": "Position",
+    "club": "Club",
+    "allClubs": "All clubs",
+    "average": "averages {{points}}"
+  },
+  "round": {
+    "name": {
+      "league": "Round {{number}}",
+      "sprint": "Arena Sprint {{number}}",
+      "cup": "Kasi Knockout Cup {{number}}"
+    },
+    "live": "Live, {{minute}}'",
+    "versus": "v",
+    "starts": "Kicks off {{when}}",
+    "final": "Final",
+    "yourPoints": "points",
+    "pointsSoFar": "points so far",
+    "lockedUntil": "Squads are hidden until kick-off",
+    "lockedUntilBody": "When it starts you see every five, the scores and your points as they land.",
+    "entries_one": "{{count}} member is in",
+    "entries_other": "{{count}} members are in",
+    "yourFive": "Your five",
+    "notIn": "You did not play this round. You can still watch.",
+    "provisional": "Points can change until the final whistle.",
+    "table": "Who is winning",
+    "houseFive": "{{name}} five",
+    "house": "Arena squad",
+    "you": "You",
+    "feed": "What happened",
+    "onlyMine": "My players",
+    "quiet": "Nothing yet. Give it a minute."
+  },
+  "event": {
+    "goal": "Goal by {{player}}",
+    "assist": "{{player}} sets it up",
+    "own_goal": "Own goal by {{player}}",
+    "saves": "Three saves by {{player}}",
+    "yellow": "Yellow card for {{player}}",
+    "red": "Red card for {{player}}",
+    "off": "{{player}} comes off",
+    "clean_sheet": "{{player}} keeps a clean sheet"
+  },
+  "sprint": {
+    "title": "The Arena Sprints",
+    "body": "One quick round, over in five minutes. It uses your five.",
+    "next": "Next one {{when}}",
+    "entries_one": "{{count}} squad in",
+    "entries_other": "{{count}} squads in",
+    "join": "Join the sprint",
+    "joined": "You are in. Your five plays when it kicks off.",
+    "in": "You are in. See the sprint",
+    "quick": "Admin: start a test sprint in 2 minutes",
+    "quickDone": "A sprint kicks off in two minutes. Join it now."
+  },
+  "table": {
+    "title": "Season {{number}}",
+    "progress": "{{played}} of {{rounds}} rounds played",
+    "rank": "Place",
+    "squad": "Squad",
+    "played": "Played",
+    "best": "Best",
+    "points": "Points",
+    "emptyTitle": "No rounds played yet",
+    "emptyBody": "The table fills up after the first round. Save your five to be in it.",
+    "note": "Only full rounds count here. Sprints and the cup do not."
+  },
+  "how": {
+    "title": "How to play",
+    "points": "How you score",
+    "fairTitle": "Is it fair?",
+    "fair": "Every match is played by the Arena's match engine. Better players score more often, but anything can happen. A match comes from a secret number fixed when the round is made, so your squad, and everyone else's, makes no difference to the result.",
+    "arenaPoints": "You score Arena Points. They are only for the Arena tables. They are not PuntPoints and have no cash value.",
+    "steps": {
+      "squad": {
+        "title": "Build your five",
+        "body": "One keeper and four outfield players within a budget of {{budget}}. No more than {{club}} from one club."
+      },
+      "captain": {
+        "title": "Set your captain",
+        "body": "Your captain's points count double, good or bad."
+      },
+      "lock": {
+        "title": "Beat the lock",
+        "body": "There is a round every day at 19:00. Change your five as often as you like until then. After that it plays every round until you change it."
+      },
+      "watch": {
+        "title": "Watch it play out",
+        "body": "All six clubs play. A match takes 15 minutes and points land as things happen."
+      },
+      "table": {
+        "title": "Climb the table",
+        "body": "A season is ten rounds. Your points from every round add up."
+      },
+      "sprint": {
+        "title": "Can't wait? Sprint",
+        "body": "Every hour from 07:00 to 22:00 there is a quick round you can join. Arena squads, run by the game, fill the places."
+      },
+      "cup": {
+        "title": "Win the cup",
+        "body": "The Kasi Knockout Cup starts at 20:00. Eight squads, and one five for all three rounds."
+      },
+      "league": {
+        "title": "Beat your mates",
+        "body": "Switch Fantasy Arena on for your private Mini-League. You meet one league mate every round."
+      }
+    },
+    "score": {
+      "goal": "Goal",
+      "clean_sheet": "Clean sheet",
+      "start": "Starts the match",
+      "sixty": "Plays 60 minutes",
+      "assist": "Assist",
+      "saves": "Every three saves",
+      "yellow": "Yellow card",
+      "red": "Red card",
+      "own_goal": "Own goal",
+      "captain": "Captain",
+      "cleanNote": "A clean sheet needs 60 minutes or more on the pitch."
+    }
+  },
+  "cup": {
+    "title": "Kasi Knockout Cup {{number}}",
+    "body": "Win or go home. Eight squads, three rounds, one night.",
+    "starts": "Kicks off {{when}}",
+    "entries_one": "{{count}} squad in",
+    "entries_other": "{{count}} squads in",
+    "join": "Enter the cup",
+    "joined": "You are in the cup. Your five plays when it kicks off.",
+    "in": "You are in. See the cup",
+    "quick": "Admin: start a test cup in 2 minutes",
+    "quickDone": "A cup kicks off in two minutes. Enter it now.",
+    "playing": "The Kasi Knockout Cup is on",
+    "rules": "Your five plays the whole cup. No changes once it starts. Level on points? The cheaper five goes through.",
+    "status": {
+      "open": "Kicks off {{when}}",
+      "playing": "The next round is coming up",
+      "final": "Finished"
+    },
+    "youWon": "You won the cup!",
+    "won": "{{name}} wins the cup",
+    "places": "{{count}} of 8 places taken",
+    "fill": "Arena squads, run by the game, fill any places left. The draw is made at kick-off.",
+    "offTitle": "This cup did not go ahead",
+    "offBody": "Nobody was in it at kick-off. Enter the next one.",
+    "emptyTitle": "Eight squads, one cup",
+    "emptyBody": "The next Kasi Knockout Cup kicks off {{when}}. Three rounds, ten minutes apart.",
+    "stage": {
+      "1": "Quarter-finals",
+      "2": "Semi-finals",
+      "3": "Final"
+    },
+    "matches": "See the matches",
+    "waiting": "Waiting for winners",
+    "through": "Through",
+    "winner": "Champion",
+    "nextOne": "The next cup kicks off {{when}}."
+  },
+  "leagues": {
+    "title": "Mini-Leagues",
+    "lead": "Take on your own Mini-League. Every round you meet one league mate head to head.",
+    "emptyTitle": "No private Mini-League yet",
+    "emptyBody": "Start one and invite your people, then switch Fantasy Arena on here.",
+    "start": "Go to Mini-Leagues",
+    "ready": "{{ready}} of {{members}} members have a five ready",
+    "open": "Open",
+    "on": "Switch Fantasy Arena on",
+    "off": "Switch off",
+    "onDone": "Fantasy Arena is on for {{name}}.",
+    "offDone": "Fantasy Arena is off for {{name}}. Its results are kept.",
+    "offConfirm": "Switch Fantasy Arena off for {{name}}? Results so far are kept.",
+    "askCaptain": "Your captain can switch Fantasy Arena on.",
+    "back": "See my leagues",
+    "missingTitle": "This league is not in the Arena",
+    "missingBody": "You need to be a member, and the captain needs to switch Fantasy Arena on.",
+    "firstTitle": "Your first matchup is coming",
+    "firstBody": "At kick-off {{when}} we pair everyone in the league who has a five saved.",
+    "h2h": "Round {{number}}, head to head",
+    "rest": "has no opponent this round",
+    "seeRound": "See the whole round",
+    "tableEmpty": "The table starts after the first round.",
+    "w": "W",
+    "d": "D",
+    "l": "L",
+    "wLong": "Won",
+    "dLong": "Drawn",
+    "lLong": "Lost",
+    "scored": "Scored",
+    "score": "Pts",
+    "rules": "A win is 3, a draw is 1. Level? The squad that scored more is higher. Only your league sees this."
+  },
+  "badges": {
+    "title": "My badges",
+    "lead": "Little trophies for big moments.",
+    "count": "earned",
+    "earned": "Earned {{date}}",
+    "notYet": "Not yet",
+    "later": "Coming with rugby and basketball",
+    "progress": "{{now}} of {{target}}",
+    "note": "Badges live in the Arena. They have no value outside it and are never earned from a private league.",
+    "name": {
+      "debut": "Debut",
+      "squad_goals": "Squad Goals",
+      "centurion": "Centurion",
+      "ton_up": "Ton-Up",
+      "half_century": "Half Century",
+      "grand_master": "Grand Master",
+      "streak_master": "Streak Master",
+      "tactician": "Tactician",
+      "captains_call": "Captain's Call",
+      "survivor": "Survivor",
+      "arena_legend": "Arena Legend",
+      "triple_threat": "Triple Threat"
+    },
+    "how": {
+      "debut": "Play your first round.",
+      "squad_goals": "All five players score 2 or more in one round.",
+      "centurion": "Score 100 points in daily rounds.",
+      "ton_up": "Score 100 points in one week of daily rounds.",
+      "half_century": "Score 500 points in daily rounds.",
+      "grand_master": "Score 1,000 points in daily rounds.",
+      "streak_master": "Beat the average squad three rounds in a row.",
+      "tactician": "Finish in the top 10% of a round with ten or more members.",
+      "captains_call": "Your captain brings in 20 points or more.",
+      "survivor": "Reach the final of the Kasi Knockout Cup.",
+      "arena_legend": "Finish a season top of the table, with four or more members in it.",
+      "triple_threat": "Play all three sports."
+    }
+  },
+  "paused": {
+    "title": "New rounds are paused",
+    "body": "Matches already under way will finish. Your squad is safe and your next round gets a new time when we start again, so times shown here may move."
+  },
+  "corrections": {
+    "title": "This result was corrected",
+    "body": "We changed something after the matches ended. Everyone's points and places were worked out again.",
+    "added": "Added: {{what}}",
+    "removed": "Taken out: {{what}}"
+  },
+  "report": {
+    "open": "Something wrong with this result?",
+    "title": "What looks wrong?",
+    "body": "Tell us in a sentence or two. We check it and answer here. You can send one report for each round, up to seven days after it ends.",
+    "send": "Send report",
+    "sent": "Sent. We'll answer on this page.",
+    "yours": "Your report",
+    "status": {
+      "open": "We're checking your report",
+      "corrected": "You were right: it's corrected",
+      "stands": "Checked: the result stands"
+    }
+  }
+}

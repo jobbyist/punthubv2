@@ -24,8 +24,10 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 19 Desember 2026 (weergawe
-            2026-12-19-giveaway-vouchers). Konsep wat op hersiening deur 'n prokureur wag.
+            <strong>Laas bygewerk:</strong> 25 Desember 2026 (weergawes
+            2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140, 2026-12-24-puntr-odds en
+            2026-12-24-fantasy-arena). Bepalings buite hierdie markdatabekendmaking wag nog op
+            hersiening deur 'n prokureur.
           </p>
 
           <Separator className="my-6" />
@@ -118,10 +120,10 @@ export function TermsAf() {
                 Desember 2026, sonder ekstra koste), sonder outomatiese hernuwing. Bespreking is
                 gratis op Puntr. Ons e-pos 'n veilige PayFast-betaalskakel; betaling moet binne 48
                 uur voltooi word, anders verval die bespreking en word die plek vrygestel. Die
-                jaarpas word eers bevestig nadat betaling ontvang is. Soos maandelikse Puntr Pro
-                sluit die jaarpas KI-aksies in tot 'n billike-gebruik-limiet van 40 per maand en 15
-                per dag; ná die limiet gebruik 'n KI-aksie betaal-soos-jy-gaan-krediete.
-                KI-strokielesings het hul eie daaglikse limiet (sien Wedstrokies). Alle ander
+                jaarpas word eers bevestig nadat betaling ontvang is. 'n Jaarpas wat vanaf 25
+                Desember 2026 bespreek word, sluit 50 krediete per maand vir PUNT AI-funksies in;
+                daarna gebruik elke gebruik betaal-soos-jy-gaan-krediete. Passe wat voor daardie
+                datum geskep is, behou die hoër PUNT AI-limiete waarmee dit verkoop is. Alle ander
                 Pro-funksies is nie beperk nie [attorney review]. Terugbetalings word op die
                 Terugbetalings-bladsy gedek. Suksesvolle verwysings kan 10–30% herhalende kommissie
                 op kwalifiserende Puntr Pro-intekeninkomste verdien ingevolge die afsonderlike
@@ -133,16 +135,16 @@ export function TermsAf() {
                 Vanaf 4 Desember 2026 kan krediete gebruik word sodra PayFast die betaling bevestig:
                 3 krediete vir 'n suksesvolle KI-strokielesing, of 2 krediete om een tipster se
                 gevorderde ontledings tot middernag (Suid-Afrikaanse tyd) oop te maak. Puntr Pro
-                word gehef vanaf die dag wat jy inteken en sluit 10 KI-strokielesings in 24 uur,
-                gevorderde tipster-ontledings, advertensievrye blaai, 'n Pro-kenteken op jou
-                openbare profiel en Tipster Support-ekstras in. Ontledings beskryf slegs vorige
-                keuses. Krediete en Pro word net verkoop aan bevestigde 18+-rekeninge sonder 'n
-                aktiewe verbod, opskorting of breek [attorney review]. Stigterslede ontvang 30
-                betaal-soos-jy-gaan-krediete op die 1ste van elke maand om 00:00 SAST, vanaf 1
-                Desember 2026. Toegekende krediete is nie aankope nie, het geen kontantwaarde nie,
-                kan nie na ander lede gestuur word nie en kan op dieselfde kenmerke as gekoopte
-                krediete gebruik word [attorney review: vervaldatum en einddatum van die maandelikse
-                toekenning is nie vasgestel nie].
+                word gehef vanaf die dag wat jy inteken en sluit 150 krediete per maand vir PUNT
+                AI-funksies (sien afdeling 10), gevorderde tipster-ontledings, advertensievrye
+                blaai, 'n Pro-kenteken op jou openbare profiel en Tipster Support-ekstras in.
+                Ontledings beskryf slegs vorige keuses. Krediete en Pro word net verkoop aan
+                bevestigde 18+-rekeninge sonder 'n aktiewe verbod, opskorting of breek [attorney
+                review]. Stigterslede ontvang 30 betaal-soos-jy-gaan-krediete op die 1ste van elke
+                maand om 00:00 SAST, vanaf 1 Desember 2026. Toegekende krediete is nie aankope nie,
+                het geen kontantwaarde nie, kan nie na ander lede gestuur word nie en kan op
+                dieselfde kenmerke as gekoopte krediete gebruik word [attorney review: vervaldatum
+                en einddatum van die maandelikse toekenning is nie vasgestel nie].
               </li>
               <li>
                 'n R500 OTT-bewystrekking (drie wenners) wat om 23:59 SAST op 14 Desember 2026
@@ -161,17 +163,36 @@ export function TermsAf() {
               plaas, is jy onderhewig aan daardie platform se bepalings en voorwaardes.
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              <strong>Pryse op voorspellings:</strong> Die pryse op 'n voorspelling is die pryse wat
-              jy invoer: dit bly presies so op jou openbare rekord. Voor afskop kan Puntr vir
-              sommige markte 'n markverwysingsprys wys, outomaties ingesamel van openbare bladsye
-              van gelisensieerde Suid-Afrikaanse boekmakers. Dit is slegs 'n aanduiding, kan
-              verouderd wees, is nie 'n aanbod van Puntr of enige boekmaker nie, en word nooit
-              ingesamel of gewys sodra 'n wedstryd begin het nie. As die pryse wat jy invoer meer as
-              25% bo die markverwysing is wanneer jy plaas, word die voorspelling met jou pryse
-              gestoor en as &quot;pryse ongeverifieer&quot; gemerk, en die eenhede en kwalifikasie
-              vir die ranglys (die minimum van 1.50) gebruik die laagste van die twee pryse. Punte
-              vir korrekte voorspellings hang nie van pryse af nie. Puntr kan die merk hersien en
-              regstel as die verwysing verkeerd was [attorney review].
+              <strong>Pryse op voorspellings:</strong> Puntr bepaal die prys van elke
+              sokkervoorspelling, en jy kan nie jou eie prys intik nie. Die pryse kom van openbare
+              Polymarket-pryse waar 'n wedstryd genoeg aktiwiteit daar het, en andersins van Puntr
+              se eie model, wat vorige uitslae gebruik. Betway Premiership-wedstryde gebruik altyd
+              Puntr se eie model. Die prys staan vas wanneer jy die voorspelling sluit. As jy 'n
+              foto van jou boekmakerstrokie oplaai en Puntr die pryse daarop lees, word daardie
+              pryse gebruik, tensy hulle meer as 15% bo Puntr se prys is; dan word Puntr se prys
+              gebruik. As 'n mark nog geen prys het nie, kan jy nie daardie voorspelling maak nie.
+              Die pryse is net om jou rekord by te hou. Dit is 'n skatting, kan van 'n boekmaker s'n
+              verskil, en is nie 'n aanbod van Puntr, Polymarket of enige boekmaker nie.
+              Voorspellings van voor hierdie verandering behou die pryse wat die lid ingevoer het,
+              en sommige is as &quot;pryse ongeverifieer&quot; gemerk. Moenie 'n strokie oplaai wat
+              verander is nie: ons kan die voorspelling van ranglyste verwyder en ingevolge afdeling
+              11 optree [attorney review].
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              <strong>Fantasy Arena (vroeë toegang vanaf 24 Desember 2026):</strong> &apos;n gratis
+              speletjie met uitgedinkte klubs en spelers, vir eers oop vir Stigterslede,
+              handelsmerkambassadeurs, Puntr Pro-lede en mense wat ons nooi. Vroeë toegang kan
+              eindig of verander en is nie deel van wat Puntr Pro verkoop nie. Daar is geen
+              toegangsgeld, inset, kontant of prys nie, en niks waarvoor jy op Puntr betaal, gee
+              &apos;n voordeel nie. Wedstryde word deur Puntr se eie sagteware gesimuleer en is nie
+              werklike gebeure nie. Die begroting is &apos;n spelgetal, nie geld nie. Arena Points
+              rangskik net spanne binne Fantasy Arena: dit is nie PuntPoints nie, het geen
+              kontantwaarde nie en kan nie omgeruil word nie. Plekke kan gevul word deur spanne wat
+              die speletjie self bestuur, altyd gemerk as &quot;Arena-span&quot;. Terwyl ons dit
+              toets, kan ons die reëls verander, dit staak, uitslae regstel of terugstel, of dit
+              sluit. Wanneer ons &apos;n uitslag regstel, sien spelers wat verander het en hoekom.
+              Jy kan &apos;n klaar ronde waarin jy gespeel het, vir sewe dae rapporteer [attorney
+              review].
             </p>
           </section>
 
@@ -323,7 +344,12 @@ export function TermsAf() {
               handelaar se eie bepalings gebruik, het geen kontantwaarde van Puntr nie en kan nie
               vir kontant omgeruil word nie. Handelaars wat hier genoem word, borg of onderskryf nie
               die weggee nie. Ons kan inskrywings deur vals, dubbele of gedeelde rekeninge uitsluit,
-              en ons publiseer &apos;n wenner se gebruikersnaam net met hul toestemming. [attorney
+              en ons publiseer &apos;n wenner se gebruikersnaam net met hul toestemming.
+              Handelsmerkambassadeurs is onafhanklike kontrakteurs, nie Puntr-werknemers nie, en kan
+              dus volgens dieselfde reëls as enige lid deelneem. [attorney review] Mede-kaptein
+              (vanaf 23 Desember 2026): Puntr kan &apos;n handelsmerkambassadeur die titel van
+              mede-kaptein in &apos;n openbare liga gee. Dit is net &apos;n titel: dit gee geen
+              ekstra punte, weggee-inskrywings of beheer oor die liga of sy lede nie. [attorney
               review]
             </p>
             <p className={P}>
@@ -380,20 +406,21 @@ export function TermsAf() {
               kontroleer nie dat 'n weddenskap geplaas is nie, neem nie weddenskappe nie en koppel
               nie strokies aan boekmakers nie. Jy kan tot 20 strokies per dag publiseer. Ons kan
               strokies verwyder wat hierdie Bepalings oortree. Die lees van 'n geplakte of
-              gefotografeerde strokie is beperk tot 3 omskakelings per minuut en 20 in 24 uur. Vanaf
-              4 Desember 2026 benodig geplakte en gefotografeerde strokies Puntr Pro (tot 10
-              KI-ondersteunde lesings in 24 uur ingesluit, wat nie teen ander Pro-limiete tel nie)
-              of betaal-soos-jy-gaan-krediete (3 krediete vir elke suksesvolle KI-ondersteunde
-              lesing; geen krediete wanneer ons eie leser voldoende is of die lesing misluk nie). Om
-              'n strokie in te tik bly gratis. [attorney review]
+              gefotografeerde strokie is beperk tot 3 omskakelings per minuut en 20 in 24 uur.
+              Geplakte en gefotografeerde strokies gebruik 3 krediete vir elke suksesvolle
+              KI-ondersteunde lesing, eers uit die maandelikse krediete in Puntr Pro en dan uit
+              betaal-soos-jy-gaan-krediete; geen krediete wanneer ons eie leser voldoende is of die
+              lesing misluk nie. Om 'n strokie in te tik bly gratis. Die pryse op elke been word
+              bepaal soos onder &quot;Pryse op voorspellings&quot; in afdeling 4 beskryf. [attorney
+              review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Wedstrokie-bouer (vanaf 14 Desember 2026): kies tot 10 sokkerwedstryde en PUNT AI
               skryf &apos;n lesing van die strokie en elke keuse uit openbare bronne. Dit kan
               verkeerd wees, is nie weddenskapadvies of &apos;n voorspelling dat &apos;n keuse sal
               slaag nie, en Puntr plaas nooit weddenskappe nie. &apos;n Ontleding gebruik 4
-              Betaal-Soos-Jy-Gaan-krediete (tot 10 ontledings in 24 uur) of jou Puntr Pro-toelae (2
-              in 24 uur en 30 in 30 dae). Niks word gebruik as &apos;n ontleding misluk nie.
+              krediete, eers uit die maandelikse krediete in Puntr Pro en dan uit
+              betaal-soos-jy-gaan-krediete. Niks word gebruik as &apos;n ontleding misluk nie.
               Dieselfde strokie binne 30 minute wys jou vroeëre ontleding gratis. Almal is beperk
               tot 2 pogings per minuut en 20 in 24 uur. Dit is toe tydens &apos;n blaaskans of
               selfuitsluiting. [attorney review]
@@ -481,8 +508,9 @@ export function TermsAf() {
               met die afskop gesluit en kan nie gewysig of geskrap word nie. Dit word met jou
               gebruikersnaam gepubliseer en aan die vorige een geketting sodat 'n verandering
               opgespoor kan word; enigiemand kan dit op die verifieer-bladsy nagaan. Uitslae word
-              outomaties uit sportdata ingevul. Gestaakte en gekanselleerde wedstryde, en
-              uitgestelde wedstryde wat nie binne 72 uur oorgespeel word nie, is nietig. As 'n
+              outomaties uit sportdata ingevul. As 'n wedstryd uitgestel, gekanselleer of gestaak
+              word, is voorspellings daarop nietig sodra dit bevestig is, selfs al word die wedstryd
+              later gespeel. 'n Nietige voorspelling tel nie vir of teen jou rekord nie. As 'n
               uitslag verkeerd is, stel ons dit reg deur 'n nuwe inskrywing met 'n rede by te voeg;
               vorige inskrywings bly op die rekord.
             </p>
@@ -528,39 +556,47 @@ export function TermsAf() {
             <p className="mt-3 leading-relaxed text-muted-foreground">
               PUNT AI, ons sokkerassistent, kan enige tyd afgeskakel word. Om dit te gebruik, moet
               jy aanvaar dat jou vrae en sy antwoorde gestoor en gebruik word om Puntr se dienste,
-              insluitend PUNT AI en PFIE, te verbeter (sien die Privaatheidsbeleid). Dit is by Puntr
-              Pro ingesluit binne billikegebruik-limiete (tans 40 vrae per dag en 600 per maand).
-              Sonder Pro kos elke antwoord 2 krediete, wat jy eers bevestig, en jy betaal net
-              wanneer 'n antwoord gelewer word. Daar is geen gratis antwoorde nie. Antwoorde word
+              insluitend PUNT AI en PFIE, te verbeter (sien die Privaatheidsbeleid). Elke antwoord
+              gebruik 2 krediete, wat net geneem word wanneer 'n antwoord gelewer word. Puntr Pro
+              sluit 150 krediete per maand in en die Jaarpas 50, vir elke PUNT AI-funksie:
+              antwoorde, wedstrydverslae, vorige ontmoetings, PuntPicks-konsepte, strokiefoto's en
+              strokieontleding. Maandelikse krediete word eerste gebruik, word op jou plandatum
+              hernu en dra nie oor nie. Wanneer dit op is, of sonder Pro, word
+              betaal-soos-jy-gaan-krediete gebruik en word die prys gewys sodat jy dit eers kan
+              bevestig. Tot 100 PUNT AI-versoeke per dag word toegelaat, om outomatiese gebruik te
+              keer. Vanaf 24 Desember 2026 kry bevestigde 18+-lede eenmalig 6 krediete (3 antwoorde)
+              ná hul eerste keuse; dit het geen kontantwaarde nie. [attorney review] Antwoorde word
               deur KI geskep, kan verkeerd of verouderd wees, en is nie wedwenke, inset- of
               finansiële advies nie. PUNT AI is tydens 'n breek of selfuitsluiting gesluit. &apos;n
               Wedstrydverslag is &apos;n nagevorste KI-opsomming van een komende sokkerwedstryd. Dit
-              kos 2 krediete om te ontsluit, of is by Puntr Pro ingesluit en tel teen billike
-              gebruik (daarna kos dit 2 krediete). Jy betaal net wanneer daar &apos;n verslag is, en
-              dit bly vir jou ontsluit. Een verslag word gedeel, kan voor aftrap verfris word en wys
-              wanneer dit nagevors is. [attorney review] Vanaf 19 Desember 2026 is die verslag vir
-              elke Betway Premiership-wedstryd &apos;n gratis PUNT AI-voorskou: enigiemand kan dit
-              op die wedstrydbladsy lees, dit kos geen krediete nie en tel nie teen Pro se billike
-              gebruik nie. Puntr skryf dit voor die afskop slegs uit die spanne, kompetisie en
-              datum. [attorney review] In &apos;n wedstryd se Diep ontleding sien aangemelde lede
-              ook &apos;n Vertrouetelling, &apos;n Algoritmiese lesing en &apos;n kort
-              modelontleding vir komende sokkerwedstryde. Puntr bereken dit uit aangetekende uitslae
-              met &apos;n vaste metode, nie KI nie. Die telling wys hoe sterk die uitslae in een
-              rigting wys, nie die kans om reg te wees nie. Dit is nie weddenskapwenke of advies
-              nie. [attorney review] [attorney review] PuntPicks is &apos;n PUNT AI-kenmerk wat
-              &apos;n sokkerkeuse opstel vir wedstryde wat jy kies (of Vandag se top 5, of lukrake
-              komende wedstryde) uit aangetekende uitslae en, vir Diep-konsepte, aangehaalde
-              navorsing. Die prys per wedstryd word gewys voordat jy dit laat loop, en jy betaal net
-              wanneer jou konsepte afgelewer is, nooit vir &apos;n mislukte lopie nie. Vir Puntr
-              Pro-lede tel elke wedstryd wat opgestel word teen die billike-gebruik-limiet vir
-              KI-aksies (40 per maand en 15 per dag); daarna word krediete gebruik. &apos;n Konsep
-              is nie &apos;n keuse nie: niks word geplaas tensy jy dit hersien, jou eie kanse invoer
-              en dit sluit nie, en &apos;n gesluite keuse volg dieselfde reëls, afskopafsnypunt en
-              permanente keuselogboek as enige ander keuse. Gesluite keuses dra &apos;n klein
-              &quot;PuntPicks&quot;-etiket, tel op die ranglyste soos ander keuses, en is nie
-              wedwenke of advies nie. Puntr plaas nooit weddenskappe nie. PuntPicks is tydens
-              &apos;n breek of selfuitsluiting gesluit en is vir lede wat bevestig het hulle is 18
-              of ouer. [attorney review]
+              gebruik 2 krediete om te ontsluit. Jy betaal net wanneer daar &apos;n verslag is, en
+              dit bly vir jou ontsluit. Waar Puntr geen ontmoeting tussen twee spanne aangeteken het
+              nie, kan PUNT AI tot hul laaste vyf vorige ontmoetings vir 2 krediete opsoek. &apos;n
+              Telling word net gewys wanneer twee verskillende publikasies dit saam met die datum
+              druk; as niks bevestig word nie, word niks gehef nie. Vorige ontmoetings is slegs
+              inligting: dit word nooit gebruik om &apos;n keuse af te handel nie, en kan onvolledig
+              wees. Een verslag word gedeel, kan voor aftrap verfris word en wys wanneer dit
+              nagevors is. [attorney review] Vanaf 19 Desember 2026 is die verslag vir elke Betway
+              Premiership-wedstryd &apos;n gratis PUNT AI-voorskou: enigiemand kan dit op die
+              wedstrydbladsy lees, dit kos geen krediete nie. Puntr skryf dit voor die afskop slegs
+              uit die spanne, kompetisie en datum. [attorney review] In &apos;n wedstryd se Diep
+              ontleding sien aangemelde lede ook &apos;n Vertrouetelling, &apos;n Algoritmiese
+              lesing en &apos;n kort modelontleding vir komende sokkerwedstryde. Puntr bereken dit
+              uit aangetekende uitslae met &apos;n vaste metode, nie KI nie. Die telling wys hoe
+              sterk die uitslae in een rigting wys, nie die kans om reg te wees nie. Dit is nie
+              weddenskapwenke of advies nie. [attorney review] [attorney review] PuntPicks is
+              &apos;n PUNT AI-kenmerk wat &apos;n sokkerkeuse opstel vir wedstryde wat jy kies (of
+              Vandag se top 5, of lukrake komende wedstryde) uit aangetekende uitslae en, vir
+              Diep-konsepte, aangehaalde navorsing. Die prys per wedstryd word gewys voordat jy dit
+              laat loop, en jy betaal net wanneer jou konsepte afgelewer is, nooit vir &apos;n
+              mislukte lopie nie. Vir Puntr Pro-lede word maandelikse krediete eerste gebruik.
+              &apos;n Konsep is nie &apos;n keuse nie: niks word geplaas tensy jy dit hersien, en
+              dit teen die prys wat gewys word, sluit nie, en &apos;n gesluite keuse volg dieselfde
+              reëls, afskopafsnypunt en permanente keuselogboek as enige ander keuse. Gesluite
+              keuses dra &apos;n klein &quot;PuntPicks&quot;-etiket, tel op die ranglyste soos ander
+              keuses, en is nie wedwenke of advies nie. Puntr plaas nooit weddenskappe nie.
+              PuntPicks is tydens &apos;n breek of selfuitsluiting gesluit en is vir lede wat
+              bevestig het hulle is 18 of ouer. [attorney review]
             </p>
           </section>
 
@@ -667,6 +703,16 @@ export function TermsAf() {
               Puntr waarborg nie dat die Diens ononderbroke, foutloos of veilig sal wees nie. Ons
               waarborg nie die akkuraatheid, volledigheid of betroubaarheid van voorspellings, pryse
               of ander inligting wat verskaf word nie.
+            </p>
+            <p className={PL}>
+              <strong>Derdeparty-voorspellingsmarkdata:</strong> Puntr kan publiek toeganklike,
+              leesalleen-markpryse en verwante waarskynlikheidsaanwysers wat deur Polymarket verskaf
+              word, vir inligtingsvergelyking wys. Dit is voorspellingsmarkpryse, nie
+              boekmakerkwotasies, aanbiedinge om 'n weddenskap te plaas of aanbevelings nie. Pryse,
+              likiditeit en beskikbaarheid kan verander of onvolledig wees. Puntr voer nie
+              transaksies uit nie, plaas nie bestellings nie, hou nie beursies nie en fasiliteer nie
+              Polymarket-transaksies nie. Polymarket is 'n onafhanklike derdepartybron en borg of
+              onderskryf nie Puntr nie.
             </p>
           </section>
 

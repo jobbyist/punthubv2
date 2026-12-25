@@ -325,7 +325,7 @@ export const VOL_1: NpiIssue = {
           items: [
             "Open the [Matchday Hub](/discover) and choose a match. Before you look at any prices, decide your own chance for each result.",
             "Make your pick. It locks at kick-off and is graded on the real result, so your record is honest.",
-            "Paste or type a bookmaker slip into the [Betting Slip Converter](/slips) to track it as Puntr picks and see what each price implies.",
+            "Paste or type a bookmaker slip into the [Betslip Converter](/slips) to track it as Puntr picks and see what each price implies.",
             "Start a free [Mini-League](/leagues) with your mates and see who reads the game best over the festive fixtures.",
           ],
         },

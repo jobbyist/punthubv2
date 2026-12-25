@@ -13,6 +13,7 @@ legal pages in the same PR. The owner and counsel approve afterwards, so each ch
 | Betting slips (upload, OCR, AI reading, slip images) | §6 Betting slips | Data table "Betting slips", §6 processors (Gemini fallback) | | `docs/BETTING_SLIPS.md` |
 | Live scores (display-only scores for matches in play; ESPN primary, API-Sports secondary and off) | None (on-screen "live, unofficial" disclaimer only) | None (no personal data; feed requests carry a league and a date) | None | `docs/legal-changelog.md` (13 Dec 2026) `[attorney review]` |
 | Public fixture page (/match/:id for signed-out visitors: fixture details and aggregate human Match result percentages from 5 picks) | None | None (aggregate counts only, no usernames; nothing collected from visitors) | None | `docs/legal-changelog.md` (18 Dec 2026, Job 7) `[attorney review]` |
+| PUNTR MODEL / PFIE match intelligence | None | PFIE learning row (public 1X2 picks aggregated only after current-version explicit consent; no identifiers or private picks in model snapshots); PUNT AI shared write-ups/PuntPicks research are source-cited and not chat content | None | `docs/legal-changelog.md` (20 Dec 2026); consent notice version `2026-12-20-pfie-match-model` `[attorney review]` |
 | Mini-League share cards (invite and weekly standings image, drawn on-device, shared through the phone's share sheet) | None | None (no upload; usernames of the top 3 appear on the image the member chooses to share) | None | `docs/legal-changelog.md` (15 Dec 2026, addendum 3) `[attorney review]` |
 | Optional live goal and full-time alerts (opt-in push, off by default, 6 a day) | None | `/privacy` (Live goal and full-time alerts row) | None | `docs/legal-changelog.md` (13 Dec 2026) `[attorney review]` |
 | PuntPicks (PUNT AI drafts picks; runs, drafts, assisted tag; Parallel research for Deep) | PUNT AI clause (PuntPicks paragraph) | PUNT AI data section (runs, drafts, shared research) | None (no new cookie or tracker) | `/refunds` (credits on delivery); `docs/PARALLEL_ARCHITECTURE.md` (parallel-picks family) |
@@ -37,7 +38,7 @@ legal pages in the same PR. The owner and counsel approve afterwards, so each ch
 ## Browser storage in use (keep `/cookies` in step)
 
 - Cookies: `puntr_consent` (180 days), `puntr_lang` (1 year).
-- localStorage: Supabase session (`sb-…-auth-token`), `puntr:ref`, `puntr:security-prompt` (3-day snooze).
+- localStorage: Supabase session (`sb-…-auth-token`), `puntr:ref`, `puntr:pending-picks` (24 hours or kick-off), `puntr:security-prompt` (3-day snooze).
 - sessionStorage: `puntr:claim:<user id>`.
 - Optional, behind consent: analytics events and affiliate click tracking.
 

@@ -226,7 +226,7 @@ export function NotificationPreferences({
             </div>
             <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border p-3 text-sm text-muted-foreground">
               {t("notifications.whatsappSoon")}
-              <span className="bg-primary-soft px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-primary">
+              <span className="rounded-full bg-primary-soft px-2 py-0.5 text-xs font-semibold text-primary">
                 {t("notifications.whatsappPro")}
               </span>
             </div>

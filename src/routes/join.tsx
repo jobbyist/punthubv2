@@ -1,12 +1,17 @@
 import { PageArt } from "@/components/motion/page-art";
 import { createFileRoute, Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { ReferralInviteHero } from "@/components/auth/referral-invite-hero";
+import { getReferralPreview, type ReferralPreview } from "@/lib/referral-preview.functions";
 import { Trans, useTranslation } from "react-i18next";
 
 import { MfaChallenge } from "@/components/mfa-challenge";
 import { attributionPayload } from "@/lib/signup-attribution";
 import { RgNotice } from "@/components/rg-notice";
 import { FestiveStep } from "@/components/onboarding/festive-step";
+import { PickStep } from "@/components/onboarding/pick-step";
+import { PendingTicket } from "@/components/picks/pending-ticket";
+import { pendingPicks, type PickDraft } from "@/lib/quick-picks";
 import { LeagueStep } from "@/components/onboarding/league-step";
 import { FavouritesStep } from "@/components/onboarding/favourites-step";
 import { JoinProgress } from "@/components/onboarding/join-progress";
@@ -33,6 +38,7 @@ import { validatePassword } from "@/lib/password";
 import { claimAmbassadorClick } from "@/lib/ambassadors/capture";
 import { forgetRef, rememberRef, storedRef } from "@/lib/ref-store";
 import { joinLeague } from "@/lib/leagues-data";
+import { isInLeague, loadFestiveCampaign } from "@/lib/festive-campaign";
 import { forgetPendingLeague, pendingLeague } from "@/lib/pool-move";
 import { isAdultOn, validDob } from "@/lib/dob";
 import { safeNext } from "@/lib/email/auth-emails";
@@ -46,8 +52,8 @@ export const Route = createFileRoute("/join")({
   validateSearch: (
     search: Record<string, unknown>,
   ): { ref?: string; next?: string; mode?: "signin" | "create" } => ({
-    ...(typeof search["ref"] === "string" && search["ref"]
-      ? { ref: search["ref"].slice(0, 32) }
+    ...(typeof search["ref"] === "string" && /^[A-Za-z0-9_-]{4,32}$/.test(search["ref"])
+      ? { ref: search["ref"] }
       : {}),
     ...(typeof search["next"] === "string" ? { next: search["next"].slice(0, 200) } : {}),
     ...(search["mode"] === "signin" || search["mode"] === "create" ? { mode: search["mode"] } : {}),
@@ -73,6 +79,7 @@ type Step =
   | "mfa"
   | "onboarding"
   | "league"
+  | "pick"
   | "favourites"
   | "plan"
   | "festive"
@@ -100,11 +107,47 @@ function Join() {
   const [foundingNumber, setFoundingNumber] = useState<number | null>(null);
   // A brand-new member sees the welcome screen with their first moves; a returning member goes straight back.
   const [justJoined, setJustJoined] = useState(false);
-  useEffect(() => rememberRef(ref), [ref]);
+  // Picks tapped before signing up (homepage or Matchday Hub). They wait on this device and are locked in the last step.
+  const [waiting, setWaiting] = useState<PickDraft[]>([]);
+  useEffect(() => setWaiting(pendingPicks()), []);
+  const [cleanRef, setCleanRef] = useState<string | null>(null);
+  const [referralPreview, setReferralPreview] = useState<ReferralPreview | null>(null);
+  const referralViewTracked = useRef(false);
+  useEffect(() => {
+    if (ref) rememberRef(ref);
+    const saved = (ref ?? storedRef())?.trim().slice(0, 32) ?? null;
+    setCleanRef(saved && saved.length >= 4 ? saved : null);
+  }, [ref]);
+  useEffect(() => {
+    if (!cleanRef) {
+      setReferralPreview(null);
+      return;
+    }
+    let active = true;
+    void getReferralPreview({ data: { ref: cleanRef } })
+      .then((preview) => {
+        if (active) setReferralPreview(preview);
+      })
+      .catch(() => {
+        if (active) setReferralPreview({ code: cleanRef, valid: false });
+      });
+    return () => {
+      active = false;
+    };
+  }, [cleanRef]);
+  useEffect(() => {
+    if (!cleanRef || referralViewTracked.current || !referralPreview) return;
+    referralViewTracked.current = true;
+    trackEvent("referral_landing_viewed", {
+      ref: cleanRef,
+      valid: referralPreview.valid,
+      has_username: !!referralPreview.referrerUsername,
+    });
+  }, [cleanRef, referralPreview]);
   // Have the personalised feed ready before the last step is finished.
   const router = useRouter();
   useEffect(() => {
-    if (step === "plan" || step === "league")
+    if (step === "plan" || step === "league" || step === "pick")
       void router.preloadRoute({ to: "/discover" }).catch(() => {});
   }, [step, router]);
 
@@ -124,14 +167,20 @@ function Join() {
         // Favourites are a required step: a new member who left before saving them is brought back to it.
         if (!justJoined && user && (await needsOnboardingFavourites(user.id, user.created_at))) {
           if (!active) return;
-          setStep((s) => (s === "plan" || s === "festive" || s === "league" ? s : "favourites"));
+          // Someone who left before locking the pick they signed up with goes back to that pick.
+          const resume: Step = pendingPicks().length > 0 ? "pick" : "favourites";
+          setStep((s) =>
+            s === "plan" || s === "festive" || s === "league" || s === "pick" ? s : resume,
+          );
           setJustJoined(true);
           return;
         }
         if (!active) return;
         // A member who has just created their profile carries on through the favourites and plan steps.
         setStep((s) =>
-          s === "favourites" || s === "plan" || s === "festive" || s === "league" ? s : "done",
+          s === "favourites" || s === "plan" || s === "festive" || s === "league" || s === "pick"
+            ? s
+            : "done",
         );
         rememberAccount();
         if (!justJoined) void navigate({ to: returnTo as never });
@@ -149,12 +198,25 @@ function Join() {
     };
   }, [loading, profile, user, mfaTick, navigate, returnTo, justJoined]);
 
-  const finish = () => {
+  const finish = async () => {
     trackEvent("onboarding_step", { step: "complete", action: "completed" });
     try {
       window.sessionStorage.setItem(WELCOME_FLAG, String(foundingNumber ?? 0));
     } catch {
       /* the celebration is optional */
+    }
+    // Referral invitees are enrolled in the live Festive League after completing every onboarding step.
+    if (cleanRef) {
+      try {
+        const campaign = await loadFestiveCampaign();
+        if (campaign && !(await isInLeague(campaign.invite_code))) {
+          await joinLeague(campaign.invite_code, cleanRef);
+          trackEvent("league_joined", { via: "festive_referral_onboarding" });
+        }
+      } catch (error) {
+        // Do not strand a new member on the signup flow if the campaign is unavailable or temporarily full.
+        console.error("Festive League auto-join failed", error);
+      }
     }
     // A new member who came from a Mini-League invite is joined to it straight away, without a second tap.
     const pending = pendingLeague();
@@ -194,7 +256,7 @@ function Join() {
         ? 1
         : step === "onboarding"
           ? 2
-          : step === "favourites" || step === "league"
+          : step === "favourites" || step === "league" || step === "pick"
             ? 3
             : step === "plan" || step === "festive"
               ? 4
@@ -206,6 +268,7 @@ function Join() {
     step === "plan" ||
     step === "festive" ||
     step === "league" ||
+    step === "pick" ||
     (step === "email" && mode !== "signin");
 
   return (
@@ -217,12 +280,34 @@ function Join() {
       <h1 className="puntr-rise text-3xl">{t("join.title")}</h1>
       <p className="puntr-rise mt-1 text-sm text-muted-foreground">{t("join.subtitle")}</p>
 
-      {showProgress && <JoinProgress current={stepIndex} league={!!leagueCode && !leagueFailed} />}
+      {showProgress && (
+        <JoinProgress
+          current={stepIndex}
+          path={
+            leagueCode && !leagueFailed
+              ? "league"
+              : waiting.length > 0 && !leagueFailed
+                ? "pick"
+                : "full"
+          }
+        />
+      )}
+
+      {(step === "email" || step === "code") && (
+        <PendingTicket picks={waiting} className="puntr-rise mt-6" />
+      )}
+
+      {step === "email" && cleanRef && (
+        <ReferralInviteHero code={cleanRef} preview={referralPreview} />
+      )}
 
       <div key={step} className="puntr-rise card-surface mt-6 p-5 sm:p-6">
         {step === "email" && (
           <AuthStep
-            initialMode={mode ?? (hasAccountOnDevice() ? "signin" : "create")}
+            initialMode={
+              ref || cleanRef ? "create" : (mode ?? (hasAccountOnDevice() ? "signin" : "create"))
+            }
+            referralCode={cleanRef}
             redirectTo={returnTo}
             onNeedsCode={(e, kind) => {
               setEmail(e);
@@ -266,22 +351,62 @@ function Join() {
               setJustJoined(true);
               setFoundingNumber(n);
               // Set before the profile arrives, so the session effect keeps the member on the next step.
-              setStep(leagueCode ? "league" : "favourites");
+              setStep(leagueCode ? "league" : pendingPicks().length > 0 ? "pick" : "favourites");
               await refreshProfile();
             }}
           />
         )}
         {step === "league" && leagueCode && (
-          <LeagueStep code={leagueCode} onNext={finish} onFallback={toFavourites} />
+          <LeagueStep
+            code={leagueCode}
+            onNext={() => (pendingPicks().length > 0 ? setStep("pick") : void finish())}
+            onFallback={toFavourites}
+          />
         )}
+        {step === "pick" && <PickStep onNext={() => void finish()} />}
         {step === "favourites" && <FavouritesStep onNext={() => setStep("plan")} />}
         {step === "plan" && (
           // Members joining a friend's league from an invite skip the Festive League offer and land in that league.
-          <PlanStep onNext={() => (pendingLeague() ? finish() : setStep("festive"))} />
+          <PlanStep
+            onNext={() => (pendingLeague() || cleanRef ? void finish() : setStep("festive"))}
+          />
         )}
         {step === "festive" && <FestiveStep onNext={finish} />}
       </div>
 
+      {step === "email" && cleanRef && (
+        <div className="grid gap-3 pt-6 sm:grid-cols-3">
+          <div className="rounded-xl border border-border bg-card/60 p-4 text-center">
+            <div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <span aria-hidden="true">🛡️</span>
+            </div>
+            <h3 className="text-sm font-bold">100% Free to Play</h3>
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+              No credit card, no deposits, and no money needed. Puntr is purely a game of skill.
+            </p>
+          </div>
+          <div className="rounded-xl border border-border bg-card/60 p-4 text-center">
+            <div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <span aria-hidden="true">🕒</span>
+            </div>
+            <h3 className="text-sm font-bold">Timestamped at Kick-off</h3>
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+              Every prediction is locked before the whistle and stored on a tamper-proof public
+              record.
+            </p>
+          </div>
+          <div className="rounded-xl border border-border bg-card/60 p-4 text-center">
+            <div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <span aria-hidden="true">⚔️</span>
+            </div>
+            <h3 className="text-sm font-bold">Duels &amp; Mini-Leagues</h3>
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+              Compete 1-on-1 with your friends or join free monthly Mini-Leagues for real voucher
+              prizes.
+            </p>
+          </div>
+        </div>
+      )}
       <RgNotice variant="compact" className="mt-6" />
     </div>
   );
@@ -349,10 +474,12 @@ function AuthStep({
   onNeedsCode,
   redirectTo,
   initialMode,
+  referralCode,
 }: {
   onNeedsCode: (email: string, kind: CodeKind) => void;
   redirectTo: string;
   initialMode: "create" | "signin";
+  referralCode: string | null;
 }) {
   const { t } = useTranslation("auth");
   const [mode, setMode] = useState<"create" | "signin">(initialMode);
@@ -360,6 +487,12 @@ function AuthStep({
   const [method, setMethod] = useState<"password" | "code">(
     initialMode === "create" ? "code" : "password",
   );
+  useEffect(() => {
+    if (initialMode === "create") {
+      setMode("create");
+      setMethod("code");
+    }
+  }, [initialMode]);
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -382,7 +515,7 @@ function AuthStep({
     const { error: err } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(redirectTo)}`,
+        redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(redirectTo)}${referralCode ? `&ref=${encodeURIComponent(referralCode)}` : ""}`,
       },
     });
     if (err) setError(t("join.error.oauth"));
@@ -512,11 +645,16 @@ function AuthStep({
       </div>
 
       {inApp ? (
-        <p className="border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
+        <p className="rounded-2xl border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
           {t("join.inAppNote")}
         </p>
       ) : (
         <>
+          {referralCode && (
+            <p className="text-center text-xs font-semibold text-primary">
+              Recommended · Instant 1-Tap Invite Activation
+            </p>
+          )}
           <Button
             type="button"
             variant="outline"
@@ -608,6 +746,12 @@ function AuthStep({
               ? t("join.emailStep.create")
               : t("join.emailStep.signin")}
       </Button>
+      {create && referralCode && (
+        <p className="flex items-center justify-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+          <span aria-hidden="true">🔒</span>
+          Referral code {referralCode} attached to your registration
+        </p>
+      )}
     </form>
   );
 }
@@ -905,7 +1049,7 @@ function OnboardingStep({
           </Label>
         </div>
         {/* Two separate, unticked boxes. Marketing is never a condition of joining. */}
-        <p className="pt-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+        <p className="pt-2 text-xs font-bold text-muted-foreground">
           {t("join.onboarding.optional")}
         </p>
         <div className="flex items-start gap-3">
@@ -930,7 +1074,7 @@ function OnboardingStep({
         </div>
       </div>
 
-      <p className="border border-border bg-muted/40 p-3 text-sm">
+      <p className="rounded-2xl border border-border bg-muted/40 p-3 text-sm">
         {t("join.onboarding.publicRecord")}
       </p>
 

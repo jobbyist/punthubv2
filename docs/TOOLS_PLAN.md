@@ -5,7 +5,7 @@ sense, before launch. Status today: all three are "Coming soon" on the page (cop
 
 | Tool | Free / Pro | What "live" means | Practice Mode 2.0 |
 | --- | --- | --- | --- |
-| Betting Slip Converter | Free | Paste slip text or a bookmaker share code, or upload a screenshot; matched legs become draft Puntr picks on known fixtures; open the analytics sheet and community split for each; lock in before kick-off | Converts into practice picks on the fictional league (demo slips) |
+| Betslip Converter | Free | Paste slip text or a bookmaker share code, or upload a screenshot; matched legs become draft Puntr picks on known fixtures; open the analytics sheet and community split for each; lock in before kick-off | Converts into practice picks on the fictional league (demo slips) |
 | AI "Edge Finder" cards | Pro (R99) | One card per fixture: form, goals per game, head to head, community split, a short Gemini-written summary of those numbers only (no invented stats, no "value" language) | Demo cards on practice fixtures, paid with demo credits |
 | Punt AI v1.0 | Pro (R99) | Chat grounded in Puntr data for one fixture or competition (fixtures, results, form, community picks); refuses tips framed as certainty; daily quota per member | Demo chat on practice fixtures |
 

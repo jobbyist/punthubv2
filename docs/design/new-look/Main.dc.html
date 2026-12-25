@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Match card drawer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
+<style>
+body{margin:0}
+a{color:#4ADE80}a:hover{color:#86efac}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid #4ADE80;outline-offset:2px}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes rise{from{transform:translateY(10px);opacity:.3}}
+@keyframes beat{50%{opacity:.35}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 1060px; box-sizing: border-box; background: #0C100D; color: #ffffff; font-family: Inter, system-ui, sans-serif; border-radius: 28px 28px 0 0; display: flex; flex-direction: column; overflow: hidden">
+<div style="display: flex; justify-content: center; padding: 10px 0 2px"><span style="width: 44px; height: 5px; border-radius: 3px; background: #3A433C"></span></div>
+
+<header style="padding: 10px 20px 18px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #B4BFB6"><span>Premier League</span><span style="color: #ffffff; font-weight: 600">Sat 26 Dec, 17:00</span></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><span style="width: 76px; height: 76px; border-radius: 38px; background: #ffffff; display: flex; align-items: center; justify-content: center"><img src="/_blob/2b4a516bc5973e0b40d1b2b472c48a6d" alt="Spurs" style="height: 56px; width: auto"></span><span style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 18px">Spurs</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -.5px">2d 18h</span><span style="font-size: 12px; color: #B4BFB6">to lock your pick</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><span style="width: 76px; height: 76px; border-radius: 38px; background: #ffffff; display: flex; align-items: center; justify-content: center"><img src="/_blob/7f3cedd50fb0fa7a65d703d45d33fd4f" alt="Bournemouth" style="height: 54px; width: auto"></span><span style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 18px">Bournemouth</span></div>
+</div>
+</header>
+
+<section aria-label="Who wins" style="margin: 0 12px; background: #161C18; border-radius: 22px; padding: 18px 16px 16px; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 22px; line-height: 1.15; letter-spacing: -.5px">Spurs are favourites, but only just.</h1>
+<div style="display: grid; grid-template-columns: 43fr 27fr 30fr; gap: 4px; height: 58px">
+<div style="background: #4ADE80; color: #06240F; border-radius: 14px 5px 5px 14px; display: flex; align-items: center; justify-content: center; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 22px; transform-origin: left; animation: grow .8s cubic-bezier(.2,.8,.2,1)">43%</div>
+<div style="background: #39443C; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 18px; transform-origin: left; animation: grow .8s .12s cubic-bezier(.2,.8,.2,1)">27%</div>
+<div style="background: #C8102E; border-radius: 5px 14px 14px 5px; display: flex; align-items: center; justify-content: center; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 18px; transform-origin: left; animation: grow .8s .24s cubic-bezier(.2,.8,.2,1)">30%</div>
+</div>
+<div style="display: grid; grid-template-columns: 43fr 27fr 30fr; gap: 4px; font-size: 13px; color: #D5DDD7; text-align: center"><span>Spurs</span><span>Draw</span><span>Bournemouth</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #ffffff; border-radius: 14px; padding: 10px 14px">
+<img src="/_blob/aba8b6e0404e43eab4ca063c3fa44ee4" alt="Polymarket" style="height: 26px; width: auto">
+<span style="font-size: 12px; color: #3F4A42; display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #16A34A; animation: beat 1.8s infinite"></span>Live odds, 22:15</span>
+</div>
+</section>
+
+<section aria-label="Make your pick" style="padding: 22px 12px 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 6px; padding: 0 4px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button type="button" onClick="{{ t.go }}" aria-pressed="{{ t.on }}" style="flex: 1 1 auto; height: 44px; padding: 0 10px; border-radius: 22px; border: 0; background: {{ t.bg }}; color: {{ t.fg }}; font-size: 14px; font-weight: 600">{{ t.label }}</button></sc-for>
+</div>
+
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat({{ cols }}, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ opts }}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="height: 88px; border-radius: 18px; border: 2px solid {{ o.line }}; background: {{ o.bg }}; color: {{ o.fg }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0 6px; animation: rise .35s"><span style="font-size: 14px; font-weight: 600">{{ o.label }}</span><span style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 24px">{{ o.odds }}</span></button></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isScore }}" hint-placeholder-val="{{ false }}">
+<div style="background: #161C18; border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #D5DDD7"><span>Spurs goals down, Bournemouth across</span><span>Brighter = likelier</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="16"><button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="height: 54px; border-radius: 12px; border: 2px solid {{ c.line }}; background: {{ c.bg }}; color: {{ c.fg }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 17px">{{ c.s }}</span><span style="font-size: 12px">{{ c.o }}</span></button></sc-for>
+</div>
+</div>
+</sc-if>
+
+<div style="display: flex; align-items: center; gap: 8px; padding: 0 6px; font-size: 13px; color: #B4BFB6; min-height: 20px"><span>{{ source }}</span></div>
+</section>
+
+<section aria-label="Also counts in" style="margin: 14px 12px 0; background: #161C18; border-radius: 22px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 16px">One pick, two leagues</h2><span style="font-size: 13px; color: #B4BFB6">Both count it</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 14px">
+<div style="background: #212A24; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">The Office XI</span><span style="font-size: 13px; color: #86EFAC">You're 3rd, 2 behind</span></div>
+<div style="background: #212A24; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Festive League</span><span style="font-size: 13px; color: #86EFAC">Starts with this match</span></div>
+</div>
+</section>
+
+<section aria-label="Ask PUNT AI" style="padding: 18px 12px 0; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 6px"><img src="/_blob/bfb55b94dc302c84aa92c980b484c0ad" alt="" style="width: 26px; height: 26px"><span style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 16px">Ask PUNT AI</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #3A433C; background: transparent; color: #ffffff; font-size: 14px">Who's injured?</button>
+<button type="button" style="height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #3A433C; background: transparent; color: #ffffff; font-size: 14px">Will there be goals?</button>
+<button type="button" style="height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #3A433C; background: transparent; color: #ffffff; font-size: 14px">Last five meetings</button>
+</div>
+</section>
+
+<footer style="margin-top: auto; padding: 16px 16px 20px; display: flex; flex-direction: column; gap: 12px; background: #161C18">
+<button type="button" style="height: 58px; border-radius: 18px; border: 0; background: #4ADE80; color: #06240F; font-size: 17px; font-weight: 700">{{ cta }}</button>
+<span style="font-size: 12px; color: #B4BFB6; text-align: center">18+. Free to play. Gambling helpline 0800 006 008</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1060}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { tab: 0, sel: 0 }; }
+renderVals() {
+const M = [
+{ label: 'Result', src: 'Odds from Polymarket.', o: [['Spurs', '2.35', 'Spurs to win'], ['Draw', '3.64', 'the draw'], ['Bournemouth', '3.39', 'Bournemouth to win']] },
+{ label: 'Goals', src: 'Puntr estimate. Polymarket has no odds for this yet.', o: [['Under 2.5', '2.02', 'under 2.5 goals'], ['Over 2.5', '1.98', 'over 2.5 goals']] },
+{ label: 'Both score', src: 'Puntr estimate. Polymarket has no odds for this yet.', o: [['Yes', '1.87', 'both teams to score'], ['No', '2.14', 'a clean sheet']] },
+{ label: 'Exact score', src: 'Puntr estimate. Worth the most league points.' }
+];
+const t = this.state.tab, m = M[t], s = this.state.sel;
+const h = 1.57, a = 1.12, f = [1, 1, 2, 6];
+const P = (i, j) => Math.exp(-h) * Math.pow(h, i) / f[i] * Math.exp(-a) * Math.pow(a, j) / f[j];
+const cells = [];
+for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const p = P(i, j), k = i * 4 + j, on = t === 3 && s === k, hot = p > 0.085;
+cells.push({ s: i + '-' + j, o: Math.min(50, 1 / p).toFixed(1), on: on, line: on ? '#ffffff' : 'transparent', bg: 'rgb(' + [33, 42, 36].map((c, x) => Math.round(c + ([74, 222, 128][x] - c) * Math.min(1, p / 0.12))).join(',') + ')', fg: hot ? '#06240F' : '#ffffff', pick: () => this.setState({ sel: k }) }); }
+const cta = t === 3 ? 'Lock ' + cells[s].s + ' at ' + cells[s].o : 'Lock ' + m.o[s][2] + ' at ' + m.o[s][1];
+return {
+isList: t !== 3, isScore: t === 3, cells: cells, cols: t === 0 ? 3 : 2, source: m.src, cta: cta,
+tabs: M.map((x, i) => ({ label: x.label, on: i === t, go: () => this.setState({ tab: i, sel: i === 3 ? 5 : 0 }), bg: i === t ? '#ffffff' : '#212A24', fg: i === t ? '#0C100D' : '#ffffff' })),
+opts: (m.o || []).map((x, i) => { const on = i === s; return { label: x[0], odds: x[1], on: on, pick: () => this.setState({ sel: i }), line: on ? '#4ADE80' : '#2C362F', bg: on ? '#143321' : '#161C18', fg: '#ffffff' }; })
+};
+}
+}
+</script>
+</body>
+</html>

@@ -16,6 +16,7 @@ import { useSession } from "@/components/session";
 import { Button } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
 import { fetchFeed, type FeedPick } from "@/lib/pick-data";
+import { fetchFollowCounts } from "@/lib/member-follows";
 import { fetchPublicProfile, fetchTipsterStats } from "@/lib/records";
 
 export const Route = createFileRoute("/u/$username")({
@@ -28,7 +29,6 @@ export const Route = createFileRoute("/u/$username")({
 
 const PAGE = 20;
 
-/** A member's public record: stats, form and every pick. Nothing here can be edited or removed. */
 function PublicProfile() {
   const { t } = useTranslation("account");
   const { username } = Route.useParams();
@@ -43,7 +43,10 @@ function PublicProfile() {
     () => (userId ? fetchTipsterStats(userId) : Promise.resolve(undefined)),
     [userId],
   );
-
+  const { data: followCounts } = useAsync(
+    () => (userId ? fetchFollowCounts(userId) : Promise.resolve(undefined)),
+    [userId],
+  );
   const { data: isPro } = useAsync(
     () => (userId ? fetchProBadge(userId) : Promise.resolve(false)),
     [userId],
@@ -74,7 +77,7 @@ function PublicProfile() {
 
   if (failed) return <Shell>{null}</Shell>;
   if (loading) return <Shell>{null}</Shell>;
-  if (!profile) {
+  if (!profile)
     return (
       <Shell>
         <p className="text-sm text-muted-foreground">{t("record.notFound")}</p>
@@ -83,7 +86,6 @@ function PublicProfile() {
         </Link>
       </Shell>
     );
-  }
 
   return (
     <Shell>
@@ -95,40 +97,40 @@ function PublicProfile() {
         createdAt={profile.created_at ?? null}
         isPro={!!isPro}
         isAi={!!profile.is_ai_participant}
+        stats={stats ?? null}
+        followers={followCounts?.followers ?? 0}
+        following={followCounts?.following ?? 0}
       />
-
       <ProfileNav />
-
       <div id="profile-overview" className="scroll-mt-32" />
-
-      {stats && <div className="mt-6"><ProfileStats stats={stats} /></div>}
-
+      {stats && (
+        <div className="mt-6">
+          <ProfileStats stats={stats} />
+        </div>
+      )}
       {userId && <TipsterAnalytics tipsterId={userId} />}
-
       <TipsterSupportCard username={profile.username} isSelf={!!me && me.id === profile.id} />
-
       {me && me.id === profile.id && <TipsterUnlockProgress compact className="mt-6" />}
-
       {me && me.id === profile.id && <ReferralCard />}
-
       <p className="mt-4 rounded-xl border border-border bg-primary-soft/50 p-3 text-sm font-semibold">
         {t("record.note")}
       </p>
-
       <h2 id="profile-picks" className="mb-3 mt-8 scroll-mt-32 text-lg">
         {t("record.history")}
       </h2>
       {picks && picks.length === 0 && (
-        <p className="card-surface rounded-xl p-5 text-sm text-muted-foreground">{t("record.empty")}</p>
+        <p className="card-surface rounded-xl p-5 text-sm text-muted-foreground">
+          {t("record.empty")}
+        </p>
       )}
       <div className="space-y-4">
-        {(picks ?? []).map((p) => (
+        {(picks ?? []).map((pick) => (
           <PickCard
-            key={p.id}
-            pick={p}
-            fixture={p.fixture}
-            teams={{ home: p.fixture?.home ?? "", away: p.fixture?.away ?? "" }}
-            kickoff={p.fixture?.kickoff_at ?? p.created_at}
+            key={pick.id}
+            pick={pick}
+            fixture={pick.fixture}
+            teams={{ home: pick.fixture?.home ?? "", away: pick.fixture?.away ?? "" }}
+            kickoff={pick.fixture?.kickoff_at ?? pick.created_at}
           />
         ))}
         {more && picks && (

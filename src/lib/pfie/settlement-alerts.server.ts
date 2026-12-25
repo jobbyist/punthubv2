@@ -40,11 +40,17 @@ export async function alertOverdueSettlements(now = new Date()): Promise<number>
         overdue.map((f) => `settlement-overdue:${f.fixtureId}`),
       );
     } catch (error) {
-      console.error("clearing resolved alerts failed", error instanceof Error ? error.message : String(error));
+      console.error(
+        "clearing resolved alerts failed",
+        error instanceof Error ? error.message : String(error),
+      );
     }
     return overdue.length;
   } catch (error) {
-    console.error("settlement overdue alert failed", error instanceof Error ? error.message : String(error));
+    console.error(
+      "settlement overdue alert failed",
+      error instanceof Error ? error.message : String(error),
+    );
     return 0;
   }
 }
@@ -71,7 +77,10 @@ export function overdueAlert(f: {
       ["Fixture status", f.status],
       ["Open picks", String(f.open)],
       ["Minutes past full time", String(f.minutesOpen ?? "")],
-      ["Where to look", "Admin > PFIE > Settlement time, and the latest results runs for this competition"],
+      [
+        "Where to look",
+        "Admin > PFIE > Settlement time, and the latest results runs for this competition",
+      ],
     ] as [string, string][],
   };
 }

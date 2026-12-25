@@ -22,7 +22,7 @@ export function DemoWalletCard({ nonce }: { nonce: number }) {
         <h2 id="demo-wallet" className="text-lg">
           {t("wallet.title")}
         </h2>
-        <span className="border border-border px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
+        <span className="border border-border px-2 py-0.5 text-xs font-bold text-muted-foreground">
           {t("wallet.demo")}
         </span>
       </div>
@@ -34,15 +34,11 @@ export function DemoWalletCard({ nonce }: { nonce: number }) {
         <>
           <div className="mt-3 grid grid-cols-2 gap-3">
             <div>
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                {t("wallet.credits")}
-              </p>
+              <p className="text-xs text-muted-foreground">{t("wallet.credits")}</p>
               <p className="font-display text-3xl font-bold tnum">{w.credits}</p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                {t("wallet.points")}
-              </p>
+              <p className="text-xs text-muted-foreground">{t("wallet.points")}</p>
               <p className="font-display text-3xl font-bold tnum">{w.points}</p>
             </div>
           </div>

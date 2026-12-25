@@ -89,9 +89,7 @@ describe("config", () => {
       ],
     );
     expect(usage["parallel-chat:medium"]).toBe(351);
-    expect(
-      modelQuotaOptions(["parallel-medium", "parallel-low"], usage, {}),
-    ).toEqual({
+    expect(modelQuotaOptions(["parallel-medium", "parallel-low"], usage, {})).toEqual({
       usedToday: { "parallel-medium": 351, "parallel-low": 246 },
       dailyCap: { "parallel-medium": 18, "parallel-low": 500 },
     });

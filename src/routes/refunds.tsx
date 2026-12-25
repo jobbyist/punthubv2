@@ -68,10 +68,12 @@ function Refunds() {
             or refund it where appropriate under the terms shown at checkout and applicable law. An
             AI betslip read uses 3 credits only when the read succeeds. A Betslip Builder analysis
             uses 4 credits only when a complete analysis is delivered. Opening one tipster&apos;s
-            advanced analytics uses 2 credits and lasts until midnight (South African time).
-            PuntPicks credits are taken only when your drafts are delivered; a run that fails
-            costs nothing. Credits spent on drafts that were delivered are not refunded because
-            you did not lock them. [attorney review]
+            advanced analytics uses 2 credits and lasts until midnight (South African time). Monthly
+            credits included in Puntr Pro or the Annual Pass are part of the plan: unused ones do
+            not carry over and are not refunded or paid out. A past meetings lookup uses 2 credits
+            only when a meeting is found. PuntPicks credits are taken only when your drafts are
+            delivered; a run that fails costs nothing. Credits spent on drafts that were delivered
+            are not refunded because you did not lock them. [attorney review]
           </p>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             Puntr Pro is a monthly subscription at the price shown at checkout. You can cancel

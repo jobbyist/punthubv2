@@ -48,19 +48,30 @@ export async function fetchUpcomingFixtures(opts: {
   const now = opts.now ?? new Date();
   const from = new Date(now.getTime() - 3 * 3600 * 1000).toISOString();
   const to = new Date(now.getTime() + (opts.days ?? 14) * 24 * 3600 * 1000).toISOString();
+  // A degraded Supabase gateway must not keep SSR requests or the Discover loading state
+  // alive indefinitely. Abort the underlying HTTP request after a short, bounded deadline.
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8_000);
   let q = supabase
     .from("fixtures")
-    .select("id, sport, competition, home, away, kickoff_at, status, home_score, away_score, pick_points")
+    .select(
+      "id, sport, competition, home, away, kickoff_at, status, home_score, away_score, pick_points",
+    )
     .in("status", ["scheduled", "live"])
     .gte("kickoff_at", from)
     .lte("kickoff_at", to)
     .order("kickoff_at", { ascending: true })
-    .limit(opts.limit ?? 200);
+    .limit(opts.limit ?? 200)
+    .abortSignal(controller.signal);
   if (opts.sport) q = q.eq("sport", opts.sport);
-  const { data, error } = await q;
-  if (error) throw error;
-  // Owner rule: a team is only shown with its real badge.
-  return onlyBadged((data ?? []) as UpcomingFixture[]);
+  try {
+    const { data, error } = await q;
+    if (error) throw error;
+    // Owner rule: a team is only shown with its real badge.
+    return onlyBadged((data ?? []) as UpcomingFixture[]);
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 /** Matches in play right now, for the side rail. */

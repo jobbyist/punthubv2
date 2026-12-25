@@ -20,6 +20,7 @@ import { MobileAppsTab } from "@/components/admin/mobile-apps-admin";
 import { IdentityTab } from "@/components/admin/identity-admin";
 import { MembersTab } from "@/components/admin/members-admin";
 import { NewsroomTab } from "@/components/admin/newsroom-admin";
+import { SocialMediaAdminTab } from "@/components/admin/social-media-admin";
 import { EmailsAdmin } from "@/components/admin/emails-admin";
 import { NotificationsHub } from "@/components/admin/notifications-hub";
 import { ActionLogTab, AnalyticsTab, SystemTab } from "@/components/admin/system-admin";
@@ -37,6 +38,9 @@ import { PlatformUpdatesTab } from "@/components/admin/platform-updates-admin";
 import { ProjectRulesTab } from "@/components/admin/project-rules-admin";
 import { MarketingCommandCentreTab } from "@/components/admin/marketing-command-centre";
 import { AdminInternalDocumentsTab } from "@/components/admin/internal-documents-admin";
+import { FantasyArenaAccessAdmin } from "@/components/admin/fantasy-arena-access-admin";
+import { FantasyArenaControlAdmin } from "@/components/admin/fantasy-arena-control-admin";
+import { FantasyArenaAdminTab } from "@/components/admin/fantasy-arena-documents-admin";
 import { AdminResponsiblePlayTab } from "@/components/responsible-play-controls";
 import { EndorsementsTab } from "@/components/admin/endorsements-admin";
 import { LogosTab } from "@/components/admin/logos-admin";
@@ -91,6 +95,7 @@ const TAB_GROUPS = [
     label: "Growth & partnerships",
     items: [
       "newsroom",
+      "socialMedia",
       "npi",
       "campaigns",
       "marketing",
@@ -103,6 +108,10 @@ const TAB_GROUPS = [
       "bookmakers",
       "comparisons",
     ],
+  },
+  {
+    label: "Products",
+    items: ["fantasyArena"],
   },
   {
     label: "Platform",
@@ -190,7 +199,9 @@ function Admin() {
                                   ? "Internal documents"
                                   : key === "responsiblePlay"
                                     ? "Responsible Play"
-                                    : t(`tabs.${key}`)}
+                                    : key === "socialMedia"
+                                      ? "Social Media"
+                                      : t(`tabs.${key}`)}
                           </option>
                         ))}
                       </optgroup>
@@ -230,7 +241,9 @@ function Admin() {
                                     ? "Internal documents"
                                     : key === "responsiblePlay"
                                       ? "Responsible Play"
-                                      : t(`tabs.${key}`)}
+                                      : key === "socialMedia"
+                                        ? "Social Media"
+                                        : t(`tabs.${key}`)}
                                 {key === "puntAi" && <PuntAiMark className="ml-auto size-4" />}
                               </TabsTrigger>
                             ))}
@@ -258,9 +271,11 @@ function Admin() {
                                 ? "Internal documents"
                                 : activeTab === "responsiblePlay"
                                   ? "Responsible Play"
-                                  : activeTab
-                                    ? t(`tabs.${activeTab}`)
-                                    : t("title")}
+                                  : activeTab === "socialMedia"
+                                    ? "Social Media"
+                                    : activeTab
+                                      ? t(`tabs.${activeTab}`)
+                                      : t("title")}
                       </h2>
                     </div>
                     <span className="hidden rounded-full border border-border bg-muted/40 px-3 py-1 text-[11px] font-medium text-muted-foreground sm:inline-flex">
@@ -283,6 +298,9 @@ function Admin() {
                   <TabsContent value="newsroom" className="mt-0">
                     <NewsroomTab />
                   </TabsContent>
+                  <TabsContent value="socialMedia" className="mt-0">
+                    <SocialMediaAdminTab />
+                  </TabsContent>
                   <TabsContent value="notifications" className="mt-0">
                     <NotificationsHub />
                   </TabsContent>
@@ -300,6 +318,13 @@ function Admin() {
                   </TabsContent>
                   <TabsContent value="documents" className="mt-0">
                     <AdminInternalDocumentsTab />
+                  </TabsContent>
+                  <TabsContent value="fantasyArena" className="mt-0">
+                    <div className="space-y-5">
+                      <FantasyArenaAccessAdmin />
+                      <FantasyArenaControlAdmin />
+                      <FantasyArenaAdminTab />
+                    </div>
                   </TabsContent>
                   <TabsContent value="responsiblePlay" className="mt-0">
                     <AdminResponsiblePlayTab />

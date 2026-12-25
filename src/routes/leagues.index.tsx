@@ -1,6 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { PslSeasonLeagueCard } from "@/components/competitions/psl-season-league";
-import { Users } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -10,6 +9,7 @@ import { GiveawayWinCard } from "@/components/growth/giveaway-win-card";
 import { MiniLeaguesPromo } from "@/components/growth/mini-leagues-promo";
 
 import { EmptyState } from "@/components/empty-state";
+import { LeagueCard, LeagueCodeButton, useLeaguePlaces } from "@/components/leagues/league-cards";
 import { BringPoolButton } from "@/components/leagues/bring-pool";
 import { FeatureHero } from "@/components/feature/feature-hero";
 import { MiniLeaguesLogo } from "@/components/feature/feature-logo";
@@ -69,10 +69,25 @@ function LeaguesHub() {
   const [name, setName] = useState("");
   const [season, setSeason] = useState<LeagueSeason>("ongoing");
   const [busy, setBusy] = useState(false);
+  /** The form is folded away on phones until "Start a league" is tapped. */
+  const [starting, setStarting] = useState(false);
   const [mode, setMode] = useState<ScoringMode>("markets");
   const [comps, setComps] = useState<string[]>([SCORE_DEFAULT_COMPETITION]);
   const [compOptions, setCompOptions] = useState<string[] | null>(null);
   const [limits, setLimits] = useState<LeagueLimits>(DEFAULT_LEAGUE_LIMITS);
+
+  const places = useLeaguePlaces(leagues, user?.id);
+  // The lead is about the league the member is closest to the top of.
+  const best = (leagues ?? [])
+    .flatMap((l) => (places[l.id]?.rank ? [{ l, p: places[l.id]! }] : []))
+    .sort((a, b) => a.p.rank! - b.p.rank! || a.p.gap - b.p.gap)[0];
+  const lead = !best
+    ? t("heroLead")
+    : best.p.rank === 1
+      ? t("hub.leadYou", { league: best.l.name })
+      : best.p.gap > 0
+        ? `${t("hub.leadGap", { leader: best.p.leader?.username, league: best.l.name, count: best.p.gap })} ${t("hub.lead")}`
+        : `${t("hub.lead")} ${t("hub.body")}`;
 
   useEffect(() => {
     if (!user || !modeOpen || mode !== "score" || compOptions !== null) return;
@@ -165,45 +180,8 @@ function LeaguesHub() {
       <FeatureHero
         logo={<MiniLeaguesLogo onInk className="text-2xl sm:text-3xl" />}
         title={t("heroTitle")}
-        lead={t("heroLead")}
+        lead={lead}
       />
-
-      <MiniLeaguesPromo variant="page" />
-      <GiveawayWinCard />
-      <GiveawayHowItWorks />
-      <PslSeasonLeagueCard placement="leagues" showTable={false} className="mb-8" />
-
-      <section
-        className="card-surface mb-8 flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6"
-        aria-labelledby="bring-pool-hub"
-      >
-        <div className="max-w-xl">
-          <h2 id="bring-pool-hub" className="text-lg">
-            {tp("hub.title")}
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">{tp("hub.body")}</p>
-        </div>
-        <BringPoolButton surface="leagues_hub" />
-      </section>
-
-      <section className="card-surface mb-8 p-5 sm:p-6" aria-labelledby="league-how">
-        <h2 id="league-how" className="text-lg">
-          {t("how.title")}
-        </h2>
-        <ol className="mt-4 grid gap-3 sm:grid-cols-2">
-          {(["s1", "s2", "s3", "s4"] as const).map((k, i) => (
-            <li key={k} className="flex gap-3 text-sm text-muted-foreground">
-              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-                {i + 1}
-              </span>
-              <span>
-                {t(`how.${k}`, { count: limits.maxMemberships, members: limits.defaultMaxMembers })}
-              </span>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-4 text-sm text-muted-foreground">{t("how.scoring")}</p>
-      </section>
 
       {!loading && !user ? (
         <EmptyState
@@ -219,7 +197,7 @@ function LeaguesHub() {
           }
         />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="mb-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
           <section aria-labelledby="my-leagues">
             <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
               <h2 id="my-leagues" className="text-lg">
@@ -239,36 +217,36 @@ function LeaguesHub() {
               <EmptyState art="podium" title={t("mine.empty")} body={t("mine.emptyBody")} />
             ) : (
               <ul className="grid gap-3">
-                {leagues.map((l) => (
-                  <li key={l.id}>
-                    <Link
-                      to="/leagues/$leagueId"
-                      params={{ leagueId: l.id }}
-                      className="card-surface flex items-center justify-between gap-3 p-4 transition-colors hover:border-primary"
-                    >
-                      <span>
-                        <span className="block font-display text-base font-bold">{l.name}</span>
-                        <span className="text-xs text-muted-foreground">
-                          {t(
-                            `season.${l.season_key === "festive-2026" ? "festive" : l.season_key.startsWith("psl-") ? "psl" : "ongoing"}`,
-                          )}
-                          {l.scoring_mode === "score" ? ` · ${t("mode.badge")}` : ""}
-                        </span>
-                      </span>
-                      <span className="flex items-center gap-1.5 text-sm text-muted-foreground tnum">
-                        <Users className="size-4" aria-hidden />
-                        {t("mine.members", { count: l.members, max: l.max_members })}
-                      </span>
-                    </Link>
-                  </li>
+                {leagues.map((l, i) => (
+                  <LeagueCard key={l.id} league={l} place={places[l.id]} index={i} />
                 ))}
               </ul>
             )}
+            <div className="mt-6 rounded-[1.375rem] bg-card p-5">
+              <h2 className="text-xl font-extrabold">{t("hub.start")}</h2>
+              <p className="mt-1 text-base text-muted-foreground">{t("hub.startBody")}</p>
+              <div className="mt-4 flex gap-3">
+                <Button
+                  type="button"
+                  className="h-13 flex-1 rounded-2xl text-base"
+                  aria-expanded={starting}
+                  aria-controls="create-league"
+                  onClick={() => {
+                    setStarting(true);
+                    window.setTimeout(() => document.getElementById("league-name")?.focus(), 50);
+                  }}
+                >
+                  {t("hub.startCta")}
+                </Button>
+                <LeagueCodeButton />
+              </div>
+            </div>
           </section>
 
           <form
+            id="create-league"
             onSubmit={onCreate}
-            className="card-surface h-fit p-5"
+            className={cn("h-fit rounded-[1.375rem] bg-card p-5 lg:block", !starting && "hidden")}
             aria-labelledby="create-title"
           >
             <h2 id="create-title" className="text-lg">
@@ -285,7 +263,7 @@ function LeaguesHub() {
               minLength={3}
               maxLength={30}
               required
-              className="mt-1"
+              className="mt-1 h-12 scroll-mt-28 rounded-2xl"
             />
             <fieldset className="mt-4">
               <legend className="text-sm font-semibold">{t("create.season")}</legend>
@@ -312,7 +290,7 @@ function LeaguesHub() {
                     <label
                       key={m}
                       className={cn(
-                        "flex cursor-pointer gap-2 border p-3 text-sm",
+                        "flex cursor-pointer gap-2 rounded-2xl border p-3 text-sm",
                         mode === m ? "border-primary bg-primary-soft" : "border-border",
                       )}
                     >
@@ -366,7 +344,7 @@ function LeaguesHub() {
             )}
             <Button
               type="submit"
-              className="mt-5 w-full"
+              className="mt-5 h-13 w-full rounded-2xl text-base"
               disabled={
                 busy ||
                 name.trim().length < 3 ||
@@ -393,6 +371,43 @@ function LeaguesHub() {
           </form>
         </div>
       )}
+
+      <MiniLeaguesPromo variant="page" />
+      <GiveawayWinCard />
+      <GiveawayHowItWorks />
+      <PslSeasonLeagueCard placement="leagues" showTable={false} className="mb-8" />
+
+      <section
+        className="card-surface mb-8 flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6"
+        aria-labelledby="bring-pool-hub"
+      >
+        <div className="max-w-xl">
+          <h2 id="bring-pool-hub" className="text-lg">
+            {tp("hub.title")}
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">{tp("hub.body")}</p>
+        </div>
+        <BringPoolButton surface="leagues_hub" />
+      </section>
+
+      <section className="card-surface mb-8 p-5 sm:p-6" aria-labelledby="league-how">
+        <h2 id="league-how" className="text-lg">
+          {t("how.title")}
+        </h2>
+        <ol className="mt-4 grid gap-3 sm:grid-cols-2">
+          {(["s1", "s2", "s3", "s4"] as const).map((k, i) => (
+            <li key={k} className="flex gap-3 text-sm text-muted-foreground">
+              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                {i + 1}
+              </span>
+              <span>
+                {t(`how.${k}`, { count: limits.maxMemberships, members: limits.defaultMaxMembers })}
+              </span>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-4 text-sm text-muted-foreground">{t("how.scoring")}</p>
+      </section>
 
       <RgNotice variant="compact" className="mt-8" />
     </AppShell>

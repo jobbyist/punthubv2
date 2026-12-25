@@ -1,6 +1,16 @@
 /** Turns model text into clean chat formatting: real bold and italics, never a stray asterisk or hashtag. */
 export type Segment = { text: string; bold?: boolean; italic?: boolean };
 
+/**
+ * An answer opens with one short plain line, then a blank line. That line becomes its headline; an answer written
+ * without one (older chats) is shown as it is.
+ */
+export function answerHeadline(value: string): { headline: string | null; body: string } {
+  const m = /^\s*([^\n]{8,90}?)\s*\n\s*\n([\s\S]+)$/.exec(value.replace(/\r/g, ""));
+  if (!m || /^\s*([•*+-]\s|\d+[.)]\s)/.test(m[1]!)) return { headline: null, body: value };
+  return { headline: m[1]!.replace(/[*#_]/g, "").trim(), body: m[2]! };
+}
+
 export function formatAnswer(value: string): Segment[][] {
   return value
     .replace(/\r/g, "")

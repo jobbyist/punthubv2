@@ -82,8 +82,8 @@
       "body": "Puntr vir iPhone en Android."
     },
     "fantasyArena": {
-      "title": "Fantasy Arena 3.0",
-      "body": "Teikenbekendstelling: Week 2–3 ná die MVP-bekendstelling op 1 Desember 2026. Gemeenskapsligas, kop-aan-kop-duelle, seisoenale ranglyste en nuwe kompetisieformate."
+      "title": "Fantasy Arena",
+      "body": "Bou 'n vyf uit uitgedinkte Suid-Afrikaanse klubs, kyk hoe wedstryde in die Arena afspeel en klim die tabel saam met jou Mini-liga. Tans in toetsing met 'n paar lede. Gratis om te speel."
     },
     "ambassadors": {
       "title": "Handelsmerkambassadeurprogram",
@@ -109,11 +109,11 @@
     },
     "ai": {
       "title": "Punt AI",
-      "body": "KI-strokielesings is beskikbaar: Puntr Pro sluit 10 per dag in en Betaal-soos-jy-gaan gebruik 3 krediete per lesing. Die PUNT AI-sokkerassistent is beskikbaar: ingesluit by Puntr Pro, of 2 krediete per antwoord."
+      "body": "Die PUNT AI-sokkerassistent is beskikbaar: 2 krediete per antwoord, 3 vir ’n strokiefoto, of deel van die 150 krediete wat Puntr Pro elke maand insluit."
     },
     "pro": {
       "title": "Puntr Pro",
-      "body": "10 KI-strokielesings per dag, gevorderde tipster-ontledings, advertensievrye blaai, 'n Pro-kenteken en Tipster Support-ekstras: ontsluit dit met 5 oorwinnings op 'n ry in plaas van 10, ondersteun tot 10 tipsters tegelyk en hou 100% van die ondersteuning wat jy as tipster ontvang. Punte, nie kontant nie."
+      "body": "150 krediete per maand vir alles wat PUNT AI doen, gevorderde tipster-ontledings, advertensievrye blaai, 'n Pro-kenteken en Tipster Support-ekstras: ontsluit dit met 5 oorwinnings op 'n ry in plaas van 10, ondersteun tot 10 tipsters tegelyk en hou 100% van die ondersteuning wat jy as tipster ontvang. Punte, nie kontant nie."
     }
   },
   "releaseStage": {
@@ -121,7 +121,7 @@
     "live": "Beskikbaar"
   },
   "builder": {
-    "title": "Wedstrokiebouer",
+    "title": "Betslip Builder",
     "body": "Bou 'n strokie en kry 'n PUNT AI-lesing van die hele strokie en elke keuse. Puntr plaas nooit weddenskappe nie.",
     "stage": "Kom 7 Desember",
     "stageLive": "Regstreeks"

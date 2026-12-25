@@ -14,7 +14,17 @@ import { enablePushNotifications, supportsWebPush } from "@/lib/push-notificatio
 const db = () => supabase as unknown as SupabaseClient;
 
 /** Guests are invited to join; members can ask to be told when the feature is released. */
-export function NotifyMeButton({ feature }: { feature: "fantasy_arena" }) {
+export function NotifyMeButton({
+  feature,
+  ctaLabel,
+  doneLabel,
+  className,
+}: {
+  feature: "fantasy_arena";
+  ctaLabel?: string;
+  doneLabel?: string;
+  className?: string;
+}) {
   const { t } = useTranslation("common");
   const { profile } = useSession();
   const [asked, setAsked] = useState(false);
@@ -39,38 +49,42 @@ export function NotifyMeButton({ feature }: { feature: "fantasy_arena" }) {
 
   if (!userId)
     return (
-      <Button asChild size="lg">
-        <Link to="/join">
-          {t("notifyMe.join")} <ArrowRight className="ml-2 size-4" aria-hidden />
+      <Button asChild size="lg" className={className}>
+        <Link to="/join" search={{ next: "/fantasy-arena" }}>
+          {ctaLabel ?? t("notifyMe.join")} <ArrowRight className="ml-2 size-4" aria-hidden />
         </Link>
       </Button>
     );
 
   const ask = async () => {
     setBusy(true);
-    const { error } = await db().from("feature_interest").insert({ user_id: userId, feature });
-    if (error && error.code !== "23505") {
-      setBusy(false);
+    try {
+      const { error } = await db().from("feature_interest").insert({ user_id: userId, feature });
+      if (error && error.code !== "23505") {
+        toast.error(t("notifyMe.error"));
+        return;
+      }
+      setAsked(true);
+      trackEvent("feature_interest", { feature });
+      toast.success(t("notifyMe.saved"));
+      // The tap is the member's request, so the browser may ask about push now. Email and in-app work without it.
+      if (supportsWebPush() && Notification.permission === "default")
+        await enablePushNotifications("pwa_prompt").catch(() => undefined);
+    } catch {
       toast.error(t("notifyMe.error"));
-      return;
+    } finally {
+      setBusy(false);
     }
-    setAsked(true);
-    trackEvent("feature_interest", { feature });
-    toast.success(t("notifyMe.saved"));
-    // The tap is the member's request, so the browser may ask about push now. Email and in-app work without it.
-    if (supportsWebPush() && Notification.permission === "default")
-      await enablePushNotifications("pwa_prompt").catch(() => undefined);
-    setBusy(false);
   };
 
   return (
-    <Button size="lg" disabled={busy || asked} onClick={() => void ask()}>
+    <Button size="lg" className={className} disabled={busy || asked} onClick={() => void ask()}>
       {asked ? (
         <Check className="mr-2 size-4" aria-hidden />
       ) : (
         <BellRing className="mr-2 size-4" aria-hidden />
       )}
-      {asked ? t("notifyMe.done") : t("notifyMe.cta")}
+      {asked ? (doneLabel ?? t("notifyMe.done")) : (ctaLabel ?? t("notifyMe.cta"))}
     </Button>
   );
 }

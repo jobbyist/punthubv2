@@ -38,7 +38,11 @@ describe("memoizeQuotaClaim", () => {
   it("exposes result finalisation without repeating a denied claim", async () => {
     const finalise = vi.fn(async () => undefined);
     const claim = memoizeQuotaClaim(
-      async () => ({ granted: false, attemptId: "attempt-1", reasonCode: "global_parallel_period_budget_exhausted" }),
+      async () => ({
+        granted: false,
+        attemptId: "attempt-1",
+        reasonCode: "global_parallel_period_budget_exhausted",
+      }),
       finalise,
     );
     const denied = await claim("parallel-chat:low");
