@@ -26,10 +26,8 @@ import {
   fetchLeagueLimits,
   fetchMyLeagues,
   leagueErrorKey,
-  LEAGUE_SEASONS,
   trackLeagueLimitHit,
   type LeagueLimits,
-  type LeagueSeason,
   type LeagueSummary,
 } from "@/lib/leagues-data";
 import {
@@ -67,7 +65,6 @@ function LeaguesHub() {
   const [leagues, setLeagues] = useState<LeagueSummary[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [name, setName] = useState("");
-  const [season, setSeason] = useState<LeagueSeason>("ongoing");
   const [busy, setBusy] = useState(false);
   /** The form is folded away on phones until "Start a league" is tapped. */
   const [starting, setStarting] = useState(false);
@@ -154,14 +151,9 @@ function LeaguesHub() {
     }
     setBusy(true);
     try {
-      const id = await createLeague(
-        clean,
-        season,
-        scoring,
-        scoring === "score" ? comps : undefined,
-      );
+      const id = await createLeague(clean, scoring, scoring === "score" ? comps : undefined);
       trackEvent("league_created", {
-        season,
+        season: "ongoing",
         scoring_mode: scoring,
         ...(scoring === "score" ? { competitions: comps.length } : {}),
       });
@@ -265,23 +257,6 @@ function LeaguesHub() {
               required
               className="mt-1 h-12 scroll-mt-28 rounded-2xl"
             />
-            <fieldset className="mt-4">
-              <legend className="text-sm font-semibold">{t("create.season")}</legend>
-              <div className="mt-2 grid gap-2">
-                {LEAGUE_SEASONS.map((s) => (
-                  <label key={s} className="flex items-center gap-2 text-sm">
-                    <input
-                      type="radio"
-                      name="season"
-                      value={s}
-                      checked={season === s}
-                      onChange={() => setSeason(s)}
-                    />
-                    {t(`season.${s === "festive-2026" ? "festiveLong" : "ongoingLong"}`)}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
             {modeOpen && (
               <fieldset className="mt-4">
                 <legend className="text-sm font-semibold">{t("mode.legend")}</legend>

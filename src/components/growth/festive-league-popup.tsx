@@ -19,6 +19,7 @@ import {
 } from "@/lib/festive-campaign";
 import { getMemberSignals } from "@/lib/member-signals.functions";
 import { formatDayMonth } from "@/lib/format";
+import { showsMemberCount } from "@/lib/leagues-data";
 import { logPopupEvent } from "@/lib/popup-settings";
 
 const KEY = "festive_league";
@@ -114,10 +115,12 @@ export function FestiveLeaguePopup() {
           <DialogDescription className="mt-3 text-sm leading-relaxed text-white/70">
             {t("festive.popup.body", range)}
           </DialogDescription>
-          <p className="mt-3 flex items-center gap-2 text-xs font-semibold text-white/80">
-            <Users className="size-4 text-[#4ADE80]" aria-hidden />
-            {t("festive.members", { count: campaign.members })}
-          </p>
+          {showsMemberCount(campaign.members) && (
+            <p className="mt-3 flex items-center gap-2 text-xs font-semibold text-white/80">
+              <Users className="size-4 text-[#4ADE80]" aria-hidden />
+              {t("festive.members", { count: campaign.members })}
+            </p>
+          )}
           {campaign.giveaway_open && (
             <p className="mt-3 border border-[#4ADE80]/35 bg-[#16A34A]/10 p-3 text-xs leading-relaxed text-white/80">
               <span className="mr-1.5 border border-white/30 px-1 text-xs font-bold">

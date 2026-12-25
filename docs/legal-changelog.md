@@ -1,3 +1,17 @@
+## 26 December 2026: rugby and basketball in Fantasy Arena (Terms and Privacy 2026-12-26-fantasy-arena-sports) `[attorney review]`
+
+- **What changed (owner approval, 25 Dec 2026):** Fantasy Arena gets a rugby round and a basketball round each day beside football, each with invented clubs and players, its own squad of five and its own season table. Both sports ship switched off. An admin can switch each one on for admins only first, then for everyone who can play the Arena. Still free, with nothing to win but a place or a badge.
+- **Data:** `fantasy_squads` now holds one row per member per sport, and rounds, clubs and players name their sport. No new kind of information is collected and there is no new processor or cookie. The data export lists every squad and names the sport of each round. Migration `20261225230000_fantasy_arena_rugby_basketball.sql`.
+- **Pages:** `/terms` Fantasy Arena paragraph and `/privacy` row "Fantasy Arena" (EN and AF); `notice_versions` rows terms and privacy `2026-12-26-fantasy-arena-sports`. `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** simulated rugby and basketball beside football in a free game; Afrikaans.
+
+## 25 December 2026: captains can delete a private Mini-League (Terms and Privacy 2026-12-25-delete-league) `[attorney review]`
+
+- **What changed (owner request, 25 Dec 2026):** a captain can delete a private Mini-League they started, after a clear confirmation (they type the league's name when other members are in it). It closes for every member at once, open invitations are cancelled and the other members are told in the app. Picks, results and PuntPoints already earned stay. League PuntPoints not paid yet are lost and the league stops counting for the monthly giveaway. Public leagues can't be deleted by anyone but Puntr. A league also shows no member count until someone other than its captain joins.
+- **Data:** new column `leagues.deleted_at`. A deleted league can no longer be read by its members. An admin can restore it for 30 days; then the daily job `leagues-purge-deleted` erases the league, its memberships, invitations, join records and Fantasy Arena matchups. Migration `20261225204500_captain_delete_league.sql`.
+- **Pages:** `/terms` Mini-Leagues clause and `/privacy` row "Mini-Leagues" (EN and AF); `notice_versions` rows terms and privacy `2026-12-25-delete-league`. `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** a captain's deletion removing other members' unpaid league PuntPoints and their giveaway entries from that league; the 30-day period; Afrikaans.
+
 ## 25 December 2026: Fantasy Arena early access by group, corrections and reports (Terms and Privacy 2026-12-25-fantasy-arena-groups) `[attorney review]`
 
 - **What changed (owner decisions, 25 Dec 2026):** all Founding Members, brand ambassadors and Puntr Pro members get into Fantasy Arena early, beside admins and people added by hand. Admins can pause the game, correct a finished result with a reason that players see, and answer reports. A member can report a round they played in, once, for seven days. Every player now has an invented, drawn portrait.

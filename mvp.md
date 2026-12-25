@@ -83,7 +83,8 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 - [x] 25 Dec (owner decisions): early access for all Founding Members, brand ambassadors and Puntr Pro members, each with a switch; one daily round stays; no licence needed; PR #827 closed.
 - [x] 25 Dec: admin controls in Admin > Fantasy Arena: pause and start football, check and correct results with a reason players see, answer reports, test sprint and cup, rules. Migration `20261225200000_fantasy_arena_admin_controls.sql`.
 - [x] 25 Dec: portraits for all 66 players (60 new, drawn in the style of the owner's six).
-- [ ] Rugby and basketball: designs with the owner for approval. Nothing is built until he approves.
+- [x] 25 Dec: rugby and basketball designs approved by the owner.
+- [ ] Rugby and basketball built: 12 clubs, 108 players, an engine, daily round, sprints, season table and switch for each sport (`20261225230000_fantasy_arena_rugby_basketball.sql`). Both ship switched off. Mini-Leagues and the cup stay football only. Still to do: apply the migration, 96 portraits (players without one wear their club shirt), an admin test round per sport, then the owner decides when each sport opens.
 - [ ] Opens to everyone only after 250 weekly active predictors (owner, 23 Dec 2026). No announcement until then.
 
 ### 23 December 2026: Product redesign, designs waiting for approval (Platform Updates "Designs for approval" tasks)
@@ -1326,3 +1327,17 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] PUNT AI guide 1.4.1 is filed in Admin > Internal documents (25 Dec 2026).
 - [ ] The ten PUNT AI 1.4.0 quality questions in Admin > PUNT AI are not checked yet.
 - [ ] Release pop-up, email and Newsroom article: drafted together with the PUNT AI 1.4.0 news, waiting for the owner's approval.
+
+## 25 December 2026: Captains can delete a private Mini-League (Platform Updates "Mini-Leagues: captains can delete a private league, new leagues hide the member count")
+
+- [x] "Delete this league" on the captain's league page (`src/components/leagues/delete-league.tsx`). The sheet says what goes and what stays; with other members in the league, the captain types its name first. Private leagues only, checked in the database (`delete_league`).
+- [x] It closes for everyone at once and the other members are told in the app. They keep their picks, results and PuntPoints. An admin can restore it for 30 days (Admin > Growth > Leagues), then it is erased.
+- [x] No member count until someone other than the captain joins: league list, league page, pick list, invite page, WhatsApp picture, share card, moved pools and Fantasy Arena. Members who left no longer count.
+- [x] `/terms` and `/privacy` (EN and AF), `docs/legal-changelog.md`.
+- [x] Owner said "Put it live" on 25 Dec 2026 at 22:48 SAST: `20261225204500_captain_delete_league.sql` applied, PR #874 merged.
+
+## 25 December 2026: One Festive League (Platform Updates "Mini-Leagues: one Festive League, no new ones")
+
+- [x] Owner, 25 Dec 2026: "Don't allow anyone to create any more festive leagues". A trigger on `leagues` refuses any new festive league, for members and admins (`20261225213000_one_festive_league.sql`). Drop the trigger to run one next year.
+- [x] `festive_league_public()` finds the league by its key, so a private league can never take the public one's place on the join cards, the pop-up or the homepage.
+- [x] The season choice is gone from the start-a-league form (every new league is ongoing), and the festive form is gone from Admin > Growth > Leagues.

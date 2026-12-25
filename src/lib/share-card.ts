@@ -37,8 +37,8 @@ export interface InviteCardSpec extends CardChrome {
   /** Small label above the name, e.g. "Join my Mini-League". */
   heading: string;
   leagueName: string;
-  /** e.g. "5 of 30 in" */
-  slots: string;
+  /** e.g. "5 of 30 in". Null while only the captain is in the league: no count is drawn. */
+  slots: string | null;
   /** The link shown in the green block, without the scheme. */
   linkDisplay: string;
   /** e.g. "Free to join. Picks lock at kick-off." */
@@ -220,14 +220,15 @@ function drawInvite(ctx: CanvasRenderingContext2D, spec: InviteCardSpec) {
   lines.forEach((line, i) => ctx.fillText(line, PAD, 400 + i * 128));
 
   // Slots pill.
-  ctx.font = font(800, 38, DISPLAY);
-  const pillText = spec.slots;
-  const pillW = ctx.measureText(pillText).width + 64;
-  const pillY = 400 + Math.max(lines.length - 1, 0) * 128 + 70;
-  ctx.fillStyle = GREEN;
-  ctx.fillRect(PAD, pillY, pillW, 76);
-  ctx.fillStyle = WHITE;
-  ctx.fillText(pillText, PAD + 32, pillY + 52);
+  if (spec.slots) {
+    ctx.font = font(800, 38, DISPLAY);
+    const pillW = ctx.measureText(spec.slots).width + 64;
+    const pillY = 400 + Math.max(lines.length - 1, 0) * 128 + 70;
+    ctx.fillStyle = GREEN;
+    ctx.fillRect(PAD, pillY, pillW, 76);
+    ctx.fillStyle = WHITE;
+    ctx.fillText(spec.slots, PAD + 32, pillY + 52);
+  }
 
   // Link block.
   const blockY = CARD_HEIGHT - 150 - 24 - 300;
