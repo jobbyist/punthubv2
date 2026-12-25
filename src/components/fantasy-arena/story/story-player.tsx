@@ -49,7 +49,7 @@ export interface StoryPlayerProps {
   onFinish: (choices: Choices, us: number, them: number) => Promise<StoryAward>;
   onClose: () => void;
   /** Buttons on the last screen. */
-  endActions: (result: { us: number; them: number }) => React.ReactNode;
+  endActions: (run: StoryRun) => React.ReactNode;
 }
 
 interface SceneProps<S> {
@@ -865,7 +865,6 @@ function End({
           .filter((p) => p !== choices.out)
           .map((p) => [cast[p]?.name ?? "", cast[p]?.number] as const)
       : (scene.note?.rows ?? []).map((r) => [r, undefined] as const);
-  const state = resultOf(run, choices);
   return (
     <div className="relative overflow-hidden rounded-3xl bg-[#07100A] px-4 pb-5 pt-6 text-center">
       <p className="font-semibold leading-relaxed">{scene.intro}</p>
@@ -913,9 +912,7 @@ function End({
           </p>
         </div>
       )}
-      <div className="mt-4 space-y-2.5">
-        {actions({ us: state?.us ?? 0, them: state?.them ?? 0 })}
-      </div>
+      <div className="mt-4 space-y-2.5">{actions({ ...run, choices, status: "finished" })}</div>
     </div>
   );
 }

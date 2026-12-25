@@ -68,7 +68,8 @@
     "leagues": "Ligas",
     "cup": "Beker",
     "badges": "Kentekens",
-    "story": "Storie"
+    "story": "Storie",
+    "faceoff": "Face-Off"
   },
   "captain": {
     "short": "K",
@@ -134,7 +135,16 @@
     "story_stat_full": "Daardie syfer is vol.",
     "story_not_enough_points": "Jy het meer Arena Points daarvoor nodig.",
     "insufficient_credits": "Jy het nie genoeg krediete daarvoor nie.",
-    "fair_use_reached": "Jy het hierdie maand se Pro-krediete gebruik."
+    "fair_use_reached": "Jy het hierdie maand se Pro-krediete gebruik.",
+    "faceoff_gone": "Daardie Face-Off is nie meer oop nie.",
+    "faceoff_unavailable": "Daardie lid kan nie nou 'n Face-Off vat nie.",
+    "faceoff_already_open": "Jy het reeds 'n oop Face-Off met daardie lid.",
+    "faceoff_open_limit": "Jy het reeds soveel uitdagings wat wag as wat jy kan. Kanselleer eers een, of wag vir 'n antwoord.",
+    "faceoff_self": "Jy kan nie jouself uitdaag nie. Probeer 'n oefenwedstryd.",
+    "faceoff_bad_call": "Dit het nie gewerk nie. Probeer weer.",
+    "faceoff_too_late": "Daardie oomblik is verby.",
+    "faceoff_talk_closed": "Tunnel Talk is gesluit vir hierdie wedstryd.",
+    "faceoff_talk_slow": "Wag 'n minuut voor die volgende reël."
   },
   "problem": {
     "size": "Kies vyf spelers: een doelwagter en vier veldspelers.",
@@ -701,6 +711,235 @@
         "name": "Senuwees",
         "body": "Bly kalm wanneer die skare draai"
       }
+    },
+    "comic": {
+      "title": "Jou strokiesprent",
+      "read": "Lees jou strokiesprent",
+      "page": "Bladsy {{n}} van {{total}}",
+      "previous": "Vorige bladsy",
+      "next": "Volgende bladsy",
+      "save": "Stoor as PDF",
+      "keep": "Dit is joune om te hou en te druk. Jou eie telling en spanblad is daarin. Vir volwassenes, 18+.",
+      "footer": "{{title}}, episode {{number}}",
+      "legal": "18+ | Speel verantwoordelik | {{phone}}",
+      "lockedTitle": "Jou strokiesprent is nog nie gereed nie",
+      "lockedBody": "Maak die volle episode klaar en die strokiesprent is joune, met jou eie telling daarin."
+    },
+    "recapLeftOut": "Ek het {{name}} uitgelaat. Wie sou jy los?",
+    "shareWait": "Maak jou prent"
+  },
+  "faceoff": {
+    "title": "Face-Off",
+    "practice": "Oefening",
+    "lead1": "Twee afrigters, ses oomblikke. Julle kies albei in die geheim, dan wys albei keuses. Geen geluk nie.",
+    "firstFree": "Jou eerstes is gratis",
+    "left": "{{count}} oor",
+    "entryIs_one": "'n Face-Off kos {{count}} krediet",
+    "entryIs_other": "'n Face-Off kos {{count}} krediete",
+    "entryFree": "Gratis, {{count}} oor",
+    "yours": "Jou Face-Offs",
+    "mates": "Jou Mini-Liga-maats",
+    "noMates": "Niemand in jou Mini-Ligas kan nou al speel nie. Daag iemand met hul gebruikersnaam uit, of stuur 'n skakel.",
+    "byLink": "Enigiemand met jou skakel",
+    "byLinkButton": "Nooi met 'n skakel",
+    "practise": "Oefen gratis",
+    "practiseAgain": "Oefen weer",
+    "username": "Gebruikersnaam",
+    "challenge": "Daag uit",
+    "challengeName": "Daag @{{name}} uit",
+    "inviteTitle": "Nooi iemand met 'n skakel",
+    "challengeBody": "As niemand binne 24 uur aanvaar nie, kom jou inskrywing terug.",
+    "speed": "Spoed",
+    "speeds": {
+      "slow": {
+        "title": "Vat jou tyd",
+        "body": "Tot 24 uur per keuse. Ons laat weet jou wanneer dit jou beurt is."
+      },
+      "live": {
+        "title": "Regstreeks",
+        "body": "Omtrent 30 sekondes per keuse. Julle moet albei hier wees."
+      }
+    },
+    "yourEntry": "Jou inskrywing",
+    "send": "Stuur die uitdaging",
+    "makeLink": "Maak my skakel",
+    "fairEntry": "'n Inskrywing betaal om die wedstryd te speel. Dit is nie 'n inset nie, en die wenner kry geen krediete, punte of geld nie.",
+    "nothingToWin": "Albei kante is altyd gelyk. Niks wat jy verdien of koop, verander 'n Face-Off nie, en daar is niks om te wen of te verloor nie.",
+    "challengesOn": "Lede kan jou uitdaag.",
+    "challengesOff": "Niemand kan jou uitdaag nie.",
+    "allow": "Laat uitdagings toe",
+    "stop": "Stop uitdagings",
+    "notPlayed": "Nog nie gespeel nie",
+    "lead": "Jy lei {{won}} teen {{lost}}",
+    "trail": "Jy is agter, {{won}} teen {{lost}}",
+    "level": "Gelyk op {{won}} elk",
+    "turn": {
+      "answer": "Het jou uitgedaag",
+      "sent": "Wag vir 'n antwoord",
+      "call": "Jou keuse",
+      "wait": "Wag vir hul keuse"
+    },
+    "over": {
+      "win": "Jy het gewen",
+      "defeat": "Jy het verloor",
+      "draw": "Gelykop",
+      "declined": "Nie aanvaar nie",
+      "cancelled": "Afgestel",
+      "expired": "Nie betyds aanvaar nie"
+    },
+    "momentAttack": "Oomblik {{n}} van 6, jy val aan",
+    "momentDefend": "Oomblik {{n}} van 6, jy verdedig",
+    "askAttack": "Waarheen gaan dit?",
+    "askDefend": "Hoe keer jy hulle?",
+    "secret": "Kies een. Hulle sien dit eers wanneer julle albei vasgemaak het.",
+    "call": {
+      "middle": "Deur die middel",
+      "wide": "Al langs die kant",
+      "keep": "Hou die bal",
+      "deep": "Staan diep",
+      "press": "Druk hoog",
+      "show": "Dwing hulle wyd"
+    },
+    "tip": {
+      "middle": "Vinnig en reguit. Hoë druk haat dit.",
+      "wide": "Buite om. Beste teen 'n diep verdediging.",
+      "keep": "Laat hulle na jou toe kom. Beste wanneer hulle die vleuel bewaak.",
+      "deep": "Maak die middel vol. Keer 'n lopie reguit op jou af.",
+      "press": "Jag die bal. Vang 'n span wat dit hou.",
+      "show": "Bewaak die vleuel. Keer die bal al langs die kant."
+    },
+    "lock": "Maak vas",
+    "locked": "Vasgemaak: {{call}}",
+    "waitLive": "Wag vir {{name}} om te kies.",
+    "waitSlow": "{{name}} het tot 24 uur. Ons laat weet jou, so jy kan hierdie bladsy verlaat.",
+    "secondsLeft_one": "{{count}} sekonde oor",
+    "secondsLeft_other": "{{count}} sekondes oor",
+    "minutesLeft_one": "{{count}} minuut oor",
+    "minutesLeft_other": "{{count}} minute oor",
+    "hoursLeft_one": "{{count}} uur oor",
+    "hoursLeft_other": "{{count}} uur oor",
+    "warned": "Jy het 'n keuse gemis, so die speletjie het een vir jou gemaak. Mis nog een en die wedstryd is verlore.",
+    "autoCall": "Die speletjie het vir jou gekies",
+    "theyChose": "{{name}} het gekies",
+    "seeResult": "Sien die uitslag",
+    "outcome": {
+      "attack": {
+        "goal": "Doel!",
+        "half": "Halwe kans",
+        "stopped": "Gekeer"
+      },
+      "defend": {
+        "goal": "Hulle teken aan",
+        "half": "Halwe kans",
+        "stopped": "Jy keer dit"
+      }
+    },
+    "why": {
+      "attack": {
+        "middle": {
+          "deep": "Drie lywe in die middel. Nêrens om heen te gaan nie.",
+          "press": "Hulle het kom druk en jy het reg verby hulle gehardloop.",
+          "show": "Jy het 'n gaping gekry, maar dit het toegegaan."
+        },
+        "wide": {
+          "deep": "Hulle het die middel volgemaak, so jy het om hulle gegaan.",
+          "press": "Jy het die dwarsskop ingekry. Niemand was daar nie.",
+          "show": "Hulle het presies gestaan waar jy heen wou gaan."
+        },
+        "keep": {
+          "deep": "Jy het gewag. Hulle ook.",
+          "press": "Hulle was op jou voor jy kon omdraai.",
+          "show": "Hulle het die vleuel bewaak en die deur oopgelos."
+        }
+      },
+      "defend": {
+        "middle": {
+          "deep": "Hulle het reguit in jou muur vasgehardloop.",
+          "press": "Jy het gaan druk en hulle het reg verby jou gehardloop.",
+          "show": "Hulle het 'n gaping gekry, maar jy het dit toegemaak."
+        },
+        "wide": {
+          "deep": "Jy het die middel volgemaak, so hulle het om jou gegaan.",
+          "press": "Die dwarsskop het gekom. Niemand was daar nie.",
+          "show": "Jy het presies gestaan waar hulle heen wou gaan."
+        },
+        "keep": {
+          "deep": "Hulle het gewag. Jy ook.",
+          "press": "Jy was op hulle voor hulle kon omdraai.",
+          "show": "Jy het die vleuel bewaak en die deur oopgelos."
+        }
+      }
+    },
+    "attacking": "Val aan",
+    "defending": "Verdedig",
+    "callMade": "Keuse gemaak",
+    "choosing": "Kies nog",
+    "you": "Jy",
+    "practiceSide": "Oefenspan",
+    "leave": "Verlaat die wedstryd. Dit is gestoor.",
+    "result": {
+      "win": "Jy het {{name}} geklop",
+      "defeat": "{{name}} het jou geklop",
+      "draw": "Jy en {{name}} speel gelykop"
+    },
+    "halves": {
+      "win": "Gelyk op doele. Jy het meer halwe kanse gehad.",
+      "defeat": "Gelyk op doele. Hulle het meer halwe kanse gehad."
+    },
+    "forfeit": {
+      "win": "Hulle het twee keuses gemis, so die wedstryd is joune.",
+      "defeat": "Jy het twee keuses gemis, so die wedstryd is hulle s'n.",
+      "draw": "Julle het albei twee keuses gemis."
+    },
+    "short": {
+      "for": "Doel",
+      "against": "Doel teen",
+      "half": "Halwe kans",
+      "stopped": "Gekeer"
+    },
+    "sixMoments": "Die wedstryd, oomblik vir oomblik",
+    "rematch": "Speel weer",
+    "back": "Terug na Face-Off",
+    "linkReady": "Jou skakel is gereed",
+    "linkBody": "Die eerste persoon met Arena-toegang wat dit oopmaak, kan die uitdaging vat. Dit werk tot {{when}}.",
+    "sentTo": "Uitdaging gestuur aan {{name}}",
+    "sentBody": "Hulle het tot {{when}} om te aanvaar. As hulle nie doen nie, kom jou inskrywing terug.",
+    "shareLink": "Deel die skakel",
+    "shareText": "Ek soek 'n Face-Off met jou op Puntr. Ses oomblikke, geen geluk nie. 18+",
+    "cancel": "Kanselleer die uitdaging",
+    "wants": "{{name}} soek 'n Face-Off",
+    "accept": "Aanvaar",
+    "notNow": "Nie nou nie",
+    "creditBack": "Jou krediet is terug",
+    "freeBack": "Jou gratis inskrywing is terug",
+    "nobody": "Niemand",
+    "offBody": {
+      "expired": "{{name}} het nie betyds aanvaar nie.",
+      "declined": "Die uitdaging is nie aanvaar nie.",
+      "cancelled": "Hierdie Face-Off is afgestel."
+    },
+    "someoneElse": "Daag iemand anders uit",
+    "goneTitle": "Hierdie uitdaging is nie meer oop nie",
+    "goneBody": "Dit is gevat, gekanselleer of die tyd het verstryk.",
+    "talk": "Tunnel Talk",
+    "talkNew": "Tunnel Talk, nuwe reël",
+    "talkBody": "Kitsreëls met {{name}}. Dit sluit 24 uur na die wedstryd.",
+    "talkEmpty": "Niemand het nog iets gesê nie.",
+    "quick": "Kitsreëls",
+    "line": {
+      "eish": "Eish!",
+      "good_call": "Goeie keuse",
+      "lucky": "Gelukkig!",
+      "you_think": "Jy dink so?",
+      "again": "Weer?",
+      "well_played": "Goed gespeel",
+      "too_easy": "Te maklik",
+      "watch_this": "Kyk hier",
+      "nervous": "Al senuweeagtig?",
+      "sharp": "Skerp!",
+      "my_turn": "My beurt",
+      "respect": "Respek"
     }
-  }
+  },
+  "inventedPilot": "Alle klubs, spelers en stories is uitgedink."
 }

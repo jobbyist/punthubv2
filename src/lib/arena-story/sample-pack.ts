@@ -1,4 +1,5 @@
-/** A made-up episode for tests only. It has nothing to do with the real story, which never goes in this repository. */
+/** A made-up episode for tests and for starting a new one in Admin. It has nothing to do with the real story, which
+    never goes in this repository. */
 import type { MatchCall, MatchMoment, StoryPack } from "./pack";
 
 const line = (text: string) => ({ name: "Sample", text });
@@ -137,5 +138,34 @@ export const SAMPLE_PACK: StoryPack = {
       body: "Sample body.",
       next: { label: "Next, episode 2", title: "Sample next" },
     },
+  },
+  comic: {
+    cover: {
+      title: ["Sample", "Comic"],
+      line: "Sample line.",
+      art: [{ key: "face", x: 49, y: 408, w: 695 }],
+    },
+    pages: [
+      [
+        {
+          x: 40,
+          y: 40,
+          w: 714,
+          h: 320,
+          set: "tunnel",
+          caption: { text: "Sample caption.", at: "top" },
+          bubble: { text: "Sample speech from {captain}.", x: 430, y: 90, w: 250 },
+        },
+        {
+          x: 40,
+          y: 380,
+          w: 714,
+          h: 300,
+          shout: { text: "GOAL!", x: 60, y: 80, size: 116, color: "#fff" },
+          when: { "@result": ["win"] },
+        },
+        { x: 40, y: 700, w: 714, h: 360, own: { kind: "sheet", x: 60, y: 30, title: "Your five" } },
+      ],
+    ],
   },
 };

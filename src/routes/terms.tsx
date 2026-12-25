@@ -202,8 +202,8 @@ function Terms() {
               version with animated scenes, voices and a comic to keep. The full version costs
               credits, shown before you confirm, once per episode, and does not change your chances
               in the game. In a Face-Off two people play one short match against each other. Each
-              person&apos;s first three entries are free. After that an entry costs 1 credit, shown
-              before you confirm. If the other person does not accept within 24 hours, or nobody
+              person starts with free entries, three when this was written. After that an entry costs
+              credits, one when this was written, always shown before you confirm. If the other person does not accept within 24 hours, or nobody
               makes a call, the entry is returned. An entry pays for playing the match: it is not a
               stake, nothing is won or lost with it and the winner receives no credits, PuntPoints
               or money. Missing two calls in a row ends the match as a defeat. The story, its clubs

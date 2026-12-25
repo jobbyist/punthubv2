@@ -68,7 +68,9 @@ const KEYS = [
   ...PROBLEMS.map((k) => `problem.${k}`),
   ...PROBLEMS.filter((k) => k !== "captain").map((k) => `cannot.${k}`),
   ...["league", "sprint", "cup"].map((k) => `round.name.${k}`),
-  ...["home", "story", "squad", "table", "leagues", "cup", "badges", "how"].map((k) => `tabs.${k}`),
+  ...["home", "story", "faceoff", "squad", "table", "leagues", "cup", "badges", "how"].map(
+    (k) => `tabs.${k}`,
+  ),
   ...["squad", "captain", "lock", "watch", "table", "league", "sprint", "cup"].flatMap((k) => [
     `how.steps.${k}.title`,
     `how.steps.${k}.body`,
