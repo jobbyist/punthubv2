@@ -36,12 +36,12 @@ function Terms() {
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
             <strong>Last Updated:</strong> 28 December 2026 (versions
-            2026-12-28-fantasy-arena-credits, 2026-12-28-fantasy-arena-story,
-            2026-12-25-fantasy-arena-pilot, 2026-12-28-fantasy-arena-open,
-            2026-12-26-fantasy-arena-sports, 2026-12-25-delete-league,
-            2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140, 2026-12-24-puntr-odds and
-            2026-12-24-fantasy-arena). Draft pending attorney review for provisions outside this
-            market-data disclosure.
+            2026-12-28-messages-and-points, 2026-12-28-fantasy-arena-credits,
+            2026-12-28-fantasy-arena-story, 2026-12-25-fantasy-arena-pilot,
+            2026-12-28-fantasy-arena-open, 2026-12-26-fantasy-arena-sports,
+            2026-12-25-delete-league, 2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140,
+            2026-12-24-puntr-odds and 2026-12-24-fantasy-arena). Draft pending attorney review for
+            provisions outside this market-data disclosure.
           </p>
 
           <Separator className="my-6" />
@@ -158,13 +158,13 @@ function Terms() {
                 The draw is retired and will not be reopened [attorney review].
               </li>
               <li>Educational content and betting resources</li>
-              <li>Links to licensed partners, marked &quot;Ad&quot;</li>
+              <li>Links to betting partners, marked &quot;Ad&quot;</li>
             </ul>
             <p className="leading-relaxed text-muted-foreground">
               <strong>Important:</strong> Puntr is not a bookmaker. We do not accept bets directly.
-              All betting transactions occur through third-party licensed betting operators. When
-              you place a bet through a linked platform, you are subject to that platform's terms
-              and conditions.
+              All betting transactions occur through third-party betting operators, not through
+              Puntr. When you place a bet through a linked platform, you are subject to that
+              platform's terms and conditions.
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               <strong>Odds on predictions:</strong> Puntr sets the odds on every football
@@ -269,7 +269,7 @@ function Terms() {
               and privacy notice also apply to the payment processing it performs.
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
-              <strong>Third-party services:</strong> If you follow a link to a licensed bookmaker or
+              <strong>Third-party services:</strong> If you follow a link to a bookmaker or
               retailer, you are subject to that company&apos;s terms, privacy policy and payment
               terms. Puntr is not responsible for their practices, policies or services. Puntr does
               not accept bets, hold betting funds or handle bookmaker winnings.
@@ -277,7 +277,10 @@ function Terms() {
             <p className="leading-relaxed text-muted-foreground">
               <strong>Affiliate Relationships:</strong> Puntr may earn a commission when you use a
               link marked &quot;Ad&quot;. Links are marked, and this does not change what you see in
-              the records. Only licensed partners appear.
+              the records. A partner appears only after we have checked and recorded its licence.
+              Some partners hold only a foreign licence and are not on the National Gambling Board
+              register: the Affiliate disclosure page names them, and their profile and every
+              advertisement for them say so [attorney review].
             </p>
           </section>
 
@@ -305,11 +308,10 @@ function Terms() {
               other abuse, and we may change the quests and points. [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
-              Practice Mode, open to Founding Members before launch, uses a fictional league with
-              invented teams, results and prices. Practice points and demo rewards have no value,
-              are separate from your PuntPoints and cannot be converted, redeemed for anything real
-              or exchanged for money. Practice picks never count towards your public record.
-              [attorney review]
+              Practice Mode uses a fictional league with invented teams, results and prices.
+              Practice points and demo rewards have no value, are separate from your PuntPoints and
+              cannot be converted, redeemed for anything real or exchanged for money. Practice picks
+              never count towards your public record. [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Community Duels (from launch): you can challenge another member, or post an open
@@ -321,9 +323,12 @@ function Terms() {
               invites and points earned in the last 7 days cannot be staked). Stakes are held until
               the match is settled: the member with more correct calls receives both stakes; a tie,
               a match that is not played or a challenge nobody accepts before kick-off returns them.
-              Duel XP (3 for a win, 1 for a draw) only ranks the Duel leaderboard. Duels never pay
-              money and PuntPoints keep no cash value. We may void duels and reverse points where
-              members collude or use more than one account. [attorney review]
+              Duel XP (3 for a win, 1 for a draw) only ranks the Duel leaderboard. When you create
+              or accept a duel you can also open a PUNT AI preview of the match. It is the same
+              match write-up as on the match page, with the same price and rules (section 10), never
+              shows the other member&apos;s calls and is not advice. Duels never pay money and
+              PuntPoints keep no cash value. We may void duels and reverse points where members
+              collude or use more than one account. [attorney review]
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
               Mini-Leagues (from 14 December 2026): members aged 18 or over can start or join free,
@@ -471,7 +476,7 @@ function Terms() {
               PuntPoints have no cash value. They cannot be bought, sold or exchanged for money, and
               they never change rankings, the leaderboard or prize eligibility. From launch you may
               send PuntPoints to another member from your Wallet, within the limits shown there
-              (currently 10 to 200 points at a time, 200 a day and 1,000 a month, from an account at
+              (currently 10 to 200 points at a time, 250 a day and 5,000 a month, from an account at
               least 14 days old). Points earned in the last 7 days and points from invites cannot be
               sent. Transfers are final. Selling or buying PuntPoints, or moving them between your
               own accounts, is not allowed, and we may reverse transfers and close accounts that
@@ -481,23 +486,22 @@ function Terms() {
               You can redeem PuntPoints for the vouchers, sponsored rewards and perks listed on the
               Rewards page, while they last. The catalogue can include OTT vouchers, Pay-As-You-Go
               credit packs, free Puntr Pro passes, Puntr and sports merchandise and match tickets.
-              Rewards can be redeemed from the launch on 1 December 2026; before then the Rewards
-              page shows a preview. Points costs, stock and availability may change. Every
-              redemption is checked and approved by us before it is sent: we email you when it is
-              approved, and if we cannot approve it your points are returned to your balance and we
-              tell you why. Approved vouchers are emailed as codes; credits and Pro time are added
-              to your account; Pro passes do not renew and are never billed; physical rewards and
-              tickets are delivered to South African addresses only, and we ask for your delivery
-              details by email when you redeem. Match tickets depend on availability for the match
-              you choose and do not include travel. You must verify your identity on your account
-              page before you redeem any reward. Rewards are provided by Puntr or our partners and
-              are subject to their terms. Not every reward is open to every member: a reward may
-              need a confirmed email, and betting vouchers, if we offer them, are only for members
-              aged 18 or older who are not on a break. We may refuse, or reverse, points and
-              redemptions obtained through fraud, abuse, multiple accounts or error, and points
-              earned through an invite can be reversed if either account is removed shortly
-              afterwards. We will give 30 days notice before ending the scheme. What is available at
-              any time is shown on the Rewards page. [attorney review]
+              Points costs, stock and availability may change. Every redemption is checked and
+              approved by us before it is sent: we email you when it is approved, and if we cannot
+              approve it your points are returned to your balance and we tell you why. Approved
+              vouchers are emailed as codes; credits and Pro time are added to your account; Pro
+              passes do not renew and are never billed; physical rewards and tickets are delivered
+              to South African addresses only, and we ask for your delivery details by email when
+              you redeem. Match tickets depend on availability for the match you choose and do not
+              include travel. You must verify your identity on your account page before you redeem
+              any reward. Rewards are provided by Puntr or our partners and are subject to their
+              terms. Not every reward is open to every member: a reward may need a confirmed email,
+              and betting vouchers, if we offer them, are only for members aged 18 or older who are
+              not on a break. We may refuse, or reverse, points and redemptions obtained through
+              fraud, abuse, multiple accounts or error, and points earned through an invite can be
+              reversed if either account is removed shortly afterwards. We will give 30 days notice
+              before ending the scheme. What is available at any time is shown on the Rewards page.
+              [attorney review]
             </p>
           </section>
 
@@ -533,7 +537,7 @@ function Terms() {
               leaderboard positions until separate contest rules are published. Those rules will say
               who can enter, how winners are chosen and what is awarded. Rewards you redeem with
               PuntPoints are a loyalty scheme, not a prize or a contest. The monthly Mini-League
-              voucher giveaway in section 7 is the one promotion with a prize, under the rules set
+              voucher giveaway in section 6 is the one promotion with a prize, under the rules set
               out there.
             </p>
           </section>
@@ -708,6 +712,24 @@ function Terms() {
             <p className="leading-relaxed text-muted-foreground">
               You represent that you own or have the necessary rights to all content you submit and
               that such content does not violate any third-party rights or applicable laws.
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              <strong>Messages (from 25 December 2026):</strong> direct messages are off until you
+              switch them on in Account &gt; Privacy, and work only when the other member has
+              switched them on too. They are open between Puntr Pro members and members whose
+              Tipster Support is active, and between members of the same Mini-League. Both of you
+              must be 18 or older and not on a break, suspended or banned. Messages are text only,
+              up to 1,000 characters, with limits on how many you can send. You may not use them to
+              harass, threaten or impersonate anyone, to send sexual or unlawful content, to offer
+              or arrange bets, to promote a bookmaker or to share links or contact details, and we
+              block some of this automatically. You can mute, block or report a member at any time.
+              When you report a message we keep a copy and our team reads it. Our admin screens show
+              our team reported messages only. If three different members report someone within
+              seven days, their messages are paused for seven days automatically, and we may pause
+              them for 7, 30 or 90 days or close the account. We tell the member how long the pause
+              lasts and how to contact support, never who reported them. Messages are deleted 90
+              days after they were sent. A message is the view of the member who sent it, not of
+              Puntr, and is not advice [attorney review].
             </p>
           </section>
 

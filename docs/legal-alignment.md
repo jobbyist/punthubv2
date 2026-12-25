@@ -24,6 +24,8 @@ legal pages in the same PR. The owner and counsel approve afterwards, so each ch
 | Fantasy Arena (daily rounds, sprints, cups, Arena Points, head to heads in a Mini-League, corrections, reports) | §4 Fantasy Arena paragraph | Data table row "Fantasy Arena"; data export | None | `docs/legal-changelog.md` (24 to 28 Dec 2026) `[attorney review]` |
 | Story Mode and Face-Off (credits, free entries, returned entries, quick lines) | §4 Story Mode and Face-Off paragraphs, §10 monthly credits | Data table row "Fantasy Arena"; data export | None | `/refunds` "Credits used in Fantasy Arena"; `docs/legal-changelog.md` (28 Dec 2026) `[attorney review]` |
 | Trading cards (unlocked with Arena Points; 5% boost in daily rounds; shown on profiles) | §4 Trading cards paragraph | Data table row "Fantasy Arena"; data export | None | `docs/legal-changelog.md` (28 Dec 2026) `[attorney review]` |
+| Direct messages (opt-in, reports, blocks, automatic pause, 90-day deletion) | §14 Messages paragraph | Data table row "Direct messages"; data export | None | `docs/legal-changelog.md` (25 and 28 Dec 2026) `[attorney review]` |
+| PUNT AI preview of a match inside a duel | §6 Community Duels, §10 PUNT AI | PUNT AI data section | None | `docs/legal-changelog.md` (28 Dec 2026) |
 | New data field on a profile or table | | Data table in §2 | | `docs/privacy/README.md` data map |
 | New processor or third-party service | §5 payment processing | §6 processors and payment data table | Cookies if it sets any | PayFast by Network current; Ozow planned, not integrated |
 | New cookie, localStorage or sessionStorage key | | §10 | Essential or optional list | `docs/legal-alignment.md` storage list |
@@ -44,6 +46,7 @@ legal pages in the same PR. The owner and counsel approve afterwards, so each ch
 - Cookies: `puntr_consent` (180 days), `puntr_lang` (1 year).
 - localStorage: Supabase session (`sb-…-auth-token`), `puntr:ref`, `puntr:pending-picks` (24 hours or kick-off), `puntr:security-prompt` (3-day snooze).
 - sessionStorage: `puntr:claim:<user id>`.
+- The full list, item by item, is on `/cookies` (checked against the code on 26 Dec 2026).
 - Optional, behind consent: analytics events and affiliate click tracking.
 
 ## Processors and recipients
