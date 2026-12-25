@@ -15,6 +15,28 @@
 
 The tab uses the dedicated `puntr-fantasy-arena-public` bucket (20 MB per file). Object downloads are public by URL; bucket listing and all write operations are restricted by Storage RLS to authenticated admins via `is_admin()`. The existing `puntr-internal-documents` bucket remains private and unchanged. The library lists legacy Fantasy Arena objects from that private bucket with temporary signed links and provides an explicit publish/copy action; originals remain private after copying. Keep commercial, partner-confidential, credential and personal-data files in Admin → Internal Documents.
 
+## Internal documents library
+
+Admin → Platform → Internal documents holds a copy of every Puntr design, document, plan, audio and video file (owner rule, 26 Dec 2026). It uses the private `puntr-internal-documents` bucket: admins only, 20 MB per file, download links that expire after five minutes.
+
+| Folder | What goes in it |
+|---|---|
+| Send to partners | Only files approved for sharing with operators |
+| Commercial (confidential) | Partner notes, gap registers and anything that never leaves Puntr |
+| Reports and audits | Strategy, analytics and audits |
+| Plans and registers | Plans, briefs and decisions |
+| PFIE | Football intelligence engine documents |
+| Design and marketing | Boards, artwork, brand, screens, audio and video |
+| Other | Newsroom, magazine, guide and release packs |
+
+- **Name:** `<Area>_<Group>_<What-it-is>_<YYYY-MM-DD>_<STATUS>`, for example `Puntr_Release_Messages_2026-12-25_DRAFT.zip`. Fantasy Arena files start with `Arena_` and a group number (01 Brand, 02 Clubs, 03 Players, 04 Screens, 05 Story Mode, 06 Face-Off, 07 Cards and 3D, 08 Launch, 09 Plans) and add the sport. Status is LIVE, APPROVED, DRAFT, NOTES or REFERENCE.
+- **Other people's artwork** is REFERENCE, with "not Puntr's artwork, do not publish" in the name.
+- **File types:** PDF, pictures, text, HTML and Office files go in as they are. Audio, video, SVG, CSS and code go in a ZIP. Keep originals at full size; split anything over the limit.
+- **Never** use a folder called `fantasy-arena` in this bucket: the Fantasy Arena tab can publish that folder to its public library.
+- **Only add.** Earlier versions stay. A new version gets its own date.
+- The page lists up to 500 files per folder, so group small files in one ZIP. The list of everything stored is `Puntr_00-Index_...` in Plans and registers; add a new edition when you add a batch.
+- Leave out passwords, keys, bank and ID numbers, legal advice and members' personal details.
+
 ## Launch gate
 
 Live MVP features (picks, wallet, points leaderboard, credit spends) open to everyone at `launch_at`

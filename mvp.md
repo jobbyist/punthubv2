@@ -1414,3 +1414,9 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] `20261225235900` updated the live article in place, 25 Dec 2026 at 23:34 SAST.
 - [ ] Monday 28 December 2026 at 12:00 (owner: "YES"): the job `guide-arena-opens` (`20261226003000_guide_arena_opens.sql`) says Fantasy Arena is open once it is, names only the sports that are open, looks again every 5 minutes until 18:00, then removes itself. To put the old text back: `select private.guide_set_arena('{}');`.
 - [ ] January: drop or replace the two December sections.
+
+## 26 December 2026: every Puntr file kept in Admin (Platform Updates "Admin: every Puntr design, document, plan, audio and video file in Internal documents")
+
+- [x] Owner, 26 Dec 2026: "As a project rule make sure all Puntr designs, documents, plans, audio and video files are uploaded to admin and all Fantasy Arena Story Mode comics must have the official Puntr logo as well."
+- [x] Existing files copied into Admin > Platform > Internal documents (private, admins only), with an index in Plans and registers.
+- [x] Both rules are in `CLAUDE.md`; naming and folders are in `docs/ADMIN_PORTAL.md`. The page now lists up to 500 files per folder (it stopped at 200, so later files would have been hidden). No bucket or access rule changed.

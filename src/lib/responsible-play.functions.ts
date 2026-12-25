@@ -201,7 +201,7 @@ export const adminInternalDocumentsList = createServerFn({ method: "GET" })
     const perFolder = await Promise.all(
       DOCUMENT_FOLDERS.map(async ({ id }) => {
         const { data, error } = await bucket.list(id, {
-          limit: 200,
+          limit: 500,
           sortBy: { column: "name", order: "asc" },
         });
         if (error) throw new Error("Internal documents unavailable.");
