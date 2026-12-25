@@ -86,3 +86,78 @@
     animation: none;
   }
 }
+/* Trading cards float over their own shadow. */
+@keyframes arena-card-float {
+  50% {
+    transform: translateY(-3.2%) rotate(0.6deg);
+  }
+}
+@keyframes arena-card-shadow {
+  50% {
+    transform: scaleX(0.8);
+    opacity: 0.55;
+  }
+}
+.arena-card-float {
+  animation: arena-card-float 5.2s ease-in-out infinite;
+}
+.arena-card-shadow {
+  animation: arena-card-shadow 5.2s ease-in-out infinite;
+}
+/* A trading card in a browser without WebGL: two finished sides on a clear holder, turned with CSS. */
+.arena-card-room {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  perspective: 208cqh;
+}
+.arena-card-slab {
+  --half: 2.26cqh;
+  position: relative;
+  display: block;
+  height: 83cqh;
+  aspect-ratio: 41 / 66;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.arena-card-edge,
+.arena-card-side {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 6.7% / 4.2%;
+}
+.arena-card-edge {
+  border: 0.5cqh solid rgb(196 222 214 / 0.34);
+}
+.arena-card-wall {
+  position: absolute;
+  top: 4.5%;
+  height: 91%;
+  width: calc(2 * var(--half));
+  transform: rotateY(90deg);
+  background: linear-gradient(
+    rgb(226 242 237 / 0.5),
+    rgb(150 180 172 / 0.28) 30% 80%,
+    rgb(210 232 226 / 0.4)
+  );
+}
+.arena-card-side {
+  --out: 0.05cqh;
+  overflow: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(calc(var(--half) + var(--out)));
+}
+.arena-card-behind {
+  transform: rotateY(180deg) translateZ(calc(var(--half) + var(--out)));
+}
+.arena-card-lit {
+  --out: 0.12cqh;
+  opacity: var(--lit, 0.5);
+}
+@media (prefers-reduced-motion: reduce) {
+  .arena-card-float,
+  .arena-card-shadow {
+    animation: none;
+  }
+}
