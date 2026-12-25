@@ -124,10 +124,11 @@ export function mergeNewest(
 ): { messages: DmMessage[]; restarted: boolean } {
   const ids = new Set(page.map((m) => m.id));
   const overlaps = (shown ?? []).some((m) => ids.has(m.id));
-  if (!shown?.length || page.length === 0 || (page.length >= DM_PAGE_SIZE && !overlaps)) {
+  const first = page[0];
+  if (!shown?.length || !first || (page.length >= DM_PAGE_SIZE && !overlaps)) {
     return { messages: page, restarted: true };
   }
-  const start = Date.parse(page[0].created_at);
+  const start = Date.parse(first.created_at);
   // A short page is the whole conversation, so anything else on screen has been deleted.
   const earlier =
     page.length < DM_PAGE_SIZE
