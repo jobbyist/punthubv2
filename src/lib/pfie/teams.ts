@@ -157,10 +157,14 @@ const ALIASES: Record<string, string> = {
   // "AS FAR" loses its "AS" prefix as a publisher code, leaving "far".
   far: "royal armed forces",
   "ahli tripoli": "al ahli tripoli",
+  "al ahly tripoli": "al ahli tripoli",
   "stade brestois 29": "brest",
   "stade brestois": "brest",
   "hapoel be er sheva": "hapoel beer sheva",
   "bafana bafana": "south africa",
+  // Congo and DR Congo are two countries.
+  "congo dr": "dr congo",
+  "democratic republic of congo": "dr congo",
   // Duplicate fixtures found on 19 Dec 2026. "AS FAR" style codes aside, "AZ Alkmaar" loses its uppercase "AZ" prefix
   // (publisher-code stripping above) and becomes "alkmaar", so plain "AZ" must land on the same identity. Plain "AZ"
   // had left Excelsior v AZ open next to the settled Excelsior v AZ Alkmaar, and settlement reported an ambiguous name.
@@ -177,6 +181,13 @@ const ALIASES: Record<string, string> = {
   "st truidense": "sint truidense",
   "st truidense vv": "sint truidense",
   "cercle brugge ksv": "cercle brugge",
+  // Union Saint-Gilloise: Standard Liege v Union (26 Dec 2026) was stored twice under two spellings.
+  "royale union saint gilloise": "union st gilloise",
+  "royale union st gilloise": "union st gilloise",
+  "r union saint gilloise": "union st gilloise",
+  "union saint gilloise": "union st gilloise",
+  "union stgilloise": "union st gilloise",
+  "union sg": "union st gilloise",
   // N.E.C. and N.E.C. Nijmegen: Ararat-Armenia v N.E.C. was stored twice (10 Dec 2026).
   "nec nijmegen": "nec",
 };
@@ -187,8 +198,12 @@ export function normaliseTeam(name: string): string {
   const trimmed = name.trim();
   // RC is part of the official club name in "RC Deportivo", not a publisher table code.
   const isFarRabat = /^(?:AS\s+)?FAR\s+RABAT$/i.test(trimmed);
+  // "DR" is part of the country's name: without it DR Congo and Congo would be one team.
+  const isDrCongo = /^DR\s+Congo$/i.test(trimmed);
   const withoutCode =
-    trimmed === "RC Deportivo" || isFarRabat ? trimmed : trimmed.replace(/^[A-Z]{2,4}\s+/, "");
+    trimmed === "RC Deportivo" || isFarRabat || isDrCongo
+      ? trimmed
+      : trimmed.replace(/^[A-Z]{2,4}\s+/, "");
   // German clubs carry a numbered prefix ("1. FC Köln", "1. FSV Mainz 05") that most publishers drop.
   const withoutNumberedFcPrefix = withoutCode
     .replace(/^1\.\s*FC\s+/i, "")
@@ -247,14 +262,26 @@ function isSubset(small: string[], large: Set<string>): boolean {
 }
 
 /**
- * Clubs whose whole name also sits inside another club's name in the same league, with the word that marks the other
- * club. "Dundee" had been read as "Dundee United" whenever Dundee was not yet in the fixture list, which stored Dundee v
- * St Mirren (26 Dec 2026) and Rangers v Dundee (30 Dec) under the wrong club. "Club Brugge" (compared as "brugge") was
- * read as "Cercle Brugge" the same way. Longer spellings of the club itself, such as "Club Brugge KV", still match.
+ * Teams whose whole name also sits inside another team's name in the same competition, with the words that mark the
+ * other team. "Dundee" had been read as "Dundee United" whenever Dundee was not yet in the fixture list, which stored
+ * Dundee v St Mirren (26 Dec 2026) and Rangers v Dundee (30 Dec) under the wrong club. "Club Brugge" (compared as
+ * "brugge") was read as "Cercle Brugge" the same way, and Inter's Serie A matches were stored under "Milan" (22 Nov 2026
+ * to 6 Jan 2027). Longer spellings of the team itself, such as "Club Brugge KV", still match.
  */
 const OTHER_CLUB_WORDS: Readonly<Record<string, readonly string[]>> = {
   dundee: ["united"],
   brugge: ["cercle"],
+  milan: ["inter"],
+  // Al Ahly of Cairo and Al Ahli of Tripoli are both in the CAF Confederation Cup.
+  "al ahly": ["tripoli"],
+  ahly: ["tripoli"],
+  // Some sites print the city after the other three Riyadh clubs ("Al Shabab Riyadh").
+  "al riyadh": ["hilal", "nassr", "shabab"],
+  marseille: ["endoume"],
+  rouen: ["quevilly"],
+  guinea: ["bissau", "equatorial", "eq"],
+  sudan: ["south"],
+  congo: ["dr"],
 };
 
 /**

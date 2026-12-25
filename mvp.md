@@ -79,7 +79,7 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 ### 25 December 2026: Fantasy Arena public page for three sports (Platform Updates "Fantasy Arena: public page for three sports")
 - [x] `/fantasy-arena` shows football, rugby and basketball (owner, 25 Dec: "Put it live with all three sports"): a panel for each with its daily time, then its six clubs, six players and how a round works. It reads which sports members can play from `fantasy_open_sports()` (`20261226001000_fantasy_open_sports.sql`). A closed sport says it opens on Monday 28 December, and "Opening soon" after that day.
 - [x] Player tiles on My five and the sport home show the whole portrait. They were zoomed in and cut off the tops of heads.
-- [x] The other 96 rugby and basketball players have a portrait drawn in code. A painted one replaces it by saving over `public/fantasy/player-<slug>.webp`; the 12 painted ones are unchanged.
+- [x] The other 96 rugby and basketball players have a painted portrait in the style of the owner's first 12, saved over the code-drawn ones at `public/fantasy/player-<slug>.webp`. The first 12 are unchanged; the drawn set stays in the history (PR 884).
 
 ### 25 December 2026: Homepage marquee shows open leagues only (Platform Updates "Homepage marquee: open leagues and next match")
 - [x] The signed-in homepage marquee lists every covered league with a match open for picks in the next 14 days (it was five fixed leagues and 7 days), and hides the rest. A match leaves the marquee when its picks close at kick-off or once the member has locked any pick on it (single, stacked or from a slip), and the league moves to its next match without a reload. Rules in `src/lib/matchday-marquee.ts`.
@@ -1368,6 +1368,8 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] Owner said "Correct the match" and "Correct it" on 25 Dec 2026. Corrected in place, checked against spfl.co.uk and logged in `admin_audit_log`: Dundee v St Mirren (26 Dec, 17:00 SAST) and Rangers v Dundee (30 Dec, 21:45 SAST). No member picks were on either. Five AI picks and one duel between AI profiles stay on the first; both were priced again.
 - [x] Cause: `resolveTeam` (`src/lib/pfie/teams.ts`) took "Dundee" as a short form of "Dundee United" when Dundee was not yet in the fixture list. `OTHER_CLUB_WORDS` now lists clubs whose full name sits inside another club's, with the word that marks the other club. Tests in `teams.test.ts`.
 - [x] Owner said "Yes, fix it" on 25 Dec 2026 at 23:45 SAST: the same guard for Club Brugge, which could be read as Cercle Brugge (the cause of the Belgian correction of 24 December).
+- [x] Owner said "Yes, correct them" on 25 Dec 2026 at 23:52 SAST: eight matches stored under the wrong club. Seven were Inter's, listed as Milan's (Atalanta, Genoa, Frosinone, Torino and Lecce, all played; Sassuolo on 3 January and Lazio on 6 January), and one was Union v Club Brugge (20 December), listed as Cercle Brugge. Names only: no score, pick or duel changed.
+- [x] The same guard for the other names that could be confused: Al Ahly and Al Ahli Tripoli, Al Riyadh and the other Riyadh clubs, Marseille and Marseille Endoume, Rouen and Quevilly-Rouen, Guinea, Sudan and Congo. All spellings of Union Saint-Gilloise now count as one club, so both listings of Standard Liege v Union (26 December) settle; both stay because they hold AI picks.
 
 ## 25 December 2026: Festive League announcement (Platform Updates "Festive League announcement: article, email and new pictures")
 
