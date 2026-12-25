@@ -78,13 +78,6 @@
     "page": "Page {{page}}"
   },
   "marquee": {
-    "leagues": {
-      "all": "All top matches",
-      "psl": "PSL",
-      "epl": "Premier League",
-      "ucl": "Champions League",
-      "laliga": "La Liga",
-      "bundesliga": "Bundesliga"
-    }
+    "allLeagues": "All leagues"
   }
 }
