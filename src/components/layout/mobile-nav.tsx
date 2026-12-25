@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowUpRight, CalendarDays, Home, Plus, UserPlus, Users } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Home, Plus, Trophy, UserPlus, Users } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -11,7 +11,7 @@ import { UserAvatar } from "@/components/user-avatar";
 import { useAsync } from "@/hooks/use-async";
 import { useOnboardingQuiet } from "@/hooks/use-onboarding-quiet";
 import { fetchLiveFixtures } from "@/lib/fixtures";
-import { DOCK_SHEETS, type DockSheetKey } from "@/lib/nav";
+import { ARENA_NAV, DOCK_SHEETS, type DockSheetKey } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
 const SHEET_ICONS: Record<DockSheetKey, ComponentType<{ className?: string }>> = {
@@ -79,8 +79,9 @@ const slot =
 
 /**
  * The floating bottom navigation (phones and tablets) and the site menu it shares with the header.
- * Home, Matchday, Pick, Community, Me. Pick sits in the middle for guests and members alike, because calling a match
- * is what people come to do. Matchday and Community open a bottom sheet.
+ * Home, Matchday, Pick, Arena, Community, Me. Pick stands out for guests and members alike, because calling a match
+ * is what people come to do. Matchday and Community open a bottom sheet. Each tab is as wide as its label needs and
+ * they share what is left. Under 390px the bar uses a little more of the screen, so six labels fit at 320px too.
  */
 export function MobileNav() {
   const { t } = useTranslation("nav");
@@ -109,6 +110,7 @@ export function MobileNav() {
     ) ?? null;
   const myRecord = profile ? `/u/${profile.username}` : null;
   const onMe = Boolean(myRecord && path === myRecord);
+  const onArena = pathMatches(path, [ARENA_NAV.visitor]);
 
   return (
     <>
@@ -160,16 +162,16 @@ export function MobileNav() {
           inert={hidden}
           data-mobile-dock={hidden ? "hidden" : "shown"}
           className={cn(
-            "fixed inset-x-3 z-40 mx-auto max-w-md transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none lg:hidden",
+            "fixed inset-x-3 z-40 mx-auto max-[389px]:inset-x-2 max-w-md transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none lg:hidden",
             hidden ? "translate-y-[160%]" : "translate-y-0",
           )}
           style={{ bottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
         >
           <nav
             aria-label={t("mobile.primary")}
-            className="puntr-dock stage rounded-[1.75rem] p-1.5 ring-1 ring-pitch-line shadow-[0_16px_40px_rgb(0_0_0/0.28)]"
+            className="puntr-dock stage rounded-[1.75rem] p-1.5 max-[389px]:p-1 max-[339px]:tracking-tighter ring-1 ring-pitch-line shadow-[0_16px_40px_rgb(0_0_0/0.28)]"
           >
-            <ul className="grid grid-cols-5 items-center">
+            <ul className="flex items-center [&>li]:min-w-10 [&>li]:flex-auto">
               <li>
                 <Link to="/" aria-current={path === "/" ? "page" : undefined} className={slot}>
                   <DockLabel on={path === "/"} label={t("mobile.home")}>
@@ -186,14 +188,26 @@ export function MobileNav() {
                   open={sheet}
                 />
               </li>
-              <li className="grid place-items-center">
+              <li className="grid shrink-0 place-items-center">
                 <Link
                   to="/discover"
                   hash="quick-picks"
-                  className="flex size-16 flex-col items-center justify-center rounded-[1.375rem] bg-volt text-xs font-extrabold text-volt-ink transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="flex size-16 flex-col items-center justify-center rounded-[1.375rem] max-[389px]:w-13 max-[339px]:w-12 bg-volt text-xs font-extrabold text-volt-ink transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <Plus className="size-6" strokeWidth={3} aria-hidden />
                   {t("mobile.dock.pick")}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to={isSignedIn ? ARENA_NAV.member : ARENA_NAV.visitor}
+                  aria-label={t("menu.item.fantasyArena")}
+                  aria-current={onArena ? "page" : undefined}
+                  className={slot}
+                >
+                  <DockLabel on={onArena} label={t("mobile.dock.arena")}>
+                    <Trophy className="puntr-dock-icon size-5" aria-hidden />
+                  </DockLabel>
                 </Link>
               </li>
               <li>
@@ -291,7 +305,7 @@ function DockLabel({ on, label, children }: { on: boolean; label: string; childr
         )}
       >
         {children}
-        <span className="max-w-full truncate">{label}</span>
+        <span className="max-w-full truncate pr-px">{label}</span>
       </span>
     </>
   );

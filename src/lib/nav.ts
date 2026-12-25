@@ -1,4 +1,4 @@
-import { CalendarDays, Gift, Medal, Trophy, type LucideIcon } from "lucide-react";
+import { CalendarDays, Gift, ListOrdered, Medal, Trophy, type LucideIcon } from "lucide-react";
 
 /**
  * The site's destinations in one place: header, menu, bottom navigation and footer all read from here, so a page is
@@ -6,22 +6,33 @@ import { CalendarDays, Gift, Medal, Trophy, type LucideIcon } from "lucide-react
  */
 export type NavLink = { key: string; to: string };
 
+/**
+ * Fantasy Arena's two addresses. A member goes straight to where they play (that address shows the public page, or the
+ * break message, to anyone who can't play yet). A visitor gets the public page.
+ */
+export const ARENA_NAV = { visitor: "/fantasy-arena", member: "/fantasy-arena/play" } as const;
+
+/** The desktop header row. `roomy` links need a window of 1280px; below that they are in the menu only. */
 export const HEADER_LINKS = [
   { key: "matchday", to: "/discover" },
   { key: "leagues", to: "/leagues" },
+  { key: "fantasyArena", to: ARENA_NAV.visitor },
   { key: "leaderboards", to: "/leaderboards" },
-  { key: "rewards", to: "/rewards" },
-  { key: "newsroom", to: "/newsroom" },
-] as const satisfies readonly NavLink[];
+  { key: "rewards", to: "/rewards", roomy: true },
+  { key: "newsroom", to: "/newsroom", roomy: true },
+] as const satisfies readonly (NavLink & { roomy?: boolean })[];
 
+/** The big tiles at the top of the menu, two to a row. A `wide` tile takes a row of its own. */
 export const MENU_TILES = [
   { key: "matchday", to: "/discover", icon: CalendarDays, look: "pitch" },
   { key: "leagues", to: "/leagues", icon: Medal, look: "sun" },
-  { key: "leaderboards", to: "/leaderboards", icon: Trophy, look: "card" },
+  { key: "fantasyArena", to: ARENA_NAV.visitor, icon: Trophy, look: "arena" },
   { key: "rewards", to: "/rewards", icon: Gift, look: "mint" },
+  { key: "leaderboards", to: "/leaderboards", icon: ListOrdered, look: "card", wide: true },
 ] as const satisfies readonly (NavLink & {
   icon: LucideIcon;
-  look: "pitch" | "mint" | "sun" | "card";
+  look: "pitch" | "mint" | "sun" | "card" | "arena";
+  wide?: boolean;
 })[];
 
 export const MENU_GROUPS = [
@@ -57,7 +68,6 @@ export const MENU_GROUPS = [
       { key: "slips", to: "/slips" },
       { key: "bookmakers", to: "/bookmakers" },
       { key: "toolkit", to: "/tools" },
-      { key: "fantasyArena", to: "/fantasy-arena" },
     ],
   },
   {

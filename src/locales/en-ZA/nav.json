@@ -162,6 +162,7 @@
       },
       "matchday": "Matchday",
       "pick": "Pick",
+      "arena": "Arena",
       "me": "Me",
       "join": "Join"
     },
@@ -431,13 +432,14 @@
     "tile": {
       "matchday": "Matchday Hub",
       "leagues": "Mini-Leagues",
+      "fantasyArena": "Fantasy Arena",
       "leaderboards": "Leaderboards",
       "rewards": "Rewards"
     },
     "group": {
       "matches": "Matches",
       "community": "Community",
-      "tools": "Tools and games",
+      "tools": "Tools",
       "plans": "Points and plans",
       "puntr": "About Puntr",
       "legal": "The small print"
