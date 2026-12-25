@@ -25,11 +25,12 @@ export function TermsAf() {
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
             <strong>Laas bygewerk:</strong> 28 Desember 2026 (weergawes
-            2026-12-28-fantasy-arena-story, 2026-12-25-fantasy-arena-pilot,
-            2026-12-28-fantasy-arena-open, 2026-12-26-fantasy-arena-sports,
-            2026-12-25-delete-league, 2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140,
-            2026-12-24-puntr-odds en 2026-12-24-fantasy-arena). Bepalings buite hierdie
-            markdatabekendmaking wag nog op hersiening deur 'n prokureur.
+            2026-12-28-fantasy-arena-credits, 2026-12-28-fantasy-arena-story,
+            2026-12-25-fantasy-arena-pilot, 2026-12-28-fantasy-arena-open,
+            2026-12-26-fantasy-arena-sports, 2026-12-25-delete-league,
+            2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140, 2026-12-24-puntr-odds en
+            2026-12-24-fantasy-arena). Bepalings buite hierdie markdatabekendmaking wag nog op
+            hersiening deur 'n prokureur.
           </p>
 
           <Separator className="my-6" />
@@ -123,30 +124,32 @@ export function TermsAf() {
                 gratis op Puntr. Ons e-pos 'n veilige PayFast-betaalskakel; betaling moet binne 48
                 uur voltooi word, anders verval die bespreking en word die plek vrygestel. Die
                 jaarpas word eers bevestig nadat betaling ontvang is. 'n Jaarpas wat vanaf 25
-                Desember 2026 bespreek word, sluit 50 krediete per maand vir PUNT AI-funksies in;
-                daarna gebruik elke gebruik betaal-soos-jy-gaan-krediete. Passe wat voor daardie
-                datum geskep is, behou die hoër PUNT AI-limiete waarmee dit verkoop is. Alle ander
-                Pro-funksies is nie beperk nie [attorney review]. Terugbetalings word op die
-                Terugbetalings-bladsy gedek. Suksesvolle verwysings kan 10–30% herhalende kommissie
-                op kwalifiserende Puntr Pro-intekeninkomste verdien ingevolge die afsonderlike
-                verwysingsprogram se voorwaardes. Kommissie is nie gebaseer op boekmakerdeposito's,
-                insette, verliese of winste nie.
+                Desember 2026 bespreek word, sluit 50 krediete per maand vir PUNT AI en vir volle
+                Story Mode-episodes en Face-Off-inskrywings in; daarna gebruik elke gebruik
+                betaal-soos-jy-gaan-krediete. Passe wat voor daardie datum geskep is, behou die hoër
+                PUNT AI-limiete waarmee dit verkoop is. Alle ander Pro-funksies is nie beperk nie
+                [attorney review]. Terugbetalings word op die Terugbetalings-bladsy gedek.
+                Suksesvolle verwysings kan 10–30% herhalende kommissie op kwalifiserende Puntr
+                Pro-intekeninkomste verdien ingevolge die afsonderlike verwysingsprogram se
+                voorwaardes. Kommissie is nie gebaseer op boekmakerdeposito's, insette, verliese of
+                winste nie.
               </li>
               <li>
                 Betaal-soos-jy-gaan-kredietpakke en maandelikse Puntr Pro is deur PayFast te koop.
                 Vanaf 4 Desember 2026 kan krediete gebruik word sodra PayFast die betaling bevestig:
                 3 krediete vir 'n suksesvolle KI-strokielesing, of 2 krediete om een tipster se
                 gevorderde ontledings tot middernag (Suid-Afrikaanse tyd) oop te maak. Puntr Pro
-                word gehef vanaf die dag wat jy inteken en sluit 150 krediete per maand vir PUNT
-                AI-funksies (sien afdeling 10), gevorderde tipster-ontledings, advertensievrye
-                blaai, 'n Pro-kenteken op jou openbare profiel en Tipster Support-ekstras in.
-                Ontledings beskryf slegs vorige keuses. Krediete en Pro word net verkoop aan
-                bevestigde 18+-rekeninge sonder 'n aktiewe verbod, opskorting of breek [attorney
-                review]. Stigterslede ontvang 30 betaal-soos-jy-gaan-krediete op die 1ste van elke
-                maand om 00:00 SAST, vanaf 1 Desember 2026. Toegekende krediete is nie aankope nie,
-                het geen kontantwaarde nie, kan nie na ander lede gestuur word nie en kan op
-                dieselfde kenmerke as gekoopte krediete gebruik word [attorney review: vervaldatum
-                en einddatum van die maandelikse toekenning is nie vasgestel nie].
+                word gehef vanaf die dag wat jy inteken en sluit 150 krediete per maand vir PUNT AI
+                en vir volle Story Mode-episodes en Face-Off-inskrywings (sien afdeling 10),
+                gevorderde tipster-ontledings, advertensievrye blaai, 'n Pro-kenteken op jou
+                openbare profiel en Tipster Support-ekstras in. Ontledings beskryf slegs vorige
+                keuses. Krediete en Pro word net verkoop aan bevestigde 18+-rekeninge sonder 'n
+                aktiewe verbod, opskorting of breek [attorney review]. Stigterslede ontvang 30
+                betaal-soos-jy-gaan-krediete op die 1ste van elke maand om 00:00 SAST, vanaf 1
+                Desember 2026. Toegekende krediete is nie aankope nie, het geen kontantwaarde nie,
+                kan nie na ander lede gestuur word nie en kan op dieselfde kenmerke as gekoopte
+                krediete gebruik word [attorney review: vervaldatum en einddatum van die maandelikse
+                toekenning is nie vasgestel nie].
               </li>
               <li>
                 'n R500 OTT-bewystrekking (drie wenners) wat om 23:59 SAST op 14 Desember 2026
@@ -181,17 +184,22 @@ export function TermsAf() {
               11 optree [attorney review].
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              <strong>Fantasy Arena (vanaf 24 Desember 2026):</strong> &apos;n gratis speletjie met
-              uitgedinkte klubs en spelers, in sokker en, sodra ons dit in die Arena oopmaak, rugby
-              en basketbal. Dit gaan eers oop vir Stigterslede, handelsmerkambassadeurs, Puntr
-              Pro-lede en mense wat ons nooi, en daarna vir elke lid wat 18 of ouer is. Vroeë
-              toegang kan eindig of verander en is nie deel van wat Puntr Pro verkoop nie. Die
-              daaglikse rondes, sprints, bekers en ligas het geen toegangsgeld, inset, kontant of
-              prys nie, en niks waarvoor jy op Puntr betaal, gee &apos;n voordeel nie. Wedstryde
-              word deur Puntr se eie sagteware gesimuleer en is nie werklike gebeure of werklike
-              ligas nie. Die begroting is &apos;n spelgetal, nie geld nie. Arena Points rangskik net
-              spanne binne Fantasy Arena, apart vir elke sport: dit is nie PuntPoints nie, het geen
-              kontantwaarde nie en kan nie omgeruil word nie. Plekke kan gevul word deur spanne wat
+              <strong>Fantasy Arena (vanaf 28 Desember 2026 oop vir elke lid):</strong> &apos;n
+              gratis speletjie met uitgedinkte klubs en spelers, in sokker, rugby en basketbal. Jy
+              kan &apos;n sport speel sodra ons dit in die Arena oopmaak, en totdat die Arena vir
+              almal oopmaak, kan net lede speel wat ons vroeg toegang gegee het. Jy moet 18 of ouer
+              wees en nie op &apos;n breek, opgeskort of verban wees nie. Die daaglikse rondes,
+              sprints en bekers het geen toegangsgeld, inset, kontant of prys nie. &apos;n Mini-Liga
+              kan ook Arena-kop-aan-kop-wedstryde tussen sy lede wys: dit is gratis en tel nie vir
+              die maandelikse geskenkbewysweggee in afdeling 6 nie. Niks waarvoor jy op Puntr
+              betaal, gee &apos;n voordeel in die speletjie nie. Wedstryde word deur Puntr se eie
+              sagteware gesimuleer en is nie werklike gebeure of werklike ligas nie. Die begroting
+              is &apos;n spelgetal, nie geld nie. Arena Points rangskik spanne binne Fantasy Arena,
+              apart vir elke sport. Jy kan dit ook binne die speletjie gebruik: om jou speler in
+              Story Mode te verbeter en, sodra ruilkaarte oop is, om kaarte te ontsluit. As jy dit
+              gebruik, verlaag dit nooit jou plek op &apos;n tabel nie. Dit is nie PuntPoints nie,
+              het geen kontantwaarde nie, en kan nie gekoop, na &apos;n ander lid gestuur of vir
+              geld, krediete of PuntPoints omgeruil word nie. Plekke kan gevul word deur spanne wat
               die speletjie self bestuur, altyd gemerk as &quot;Arena-span&quot;. Ons kan die reëls,
               datums of pryse in die speletjie verander, dit staak, &apos;n ronde afstel,
               toetsuitslae uitvee, uitslae regstel, of dit sluit. Ons kan &apos;n span verwyder of
@@ -200,19 +208,52 @@ export function TermsAf() {
               &apos;n klaar ronde waarin jy gespeel het, vir sewe dae rapporteer [attorney review].
             </p>
             <p className={P}>
-              <strong>Story Mode en Face-Off (binne Fantasy Arena):</strong> elke Story Mode-episode
-              het &apos;n gratis weergawe met die hele storie en elke keuse, en &apos;n volle
-              weergawe met stemme en &apos;n strokiesprent om te hou. Die volle weergawe kos
-              krediete, wat gewys word voordat jy bevestig, een keer per episode, en verander nie
-              jou kanse in die speletjie nie. In &apos;n Face-Off speel twee mense een kort wedstryd
-              teen mekaar. Elke persoon begin met gratis inskrywings, drie toe hierdie geskryf is.
-              Daarna kos &apos;n inskrywing krediete, een toe hierdie geskryf is, wat altyd gewys
-              word voordat jy bevestig. As die ander persoon nie binne 24 uur aanvaar nie, of
-              niemand &apos;n keuse maak nie, word die inskrywing teruggegee. &apos;n Inskrywing
-              betaal om die wedstryd te speel: dit is nie &apos;n inset nie, niks word daarmee gewen
-              of verloor nie en die wenner kry geen krediete, PuntPoints of geld nie. As jy twee
-              keuses ná mekaar mis, eindig die wedstryd as &apos;n nederlaag. Die storie, sy klubs
-              en sy mense is uitgedink [attorney review].
+              <strong>Story Mode (binne Fantasy Arena):</strong> elke episode het &apos;n gratis
+              weergawe met die hele storie, elke keuse en dieselfde belonings binne die speletjie,
+              en &apos;n volle weergawe met stemme en &apos;n strokiesprent wat jy kan stoor. Die
+              volle weergawe kos krediete, vyf toe hierdie geskryf is, wat gewys word voordat jy
+              bevestig. Jy betaal een keer per episode en kan dit dan oorspeel so dikwels as jy wil
+              terwyl dit op Puntr is. As jy halfpad na die volle weergawe oorskakel, behou jy jou
+              plek. Betaling verander nie jou wedstryduitslag of wat jy verdien nie. Die storie, sy
+              klubs en sy mense is uitgedink [attorney review].
+            </p>
+            <p className={P}>
+              <strong>Face-Off (binne Fantasy Arena):</strong> twee lede speel een kort wedstryd
+              teen mekaar: ses oomblikke, en elkeen maak sy of haar keuse in die geheim. Oefening
+              teen die speletjie is gratis. Elke lid begin met gratis inskrywings, drie toe hierdie
+              geskryf is. Daarna kos elke lid se inskrywing krediete, een toe hierdie geskryf is,
+              wat altyd gewys word voordat jy bevestig. &apos;n Inskrywing betaal om die wedstryd te
+              speel. Dit is nie &apos;n inset nie: niks word daarmee gewen of verloor nie, en die
+              wenner kry geen krediete, PuntPoints, Arena Points of geld nie. Ons gee inskrywings
+              terug as niemand die uitdaging binne 24 uur aanvaar nie, dit geweier word, of jy dit
+              kanselleer voordat dit aanvaar word; as nie een van die spelers &apos;n keuse maak
+              nie; as ons die wedstryd kanselleer; of as een van die spelers &apos;n breek begin,
+              verban word of hul rekening sluit voordat die wedstryd klaar is. &apos;n Inskrywing
+              kom terug as die gratis inskrywing of die krediete wat jy gebruik het. Ons gee nie
+              &apos;n inskrywing terug omdat jy verloor of ophou speel het nie. As jy &apos;n keuse
+              mis, maak die speletjie een lukraak vir jou. As jy twee keuses ná mekaar mis, eindig
+              die wedstryd as &apos;n nederlaag, of gelykop as albei spelers dit doen. Jy kan
+              uitdagings afskakel, en niemand wat jy in Boodskappe geblokkeer het, kan jou uitdaag
+              nie [attorney review].
+            </p>
+            <p className={P}>
+              <strong>Ruilkaarte (binne Fantasy Arena, sodra ons dit oopmaak):</strong> &apos;n
+              kaart is &apos;n genommerde digitale prent van &apos;n uitgedinkte speler. Jy ontsluit
+              dit met Arena Points uit daaglikse rondes in daardie speler se sport, nooit met geld
+              of krediete nie. Die prys in Arena Points en hoeveel gemaak word, word gewys voordat
+              jy bevestig, jy kan een van elke kaart hê, en jy kan nie &apos;n ontsluiting ongedaan
+              maak nie. Terwyl daardie speler in jou vyf is, voeg die kaart &apos;n klein deel by
+              die punte wat die speler in daaglikse rondes vir jou kry, 5% toe hierdie geskryf is.
+              Een kaart tel per vyf, en kaarte tel nie in sprints, bekers, Story Mode of Face-Off
+              nie. &apos;n Kaart het geen kontantwaarde nie, is nie &apos;n belegging nie en is nie
+              PuntPoints nie. Kaarte kan nie gekoop, verkoop, geruil of aan &apos;n ander lid gegee
+              word nie. As ons dit later oopmaak, sal dit sy eie reëls hê, wat eers gepubliseer
+              word. Jy mag &apos;n kaart binne Puntr gebruik, maar die kunswerk bly ons s&apos;n, so
+              moet dit asseblief nie kopieer of aangee nie. Ons kan pryse, die voordeel of hoeveel
+              gemaak word, verander vir rondes wat nog nie begin het nie, &apos;n fout regstel, of
+              &apos;n kaart terugneem wat deur misbruik verkry is. Ons sê vir jou hoekom en gee die
+              Arena Points terug wat jy betaal het. As jy jou rekening sluit, word jou kaarte
+              geskrap en kan hul nommers na iemand anders gaan [attorney review].
             </p>
           </section>
 
@@ -586,43 +627,45 @@ export function TermsAf() {
               gebruik 2 krediete, wat net geneem word wanneer 'n antwoord gelewer word. Puntr Pro
               sluit 150 krediete per maand in en die Jaarpas 50, vir elke PUNT AI-funksie:
               antwoorde, wedstrydverslae, vorige ontmoetings, PuntPicks-konsepte, strokiefoto's en
-              strokieontleding. Maandelikse krediete word eerste gebruik, word op jou plandatum
-              hernu en dra nie oor nie. Wanneer dit op is, of sonder Pro, word
-              betaal-soos-jy-gaan-krediete gebruik en word die prys gewys sodat jy dit eers kan
-              bevestig. Tot 100 PUNT AI-versoeke per dag word toegelaat, om outomatiese gebruik te
-              keer. Vanaf 24 Desember 2026 kry bevestigde 18+-lede eenmalig 6 krediete (3 antwoorde)
-              ná hul eerste keuse; dit het geen kontantwaarde nie. [attorney review] Antwoorde word
-              deur KI geskep, kan verkeerd of verouderd wees, en is nie wedwenke, inset- of
-              finansiële advies nie. PUNT AI is tydens 'n breek of selfuitsluiting gesluit. &apos;n
-              Wedstrydverslag is &apos;n nagevorste KI-opsomming van een komende sokkerwedstryd. Dit
-              gebruik 2 krediete om te ontsluit. Jy betaal net wanneer daar &apos;n verslag is, en
-              dit bly vir jou ontsluit. Waar Puntr geen ontmoeting tussen twee spanne aangeteken het
-              nie, kan PUNT AI tot hul laaste vyf vorige ontmoetings vir 2 krediete opsoek. &apos;n
-              Telling word net gewys wanneer twee verskillende publikasies dit saam met die datum
-              druk; as niks bevestig word nie, word niks gehef nie. Vorige ontmoetings is slegs
-              inligting: dit word nooit gebruik om &apos;n keuse af te handel nie, en kan onvolledig
-              wees. Een verslag word gedeel, kan voor aftrap verfris word en wys wanneer dit
-              nagevors is. [attorney review] Vanaf 19 Desember 2026 is die verslag vir elke Betway
-              Premiership-wedstryd &apos;n gratis PUNT AI-voorskou: enigiemand kan dit op die
-              wedstrydbladsy lees, dit kos geen krediete nie. Puntr skryf dit voor die afskop slegs
-              uit die spanne, kompetisie en datum. [attorney review] In &apos;n wedstryd se Diep
-              ontleding sien aangemelde lede ook &apos;n Vertrouetelling, &apos;n Algoritmiese
-              lesing en &apos;n kort modelontleding vir komende sokkerwedstryde. Puntr bereken dit
-              uit aangetekende uitslae met &apos;n vaste metode, nie KI nie. Die telling wys hoe
-              sterk die uitslae in een rigting wys, nie die kans om reg te wees nie. Dit is nie
-              weddenskapwenke of advies nie. [attorney review] [attorney review] PuntPicks is
-              &apos;n PUNT AI-kenmerk wat &apos;n sokkerkeuse opstel vir wedstryde wat jy kies (of
-              Vandag se top 5, of lukrake komende wedstryde) uit aangetekende uitslae en, vir
-              Diep-konsepte, aangehaalde navorsing. Die prys per wedstryd word gewys voordat jy dit
-              laat loop, en jy betaal net wanneer jou konsepte afgelewer is, nooit vir &apos;n
-              mislukte lopie nie. Vir Puntr Pro-lede word maandelikse krediete eerste gebruik.
-              &apos;n Konsep is nie &apos;n keuse nie: niks word geplaas tensy jy dit hersien, en
-              dit teen die prys wat gewys word, sluit nie, en &apos;n gesluite keuse volg dieselfde
-              reëls, afskopafsnypunt en permanente keuselogboek as enige ander keuse. Gesluite
-              keuses dra &apos;n klein &quot;PuntPicks&quot;-etiket, tel op die ranglyste soos ander
-              keuses, en is nie wedwenke of advies nie. Puntr plaas nooit weddenskappe nie.
-              PuntPicks is tydens &apos;n breek of selfuitsluiting gesluit en is vir lede wat
-              bevestig het hulle is 18 of ouer. [attorney review]
+              strokieontleding. Dieselfde maandelikse krediete betaal ook vir volle Story
+              Mode-episodes en Face-Off-inskrywings in Fantasy Arena. Maandelikse krediete word
+              eerste gebruik, word op jou plandatum hernu en dra nie oor nie. Wanneer dit op is, of
+              sonder Pro, word betaal-soos-jy-gaan-krediete gebruik en word die prys gewys sodat jy
+              dit eers kan bevestig. Tot 100 PUNT AI-versoeke per dag word toegelaat, om outomatiese
+              gebruik te keer. Vanaf 24 Desember 2026 kry bevestigde 18+-lede eenmalig 6 krediete (3
+              antwoorde) ná hul eerste keuse; dit het geen kontantwaarde nie. [attorney review]
+              Antwoorde word deur KI geskep, kan verkeerd of verouderd wees, en is nie wedwenke,
+              inset- of finansiële advies nie. PUNT AI is tydens 'n breek of selfuitsluiting
+              gesluit. &apos;n Wedstrydverslag is &apos;n nagevorste KI-opsomming van een komende
+              sokkerwedstryd. Dit gebruik 2 krediete om te ontsluit. Jy betaal net wanneer daar
+              &apos;n verslag is, en dit bly vir jou ontsluit. Waar Puntr geen ontmoeting tussen
+              twee spanne aangeteken het nie, kan PUNT AI tot hul laaste vyf vorige ontmoetings vir
+              2 krediete opsoek. &apos;n Telling word net gewys wanneer twee verskillende
+              publikasies dit saam met die datum druk; as niks bevestig word nie, word niks gehef
+              nie. Vorige ontmoetings is slegs inligting: dit word nooit gebruik om &apos;n keuse af
+              te handel nie, en kan onvolledig wees. Een verslag word gedeel, kan voor aftrap
+              verfris word en wys wanneer dit nagevors is. [attorney review] Vanaf 19 Desember 2026
+              is die verslag vir elke Betway Premiership-wedstryd &apos;n gratis PUNT AI-voorskou:
+              enigiemand kan dit op die wedstrydbladsy lees, dit kos geen krediete nie. Puntr skryf
+              dit voor die afskop slegs uit die spanne, kompetisie en datum. [attorney review] In
+              &apos;n wedstryd se Diep ontleding sien aangemelde lede ook &apos;n Vertrouetelling,
+              &apos;n Algoritmiese lesing en &apos;n kort modelontleding vir komende
+              sokkerwedstryde. Puntr bereken dit uit aangetekende uitslae met &apos;n vaste metode,
+              nie KI nie. Die telling wys hoe sterk die uitslae in een rigting wys, nie die kans om
+              reg te wees nie. Dit is nie weddenskapwenke of advies nie. [attorney review] [attorney
+              review] PuntPicks is &apos;n PUNT AI-kenmerk wat &apos;n sokkerkeuse opstel vir
+              wedstryde wat jy kies (of Vandag se top 5, of lukrake komende wedstryde) uit
+              aangetekende uitslae en, vir Diep-konsepte, aangehaalde navorsing. Die prys per
+              wedstryd word gewys voordat jy dit laat loop, en jy betaal net wanneer jou konsepte
+              afgelewer is, nooit vir &apos;n mislukte lopie nie. Vir Puntr Pro-lede word
+              maandelikse krediete eerste gebruik. &apos;n Konsep is nie &apos;n keuse nie: niks
+              word geplaas tensy jy dit hersien, en dit teen die prys wat gewys word, sluit nie, en
+              &apos;n gesluite keuse volg dieselfde reëls, afskopafsnypunt en permanente
+              keuselogboek as enige ander keuse. Gesluite keuses dra &apos;n klein
+              &quot;PuntPicks&quot;-etiket, tel op die ranglyste soos ander keuses, en is nie
+              wedwenke of advies nie. Puntr plaas nooit weddenskappe nie. PuntPicks is tydens
+              &apos;n breek of selfuitsluiting gesluit en is vir lede wat bevestig het hulle is 18
+              of ouer. [attorney review]
             </p>
           </section>
 
