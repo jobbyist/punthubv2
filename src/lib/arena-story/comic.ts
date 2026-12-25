@@ -17,7 +17,7 @@ const font = (weight: number, size: number, family = BODY) => `${weight} ${size}
 export interface ComicWords {
   /** "Fantasy Arena" */
   brand: string;
-  /** "Tunnel Vision, episode 1" */
+  /** "Season title, episode 1" */
   footer: string;
   /** "18+ | Play responsibly | 0800 006 008" */
   legal: string;
