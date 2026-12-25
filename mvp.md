@@ -1292,3 +1292,13 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] Switched ON at the owner's request on 25 Dec 2026 (`dm_enabled` = true, Admin > System). Moved to `main` on its own; the rest of `mvp/launch` stays there. Migrations `20261225060000_direct_messages.sql`, `20261225061000_platform_updates_direct_messages.sql`. `/privacy` row (EN and AF) and version `2026-12-25-direct-messages`, `docs/legal-changelog.md` entry `[attorney review]`.
 - [x] Admin > Reports lists reported messages, with the text, the reason and both members; an admin marks each one dealt with.
 - [ ] Owed: release comms (pop-up, email with screenshot, Newsroom article) wait for the owner's approval of the email screenshot; `[attorney review]` items in `docs/legal-changelog.md`.
+
+## 25 December 2026: Fantasy Arena rollout and Create Your Player (Platform Updates, five tasks of the same date)
+
+- [x] Owner approved the Story Mode and Face-Off screens, the voices and the credit prices. Building starts with the pilot: episode 1 and friendly Face-Off, invited adult testers only.
+- [x] Direct messages switched on at the owner's request.
+- [ ] Recommendations for the whole rollout and the Create Your Player screens: waiting for the owner's approval. No code yet.
+- [ ] Print and deliver for the comic (The Courier Guy, locker or door), paid in rand. Prices proposed.
+- [ ] PuntPoints for finishing a paid game, the same win or lose, with daily and monthly caps. Waiting for counsel before it goes live. Stakes stay on hold.
+- [ ] Create Your Player, after the pilot: Puntr Pro only, from the monthly allowance. Standard voices, or a cloned voice made with ElevenLabs and deleted afterwards. Needs `/privacy`, consent wording, data export and `[attorney review]`.
+- [ ] 13+ version: a separate, limited version after written clearance from counsel, ElevenLabs and the Film and Publication Board.
