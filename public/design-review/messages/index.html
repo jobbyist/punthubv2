@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puntr Messages: 12 screens for approval</title>
+<meta name="claude:search" content="Twelve working screens of Puntr Messages in the new look, for the owner to approve: nine phone screens and three desktop screens, drawn by the site's own code with sample chats. Also called the direct messages design review.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f1f6f2;color:#0d120f;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:#0c100d;color:#fff;padding:44px 16px 40px}
+header>div,main{max-width:1240px;margin:auto}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,50px);max-width:18ch}
+header p{color:#c3cdc6;max-width:62ch;margin:16px 0 0}
+main{padding:36px 16px 64px}
+h2{font-size:28px;margin:0 0 20px}
+section+section{margin-top:56px}
+.phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:36px 24px}
+.desks{display:grid;gap:44px}
+h3{font-size:19px}
+figure{margin:0}
+figcaption{margin-bottom:14px}
+figcaption p{margin:4px 0 0;color:#46524a;font-size:15px;max-width:60ch}
+.f{position:relative;overflow:hidden;background:#fff;border-radius:28px;border:8px solid #0c100d}
+.desks .f{border-radius:20px;border-width:6px}
+iframe{border:0;display:block;transform-origin:0 0;position:absolute;left:0;top:0}
+</style></head><body>
+<header><div><h1>Puntr Messages in the new look</h1><p>Twelve screens for you to approve. They are drawn by the site's own code, so you can tap and scroll inside each one. Every name and chat here is a made-up sample, and nothing you press is saved or sent.</p></div></header>
+<main><section><h2>On a phone</h2><div class="phones" id="p"></div></section><section><h2>On a computer</h2><div class="desks" id="d"></div></section></main>
+<script>{
+const phones=[
+['first','1. First visit','A member starts with messages off and chooses who can write to them.'],
+['chats','2. All chats','Newest first. Unread chats carry a New label, muted chats a bell.'],
+['chat','3. A conversation','Fills the screen, with the message box at the bottom.'],
+['earlier','4. A long conversation','"Show earlier messages" brings back older ones without the chat jumping.'],
+['options','5. Chat options','Mute, remove from the list, or block.'],
+['report','6. Report a message','The team gets a copy. The other member is not told who reported.'],
+['block','7. Block a member','One more tap to confirm, and the other member is not told.'],
+['profile','8. Write to someone new','The Message button on a profile opens this panel.'],
+['privacy','9. Account, Privacy','The same two switches, and the members they have blocked.']];
+const desks=[
+['chats','10. All chats, on a computer','The Messages page with its header and the chat list.'],
+['chat','11. A conversation, on a computer','The chat list stays beside the open conversation.'],
+['admin','12. Admin, Messages','The on and off switch, counts, reported messages and pauses. Admins see reported messages only.']];
+const make=(host,rows,w,h)=>{document.getElementById(host).innerHTML=rows.map(([s,t,b])=>`<figure><figcaption><h3>${t}</h3><p>${b}</p></figcaption><div class="f"><iframe loading="lazy" title="${t}" src="screen.html#${s}" width="${w}" height="${h}"></iframe></div></figure>`).join('');
+const fit=()=>{for(const f of document.querySelectorAll('#'+host+' .f')){const k=Math.min(1,f.clientWidth/w);f.style.height=(h*k+f.offsetHeight-f.clientHeight)+'px';f.firstChild.style.transform='scale('+k+')'}};
+const ro=new ResizeObserver(fit);ro.observe(document.getElementById(host));fit()};
+make('p',phones,390,800);make('d',desks,1280,860);
+}</script></body></html>
