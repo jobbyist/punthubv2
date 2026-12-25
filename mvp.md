@@ -1308,3 +1308,10 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [ ] PuntPoints for finishing a paid game, the same win or lose, with daily and monthly caps. Waiting for counsel before it goes live. Stakes stay on hold.
 - [ ] Create Your Player, after the pilot: Puntr Pro only, from the monthly allowance. Standard voices, or a cloned voice made with ElevenLabs and deleted afterwards. Needs `/privacy`, consent wording, data export and `[attorney review]`.
 - [ ] 13+ version: a separate, limited version after written clearance from counsel, ElevenLabs and the Film and Publication Board.
+
+## 25 December 2026: Festive League announcement (Platform Updates "Festive League announcement: article, email and new pictures")
+
+- [x] Owner chose "Both now" on 25 Dec 2026 at 20:53 SAST: publish the Newsroom article `festive-league-and-january-giveaway` and send the email "Festive League and January giveaway" to members who agreed to marketing email.
+- [x] New copy: scoring, which picks count (locked from 26 December, whenever the member joins), Puntr's odds, the match picker, the new look and the January R250 voucher.
+- [x] Five pictures in the new look, replacing the cover that named only an OTT voucher: `public/newsroom/festive-league-2026.png` and `public/newsroom/sections/festive-league-{scoring,picker,voucher,entries}.png`.
+- Pop-up: the Festive League invite pop-up was already live.
