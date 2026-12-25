@@ -91,4 +91,23 @@ describe("Face-Off fixes before it opens", () => {
     expect(fix).toMatch(/'entries',[\s\S]*?fantasy_faceoff_entries where user_id = auth\.uid\(\)/);
     expect(fix).not.toMatch(/fantasy_faceoff_enabled|to anon/);
   });
+
+  it("gives an unanswered challenge back by itself, and never ends a match nobody can reach", () => {
+    const sweep = readFileSync(
+      join(
+        import.meta.dirname,
+        "..",
+        "..",
+        "supabase",
+        "migrations",
+        "20261226013000_arena_story_faceoff_ready.sql",
+      ),
+      "utf8",
+    );
+    expect(sweep).toContain("cron.schedule('faceoff-sweep', '*/15 * * * *'");
+    expect(sweep).toMatch(
+      /status = 'active' and deadline <= now\(\) and private\.fantasy_setting\('fantasy_faceoff_enabled'\)/,
+    );
+    expect(sweep).not.toMatch(/'fantasy_(story|faceoff)_enabled',\s*'true'/);
+  });
 });

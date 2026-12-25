@@ -1,3 +1,10 @@
+## 28 December 2026: Story Mode and Face-Off open with Fantasy Arena (Terms 2026-12-28-fantasy-arena-story) `[attorney review]`
+
+- **What changed (owner request, 26 Dec 2026):** Story Mode and Face-Off are due to open to every member who can play Fantasy Arena, on the day the Arena opens. Each still has its own switch. The full version of an episode is described as voices and a comic to keep: "animated scenes" is gone, because episode 1 has none. "In testing" is gone from the heading. Prices are the same: an episode is free, or 5 credits once for the full version; a Face-Off entry is free three times, then 1 credit.
+- **Data:** nothing new. A job (`faceoff-sweep`, every 15 minutes) gives an entry back once a challenge has gone 24 hours without an answer. Migration `20261226013000_arena_story_faceoff_ready.sql`.
+- **Pages:** `/terms` paragraph "Story Mode and Face-Off" (EN and AF); `notice_versions` row terms `2026-12-28-fantasy-arena-story`. `/privacy`, `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** as for the pilot entry below, above all the 1-credit Face-Off entry; Afrikaans.
+
 ## 25 December 2026: Fantasy Arena Story Mode and Face-Off pilot (Terms and Privacy 2026-12-25-fantasy-arena-pilot) `[attorney review]`
 
 - **What changed (owner approval, 25 Dec 2026):** a pilot for members who already have Fantasy Arena access: Story Mode episode 1 (a free version, or a full version for 5 credits) and friendly Face-Offs (first three entries free, then 1 credit, returned when nobody accepts in 24 hours). Both ship switched off (`fantasy_story_enabled`, `fantasy_faceoff_enabled` = 'false'). Nothing can be won in either: no credits, PuntPoints, vouchers or money. No PuntPoints stake.
@@ -68,6 +75,7 @@
 - **What changed (owner request, 23 Dec 2026):** voucher rewards show the OTT, Takealot and Mr D logos supplied by the owner. Under them: the names and logos belong to their owners, are shown only to say which voucher it is, and those companies do not sponsor, endorse or run Puntr's rewards. "Rewards are provided by our partners and subject to their terms" is replaced by "Rewards depend on stock, and we check every request before sending it", because the brands are not partners.
 - **Data and legal pages:** nothing changed.
 - **Review `[attorney review]`:** using the three logos without a written licence; the wording of the notice.
+
 ## 24 December 2026: Fantasy Arena in Mini-Leagues, Kasi Knockout Cup and badges (Privacy 2026-12-24-fantasy-arena-leagues) `[attorney review]`
 
 - **What changed (owner request, 23 Dec 2026):** early-access members can enter an eight-squad knockout cup, earn badges that stay inside the Arena, and play head to head in a private Mini-League once its captain switches Fantasy Arena on. Nothing can be won but the badge or the place in the table.
@@ -266,6 +274,7 @@
 - **Email limits (no member-facing change):** a daily send budget with an Admin alert at 80 percent and automatic deferral of marketing and digest email; service, transactional and sign-in email are never dropped.
 - **Pages:** `/privacy` (new row, version line), `notice_versions` row `privacy` 2026-12-13-live-alerts. `/terms`, `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
 - **Review `[attorney review]`:** (1) whether the Privacy row is enough for push of live scores, or Terms should also say alerts are not results or offers to bet; (2) retention of the consent record and alerts; (3) ESPN feed licence (unchanged open item from the live-scores entry); (4) Afrikaans in-app copy (no Afrikaans Privacy page exists).
+
 ## 14 December 2026 (addendum): giveaway entries need a verified identity; public Festive League (no page changes) `[attorney review]`
 
 - **What changed (owner, 13 Dec 2026):** monthly giveaway entries (and the league-size count behind the weighted entries) only count members whose identity check is Approved (the existing manual ID check, document deleted after review). Admin can switch this off per giveaway. A public Festive League (26 Dec 2026 to 7 Jan 2027, no prize) can be created in admin and shared by link; members see each other's username and results, including strangers.
@@ -295,6 +304,7 @@
 - **Review `[attorney review]`:** (1) whether the on-screen disclaimer is enough or Terms should also say live scores are not a result or an offer to bet; (2) ESPN's public scoreboard has no published commercial licence: confirm Puntr may display its scores, or switch to a licensed feed; (3) API-Football's terms say it grants no licence to publish the data and that betting-related use may need rights-holder licences, so its display stays off until counsel or the owner confirms; (4) goal and full-time alerts are not built and need notification preferences, consent and legal copy first.
 
 ### 13 December 2026 (addendum): "My live picks" and live-score analytics
+
 - The Live Scores page groups matches where the signed-in member has an ungraded pick. It reads only the member's own fixture ids in the browser; nothing is stored, shown as won or lost, or sent anywhere.
 - Owner confirmed (13 Dec 2026) that Puntr may display scores from ESPN. API-Football display stays off pending its terms. `[attorney review]`
 - Live-score analytics events (`live_score_*`) go through `trackEvent`: consent-gated (Analytics purpose), no fixture id, no member details. Covered by the existing Privacy and Cookies copy on analytics. No new tracker or processor.
@@ -1273,6 +1283,7 @@ The pre-launch email sequence, launch-day waves, waitlist invite and early-acces
 - Pages: `/terms` section 4. Nothing else needed.
 
 ## 13 December 2026: "Discover" renamed "Matchday Hub" in the cookies notice (wording only)
+
 - The Privacy choices (cookies) page now says "the Matchday Hub and the homepage" where it said "Discover". Nothing collected, stored or promised changed. `[attorney review]` (not yet approved)
 
 ## 14 December 2026: Mini-Leagues and PuntPoints v2 (migrations 20261213220000, 20261213220100, 20261213220200)

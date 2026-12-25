@@ -25,11 +25,11 @@ export function TermsAf() {
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
             <strong>Laas bygewerk:</strong> 28 Desember 2026 (weergawes
-            2026-12-25-fantasy-arena-pilot, 2026-12-28-fantasy-arena-open,
-            2026-12-26-fantasy-arena-sports, 2026-12-25-delete-league,
-            2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140, 2026-12-24-puntr-odds en
-            2026-12-24-fantasy-arena). Bepalings buite hierdie markdatabekendmaking wag nog op
-            hersiening deur 'n prokureur.
+            2026-12-28-fantasy-arena-story, 2026-12-25-fantasy-arena-pilot,
+            2026-12-28-fantasy-arena-open, 2026-12-26-fantasy-arena-sports,
+            2026-12-25-delete-league, 2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140,
+            2026-12-24-puntr-odds en 2026-12-24-fantasy-arena). Bepalings buite hierdie
+            markdatabekendmaking wag nog op hersiening deur 'n prokureur.
           </p>
 
           <Separator className="my-6" />
@@ -200,19 +200,19 @@ export function TermsAf() {
               &apos;n klaar ronde waarin jy gespeel het, vir sewe dae rapporteer [attorney review].
             </p>
             <p className={P}>
-              <strong>Story Mode en Face-Off (word binne Fantasy Arena getoets):</strong> elke Story
-              Mode-episode het &apos;n gratis weergawe met die hele storie en elke keuse, en &apos;n
-              volle weergawe met geanimeerde tonele, stemme en &apos;n strokiesprent om te hou. Die
-              volle weergawe kos krediete, wat gewys word voordat jy bevestig, een keer per episode,
-              en verander nie jou kanse in die speletjie nie. In &apos;n Face-Off speel twee mense
-              een kort wedstryd teen mekaar. Elke persoon begin met gratis inskrywings, drie
-              toe hierdie geskryf is. Daarna kos &apos;n inskrywing krediete, een toe hierdie geskryf
-              is, wat altyd gewys word voordat jy bevestig. As die
-              ander persoon nie binne 24 uur aanvaar nie, of niemand &apos;n keuse maak nie, word
-              die inskrywing teruggegee. &apos;n Inskrywing betaal om die wedstryd te speel: dit is
-              nie &apos;n inset nie, niks word daarmee gewen of verloor nie en die wenner kry geen
-              krediete, PuntPoints of geld nie. As jy twee keuses ná mekaar mis, eindig die wedstryd
-              as &apos;n nederlaag. Die storie, sy klubs en sy mense is uitgedink [attorney review].
+              <strong>Story Mode en Face-Off (binne Fantasy Arena):</strong> elke Story Mode-episode
+              het &apos;n gratis weergawe met die hele storie en elke keuse, en &apos;n volle
+              weergawe met stemme en &apos;n strokiesprent om te hou. Die volle weergawe kos
+              krediete, wat gewys word voordat jy bevestig, een keer per episode, en verander nie
+              jou kanse in die speletjie nie. In &apos;n Face-Off speel twee mense een kort wedstryd
+              teen mekaar. Elke persoon begin met gratis inskrywings, drie toe hierdie geskryf is.
+              Daarna kos &apos;n inskrywing krediete, een toe hierdie geskryf is, wat altyd gewys
+              word voordat jy bevestig. As die ander persoon nie binne 24 uur aanvaar nie, of
+              niemand &apos;n keuse maak nie, word die inskrywing teruggegee. &apos;n Inskrywing
+              betaal om die wedstryd te speel: dit is nie &apos;n inset nie, niks word daarmee gewen
+              of verloor nie en die wenner kry geen krediete, PuntPoints of geld nie. As jy twee
+              keuses ná mekaar mis, eindig die wedstryd as &apos;n nederlaag. Die storie, sy klubs
+              en sy mense is uitgedink [attorney review].
             </p>
           </section>
 

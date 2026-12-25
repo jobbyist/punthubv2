@@ -327,3 +327,8 @@ export function checkPack(pack: StoryPack): string[] {
   );
   return out;
 }
+
+/** What a private file is, from its name. */
+export type MediaKind = "picture" | "voice" | "clip";
+export const mediaKind = (path: string): MediaKind =>
+  /\.mp3$|\.m4a$/i.test(path) ? "voice" : /\.mp4$/i.test(path) ? "clip" : "picture";
