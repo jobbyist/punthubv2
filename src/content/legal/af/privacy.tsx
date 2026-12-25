@@ -99,10 +99,10 @@ const PURPOSES: [string, string, string, string][] = [
     "Terwyl die liga bestaan; die uitnodigingskode op jou toestel word uitgevee sodra jy aansluit of ná 24 uur [attorney review]",
   ],
   [
-    "Fantasy Arena (vroeë toegang vanaf 24 Desember 2026)",
-    "Of jy vroeë toegang het: ons kyk of jy 'n Stigterslid, handelsmerkambassadeur of Puntr Pro-lid is, of, as ons jou self bygevoeg het, wie in ons span dit gedoen het en wanneer (net jy en Puntr-admins kan dit sien). Enige verslag wat jy oor 'n ronde stuur en ons antwoord (net jy en Puntr-admins sien dit). Vir elke sport wat jy speel (sokker, rugby of basketbal): jou span van vyf uitgedinkte spelers, jou kaptein, die rondes, sprints en bekers wat jy speel, jou Arena Points en plek, die kentekens wat jy verdien, en jou kop-aan-kop-uitslae in 'n Mini-Liga waarvan die kaptein Fantasy Arena aangeskakel het (net daardie liga sien dit). Ander mense wat Fantasy Arena speel, sien jou vertoonnaam, span, punte en plek sodra 'n ronde afgeskop het; tot dan is jou span vir hulle versteek",
+    "Fantasy Arena (vanaf 24 Desember 2026)",
+    "Of jy vroeë toegang het: ons kyk of jy 'n Stigterslid, handelsmerkambassadeur of Puntr Pro-lid is, of, as ons jou self bygevoeg het, wie in ons span dit gedoen het en wanneer (net jy en Puntr-admins kan dit sien). Enige verslag wat jy oor 'n ronde stuur en ons antwoord (net jy en Puntr-admins sien dit). As ons jou uit die speletjie hou: die rede, wanneer, en wie in ons span dit gedoen het (net jy en Puntr-admins sien dit). Vir elke sport wat jy speel (sokker, rugby of basketbal): jou span van vyf uitgedinkte spelers, jou kaptein, die rondes, sprints en bekers wat jy speel, jou Arena Points en plek, die kentekens wat jy verdien, en jou kop-aan-kop-uitslae in 'n Mini-Liga waarvan die kaptein Fantasy Arena aangeskakel het (net daardie liga sien dit). Ander mense wat Fantasy Arena speel, sien jou vertoonnaam, span, punte en plek sodra 'n ronde afgeskop het; tot dan is jou span vir hulle versteek",
     "Kontrak (om die speletjie te verskaf wat jy kies om te speel); regmatige belang vir die lys van vroeë toegang",
-    "Terwyl jou rekening oop is. By skrapping word jou spanne, kentekens, verslae en toegang geskrap en rondes wat reeds gespeel is, bly sonder jou naam in die tabelle. Fantasy Arena-data is in jou data-uitvoer [attorney review]",
+    "Terwyl jou rekening oop is. By skrapping word jou spanne, kentekens, verslae, toegang en enige rekord dat ons jou uitgehou het, geskrap en rondes wat reeds gespeel is, bly sonder jou naam in die tabelle. Fantasy Arena-data is in jou data-uitvoer [attorney review]",
   ],
   [
     "Openbare ligas, soos die PSL-Seisoenliga (vanaf 19 Desember 2026)",
@@ -316,7 +316,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 26 Desember 2026 (weergawes
+          <strong>Laas bygewerk:</strong> 26 Desember 2026 (weergawes 2026-12-28-fantasy-arena-open,
           2026-12-26-fantasy-arena-sports, 2026-12-25-fantasy-arena-groups,
           2026-12-25-direct-messages, 2026-12-24-punt-ai-140, 2026-12-24-puntr-odds en
           2026-12-24-fantasy-arena-leagues). Konsep wat op hersiening deur 'n prokureur wag.

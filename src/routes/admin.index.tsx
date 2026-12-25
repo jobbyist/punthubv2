@@ -40,6 +40,7 @@ import { MarketingCommandCentreTab } from "@/components/admin/marketing-command-
 import { AdminInternalDocumentsTab } from "@/components/admin/internal-documents-admin";
 import { FantasyArenaAccessAdmin } from "@/components/admin/fantasy-arena-access-admin";
 import { FantasyArenaControlAdmin } from "@/components/admin/fantasy-arena-control-admin";
+import { FantasyArenaManageAdmin } from "@/components/admin/fantasy-arena-manage-admin";
 import { FantasyArenaAdminTab } from "@/components/admin/fantasy-arena-documents-admin";
 import { AdminResponsiblePlayTab } from "@/components/responsible-play-controls";
 import { EndorsementsTab } from "@/components/admin/endorsements-admin";
@@ -323,6 +324,7 @@ function Admin() {
                     <div className="space-y-5">
                       <FantasyArenaAccessAdmin />
                       <FantasyArenaControlAdmin />
+                      <FantasyArenaManageAdmin />
                       <FantasyArenaAdminTab />
                     </div>
                   </TabsContent>

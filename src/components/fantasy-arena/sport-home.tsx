@@ -17,7 +17,7 @@ import {
   useRoundName,
   useWhen,
 } from "@/components/fantasy-arena/arena-parts";
-import { ArenaSports, sportSearch } from "@/components/fantasy-arena/arena-sport";
+import { ArenaSports, OpenContests, sportSearch } from "@/components/fantasy-arena/arena-sport";
 import { useSession } from "@/components/session";
 import { arenaRpc } from "@/lib/fantasy-access";
 import {
@@ -48,6 +48,7 @@ const refresh = ([home]: readonly [ArenaHome, unknown]) => {
 export function SportHome({ sport }: { sport: Exclude<ArenaSport, "soccer"> }) {
   const { t } = useTranslation("fantasy-arena");
   const { isAdmin } = useSession();
+  const contests = useContext(OpenContests);
   const everySport = useContext(ArenaSports).length === ARENA_SPORTS.length;
   const when = useWhen();
   const roundName = useRoundName();
@@ -164,6 +165,8 @@ export function SportHome({ sport }: { sport: Exclude<ArenaSport, "soccer"> }) {
               >
                 {t("sports.joined")}
               </Link>
+            ) : !contests.sprints ? (
+              <p className="text-sm font-semibold text-muted-foreground">{t("contestOff")}</p>
             ) : (
               <button
                 type="button"

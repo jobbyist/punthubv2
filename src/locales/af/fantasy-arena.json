@@ -34,7 +34,11 @@
         "title": "Kyk hoe dit afspeel",
         "body": "Wedstryde speel in die Arena en punte kom regstreeks in."
       }
-    }
+    },
+    "join": "Sluit gratis aan en speel",
+    "joinNote": "Gratis om te speel. Net 18+.",
+    "refused": "Jy kan nie nou in die Arena speel nie.",
+    "ask": "Vra ons hoekom"
   },
   "early": "Vroeë toegang",
   "feedback": "Sê vir ons wat jy dink",
@@ -101,7 +105,8 @@
     "report_closed": "Jy kan 'n klaar ronde waarin jy gespeel het, een keer binne sewe dae rapporteer.",
     "report_length": "Skryf asseblief tussen 5 en 500 karakters.",
     "squad_rugby": "'n Rugbyvyf het twee voorspelers, twee agterspelers en een van enige kant nodig.",
-    "squad_basketball": "'n Basketbalvyf het twee wagte, twee voorspelers en 'n senter nodig."
+    "squad_basketball": "'n Basketbalvyf het twee wagte, twee voorspelers en 'n senter nodig.",
+    "contest_off": "Daardie kompetisie is vir eers gesluit."
   },
   "problem": {
     "size": "Kies vyf spelers: een doelwagter en vier veldspelers.",
@@ -536,5 +541,6 @@
         "sprint": "Kwart oor elke uur, van 07:15 tot 21:15, is daar 'n vinnige ronde waarby jy kan aansluit. Arena-spanne, wat die speletjie bestuur, vul die plekke."
       }
     }
-  }
+  },
+  "contestOff": "Vir eers gesluit. Ons maak dit binnekort weer oop."
 }

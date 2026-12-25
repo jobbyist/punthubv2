@@ -34,7 +34,11 @@
         "title": "Watch it play out",
         "body": "Matches run in the Arena and points land live."
       }
-    }
+    },
+    "join": "Join free and play",
+    "joinNote": "Free to play. 18+ only.",
+    "refused": "You can't play the Arena right now.",
+    "ask": "Ask us why"
   },
   "early": "Early access",
   "feedback": "Tell us what you think",
@@ -101,7 +105,8 @@
     "report_closed": "You can report a finished round you played in, once, for seven days.",
     "report_length": "Please write between 5 and 500 characters.",
     "squad_rugby": "A rugby five needs two forwards, two backs and one of either.",
-    "squad_basketball": "A basketball five needs two guards, two forwards and a centre."
+    "squad_basketball": "A basketball five needs two guards, two forwards and a centre.",
+    "contest_off": "That contest is closed for now."
   },
   "problem": {
     "size": "Pick five players: one keeper and four outfield.",
@@ -536,5 +541,6 @@
         "sprint": "At a quarter past every hour, from 07:15 to 21:15, there is a quick round you can join. Arena squads, run by the game, fill the places."
       }
     }
-  }
+  },
+  "contestOff": "Closed for now. We will open it again soon."
 }
