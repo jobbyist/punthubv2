@@ -5,6 +5,8 @@
  */
 import { gunzipSync } from "node:zlib";
 
+import { host } from "@/lib/host";
+
 interface Api {
   Init(path: null, lang: string, mode: number): number;
   SetImageFile(orientation: number, angle: number): number;
@@ -42,6 +44,9 @@ async function load(assetOrigin: string) {
 }
 
 export async function readSlipPhoto(image: Uint8Array, assetOrigin: string): Promise<string> {
+  // On Cloudflare a Worker of its own reads the photo (cloudflare/slips.mjs).
+  const { readSlip } = host();
+  if (readSlip) return readSlip(image);
   ready ??= load(assetOrigin).catch((error: unknown) => {
     ready = null;
     throw error;

@@ -18,7 +18,7 @@ Reservation emails a signed link that forwards to `ANNUAL_PASS_PAYFAST_URL` (a P
 not confirmed automatically: an admin records it in Admin > Annual Pass and links it to the member, which grants Pro.
 
 ## Security notes
-- Source-address check: relies on `x-real-ip` / `x-forwarded-for`, which Vercel's edge overwrites with the real connecting address. If Puntr ever moves behind another proxy or CDN, that proxy must overwrite both headers, or the check must change. The signature (with passphrase), PayFast's `/eng/query/validate` postback and the exact amount match still protect the grant on their own.
+- Source-address check: `src/lib/client-ip.ts` reads the address from a header that the host sets itself: `x-real-ip` / `x-forwarded-for` on Vercel, only `cf-connecting-ip` on Cloudflare. Any other proxy or CDN needs its own case there. The signature (with passphrase), PayFast's `/eng/query/validate` postback and the exact amount match still protect the grant on their own.
 - `payments_enabled()` is executable by the service role only (migration `20261114210000`).
 - An ITN that cannot be matched to an order or whose amount differs returns 500, so it is logged and PayFast retries. A COMPLETE after an earlier FAILED/CANCELLED for the same order is still credited, because the buyer can retry on PayFast's page and that payment is real.
 

@@ -1,0 +1,15 @@
+{
+  // The Worker that reads slip photos (slips.mjs). `bun run deploy:cloudflare` deploys it before the site.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "puntr-slips",
+  "main": "slips.mjs",
+  "compatibility_date": "2026-07-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "rules": [{ "type": "Data", "globs": ["**/*.gz"], "fallthrough": true }],
+  // Reading a photo is heavy; the default is 30 seconds of processor time.
+  "limits": { "cpu_ms": 120000 },
+  // No public address: only the site calls it.
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+}

@@ -2,7 +2,11 @@ import { readFile, writeFile } from "node:fs/promises";
 
 const workerPath = new URL("../public/sw.js", import.meta.url);
 const source = await readFile(workerPath, "utf8");
-const commit = process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || "local";
+const commit =
+  process.env.VERCEL_GIT_COMMIT_SHA ||
+  process.env.WORKERS_CI_COMMIT_SHA ||
+  process.env.GITHUB_SHA ||
+  "local";
 const version = /^[a-f0-9]{7,64}$/i.test(commit)
   ? commit.slice(0, 12)
   : commit.replace(/[^a-z0-9-]/gi, "").slice(0, 24) || "local";
