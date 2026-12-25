@@ -14,14 +14,15 @@ import {
   type Choices,
   type StoryRun,
 } from "@/lib/arena-story/engine";
-import type {
-  AfterScene,
-  EndScene,
-  MatchScene,
-  PanelsScene,
-  SheetScene,
-  StoryLine,
-  TalkScene,
+import {
+  mediaKind,
+  type AfterScene,
+  type EndScene,
+  type MatchScene,
+  type PanelsScene,
+  type SheetScene,
+  type StoryLine,
+  type TalkScene,
 } from "@/lib/arena-story/pack";
 import { cn } from "@/lib/utils";
 
@@ -197,6 +198,15 @@ function Player({ run, urls, onSave, onFinish, onClose, endActions }: StoryPlaye
           {t("story.unsaved")}
         </p>
       )}
+      {run.mode === "full" && !voice.auto && at === pack.start && (
+        <button
+          type="button"
+          onClick={() => voice.setAuto(true)}
+          className={cn(quietButton, "min-h-[50px] w-full text-base")}
+        >
+          <Volume2 className="size-5" aria-hidden /> {t("story.voicesOn")}
+        </button>
+      )}
       <div key={at} className="arena-in">
         {scene.kind === "panels" && <Panels scene={scene} {...shared} />}
         {scene.kind === "talk" && <Talk scene={scene} {...shared} />}
@@ -243,6 +253,10 @@ function Moving({
     />
   );
 }
+
+/** A clip can be sound only. That is heard, never shown as an animated scene. */
+const isSound = (run: StoryRun, clip: string | undefined) =>
+  mediaKind(run.pack.media[clip ?? ""]?.path ?? "") === "voice";
 
 /* ---------- Scenes ---------- */
 
@@ -337,7 +351,7 @@ function Talk({ scene, run, urls, choices, choose, next }: SceneProps<TalkScene>
     <div>
       <div className="relative h-[min(46vh,400px)] min-h-[260px] overflow-hidden rounded-3xl bg-card">
         <Backdrop set={scene.set} shirts={shirtsOf(run)} />
-        {line.clip && urls[line.clip] ? (
+        {line.clip && urls[line.clip] && !isSound(run, line.clip) ? (
           <Moving
             key={line.clip}
             line={line}
@@ -533,6 +547,7 @@ function Match({ scene, run, urls, choices, choose, next }: SceneProps<MatchScen
   // How many results the member has read: a call just made is shown before the next moment.
   const [seen, setSeen] = useState(state.played.length);
   const [back, setBack] = useState(false);
+  const { toggle } = useVoice();
   const shown = state.played[seen] ?? null;
   const moment = shown?.moment ?? state.now;
   const before = state.played[seen - 1];
@@ -662,9 +677,13 @@ function Match({ scene, run, urls, choices, choose, next }: SceneProps<MatchScen
               <button
                 type="button"
                 className={cn(quietButton, "min-h-[50px] w-full text-base")}
-                onClick={() => setBack(true)}
+                onClick={() =>
+                  isSound(run, result.after.clip)
+                    ? toggle(urls[result.after.clip!]!)
+                    : setBack(true)
+                }
               >
-                {t("story.watchBack")}
+                {t(isSound(run, result.after.clip) ? "story.hearBack" : "story.watchBack")}
               </button>
             )}
             <button

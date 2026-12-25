@@ -12,7 +12,7 @@ import {
   quietButton,
 } from "@/components/fantasy-arena/arena-parts";
 import { storyTitle } from "@/components/fantasy-arena/story/story-parts";
-import type { StoryHome } from "@/lib/arena-story/data";
+import { startLabel, type StoryHome } from "@/lib/arena-story/data";
 import type { StoryRun } from "@/lib/arena-story/engine";
 import { arenaRpc } from "@/lib/fantasy-access";
 import { arenaErrorKey, useArena } from "@/lib/fantasy-arena";
@@ -51,7 +51,9 @@ function EpisodePage() {
     );
   const owned = episode.full;
   const have = data.pro_left + data.credits;
-  const short = mode === "full" && !owned && have < price;
+  // Taking the full version costs credits, so nothing else is offered beside that button.
+  const paying = mode === "full" && !owned;
+  const short = paying && have < price;
 
   async function start(restart: boolean) {
     setBusy(true);
@@ -135,21 +137,15 @@ function EpisodePage() {
             className={cn(bigButton, "!w-full")}
             onClick={() => void start(false)}
           >
-            {episode.run
-              ? t("story.carryOnButton")
-              : mode === "free"
-                ? t("story.free.button")
-                : owned
-                  ? t("story.full.ownedButton")
-                  : t("story.full.button", { count: price })}
+            {t(startLabel(mode, owned, Boolean(episode.run)), { count: price })}
           </button>
-          {mode === "full" && !owned && (
+          {paying && (
             <p className="text-center text-sm leading-relaxed text-muted-foreground">
               {t("story.full.once")}
               {data.pro_left > 0 && ` ${t("proFirst")}`}
             </p>
           )}
-          {episode.run && (
+          {episode.run && !paying && (
             <button
               type="button"
               disabled={busy}

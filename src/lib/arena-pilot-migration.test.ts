@@ -66,3 +66,48 @@ describe("Fantasy Arena pilot migration", () => {
     expect(code).toMatch(/status = 'playing' for update;/);
   });
 });
+
+describe("Face-Off fixes before it opens", () => {
+  const fix = readFileSync(
+    join(
+      import.meta.dirname,
+      "..",
+      "..",
+      "supabase",
+      "migrations",
+      "20261226010000_faceoff_missed_calls_and_export.sql",
+    ),
+    "utf8",
+  );
+
+  it("counts missed calls in a row, as the Terms say: a call that was made clears the count", () => {
+    expect(fix).toMatch(/then f\.challenger_missed := 0; else f\.opponent_missed := 0;/);
+    expect(fix).toMatch(/set challenger_missed = 0, opponent_missed = 0/);
+    const terms = readFileSync(join(import.meta.dirname, "..", "routes", "terms.tsx"), "utf8");
+    expect(terms.replace(/\s+/g, " ")).toContain("Missing two calls in a row ends the match");
+  });
+
+  it("puts every entry in the member's own data, and opens nothing", () => {
+    expect(fix).toMatch(/'entries',[\s\S]*?fantasy_faceoff_entries where user_id = auth\.uid\(\)/);
+    expect(fix).not.toMatch(/fantasy_faceoff_enabled|to anon/);
+  });
+
+  it("gives an unanswered challenge back by itself, and never ends a match nobody can reach", () => {
+    const sweep = readFileSync(
+      join(
+        import.meta.dirname,
+        "..",
+        "..",
+        "supabase",
+        "migrations",
+        "20261226013000_arena_story_faceoff_ready.sql",
+      ),
+      "utf8",
+    );
+    expect(sweep).toContain("cron.schedule('faceoff-sweep', '*/15 * * * *'");
+    expect(sweep).toMatch(
+      /status = 'active' and deadline <= now\(\) and private\.fantasy_setting\('fantasy_faceoff_enabled'\)/,
+    );
+    expect(sweep).not.toMatch(/'fantasy_(story|faceoff)_enabled',\s*'true'/);
+  });
+});

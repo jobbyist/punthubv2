@@ -626,7 +626,7 @@
     "yours": "Yours",
     "full": {
       "title": "Full episode",
-      "body": "Animated scenes, a full voice cast and the comic book to keep.",
+      "body": "A full voice cast and the comic book to keep.",
       "button_one": "Play full for {{count}} credit",
       "button_other": "Play full for {{count}} credits",
       "ownedButton": "Play the full episode",
@@ -650,6 +650,7 @@
     "hearVoice": "Hear {{name}}",
     "stopVoice": "Stop {{name}}",
     "autoVoice": "Play voices by themselves",
+    "voicesOn": "Turn the voices on",
     "animated": "Animated scene",
     "yourAnswer": "Your answer",
     "trust": "{{name}} trusts you: {{value}} of {{max}}",
@@ -668,6 +669,7 @@
     },
     "score": "{{us}} to you, {{them}} to them",
     "watchBack": "Watch it back",
+    "hearBack": "Hear it back",
     "nextMoment": "Next moment",
     "watched": "{{name}} watched from the side",
     "youLeftOut": "You left them out",
@@ -826,7 +828,7 @@
     "minutesLeft_other": "{{count}} minutes left",
     "hoursLeft_one": "{{count}} hour left",
     "hoursLeft_other": "{{count}} hours left",
-    "warned": "You missed a call, so the game made one for you. Miss another and the match is lost.",
+    "warned": "You missed a call, so the game made one for you. Miss the next one too and the match is lost.",
     "autoCall": "The game called for you",
     "theyChose": "{{name}} chose",
     "seeResult": "See the result",
@@ -895,9 +897,9 @@
       "defeat": "Level on goals. They had more half chances."
     },
     "forfeit": {
-      "win": "They missed two calls, so the match is yours.",
-      "defeat": "You missed two calls, so the match is theirs.",
-      "draw": "You both missed two calls."
+      "win": "They missed two calls in a row, so the match is yours.",
+      "defeat": "You missed two calls in a row, so the match is theirs.",
+      "draw": "You both missed two calls in a row."
     },
     "short": {
       "for": "Goal",

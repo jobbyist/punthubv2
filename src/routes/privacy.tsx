@@ -352,7 +352,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 28 December 2026 (versions 2026-12-26-arena-cards,
+          <strong>Last updated:</strong> 28 December 2026 (versions 2026-12-28-trading-cards,
           2026-12-25-fantasy-arena-pilot, 2026-12-28-fantasy-arena-open,
           2026-12-26-fantasy-arena-sports, 2026-12-25-delete-league,
           2026-12-25-fantasy-arena-groups, 2026-12-25-direct-messages, 2026-12-24-punt-ai-140,

@@ -316,7 +316,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 28 Desember 2026 (weergawes 2026-12-26-arena-cards,
+          <strong>Laas bygewerk:</strong> 28 Desember 2026 (weergawes 2026-12-28-trading-cards,
           2026-12-25-fantasy-arena-pilot, 2026-12-28-fantasy-arena-open,
           2026-12-26-fantasy-arena-sports, 2026-12-25-delete-league,
           2026-12-25-fantasy-arena-groups, 2026-12-25-direct-messages, 2026-12-24-punt-ai-140,

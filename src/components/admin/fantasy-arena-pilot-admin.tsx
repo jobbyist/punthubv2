@@ -26,7 +26,7 @@ const FEATURES = [
   {
     key: "faceoff",
     name: "Face-Off",
-    body: "A six-moment match against a friend. Turning it off keeps open matches, but nobody can reach them until it is on again. An unanswered challenge gives its entry back when it is next opened.",
+    body: "A six-moment match against a friend. Turning it off keeps open matches, but nobody can reach them until it is on again. An unanswered challenge gives its entry back within 15 minutes of its 24 hours running out, on or off.",
   },
 ] as const;
 

@@ -22,11 +22,12 @@ describe("card files", () => {
   };
   const pack = (sizes = head.sizes) => {
     const json = new TextEncoder().encode(JSON.stringify({ ...head, sizes }));
-    const out = new Uint8Array(4 + json.length + 15);
+    const pictures = head.sizes.slice(0, sizes.length).reduce((sum, n) => sum + n, 0);
+    const out = new Uint8Array(4 + json.length + pictures);
     new DataView(out.buffer).setUint32(0, json.length, true);
     out.set(json, 4);
     out.set(
-      Array.from({ length: 15 }, (_, i) => i + 1),
+      Array.from({ length: pictures }, (_, i) => i + 1),
       4 + json.length,
     );
     return unscramble(out);

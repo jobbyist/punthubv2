@@ -35,12 +35,12 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 28 December 2026 (versions 2026-12-26-arena-cards,
-            2026-12-25-fantasy-arena-pilot, 2026-12-28-fantasy-arena-open,
-            2026-12-26-fantasy-arena-sports, 2026-12-25-delete-league,
-            2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140, 2026-12-24-puntr-odds and
-            2026-12-24-fantasy-arena). Draft pending attorney review for provisions outside this
-            market-data disclosure.
+            <strong>Last Updated:</strong> 28 December 2026 (versions 2026-12-28-trading-cards,
+            2026-12-28-fantasy-arena-story, 2026-12-25-fantasy-arena-pilot,
+            2026-12-28-fantasy-arena-open, 2026-12-26-fantasy-arena-sports,
+            2026-12-25-delete-league, 2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140,
+            2026-12-24-puntr-odds and 2026-12-24-fantasy-arena). Draft pending attorney review for
+            provisions outside this market-data disclosure.
           </p>
 
           <Separator className="my-6" />
@@ -198,18 +198,17 @@ function Terms() {
               in for seven days [attorney review].
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              <strong>Story Mode and Face-Off (in testing inside Fantasy Arena):</strong> each Story
-              Mode episode has a free version with the whole story and every choice, and a full
-              version with animated scenes, voices and a comic to keep. The full version costs
-              credits, shown before you confirm, once per episode, and does not change your chances
-              in the game. In a Face-Off two people play one short match against each other. Each
-              person starts with free entries, three when this was written. After that an entry
-              costs credits, one when this was written, always shown before you confirm. If the
-              other person does not accept within 24 hours, or nobody makes a call, the entry is
-              returned. An entry pays for playing the match: it is not a stake, nothing is won or
-              lost with it and the winner receives no credits, PuntPoints or money. Missing two
-              calls in a row ends the match as a defeat. The story, its clubs and its people are
-              invented [attorney review].
+              <strong>Story Mode and Face-Off (inside Fantasy Arena):</strong> each Story Mode
+              episode has a free version with the whole story and every choice, and a full version
+              with voices and a comic to keep. The full version costs credits, shown before you
+              confirm, once per episode, and does not change your chances in the game. In a Face-Off
+              two people play one short match against each other. Each person starts with free
+              entries, three when this was written. After that an entry costs credits, one when this
+              was written, always shown before you confirm. If the other person does not accept
+              within 24 hours, or nobody makes a call, the entry is returned. An entry pays for
+              playing the match: it is not a stake, nothing is won or lost with it and the winner
+              receives no credits, PuntPoints or money. Missing two calls in a row ends the match as
+              a defeat. The story, its clubs and its people are invented [attorney review].
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               <strong>Trading cards in Fantasy Arena:</strong> a card is a numbered digital picture

@@ -449,8 +449,8 @@ on conflict (id) do update set public = false;
 /* ---------- Paperwork ---------- */
 
 insert into public.notice_versions (kind, version, effective_at, url) values
-  ('privacy', '2026-12-26-arena-cards', now(), '/privacy'),
-  ('terms', '2026-12-26-arena-cards', now(), '/terms')
+  ('privacy', '2026-12-28-trading-cards', now(), '/privacy'),
+  ('terms', '2026-12-28-trading-cards', now(), '/terms')
 on conflict (kind, version) do nothing;
 
 insert into public.legal_review_items (title, area, detail, source_ref, priority, sort_order)
