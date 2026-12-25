@@ -14,6 +14,13 @@ const DISPLAY = '"Montserrat", ui-sans-serif, system-ui, sans-serif';
 const BODY = '"Inter", ui-sans-serif, system-ui, sans-serif';
 const font = (weight: number, size: number, family = BODY) => `${weight} ${size}px ${family}`;
 
+/** The official Puntr logo goes on every page of every comic: on the cover's dark top, and on the paper below the panels. */
+export const COMIC_LOGO = {
+  cover: "/brand/puntr-wordmark-dark.png",
+  page: "/brand/puntr-wordmark.png",
+};
+type Logos = Record<keyof typeof COMIC_LOGO, HTMLImageElement>;
+
 export interface ComicWords {
   /** "Fantasy Arena" */
   brand: string;
@@ -195,6 +202,13 @@ function drawOwn(ctx: Ctx, own: NonNullable<ComicPanel["own"]>, run: StoryRun, s
   ctx.restore();
 }
 
+/** Draws the logo at a height and answers where it ends. */
+function drawLogo(ctx: Ctx, img: HTMLImageElement, x: number, y: number, h: number) {
+  const w = (h * img.naturalWidth) / img.naturalHeight;
+  ctx.drawImage(img, x, y, w, h);
+  return x + w;
+}
+
 const put = (
   ctx: Ctx,
   images: Map<string, HTMLImageElement>,
@@ -210,6 +224,7 @@ function drawCover(
   ctx: Ctx,
   run: StoryRun,
   images: Map<string, HTMLImageElement>,
+  logos: Logos,
   words: ComicWords,
 ) {
   const { cover } = run.pack.comic!;
@@ -217,7 +232,7 @@ function drawCover(
   put(ctx, images, cover.art);
   ctx.fillStyle = "#fff";
   ctx.font = font(800, 25, DISPLAY);
-  ctx.fillText(words.brand, 44, 66);
+  ctx.fillText(words.brand, drawLogo(ctx, logos.cover, 44, 26, 62) + 22, 66);
   ctx.fillStyle = GOLD;
   ctx.strokeStyle = INK;
   ctx.lineWidth = 4;
@@ -268,6 +283,7 @@ function drawPage(
   n: number,
   run: StoryRun,
   images: Map<string, HTMLImageElement>,
+  logos: Logos,
   words: ComicWords,
 ) {
   const { score, result } = finalScore(run);
@@ -294,11 +310,14 @@ function drawPage(
     ctx.stroke();
     ctx.restore();
   }
+  // Panels end at 1075, so the logo has this strip to itself and never covers a face or a bubble.
+  const after = drawLogo(ctx, logos.page, 40, PAGE_H - 43, 36) + 18;
   ctx.fillStyle = INK;
   ctx.font = font(600, 14);
-  ctx.fillText(words.footer, 40, PAGE_H - 26);
-  ctx.textAlign = "center";
-  ctx.fillText(words.legal, PAGE_W / 2, PAGE_H - 26);
+  ctx.fillText(words.footer, after, PAGE_H - 27);
+  ctx.font = font(500, 13);
+  ctx.fillText(words.legal, after, PAGE_H - 10);
+  ctx.font = font(600, 14);
   ctx.textAlign = "right";
   ctx.fillText(String(n + 1), PAGE_W - 40, PAGE_H - 26);
   ctx.textAlign = "left";
@@ -340,7 +359,14 @@ export async function drawPages(
     ...comic.pages.flat().flatMap((p) => (p.art ?? []).map((a) => a.key)),
   ]);
   const images = new Map<string, HTMLImageElement>();
-  await Promise.all([
+  const logo = async (src: string) => {
+    const img = await load(src, readBack);
+    if (!img) throw new Error("logo failed");
+    return img;
+  };
+  const [cover, page] = await Promise.all([
+    logo(COMIC_LOGO.cover),
+    logo(COMIC_LOGO.page),
     ...[...keys].map(async (key) => {
       const img = urls[key] ? await load(urls[key], readBack) : null;
       if (img) images.set(key, img);
@@ -348,7 +374,8 @@ export async function drawPages(
     ...[font(900, 58, DISPLAY), font(800, 25, DISPLAY), font(600, 14), font(700, 23)].map((f) =>
       document.fonts.load(f).catch(() => []),
     ),
-  ]);
+  ] as const);
+  const logos = { cover, page };
   const pages: HTMLCanvasElement[] = [];
   for (let n = 0; n <= comic.pages.length; n++) {
     const canvas = document.createElement("canvas");
@@ -357,8 +384,8 @@ export async function drawPages(
     const ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("canvas unavailable");
     ctx.scale(2, 2);
-    if (n === 0) drawCover(ctx, run, images, words);
-    else drawPage(ctx, n, run, images, words);
+    if (n === 0) drawCover(ctx, run, images, logos, words);
+    else drawPage(ctx, n, run, images, logos, words);
     pages.push(canvas);
   }
   return pages;

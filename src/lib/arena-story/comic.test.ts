@@ -1,7 +1,9 @@
-import { PDFDocument } from "pdf-lib";
-import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
 
-import { comicPdf, pageText, wrap } from "./comic";
+import { PDFDocument } from "pdf-lib";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { COMIC_LOGO, comicPdf, drawPages, pageText, wrap } from "./comic";
 import type { StoryRun } from "./engine";
 import { checkPack } from "./pack";
 import { callsMade } from "./recap";
@@ -59,6 +61,56 @@ describe("Comic book", () => {
     pack.comic!.pages[0]![0]!.w = 900;
     pack.comic!.cover.art[0]!.key = "nobody";
     expect(checkPack(pack)).toHaveLength(2);
+  });
+});
+
+describe("Official Puntr logo", () => {
+  const words = { brand: "Fantasy Arena", footer: "Sample", legal: "18+", invented: "Invented." };
+  /** A canvas that only remembers which pictures were drawn on it, and pictures that load unless told not to. */
+  function stage(missing?: string) {
+    const drawn: string[][] = [];
+    vi.stubGlobal(
+      "Image",
+      class {
+        onload?: () => void;
+        onerror?: () => void;
+        naturalWidth = 652;
+        naturalHeight = 206;
+        url = "";
+        set src(url: string) {
+          this.url = url;
+          queueMicrotask(() => (url === missing ? this.onerror?.() : this.onload?.()));
+        }
+      },
+    );
+    vi.stubGlobal("document", {
+      fonts: { load: async () => [] },
+      createElement: () => {
+        const seen: string[] = [];
+        drawn.push(seen);
+        const own: Record<string, unknown> = {
+          measureText: () => ({ width: 10 }),
+          drawImage: (img: { url: string }) => seen.push(img.url),
+        };
+        const ctx = new Proxy(own, { get: (o, k: string) => o[k] ?? (() => undefined) });
+        return { getContext: () => ctx };
+      },
+    });
+    return drawn;
+  }
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("is on every page of every comic", async () => {
+    const drawn = stage();
+    await drawPages(run, {}, words);
+    expect(drawn).toHaveLength(SAMPLE_PACK.comic!.pages.length + 1);
+    expect(drawn[0]).toContain(COMIC_LOGO.cover);
+    for (const page of drawn.slice(1)) expect(page).toContain(COMIC_LOGO.page);
+    for (const file of Object.values(COMIC_LOGO)) expect(existsSync(`public${file}`)).toBe(true);
+  });
+  it.each(Object.values(COMIC_LOGO))("never makes a comic without %s", async (missing) => {
+    stage(missing);
+    await expect(drawPages(run, {}, words)).rejects.toThrow("logo");
   });
 });
 
