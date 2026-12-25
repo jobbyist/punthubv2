@@ -9,7 +9,6 @@ import {
   ArenaLoading,
   bigButton,
   Crest,
-  KEEPER_SPOT,
   panel,
   Pitch,
   PlayerFace,
@@ -17,10 +16,12 @@ import {
   toSpots,
   useWhen,
 } from "@/components/fantasy-arena/arena-parts";
+import { sportSearch, useArenaSport } from "@/components/fantasy-arena/arena-sport";
 import { arenaRpc } from "@/lib/fantasy-access";
 import {
   arenaErrorKey,
   fetchMarket,
+  forSport,
   lookup,
   readArena,
   surname,
@@ -32,51 +33,74 @@ import {
 import {
   addProblem,
   ARENA_POSITIONS,
+  placePlayers,
+  slotOf,
+  SPOT_SLOTS,
   SQUAD_BUDGET,
+  SQUAD_SIZE,
   squadProblem,
-  type ArenaPosition,
+  type ArenaSport,
 } from "@/lib/fantasy-rules";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/fantasy-arena/play/squad")({ component: SquadPage });
 
 function SquadPage() {
+  const sport = useArenaSport();
   const { data, failed, reload } = useArena(
-    () => Promise.all([readArena<ArenaHome>("fantasy_home"), fetchMarket(true)]),
-    "squad",
+    () =>
+      Promise.all([
+        readArena<ArenaHome>("fantasy_home", forSport(sport)),
+        fetchMarket(sport, true),
+      ]),
+    `squad-${sport}`,
   );
   if (failed) return <ArenaFailed onRetry={reload} />;
   if (!data) return <ArenaLoading />;
-  return <Builder home={data[0]} market={data[1]} />;
+  return <Builder key={sport} sport={sport} home={data[0]} market={data[1]} />;
 }
 
 type Spots = (ArenaPlayer | null)[];
 const inSquad = (spots: Spots) => spots.filter((p): p is ArenaPlayer => Boolean(p));
 
+/** The list's filters: positions in football, the parts of a five in the other sports. */
+const FILTERS: Record<ArenaSport, readonly string[]> = {
+  soccer: ARENA_POSITIONS,
+  rugby: ["forward", "back"],
+  basketball: ["guard", "forward", "centre"],
+};
+
 /** A fair starting point: random, but always a squad that can be saved. */
-function surprise(all: ArenaPlayer[]): Spots {
+function surprise(all: ArenaPlayer[], sport: ArenaSport): Spots {
   for (let attempt = 0; attempt < 500; attempt += 1) {
     const shuffled = [...all].sort(() => Math.random() - 0.5);
     const picked: ArenaPlayer[] = [];
-    for (const p of shuffled) if (picked.length < 5 && !addProblem(picked, p)) picked.push(p);
+    for (const p of shuffled) {
+      if (picked.length < SQUAD_SIZE && !addProblem(picked, p, sport)) picked.push(p);
+    }
     const cost = picked.reduce((s, p) => s + p.price, 0);
-    if (picked.length === 5 && cost >= 90 && !squadProblem(picked, picked[0]!.slug))
-      return [
-        ...picked.filter((p) => p.position !== "GK"),
-        picked.find((p) => p.position === "GK")!,
-      ];
+    if (cost >= 90 && !squadProblem(picked, picked[0]?.slug ?? null, sport))
+      return placePlayers(picked, sport);
   }
-  return [null, null, null, null, null];
+  return placePlayers([], sport);
 }
 
-function Builder({ home, market }: { home: ArenaHome; market: ArenaMarket }) {
+function Builder({
+  sport,
+  home,
+  market,
+}: {
+  sport: ArenaSport;
+  home: ArenaHome;
+  market: ArenaMarket;
+}) {
   const { t } = useTranslation("fantasy-arena");
   const when = useWhen();
   const navigate = useNavigate();
   const look = useMemo(() => lookup(market), [market]);
-  const [spots, setSpots] = useState<Spots>(() => toSpots(home.squad?.players ?? [], look));
+  const [spots, setSpots] = useState<Spots>(() => toSpots(home.squad?.players ?? [], look, sport));
   const [captain, setCaptain] = useState<string | null>(home.squad?.captain ?? null);
-  const [position, setPosition] = useState<ArenaPosition | "all">("all");
+  const [filter, setFilter] = useState("all");
   const [club, setClub] = useState("all");
   const [saving, setSaving] = useState(false);
   const saved = useRef({
@@ -87,7 +111,7 @@ function Builder({ home, market }: { home: ArenaHome; market: ArenaMarket }) {
 
   const squad = inSquad(spots);
   const spent = squad.reduce((sum, p) => sum + p.price, 0);
-  const problem = squadProblem(squad, captain);
+  const problem = squadProblem(squad, captain, sport);
   const dirty =
     squad.length > 0 &&
     (squad
@@ -101,10 +125,8 @@ function Builder({ home, market }: { home: ArenaHome; market: ArenaMarket }) {
   });
 
   function add(p: ArenaPlayer) {
-    const spot =
-      p.position === "GK" ? KEEPER_SPOT : spots.findIndex((s, i) => !s && i !== KEEPER_SPOT);
-    if (spot < 0) return;
-    setSpots((s) => s.map((x, i) => (i === spot ? p : x)));
+    // Placed again as a whole, because in rugby a new back can need the open place a forward stands in.
+    setSpots((s) => placePlayers([...inSquad(s), p], sport));
     if (!captain && p.position !== "GK") setCaptain(p.slug);
   }
   function remove(p: ArenaPlayer) {
@@ -112,12 +134,13 @@ function Builder({ home, market }: { home: ArenaHome; market: ArenaMarket }) {
     if (captain === p.slug) setCaptain(null);
   }
   function openList(spot: number) {
-    setPosition(spot === KEEPER_SPOT ? "GK" : "all");
+    const slot = SPOT_SLOTS[sport][spot];
+    setFilter(slot === "keeper" ? "GK" : slot && FILTERS[sport].includes(slot) ? slot : "all");
     list.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function fill() {
-    const next = surprise(market.players);
+    const next = surprise(market.players, sport);
     setSpots(next);
     setCaptain(inSquad(next).sort((a, b) => b.price - a.price)[0]?.slug ?? null);
   }
@@ -137,16 +160,23 @@ function Builder({ home, market }: { home: ArenaHome; market: ArenaMarket }) {
         captain,
       };
       toast.success(t("builder.saved"));
-      await navigate({ to: "/fantasy-arena/play", ignoreBlocker: true });
+      await navigate({
+        to: "/fantasy-arena/play",
+        search: sportSearch(sport),
+        ignoreBlocker: true,
+      });
     } catch (e) {
       toast.error(t(arenaErrorKey(e)));
       setSaving(false);
     }
   }
 
-  const keepersOnly = squad.length === 4 && !spots[KEEPER_SPOT];
+  const keepersOnly =
+    sport === "soccer" && squad.length === 4 && !squad.some((p) => p.position === "GK");
   const shown = market.players.filter(
-    (p) => (position === "all" || p.position === position) && (club === "all" || p.club === club),
+    (p) =>
+      (filter === "all" || p.position === filter || slotOf(p.position) === filter) &&
+      (club === "all" || p.club === club),
   );
   const captainPlayer = captain ? look.players.get(captain) : undefined;
 
@@ -180,6 +210,7 @@ function Builder({ home, market }: { home: ArenaHome; market: ArenaMarket }) {
           </p>
         </div>
         <Pitch
+          sport={sport}
           spots={spots}
           captain={captain}
           look={look}
@@ -242,19 +273,22 @@ function Builder({ home, market }: { home: ArenaHome; market: ArenaMarket }) {
         <h2 id="builder-list" className="font-display text-xl font-extrabold tracking-tight">
           {t(keepersOnly ? "builder.pickKeeper" : "builder.pick")}
         </h2>
+        {sport !== "soccer" && (
+          <p className="!mt-1 text-sm text-muted-foreground">{t(`sports.shape.${sport}`)}</p>
+        )}
         <div className="flex flex-wrap gap-2" role="group" aria-label={t("builder.positions")}>
-          {(["all", ...ARENA_POSITIONS] as const).map((x) => (
+          {["all", ...FILTERS[sport]].map((x) => (
             <button
               key={x}
               type="button"
-              aria-pressed={position === x}
-              onClick={() => setPosition(x)}
+              aria-pressed={filter === x}
+              onClick={() => setFilter(x)}
               className={cn(
                 "min-h-11 rounded-full px-4 text-sm font-semibold",
-                position === x ? "bg-primary text-primary-foreground" : "bg-muted",
+                filter === x ? "bg-primary text-primary-foreground" : "bg-muted",
               )}
             >
-              {t(`position.${x}`)}
+              {t(sport === "soccer" || x === "all" ? `position.${x}` : `filter.${x}`)}
             </button>
           ))}
           <select
@@ -274,7 +308,7 @@ function Builder({ home, market }: { home: ArenaHome; market: ArenaMarket }) {
         <ul className="divide-y divide-border">
           {shown.map((p) => {
             const picked = squad.some((s) => s.slug === p.slug);
-            const why = picked ? null : addProblem(squad, p);
+            const why = picked ? null : addProblem(squad, p, sport);
             const c = look.clubs.get(p.club);
             return (
               <li key={p.slug} className="flex items-center gap-3 py-2.5">
@@ -283,13 +317,20 @@ function Builder({ home, market }: { home: ArenaHome; market: ArenaMarket }) {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[15px] font-bold">{p.name}</span>
-                  <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                    <Crest club={c} className="h-5" /> {t(`position.${p.position}`)}
+                  <span
+                    className={cn(
+                      "text-xs text-muted-foreground",
+                      sport === "soccer" ? "flex items-center gap-1.5" : "block",
+                    )}
+                  >
+                    {sport === "soccer" && <Crest club={c} className="h-5" />}{" "}
+                    {t(`position.${p.position}`)}
+                    {sport !== "soccer" && `, ${c?.name ?? ""}`}
                     {p.average !== null && <> · {t("builder.average", { points: p.average })}</>}
                   </span>
                   {why && squad.length > 0 && (
                     <span className="block text-xs text-[var(--arena-gold)]">
-                      {t(`cannot.${why}`)}
+                      {t(`cannot.${why === "size" && sport !== "soccer" ? "full" : why}`)}
                     </span>
                   )}
                 </span>
