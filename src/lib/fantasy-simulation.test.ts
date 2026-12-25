@@ -5,6 +5,7 @@ import {
   SCORING,
   squadProblem,
   type ArenaPosition,
+  type SoccerPosition,
   type SquadPlayer,
 } from "./fantasy-rules";
 import { simulateMatch, type SimPlayer } from "./fantasy-simulation";
@@ -46,7 +47,7 @@ describe("Arena match engine", () => {
       expect(count("clean_sheet", "home") > 0).toBe(r.away === 0);
       const position = new Map(players.map((p) => [p.slug, p.position]));
       for (const e of r.events)
-        if (e.t === "goal") expect(e.v).toBe(SCORING.goal[position.get(e.p)!]);
+        if (e.t === "goal") expect(e.v).toBe(SCORING.goal[position.get(e.p) as SoccerPosition]);
       for (const gone of r.events.filter((e) => e.t === "off" || e.t === "red"))
         expect(
           r.events.some((e) => e.p === gone.p && ["goal", "assist"].includes(e.t) && e.m >= gone.m),

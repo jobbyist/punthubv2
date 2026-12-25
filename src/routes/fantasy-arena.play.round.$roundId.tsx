@@ -17,9 +17,11 @@ import {
   useRoundName,
   useWhen,
 } from "@/components/fantasy-arena/arena-parts";
+import { sportSearch, useMoment } from "@/components/fantasy-arena/arena-sport";
 import { arenaRpc } from "@/lib/fantasy-access";
 import {
   arenaErrorKey,
+  arenaScore,
   fetchMarket,
   lookup,
   readArena,
@@ -30,7 +32,7 @@ import {
   type ArenaRound,
   type Lookup,
 } from "@/lib/fantasy-arena";
-import { CAPTAIN_MULTIPLIER, FEED_EVENTS } from "@/lib/fantasy-rules";
+import { CAPTAIN_MULTIPLIER, SPORT_FEED } from "@/lib/fantasy-rules";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/fantasy-arena/play/round/$roundId")({
@@ -46,14 +48,17 @@ function RoundPage() {
   const roundName = useRoundName();
   const [open, setOpen] = useState<string | null>(null);
   const { data, failed, stale, reload } = useArena(
-    () =>
-      Promise.all([readArena<ArenaRound>("fantasy_round", { p_round: roundId }), fetchMarket()]),
+    async () => {
+      const round = await readArena<ArenaRound>("fantasy_round", { p_round: roundId });
+      return [round, await fetchMarket(round.sport)] as const;
+    },
     roundId,
     ([r]) => roundRefresh(r),
   );
   if (failed) return <ArenaFailed onRetry={reload} />;
   if (!data) return <ArenaLoading />;
   const [round, market] = data;
+  const sport = round.sport ?? "soccer";
   const look = lookup(market);
   const started = round.minute !== null;
   const mine = round.table.find((r) => r.me);
@@ -72,7 +77,7 @@ function RoundPage() {
           ) : round.status === "final" ? (
             <p className="text-sm font-semibold text-muted-foreground">{t("round.final")}</p>
           ) : (
-            <LiveTag minute={round.minute ?? 0} />
+            <LiveTag minute={round.minute ?? 0} sport={sport} />
           )}
           <h1 className="font-display text-[28px] font-black leading-tight tracking-[-0.03em]">
             {roundName(round)}
@@ -84,7 +89,7 @@ function RoundPage() {
               key={mine.points}
               className="arena-pop block font-display text-[46px] font-black leading-[.95] tracking-[-0.04em] text-primary tnum"
             >
-              {mine.points}
+              {arenaScore(mine.points, sport)}
             </span>
             <span className="text-[13px] text-muted-foreground">
               {t(round.status === "final" ? "round.yourPoints" : "round.pointsSoFar")}
@@ -119,7 +124,7 @@ function RoundPage() {
           <h2 className={h2}>{t("round.lockedUntil")}</h2>
           <p className="text-[15px] text-muted-foreground">{t("round.lockedUntilBody")}</p>
           <p className="text-sm font-semibold">{t("round.entries", { count: round.entries })}</p>
-          <Link to="/fantasy-arena/play/squad" className={quietButton}>
+          <Link to="/fantasy-arena/play/squad" search={sportSearch(sport)} className={quietButton}>
             {t("home.change")}
           </Link>
         </section>
@@ -128,10 +133,11 @@ function RoundPage() {
           <section className="space-y-3" aria-label={t("round.yourFive")}>
             {mine ? (
               <Pitch
-                spots={toSpots(mine.players, look)}
+                sport={sport}
+                spots={toSpots(mine.players, look, sport)}
                 captain={mine.captain}
                 look={look}
-                tag={(p) => pointsOf(p.slug, mine.captain)}
+                tag={(p) => arenaScore(pointsOf(p.slug, mine.captain), sport)}
               />
             ) : (
               <p className={cn(panel, "text-[15px] text-muted-foreground")}>{t("round.notIn")}</p>
@@ -178,7 +184,9 @@ function RoundPage() {
                             </span>
                           )}
                         </span>
-                        <span className="font-display text-lg font-black tnum">{r.points}</span>
+                        <span className="font-display text-lg font-black tnum">
+                          {arenaScore(r.points, sport)}
+                        </span>
                         <ChevronDown
                           className={cn(
                             "size-4 transition-transform motion-reduce:transition-none",
@@ -199,7 +207,9 @@ function RoundPage() {
                                   </span>
                                 )}
                               </span>
-                              <span className="font-bold tnum">{pointsOf(slug, r.captain)}</span>
+                              <span className="font-bold tnum">
+                                {arenaScore(pointsOf(slug, r.captain), sport)}
+                              </span>
                             </li>
                           ))}
                         </ul>
@@ -304,18 +314,26 @@ function ReportResult({ round, onSent }: { round: ArenaRound; onSent: () => void
   );
 }
 
+/** Rugby and basketball rounds have hundreds of plays. This many are listed; "My players" always lists them all. */
+const FEED_LENGTH = 80;
+
 /** What happened, newest first. Your own players stand out. */
 function Feed({ round, look, mine }: { round: ArenaRound; look: Lookup; mine: string[] }) {
   const { t } = useTranslation("fantasy-arena");
+  const sport = round.sport ?? "soccer";
+  const moment = useMoment();
   const [onlyMine, setOnlyMine] = useState(false);
   const events = round.fixtures
     .flatMap((f) => (f.events ?? []).map((e, i) => ({ ...e, key: `${f.home}-${i}` })))
-    // A clean sheet is five or more identical lines, so only your own players' ones are listed.
+    // Clean sheets, and rugby's many substitutions, are only listed for your own players.
     .filter(
       (e) =>
-        FEED_EVENTS.includes(e.t) && (mine.includes(e.p) || (!onlyMine && e.t !== "clean_sheet")),
+        SPORT_FEED[sport].includes(e.t) &&
+        (mine.includes(e.p) ||
+          (!onlyMine && e.t !== "clean_sheet" && (sport === "soccer" || e.t !== "off"))),
     )
-    .sort((a, b) => b.m - a.m);
+    .sort((a, b) => b.m - a.m)
+    .slice(0, onlyMine || sport === "soccer" ? undefined : FEED_LENGTH);
   return (
     <section className={cn(panel, "space-y-3")} aria-labelledby="round-feed">
       <div className="flex items-center justify-between gap-3">
@@ -352,7 +370,7 @@ function Feed({ round, look, mine }: { round: ArenaRound; look: Lookup; mine: st
                 )}
               >
                 <span className="w-9 shrink-0 text-sm font-bold text-muted-foreground tnum">
-                  {e.m}'
+                  {moment(e.m, sport)}
                 </span>
                 <Crest club={look.clubs.get(e.c)} className="h-7" />
                 <span className="min-w-0 flex-1">
