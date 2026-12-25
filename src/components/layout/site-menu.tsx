@@ -19,7 +19,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { usePuntPicksPublic } from "@/hooks/use-puntpicks-public";
-import { MENU_GROUPS, MENU_TILES, ROADMAP_SPORT_KEYS } from "@/lib/nav";
+import { ARENA_NAV, MENU_GROUPS, MENU_TILES, ROADMAP_SPORT_KEYS } from "@/lib/nav";
 import { npiIsNew } from "@/lib/npi-new";
 import { cn } from "@/lib/utils";
 
@@ -34,9 +34,10 @@ const TILE_LOOK = {
   mint: "bg-mint text-mint-ink",
   sun: "bg-sun text-sun-ink",
   card: "bg-card text-card-foreground",
+  arena: "bg-primary text-primary-foreground",
 } as const;
 
-/** The full menu: four big destinations, then everything else in plain groups. Same menu on phone and desktop. */
+/** The full menu: five big destinations, then everything else in plain groups. Same menu on phone and desktop. */
 export function SiteMenu() {
   const { t } = useTranslation("nav");
   const { isSignedIn, signOut } = useSession();
@@ -82,19 +83,23 @@ export function SiteMenu() {
           className="flex-1 overflow-y-auto overscroll-contain px-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
         >
           <ul className="grid grid-cols-2 gap-2">
-            {MENU_TILES.map(({ key, to, icon: Icon, look }, i) => (
+            {MENU_TILES.map(({ key, to, icon: Icon, look, ...tile }, i) => (
               <motion.li
                 key={key}
+                className={cn("wide" in tile && "col-span-2")}
                 {...(reduce
                   ? {}
                   : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 } })}
                 transition={{ delay: 0.04 * i, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
               >
                 <Link
-                  to={to}
+                  to={key === "fantasyArena" && isSignedIn ? ARENA_NAV.member : to}
                   onClick={close}
                   className={cn(
-                    "flex h-28 flex-col justify-between rounded-[1.375rem] p-4 transition-transform active:scale-[0.98]",
+                    "flex rounded-[1.375rem] transition-transform active:scale-[0.98]",
+                    "wide" in tile
+                      ? "min-h-14 items-center gap-3 px-4"
+                      : "h-28 flex-col justify-between p-4",
                     TILE_LOOK[look],
                   )}
                 >

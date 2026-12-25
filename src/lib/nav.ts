@@ -1,4 +1,4 @@
-import { CalendarDays, Gift, Medal, Trophy, type LucideIcon } from "lucide-react";
+import { CalendarDays, Gift, ListOrdered, Medal, Trophy, type LucideIcon } from "lucide-react";
 
 /**
  * The site's destinations in one place: header, menu, bottom navigation and footer all read from here, so a page is
@@ -14,14 +14,23 @@ export const HEADER_LINKS = [
   { key: "newsroom", to: "/newsroom" },
 ] as const satisfies readonly NavLink[];
 
+/**
+ * Fantasy Arena's two addresses. A member goes straight to where they play (that address shows the public page, or the
+ * break message, to anyone who can't play yet). A visitor gets the public page.
+ */
+export const ARENA_NAV = { visitor: "/fantasy-arena", member: "/fantasy-arena/play" } as const;
+
+/** The big tiles at the top of the menu, two to a row. A `wide` tile takes a row of its own. */
 export const MENU_TILES = [
   { key: "matchday", to: "/discover", icon: CalendarDays, look: "pitch" },
   { key: "leagues", to: "/leagues", icon: Medal, look: "sun" },
-  { key: "leaderboards", to: "/leaderboards", icon: Trophy, look: "card" },
+  { key: "fantasyArena", to: ARENA_NAV.visitor, icon: Trophy, look: "arena" },
   { key: "rewards", to: "/rewards", icon: Gift, look: "mint" },
+  { key: "leaderboards", to: "/leaderboards", icon: ListOrdered, look: "card", wide: true },
 ] as const satisfies readonly (NavLink & {
   icon: LucideIcon;
-  look: "pitch" | "mint" | "sun" | "card";
+  look: "pitch" | "mint" | "sun" | "card" | "arena";
+  wide?: boolean;
 })[];
 
 export const MENU_GROUPS = [
@@ -57,7 +66,6 @@ export const MENU_GROUPS = [
       { key: "slips", to: "/slips" },
       { key: "bookmakers", to: "/bookmakers" },
       { key: "toolkit", to: "/tools" },
-      { key: "fantasyArena", to: "/fantasy-arena" },
     ],
   },
   {

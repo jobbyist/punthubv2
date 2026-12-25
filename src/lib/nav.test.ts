@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  ARENA_NAV,
   DOCK_SHEETS,
   FOOTER_GROUPS,
   HEADER_LINKS,
@@ -25,6 +26,7 @@ const keys = [
     `mobile.dock.${k}`,
     ...s.items.map((i) => `menu.item.${i.key}`),
   ]),
+  ...["home", "dock.pick", "dock.arena", "dock.me", "dock.join"].map((k) => `mobile.${k}`),
   ...ROADMAP_SPORT_KEYS.map((s) => `sport.${s}`),
 ];
 
@@ -36,7 +38,17 @@ describe("site navigation", () => {
     expect(keys.filter((k) => typeof get(copy, k) !== "string")).toEqual([]);
   });
   it("lists each page once in the menu", () => {
-    const to = MENU_GROUPS.flatMap((g) => g.items.map((i) => i.to));
+    const to: string[] = [
+      ...MENU_TILES.map((i) => i.to),
+      ...MENU_GROUPS.flatMap((g) => g.items.map((i) => i.to)),
+    ];
     expect(new Set(to).size).toBe(to.length);
+  });
+  // Owner, 26 Dec 2026: Fantasy Arena takes the Leaderboards tile's place, and Leaderboards stays in the menu.
+  it("gives Fantasy Arena the third tile and keeps Leaderboards below it", () => {
+    const tiles: string[] = MENU_TILES.map((i) => i.key);
+    expect(tiles[2]).toBe("fantasyArena");
+    expect(tiles.indexOf("leaderboards")).toBeGreaterThan(2);
+    expect(MENU_TILES[2].to).toBe(ARENA_NAV.visitor);
   });
 });

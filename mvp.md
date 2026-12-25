@@ -52,6 +52,9 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 26 December 2026: Fantasy Arena in the menu and the bottom bar (Platform Updates "Fantasy Arena in the navigation")
+- [ ] Owner: "Add a Fantasy Arena tab where the Leaderboards tab is in the header navigation drawer menu and add a Fantasy Arena link to the floating bottom navigation bar." Fantasy Arena takes the third tile; Leaderboards sits below the tiles in a row of its own. The Arena leaves the "Tools" list, so the menu names it once. The bottom bar goes from five to six: Home, Matchday, Pick, Arena, Community, Me. Tabs are now as wide as their label needs. Members go to where they play, visitors to the public page. How it works, the roadmap and the homepage don't describe the menu, and no legal page changes.
+
 ### 25 December 2026: Arena addresses show the public page to visitors again (Platform Updates "Fantasy Arena")
 - [x] Someone without access who opened an address inside the Arena (`/fantasy-arena/play` and below) got the error page, because the new public page needs two values that this route did not pass. `ArenaLandingInside` now looks them up. Seen on the live site; test added. `bun run typecheck` covers only the files listed in `tsconfig.onboarding.json`, so it did not catch this.
 

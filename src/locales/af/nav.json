@@ -162,6 +162,7 @@
       },
       "matchday": "Wedstryddag",
       "pick": "Kies",
+      "arena": "Arena",
       "me": "Ek",
       "join": "Sluit aan"
     },
@@ -431,13 +432,14 @@
     "tile": {
       "matchday": "Matchday Hub",
       "leagues": "Mini-Ligas",
+      "fantasyArena": "Fantasy Arena",
       "leaderboards": "Ranglyste",
       "rewards": "Belonings"
     },
     "group": {
       "matches": "Wedstryde",
       "community": "Gemeenskap",
-      "tools": "Gereedskap en speletjies",
+      "tools": "Gereedskap",
       "plans": "Punte en planne",
       "puntr": "Oor Puntr",
       "legal": "Die fynskrif"
