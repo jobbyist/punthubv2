@@ -1362,7 +1362,8 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 ## 25 December 2026: Dundee read as Dundee United (Platform Updates "Fixtures: Dundee no longer read as Dundee United")
 
 - [x] Owner said "Correct the match" and "Correct it" on 25 Dec 2026. Corrected in place, checked against spfl.co.uk and logged in `admin_audit_log`: Dundee v St Mirren (26 Dec, 17:00 SAST) and Rangers v Dundee (30 Dec, 21:45 SAST). No member picks were on either. Five AI picks and one duel between AI profiles stay on the first; both were priced again.
-- [x] Cause: `resolveTeam` (`src/lib/pfie/teams.ts`) took "Dundee" as a short form of "Dundee United" when Dundee was not yet in the fixture list. `WHOLE_NAMES` now lists clubs whose full name sits inside another club's, so only an exact match counts. Tests in `teams.test.ts`.
+- [x] Cause: `resolveTeam` (`src/lib/pfie/teams.ts`) took "Dundee" as a short form of "Dundee United" when Dundee was not yet in the fixture list. `OTHER_CLUB_WORDS` now lists clubs whose full name sits inside another club's, with the word that marks the other club. Tests in `teams.test.ts`.
+- [x] Owner said "Yes, fix it" on 25 Dec 2026 at 23:45 SAST: the same guard for Club Brugge, which could be read as Cercle Brugge (the cause of the Belgian correction of 24 December).
 
 ## 25 December 2026: Festive League announcement (Platform Updates "Festive League announcement: article, email and new pictures")
 

@@ -193,3 +193,19 @@ describe("Dundee and Dundee United (25 Dec 2026)", () => {
     expect(decisions.map((d) => d.providerRef)).toEqual(["scottish-prem:2026:rangers:dundee"]);
   });
 });
+
+describe("Club Brugge and Cercle Brugge (25 Dec 2026)", () => {
+  it("never reads one as a short form of the other", () => {
+    expect(resolveTeam("Club Brugge", ["Cercle Brugge KSV", "KAA Gent"])).toBeNull();
+    expect(resolveTeam("Club Brugge KV", ["Cercle Brugge KSV"])).toBeNull();
+    expect(resolveTeam("Cercle Brugge", ["Club Brugge", "KAA Gent"])).toBeNull();
+    expect(resolveTeam("Cercle Brugge", ["Club Brugge", "Cercle Brugge KSV"])).toBe(
+      "Cercle Brugge KSV",
+    );
+  });
+
+  it("still matches longer spellings of the same club", () => {
+    expect(resolveTeam("Club Brugge KV", ["Club Brugge", "Cercle Brugge KSV"])).toBe("Club Brugge");
+    expect(resolveTeam("Club Brugge", ["Club Brugge KV", "Arsenal"])).toBe("Club Brugge KV");
+  });
+});
