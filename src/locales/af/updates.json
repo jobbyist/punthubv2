@@ -49,6 +49,18 @@
     "fantasyArena": {
       "title": "Fantasy Arena",
       "body": "Bou jou vyf uit versinde Suid-Afrikaanse klubs in {{sports}}. Elke dag ’n nuwe rondte, gratis om te speel."
+    },
+    "arenaStory": {
+      "title": "Storiemodus",
+      "body": "Lei ’n span deur ’n storie in Fantasy Arena. Jou keuses verander die wedstryd. Episode 1 is gratis om te speel, met ’n volle weergawe vir krediete."
+    },
+    "arenaFaceoff": {
+      "title": "Face-Off",
+      "body": "Ses oomblikke teen ’n ander afrigter in Fantasy Arena. Julle kies albei in die geheim, en daar is geen geluk by nie. Oefen gratis."
+    },
+    "arenaCards": {
+      "title": "Skaars kaarte",
+      "body": "Gebruik punte uit Fantasy Arena-rondes om skaars 3D-kaarte oop te sluit. ’n Kaart gee daardie speler 5% meer punte in jou daaglikse rondes."
     }
   },
   "coming": {
@@ -89,7 +101,7 @@
     },
     "fantasyArena": {
       "title": "Fantasy Arena",
-      "body": "Bou jou vyf uit versinde Suid-Afrikaanse klubs in sokker, rugby en basketbal. Gratis om te speel."
+      "body": "Bou jou vyf uit versinde Suid-Afrikaanse klubs in sokker, rugby en basketbal. Storiemodus, Face-Off en skaars kaarte maak dieselfde dag oop. Gratis om te speel."
     }
   },
   "later": {
@@ -108,6 +120,18 @@
     "fantasyArena": {
       "title": "Fantasy Arena",
       "body": "Bou jou vyf uit versinde Suid-Afrikaanse klubs. Gratis om te speel. Vra ons om jou te laat weet wanneer dit oopmaak."
+    },
+    "arenaStory": {
+      "title": "Storiemodus",
+      "body": "Lei ’n span deur ’n storie in Fantasy Arena. Jou keuses verander die wedstryd. Episode 1 is gratis om te speel, met ’n volle weergawe vir krediete."
+    },
+    "arenaFaceoff": {
+      "title": "Face-Off",
+      "body": "Ses oomblikke teen ’n ander afrigter in Fantasy Arena. Julle kies albei in die geheim, en daar is geen geluk by nie. Oefen gratis."
+    },
+    "arenaCards": {
+      "title": "Skaars kaarte",
+      "body": "Gebruik punte uit Fantasy Arena-rondes om skaars 3D-kaarte oop te sluit. ’n Kaart gee daardie speler 5% meer punte in jou daaglikse rondes."
     }
   },
   "arena": {

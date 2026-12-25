@@ -2,8 +2,11 @@ import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   BookOpen,
+  Clapperboard,
   CalendarDays,
   Flag,
+  Handshake,
+  Layers,
   ListChecks,
   MessageCircle,
   ScanSearch,
@@ -18,6 +21,7 @@ import { useTranslation } from "react-i18next";
 
 import { useArenaSportNames } from "@/components/updates/arena-sport-names";
 import { trackEvent } from "@/lib/analytics";
+import type { ArenaExtra } from "@/lib/arena-showcase";
 import type { ArenaSport } from "@/lib/fantasy-rules";
 import { formatDayMonth } from "@/lib/format";
 import {
@@ -33,6 +37,9 @@ import { cn } from "@/lib/utils";
 const LIVE_ICON: Record<LiveKey, LucideIcon> = {
   simpleScore: Target,
   fantasyArena: Swords,
+  arenaStory: Clapperboard,
+  arenaFaceoff: Handshake,
+  arenaCards: Layers,
   messages: MessageCircle,
   duelPreview: ScanSearch,
   oddsFilledIn: ShieldCheck,
@@ -52,6 +59,7 @@ const opened = (place: "home" | "roadmap", destination: string) =>
 export function NewOnPuntr({
   now,
   arena,
+  extras,
   place,
   limit,
   className,
@@ -59,6 +67,8 @@ export function NewOnPuntr({
   now: number;
   /** The Arena sports members can play (`openArenaSports()`). */
   arena: readonly ArenaSport[];
+  /** What else in the Arena is open to them (`openArenaExtras()`). */
+  extras: readonly ArenaExtra[];
   place: "home" | "roadmap";
   limit?: number;
   className?: string;
@@ -67,7 +77,7 @@ export function NewOnPuntr({
   const sports = useArenaSportNames(arena);
   return (
     <ul className={cn("grid gap-3 sm:grid-cols-2", className)}>
-      {liveUpdates(now, arena)
+      {liveUpdates(now, arena, extras)
         .slice(0, limit)
         .map((u) => {
           const Icon = LIVE_ICON[u.key];

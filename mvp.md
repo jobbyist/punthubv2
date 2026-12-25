@@ -1415,6 +1415,8 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [ ] Monday 28 December 2026 at 12:00 (owner: "YES"): the job `guide-arena-opens` (`20261226003000_guide_arena_opens.sql`) says Fantasy Arena is open once it is, names only the sports that are open, looks again every 5 minutes until 18:00, then removes itself. To put the old text back: `select private.guide_set_arena('{}');`.
 - [ ] January: drop or replace the two December sections.
 
+- [x] Fantasy Arena page, homepage, roadmap, How it works, Matchday Hub and Help Centre: Story Mode, Face-Off and rare cards (owner, 26 Dec 2026: all three open with the Arena on Monday 28 December at 12:00). Each says "Opens Monday 28 December" until then, and after that follows its own switch in Admin (`fantasy_open_extras`).
+
 ## 26 December 2026: legal pages for Fantasy Arena's opening day (Platform Updates "Legal pages: Fantasy Arena opening day")
 
 - [x] `/terms`, `/privacy` and `/refunds` (EN and AF) checked line by line against the live rules and rewritten for the day the Arena opens: Arena Points, Story Mode, Face-Off, returned entries, monthly Pro credits, trading cards.
