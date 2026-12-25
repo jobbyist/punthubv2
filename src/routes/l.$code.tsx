@@ -20,6 +20,7 @@ import {
   fetchLeaguePreview,
   joinLeague,
   leagueErrorKey,
+  showsMemberCount,
   trackLeagueLimitHit,
   LEAGUE_CODE,
   type LeaguePreview,
@@ -197,13 +198,15 @@ function Invite() {
         ) : (
           <>
             <p className="mt-3 text-sm text-white/70">
-              {moved && preview.expected
-                ? tp("invite.sub", {
-                    captain: preview.captain,
-                    count: preview.members,
-                    expected: preview.expected,
-                  })
-                : t("invite.sub", { captain: preview.captain, count: preview.members })}
+              {!showsMemberCount(preview.members)
+                ? t("invite.subNew", { captain: preview.captain })
+                : moved && preview.expected
+                  ? tp("invite.sub", {
+                      captain: preview.captain,
+                      count: preview.members,
+                      expected: preview.expected,
+                    })
+                  : t("invite.sub", { captain: preview.captain, count: preview.members })}
             </p>
             <p className="mt-4 text-sm text-white/70">
               {moved ? tp("invite.promise") : t("invite.promise")}
