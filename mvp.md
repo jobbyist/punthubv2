@@ -1423,3 +1423,9 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] Owner, 26 Dec 2026: "As a project rule make sure all Puntr designs, documents, plans, audio and video files are uploaded to admin and all Fantasy Arena Story Mode comics must have the official Puntr logo as well."
 - [x] Existing files copied into Admin > Platform > Internal documents (private, admins only), with an index in Plans and registers.
 - [x] Both rules are in `CLAUDE.md`; naming and folders are in `docs/ADMIN_PORTAL.md`. The page now lists up to 500 files per folder (it stopped at 200, so later files would have been hidden). No bucket or access rule changed.
+
+## 26 December 2026: legal pages for Fantasy Arena's opening day (Platform Updates "Legal pages: Fantasy Arena opening day")
+
+- [x] `/terms`, `/privacy` and `/refunds` (EN and AF) checked line by line against the live rules and rewritten for the day the Arena opens: Arena Points, Story Mode, Face-Off, returned entries, monthly Pro credits, trading cards.
+- [ ] The owner decides when they go live. On that day: merge, then apply `20261226030000_legal_fantasy_arena_opening.sql`.
+- [ ] `[attorney review]` items in `docs/legal-changelog.md`.
