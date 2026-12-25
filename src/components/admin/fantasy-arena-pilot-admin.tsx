@@ -21,12 +21,12 @@ const FEATURES = [
   {
     key: "story",
     name: "Story Mode",
-    body: "Episode 1, free or full for 5 credits. Turn it on once the episode, its art and its voices are loaded.",
+    body: "Interactive episodes, free or in full for credits. Turn it on once an episode is open below.",
   },
   {
     key: "faceoff",
     name: "Face-Off",
-    body: "First three entries free, then 1 credit. Turning it off keeps open matches, but nobody can reach them until it is on again. An unanswered challenge gives its entry back when it is next opened.",
+    body: "A six-moment match against a friend. Turning it off keeps open matches, but nobody can reach them until it is on again. An unanswered challenge gives its entry back when it is next opened.",
   },
 ] as const;
 

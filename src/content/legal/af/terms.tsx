@@ -205,8 +205,9 @@ export function TermsAf() {
               volle weergawe met geanimeerde tonele, stemme en &apos;n strokiesprent om te hou. Die
               volle weergawe kos krediete, wat gewys word voordat jy bevestig, een keer per episode,
               en verander nie jou kanse in die speletjie nie. In &apos;n Face-Off speel twee mense
-              een kort wedstryd teen mekaar. Elke persoon se eerste drie inskrywings is gratis.
-              Daarna kos &apos;n inskrywing 1 krediet, wat gewys word voordat jy bevestig. As die
+              een kort wedstryd teen mekaar. Elke persoon begin met gratis inskrywings, drie
+              toe hierdie geskryf is. Daarna kos &apos;n inskrywing krediete, een toe hierdie geskryf
+              is, wat altyd gewys word voordat jy bevestig. As die
               ander persoon nie binne 24 uur aanvaar nie, of niemand &apos;n keuse maak nie, word
               die inskrywing teruggegee. &apos;n Inskrywing betaal om die wedstryd te speel: dit is
               nie &apos;n inset nie, niks word daarmee gewen of verloor nie en die wenner kry geen

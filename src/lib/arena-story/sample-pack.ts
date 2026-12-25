@@ -1,4 +1,5 @@
-/** A made-up episode for tests only. It has nothing to do with the real story, which never goes in this repository. */
+/** A made-up episode for tests and for starting a new one in Admin. It has nothing to do with the real story, which
+    never goes in this repository. */
 import type { MatchCall, MatchMoment, StoryPack } from "./pack";
 
 const line = (text: string) => ({ name: "Sample", text });

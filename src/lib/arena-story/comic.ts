@@ -17,7 +17,7 @@ const font = (weight: number, size: number, family = BODY) => `${weight} ${size}
 export interface ComicWords {
   /** "Fantasy Arena" */
   brand: string;
-  /** "Tunnel Vision, episode 1" */
+  /** "Season title, episode 1" */
   footer: string;
   /** "18+ | Play responsibly | 0800 006 008" */
   legal: string;
@@ -316,22 +316,23 @@ export function pageText(run: StoryRun, n: number): string {
     .join(" ");
 }
 
-const load = (src: string) =>
+const load = (src: string, readBack: boolean) =>
   new Promise<HTMLImageElement | null>((resolve) => {
     const img = new Image();
-    // The pages are read back off the canvas, so the pictures need the storage's cross-origin headers.
-    img.crossOrigin = "anonymous";
+    // Pages that are saved are read back off the canvas, so their pictures need the storage's cross-origin headers.
+    if (readBack) img.crossOrigin = "anonymous";
     img.onload = () => resolve(img);
     img.onerror = () => resolve(null);
     img.src = src;
   });
 
 /** Draws every page at twice the page size, sharp enough to print at A5. Browser only. */
-export async function drawComic(
+export async function drawPages(
   run: StoryRun,
   urls: Record<string, string>,
   words: ComicWords,
-): Promise<Blob[]> {
+  readBack = true,
+): Promise<HTMLCanvasElement[]> {
   const comic = run.pack.comic;
   if (!comic) return [];
   const keys = new Set([
@@ -341,14 +342,14 @@ export async function drawComic(
   const images = new Map<string, HTMLImageElement>();
   await Promise.all([
     ...[...keys].map(async (key) => {
-      const img = urls[key] ? await load(urls[key]) : null;
+      const img = urls[key] ? await load(urls[key], readBack) : null;
       if (img) images.set(key, img);
     }),
     ...[font(900, 58, DISPLAY), font(800, 25, DISPLAY), font(600, 14), font(700, 23)].map((f) =>
       document.fonts.load(f).catch(() => []),
     ),
   ]);
-  const pages: Blob[] = [];
+  const pages: HTMLCanvasElement[] = [];
   for (let n = 0; n <= comic.pages.length; n++) {
     const canvas = document.createElement("canvas");
     canvas.width = PAGE_W * 2;
@@ -358,17 +359,30 @@ export async function drawComic(
     ctx.scale(2, 2);
     if (n === 0) drawCover(ctx, run, images, words);
     else drawPage(ctx, n, run, images, words);
-    pages.push(
-      await new Promise<Blob>((resolve, reject) =>
-        canvas.toBlob(
-          (b) => (b ? resolve(b) : reject(new Error("page failed"))),
-          "image/jpeg",
-          0.9,
-        ),
-      ),
-    );
+    pages.push(canvas);
   }
   return pages;
+}
+
+/** The pages as pictures, for the reader and the PDF. */
+export async function drawComic(
+  run: StoryRun,
+  urls: Record<string, string>,
+  words: ComicWords,
+): Promise<Blob[]> {
+  const pages = await drawPages(run, urls, words);
+  return Promise.all(
+    pages.map(
+      (page) =>
+        new Promise<Blob>((resolve, reject) =>
+          page.toBlob(
+            (b) => (b ? resolve(b) : reject(new Error("page failed"))),
+            "image/jpeg",
+            0.9,
+          ),
+        ),
+    ),
+  );
 }
 
 /** The pages as an A4 PDF. The PDF library loads only when somebody saves one. */

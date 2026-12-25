@@ -191,6 +191,16 @@ const linesOf = (s: StoryScene): StoryLine[] => {
   }
 };
 
+/** Choices that must be made before the episode can finish: every one but the last call, which isn't always played. */
+export function neededChoices(pack: StoryPack): string[] {
+  return Object.values(pack.scenes).flatMap((s) => {
+    if (s.kind === "talk") return s.choice ? [s.choice.id] : [];
+    if (s.kind === "sheet") return ["out", "captain"];
+    if (s.kind === "match") return s.moments.filter((m) => !m.last).map((m) => m.id);
+    return [];
+  });
+}
+
 /** Everything wrong with a pack, in plain words. An empty list means it can be loaded. */
 export function checkPack(pack: StoryPack): string[] {
   const out: string[] = [];
@@ -268,8 +278,7 @@ export function checkPack(pack: StoryPack): string[] {
         bad(pack.media[l.clip]?.full, `${id}: animated scenes belong to the full version`);
     }
   }
-  const match = Object.values(scenes).find((s) => s.kind === "match");
-  const need = [...choices].filter((c) => c !== match?.moments.at(-1)?.id).sort();
+  const need = neededChoices(pack).sort();
   bad([...pack.required].sort().join() === need.join(), `required: should be ${need.join(", ")}`);
   for (const s of Object.values(scenes))
     for (const l of linesOf(s))
