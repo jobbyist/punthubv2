@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { GUIDE_TOOLKIT, GUIDE_VIDEO_POSTER, GUIDE_VIDEO_URL } from "./puntr-guide";
+import { GUIDE_GROUPS, GUIDE_TOOLKIT, GUIDE_VIDEO_POSTER, GUIDE_VIDEO_URL } from "./puntr-guide";
 import { flattenStrings } from "./translations";
 
 const root = join(import.meta.dirname, "..", "..");
@@ -18,6 +18,8 @@ describe("Puntr guide toolkit", () => {
       expect(copy[`toolkit.items.${key}.title`], `${code} ${key}.title`).toBeTruthy();
       expect(copy[`toolkit.items.${key}.body`], `${code} ${key}.body`).toBeTruthy();
     }
+    for (const group of GUIDE_GROUPS)
+      expect(copy[`toolkit.group.${group}`], `${code} ${group}`).toBeTruthy();
   });
 
   it("ships the explainer video and poster with the site", () => {
@@ -26,6 +28,6 @@ describe("Puntr guide toolkit", () => {
   });
 
   it("links only to site pages", () => {
-    for (const { to } of GUIDE_TOOLKIT) expect(to).toMatch(/^\/[a-z-]+$/);
+    for (const { to } of GUIDE_TOOLKIT) expect(to).toMatch(/^(\/[a-z-]+)+$/);
   });
 });

@@ -5,6 +5,13 @@
 - **Pages:** `/terms` new paragraph "Story Mode and Face-Off" and one sentence in the Fantasy Arena paragraph; `/privacy` row "Fantasy Arena" (EN and AF); `notice_versions` rows terms and privacy `2026-12-25-fantasy-arena-pilot`. `/refunds`: not changed, returned entries are described in `/terms`. `/cookies`, `/affiliate-disclosure`: not changed.
 - **Review `[attorney review]`:** a paid entry to a head to head game with nothing to win; paid full episodes; a comic book and animated scenes on an 18+ platform (a saved PDF can be passed on, so every page carries the 18+ line); Afrikaans.
 
+## 28 December 2026: Fantasy Arena opens to members, with full admin controls (Terms and Privacy 2026-12-28-fantasy-arena-open) `[attorney review]`
+
+- **What changed (owner request, 25 Dec 2026):** the wording now covers the Arena once it is open to every member who is 18 or older, not only early access. Opening it is still a separate switch. Admins can set season dates, move or call off a round, switch sprints and the cup off, remove a squad, keep one member out with a reason that member sees, give or take back a badge, change club and player names, prices and shirt numbers, and message players inside Puntr. Results that members have played can't be cleared. Still free, with nothing to win but a place or a badge.
+- **Data:** new table `fantasy_blocks` (member, reason, admin, time), readable by that member and admins, in the data export and deleted with the account. Changes are logged in `admin_actions`. No new processor or cookie. Migration `20261225234500_fantasy_arena_manage.sql`.
+- **Pages:** `/terms` Fantasy Arena paragraph and `/privacy` row "Fantasy Arena" (EN and AF); `notice_versions` rows terms and privacy `2026-12-28-fantasy-arena-open`. `/cookies`, `/refunds`, `/affiliate-disclosure`: not changed.
+- **Review `[attorney review]`:** the five open Fantasy Arena questions are now listed in Admin > Attorney reviews and in Admin > Fantasy Arena; keeping a member out of the game; Afrikaans.
+
 ## 26 December 2026: rugby and basketball in Fantasy Arena (Terms and Privacy 2026-12-26-fantasy-arena-sports) `[attorney review]`
 
 - **What changed (owner approval, 25 Dec 2026):** Fantasy Arena gets a rugby round and a basketball round each day beside football, each with invented clubs and players, its own squad of five and its own season table. Both sports ship switched off. An admin can switch each one on for admins only first, then for everyone who can play the Arena. Still free, with nothing to win but a place or a badge.

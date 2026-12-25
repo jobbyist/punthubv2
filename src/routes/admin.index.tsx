@@ -43,6 +43,7 @@ import { StoryStudioAdmin } from "@/components/admin/arena-story/story-studio-ad
 import { FantasyArenaAccessAdmin } from "@/components/admin/fantasy-arena-access-admin";
 import { FantasyArenaControlAdmin } from "@/components/admin/fantasy-arena-control-admin";
 import { FantasyArenaPilotAdmin } from "@/components/admin/fantasy-arena-pilot-admin";
+import { FantasyArenaManageAdmin } from "@/components/admin/fantasy-arena-manage-admin";
 import { FantasyArenaAdminTab } from "@/components/admin/fantasy-arena-documents-admin";
 import { AdminResponsiblePlayTab } from "@/components/responsible-play-controls";
 import { EndorsementsTab } from "@/components/admin/endorsements-admin";
@@ -325,10 +326,11 @@ function Admin() {
                   <TabsContent value="fantasyArena" className="mt-0">
                     <div className="space-y-5">
                       <FantasyArenaAccessAdmin />
+                      <FantasyArenaControlAdmin />
+                      <FantasyArenaManageAdmin />
                       <FantasyArenaPilotAdmin />
                       <StoryStudioAdmin />
                       <PilotMoneyAdmin />
-                      <FantasyArenaControlAdmin />
                       <FantasyArenaAdminTab />
                     </div>
                   </TabsContent>

@@ -12,7 +12,7 @@
     "competitions": "Competitions we're looking at",
     "markets": "What you'll be able to predict"
   },
-  "whenBody": "{{name}} is planned for week {{weeks}} after launch (Puntr launched on {{launch}}). A sport only switches on once its fixture data and automatic grading are working, so the date can move. The roadmap always shows the current status.",
+  "whenBody": "{{name}} is planned for {{from}} to {{to}}. A sport only switches on once its fixtures and automatic grading are working, so the date can move. The roadmap always shows where things stand.",
   "whenBodyLive": "{{name}} is live on Puntr now.",
   "cta": {
     "predictions": "See football predictions",
@@ -20,34 +20,22 @@
     "join": "Join Puntr free"
   },
   "disclaimer": "Puntr is a prediction and analysis community. Insights are informational and never guarantee an outcome. 18+ only.",
-  "others": "Other sports on Puntr",
+  "others": "Other sports",
   "items": {
     "soccer": {
       "name": "Football",
       "metaTitle": "Football coverage on Puntr: Betway Premiership, EPL, UCL and more | Puntr",
-      "metaDescription": "Every league Puntr covers, live: fixtures, verified results and tables for the Betway Premiership, EPL, Champions League and more. Predict, duel and practise on real football.",
-      "intro": "Football is Puntr's launch sport. Here is exactly what we cover today, what comes next, and how every fixture, result and table is checked before you see it.",
+      "metaDescription": "Every league and cup Puntr covers: fixtures, checked results and tables for the Betway Premiership, EPL, Champions League and more. Predict and duel on real football.",
+      "intro": "Football is live on Puntr. Here is every league and cup we cover today, and how each fixture, result and table is checked before you see it.",
       "sa": "From Soweto derbies between Kaizer Chiefs and Orlando Pirates to Mamelodi Sundowns' dominance in the Betway Premiership and Bafana Bafana's qualifiers, football fills weekends across the country. South African fans follow the Premier League and the Champions League just as closely as the local game.",
-      "engine": "Fixtures, results and tables come from PFIE, Puntr's own football engine. It reads official competition sites and reputable publishers, and plain code publishes a fact only when an official source or two independent sources agree, or, for a final score, when a sports data feed prints it and no other source contradicts it. AI never decides a score.",
-      "competitions": [
-        "Betway Premiership (PSL)",
-        "English Premier League",
-        "EFL Championship",
-        "UEFA Champions League",
-        "UEFA Conference League",
-        "La Liga",
-        "Bundesliga",
-        "Serie A",
-        "Ligue 1",
-        "CAF Confederation Cup"
-      ],
+      "engine": "Fixtures, results and tables come from our own football engine. It reads official competition sites and trusted publishers, and only shows a fact when an official source or two independent sources agree, or, for a final score, when a sports data feed shows it and no other source contradicts it. AI never decides a score.",
       "markets": ["Match result (1X2)", "Double chance", "Over/Under 2.5", "Both teams to score"]
     },
     "basketball": {
       "name": "Basketball",
       "metaTitle": "Basketball predictions South Africa | Puntr",
-      "metaDescription": "Basketball joins Puntr in week 2 after launch. Predict NBA and African basketball fixtures, get graded automatically and build a verified record.",
-      "intro": "Basketball joins Puntr two weeks after launch. It's a fast-growing sport in South Africa, and most fans here follow the NBA closely.",
+      "metaDescription": "Predict NBA and African basketball fixtures, get graded automatically and build a public record.",
+      "intro": "Basketball is growing fast in South Africa, and most fans here follow the NBA closely.",
       "sa": "South African interest in basketball has grown through school and university leagues, the Basketball National League and the continent-wide Basketball Africa League. The NBA is the most-followed competition, with late-night and early-morning games that suit pre-match picks.",
       "engine": "Basketball scores are high and margins matter, so Puntr's engine will model points totals and winning margins as well as the winner. The Algorithmic Read will weigh pace, recent form and rest days, and each pick is graded from the official final score.",
       "competitions": [
@@ -61,8 +49,8 @@
     "rugby": {
       "name": "Rugby",
       "metaTitle": "Rugby predictions South Africa: Springboks, URC | Puntr",
-      "metaDescription": "Rugby joins Puntr in week 2 after launch: Springbok Tests, the United Rugby Championship and more, graded automatically on a verified record.",
-      "intro": "Rugby joins Puntr two weeks after launch. Few sports unite South Africa like the Springboks.",
+      "metaDescription": "Springbok Tests, the United Rugby Championship and more, graded automatically on a public record.",
+      "intro": "Few sports unite South Africa like the Springboks.",
       "sa": "The Springboks are among the most successful sides in rugby history, and the Bulls, Stormers, Sharks and Lions compete in the United Rugby Championship against Irish, Welsh, Scottish and Italian sides. The Currie Cup and Varsity Cup keep the domestic game busy too.",
       "engine": "Rugby picks are about winners and margins. Puntr's engine will weigh home advantage, travel, set-piece form and head-to-head records, and grade every pick from the official final score.",
       "competitions": [
@@ -76,8 +64,8 @@
     "racing": {
       "name": "Horse racing",
       "metaTitle": "Horse racing predictions South Africa: Durban July | Puntr",
-      "metaDescription": "Horse racing is planned for Puntr in week 4 after launch, covering South African race meetings with automatic grading and verified records.",
-      "intro": "Horse racing is planned for week 4 after launch. It needs its own data model, because a race has many runners rather than two teams.",
+      "metaDescription": "South African race meetings with automatic grading and a public record.",
+      "intro": "A race has many runners rather than two teams, so racing needs its own way of recording picks.",
       "sa": "South Africa has a long racing tradition, with meetings at Turffontein, Kenilworth, Greyville and Scottsville, and big days like the Durban July and the Cape Town Met drawing national attention.",
       "engine": "Racing works differently from team sports, so Puntr is building a separate model for race cards, runners, jockeys and official results. The Algorithmic Read will consider recent form, draw, distance and going, and picks will be graded from official race results.",
       "competitions": [
@@ -91,8 +79,8 @@
     "combat": {
       "name": "Combat sports",
       "metaTitle": "Boxing and MMA predictions South Africa | Puntr",
-      "metaDescription": "Combat sports (boxing and MMA) are planned for Puntr in weeks 6 to 8 after launch, with picks graded from official results.",
-      "intro": "Boxing and MMA are planned for weeks 6 to 8 after launch.",
+      "metaDescription": "Boxing and MMA picks, graded from official results.",
+      "intro": "Boxing and MMA fight nights, called before the first bell.",
       "sa": "South Africa has a proud boxing history and a home-grown MMA promotion in EFC, while UFC events draw big local audiences. Fight nights are a natural fit for pre-event picks.",
       "engine": "Fights are one-off events, so Puntr's engine will focus on record, reach, activity and style match-ups. Picks lock before the first bell and are graded from the official result, including the method of victory.",
       "competitions": [
@@ -106,8 +94,8 @@
     "athletics": {
       "name": "Athletics",
       "metaTitle": "Athletics predictions South Africa: track, field, Comrades | Puntr",
-      "metaDescription": "Athletics is planned for Puntr in weeks 6 to 8 after launch: track and field meetings and major races, graded from official results.",
-      "intro": "Athletics is planned for weeks 6 to 8 after launch, alongside combat sports.",
+      "metaDescription": "Track and field meetings and major road races, graded from official results.",
+      "intro": "Track, field and South Africa's great road races.",
       "sa": "South Africa produces world-class sprinters and distance runners, and road races like the Comrades Marathon and the Two Oceans Marathon are national events. Fans also follow the Diamond League and the World Athletics Championships.",
       "engine": "Athletics is about individual performances, so Puntr's engine will look at season-best times, recent results and championship form. Picks lock before the start and are graded from official results.",
       "competitions": [
@@ -121,8 +109,8 @@
     "cricket": {
       "name": "Cricket",
       "metaTitle": "Cricket predictions South Africa: Proteas, SA20 | Puntr",
-      "metaDescription": "Cricket is planned for Puntr in week 10 after launch: Proteas internationals and the SA20, with picks graded from official results.",
-      "intro": "Cricket is planned for week 10 after launch, just in time for the summer season.",
+      "metaDescription": "Proteas internationals and the SA20, with picks graded from official results.",
+      "intro": "From Proteas Tests to the SA20, cricket is a sport where reading the conditions really matters.",
       "sa": "The Proteas play Tests, ODIs and T20 internationals, and the SA20 franchise league has become a highlight of the South African summer. Cricket's long formats and changing conditions make it a sport where analysis really matters.",
       "engine": "Cricket outcomes depend on format, venue, toss and weather, so Puntr's engine will model each format separately. Picks lock before the first ball and are graded from the official result, including draws and no-results.",
       "competitions": ["Proteas Tests, ODIs and T20Is", "SA20", "ICC tournaments"],
@@ -131,8 +119,8 @@
     "tennis": {
       "name": "Tennis",
       "metaTitle": "Tennis predictions South Africa: Grand Slams, ATP, WTA | Puntr",
-      "metaDescription": "Tennis is planned for Puntr in week 12 after launch: Grand Slams and ATP and WTA tournaments, with picks graded from official results.",
-      "intro": "Tennis is planned for week 12 after launch, ahead of the Australian Open season.",
+      "metaDescription": "Grand Slams and ATP and WTA tournaments, with picks graded from official results.",
+      "intro": "One against one, all year round, from the Grand Slams to the tours.",
       "sa": "South African fans follow the four Grand Slams and the ATP and WTA tours year-round, with local players competing on the international circuit.",
       "engine": "Tennis is head-to-head, so Puntr's engine will weigh surface, ranking, recent form and fatigue from earlier rounds. Picks lock before the first serve and are graded from the official result, with retirements handled by clear rules.",
       "competitions": [
@@ -145,24 +133,23 @@
   },
   "stats": {
     "competitions": "Competitions planned",
-    "markets": "Prediction markets",
-    "week": "Launch week"
+    "markets": "Prediction markets"
   },
   "marquee": "Clubs on Puntr",
   "breadcrumbLabel": "Breadcrumb",
   "soccer": {
     "eyebrow": "Football coverage",
-    "updated": "Live from PFIE · checked {{time}}",
+    "updated": "Checked {{time}}",
     "stats": {
-      "launch": "Launch leagues",
       "covered": "Leagues and cups covered",
+      "tables": "League tables",
       "upcoming": "Fixtures in the next 14 days",
-      "results": "Verified results",
+      "results": "Checked results",
       "teams": "Teams covered"
     },
     "coverage": {
       "title": "Leagues and cups we cover",
-      "lead": "Coverage is a registry, not a promise. A competition moves up only once its sources pass PFIE's checks.",
+      "lead": "A league or cup joins once its fixtures and results pass our checks.",
       "phase": {
         "all": "All covered",
         "launch": "At launch",
@@ -170,17 +157,17 @@
         "planned": "On the radar"
       },
       "phaseLead": {
-        "all": "Every league and cup you can pick on today: fixtures and verified results, plus a verified table for league formats once it passes PFIE's checks.",
-        "launch": "The launch competitions: fixtures, verified results and, for league formats, a verified table.",
-        "post-launch": "Added after launch. PFIE reads fixtures and verified results for these, and league tables show once they pass the same checks against Puntr's results.",
-        "planned": "On our list, with no data sources switched on yet."
+        "all": "Everything you can pick on today. New ones come first.",
+        "launch": "The leagues and cups we launched with on 1 December.",
+        "post-launch": "Leagues and cups added since launch, with fixtures and checked results. A league's table shows once it passes the same checks.",
+        "planned": "On our list, not switched on yet."
       },
       "fixtures_other": "{{count}} fixtures in 14 days",
       "noFixtures": "No fixtures in the next 14 days",
       "table": "Table: {{count}} teams",
-      "tablePending": "Table being verified",
+      "tablePending": "Table being checked",
       "cupFormat": "Knockout or group format",
-      "notYet": "Not fetched yet",
+      "notYet": "Not switched on yet",
       "viewFixtures": "Fixtures",
       "viewTable": "Table",
       "region": {
@@ -197,33 +184,33 @@
       "title": "What you can do with football on Puntr",
       "predict": {
         "title": "Predict",
-        "body": "Lock a pick on any covered fixture before kick-off. Puntr grades it from the verified final score and adds it to your public record.",
+        "body": "Tap a result on any covered match before kick-off. The odds are filled in, and Puntr grades your pick from the checked final score.",
         "cta": "See fixtures"
       },
       "duels": {
         "title": "Head-to-head Duels",
-        "body": "Challenge another member on a match with 2 or 3 calls. Calls stay hidden until kick-off, the community votes, and Puntr settles it at full time.",
+        "body": "Challenge another member on a match with 2 or 3 calls. Calls stay hidden until kick-off, and Puntr settles it after full time.",
         "cta": "Open Duels"
-      },
-      "practice": {
-        "title": "Practice Mode",
-        "body": "A fictional league that plays out in minutes. Try picks, results and points with no real teams or prices involved.",
-        "cta": "Try Practice Mode"
       },
       "tables": {
         "title": "Tables and results",
-        "body": "Verified league tables and a results archive with form and head-to-head history for every covered team.",
+        "body": "League tables and a results archive with form and past meetings for every covered team.",
         "cta": "See tables"
       },
       "teams": {
         "title": "Team directory",
         "body": "Every club and national side we cover, with badges, current table position and next fixture. Follow the teams you care about.",
         "cta": "Browse teams"
+      },
+      "leagues": {
+        "title": "Mini-Leagues",
+        "body": "Start a free private league and share the link on WhatsApp. A correct pick scores 3 points, plus 1 for an upset.",
+        "cta": "Open Mini-Leagues"
       }
     },
     "markets": {
       "title": "What you can predict",
-      "lead": "Four football markets at launch. The database accepts nothing else, so every pick is graded the same way."
+      "lead": "Four ways to call a match. Every pick is graded the same way."
     },
     "odds": {
       "title": "How odds work",
@@ -235,26 +222,26 @@
       ]
     },
     "engine": {
-      "title": "How PFIE checks every fixture",
+      "title": "How we check every match",
       "steps": [
         {
           "title": "Find",
-          "body": "PFIE reads official competition sites first, then reputable football publishers."
+          "body": "Our football engine reads official competition sites first, then trusted football publishers."
         },
         {
-          "title": "Extract",
-          "body": "Each page's fixtures and scores are copied with a quote, so every value can be traced to its source."
+          "title": "Copy",
+          "body": "Each fixture and score is saved with where it came from, so it can always be traced."
         },
         {
-          "title": "Validate",
-          "body": "Plain code checks teams, dates, kick-off times and scores. A fact is published only when an official source or two independent sources agree, or, for a final score, when a sports data feed prints it and no other source contradicts it."
+          "title": "Check",
+          "body": "Teams, dates, kick-off times and scores are checked. A fact is shown only when an official source or two independent sources agree, or, for a final score, when a sports data feed shows it and no other source contradicts it."
         },
         {
           "title": "Grade",
-          "body": "Picks are graded only on verified results. Tables are rebuilt from verified results and cross-checked."
+          "body": "Picks are graded only from checked results. League tables are built from the same results."
         }
       ],
-      "cadence": "Fixtures refresh daily. A result usually appears within an hour or two of full time. Scores for matches in play appear on the Live Scores page, labelled live and unofficial; the verified result is what grades picks."
+      "cadence": "Fixtures refresh daily. A result usually appears within an hour or two of full time. Live scores are unofficial, and only the checked result grades picks."
     },
     "faq": {
       "title": "Football on Puntr: questions",
@@ -262,19 +249,19 @@
       "items": [
         {
           "q": "Which football leagues does Puntr cover?",
-          "a": "{{covered}}. More competitions are read by PFIE and join once their data holds up."
+          "a": "{{covered}}. More join once their fixtures and results are reliable."
         },
         {
           "q": "Where do Puntr's fixtures and results come from?",
-          "a": "From PFIE, Puntr's own engine. It reads official competition sites and reputable publishers and publishes a fact only when an official source or two independent sources agree, or, for a final score, when a sports data feed prints it and no other source contradicts it."
+          "a": "From our own football engine. It reads official competition sites and trusted publishers and only shows a fact when an official source or two independent sources agree, or, for a final score, when a sports data feed shows it and no other source contradicts it."
         },
         {
           "q": "Does Puntr show live scores or odds comparison?",
-          "a": "Live scores, yes: matches in play show a score from third-party feeds, labelled live and unofficial, and they may be delayed or corrected. Picks lock at kick-off and are graded only once the final score is verified. Puntr does not compare bookmaker odds yet: odds comparison is in development from 11 December and is not available now."
+          "a": "Live scores, yes: matches in play show a score from outside feeds, labelled live and unofficial, and they may be delayed or corrected. Picks lock at kick-off and are graded only once the final score is checked. Puntr does not compare bookmaker odds."
         },
         {
           "q": "Can I try Puntr without risking anything?",
-          "a": "Yes. Puntr never takes bets, and Practice Mode uses a fictional league, so you can learn how picks, grading and points work first."
+          "a": "Yes. Puntr never takes bets and picks are free. Every pick is worth 1 unit on your record, not money."
         }
       ]
     },
@@ -284,5 +271,6 @@
       "join": "Join free",
       "predictions": "Make a prediction"
     }
-  }
+  },
+  "planned": "Planned for {{month}}."
 }
