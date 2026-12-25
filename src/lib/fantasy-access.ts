@@ -17,27 +17,40 @@ export type ArenaAccess = "loading" | "guest" | "closed" | "open";
  * Whether to show the Arena or its landing page. This only chooses what to draw: the database checks access again
  * in every Arena function. Any failure counts as closed.
  */
-export function useArenaAccess(): ArenaAccess {
+export function useArenaStatus(): { access: ArenaAccess; paused: boolean } {
   const { loading, profile } = useSession();
   const userId = profile?.id;
-  const [checked, setChecked] = useState<{ userId: string; open: boolean } | null>(null);
+  const [checked, setChecked] = useState<{
+    userId: string;
+    open: boolean;
+    paused: boolean;
+  } | null>(null);
   useEffect(() => {
     if (!userId) return;
     let live = true;
-    arenaRpc<{ can_play: boolean }>("fantasy_my_access")
-      .then((r) => live && setChecked({ userId, open: r.can_play === true }))
-      .catch(() => live && setChecked({ userId, open: false }));
+    arenaRpc<{ can_play: boolean; paused?: boolean }>("fantasy_my_access")
+      .then(
+        (r) => live && setChecked({ userId, open: r.can_play === true, paused: r.paused === true }),
+      )
+      .catch(() => live && setChecked({ userId, open: false, paused: false }));
     return () => {
       live = false;
     };
   }, [userId]);
-  if (loading) return "loading";
-  if (!userId) return "guest";
-  if (checked?.userId !== userId) return "loading";
-  return checked.open ? "open" : "closed";
+  if (loading) return { access: "loading", paused: false };
+  if (!userId) return { access: "guest", paused: false };
+  if (checked?.userId !== userId) return { access: "loading", paused: false };
+  return { access: checked.open ? "open" : "closed", paused: checked.paused };
 }
+export const useArenaAccess = (): ArenaAccess => useArenaStatus().access;
+
+/** Members who get in early without being added by hand (owner, 25 Dec 2026). Each has a switch in Admin. */
+export type ArenaGroup = "founding" | "ambassador" | "pro";
 
 export interface ArenaAccessAdmin {
+  /** Everyone who can open the Arena now, admins included. */
+  can_play: number;
+  groups: { key: ArenaGroup; on: boolean; members: number }[];
   open: boolean;
   weekly_predictors: number;
   waiting: number;

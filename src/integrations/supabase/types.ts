@@ -585,6 +585,28 @@ export type Database = {
           },
         ]
       }
+      ai_feature_costs: {
+        Row: {
+          cost_usd: number
+          feature: string
+          note: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          cost_usd: number
+          feature: string
+          note?: string | null
+          updated_at?: string
+        }
+        Update: {
+          cost_usd?: number
+          feature?: string
+          note?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       ai_sports_wallets: {
         Row: {
           allocated_points: number
@@ -2885,7 +2907,22 @@ export type Database = {
           blocker_id?: string
           created_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "dm_blocks_blocked_id_fkey"
+            columns: ["blocked_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dm_blocks_blocker_id_fkey"
+            columns: ["blocker_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       dm_messages: {
         Row: {
@@ -2913,7 +2950,22 @@ export type Database = {
           sender_id?: string
           thread_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "dm_messages_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dm_messages_thread_id_fkey"
+            columns: ["thread_id"]
+            isOneToOne: false
+            referencedRelation: "dm_threads"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       dm_reports: {
         Row: {
@@ -2953,7 +3005,29 @@ export type Database = {
           resolved_by?: string | null
           snapshot?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "dm_reports_reported_id_fkey"
+            columns: ["reported_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dm_reports_reporter_id_fkey"
+            columns: ["reporter_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dm_reports_resolved_by_fkey"
+            columns: ["resolved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       dm_settings: {
         Row: {
@@ -2978,7 +3052,15 @@ export type Database = {
           updated_at?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "dm_settings_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       dm_thread_state: {
         Row: {
@@ -3003,7 +3085,22 @@ export type Database = {
           thread_id?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "dm_thread_state_thread_id_fkey"
+            columns: ["thread_id"]
+            isOneToOne: false
+            referencedRelation: "dm_threads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dm_thread_state_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       dm_threads: {
         Row: {
@@ -3028,7 +3125,22 @@ export type Database = {
           user_a?: string
           user_b?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "dm_threads_user_a_fkey"
+            columns: ["user_a"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dm_threads_user_b_fkey"
+            columns: ["user_b"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       duel_picks: {
         Row: {
@@ -3612,6 +3724,62 @@ export type Database = {
         }
         Relationships: []
       }
+      fantasy_corrections: {
+        Row: {
+          action: string
+          admin_id: string | null
+          created_at: string
+          event: NonNullable<Json>
+          fixture_id: string
+          id: string
+          reason: string
+          round_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          admin_id?: string | null
+          created_at?: string
+          event: NonNullable<Json>
+          fixture_id: string
+          id?: string
+          reason: string
+          round_id: string
+        }
+        Update: {
+          action?: string
+          admin_id?: string | null
+          created_at?: string
+          event?: NonNullable<Json>
+          fixture_id?: string
+          id?: string
+          reason?: string
+          round_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_corrections_admin_id_fkey"
+            columns: ["admin_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fantasy_corrections_fixture_id_fkey"
+            columns: ["fixture_id"]
+            isOneToOne: false
+            referencedRelation: "fantasy_fixtures"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fantasy_corrections_round_id_fkey"
+            columns: ["round_id"]
+            isOneToOne: false
+            referencedRelation: "fantasy_rounds"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       fantasy_cup_entries: {
         Row: {
           captain: string
@@ -4153,6 +4321,65 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "fantasy_clubs"
             referencedColumns: ["slug"]
+          },
+        ]
+      }
+      fantasy_reports: {
+        Row: {
+          created_at: string
+          id: string
+          message: string
+          reply: string | null
+          resolved_at: string | null
+          resolved_by: string | null
+          round_id: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          message: string
+          reply?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          round_id: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          message?: string
+          reply?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          round_id?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_reports_resolved_by_fkey"
+            columns: ["resolved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fantasy_reports_round_id_fkey"
+            columns: ["round_id"]
+            isOneToOne: false
+            referencedRelation: "fantasy_rounds"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fantasy_reports_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -5081,6 +5308,46 @@ export type Database = {
         }
         Relationships: []
       }
+      internal_guides: {
+        Row: {
+          body: string
+          created_at: string
+          dated: string
+          file_path: string | null
+          filed_at: string | null
+          id: string
+          slug: string
+          summary: string
+          title: string
+          version: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          dated: string
+          file_path?: string | null
+          filed_at?: string | null
+          id?: string
+          slug: string
+          summary: string
+          title: string
+          version: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          dated?: string
+          file_path?: string | null
+          filed_at?: string | null
+          id?: string
+          slug?: string
+          summary?: string
+          title?: string
+          version?: string
+        }
+        Relationships: []
+      }
       launch_email_sends: {
         Row: {
           detail: string | null
@@ -5635,6 +5902,45 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      live_score_goals: {
+        Row: {
+          away_score: number
+          created_at: string
+          fixture_id: string
+          home_score: number
+          id: string
+          minute: string | null
+          side: string
+        }
+        ComputedFields: never
+        Insert: {
+          away_score: number
+          created_at?: string
+          fixture_id: string
+          home_score: number
+          id?: string
+          minute?: string | null
+          side: string
+        }
+        Update: {
+          away_score?: number
+          created_at?: string
+          fixture_id?: string
+          home_score?: number
+          id?: string
+          minute?: string | null
+          side?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "live_score_goals_fixture_id_fkey"
+            columns: ["fixture_id"]
+            isOneToOne: false
+            referencedRelation: "fixtures"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       live_score_settings: {
         Row: {
@@ -10178,6 +10484,7 @@ export type Database = {
       }
       pro_usage: {
         Row: {
+          credits: number
           feature: string
           ref_id: string
           used_at: string
@@ -10185,12 +10492,14 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          credits?: number
           feature: string
           ref_id: string
           used_at?: string
           user_id: string
         }
         Update: {
+          credits?: number
           feature?: string
           ref_id?: string
           used_at?: string
@@ -13049,6 +13358,68 @@ export type Database = {
           },
         ]
       }
+      team_meeting_unlocks: {
+        Row: {
+          created_at: string
+          fixture_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          fixture_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          fixture_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_meeting_unlocks_fixture_id_fkey"
+            columns: ["fixture_id"]
+            isOneToOne: false
+            referencedRelation: "fixtures"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "team_meeting_unlocks_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_meetings: {
+        Row: {
+          meetings: NonNullable<Json>
+          pair_key: string
+          researched_at: string
+          sources: NonNullable<Json>
+          team_a: string
+          team_b: string
+        }
+        ComputedFields: never
+        Insert: {
+          meetings?: NonNullable<Json>
+          pair_key: string
+          researched_at?: string
+          sources?: NonNullable<Json>
+          team_a: string
+          team_b: string
+        }
+        Update: {
+          meetings?: NonNullable<Json>
+          pair_key?: string
+          researched_at?: string
+          sources?: NonNullable<Json>
+          team_a?: string
+          team_b?: string
+        }
+        Relationships: []
+      }
       team_results: {
         Row: {
           away: string
@@ -14164,6 +14535,7 @@ export type Database = {
         Args: { p_points: number; p_reason: string; p_user: string }
         Returns: number
       }
+      admin_ai_economics: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_ambassador_preview: {
         Args: { p_ambassador?: string; p_from?: string; p_to?: string }
         Returns: Json
@@ -14896,7 +15268,7 @@ export type Database = {
       cancel_league_invitation: { Args: { p_id: string }; Returns: undefined }
       charge_slip_ai_read: {
         Args: { p_id: number; p_user: string }
-        Returns: boolean
+        Returns: number
       }
       choose_giveaway_voucher: {
         Args: { p_choice: string; p_draw: string }
@@ -14965,10 +15337,7 @@ export type Database = {
           p_attempts_per_day: number
           p_cache_minutes: number
           p_key: string
-          p_payg_per_day: number
           p_per_minute: number
-          p_pro_per_day: number
-          p_pro_per_month: number
           p_user: string
         }
         Returns: Json
@@ -15198,39 +15567,45 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      credit_access: {
+        Args: { p_feature: string; p_user: string }
+        Returns: Json
+      }
       credit_balance: { Args: { p_user: string }; Returns: number }
       credit_quote: {
         Args: { p_feature: string; p_user: string }
         Returns: Json
       }
-      dm_block: {
-        Args: { p_user: string }
-        Returns: undefined
-      }
-      dm_can_message: {
-        Args: { p_user: string }
-        Returns: string
-      }
-      dm_delete_message: {
-        Args: { p_message: string }
-        Returns: undefined
-      }
-      dm_hide_thread: {
-        Args: { p_thread: string }
-        Returns: undefined
-      }
-      dm_mark_read: {
-        Args: { p_thread: string }
-        Returns: undefined
-      }
+      dm_block: { Args: { p_user: string }; Returns: undefined }
+      dm_can_message: { Args: { p_user: string }; Returns: string }
+      dm_delete_message: { Args: { p_message: string }; Returns: undefined }
+      dm_hide_thread: { Args: { p_thread: string }; Returns: undefined }
+      dm_mark_read: { Args: { p_thread: string }; Returns: undefined }
       dm_my_blocks: {
         Args: Record<PropertyKey, never>
-        Returns: { user_id: string; username: string; avatar_url: string | null; blocked_at: string }[]
+        Returns: {
+          avatar_url: string
+          blocked_at: string
+          user_id: string
+          username: string
+        }[]
       }
       dm_my_threads: {
         Args: Record<PropertyKey, never>
-        Returns: { thread_id: string; other_id: string; other_username: string; other_avatar_url: string | null; last_body: string; last_at: string; last_from_me: boolean; unread: boolean; muted: boolean; status: string }[]
+        Returns: {
+          last_at: string
+          last_body: string
+          last_from_me: boolean
+          muted: boolean
+          other_avatar_url: string
+          other_id: string
+          other_username: string
+          status: string
+          thread_id: string
+          unread: boolean
+        }[]
       }
+      dm_purge_expired: { Args: Record<PropertyKey, never>; Returns: number }
       dm_report_message: {
         Args: { p_message: string; p_note?: string; p_reason: string }
         Returns: undefined
@@ -15239,10 +15614,7 @@ export type Database = {
         Args: { p_report: string }
         Returns: undefined
       }
-      dm_send: {
-        Args: { p_body: string; p_user: string }
-        Returns: string
-      }
+      dm_send: { Args: { p_body: string; p_user: string }; Returns: string }
       dm_set_muted: {
         Args: { p_muted: boolean; p_thread: string }
         Returns: undefined
@@ -15251,30 +15623,30 @@ export type Database = {
         Args: { p_league: boolean; p_pro_tipster: boolean }
         Returns: undefined
       }
-      dm_status: {
-        Args: Record<PropertyKey, never>
-        Returns: Json
-      }
+      dm_status: { Args: Record<PropertyKey, never>; Returns: Json }
       dm_thread_info: {
         Args: { p_thread: string }
-        Returns: { other_id: string; other_username: string; other_avatar_url: string | null; muted: boolean; status: string }[]
+        Returns: {
+          muted: boolean
+          other_avatar_url: string
+          other_id: string
+          other_username: string
+          status: string
+        }[]
       }
       dm_thread_messages: {
         Args: { p_before?: string; p_thread: string }
-        Returns: { id: string; sender_id: string; body: string; created_at: string; mine: boolean }[]
+        Returns: {
+          body: string
+          created_at: string
+          id: string
+          mine: boolean
+          sender_id: string
+        }[]
       }
-      dm_thread_with: {
-        Args: { p_user: string }
-        Returns: string
-      }
-      dm_unblock: {
-        Args: { p_user: string }
-        Returns: undefined
-      }
-      dm_unread_count: {
-        Args: Record<PropertyKey, never>
-        Returns: number
-      }
+      dm_thread_with: { Args: { p_user: string }; Returns: string }
+      dm_unblock: { Args: { p_user: string }; Returns: undefined }
+      dm_unread_count: { Args: Record<PropertyKey, never>; Returns: number }
       duel_check_picks: { Args: { p_picks: Json }; Returns: string[] }
       duel_check_stake: {
         Args: { p_stake: number; p_user: string }
@@ -15394,6 +15766,23 @@ export type Database = {
         Args: { p_username: string }
         Returns: undefined
       }
+      fantasy_admin_answer_report: {
+        Args: { p_reply: string; p_report: string; p_status: string }
+        Returns: undefined
+      }
+      fantasy_admin_correct: {
+        Args: {
+          p_action: string
+          p_event: Json
+          p_fixture: string
+          p_reason: string
+        }
+        Returns: undefined
+      }
+      fantasy_admin_overview: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       fantasy_admin_quick_cup: {
         Args: Record<PropertyKey, never>
         Returns: string
@@ -15406,7 +15795,16 @@ export type Database = {
         Args: { p_user: string }
         Returns: undefined
       }
+      fantasy_admin_round: { Args: { p_round: string }; Returns: Json }
+      fantasy_admin_set_group: {
+        Args: { p_group: string; p_on: boolean }
+        Returns: undefined
+      }
       fantasy_admin_set_open: { Args: { p_open: boolean }; Returns: undefined }
+      fantasy_admin_set_paused: {
+        Args: { p_paused: boolean }
+        Returns: undefined
+      }
       fantasy_cup: { Args: { p_cup?: string }; Returns: Json }
       fantasy_engine_pending: {
         Args: Record<PropertyKey, never>
@@ -15431,6 +15829,10 @@ export type Database = {
       fantasy_my_access: { Args: Record<PropertyKey, never>; Returns: Json }
       fantasy_my_badges: { Args: Record<PropertyKey, never>; Returns: Json }
       fantasy_my_leagues: { Args: Record<PropertyKey, never>; Returns: Json }
+      fantasy_report_round: {
+        Args: { p_message: string; p_round: string }
+        Returns: undefined
+      }
       fantasy_round: { Args: { p_round: string }; Returns: Json }
       fantasy_save_squad: {
         Args: { p_captain: string; p_players: string[] }
@@ -15909,6 +16311,7 @@ export type Database = {
           members: number
         }[]
       }
+      my_pro_allowance: { Args: Record<PropertyKey, never>; Returns: Json }
       my_puntpoints: { Args: Record<PropertyKey, never>; Returns: number }
       my_referral_counts: {
         Args: Record<PropertyKey, never>
@@ -16157,7 +16560,6 @@ export type Database = {
           is_founding: boolean
         }[]
       }
-      pro_cap: { Args: { p_user: string }; Returns: number }
       process_tipster_periods: { Args: { p_limit?: number }; Returns: number }
       profile_badges: {
         Args: { p_username: string }
@@ -16728,6 +17130,10 @@ export type Database = {
         Returns: Json
       }
       unlock_match_writeup: { Args: { p_fixture: string }; Returns: Json }
+      unlock_past_meetings: {
+        Args: { p_fixture: string; p_pair: string }
+        Returns: Json
+      }
       update_my_username: { Args: { p_username: string }; Returns: string }
       update_tipster_settings: {
         Args: {

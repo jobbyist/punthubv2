@@ -93,7 +93,15 @@ export interface ArenaRound extends Omit<RoundBrief, "fixtures"> {
   fixtures: RoundFixture[];
   table: RoundRow[];
   player_points: Record<string, number>;
+  /** Changes an admin made after the round, newest first, each with its reason. */
+  corrections: { action: "added" | "removed"; event: FeedEvent; reason: string; at: string }[];
+  can_report: boolean;
+  report: { message: string; status: ReportStatus; reply: string | null; at: string } | null;
 }
+export type ReportStatus = "open" | "corrected" | "stands";
+export const REPORT_STATUSES: readonly ReportStatus[] = ["open", "corrected", "stands"];
+/** Same limits as public.fantasy_report_round. */
+export const REPORT_LENGTH = { min: 5, max: 500 } as const;
 export interface SeasonTable {
   season: number;
   latest: number;
@@ -159,6 +167,9 @@ export const ARENA_ERRORS = [
   "not_captain",
   "league_not_found",
   "fantasy_no_access",
+  "arena_paused",
+  "report_closed",
+  "report_length",
 ] as const;
 export function arenaErrorKey(error: unknown): string {
   const message = (error as { message?: string } | null)?.message ?? "";

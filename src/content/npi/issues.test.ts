@@ -89,6 +89,47 @@ describe.each(BUNDLED_ISSUES.map((i) => [i.volume, i] as const))(
   },
 );
 
+describe("worked numbers in Vol. 4 to Vol. 7", () => {
+  const choose = (n: number, k: number): number =>
+    k === 0 ? 1 : (choose(n, k - 1) * (n - k + 1)) / k;
+  it("Vol. 4 streaks, sample size and prices", () => {
+    const p = [12, 13, 14, 15].reduce((a, k) => a + choose(15, k), 0) / 2 ** 15;
+    expect((p * 100).toFixed(1)).toBe("1.8");
+    expect(Math.round(p * 1000)).toBe(18);
+    const band = (n: number) => 1.96 * Math.sqrt(0.25 / n) * 100;
+    expect([50 - band(20), 50 + band(20)].map(Math.round)).toEqual([28, 72]);
+    expect([50 - band(100), 50 + band(100)].map(Math.round)).toEqual([40, 60]);
+    expect([50 - band(400), 50 + band(400)].map(Math.round)).toEqual([45, 55]);
+    expect(implied(1.3).toFixed(1)).toBe("76.9");
+    expect(Math.round(70 * 10 * 1.3)).toBe(910);
+    expect(40 * 10 * 3).toBe(1200);
+    expect(Math.round(1 / (1 - 1 / 1.1))).toBe(11);
+  });
+  it("Vol. 5 stakes, margin and doubling up", () => {
+    expect(1000 / 20).toBe(50);
+    expect(Math.round(800 * (1 - 94.6 / 100))).toBe(43);
+    const lost = (n: number) =>
+      Array.from({ length: n }, (_, i) => 10 * 2 ** i).reduce((a, b) => a + b, 0);
+    expect([lost(3), lost(5), lost(6)]).toEqual([70, 310, 630]);
+    expect([10 * 2 ** 3, 10 * 2 ** 5, 10 * 2 ** 6]).toEqual([80, 320, 640]);
+    expect(2 ** 6).toBe(64);
+    expect(0.02 * 1500).toBe(30);
+  });
+  it("Vol. 6 xG sums and at-least-one-goal chances", () => {
+    expect((0.79 + 0.45 + 0.3 + 0.56).toFixed(1)).toBe("2.1");
+    expect((0.7 ** 3 * 100).toFixed(1)).toBe("34.3");
+    expect(Math.round((1 - 0.7 ** 3) * 100)).toBe(66);
+    expect((0.75 ** 4 * 100).toFixed(1)).toBe("31.6");
+    expect(Math.round((1 - 0.75 ** 4) * 100)).toBe(68);
+  });
+  it("Vol. 7 derby market", () => {
+    expect(implied(2.6).toFixed(1)).toBe("38.5");
+    expect(implied(3).toFixed(1)).toBe("33.3");
+    expect(implied(2.9).toFixed(1)).toBe("34.5");
+    expect((implied(2.6) + implied(3) + implied(2.9)).toFixed(1)).toBe("106.3");
+  });
+});
+
 describe("worked numbers in Vol. 2 and Vol. 3", () => {
   it("Vol. 2 price drift", () => {
     expect(implied(1.8).toFixed(1)).toBe("55.6");
