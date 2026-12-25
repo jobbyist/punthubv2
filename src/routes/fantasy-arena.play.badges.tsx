@@ -1,10 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Lock } from "lucide-react";
+import { useContext } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ArenaFailed, ArenaLoading } from "@/components/fantasy-arena/arena-parts";
+import { ArenaSports } from "@/components/fantasy-arena/arena-sport";
 import { arenaRpc } from "@/lib/fantasy-access";
 import { ARENA_BADGES, useArena, type MyBadges } from "@/lib/fantasy-arena";
+import { ARENA_SPORTS } from "@/lib/fantasy-rules";
 import { formatDate, points } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +15,7 @@ export const Route = createFileRoute("/fantasy-arena/play/badges")({ component: 
 
 function BadgesPage() {
   const { t } = useTranslation("fantasy-arena");
+  const everySport = useContext(ArenaSports).length === ARENA_SPORTS.length;
   const { data, failed, reload } = useArena(
     () => arenaRpc<MyBadges>("fantasy_my_badges"),
     "badges",
@@ -82,7 +86,7 @@ function BadgesPage() {
               >
                 {at
                   ? t("badges.earned", { date: formatDate(at) })
-                  : "later" in b
+                  : "allSports" in b && !everySport
                     ? t("badges.later")
                     : target
                       ? t("badges.progress", {

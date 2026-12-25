@@ -1,4 +1,11 @@
-import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  Link,
+  Navigate,
+  Outlet,
+  retainSearchParams,
+  useRouterState,
+} from "@tanstack/react-router";
 import { Trophy } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -6,12 +13,24 @@ import { useTranslation } from "react-i18next";
 import "@/components/fantasy-arena/arena.css";
 import { ArenaLanding } from "@/components/fantasy-arena/arena-landing";
 import { ArenaLoading } from "@/components/fantasy-arena/arena-parts";
+import {
+  ArenaSports,
+  OpenContests,
+  readSport,
+  SportSwitch,
+  sportSearch,
+  useArenaSport,
+  type SportSearch,
+} from "@/components/fantasy-arena/arena-sport";
 import { FeatureLogo } from "@/components/feature/feature-logo";
 import { RgNotice } from "@/components/rg-notice";
 import { useArenaStatus } from "@/lib/fantasy-access";
 import { headT } from "@/lib/i18n/head";
 
 export const Route = createFileRoute("/fantasy-arena/play")({
+  validateSearch: (search: Record<string, unknown>): SportSearch => readSport(search),
+  // Every Arena link keeps the sport you are on.
+  search: { middlewares: [retainSearchParams(["sport"])] },
   head: ({ match }) => {
     const t = headT(match.context.locale, "fantasy-arena");
     return {
@@ -21,12 +40,13 @@ export const Route = createFileRoute("/fantasy-arena/play")({
   component: ArenaFrame,
 });
 
+/** Mini-Leagues and the cup are played with a football five. */
 const TABS = [
   { key: "home", to: "/fantasy-arena/play" },
   { key: "squad", to: "/fantasy-arena/play/squad" },
   { key: "table", to: "/fantasy-arena/play/table" },
-  { key: "leagues", to: "/fantasy-arena/play/leagues" },
-  { key: "cup", to: "/fantasy-arena/play/cup" },
+  { key: "leagues", to: "/fantasy-arena/play/leagues", football: true },
+  { key: "cup", to: "/fantasy-arena/play/cup", football: true },
   { key: "badges", to: "/fantasy-arena/play/badges" },
   { key: "how", to: "/fantasy-arena/play/how" },
 ] as const;
@@ -34,7 +54,8 @@ const TABS = [
 /** Everything inside the Arena. Anyone without access gets the landing page here too, and the database refuses them. */
 function ArenaFrame() {
   const { t } = useTranslation("fantasy-arena");
-  const { access, paused } = useArenaStatus();
+  const { access, paused, sports, everyone, contests } = useArenaStatus();
+  const sport = useArenaSport();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const tabs = useRef<HTMLUListElement>(null);
   // On a phone the tabs scroll sideways: keep the current one in view.
@@ -43,8 +64,11 @@ function ArenaFrame() {
     const active = tabs.current?.querySelector<HTMLElement>('[data-status="active"]');
     if (strip && active)
       strip.scrollLeft = active.offsetLeft - strip.clientWidth / 2 + active.clientWidth / 2;
-  }, [pathname, access]);
+  }, [pathname, access, sport]);
   if (access === "guest" || access === "closed") return <ArenaLanding />;
+  // A link to a sport this member cannot open yet shows football instead.
+  if (access === "open" && !sports.includes(sport))
+    return <Navigate to="/fantasy-arena/play" search={sportSearch("soccer")} replace />;
   return (
     <main className="stage arena min-h-[80vh]">
       <div className="mx-auto max-w-[1080px] space-y-5 px-4 pb-10 pt-5 sm:px-6 lg:pt-8">
@@ -52,16 +76,21 @@ function ArenaFrame() {
           <Link to="/fantasy-arena/play" className="rounded-xl">
             <FeatureLogo Icon={Trophy} lead="Fantasy " accent="Arena" onInk />
           </Link>
-          <span className="rounded-full border border-input px-3 py-1 text-xs font-semibold text-muted-foreground">
-            {t("early")}
-          </span>
+          {access === "open" && !everyone && (
+            <span className="rounded-full border border-input px-3 py-1 text-xs font-semibold text-muted-foreground">
+              {t("early")}
+            </span>
+          )}
         </header>
+        <ArenaSports.Provider value={sports}>
+          <SportSwitch sport={sport} />
+        </ArenaSports.Provider>
         <nav
           aria-label={t("tabs.label")}
           className="relative -mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0"
         >
           <ul ref={tabs} className="flex w-max gap-2">
-            {TABS.map(({ key, to }) => (
+            {TABS.filter((tab) => sport === "soccer" || !("football" in tab)).map(({ key, to }) => (
               <li key={key}>
                 <Link
                   to={to}
@@ -75,7 +104,7 @@ function ArenaFrame() {
             ))}
           </ul>
         </nav>
-        {paused && (
+        {paused && sport === "soccer" && (
           <p role="status" className="rounded-3xl bg-card p-5 text-[15px]">
             <strong className="block font-display text-lg font-extrabold">
               {t("paused.title")}
@@ -83,7 +112,15 @@ function ArenaFrame() {
             {t("paused.body")}
           </p>
         )}
-        {access === "loading" ? <ArenaLoading /> : <Outlet />}
+        {access === "loading" ? (
+          <ArenaLoading />
+        ) : (
+          <ArenaSports.Provider value={sports}>
+            <OpenContests.Provider value={contests}>
+              <Outlet />
+            </OpenContests.Provider>
+          </ArenaSports.Provider>
+        )}
         <footer className="space-y-2 pt-4 text-center">
           <Link
             to="/feedback"

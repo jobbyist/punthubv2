@@ -39,6 +39,18 @@ export function weekWindow(
   return { from: addDays(launch, (weeks[0] - 1) * 7), to: addDays(launch, weeks[1] * 7 - 1) };
 }
 
+const MONTHS = {
+  en: "January February March April May June July August September October November December",
+  af: "Januarie Februarie Maart April Mei Junie Julie Augustus September Oktober November Desember",
+};
+
+/** "January 2027" (or "Januarie 2027") from YYYY-MM-DD: the month a sport's window opens. */
+export function windowMonth(iso: string, locale = "en-ZA"): string {
+  const [year, month] = iso.split("-");
+  const names = (locale.startsWith("af") ? MONTHS.af : MONTHS.en).split(" ");
+  return `${names[Number(month) - 1]} ${year}`;
+}
+
 export function buildRoadmap(input: {
   today: string;
   launch: string;
@@ -66,10 +78,6 @@ export function buildRoadmap(input: {
     i.stage === "planned" && i.from === nextFrom ? { ...i, stage: "next" as const } : i,
   );
 }
-
-/** Platform features that open together on 14 December 2026 (owner decision, 30 Nov 2026). */
-export const PLATFORM_RELEASES = ["wallet", "ai", "pro"] as const;
-export type PlatformRelease = (typeof PLATFORM_RELEASES)[number];
 
 export function countLive(items: readonly RoadmapItem[]): number {
   return items.filter((i) => i.stage === "live").length;

@@ -115,10 +115,10 @@ const PURPOSES: [string, string, string, string][] = [
     "While the league exists; the invite code on your device is cleared once you join or after 24 hours [attorney review]",
   ],
   [
-    "Fantasy Arena (early access from 24 December 2026)",
-    "Whether you have early access: we check if you are a Founding Member, brand ambassador or Puntr Pro member, or, if we added you ourselves, who on our team did it and when (only you and Puntr admins can see it). Any report you send about a round and our answer (only you and Puntr admins see them). Your squad of five invented players, your captain, the rounds, sprints and cups you play, your Arena Points and place, the badges you earn, and your head to head results in a Mini-League whose captain switched Fantasy Arena on (only that league sees those). Other people playing Fantasy Arena see your display name, squad, points and place once a round has kicked off; your squad is hidden from them until then",
+    "Fantasy Arena (from 24 December 2026)",
+    "Whether you have early access: we check if you are a Founding Member, brand ambassador or Puntr Pro member, or, if we added you ourselves, who on our team did it and when (only you and Puntr admins can see it). Any report you send about a round and our answer (only you and Puntr admins see them). If we keep you out of the game: the reason, when, and who on our team did it (only you and Puntr admins see it). For each sport you play (football, rugby or basketball): your squad of five invented players, your captain, the rounds, sprints and cups you play, your Arena Points and place, the badges you earn, and your head to head results in a Mini-League whose captain switched Fantasy Arena on (only that league sees those). Other people playing Fantasy Arena see your display name, squad, points and place once a round has kicked off; your squad is hidden from them until then",
     "Contract (providing the game you choose to play); legitimate interest for the early access list",
-    "While your account is open. On deletion your squad, badges, reports and access are deleted and rounds already played stay in the tables without your name. Fantasy Arena data is in your data export [attorney review]",
+    "While your account is open. On deletion your squads, badges, reports, access and any record that we kept you out are deleted and rounds already played stay in the tables without your name. Fantasy Arena data is in your data export [attorney review]",
   ],
   [
     "Public leagues, such as the PSL Season League (from 19 December 2026)",
@@ -352,7 +352,8 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 25 December 2026 (versions 2026-12-25-delete-league,
+          <strong>Last updated:</strong> 28 December 2026 (versions 2026-12-28-fantasy-arena-open,
+          2026-12-26-fantasy-arena-sports, 2026-12-25-delete-league,
           2026-12-25-fantasy-arena-groups, 2026-12-25-direct-messages, 2026-12-24-punt-ai-140,
           2026-12-24-puntr-odds and 2026-12-24-fantasy-arena-leagues; live alerts row version
           2026-12-13-live-alerts). Draft pending attorney review for provisions outside this

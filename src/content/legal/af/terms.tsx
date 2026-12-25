@@ -24,10 +24,11 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 25 Desember 2026 (weergawes 2026-12-25-delete-league,
-            2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140, 2026-12-24-puntr-odds en
-            2026-12-24-fantasy-arena). Bepalings buite hierdie markdatabekendmaking wag nog op
-            hersiening deur 'n prokureur.
+            <strong>Laas bygewerk:</strong> 28 Desember 2026 (weergawes
+            2026-12-28-fantasy-arena-open, 2026-12-26-fantasy-arena-sports,
+            2026-12-25-delete-league, 2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140,
+            2026-12-24-puntr-odds en 2026-12-24-fantasy-arena). Bepalings buite hierdie
+            markdatabekendmaking wag nog op hersiening deur 'n prokureur.
           </p>
 
           <Separator className="my-6" />
@@ -179,20 +180,23 @@ export function TermsAf() {
               11 optree [attorney review].
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              <strong>Fantasy Arena (vroeë toegang vanaf 24 Desember 2026):</strong> &apos;n gratis
-              speletjie met uitgedinkte klubs en spelers, vir eers oop vir Stigterslede,
-              handelsmerkambassadeurs, Puntr Pro-lede en mense wat ons nooi. Vroeë toegang kan
-              eindig of verander en is nie deel van wat Puntr Pro verkoop nie. Daar is geen
-              toegangsgeld, inset, kontant of prys nie, en niks waarvoor jy op Puntr betaal, gee
-              &apos;n voordeel nie. Wedstryde word deur Puntr se eie sagteware gesimuleer en is nie
-              werklike gebeure nie. Die begroting is &apos;n spelgetal, nie geld nie. Arena Points
-              rangskik net spanne binne Fantasy Arena: dit is nie PuntPoints nie, het geen
-              kontantwaarde nie en kan nie omgeruil word nie. Plekke kan gevul word deur spanne wat
-              die speletjie self bestuur, altyd gemerk as &quot;Arena-span&quot;. Terwyl ons dit
-              toets, kan ons die reëls verander, dit staak, uitslae regstel of terugstel, of dit
-              sluit. Wanneer ons &apos;n uitslag regstel, sien spelers wat verander het en hoekom.
-              Jy kan &apos;n klaar ronde waarin jy gespeel het, vir sewe dae rapporteer [attorney
-              review].
+              <strong>Fantasy Arena (vanaf 24 Desember 2026):</strong> &apos;n gratis speletjie met
+              uitgedinkte klubs en spelers, in sokker en, sodra ons dit in die Arena oopmaak, rugby
+              en basketbal. Dit gaan eers oop vir Stigterslede, handelsmerkambassadeurs, Puntr
+              Pro-lede en mense wat ons nooi, en daarna vir elke lid wat 18 of ouer is. Vroeë
+              toegang kan eindig of verander en is nie deel van wat Puntr Pro verkoop nie. Daar is
+              geen toegangsgeld, inset, kontant of prys nie, en niks waarvoor jy op Puntr betaal,
+              gee &apos;n voordeel nie. Wedstryde word deur Puntr se eie sagteware gesimuleer en is
+              nie werklike gebeure of werklike ligas nie. Die begroting is &apos;n spelgetal, nie
+              geld nie. Arena Points rangskik net spanne binne Fantasy Arena, apart vir elke sport:
+              dit is nie PuntPoints nie, het geen kontantwaarde nie en kan nie omgeruil word nie.
+              Plekke kan gevul word deur spanne wat die speletjie self bestuur, altyd gemerk as
+              &quot;Arena-span&quot;. Ons kan die reëls, datums of pryse in die speletjie verander,
+              dit staak, &apos;n ronde afstel, toetsuitslae uitvee, uitslae regstel, of dit sluit.
+              Ons kan &apos;n span verwyder of &apos;n lid uit die speletjie hou as hulle dit
+              misbruik, en ons sê vir hulle hoekom. Wanneer ons &apos;n uitslag regstel, sien
+              spelers wat verander het en hoekom. Jy kan &apos;n klaar ronde waarin jy gespeel het,
+              vir sewe dae rapporteer [attorney review].
             </p>
           </section>
 

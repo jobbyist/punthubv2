@@ -1,7 +1,9 @@
 import { createServerFn } from "@tanstack/react-start";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { simulateMatch, type SimPlayer } from "@/lib/fantasy-simulation";
+import { playArenaMatch } from "@/lib/fantasy-match";
+import type { ArenaSport } from "@/lib/fantasy-rules";
+import type { SimPlayer } from "@/lib/fantasy-simulation";
 
 type Rpc = {
   rpc: (
@@ -28,10 +30,10 @@ export const runArenaEngine = createServerFn({ method: "POST" })
     if (pending.error) throw new Error("The Arena could not read its matches.");
     const { players, fixtures } = pending.data as {
       players: SimPlayer[];
-      fixtures: { id: string; home: string; away: string; seed: string }[];
+      fixtures: { id: string; home: string; away: string; seed: string; sport?: ArenaSport }[];
     };
     for (const f of fixtures) {
-      const result = simulateMatch({
+      const result = playArenaMatch(f.sport ?? "soccer", {
         seed: f.seed,
         home: f.home,
         away: f.away,
