@@ -10,6 +10,7 @@
 --   * A challenge whose challenger has since started a break can't be accepted ('duel_unavailable'). It expires at
 --     kick-off and any stake goes back, as before. Declining or cancelling a duel still works during a break.
 --   * The stake check refuses a locked member as well, so nothing that reuses it can skip the rule.
+--   * Accepting holds both profiles, so a break that starts in the same moment is never missed.
 --
 -- Everything else in the three functions is unchanged. Grants are kept by create or replace.
 
@@ -114,6 +115,9 @@ begin
   if not found or v_duel.status <> 'pending' then raise exception 'duel_unavailable' using errcode = 'P0001'; end if;
   if v_duel.challenger = v_uid then raise exception 'self_duel' using errcode = 'P0001'; end if;
   if v_duel.opponent is not null and v_duel.opponent <> v_uid then raise exception 'duel_unavailable' using errcode = 'P0001'; end if;
+  -- Both profiles are held (in id order, so two accepts can't block each other) until this finishes: a break that starts
+  -- at the same moment waits, or is seen by the two checks below.
+  perform 1 from public.profiles where id in (v_uid, v_duel.challenger) order by id for no key update;
   if exists (select 1 from public.profiles where id = v_duel.challenger and responsible_play_locked) then
     raise exception 'duel_unavailable' using errcode = 'P0001';
   end if;
@@ -151,7 +155,7 @@ $function$;
 CREATE OR REPLACE FUNCTION public.duel_check_stake(p_user uuid, p_stake integer)
  RETURNS void
  LANGUAGE plpgsql
- STABLE SECURITY DEFINER
+ VOLATILE SECURITY DEFINER
  SET search_path TO 'public', 'pg_temp'
 AS $function$
 declare

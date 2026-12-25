@@ -121,6 +121,12 @@ describe("duels and responsible-play breaks", () => {
     },
   );
 
+  it("holds both profiles before it accepts, so a break starting at that moment is not missed", () => {
+    expect(latest("accept_duel")).toMatch(
+      /from public\.profiles where id in \(v_uid, v_duel\.challenger\) order by id for no key update;[\s\S]*responsible_play_locked/,
+    );
+  });
+
   it("never tells one member that another is on a break", () => {
     expect(latest("create_duel")).toMatch(
       /v_opp\.responsible_play_locked[^;]*'recipient_unavailable'/,
