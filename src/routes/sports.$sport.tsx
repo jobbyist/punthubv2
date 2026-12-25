@@ -3,7 +3,6 @@ import { PslHubBanner } from "@/components/competitions/psl-hub-banner";
 import {
   Activity,
   BarChart3,
-  CalendarClock,
   Dumbbell,
   Flag,
   Goal,
@@ -35,7 +34,7 @@ import { LiveBadge } from "@/components/live-badge";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
-import { buildRoadmap, SPORT_ROADMAP, type RoadmapSport } from "@/lib/roadmap";
+import { buildRoadmap, SPORT_ROADMAP, windowMonth, type RoadmapSport } from "@/lib/roadmap";
 import { getRoadmapStatus } from "@/lib/roadmap.functions";
 import { coveredSoccerCompetitions } from "@/lib/sports/coverage";
 import { fetchSoccerCoverage, type SoccerCoverageLive } from "@/lib/sports/coverage-data";
@@ -54,6 +53,18 @@ function soccerFaq(t: Translate): { q: string; a: string }[] {
   return (
     t("soccer.faq.items", { returnObjects: true, covered }) as { q: string; a: string }[]
   ).map((f, i) => ({ q: f.q, a: f.a.replace("{{covered}}", covered) + (i === 0 ? newly : "") }));
+}
+
+/** "Planned for January 2027." from the roadmap window, so no page keeps its own date (owner rule, 25 Dec 2026). */
+function plannedLine(
+  t: Translate,
+  locale: string | undefined,
+  status: Parameters<typeof buildRoadmap>[0] | undefined,
+  sport: RoadmapSport,
+): string {
+  const item = status ? buildRoadmap(status).find((i) => i.sport === sport) : undefined;
+  if (!item || item.stage === "live" || sport === "soccer") return "";
+  return `${String(t("planned", { month: windowMonth(item.from, locale) }))} `;
 }
 
 const SPORTS = SPORT_ROADMAP.map((s) => s.sport);
@@ -79,12 +90,14 @@ export const Route = createFileRoute("/sports/$sport")({
     ]);
     return { status, sport: params.sport, coverage };
   },
-  head: ({ match, params }) => {
+  head: ({ match, params, loaderData }) => {
     if (!isSport(params.sport)) return {};
     const t = headT(match.context.locale, "sports");
     const url = `https://puntr.co.za/sports/${params.sport}`;
     const title = t(`items.${params.sport}.metaTitle`);
-    const description = t(`items.${params.sport}.metaDescription`);
+    const description =
+      plannedLine(t as Translate, match.context.locale, loaderData?.status, params.sport) +
+      t(`items.${params.sport}.metaDescription`);
     return {
       links: [{ rel: "canonical", href: url }],
       meta: [
@@ -150,7 +163,7 @@ export const Route = createFileRoute("/sports/$sport")({
 });
 
 function SportPage() {
-  const { t } = useTranslation("sports");
+  const { t, i18n } = useTranslation("sports");
   const { status, sport, coverage } = Route.useLoaderData();
   if (sport === "soccer" && coverage) return <SoccerPage status={status} coverage={coverage} />;
   const items = buildRoadmap(status);
@@ -158,11 +171,11 @@ function SportPage() {
   const k = (key: string) => `items.${sport}.${key}`;
   const name = t(k("name"));
   const live = item?.stage === "live";
-  const weeks =
-    item && item.weeks[0] !== item.weeks[1]
-      ? `${item.weeks[0]} to ${item.weeks[1]}`
-      : String(item?.weeks[0] ?? 1);
   const list = (key: string) => t(k(key), { returnObjects: true }) as unknown as string[];
+  // Football's list always comes from the coverage registry, so a new league can never be missing here.
+  const listed =
+    sport === "soccer" ? coveredSoccerCompetitions().map((c) => c.name) : list("competitions");
+  const day = (iso: string) => formatDate(`${iso}T12:00:00+02:00`);
 
   return (
     <AppShell>
@@ -180,30 +193,22 @@ function SportPage() {
       <SportHero
         sport={sport}
         name={name}
-        intro={t(k("intro"))}
+        intro={plannedLine(t as Translate, i18n.language, status, sport) + t(k("intro"))}
         status={
           live ? (
             <>
               <LiveBadge /> {t("status.live")}
             </>
           ) : item?.stage === "launching" ? (
-            t("status.launching", { date: formatDate(`${status.launch}T12:00:00+02:00`) })
+            t("status.launching", { date: day(status.launch) })
           ) : item ? (
-            t("status.window", {
-              from: formatDate(`${item.from}T12:00:00+02:00`),
-              to: formatDate(`${item.to}T12:00:00+02:00`),
-            })
+            t("status.window", { from: day(item.from), to: day(item.to) })
           ) : null
         }
         live={live}
         stats={[
-          { icon: Trophy, value: list("competitions").length, label: t("stats.competitions") },
+          { icon: Trophy, value: listed.length, label: t("stats.competitions") },
           { icon: BarChart3, value: list("markets").length, label: t("stats.markets") },
-          {
-            icon: CalendarClock,
-            value: Number(item?.weeks[0] ?? 1),
-            label: t("stats.week"),
-          },
         ]}
       />
 
@@ -222,13 +227,9 @@ function SportPage() {
           <Reveal as="section" delay={0.1}>
             <h2 className="text-xl">{t("sections.when")}</h2>
             <p className="mt-2 leading-relaxed text-muted-foreground">
-              {live || sport === "soccer"
+              {live || !item
                 ? t("whenBodyLive", { name })
-                : t("whenBody", {
-                    name,
-                    weeks,
-                    launch: formatDate(`${status.launch}T12:00:00+02:00`),
-                  })}
+                : t("whenBody", { name, from: day(item.from), to: day(item.to) })}
             </p>
           </Reveal>
           <div className="flex flex-wrap gap-3">
@@ -251,7 +252,7 @@ function SportPage() {
           <section className="card-surface p-5">
             <h2 className="text-base">{t("sections.competitions")}</h2>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
-              {list("competitions").map((c) => (
+              {listed.map((c) => (
                 <li key={c}>{c}</li>
               ))}
             </ul>
@@ -380,7 +381,7 @@ function SportHero({
       <HeroBackdrop variant={sport === "soccer" ? "pitch" : "grid"} />
       <motion.div {...rise(0)} className="flex items-center gap-3">
         <span
-          className={`grid size-14 place-items-center bg-primary text-primary-foreground shadow-glow ${live ? "puntr-pulse" : ""}`}
+          className={`grid size-14 place-items-center rounded-2xl bg-primary text-primary-foreground shadow-glow ${live ? "puntr-pulse" : ""}`}
         >
           <Icon className="size-7" aria-hidden="true" />
         </span>
@@ -399,7 +400,7 @@ function SportHero({
       </motion.p>
       {children && <motion.div {...rise(0.24)}>{children}</motion.div>}
       {stats.length > 0 && (
-        <motion.ul {...rise(0.24)} className="mt-7 grid max-w-xl grid-cols-3 gap-3">
+        <motion.ul {...rise(0.24)} className="mt-7 grid max-w-md grid-cols-2 gap-3">
           {stats.map((st) => (
             <li key={st.label} className="card-surface p-3 sm:p-4">
               <st.icon className="size-4 text-primary" aria-hidden="true" />
@@ -407,9 +408,7 @@ function SportHero({
                 to={st.value}
                 className="mt-1 block font-display text-2xl font-extrabold tnum"
               />
-              <span className="block text-[11px] leading-tight text-muted-foreground">
-                {st.label}
-              </span>
+              <span className="block text-xs leading-tight text-muted-foreground">{st.label}</span>
             </li>
           ))}
         </motion.ul>

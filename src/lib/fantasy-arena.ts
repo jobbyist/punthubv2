@@ -182,6 +182,7 @@ export const ARENA_ERRORS = [
   "league_not_found",
   "fantasy_no_access",
   "arena_paused",
+  "contest_off",
   "report_closed",
   "report_length",
 ] as const;

@@ -117,6 +117,7 @@ export const NAMESPACES = [
   "bookmakers",
   "tour",
   "messages",
+  "updates",
 ] as const;
 
 export type Namespace = (typeof NAMESPACES)[number];
