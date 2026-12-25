@@ -7,7 +7,7 @@
  * the life of the server instance.
  */
 import { initWasm, Resvg } from "@resvg/resvg-wasm";
-import { hostWasm } from "@/lib/host-wasm";
+import { host } from "@/lib/host";
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
@@ -143,7 +143,7 @@ let layoutReady: Promise<typeof import("satori").default> | null = null;
 
 /** The normal build of satori compiles its own layout program; on Cloudflare it has to be given the ready one. */
 function layoutEngine() {
-  const layout = hostWasm().layout;
+  const layout = host().layout;
   layoutReady ??= (
     layout
       ? import("satori/standalone").then(async (m) => {
@@ -163,7 +163,7 @@ async function load(origin: string) {
     // Bytes, not a streamed Response: some hosts serve .wasm without the application/wasm type. A failed fetch
     // can be retried; initWasm runs once per instance, and "Already initialized" after a retry counts as ready.
     // Cloudflare refuses to compile WebAssembly while running, so there the host hands over the ready module.
-    const ready = hostWasm().resvg;
+    const ready = host().resvg;
     const source: Promise<ArrayBuffer | WebAssembly.Module> = ready
       ? Promise.resolve(ready)
       : fetch(`${origin}/og-assets/resvg.wasm`).then((r) => {

@@ -11,12 +11,19 @@
   "no_bundle": true,
   "rules": [
     { "type": "ESModule", "globs": ["**/*.mjs", "**/*.js"] },
-    { "type": "CompiledWasm", "globs": ["**/*.wasm"] }
+    { "type": "CompiledWasm", "globs": ["**/*.wasm"] },
   ],
-  "assets": { "binding": "ASSETS", "directory": "../.output/public" },
+  // Video goes through the Worker, which can send it in parts (parts.mjs).
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "../.output/public",
+    "run_worker_first": ["/*.mp4", "/*.webm"],
+  },
+  // Reads slip photos (slips.mjs).
+  "services": [{ "binding": "SLIPS", "service": "puntr-slips" }],
   // Run next to the database. Pages and files are still served from the nearest city.
   "placement": { "region": "aws:eu-west-1" },
-  // Reading a slip photo is heavy; the default is 30 seconds of processor time.
+  // The longest jobs need more than the default 30 seconds of processor time.
   "limits": { "cpu_ms": 120000 },
   // Off until CLOUDFLARE_CRONS is "on" (cloudflare/cron.mjs).
   "triggers": {
@@ -28,11 +35,11 @@
       "30,50 10 * * *",
       "10 11 * * *",
       "0,20,40 16 * * *",
-      "0 */6 * * *"
-    ]
+      "0 */6 * * *",
+    ],
   },
   // Settings entered in the dashboard survive a deploy.
   "keep_vars": true,
   "workers_dev": true,
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
 }

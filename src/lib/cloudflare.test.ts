@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 
 import { JOBS, runScheduled } from "../../cloudflare/cron.mjs";
+import { isVideo, partOf } from "../../cloudflare/parts.mjs";
 import { clientIp } from "./client-ip";
 
 const root = new URL("../../", import.meta.url);
@@ -30,7 +31,9 @@ describe("Cloudflare scheduled jobs", () => {
   const env = { CLOUDFLARE_CRONS: "on", CRON_SECRET: "test-value" };
 
   it("every time in wrangler.jsonc has a job, and the other way round", () => {
-    const config = read("cloudflare/wrangler.jsonc").replace(/^\s*\/\/.*$/gm, "");
+    const config = read("cloudflare/wrangler.jsonc")
+      .replace(/^\s*\/\/.*$/gm, "")
+      .replace(/,(?=\s*[\]}])/g, "");
     const crons = (JSON.parse(config) as { triggers: { crons: string[] } }).triggers.crons;
     expect([...crons].sort()).toEqual(Object.keys(JOBS).sort());
   });
@@ -44,7 +47,9 @@ describe("Cloudflare scheduled jobs", () => {
 
   it("covers Vercel's jobs, except the experiment that ended on 26 December 2026", () => {
     const vercel = (JSON.parse(read("vercel.json")) as { crons: { path: string }[] }).crons;
-    const missing = vercel.map((c) => c.path).filter((p) => !Object.values(JOBS).flat().includes(p));
+    const missing = vercel
+      .map((c) => c.path)
+      .filter((p) => !Object.values(JOBS).flat().includes(p));
     expect([...new Set(missing)]).toEqual(["/api/cron/synthetic-run"]);
   });
 
@@ -81,5 +86,30 @@ describe("Cloudflare scheduled jobs", () => {
         throw new Error("boom");
       }),
     ).resolves.toEqual([{ path: "/api/cron/ai-community-daily", status: 0 }]);
+  });
+});
+
+describe("video in parts on Cloudflare", () => {
+  const part = async (range: string | null) => {
+    const res = await partOf(new Response("file", { headers: { "content-length": "4" } }), range);
+    return [res.status, res.headers.get("content-range"), await res.text()];
+  };
+
+  it("sends the part an iPhone asks for", async () => {
+    expect(await part("bytes=0-1")).toEqual([206, "bytes 0-1/4", "fi"]);
+    expect(await part("bytes=2-")).toEqual([206, "bytes 2-3/4", "le"]);
+    expect(await part("bytes=-1")).toEqual([206, "bytes 3-3/4", "e"]);
+    expect(await part("bytes=9-")).toEqual([416, "bytes */4", ""]);
+  });
+
+  it("sends the whole file otherwise, and leaves errors alone", async () => {
+    expect(await part(null)).toEqual([200, null, "file"]);
+    expect(await part("bytes=0-1,2-3")).toEqual([200, null, "file"]);
+    expect((await partOf(new Response("no", { status: 404 }), "bytes=0-1")).status).toBe(404);
+  });
+
+  it("is only used for video", () => {
+    expect(isVideo("https://example.com/videos/a.mp4?v=1")).toBe(true);
+    expect(isVideo("https://example.com/videos/mp4")).toBe(false);
   });
 });
