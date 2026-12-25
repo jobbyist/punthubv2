@@ -61,7 +61,7 @@
     },
     "story": {
       "name": "Story Mode",
-      "title": "Step into the tunnel",
+      "title": "Step into Story Mode",
       "body": "You are the coach. Six players, five shirts, and somebody is giving away your team sheet. Decide who sits out, pick your captain and make the calls when the match is tight.",
       "free": {
         "title": "Play free",
@@ -77,7 +77,7 @@
     },
     "faceoff": {
       "name": "Face-Off",
-      "title": "Go head to head",
+      "title": "Go head to head in Face-Off",
       "body": "Two coaches, six moments. You attack in three and defend in three. You both choose in secret, then both calls show. There's no luck in it.",
       "practice": {
         "title": "Practise free",

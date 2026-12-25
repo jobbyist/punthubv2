@@ -61,7 +61,7 @@
     },
     "story": {
       "name": "Storiemodus",
-      "title": "Stap die tonnel binne",
+      "title": "Stap Storiemodus binne",
       "body": "Jy is die afrigter. Ses spelers, vyf truie, en iemand lek jou spanlys uit. Besluit wie uitsit, kies jou kaptein en neem die besluite wanneer die wedstryd styf is.",
       "free": {
         "title": "Speel gratis",
@@ -77,7 +77,7 @@
     },
     "faceoff": {
       "name": "Face-Off",
-      "title": "Kop aan kop",
+      "title": "Kop aan kop in Face-Off",
       "body": "Twee afrigters, ses oomblikke. Jy val drie keer aan en verdedig drie keer. Julle kies albei in die geheim, dan wys albei keuses. Daar is geen geluk by nie.",
       "practice": {
         "title": "Oefen gratis",

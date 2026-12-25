@@ -203,7 +203,7 @@ export function ArenaExtras({
             ))}
             <span
               aria-hidden
-              className="absolute grid size-20 place-items-center rounded-full border-[6px] border-card bg-[var(--arena-gold)] font-display text-2xl font-black text-black lg:size-24 lg:text-3xl"
+              className="absolute left-1/2 top-1/2 grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[6px] border-card bg-[var(--arena-gold)] font-display text-2xl font-black text-black lg:size-24 lg:text-3xl"
             >
               VS
             </span>
