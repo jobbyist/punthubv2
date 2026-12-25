@@ -1,4 +1,11 @@
-import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  Link,
+  Navigate,
+  Outlet,
+  retainSearchParams,
+  useRouterState,
+} from "@tanstack/react-router";
 import { Trophy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -6,6 +13,14 @@ import { useTranslation } from "react-i18next";
 import "@/components/fantasy-arena/arena.css";
 import { ArenaLanding } from "@/components/fantasy-arena/arena-landing";
 import { ArenaLoading, ArenaMessage, bigButton } from "@/components/fantasy-arena/arena-parts";
+import {
+  ArenaSports,
+  readSport,
+  SportSwitch,
+  sportSearch,
+  useArenaSport,
+  type SportSearch,
+} from "@/components/fantasy-arena/arena-sport";
 import { FeatureLogo } from "@/components/feature/feature-logo";
 import { RgNotice } from "@/components/rg-notice";
 import { usePilotAccess } from "@/lib/arena-story/data";
@@ -14,6 +29,9 @@ import { headT } from "@/lib/i18n/head";
 import { getMemberSignals } from "@/lib/member-signals.functions";
 
 export const Route = createFileRoute("/fantasy-arena/play")({
+  validateSearch: (search: Record<string, unknown>): SportSearch => readSport(search),
+  // Every Arena link keeps the sport you are on.
+  search: { middlewares: [retainSearchParams(["sport"])] },
   head: ({ match }) => {
     const t = headT(match.context.locale, "fantasy-arena");
     return {
@@ -23,13 +41,14 @@ export const Route = createFileRoute("/fantasy-arena/play")({
   component: ArenaFrame,
 });
 
+/** Mini-Leagues and the cup are played with a football five, and Story Mode is a football story. */
 const TABS = [
   { key: "home", to: "/fantasy-arena/play" },
   { key: "story", to: "/fantasy-arena/play/story" },
   { key: "squad", to: "/fantasy-arena/play/squad" },
   { key: "table", to: "/fantasy-arena/play/table" },
-  { key: "leagues", to: "/fantasy-arena/play/leagues" },
-  { key: "cup", to: "/fantasy-arena/play/cup" },
+  { key: "leagues", to: "/fantasy-arena/play/leagues", football: true },
+  { key: "cup", to: "/fantasy-arena/play/cup", football: true },
   { key: "badges", to: "/fantasy-arena/play/badges" },
   { key: "how", to: "/fantasy-arena/play/how" },
 ] as const;
@@ -37,7 +56,8 @@ const TABS = [
 /** Everything inside the Arena. Anyone without access gets the landing page here too, and the database refuses them. */
 function ArenaFrame() {
   const { t } = useTranslation("fantasy-arena");
-  const { access, paused } = useArenaStatus();
+  const { access, paused, sports } = useArenaStatus();
+  const sport = useArenaSport();
   const pilot = usePilotAccess();
   const onBreak = useOnBreak(access === "closed");
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -48,12 +68,20 @@ function ArenaFrame() {
     const active = tabs.current?.querySelector<HTMLElement>('[data-status="active"]');
     if (strip && active)
       strip.scrollLeft = active.offsetLeft - strip.clientWidth / 2 + active.clientWidth / 2;
-  }, [pathname, access]);
+  }, [pathname, access, sport]);
   if (onBreak) return <OnBreak />;
   if (access === "guest" || access === "closed") return <ArenaLanding />;
-  // Story and Face-Off show only while they are on. "How to play" then moves to a link on the first tab.
-  const tabList = TABS.filter(({ key }) =>
-    key === "story" ? pilot.story : key === "how" ? !pilot.story : true,
+  // A link to a sport this member cannot open yet shows football instead.
+  if (access === "open" && !sports.includes(sport))
+    return <Navigate to="/fantasy-arena/play" search={sportSearch("soccer")} replace />;
+  const football = sport === "soccer";
+  // Story shows only while it is on. "How to play" then moves to a link on football's first tab.
+  const tabList = TABS.filter((tab) =>
+    tab.key === "story"
+      ? football && pilot.story
+      : tab.key === "how"
+        ? !football || !pilot.story
+        : football || !("football" in tab),
   );
   // An episode or a match fills the screen: no tabs to hit by accident.
   const playing = /\/story\/run\//.test(pathname);
@@ -69,27 +97,32 @@ function ArenaFrame() {
           </span>
         </header>
         {!playing && (
-          <nav
-            aria-label={t("tabs.label")}
-            className="relative -mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0"
-          >
-            <ul ref={tabs} className="flex w-max gap-2">
-              {tabList.map(({ key, to }) => (
-                <li key={key}>
-                  <Link
-                    to={to}
-                    activeOptions={{ exact: key === "home" }}
-                    className="inline-flex min-h-11 items-center rounded-full bg-muted px-4 text-sm font-semibold text-white transition-colors hover:brightness-125"
-                    activeProps={{ className: "!bg-primary !text-primary-foreground" }}
-                  >
-                    {t(`tabs.${key}`)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <>
+            <ArenaSports.Provider value={sports}>
+              <SportSwitch sport={sport} />
+            </ArenaSports.Provider>
+            <nav
+              aria-label={t("tabs.label")}
+              className="relative -mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0"
+            >
+              <ul ref={tabs} className="flex w-max gap-2">
+                {tabList.map(({ key, to }) => (
+                  <li key={key}>
+                    <Link
+                      to={to}
+                      activeOptions={{ exact: key === "home" }}
+                      className="inline-flex min-h-11 items-center rounded-full bg-muted px-4 text-sm font-semibold text-white transition-colors hover:brightness-125"
+                      activeProps={{ className: "!bg-primary !text-primary-foreground" }}
+                    >
+                      {t(`tabs.${key}`)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </>
         )}
-        {paused && (
+        {paused && football && (
           <p role="status" className="rounded-3xl bg-card p-5 text-[15px]">
             <strong className="block font-display text-lg font-extrabold">
               {t("paused.title")}
@@ -97,7 +130,13 @@ function ArenaFrame() {
             {t("paused.body")}
           </p>
         )}
-        {access === "loading" ? <ArenaLoading /> : <Outlet />}
+        {access === "loading" ? (
+          <ArenaLoading />
+        ) : (
+          <ArenaSports.Provider value={sports}>
+            <Outlet />
+          </ArenaSports.Provider>
+        )}
         <footer className="space-y-2 pt-4 text-center">
           <Link
             to="/feedback"
