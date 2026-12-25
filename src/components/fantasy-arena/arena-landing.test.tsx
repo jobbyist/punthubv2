@@ -87,6 +87,9 @@ describe("public Fantasy Arena page", () => {
   it("says what the extras cost, and never offers a way to buy cards", async () => {
     const html = await page(["soccer"], false, "en-ZA", ["story", "faceoff", "cards"]);
     expect(html).toContain("Full version, 5 credits");
+    expect(html).toContain("You get 3 free entries, then it's 1 credit a match");
+    // Episode 1 has no animated scenes yet.
+    expect(html).not.toMatch(/animated/i);
     for (const points of [">80<", ">500<", ">600<"]) expect(html).toContain(points);
     expect(html).toContain("Buying and selling is coming soon");
     expect(html).not.toMatch(/no prize/i);

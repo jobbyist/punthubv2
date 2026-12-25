@@ -85,9 +85,9 @@
       },
       "mate": {
         "title": "Daag 'n maat uit",
-        "body": "Met 'n gebruikersnaam of 'n skakel. Jou eerste inskrywings is gratis."
+        "body": "Met 'n gebruikersnaam of 'n skakel. Jy kry {{free}} gratis inskrywings, daarna is dit {{price}} krediet per wedstryd."
       },
-      "note": "Niks wat jy verdien of koop, verander 'n Face-Off nie, en kaarte tel nie. Mis twee keuses ná mekaar en die wedstryd gaan aan die ander kant.",
+      "note": "'n Inskrywing betaal om die wedstryd te speel en is nie 'n inset nie. Niks wat jy verdien of koop, verander 'n Face-Off nie, en kaarte tel nie.",
       "open": "Speel Face-Off"
     },
     "cards": {

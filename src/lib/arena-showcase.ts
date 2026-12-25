@@ -101,6 +101,9 @@ export const extraStages = (open: readonly ArenaExtra[], now = Date.now()) => ({
 
 /** The full version of one episode, for the public page. Mirrors credit_prices.arena_episode; the database charges. */
 export const STORY_FULL_CREDITS = 5;
+/** Mirrors app_settings.faceoff_free_entries and credit_prices.arena_faceoff. */
+export const FACEOFF_FREE_ENTRIES = 3;
+export const FACEOFF_CREDITS = 1;
 /** What a rare card takes, in points from that sport's daily rounds. Mirrors fantasy_cards.price; the database decides. */
 export const RARE_CARD_POINTS: Record<ArenaSport, number> = {
   soccer: 80,

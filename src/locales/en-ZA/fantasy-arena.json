@@ -85,9 +85,9 @@
       },
       "mate": {
         "title": "Challenge a mate",
-        "body": "By username or with a link. Your first entries are free."
+        "body": "By username or with a link. You get {{free}} free entries, then it's {{price}} credit a match."
       },
-      "note": "Nothing you earn or buy changes a Face-Off, and cards don't count. Miss two calls in a row and the match goes to the other side.",
+      "note": "An entry pays for playing the match and isn't a stake. Nothing you earn or buy changes a Face-Off, and cards don't count.",
       "open": "Play Face-Off"
     },
     "cards": {
