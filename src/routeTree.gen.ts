@@ -158,6 +158,10 @@ import { Route as ApiOgLeagueCodeRouteImport } from './routes/api.og.league.$cod
 import { Route as FantasyArenaPlayLeaguesIndexRouteImport } from './routes/fantasy-arena.play.leagues.index'
 import { Route as FantasyArenaPlayLeaguesLeagueIdRouteImport } from './routes/fantasy-arena.play.leagues.$leagueId'
 import { Route as FantasyArenaPlayRoundRoundIdRouteImport } from './routes/fantasy-arena.play.round.$roundId'
+import { Route as FantasyArenaPlayStoryIndexRouteImport } from './routes/fantasy-arena.play.story.index'
+import { Route as FantasyArenaPlayStoryEpisodeRouteImport } from './routes/fantasy-arena.play.story.$episode'
+import { Route as FantasyArenaPlayStorySquadRouteImport } from './routes/fantasy-arena.play.story.squad'
+import { Route as FantasyArenaPlayStoryRunRunIdRouteImport } from './routes/fantasy-arena.play.story.run.$runId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -919,6 +923,30 @@ const FantasyArenaPlayRoundRoundIdRoute =
     path: '/round/$roundId',
     getParentRoute: () => FantasyArenaPlayRoute,
   } as any)
+const FantasyArenaPlayStoryIndexRoute =
+  FantasyArenaPlayStoryIndexRouteImport.update({
+    id: '/story/',
+    path: '/story/',
+    getParentRoute: () => FantasyArenaPlayRoute,
+  } as any)
+const FantasyArenaPlayStoryEpisodeRoute =
+  FantasyArenaPlayStoryEpisodeRouteImport.update({
+    id: '/story/$episode',
+    path: '/story/$episode',
+    getParentRoute: () => FantasyArenaPlayRoute,
+  } as any)
+const FantasyArenaPlayStorySquadRoute =
+  FantasyArenaPlayStorySquadRouteImport.update({
+    id: '/story/squad',
+    path: '/story/squad',
+    getParentRoute: () => FantasyArenaPlayRoute,
+  } as any)
+const FantasyArenaPlayStoryRunRunIdRoute =
+  FantasyArenaPlayStoryRunRunIdRouteImport.update({
+    id: '/story/run/$runId',
+    path: '/story/run/$runId',
+    getParentRoute: () => FantasyArenaPlayRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -1069,7 +1097,11 @@ export interface FileRoutesByFullPath {
   '/api/og/league/$code': typeof ApiOgLeagueCodeRoute
   '/fantasy-arena/play/leagues/$leagueId': typeof FantasyArenaPlayLeaguesLeagueIdRoute
   '/fantasy-arena/play/round/$roundId': typeof FantasyArenaPlayRoundRoundIdRoute
+  '/fantasy-arena/play/story/$episode': typeof FantasyArenaPlayStoryEpisodeRoute
+  '/fantasy-arena/play/story/squad': typeof FantasyArenaPlayStorySquadRoute
   '/fantasy-arena/play/leagues/': typeof FantasyArenaPlayLeaguesIndexRoute
+  '/fantasy-arena/play/story/': typeof FantasyArenaPlayStoryIndexRoute
+  '/fantasy-arena/play/story/run/$runId': typeof FantasyArenaPlayStoryRunRunIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -1219,7 +1251,11 @@ export interface FileRoutesByTo {
   '/api/og/league/$code': typeof ApiOgLeagueCodeRoute
   '/fantasy-arena/play/leagues/$leagueId': typeof FantasyArenaPlayLeaguesLeagueIdRoute
   '/fantasy-arena/play/round/$roundId': typeof FantasyArenaPlayRoundRoundIdRoute
+  '/fantasy-arena/play/story/$episode': typeof FantasyArenaPlayStoryEpisodeRoute
+  '/fantasy-arena/play/story/squad': typeof FantasyArenaPlayStorySquadRoute
   '/fantasy-arena/play/leagues': typeof FantasyArenaPlayLeaguesIndexRoute
+  '/fantasy-arena/play/story': typeof FantasyArenaPlayStoryIndexRoute
+  '/fantasy-arena/play/story/run/$runId': typeof FantasyArenaPlayStoryRunRunIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -1371,7 +1407,11 @@ export interface FileRoutesById {
   '/api/og/league/$code': typeof ApiOgLeagueCodeRoute
   '/fantasy-arena/play/leagues/$leagueId': typeof FantasyArenaPlayLeaguesLeagueIdRoute
   '/fantasy-arena/play/round/$roundId': typeof FantasyArenaPlayRoundRoundIdRoute
+  '/fantasy-arena/play/story/$episode': typeof FantasyArenaPlayStoryEpisodeRoute
+  '/fantasy-arena/play/story/squad': typeof FantasyArenaPlayStorySquadRoute
   '/fantasy-arena/play/leagues/': typeof FantasyArenaPlayLeaguesIndexRoute
+  '/fantasy-arena/play/story/': typeof FantasyArenaPlayStoryIndexRoute
+  '/fantasy-arena/play/story/run/$runId': typeof FantasyArenaPlayStoryRunRunIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -1524,7 +1564,11 @@ export interface FileRouteTypes {
     | '/api/og/league/$code'
     | '/fantasy-arena/play/leagues/$leagueId'
     | '/fantasy-arena/play/round/$roundId'
+    | '/fantasy-arena/play/story/$episode'
+    | '/fantasy-arena/play/story/squad'
     | '/fantasy-arena/play/leagues/'
+    | '/fantasy-arena/play/story/'
+    | '/fantasy-arena/play/story/run/$runId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -1674,7 +1718,11 @@ export interface FileRouteTypes {
     | '/api/og/league/$code'
     | '/fantasy-arena/play/leagues/$leagueId'
     | '/fantasy-arena/play/round/$roundId'
+    | '/fantasy-arena/play/story/$episode'
+    | '/fantasy-arena/play/story/squad'
     | '/fantasy-arena/play/leagues'
+    | '/fantasy-arena/play/story'
+    | '/fantasy-arena/play/story/run/$runId'
   id:
     | '__root__'
     | '/'
@@ -1825,7 +1873,11 @@ export interface FileRouteTypes {
     | '/api/og/league/$code'
     | '/fantasy-arena/play/leagues/$leagueId'
     | '/fantasy-arena/play/round/$roundId'
+    | '/fantasy-arena/play/story/$episode'
+    | '/fantasy-arena/play/story/squad'
     | '/fantasy-arena/play/leagues/'
+    | '/fantasy-arena/play/story/'
+    | '/fantasy-arena/play/story/run/$runId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -3015,6 +3067,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FantasyArenaPlayRoundRoundIdRouteImport
       parentRoute: typeof FantasyArenaPlayRoute
     }
+    '/fantasy-arena/play/story/': {
+      id: '/fantasy-arena/play/story/'
+      path: '/story'
+      fullPath: '/fantasy-arena/play/story/'
+      preLoaderRoute: typeof FantasyArenaPlayStoryIndexRouteImport
+      parentRoute: typeof FantasyArenaPlayRoute
+    }
+    '/fantasy-arena/play/story/$episode': {
+      id: '/fantasy-arena/play/story/$episode'
+      path: '/story/$episode'
+      fullPath: '/fantasy-arena/play/story/$episode'
+      preLoaderRoute: typeof FantasyArenaPlayStoryEpisodeRouteImport
+      parentRoute: typeof FantasyArenaPlayRoute
+    }
+    '/fantasy-arena/play/story/squad': {
+      id: '/fantasy-arena/play/story/squad'
+      path: '/story/squad'
+      fullPath: '/fantasy-arena/play/story/squad'
+      preLoaderRoute: typeof FantasyArenaPlayStorySquadRouteImport
+      parentRoute: typeof FantasyArenaPlayRoute
+    }
+    '/fantasy-arena/play/story/run/$runId': {
+      id: '/fantasy-arena/play/story/run/$runId'
+      path: '/story/run/$runId'
+      fullPath: '/fantasy-arena/play/story/run/$runId'
+      preLoaderRoute: typeof FantasyArenaPlayStoryRunRunIdRouteImport
+      parentRoute: typeof FantasyArenaPlayRoute
+    }
   }
 }
 
@@ -3039,7 +3119,11 @@ interface FantasyArenaPlayRouteChildren {
   FantasyArenaPlayIndexRoute: typeof FantasyArenaPlayIndexRoute
   FantasyArenaPlayLeaguesLeagueIdRoute: typeof FantasyArenaPlayLeaguesLeagueIdRoute
   FantasyArenaPlayRoundRoundIdRoute: typeof FantasyArenaPlayRoundRoundIdRoute
+  FantasyArenaPlayStoryEpisodeRoute: typeof FantasyArenaPlayStoryEpisodeRoute
+  FantasyArenaPlayStorySquadRoute: typeof FantasyArenaPlayStorySquadRoute
   FantasyArenaPlayLeaguesIndexRoute: typeof FantasyArenaPlayLeaguesIndexRoute
+  FantasyArenaPlayStoryIndexRoute: typeof FantasyArenaPlayStoryIndexRoute
+  FantasyArenaPlayStoryRunRunIdRoute: typeof FantasyArenaPlayStoryRunRunIdRoute
 }
 
 const FantasyArenaPlayRouteChildren: FantasyArenaPlayRouteChildren = {
@@ -3051,7 +3135,11 @@ const FantasyArenaPlayRouteChildren: FantasyArenaPlayRouteChildren = {
   FantasyArenaPlayIndexRoute: FantasyArenaPlayIndexRoute,
   FantasyArenaPlayLeaguesLeagueIdRoute: FantasyArenaPlayLeaguesLeagueIdRoute,
   FantasyArenaPlayRoundRoundIdRoute: FantasyArenaPlayRoundRoundIdRoute,
+  FantasyArenaPlayStoryEpisodeRoute: FantasyArenaPlayStoryEpisodeRoute,
+  FantasyArenaPlayStorySquadRoute: FantasyArenaPlayStorySquadRoute,
   FantasyArenaPlayLeaguesIndexRoute: FantasyArenaPlayLeaguesIndexRoute,
+  FantasyArenaPlayStoryIndexRoute: FantasyArenaPlayStoryIndexRoute,
+  FantasyArenaPlayStoryRunRunIdRoute: FantasyArenaPlayStoryRunRunIdRoute,
 }
 
 const FantasyArenaPlayRouteWithChildren =

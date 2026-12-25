@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { bigButton, panel } from "@/components/fantasy-arena/arena-parts";
 import { useArenaSport } from "@/components/fantasy-arena/arena-sport";
 import { SportHow } from "@/components/fantasy-arena/sport-how";
+import { usePilotAccess } from "@/lib/arena-story/data";
 import {
   ARENA_POSITIONS,
   CAPTAIN_MULTIPLIER,
@@ -34,6 +35,7 @@ function HowIndex() {
 
 function HowPage() {
   const { t } = useTranslation("fantasy-arena");
+  const pilot = usePilotAccess();
   const plus = (n: number) => (n > 0 ? `+${n}` : String(n));
   const flat = [
     ["start", plus(SCORING.start)],
@@ -115,7 +117,9 @@ function HowPage() {
       <section className={cn(panel, "space-y-2")}>
         <h2 className={h2}>{t("how.fairTitle")}</h2>
         <p className="text-[15px] leading-relaxed text-muted-foreground">{t("how.fair")}</p>
-        <p className="text-[15px] leading-relaxed text-muted-foreground">{t("how.arenaPoints")}</p>
+        <p className="text-[15px] leading-relaxed text-muted-foreground">
+          {t(pilot.story ? "how.arenaPointsStory" : "how.arenaPoints")}
+        </p>
       </section>
       <Link to="/fantasy-arena/play/squad" className={bigButton}>
         {t("home.build")}

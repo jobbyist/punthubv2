@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { normaliseTeam } from "./teams";
+import { corroborate } from "./corroborate";
+import { normaliseTeam, resolveTeam } from "./teams";
+import type { KnownFixture, Observation } from "./types";
 
 describe("Bundesliga publisher aliases", () => {
   it("normalises Hamburg and Cologne to their canonical Bundesliga clubs", () => {
@@ -143,5 +145,51 @@ describe("Duplicate fixture spellings found on 19 Dec 2026", () => {
       ["Slavia Prague", "Slavia Praha"],
     ];
     for (const [a, b] of pairs) expect(normaliseTeam(a)).toBe(normaliseTeam(b));
+  });
+});
+
+describe("Dundee and Dundee United (25 Dec 2026)", () => {
+  it("never reads one as a short form of the other", () => {
+    expect(resolveTeam("Dundee", ["Dundee United", "Rangers"])).toBeNull();
+    expect(resolveTeam("Dundee FC", ["Dundee United"])).toBeNull();
+    expect(resolveTeam("Dundee United", ["Dundee", "Rangers"])).toBeNull();
+    expect(resolveTeam("Dundee Utd", ["Dundee", "Dundee United"])).toBe("Dundee United");
+    expect(resolveTeam("Dundee FC", ["Dundee", "Dundee United"])).toBe("Dundee");
+  });
+
+  it("still accepts ordinary short names", () => {
+    expect(resolveTeam("Leverkusen", ["Bayer Leverkusen", "Mainz"])).toBe("Bayer Leverkusen");
+  });
+
+  it("stores Rangers v Dundee as its own match when only Dundee United is known", () => {
+    const kickoffUtc = "2026-12-30T19:45:00.000Z";
+    const known: KnownFixture[] = [
+      {
+        providerRef: "scottish-prem:2026:dundee-united:celtic",
+        home: "Dundee United",
+        away: "Celtic",
+        kickoffAt: kickoffUtc,
+        status: "scheduled",
+      },
+    ];
+    const observation = {
+      source: 1,
+      home: "Rangers",
+      away: "Dundee",
+      date: "2026-12-30",
+      status: "scheduled",
+      homeScore: null,
+      awayScore: null,
+      kickoffUtc,
+      domain: "spfl.co.uk",
+      tier: "official",
+    } as unknown as Observation;
+    const { decisions } = corroborate({
+      competitionKey: "scottish-prem",
+      season: 2026,
+      observations: [observation],
+      known,
+    });
+    expect(decisions.map((d) => d.providerRef)).toEqual(["scottish-prem:2026:rangers:dundee"]);
   });
 });
