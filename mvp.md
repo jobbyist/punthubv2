@@ -52,6 +52,9 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 25 December 2026: Homepage marquee shows open leagues only (Platform Updates "Homepage marquee: open leagues and next match")
+- [x] The signed-in homepage marquee lists every covered league with a match open for picks in the next 14 days (it was five fixed leagues and 7 days), and hides the rest. A match leaves the marquee when its picks close at kick-off or once the member has locked any pick on it (single, stacked or from a slip), and the league moves to its next match without a reload. Rules in `src/lib/matchday-marquee.ts`.
+
 ### 25 December 2026: Homepage, roadmap, How it works and Sports pages in step with releases (Platform Updates "Pages in step with releases")
 - [x] New owner rules in `CLAUDE.md` and Admin > Project Rules: the homepage, roadmap and How it works change with every release, and the Sports pages change with every new league or sport.
 - [x] One list of what is new and what is coming (`src/lib/puntr-updates.ts`), read by the homepage and the roadmap. Dated items leave by themselves.
