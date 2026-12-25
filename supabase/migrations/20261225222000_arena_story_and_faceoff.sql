@@ -32,7 +32,7 @@ on conflict (feature) do nothing;
 
 /** Raised at the top of every pilot function. Admins can test while a switch is off. */
 create or replace function private.arena_pilot_guard(p_switch text)
-returns uuid language plpgsql stable security definer set search_path = public, pg_temp as $$
+returns uuid language plpgsql volatile security definer set search_path = public, pg_temp as $$
 declare v uuid := private.fantasy_guard();
 begin
   if not private.fantasy_setting(p_switch) and not private.is_admin() then
@@ -347,7 +347,8 @@ begin
   if p_mode = 'full' and not private.story_owns_full(v_uid, e.id) then
     v_paid := private.take_credits(v_uid, 'arena_episode', 'arena_episode:' || e.id::text, private.is_admin());
   end if;
-  select * into r from public.fantasy_story_runs where user_id = v_uid and episode_id = e.id and status = 'playing';
+  -- Held, so a finish under way in another tab lands first and is never turned back into a run that was left.
+  select * into r from public.fantasy_story_runs where user_id = v_uid and episode_id = e.id and status = 'playing' for update;
   if found and p_restart then
     update public.fantasy_story_runs set status = 'left' where id = r.id;
     r := null;
@@ -455,7 +456,8 @@ begin
     select v_uid, k.kind, x from (values ('stamp', 'stamps'), ('tile', 'tiles'), ('player', 'players')) k(kind, list),
       jsonb_array_elements_text(coalesce(v_pack #> array['award', k.list], '[]'::jsonb)) x
     on conflict do nothing;
-    -- Facts and trust from the first finished run carry into later episodes. Replays never rewrite them.
+    -- Facts and trust from an episode's first finished run carry into later ones, where a newer answer replaces an older
+    -- one (a new captain, say). Replays never rewrite them.
     select coalesce(jsonb_object_agg(f.key, f.value), '{}'::jsonb) into v_facts
       from jsonb_each_text(p_choices) c join private.story_options(v_pack) o on o.choice = c.key and o.option = c.value,
            jsonb_each(coalesce(o.effect -> 'set', '{}'::jsonb)) f;
@@ -469,7 +471,7 @@ begin
           from jsonb_each_text(coalesce(v_pack -> 'trust', '{}'::jsonb)) b
           left join public.fantasy_story_saves s on s.user_id = v_uid and s.season = v_season) y group by player) z;
     insert into public.fantasy_story_saves as s (user_id, season, facts, trust) values (v_uid, v_season, v_facts, v_trust)
-    on conflict (user_id, season) do update set facts = v_facts || s.facts, trust = s.trust || v_trust, updated_at = now();
+    on conflict (user_id, season) do update set facts = s.facts || v_facts, trust = s.trust || v_trust, updated_at = now();
   end if;
   return jsonb_build_object('first', v_first, 'award', v_pack -> 'award', 'points', private.arena_points(v_uid),
     'result', jsonb_build_object('us', p_us, 'them', p_them));
@@ -560,7 +562,7 @@ returns void language sql security definer set search_path = public, pg_temp as 
 $$;
 revoke all on function private.faceoff_note(uuid, text, text, uuid) from public, anon, authenticated;
 
-/** The first three entries are free, counting only ones that were used. After that it is one credit. */
+/** The first three entries are free. One that came back (nobody accepted, or it was called off) is not used up. */
 create or replace function private.faceoff_free_left(p_user uuid)
 returns integer language sql stable security definer set search_path = public, pg_temp as $$
   select greatest(0, public.setting_int('faceoff_free_entries', 3) - (select count(*) from public.fantasy_faceoff_entries
@@ -835,6 +837,7 @@ begin
     perform private.faceoff_close(p_id, 'declined', 'Face-Off declined');
     perform private.faceoff_note(f.challenger, 'Your Face-Off was not accepted', 'Your entry is back.', p_id);
   elsif p_answer = 'accept' and v_uid <> f.challenger then
+    -- A break also ends this member's Face-Offs (fantasy_pilot_on_profile), so one that starts now waits for this row, or this waits for it.
     if not private.arena_pilot_can(f.challenger, 'fantasy_faceoff_enabled') or private.faceoff_blocked(v_uid, f.challenger) then
       raise exception 'faceoff_gone' using errcode = 'P0001';
     end if;
