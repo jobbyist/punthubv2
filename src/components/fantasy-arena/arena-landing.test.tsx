@@ -8,7 +8,7 @@ import { renderToString } from "react-dom/server";
 import { I18nextProvider } from "react-i18next";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { ArenaLanding } from "@/components/fantasy-arena/arena-landing";
+import { ArenaLanding, ArenaLandingInside } from "@/components/fantasy-arena/arena-landing";
 import { ARENA_SHOWCASE, beforeOpening } from "@/lib/arena-showcase";
 import { openArenaSports } from "@/lib/fantasy-access";
 import type { ArenaSport } from "@/lib/fantasy-rules";
@@ -18,9 +18,12 @@ const rpc = vi.hoisted(() => vi.fn());
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { rpc } }));
 vi.mock("@/components/session", () => ({ useSession: () => ({ loading: false, profile: null }) }));
 
-async function page(open: ArenaSport[], soon: boolean, locale: "en-ZA" | "af" = "en-ZA") {
+const page = (open: ArenaSport[], soon: boolean, locale?: "en-ZA" | "af") =>
+  draw(() => <ArenaLanding open={open} soon={soon} />, locale);
+
+async function draw(component: () => React.ReactNode, locale: "en-ZA" | "af" = "en-ZA") {
   const router = createRouter({
-    routeTree: createRootRoute({ component: () => <ArenaLanding open={open} soon={soon} /> }),
+    routeTree: createRootRoute({ component }),
     history: createMemoryHistory({ initialEntries: ["/"] }),
   });
   await router.load();
@@ -53,6 +56,11 @@ describe("public Fantasy Arena page", () => {
     expect(html.match(/Opening soon/g)).toHaveLength(3);
     expect(beforeOpening(Date.parse("2026-12-28T21:59:00Z"))).toBe(true);
     expect(beforeOpening(Date.parse("2026-12-28T22:00:00Z"))).toBe(false);
+  });
+
+  it("draws for a guest who opens an address inside the Arena", async () => {
+    const html = await draw(() => <ArenaLandingInside />);
+    expect(html.match(/aria-pressed/g)).toHaveLength(3);
   });
 
   it("has every word in both languages", async () => {
