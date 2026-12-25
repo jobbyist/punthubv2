@@ -4,20 +4,13 @@ import { MessageCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
+import { MessageSheet } from "@/components/messages/message-sheet";
 import { useSession } from "@/components/session";
 import { Button } from "@/components/ui/button";
-import {
-  Drawer,
-  DrawerContent,
-  DrawerDescription,
-  DrawerHeader,
-  DrawerTitle,
-} from "@/components/ui/drawer";
 import { Textarea } from "@/components/ui/textarea";
 import {
   DM_MAX_CHARS,
   DM_RETENTION_DAYS,
-  charsLeft,
   dmErrorCode,
   fetchDmStatus,
   fetchThreadWith,
@@ -110,36 +103,32 @@ export function MessageMemberButton({
           {t("profile.message")}
         </Button>
       )}
-      <Drawer open={open} onOpenChange={setOpen}>
-        <DrawerContent>
-          <DrawerHeader>
-            <DrawerTitle>{t("profile.sheetTitle", { username })}</DrawerTitle>
-            <DrawerDescription>{t("profile.sheetLead", { username })}</DrawerDescription>
-          </DrawerHeader>
-          <div className="px-4 pb-6">
-            <Textarea
-              value={text}
-              maxLength={DM_MAX_CHARS}
-              rows={4}
-              onChange={(e) => setText(e.target.value)}
-              placeholder={t("thread.placeholder")}
-              aria-label={t("thread.placeholder")}
-              className="rounded-xl"
-            />
-            <p className="mt-2 text-xs text-muted-foreground">
-              {t("thread.charsLeft", { count: charsLeft(text) })} ·{" "}
-              {t("thread.rules", { days: DM_RETENTION_DAYS })}
-            </p>
-            <Button
-              className="mt-4 min-h-11 w-full rounded-full"
-              disabled={busy || !text.trim()}
-              onClick={() => void send()}
-            >
-              {busy ? t("thread.sending") : t("thread.send")}
-            </Button>
-          </div>
-        </DrawerContent>
-      </Drawer>
+      <MessageSheet
+        open={open}
+        onClose={() => setOpen(false)}
+        title={t("profile.sheetTitle", { username })}
+        lead={t("profile.sheetLead", { username })}
+      >
+        <Textarea
+          value={text}
+          maxLength={DM_MAX_CHARS}
+          rows={4}
+          onChange={(e) => setText(e.target.value)}
+          placeholder={t("thread.placeholder")}
+          aria-label={t("thread.placeholder")}
+          className="rounded-2xl text-base"
+        />
+        <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
+          {t("thread.rules", { days: DM_RETENTION_DAYS })}
+        </p>
+        <Button
+          className="mt-4 min-h-13 w-full rounded-2xl text-base font-bold"
+          disabled={busy || !text.trim()}
+          onClick={() => void send()}
+        >
+          {busy ? t("thread.sending") : t("thread.send")}
+        </Button>
+      </MessageSheet>
     </>
   );
 }

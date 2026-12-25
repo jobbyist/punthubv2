@@ -14,29 +14,14 @@ import {
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
+import { MessageSheet, SheetAction } from "@/components/messages/message-sheet";
 import { ReportDialog } from "@/components/messages/report-dialog";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { Textarea } from "@/components/ui/textarea";
 import { UserAvatar } from "@/components/user-avatar";
 import {
   DM_CHANGED_EVENT,
+  chatTime,
   DM_MAX_CHARS,
   DM_PAGE_SIZE,
   DM_POLL_MS,
@@ -44,8 +29,8 @@ import {
   canSendDm,
   charsLeft,
   deleteMessage,
-  dropDeleted,
   dmErrorCode,
+  dropDeleted,
   fetchLiveMessages,
   fetchMessages,
   fetchThreadInfo,
@@ -57,9 +42,13 @@ import {
   type DmMessage,
   type DmThreadInfo,
 } from "@/lib/direct-messages";
-import { formatDate } from "@/lib/format";
+import { formatDayMonth, saDayKey } from "@/lib/format";
+import { cn } from "@/lib/utils";
 
-/** One conversation: messages, a composer that only appears when sending can work, and block, mute, hide and report. */
+/** The counter only appears when it starts to matter. */
+const COUNTER_FROM = 200;
+
+/** One conversation. The message box shows only when sending can work; options live in bottom sheets. */
 export function ThreadView({
   threadId,
   retentionDays,
@@ -71,16 +60,19 @@ export function ThreadView({
   const navigate = useNavigate();
   const [info, setInfo] = useState<DmThreadInfo | null | undefined>(undefined);
   const [messages, setMessages] = useState<DmMessage[] | null>(null);
+  const [failed, setFailed] = useState(false);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
-  const [reportId, setReportId] = useState<string | null>(null);
+  const [menu, setMenu] = useState(false);
+  const [picked, setPicked] = useState<DmMessage | null>(null);
+  const [report, setReport] = useState<DmMessage | null>(null);
   const [confirmBlock, setConfirmBlock] = useState(false);
-  const endRef = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  const lastId = useRef<string | null>(null);
   const [hasEarlier, setHasEarlier] = useState(false);
   const [loadingEarlier, setLoadingEarlier] = useState(false);
   const shown = useRef<DmMessage[] | null>(null);
-  const newestId = useRef<string | null>(null);
-  /** Where the top message sat before earlier ones were added above it, so the page does not jump. */
+  /** Where the top message sat before earlier ones were added above it, so the chat does not jump. */
   const keepInPlace = useRef<{ id: string; top: number } | null>(null);
 
   const show = useCallback((next: DmMessage[]) => {
@@ -89,17 +81,16 @@ export function ThreadView({
   }, []);
 
   const load = useCallback(() => {
-    fetchThreadInfo(threadId)
-      .then(setInfo)
-      .catch(() => setInfo(null));
-    fetchMessages(threadId)
-      .then((page) => {
+    Promise.all([fetchThreadInfo(threadId), fetchMessages(threadId)])
+      .then(([i, page]) => {
         const { messages: next, restarted } = mergeNewest(shown.current, page);
         if (restarted) setHasEarlier(page.length >= DM_PAGE_SIZE);
+        setInfo(i);
         show(next);
+        setFailed(false);
         const newest = page.at(-1)?.id ?? null;
-        if (newest !== newestId.current) {
-          newestId.current = newest;
+        if (newest && newest !== lastId.current) {
+          lastId.current = newest;
           void markRead(threadId).catch(() => undefined);
         }
         // Earlier messages are not in this page, so ask separately whether any were deleted.
@@ -118,7 +109,8 @@ export function ThreadView({
             .catch(() => undefined);
         }
       })
-      .catch(() => show(shown.current ?? []));
+      // Keep what is on screen when one check fails; say so only when there is nothing to show.
+      .catch(() => setFailed(true));
   }, [threadId, show]);
 
   useEffect(() => {
@@ -133,21 +125,35 @@ export function ThreadView({
     };
   }, [load]);
 
-  const newestShown = messages?.at(-1)?.id;
+  // Scroll the conversation, never the page.
+  const newestId = messages?.at(-1)?.id;
   useEffect(() => {
-    endRef.current?.scrollIntoView({ block: "end", behavior: "smooth" });
-  }, [newestShown]);
+    const el = scroller.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [newestId]);
 
   useLayoutEffect(() => {
     const anchor = keepInPlace.current;
-    if (!anchor) return;
+    const el = scroller.current;
+    if (!anchor || !el) return;
     keepInPlace.current = null;
     const top = document.getElementById(`dm-${anchor.id}`)?.getBoundingClientRect().top;
-    if (top !== undefined) window.scrollBy({ top: top - anchor.top, behavior: "instant" });
+    if (top !== undefined) el.scrollTop += top - anchor.top;
   }, [messages]);
 
   const errorText = (error: unknown) =>
     t(`error.${dmErrorCode(error instanceof Error ? error.message : undefined)}`);
+
+  /** Runs one action, then its message; every failure shows the reason. */
+  async function run(action: () => Promise<unknown>, done?: string, leave = false) {
+    try {
+      await action();
+      if (done) toast.success(done);
+      if (leave) void navigate({ to: "/messages" });
+    } catch (error) {
+      toast.error(errorText(error));
+    }
+  }
 
   async function loadEarlier() {
     const first = shown.current?.[0];
@@ -173,7 +179,6 @@ export function ThreadView({
     try {
       await sendDm(info.other_id, text);
       setText("");
-      load();
     } catch (error) {
       toast.error(errorText(error));
     } finally {
@@ -181,62 +186,21 @@ export function ThreadView({
     }
   }
 
-  async function toggleMute() {
-    if (!info) return;
-    try {
-      await setMuted(threadId, !info.muted);
-      toast.success(info.muted ? t("thread.unmuted") : t("thread.muted"));
-      load();
-    } catch (error) {
-      toast.error(errorText(error));
-    }
-  }
-
-  async function hide() {
-    try {
-      await hideThread(threadId);
-      toast.success(t("thread.hidden"));
-      void navigate({ to: "/messages" });
-    } catch (error) {
-      toast.error(errorText(error));
-    }
-  }
-
-  async function block() {
-    if (!info) return;
-    try {
-      await blockMember(info.other_id);
-      toast.success(t("thread.blocked", { username: info.other_username }));
-      void navigate({ to: "/messages" });
-    } catch (error) {
-      toast.error(errorText(error));
-    }
-  }
-
-  async function remove(id: string) {
-    try {
-      await deleteMessage(id);
-      show((shown.current ?? []).filter((m) => m.id !== id));
-      toast.success(t("thread.messageDeleted"));
-      load();
-    } catch (error) {
-      toast.error(errorText(error));
-    }
-  }
-
-  if (info === undefined) {
+  if (info === undefined && !failed) {
     return (
       <div
-        className="puntr-shimmer h-64 rounded-2xl"
+        className="puntr-shimmer h-96 rounded-[1.375rem]"
         aria-busy="true"
         aria-label={t("thread.loading")}
       />
     );
   }
-  if (info === null) {
+  if (!info) {
     return (
-      <div className="card-surface p-5">
-        <p className="text-sm text-muted-foreground">{t("thread.notFound")}</p>
+      <div className="rounded-[1.375rem] bg-card p-5">
+        <p className="text-base text-muted-foreground">
+          {info === null ? t("thread.notFound") : t("error.generic")}
+        </p>
         <Button asChild variant="outline" className="mt-4 min-h-11 rounded-full">
           <Link to="/messages">{t("thread.back")}</Link>
         </Button>
@@ -244,70 +208,62 @@ export function ThreadView({
     );
   }
 
-  const canSend = canSendDm(info.status);
+  const name = info.other_username;
+  const left = charsLeft(text);
+  const days = messages ?? [];
   return (
-    <div className="card-surface flex min-h-[28rem] flex-col overflow-hidden rounded-2xl">
-      <header className="flex items-center gap-3 border-b border-border p-3">
-        <Button asChild variant="ghost" size="icon" className="size-11 rounded-full">
+    <section
+      aria-label={t("thread.with", { username: name })}
+      className="flex h-[calc(100dvh-7.5rem)] min-h-[26rem] flex-col overflow-hidden rounded-[1.375rem] bg-card lg:h-[calc(100dvh-10rem)]"
+    >
+      <header className="flex items-center gap-1 border-b border-border p-2">
+        <Button asChild variant="ghost" size="icon" className="size-11 rounded-full lg:hidden">
           <Link to="/messages" aria-label={t("thread.back")}>
             <ArrowLeft className="size-5" aria-hidden />
           </Link>
         </Button>
         <Link
           to="/u/$username"
-          params={{ username: info.other_username }}
-          className="flex min-w-0 flex-1 items-center gap-3"
+          params={{ username: name }}
+          className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-2xl px-2 hover:bg-muted"
         >
           <UserAvatar
-            username={info.other_username}
+            username={name}
             url={info.other_avatar_url}
             alt=""
-            className="size-10 rounded-full"
+            className="size-10 shrink-0 rounded-full"
           />
-          <span className="truncate font-semibold">{info.other_username}</span>
+          <h1 className="truncate text-lg font-extrabold tracking-tight">{name}</h1>
+          {info.muted && (
+            <BellOff
+              className="size-4 shrink-0 text-muted-foreground"
+              aria-label={t("list.muted")}
+            />
+          )}
         </Link>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-11 rounded-full"
-              aria-label={t("thread.menu")}
-            >
-              <MoreVertical className="size-5" aria-hidden />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="rounded-xl">
-            <DropdownMenuItem className="min-h-11" onSelect={() => void toggleMute()}>
-              {info.muted ? (
-                <BellRing className="mr-2 size-4" aria-hidden />
-              ) : (
-                <BellOff className="mr-2 size-4" aria-hidden />
-              )}
-              {info.muted ? t("thread.unmute") : t("thread.mute")}
-            </DropdownMenuItem>
-            <DropdownMenuItem className="min-h-11" onSelect={() => void hide()}>
-              <EyeOff className="mr-2 size-4" aria-hidden />
-              {t("thread.hide")}
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem
-              className="min-h-11 text-destructive"
-              onSelect={() => setConfirmBlock(true)}
-            >
-              <Ban className="mr-2 size-4" aria-hidden />
-              {t("thread.block", { username: info.other_username })}
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="size-11 rounded-full"
+          aria-label={t("thread.menu")}
+          onClick={() => setMenu(true)}
+        >
+          <MoreVertical className="size-5" aria-hidden />
+        </Button>
       </header>
 
-      <div className="flex-1 space-y-2 overflow-y-auto p-3 sm:p-4" aria-live="polite">
+      <div
+        ref={scroller}
+        role="log"
+        aria-label={t("thread.with", { username: name })}
+        tabIndex={0}
+        className="flex-1 overflow-y-auto overscroll-contain px-3 py-4 [overflow-anchor:none] sm:px-5"
+      >
         {hasEarlier && (
           <div className="flex justify-center pb-2">
             <Button
               variant="outline"
-              className="min-h-11 rounded-full"
+              className="min-h-11 rounded-full px-5"
               disabled={loadingEarlier}
               onClick={() => void loadEarlier()}
             >
@@ -315,63 +271,67 @@ export function ThreadView({
             </Button>
           </div>
         )}
-        {messages === null ? (
-          <div className="puntr-shimmer h-24 rounded-xl" />
-        ) : messages.length === 0 ? (
-          <p className="py-8 text-center text-sm text-muted-foreground">{t("thread.empty")}</p>
+        {messages?.length === 0 ? (
+          <p className="py-8 text-center text-base text-muted-foreground">{t("thread.empty")}</p>
         ) : (
-          messages.map((m) => (
-            <div
-              id={`dm-${m.id}`}
-              key={m.id}
-              className={`flex ${m.mine ? "justify-end" : "justify-start"}`}
-            >
-              <div className="flex max-w-[85%] items-end gap-1">
-                <div
-                  className={`rounded-2xl px-3.5 py-2 text-sm leading-relaxed ${
-                    m.mine ? "bg-primary text-primary-foreground" : "bg-muted text-foreground"
-                  }`}
-                >
-                  <p className="whitespace-pre-wrap break-words">{m.body}</p>
-                  <p
-                    className={`mt-1 text-xs ${m.mine ? "text-primary-foreground/75" : "text-muted-foreground"}`}
+          <ol className="flex min-h-full flex-col justify-end">
+            {days.map((m, i) => {
+              const before = days[i - 1];
+              const after = days[i + 1];
+              const newDay = !before || saDayKey(before.created_at) !== saDayKey(m.created_at);
+              const lastInRun =
+                !after ||
+                after.mine !== m.mine ||
+                saDayKey(after.created_at) !== saDayKey(m.created_at);
+              return (
+                <li key={m.id} className={lastInRun ? "mb-3" : "mb-1"}>
+                  {newDay && (
+                    <p className="py-3 text-center text-[13px] font-semibold text-muted-foreground">
+                      {saDayKey(m.created_at) === saDayKey(new Date())
+                        ? t("thread.today")
+                        : formatDayMonth(m.created_at)}
+                    </p>
+                  )}
+                  <div
+                    id={`dm-${m.id}`}
+                    className={cn("flex items-center gap-1", m.mine && "flex-row-reverse")}
                   >
-                    {formatDate(m.created_at)}
-                  </p>
-                </div>
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="size-9 shrink-0 rounded-full"
-                      aria-label={t("thread.menu")}
+                    <div
+                      className={cn(
+                        "puntr-rise max-w-[78%] rounded-[1.25rem] px-4 py-2.5 text-base leading-snug",
+                        m.mine ? "bg-mint text-mint-ink" : "bg-muted text-foreground",
+                        lastInRun && (m.mine ? "rounded-br-[0.375rem]" : "rounded-bl-[0.375rem]"),
+                      )}
+                    >
+                      <p className="whitespace-pre-wrap break-words">{m.body}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setPicked(m)}
+                      aria-label={t(m.mine ? "thread.optionsMine" : "thread.optionsTheirs")}
+                      className="grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground/70 transition-colors hover:bg-muted hover:text-foreground"
                     >
                       <MoreVertical className="size-4" aria-hidden />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align={m.mine ? "end" : "start"} className="rounded-xl">
-                    {m.mine ? (
-                      <DropdownMenuItem className="min-h-11" onSelect={() => void remove(m.id)}>
-                        <Trash2 className="mr-2 size-4" aria-hidden />
-                        {t("thread.delete")}
-                      </DropdownMenuItem>
-                    ) : (
-                      <DropdownMenuItem className="min-h-11" onSelect={() => setReportId(m.id)}>
-                        <Flag className="mr-2 size-4" aria-hidden />
-                        {t("thread.report")}
-                      </DropdownMenuItem>
-                    )}
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
-            </div>
-          ))
+                    </button>
+                  </div>
+                  {lastInRun && (
+                    <p
+                      className={cn(
+                        "mt-1 px-2 text-xs text-muted-foreground tnum",
+                        m.mine && "text-right",
+                      )}
+                    >
+                      {chatTime(m.created_at)}
+                    </p>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
         )}
-        <div ref={endRef} />
       </div>
 
-      {canSend ? (
+      {canSendDm(info.status) ? (
         <form
           className="border-t border-border p-3"
           onSubmit={(e) => {
@@ -383,56 +343,143 @@ export function ThreadView({
             <Textarea
               value={text}
               maxLength={DM_MAX_CHARS}
-              rows={2}
+              rows={1}
               onChange={(e) => setText(e.target.value)}
               placeholder={t("thread.placeholder")}
               aria-label={t("thread.placeholder")}
-              className="min-h-11 flex-1 resize-none rounded-xl"
+              aria-describedby="dm-rules"
+              className="field-sizing-content max-h-32 min-h-12 flex-1 resize-none rounded-[1.375rem] px-4 py-3 text-base"
             />
             <Button
               type="submit"
-              className="size-11 shrink-0 rounded-full p-0"
+              className="size-12 shrink-0 rounded-full p-0"
               disabled={busy || !text.trim()}
               aria-label={busy ? t("thread.sending") : t("thread.send")}
             >
               <SendHorizontal className="size-5" aria-hidden />
             </Button>
           </div>
-          <p className="mt-2 text-xs text-muted-foreground">
-            {t("thread.charsLeft", { count: charsLeft(text) })} ·{" "}
+          <p id="dm-rules" className="mt-2 px-1 text-xs leading-relaxed text-muted-foreground">
+            {left <= COUNTER_FROM && (
+              <span className="font-semibold text-foreground tnum">
+                {t("thread.charsLeft", { count: left })}.{" "}
+              </span>
+            )}
             {t("thread.rules", { days: retentionDays })}
           </p>
         </form>
       ) : (
-        <div className="border-t border-border p-4 text-sm text-muted-foreground">
-          {t(`thread.readOnly.${info.status}`)}
+        <div className="border-t border-border p-4 text-sm leading-relaxed text-muted-foreground">
+          <p>{t(`thread.readOnly.${info.status}`)}</p>
           {info.status === "my_setting_off" && (
-            <Button asChild className="mt-3 block min-h-11 w-fit rounded-full">
-              <Link to="/account/privacy">{t("optIn.cta")}</Link>
+            <Button asChild className="mt-3 min-h-11 rounded-full px-5">
+              <Link to="/account/privacy" hash="messages">
+                {t("optIn.cta")}
+              </Link>
             </Button>
           )}
         </div>
       )}
 
-      <ReportDialog messageId={reportId} onClose={() => setReportId(null)} />
-      <AlertDialog open={confirmBlock} onOpenChange={setConfirmBlock}>
-        <AlertDialogContent className="rounded-2xl">
-          <AlertDialogHeader>
-            <AlertDialogTitle>
-              {t("thread.blockConfirmTitle", { username: info.other_username })}
-            </AlertDialogTitle>
-            <AlertDialogDescription>{t("thread.blockConfirmBody")}</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel className="min-h-11 rounded-full">
-              {t("thread.cancel")}
-            </AlertDialogCancel>
-            <AlertDialogAction className="min-h-11 rounded-full" onClick={() => void block()}>
-              {t("thread.confirmBlock")}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </div>
+      <MessageSheet open={menu} onClose={() => setMenu(false)} title={name}>
+        <SheetAction
+          Icon={info.muted ? BellRing : BellOff}
+          label={info.muted ? t("thread.unmute") : t("thread.mute")}
+          onSelect={() => {
+            setMenu(false);
+            void run(
+              () => setMuted(threadId, !info.muted),
+              info.muted ? t("thread.unmuted") : t("thread.muted"),
+            );
+          }}
+        />
+        <SheetAction
+          Icon={EyeOff}
+          label={t("thread.hide")}
+          onSelect={() => {
+            setMenu(false);
+            void run(() => hideThread(threadId), t("thread.hidden"), true);
+          }}
+        />
+        <SheetAction
+          Icon={Ban}
+          danger
+          label={t("thread.block", { username: name })}
+          onSelect={() => {
+            setMenu(false);
+            setConfirmBlock(true);
+          }}
+        />
+      </MessageSheet>
+
+      <MessageSheet
+        open={picked !== null}
+        onClose={() => setPicked(null)}
+        title={t(picked?.mine ? "thread.optionsMine" : "thread.optionsTheirs")}
+      >
+        {picked && (
+          <>
+            <p className="mb-2 line-clamp-3 break-words rounded-2xl bg-muted px-4 py-3 text-[15px] leading-snug">
+              {picked.body}
+            </p>
+            {picked.mine ? (
+              <SheetAction
+                Icon={Trash2}
+                danger
+                label={t("thread.delete")}
+                onSelect={() => {
+                  const id = picked.id;
+                  setPicked(null);
+                  void run(async () => {
+                    await deleteMessage(id);
+                    show((shown.current ?? []).filter((m) => m.id !== id));
+                  }, t("thread.messageDeleted"));
+                }}
+              />
+            ) : (
+              <SheetAction
+                Icon={Flag}
+                label={t("thread.report")}
+                onSelect={() => {
+                  setReport(picked);
+                  setPicked(null);
+                }}
+              />
+            )}
+          </>
+        )}
+      </MessageSheet>
+
+      <MessageSheet
+        open={confirmBlock}
+        onClose={() => setConfirmBlock(false)}
+        title={t("thread.blockConfirmTitle", { username: name })}
+        lead={t("thread.blockConfirmBody")}
+      >
+        <Button
+          variant="destructive"
+          className="min-h-13 w-full rounded-2xl text-base font-bold"
+          onClick={() => {
+            setConfirmBlock(false);
+            void run(
+              () => blockMember(info.other_id),
+              t("thread.blocked", { username: name }),
+              true,
+            );
+          }}
+        >
+          {t("thread.confirmBlock")}
+        </Button>
+        <Button
+          variant="ghost"
+          className="mt-2 min-h-11 w-full rounded-2xl"
+          onClick={() => setConfirmBlock(false)}
+        >
+          {t("thread.cancel")}
+        </Button>
+      </MessageSheet>
+
+      <ReportDialog message={report} onClose={() => setReport(null)} />
+    </section>
   );
 }
