@@ -37,13 +37,13 @@ export const TUNING = {
   pass: 1.85,
 } as const;
 
-/** The same number every time for the same run and moment: -1 to 1. */
+/** The same number every time for the same run and moment: from -1 up to, not including, 1. */
 export function swing(seed: number, key: string): number {
   let h = seed | 0;
   for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 0x5bd1e995);
   h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d);
   h = Math.imul(h ^ (h >>> 12), 0x297a2d39);
-  return ((h ^ (h >>> 15)) >>> 0) / 0x7fffffff - 1;
+  return ((h ^ (h >>> 15)) >>> 0) / 0x80000000 - 1;
 }
 
 export function matches(when: When | undefined, choices: Choices, result?: "win" | "loss") {
