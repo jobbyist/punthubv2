@@ -18,6 +18,7 @@ import {
   fetchStandings,
   LEAGUE_CODE,
   MIN_PICKS_TO_RANK,
+  showsMemberCount,
   type LeagueSummary,
 } from "@/lib/leagues-data";
 import { currentWeekStart } from "@/lib/pick-data";
@@ -89,7 +90,9 @@ export function LeagueCard({
         <span className="min-w-0">
           <span className="block truncate font-display text-xl font-extrabold">{league.name}</span>
           <span className="mt-1 block text-sm">
-            {t("hub.members", { count: league.members })}
+            {showsMemberCount(league.members)
+              ? t("hub.members", { count: league.members })
+              : t("hub.membersNew")}
             {league.scoring_mode === "score" ? `, ${t("hub.simple").toLowerCase()}` : ""}
           </span>
         </span>

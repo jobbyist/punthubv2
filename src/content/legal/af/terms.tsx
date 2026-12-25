@@ -24,10 +24,11 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 26 Desember 2026 (weergawes
-            2026-12-26-fantasy-arena-sports, 2026-12-25-fantasy-arena-groups,
-            2026-12-24-punt-ai-140, 2026-12-24-puntr-odds en 2026-12-24-fantasy-arena). Bepalings
-            buite hierdie markdatabekendmaking wag nog op hersiening deur 'n prokureur.
+            <strong>Laas bygewerk:</strong> 28 Desember 2026 (weergawes
+            2026-12-28-fantasy-arena-open, 2026-12-26-fantasy-arena-sports,
+            2026-12-25-delete-league, 2026-12-25-fantasy-arena-groups, 2026-12-24-punt-ai-140,
+            2026-12-24-puntr-odds en 2026-12-24-fantasy-arena). Bepalings buite hierdie
+            markdatabekendmaking wag nog op hersiening deur 'n prokureur.
           </p>
 
           <Separator className="my-6" />
@@ -294,37 +295,43 @@ export function TermsAf() {
               en 1 meer vir 'n korrekte voorspelling teen 2.50 of hoër, en tel slegs voorspellings
               wat voor afskop gemaak is. Jou liga sien jou gebruikersnaam, avatar en ligauitslae, en
               jou voorspellings bly tot afskop daarvan versteek. 'n Kaptein kan die
-              uitnodigingskakel vervang en lede verwyder; jy kan enige tyd verlaat. Ligas is slegs
-              vir egte lede (KI-profiele kan nie aansluit nie), het geen intreegeld of geld nie, en
-              word vir rekeninge op 'n blaaskans gepouseer. Geverifieerde lede kan by die
-              maandelikse weggee hieronder ingeskryf word. Ons kan 'n liga of lid verwyder weens
-              misbruik, nabootsing of meer as een rekening. [attorney review] 'n Poel skuif (vanaf
-              19 Desember 2026): 'n kaptein kan 'n groep wat reeds elders speel, oorbring deur 'n
-              Mini-Liga deur &quot;Bring jou poel&quot; te begin. Puntr teken slegs aan watter soort
-              plek die poel voorheen gebruik het, die grootte wat die kaptein verwag en wanneer dit
-              geskuif het. Dit kopieer nooit lede, punte of enigiets anders van 'n ander platform af
-              nie en vra nooit vir iemand se kontakbesonderhede nie: die kaptein deel die skakel in
-              hul eie groep en elkeen sluit self aan. 'n Geskuifde poel het dieselfde limiete as
-              enige Mini-Liga, en het geen intreegeld of geld nie. As jy van 'n liga-uitnodiging af
-              registreer, word jy by daardie liga gevoeg wanneer registrasie klaar is. [attorney
-              review] Openbare ligas (vanaf 19 Desember 2026): Puntr bied ook openbare ligas aan
-              waarby enige lid van 18 jaar en ouer kan aansluit, soos die PSL-Seisoenliga, wat slegs
-              Betway Premiership-voorspellings van 1 Desember 2026 tot 31 Mei 2027 tel. 'n Openbare
-              liga het tot 2 000 lede, tel nie teen jou Mini-Liga-limiete nie, en sy gerangskikte
-              tabel (gebruikersname, avatars, korrekte voorspellings, akkuraatheid en punte) word
-              aan enigiemand op sy Puntr-bladsy gewys, ook besoekers wat nie aangemeld is nie. Dit
-              het geen intreegeld of geld nie. [attorney review] Eenvoudige telling-ligas (vanaf 8
-              Januarie 2027): &apos;n kaptein kan &quot;Eenvoudige telling&quot; vir &apos;n nuwe
-              liga kies, of &apos;n liga daarna oorskakel voordat sy eerste wedstryd begin, en 1 tot
-              3 kompetisies kies. Lede raai dan die eindtelling (na 90 minute) van elke wedstryd in
-              daardie kompetisies: 3 punte vir die presiese telling, 2 vir die regte uitslag en
-              doelverskil en 1 vir die regte uitslag. &apos;n Raaiskoot kan tot afskop verander of
-              uitgevee word en tel slegs as dit laas voor afskop gestoor is; uitgestelde, gestaakte
-              en gekanselleerde wedstryde tel nie. Tellingraaiskote is net vir jou liga: dit is nie
-              voorspellings nie, is nooit deel van jou openbare rekord, eenhede, akkuraatheid,
-              ranglyste, Tipster Support of tweestryde nie, en verdien nie self PuntPoints nie
-              (weeklikse ligabonusse geld steeds). Jou liga sien jou raaiskote ná afskop. [attorney
-              review]
+              uitnodigingskakel vervang en lede verwyder; jy kan enige tyd verlaat. 'n Kaptein kan
+              ook 'n private liga skrap wat hulle begin het. Dit sluit dan dadelik vir elke lid, die
+              uitnodigingskakel hou op werk en ons laat weet die ander lede in die app. Almal hou
+              hul voorspellings, uitslae en die PuntPoints wat hulle reeds verdien het;
+              liga-PuntPoints wat nog nie betaal is nie, word nie betaal nie, en die liga tel nie
+              meer vir die maandelikse weggee nie. Ons hou 'n geskrapte liga vir 30 dae, sodat ons
+              dit kan herstel as dit 'n fout was, en wis dit dan uit. Lede kan nie openbare ligas
+              skrap nie. Ligas is slegs vir egte lede (KI-profiele kan nie aansluit nie), het geen
+              intreegeld of geld nie, en word vir rekeninge op 'n blaaskans gepouseer. Geverifieerde
+              lede kan by die maandelikse weggee hieronder ingeskryf word. Ons kan 'n liga of lid
+              verwyder weens misbruik, nabootsing of meer as een rekening. [attorney review] 'n Poel
+              skuif (vanaf 19 Desember 2026): 'n kaptein kan 'n groep wat reeds elders speel,
+              oorbring deur 'n Mini-Liga deur &quot;Bring jou poel&quot; te begin. Puntr teken slegs
+              aan watter soort plek die poel voorheen gebruik het, die grootte wat die kaptein
+              verwag en wanneer dit geskuif het. Dit kopieer nooit lede, punte of enigiets anders
+              van 'n ander platform af nie en vra nooit vir iemand se kontakbesonderhede nie: die
+              kaptein deel die skakel in hul eie groep en elkeen sluit self aan. 'n Geskuifde poel
+              het dieselfde limiete as enige Mini-Liga, en het geen intreegeld of geld nie. As jy
+              van 'n liga-uitnodiging af registreer, word jy by daardie liga gevoeg wanneer
+              registrasie klaar is. [attorney review] Openbare ligas (vanaf 19 Desember 2026): Puntr
+              bied ook openbare ligas aan waarby enige lid van 18 jaar en ouer kan aansluit, soos
+              die PSL-Seisoenliga, wat slegs Betway Premiership-voorspellings van 1 Desember 2026
+              tot 31 Mei 2027 tel. 'n Openbare liga het tot 2 000 lede, tel nie teen jou
+              Mini-Liga-limiete nie, en sy gerangskikte tabel (gebruikersname, avatars, korrekte
+              voorspellings, akkuraatheid en punte) word aan enigiemand op sy Puntr-bladsy gewys,
+              ook besoekers wat nie aangemeld is nie. Dit het geen intreegeld of geld nie. [attorney
+              review] Eenvoudige telling-ligas (vanaf 8 Januarie 2027): &apos;n kaptein kan
+              &quot;Eenvoudige telling&quot; vir &apos;n nuwe liga kies, of &apos;n liga daarna
+              oorskakel voordat sy eerste wedstryd begin, en 1 tot 3 kompetisies kies. Lede raai dan
+              die eindtelling (na 90 minute) van elke wedstryd in daardie kompetisies: 3 punte vir
+              die presiese telling, 2 vir die regte uitslag en doelverskil en 1 vir die regte
+              uitslag. &apos;n Raaiskoot kan tot afskop verander of uitgevee word en tel slegs as
+              dit laas voor afskop gestoor is; uitgestelde, gestaakte en gekanselleerde wedstryde
+              tel nie. Tellingraaiskote is net vir jou liga: dit is nie voorspellings nie, is nooit
+              deel van jou openbare rekord, eenhede, akkuraatheid, ranglyste, Tipster Support of
+              tweestryde nie, en verdien nie self PuntPoints nie (weeklikse ligabonusse geld
+              steeds). Jou liga sien jou raaiskote ná afskop. [attorney review]
             </p>
             <p id="giveaway" className={`${P} scroll-mt-24`}>
               Maandelikse Mini-Liga-weggee (vanaf 19 Desember 2026): in elke maand waarin Puntr

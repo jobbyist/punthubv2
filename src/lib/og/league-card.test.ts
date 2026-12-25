@@ -19,12 +19,18 @@ describe("league invite preview card", () => {
     const t = cardText({
       name: "Mates",
       captain: "sipho",
-      members: 1,
+      members: 2,
       expected: null,
       moved: false,
     });
     expect(t.kicker).toBe("YOU'RE INVITED TO A MINI-LEAGUE");
-    expect(t.sub).toBe("Captain @sipho · 1 member so far");
+    expect(t.sub).toBe("Captain @sipho · 2 members so far");
+  });
+
+  it("shows no count until someone other than the captain joins", () => {
+    const base = { name: "Mates", captain: "sipho", members: 1 };
+    expect(cardText({ ...base, expected: null, moved: false }).sub).toBe("Captain @sipho");
+    expect(cardText({ ...base, expected: 20, moved: true }).sub).toBe("Captain @sipho");
   });
 
   it("never implies profit", () => {

@@ -5717,6 +5717,7 @@ export type Database = {
           archived_at: string | null
           competitions: string[] | null
           created_at: string
+          deleted_at: string | null
           ends_at: string | null
           expected_members: number | null
           id: string
@@ -5737,6 +5738,7 @@ export type Database = {
           archived_at?: string | null
           competitions?: string[] | null
           created_at?: string
+          deleted_at?: string | null
           ends_at?: string | null
           expected_members?: number | null
           id?: string
@@ -5756,6 +5758,7 @@ export type Database = {
           archived_at?: string | null
           competitions?: string[] | null
           created_at?: string
+          deleted_at?: string | null
           ends_at?: string | null
           expected_members?: number | null
           id?: string
@@ -14740,6 +14743,7 @@ export type Database = {
           archived_at: string
           captain: string
           created_at: string
+          deleted_at: string
           expected_members: number
           id: string
           invite_code: string
@@ -15576,6 +15580,7 @@ export type Database = {
         Args: { p_feature: string; p_user: string }
         Returns: Json
       }
+      delete_league: { Args: { p_league: string }; Returns: number }
       dm_block: { Args: { p_user: string }; Returns: undefined }
       dm_can_message: { Args: { p_user: string }; Returns: string }
       dm_delete_message: { Args: { p_message: string }; Returns: undefined }
