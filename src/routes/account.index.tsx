@@ -3,7 +3,8 @@ import { DiscoverCta } from "@/components/growth/discover-cta";
 import { FollowedTeams } from "@/components/teams/followed-teams";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { fetchDmEnabled } from "@/lib/direct-messages";
 
 import { AccountPage, RequireMember } from "@/components/account-gate";
 import { UsernameEditor } from "@/components/username-editor";
@@ -136,6 +137,8 @@ function Account() {
             <p className="mt-1 text-sm text-muted-foreground">{t("home.securityBody")}</p>
           </Link>
 
+          <MessagesLink />
+
           <Link to="/account/privacy" className="card-surface mt-4 block p-4 hover:bg-muted/40">
             <p className="font-semibold">{t("home.privacyLink")}</p>
             <p className="mt-1 text-sm text-muted-foreground">{t("home.privacyBody")}</p>
@@ -182,5 +185,21 @@ function NotificationSettingsAnchor({ children }: { children: ReactNode }) {
     <div id="notification-settings" tabIndex={-1} className="scroll-mt-24 focus:outline-none">
       {children}
     </div>
+  );
+}
+
+/** Shown only once direct messages are switched on for the platform. */
+function MessagesLink() {
+  const { t } = useTranslation("account");
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    void fetchDmEnabled().then(setOn);
+  }, []);
+  if (!on) return null;
+  return (
+    <Link to="/messages" className="card-surface mt-4 block p-4 hover:bg-muted/40">
+      <p className="font-semibold">{t("home.messagesLink")}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{t("home.messagesBody")}</p>
+    </Link>
   );
 }

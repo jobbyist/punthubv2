@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { FollowControls } from "@/components/follow-button";
+import { MessageMemberButton } from "@/components/messages/message-member-button";
 import { ProBadge } from "@/components/pro-badge";
 import { ProfileBadges } from "@/components/profile/profile-badges";
 import { Button } from "@/components/ui/button";
@@ -72,6 +73,11 @@ export function ProfileHero(props: ProfileHeroProps) {
         </p>
         <ProfileBadges badges={props.badges ?? []} className="mt-3" />
         <FollowControls profileId={props.profileId} username={props.username} className="mt-4" />
+        {!props.isAi && (
+          <div className="mt-3 flex flex-wrap gap-2">
+            <MessageMemberButton profileId={props.profileId} username={props.username} />
+          </div>
+        )}
       </div>
     </section>
   );

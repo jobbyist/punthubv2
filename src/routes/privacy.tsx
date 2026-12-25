@@ -133,6 +133,12 @@ const PURPOSES: [string, string, string, string][] = [
     "While your account is open. Withdraw a request or unfollow any time; on deletion your follows, requests and invitations are removed. Included in your data export [attorney review]",
   ],
   [
+    "Direct messages (from 25 December 2026, when switched on)",
+    "If you switch direct messages on in Account > Privacy: the messages you send and receive (text only, up to 1000 characters), who they are with, when they were sent, whether you muted or removed a conversation, who you blocked, and any report you make about a message, which keeps a copy of that message. Messages are possible only between Puntr Pro members and members whose Tipster Support is active, or between members of the same Mini-League, and only when both of you switched this on. Messages cannot contain links, phone numbers, email addresses or betting offers. The other member sees your username and avatar. You get an in-app notification only: no email or SMS, and the notification never shows the message. Message text is never sent to any AI service",
+    "Contract (providing the messages you choose to use) and legitimate interest in keeping members safe (reports, limits and filters)",
+    "Messages are deleted 90 days after they were sent. A message you delete is erased at once. When you delete your account the messages you sent, your message settings and your blocks are deleted. A reported message copy is kept until the report is closed and then for up to 12 months. Included in your data export [attorney review]",
+  ],
+  [
     "Tipster Support (from launch)",
     "Whether you have unlocked Tipster Support and your streak at unlock; your prices and pitch; who you support or who supports you, the plan, price and dates; the picks copied to you; PuntPoints held, paid and refunded; supporters-only notes you write. Your supporter count and prices are public; who supports whom is visible only to the two members and to Puntr admins",
     "Contract (providing the Tipster Support feature you choose to use)",
@@ -352,7 +358,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 20 December 2026 (version 2026-12-20-follow-requests-invitations; live
+          <strong>Last updated:</strong> 25 December 2026 (version 2026-12-25-direct-messages; live
           alerts row version 2026-12-13-live-alerts). Draft pending attorney review.
         </p>
 

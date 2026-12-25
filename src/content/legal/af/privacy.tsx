@@ -117,6 +117,12 @@ const PURPOSES: [string, string, string, string][] = [
     "Terwyl jou rekening oop is. Trek 'n versoek enige tyd terug of hou op volg; by skrapping word jou volgers, versoeke en uitnodigings verwyder. Ingesluit in jou data-uitvoer [attorney review]",
   ],
   [
+    "Direkte boodskappe (vanaf 25 Desember 2026, wanneer dit aangeskakel word)",
+    "As jy direkte boodskappe in Rekening > Privaatheid aanskakel: die boodskappe wat jy stuur en ontvang (net teks, tot 1000 karakters), met wie, wanneer dit gestuur is, of jy 'n gesprek stilgemaak of verwyder het, wie jy geblokkeer het, en enige verslag wat jy oor 'n boodskap maak, wat 'n kopie van daardie boodskap hou. Boodskappe is net moontlik tussen Puntr Pro-lede en lede met aktiewe Tipsterondersteuning, of tussen lede van dieselfde Mini-Liga, en net wanneer albei van julle dit aangeskakel het. Boodskappe mag nie skakels, foonnommers, e-posadresse of weddenskapaanbiedinge bevat nie. Die ander lid sien jou gebruikersnaam en avatar. Jy kry net 'n kennisgewing in die toepassing: geen e-pos of SMS nie, en die kennisgewing wys nooit die boodskap nie. Boodskapteks word nooit na enige KI-diens gestuur nie",
+    "Kontrak (om die boodskappe te verskaf wat jy kies om te gebruik) en wettige belang by die veiligheid van lede (verslae, perke en filters)",
+    "Boodskappe word 90 dae nadat dit gestuur is uitgevee. 'n Boodskap wat jy uitvee, word dadelik uitgevee. Wanneer jy jou rekening skrap, word die boodskappe wat jy gestuur het, jou boodskapinstellings en jou blokkades uitgevee. 'n Kopie van 'n gerapporteerde boodskap word gehou totdat die verslag gesluit is en dan tot 12 maande. Ingesluit in jou data-uitvoer [attorney review]",
+  ],
+  [
     "Tipsterondersteuning (vanaf bekendstelling)",
     "Of jy Tipsterondersteuning ontsluit het en jou reeks by ontsluiting; jou pryse en beskrywing; wie jy ondersteun of wie jou ondersteun, die plan, prys en datums; die voorspellings wat na jou gekopieer is; PuntPoints wat gehou, betaal en terugbetaal is; notas slegs vir ondersteuners wat jy skryf. Jou aantal ondersteuners en pryse is openbaar; wie wie ondersteun, is slegs sigbaar vir die twee lede en Puntr-administrateurs",
     "Kontrak (om die Tipsterondersteuning-funksie te verskaf wat jy kies om te gebruik)",
@@ -310,7 +316,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 20 Desember 2026 (weergawe 2026-12-20-follow-requests-invitations).
+          <strong>Laas bygewerk:</strong> 25 Desember 2026 (weergawe 2026-12-25-direct-messages).
           Konsep wat op hersiening deur 'n prokureur wag.
         </p>
 

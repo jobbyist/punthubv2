@@ -4,6 +4,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { AccountPage, RequireMember } from "@/components/account-gate";
+import { DmSettingsPanel } from "@/components/messages/dm-settings-panel";
 import { useSession } from "@/components/session";
 import {
   AlertDialog,
@@ -67,6 +68,7 @@ function AccountPrivacy() {
           <MarketingSection userId={profile.id} />
           <PfieLearningSection userId={profile.id} />
           <ApproveFollowersSection userId={profile.id} />
+          <DmSettingsPanel userId={profile.id} />
           <TrackingSection />
           <RequestSection />
           <DeleteSection />
