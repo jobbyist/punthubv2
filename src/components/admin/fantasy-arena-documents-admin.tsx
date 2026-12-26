@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { StoredFilesList } from "@/components/admin/stored-files-list";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useAsync } from "@/hooks/use-async";
 import { supabase } from "@/integrations/supabase/client";
 import {
   FANTASY_ARENA_DOCUMENT_CATEGORIES,
@@ -12,7 +12,6 @@ import {
 } from "@/lib/internal-documents";
 import {
   adminDeleteFantasyArenaDocument,
-  adminFantasyArenaDocumentsList,
   adminPublishExistingFantasyArenaDocuments,
 } from "@/lib/fantasy-arena-admin.functions";
 
@@ -26,7 +25,6 @@ export function FantasyArenaAdminTab() {
   const [category, setCategory] = useState<string>("feature-guide");
   const [query, setQuery] = useState("");
   const [busy, setBusy] = useState(false);
-  const { data, loading, failed } = useAsync(() => adminFantasyArenaDocumentsList(), [tick]);
 
   async function upload(files: File[]) {
     if (!files.length) return;
@@ -96,8 +94,9 @@ export function FantasyArenaAdminTab() {
     }
   }
 
-  async function copyLink(url: string) {
+  async function copyLink(path: string) {
     try {
+      const url = supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
       await navigator.clipboard.writeText(url);
       toast.success("Public download link copied.");
     } catch {
@@ -123,8 +122,6 @@ export function FantasyArenaAdminTab() {
     }
   }
 
-  const needle = query.trim().toLowerCase();
-  const rows = (data ?? []).filter((file) => file.file.toLowerCase().includes(needle));
   const selectClass = "block h-10 rounded-lg border border-input bg-background px-3 text-sm";
 
   return (
@@ -237,87 +234,37 @@ export function FantasyArenaAdminTab() {
           </div>
         </div>
 
-        {loading ? (
-          <p className="mt-4 text-sm text-muted-foreground">Loading project files…</p>
-        ) : failed || data === null ? (
-          <p role="alert" className="mt-4 text-sm text-destructive">
-            Could not load Fantasy Arena files. Confirm your admin access and try refreshing.
-          </p>
-        ) : !rows.length ? (
-          <div className="mt-5 rounded-xl border border-dashed border-border px-4 py-8 text-center">
-            <p className="font-medium">No Fantasy Arena files uploaded yet.</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Start with the Fantasy Arena 3.0 feature guide and approved design references.
-            </p>
-          </div>
-        ) : (
-          FANTASY_ARENA_DOCUMENT_CATEGORIES.map((item) => {
-            const files = rows.filter((file) => file.category === item.id);
-            if (!files.length) return null;
-            return (
-              <div key={item.id} className="mt-6">
-                <div className="flex items-baseline justify-between gap-3">
-                  <h4 className="font-semibold">{item.label}</h4>
-                  <span className="text-xs text-muted-foreground">{files.length} files</span>
-                </div>
-                <ul className="mt-2 divide-y divide-border">
-                  {files.map((file) => (
-                    <li
-                      key={file.path + file.visibility}
-                      className="flex flex-wrap items-center justify-between gap-3 py-3"
-                    >
-                      <div className="min-w-0">
-                        <p className="break-all text-sm font-medium">{file.file}</p>
-                        <p className="mt-0.5 text-xs text-muted-foreground">
-                          {file.visibility === "public" ? "Public" : "Private · not yet published"}
-                          {file.createdAt
-                            ? ` · ${new Date(file.createdAt).toLocaleString("en-ZA", {
-                                timeZone: "Africa/Johannesburg",
-                              })}`
-                            : ""}
-                          {file.size ? ` · ${Math.max(1, Math.round(file.size / 1024))} KB` : ""}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        {file.url && (
-                          <>
-                            <a
-                              href={file.url}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="text-sm font-semibold text-primary underline underline-offset-4"
-                            >
-                              Download
-                            </a>
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() => void copyLink(file.url!)}
-                            >
-                              Copy link
-                            </Button>
-                          </>
-                        )}
-                        <Button
-                          size="sm"
-                          variant="destructive"
-                          onClick={() =>
-                            void remove(
-                              file.visibility === "public" ? BUCKET : "puntr-internal-documents",
-                              file.path,
-                            )
-                          }
-                        >
-                          Delete
-                        </Button>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })
-        )}
+        <StoredFilesList
+          library="arena"
+          folders={FANTASY_ARENA_DOCUMENT_CATEGORIES}
+          query={query}
+          tick={tick}
+          detail={(file) => (file.bucket === BUCKET ? "Public" : "Private, not yet published")}
+          empty={
+            <div className="mt-5 rounded-xl border border-dashed border-border px-4 py-8 text-center">
+              <p className="font-medium">No Fantasy Arena files found.</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Clear the search, or start with the feature guide and approved design references.
+              </p>
+            </div>
+          }
+          actions={(file) => (
+            <>
+              {file.bucket === BUCKET && (
+                <Button size="sm" variant="outline" onClick={() => void copyLink(file.path)}>
+                  Copy link
+                </Button>
+              )}
+              <Button
+                size="sm"
+                variant="destructive"
+                onClick={() => void remove(file.bucket, file.path)}
+              >
+                Delete
+              </Button>
+            </>
+          )}
+        />
       </section>
     </div>
   );

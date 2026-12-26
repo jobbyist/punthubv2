@@ -116,7 +116,9 @@ export function FixtureTickerBar() {
       }
     };
     void load();
-    const refresh = window.setInterval(() => void load(), 60_000);
+    const refresh = window.setInterval(() => {
+      if (document.visibilityState === "visible") void load();
+    }, 60_000);
     const clock = window.setInterval(() => setMinuteTick((value) => value + 1), 60_000);
     return () => {
       active = false;

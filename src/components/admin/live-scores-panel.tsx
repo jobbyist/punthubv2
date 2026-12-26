@@ -57,7 +57,9 @@ export function LiveScoresPanel() {
 
   useEffect(() => {
     void load();
-    const id = setInterval(() => void load(), 30_000);
+    const id = setInterval(() => {
+      if (document.visibilityState === "visible") void load();
+    }, 30_000);
     return () => {
       clearInterval(id);
     };
