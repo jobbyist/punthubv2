@@ -453,6 +453,12 @@ type AdStat = {
 const CREATIVE_FORMATS = ["banner", "card", "text_link", "overlay"] as const;
 /** Slots placed in the app (src/components/ads). Empty placements = every slot of that format. */
 export const AD_PLACEMENTS = [
+  "homepage-top",
+  "matchday-list",
+  "fixtures-list",
+  "live-scores-list",
+  "results-list",
+  "side-column",
   "newsroom-top",
   "newsroom-feed",
   "newsroom-article",
