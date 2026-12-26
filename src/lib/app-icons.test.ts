@@ -8,7 +8,9 @@ function openPng(path: string): { width: number; height: number } {
   expect(file.subarray(1, 4).toString("latin1")).toBe("PNG");
   const width = file.readUInt32BE(16);
   const height = file.readUInt32BE(20);
-  const channels = { 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 }[file[25]!]!;
+  const CHANNELS: Record<number, number> = { 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 };
+  const channels = CHANNELS[file[25]!];
+  if (!channels) throw new Error(`${path}: ${file[25]} is not a PNG colour type`);
   const pixels: Buffer[] = [];
   let last = "";
   for (let at = 8; at < file.length;) {
