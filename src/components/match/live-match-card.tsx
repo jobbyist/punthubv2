@@ -7,6 +7,7 @@ import { LiveScoreLabel, useLiveDisplay, useStateText } from "@/components/live-
 import { AnalyticsDrawer, type DrawerFixture } from "@/components/match/analytics-drawer";
 import { CompetitionBadge } from "@/components/match/competition-badge";
 import { KickoffPill } from "@/components/match/kickoff-pill";
+import { BookmakerPanel } from "@/components/odds/bookmaker-panel";
 import { OddsSourceTag } from "@/components/odds/odds-source";
 import { useSession } from "@/components/session";
 import { TeamLogo } from "@/components/team-logo";
@@ -62,6 +63,7 @@ export function LiveMatchCard({
   forms,
   rows,
   locked = false,
+  bookmakers = true,
   children,
 }: {
   fixture: CardFixture;
@@ -69,6 +71,8 @@ export function LiveMatchCard({
   rows: FinishedRow[];
   sportLabel?: string;
   locked?: boolean;
+  /** The labelled bookmaker ad under an upcoming football match. Off on a member's very first welcome. */
+  bookmakers?: boolean;
   children?: ReactNode;
 }) {
   const { t } = useTranslation("matchcard");
@@ -253,6 +257,15 @@ export function LiveMatchCard({
               </>
             )}
           </footer>
+        )}
+        {bookmakers && pickable && (
+          <BookmakerPanel
+            fixtureId={fixture.id}
+            home={fixture.home}
+            away={fixture.away}
+            labels={Boolean(pick)}
+            className="mt-3"
+          />
         )}
       </article>
       {!locked && (

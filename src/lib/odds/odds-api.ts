@@ -8,9 +8,13 @@
  *  - the bookmaker's domain is approved in bookmaker_odds_permissions (verified licence, written data rights and
  *    every use), the same register the website job uses. A bookmaker the register has not approved is never asked for.
  *
- * Free plan: 500 credits a month. One call costs markets x regions (here 2: h2h and totals for up to 10 bookmakers).
- * Each competition is fetched at most once every 20 hours, at most MAX_COMPETITIONS per run, and the run stops
- * when the account's remaining credits fall below CREDIT_RESERVE.
+ * Free plan: 500 credits a month. One call costs markets x regions (here 1: the match result for up to 10
+ * bookmakers). Three stops keep Puntr inside it (owner, 26 Dec 2026: "ensure that we don't exceed the free tier"):
+ *  1. before a run, the provider says how many credits are left (a free call); no answer means no run;
+ *  2. every read claims its credit in the database first, at most 14 a day (odds_api_claim), 434 in 31 days;
+ *  3. nothing is read once CREDIT_RESERVE credits or fewer are left.
+ * The job runs three times a day and reads the leagues whose next match is closest, so a price on a match card is
+ * never older than six hours (bookmaker_prices() hides it after that).
  */
 import { resolveTeam } from "@/lib/pfie/teams";
 
@@ -57,11 +61,15 @@ export function websiteOddsDomains(approved: readonly string[]): string[] {
 export const ODDS_API_SOURCE_URL = "https://the-odds-api.com";
 const BASE = "https://api.the-odds-api.com/v4";
 const HOUR = 3_600_000;
-const REFRESH_EVERY_HOURS = 20;
-const HORIZON_HOURS = 72;
+const REFRESH_EVERY_HOURS = 4;
+/** A league is read only when one of its matches starts within this time. One call returns all its matches. */
+const LEAGUE_DUE_HOURS = 36;
+/** Prices are kept for every match of that league up to this far ahead. */
+const HORIZON_HOURS = 7 * 24;
 const MIN_LEAD_MINUTES = 30;
-const MAX_COMPETITIONS = 6;
-export const CREDIT_RESERVE = 40;
+const MAX_COMPETITIONS = 5;
+export const CREDIT_RESERVE = 50;
+export const CREDITS_PER_READ = 1;
 /** A kick-off may differ from Puntr's fixture time by this much (late schedule changes, rounding). */
 const KICKOFF_TOLERANCE_MS = 3 * HOUR;
 const MARGIN: Readonly<Record<OddsMarket, [number, number]>> = {
@@ -105,6 +113,10 @@ export interface OddsApiFixture {
 
 export interface OddsApiDeps {
   fetchOdds: OddsApiFetch;
+  /** Credits left on the account, from a call that costs nothing. Null when the provider doesn't say. */
+  creditsLeft(): Promise<number | null>;
+  /** Claims a read against the daily limit before it is made. False means the limit is reached. */
+  claim(scope: string, credits: number): Promise<boolean>;
   upcoming(fromIso: string, toIso: string): Promise<OddsApiFixture[]>;
   statuses(): Promise<OddsStatus[]>;
   authorizedDomains(): Promise<string[]>;
@@ -204,6 +216,8 @@ export function pricesFromEvent(
 
 export interface OddsApiReport {
   disabled?: string;
+  /** Why the run ended before every league was read. */
+  stopped?: "credits_unknown" | "credit_reserve" | "daily_limit";
   competitions: { competition: string; ok: boolean; stored: number; error?: string }[];
   remaining: number | null;
 }
@@ -230,7 +244,9 @@ export async function runOddsApiSync(deps: OddsApiDeps): Promise<OddsApiReport> 
   for (const f of upcoming)
     byCompetition.set(f.competition, [...(byCompetition.get(f.competition) ?? []), f]);
   const statuses = new Map((await deps.statuses()).map((s) => [s.scope, s]));
+  const soon = start.getTime() + LEAGUE_DUE_HOURS * HOUR;
   const due = [...byCompetition.keys()]
+    .filter((c) => Date.parse(byCompetition.get(c)![0]!.kickoffAt) <= soon)
     .filter((c) => oddsApiDue(statuses.get(oddsApiScope(c)), start))
     .sort((a, b) =>
       byCompetition.get(a)![0]!.kickoffAt.localeCompare(byCompetition.get(b)![0]!.kickoffAt),
@@ -238,13 +254,18 @@ export async function runOddsApiSync(deps: OddsApiDeps): Promise<OddsApiReport> 
     .slice(0, MAX_COMPETITIONS);
 
   const report: OddsApiReport = { competitions: [], remaining: null };
+  if (due.length === 0) return report;
+  report.remaining = await deps.creditsLeft();
   for (const competition of due) {
-    // After the first call, stop when the remaining credits are low or unknown (no x-requests-remaining header).
-    if (
-      report.competitions.length > 0 &&
-      (report.remaining === null || report.remaining < CREDIT_RESERVE)
-    )
+    // An unknown number of credits counts as none left: no answer, no read.
+    if (report.remaining === null || report.remaining <= CREDIT_RESERVE) {
+      report.stopped = report.remaining === null ? "credits_unknown" : "credit_reserve";
       break;
+    }
+    if (!(await deps.claim(oddsApiScope(competition), CREDITS_PER_READ))) {
+      report.stopped = "daily_limit";
+      break;
+    }
     const scope = oddsApiScope(competition);
     const fixtures = byCompetition.get(competition)!;
     try {
@@ -272,25 +293,41 @@ export async function runOddsApiSync(deps: OddsApiDeps): Promise<OddsApiReport> 
   return report;
 }
 
+/** Reads the credit count from the list of sports, which The Odds API does not charge for. */
+export function createCreditsLeft(apiKey: string, fetchImpl: typeof fetch = fetch) {
+  return async (): Promise<number | null> => {
+    const res = await fetchImpl(new URL(`${BASE}/sports`), {
+      headers: { accept: "application/json", "x-api-key": apiKey },
+    });
+    await res.body?.cancel();
+    if (!res.ok) throw new Error(`the-odds-api ${res.status}`);
+    return creditsFrom(res);
+  };
+}
+
+function creditsFrom(res: Response): number | null {
+  const header = res.headers.get("x-requests-remaining");
+  const n = header === null || header.trim() === "" ? NaN : Number(header);
+  return Number.isFinite(n) ? n : null;
+}
+
 /** Live client. The key is read from the environment by the caller and never logged or stored. */
 export function createOddsApiFetch(apiKey: string, fetchImpl: typeof fetch = fetch): OddsApiFetch {
   return async (sportKey, bookmakers) => {
     const url = new URL(`${BASE}/sports/${encodeURIComponent(sportKey)}/odds`);
     url.searchParams.set("bookmakers", bookmakers.join(","));
-    url.searchParams.set("markets", "h2h,totals");
+    url.searchParams.set("markets", "h2h");
     url.searchParams.set("oddsFormat", "decimal");
     url.searchParams.set("dateFormat", "iso");
     // The key goes in the x-api-key header (supported by The Odds API v4), never in the URL.
     const res = await fetchImpl(url, {
       headers: { accept: "application/json", "x-api-key": apiKey },
     });
-    const remainingHeader = res.headers.get("x-requests-remaining");
-    const remaining = remainingHeader === null ? null : Number(remainingHeader);
     if (!res.ok) throw new Error(`the-odds-api ${res.status}`);
     const events = (await res.json()) as OddsApiEvent[];
     return {
       events: Array.isArray(events) ? events : [],
-      remaining: Number.isFinite(remaining) ? remaining : null,
+      remaining: creditsFrom(res),
     };
   };
 }

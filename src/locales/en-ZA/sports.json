@@ -257,7 +257,7 @@
         },
         {
           "q": "Does Puntr show live scores or odds comparison?",
-          "a": "Live scores, yes: matches in play show a score from outside feeds, labelled live and unofficial, and they may be delayed or corrected. Picks lock at kick-off and are graded only once the final score is checked. Puntr does not compare bookmaker odds."
+          "a": "Live scores, yes: matches in play show a score from outside feeds, labelled live and unofficial, and they may be delayed or corrected. Picks lock at kick-off and are graded only once the final score is checked. Puntr does not compare bookmakers. A part of a match card marked as an ad can show a partner bookmaker's own prices, and your pick always uses Puntr's odds."
         },
         {
           "q": "Can I try Puntr without risking anything?",
