@@ -131,7 +131,7 @@ function weighted<T extends { weight: number }>(items: T[], roll: number): T | u
 }
 
 /**
- * The spots added on 29 December 2026. They show only wording or artwork the bookmaker approved (Admin > Affiliates >
+ * The spots added on 26 December 2026. They show only wording or artwork the bookmaker approved (Admin > Affiliates >
  * creatives), never Puntr's default unit.
  */
 export const APPROVED_ONLY_SPOTS: ReadonlySet<string> = new Set([

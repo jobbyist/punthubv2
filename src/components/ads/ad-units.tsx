@@ -243,25 +243,41 @@ export function AdSlot({
       <aside
         ref={ref}
         aria-label={t("ads.aria", { name: unit.partnerName })}
-        className={`overflow-hidden rounded-[1.375rem] bg-card sm:grid sm:grid-cols-[15rem_minmax(0,1fr)] ${className}`}
+        className={`overflow-hidden rounded-[1.375rem] bg-card ${className}`}
       >
-        <Brand unit={unit} className="h-36 sm:h-full sm:min-h-44" />
-        <div className="p-5 sm:p-6">
-          {unit.imageUrl && (
-            <div className="mb-2">
-              <AdChip />
+        {/* The bookmaker's own banner, whole and unaltered. Too small to read on a phone, so that gets the logo and words. */}
+        {unit.imageUrl && (
+          <div className="hidden p-5 md:block">
+            <div className="mx-auto w-fit max-w-full">
+              <div className="mb-3">
+                <AdChip />
+              </div>
+              <a {...linkProps} className="block">
+                <img
+                  src={unit.imageUrl}
+                  alt={`${unit.partnerName}: ${unit.headline}. ${cta}`}
+                  loading="lazy"
+                  className="max-h-64 w-auto max-w-full"
+                />
+              </a>
+              <SmallPrint unit={unit} />
             </div>
-          )}
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
-            <div className="min-w-0">
-              <p className="font-display text-xl font-extrabold leading-tight text-balance sm:text-2xl">
-                {unit.headline}
-              </p>
-              <p className="mt-2 text-sm text-muted-foreground sm:text-[15px]">{body}</p>
-            </div>
-            <div className="grid shrink-0">{button}</div>
           </div>
-          <SmallPrint unit={unit} />
+        )}
+        <div className={unit.imageUrl ? "md:hidden" : "sm:grid sm:grid-cols-[15rem_minmax(0,1fr)]"}>
+          <Brand unit={{ ...unit, imageUrl: null }} className="h-36 sm:h-full sm:min-h-44" />
+          <div className="p-5 sm:p-6">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+              <div className="min-w-0">
+                <p className="font-display text-xl font-extrabold leading-tight text-balance sm:text-2xl">
+                  {unit.headline}
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground sm:text-[15px]">{body}</p>
+              </div>
+              <div className="grid shrink-0">{button}</div>
+            </div>
+            <SmallPrint unit={unit} />
+          </div>
         </div>
       </aside>,
     );
