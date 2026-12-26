@@ -1486,5 +1486,6 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] To undo: point the six jobs back at `public.invoke_cron(<path>[, <timeout>])`; the paths are in the migration.
 - [x] Release: migration applied and jobs checked on 26 December.
 - [x] `20261226213000_market_price_retention.sql`: raw Polymarket readings are kept for seven days (the newest of each outcome always stays), cleared nightly from 30 December; one duplicate index dropped. Test: `supabase/tests/market_price_retention.sql`.
+- [x] `20261226214500_market_price_repeats.sql`: from 30 December a Polymarket reading with the same prices as the last one updates that row instead of adding one. Test: `supabase/tests/market_price_repeats.sql`.
 - [x] Member pages: the sign-in service repeating itself no longer reloads the whole page (`src/lib/session-repeats.ts`), and parts of a page asking the same thing at the same moment share one request (`src/lib/shared-read.ts`). Nothing personal is kept or shared between members.
 - [x] The fixture ticker asks for matches only where it shows (phones and tablets), and the notifications, prices and homepage match timers wait while the tab is hidden.
