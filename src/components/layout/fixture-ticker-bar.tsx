@@ -92,8 +92,21 @@ export function FixtureTickerBar() {
   const [fixtures, setFixtures] = useState<UpcomingFixture[]>(FALLBACK);
   const [isFallback, setIsFallback] = useState(true);
   const [, setMinuteTick] = useState(0);
+  // Only phones and tablets show the ticker (lg:hidden below), so a computer never asks for its fixtures.
+  const [small, setSmall] = useState(false);
+  const elsewhere = path === "/join" || path.startsWith("/admin");
+  const shown = small && !elsewhere;
 
   useEffect(() => {
+    const query = window.matchMedia("(max-width: 1023.98px)");
+    const update = () => setSmall(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (!shown) return;
     let active = true;
     const load = async () => {
       try {
@@ -125,10 +138,10 @@ export function FixtureTickerBar() {
       window.clearInterval(refresh);
       window.clearInterval(clock);
     };
-  }, []);
+  }, [shown]);
 
   const items = useMemo(() => [...fixtures, ...fixtures], [fixtures]);
-  if (path === "/join" || path.startsWith("/admin")) return null;
+  if (elsewhere) return null;
 
   return (
     <div className="relative z-30 block h-12 overflow-hidden bg-surface pt-1 lg:hidden sm:h-[52px]">

@@ -1483,3 +1483,5 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] Matches more than a day old with open picks are looked up every 35 minutes, not nonstop (`olderOpenPicksDue`). A run started by hand still looks at them at once.
 - [x] To undo: point the six jobs back at `public.invoke_cron(<path>[, <timeout>])`; the paths are in the migration.
 - [ ] Release: apply the migration, check the jobs, then merge.
+- [x] Member pages: the sign-in service repeating itself no longer reloads the whole page (`src/lib/session-repeats.ts`), and parts of a page asking the same thing at the same moment share one request (`src/lib/shared-read.ts`). Nothing personal is kept or shared between members.
+- [x] The fixture ticker asks for matches only where it shows (phones and tablets), and the notifications, prices and homepage match timers wait while the tab is hidden.

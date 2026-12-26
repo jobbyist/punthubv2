@@ -1,6 +1,7 @@
 import { triggerSuccessFeedback } from "@/lib/interaction-feedback";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
+import { sharedRead } from "@/lib/shared-read";
 import {
   countWeekAwards,
   currentStreak,
@@ -10,11 +11,13 @@ import {
 
 export type Redemption = Tables<"redemptions"> & { reward: { title: string; kind: string } | null };
 
-export async function fetchRewardsStatus(): Promise<{ points: boolean; rewards: boolean }> {
-  const { data } = await supabase.rpc("rewards_status");
-  const row = data?.[0];
-  return { points: !!row?.points_enabled, rewards: !!row?.rewards_enabled };
-}
+/** Site-wide switches, the same for everyone. Parts of a page asking at the same moment share one request. */
+export const fetchRewardsStatus = (): Promise<{ points: boolean; rewards: boolean }> =>
+  sharedRead("rewards-status", async () => {
+    const { data } = await supabase.rpc("rewards_status");
+    const row = data?.[0];
+    return { points: !!row?.points_enabled, rewards: !!row?.rewards_enabled };
+  });
 
 export async function fetchBalance(): Promise<number> {
   const { data, error } = await supabase.rpc("my_puntpoints");
