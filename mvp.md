@@ -52,6 +52,10 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 26 December 2026: Fantasy Arena moves into the Community tab (Platform Updates "Fantasy Arena under Community")
+
+- [x] Owner: "I want the Fantasy Arena tab on the floating bottom navigation bar to go under the Community tab. It looks uneven on one side." The bottom bar is five equal tabs again: Home, Matchday, Pick, Community, Me. Community opens with Fantasy Arena across the top of its sheet, and stays lit on Arena pages. The menu and the desktop top row keep their Arena links.
+
 ### 26 December 2026: App icons repaired
 
 - [x] Owner: "Fix the app icon files". Since 15 December the five icons for the installed app (home screen, install prompt, alerts) were one cut-off file that no phone could open. They are back to Puntr's green icon at their real sizes, and `favicon.ico` no longer shows the old PuntHub logo. `src/lib/app-icons.test.ts` now opens every icon in the manifest.
