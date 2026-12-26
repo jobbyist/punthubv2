@@ -64,7 +64,7 @@ function BeatTheMarketPage() {
   const calls = mine?.latest ?? [];
 
   return (
-    <AppShell>
+    <AppShell showAffiliateBanner={false}>
       <FeatureHero
         logo={<BeatTheMarketLogo onInk className="text-2xl sm:text-[26px]" />}
         title={t("beat.hero.title")}

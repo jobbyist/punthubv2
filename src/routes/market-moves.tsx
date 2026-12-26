@@ -63,7 +63,7 @@ function MarketMovesPage() {
   const top = data && now ? listMoves(data, "open", now)[0] : undefined;
 
   return (
-    <AppShell>
+    <AppShell showAffiliateBanner={false}>
       <FeatureHero
         logo={<MarketMovesLogo onInk className="text-2xl sm:text-[26px]" />}
         title={t("moves.hero.title")}

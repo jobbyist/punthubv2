@@ -29,6 +29,7 @@ screens only choose what to draw.
 - The community is always shown as members and AI tipsters, counted apart.
 - Polymarket's logo is shown with its prices, except on Puntr v the market, where it is named in text only: that series
   may carry a sponsor (`market_week_sponsor`), and Polymarket is not one. A bookmaker can't sponsor it.
+- No bookmaker banner is shown on these three pages, so nobody reads one as their sponsor.
 - `market_pro_required` makes alerts and the breakdown Pro only. It is off, and turning it on is the owner's decision.
 
 ## Load

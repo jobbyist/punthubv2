@@ -87,7 +87,8 @@
     "foot": "Pryse word elke 15 minute nagegaan. Betway Premiership-wedstryde het nie pryse daar nie, so hulle wys nie hier nie.",
     "alerts": {
       "title": "Kennisgewings oor skuiwe",
-      "lead": "Laat weet my wanneer 'n wedstryd voor afskop skuif",
+      "lead": "Laat weet my wanneer 'n wedstryd voor afskop skuif.",
+      "switch": "Waarskuwings aan",
       "size": "Hoe groot 'n skuif",
       "points": "{{count}} punte",
       "scope": "Watter wedstryde",

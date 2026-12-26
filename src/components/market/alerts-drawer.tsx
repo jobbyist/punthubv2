@@ -153,7 +153,7 @@ export function MoveAlertsDrawer({
           ) : (
             <>
               <label className="flex min-h-11 items-center justify-between gap-4 text-[15px] font-semibold">
-                {t("moves.alerts.title")}
+                {t("moves.alerts.switch")}
                 <Switch
                   checked={choices.enabled}
                   onCheckedChange={(enabled) => set({ enabled })}
