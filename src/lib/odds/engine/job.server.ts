@@ -218,7 +218,8 @@ export async function priceFixtures(now = Date.now()): Promise<PricingReport> {
   };
   if (!fixtures.length) {
     // Matches that have just kicked off still need their picks compared with the closing price.
-    await db.rpc("market_tick", { p_rows: [] });
+    const { error } = await db.rpc("market_tick", { p_rows: [] });
+    if (error) console.error("odds: market follow-up failed", error.message);
     return report;
   }
   const ids = fixtures.map((f) => String(f["id"]));

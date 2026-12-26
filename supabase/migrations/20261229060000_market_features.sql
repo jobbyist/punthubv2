@@ -440,8 +440,10 @@ begin
   if p_start is null or extract(isodow from p_start) <> 2 or p_start + 7 > (now() at time zone 'Africa/Johannesburg')::date then
     raise exception 'invalid_week' using errcode = '22023';
   end if;
+  -- Kept to its dates on every weekly run, also when the week was stored before. Alerts go after 23 days, so that none
+  -- is ever kept past the 30 days that the Privacy page gives.
   delete from public.market_price_points p using public.fixtures f where f.id = p.fixture_id and f.kickoff_at < now() - interval '60 days';
-  delete from public.market_alerts_sent where sent_at < now() - interval '30 days';
+  delete from public.market_alerts_sent where sent_at < now() - interval '23 days';
   select data into v from public.market_weeks where week_start = p_start;
   if v is not null then return v; end if;
   v := private.market_week(p_start);
