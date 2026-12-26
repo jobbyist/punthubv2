@@ -1462,4 +1462,4 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] "Bookmakers" part on upcoming football match cards: 1xBet's match-result prices and the read time, or a link; labelled "Ad", 18+, terms, helpline and the Curaçao note. Not for Pro members, members on a break or before 18+ is confirmed.
 - [x] Free plan stops: credits checked first, 14 a day, nothing at 50 left. Three reads a day.
 - [ ] 10bet: tracking link, approved adverts, and its written consent before any price of its is read.
-- [ ] Tuesday 29 December: the wider bookmaker ads, with the homepage, roadmap and How it works updates.
+- [ ] Tuesday 29 December: the wider bookmaker ads (Platform Updates "Bookmaker ads: more places, and a new pop-up"), with the homepage, roadmap and How it works updates.

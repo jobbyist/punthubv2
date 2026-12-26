@@ -61,6 +61,10 @@
     "arenaCards": {
       "title": "Rare cards",
       "body": "Use points from Fantasy Arena rounds to unlock rare 3D cards. A card gives that player 5% more points in your daily rounds."
+    },
+    "bookmakerPrices": {
+      "title": "Bookmaker prices on match cards",
+      "body": "See a partner bookmaker's prices under an upcoming match, marked as an ad. Your pick always uses Puntr's odds. 18+."
     }
   },
   "coming": {

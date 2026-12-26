@@ -9,7 +9,9 @@ import {
   bookmakerAdsAllowedOn,
   overlayDue,
   parseOverlayState,
+  partnerHeldFrom,
   pickAdUnit,
+  pickOverlayUnit,
   slotRoll,
   withAdBreaks,
   type AdCreative,
@@ -58,7 +60,7 @@ describe("pickAdUnit", () => {
       { partners: [hwb, xbet], creatives: [creative({})] },
       "newsroom",
       "card",
-      0.5,
+      0.2,
     );
     expect(unit?.creativeId).toBe("c1");
     expect(unit?.href).toBe("https://aff.example/hwb-promo");
@@ -80,17 +82,68 @@ describe("pickAdUnit", () => {
   });
 });
 
+describe("fair turns", () => {
+  const overlays = [
+    creative({ id: "o1", format: "overlay" }),
+    creative({ id: "o2", format: "overlay", partner_id: "p2", partner_name: "1xBet" }),
+  ];
+
+  it("gives each partner the same share, however many creatives one has", () => {
+    const inv = { partners: [hwb, xbet], creatives: [creative({}), creative({ id: "c9" })] };
+    const got = [0, 0.25, 0.5, 0.75].map((r) => pickAdUnit(inv, "newsroom", "card", r)?.partnerId);
+    expect(got).toEqual(["p1", "p1", "p2", "p2"]);
+  });
+
+  it("moves to the next bookmaker with each full-screen ad in a visit", () => {
+    const inv = { partners: [hwb, xbet], creatives: overlays };
+    const visit = (start: number) =>
+      [0, 1, 2].map((shown) => pickOverlayUnit(inv, start, shown)?.partnerId);
+    expect(visit(0)).toEqual(["p1", "p2", "p1"]);
+    expect(visit(0.9)).toEqual(["p2", "p1", "p2"]);
+  });
+
+  it("never shows a full-screen ad without wording the bookmaker approved", () => {
+    expect(pickOverlayUnit({ partners: [hwb], creatives: [creative({})] }, 0, 0)).toBeNull();
+    const inv = { partners: [hwb, xbet], creatives: [overlays[1]!] };
+    expect([0, 1].map((n) => pickOverlayUnit(inv, 0, n)?.partnerId)).toEqual(["p2", "p2"]);
+  });
+});
+
+describe("the spots added on 29 December 2026", () => {
+  it("need approved wording", () => {
+    const inv = { partners: [hwb], creatives: [] as AdCreative[] };
+    expect(pickAdUnit(inv, "matchday-list", "banner", 0)).toBeNull();
+    expect(pickAdUnit(inv, "newsroom", "banner", 0)).not.toBeNull();
+    const ok = { partners: [hwb], creatives: [creative({ format: "banner" })] };
+    expect(pickAdUnit(ok, "matchday-list", "banner", 0)?.creativeId).toBe("c1");
+  });
+
+  it("leave 1xBet out for now, and keep it on match cards", () => {
+    const inv = {
+      partners: [xbet],
+      creatives: [creative({ partner_id: "p2", format: "banner" })],
+    };
+    expect(pickAdUnit(inv, "homepage-top", "banner", 0)).toBeNull();
+    expect(partnerHeldFrom("1xbet", "match-page")).toBe(true);
+    expect(partnerHeldFrom("1xbet", "match-card")).toBe(false);
+    expect(partnerHeldFrom("hollywoodbets", "homepage-top")).toBe(false);
+  });
+});
+
 describe("interstitial frequency cap", () => {
   it("waits for the third page view, then at least four more views", () => {
     const first = (views: number) => overlayDue({ ...EMPTY_OVERLAY_STATE, views }, 0);
     expect([1, 2, 3, 4].map(first)).toEqual([false, false, true, true]);
     const after = (views: number) =>
-      overlayDue({ views, shown: 1, lastShownAt: 1, lastShownView: 3 }, 1 + OVERLAY_MIN_GAP_MS);
+      overlayDue(
+        { views, shown: 1, lastShownAt: 1, lastShownView: 3, start: 0 },
+        1 + OVERLAY_MIN_GAP_MS,
+      );
     expect([4, 6, 7, 9].map(after)).toEqual([false, false, true, true]);
   });
   it("respects the minimum gap and the per-session maximum", () => {
     const now = 10_000_000;
-    const base = { views: 7, shown: 1, lastShownView: 3 };
+    const base = { views: 7, shown: 1, lastShownView: 3, start: 0 };
     expect(overlayDue({ ...base, lastShownAt: now - 1000 }, now)).toBe(false);
     expect(overlayDue({ ...base, lastShownAt: now - OVERLAY_MIN_GAP_MS }, now)).toBe(true);
     expect(overlayDue({ ...base, shown: OVERLAY_MAX_PER_SESSION, lastShownAt: 0 }, now)).toBe(
@@ -132,6 +185,7 @@ describe("interstitial frequency cap", () => {
       shown: 2,
       lastShownAt: 0,
       lastShownView: 0,
+      start: 0,
     });
   });
 });

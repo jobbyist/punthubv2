@@ -21,6 +21,7 @@ import {
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
+import { AdSlot } from "@/components/ads/ad-units";
 import { AffiliateBanner } from "@/components/affiliate";
 import { bannerPlacement, bookmakerAdsAllowedOn } from "@/lib/ads";
 import { InteractionFeedback } from "@/components/interaction-feedback";
@@ -233,6 +234,7 @@ export function RightRail() {
           <Link to="/results">{tc("action.viewResults")}</Link>
         </Button>
       </div>
+      <AdSlot placement="side-column" format="card" fill={false} />
     </aside>
   );
 }

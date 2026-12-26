@@ -1,10 +1,11 @@
-import { ExternalLink, ShieldCheck } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
 import { PartnerLogo } from "@/components/partner-logo";
 import { RgNotice } from "@/components/rg-notice";
-import { AdFreeLink, SponsoredLabel } from "@/components/ads/ad-units";
+import { AdChip } from "@/components/ads/ad-chip";
+import { AdFreeLink } from "@/components/ads/ad-units";
 import { recordAdEvent, useAds } from "@/components/ads/ads-provider";
 import { OffshoreNote } from "@/components/ads/offshore-note";
 import { useVisibleOnce } from "@/hooks/use-visible-once";
@@ -33,31 +34,22 @@ export function AffiliateBanner({ label = "homepage" }: { label?: string }) {
   const confirmAge = ads.confirmAge;
 
   return (
-    <section
-      aria-label="Puntr bookmaker partners"
-      className="card-surface border-primary/25 p-5 sm:p-6"
-    >
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex items-start gap-3">
-          <ShieldCheck className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-          <div>
-            <p className="text-xs font-extrabold text-primary">{t("placement.eyebrow")}</p>
-            <h2 className="mt-1 text-lg font-bold">{t("placement.title")}</h2>
-            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-muted-foreground">
-              {t("placement.description")}
-            </p>
-          </div>
-        </div>
-        <SponsoredLabel />
+    <section aria-label={t("placement.title")} className="rounded-[1.375rem] bg-card p-5 sm:p-6">
+      <div className="flex items-center gap-2.5">
+        <AdChip />
+        <h2 className="text-lg font-bold">{t("placement.title")}</h2>
       </div>
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+        {t("placement.description")}
+      </p>
 
       {!ageConfirmed ? (
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-muted/60 p-3">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-surface p-4">
           <p className="text-sm font-medium">{t("placement.agePrompt")}</p>
           <button
             type="button"
             onClick={confirmAge}
-            className="rounded-md bg-primary px-4 py-2 text-xs font-bold text-primary-foreground transition hover:opacity-90"
+            className="min-h-11 rounded-2xl bg-primary px-5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
           >
             {t("placement.confirm")}
           </button>
@@ -80,36 +72,30 @@ export function AffiliateBanner({ label = "homepage" }: { label?: string }) {
                     placement: label,
                   });
                 }}
-                className="group flex min-w-0 items-center justify-between gap-3 rounded-xl border border-border bg-background p-3 transition hover:border-primary/50 hover:bg-primary-soft/30"
+                className="group flex min-w-0 items-center gap-4 rounded-2xl border border-border p-3 transition-colors hover:border-primary/50"
               >
-                <span className="flex min-w-0 items-center gap-3">
+                {/* The partner's logo as supplied, on white: never recoloured. */}
+                <span className="grid h-16 w-28 shrink-0 place-items-center rounded-xl bg-white p-2.5 ring-1 ring-black/5">
                   {logo ? (
-                    <PartnerLogo
+                    <img
                       src={logo}
-                      alt={partner.name}
+                      alt=""
                       loading="lazy"
-                      className="h-9 w-16 shrink-0"
+                      className="max-h-11 max-w-full object-contain"
                     />
                   ) : (
-                    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-xs font-black">
-                      {partner.name
-                        .split(/\s+/)
-                        .slice(0, 2)
-                        .map((part) => part[0])
-                        .join("")
-                        .toUpperCase()}
-                    </span>
+                    <span className="text-sm font-bold text-ink">{partner.name}</span>
                   )}
-                  <span className="min-w-0">
-                    <span className="block truncate text-sm font-bold">{partner.name}</span>
-                    <span className="block text-[10px] text-muted-foreground">
-                      {t("placement.visit")}
-                    </span>
-                    <OffshoreNote slug={partner.slug} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-base font-bold">{partner.name}</span>
+                  <span className="block text-sm text-muted-foreground">
+                    {t("placement.visit")}
                   </span>
+                  <OffshoreNote slug={partner.slug} className="mt-1" />
                 </span>
                 <ExternalLink
-                  className="size-4 shrink-0 text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  className="size-[1.125rem] shrink-0 text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </a>
@@ -118,19 +104,18 @@ export function AffiliateBanner({ label = "homepage" }: { label?: string }) {
         </div>
       )}
 
-      <div className="mt-4 border-t border-border pt-3">
-        <p className="text-[11px] leading-relaxed text-muted-foreground">
-          Affiliate disclosure: {t("disclosure.short")}{" "}
+      <div className="mt-4">
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          {t("disclosure.short")}{" "}
           <Link
             to="/affiliate-disclosure"
             className="font-semibold text-foreground underline underline-offset-2"
           >
-            Read the full disclosure
+            {t("disclosure.read")}
           </Link>
-          .
         </p>
-        <RgNotice variant="compact" className="mt-2" />
-        <AdFreeLink className="mt-2" />
+        <RgNotice variant="ad" />
+        <AdFreeLink />
       </div>
     </section>
   );

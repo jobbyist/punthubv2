@@ -1,3 +1,12 @@
+## 29 December 2026: more places for bookmaker ads (Affiliate disclosure) `[attorney review]`
+
+- **What changed (owner request, 26 Dec 2026: "The affiliate ad components must feature more prominently across the platform for all non-Pro members"):** one bookmaker ad after the first group of matches on the Matchday Hub, Fixtures, Live scores and Results, one on the homepage under the next matches, one in the desktop side column, and the "Bookmakers" part on match pages. Ads and the full-screen ad are redrawn, labelled "Ad", with 18+, "T&Cs apply" and 0800 006 008. Partners take equal turns. The new spots and every full-screen ad show only wording the bookmaker approved.
+- **1xBet** is not in the new spots for now. Its full-screen ad (approved 19 Dec 2026), its listing in the partner panel and its prices on match cards stay.
+- **Unchanged:** not for Pro members, members on a break or before 18+ is confirmed; full-screen ads from the third page, at most 3 a visit, 3 minutes apart, closed at once or after 8 seconds. None in Fantasy Arena.
+- **Data:** the session storage key that already counts full-screen ads also keeps the visit's place in the order of partners. No new processor, tracker or cookie.
+- **Pages:** `/affiliate-disclosure` (EN and AF). `/terms`, `/privacy`, `/cookies`, `/refunds`: not changed.
+- **Review `[attorney review]`:** the placements and the Afrikaans. The full list of questions is kept privately, not in this public repository.
+
 ## 26 December 2026: partner bookmaker prices on match cards (Affiliate disclosure) `[attorney review]`
 
 - **What changed (owner request, 26 Dec 2026: "Turn on 1xbet odds now"):** an upcoming football match card can carry a part labelled "Ad" with 1xBet's prices for the match result and the time Puntr read them, or a plain link when there is no fresh price. Each opens Puntr's own tracking link. It carries 18+, "T&Cs apply", 0800 006 008 and the note that 1xBet holds only a Curaçao licence. Only members who confirmed 18+ see it. Puntr Pro members and members on a break never do. A price older than six hours is hidden. Picks keep Puntr's odds.

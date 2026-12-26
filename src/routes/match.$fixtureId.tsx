@@ -16,6 +16,7 @@ import { CrowdSplit } from "@/components/crowd-split";
 import { AffiliateBanner } from "@/components/affiliate";
 import { AppShell } from "@/components/layout/app-shell";
 import { PickCard } from "@/components/pick-card";
+import { BookmakerPanel } from "@/components/odds/bookmaker-panel";
 import { MatchPicker } from "@/components/picks/match-picker";
 import { MatchScoreBox } from "@/components/leagues/match-score-box";
 import { getPuntPicksAssisted } from "@/lib/puntpicks.functions";
@@ -209,6 +210,16 @@ function Match() {
         {started && picks && picks.length > 0 && <CrowdSplit picks={picks} teams={teams} />}
         {started && <MatchTimeline fixture={fixture} />}
         <MatchPicker fixture={fixture} onPosted={() => void load()} />
+        {!started && fixture.sport === "soccer" && fixture.status === "scheduled" && (
+          <BookmakerPanel
+            fixtureId={fixture.id}
+            home={fixture.home}
+            away={fixture.away}
+            placement="match-page"
+            labels
+            className="rounded-[1.375rem] bg-card p-4 sm:p-5"
+          />
+        )}
         {!started && fixture.status === "scheduled" && <PickReach />}
         <MatchDuels
           fixture={fixture}

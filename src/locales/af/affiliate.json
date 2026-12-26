@@ -5,26 +5,22 @@
   },
   "logoAlt": "{{name}}-logo",
   "placement": {
-    "eyebrow": "Geborgde vennote",
     "title": "Puntr se beroepsweddervennote",
     "description": "Slegs 18+. Puntr kan 'n kommissie verdien as jy deur hierdie skakels registreer. Kommersiële verhoudings beïnvloed nie ons voorspellings, ontleding of ranglyste nie.",
-    "badge": "Geaffilieerde skakels",
     "agePrompt": "Bevestig dat jy 18 jaar of ouer is om vennootskakels te sien.",
     "confirm": "Ek bevestig ek is 18+",
     "visit": "Besoek vennoot se webwerf"
   },
   "disclosure": {
-    "short": "Puntr kan 'n kommissie verdien as jy deur 'n geaffilieerde skakel registreer of transaksies doen."
+    "short": "Puntr kan 'n kommissie verdien as jy deur 'n geaffilieerde skakel registreer of transaksies doen.",
+    "read": "Lees die volledige openbaarmaking"
   },
   "ads": {
-    "sponsored": "Geborg",
-    "advertisement": "Advertensie",
     "goAdFree": "Blaai sonder advertensies met Puntr Pro",
     "agePrompt": "Vennootaanbiedinge is vir volwassenes. Bevestig dat jy 18+ is om dit te sien.",
     "defaultCta": "Registreer by {{name}}",
     "defaultBody": "Besoek {{name}} om 'n rekening oop te maak. Stel 'n begroting voordat jy speel.",
-    "defaultTerms": "Slegs 18+. Nuwe kliënte. B&V geld.",
-    "aria": "Geborg: {{name}}",
+    "aria": "Advertensie: {{name}}",
     "overlayAria": "Advertensie: {{name}}",
     "offshoreNote": "Slegs 'n Curaçao-lisensie, geen Suid-Afrikaanse provinsiale lisensie nie. Dalk nie wettig waar jy woon nie.",
     "close": "Maak advertensie toe",

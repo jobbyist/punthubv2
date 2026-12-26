@@ -37,6 +37,7 @@ import {
 } from "@/components/predictions/slip-converter-promo";
 import { FilterChips, type FilterChip } from "@/components/match/filter-chips";
 import { pinPslFirst } from "@/lib/psl/flags";
+import { AdSlot } from "@/components/ads/ad-units";
 import { LiveMatchCard } from "@/components/match/live-match-card";
 import { NpiPromoCard } from "@/components/npi/npi-promo-card";
 import { useMemberWelcome } from "@/hooks/use-member-welcome";
@@ -236,7 +237,7 @@ function Predictions() {
         <MotionConfig reducedMotion="user">
           <LayoutGroup id="predictions-grid">
             <div className="space-y-8">
-              {days.map((day) => (
+              {days.map((day, dayIndex) => (
                 <motion.section key={day.label} layout aria-label={day.label}>
                   <h2 className="mb-3 flex items-center gap-3 text-sm font-semibold text-muted-foreground">
                     <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
@@ -285,6 +286,9 @@ function Predictions() {
                       })}
                     </AnimatePresence>
                   </ul>
+                  {dayIndex === 0 && (
+                    <AdSlot placement="matchday-list" format="banner" className="mt-4" />
+                  )}
                 </motion.section>
               ))}
             </div>
