@@ -26,7 +26,7 @@ const keys = [
     `mobile.dock.${k}`,
     ...s.items.map((i) => `menu.item.${i.key}`),
   ]),
-  ...["home", "dock.pick", "dock.arena", "dock.me", "dock.join"].map((k) => `mobile.${k}`),
+  ...["home", "dock.pick", "dock.me", "dock.join"].map((k) => `mobile.${k}`),
   ...ROADMAP_SPORT_KEYS.map((s) => `sport.${s}`),
 ];
 
@@ -55,5 +55,10 @@ describe("site navigation", () => {
     expect(tiles[2]).toBe("fantasyArena");
     expect(tiles.indexOf("leaderboards")).toBeGreaterThan(2);
     expect(MENU_TILES[2].to).toBe(ARENA_NAV.visitor);
+  });
+  // Owner, 26 Dec 2026: no tab of its own in the bottom bar, so there are two either side of Pick.
+  it("opens Fantasy Arena from the Community tab, and lights that tab up there", () => {
+    expect(DOCK_SHEETS.community.items[0].key).toBe("fantasyArena");
+    expect(DOCK_SHEETS.community.match).toContain(ARENA_NAV.visitor);
   });
 });

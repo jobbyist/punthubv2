@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowUpRight, CalendarDays, Home, Plus, Trophy, UserPlus, Users } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Home, Plus, UserPlus, Users } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -79,9 +79,10 @@ const slot =
 
 /**
  * The floating bottom navigation (phones and tablets) and the site menu it shares with the header.
- * Home, Matchday, Pick, Arena, Community, Me. Pick stands out for guests and members alike, because calling a match
- * is what people come to do. Matchday and Community open a bottom sheet. Each tab is as wide as its label needs and
- * they share what is left. Under 390px the bar uses a little more of the screen, so six labels fit at 320px too.
+ * Home, Matchday, Pick, Community, Me: five equal tabs, two either side of Pick. Pick stands out for guests and members
+ * alike, because calling a match is what people come to do. Matchday and Community open a bottom sheet, and Fantasy
+ * Arena is the first thing in Community. Under 390px the bar uses a little more of the screen and
+ * Pick is narrower, so "Community" fits at 320px too.
  */
 export function MobileNav() {
   const { t } = useTranslation("nav");
@@ -110,7 +111,6 @@ export function MobileNav() {
     ) ?? null;
   const myRecord = profile ? `/u/${profile.username}` : null;
   const onMe = Boolean(myRecord && path === myRecord);
-  const onArena = pathMatches(path, [ARENA_NAV.visitor]);
 
   return (
     <>
@@ -123,12 +123,13 @@ export function MobileNav() {
           </DrawerTitle>
           <DrawerDescription className="sr-only">{t("menu.description")}</DrawerDescription>
           <ul className="grid grid-cols-2 gap-2 p-4">
-            {DOCK_SHEETS[lastSheet.current].items.map(({ key, to }, i) => {
+            {DOCK_SHEETS[lastSheet.current].items.map((item, i) => {
+              const { key, to } = item;
               const current = path === to || path.startsWith(`${to}/`);
               return (
-                <li key={key}>
+                <li key={key} className={"wide" in item ? "col-span-2" : undefined}>
                   <Link
-                    to={to}
+                    to={key === "fantasyArena" && isSignedIn ? ARENA_NAV.member : to}
                     onClick={() => setSheet(null)}
                     aria-current={current ? "page" : undefined}
                     className={cn(
@@ -169,9 +170,9 @@ export function MobileNav() {
         >
           <nav
             aria-label={t("mobile.primary")}
-            className="puntr-dock stage rounded-[1.75rem] p-1.5 max-[389px]:p-1 max-[339px]:tracking-tighter ring-1 ring-pitch-line shadow-[0_16px_40px_rgb(0_0_0/0.28)]"
+            className="puntr-dock stage rounded-[1.75rem] p-1.5 max-[389px]:p-1 max-[359px]:tracking-tighter ring-1 ring-pitch-line shadow-[0_16px_40px_rgb(0_0_0/0.28)]"
           >
-            <ul className="flex items-center [&>li]:min-w-10 [&>li]:flex-auto">
+            <ul className="grid grid-cols-5 items-center max-[389px]:grid-cols-[repeat(2,minmax(0,1fr))_3.75rem_repeat(2,minmax(0,1fr))] max-[359px]:grid-cols-[repeat(2,minmax(0,1fr))_3rem_repeat(2,minmax(0,1fr))]">
               <li>
                 <Link to="/" aria-current={path === "/" ? "page" : undefined} className={slot}>
                   <DockLabel on={path === "/"} label={t("mobile.home")}>
@@ -188,26 +189,14 @@ export function MobileNav() {
                   open={sheet}
                 />
               </li>
-              <li className="grid shrink-0 place-items-center">
+              <li className="grid place-items-center">
                 <Link
                   to="/discover"
                   hash="quick-picks"
-                  className="flex size-16 flex-col items-center justify-center rounded-[1.375rem] max-[389px]:w-13 max-[339px]:w-12 bg-volt text-xs font-extrabold text-volt-ink transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="flex size-16 flex-col items-center justify-center rounded-[1.375rem] max-[389px]:w-14 max-[359px]:w-12 bg-volt text-xs font-extrabold text-volt-ink transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <Plus className="size-6" strokeWidth={3} aria-hidden />
                   {t("mobile.dock.pick")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to={isSignedIn ? ARENA_NAV.member : ARENA_NAV.visitor}
-                  aria-label={t("menu.item.fantasyArena")}
-                  aria-current={onArena ? "page" : undefined}
-                  className={slot}
-                >
-                  <DockLabel on={onArena} label={t("mobile.dock.arena")}>
-                    <Trophy className="puntr-dock-icon size-5" aria-hidden />
-                  </DockLabel>
                 </Link>
               </li>
               <li>

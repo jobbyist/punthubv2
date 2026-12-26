@@ -92,7 +92,7 @@ export const MENU_GROUPS = [
   },
 ] as const satisfies readonly { key: string; items: readonly NavLink[] }[];
 
-/** Sheets that open from the bottom navigation. `match` lists the paths that light up the tab. */
+/** Sheets that open from the bottom navigation. `match` lists the paths that light up the tab. A `wide` item takes a row. */
 export const DOCK_SHEETS = {
   matchday: {
     items: [
@@ -116,6 +116,7 @@ export const DOCK_SHEETS = {
   },
   community: {
     items: [
+      { key: "fantasyArena", to: ARENA_NAV.visitor, wide: true },
       { key: "leagues", to: "/leagues" },
       { key: "leaderboards", to: "/leaderboards" },
       { key: "duels", to: "/duels" },
@@ -124,6 +125,7 @@ export const DOCK_SHEETS = {
       { key: "newsroom", to: "/newsroom" },
     ],
     match: [
+      ARENA_NAV.visitor,
       "/leaderboards",
       "/leaderboard",
       "/forum",
