@@ -35,7 +35,7 @@ function Terms() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Last Updated:</strong> 28 December 2026 (versions
+            <strong>Last Updated:</strong> 29 December 2026 (versions 2026-12-29-market-features,
             2026-12-28-fantasy-arena-credits, 2026-12-28-fantasy-arena-story,
             2026-12-25-fantasy-arena-pilot, 2026-12-28-fantasy-arena-open,
             2026-12-26-fantasy-arena-sports, 2026-12-25-delete-league,
@@ -180,6 +180,18 @@ function Terms() {
               change keep the odds the member entered, and some of them are marked &quot;odds
               unverified&quot;. Do not upload a slip that has been altered: we may remove the
               prediction from rankings and act under section 11 [attorney review].
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              <strong>Market Moves, Beat the market and Puntr v the market:</strong> these use
+              public Polymarket prices for information and comparison. A price move is not advice
+              and does not make a result certain. You can ask for an alert when a match moves by the
+              amount you choose. Beat the market compares the chance for your pick when you locked
+              it with the chance at kick-off, whatever the final score. That number has no cash
+              value and does not change your units, PuntPoints or Mini-League scores. Members with
+              enough compared picks in a month appear on a board that signed-in members can see. You
+              cannot trade, deposit or place an order on Puntr. Prices can be late, wrong or
+              missing, and we may correct a number or pause a feature when they are [attorney
+              review].
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               <strong>Fantasy Arena (open to every member from 28 December 2026):</strong> a free

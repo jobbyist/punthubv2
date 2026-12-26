@@ -225,6 +225,12 @@ const PURPOSES: [string, string, string, string][] = [
     "Kept permanently, linked only to an anonymous id after deletion",
   ],
   [
+    "Market Moves and Beat the market (optional alerts, and how your picks compare)",
+    "If you switch alerts on: whether they are on, how big a move you want to hear about, whether you want followed teams or every match, and which alerts we sent you. If you pick a football match that has a market price: the chance when you locked the pick, the chance at kick-off and the difference. Signed-in members can see your username, picks compared and average on the monthly board once you have five. Nothing about you goes to Polymarket.",
+    "Your choice to switch alerts on, which you can change on the Market Moves page at any time. Legitimate interest: a fair record beside your public picks [attorney review]",
+    "Sent alerts: 30 days. Alert choices and comparisons: until you delete your account. Included in your data export.",
+  ],
+  [
     "Reports and moderation",
     "Reports you file (your id, the pick, your reason) and actions we take, such as hiding a pick or suspending an account",
     "Legitimate interest: fairness and safety",
@@ -352,7 +358,7 @@ function Privacy() {
       />
       <div className="card-surface space-y-8 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
         <p>
-          <strong>Last updated:</strong> 28 December 2026 (versions
+          <strong>Last updated:</strong> 29 December 2026 (versions 2026-12-29-market-features,
           2026-12-28-fantasy-arena-credits, 2026-12-25-fantasy-arena-pilot,
           2026-12-28-fantasy-arena-open, 2026-12-26-fantasy-arena-sports, 2026-12-25-delete-league,
           2026-12-25-fantasy-arena-groups, 2026-12-25-direct-messages, 2026-12-24-punt-ai-140,
@@ -425,15 +431,15 @@ function Privacy() {
           </p>
           <p className="mt-3">
             <strong>Public prediction-market data:</strong> To set the odds on predictions and show
-            informational comparisons, we retrieve publicly accessible event metadata and order-book
-            prices from Polymarket&apos;s read-only APIs. We store market metadata and time-stamped
-            market-price and liquidity snapshots, which may be used to calculate implied
-            probabilities and decimal equivalents. This feed concerns public markets and fixtures,
-            not individual Puntr members. We do not send member names, account details, picks,
-            messages, chat history, payment information or other personal information to Polymarket.
-            Puntr does not connect wallets, place orders or execute trades through these APIs.
-            Displayed market data is attributed to Polymarket and may change, be delayed or be
-            unavailable.
+            informational comparisons, including how prices moved before kick-off, we retrieve
+            publicly accessible event metadata and order-book prices from Polymarket&apos;s
+            read-only APIs. We store market metadata and time-stamped market-price and liquidity
+            snapshots, which may be used to calculate implied probabilities and decimal equivalents.
+            This feed concerns public markets and fixtures, not individual Puntr members. We do not
+            send member names, account details, picks, messages, chat history, payment information
+            or other personal information to Polymarket. Puntr does not connect wallets, place
+            orders or execute trades through these APIs. Displayed market data is attributed to
+            Polymarket and may change, be delayed or be unavailable.
           </p>
         </section>
 
