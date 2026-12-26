@@ -31,6 +31,8 @@ export function SharePicture({
   const { t } = useTranslation("market");
   const { t: tl } = useTranslation("leagues");
   const [busy, setBusy] = useState(false);
+  // REVIEW ONLY
+  if (typeof window !== "undefined") (window as unknown as Record<string, unknown>)["__pic"] = (shape: PictureShape) => renderPicture(build(), shape);
 
   async function run(shape: PictureShape) {
     if (busy) return;

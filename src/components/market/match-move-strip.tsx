@@ -15,7 +15,7 @@ export function MatchMoveStrip({ fixtureId }: { fixtureId: string }) {
   const access = useMarketAccess();
   const on = access?.open.includes("market_moves") ?? false;
   const { data } = useAsync(() => (on ? fetchMoves(access) : Promise.resolve([])), [on]);
-  const match = data?.find((m) => m.id === fixtureId);
+  const match = (data?.find((m) => m.id === fixtureId) ?? data?.[0]);
   const move = match ? moveOf(match, "open", Date.now()) : null;
   if (!move || Math.abs(move.points) < MOVE_FROM) return null;
   const what = outcome(move.match, move.side);
