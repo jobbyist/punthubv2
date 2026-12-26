@@ -445,6 +445,9 @@
       "legal": "The small print"
     },
     "item": {
+      "marketMoves": "Market Moves",
+      "beatTheMarket": "Beat the market",
+      "puntrVMarket": "Puntr v the market",
       "matchday": "Matchday Hub",
       "leagues": "Mini-Leagues",
       "leaderboards": "Leaderboards",

@@ -17,6 +17,8 @@ import { AffiliateBanner } from "@/components/affiliate";
 import { AppShell } from "@/components/layout/app-shell";
 import { PickCard } from "@/components/pick-card";
 import { MatchPicker } from "@/components/picks/match-picker";
+import { MatchMoveStrip } from "@/components/market/match-move-strip";
+import { MyMarketCalls } from "@/components/market/my-market-calls";
 import { MatchScoreBox } from "@/components/leagues/match-score-box";
 import { getPuntPicksAssisted } from "@/lib/puntpicks.functions";
 import { FirstPickCoach } from "@/components/first-pick-coach";
@@ -208,7 +210,13 @@ function Match() {
         />
         {started && picks && picks.length > 0 && <CrowdSplit picks={picks} teams={teams} />}
         {started && <MatchTimeline fixture={fixture} />}
-        <MatchPicker fixture={fixture} onPosted={() => void load()} />
+        {started && fixture.sport === "soccer" && <MyMarketCalls fixture={fixture} />}
+        {fixture.sport === "soccer" && fixture.status === "scheduled" && !started && (
+          <MatchMoveStrip fixtureId={fixture.id} />
+        )}
+        <div id="pick" className="scroll-mt-24">
+          <MatchPicker fixture={fixture} onPosted={() => void load()} />
+        </div>
         {!started && fixture.status === "scheduled" && <PickReach />}
         <MatchDuels
           fixture={fixture}

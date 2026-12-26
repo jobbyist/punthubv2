@@ -1,0 +1,279 @@
+{
+  "source": "Market prices from",
+  "sourceText": "Market prices from Polymarket.",
+  "soon": {
+    "title": "Opening soon",
+    "body": "We're still testing this one. In the meantime, make your picks in the Matchday Hub.",
+    "cta": "Go to the Matchday Hub"
+  },
+  "error": "This didn't load. Please refresh the page.",
+  "retry": "Try again",
+  "toWin": "{{team}} to win",
+  "draw": "A draw",
+  "split": "Split",
+  "track": "From {{was}}% to {{now}}%",
+  "trackOwn": "From {{was}}% to {{now}}%. Puntr model {{own}}%.",
+  "up_one": "Up {{count}} point",
+  "up_other": "Up {{count}} points",
+  "down_one": "Down {{count}} point",
+  "down_other": "Down {{count}} points",
+  "level": "No change",
+  "fromTo": "{{was}}% to {{now}}%",
+  "moves": {
+    "meta": {
+      "title": "Market Moves: see the odds shift before kick-off | Puntr",
+      "description": "See how each soccer match's chances have changed on Polymarket since prices opened, next to Puntr's own model and what the community is picking. 18+."
+    },
+    "hero": {
+      "title": "See the odds shift before kick-off",
+      "body": "How each match's chances have changed on Polymarket, next to Puntr's own model and what the community is picking.",
+      "alerts": "Set up alerts",
+      "alertsOn": "Alerts are on",
+      "read": "How to read it",
+      "biggest": "Biggest move now",
+      "chart": "{{what}}: {{was}}% to {{now}}% since prices opened",
+      "opened": "Prices opened",
+      "now": "Now"
+    },
+    "filter": {
+      "label": "Which matches",
+      "all": "All leagues",
+      "mine": "Teams I follow",
+      "window": "Since when",
+      "open": "Since prices opened",
+      "day": "Last 24 hours"
+    },
+    "card": {
+      "was": "Was {{value}}%",
+      "now": "Now {{value}}%",
+      "own": "Puntr model",
+      "ownNote": "No market prices used",
+      "ownMissing": "Not yet",
+      "ownNone": "Not enough results yet",
+      "community": "Community",
+      "picks": "{{picks}} of {{total}} picks",
+      "for": "for {{what}}",
+      "level": "Evenly split",
+      "noPicks": "No picks yet",
+      "beFirst": "Be the first",
+      "members_one": "{{count}} member",
+      "members_other": "{{count}} members",
+      "ai_one": "{{count}} AI tipster",
+      "ai_other": "{{count}} AI tipsters",
+      "pick": "Make your pick",
+      "match": "See the match"
+    },
+    "quiet": {
+      "title": "Quiet right now",
+      "open": "No match has moved by {{points}} points or more since prices opened. Prices usually open about a week before kick-off.",
+      "day": "No match has moved by {{points}} points or more in the last 24 hours.",
+      "mine": "None of the teams you follow has moved by {{points}} points or more.",
+      "league": "No match in this league has moved by {{points}} points or more.",
+      "fixtures": "See all fixtures",
+      "watching_one": "Watching {{count}} match with market prices.",
+      "watching_other": "Watching {{count}} matches with market prices.",
+      "told": "Get told instead of checking",
+      "toldBody": "Turn on alerts and we'll message you when a team you follow moves."
+    },
+    "how": {
+      "title": "How to read it",
+      "numberTitle": "What the number means",
+      "number": "A chance of 45% means the market expects that result about 45 times in 100.",
+      "moveTitle": "What counts as a move",
+      "move": "The change since prices opened or in the last 24 hours. It has to hold for two checks in a row.",
+      "notTitle": "What it isn't",
+      "not": "A move is not a tip. Prices move for many reasons, and the market is often wrong."
+    },
+    "foot": "Prices are checked every 15 minutes. Betway Premiership matches aren't priced there, so they don't show here.",
+    "alerts": {
+      "title": "Move alerts",
+      "lead": "Tell me when a match moves before kick-off.",
+      "switch": "Alerts on",
+      "size": "How big a move",
+      "points": "{{count}} points",
+      "scope": "Which matches",
+      "followed": "Teams I follow",
+      "all": "Every match",
+      "note": "At most {{max}} alerts a day. Your quiet hours apply, and alerts stop if you take a break.",
+      "noTeams": "You don't follow any soccer teams yet.",
+      "findTeams": "Find your teams",
+      "noPhone": "Phone notifications are off, so alerts will only show inside Puntr.",
+      "matchdayOff": "Matchday messages are switched off in your settings, so no alerts will arrive.",
+      "settings": "Open notification settings",
+      "save": "Save alerts",
+      "saving": "Saving",
+      "saved": "Alerts saved",
+      "savedOff": "Alerts are off",
+      "failed": "That didn't save. Please try again.",
+      "pro": "Alerts are part of Puntr Pro.",
+      "seePro": "See Puntr Pro",
+      "close": "Close"
+    },
+    "strip": {
+      "up_one": "{{what}} has moved up {{count}} point",
+      "up_other": "{{what}} has moved up {{count}} points",
+      "down_one": "{{what}} has moved down {{count}} point",
+      "down_other": "{{what}} has moved down {{count}} points",
+      "line": "{{was}}% when prices opened, {{now}}% now",
+      "all": "See all moves"
+    },
+    "hub": { "all": "See all" }
+  },
+  "beat": {
+    "meta": {
+      "title": "Beat the market: did you spot it first? | Puntr",
+      "description": "Puntr compares the chance when you locked your pick with the chance at kick-off. If it went up, you were ahead of the market. Free to play, 18+."
+    },
+    "hero": {
+      "title": "Spot it before the market does",
+      "body": "We compare the chance when you locked your pick with the chance at kick-off. If it went up, you were ahead. The final score doesn't change it.",
+      "pick": "Make a pick",
+      "share": "Share my record",
+      "join": "Join free"
+    },
+    "record": {
+      "title_one": "Your last call",
+      "title_other": "Your last {{count}} calls",
+      "chart": "{{ahead}} of {{total}} ahead of the market",
+      "of": "{{ahead}} of {{total}}",
+      "ahead": "ahead of the market",
+      "average": "points a call, on average"
+    },
+    "example": {
+      "label": "An example",
+      "lock": "You pick Marula Stars when the chance is 42%.",
+      "close": "At kick-off the market says 45%.",
+      "result": "You were 3 points ahead."
+    },
+    "tabs": {
+      "label": "Which board",
+      "members": "Members",
+      "ai": "AI tipsters",
+      "mine": "My calls"
+    },
+    "board": {
+      "title": "{{month}} board",
+      "member": "Member",
+      "tipster": "AI tipster",
+      "calls": "Calls",
+      "aheadHead": "Ahead",
+      "average": "Average",
+      "you": "You",
+      "aheadOf": "{{ahead}} of {{total}}",
+      "note": "Members only. AI tipsters have their own tab and never take a member's place.",
+      "aiNote": "Puntr's AI tipsters, scored the same way.",
+      "aiEmpty": "No AI tipster has made {{count}} calls this month yet.",
+      "last": "Last month",
+      "this": "This month",
+      "signIn": "Sign in to see the board and your own calls."
+    },
+    "opening": {
+      "title": "The board opens at {{count}} members",
+      "closed": "Not enough members made {{count}} calls that month, so there was no board.",
+      "sofar_one": "{{count}} member has made enough calls so far.",
+      "sofar_other": "{{count}} members have made enough calls so far.",
+      "need_one": "You need {{count}} more call to be one of them.",
+      "need_other": "You need {{count}} more calls to be one of them.",
+      "in": "You're one of them.",
+      "dots": "{{done}} of {{total}} members"
+    },
+    "mine": {
+      "title": "My latest calls",
+      "line": "You picked at {{was}}%. At kick-off it was {{now}}%.",
+      "empty": "No calls yet",
+      "emptyBody": "Pick any match that Polymarket prices. Your call is compared at kick-off and shows up here.",
+      "pickLine": "{{market}}: {{pick}}"
+    },
+    "breakdown": {
+      "title": "Where I read it best",
+      "early": "More than a day before kick-off",
+      "late": "On match day",
+      "calls_one": "{{count}} call",
+      "calls_other": "{{count}} calls",
+      "period": "Your last 90 days.",
+      "pro": "Your averages by league and timing are part of Puntr Pro."
+    },
+    "how": {
+      "title": "How it works",
+      "countTitle": "Which picks count",
+      "count": "Every pick with market odds, from the day this opens. Older picks stay as they are.",
+      "boardTitle": "Getting on the board",
+      "board": "Make {{count}} calls in the month. The board ranks by average, so picking more matches doesn't help by itself.",
+      "changesTitle": "What it changes",
+      "changes": "Nothing else. Your units, PuntPoints and Mini-League scores work as before."
+    },
+    "foot": "Puntr doesn't place trades, and there's nothing to buy or stake here.",
+    "pick": {
+      "ahead": "You were ahead of the market",
+      "behind": "The market moved the other way",
+      "level": "Level with the market"
+    },
+    "share": {
+      "title": "{{ahead}} of my last {{total}} calls beat the market",
+      "average": "{{average}} points a call, on average",
+      "text": "My record against the market on Puntr: https://puntr.co.za/beat-the-market"
+    }
+  },
+  "week": {
+    "meta": {
+      "title": "Puntr v the market: who called the week? | Puntr",
+      "description": "Every week, Puntr compares the market, Puntr's own model and the community on the same soccer matches. One point for every result called right. 18+."
+    },
+    "hero": {
+      "market": "The market called the week",
+      "model": "Puntr's model called the week",
+      "community": "The community called the week",
+      "level": "Nobody pulled ahead this week",
+      "running": "The first week is under way",
+      "start": "Three opinions, one week of soccer",
+      "period": "Week {{number}}, {{from}} to {{to}}.",
+      "periodPlain": "{{from}} to {{to}}.",
+      "body_one": "{{count}} match, three opinions, one point for every result called right.",
+      "body_other": "{{count}} matches, three opinions, one point for every result called right.",
+      "startBody": "Every week we compare the market, Puntr's own model and the community on the same matches. The first full week is published on a Tuesday.",
+      "story": "Read the story",
+      "share": "Share the score",
+      "sponsor": "Sponsored by"
+    },
+    "caller": { "market": "The market", "model": "Puntr model", "community": "Community" },
+    "short": { "market": "Market", "model": "Model", "community": "Community" },
+    "dots": "{{who}}: {{right}} of {{total}} right",
+    "legend": "One dot for each match, in kick-off order. A filled dot is a correct call.",
+    "split": {
+      "title": "Where they disagreed",
+      "none": "All three made the same call on every match this week.",
+      "right": "Right",
+      "wrong": "Wrong",
+      "more": "Show all {{count}}"
+    },
+    "who": {
+      "title": "Who's who",
+      "market": "The result with the highest chance on Polymarket at kick-off.",
+      "model": "The most likely result from Puntr's own ratings, before any market price.",
+      "community": "The most picked result. This week: {{members}} from members and {{ai}} from AI tipsters. An even split counts as no call.",
+      "communityPlain": "The most picked result, counting members and AI tipsters. An even split counts as no call.",
+      "picks_one": "{{count}} pick",
+      "picks_other": "{{count}} picks"
+    },
+    "mine": {
+      "title": "Your week",
+      "you": "You called {{right}} of {{total}}",
+      "market": "Market {{right}} of {{total}}",
+      "note": "Only the matches you picked, so it's a fair comparison.",
+      "none": "You didn't pick any of these matches.",
+      "guest": "Join free and see how your own picks compare."
+    },
+    "earlier": "Earlier weeks",
+    "latest": "Latest week",
+    "rules": "Only finished matches with a market price at kick-off and at least one community pick count.",
+    "foot": "Market prices from Polymarket, which has no part in this series and doesn't sponsor it.",
+    "share_text": "Who called the week? https://puntr.co.za/puntr-v-the-market"
+  },
+  "shareCard": {
+    "square": "Square picture",
+    "story": "Tall picture for stories",
+    "prices": "Market prices: Polymarket",
+    "legal": "18+. Helpline 0800 006 008",
+    "making": "Making your picture"
+  }
+}

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AffiliateDisclosureRouteImport } from './routes/affiliate-disclosure'
+import { Route as BeatTheMarketRouteImport } from './routes/beat-the-market'
 import { Route as BetslipBuilderRouteImport } from './routes/betslip-builder'
 import { Route as BetslipConverterRouteImport } from './routes/betslip-converter'
 import { Route as BookmakersRouteImport } from './routes/bookmakers'
@@ -31,6 +32,7 @@ import { Route as JoinRouteImport } from './routes/join'
 import { Route as LeaderboardRouteImport } from './routes/leaderboard'
 import { Route as LeaderboardsRouteImport } from './routes/leaderboards'
 import { Route as LiveScoresRouteImport } from './routes/live-scores'
+import { Route as MarketMovesRouteImport } from './routes/market-moves'
 import { Route as NewsSitemapDotxmlRouteImport } from './routes/news-sitemap[.]xml'
 import { Route as PartnerRouteImport } from './routes/partner'
 import { Route as PoolsRouteImport } from './routes/pools'
@@ -41,6 +43,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PuntAiRouteImport } from './routes/punt-ai'
 import { Route as PuntpicksRouteImport } from './routes/puntpicks'
 import { Route as PuntpointsRouteImport } from './routes/puntpoints'
+import { Route as PuntrVTheMarketRouteImport } from './routes/puntr-v-the-market'
 import { Route as ReferralsRouteImport } from './routes/referrals'
 import { Route as RefundsRouteImport } from './routes/refunds'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
@@ -71,6 +74,7 @@ import { Route as AdminFixturesRouteImport } from './routes/admin.fixtures'
 import { Route as AdminFoundingHqRouteImport } from './routes/admin.founding-hq'
 import { Route as ApiBookmakerPricesRouteImport } from './routes/api/bookmaker-prices'
 import { Route as ApiGiphyRouteImport } from './routes/api/giphy'
+import { Route as ApiMarketRouteImport } from './routes/api.market'
 import { Route as ApiPushRouteImport } from './routes/api.push'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as AuthConfirmRouteImport } from './routes/auth.confirm'
@@ -118,6 +122,7 @@ import { Route as ApiCronFoundingWelcomeRouteImport } from './routes/api.cron.fo
 import { Route as ApiCronIdentityRetentionRouteImport } from './routes/api.cron.identity-retention'
 import { Route as ApiCronLeagueLogosRouteImport } from './routes/api.cron.league-logos'
 import { Route as ApiCronLiveScoresRouteImport } from './routes/api.cron.live-scores'
+import { Route as ApiCronMarketWeekRouteImport } from './routes/api.cron.market-week'
 import { Route as ApiCronPastMeetingsRouteImport } from './routes/api.cron.past-meetings'
 import { Route as ApiCronPersonalizedPushRouteImport } from './routes/api.cron.personalized-push'
 import { Route as ApiCronPfieHistoryRecoveryRouteImport } from './routes/api.cron.pfie-history-recovery'
@@ -182,6 +187,11 @@ const AboutRoute = AboutRouteImport.update({
 const AffiliateDisclosureRoute = AffiliateDisclosureRouteImport.update({
   id: '/affiliate-disclosure',
   path: '/affiliate-disclosure',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BeatTheMarketRoute = BeatTheMarketRouteImport.update({
+  id: '/beat-the-market',
+  path: '/beat-the-market',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BetslipBuilderRoute = BetslipBuilderRouteImport.update({
@@ -279,6 +289,11 @@ const LiveScoresRoute = LiveScoresRouteImport.update({
   path: '/live-scores',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MarketMovesRoute = MarketMovesRouteImport.update({
+  id: '/market-moves',
+  path: '/market-moves',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NewsSitemapDotxmlRoute = NewsSitemapDotxmlRouteImport.update({
   id: '/news-sitemap.xml',
   path: '/news-sitemap.xml',
@@ -327,6 +342,11 @@ const PuntpicksRoute = PuntpicksRouteImport.update({
 const PuntpointsRoute = PuntpointsRouteImport.update({
   id: '/puntpoints',
   path: '/puntpoints',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PuntrVTheMarketRoute = PuntrVTheMarketRouteImport.update({
+  id: '/puntr-v-the-market',
+  path: '/puntr-v-the-market',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReferralsRoute = ReferralsRouteImport.update({
@@ -477,6 +497,11 @@ const ApiBookmakerPricesRoute = ApiBookmakerPricesRouteImport.update({
 const ApiGiphyRoute = ApiGiphyRouteImport.update({
   id: '/api/giphy',
   path: '/api/giphy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMarketRoute = ApiMarketRouteImport.update({
+  id: '/api/market',
+  path: '/api/market',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPushRoute = ApiPushRouteImport.update({
@@ -716,6 +741,11 @@ const ApiCronLeagueLogosRoute = ApiCronLeagueLogosRouteImport.update({
 const ApiCronLiveScoresRoute = ApiCronLiveScoresRouteImport.update({
   id: '/api/cron/live-scores',
   path: '/api/cron/live-scores',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCronMarketWeekRoute = ApiCronMarketWeekRouteImport.update({
+  id: '/api/cron/market-week',
+  path: '/api/cron/market-week',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiCronPastMeetingsRoute = ApiCronPastMeetingsRouteImport.update({
@@ -992,6 +1022,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/affiliate-disclosure': typeof AffiliateDisclosureRoute
+  '/beat-the-market': typeof BeatTheMarketRoute
   '/betslip-builder': typeof BetslipBuilderRoute
   '/betslip-converter': typeof BetslipConverterRoute
   '/bookmakers': typeof BookmakersRoute
@@ -1011,6 +1042,7 @@ export interface FileRoutesByFullPath {
   '/leaderboard': typeof LeaderboardRoute
   '/leaderboards': typeof LeaderboardsRoute
   '/live-scores': typeof LiveScoresRoute
+  '/market-moves': typeof MarketMovesRoute
   '/news-sitemap.xml': typeof NewsSitemapDotxmlRoute
   '/partner': typeof PartnerRoute
   '/pools': typeof PoolsRoute
@@ -1021,6 +1053,7 @@ export interface FileRoutesByFullPath {
   '/punt-ai': typeof PuntAiRoute
   '/puntpicks': typeof PuntpicksRoute
   '/puntpoints': typeof PuntpointsRoute
+  '/puntr-v-the-market': typeof PuntrVTheMarketRoute
   '/referrals': typeof ReferralsRoute
   '/refunds': typeof RefundsRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -1049,6 +1082,7 @@ export interface FileRoutesByFullPath {
   '/admin/founding-hq': typeof AdminFoundingHqRoute
   '/api/bookmaker-prices': typeof ApiBookmakerPricesRoute
   '/api/giphy': typeof ApiGiphyRoute
+  '/api/market': typeof ApiMarketRoute
   '/api/push': typeof ApiPushRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirm': typeof AuthConfirmRoute
@@ -1098,6 +1132,7 @@ export interface FileRoutesByFullPath {
   '/api/cron/identity-retention': typeof ApiCronIdentityRetentionRoute
   '/api/cron/league-logos': typeof ApiCronLeagueLogosRoute
   '/api/cron/live-scores': typeof ApiCronLiveScoresRoute
+  '/api/cron/market-week': typeof ApiCronMarketWeekRoute
   '/api/cron/past-meetings': typeof ApiCronPastMeetingsRoute
   '/api/cron/personalized-push': typeof ApiCronPersonalizedPushRoute
   '/api/cron/pfie-history-recovery': typeof ApiCronPfieHistoryRecoveryRoute
@@ -1153,6 +1188,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/affiliate-disclosure': typeof AffiliateDisclosureRoute
+  '/beat-the-market': typeof BeatTheMarketRoute
   '/betslip-builder': typeof BetslipBuilderRoute
   '/betslip-converter': typeof BetslipConverterRoute
   '/bookmakers': typeof BookmakersRoute
@@ -1172,6 +1208,7 @@ export interface FileRoutesByTo {
   '/leaderboard': typeof LeaderboardRoute
   '/leaderboards': typeof LeaderboardsRoute
   '/live-scores': typeof LiveScoresRoute
+  '/market-moves': typeof MarketMovesRoute
   '/news-sitemap.xml': typeof NewsSitemapDotxmlRoute
   '/partner': typeof PartnerRoute
   '/pools': typeof PoolsRoute
@@ -1182,6 +1219,7 @@ export interface FileRoutesByTo {
   '/punt-ai': typeof PuntAiRoute
   '/puntpicks': typeof PuntpicksRoute
   '/puntpoints': typeof PuntpointsRoute
+  '/puntr-v-the-market': typeof PuntrVTheMarketRoute
   '/referrals': typeof ReferralsRoute
   '/refunds': typeof RefundsRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -1210,6 +1248,7 @@ export interface FileRoutesByTo {
   '/admin/founding-hq': typeof AdminFoundingHqRoute
   '/api/bookmaker-prices': typeof ApiBookmakerPricesRoute
   '/api/giphy': typeof ApiGiphyRoute
+  '/api/market': typeof ApiMarketRoute
   '/api/push': typeof ApiPushRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirm': typeof AuthConfirmRoute
@@ -1258,6 +1297,7 @@ export interface FileRoutesByTo {
   '/api/cron/identity-retention': typeof ApiCronIdentityRetentionRoute
   '/api/cron/league-logos': typeof ApiCronLeagueLogosRoute
   '/api/cron/live-scores': typeof ApiCronLiveScoresRoute
+  '/api/cron/market-week': typeof ApiCronMarketWeekRoute
   '/api/cron/past-meetings': typeof ApiCronPastMeetingsRoute
   '/api/cron/personalized-push': typeof ApiCronPersonalizedPushRoute
   '/api/cron/pfie-history-recovery': typeof ApiCronPfieHistoryRecoveryRoute
@@ -1314,6 +1354,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/affiliate-disclosure': typeof AffiliateDisclosureRoute
+  '/beat-the-market': typeof BeatTheMarketRoute
   '/betslip-builder': typeof BetslipBuilderRoute
   '/betslip-converter': typeof BetslipConverterRoute
   '/bookmakers': typeof BookmakersRoute
@@ -1333,6 +1374,7 @@ export interface FileRoutesById {
   '/leaderboard': typeof LeaderboardRoute
   '/leaderboards': typeof LeaderboardsRoute
   '/live-scores': typeof LiveScoresRoute
+  '/market-moves': typeof MarketMovesRoute
   '/news-sitemap.xml': typeof NewsSitemapDotxmlRoute
   '/partner': typeof PartnerRoute
   '/pools': typeof PoolsRoute
@@ -1343,6 +1385,7 @@ export interface FileRoutesById {
   '/punt-ai': typeof PuntAiRoute
   '/puntpicks': typeof PuntpicksRoute
   '/puntpoints': typeof PuntpointsRoute
+  '/puntr-v-the-market': typeof PuntrVTheMarketRoute
   '/referrals': typeof ReferralsRoute
   '/refunds': typeof RefundsRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -1371,6 +1414,7 @@ export interface FileRoutesById {
   '/admin/founding-hq': typeof AdminFoundingHqRoute
   '/api/bookmaker-prices': typeof ApiBookmakerPricesRoute
   '/api/giphy': typeof ApiGiphyRoute
+  '/api/market': typeof ApiMarketRoute
   '/api/push': typeof ApiPushRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirm': typeof AuthConfirmRoute
@@ -1420,6 +1464,7 @@ export interface FileRoutesById {
   '/api/cron/identity-retention': typeof ApiCronIdentityRetentionRoute
   '/api/cron/league-logos': typeof ApiCronLeagueLogosRoute
   '/api/cron/live-scores': typeof ApiCronLiveScoresRoute
+  '/api/cron/market-week': typeof ApiCronMarketWeekRoute
   '/api/cron/past-meetings': typeof ApiCronPastMeetingsRoute
   '/api/cron/personalized-push': typeof ApiCronPersonalizedPushRoute
   '/api/cron/pfie-history-recovery': typeof ApiCronPfieHistoryRecoveryRoute
@@ -1477,6 +1522,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/affiliate-disclosure'
+    | '/beat-the-market'
     | '/betslip-builder'
     | '/betslip-converter'
     | '/bookmakers'
@@ -1496,6 +1542,7 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/leaderboards'
     | '/live-scores'
+    | '/market-moves'
     | '/news-sitemap.xml'
     | '/partner'
     | '/pools'
@@ -1506,6 +1553,7 @@ export interface FileRouteTypes {
     | '/punt-ai'
     | '/puntpicks'
     | '/puntpoints'
+    | '/puntr-v-the-market'
     | '/referrals'
     | '/refunds'
     | '/reset-password'
@@ -1534,6 +1582,7 @@ export interface FileRouteTypes {
     | '/admin/founding-hq'
     | '/api/bookmaker-prices'
     | '/api/giphy'
+    | '/api/market'
     | '/api/push'
     | '/auth/callback'
     | '/auth/confirm'
@@ -1583,6 +1632,7 @@ export interface FileRouteTypes {
     | '/api/cron/identity-retention'
     | '/api/cron/league-logos'
     | '/api/cron/live-scores'
+    | '/api/cron/market-week'
     | '/api/cron/past-meetings'
     | '/api/cron/personalized-push'
     | '/api/cron/pfie-history-recovery'
@@ -1638,6 +1688,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/affiliate-disclosure'
+    | '/beat-the-market'
     | '/betslip-builder'
     | '/betslip-converter'
     | '/bookmakers'
@@ -1657,6 +1708,7 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/leaderboards'
     | '/live-scores'
+    | '/market-moves'
     | '/news-sitemap.xml'
     | '/partner'
     | '/pools'
@@ -1667,6 +1719,7 @@ export interface FileRouteTypes {
     | '/punt-ai'
     | '/puntpicks'
     | '/puntpoints'
+    | '/puntr-v-the-market'
     | '/referrals'
     | '/refunds'
     | '/reset-password'
@@ -1695,6 +1748,7 @@ export interface FileRouteTypes {
     | '/admin/founding-hq'
     | '/api/bookmaker-prices'
     | '/api/giphy'
+    | '/api/market'
     | '/api/push'
     | '/auth/callback'
     | '/auth/confirm'
@@ -1743,6 +1797,7 @@ export interface FileRouteTypes {
     | '/api/cron/identity-retention'
     | '/api/cron/league-logos'
     | '/api/cron/live-scores'
+    | '/api/cron/market-week'
     | '/api/cron/past-meetings'
     | '/api/cron/personalized-push'
     | '/api/cron/pfie-history-recovery'
@@ -1798,6 +1853,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/affiliate-disclosure'
+    | '/beat-the-market'
     | '/betslip-builder'
     | '/betslip-converter'
     | '/bookmakers'
@@ -1817,6 +1873,7 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/leaderboards'
     | '/live-scores'
+    | '/market-moves'
     | '/news-sitemap.xml'
     | '/partner'
     | '/pools'
@@ -1827,6 +1884,7 @@ export interface FileRouteTypes {
     | '/punt-ai'
     | '/puntpicks'
     | '/puntpoints'
+    | '/puntr-v-the-market'
     | '/referrals'
     | '/refunds'
     | '/reset-password'
@@ -1855,6 +1913,7 @@ export interface FileRouteTypes {
     | '/admin/founding-hq'
     | '/api/bookmaker-prices'
     | '/api/giphy'
+    | '/api/market'
     | '/api/push'
     | '/auth/callback'
     | '/auth/confirm'
@@ -1904,6 +1963,7 @@ export interface FileRouteTypes {
     | '/api/cron/identity-retention'
     | '/api/cron/league-logos'
     | '/api/cron/live-scores'
+    | '/api/cron/market-week'
     | '/api/cron/past-meetings'
     | '/api/cron/personalized-push'
     | '/api/cron/pfie-history-recovery'
@@ -1960,6 +2020,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AffiliateDisclosureRoute: typeof AffiliateDisclosureRoute
+  BeatTheMarketRoute: typeof BeatTheMarketRoute
   BetslipBuilderRoute: typeof BetslipBuilderRoute
   BetslipConverterRoute: typeof BetslipConverterRoute
   BookmakersRoute: typeof BookmakersRoute
@@ -1979,6 +2040,7 @@ export interface RootRouteChildren {
   LeaderboardRoute: typeof LeaderboardRoute
   LeaderboardsRoute: typeof LeaderboardsRoute
   LiveScoresRoute: typeof LiveScoresRoute
+  MarketMovesRoute: typeof MarketMovesRoute
   NewsSitemapDotxmlRoute: typeof NewsSitemapDotxmlRoute
   PartnerRoute: typeof PartnerRoute
   PoolsRoute: typeof PoolsRoute
@@ -1989,6 +2051,7 @@ export interface RootRouteChildren {
   PuntAiRoute: typeof PuntAiRoute
   PuntpicksRoute: typeof PuntpicksRoute
   PuntpointsRoute: typeof PuntpointsRoute
+  PuntrVTheMarketRoute: typeof PuntrVTheMarketRoute
   ReferralsRoute: typeof ReferralsRoute
   RefundsRoute: typeof RefundsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
@@ -2017,6 +2080,7 @@ export interface RootRouteChildren {
   AdminFoundingHqRoute: typeof AdminFoundingHqRoute
   ApiBookmakerPricesRoute: typeof ApiBookmakerPricesRoute
   ApiGiphyRoute: typeof ApiGiphyRoute
+  ApiMarketRoute: typeof ApiMarketRoute
   ApiPushRoute: typeof ApiPushRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthConfirmRoute: typeof AuthConfirmRoute
@@ -2065,6 +2129,7 @@ export interface RootRouteChildren {
   ApiCronIdentityRetentionRoute: typeof ApiCronIdentityRetentionRoute
   ApiCronLeagueLogosRoute: typeof ApiCronLeagueLogosRoute
   ApiCronLiveScoresRoute: typeof ApiCronLiveScoresRoute
+  ApiCronMarketWeekRoute: typeof ApiCronMarketWeekRoute
   ApiCronPastMeetingsRoute: typeof ApiCronPastMeetingsRoute
   ApiCronPersonalizedPushRoute: typeof ApiCronPersonalizedPushRoute
   ApiCronPfieHistoryRecoveryRoute: typeof ApiCronPfieHistoryRecoveryRoute
@@ -2120,6 +2185,13 @@ declare module '@tanstack/react-router' {
       path: '/affiliate-disclosure'
       fullPath: '/affiliate-disclosure'
       preLoaderRoute: typeof AffiliateDisclosureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/beat-the-market': {
+      id: '/beat-the-market'
+      path: '/beat-the-market'
+      fullPath: '/beat-the-market'
+      preLoaderRoute: typeof BeatTheMarketRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/betslip-builder': {
@@ -2255,6 +2327,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LiveScoresRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/market-moves': {
+      id: '/market-moves'
+      path: '/market-moves'
+      fullPath: '/market-moves'
+      preLoaderRoute: typeof MarketMovesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/news-sitemap.xml': {
       id: '/news-sitemap.xml'
       path: '/news-sitemap.xml'
@@ -2323,6 +2402,13 @@ declare module '@tanstack/react-router' {
       path: '/puntpoints'
       fullPath: '/puntpoints'
       preLoaderRoute: typeof PuntpointsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/puntr-v-the-market': {
+      id: '/puntr-v-the-market'
+      path: '/puntr-v-the-market'
+      fullPath: '/puntr-v-the-market'
+      preLoaderRoute: typeof PuntrVTheMarketRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/referrals': {
@@ -2533,6 +2619,13 @@ declare module '@tanstack/react-router' {
       path: '/api/giphy'
       fullPath: '/api/giphy'
       preLoaderRoute: typeof ApiGiphyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/market': {
+      id: '/api/market'
+      path: '/api/market'
+      fullPath: '/api/market'
+      preLoaderRoute: typeof ApiMarketRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/push': {
@@ -2862,6 +2955,13 @@ declare module '@tanstack/react-router' {
       path: '/api/cron/live-scores'
       fullPath: '/api/cron/live-scores'
       preLoaderRoute: typeof ApiCronLiveScoresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cron/market-week': {
+      id: '/api/cron/market-week'
+      path: '/api/cron/market-week'
+      fullPath: '/api/cron/market-week'
+      preLoaderRoute: typeof ApiCronMarketWeekRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/cron/past-meetings': {
@@ -3279,6 +3379,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AffiliateDisclosureRoute: AffiliateDisclosureRoute,
+  BeatTheMarketRoute: BeatTheMarketRoute,
   BetslipBuilderRoute: BetslipBuilderRoute,
   BetslipConverterRoute: BetslipConverterRoute,
   BookmakersRoute: BookmakersRoute,
@@ -3298,6 +3399,7 @@ const rootRouteChildren: RootRouteChildren = {
   LeaderboardRoute: LeaderboardRoute,
   LeaderboardsRoute: LeaderboardsRoute,
   LiveScoresRoute: LiveScoresRoute,
+  MarketMovesRoute: MarketMovesRoute,
   NewsSitemapDotxmlRoute: NewsSitemapDotxmlRoute,
   PartnerRoute: PartnerRoute,
   PoolsRoute: PoolsRoute,
@@ -3308,6 +3410,7 @@ const rootRouteChildren: RootRouteChildren = {
   PuntAiRoute: PuntAiRoute,
   PuntpicksRoute: PuntpicksRoute,
   PuntpointsRoute: PuntpointsRoute,
+  PuntrVTheMarketRoute: PuntrVTheMarketRoute,
   ReferralsRoute: ReferralsRoute,
   RefundsRoute: RefundsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
@@ -3336,6 +3439,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminFoundingHqRoute: AdminFoundingHqRoute,
   ApiBookmakerPricesRoute: ApiBookmakerPricesRoute,
   ApiGiphyRoute: ApiGiphyRoute,
+  ApiMarketRoute: ApiMarketRoute,
   ApiPushRoute: ApiPushRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthConfirmRoute: AuthConfirmRoute,
@@ -3384,6 +3488,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCronIdentityRetentionRoute: ApiCronIdentityRetentionRoute,
   ApiCronLeagueLogosRoute: ApiCronLeagueLogosRoute,
   ApiCronLiveScoresRoute: ApiCronLiveScoresRoute,
+  ApiCronMarketWeekRoute: ApiCronMarketWeekRoute,
   ApiCronPastMeetingsRoute: ApiCronPastMeetingsRoute,
   ApiCronPersonalizedPushRoute: ApiCronPersonalizedPushRoute,
   ApiCronPfieHistoryRecoveryRoute: ApiCronPfieHistoryRecoveryRoute,

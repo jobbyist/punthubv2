@@ -8,6 +8,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { tickRow, type TickRow } from "@/lib/market/moves";
 import { isPolymarketCompetitionEligible } from "@/lib/pfie/markets/competition";
 
 import {
@@ -192,6 +193,8 @@ export interface PricingReport {
   written: number;
   /** Matches where a club has almost no results or table behind it: usually a cup side, or a spelling to join. */
   thin: string[];
+  /** Market Moves and Beat the market: stored price points, scored picks and alerts sent. */
+  followUp?: unknown;
 }
 
 export async function priceFixtures(now = Date.now()): Promise<PricingReport> {
@@ -213,7 +216,12 @@ export async function priceFixtures(now = Date.now()): Promise<PricingReport> {
     written: 0,
     thin: [],
   };
-  if (!fixtures.length) return report;
+  if (!fixtures.length) {
+    // Matches that have just kicked off still need their picks compared with the closing price.
+    const { error } = await db.rpc("market_tick", { p_rows: [] });
+    if (error) console.error("odds: market follow-up failed", error.message);
+    return report;
+  }
   const ids = fixtures.map((f) => String(f["id"]));
 
   const { ratings, at } = await loadRatings(now);
@@ -236,6 +244,7 @@ export async function priceFixtures(now = Date.now()): Promise<PricingReport> {
 
   const own: Row[] = [];
   const market: Row[] = [];
+  const ticks: TickRow[] = [];
   for (const f of fixtures) {
     const id = String(f["id"]);
     const before = stored.get(id);
@@ -272,6 +281,15 @@ export async function priceFixtures(now = Date.now()): Promise<PricingReport> {
     const board = marketBoard(grid, targets);
     if (!board.covers.length) continue;
     report.market += 1;
+    ticks.push(
+      tickRow(
+        id,
+        board.prices,
+        before?.["market_prices"] as Record<string, number> | null | undefined,
+        before?.["market_at"] as string | null | undefined,
+        now,
+      ),
+    );
     const moved = !samePrices(
       before?.["market_prices"] as Record<string, number> | null,
       board.prices,
@@ -295,5 +313,9 @@ export async function priceFixtures(now = Date.now()): Promise<PricingReport> {
       if (error) throw new Error("Prices: " + error.message);
     }
   report.written = own.length + market.length;
+  // Prices come first: if this part fails, picks still have their odds.
+  const { data: followUp, error: followUpError } = await db.rpc("market_tick", { p_rows: ticks });
+  if (followUpError) console.error("odds: market follow-up failed", followUpError.message);
+  else report.followUp = followUp;
   return report;
 }

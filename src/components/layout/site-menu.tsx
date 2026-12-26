@@ -19,7 +19,8 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { usePuntPicksPublic } from "@/hooks/use-puntpicks-public";
-import { ARENA_NAV, MENU_GROUPS, MENU_TILES, ROADMAP_SPORT_KEYS } from "@/lib/nav";
+import { useMarketAccess } from "@/lib/market/api";
+import { ARENA_NAV, MENU_GROUPS, MENU_TILES, openLinks, ROADMAP_SPORT_KEYS } from "@/lib/nav";
 import { npiIsNew } from "@/lib/npi-new";
 import { cn } from "@/lib/utils";
 
@@ -47,6 +48,8 @@ export function SiteMenu() {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  // Asked only once the menu opens, so it costs nothing on an ordinary page view.
+  const market = useMarketAccess(open);
 
   useEffect(() => {
     setOpenExternal = setOpen;
@@ -123,7 +126,7 @@ export function SiteMenu() {
                 {t(`menu.group.${group.key}`)}
               </h2>
               <ul className="mt-2 overflow-hidden rounded-[1.375rem] bg-card">
-                {group.items
+                {openLinks(group.items, market?.open)
                   .filter((i) => i.key !== "puntPicks" || puntPicksOn)
                   .map(({ key, to }) => {
                     const active = path === to || path.startsWith(`${to}/`);

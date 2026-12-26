@@ -1,10 +1,29 @@
 import { CalendarDays, Gift, ListOrdered, Medal, Trophy, type LucideIcon } from "lucide-react";
 
+import type { MarketFeature } from "@/lib/market/api";
+
 /**
  * The site's destinations in one place: header, menu, bottom navigation and footer all read from here, so a page is
  * never listed under two names. Copy lives in the `nav` namespace (`menu.tile`, `menu.group`, `menu.item`).
  */
 export type NavLink = { key: string; to: string };
+
+/** Links that show only once their feature is open to the visitor (see `useMarketAccess`). */
+export const GATED_LINKS = {
+  marketMoves: "market_moves",
+  beatTheMarket: "beat_market",
+  puntrVMarket: "market_week",
+} as const satisfies Record<string, MarketFeature>;
+
+/** The links this visitor may see. `open` lists the features they can open. */
+export const openLinks = <T extends readonly { key: string }[]>(
+  items: T,
+  open: readonly MarketFeature[] | undefined,
+): T[number][] =>
+  items.filter(({ key }) => {
+    const gate = (GATED_LINKS as Record<string, MarketFeature>)[key];
+    return !gate || (open?.includes(gate) ?? false);
+  });
 
 /**
  * Fantasy Arena's two addresses. A member goes straight to where they play (that address shows the public page, or the
@@ -42,6 +61,7 @@ export const MENU_GROUPS = [
       { key: "fixtures", to: "/fixtures" },
       { key: "liveScores", to: "/live-scores" },
       { key: "results", to: "/results" },
+      { key: "marketMoves", to: "/market-moves" },
       { key: "tables", to: "/tables" },
       { key: "teams", to: "/teams" },
       { key: "competitions", to: "/competitions" },
@@ -53,6 +73,8 @@ export const MENU_GROUPS = [
       { key: "discussions", to: "/forum" },
       { key: "messages", to: "/messages" },
       { key: "duels", to: "/duels" },
+      { key: "beatTheMarket", to: "/beat-the-market" },
+      { key: "puntrVMarket", to: "/puntr-v-the-market" },
       { key: "tipsterSupport", to: "/tipster-support" },
       { key: "pools", to: "/pools" },
       { key: "newsroom", to: "/newsroom" },
@@ -112,6 +134,7 @@ export const DOCK_SHEETS = {
       "/match",
       "/teams",
       "/competitions",
+      "/market-moves",
     ],
   },
   community: {
@@ -135,6 +158,8 @@ export const DOCK_SHEETS = {
       "/no-punt-intended",
       "/pools",
       "/messages",
+      "/beat-the-market",
+      "/puntr-v-the-market",
       "/u",
     ],
   },

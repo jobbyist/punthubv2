@@ -445,6 +445,9 @@
       "legal": "Die fynskrif"
     },
     "item": {
+      "marketMoves": "Market Moves",
+      "beatTheMarket": "Beat the market",
+      "puntrVMarket": "Puntr v the market",
       "matchday": "Matchday Hub",
       "leagues": "Mini-Ligas",
       "leaderboards": "Ranglyste",

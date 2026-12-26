@@ -10,6 +10,7 @@ import { RgNotice } from "@/components/rg-notice";
 import { headT } from "@/lib/i18n/head";
 import { useArenaSportNames } from "@/components/updates/arena-sport-names";
 import { openArenaExtras, openArenaSports } from "@/lib/fantasy-access";
+import { openMarketFeatures } from "@/lib/market/api";
 import {
   GUIDE_GROUPS,
   GUIDE_SLUG,
@@ -21,8 +22,12 @@ import {
 
 export const Route = createFileRoute("/how-it-works")({
   loader: async () => {
-    const [arena, extras] = await Promise.all([openArenaSports(), openArenaExtras()]);
-    return { arena, extras };
+    const [arena, extras, market] = await Promise.all([
+      openArenaSports(),
+      openArenaExtras(),
+      openMarketFeatures(),
+    ]);
+    return { arena, extras, market };
   },
   head: ({ match }) => {
     const t = headT(match.context.locale, "howitworks");
@@ -46,7 +51,7 @@ const RULES = ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"] as const;
 function HowItWorks() {
   const navigate = useNavigate();
   const { t } = useTranslation("howitworks");
-  const { arena, extras } = Route.useLoaderData();
+  const { arena, extras, market } = Route.useLoaderData();
   const sports = useArenaSportNames(arena);
   const { t: tc } = useTranslation("common");
 
@@ -119,7 +124,7 @@ function HowItWorks() {
             <h3 className="text-lg">{t(`toolkit.group.${group}`)}</h3>
             <ul className="mt-3 grid gap-3 sm:grid-cols-2">
               {GUIDE_TOOLKIT.filter(
-                (item) => item.group === group && guideShows(item.key, arena, extras),
+                (item) => item.group === group && guideShows(item.key, arena, extras, market),
               ).map((item) => (
                 <li key={item.key}>
                   <Link

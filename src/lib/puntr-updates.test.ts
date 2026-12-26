@@ -121,6 +121,18 @@ describe("Puntr updates", () => {
     expect(guideShows("duels", [], [])).toBe(true);
   });
 
+  it("lists each market feature only while its own switch is on", () => {
+    const now = at("2026-12-30T09:00:00+02:00");
+    const keys = (market: Parameters<typeof liveUpdates>[3]) =>
+      liveUpdates(now, [], [], market).map((u) => u.key as string);
+    const items = ["marketMoves", "beatTheMarket", "puntrVMarket"];
+    expect(keys([]).filter((k) => items.includes(k))).toEqual([]);
+    expect(keys(["market_moves", "beat_market", "market_week"]).slice(0, 3)).toEqual(items);
+    expect(keys(["market_week"])[0]).toBe("puntrVMarket");
+    expect(guideShows("marketMoves", [], [])).toBe(false);
+    expect(guideShows("marketMoves", [], [], ["market_moves"])).toBe(true);
+  });
+
   it("names only the Arena sports that are open", () => {
     for (const code of ["en-ZA", "af"]) {
       const copy = load(code, "updates");

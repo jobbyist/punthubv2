@@ -14,6 +14,18 @@
       "title": "Simple score",
       "body": "Guess the full-time score in your Mini-League instead of picking outcomes."
     },
+    "marketMoves": {
+      "title": "Market Moves",
+      "body": "See which matches' chances are shifting before kick-off, and get told when your team moves."
+    },
+    "beatTheMarket": {
+      "title": "Beat the market",
+      "body": "Pick early and see if the market comes round to your view. The best callers go on a monthly board."
+    },
+    "puntrVMarket": {
+      "title": "Puntr v the market",
+      "body": "Every Tuesday: the market, Puntr's model or the community, and who called the week best."
+    },
     "messages": {
       "title": "Messages",
       "body": "Private chats with your Mini-League mates. It starts off, and you both switch it on."

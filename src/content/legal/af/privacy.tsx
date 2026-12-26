@@ -202,6 +202,12 @@ const PURPOSES: [string, string, string, string][] = [
     "Permanent gehou, ná skrapping slegs aan 'n anonieme ID gekoppel",
   ],
   [
+    "Market Moves en Beat the market (opsionele kennisgewings, en hoe jou keuses vergelyk)",
+    "As jy kennisgewings aanskakel: of dit aan is, van hoe groot 'n skuif jy wil hoor, of jy gevolgde spanne of elke wedstryd wil hê, en watter kennisgewings ons vir jou gestuur het. As jy 'n sokkerwedstryd met 'n markprys kies: die kans toe jy die keuse gesluit het, die kans by afskop en die verskil. Aangemelde lede kan jou gebruikersnaam, aantal vergelykte keuses en gemiddelde op die maandelikse bord sien sodra jy vyf het. Niks oor jou gaan na Polymarket nie.",
+    "Jou keuse om kennisgewings aan te skakel, wat jy enige tyd op die Market Moves-bladsy kan verander. Regmatige belang: 'n regverdige rekord langs jou openbare keuses [attorney review]",
+    "Gestuurde kennisgewings: 30 dae. Kennisgewingkeuses en vergelykings: totdat jy jou rekening skrap. In jou data-uitvoer ingesluit.",
+  ],
+  [
     "Verslae en moderering",
     "Verslae wat jy indien (jou ID, die keuse, jou rede) en stappe wat ons doen, soos om 'n keuse te verberg of 'n rekening op te skort",
     "Regmatige belang: regverdigheid en veiligheid",
@@ -316,7 +322,7 @@ export function PrivacyAf() {
       <LegalTranslationNotice />
       <div className="card-surface space-y-8 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
         <p>
-          <strong>Laas bygewerk:</strong> 28 Desember 2026 (weergawes
+          <strong>Laas bygewerk:</strong> 29 Desember 2026 (weergawes 2026-12-29-market-features,
           2026-12-28-fantasy-arena-credits, 2026-12-25-fantasy-arena-pilot,
           2026-12-28-fantasy-arena-open, 2026-12-26-fantasy-arena-sports, 2026-12-25-delete-league,
           2026-12-25-fantasy-arena-groups, 2026-12-25-direct-messages, 2026-12-24-punt-ai-140,
@@ -390,15 +396,16 @@ export function PrivacyAf() {
 
           <p className="mt-3">
             <strong>Openbare voorspellingsmarkdata:</strong> Om die pryse op voorspellings te bepaal
-            en inligtingsvergelykings te wys, haal ons publiek toeganklike gebeurtenisbesonderhede
-            en orderboekpryse uit Polymarket se leesalleen-API's. Ons stoor markbesonderhede en
-            tydgestempelde markprys- en likiditeitsopnames, wat gebruik kan word om geïmpliseerde
-            waarskynlikhede en desimale ekwivalente te bereken. Hierdie toevoer handel oor openbare
-            markte en wedstryde, nie individuele Puntr-lede nie. Ons stuur nie lede se name,
-            rekeningbesonderhede, keuses, boodskappe, kletsgeskiedenis, betalingsinligting of ander
-            persoonlike inligting aan Polymarket nie. Puntr koppel nie beursies nie, plaas nie
-            bestellings nie en voer nie transaksies deur hierdie API's uit nie. Vertoonde markdata
-            word aan Polymarket toegeskryf en kan verander, vertraag of onbeskikbaar wees.
+            en inligtingsvergelykings te wys, ook hoe pryse voor afskop geskuif het, haal ons
+            publiek toeganklike gebeurtenisbesonderhede en orderboekpryse uit Polymarket se
+            leesalleen-API's. Ons stoor markbesonderhede en tydgestempelde markprys- en
+            likiditeitsopnames, wat gebruik kan word om geïmpliseerde waarskynlikhede en desimale
+            ekwivalente te bereken. Hierdie toevoer handel oor openbare markte en wedstryde, nie
+            individuele Puntr-lede nie. Ons stuur nie lede se name, rekeningbesonderhede, keuses,
+            boodskappe, kletsgeskiedenis, betalingsinligting of ander persoonlike inligting aan
+            Polymarket nie. Puntr koppel nie beursies nie, plaas nie bestellings nie en voer nie
+            transaksies deur hierdie API's uit nie. Vertoonde markdata word aan Polymarket
+            toegeskryf en kan verander, vertraag of onbeskikbaar wees.
           </p>
         </section>
 

@@ -343,3 +343,32 @@ export async function renderShareCard(spec: ShareCardSpec, label: string): Promi
     );
   });
 }
+
+/**
+ * Hands a finished picture to the phone's share sheet, or saves it where the browser can't share files (most desktops).
+ * Null when the member closed the sheet.
+ */
+export async function sendPicture(
+  blob: Blob,
+  fileName: string,
+  text: string,
+): Promise<"native" | "download" | null> {
+  const file = new File([blob], fileName, { type: "image/png" });
+  if (typeof navigator !== "undefined" && navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], text });
+      return "native";
+    } catch (e) {
+      // Closing the share sheet is not an error.
+      if (e instanceof DOMException && e.name === "AbortError") return null;
+      throw e;
+    }
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = fileName;
+  a.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  return "download";
+}

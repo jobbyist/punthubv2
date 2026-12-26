@@ -1,5 +1,13 @@
 import type { ComponentType } from "react";
-import { HeartHandshake, Medal, MessageCircle, Swords } from "lucide-react";
+import {
+  ArrowLeftRight,
+  Flag,
+  HeartHandshake,
+  Medal,
+  MessageCircle,
+  Scale,
+  Swords,
+} from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -54,6 +62,17 @@ export const TipsterSupportLogo = (p: { onInk?: boolean; className?: string }) =
 
 export const MessagesLogo = (p: { onInk?: boolean; className?: string }) => (
   <FeatureLogo Icon={MessageCircle} lead="Puntr " accent="Messages" {...p} />
+);
+
+/** The three features that read the market's prices (owner approved the designs, 26 Dec 2026). */
+export const MarketMovesLogo = (p: { onInk?: boolean; className?: string }) => (
+  <FeatureLogo Icon={ArrowLeftRight} lead="Market " accent="Moves" {...p} />
+);
+export const BeatTheMarketLogo = (p: { onInk?: boolean; className?: string }) => (
+  <FeatureLogo Icon={Flag} lead="Beat the " accent="market" {...p} />
+);
+export const PuntrVMarketLogo = (p: { onInk?: boolean; className?: string }) => (
+  <FeatureLogo Icon={Scale} lead="Puntr v " accent="the market" {...p} />
 );
 
 /** A torn-off slip gaining a line: the Betslip Builder. */

@@ -24,7 +24,7 @@ export function TermsAf() {
       <div className="card-surface p-6 sm:p-8">
         <div className="prose prose-sm max-w-none">
           <p className="text-sm text-muted-foreground">
-            <strong>Laas bygewerk:</strong> 28 Desember 2026 (weergawes
+            <strong>Laas bygewerk:</strong> 29 Desember 2026 (weergawes 2026-12-29-market-features,
             2026-12-28-fantasy-arena-credits, 2026-12-28-fantasy-arena-story,
             2026-12-25-fantasy-arena-pilot, 2026-12-28-fantasy-arena-open,
             2026-12-26-fantasy-arena-sports, 2026-12-25-delete-league,
@@ -182,6 +182,19 @@ export function TermsAf() {
               en sommige is as &quot;pryse ongeverifieer&quot; gemerk. Moenie 'n strokie oplaai wat
               verander is nie: ons kan die voorspelling van ranglyste verwyder en ingevolge afdeling
               11 optree [attorney review].
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              <strong>Market Moves, Beat the market en Puntr v the market:</strong> dit gebruik
+              openbare Polymarket-pryse vir inligting en vergelyking. &apos;n Prysskuif is nie raad
+              nie en maak geen uitslag seker nie. Jy kan vir &apos;n kennisgewing vra wanneer
+              &apos;n wedstryd skuif met die hoeveelheid wat jy kies. Beat the market vergelyk die
+              kans vir jou keuse toe jy dit gesluit het met die kans by afskop, ongeag die finale
+              telling. Daardie getal het geen kontantwaarde nie en verander nie jou eenhede,
+              PuntPoints of Mini-Liga-punte nie. Lede met genoeg vergelykte keuses in &apos;n maand
+              verskyn op &apos;n bord wat aangemelde lede kan sien. Jy kan nie op Puntr handel dryf,
+              geld inbetaal of &apos;n bestelling plaas nie. Pryse kan laat, verkeerd of afwesig
+              wees, en dan kan ons &apos;n getal regstel of &apos;n funksie onderbreek [attorney
+              review].
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               <strong>Fantasy Arena (vanaf 28 Desember 2026 oop vir elke lid):</strong> &apos;n

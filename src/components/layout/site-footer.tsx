@@ -9,7 +9,7 @@ import { LogoShuffle } from "@/components/logo-shuffle";
 import { HELPLINE_DISPLAY, HELPLINE_TEL, RgNotice } from "@/components/rg-notice";
 import { useSession } from "@/components/session";
 import { SocialLinks } from "@/components/social-links";
-import { FOOTER_GROUPS } from "@/lib/nav";
+import { FOOTER_GROUPS, openLinks } from "@/lib/nav";
 
 const linkClass =
   "inline-flex min-h-11 items-center text-[15px] text-pitch-muted transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-volt lg:min-h-9";
@@ -53,7 +53,7 @@ export function SiteFooter() {
           <div className="grid border-t border-pitch-line lg:grid-cols-[repeat(4,1fr)_1.2fr] lg:gap-8 lg:py-10">
             {FOOTER_GROUPS.map((group) => (
               <FooterGroup key={group.key} title={t(`menu.group.${group.key}`)}>
-                {group.items.map(({ key, to }) => (
+                {openLinks(group.items, undefined).map(({ key, to }) => (
                   <li key={key}>
                     <Link to={to} className={linkClass}>
                       {t(`menu.item.${key}`)}
