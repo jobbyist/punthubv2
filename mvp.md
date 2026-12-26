@@ -1437,3 +1437,11 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] `/terms`, `/privacy` and `/refunds` (EN and AF) checked line by line against the live rules and rewritten for the day the Arena opens: Arena Points, Story Mode, Face-Off, returned entries, monthly Pro credits, trading cards.
 - [ ] The owner decides when they go live. On that day: merge, then apply `20261226030000_legal_fantasy_arena_opening.sql`.
 - [ ] `[attorney review]` items in `docs/legal-changelog.md`.
+
+## 26 December 2026: lighter admin document pages (Platform Updates "Admin: document pages list files without making a link for each")
+
+- [x] Cause: Internal documents asked storage for 8 folders and then for a signed link per file, about 340 requests each time it opened and after every upload.
+- [x] `20261226040000_admin_stored_files.sql`: one admin-only query, 50 names a page, with search and folder counts. Test: `supabase/tests/admin_stored_files.sql`.
+- [x] Internal documents and the Fantasy Arena library use it and make a link only on Download. Partnerships reads the file names only when someone opens the list. ID checks makes its links in one request.
+- [x] The settlement, live scores and fixture ticker timers wait while the tab is hidden, and settlement never starts a second read while one is waiting.
+- [ ] Release: apply the migration first, then merge. Only when the database is healthy and the owner has agreed.

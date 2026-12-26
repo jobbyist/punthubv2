@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DOCUMENT_FOLDERS, documentMime, safeDocumentName } from "@/lib/internal-documents";
+import { listStoredFiles } from "@/lib/stored-files";
 import {
   Badge,
   BUCKET,
@@ -41,19 +42,22 @@ export function Documents({ store }: { store: PartnerData }) {
   const [internal, setInternal] = useState<{ path: string; size: number | null }[]>([]);
   const [history, setHistory] = useState<string | null>(null);
 
-  useEffect(() => {
-    void Promise.all(
-      DOCUMENT_FOLDERS.map(async (f) => {
-        const { data: files } = await db.storage.from(BUCKET).list(f.id, { limit: 200 });
-        return (files ?? [])
-          .filter((x) => x.id)
-          .map((x) => ({
-            path: `${f.id}/${x.name}`,
-            size: (x.metadata?.["size"] as number | undefined) ?? null,
-          }));
-      }),
-    ).then((lists) => setInternal(lists.flat()));
-  }, []);
+  /** The library's file names, read once and only when someone opens the list to link one. */
+  const asked = useRef(false);
+  function loadInternal() {
+    if (asked.current) return;
+    asked.current = true;
+    listStoredFiles(
+      "internal",
+      DOCUMENT_FOLDERS.map((f) => f.id),
+      { perPage: 500 },
+    )
+      .then((page) => setInternal(page.files))
+      .catch(() => {
+        asked.current = false;
+        toast.error("Could not load the Internal Docs files. Try again in a minute.");
+      });
+  }
 
   const name = (id: string | null) =>
     id ? (data.partners.find((p) => p.id === id)?.name ?? "Unknown") : "All operators";
@@ -192,7 +196,7 @@ export function Documents({ store }: { store: PartnerData }) {
             <Input name="file" type="file" />
           </Field>
           <Field label="Or link an Internal Docs file">
-            <select name="existing" className={field}>
+            <select name="existing" className={field} onFocus={loadInternal}>
               <option value="">None</option>
               {internal.map((i) => (
                 <option key={i.path} value={i.path}>
