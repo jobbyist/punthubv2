@@ -2,7 +2,7 @@ import { ExternalLink, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { SponsoredLabel } from "@/components/ads/ad-units";
+import { AdChip } from "@/components/ads/ad-chip";
 import { recordAdEvent, useAds } from "@/components/ads/ads-provider";
 import { OffshoreNote } from "@/components/ads/offshore-note";
 import { RgNotice } from "@/components/rg-notice";
@@ -33,7 +33,7 @@ export function PuntAiSponsor({ turn }: { turn: number }) {
     >
       <div className="flex items-center justify-between gap-2">
         <span className="flex items-center gap-2">
-          <SponsoredLabel kind="advertisement" />
+          <AdChip />
           <span className="text-xs font-semibold">{creative.partner_name}</span>
         </span>
         <button

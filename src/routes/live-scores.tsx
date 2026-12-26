@@ -3,6 +3,7 @@ import { RequireAuth } from "@/components/require-auth";
 import { useTranslation } from "react-i18next";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Activity, CalendarClock } from "lucide-react";
+import { AdSlot } from "@/components/ads/ad-units";
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
 import { LiveScoreLabel, useLiveNowFixtures, useStateText } from "@/components/live-score";
@@ -160,6 +161,7 @@ function LiveScoresPage() {
           </div>
         </div>
       </section>
+      <AdSlot placement="live-scores-list" format="banner" className="mt-6" />
     </AppShell>
   );
 }

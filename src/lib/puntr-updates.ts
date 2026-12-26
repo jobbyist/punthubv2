@@ -34,6 +34,7 @@ export const LIVE_UPDATES = [
   { key: "arenaStory", to: "/fantasy-arena", since: ARENA_OPENS_AT },
   { key: "arenaFaceoff", to: "/fantasy-arena", since: ARENA_OPENS_AT },
   { key: "arenaCards", to: "/fantasy-arena", since: ARENA_OPENS_AT },
+  { key: "bookmakerPrices", to: "/fixtures", since: "2026-12-26T12:00:00+02:00" },
   { key: "messages", to: "/messages", since: "2026-12-25T20:00:00+02:00" },
   { key: "duelPreview", to: "/duels", since: "2026-12-25T19:00:00+02:00" },
   { key: "oddsFilledIn", to: "/fixtures", since: "2026-12-24T12:00:00+02:00" },

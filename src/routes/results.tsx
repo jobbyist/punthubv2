@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { RequireAuth } from "@/components/require-auth";
 import { useTranslation } from "react-i18next";
 
+import { AdSlot } from "@/components/ads/ad-units";
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
 import { Blurred, FoundingGateCard, useGated } from "@/components/intel/guest-gate";
 import { useSession } from "@/components/session";
@@ -206,7 +207,7 @@ function Results() {
           </h2>
           <p className="mb-5 text-sm text-muted-foreground">{t("byDateBody")}</p>
           <div className="space-y-8">
-            {(days ?? []).map((day) => (
+            {(days ?? []).map((day, dayIndex) => (
               <div key={day.label}>
                 <div className="mb-3 flex flex-wrap items-center gap-3 text-sm">
                   <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
@@ -286,6 +287,9 @@ function Results() {
                     );
                   })}
                 </ul>
+                {dayIndex === 0 && (
+                  <AdSlot placement="results-list" format="banner" className="mt-4" />
+                )}
               </div>
             ))}
           </div>

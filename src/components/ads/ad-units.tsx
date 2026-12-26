@@ -1,19 +1,23 @@
 import { useOnboardingQuiet } from "@/hooks/use-onboarding-quiet";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowUpRight, X, Megaphone } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
+import { AdChip } from "@/components/ads/ad-chip";
 import { recordAdEvent, useAds } from "@/components/ads/ads-provider";
 import { OffshoreNote } from "@/components/ads/offshore-note";
 import { RgNotice } from "@/components/rg-notice";
 import { useConsentBannerPending } from "@/hooks/use-overlay-slot";
 import {
+  APPROVED_ONLY_SPOTS,
   OVERLAY_SECONDS,
   bookmakerAdsAllowedOn,
   overlayDue,
   parseOverlayState,
+  partnerColour,
   pickAdUnit,
+  pickOverlayUnit,
   slotRoll,
   type AdFormat,
   type AdUnit,
@@ -24,33 +28,14 @@ const OVERLAY_KEY = "puntr:ads:overlay";
 /** One count per page view: effects can run twice for the same path (dev StrictMode, hydration). */
 let lastCounted = { path: "", at: 0 };
 
-/** Every paid unit carries one of these two labels (owner rule, 28 Nov 2026). */
-export function SponsoredLabel({
-  kind = "sponsored",
-  className = "",
-}: {
-  kind?: "sponsored" | "advertisement";
-  className?: string;
-}) {
-  const { t } = useTranslation("affiliate");
-  return (
-    <span
-      className={`inline-flex items-center border border-foreground/70 px-1.5 py-0.5 text-xs font-extrabold leading-none text-foreground ${className}`}
-    >
-      {t(kind === "sponsored" ? "ads.sponsored" : "ads.advertisement")}
-    </span>
-  );
-}
-
 /** "Go ad-free with Puntr Pro" link shown on every unit. */
 export function AdFreeLink({ className = "" }: { className?: string }) {
   const { t } = useTranslation("affiliate");
   return (
     <Link
       to="/pricing"
-      className={`inline-flex items-center gap-1 text-[10px] font-semibold text-muted-foreground underline-offset-2 hover:text-primary hover:underline ${className}`}
+      className={`inline-block py-1 text-xs font-semibold text-muted-foreground underline underline-offset-2 hover:text-primary ${className}`}
     >
-      <Megaphone className="size-3" aria-hidden="true" />
       {t("ads.goAdFree")}
     </Link>
   );
@@ -89,36 +74,66 @@ function onAdClick(unit: AdUnit, placement: string) {
   });
 }
 
-function Logo({ unit, className }: { unit: AdUnit; className: string }) {
+/**
+ * The bookmaker's own colour with its logo on a white plate. Artwork the bookmaker supplied is shown whole and
+ * unaltered instead: never cropped, recoloured or written over.
+ */
+function Brand({ unit, className = "", chip = true }: BrandProps) {
   const { logoFor } = useAds();
-  const src = unit.imageUrl ?? logoFor(unit.partnerName, unit.partnerSlug);
-  if (src) {
-    return (
-      <span
-        className={`grid shrink-0 place-items-center border border-border bg-white p-2 ${className}`}
-      >
+  const logo = logoFor(unit.partnerName, unit.partnerSlug);
+  return (
+    <div
+      className={`relative grid place-items-center overflow-hidden ${className}`}
+      style={{ backgroundColor: partnerColour(unit.partnerSlug) }}
+    >
+      {unit.imageUrl ? (
         <img
-          src={src}
+          src={unit.imageUrl}
           alt={unit.partnerName}
           loading="lazy"
           className="max-h-full max-w-full object-contain"
         />
-      </span>
-    );
-  }
-  return (
-    <span
-      className={`grid shrink-0 place-items-center bg-ink text-sm font-black text-white ${className}`}
-    >
-      {unit.partnerName
-        .split(/\s+/)
-        .slice(0, 2)
-        .map((w) => w[0])
-        .join("")
-        .toUpperCase()}
-    </span>
+      ) : (
+        <span className="grid h-24 w-44 place-items-center rounded-2xl bg-white p-4">
+          {logo ? (
+            <img
+              src={logo}
+              alt={unit.partnerName}
+              loading="lazy"
+              className="max-h-16 max-w-full object-contain"
+            />
+          ) : (
+            <span className="font-display text-xl font-extrabold text-ink">{unit.partnerName}</span>
+          )}
+        </span>
+      )}
+      {chip && !unit.imageUrl && (
+        <span className="absolute left-4 top-4">
+          <AdChip onColour />
+        </span>
+      )}
+    </div>
   );
 }
+
+type BrandProps = { unit: AdUnit; className?: string; chip?: boolean };
+
+/** 18+, terms, helpline, the licence note where one applies, and the way to browse without ads. */
+function SmallPrint({ unit }: { unit: AdUnit }) {
+  // The line below already says 18+ and terms; only a bookmaker's own extra terms need a line of their own.
+  const extra = unit.termsLine && !/^18\+( only)?\.? T&Cs apply\.?$/i.test(unit.termsLine);
+  return (
+    <div className="mt-3">
+      {extra && <p className="text-xs leading-relaxed text-muted-foreground">{unit.termsLine}</p>}
+      <RgNotice variant="ad" />
+      <OffshoreNote slug={unit.partnerSlug} className="mt-0.5" />
+      <AdFreeLink />
+    </div>
+  );
+}
+
+const CTA =
+  "group inline-flex min-h-12 items-center justify-center gap-1.5 rounded-2xl bg-primary px-5 text-center text-[15px] font-bold text-primary-foreground transition-colors hover:bg-primary/90";
 
 /** Compact one-tap 18+ confirmation shown in a slot before any partner link is revealed. */
 function AgeGateSlot({ compact }: { compact?: boolean }) {
@@ -129,13 +144,13 @@ function AgeGateSlot({ compact }: { compact?: boolean }) {
       className={`card-surface flex flex-wrap items-center justify-between gap-3 ${compact ? "p-3" : "p-4"}`}
     >
       <div className="flex min-w-0 items-center gap-2">
-        <SponsoredLabel />
-        <p className="text-xs font-medium text-muted-foreground">{t("ads.agePrompt")}</p>
+        <AdChip />
+        <p className="text-sm font-medium text-muted-foreground">{t("ads.agePrompt")}</p>
       </div>
       <button
         type="button"
         onClick={confirmAge}
-        className="rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground transition hover:opacity-90"
+        className="min-h-11 rounded-2xl bg-primary px-4 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
       >
         {t("placement.confirm")}
       </button>
@@ -153,7 +168,10 @@ export function AdSlot({
   seed = 0,
   className = "",
   listItem = false,
+  fill = true,
 }: {
+  /** A card fills its grid cell. Off where the column around it is taller than the card. */
+  fill?: boolean;
   /** Wrap in <li> so a grid keeps no empty cell when the slot renders nothing. */
   listItem?: boolean;
   placement: string;
@@ -164,16 +182,19 @@ export function AdSlot({
 }) {
   const { t } = useTranslation("affiliate");
   const ads = useAds();
-  const unit =
-    ads.eligible && ads.ageConfirmed
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  const found =
+    ads.eligible && bookmakerAdsAllowedOn(path)
       ? pickAdUnit(ads, placement, format, slotRoll(placement, seed))
       : null;
+  const unit = ads.ageConfirmed ? found : null;
   const ref = useImpression(unit, placement);
-  const wrap = (node: ReactNode) => (listItem ? <li>{node}</li> : node);
+  const wrap = (node: ReactNode) => (listItem ? <li className="col-span-full">{node}</li> : node);
 
-  if (!ads.eligible) return null;
-  if (!ads.ageConfirmed) {
-    return format === "text_link"
+  if (!found) return null;
+  if (!unit) {
+    // A new spot stays empty until 18+ is confirmed; the slots that already asked still do.
+    return format === "text_link" || APPROVED_ONLY_SPOTS.has(placement)
       ? null
       : wrap(
           <div className={className}>
@@ -181,11 +202,9 @@ export function AdSlot({
           </div>,
         );
   }
-  if (!unit) return null;
 
   const cta = unit.ctaLabel ?? t("ads.defaultCta", { name: unit.partnerName });
   const body = unit.body ?? t("ads.defaultBody", { name: unit.partnerName });
-  const terms = unit.termsLine ?? t("ads.defaultTerms");
   const linkProps = {
     href: unit.href,
     target: "_blank",
@@ -195,89 +214,96 @@ export function AdSlot({
 
   if (format === "text_link") {
     return wrap(
-      <div ref={ref} className={`flex flex-wrap items-center gap-2 text-xs ${className}`}>
-        <SponsoredLabel />
+      <div ref={ref} className={`flex flex-wrap items-center gap-2 text-sm ${className}`}>
+        <AdChip />
         <a
           {...linkProps}
           className="font-semibold text-foreground underline underline-offset-2 hover:text-primary"
         >
           {cta}
         </a>
-        <span className="text-muted-foreground">· {terms}</span>
+        <RgNotice variant="ad" />
         <OffshoreNote slug={unit.partnerSlug} className="w-full" />
       </div>,
     );
   }
+
+  const button = (
+    <a {...linkProps} className={CTA}>
+      {cta}
+      <ArrowUpRight
+        className="size-[1.125rem] shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        aria-hidden="true"
+      />
+    </a>
+  );
 
   if (format === "banner") {
     return wrap(
       <aside
         ref={ref}
         aria-label={t("ads.aria", { name: unit.partnerName })}
-        className={`card-surface relative overflow-hidden border-primary/25 ${className}`}
+        className={`overflow-hidden rounded-[1.375rem] bg-card ${className}`}
       >
-        <span
-          className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-primary"
-          aria-hidden="true"
-        />
-        <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-2 sm:px-5">
-          <SponsoredLabel />
-          <AdFreeLink />
-        </div>
-        <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5">
-          <Logo unit={unit} className="h-14 w-24" />
-          <div className="min-w-0 flex-1">
-            <p className="font-display text-lg font-extrabold leading-tight">{unit.headline}</p>
-            <p className="mt-1 text-sm text-muted-foreground">{body}</p>
+        {/* The bookmaker's own banner, whole and unaltered. Too small to read on a phone, so that gets the logo and words. */}
+        {unit.imageUrl && (
+          <div className="hidden p-5 md:block">
+            <div className="mx-auto w-fit max-w-full">
+              <div className="mb-3">
+                <AdChip />
+              </div>
+              <a {...linkProps} className="block">
+                <img
+                  src={unit.imageUrl}
+                  alt={`${unit.partnerName}: ${unit.headline}. ${cta}`}
+                  loading="lazy"
+                  className="max-h-64 w-auto max-w-full"
+                />
+              </a>
+              <SmallPrint unit={unit} />
+            </div>
           </div>
-          <a
-            {...linkProps}
-            className="rounded-2xl group inline-flex shrink-0 items-center justify-center gap-1.5 bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:opacity-90"
-          >
-            {cta}
-            <ArrowUpRight
-              className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </a>
-        </div>
-        <div className="border-t border-border px-4 py-2 sm:px-5">
-          <p className="text-[10px] font-semibold text-muted-foreground">{terms}</p>
-          <OffshoreNote slug={unit.partnerSlug} />
-          <RgNotice variant="compact" className="text-[10px]" />
+        )}
+        <div className={unit.imageUrl ? "md:hidden" : "sm:grid sm:grid-cols-[15rem_minmax(0,1fr)]"}>
+          <Brand unit={{ ...unit, imageUrl: null }} className="h-36 sm:h-full sm:min-h-44" />
+          <div className="p-5 sm:p-6">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+              <div className="min-w-0">
+                <p className="font-display text-xl font-extrabold leading-tight text-balance sm:text-2xl">
+                  {unit.headline}
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground sm:text-[15px]">{body}</p>
+              </div>
+              <div className="grid shrink-0">{button}</div>
+            </div>
+            <SmallPrint unit={unit} />
+          </div>
         </div>
       </aside>,
     );
   }
 
-  // card: sits inside grids and feeds, same footprint as a list item.
+  // card: sits inside grids, feeds and the side column.
   return wrap(
     <aside
       ref={ref}
       aria-label={t("ads.aria", { name: unit.partnerName })}
-      className={`card-surface flex h-full flex-col border-primary/25 p-4 ${className}`}
+      className={`flex ${fill ? "h-full" : ""} flex-col overflow-hidden rounded-[1.375rem] bg-card ${className}`}
     >
-      <div className="flex items-center justify-between gap-2">
-        <SponsoredLabel />
-        <AdFreeLink />
-      </div>
-      <div className="mt-3 flex items-center gap-3">
-        <Logo unit={unit} className="h-11 w-16" />
-        <p className="min-w-0 font-display text-base font-extrabold leading-tight">
+      <Brand unit={unit} className="h-36 shrink-0" />
+      <div className="flex flex-1 flex-col p-5">
+        {unit.imageUrl && (
+          <div className="mb-2">
+            <AdChip />
+          </div>
+        )}
+        <p className="font-display text-xl font-extrabold leading-tight text-balance">
           {unit.headline}
         </p>
+        <p className="mb-4 mt-2 flex-1 text-sm text-muted-foreground">{body}</p>
+        {button}
+        <SmallPrint unit={unit} />
       </div>
-      <p className="mt-2 flex-1 text-xs leading-relaxed text-muted-foreground">{body}</p>
-      <a
-        {...linkProps}
-        className="rounded-2xl group mt-3 inline-flex items-center justify-center gap-1.5 bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground transition hover:opacity-90"
-      >
-        {cta}
-        <ArrowUpRight className="size-3.5" aria-hidden="true" />
-      </a>
-      <p className="mt-2 text-[10px] font-semibold text-muted-foreground">{terms}</p>
-      <OffshoreNote slug={unit.partnerSlug} />
-      <RgNotice variant="compact" className="text-[10px]" />
     </aside>,
   );
 }
@@ -330,7 +356,8 @@ export function AdOverlay() {
         return;
       }
       if (!a.eligible || !a.ageConfirmed) return;
-      const picked = pickAdUnit(a, "interstitial", "overlay", Math.random());
+      const start = due.shown === 0 ? Math.random() : due.start;
+      const picked = pickOverlayUnit(a, start, due.shown);
       if (!picked) return;
       try {
         window.sessionStorage.setItem(
@@ -340,6 +367,7 @@ export function AdOverlay() {
             shown: due.shown + 1,
             lastShownAt: Date.now(),
             lastShownView: due.views,
+            start,
           }),
         );
       } catch {
@@ -384,27 +412,30 @@ export function AdOverlay() {
 
   const cta = unit.ctaLabel ?? t("ads.defaultCta", { name: unit.partnerName });
   const body = unit.body ?? t("ads.defaultBody", { name: unit.partnerName });
-  const terms = unit.termsLine ?? t("ads.defaultTerms");
 
+  // A bottom sheet on a phone, a centred panel from tablet size up.
   return (
-    <div className="fixed inset-0 z-[70] grid place-items-center p-4" role="presentation">
+    <div
+      className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-4"
+      role="presentation"
+    >
       <button
         type="button"
         aria-label={t("ads.close")}
         tabIndex={-1}
         onClick={() => dismiss(true)}
-        className="absolute inset-0 bg-ink/60 backdrop-blur-[2px] motion-safe:animate-in motion-safe:fade-in-0"
+        className="absolute inset-0 bg-ink/65 motion-safe:animate-in motion-safe:fade-in-0"
       />
       <div
         role="dialog"
         aria-modal="true"
         aria-label={t("ads.overlayAria", { name: unit.partnerName })}
-        className="relative w-full max-w-md border border-border bg-background shadow-2xl motion-safe:animate-in motion-safe:zoom-in-95"
+        className="relative max-h-[92dvh] w-full overflow-y-auto rounded-t-[1.75rem] bg-card pb-[env(safe-area-inset-bottom)] shadow-2xl motion-safe:animate-in motion-safe:slide-in-from-bottom-8 sm:max-w-md sm:rounded-[1.75rem] sm:motion-safe:zoom-in-95"
       >
-        <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-2.5">
-          <SponsoredLabel kind="advertisement" />
+        <div className="flex items-center justify-between gap-2 py-3 pl-5 pr-3">
+          <AdChip />
           <div className="flex items-center gap-3">
-            <span className="text-[10px] font-semibold text-muted-foreground tnum" aria-live="off">
+            <span className="text-[13px] text-muted-foreground tnum" aria-live="off">
               {t("ads.closesIn", { count: Math.max(0, left) })}
             </span>
             <button
@@ -412,22 +443,24 @@ export function AdOverlay() {
               type="button"
               onClick={() => dismiss(true)}
               aria-label={t("ads.close")}
-              className="grid size-8 place-items-center border border-border text-foreground hover:border-primary hover:text-primary"
+              className="grid size-11 place-items-center rounded-full bg-muted text-foreground transition-colors hover:bg-border"
             >
-              <X className="size-4" aria-hidden="true" />
+              <X className="size-5" aria-hidden="true" />
             </button>
           </div>
         </div>
-        <span
-          className="block h-0.5 origin-left bg-primary transition-transform duration-1000 ease-linear"
-          style={{ transform: `scaleX(${Math.max(0, left) / OVERLAY_SECONDS})` }}
-          aria-hidden="true"
-        />
-        <div className="p-6 text-center">
-          <Logo unit={unit} className="mx-auto h-16 w-28" />
-          <p className="mt-4 font-display text-2xl font-extrabold leading-tight">{unit.headline}</p>
-          <p className="mt-2 text-sm text-muted-foreground">{body}</p>
-          <OffshoreNote slug={unit.partnerSlug} className="mt-2" />
+        <div className="h-1 bg-muted" aria-hidden="true">
+          <span
+            className="block h-full origin-left rounded-r-full bg-primary transition-transform duration-1000 ease-linear"
+            style={{ transform: `scaleX(${Math.max(0, left) / OVERLAY_SECONDS})` }}
+          />
+        </div>
+        <Brand unit={unit} chip={false} className="h-44" />
+        <div className="px-6 pb-5 pt-6 text-center">
+          <p className="font-display text-[1.625rem] font-extrabold leading-tight text-balance">
+            {unit.headline}
+          </p>
+          <p className="mb-5 mt-2.5 text-[15px] text-muted-foreground">{body}</p>
           <a
             href={unit.href}
             target="_blank"
@@ -436,23 +469,19 @@ export function AdOverlay() {
               onAdClick(unit, "interstitial");
               setUnit(null);
             }}
-            className="rounded-2xl group mt-5 inline-flex w-full items-center justify-center gap-1.5 bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:opacity-90"
+            className={`${CTA} w-full`}
           >
             {cta}
-            <ArrowUpRight className="size-4" aria-hidden="true" />
+            <ArrowUpRight className="size-[1.125rem] shrink-0" aria-hidden="true" />
           </a>
           <button
             type="button"
             onClick={() => dismiss(true)}
-            className="mt-2 w-full py-2 text-xs font-semibold text-muted-foreground hover:text-foreground"
+            className="mt-1 min-h-11 w-full text-sm font-semibold text-foreground hover:text-primary"
           >
             {t("ads.continue")}
           </button>
-          <p className="mt-2 text-[10px] font-semibold text-muted-foreground">{terms}</p>
-          <RgNotice variant="compact" className="mt-1 text-[10px]" />
-        </div>
-        <div className="flex items-center justify-center border-t border-border px-4 py-2.5">
-          <AdFreeLink />
+          <SmallPrint unit={unit} />
         </div>
       </div>
     </div>

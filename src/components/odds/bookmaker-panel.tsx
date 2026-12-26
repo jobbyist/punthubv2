@@ -7,7 +7,7 @@ import { AdChip } from "@/components/ads/ad-chip";
 import { RgNotice } from "@/components/rg-notice";
 import { useNow } from "@/hooks/use-now";
 import { useVisibleOnce } from "@/hooks/use-visible-once";
-import type { AdPartner } from "@/lib/ads";
+import { partnerHeldFrom, type AdPartner } from "@/lib/ads";
 import { trackEvent } from "@/lib/analytics";
 import { formatTime, odds as formatOdds } from "@/lib/format";
 import {
@@ -28,7 +28,7 @@ export function BookmakerPanel(props: PanelProps) {
   const ads = useAds();
   if (!ads.eligible || !ads.ageConfirmed) return null;
   const partners = CARD_BOOKMAKERS.map((slug) => ads.partners.find((p) => p.slug === slug)).filter(
-    (p): p is AdPartner => Boolean(p),
+    (p): p is AdPartner => Boolean(p) && !partnerHeldFrom(p!.slug, props.placement ?? "match-card"),
   );
   return partners.length ? <Panel {...props} partners={partners} /> : null;
 }

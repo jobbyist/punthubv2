@@ -61,6 +61,10 @@
     "arenaCards": {
       "title": "Skaars kaarte",
       "body": "Gebruik punte uit Fantasy Arena-rondes om skaars 3D-kaarte oop te sluit. ’n Kaart gee daardie speler 5% meer punte in jou daaglikse rondes."
+    },
+    "bookmakerPrices": {
+      "title": "Beroepswedders se pryse op wedstrydkaarte",
+      "body": "Sien ’n vennootwedder se pryse onder ’n komende wedstryd, gemerk as advertensie. Jou keuse gebruik altyd Puntr se kanse. 18+."
     }
   },
   "coming": {

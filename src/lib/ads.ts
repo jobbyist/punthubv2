@@ -2,7 +2,7 @@
  * Ads and affiliate units: pure selection and frequency-cap logic (no React, no Supabase), so it is unit tested.
  * Rules (CLAUDE.md Affiliates + owner request 28 Nov 2026):
  * - Only live, licensed partners from the public views; creatives only once the partner approved them.
- * - Every unit is labelled SPONSORED or ADVERTISEMENT and carries 18+ / T&Cs / the helpline.
+ * - Every unit is labelled "Ad" and carries 18+ / T&Cs / the helpline.
  * - Puntr Pro members, guests who have not confirmed 18+ and members on a break never see a unit.
  * - Interstitials are frequency capped, dismissible at once and close on their own after a few seconds.
  */
@@ -78,12 +78,15 @@ export type OverlayState = {
   lastShownAt: number;
   /** Page-view count when the last interstitial showed. */
   lastShownView: number;
+  /** Where this visit starts in the order of partners, in [0, 1). */
+  start: number;
 };
 export const EMPTY_OVERLAY_STATE: OverlayState = {
   views: 0,
   shown: 0,
   lastShownAt: 0,
   lastShownView: 0,
+  start: 0,
 };
 
 /** Decide on a page view whether an interstitial is due. `state.views` already counts this view. */
@@ -104,6 +107,7 @@ export function parseOverlayState(raw: string | null): OverlayState {
       shown: n(v.shown),
       lastShownAt: n(v.lastShownAt),
       lastShownView: n(v.lastShownView),
+      start: Math.min(n(v.start), 0.999999),
     };
   } catch {
     return EMPTY_OVERLAY_STATE;
@@ -127,49 +131,96 @@ function weighted<T extends { weight: number }>(items: T[], roll: number): T | u
 }
 
 /**
- * Choose the unit for a slot. Approved creatives for the format and placement win; otherwise a live partner
- * gets Puntr's neutral default unit (name, logo, sign-up link; no invented offers). `roll` rotates partners.
+ * The spots added on 26 December 2026. They show only wording or artwork the bookmaker approved (Admin > Affiliates >
+ * creatives), never Puntr's default unit.
  */
-export function pickAdUnit(
-  { partners, creatives }: { partners: AdPartner[]; creatives: AdCreative[] },
-  placement: string,
-  format: AdFormat,
-  roll: number,
-): AdUnit | null {
-  const live = new Set(partners.map((p) => p.id));
-  const fits = creatives.filter(
-    (c) => live.has(c.partner_id) && creativeFits(c, placement, format),
+export const APPROVED_ONLY_SPOTS: ReadonlySet<string> = new Set([
+  "homepage-top",
+  "matchday-list",
+  "fixtures-list",
+  "live-scores-list",
+  "results-list",
+  "side-column",
+]);
+
+/** Kept off the spots above and the match page until the owner says otherwise (26 Dec 2026). */
+const HELD_PARTNERS: ReadonlySet<string> = new Set(["1xbet"]);
+
+export function partnerHeldFrom(slug: string | null, placement: string): boolean {
+  return (
+    slug !== null &&
+    HELD_PARTNERS.has(slug) &&
+    (APPROVED_ONLY_SPOTS.has(placement) || placement === "match-page")
   );
+}
+
+type Inventory = { partners: AdPartner[]; creatives: AdCreative[] };
+
+/** Each partner that may fill a slot, with the approved creatives that fit it. */
+function candidates({ partners, creatives }: Inventory, placement: string, format: AdFormat) {
+  // A full-screen ad always needs the partner's own approved wording.
+  const approvedOnly = format === "overlay" || APPROVED_ONLY_SPOTS.has(placement);
+  return partners
+    .filter((p) => !partnerHeldFrom(p.slug, placement))
+    .map((partner) => ({
+      partner,
+      fits: creatives.filter(
+        (c) => c.partner_id === partner.id && creativeFits(c, placement, format),
+      ),
+    }))
+    .filter((x) => x.fits.length > 0 || !approvedOnly);
+}
+
+function toUnit(
+  { partner: p, fits }: { partner: AdPartner; fits: AdCreative[] },
+  roll: number,
+): AdUnit {
   const c = weighted(fits, roll);
-  if (c) {
-    return {
-      partnerId: c.partner_id,
-      partnerName: c.partner_name,
-      partnerSlug: c.partner_slug,
-      creativeId: c.id,
-      headline: c.headline,
-      body: c.body,
-      ctaLabel: c.cta_label,
-      imageUrl: c.image_url,
-      href: c.tracking_link,
-      termsLine: c.terms_line,
-    };
-  }
-  if (partners.length === 0) return null;
-  const p = partners[Math.min(partners.length - 1, Math.floor(roll * partners.length))]!;
   return {
     partnerId: p.id,
     partnerName: p.name,
     partnerSlug: p.slug,
-    creativeId: null,
-    headline: p.name,
-    body: null,
-    ctaLabel: null,
-    imageUrl: null,
-    href: p.tracking_link,
-    termsLine: null,
+    creativeId: c?.id ?? null,
+    headline: c?.headline ?? p.name,
+    body: c?.body ?? null,
+    ctaLabel: c?.cta_label ?? null,
+    imageUrl: c?.image_url ?? null,
+    href: c?.tracking_link ?? p.tracking_link,
+    termsLine: c?.terms_line ?? null,
   };
 }
+
+/**
+ * Choose the unit for a slot. The partner comes first, so every live partner gets an equal share; then its approved
+ * creative for the format and placement, or Puntr's neutral default unit (name, logo, link; no invented offers).
+ * `roll` in [0, 1) rotates both.
+ */
+export function pickAdUnit(
+  inventory: Inventory,
+  placement: string,
+  format: AdFormat,
+  roll: number,
+): AdUnit | null {
+  const list = candidates(inventory, placement, format);
+  if (list.length === 0) return null;
+  const at = Math.min(Math.max(roll, 0), 0.999999) * list.length;
+  return toUnit(list[Math.floor(at)]!, at % 1);
+}
+
+/** Full-screen ads take turns: a visit starts at a random partner (`start`) and moves to the next each time. */
+export function pickOverlayUnit(inventory: Inventory, start: number, shown: number): AdUnit | null {
+  const list = candidates(inventory, "interstitial", "overlay");
+  if (list.length === 0) return null;
+  return toUnit(list[(Math.floor(start * list.length) + shown) % list.length]!, Math.random());
+}
+
+/** The bookmaker's own colour behind its logo plate. */
+const PARTNER_COLOURS: Readonly<Record<string, string>> = {
+  "10bet": "#000000",
+  "1xbet": "#0b2f56",
+  hollywoodbets: "#4a1a8c",
+};
+export const partnerColour = (slug: string | null) => PARTNER_COLOURS[slug ?? ""] ?? "#0d0d0d";
 
 /** Stable roll per slot so a unit does not change on every re-render. */
 export function slotRoll(seed: string, salt = 0): number {
@@ -200,4 +251,31 @@ export function withAdBreaks<T>(
 export function bannerPlacement(path: string): string {
   const section = (path.split("/")[1] ?? "").toLowerCase().replace(/[^a-z0-9-]/g, "");
   return section ? `${section.slice(0, 33)}-banner` : "homepage";
+}
+
+const isHttps = (link: unknown) => typeof link === "string" && /^https:\/\//i.test(link);
+
+/** What /api/live-partners answers, made safe for the ad spots: only https links reach a button. */
+export function parseInventory(body: unknown): { partners: AdPartner[]; creatives: AdCreative[] } {
+  const { partners, creatives } = (body ?? {}) as { partners?: unknown; creatives?: unknown };
+  return {
+    partners: ((Array.isArray(partners) ? partners : []) as Record<string, unknown>[])
+      .filter((r) => r["id"] && r["name"] && isHttps(r["tracking_link"]))
+      .map((r) => ({
+        id: String(r["id"]),
+        name: String(r["name"]),
+        slug:
+          typeof r["slug"] === "string"
+            ? r["slug"]
+            : String(r["name"])
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-|-$/g, ""),
+        tracking_link: String(r["tracking_link"]),
+        website_url: typeof r["website_url"] === "string" ? r["website_url"] : null,
+      })),
+    creatives: ((Array.isArray(creatives) ? creatives : []) as AdCreative[]).filter((c) =>
+      isHttps(c?.tracking_link),
+    ),
+  };
 }
