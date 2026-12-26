@@ -320,7 +320,12 @@ export function AdOverlay() {
     let timer = 0;
     const attempt = () => {
       const { ads: a, consentPending: pending } = live.current;
-      if (!a.ready || pending || document.documentElement.hasAttribute("data-tour-open")) {
+      // Never over the cookie banner, the tour, or a sheet the member is using, such as sign in or a pick.
+      const busy =
+        pending ||
+        document.documentElement.hasAttribute("data-tour-open") ||
+        document.querySelector('[role="dialog"], [role="alertdialog"]') !== null;
+      if (!a.ready || busy) {
         if (++tries < 8) timer = window.setTimeout(attempt, 500);
         return;
       }

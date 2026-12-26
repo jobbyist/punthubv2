@@ -42,6 +42,7 @@
     "canChange": "Prices can change. Your Puntr pick always uses Puntr's odds.",
     "home": "Home",
     "draw": "Draw",
-    "away": "Away"
+    "away": "Away",
+    "seeOddsShort": "See odds"
   }
 }

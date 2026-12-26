@@ -129,7 +129,7 @@ function Panel({
                 <Prices price={price} labels={labels} />
               ) : (
                 <span className="min-w-0 flex-1 text-center text-sm font-semibold">
-                  {t("panel.seeOdds", { name: partner.name })}
+                  {t("panel.seeOddsShort")}
                 </span>
               )}
               <ArrowUpRight className="size-[1.125rem] shrink-0 text-primary" aria-hidden />
@@ -153,7 +153,7 @@ function Panel({
 /** The partner's own logo, unaltered, on a white plate so it reads in dark mode too. */
 function PartnerMark({ partner, src }: { partner: AdPartner; src: string | null }) {
   return (
-    <span className="grid h-9 w-20 shrink-0 place-items-center rounded-lg bg-white p-1">
+    <span className="grid h-9 w-[4.25rem] shrink-0 place-items-center rounded-lg bg-white p-1">
       {src ? (
         <img
           src={src}
