@@ -27,7 +27,7 @@ export const Route = createFileRoute("/api/cron/sync-results")({
               { status: 503 },
             );
 
-          const { syncResults } = await import("@/lib/sports/sync.server");
+          const { olderOpenPicksDue, syncResults } = await import("@/lib/sports/sync.server");
           const { createFixtureStore } = await import("@/lib/sports/store.server");
           // Settle as soon as a competition's results are saved; the two-minute settle job remains the backstop.
           const settleNow = async () => {
@@ -43,7 +43,10 @@ export const Route = createFileRoute("/api/cron/sync-results")({
             }
           };
 
-          const report = await syncResults(provider, createFixtureStore(), new Date(), {
+          const now = new Date();
+          const report = await syncResults(provider, createFixtureStore(), now, {
+            // Older matches with open picks take turns; a run started by hand always looks at them.
+            withOlder: force || Boolean(only?.length) || olderOpenPicksDue(now),
             ...(only?.length ? { only } : {}),
             ...(force ? { force: true } : {}),
             concurrency: 4,

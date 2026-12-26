@@ -14,6 +14,8 @@ export interface FixtureStore {
     since: Date,
     now: Date,
     priority?: boolean,
+    /** Priority runs only: also list matches more than a day old whose picks are still open. Default true. */
+    withOlder?: boolean,
   ): Promise<
     {
       provider: string;
@@ -126,6 +128,16 @@ export function dueStandardResultFixtures<T extends { kickoffAt: string }>(
   return open.filter((o) => Date.parse(o.kickoffAt) >= cutoff);
 }
 
+/**
+ * Matches that ended more than a day ago with picks still open are looked up in one five-minute slot out of seven
+ * (every 35 minutes), not on every two- and five-minute run: a few matches no source has a result for kept the results
+ * engine and the database busy around the clock (26 Dec 2026). Seven shares no factor with the usual batch counts, so
+ * every batch still gets its turn. `private.cron_has_work` in the database uses the same rule for the two-minute job.
+ */
+export function olderOpenPicksDue(now: Date): boolean {
+  return Math.floor(now.getTime() / (5 * 60_000)) % 7 === 0;
+}
+
 export async function syncResults(
   provider: SportsProvider,
   store: FixtureStore,
@@ -139,6 +151,8 @@ export async function syncResults(
      * such a feed are left for the usual results runs.
      */
     feedOnly?: boolean;
+    /** Priority runs: include matches more than a day old with open picks. Left out, they are included. */
+    withOlder?: boolean;
     /** Called after each competition's results are saved, so settlement does not wait for the whole run. */
     afterUpsert?: () => Promise<void>;
     /** Stop starting new competitions after this long; the next run picks them up. */
@@ -156,7 +170,12 @@ export async function syncResults(
         ? PRIORITY_RESULTS_LOOKBACK_HOURS * 60 * 60 * 1000
         : RESULTS_LOOKBACK_DAYS * DAY),
   );
-  const openAll = await store.openSince(since, now, options.priority ?? false);
+  const openAll = await store.openSince(
+    since,
+    now,
+    options.priority ?? false,
+    options.withOlder ?? true,
+  );
   const open =
     options.priority || options.force ? openAll : dueStandardResultFixtures(openAll, now);
   if (open.length === 0)
