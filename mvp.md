@@ -1469,8 +1469,10 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] Owner, 26 Dec 2026: "Turn on 1xbet odds now and build the bookmaker ads", after "please ensure that we don't exceed the free tier limits".
 - [x] "Bookmakers" part on upcoming football match cards: 1xBet's match-result prices and the read time, or a link; labelled "Ad", 18+, terms, helpline and the Curaçao note. Not for Pro members, members on a break or before 18+ is confirmed.
 - [x] Free plan stops: credits checked first, 14 a day, nothing at 50 left. Three reads a day.
-- [ ] 10bet: tracking link, approved adverts, and its written consent before any price of its is read.
-- [ ] Tuesday 29 December: the wider bookmaker ads, with the homepage, roadmap and How it works updates.
+- [x] 10bet: tracking link, approved offer and banner (owner, 26 Dec 2026: "All the 10bet affiliate ad components can go live").
+- [ ] 10bet: its written consent, or a feed, before any price of its is read.
+- [x] The wider bookmaker ads (Platform Updates "Bookmaker ads: more places, and a new pop-up"), with the homepage, roadmap and How it works updates. Moved from 29 to 26 December by the owner.
+- [ ] Hollywoodbets: approved adverts for its pop-up and the new spots.
 
 ## 26 December 2026: lighter admin document pages (Platform Updates "Admin: document pages list files without making a link for each")
 

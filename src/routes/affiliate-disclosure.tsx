@@ -37,10 +37,11 @@ function AffiliateDisclosure() {
           Every partner banner, card, text link and full-screen advertisement is labelled
           &quot;Ad&quot;, &quot;Sponsored&quot; or &quot;Advertisement&quot;. A partner appears only
           after we have checked and recorded its licence. Where we do not yet hold creative supplied
-          by the partner, the unit uses Puntr&apos;s own standard wording. A full-screen
-          advertisement appears rarely, can be closed at once and closes by itself after a few
-          seconds. No partner banner or full-screen advertisement is shown on sign-up, account,
-          payment, help or legal pages.
+          by the partner, the unit uses Puntr&apos;s own standard wording. Partner advertisements
+          show between matches, on match, live score and result pages, on the homepage and in the
+          side column. A full-screen advertisement appears rarely, can be closed at once and closes
+          by itself after a few seconds. No partner banner or full-screen advertisement is shown on
+          sign-up, account, payment, help or legal pages, or in Fantasy Arena.
         </p>
         <p>
           Bookmaker profiles in the{" "}

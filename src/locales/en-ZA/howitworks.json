@@ -61,7 +61,7 @@
       "r3": "Lost: you lose 1 unit.",
       "r4": "Void: 0 units. This covers a match that is postponed, abandoned or cancelled.",
       "r5": "Stacks win only when every part comes in. They don't score Mini-League points, and double chance can't be stacked.",
-      "r6": "Puntr sets the odds. If you add a photo of a bookmaker slip, we use the odds on it, up to 15% above Puntr's own.",
+      "r6": "Puntr sets the odds. If you add a photo of a bookmaker slip, we use the odds on it, up to 15% above Puntr's own. Prices marked as an ad on a match card are a bookmaker's own and never set your odds.",
       "r7": "Picks are graded from a checked full-time score: the competition's official site, two independent sports sources, or a sports data feed that no other source contradicts.",
       "r8": "If a result is corrected, the correction is added as a new entry. The earlier entry is never overwritten."
     }

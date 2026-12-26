@@ -7,6 +7,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { MotionConfig, motion } from "motion/react";
 import { Check, Play, X as CloseIcon } from "lucide-react";
 
+import { AdSlot } from "@/components/ads/ad-units";
 import { AffiliateBanner, PlatformRail } from "@/components/affiliate";
 import { BadgeMarquee } from "@/components/motion/badge-marquee";
 import { HeroBackdrop } from "@/components/motion/hero-backdrop";
@@ -407,6 +408,7 @@ function Landing() {
         </section>
 
         <HomeMatchday fixtures={next} failed={nextFailed} />
+        <AdSlot placement="homepage-top" format="banner" className="mt-6" />
         <PslHubBanner placement="home" className="mt-6" />
 
         <div className="mt-12">

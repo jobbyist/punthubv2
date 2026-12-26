@@ -9,6 +9,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { EmptyState } from "@/components/empty-state";
+import { AdSlot } from "@/components/ads/ad-units";
 import { AffiliateBanner } from "@/components/affiliate";
 import { AppShell, PageHeading } from "@/components/layout/app-shell";
 import { AnalyticsDrawer } from "@/components/match/analytics-drawer";
@@ -466,7 +467,7 @@ function Fixtures() {
         <LayoutGroup id="fixtures-grid">
           <div className="space-y-10">
             <AnimatePresence initial={false} mode="popLayout">
-              {groups.map(([key, items]) => (
+              {groups.map(([key, items], groupIndex) => (
                 <motion.section
                   key={`${group}-${key}`}
                   layout
@@ -533,6 +534,9 @@ function Fixtures() {
                         ))}
                       </AnimatePresence>
                     </ul>
+                  )}
+                  {groupIndex === 0 && (
+                    <AdSlot placement="fixtures-list" format="banner" className="mt-4" />
                   )}
                 </motion.section>
               ))}

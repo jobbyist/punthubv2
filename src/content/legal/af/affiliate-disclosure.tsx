@@ -45,7 +45,9 @@ export function AffiliateDisclosureAf() {
           of wat op 'n blaaskans is nie. Elke vennootbanier, -kaart, -teksskakel en
           volskermadvertensie is gemerk &quot;Geborg&quot; of &quot;Advertensie&quot;. Puntr
           Pro-lede blaai sonder advertensies. Geen vennootbanier of volskermadvertensie word op
-          aanmeld-, rekening-, betaal-, hulp- of regsbladsye gewys nie. Ons kan ook 'n gemerkte
+          aanmeld-, rekening-, betaal-, hulp- of regsbladsye, of in Fantasy Arena, gewys nie.
+          Vennootadvertensies wys tussen wedstryde, op wedstryd-, regstreekse telling- en
+          uitslagbladsye, op die tuisblad en in die sykolom. Ons kan ook 'n gemerkte
           vennootadvertensie tussen antwoorde in PUNT AI wys (afgeskakel totdat 'n vennoot daardie
           plasing goedkeur): nooit binne 'n antwoord nie, nooit gekies uit wat jy getik het nie,
           hoogstens twee per besoek, en nooit tydens 'n blaaskans of na 'n boodskap wat op

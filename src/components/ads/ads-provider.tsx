@@ -13,7 +13,7 @@ import { useBrandLogos } from "@/hooks/use-brand-logos";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { supabase } from "@/integrations/supabase/client";
-import type { AdCreative, AdPartner } from "@/lib/ads";
+import { parseInventory, type AdCreative, type AdPartner } from "@/lib/ads";
 import { hasConsent, hasCurrentNoticeConsent, readConsent } from "@/lib/consent";
 import { AFFILIATES_ENABLED } from "@/lib/flags";
 import { platforms } from "@/lib/mock-data";
@@ -51,7 +51,7 @@ type AdsValue = {
 
 const Ctx = createContext<AdsValue | null>(null);
 
-/** Untyped handle for the ads views and RPCs (added in migration 20261128300000). */
+/** Untyped handle for the ads RPCs (added in migration 20261128300000). */
 const db = supabase as unknown as SupabaseClient;
 
 let inventory: Promise<{ partners: AdPartner[]; creatives: AdCreative[] } | null> | null = null;
@@ -59,28 +59,12 @@ let inventory: Promise<{ partners: AdPartner[]; creatives: AdCreative[] } | null
 /** Live partners and approved creatives, fetched once per page load. Resolves null on failure (retried next mount). */
 function loadInventory() {
   inventory ??= (async () => {
-    const [p, c] = await Promise.all([
-      db.from("public_affiliate_partners").select("*").order("name"),
-      // The creatives view arrives with migration 20261128300000; without it, slots use default units.
-      db.from("public_affiliate_creatives").select("*"),
-    ]);
-    if (p.error) throw p.error;
-    const partners = ((p.data ?? []) as Record<string, unknown>[]).map((r) => ({
-      id: String(r["id"]),
-      name: String(r["name"]),
-      // slug arrives with migration 20261128300000; derive it from the name until then.
-      slug:
-        typeof r["slug"] === "string"
-          ? r["slug"]
-          : String(r["name"])
-              .toLowerCase()
-              .replace(/[^a-z0-9]+/g, "-")
-              .replace(/^-|-$/g, ""),
-      tracking_link: String(r["tracking_link"]),
-      website_url: typeof r["website_url"] === "string" ? r["website_url"] : null,
-    }));
-    const creatives = c.error ? [] : ((c.data ?? []) as unknown as AdCreative[]);
-    return { partners, creatives };
+    const res = await fetch("/api/live-partners");
+    const body: unknown = res.ok ? await res.json() : null;
+    if (!Array.isArray((body as { partners?: unknown } | null)?.partners)) {
+      throw new Error("partners_unavailable");
+    }
+    return parseInventory(body);
   })().catch(() => {
     inventory = null;
     return null;

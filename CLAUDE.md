@@ -68,6 +68,8 @@ Repo: jobbyist/punthubv2. TanStack Start + Vite (React 19, Tailwind v4, shadcn/u
 - Partner terms to respect (Hollywoodbets): use only partner-issued links and approved creatives, never alter them; no marketing email/SMS about the partner without prior written consent; no incentivising sign-ups (no PuntPoints or rewards for registering through a partner link); no brand bidding or partner names in meta keywords; South Africa only.
 - A bookmaker goes live only with a recorded provincial licence check.
 - Every gambling creative is labelled "Ad" and carries 18+, "T&Cs apply" and 0800 006 008.
+- Bookmaker ads feature prominently for every member without Pro (owner, 26 Dec 2026). Spots and rules live in `src/lib/ads.ts`: live partners take equal turns; full-screen ads and the spots in `APPROVED_ONLY_SPOTS` show only wording or artwork the bookmaker approved, shown whole and unaltered; 1xBet stays off those spots (`HELD_PARTNERS`) until the owner says otherwise. None in Fantasy Arena, and no extra ones on Newsroom, league table, team or league pages, which are for Google ads.
+- Write "10bet" (its brand rule), never "10Bet" or "10BET".
 - No affiliate units for users who aren't 18+ attested or who are on a break.
 
 ## Privacy (POPIA)
