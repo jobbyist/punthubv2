@@ -3,7 +3,6 @@ import {
   requireSupabaseAuth,
   requireResponsiblePlayIdentity,
 } from "@/integrations/supabase/auth-middleware";
-import { DOCUMENT_FOLDERS } from "@/lib/internal-documents";
 
 type Ctx = { supabase: any; userId: string; claims: Record<string, unknown> };
 type Result = { ok: true; id?: string } | { ok: false; message: string };
