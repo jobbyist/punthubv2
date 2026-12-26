@@ -10,10 +10,12 @@
  *   moves an item when the product really switches on that date; anything else is left out until it is live.
  * - Fantasy Arena follows its own switches in Admin, not a date: see `arenaStage`. So do Story Mode,
  *   Face-Off and rare cards.
+ * - Market Moves, Beat the market and Puntr v the market follow their switches in Admin > Market features.
  * - Never list a feature the owner has not cleared for public mention, and never give a date that is not confirmed.
  */
 import { ARENA_OPENS_AT, beforeOpening, extraStage, type ArenaExtra } from "@/lib/arena-showcase";
 import type { ArenaSport } from "@/lib/fantasy-rules";
+import type { MarketFeature } from "@/lib/market/api";
 import { ANNUAL_PASS_CLOSES_AT } from "@/lib/phase";
 import { PSL_HUB_PATH } from "@/lib/competitions/directory";
 import { SCORE_MODE_RELEASE_AT } from "@/lib/score-mode";
@@ -34,6 +36,10 @@ export const LIVE_UPDATES = [
   { key: "arenaStory", to: "/fantasy-arena", since: ARENA_OPENS_AT },
   { key: "arenaFaceoff", to: "/fantasy-arena", since: ARENA_OPENS_AT },
   { key: "arenaCards", to: "/fantasy-arena", since: ARENA_OPENS_AT },
+  // Each shown only while it is open to every member (`openMarketFeatures()`). `since` sets its place in the list.
+  { key: "marketMoves", to: "/market-moves", since: "2026-12-29T09:02:00+02:00" },
+  { key: "beatTheMarket", to: "/beat-the-market", since: "2026-12-29T09:01:00+02:00" },
+  { key: "puntrVMarket", to: "/puntr-v-the-market", since: "2026-12-29T09:00:00+02:00" },
   { key: "messages", to: "/messages", since: "2026-12-25T20:00:00+02:00" },
   { key: "duelPreview", to: "/duels", since: "2026-12-25T19:00:00+02:00" },
   { key: "oddsFilledIn", to: "/fixtures", since: "2026-12-24T12:00:00+02:00" },
@@ -160,13 +166,23 @@ const EXTRA: Record<string, ArenaExtra | undefined> = {
   arenaCards: "cards",
 };
 
+/** The switch behind each market item, here and in How it works. */
+export const MARKET_ITEM: Readonly<Record<string, MarketFeature | undefined>> = {
+  marketMoves: "market_moves",
+  beatTheMarket: "beat_market",
+  puntrVMarket: "market_week",
+};
+
 /** Live today, newest first. */
 export function liveUpdates(
   now: number,
   open: readonly ArenaSport[],
   extras: readonly ArenaExtra[] = [],
+  market: readonly MarketFeature[] = [],
 ): (typeof LIVE_UPDATES)[number][] {
   return LIVE_UPDATES.filter((u) => {
+    const gate = MARKET_ITEM[u.key];
+    if (gate) return market.includes(gate);
     const extra = EXTRA[u.key];
     if (extra) return arenaStage(now, open) === "live" && extras.includes(extra);
     return u.key === "fantasyArena" ? arenaStage(now, open) === "live" : Date.parse(u.since) <= now;

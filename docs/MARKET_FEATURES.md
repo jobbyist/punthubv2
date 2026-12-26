@@ -47,7 +47,7 @@ Everything here is built to stay light on the database.
 
 | Part                  | Where                                                                                                                    |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Database              | `supabase/migrations/20261226050000_market_features.sql`, tests in `supabase/tests/market_features.sql`                  |
+| Database              | `supabase/migrations/20261229060000_market_features.sql`, tests in `supabase/tests/market_features.sql`                  |
 | Rules for the screens | `src/lib/market` (`moves.ts`, `beat.ts`, `week.ts`, `share.ts`)                                                          |
 | Screens               | `src/components/market`, the three routes, `market` namespace in en-ZA and af                                            |
 | Weekly story          | `/api/cron/market-week`, Tuesdays 09:00 SAST: `week-article.ts` writes a Newsroom **draft** from the numbers, with no AI |

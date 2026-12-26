@@ -1,5 +1,7 @@
 import type { ArenaExtra } from "@/lib/arena-showcase";
 import type { ArenaSport } from "@/lib/fantasy-rules";
+import type { MarketFeature } from "@/lib/market/api";
+import { MARKET_ITEM } from "@/lib/puntr-updates";
 
 /**
  * "Your guide to Puntr": the pinned Newsroom article (19 Dec 2026) and the How it works toolkit section share this
@@ -26,6 +28,10 @@ export const GUIDE_TOOLKIT = [
   { key: "pools", to: "/pools", group: "play" },
   { key: "duels", to: "/duels", group: "play" },
   { key: "messages", to: "/messages", group: "play" },
+  // Each shown only while it is open to every member (Admin > Market features).
+  { key: "marketMoves", to: "/market-moves", group: "research" },
+  { key: "beatTheMarket", to: "/beat-the-market", group: "play" },
+  { key: "puntrVMarket", to: "/puntr-v-the-market", group: "research" },
   // Shown only while members can play at least one Arena sport (see how-it-works.tsx).
   { key: "fantasyArena", to: "/fantasy-arena", group: "play" },
   // Each shown only while it is open to members too.
@@ -46,7 +52,10 @@ export function guideShows(
   key: GuideToolkitKey,
   arena: readonly ArenaSport[],
   extras: readonly ArenaExtra[],
+  market: readonly MarketFeature[] = [],
 ): boolean {
+  const gate = MARKET_ITEM[key];
+  if (gate) return market.includes(gate);
   if (key === "fantasyArena") return arena.length > 0;
   if (key === "arenaStory") return arena.length > 0 && extras.includes("story");
   if (key === "arenaFaceoff") return arena.length > 0 && extras.includes("faceoff");
