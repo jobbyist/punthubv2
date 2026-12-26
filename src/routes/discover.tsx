@@ -22,6 +22,7 @@ import { ForYou } from "@/components/discover/for-you";
 import { LeagueRail } from "@/components/discover/league-rail";
 import { QuickActions } from "@/components/discover/quick-actions";
 import { Blurred, FoundingGateCard, FREE_ITEMS, useGated } from "@/components/intel/guest-gate";
+import { HubMoves } from "@/components/market/hub-moves";
 import { IntelPanel } from "@/components/intel/intel-panel";
 import { EmptyState } from "@/components/empty-state";
 import {
@@ -189,6 +190,7 @@ function Predictions() {
       <QuickPicks fixtures={fixtures} now={now} className="mb-10" />
       <QuickActions liveCount={fixtures.filter((f) => f.status === "live").length} />
       <DiscoverContinue />
+      <HubMoves className="mb-8" />
       <DiscoverMatchdayAlerts />
       <DiscoverFollowing />
       <MatchdayPrompt placement="discover" className="mb-8" />

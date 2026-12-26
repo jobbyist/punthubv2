@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { renderShareCard, type ShareCardSpec } from "@/lib/share-card";
+import { renderShareCard, sendPicture, type ShareCardSpec } from "@/lib/share-card";
 
 /**
  * Builds a branded share card on this device and hands it to the phone's share sheet (WhatsApp is in it).
@@ -38,25 +38,9 @@ export function ShareCardButton({
     setBusy(true);
     try {
       const blob = await renderShareCard(build(), label);
-      const file = new File([blob], fileName, { type: "image/png" });
-      if (typeof navigator !== "undefined" && navigator.canShare?.({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file], text });
-          onShared("native");
-        } catch (e) {
-          // Closing the share sheet is not an error.
-          if (!(e instanceof DOMException && e.name === "AbortError")) throw e;
-        }
-        return;
-      }
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = fileName;
-      a.click();
-      window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      toast.success(t("page.cardSaved"));
-      onShared("download");
+      const method = await sendPicture(blob, fileName, text);
+      if (method === "download") toast.success(t("page.cardSaved"));
+      if (method) onShared(method);
     } catch (e) {
       console.error("share card failed", e);
       toast.error(t("errors.generic"));

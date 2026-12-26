@@ -6067,6 +6067,144 @@ export type Database = {
           },
         ]
       }
+      market_alert_settings: {
+        Row: {
+          enabled: boolean
+          enabled_at: string
+          points: number
+          scope: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          enabled?: boolean
+          enabled_at?: string
+          points?: number
+          scope?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          enabled?: boolean
+          enabled_at?: string
+          points?: number
+          scope?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "market_alert_settings_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      market_alerts_sent: {
+        Row: {
+          fixture_id: string
+          now: number
+          selection: string
+          sent_at: string
+          user_id: string
+          was: number
+        }
+        ComputedFields: never
+        Insert: {
+          fixture_id: string
+          now: number
+          selection: string
+          sent_at?: string
+          user_id: string
+          was: number
+        }
+        Update: {
+          fixture_id?: string
+          now?: number
+          selection?: string
+          sent_at?: string
+          user_id?: string
+          was?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "market_alerts_sent_fixture_id_fkey"
+            columns: ["fixture_id"]
+            isOneToOne: false
+            referencedRelation: "fixtures"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "market_alerts_sent_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      market_calls: {
+        Row: {
+          close_chance: number
+          fixture_id: string
+          kickoff_at: string
+          locked_at: string
+          month: string
+          pick_chance: number
+          points: number | null
+          prediction_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          close_chance: number
+          fixture_id: string
+          kickoff_at: string
+          locked_at: string
+          month: string
+          pick_chance: number
+          points?: never
+          prediction_id: string
+          user_id: string
+        }
+        Update: {
+          close_chance?: number
+          fixture_id?: string
+          kickoff_at?: string
+          locked_at?: string
+          month?: string
+          pick_chance?: number
+          points?: never
+          prediction_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "market_calls_fixture_id_fkey"
+            columns: ["fixture_id"]
+            isOneToOne: false
+            referencedRelation: "fixtures"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "market_calls_prediction_id_fkey"
+            columns: ["prediction_id"]
+            isOneToOne: true
+            referencedRelation: "predictions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "market_calls_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       market_odds: {
         Row: {
           captured_at: string
@@ -6105,6 +6243,69 @@ export type Database = {
             columns: ["fixture_id"]
             isOneToOne: false
             referencedRelation: "fixtures"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      market_price_points: {
+        Row: {
+          at: string
+          away: number
+          draw: number
+          fixture_id: string
+          home: number
+        }
+        ComputedFields: never
+        Insert: {
+          at?: string
+          away: number
+          draw: number
+          fixture_id: string
+          home: number
+        }
+        Update: {
+          at?: string
+          away?: number
+          draw?: number
+          fixture_id?: string
+          home?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "market_price_points_fixture_id_fkey"
+            columns: ["fixture_id"]
+            isOneToOne: false
+            referencedRelation: "fixtures"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      market_weeks: {
+        Row: {
+          article_id: string | null
+          created_at: string
+          data: Json
+          week_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          article_id?: string | null
+          created_at?: string
+          data: Json
+          week_start: string
+        }
+        Update: {
+          article_id?: string | null
+          created_at?: string
+          data?: Json
+          week_start?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "market_weeks_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "newsroom_articles"
             referencedColumns: ["id"]
           },
         ]
@@ -14822,6 +15023,10 @@ export type Database = {
         Args: { p_fixture: string; p_reason: string; p_sources: string[] }
         Returns: undefined
       }
+      admin_market_features: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       admin_member_badges: {
         Args: { p_username: string }
         Returns: {
@@ -15032,6 +15237,14 @@ export type Database = {
           p_max_captained: number
           p_max_memberships: number
         }
+        Returns: undefined
+      }
+      admin_set_market_feature: {
+        Args: { p_feature: string; p_state: string }
+        Returns: undefined
+      }
+      admin_set_market_options: {
+        Args: { p_pro_required: boolean; p_sponsor: string }
         Returns: undefined
       }
       admin_set_odds_check: {
@@ -16395,6 +16608,19 @@ export type Database = {
         Args: { p_action: string; p_detail?: Json; p_partner: string }
         Returns: undefined
       }
+      market_board: { Args: { p_month?: string }; Returns: Json }
+      market_close_week: { Args: { p_start: string }; Returns: Json }
+      market_features: { Args: Record<PropertyKey, never>; Returns: Json }
+      market_moves: { Args: Record<PropertyKey, never>; Returns: Json }
+      market_my_alerts: { Args: Record<PropertyKey, never>; Returns: Json }
+      market_my_calls: { Args: { p_fixture_id?: string }; Returns: Json }
+      market_my_week: { Args: { p_start: string }; Returns: Json }
+      market_save_alerts: {
+        Args: { p_enabled: boolean; p_points: number; p_scope: string }
+        Returns: undefined
+      }
+      market_tick: { Args: { p_rows: Json }; Returns: Json }
+      market_week: { Args: { p_start?: string }; Returns: Json }
       member_can_transact: {
         Args: {
           p: Omit<

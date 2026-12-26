@@ -57,6 +57,7 @@ import { BookmakerComplianceTab } from "@/components/admin/bookmaker-compliance-
 import { FeedbackOperationsTab } from "@/components/admin/feedback-operations-admin";
 import { PuntAiAdmin } from "@/components/admin/punt-ai-admin";
 import { PuntAiMark } from "@/components/punt-ai-logo";
+import { MarketFeaturesAdmin } from "@/components/admin/market-features-admin";
 import { ServiceStatusAdmin } from "@/components/admin/service-status-admin";
 import { useSession } from "@/components/session";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -120,7 +121,7 @@ const TAB_GROUPS = [
   },
   {
     label: "Products",
-    items: ["fantasyArena"],
+    items: ["fantasyArena", "marketFeatures"],
   },
   {
     label: "Platform",
@@ -330,6 +331,9 @@ function Admin() {
                   </TabsContent>
                   <TabsContent value="documents" className="mt-0">
                     <AdminInternalDocumentsTab />
+                  </TabsContent>
+                  <TabsContent value="marketFeatures" className="mt-0">
+                    <MarketFeaturesAdmin />
                   </TabsContent>
                   <TabsContent value="fantasyArena" className="mt-0">
                     <div className="space-y-5">

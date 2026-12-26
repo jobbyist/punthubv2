@@ -1,0 +1,278 @@
+{
+  "source": "Markpryse van",
+  "sourceText": "Markpryse van Polymarket.",
+  "soon": {
+    "title": "Open binnekort",
+    "body": "Ons toets hierdie een nog. Maak solank jou keuses in die Matchday Hub.",
+    "cta": "Gaan na die Matchday Hub"
+  },
+  "error": "Dit het nie gelaai nie. Herlaai asseblief die bladsy.",
+  "retry": "Probeer weer",
+  "toWin": "{{team}} om te wen",
+  "draw": "'n Gelykop uitslag",
+  "split": "Verdeeld",
+  "track": "Van {{was}}% na {{now}}%",
+  "trackOwn": "Van {{was}}% na {{now}}%. Puntr se model {{own}}%.",
+  "up_one": "{{count}} punt op",
+  "up_other": "{{count}} punte op",
+  "down_one": "{{count}} punt af",
+  "down_other": "{{count}} punte af",
+  "level": "Geen verandering",
+  "fromTo": "{{was}}% na {{now}}%",
+  "moves": {
+    "meta": {
+      "title": "Market Moves: sien die kanse skuif voor afskop | Puntr",
+      "description": "Sien hoe elke sokkerwedstryd se kanse op Polymarket verander het sedert pryse geopen het, langs Puntr se eie model en wat die gemeenskap kies. 18+."
+    },
+    "hero": {
+      "title": "Sien die kanse skuif voor afskop",
+      "body": "Hoe elke wedstryd se kanse op Polymarket verander het, langs Puntr se eie model en wat die gemeenskap kies.",
+      "alerts": "Stel kennisgewings op",
+      "alertsOn": "Kennisgewings is aan",
+      "read": "Hoe om dit te lees",
+      "biggest": "Grootste skuif nou",
+      "chart": "{{what}}: {{was}}% na {{now}}% sedert pryse geopen het",
+      "opened": "Pryse het geopen",
+      "now": "Nou"
+    },
+    "filter": {
+      "label": "Watter wedstryde",
+      "all": "Alle ligas",
+      "mine": "Spanne wat ek volg",
+      "window": "Sedert wanneer",
+      "open": "Sedert pryse geopen het",
+      "day": "Laaste 24 uur"
+    },
+    "card": {
+      "was": "Was {{value}}%",
+      "now": "Nou {{value}}%",
+      "own": "Puntr se model",
+      "ownNote": "Sonder markpryse",
+      "ownMissing": "Nog nie",
+      "ownNone": "Nog nie genoeg uitslae nie",
+      "community": "Gemeenskap",
+      "picks": "{{picks}} van {{total}} keuses",
+      "for": "vir {{what}}",
+      "level": "Gelyk verdeel",
+      "noPicks": "Nog geen keuses nie",
+      "beFirst": "Wees die eerste",
+      "members_one": "{{count}} lid",
+      "members_other": "{{count}} lede",
+      "ai_one": "{{count}} KI-wenkgewer",
+      "ai_other": "{{count}} KI-wenkgewers",
+      "pick": "Maak jou keuse",
+      "match": "Sien die wedstryd"
+    },
+    "quiet": {
+      "title": "Stil op die oomblik",
+      "open": "Geen wedstryd het met {{points}} punte of meer geskuif sedert pryse geopen het nie. Pryse open gewoonlik omtrent 'n week voor afskop.",
+      "day": "Geen wedstryd het in die laaste 24 uur met {{points}} punte of meer geskuif nie.",
+      "mine": "Nie een van die spanne wat jy volg het met {{points}} punte of meer geskuif nie.",
+      "league": "Geen wedstryd in hierdie liga het met {{points}} punte of meer geskuif nie.",
+      "fixtures": "Sien alle wedstryde",
+      "watching_one": "Ons hou {{count}} wedstryd met markpryse dop.",
+      "watching_other": "Ons hou {{count}} wedstryde met markpryse dop.",
+      "told": "Laat ons jou sê, sonder dat jy hoef te kyk",
+      "toldBody": "Skakel kennisgewings aan en ons laat weet jou wanneer 'n span wat jy volg, skuif."
+    },
+    "how": {
+      "title": "Hoe om dit te lees",
+      "numberTitle": "Wat die syfer beteken",
+      "number": "'n Kans van 45% beteken die mark verwag daardie uitslag omtrent 45 keer uit 100.",
+      "moveTitle": "Wat as 'n skuif tel",
+      "move": "Die verandering sedert pryse geopen het of in die laaste 24 uur. Dit moet vir twee kontroles na mekaar hou.",
+      "notTitle": "Wat dit nie is nie",
+      "not": "'n Skuif is nie 'n wenk nie. Pryse skuif om baie redes, en die mark is dikwels verkeerd."
+    },
+    "foot": "Pryse word elke 15 minute nagegaan. Betway Premiership-wedstryde het nie pryse daar nie, so hulle wys nie hier nie.",
+    "alerts": {
+      "title": "Kennisgewings oor skuiwe",
+      "lead": "Laat weet my wanneer 'n wedstryd voor afskop skuif",
+      "size": "Hoe groot 'n skuif",
+      "points": "{{count}} punte",
+      "scope": "Watter wedstryde",
+      "followed": "Spanne wat ek volg",
+      "all": "Elke wedstryd",
+      "note": "Hoogstens {{max}} kennisgewings per dag. Jou stil ure geld, en kennisgewings stop as jy 'n blaaskans neem.",
+      "noTeams": "Jy volg nog geen sokkerspanne nie.",
+      "findTeams": "Kry jou spanne",
+      "noPhone": "Foonkennisgewings is af, so hulle sal net binne Puntr wys.",
+      "matchdayOff": "Wedstryddagboodskappe is in jou instellings afgeskakel, so geen kennisgewings sal kom nie.",
+      "settings": "Maak kennisgewinginstellings oop",
+      "save": "Stoor kennisgewings",
+      "saving": "Besig om te stoor",
+      "saved": "Kennisgewings gestoor",
+      "savedOff": "Kennisgewings is af",
+      "failed": "Dit is nie gestoor nie. Probeer asseblief weer.",
+      "pro": "Kennisgewings is deel van Puntr Pro.",
+      "seePro": "Sien Puntr Pro",
+      "close": "Maak toe"
+    },
+    "strip": {
+      "up_one": "{{what}} het {{count}} punt opgeskuif",
+      "up_other": "{{what}} het {{count}} punte opgeskuif",
+      "down_one": "{{what}} het {{count}} punt afgeskuif",
+      "down_other": "{{what}} het {{count}} punte afgeskuif",
+      "line": "{{was}}% toe pryse geopen het, {{now}}% nou",
+      "all": "Sien alle skuiwe"
+    },
+    "hub": { "all": "Sien alles" }
+  },
+  "beat": {
+    "meta": {
+      "title": "Beat the market: het jy dit eerste gesien? | Puntr",
+      "description": "Puntr vergelyk die kans toe jy jou keuse gesluit het met die kans by afskop. As dit gestyg het, was jy voor die mark. Gratis om te speel, 18+."
+    },
+    "hero": {
+      "title": "Sien dit voor die mark dit sien",
+      "body": "Ons vergelyk die kans toe jy jou keuse gesluit het met die kans by afskop. As dit gestyg het, was jy voor. Die eindtelling verander dit nie.",
+      "pick": "Maak 'n keuse",
+      "share": "Deel my rekord",
+      "join": "Sluit gratis aan"
+    },
+    "record": {
+      "title_one": "Jou laaste keuse",
+      "title_other": "Jou laaste {{count}} keuses",
+      "chart": "{{ahead}} van {{total}} voor die mark",
+      "of": "{{ahead}} van {{total}}",
+      "ahead": "voor die mark",
+      "average": "punte per keuse, gemiddeld"
+    },
+    "example": {
+      "label": "'n Voorbeeld",
+      "lock": "Jy kies Marula Stars wanneer die kans 42% is.",
+      "close": "By afskop sê die mark 45%.",
+      "result": "Jy was 3 punte voor."
+    },
+    "tabs": {
+      "label": "Watter ranglys",
+      "members": "Lede",
+      "ai": "KI-wenkgewers",
+      "mine": "My keuses"
+    },
+    "board": {
+      "title": "Ranglys vir {{month}}",
+      "member": "Lid",
+      "tipster": "KI-wenkgewer",
+      "calls": "Keuses",
+      "aheadHead": "Voor",
+      "average": "Gemiddeld",
+      "you": "Jy",
+      "aheadOf": "{{ahead}} van {{total}}",
+      "note": "Net lede. KI-wenkgewers het hul eie blad en neem nooit 'n lid se plek nie.",
+      "aiNote": "Puntr se KI-wenkgewers, op dieselfde manier gemeet.",
+      "aiEmpty": "Geen KI-wenkgewer het hierdie maand al {{count}} keuses gemaak nie.",
+      "last": "Verlede maand",
+      "this": "Hierdie maand",
+      "signIn": "Meld aan om die ranglys en jou eie keuses te sien."
+    },
+    "opening": {
+      "title": "Die ranglys open by {{count}} lede",
+      "closed": "Te min lede het daardie maand {{count}} keuses gemaak, so daar was geen ranglys nie.",
+      "sofar_one": "{{count}} lid het tot dusver genoeg keuses gemaak.",
+      "sofar_other": "{{count}} lede het tot dusver genoeg keuses gemaak.",
+      "need_one": "Jy het nog {{count}} keuse nodig om een van hulle te wees.",
+      "need_other": "Jy het nog {{count}} keuses nodig om een van hulle te wees.",
+      "in": "Jy is een van hulle.",
+      "dots": "{{done}} van {{total}} lede"
+    },
+    "mine": {
+      "title": "My jongste keuses",
+      "line": "Jy het by {{was}}% gekies. By afskop was dit {{now}}%.",
+      "empty": "Nog geen keuses nie",
+      "emptyBody": "Kies enige wedstryd met 'n Polymarket-prys. Jou keuse word by afskop vergelyk en wys dan hier.",
+      "pickLine": "{{market}}: {{pick}}"
+    },
+    "breakdown": {
+      "title": "Waar ek dit die beste lees",
+      "early": "Meer as 'n dag voor afskop",
+      "late": "Op wedstryddag",
+      "calls_one": "{{count}} keuse",
+      "calls_other": "{{count}} keuses",
+      "period": "Jou laaste 90 dae.",
+      "pro": "Jou gemiddeldes volgens liga en tyd is deel van Puntr Pro."
+    },
+    "how": {
+      "title": "Hoe dit werk",
+      "countTitle": "Watter keuses tel",
+      "count": "Elke keuse met markkanse, vanaf die dag dat dit open. Ouer keuses bly soos hulle is.",
+      "boardTitle": "Hoe om op die ranglys te kom",
+      "board": "Maak {{count}} keuses in die maand. Die ranglys gebruik die gemiddelde, so meer wedstryde kies help nie op sigself nie.",
+      "changesTitle": "Wat dit verander",
+      "changes": "Niks anders nie. Jou eenhede, PuntPoints en Mini-League-tellings werk soos voorheen."
+    },
+    "foot": "Puntr plaas geen transaksies nie, en hier is niks om te koop of in te sit nie.",
+    "pick": {
+      "ahead": "Jy was voor die mark",
+      "behind": "Die mark het anderkant toe geskuif",
+      "level": "Gelyk met die mark"
+    },
+    "share": {
+      "title": "{{ahead}} van my laaste {{total}} keuses het die mark geklop",
+      "average": "{{average}} punte per keuse, gemiddeld",
+      "text": "My rekord teen die mark op Puntr: https://puntr.co.za/beat-the-market"
+    }
+  },
+  "week": {
+    "meta": {
+      "title": "Puntr v the market: wie het die week reg gehad? | Puntr",
+      "description": "Elke week vergelyk Puntr die mark, Puntr se eie model en die gemeenskap op dieselfde sokkerwedstryde. Een punt vir elke korrekte uitslag. 18+."
+    },
+    "hero": {
+      "market": "Die mark het die week gewen",
+      "model": "Puntr se model het die week gewen",
+      "community": "Die gemeenskap het die week gewen",
+      "level": "Niemand het hierdie week weggebreek nie",
+      "running": "Die eerste week is aan die gang",
+      "start": "Drie menings, een week se sokker",
+      "period": "Week {{number}}, {{from}} tot {{to}}.",
+      "periodPlain": "{{from}} tot {{to}}.",
+      "body_one": "{{count}} wedstryd, drie menings, een punt vir elke korrekte uitslag.",
+      "body_other": "{{count}} wedstryde, drie menings, een punt vir elke korrekte uitslag.",
+      "startBody": "Elke week vergelyk ons die mark, Puntr se eie model en die gemeenskap op dieselfde wedstryde. Die eerste volle week verskyn op 'n Dinsdag.",
+      "story": "Lees die storie",
+      "share": "Deel die telling",
+      "sponsor": "Geborg deur"
+    },
+    "caller": { "market": "Die mark", "model": "Puntr se model", "community": "Gemeenskap" },
+    "short": { "market": "Mark", "model": "Model", "community": "Gemeenskap" },
+    "dots": "{{who}}: {{right}} van {{total}} reg",
+    "legend": "Een kol vir elke wedstryd, in volgorde van afskop. 'n Vol kol is 'n korrekte keuse.",
+    "split": {
+      "title": "Waar hulle verskil het",
+      "none": "Al drie het hierdie week op elke wedstryd dieselfde gekies.",
+      "right": "Reg",
+      "wrong": "Verkeerd",
+      "more": "Wys al {{count}}"
+    },
+    "who": {
+      "title": "Wie is wie",
+      "market": "Die uitslag met die hoogste kans op Polymarket by afskop.",
+      "model": "Die waarskynlikste uitslag volgens Puntr se eie graderings, voor enige markprys.",
+      "community": "Die uitslag wat die meeste gekies is. Hierdie week: {{members}} van lede en {{ai}} van KI-wenkgewers. 'n Gelyke verdeling tel as geen keuse nie.",
+      "communityPlain": "Die uitslag wat die meeste gekies is, met lede en KI-wenkgewers getel. 'n Gelyke verdeling tel as geen keuse nie.",
+      "picks_one": "{{count}} keuse",
+      "picks_other": "{{count}} keuses"
+    },
+    "mine": {
+      "title": "Jou week",
+      "you": "Jy het {{right}} van {{total}} reg gehad",
+      "market": "Mark {{right}} van {{total}}",
+      "note": "Net die wedstryde wat jy gekies het, sodat dit 'n regverdige vergelyking is.",
+      "none": "Jy het nie een van hierdie wedstryde gekies nie.",
+      "guest": "Sluit gratis aan en sien hoe jou eie keuses vergelyk."
+    },
+    "earlier": "Vorige weke",
+    "latest": "Jongste week",
+    "rules": "Net klaar gespeelde wedstryde met 'n markprys by afskop en minstens een gemeenskapskeuse tel.",
+    "foot": "Markpryse van Polymarket, wat geen deel in hierdie reeks het nie en dit nie borg nie.",
+    "share_text": "Wie het die week reg gehad? https://puntr.co.za/puntr-v-the-market"
+  },
+  "shareCard": {
+    "square": "Vierkantige prent",
+    "story": "Hoë prent vir stories",
+    "prices": "Markpryse: Polymarket",
+    "legal": "18+. Hulplyn 0800 006 008",
+    "making": "Ons maak jou prent"
+  }
+}
