@@ -31,5 +31,18 @@
     "continue": "Gaan voort na Puntr",
     "closesIn_one": "Maak toe oor {{count}} sekonde",
     "closesIn_other": "Maak toe oor {{count}} sekondes"
+  },
+  "panel": {
+    "ad": "Ad",
+    "title": "Beroepswedders",
+    "aria": "Advertensie: beroepswedders vir {{home}} v {{away}}",
+    "readAt": "{{name}} gelees om {{time}}",
+    "seeOdds": "Sien kanse by {{name}}",
+    "pricesAria": "{{name}}: {{home}} {{h}}, gelykop {{d}}, {{away}} {{a}}. Maak {{name}} oop.",
+    "canChange": "Pryse kan verander. Jou Puntr-keuse gebruik altyd Puntr se kanse.",
+    "home": "Tuis",
+    "draw": "Gelykop",
+    "away": "Weg",
+    "seeOddsShort": "Sien kanse"
   }
 }

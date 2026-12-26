@@ -86,3 +86,12 @@ export async function createOddsStore(): Promise<OddsStore> {
     },
   };
 }
+
+/** Claims a read of The Odds API against the daily limit. A failed claim throws, so the read is not made. */
+export async function claimOddsApiRead(scope: string, credits: number): Promise<boolean> {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const db = supabaseAdmin as unknown as SupabaseClient;
+  const { data, error } = await db.rpc("odds_api_claim", { p_scope: scope, p_credits: credits });
+  if (error) throw new Error(`odds_api_claim: ${error.message}`);
+  return data === true;
+}

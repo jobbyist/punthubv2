@@ -35,12 +35,12 @@ function AffiliateDisclosure() {
         <p>
           Puntr may earn a commission if you click a partner link and sign up with that partner.
           Every partner banner, card, text link and full-screen advertisement is labelled
-          &quot;Sponsored&quot; or &quot;Advertisement&quot;. A partner appears only after we have
-          checked and recorded its licence. Where we do not yet hold creative supplied by the
-          partner, the unit uses Puntr&apos;s own standard wording. A full-screen advertisement
-          appears rarely, can be closed at once and closes by itself after a few seconds. No partner
-          banner or full-screen advertisement is shown on sign-up, account, payment, help or legal
-          pages.
+          &quot;Ad&quot;, &quot;Sponsored&quot; or &quot;Advertisement&quot;. A partner appears only
+          after we have checked and recorded its licence. Where we do not yet hold creative supplied
+          by the partner, the unit uses Puntr&apos;s own standard wording. A full-screen
+          advertisement appears rarely, can be closed at once and closes by itself after a few
+          seconds. No partner banner or full-screen advertisement is shown on sign-up, account,
+          payment, help or legal pages.
         </p>
         <p>
           Bookmaker profiles in the{" "}
@@ -54,6 +54,14 @@ function AffiliateDisclosure() {
           Board register (currently 1xBet, licensed in Curaçao), its profile says so and warns that
           online betting with it may not be lawful in your province. Every advertising unit for such
           a partner carries a short version of that note.
+        </p>
+        <p>
+          Match cards can carry a part labelled &quot;Ad&quot; with the prices of a partner
+          bookmaker for the match result, or a link to that bookmaker. Each one opens our partner
+          link. The prices come from an odds data service and show when we read them. We take a
+          price down once it is six hours old, and it can change before then. They are not
+          Puntr&apos;s odds, they do not rank bookmakers against each other, and your pick always
+          uses Puntr&apos;s own odds.
         </p>
         <p>
           Partner links never contain your name, email or any other personal information. Click

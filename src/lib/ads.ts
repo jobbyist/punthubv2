@@ -67,6 +67,11 @@ export function adsAllowedOn(path: string): boolean {
   return !AD_FREE_ROUTES.some((re) => re.test(path));
 }
 
+/** Where a bookmaker ad may show: as above, and never on the free Fantasy Arena game (owner's open question, 26 Dec 2026). */
+export function bookmakerAdsAllowedOn(path: string): boolean {
+  return adsAllowedOn(path) && !/^\/fantasy-arena(\/|$)/.test(path);
+}
+
 export type OverlayState = {
   views: number;
   shown: number;

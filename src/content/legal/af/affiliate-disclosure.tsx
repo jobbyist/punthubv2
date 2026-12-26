@@ -28,6 +28,14 @@ export function AffiliateDisclosureAf() {
           advertensie-eenheid dit en waarsku dat dit dalk nie wettig is waar jy woon nie.
         </p>
         <p>
+          Wedstrydkaarte kan &apos;n deel bevat wat &quot;Ad&quot; gemerk is, met &apos;n
+          vennoot-beroepswedder se pryse vir die uitslag, of &apos;n skakel na daardie wedder.
+          Elkeen maak ons vennootskakel oop. Die pryse kom van &apos;n kansdatadiens en wys wanneer
+          ons dit gelees het. Ons haal &apos;n prys af sodra dit ses uur oud is, en dit kan voor dan
+          verander. Dit is nie Puntr se kanse nie, dit rangskik nie wedders teen mekaar nie, en jou
+          keuse gebruik altyd Puntr se eie kanse.
+        </p>
+        <p>
           Vennootskakels bevat nooit jou naam, e-pos of enige ander persoonlike inligting nie.
           Klik-opsporing word slegs aangeskakel as jy dit in{" "}
           <a className="underline" href="/cookies">
