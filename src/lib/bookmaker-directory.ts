@@ -28,7 +28,7 @@ export const NGB_REGISTER_URL = "https://www.ngb.org.za/verified-operators/";
  */
 export const bookmakerDirectory: BookmakerListing[] = [
   {
-    name: "10Bet",
+    name: "10bet",
     slug: "10bet",
     domain: "10bet.co.za",
     licenceHolder: "Not specified in NGB register",

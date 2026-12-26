@@ -1488,6 +1488,9 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] `20261226051000_lighter_background_jobs.sql`: six frequent jobs ask the database first (`private.cron_has_work`) and still run in full twice an hour; two small indexes for the Parallel spend sums; the PFIE history ingest compares each distinct observation once and writes an audit row only when it changed something. Test: `supabase/tests/lighter_background_jobs.sql`.
 - [x] Matches more than a day old with open picks are looked up every 35 minutes, not nonstop (`olderOpenPicksDue`). A run started by hand still looks at them at once.
 - [x] To undo: point the six jobs back at `public.invoke_cron(<path>[, <timeout>])`; the paths are in the migration.
-- [ ] Release: apply the migration, check the jobs, then merge.
+- [x] Release: migration applied and jobs checked on 26 December.
+- [x] `20261226213000_market_price_retention.sql`: raw Polymarket readings are kept for seven days (the newest of each outcome always stays), cleared nightly from 30 December; one duplicate index dropped. Test: `supabase/tests/market_price_retention.sql`.
+- [x] `20261226214500_market_price_repeats.sql`: from 30 December a Polymarket reading with the same prices as the last one updates that row instead of adding one. Test: `supabase/tests/market_price_repeats.sql`.
+- [x] `20261226215500_market_price_compact.sql`: one compacting of that table on 6 January at 04:22 SAST, so the freed space counts towards the 500 MB limit.
 - [x] Member pages: the sign-in service repeating itself no longer reloads the whole page (`src/lib/session-repeats.ts`), and parts of a page asking the same thing at the same moment share one request (`src/lib/shared-read.ts`). Nothing personal is kept or shared between members.
 - [x] The fixture ticker asks for matches only where it shows (phones and tablets), and the notifications, prices and homepage match timers wait while the tab is hidden.
