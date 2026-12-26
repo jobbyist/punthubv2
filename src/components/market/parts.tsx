@@ -68,7 +68,7 @@ export function MoveTrack({
         <span className="absolute inset-x-0 top-2.5 h-2 rounded-full bg-muted" />
         {own != null && (
           <span
-            className="absolute top-0.5 h-6 w-1 -translate-x-1/2 rounded-full bg-foreground"
+            className="absolute top-0 h-7 w-1 -translate-x-1/2 rounded-full bg-foreground"
             style={{ left: at(own) }}
           />
         )}

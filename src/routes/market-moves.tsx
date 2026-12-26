@@ -186,7 +186,7 @@ function Moves({ matches, now }: { matches: MatchMoves[]; now: number }) {
           }}
         />
       </div>
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_330px]">
+      <div className="space-y-5">
         {shown.length > 0 ? (
           <div className="grid gap-5 md:grid-cols-2" aria-live="polite">
             {shown.map((m) => (
@@ -214,7 +214,7 @@ function Moves({ matches, now }: { matches: MatchMoves[]; now: number }) {
             }
           />
         )}
-        <aside className="grid gap-5 md:grid-cols-2 lg:grid-cols-1">
+        <aside className="grid items-start gap-5 md:grid-cols-2">
           <Panel title={t("moves.quiet.told")}>
             <p className="text-[15px] text-muted-foreground">{t("moves.quiet.toldBody")}</p>
             <Button asChild variant="outline" className="w-full">

@@ -180,7 +180,7 @@ function Boards({
             }
           />
         ) : (
-          <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
+          <div className="grid items-start gap-5 xl:grid-cols-2">
             <Latest calls={mine.latest} />
             <Breakdown mine={mine} />
           </div>
