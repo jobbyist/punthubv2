@@ -75,7 +75,7 @@ function PuntrVMarketPage() {
   const span = week && { from: day(week.start), to: day(week.end) };
 
   return (
-    <AppShell>
+    <AppShell showAffiliateBanner={false}>
       <FeatureHero
         logo={<PuntrVMarketLogo onInk className="text-2xl sm:text-[26px]" />}
         title={t(`week.hero.${data?.week ? weekWinner(data.week) : running ? "running" : "start"}`)}

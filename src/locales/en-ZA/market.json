@@ -87,7 +87,8 @@
     "foot": "Prices are checked every 15 minutes. Betway Premiership matches aren't priced there, so they don't show here.",
     "alerts": {
       "title": "Move alerts",
-      "lead": "Tell me when a match moves before kick-off",
+      "lead": "Tell me when a match moves before kick-off.",
+      "switch": "Alerts on",
       "size": "How big a move",
       "points": "{{count}} points",
       "scope": "Which matches",
