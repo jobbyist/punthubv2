@@ -37,7 +37,7 @@ const BUNDLED_LOGOS = new Set([
 type AdsValue = {
   /** False until partners, Pro status and the 18+ state are known: slots render nothing before then. */
   ready: boolean;
-  /** Puntr Pro: no ads anywhere. */
+  /** Puntr Pro: no ads anywhere. Admins always see them, to check the live site (owner, 26 Dec 2026). */
   adFree: boolean;
   /** Ads may be shown to this visitor at all (flag on, not Pro, not on a break). */
   eligible: boolean;
@@ -99,7 +99,7 @@ export function recordAdEvent(
 }
 
 export function AdsProvider({ children }: { children: ReactNode }) {
-  const { loading, user } = useSession();
+  const { loading, user, isAdmin } = useSession();
   const uploaded = useBrandLogos("bookmakers");
   const [inv, setInv] = useState<{ partners: AdPartner[]; creatives: AdCreative[] } | null>(null);
   const [member, setMember] = useState<{
@@ -188,7 +188,7 @@ export function AdsProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<AdsValue>(() => {
     const ready = AFFILIATES_ENABLED && inv !== null && member !== null;
-    const adFree = member?.adFree ?? false;
+    const adFree = (member?.adFree ?? false) && !isAdmin;
     return {
       ready,
       adFree,
@@ -199,7 +199,7 @@ export function AdsProvider({ children }: { children: ReactNode }) {
       creatives: inv?.creatives ?? [],
       logoFor,
     };
-  }, [inv, member, sessionAge, confirmAge, logoFor]);
+  }, [inv, member, isAdmin, sessionAge, confirmAge, logoFor]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

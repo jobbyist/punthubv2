@@ -37,7 +37,7 @@ adding to `SAME_CLUB` in `scorelines.ts`.
 
 Owner, 26 Dec 2026: "Turn on 1xbet odds now" and "ensure that we don't exceed the free tier limits". A "Bookmakers" part
 under each upcoming football match shows a live partner's match-result prices, linked with Puntr's own tracking link.
-Picks never use them. Pro members, members on a break and anyone who hasn't confirmed 18+ don't see them.
+Picks never use them. Pro members, members on a break and anyone who hasn't confirmed 18+ don't see them. Admins always see them, Pro or not, to check the live site.
 
 | Part         | Where                                                                                                          |
 | ------------ | -------------------------------------------------------------------------------------------------------------- |
