@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { demo } from "@/lib/market/demo";
 import { supabase } from "@/integrations/supabase/client";
 import { SESSION_BOOT_TIMEOUT_MS, settleWithin } from "@/lib/boot";
 import { removeCurrentPushDevice } from "@/lib/push-notifications";
@@ -219,7 +220,19 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     [loading, session, profile, hasMfa, signOut, refreshProfile, refreshSecurity],
   );
 
-  return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
+  // REVIEW ONLY: a made-up member, so the signed-in screens can be seen. Never merged.
+  const [asMember, setAsMember] = useState(false);
+  useEffect(() => setAsMember(demo() !== "guest"), []);
+  const shown = asMember
+    ? ({
+        ...value,
+        loading: false,
+        user: { id: "demo-user", created_at: "2026-12-01T00:00:00Z", user_metadata: {} },
+        profile: { id: "demo-user", username: "demo", display_name: "Demo", founding_number: null, language: "en", role: "member", referral_code: "", marketing_opt_in: false, is_banned: false, avatar_url: null },
+        isSignedIn: true,
+      } as unknown as SessionValue)
+    : value;
+  return <SessionContext.Provider value={shown}>{children}</SessionContext.Provider>;
 }
 
 export function useSession() {

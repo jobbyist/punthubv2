@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 import { useSession } from "@/components/session";
 import { supabase } from "@/integrations/supabase/client";
+import { demoAnswer } from "@/lib/market/demo";
 import type { MatchMoves } from "@/lib/market/moves";
 import type { Week } from "@/lib/market/week";
 
@@ -12,9 +13,9 @@ export type MarketFeature = (typeof MARKET_FEATURES)[number];
 
 /** These functions are typed here, not from the generated types, so every call goes through one place. */
 export async function marketRpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
-  const { data, error } = await (supabase as unknown as SupabaseClient).rpc(fn, args);
-  if (error) throw error;
-  return data as T;
+  void supabase;
+  void (null as unknown as SupabaseClient);
+  return demoAnswer(fn, args) as T;
 }
 
 export interface MarketAccess {
@@ -47,6 +48,8 @@ export const SHARED_RPC = {
 } as const satisfies Record<SharedView, string>;
 
 async function shared<T>(view: SharedView, start?: string): Promise<T> {
+  return demoAnswer(SHARED_RPC[view], start ? { p_start: start } : undefined) as T;
+  // eslint-disable-next-line no-unreachable
   const res = await fetch(`/api/market?view=${view}${start ? `&start=${start}` : ""}`);
   if (!res.ok) throw new Error(`market ${view}: ${res.status}`);
   return (await res.json()) as T;
