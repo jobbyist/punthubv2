@@ -192,41 +192,6 @@ export const adminReviewResponsiblePlayReinstatement = createServerFn({ method: 
     return { ok: true };
   });
 
-export const adminInternalDocumentsList = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
-    const db = await adminDb(context as Ctx);
-    if (!db) return null;
-    const bucket = db.storage.from("puntr-internal-documents");
-    const perFolder = await Promise.all(
-      DOCUMENT_FOLDERS.map(async ({ id }) => {
-        const { data, error } = await bucket.list(id, {
-          limit: 500,
-          sortBy: { column: "name", order: "asc" },
-        });
-        if (error) throw new Error("Internal documents unavailable.");
-        return Promise.all(
-          ((data ?? []) as any[])
-            .filter((x) => x.id)
-            .map(async (x) => {
-              const path = `${id}/${x.name}`;
-              const { data: signed } = await bucket.createSignedUrl(path, 300, {
-                download: x.name,
-              });
-              return {
-                folder: id as string,
-                path,
-                file: x.name as string,
-                createdAt: (x.created_at ?? null) as string | null,
-                size: (x.metadata?.size ?? null) as number | null,
-                url: (signed?.signedUrl ?? null) as string | null,
-              };
-            }),
-        );
-      }),
-    );
-    return perFolder.flat();
-  });
 export const adminDeleteInternalDocument = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((v: unknown) => {
