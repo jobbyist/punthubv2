@@ -71,6 +71,7 @@ import { Route as AdminFixturesRouteImport } from './routes/admin.fixtures'
 import { Route as AdminFoundingHqRouteImport } from './routes/admin.founding-hq'
 import { Route as ApiBookmakerPricesRouteImport } from './routes/api/bookmaker-prices'
 import { Route as ApiGiphyRouteImport } from './routes/api/giphy'
+import { Route as ApiLivePartnersRouteImport } from './routes/api/live-partners'
 import { Route as ApiPushRouteImport } from './routes/api.push'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as AuthConfirmRouteImport } from './routes/auth.confirm'
@@ -477,6 +478,11 @@ const ApiBookmakerPricesRoute = ApiBookmakerPricesRouteImport.update({
 const ApiGiphyRoute = ApiGiphyRouteImport.update({
   id: '/api/giphy',
   path: '/api/giphy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLivePartnersRoute = ApiLivePartnersRouteImport.update({
+  id: '/api/live-partners',
+  path: '/api/live-partners',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPushRoute = ApiPushRouteImport.update({
@@ -1049,6 +1055,7 @@ export interface FileRoutesByFullPath {
   '/admin/founding-hq': typeof AdminFoundingHqRoute
   '/api/bookmaker-prices': typeof ApiBookmakerPricesRoute
   '/api/giphy': typeof ApiGiphyRoute
+  '/api/live-partners': typeof ApiLivePartnersRoute
   '/api/push': typeof ApiPushRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirm': typeof AuthConfirmRoute
@@ -1210,6 +1217,7 @@ export interface FileRoutesByTo {
   '/admin/founding-hq': typeof AdminFoundingHqRoute
   '/api/bookmaker-prices': typeof ApiBookmakerPricesRoute
   '/api/giphy': typeof ApiGiphyRoute
+  '/api/live-partners': typeof ApiLivePartnersRoute
   '/api/push': typeof ApiPushRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirm': typeof AuthConfirmRoute
@@ -1371,6 +1379,7 @@ export interface FileRoutesById {
   '/admin/founding-hq': typeof AdminFoundingHqRoute
   '/api/bookmaker-prices': typeof ApiBookmakerPricesRoute
   '/api/giphy': typeof ApiGiphyRoute
+  '/api/live-partners': typeof ApiLivePartnersRoute
   '/api/push': typeof ApiPushRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirm': typeof AuthConfirmRoute
@@ -1534,6 +1543,7 @@ export interface FileRouteTypes {
     | '/admin/founding-hq'
     | '/api/bookmaker-prices'
     | '/api/giphy'
+    | '/api/live-partners'
     | '/api/push'
     | '/auth/callback'
     | '/auth/confirm'
@@ -1695,6 +1705,7 @@ export interface FileRouteTypes {
     | '/admin/founding-hq'
     | '/api/bookmaker-prices'
     | '/api/giphy'
+    | '/api/live-partners'
     | '/api/push'
     | '/auth/callback'
     | '/auth/confirm'
@@ -1855,6 +1866,7 @@ export interface FileRouteTypes {
     | '/admin/founding-hq'
     | '/api/bookmaker-prices'
     | '/api/giphy'
+    | '/api/live-partners'
     | '/api/push'
     | '/auth/callback'
     | '/auth/confirm'
@@ -2017,6 +2029,7 @@ export interface RootRouteChildren {
   AdminFoundingHqRoute: typeof AdminFoundingHqRoute
   ApiBookmakerPricesRoute: typeof ApiBookmakerPricesRoute
   ApiGiphyRoute: typeof ApiGiphyRoute
+  ApiLivePartnersRoute: typeof ApiLivePartnersRoute
   ApiPushRoute: typeof ApiPushRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthConfirmRoute: typeof AuthConfirmRoute
@@ -2533,6 +2546,13 @@ declare module '@tanstack/react-router' {
       path: '/api/giphy'
       fullPath: '/api/giphy'
       preLoaderRoute: typeof ApiGiphyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/live-partners': {
+      id: '/api/live-partners'
+      path: '/api/live-partners'
+      fullPath: '/api/live-partners'
+      preLoaderRoute: typeof ApiLivePartnersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/push': {
@@ -3336,6 +3356,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminFoundingHqRoute: AdminFoundingHqRoute,
   ApiBookmakerPricesRoute: ApiBookmakerPricesRoute,
   ApiGiphyRoute: ApiGiphyRoute,
+  ApiLivePartnersRoute: ApiLivePartnersRoute,
   ApiPushRoute: ApiPushRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthConfirmRoute: AuthConfirmRoute,

@@ -252,3 +252,26 @@ export function bannerPlacement(path: string): string {
   const section = (path.split("/")[1] ?? "").toLowerCase().replace(/[^a-z0-9-]/g, "");
   return section ? `${section.slice(0, 33)}-banner` : "homepage";
 }
+
+/** What /api/live-partners answers, made safe for the ad spots. */
+export function parseInventory(body: unknown): { partners: AdPartner[]; creatives: AdCreative[] } {
+  const { partners, creatives } = (body ?? {}) as { partners?: unknown; creatives?: unknown };
+  return {
+    partners: ((Array.isArray(partners) ? partners : []) as Record<string, unknown>[])
+      .filter((r) => r["id"] && r["name"] && typeof r["tracking_link"] === "string")
+      .map((r) => ({
+        id: String(r["id"]),
+        name: String(r["name"]),
+        slug:
+          typeof r["slug"] === "string"
+            ? r["slug"]
+            : String(r["name"])
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-|-$/g, ""),
+        tracking_link: String(r["tracking_link"]),
+        website_url: typeof r["website_url"] === "string" ? r["website_url"] : null,
+      })),
+    creatives: (Array.isArray(creatives) ? creatives : []) as AdCreative[],
+  };
+}

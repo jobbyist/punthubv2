@@ -8,6 +8,7 @@ import {
   bannerPlacement,
   bookmakerAdsAllowedOn,
   overlayDue,
+  parseInventory,
   parseOverlayState,
   partnerHeldFrom,
   pickAdUnit,
@@ -204,5 +205,16 @@ describe("helpers", () => {
   it("inserts ad breaks between items, never at the end", () => {
     const out = withAdBreaks([1, 2, 3, 4], 2).map((x) => (x.kind === "ad" ? "ad" : x.item));
     expect(out).toEqual([1, 2, "ad", 3, 4]);
+  });
+});
+
+describe("parseInventory", () => {
+  it("keeps partners with a tracking link and names a missing slug", () => {
+    const partner = { id: "1", name: "Bet One", tracking_link: "https://example.com/one" };
+    expect(parseInventory({ partners: [partner, { id: "2", name: "No link" }] })).toEqual({
+      partners: [{ ...partner, slug: "bet-one", website_url: null }],
+      creatives: [],
+    });
+    expect(parseInventory(null)).toEqual({ partners: [], creatives: [] });
   });
 });
