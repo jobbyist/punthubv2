@@ -52,6 +52,10 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 26 December 2026: App icons repaired
+
+- [x] Owner: "Fix the app icon files". Since 15 December the five icons for the installed app (home screen, install prompt, alerts) were one cut-off file that no phone could open. They are back to Puntr's green icon at their real sizes, and `favicon.ico` no longer shows the old PuntHub logo. `src/lib/app-icons.test.ts` now opens every icon in the manifest.
+
 ### 26 December 2026: The side tabs sit lower (Platform Updates "Side tabs clear of the header and bottom bar")
 
 - [x] Owner: "Yes, move them". "Get the app" (left) and PUNT AI (right) sit near the bottom of the screen, always below the header and above the bottom bar and its prompts, at any window height. A PUNT AI tab that a member dragged keeps its place inside those limits. "Get the app" shows its words from 1480px, where it fits beside the page; below that it is the icon. Both have rounded corners. The admin tab moved up so it no longer sits on the PUNT AI tab.
