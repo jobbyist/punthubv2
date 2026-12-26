@@ -69,6 +69,7 @@ import { Route as AccountSecurityRouteImport } from './routes/account.security'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminFixturesRouteImport } from './routes/admin.fixtures'
 import { Route as AdminFoundingHqRouteImport } from './routes/admin.founding-hq'
+import { Route as ApiBookmakerPricesRouteImport } from './routes/api/bookmaker-prices'
 import { Route as ApiGiphyRouteImport } from './routes/api/giphy'
 import { Route as ApiPushRouteImport } from './routes/api.push'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
@@ -466,6 +467,11 @@ const AdminFixturesRoute = AdminFixturesRouteImport.update({
 const AdminFoundingHqRoute = AdminFoundingHqRouteImport.update({
   id: '/admin/founding-hq',
   path: '/admin/founding-hq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiBookmakerPricesRoute = ApiBookmakerPricesRouteImport.update({
+  id: '/api/bookmaker-prices',
+  path: '/api/bookmaker-prices',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiGiphyRoute = ApiGiphyRouteImport.update({
@@ -1041,6 +1047,7 @@ export interface FileRoutesByFullPath {
   '/account/security': typeof AccountSecurityRoute
   '/admin/fixtures': typeof AdminFixturesRoute
   '/admin/founding-hq': typeof AdminFoundingHqRoute
+  '/api/bookmaker-prices': typeof ApiBookmakerPricesRoute
   '/api/giphy': typeof ApiGiphyRoute
   '/api/push': typeof ApiPushRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -1201,6 +1208,7 @@ export interface FileRoutesByTo {
   '/account/security': typeof AccountSecurityRoute
   '/admin/fixtures': typeof AdminFixturesRoute
   '/admin/founding-hq': typeof AdminFoundingHqRoute
+  '/api/bookmaker-prices': typeof ApiBookmakerPricesRoute
   '/api/giphy': typeof ApiGiphyRoute
   '/api/push': typeof ApiPushRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -1361,6 +1369,7 @@ export interface FileRoutesById {
   '/account/security': typeof AccountSecurityRoute
   '/admin/fixtures': typeof AdminFixturesRoute
   '/admin/founding-hq': typeof AdminFoundingHqRoute
+  '/api/bookmaker-prices': typeof ApiBookmakerPricesRoute
   '/api/giphy': typeof ApiGiphyRoute
   '/api/push': typeof ApiPushRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -1523,6 +1532,7 @@ export interface FileRouteTypes {
     | '/account/security'
     | '/admin/fixtures'
     | '/admin/founding-hq'
+    | '/api/bookmaker-prices'
     | '/api/giphy'
     | '/api/push'
     | '/auth/callback'
@@ -1683,6 +1693,7 @@ export interface FileRouteTypes {
     | '/account/security'
     | '/admin/fixtures'
     | '/admin/founding-hq'
+    | '/api/bookmaker-prices'
     | '/api/giphy'
     | '/api/push'
     | '/auth/callback'
@@ -1842,6 +1853,7 @@ export interface FileRouteTypes {
     | '/account/security'
     | '/admin/fixtures'
     | '/admin/founding-hq'
+    | '/api/bookmaker-prices'
     | '/api/giphy'
     | '/api/push'
     | '/auth/callback'
@@ -2003,6 +2015,7 @@ export interface RootRouteChildren {
   AccountSecurityRoute: typeof AccountSecurityRoute
   AdminFixturesRoute: typeof AdminFixturesRoute
   AdminFoundingHqRoute: typeof AdminFoundingHqRoute
+  ApiBookmakerPricesRoute: typeof ApiBookmakerPricesRoute
   ApiGiphyRoute: typeof ApiGiphyRoute
   ApiPushRoute: typeof ApiPushRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
@@ -2506,6 +2519,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/founding-hq'
       fullPath: '/admin/founding-hq'
       preLoaderRoute: typeof AdminFoundingHqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/bookmaker-prices': {
+      id: '/api/bookmaker-prices'
+      path: '/api/bookmaker-prices'
+      fullPath: '/api/bookmaker-prices'
+      preLoaderRoute: typeof ApiBookmakerPricesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/giphy': {
@@ -3314,6 +3334,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountSecurityRoute: AccountSecurityRoute,
   AdminFixturesRoute: AdminFixturesRoute,
   AdminFoundingHqRoute: AdminFoundingHqRoute,
+  ApiBookmakerPricesRoute: ApiBookmakerPricesRoute,
   ApiGiphyRoute: ApiGiphyRoute,
   ApiPushRoute: ApiPushRoute,
   AuthCallbackRoute: AuthCallbackRoute,

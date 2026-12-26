@@ -1,12 +1,9 @@
 /**
  * Bookmaker match-result prices for the "Bookmakers" part of a match card. An advertisement, not Puntr's odds: picks
- * never use these. The database returns only complete, approved prices under six hours old (bookmaker_prices()), in
- * one request for the whole page, however many cards are on it.
+ * never use these. The database returns only complete, approved prices under six hours old (bookmaker_prices()).
+ * All cards share one request to /api/bookmaker-prices, which the CDN answers for ten minutes at a time. No polling.
  */
 import { useSyncExternalStore } from "react";
-import type { SupabaseClient } from "@supabase/supabase-js";
-
-import { supabase } from "@/integrations/supabase/client";
 
 /** Bookmakers with a place on match cards, in this order. Each shows only while it is a live partner. */
 export const CARD_BOOKMAKERS = ["1xbet", "10bet"] as const;
@@ -57,16 +54,14 @@ const EMPTY: BookmakerPrices = {};
 let prices: BookmakerPrices = EMPTY;
 let loadedAt = 0;
 let loading = false;
-let timer: ReturnType<typeof setInterval> | undefined;
 const listeners = new Set<() => void>();
 
 async function load() {
   if (loading || Date.now() - loadedAt < REFRESH_MS) return;
   loading = true;
   try {
-    // bookmaker_prices() arrives with migration 20261226040000; until then cards show links without prices.
-    const { data, error } = await (supabase as unknown as SupabaseClient).rpc("bookmaker_prices");
-    prices = error ? EMPTY : parseBookmakerPrices(data);
+    const res = await fetch("/api/bookmaker-prices");
+    prices = res.ok ? parseBookmakerPrices(await res.json()) : EMPTY;
   } catch {
     prices = EMPTY;
   } finally {
@@ -78,17 +73,9 @@ async function load() {
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
+  // Cards mounting on a new page ask again once the last answer is ten minutes old.
   void load();
-  timer ??= setInterval(() => {
-    if (document.visibilityState === "visible") void load();
-  }, REFRESH_MS + 1000);
-  return () => {
-    listeners.delete(listener);
-    if (listeners.size === 0) {
-      clearInterval(timer);
-      timer = undefined;
-    }
-  };
+  return () => void listeners.delete(listener);
 }
 
 /** Every current bookmaker price, shared by all cards on the page. */

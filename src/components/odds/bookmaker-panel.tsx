@@ -33,12 +33,12 @@ export function BookmakerPanel(props: PanelProps) {
   return partners.length ? <Panel {...props} partners={partners} /> : null;
 }
 
-/** A page can hold thirty cards. They count as one view of the ad per page and visit, not thirty requests. */
+/** A page can hold thirty cards. They count as one view of the ad per page every half hour, not thirty writes. */
 const seenOn = new Map<string, number>();
 function firstOnPage(placement: string) {
   const key = `${placement}:${window.location.pathname}`;
   const last = seenOn.get(key);
-  if (last && Date.now() - last < 5 * 60_000) return false;
+  if (last && Date.now() - last < 30 * 60_000) return false;
   seenOn.set(key, Date.now());
   return true;
 }

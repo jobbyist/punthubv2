@@ -39,13 +39,13 @@ Owner, 26 Dec 2026: "Turn on 1xbet odds now" and "ensure that we don't exceed th
 under each upcoming football match shows a live partner's match-result prices, linked with Puntr's own tracking link.
 Picks never use them. Pro members, members on a break and anyone who hasn't confirmed 18+ don't see them.
 
-| Part         | Where                                                                                                 |
-| ------------ | ----------------------------------------------------------------------------------------------------- |
-| Job          | `/api/cron/sync-odds-api` at 07:15, 12:15 and 17:15; `src/lib/odds/odds-api.ts` (The Odds API, 1xBet) |
-| Stored in    | `market_odds` (closed to members, kept 14 days)                                                       |
-| Members read | `bookmaker_prices()` through `src/lib/odds/bookmaker-prices.ts`, one request a page                   |
-| Card         | `src/components/odds/bookmaker-panel.tsx`; bookmakers and their order in `CARD_BOOKMAKERS`            |
-| Off switch   | Admin > Bookmaker compliance (row not enabled) or Admin > Affiliates (partner paused)                 |
+| Part         | Where                                                                                                          |
+| ------------ | -------------------------------------------------------------------------------------------------------------- |
+| Job          | `/api/cron/sync-odds-api` at 07:15, 12:15 and 17:15; `src/lib/odds/odds-api.ts` (The Odds API, 1xBet)          |
+| Stored in    | `market_odds` (closed to members, kept 14 days)                                                                |
+| Members read | `/api/bookmaker-prices`, kept by the CDN for 10 minutes, so the database answers once for everyone. No polling |
+| Card         | `src/components/odds/bookmaker-panel.tsx`; bookmakers and their order in `CARD_BOOKMAKERS`                     |
+| Off switch   | Admin > Bookmaker compliance (row not enabled) or Admin > Affiliates (partner paused)                          |
 
 **Free plan: 500 credits a month, 1 credit a league per read.** A run first asks how many credits are left (free) and
 doesn't start without an answer. Each read claims its credit in `odds_api_claim()`: 14 a day at most, 434 in 31 days.
