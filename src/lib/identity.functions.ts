@@ -53,15 +53,16 @@ export const getIdentityQueue = createServerFn({ method: "GET" })
       document_path: string | null;
     })[];
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    return Promise.all(
-      rows.map(async ({ document_path, ...r }) => {
-        if (!document_path) return { ...r, url: null };
-        const { data: signed } = await supabaseAdmin.storage
-          .from(BUCKET)
-          .createSignedUrl(document_path, 600);
-        return { ...r, url: signed?.signedUrl ?? null };
-      }),
-    );
+    // One storage request for the whole queue, not one for each person in it.
+    const paths = rows.flatMap((r) => r.document_path ?? []);
+    const { data: signed } = paths.length
+      ? await supabaseAdmin.storage.from(BUCKET).createSignedUrls(paths, 600)
+      : { data: [] };
+    const urls = new Map((signed ?? []).map((s) => [s.path, s.signedUrl]));
+    return rows.map(({ document_path, ...r }) => ({
+      ...r,
+      url: (document_path && urls.get(document_path)) || null,
+    }));
   });
 
 /** Admin: approve or reject. The document is deleted straight after the decision. */

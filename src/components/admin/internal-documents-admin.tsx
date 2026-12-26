@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { StoredFilesList } from "@/components/admin/stored-files-list";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useAsync } from "@/hooks/use-async";
 import { supabase } from "@/integrations/supabase/client";
 import {
   DOCUMENT_FOLDERS,
@@ -11,10 +11,7 @@ import {
   safeDocumentName,
   zipEntries,
 } from "@/lib/internal-documents";
-import {
-  adminDeleteInternalDocument,
-  adminInternalDocumentsList,
-} from "@/lib/responsible-play.functions";
+import { adminDeleteInternalDocument } from "@/lib/responsible-play.functions";
 
 const BUCKET = "puntr-internal-documents";
 const MAX = 20 * 1024 * 1024;
@@ -25,7 +22,6 @@ export function AdminInternalDocumentsTab() {
   const [filter, setFilter] = useState("all");
   const [query, setQuery] = useState("");
   const [busy, setBusy] = useState(false);
-  const { data, loading } = useAsync(() => adminInternalDocumentsList(), [tick]);
 
   async function uploadOne(file: File, folder: string = target) {
     const type = documentMime(file.name);
@@ -87,10 +83,6 @@ export function AdminInternalDocumentsTab() {
     toast.success("Document deleted.");
   }
 
-  const needle = query.trim().toLowerCase();
-  const rows = (data ?? []).filter(
-    (d) => (filter === "all" || d.folder === filter) && d.file.toLowerCase().includes(needle),
-  );
   const select = "block h-10 border border-input bg-background px-3 text-sm";
 
   return (
@@ -98,8 +90,9 @@ export function AdminInternalDocumentsTab() {
       <section className="card-surface p-5">
         <h3 className="text-xl font-bold">Internal documents</h3>
         <p className="mt-2 text-sm text-muted-foreground">
-          Private storage for company documents, visible to admins only. Download links expire after
-          five minutes. PDF, Office, image, text, CSV, JSON and ZIP files up to 20 MB.
+          Private storage for company documents, visible to admins only. A download link is made
+          when you press Download and expires after five minutes. PDF, Office, image, text, CSV,
+          JSON and ZIP files up to 20 MB.
         </p>
         <div className="mt-4 flex flex-wrap items-end gap-3">
           <label className="text-sm">
@@ -173,54 +166,18 @@ export function AdminInternalDocumentsTab() {
             Refresh
           </Button>
         </div>
-        {loading ? (
-          <p className="mt-3 text-sm">Loading…</p>
-        ) : !rows.length ? (
-          <p className="mt-3 text-sm text-muted-foreground">No documents found.</p>
-        ) : (
-          DOCUMENT_FOLDERS.map((folder) => {
-            const files = rows.filter((d) => d.folder === folder.id);
-            if (!files.length) return null;
-            return (
-              <div key={folder.id} className="mt-5">
-                <h4 className="font-semibold">
-                  {folder.label} ({files.length})
-                </h4>
-                <p className="text-xs text-muted-foreground">{folder.note}</p>
-                <ul className="divide-y divide-border">
-                  {files.map((d) => (
-                    <li
-                      key={d.path}
-                      className="flex flex-wrap items-center justify-between gap-3 py-3"
-                    >
-                      <div className="min-w-0">
-                        <p className="break-all text-sm font-medium">{d.file}</p>
-                        <p className="text-xs text-muted-foreground">
-                          {d.createdAt
-                            ? new Date(d.createdAt).toLocaleString("en-ZA", {
-                                timeZone: "Africa/Johannesburg",
-                              })
-                            : ""}{" "}
-                          {d.size ? `${Math.round(d.size / 1024)} KB` : ""}
-                        </p>
-                      </div>
-                      <div className="flex gap-3">
-                        {d.url && (
-                          <a href={d.url} className="text-sm font-semibold text-primary underline">
-                            Download
-                          </a>
-                        )}
-                        <Button size="sm" variant="destructive" onClick={() => void remove(d.path)}>
-                          Delete
-                        </Button>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })
-        )}
+        <StoredFilesList
+          library="internal"
+          folders={DOCUMENT_FOLDERS.filter((f) => filter === "all" || f.id === filter)}
+          query={query}
+          tick={tick}
+          empty={<p className="mt-3 text-sm text-muted-foreground">No documents found.</p>}
+          actions={(file) => (
+            <Button size="sm" variant="destructive" onClick={() => void remove(file.path)}>
+              Delete
+            </Button>
+          )}
+        />
       </section>
     </div>
   );

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
@@ -160,10 +160,15 @@ function NotPlayedForm({ fixtureId, onDone }: { fixtureId: string; onDone: () =>
 export function SettlementTab() {
   const { t } = useTranslation("admin");
   const [tick, setTick] = useState(0);
-  const { data, failed: error } = useAsync(() => adminSettlementOverview(), [tick]);
-  // Scores used to stay as they were when the tab opened; refresh every 30 seconds while it is open.
+  const { data, failed: error, loading } = useAsync(() => adminSettlementOverview(), [tick]);
+  const waiting = useRef(loading);
+  waiting.current = loading;
+  // Scores used to stay as they were when the tab opened; refresh every 30 seconds while someone is looking, and
+  // never start a second read while one is still waiting for the database.
   useEffect(() => {
-    const id = setInterval(() => setTick((n) => n + 1), 30_000);
+    const id = setInterval(() => {
+      if (document.visibilityState === "visible" && !waiting.current) setTick((n) => n + 1);
+    }, 30_000);
     return () => clearInterval(id);
   }, []);
   const [busy, setBusy] = useState(false);

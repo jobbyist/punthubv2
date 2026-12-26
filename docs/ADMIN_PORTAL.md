@@ -34,7 +34,8 @@ Admin → Platform → Internal documents holds a copy of every Puntr design, do
 - **File types:** PDF, pictures, text, HTML and Office files go in as they are. Audio, video, SVG, CSS and code go in a ZIP. Keep originals at full size; split anything over the limit.
 - **Never** use a folder called `fantasy-arena` in this bucket: the Fantasy Arena tab can publish that folder to its public library.
 - **Only add.** Earlier versions stay. A new version gets its own date.
-- The page lists up to 500 files per folder, so group small files in one ZIP. The list of everything stored is `Puntr_00-Index_...` in Plans and registers; add a new edition when you add a batch.
+- The page shows 50 files at a time from one database query (`admin_stored_files`) and makes a link only when someone presses Download. Never make links while listing: it cost one storage request per file each time the page opened.
+- Group small files in one ZIP. The list of everything stored is `Puntr_00-Index_...` in Plans and registers; add a new edition when you add a batch.
 - Leave out passwords, keys, bank and ID numbers, legal advice and members' personal details.
 
 ## Launch gate
