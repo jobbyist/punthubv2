@@ -170,9 +170,9 @@ export function MobileNav() {
         >
           <nav
             aria-label={t("mobile.primary")}
-            className="puntr-dock stage rounded-[1.75rem] p-1.5 max-[389px]:p-1 max-[339px]:tracking-tighter ring-1 ring-pitch-line shadow-[0_16px_40px_rgb(0_0_0/0.28)]"
+            className="puntr-dock stage rounded-[1.75rem] p-1.5 max-[389px]:p-1 max-[359px]:tracking-tighter ring-1 ring-pitch-line shadow-[0_16px_40px_rgb(0_0_0/0.28)]"
           >
-            <ul className="grid grid-cols-5 items-center max-[389px]:grid-cols-[repeat(2,minmax(0,1fr))_3.75rem_repeat(2,minmax(0,1fr))] max-[339px]:grid-cols-[repeat(2,minmax(0,1fr))_3rem_repeat(2,minmax(0,1fr))]">
+            <ul className="grid grid-cols-5 items-center max-[389px]:grid-cols-[repeat(2,minmax(0,1fr))_3.75rem_repeat(2,minmax(0,1fr))] max-[359px]:grid-cols-[repeat(2,minmax(0,1fr))_3rem_repeat(2,minmax(0,1fr))]">
               <li>
                 <Link to="/" aria-current={path === "/" ? "page" : undefined} className={slot}>
                   <DockLabel on={path === "/"} label={t("mobile.home")}>
@@ -193,7 +193,7 @@ export function MobileNav() {
                 <Link
                   to="/discover"
                   hash="quick-picks"
-                  className="flex size-16 flex-col items-center justify-center rounded-[1.375rem] max-[389px]:w-14 max-[339px]:w-12 bg-volt text-xs font-extrabold text-volt-ink transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="flex size-16 flex-col items-center justify-center rounded-[1.375rem] max-[389px]:w-14 max-[359px]:w-12 bg-volt text-xs font-extrabold text-volt-ink transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <Plus className="size-6" strokeWidth={3} aria-hidden />
                   {t("mobile.dock.pick")}
