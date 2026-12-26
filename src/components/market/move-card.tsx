@@ -28,8 +28,8 @@ export function MoveCard({ move }: { move: Move }) {
   const ai = t("moves.card.ai", { count: match.crowd.ai });
   return (
     <article className="flex flex-col gap-4 rounded-[1.375rem] bg-card p-4 sm:p-5">
-      <div className="flex items-center justify-between gap-3 text-[13px] text-muted-foreground">
-        <span className="truncate">{match.competition}</span>
+      <div className="flex flex-wrap items-center justify-between gap-x-3 text-[13px] text-muted-foreground">
+        <span>{match.competition}</span>
         <span className="shrink-0 font-semibold tnum">
           {formatShortDay(match.kickoff_at)}, {formatTime(match.kickoff_at)}
         </span>
