@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { forgetReads, sharedRead } from "@/lib/shared-read";
 
 /** A member's favourites. Optional, private, used only to personalise their own Matchday card and shortcuts. */
 export interface Favourites {
@@ -23,7 +24,14 @@ export const MAX_FAVOURITES = 10;
 /** Translation key under `common:sport` for a favourite sport. */
 export const favouriteSportLabel = (sport: string) => (sport === "horse-racing" ? "racing" : sport);
 
-export async function fetchFavourites(userId: string): Promise<Favourites> {
+/** Parts of a page asking at the same moment share one request; nothing is kept afterwards. */
+export const fetchFavourites = (userId: string): Promise<Favourites> =>
+  sharedRead(`favourites:${userId}`, () => readFavourites(userId));
+
+/** A change was saved: the next read must not join one that started before it. */
+export const forgetFavourites = () => forgetReads("favourites:");
+
+async function readFavourites(userId: string): Promise<Favourites> {
   const [preferences, follows] = await Promise.all([
     supabase
       .from("member_preferences")
@@ -53,6 +61,7 @@ export async function saveFavourites(
     sports: clean(f.sports),
     competitions: clean(f.competitions),
   });
+  forgetFavourites();
   if (error) throw error;
 }
 

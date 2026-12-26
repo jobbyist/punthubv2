@@ -8,7 +8,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useSession } from "@/components/session";
 import { trackEvent } from "@/lib/analytics";
-import { fetchFavourites, MAX_FAVOURITES, saveFavourites } from "@/lib/preferences";
+import {
+  fetchFavourites,
+  forgetFavourites,
+  MAX_FAVOURITES,
+  saveFavourites,
+} from "@/lib/preferences";
 
 /** Window event fired after a league favourite changes, so other mounted lists can refresh. */
 export const FAVOURITES_CHANGED_EVENT = "puntr:favourites:changed";
@@ -26,6 +31,8 @@ export async function setCompetitionFavourite(
   favourite: boolean,
   source: string,
 ): Promise<string[]> {
+  // The list is saved whole, so start from what is stored now.
+  forgetFavourites();
   const current = await fetchFavourites(userId);
   const has = current.competitions.includes(key);
   if (favourite && !has && current.competitions.length >= MAX_FAVOURITES)

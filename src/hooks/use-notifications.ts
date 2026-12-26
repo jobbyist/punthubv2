@@ -12,6 +12,8 @@ export interface AppNotification {
   read: boolean;
 }
 
+const NOTIFICATIONS_REFRESH_MS = 5 * 60_000;
+
 type Status = "loading" | "ready" | "error";
 
 /**
@@ -73,9 +75,19 @@ export function useNotifications(userId: string | undefined) {
       )
       .subscribe();
     // Scheduled notices fire no realtime event when their time arrives, so refresh every 5 minutes as well.
-    const timer = setInterval(() => void load(), 5 * 60_000);
+    // A tab nobody is looking at waits, and catches up as soon as the member is back.
+    let last = Date.now();
+    const refresh = () => {
+      if (document.visibilityState !== "visible" || Date.now() - last < NOTIFICATIONS_REFRESH_MS)
+        return;
+      last = Date.now();
+      void load();
+    };
+    const timer = setInterval(refresh, NOTIFICATIONS_REFRESH_MS / 5);
+    document.addEventListener("visibilitychange", refresh);
     return () => {
       clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
       void supabase.removeChannel(channel);
     };
   }, [userId, load]);

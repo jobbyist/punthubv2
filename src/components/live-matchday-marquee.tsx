@@ -102,7 +102,10 @@ export function LiveMatchdayMarquee() {
         .finally(() => active && setLoading(false));
     setLoading(true);
     void run();
-    const timer = window.setInterval(() => void run(), REFRESH_MS);
+    const timer = window.setInterval(() => {
+      // A hidden tab waits: coming back to it refreshes the list (onVisible below).
+      if (document.visibilityState === "visible") void run();
+    }, REFRESH_MS);
     const onVisible = () => {
       if (document.visibilityState === "visible" && Date.now() - lastLoad.current > 60_000)
         void run();

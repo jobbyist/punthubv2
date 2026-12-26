@@ -1,11 +1,12 @@
 /* eslint-disable react-refresh/only-export-components */
-import type { Session, User } from "@supabase/supabase-js";
+import type { AuthChangeEvent, Session, User } from "@supabase/supabase-js";
 import {
   createContext,
   useCallback,
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -15,6 +16,8 @@ import { SESSION_BOOT_TIMEOUT_MS, settleWithin } from "@/lib/boot";
 import { removeCurrentPushDevice } from "@/lib/push-notifications";
 import { claimFoundingSpot } from "@/lib/accounts.functions";
 import { notifyPointsChanged } from "@/lib/rewards-data";
+import { isRepeat, mayRepeat, SESSION_REREAD_MS } from "@/lib/session-repeats";
+import { forgetReads } from "@/lib/shared-read";
 import { assignOnboardingVariant, trackRetentionCohort } from "@/lib/ab-testing";
 import { useLocale } from "@/lib/i18n/provider";
 import { isEnabledLocale } from "@/locales/config";
@@ -72,18 +75,63 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     }
   }, [profileLanguage, locale, setLocale]);
 
-  const loadProfile = useCallback(async (userId: string | null) => {
+  // The member this page last took in, so the sign-in service repeating itself does not reload the whole page.
+  const known = useRef<{ user: User | null; at: number }>({ user: null, at: 0 });
+  const takeSession = useCallback((next: Session | null, event: AuthChangeEvent | null) => {
+    const user = next?.user ?? null;
+    if (isRepeat(known.current, user, event, Date.now())) return;
+    if (known.current.user?.id !== user?.id) forgetReads();
+    known.current = { user, at: Date.now() };
+    setSession(next);
+  }, []);
+
+  const lastProfile = useRef<{
+    userId: string | null;
+    at: number;
+    state: "waiting" | "found" | "none";
+    done: Promise<void>;
+  } | null>(null);
+  /** `again: false` joins a read that is under way, or keeps a profile read in the last few minutes. */
+  const loadProfile = useCallback(async (userId: string | null, again = true) => {
+    const last = lastProfile.current;
+    if (
+      !again &&
+      userId &&
+      last?.userId === userId &&
+      last.state !== "none" &&
+      // A read that got stuck is only joined for a moment.
+      Date.now() - last.at < (last.state === "waiting" ? 10_000 : SESSION_REREAD_MS)
+    )
+      return last.done;
+    const read: NonNullable<typeof lastProfile.current> = {
+      userId,
+      at: Date.now(),
+      state: "waiting",
+      done: Promise.resolve(),
+    };
+    lastProfile.current = read;
     if (!userId) {
       setProfile(null);
       return;
     }
-    const { data } = await supabase
-      .from("profiles")
-      .select(PROFILE_COLUMNS)
-      .eq("id", userId)
-      .maybeSingle();
-    // avatar_url is not in the generated types until types.ts is regenerated.
-    setProfile((data as unknown as Profile | null) ?? null);
+    read.done = (async () => {
+      try {
+        const { data } = await supabase
+          .from("profiles")
+          .select(PROFILE_COLUMNS)
+          .eq("id", userId)
+          .maybeSingle();
+        read.state = data ? "found" : "none";
+        // A newer read (another member, or a change just saved) has the last word.
+        if (lastProfile.current !== read) return;
+        // avatar_url is not in the generated types until types.ts is regenerated.
+        setProfile((data as unknown as Profile | null) ?? null);
+      } catch (error) {
+        read.state = "none";
+        throw error;
+      }
+    })();
+    return read.done;
   }, []);
 
   useEffect(() => {
@@ -98,16 +146,20 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         null as Session | null,
       );
       if (!active) return;
-      setSession(value);
-      await settleWithin(loadProfile(value?.user.id ?? null), SESSION_BOOT_TIMEOUT_MS, undefined);
+      takeSession(value, null);
+      await settleWithin(
+        loadProfile(value?.user.id ?? null, false),
+        SESSION_BOOT_TIMEOUT_MS,
+        undefined,
+      );
       if (active) setLoading(false);
     })();
 
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, next) => {
-      setSession(next);
+    const { data: sub } = supabase.auth.onAuthStateChange((event, next) => {
+      takeSession(next, event);
       // Defer: calling supabase inside this callback can deadlock the auth client.
       setTimeout(() => {
-        void loadProfile(next?.user.id ?? null);
+        void loadProfile(next?.user.id ?? null, !mayRepeat(event));
       }, 0);
     });
 
@@ -115,7 +167,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       active = false;
       sub.subscription.unsubscribe();
     };
-  }, [loadProfile]);
+  }, [loadProfile, takeSession]);
 
   const loadFactors = useCallback(async () => {
     const { data } = await supabase.auth.mfa.listFactors();
@@ -149,7 +201,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const refreshSecurity = useCallback(async () => {
     // getUser asks the server, so a just-confirmed email shows up straight away.
     const { data } = await supabase.auth.getUser();
-    if (data.user) setSession((s) => (s ? { ...s, user: data.user } : s));
+    if (data.user) {
+      known.current = { user: data.user, at: Date.now() };
+      setSession((s) => (s ? { ...s, user: data.user } : s));
+    }
     await loadFactors();
   }, [loadFactors]);
 
@@ -194,14 +249,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       );
     });
     await supabase.auth.signOut();
-    setSession(null);
-    setProfile(null);
-  }, []);
+    takeSession(null, "SIGNED_OUT");
+    void loadProfile(null);
+  }, [loadProfile, takeSession]);
 
-  const refreshProfile = useCallback(
-    () => loadProfile(session?.user.id ?? null),
-    [loadProfile, session],
-  );
+  const refreshProfile = useCallback(() => loadProfile(userId), [loadProfile, userId]);
 
   const value = useMemo<SessionValue>(
     () => ({

@@ -1,5 +1,4 @@
-import { useOnboardingQuiet } from "@/hooks/use-onboarding-quiet";
-import type { SupabaseClient } from "@supabase/supabase-js";
+import { hasActivated, useOnboardingQuiet } from "@/hooks/use-onboarding-quiet";
 import { useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -10,7 +9,6 @@ import { useSession } from "@/components/session";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useConsentBannerPending, useOverlaySlot } from "@/hooks/use-overlay-slot";
 import { adsAllowedOn } from "@/lib/ads";
-import { supabase } from "@/integrations/supabase/client";
 import { trackEvent } from "@/lib/analytics";
 import { getMemberSignals } from "@/lib/member-signals.functions";
 import {
@@ -23,17 +21,6 @@ import {
 } from "@/lib/npi";
 
 const KEY = "puntr:npi";
-
-/** True once the member has followed a team and made a pick. */
-async function usedCoreFeatures(userId: string): Promise<boolean> {
-  const db = supabase as unknown as SupabaseClient;
-  const [follows, picks] = await Promise.all(
-    ["team_follows", "predictions"].map((table) =>
-      db.from(table).select("user_id").eq("user_id", userId).limit(1),
-    ),
-  );
-  return Boolean(follows?.data?.length && picks?.data?.length);
-}
 
 function read(): NpiState {
   try {
@@ -75,7 +62,7 @@ export function NpiPopup() {
     let live = true;
     const timer = window.setTimeout(() => {
       // Members on a break see no promotion; if that cannot be checked, none is shown.
-      void Promise.all([getMemberSignals(), usedCoreFeatures(user.id)])
+      void Promise.all([getMemberSignals(), hasActivated(user.id)])
         .then(([signals, used]) => live && !signals.onBreak && used && setReady(true))
         .catch(() => undefined);
     }, delay);
