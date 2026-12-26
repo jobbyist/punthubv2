@@ -81,10 +81,18 @@ export function usePrices(fixtureIds: string[]): {
     current.current = key;
     void refresh();
     // Prices are rewritten every 15 minutes; a page left open keeps up.
-    const timer = window.setInterval(() => void refresh(), 5 * 60_000);
+    let last = Date.now();
+    const keepUp = () => {
+      if (document.visibilityState !== "visible" || Date.now() - last < 5 * 60_000) return;
+      last = Date.now();
+      void refresh();
+    };
+    const timer = window.setInterval(keepUp, 60_000);
+    document.addEventListener("visibilitychange", keepUp);
     return () => {
       current.current = null;
       window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", keepUp);
     };
   }, [key, refresh]);
   return { boards, refresh };

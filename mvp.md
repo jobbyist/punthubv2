@@ -52,6 +52,10 @@ Secondary standings publishers are enabled only for the ten priority launch comp
 
 ## Change log
 
+### 26 December 2026: App icons repaired
+
+- [x] Owner: "Fix the app icon files". Since 15 December the five icons for the installed app (home screen, install prompt, alerts) were one cut-off file that no phone could open. They are back to Puntr's green icon at their real sizes, and `favicon.ico` no longer shows the old PuntHub logo. `src/lib/app-icons.test.ts` now opens every icon in the manifest.
+
 ### 26 December 2026: The side tabs sit lower (Platform Updates "Side tabs clear of the header and bottom bar")
 
 - [x] Owner: "Yes, move them". "Get the app" (left) and PUNT AI (right) sit near the bottom of the screen, always below the header and above the bottom bar and its prompts, at any window height. A PUNT AI tab that a member dragged keeps its place inside those limits. "Get the app" shows its words from 1480px, where it fits beside the page; below that it is the icon. Both have rounded corners. The admin tab moved up so it no longer sits on the PUNT AI tab.
@@ -1471,3 +1475,13 @@ Optional live goal and full-time alerts (opt-in, off by default, consent `live_s
 - [x] Internal documents and the Fantasy Arena library use it and make a link only on Download. Partnerships reads the file names only when someone opens the list. ID checks makes its links in one request.
 - [x] The settlement, live scores and fixture ticker timers wait while the tab is hidden, and settlement never starts a second read while one is waiting.
 - [ ] Release: apply the migration first, then merge. Only when the database is healthy and the owner has agreed.
+
+## 26 December 2026: lighter database (Platform Updates "Lighter database: jobs that rest when there is nothing to do")
+
+- [x] Cause: four old matches with open picks and no verified result kept the results jobs working every two and five minutes, day and night, and other jobs called the site every minute with nothing to do.
+- [x] `20261226051000_lighter_background_jobs.sql`: six frequent jobs ask the database first (`private.cron_has_work`) and still run in full twice an hour; two small indexes for the Parallel spend sums; the PFIE history ingest compares each distinct observation once and writes an audit row only when it changed something. Test: `supabase/tests/lighter_background_jobs.sql`.
+- [x] Matches more than a day old with open picks are looked up every 35 minutes, not nonstop (`olderOpenPicksDue`). A run started by hand still looks at them at once.
+- [x] To undo: point the six jobs back at `public.invoke_cron(<path>[, <timeout>])`; the paths are in the migration.
+- [ ] Release: apply the migration, check the jobs, then merge.
+- [x] Member pages: the sign-in service repeating itself no longer reloads the whole page (`src/lib/session-repeats.ts`), and parts of a page asking the same thing at the same moment share one request (`src/lib/shared-read.ts`). Nothing personal is kept or shared between members.
+- [x] The fixture ticker asks for matches only where it shows (phones and tablets), and the notifications, prices and homepage match timers wait while the tab is hidden.

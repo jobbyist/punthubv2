@@ -9,6 +9,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/components/session";
 import { trackEvent } from "@/lib/analytics";
+import { forgetFavourites } from "@/lib/preferences";
+import { forgetReads, sharedRead } from "@/lib/shared-read";
 
 const db = supabase as unknown as SupabaseClient;
 
@@ -31,9 +33,13 @@ function missing(error: { code?: string; message?: string } | null): boolean {
   );
 }
 
-export async function fetchMyFollows(
-  userId: string,
-): Promise<{ follows: FollowedTeam[]; available: boolean }> {
+type MyFollows = { follows: FollowedTeam[]; available: boolean };
+
+/** Parts of a page asking at the same moment share one request; nothing is kept afterwards. */
+export const fetchMyFollows = (userId: string): Promise<MyFollows> =>
+  sharedRead(`follows:${userId}`, () => readMyFollows(userId));
+
+async function readMyFollows(userId: string): Promise<MyFollows> {
   const { data, error } = await db
     .from("team_follows")
     .select("sport, team_key, team_name, created_at")
@@ -69,6 +75,9 @@ export async function setTeamFollow(
     p_follow: follow,
     p_source: source,
   });
+  // The next read must not join one that started before this change.
+  forgetReads("follows:");
+  forgetFavourites();
   if (error) throw error;
   trackEvent(follow ? "team_followed" : "team_unfollowed", { sport, what: team.name, source });
   if (follow && typeof window !== "undefined")
