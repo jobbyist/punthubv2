@@ -121,6 +121,18 @@
         "title": "Messages",
         "body": "Private chats with your Mini-League mates, or with other Pro members and tipsters. You both switch it on first."
       },
+      "marketMoves": {
+        "title": "Market Moves",
+        "body": "How each match's chances have changed on Polymarket, beside Puntr's model and the community. Set an alert for the teams you follow. Free."
+      },
+      "beatTheMarket": {
+        "title": "Beat the market",
+        "body": "Compares the chance when you locked a pick with the chance at kick-off. It never touches your units, PuntPoints or leagues."
+      },
+      "puntrVMarket": {
+        "title": "Puntr v the market",
+        "body": "A weekly count of who called more results: the market, Puntr's model or the community."
+      },
       "tipster": {
         "title": "Tipster Support",
         "body": "Win 10 picks in a row as a verified member (5 with Puntr Pro) and others can back you with PuntPoints."

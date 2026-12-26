@@ -6,6 +6,7 @@ import {
   OVERLAY_MIN_GAP_MS,
   adsAllowedOn,
   bannerPlacement,
+  bookmakerAdsAllowedOn,
   overlayDue,
   parseOverlayState,
   pickAdUnit,
@@ -115,6 +116,14 @@ describe("interstitial frequency cap", () => {
     }
     expect(adsAllowedOn("/newsroom")).toBe(true);
     expect(adsAllowedOn("/teams")).toBe(true);
+  });
+  it("keeps bookmaker ads, and only those, out of Fantasy Arena", () => {
+    for (const p of ["/fantasy-arena", "/fantasy-arena/play/squad"]) {
+      expect(bookmakerAdsAllowedOn(p)).toBe(false);
+      expect(adsAllowedOn(p)).toBe(true);
+    }
+    expect(bookmakerAdsAllowedOn("/fixtures")).toBe(true);
+    expect(bookmakerAdsAllowedOn("/pricing")).toBe(false);
   });
   it("parses stored state defensively", () => {
     expect(parseOverlayState("not json")).toEqual(EMPTY_OVERLAY_STATE);

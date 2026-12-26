@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 export const HELPLINE_DISPLAY = "0800 006 008";
 export const HELPLINE_TEL = "tel:0800006008";
 
-type Variant = "full" | "compact";
+type Variant = "full" | "compact" | "ad";
 
 /**
  * The only place the responsible-gambling message is written. Use <RgNotice /> everywhere;
@@ -19,6 +19,18 @@ export function RgNotice({
   className?: string;
 }) {
   const { t } = useTranslation("rg");
+
+  // One short line for bookmaker ads: 18+, terms and the helpline.
+  if (variant === "ad") {
+    return (
+      <p className={`text-xs leading-relaxed text-muted-foreground ${className}`}>
+        {t("ad.line")}{" "}
+        <a href={HELPLINE_TEL} className="whitespace-nowrap font-semibold text-foreground tnum">
+          {HELPLINE_DISPLAY}
+        </a>
+      </p>
+    );
+  }
 
   if (variant === "compact") {
     return (

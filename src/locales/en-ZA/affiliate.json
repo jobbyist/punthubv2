@@ -31,5 +31,18 @@
     "continue": "Continue to Puntr",
     "closesIn_one": "Closes in {{count}} second",
     "closesIn_other": "Closes in {{count}} seconds"
+  },
+  "panel": {
+    "ad": "Ad",
+    "title": "Bookmakers",
+    "aria": "Ad: bookmakers for {{home}} v {{away}}",
+    "readAt": "{{name}} read at {{time}}",
+    "seeOdds": "See odds at {{name}}",
+    "pricesAria": "{{name}}: {{home}} {{h}}, draw {{d}}, {{away}} {{a}}. Opens {{name}}.",
+    "canChange": "Prices can change. Your Puntr pick always uses Puntr's odds.",
+    "home": "Home",
+    "draw": "Draw",
+    "away": "Away",
+    "seeOddsShort": "See odds"
   }
 }

@@ -2,7 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 
 import {
   approvedBookmakerKeys,
+  createCreditsLeft,
   createOddsApiFetch,
+  CREDIT_RESERVE,
   pricesFromEvent,
   websiteOddsDomains,
   runOddsApiSync,
@@ -69,6 +71,8 @@ function deps(allowed: string[], remaining: number | null = 450) {
   const fetchOdds = vi.fn(async () => ({ events: [event], remaining }));
   const d: OddsApiDeps = {
     fetchOdds,
+    creditsLeft: vi.fn(async () => remaining),
+    claim: vi.fn(async () => true),
     upcoming: async () => [fixture],
     statuses: async () => [],
     authorizedDomains: async () => allowed,
@@ -139,24 +143,83 @@ describe("runOddsApiSync", () => {
   });
 });
 
-describe("credit guard", () => {
-  it("stops after one call when remaining credits are unknown", async () => {
+describe("staying inside the free plan", () => {
+  const two = async () => [fixture, { ...fixture, id: "fx-2", competition: "La Liga" }];
+
+  it("reads nothing when the provider doesn't say how many credits are left", async () => {
     const { d, fetchOdds } = deps(["1xbet.com"], null);
-    d.upcoming = async () => [fixture, { ...fixture, id: "fx-2", competition: "La Liga" }];
-    await runOddsApiSync(d);
+    const report = await runOddsApiSync(d);
+    expect(fetchOdds).not.toHaveBeenCalled();
+    expect(report.stopped).toBe("credits_unknown");
+  });
+
+  it("reads nothing at the reserve, and one credit above it reads", async () => {
+    const at = deps(["1xbet.com"], CREDIT_RESERVE);
+    expect((await runOddsApiSync(at.d)).stopped).toBe("credit_reserve");
+    expect(at.fetchOdds).not.toHaveBeenCalled();
+    const above = deps(["1xbet.com"], CREDIT_RESERVE + 1);
+    await runOddsApiSync(above.d);
+    expect(above.fetchOdds).toHaveBeenCalledTimes(1);
+  });
+
+  it("stops mid-run when a read takes the account to the reserve", async () => {
+    const { d, fetchOdds } = deps(["1xbet.com"], CREDIT_RESERVE);
+    d.creditsLeft = async () => CREDIT_RESERVE + 1;
+    d.upcoming = two;
+    expect((await runOddsApiSync(d)).stopped).toBe("credit_reserve");
     expect(fetchOdds).toHaveBeenCalledTimes(1);
   });
 
-  it("stops when remaining credits fall below the reserve", async () => {
-    const { d, fetchOdds } = deps(["1xbet.com"], 10);
-    d.upcoming = async () => [fixture, { ...fixture, id: "fx-2", competition: "La Liga" }];
-    await runOddsApiSync(d);
+  it("claims every read first and stops at the daily limit", async () => {
+    const { d, fetchOdds } = deps(["1xbet.com"]);
+    d.upcoming = two;
+    let left = 1;
+    d.claim = vi.fn(async () => left-- > 0);
+    expect((await runOddsApiSync(d)).stopped).toBe("daily_limit");
+    expect(d.claim).toHaveBeenCalledTimes(2);
     expect(fetchOdds).toHaveBeenCalledTimes(1);
+  });
+
+  it("makes no read when the claim can't be checked", async () => {
+    const { d, fetchOdds } = deps(["1xbet.com"]);
+    d.claim = async () => {
+      throw new Error("odds_api_claim: down");
+    };
+    await expect(runOddsApiSync(d)).rejects.toThrow("odds_api_claim");
+    expect(fetchOdds).not.toHaveBeenCalled();
+  });
+
+  it("skips a league with no match in the next 36 hours", async () => {
+    const { d, fetchOdds } = deps(["1xbet.com"]);
+    d.upcoming = async () => [{ ...fixture, kickoffAt: "2026-12-21T15:00:00.000Z" }];
+    await runOddsApiSync(d);
+    expect(fetchOdds).not.toHaveBeenCalled();
+    expect(d.creditsLeft).not.toHaveBeenCalled();
+  });
+});
+
+describe("createCreditsLeft", () => {
+  it("asks the free list of sports and never puts the key in the address", async () => {
+    const fetchImpl = vi.fn(
+      async () => new Response("[]", { headers: { "x-requests-remaining": "490" } }),
+    );
+    expect(await createCreditsLeft("k", fetchImpl as unknown as typeof fetch)()).toBe(490);
+    const [url, init] = fetchImpl.mock.calls[0] as unknown as [
+      URL,
+      { headers: Record<string, string> },
+    ];
+    expect(String(url)).toBe("https://api.the-odds-api.com/v4/sports");
+    expect(init.headers["x-api-key"]).toBe("k");
+  });
+
+  it("says it doesn't know when the header is missing", async () => {
+    const fetchImpl = async () => new Response("[]");
+    expect(await createCreditsLeft("k", fetchImpl as unknown as typeof fetch)()).toBeNull();
   });
 });
 
 describe("createOddsApiFetch", () => {
-  it("requests decimal h2h and totals for the given bookmakers and reads remaining credits", async () => {
+  it("requests only the decimal match result (one credit) for the given bookmakers and reads remaining credits", async () => {
     const fetchImpl = vi.fn(
       async () =>
         new Response(JSON.stringify([event]), {
@@ -170,7 +233,7 @@ describe("createOddsApiFetch", () => {
     const url = new URL(String((fetchImpl.mock.calls[0] as unknown[])[0]));
     expect(url.pathname).toBe("/v4/sports/soccer_epl/odds");
     expect(url.searchParams.get("bookmakers")).toBe("onexbet");
-    expect(url.searchParams.get("markets")).toBe("h2h,totals");
+    expect(url.searchParams.get("markets")).toBe("h2h");
     expect(url.searchParams.has("apiKey")).toBe(false);
     const init = (fetchImpl.mock.calls[0] as unknown[])[1] as { headers: Record<string, string> };
     expect(init.headers["x-api-key"]).toBe("k");

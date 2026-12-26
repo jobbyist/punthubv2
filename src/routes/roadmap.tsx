@@ -30,6 +30,7 @@ import { Button } from "@/components/ui/button";
 import { ComingUp, NewOnPuntr } from "@/components/updates/updates-lists";
 import { trackEvent } from "@/lib/analytics";
 import { openArenaExtras, openArenaSports } from "@/lib/fantasy-access";
+import { openMarketFeatures } from "@/lib/market/api";
 import { formatDate } from "@/lib/format";
 import { headT } from "@/lib/i18n/head";
 import { PAYMENTS_ENABLED } from "@/lib/flags";
@@ -39,12 +40,13 @@ import { getRoadmapStatus } from "@/lib/roadmap.functions";
 
 export const Route = createFileRoute("/roadmap")({
   loader: async () => {
-    const [status, arena, extras] = await Promise.all([
+    const [status, arena, extras, market] = await Promise.all([
       getRoadmapStatus(),
       openArenaSports(),
       openArenaExtras(),
+      openMarketFeatures(),
     ]);
-    return { status, arena, extras };
+    return { status, arena, extras, market };
   },
   head: ({ match }) => {
     const t = headT(match.context.locale, "roadmap");
@@ -203,7 +205,7 @@ function Roadmap() {
   const { t } = useTranslation("roadmap");
   const { t: tu } = useTranslation("updates");
   const puntPicksLive = usePuntPicksPublic();
-  const { status, arena, extras } = Route.useLoaderData();
+  const { status, arena, extras, market } = Route.useLoaderData();
   const now = Date.parse(status.checkedAt);
   const items = buildRoadmap(status);
   const live = countLive(items);
@@ -244,6 +246,7 @@ function Roadmap() {
           now={now}
           arena={arena}
           extras={extras}
+          market={market}
           place="roadmap"
           className="mt-5 lg:grid-cols-3"
         />
