@@ -217,4 +217,13 @@ describe("parseInventory", () => {
     });
     expect(parseInventory(null)).toEqual({ partners: [], creatives: [] });
   });
+
+  it("drops a partner or an advert whose link is not https", () => {
+    const bad = { id: "1", name: "Bad", tracking_link: "javascript:alert(1)" };
+    const good = { id: "2", tracking_link: "https://example.com/two" };
+    expect(parseInventory({ partners: [bad], creatives: [bad, good] })).toEqual({
+      partners: [],
+      creatives: [good],
+    });
+  });
 });

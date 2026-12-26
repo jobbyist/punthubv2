@@ -253,12 +253,14 @@ export function bannerPlacement(path: string): string {
   return section ? `${section.slice(0, 33)}-banner` : "homepage";
 }
 
-/** What /api/live-partners answers, made safe for the ad spots. */
+const isHttps = (link: unknown) => typeof link === "string" && /^https:\/\//i.test(link);
+
+/** What /api/live-partners answers, made safe for the ad spots: only https links reach a button. */
 export function parseInventory(body: unknown): { partners: AdPartner[]; creatives: AdCreative[] } {
   const { partners, creatives } = (body ?? {}) as { partners?: unknown; creatives?: unknown };
   return {
     partners: ((Array.isArray(partners) ? partners : []) as Record<string, unknown>[])
-      .filter((r) => r["id"] && r["name"] && typeof r["tracking_link"] === "string")
+      .filter((r) => r["id"] && r["name"] && isHttps(r["tracking_link"]))
       .map((r) => ({
         id: String(r["id"]),
         name: String(r["name"]),
@@ -272,6 +274,8 @@ export function parseInventory(body: unknown): { partners: AdPartner[]; creative
         tracking_link: String(r["tracking_link"]),
         website_url: typeof r["website_url"] === "string" ? r["website_url"] : null,
       })),
-    creatives: (Array.isArray(creatives) ? creatives : []) as AdCreative[],
+    creatives: ((Array.isArray(creatives) ? creatives : []) as AdCreative[]).filter((c) =>
+      isHttps(c?.tracking_link),
+    ),
   };
 }
