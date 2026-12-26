@@ -73,7 +73,7 @@ begin
 
     when 'settlement-feed-finals' then
       -- A match with open picks that ended in the last day, or an older one in its turn (every 35 minutes, the same
-      -- turn as olderOpenPicksDue in src/lib/sports/store.server.ts).
+      -- turn as olderOpenPicksDue in src/lib/sports/sync.server.ts).
       return exists (select 1 from public.pending_settlement_result_fixtures())
         or floor(extract(epoch from p_now) / 300)::bigint % 7 = 0;
 
