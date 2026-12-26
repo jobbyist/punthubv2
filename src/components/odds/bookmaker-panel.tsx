@@ -80,13 +80,13 @@ function Panel({
     <aside
       ref={ref}
       aria-label={t("panel.aria", { home, away })}
-      className={cn("rounded-2xl bg-surface p-3", className)}
+      className={cn("@container rounded-2xl bg-surface p-3", className)}
     >
-      <div className="mb-2 flex items-center gap-2 px-0.5">
+      <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 px-0.5">
         <AdChip />
         <p className="text-[13px] font-bold">{t("panel.title")}</p>
         {priced[0]?.price && (
-          <p className="ml-auto text-right text-xs text-muted-foreground tnum">
+          <p className="w-full text-xs text-muted-foreground tnum @3xs:ml-auto @3xs:w-auto @3xs:text-right">
             {t("panel.readAt", {
               name: priced[0].partner.name,
               time: formatTime(priced[0].price.readAt),
@@ -122,7 +122,7 @@ function Panel({
                   creative: price ? "prices" : "link",
                 });
               }}
-              className="flex min-h-13 items-center gap-2 rounded-xl border border-border bg-card px-2.5 py-1.5 transition-colors hover:border-primary/50"
+              className="flex min-h-13 flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-border bg-card px-2.5 py-1.5 transition-colors hover:border-primary/50"
             >
               <PartnerMark partner={partner} src={logoFor(partner.name, partner.slug)} />
               {price ? (
@@ -132,7 +132,10 @@ function Panel({
                   {t("panel.seeOddsShort")}
                 </span>
               )}
-              <ArrowUpRight className="size-[1.125rem] shrink-0 text-primary" aria-hidden />
+              <ArrowUpRight
+                className="ml-auto size-[1.125rem] shrink-0 text-primary @3xs:order-2"
+                aria-hidden
+              />
             </a>
           </li>
         ))}
@@ -171,7 +174,8 @@ function PartnerMark({ partner, src }: { partner: AdPartner; src: string | null 
 function Prices({ price, labels }: { price: BookmakerPrice; labels: boolean }) {
   const { t } = useTranslation("affiliate");
   return (
-    <span className="grid min-w-0 flex-1 grid-cols-3 gap-1 text-center">
+    // In a narrow card the prices take a row of their own under the logo, so they never overlap.
+    <span className="order-1 grid w-full min-w-0 grid-cols-3 gap-1 text-center @3xs:w-auto @3xs:flex-1">
       {(["home", "draw", "away"] as const).map((o) => (
         <span key={o} className="flex flex-col items-center justify-center">
           {labels && <span className="text-xs text-muted-foreground">{t(`panel.${o}`)}</span>}
