@@ -22,10 +22,10 @@ export function WhatsNewPopup() {
   const [paused, setPaused] = useState(false);
   const consentPending = useConsentBannerPending();
   const onboarding = useOnboardingQuiet();
-  const userId = profile?.id;
+  const userId = profile?.id ?? "demo-user"; // REVIEW ONLY
   const current = queue && queue.user === userId ? queue.items[0] : undefined;
   const { bottom, blocked } = useOverlaySlot(Boolean(current));
-  const visible = Boolean(current) && !onboarding && !consentPending && !blocked;
+  const visible = Boolean(current) && (current?.id === "demo" || (!onboarding && !consentPending && !blocked)); // REVIEW ONLY
 
   useEffect(() => {
     if (!userId) return;
