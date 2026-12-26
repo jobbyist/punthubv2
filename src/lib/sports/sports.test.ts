@@ -15,6 +15,7 @@ import { orderKeys } from "./fixture-order";
 import {
   syncFixtures,
   syncFixturesByCompetition,
+  olderOpenPicksDue,
   syncResults,
   type FixtureStore,
 } from "./sync.server";
@@ -251,8 +252,32 @@ describe("sync", () => {
       new Date("2026-10-08T19:00:00.000Z"), // 30-day results lookback
       new Date("2026-11-07T19:00:00.000Z"),
       false,
+      true,
     );
     expect(store.upsert.mock.calls[0]![0][0].providerRef).toBe("football:1");
+  });
+
+  it("looks older open picks up only when told to, and by default", async () => {
+    const openSince = vi.fn().mockResolvedValue([]);
+    const store = fakeStore({ openSince });
+    const now = new Date("2026-12-26T08:00:00Z");
+    await syncResults(provider([]), store, now, { priority: true, withOlder: false });
+    await syncResults(provider([]), store, now, { priority: true });
+    expect(openSince.mock.calls.map((call) => call[3])).toEqual([false, true]);
+  });
+
+  it("gives older open picks one five-minute turn in seven, in every batch of a day", () => {
+    const start = Date.parse("2026-12-26T00:00:00Z");
+    const turns = Array.from({ length: 288 }, (_, i) => new Date(start + i * 5 * 60_000)).filter(
+      olderOpenPicksDue,
+    );
+    expect(turns.length).toBeGreaterThanOrEqual(41);
+    for (const batches of [2, 3, 4, 5, 6])
+      expect(new Set(turns.map((t) => Math.floor(t.getTime() / (5 * 60_000)) % batches)).size).toBe(
+        batches,
+      );
+    // The whole five minutes count, so a run that starts late still gets its turn.
+    expect(olderOpenPicksDue(new Date(turns[0]!.getTime() + 299_000))).toBe(true);
   });
 });
 
