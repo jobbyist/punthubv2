@@ -92,7 +92,7 @@ export function MarketFeaturesAdmin() {
     if (
       on &&
       !window.confirm(
-        "Make move alerts and the Beat the market breakdown Pro only? Free members' alerts stop.",
+        "Make move alerts and the Beat the market breakdown Pro only? Check first that Polymarket allows paid use of its prices. Free members' alerts stop.",
       )
     )
       return;
@@ -182,7 +182,8 @@ export function MarketFeaturesAdmin() {
               Alerts and the breakdown need Puntr Pro
             </span>
             <span className="mt-0.5 block text-sm text-muted-foreground">
-              Off means both are free for every member.
+              Off means both are free for every member. Check that Polymarket allows paid use before
+              you turn this on.
             </span>
           </span>
           <Switch checked={data.pro_required} disabled={busy} onCheckedChange={setPro} />
