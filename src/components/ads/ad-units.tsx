@@ -10,7 +10,7 @@ import { RgNotice } from "@/components/rg-notice";
 import { useConsentBannerPending } from "@/hooks/use-overlay-slot";
 import {
   OVERLAY_SECONDS,
-  adsAllowedOn,
+  bookmakerAdsAllowedOn,
   overlayDue,
   parseOverlayState,
   pickAdUnit,
@@ -313,7 +313,7 @@ export function AdOverlay() {
     } catch {
       return; // No session storage: no frequency cap, so no interstitial.
     }
-    if (!adsAllowedOn(path) || !overlayDue(state, now)) return;
+    if (!bookmakerAdsAllowedOn(path) || !overlayDue(state, now)) return;
     const due = state;
     // Wait briefly for the page and the ad inventory to settle, then give up for this view.
     let tries = 0;
