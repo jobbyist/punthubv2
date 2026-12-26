@@ -1,3 +1,4 @@
+import draft from "@/lib/market/demo-article.json";
 import { supabase } from "@/integrations/supabase/client";
 
 export const NEWSROOM_CATEGORIES = [
@@ -70,6 +71,15 @@ export async function fetchPublished(opts: {
 }
 
 export async function fetchArticle(slug: string): Promise<NewsroomArticle | null> {
+  // REVIEW ONLY
+  if (slug === "beat-the-market")
+    return {
+      id: "demo", slug, title: draft.title, excerpt: draft.excerpt, body: draft.body,
+      cover_image_url: "/newsroom/market-features.png", og_image_url: "/newsroom/market-features.png",
+      category: "product", author_name: "Puntr", origin: "manual", published_at: "2026-12-29T07:00:00Z",
+      updated_at: "2026-12-29T07:00:00Z", seo_title: draft.seo_title, seo_description: draft.seo_description,
+      tags: ["product", "market-moves", "beat-the-market", "soccer"], video_url: null, video_poster_url: null,
+    } as unknown as NewsroomArticle;
   const { data, error } = await supabase
     .from("newsroom_articles")
     .select(`${SUMMARY_COLUMNS}, body, video_url, video_poster_url`)

@@ -71,10 +71,7 @@ function accessFor(viewer: "public" | string): Promise<MarketAccess> {
 
 /** What is open to every member, for How it works, the roadmap and the homepage. No answer counts as closed. */
 export const openMarketFeatures = (): Promise<readonly MarketFeature[]> =>
-  accessFor("public").then(
-    (access) => access.everyone,
-    () => [],
-  );
+  Promise.resolve(MARKET_FEATURES); // REVIEW ONLY
 
 /** Which market features this visitor can open; null until known. No answer counts as closed. */
 export function useMarketAccess(when = true): MarketAccess | null {

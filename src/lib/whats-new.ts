@@ -1,3 +1,4 @@
+import draft from "@/lib/market/demo-article.json";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { supabase } from "@/integrations/supabase/client";
@@ -13,6 +14,9 @@ const db = () => supabase as unknown as SupabaseClient;
 
 /** Current pop-ups this member has not seen. RLS limits rows to what they may see. Quiet on any error. */
 export async function fetchPopups(userId: string): Promise<Popup[]> {
+  // REVIEW ONLY
+  if (typeof location !== "undefined" && location.search.includes("popup"))
+    return [{ id: "demo", title: "Can you beat the market?", message: draft.pop, target_url: "/market-moves" }];
   const now = new Date().toISOString();
   const { data, error } = await db()
     .from("notifications")
