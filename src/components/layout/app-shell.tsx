@@ -22,7 +22,7 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AffiliateBanner } from "@/components/affiliate";
-import { adsAllowedOn, bannerPlacement } from "@/lib/ads";
+import { bannerPlacement, bookmakerAdsAllowedOn } from "@/lib/ads";
 import { InteractionFeedback } from "@/components/interaction-feedback";
 import { PageArt, type PageArtKind } from "@/components/motion/page-art";
 import { BookmakerIndependenceNotice } from "@/components/bookmaker-independence-notice";
@@ -299,7 +299,7 @@ export function AppShell({
         <div className="mt-10">
           <BookmakerIndependenceNotice compact />
         </div>
-        {showAffiliateBanner && adsAllowedOn(path) && (
+        {showAffiliateBanner && bookmakerAdsAllowedOn(path) && (
           <div className="mt-6">
             <AffiliateBanner label={bannerPlacement(path)} />
           </div>

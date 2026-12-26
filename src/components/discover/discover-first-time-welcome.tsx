@@ -145,7 +145,7 @@ export function DiscoverFirstTimeWelcome({
       {nextClubFixture && (
         <div className="mt-5 space-y-3">
           <p className="text-xs font-bold text-primary">{t("welcome.nextClash")}</p>
-          <LiveMatchCard fixture={nextClubFixture} forms={forms} rows={rows} />
+          <LiveMatchCard fixture={nextClubFixture} forms={forms} rows={rows} bookmakers={false} />
         </div>
       )}
 
